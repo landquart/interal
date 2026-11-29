@@ -19,7 +19,7 @@ export const LANGUAGE_SOURCES = {
   },
   de: {
     subtitles: ['hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json'],
-    normative: ['deu_lemma_rank_word_ipm_corrected.json'],
+    normative: ['deu_lemma_rank_word_ipm_corrected.json', 'dlexdb.lemma.cleaned_ipm6.json'],
     web: ['sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json'],
     mixed: []
   },
@@ -28,14 +28,14 @@ export const LANGUAGE_SOURCES = {
       'hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json',
       'hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json'
     ],
-    normative: [],
+    normative: ['corpes_xxi.lemma.cleaned_ipm6.json'],
     web: [],
-    mixed: ['es_wordlist.lemmatized_stanza_ipm6.json']
+    mixed: ['es_wordlist.lemmatized_stanza_ipm6.json', 'lifcach_1.1_all.lemma.cleaned_ipm6.json']
   },
   fr: {
     subtitles: ['hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json'],
-    normative: [],
-    web: ['sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json'],
+    normative: ['lexique383.livres.lemma.cleaned_ipm6.json'],
+    web: ['sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json', 'lexik.wikipedia.lemma.cleaned_ipm6.json'],
     mixed: []
   },
   it: {
