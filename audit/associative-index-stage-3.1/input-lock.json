@@ -46,7 +46,6 @@
     "rebuilt/SHA256SUMS.json": "e59e99cf8c7ca2f7d278469efec77cc2646a92d4d35700490654a31be3ac9a04",
     "independent-decisions/effective_memberships.jsonl": "98e6f5e6abd5722195de5ee63e14748f816faad8bec46111bc4acbd392cad9bc",
     "independent-decisions/report.json": "21e05a2f29be92ae1b15986ca05f238d074b89f3eb8a8fec3bb5095301b8b2cb",
-    "independent-decisions/SHA256SUMS.json": "58e73bf6ea63a78ad787a23033dfb972e9118dc37d3a2d2e06d07f230609eee0",
     "etymdb-evidence/etymdb_archived_path_recheck.jsonl": "b0cb4fb00a09f04fda6a5e4a2ee932ab79893eb8d76406d456f78d5d30acc78f",
     "etymdb-evidence/etymdb_source_report.json": "863729e9f30ab8a59d11083832db683cae42a7630a71fe8714e3bc846eb7f831",
     "archive-evidence/archive_evidence_review.jsonl": "280d35066a8e2f0f227f6f99575a54a225fea2cc9fe1244b42ff3a08cc6f5442",
@@ -54,5 +53,7 @@
     "audit/report.json": "447b05d351307755f02dbb94a13669809fade82385fb7df01a44c09bcd79e5a8",
     "audit/corpus_report.json": "8bef36a863739d39e301b680c56b7b346ae441d40c0aa0c8d38c607f3d380ae5"
   },
-  "source_limit": "Original methodology bytes and historical 2.86GB Kaikki not recovered; no silent substitution. Source snapshot and stage 1.2 independent overlay pinned, not a certified gold release."
+  "source_limit": "Original methodology bytes and historical 2.86GB Kaikki not recovered; no silent substitution. Source snapshot and stage 1.2 independent overlay pinned, not a certified gold release.",
+  "local_checkpoint_only_independent_manifest_sha256": "58e73bf6ea63a78ad787a23033dfb972e9118dc37d3a2d2e06d07f230609eee0",
+  "independent_manifest_policy": "Final run ZIP checksum is pinned. Internal manifest is verified against every contained file; local aggregate report manifest differs, but effective_memberships.jsonl and report.json have identical pinned bytes. Retain distinction rather than replacing source labels."
 }
