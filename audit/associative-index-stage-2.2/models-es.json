@@ -1,0 +1,158 @@
+{
+  "conditions": "Current local frequency bytes, with and without the five sources missing from static v4; lexical form lookup only.",
+  "language": "es",
+  "results": [
+    {
+      "current_provisional_model_representatives": [
+        "regla",
+        "reglamento",
+        "reglamentar",
+        "reglamentación"
+      ],
+      "element_type": "root",
+      "root": "regl",
+      "rows": [
+        {
+          "current": {
+            "interval": {
+              "max": 42.42314937056901,
+              "min": 42.42314937056901
+            },
+            "score": 42.42314937056901,
+            "sources": {
+              "mixed/es_wordlist.lemmatized_stanza_ipm6.json": 45.685793,
+              "mixed/lifcach_1.1_all.lemma.cleaned_ipm6.json": 91.268243,
+              "normative/corpes_xxi.lemma.cleaned_ipm6.json": 68.106707,
+              "subtitles/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0,
+              "subtitles/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0
+            }
+          },
+          "matched": true,
+          "model": {
+            "first_element": "base",
+            "key": "es|root||regl|base",
+            "parser_confidence": "medium"
+          },
+          "old_config_on_current_bytes": {
+            "interval": {
+              "max": 16.836190828988407,
+              "min": 16.836190828988407
+            },
+            "score": 16.836190828988407,
+            "sources": {
+              "mixed/es_wordlist.lemmatized_stanza_ipm6.json": 45.685793,
+              "subtitles/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0,
+              "subtitles/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0
+            }
+          },
+          "word": "regla"
+        },
+        {
+          "current": {
+            "interval": {
+              "max": 41.548084538808325,
+              "min": 41.548084538808325
+            },
+            "score": 41.548084538808325,
+            "sources": {
+              "mixed/es_wordlist.lemmatized_stanza_ipm6.json": 24.42619,
+              "mixed/lifcach_1.1_all.lemma.cleaned_ipm6.json": 90.47505,
+              "normative/corpes_xxi.lemma.cleaned_ipm6.json": 34.045206,
+              "subtitles/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0.83626,
+              "subtitles/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0.881926
+            }
+          },
+          "matched": true,
+          "model": {
+            "first_element": "",
+            "key": "es|fallback|regl|reglamento",
+            "parser_confidence": "low"
+          },
+          "old_config_on_current_bytes": {
+            "interval": {
+              "max": 22.323232388705982,
+              "min": 22.323232388705982
+            },
+            "score": 22.323232388705982,
+            "sources": {
+              "mixed/es_wordlist.lemmatized_stanza_ipm6.json": 24.42619,
+              "subtitles/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0.83626,
+              "subtitles/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0.881926
+            }
+          },
+          "word": "reglamento"
+        },
+        {
+          "current": {
+            "interval": {
+              "max": 30.40713353996141,
+              "min": 30.40713353996141
+            },
+            "score": 30.40713353996141,
+            "sources": {
+              "mixed/es_wordlist.lemmatized_stanza_ipm6.json": 2.268308,
+              "mixed/lifcach_1.1_all.lemma.cleaned_ipm6.json": 7.10551,
+              "normative/corpes_xxi.lemma.cleaned_ipm6.json": 5.132853,
+              "subtitles/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 4.279516,
+              "subtitles/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 4.198629
+            }
+          },
+          "matched": true,
+          "model": {
+            "first_element": "",
+            "key": "es|fallback|regl|reglamentar",
+            "parser_confidence": "low"
+          },
+          "old_config_on_current_bytes": {
+            "interval": {
+              "max": 26.95193176112971,
+              "min": 26.95193176112971
+            },
+            "score": 26.95193176112971,
+            "sources": {
+              "mixed/es_wordlist.lemmatized_stanza_ipm6.json": 2.268308,
+              "subtitles/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 4.279516,
+              "subtitles/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 4.198629
+            }
+          },
+          "word": "reglamentar"
+        },
+        {
+          "current": {
+            "interval": {
+              "max": 23.578894782626204,
+              "min": 23.578894782626204
+            },
+            "score": 23.578894782626204,
+            "sources": {
+              "mixed/es_wordlist.lemmatized_stanza_ipm6.json": 5.921033,
+              "mixed/lifcach_1.1_all.lemma.cleaned_ipm6.json": 7.861038,
+              "normative/corpes_xxi.lemma.cleaned_ipm6.json": 7.930121,
+              "subtitles/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0.314299,
+              "subtitles/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0.284492
+            }
+          },
+          "matched": true,
+          "model": {
+            "first_element": "",
+            "key": "es|fallback|regl|reglamentacion",
+            "parser_confidence": "low"
+          },
+          "old_config_on_current_bytes": {
+            "interval": {
+              "max": 11.91611156399107,
+              "min": 11.91611156399107
+            },
+            "score": 11.91611156399107,
+            "sources": {
+              "mixed/es_wordlist.lemmatized_stanza_ipm6.json": 5.921033,
+              "subtitles/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0.314299,
+              "subtitles/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0.284492
+            }
+          },
+          "word": "reglamentación"
+        }
+      ]
+    }
+  ]
+}

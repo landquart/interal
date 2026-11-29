@@ -1,0 +1,555 @@
+{
+  "alias_counts": {
+    "duplicate_targets": 0,
+    "keys": 1934050,
+    "targets": 2486153
+  },
+  "buckets_per_collection": 256,
+  "component_fields_by_language": {
+    "de": {
+      "canonical_candidate": 2205900,
+      "confidence": 2205900,
+      "evidence": 2205900,
+      "surface": 2205900
+    },
+    "en": {
+      "canonical_candidate": 2622110,
+      "confidence": 2622110,
+      "evidence": 2622110,
+      "surface": 2622110
+    },
+    "es": {
+      "canonical_candidate": 1797411,
+      "confidence": 1797411,
+      "evidence": 1797411,
+      "surface": 1797411
+    },
+    "fr": {
+      "canonical_candidate": 1143895,
+      "confidence": 1143895,
+      "evidence": 1143895,
+      "surface": 1143895
+    },
+    "it": {
+      "canonical_candidate": 1188171,
+      "confidence": 1188171,
+      "evidence": 1188171,
+      "surface": 1188171
+    },
+    "ru": {
+      "canonical_candidate": 1127072,
+      "confidence": 1127072,
+      "evidence": 1127072,
+      "surface": 1127072
+    }
+  },
+  "evidence_fields": {
+    "confidence": 10091817,
+    "path": 10091817,
+    "source": 10091817,
+    "type": 10091817
+  },
+  "evidence_types_by_language": {
+    "de": {
+      "compound_morphology": 1413425,
+      "manual_override": 15,
+      "morphological_parse": 791703,
+      "surface_identity": 757,
+      "verified_seed_alias": 2339
+    },
+    "en": {
+      "compound_morphology": 2014458,
+      "manual_override": 19,
+      "morphological_parse": 606932,
+      "surface_identity": 701,
+      "verified_seed_alias": 2792
+    },
+    "es": {
+      "compound_morphology": 1264183,
+      "manual_override": 16,
+      "morphological_parse": 532351,
+      "surface_identity": 861,
+      "verified_seed_alias": 825
+    },
+    "fr": {
+      "compound_morphology": 809149,
+      "manual_override": 21,
+      "morphological_parse": 333683,
+      "surface_identity": 1042,
+      "verified_seed_alias": 508
+    },
+    "it": {
+      "compound_morphology": 707453,
+      "manual_override": 17,
+      "morphological_parse": 479876,
+      "surface_identity": 825,
+      "verified_seed_alias": 421
+    },
+    "ru": {
+      "compound_morphology": 840118,
+      "manual_override": 24,
+      "morphological_parse": 286878,
+      "surface_identity": 52,
+      "verified_seed_alias": 373
+    }
+  },
+  "family_fields": {
+    "aliases": 2456543,
+    "canonical": 2456543,
+    "canonical_selection": 20774,
+    "confidence": 2456543,
+    "etymon_keys": 2456543,
+    "id": 2456543,
+    "language_support": 2456543,
+    "relation_evidence": 20774,
+    "relation_types": 20774,
+    "review_status": 2456543,
+    "review_status_reason": 14,
+    "runtime_curated": 11,
+    "source": 2456543,
+    "support": 2456543,
+    "suspicion_reasons": 2456543,
+    "suspicion_score": 2456543,
+    "verified": 2456543
+  },
+  "family_relation_labels": {
+    "borrowed_form": 10879,
+    "direct_allomorph": 10,
+    "direct_descendant": 17129,
+    "inherited_form": 7547
+  },
+  "family_size_bands_by_source": {
+    "methodology_seed+manual_override": {
+      "10-99": 1,
+      "100+": 6
+    },
+    "surface_singleton": {
+      "10-99": 85033,
+      "100+": 8887,
+      "2-9": 606570,
+      "one": 1735279
+    },
+    "wiktionary_non_proto_etymology": {
+      "10-99": 10960,
+      "100+": 4401,
+      "2-9": 5405,
+      "one": 1
+    }
+  },
+  "family_sources": {
+    "methodology_seed+manual_override": 7,
+    "surface_singleton": 2435769,
+    "wiktionary_non_proto_etymology": 20767
+  },
+  "language_counts_by_family_source": {
+    "methodology_seed+manual_override": {
+      "6": 7
+    },
+    "surface_singleton": {
+      "1": 2435769
+    },
+    "wiktionary_non_proto_etymology": {
+      "1": 3236,
+      "2": 10471,
+      "3": 4109,
+      "4": 2114,
+      "5": 704,
+      "6": 133
+    }
+  },
+  "member_evidence_groups_by_language": {
+    "de": {
+      "compound_morphology": 1410244,
+      "compound_morphology+morphological_parse": 2,
+      "compound_morphology+verified_seed_alias": 2319,
+      "manual_override": 15,
+      "morphological_parse": 791681,
+      "morphological_parse+verified_seed_alias": 20,
+      "surface_identity": 757
+    },
+    "en": {
+      "compound_morphology": 2008852,
+      "compound_morphology+morphological_parse": 1,
+      "compound_morphology+verified_seed_alias": 2758,
+      "manual_override": 19,
+      "morphological_parse": 606898,
+      "morphological_parse+verified_seed_alias": 32,
+      "surface_identity": 701
+    },
+    "es": {
+      "compound_morphology": 1262507,
+      "compound_morphology+verified_seed_alias": 781,
+      "manual_override": 16,
+      "morphological_parse": 532307,
+      "morphological_parse+verified_seed_alias": 44,
+      "surface_identity": 861
+    },
+    "fr": {
+      "compound_morphology": 807850,
+      "compound_morphology+morphological_parse": 1,
+      "compound_morphology+verified_seed_alias": 465,
+      "manual_override": 21,
+      "morphological_parse": 333639,
+      "morphological_parse+verified_seed_alias": 43,
+      "surface_identity": 1042
+    },
+    "it": {
+      "compound_morphology": 706601,
+      "compound_morphology+verified_seed_alias": 390,
+      "manual_override": 17,
+      "morphological_parse": 479845,
+      "morphological_parse+verified_seed_alias": 31,
+      "surface_identity": 825
+    },
+    "ru": {
+      "compound_morphology": 839429,
+      "compound_morphology+verified_seed_alias": 351,
+      "manual_override": 24,
+      "morphological_parse": 286858,
+      "morphological_parse+verified_seed_alias": 20,
+      "surface_identity": 52
+    }
+  },
+  "member_fields_by_language": {
+    "de": {
+      "category_breakdown": 2205038,
+      "components": 2205038,
+      "corpus_quality": 2205038,
+      "frequency_score": 2205038,
+      "lemma_id": 2205038,
+      "normalized": 2205038,
+      "rank": 2205038,
+      "search_form": 2205038,
+      "sources": 2205038,
+      "word": 2205038
+    },
+    "en": {
+      "category_breakdown": 2619261,
+      "components": 2619261,
+      "corpus_quality": 2619261,
+      "frequency_score": 2619261,
+      "lemma_id": 2619261,
+      "normalized": 2619261,
+      "rank": 2619261,
+      "search_form": 2619261,
+      "sources": 2619261,
+      "word": 2619261
+    },
+    "es": {
+      "category_breakdown": 1796516,
+      "components": 1796516,
+      "corpus_quality": 1796516,
+      "frequency_score": 1796516,
+      "lemma_id": 1796516,
+      "normalized": 1796516,
+      "rank": 1796516,
+      "search_form": 1796516,
+      "sources": 1796516,
+      "word": 1796516
+    },
+    "fr": {
+      "category_breakdown": 1143061,
+      "components": 1143061,
+      "corpus_quality": 1143061,
+      "frequency_score": 1143061,
+      "lemma_id": 1143061,
+      "normalized": 1143061,
+      "rank": 1143061,
+      "search_form": 1143061,
+      "sources": 1143061,
+      "word": 1143061
+    },
+    "it": {
+      "category_breakdown": 1187709,
+      "components": 1187709,
+      "corpus_quality": 1187709,
+      "frequency_score": 1187709,
+      "lemma_id": 1187709,
+      "normalized": 1187709,
+      "rank": 1187709,
+      "search_form": 1187709,
+      "sources": 1187709,
+      "word": 1187709
+    },
+    "ru": {
+      "category_breakdown": 1126734,
+      "components": 1126734,
+      "corpus_quality": 1126734,
+      "frequency_score": 1126734,
+      "lemma_id": 1126734,
+      "normalized": 1126734,
+      "rank": 1126734,
+      "search_form": 1126734,
+      "sources": 1126734,
+      "word": 1126734
+    }
+  },
+  "member_flags_by_language": {
+    "de": {
+      "duplicate_lemma_id_inside_family": 0,
+      "membership": 2205038,
+      "only_inferred_component_types": 2205023
+    },
+    "en": {
+      "duplicate_lemma_id_inside_family": 0,
+      "membership": 2619261,
+      "only_inferred_component_types": 2619242
+    },
+    "es": {
+      "duplicate_lemma_id_inside_family": 0,
+      "membership": 1796516,
+      "only_inferred_component_types": 1796500
+    },
+    "fr": {
+      "duplicate_lemma_id_inside_family": 0,
+      "membership": 1143061,
+      "only_inferred_component_types": 1143040
+    },
+    "it": {
+      "duplicate_lemma_id_inside_family": 0,
+      "membership": 1187709,
+      "only_inferred_component_types": 1187692
+    },
+    "ru": {
+      "duplicate_lemma_id_inside_family": 0,
+      "membership": 1126734,
+      "only_inferred_component_types": 1126710
+    }
+  },
+  "quality_status_by_language": {
+    "de": {
+      "accepted": 2202027,
+      "suspicious": 3011
+    },
+    "en": {
+      "accepted": 2618439,
+      "suspicious": 822
+    },
+    "es": {
+      "accepted": 1796254,
+      "suspicious": 262
+    },
+    "fr": {
+      "accepted": 1142729,
+      "suspicious": 332
+    },
+    "it": {
+      "accepted": 1187363,
+      "suspicious": 346
+    },
+    "ru": {
+      "accepted": 1126535,
+      "suspicious": 199
+    }
+  },
+  "stratum_sizes": {
+    "de|methodology_seed+manual_override|10-99|multi_language|low_0_25": 1,
+    "de|methodology_seed+manual_override|100+|multi_language|high_60_100": 4,
+    "de|methodology_seed+manual_override|100+|multi_language|low_0_25": 2328,
+    "de|methodology_seed+manual_override|100+|multi_language|mid_25_60": 19,
+    "de|surface_singleton|10-99|single_language|high_60_100": 801,
+    "de|surface_singleton|10-99|single_language|low_0_25": 453612,
+    "de|surface_singleton|10-99|single_language|mid_25_60": 4881,
+    "de|surface_singleton|100+|single_language|high_60_100": 640,
+    "de|surface_singleton|100+|single_language|low_0_25": 455760,
+    "de|surface_singleton|100+|single_language|mid_25_60": 2364,
+    "de|surface_singleton|2-9|single_language|high_60_100": 473,
+    "de|surface_singleton|2-9|single_language|low_0_25": 451009,
+    "de|surface_singleton|2-9|single_language|mid_25_60": 5087,
+    "de|surface_singleton|one|single_language|high_60_100": 74,
+    "de|surface_singleton|one|single_language|low_0_25": 483439,
+    "de|surface_singleton|one|single_language|mid_25_60": 1247,
+    "de|wiktionary_non_proto_etymology|10-99|multi_language|high_60_100": 121,
+    "de|wiktionary_non_proto_etymology|10-99|multi_language|low_0_25": 55915,
+    "de|wiktionary_non_proto_etymology|10-99|multi_language|mid_25_60": 1340,
+    "de|wiktionary_non_proto_etymology|10-99|single_language|high_60_100": 47,
+    "de|wiktionary_non_proto_etymology|10-99|single_language|low_0_25": 8057,
+    "de|wiktionary_non_proto_etymology|10-99|single_language|mid_25_60": 179,
+    "de|wiktionary_non_proto_etymology|100+|multi_language|high_60_100": 435,
+    "de|wiktionary_non_proto_etymology|100+|multi_language|low_0_25": 227979,
+    "de|wiktionary_non_proto_etymology|100+|multi_language|mid_25_60": 1555,
+    "de|wiktionary_non_proto_etymology|100+|single_language|high_60_100": 131,
+    "de|wiktionary_non_proto_etymology|100+|single_language|low_0_25": 44076,
+    "de|wiktionary_non_proto_etymology|100+|single_language|mid_25_60": 264,
+    "de|wiktionary_non_proto_etymology|2-9|multi_language|low_0_25": 2952,
+    "de|wiktionary_non_proto_etymology|2-9|multi_language|mid_25_60": 91,
+    "de|wiktionary_non_proto_etymology|2-9|single_language|high_60_100": 1,
+    "de|wiktionary_non_proto_etymology|2-9|single_language|low_0_25": 141,
+    "de|wiktionary_non_proto_etymology|2-9|single_language|mid_25_60": 15,
+    "en|methodology_seed+manual_override|10-99|multi_language|low_0_25": 10,
+    "en|methodology_seed+manual_override|100+|multi_language|high_60_100": 10,
+    "en|methodology_seed+manual_override|100+|multi_language|low_0_25": 2742,
+    "en|methodology_seed+manual_override|100+|multi_language|mid_25_60": 43,
+    "en|surface_singleton|10-99|single_language|high_60_100": 643,
+    "en|surface_singleton|10-99|single_language|low_0_25": 564217,
+    "en|surface_singleton|10-99|single_language|mid_25_60": 2049,
+    "en|surface_singleton|100+|single_language|high_60_100": 260,
+    "en|surface_singleton|100+|single_language|low_0_25": 529882,
+    "en|surface_singleton|100+|single_language|mid_25_60": 1268,
+    "en|surface_singleton|2-9|single_language|high_60_100": 141,
+    "en|surface_singleton|2-9|single_language|low_0_25": 377847,
+    "en|surface_singleton|2-9|single_language|mid_25_60": 3025,
+    "en|surface_singleton|one|single_language|high_60_100": 43,
+    "en|surface_singleton|one|single_language|low_0_25": 317456,
+    "en|surface_singleton|one|single_language|mid_25_60": 400,
+    "en|wiktionary_non_proto_etymology|10-99|multi_language|high_60_100": 1480,
+    "en|wiktionary_non_proto_etymology|10-99|multi_language|low_0_25": 109972,
+    "en|wiktionary_non_proto_etymology|10-99|multi_language|mid_25_60": 3846,
+    "en|wiktionary_non_proto_etymology|10-99|single_language|high_60_100": 277,
+    "en|wiktionary_non_proto_etymology|10-99|single_language|low_0_25": 51874,
+    "en|wiktionary_non_proto_etymology|10-99|single_language|mid_25_60": 804,
+    "en|wiktionary_non_proto_etymology|100+|multi_language|high_60_100": 1500,
+    "en|wiktionary_non_proto_etymology|100+|multi_language|low_0_25": 392296,
+    "en|wiktionary_non_proto_etymology|100+|multi_language|mid_25_60": 3587,
+    "en|wiktionary_non_proto_etymology|100+|single_language|high_60_100": 508,
+    "en|wiktionary_non_proto_etymology|100+|single_language|low_0_25": 239694,
+    "en|wiktionary_non_proto_etymology|100+|single_language|mid_25_60": 1054,
+    "en|wiktionary_non_proto_etymology|2-9|multi_language|high_60_100": 22,
+    "en|wiktionary_non_proto_etymology|2-9|multi_language|low_0_25": 8714,
+    "en|wiktionary_non_proto_etymology|2-9|multi_language|mid_25_60": 635,
+    "en|wiktionary_non_proto_etymology|2-9|single_language|high_60_100": 5,
+    "en|wiktionary_non_proto_etymology|2-9|single_language|low_0_25": 2859,
+    "en|wiktionary_non_proto_etymology|2-9|single_language|mid_25_60": 98,
+    "es|methodology_seed+manual_override|10-99|multi_language|low_0_25": 15,
+    "es|methodology_seed+manual_override|10-99|multi_language|mid_25_60": 1,
+    "es|methodology_seed+manual_override|100+|multi_language|high_60_100": 2,
+    "es|methodology_seed+manual_override|100+|multi_language|low_0_25": 802,
+    "es|methodology_seed+manual_override|100+|multi_language|mid_25_60": 19,
+    "es|surface_singleton|10-99|single_language|high_60_100": 696,
+    "es|surface_singleton|10-99|single_language|low_0_25": 420259,
+    "es|surface_singleton|10-99|single_language|mid_25_60": 3074,
+    "es|surface_singleton|100+|single_language|high_60_100": 348,
+    "es|surface_singleton|100+|single_language|low_0_25": 485607,
+    "es|surface_singleton|100+|single_language|mid_25_60": 2514,
+    "es|surface_singleton|2-9|single_language|high_60_100": 626,
+    "es|surface_singleton|2-9|single_language|low_0_25": 315039,
+    "es|surface_singleton|2-9|single_language|mid_25_60": 3533,
+    "es|surface_singleton|one|single_language|high_60_100": 80,
+    "es|surface_singleton|one|single_language|low_0_25": 255887,
+    "es|surface_singleton|one|single_language|mid_25_60": 953,
+    "es|wiktionary_non_proto_etymology|10-99|multi_language|high_60_100": 882,
+    "es|wiktionary_non_proto_etymology|10-99|multi_language|low_0_25": 45020,
+    "es|wiktionary_non_proto_etymology|10-99|multi_language|mid_25_60": 1734,
+    "es|wiktionary_non_proto_etymology|10-99|single_language|high_60_100": 25,
+    "es|wiktionary_non_proto_etymology|10-99|single_language|low_0_25": 1781,
+    "es|wiktionary_non_proto_etymology|10-99|single_language|mid_25_60": 48,
+    "es|wiktionary_non_proto_etymology|100+|multi_language|high_60_100": 876,
+    "es|wiktionary_non_proto_etymology|100+|multi_language|low_0_25": 243803,
+    "es|wiktionary_non_proto_etymology|100+|multi_language|mid_25_60": 2566,
+    "es|wiktionary_non_proto_etymology|100+|single_language|high_60_100": 22,
+    "es|wiktionary_non_proto_etymology|100+|single_language|low_0_25": 6269,
+    "es|wiktionary_non_proto_etymology|100+|single_language|mid_25_60": 131,
+    "es|wiktionary_non_proto_etymology|2-9|multi_language|high_60_100": 46,
+    "es|wiktionary_non_proto_etymology|2-9|multi_language|low_0_25": 3441,
+    "es|wiktionary_non_proto_etymology|2-9|multi_language|mid_25_60": 263,
+    "es|wiktionary_non_proto_etymology|2-9|single_language|high_60_100": 8,
+    "es|wiktionary_non_proto_etymology|2-9|single_language|low_0_25": 137,
+    "es|wiktionary_non_proto_etymology|2-9|single_language|mid_25_60": 9,
+    "fr|methodology_seed+manual_override|10-99|multi_language|low_0_25": 5,
+    "fr|methodology_seed+manual_override|10-99|multi_language|mid_25_60": 1,
+    "fr|methodology_seed+manual_override|100+|multi_language|high_60_100": 3,
+    "fr|methodology_seed+manual_override|100+|multi_language|low_0_25": 495,
+    "fr|methodology_seed+manual_override|100+|multi_language|mid_25_60": 18,
+    "fr|surface_singleton|10-99|single_language|high_60_100": 503,
+    "fr|surface_singleton|10-99|single_language|low_0_25": 253748,
+    "fr|surface_singleton|10-99|single_language|mid_25_60": 2223,
+    "fr|surface_singleton|100+|single_language|high_60_100": 205,
+    "fr|surface_singleton|100+|single_language|low_0_25": 223350,
+    "fr|surface_singleton|100+|single_language|mid_25_60": 1764,
+    "fr|surface_singleton|2-9|single_language|high_60_100": 476,
+    "fr|surface_singleton|2-9|single_language|low_0_25": 186875,
+    "fr|surface_singleton|2-9|single_language|mid_25_60": 3396,
+    "fr|surface_singleton|one|single_language|high_60_100": 42,
+    "fr|surface_singleton|one|single_language|low_0_25": 167052,
+    "fr|surface_singleton|one|single_language|mid_25_60": 743,
+    "fr|wiktionary_non_proto_etymology|10-99|multi_language|high_60_100": 1653,
+    "fr|wiktionary_non_proto_etymology|10-99|multi_language|low_0_25": 53240,
+    "fr|wiktionary_non_proto_etymology|10-99|multi_language|mid_25_60": 3573,
+    "fr|wiktionary_non_proto_etymology|10-99|single_language|high_60_100": 32,
+    "fr|wiktionary_non_proto_etymology|10-99|single_language|low_0_25": 1606,
+    "fr|wiktionary_non_proto_etymology|10-99|single_language|mid_25_60": 52,
+    "fr|wiktionary_non_proto_etymology|100+|multi_language|high_60_100": 1759,
+    "fr|wiktionary_non_proto_etymology|100+|multi_language|low_0_25": 219723,
+    "fr|wiktionary_non_proto_etymology|100+|multi_language|mid_25_60": 4028,
+    "fr|wiktionary_non_proto_etymology|100+|single_language|high_60_100": 48,
+    "fr|wiktionary_non_proto_etymology|100+|single_language|low_0_25": 9860,
+    "fr|wiktionary_non_proto_etymology|100+|single_language|mid_25_60": 126,
+    "fr|wiktionary_non_proto_etymology|2-9|multi_language|high_60_100": 128,
+    "fr|wiktionary_non_proto_etymology|2-9|multi_language|low_0_25": 5403,
+    "fr|wiktionary_non_proto_etymology|2-9|multi_language|mid_25_60": 777,
+    "fr|wiktionary_non_proto_etymology|2-9|single_language|high_60_100": 3,
+    "fr|wiktionary_non_proto_etymology|2-9|single_language|low_0_25": 136,
+    "fr|wiktionary_non_proto_etymology|2-9|single_language|mid_25_60": 14,
+    "fr|wiktionary_non_proto_etymology|one|single_language|low_0_25": 1,
+    "it|methodology_seed+manual_override|10-99|multi_language|low_0_25": 10,
+    "it|methodology_seed+manual_override|10-99|multi_language|mid_25_60": 1,
+    "it|methodology_seed+manual_override|100+|multi_language|high_60_100": 8,
+    "it|methodology_seed+manual_override|100+|multi_language|low_0_25": 399,
+    "it|methodology_seed+manual_override|100+|multi_language|mid_25_60": 17,
+    "it|surface_singleton|10-99|single_language|high_60_100": 250,
+    "it|surface_singleton|10-99|single_language|low_0_25": 203115,
+    "it|surface_singleton|10-99|single_language|mid_25_60": 1429,
+    "it|surface_singleton|100+|single_language|high_60_100": 615,
+    "it|surface_singleton|100+|single_language|low_0_25": 232107,
+    "it|surface_singleton|100+|single_language|mid_25_60": 3041,
+    "it|surface_singleton|2-9|single_language|high_60_100": 1030,
+    "it|surface_singleton|2-9|single_language|low_0_25": 218822,
+    "it|surface_singleton|2-9|single_language|mid_25_60": 4129,
+    "it|surface_singleton|one|single_language|high_60_100": 270,
+    "it|surface_singleton|one|single_language|low_0_25": 278072,
+    "it|surface_singleton|one|single_language|mid_25_60": 3460,
+    "it|wiktionary_non_proto_etymology|10-99|multi_language|high_60_100": 778,
+    "it|wiktionary_non_proto_etymology|10-99|multi_language|low_0_25": 28529,
+    "it|wiktionary_non_proto_etymology|10-99|multi_language|mid_25_60": 1693,
+    "it|wiktionary_non_proto_etymology|10-99|single_language|high_60_100": 8,
+    "it|wiktionary_non_proto_etymology|10-99|single_language|low_0_25": 802,
+    "it|wiktionary_non_proto_etymology|10-99|single_language|mid_25_60": 19,
+    "it|wiktionary_non_proto_etymology|100+|multi_language|high_60_100": 1691,
+    "it|wiktionary_non_proto_etymology|100+|multi_language|low_0_25": 195048,
+    "it|wiktionary_non_proto_etymology|100+|multi_language|mid_25_60": 5903,
+    "it|wiktionary_non_proto_etymology|100+|single_language|high_60_100": 7,
+    "it|wiktionary_non_proto_etymology|100+|single_language|low_0_25": 3187,
+    "it|wiktionary_non_proto_etymology|100+|single_language|mid_25_60": 29,
+    "it|wiktionary_non_proto_etymology|2-9|multi_language|high_60_100": 56,
+    "it|wiktionary_non_proto_etymology|2-9|multi_language|low_0_25": 2602,
+    "it|wiktionary_non_proto_etymology|2-9|multi_language|mid_25_60": 430,
+    "it|wiktionary_non_proto_etymology|2-9|single_language|high_60_100": 2,
+    "it|wiktionary_non_proto_etymology|2-9|single_language|low_0_25": 144,
+    "it|wiktionary_non_proto_etymology|2-9|single_language|mid_25_60": 6,
+    "ru|methodology_seed+manual_override|10-99|multi_language|low_0_25": 15,
+    "ru|methodology_seed+manual_override|100+|multi_language|low_0_25": 354,
+    "ru|methodology_seed+manual_override|100+|multi_language|mid_25_60": 15,
+    "ru|surface_singleton|10-99|single_language|high_60_100": 1402,
+    "ru|surface_singleton|10-99|single_language|low_0_25": 337944,
+    "ru|surface_singleton|10-99|single_language|mid_25_60": 4714,
+    "ru|surface_singleton|100+|single_language|high_60_100": 716,
+    "ru|surface_singleton|100+|single_language|low_0_25": 221787,
+    "ru|surface_singleton|100+|single_language|mid_25_60": 3678,
+    "ru|surface_singleton|2-9|single_language|high_60_100": 1438,
+    "ru|surface_singleton|2-9|single_language|low_0_25": 263988,
+    "ru|surface_singleton|2-9|single_language|mid_25_60": 7230,
+    "ru|surface_singleton|one|single_language|high_60_100": 315,
+    "ru|surface_singleton|one|single_language|low_0_25": 222139,
+    "ru|surface_singleton|one|single_language|mid_25_60": 3607,
+    "ru|wiktionary_non_proto_etymology|10-99|multi_language|high_60_100": 209,
+    "ru|wiktionary_non_proto_etymology|10-99|multi_language|low_0_25": 11454,
+    "ru|wiktionary_non_proto_etymology|10-99|multi_language|mid_25_60": 724,
+    "ru|wiktionary_non_proto_etymology|10-99|single_language|high_60_100": 12,
+    "ru|wiktionary_non_proto_etymology|10-99|single_language|low_0_25": 617,
+    "ru|wiktionary_non_proto_etymology|10-99|single_language|mid_25_60": 16,
+    "ru|wiktionary_non_proto_etymology|100+|multi_language|high_60_100": 337,
+    "ru|wiktionary_non_proto_etymology|100+|multi_language|low_0_25": 41697,
+    "ru|wiktionary_non_proto_etymology|100+|multi_language|mid_25_60": 977,
+    "ru|wiktionary_non_proto_etymology|100+|single_language|high_60_100": 1,
+    "ru|wiktionary_non_proto_etymology|100+|single_language|low_0_25": 160,
+    "ru|wiktionary_non_proto_etymology|100+|single_language|mid_25_60": 3,
+    "ru|wiktionary_non_proto_etymology|2-9|multi_language|high_60_100": 13,
+    "ru|wiktionary_non_proto_etymology|2-9|multi_language|low_0_25": 1017,
+    "ru|wiktionary_non_proto_etymology|2-9|multi_language|mid_25_60": 115,
+    "ru|wiktionary_non_proto_etymology|2-9|single_language|low_0_25": 35,
+    "ru|wiktionary_non_proto_etymology|2-9|single_language|mid_25_60": 5
+  },
+  "technical_family_anomalies": {
+    "orphan_member_groups": 0
+  }
+}

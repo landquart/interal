@@ -1,0 +1,150 @@
+{
+  "conditions": "Current local frequency bytes, with and without the five sources missing from static v4; lexical form lookup only.",
+  "language": "ru",
+  "results": [
+    {
+      "current_provisional_model_representatives": [
+        "регуляция",
+        "регулятор",
+        "регуляторы",
+        "регулирование"
+      ],
+      "element_type": "root",
+      "root": "регул",
+      "rows": [
+        {
+          "current": {
+            "interval": {
+              "max": 23.401152624970763,
+              "min": 23.401152624970763
+            },
+            "score": 23.401152624970763,
+            "sources": {
+              "normative/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": 6.677943,
+              "subtitles/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": 0.196149,
+              "web/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": 4.984243
+            }
+          },
+          "matched": true,
+          "model": {
+            "first_element": "",
+            "key": "ru|fallback|regul|reguljacija",
+            "parser_confidence": "low"
+          },
+          "old_config_on_current_bytes": {
+            "interval": {
+              "max": 23.401152624970763,
+              "min": 23.401152624970763
+            },
+            "score": 23.401152624970763,
+            "sources": {
+              "normative/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": 6.677943,
+              "subtitles/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": 0.196149,
+              "web/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": 4.984243
+            }
+          },
+          "word": "регуляция"
+        },
+        {
+          "current": {
+            "interval": {
+              "max": 33.81473651505864,
+              "min": 33.81473651505864
+            },
+            "score": 33.81473651505864,
+            "sources": {
+              "normative/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": 10.522819,
+              "subtitles/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": 1.628042,
+              "web/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": 9.79372
+            }
+          },
+          "matched": true,
+          "model": {
+            "first_element": "",
+            "key": "ru|fallback|regul|reguljator",
+            "parser_confidence": "low"
+          },
+          "old_config_on_current_bytes": {
+            "interval": {
+              "max": 33.81473651505864,
+              "min": 33.81473651505864
+            },
+            "score": 33.81473651505864,
+            "sources": {
+              "normative/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": 10.522819,
+              "subtitles/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": 1.628042,
+              "web/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": 9.79372
+            }
+          },
+          "word": "регулятор"
+        },
+        {
+          "current": {
+            "interval": {
+              "max": 33.333333333333336,
+              "min": 0
+            },
+            "score": null,
+            "sources": {
+              "normative/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": 0,
+              "subtitles/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": 0,
+              "web/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": null
+            }
+          },
+          "matched": true,
+          "model": {
+            "first_element": "",
+            "key": "ru|fallback|regul|reguljatory",
+            "parser_confidence": "low"
+          },
+          "old_config_on_current_bytes": {
+            "interval": {
+              "max": 33.333333333333336,
+              "min": 0
+            },
+            "score": null,
+            "sources": {
+              "normative/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": 0,
+              "subtitles/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": 0,
+              "web/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": null
+            }
+          },
+          "word": "регуляторы"
+        },
+        {
+          "current": {
+            "interval": {
+              "max": 48.52165635541751,
+              "min": 48.52165635541751
+            },
+            "score": 48.52165635541751,
+            "sources": {
+              "normative/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": 48.131002,
+              "subtitles/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": 1.026517,
+              "web/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": 39.721023
+            }
+          },
+          "matched": true,
+          "model": {
+            "first_element": "",
+            "key": "ru|fallback|regul|regulirovanie",
+            "parser_confidence": "low"
+          },
+          "old_config_on_current_bytes": {
+            "interval": {
+              "max": 48.52165635541751,
+              "min": 48.52165635541751
+            },
+            "score": 48.52165635541751,
+            "sources": {
+              "normative/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": 48.131002,
+              "subtitles/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": 1.026517,
+              "web/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": 39.721023
+            }
+          },
+          "word": "регулирование"
+        }
+      ]
+    }
+  ]
+}

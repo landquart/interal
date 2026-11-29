@@ -1,0 +1,154 @@
+{
+  "controls": {
+    "peche": {
+      "normative/lexique383.livres.lemma.cleaned_ipm6.json": null,
+      "subtitles/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0.699927,
+      "web/lexik.wikipedia.lemma.cleaned_ipm6.json": null,
+      "web/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 2.807323
+    },
+    "pêche": {
+      "normative/lexique383.livres.lemma.cleaned_ipm6.json": 31.02,
+      "subtitles/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 26.738601,
+      "web/lexik.wikipedia.lemma.cleaned_ipm6.json": 40.626,
+      "web/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 52.488877
+    },
+    "règlement": {
+      "normative/lexique383.livres.lemma.cleaned_ipm6.json": 17.16,
+      "subtitles/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 16.32589,
+      "web/lexik.wikipedia.lemma.cleaned_ipm6.json": 33.271,
+      "web/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 96.922397
+    },
+    "réglementation": {
+      "normative/lexique383.livres.lemma.cleaned_ipm6.json": 0.47,
+      "subtitles/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 1.037823,
+      "web/lexik.wikipedia.lemma.cleaned_ipm6.json": 55.667,
+      "web/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 60.311713
+    },
+    "régulation": {
+      "normative/lexique383.livres.lemma.cleaned_ipm6.json": 0.34,
+      "subtitles/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0.824052,
+      "web/lexik.wikipedia.lemma.cleaned_ipm6.json": 12.592,
+      "web/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 34.661369
+    },
+    "son": {
+      "normative/lexique383.livres.lemma.cleaned_ipm6.json": 4763.99,
+      "subtitles/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 5078.799899,
+      "web/lexik.wikipedia.lemma.cleaned_ipm6.json": 8966.396,
+      "web/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 5528.951917
+    },
+    "sonnet": {
+      "normative/lexique383.livres.lemma.cleaned_ipm6.json": 2.09,
+      "subtitles/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0.893011,
+      "web/lexik.wikipedia.lemma.cleaned_ipm6.json": 2.164,
+      "web/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 2.069451
+    },
+    "écrire": {
+      "normative/lexique383.livres.lemma.cleaned_ipm6.json": 341.82,
+      "subtitles/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 160.779847,
+      "web/lexik.wikipedia.lemma.cleaned_ipm6.json": 283.076,
+      "web/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 359.102483
+    }
+  },
+  "corpora": {
+    "normative/lexique383.livres.lemma.cleaned_ipm6.json": {
+      "bytes": 1744317,
+      "counters": {
+        "observations": 39845,
+        "rank_rows": 39845
+      },
+      "descriptor": {
+        "file": "lexique383.livres.lemma.cleaned_ipm6.json"
+      },
+      "duplicate_raw_json_keys": 0,
+      "first_examples": {},
+      "max_ipm": 38928.92,
+      "observed_min_ipm_not_inferred_cutoff": 0.07,
+      "sha256": "c8fde28c6ba2d1c77b85ef58d0a84f0914616e13fea706c080d8a16685464671",
+      "static_manifest": false,
+      "unique_literal_forms": 39845,
+      "unique_normalized_forms": 39845,
+      "unique_v5_forms_exact": 34660,
+      "v5_stored_observations": {}
+    },
+    "subtitles/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "bytes": 22631096,
+      "counters": {
+        "observations": 516386,
+        "rank_rows": 516386
+      },
+      "descriptor": {
+        "file": "hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+      },
+      "duplicate_raw_json_keys": 0,
+      "first_examples": {},
+      "max_ipm": 45436.165389,
+      "observed_min_ipm_not_inferred_cutoff": 0.003448,
+      "sha256": "d93b12033496e2db2f89e67277722ecd9d9f3fca90c83e3fa845142a40ddc9b8",
+      "static_manifest": true,
+      "unique_literal_forms": 516386,
+      "unique_normalized_forms": 516386,
+      "unique_v5_forms_exact": 516362,
+      "v5_stored_observations": {
+        "present_equal": 1058415
+      }
+    },
+    "web/lexik.wikipedia.lemma.cleaned_ipm6.json": {
+      "bytes": 6031648,
+      "counters": {
+        "contains_space": 745,
+        "observations": 133902,
+        "rank_rows": 133902
+      },
+      "descriptor": {
+        "file": "lexik.wikipedia.lemma.cleaned_ipm6.json"
+      },
+      "duplicate_raw_json_keys": 0,
+      "first_examples": {
+        "contains_space": {
+          "form": "lors de",
+          "ipm": 595.617,
+          "previous_normalized_ipm": null
+        }
+      },
+      "max_ipm": 87668.783,
+      "observed_min_ipm_not_inferred_cutoff": 0.001,
+      "sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "static_manifest": false,
+      "unique_literal_forms": 133902,
+      "unique_normalized_forms": 133902,
+      "unique_v5_forms_exact": 60895,
+      "v5_stored_observations": {}
+    },
+    "web/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+      "bytes": 5149890,
+      "counters": {
+        "observations": 119708,
+        "rank_rows": 119708
+      },
+      "descriptor": {
+        "file": "sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+      },
+      "duplicate_raw_json_keys": 0,
+      "first_examples": {},
+      "max_ipm": 91206.276569,
+      "observed_min_ipm_not_inferred_cutoff": 0.077508,
+      "sha256": "09de70450141e70237837a9bf4df91b18b4e3e22322c61e96bcdab31e5064f2c",
+      "static_manifest": true,
+      "unique_literal_forms": 119708,
+      "unique_normalized_forms": 119708,
+      "unique_v5_forms_exact": 119699,
+      "v5_stored_observations": {
+        "present_equal": 229495
+      }
+    }
+  },
+  "distinct_v5_forms_observed_in_new_sources": 64081,
+  "distinct_v5_normalized_forms": 558904,
+  "forms_in_new_sources_missing_from_all_old_current_file_maps": 75603,
+  "language": "fr",
+  "members_rows": {
+    "rows": 1143061
+  },
+  "these_forms_also_in_v5": 0,
+  "unchosen_repository_frequency_files": []
+}

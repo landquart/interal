@@ -1,0 +1,606 @@
+{
+  "etalon": {
+    "database_members": [
+      {
+        "bytes": 10495901,
+        "name": "rebuilt/memberships.jsonl"
+      },
+      {
+        "bytes": 258518,
+        "name": "rebuilt/sources.jsonl"
+      },
+      {
+        "bytes": 1471742,
+        "name": "rebuilt/models.jsonl"
+      },
+      {
+        "bytes": 35571323,
+        "name": "rebuilt/source_rows.jsonl"
+      },
+      {
+        "bytes": 6559729,
+        "name": "rebuilt/decisions.jsonl"
+      },
+      {
+        "bytes": 4787784,
+        "name": "rebuilt/lexemes.jsonl"
+      },
+      {
+        "bytes": 2115141,
+        "name": "rebuilt/representatives.jsonl"
+      },
+      {
+        "bytes": 1508863,
+        "name": "rebuilt/visible_entries.jsonl"
+      },
+      {
+        "bytes": 48993,
+        "name": "rebuilt/elements.jsonl"
+      },
+      {
+        "bytes": 46525,
+        "name": "rebuilt/families.jsonl"
+      },
+      {
+        "bytes": 804791,
+        "name": "rebuilt/form_assertions.jsonl"
+      },
+      {
+        "bytes": 13762,
+        "name": "rebuilt/archived_family_labels.jsonl"
+      },
+      {
+        "bytes": 16558,
+        "name": "rebuilt/source_manifest.json"
+      },
+      {
+        "bytes": 11781390,
+        "name": "rebuilt/frequency_aggregates.jsonl"
+      },
+      {
+        "bytes": 2104,
+        "name": "rebuilt/SHA256SUMS.json"
+      },
+      {
+        "bytes": 1356,
+        "name": "rebuilt/report.json"
+      },
+      {
+        "bytes": 3643124,
+        "name": "rebuilt/senses.jsonl"
+      },
+      {
+        "bytes": 46676299,
+        "name": "rebuilt/frequency_records.jsonl"
+      },
+      {
+        "bytes": 76423,
+        "name": "rebuilt/issues.jsonl"
+      },
+      {
+        "bytes": 283897,
+        "name": "rebuilt/document_parts.json"
+      },
+      {
+        "bytes": 2761921,
+        "name": "rebuilt/correspondences.jsonl"
+      },
+      {
+        "bytes": 52459286,
+        "name": "rebuilt/evidence.jsonl"
+      },
+      {
+        "bytes": 4797839,
+        "name": "rebuilt/identifier_registry.jsonl"
+      },
+      {
+        "bytes": 953292,
+        "name": "rebuilt/spelling_index.jsonl"
+      },
+      {
+        "bytes": 275793,
+        "name": "rebuilt/coverage.json"
+      }
+    ],
+    "element_kind_counts": {
+      "null": 140
+    },
+    "hash_mismatches": [],
+    "membership_or_decision_labels_accessed": false,
+    "package_hashes_checked": 43,
+    "planned_element_form_matches": [
+      "anim",
+      "fac",
+      "regul",
+      "scrib",
+      "son"
+    ],
+    "sha256": "5d58facbab1bf7e196ea927e01ad0bdbb11224e7a69254b7e5e2babbb779f511"
+  },
+  "etymdb": {
+    "all_languages_count": 2536,
+    "blank_glosses": {
+      "de": 21107,
+      "en": 13821,
+      "es": 19223,
+      "fr": 27545,
+      "it": 28628,
+      "ru": 21728
+    },
+    "commit": "878e5a55627048c6ed414a7b23739fe2385bd723",
+    "control_language_discriminants": {
+      "de": {
+        "0": 27009
+      },
+      "en": {
+        "0": 911086
+      },
+      "es": {
+        "0": 22213
+      },
+      "fr": {
+        "0": 34488
+      },
+      "it": {
+        "0": 31295
+      },
+      "ru": {
+        "0": 24187
+      }
+    },
+    "data_files": {
+      "etymdb.csv": {
+        "bytes": 73589112,
+        "sha256": "b1cff578f16c8e51dd8ec65c651d942cf6b5d9ffa587b16b2e59bc868280dc85"
+      },
+      "etymdb_links_index.csv": {
+        "bytes": 1685116,
+        "sha256": "eb8276477487a4134911aa65fff1742544d14659db84d5c0e664098d3f442f3d"
+      },
+      "etymdb_links_info.csv": {
+        "bytes": 13580595,
+        "sha256": "d7c91df0e4fdc549ad26208ea99a7c881603dcd9cbc6b80d6200b0fed9363c10"
+      },
+      "etymdb_not_links_index.csv": {
+        "bytes": 71903996,
+        "sha256": "ccf44d29adfe20a75c7028dc2596476687f64dc7412b5d6167f88801066c6a9e"
+      },
+      "etymdb_values.csv": {
+        "bytes": 58323401,
+        "sha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54"
+      }
+    },
+    "group_flags": {
+      "group_rows": 79711,
+      "repeated_group_id": 0,
+      "unresolved_parent_references": 0
+    },
+    "id_count": 1885106,
+    "language_counts": {
+      "de": 27009,
+      "en": 911086,
+      "es": 22213,
+      "fr": 34488,
+      "it": 31295,
+      "ru": 24187
+    },
+    "link_flags": {
+      "grouped_parent_links": 80921,
+      "unknown_child": 0,
+      "unknown_parent_group": 0,
+      "unknown_simple_parent": 0
+    },
+    "relation_types": {
+      "bor": 96144,
+      "cmpd+bor": 40743,
+      "cog": 155933,
+      "der": 64581,
+      "der(p)": 314,
+      "der(s)": 39658,
+      "inh": 327533
+    },
+    "unused_parent_groups": 27,
+    "value_flags": {
+      "repeated_graphical_keys_de": 1451,
+      "repeated_graphical_keys_en": 29233,
+      "repeated_graphical_keys_es": 561,
+      "repeated_graphical_keys_fr": 1629,
+      "repeated_graphical_keys_it": 633,
+      "repeated_graphical_keys_ru": 241
+    }
+  },
+  "v5_family_evidence": {
+    "bundle_sizes": {
+      "10": 366,
+      "11": 284,
+      "12": 205,
+      "13": 193,
+      "14": 137,
+      "15": 103,
+      "16": 92,
+      "17": 45,
+      "18": 42,
+      "19": 30,
+      "2": 4248,
+      "20": 91,
+      "3": 4411,
+      "4": 3622,
+      "5": 2546,
+      "6": 1762,
+      "7": 1202,
+      "8": 812,
+      "9": 576
+    },
+    "common_stored_directions": {
+      "de←en": 558,
+      "de←fr": 710,
+      "de←goh": 540,
+      "de←grc": 562,
+      "de←la": 3603,
+      "en←ang": 2961,
+      "en←ar": 584,
+      "en←enm": 2207,
+      "en←fr": 1202,
+      "en←fro": 2616,
+      "en←grc": 3046,
+      "en←it": 551,
+      "en←la": 17953,
+      "en←la-lat": 1938,
+      "en←la-vul": 695,
+      "es←grc": 1133,
+      "es←la": 8777,
+      "es←la-lat": 989,
+      "fr←en": 520,
+      "fr←fro": 1580,
+      "fr←grc": 1092,
+      "fr←la": 10646,
+      "fr←la-lat": 1176,
+      "fr←la-vul": 576,
+      "it←grc": 1153,
+      "it←la": 12028,
+      "it←la-lat": 1251,
+      "ru←fr": 530,
+      "ru←grc": 531,
+      "ru←la": 1643
+    },
+    "direction_pair_count": 1019,
+    "flags": {
+      "bundles_at_twenty_item_cap": 91,
+      "duplicate_evidence_rows_inside_family": 19201,
+      "families_with_relation_evidence": 20767,
+      "families_without_relation_evidence": 2435776,
+      "has_row_path_only": 100212,
+      "has_wiktionary_native_record_id": 0
+    },
+    "relation_level_types": {
+      "borrowed_form": 23876,
+      "direct_allomorph": 3,
+      "direct_descendant": 58398,
+      "inherited_form": 17935
+    },
+    "source_language_codes": {
+      "LL.": 6,
+      "ML.": 8,
+      "NL.": 6,
+      "aaq": 4,
+      "abe": 4,
+      "ae": 3,
+      "aeb": 2,
+      "af": 8,
+      "aho": 3,
+      "akk": 20,
+      "ale": 14,
+      "am": 3,
+      "ang": 3029,
+      "ar": 1319,
+      "arc": 47,
+      "arq": 9,
+      "arw": 5,
+      "ary": 7,
+      "arz": 4,
+      "atk": 2,
+      "ay": 6,
+      "bdq": 5,
+      "be": 10,
+      "bg": 9,
+      "blt": 3,
+      "bm": 2,
+      "bn": 10,
+      "bo": 22,
+      "br": 16,
+      "ca": 50,
+      "cad": 3,
+      "car": 6,
+      "ceb": 6,
+      "cel-gau": 106,
+      "chk": 2,
+      "cho": 4,
+      "ckb": 2,
+      "ckt": 4,
+      "cmg": 5,
+      "cmn": 4,
+      "cop": 16,
+      "cr": 10,
+      "crh": 4,
+      "cs": 67,
+      "css": 3,
+      "cu": 31,
+      "cy": 58,
+      "da": 27,
+      "da,no": 2,
+      "dak": 3,
+      "de": 564,
+      "dsb": 2,
+      "dum": 190,
+      "dv": 5,
+      "dz": 2,
+      "egx-dem": 3,
+      "egy": 76,
+      "el": 26,
+      "elx": 3,
+      "en": 1936,
+      "en,fr": 3,
+      "enm": 2245,
+      "enm-nor": 6,
+      "eo": 6,
+      "es": 647,
+      "es,pt": 5,
+      "es-MX": 2,
+      "ett": 23,
+      "eu": 35,
+      "evn": 7,
+      "fa": 135,
+      "fa-cls": 101,
+      "fa-ira": 3,
+      "ff": 4,
+      "fi": 12,
+      "fj": 2,
+      "fo": 4,
+      "fos": 3,
+      "fr": 2923,
+      "frk": 696,
+      "frm": 931,
+      "fro": 4618,
+      "fro-nor": 10,
+      "frp": 6,
+      "ga": 70,
+      "gd": 68,
+      "gkm": 80,
+      "gl": 6,
+      "gmh": 557,
+      "gml": 228,
+      "gmq-osw": 5,
+      "gmw-rfr": 4,
+      "goh": 735,
+      "got": 40,
+      "grc": 7517,
+      "grc-koi": 59,
+      "grk-ita": 2,
+      "gsw": 18,
+      "gug": 3,
+      "gul": 3,
+      "ha": 3,
+      "haw": 20,
+      "hbo": 164,
+      "he": 474,
+      "hi": 67,
+      "hsb": 2,
+      "ht": 3,
+      "hu": 58,
+      "hur": 2,
+      "hy": 27,
+      "id": 3,
+      "ilo": 2,
+      "is": 9,
+      "it": 1318,
+      "itc-ola": 40,
+      "iu": 22,
+      "ja": 83,
+      "jv": 5,
+      "ka": 2,
+      "kaw": 4,
+      "khb": 3,
+      "khy": 3,
+      "kk": 7,
+      "kky": 8,
+      "kl": 10,
+      "kmb": 9,
+      "kn": 6,
+      "ko": 74,
+      "kpv": 2,
+      "ky": 10,
+      "la": 54650,
+      "la-cla": 34,
+      "la-ecc": 82,
+      "la-eme": 121,
+      "la-lat": 5660,
+      "la-med": 953,
+      "la-new": 218,
+      "la-vul": 2341,
+      "lij": 9,
+      "lld": 2,
+      "lmo": 6,
+      "lng": 37,
+      "lo": 7,
+      "lre": 6,
+      "lt": 6,
+      "lv": 6,
+      "mfy": 2,
+      "mg": 5,
+      "mga": 5,
+      "mh": 5,
+      "mhr": 3,
+      "mi": 9,
+      "mic": 2,
+      "mk": 2,
+      "ml": 12,
+      "mn": 4,
+      "mnc": 13,
+      "mng": 5,
+      "mni": 4,
+      "mnk": 8,
+      "mr": 5,
+      "ms": 110,
+      "mt": 6,
+      "mul": 11,
+      "mul-tax": 11,
+      "mxi": 4,
+      "my": 7,
+      "myn": 2,
+      "na": 2,
+      "nah": 5,
+      "nap": 11,
+      "nap,scn": 3,
+      "naq": 6,
+      "nci": 53,
+      "nds": 8,
+      "nds-de": 5,
+      "ne": 2,
+      "nl": 272,
+      "no": 17,
+      "non": 603,
+      "nrf": 11,
+      "nrn": 4,
+      "obt": 4,
+      "oc": 55,
+      "odt": 30,
+      "ofs": 2,
+      "oj": 14,
+      "orv": 82,
+      "os": 3,
+      "osc": 2,
+      "osp": 46,
+      "osx": 53,
+      "ota": 151,
+      "otk": 17,
+      "owl": 5,
+      "pal": 61,
+      "pau": 7,
+      "pcd": 2,
+      "peo": 38,
+      "phn": 24,
+      "pi": 2,
+      "pim": 6,
+      "pl": 110,
+      "pld": 5,
+      "pms": 3,
+      "pox": 2,
+      "pra": 9,
+      "pra-sau": 7,
+      "pro": 125,
+      "ps": 18,
+      "pt": 250,
+      "pt-BR": 6,
+      "qu": 55,
+      "qwc": 2,
+      "qwm": 2,
+      "rap": 2,
+      "rmq": 6,
+      "ro": 10,
+      "roa": 2,
+      "roa-oca": 5,
+      "roa-oit": 32,
+      "roa-opt": 7,
+      "rom": 29,
+      "ru": 252,
+      "ru,uk": 2,
+      "sa": 356,
+      "sah": 9,
+      "scn": 14,
+      "sco": 10,
+      "se": 3,
+      "sga": 23,
+      "sh": 29,
+      "sht": 2,
+      "sk": 22,
+      "sl": 12,
+      "sm": 2,
+      "sn": 3,
+      "so": 4,
+      "sq": 6,
+      "ss": 4,
+      "sux": 5,
+      "sv": 59,
+      "sw": 9,
+      "syc": 12,
+      "ta": 39,
+      "tdd": 3,
+      "th": 24,
+      "tl": 19,
+      "tlh": 4,
+      "tnq": 33,
+      "to": 9,
+      "tow": 6,
+      "tpw": 36,
+      "tr": 45,
+      "tsg": 3,
+      "tt": 8,
+      "ty": 4,
+      "ug": 2,
+      "uk": 24,
+      "ur": 34,
+      "ute": 2,
+      "uz": 4,
+      "vec": 19,
+      "vi": 40,
+      "wo": 8,
+      "wya": 5,
+      "xaa": 17,
+      "xcb": 16,
+      "xdk": 4,
+      "xil": 6,
+      "xme-old": 8,
+      "xng": 5,
+      "xno": 78,
+      "xpi": 2,
+      "xtg": 2,
+      "yi": 102,
+      "yo": 2,
+      "yua": 5,
+      "zdj": 2,
+      "zkt": 5,
+      "zlw-ocs": 7,
+      "zlw-opl": 2,
+      "zu": 6
+    }
+  },
+  "vasmer": {
+    "abbreviation_rows": 648,
+    "archive_sha256": "8194a0b81cccf19082db052ddd5290172f30b0acb460b500b30e13f1f36878c6",
+    "counts": {
+      "article_rows": 18279,
+      "forms_field_nonempty": 1638,
+      "multiple_analyses_for_identical_headword": 752,
+      "origin_field_nonempty": 3022,
+      "pages_field_nonempty": 18279
+    },
+    "distinct_headwords": 17527,
+    "explicit_license_file": false,
+    "fields": [
+      "word",
+      "forms",
+      "general",
+      "origin",
+      "trubachev",
+      "editorial",
+      "pages"
+    ],
+    "file_sha256": {
+      "abbreviations.csv": "5e4d53890bcbdf5c1cc941d4030909d440e6314e38471c1834f12c4da7d99f4e",
+      "articles.csv": "1ed5e4c0232d2370597a793cd6f763acd50846d132aecc3058349ba460f127e7"
+    },
+    "luk_locators": [
+      {
+        "line_end": 7504,
+        "pages": "2,531",
+        "record": 7504
+      },
+      {
+        "line_end": 7505,
+        "pages": "2,531",
+        "record": 7505
+      }
+    ],
+    "revision_hint_from_archive": "e69d552f2f2cfac393a51fa4655e48a4191f7290"
+  }
+}

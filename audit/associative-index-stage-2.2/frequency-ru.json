@@ -1,0 +1,116 @@
+{
+  "controls": {
+    "звук": {
+      "normative/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": 111.470279,
+      "subtitles/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": 80.153293,
+      "web/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": 131.3803
+    },
+    "лук": {
+      "normative/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": 15.519602,
+      "subtitles/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": 10.278243,
+      "web/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": 39.031516
+    },
+    "луковый": {
+      "normative/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": 1.758992,
+      "subtitles/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": 2.25572,
+      "web/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": 1.209708
+    },
+    "лучник": {
+      "normative/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": 0.607086,
+      "subtitles/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": 2.549946,
+      "web/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": 3.000376
+    },
+    "регуляция": {
+      "normative/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": 6.677943,
+      "subtitles/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": 0.196149,
+      "web/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": 4.984243
+    },
+    "сон": {
+      "normative/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": 149.202992,
+      "subtitles/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": 169.715234,
+      "web/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": 186.74424
+    },
+    "сын": {
+      "normative/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": 287.011452,
+      "subtitles/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": 489.896878,
+      "web/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": 242.280216
+    }
+  },
+  "corpora": {
+    "normative/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": {
+      "bytes": 2760747,
+      "counters": {
+        "observations": 52379,
+        "rank_rows": 52379
+      },
+      "descriptor": {
+        "file": "rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json"
+      },
+      "duplicate_raw_json_keys": 0,
+      "first_examples": {},
+      "max_ipm": 38319.03317,
+      "observed_min_ipm_not_inferred_cutoff": 0.326892,
+      "sha256": "c832651af893bba8ec251af4c18991c2da609850590d66bf8025d077b48911c2",
+      "static_manifest": true,
+      "unique_literal_forms": 52379,
+      "unique_normalized_forms": 52379,
+      "unique_v5_forms_exact": 52375,
+      "v5_stored_observations": {
+        "present_equal": 83477
+      }
+    },
+    "subtitles/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": {
+      "bytes": 26018153,
+      "counters": {
+        "observations": 496976,
+        "rank_rows": 496976
+      },
+      "descriptor": {
+        "file": "hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"
+      },
+      "duplicate_raw_json_keys": 0,
+      "first_examples": {},
+      "max_ipm": 47736.749254,
+      "observed_min_ipm_not_inferred_cutoff": 0.006538,
+      "sha256": "2a63796590a682ec3effa86f8e56b811253fa1a907a4e01fa3796337ebd67733",
+      "static_manifest": true,
+      "unique_literal_forms": 496976,
+      "unique_normalized_forms": 496976,
+      "unique_v5_forms_exact": 496908,
+      "v5_stored_observations": {
+        "present_equal": 995697
+      }
+    },
+    "web/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": {
+      "bytes": 8571047,
+      "counters": {
+        "observations": 162487,
+        "rank_rows": 162487
+      },
+      "descriptor": {
+        "file": "ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+      },
+      "duplicate_raw_json_keys": 0,
+      "first_examples": {},
+      "max_ipm": 35714.880645,
+      "observed_min_ipm_not_inferred_cutoff": 0.068268,
+      "sha256": "3ef3d1d8240c41dd970bc0bbbad4783cfcc29d3ac37ca223223d7418ce988369",
+      "static_manifest": true,
+      "unique_literal_forms": 162487,
+      "unique_normalized_forms": 162487,
+      "unique_v5_forms_exact": 162450,
+      "v5_stored_observations": {
+        "present_equal": 275391
+      }
+    }
+  },
+  "distinct_v5_forms_observed_in_new_sources": 0,
+  "distinct_v5_normalized_forms": 569377,
+  "forms_in_new_sources_missing_from_all_old_current_file_maps": 0,
+  "language": "ru",
+  "members_rows": {
+    "rows": 1126734
+  },
+  "these_forms_also_in_v5": 0,
+  "unchosen_repository_frequency_files": []
+}

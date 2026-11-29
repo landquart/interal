@@ -1,0 +1,94 @@
+{
+  "dlexdb": {
+    "counts": {
+      "absolute_all_rows": 122322977,
+      "accepted_trace_rows": 276672,
+      "positive": 1818744,
+      "raw_formula_discrepancies_over_1e_6": 0,
+      "source_rows": 1818745,
+      "trace_mismatch": 0
+    },
+    "declared_denominator": 122322977,
+    "historical_case_or_typography_collisions": 4419,
+    "matches_prior_pin": true,
+    "results": {
+      "different_scores": 0,
+      "extra_keys": 0,
+      "missing_keys": 0,
+      "production_json_sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+      "production_keys": 276672,
+      "recomputed_keys": 276672
+    },
+    "source_sha256": "62d06b766e3c7e890fd9d497fdc7b91608846bc86404f5c3eca8da4283d40fe2"
+  },
+  "lexik": {
+    "counts": {
+      "accepted_trace_rows": 145369,
+      "gutenberg_positive_rows": 93925,
+      "source_rows": 752058,
+      "trace_mismatch": 0,
+      "wiki_positive_rows": 394868
+    },
+    "pos": {
+      "ADJ": 81345,
+      "ADP": 235,
+      "ADV": 4871,
+      "AUX": 4,
+      "CCONJ": 27,
+      "DET": 117,
+      "INTJ": 1290,
+      "NOUN": 217755,
+      "NUM": 313,
+      "PRON": 296,
+      "PROPN": 411856,
+      "SCONJ": 132,
+      "VERB": 33769,
+      "X": 48
+    },
+    "results": {
+      "different_scores": 0,
+      "extra_keys": 0,
+      "missing_keys": 0,
+      "production_json_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "production_keys": 133902,
+      "recomputed_keys": 133902
+    },
+    "source_sha256": "a4ed2ad413883f1adc116fd99cabc1dc64568deed8e096247dbe749d6e819c23"
+  },
+  "lifcach": {
+    "counts": {
+      "absolute_all_rows": 451339902,
+      "accepted_trace_rows": 75035,
+      "source_rows": 844893,
+      "subcorpus_count_mismatches": 0,
+      "subcorpus_width_mismatches": 0,
+      "trace_mismatch": 0
+    },
+    "declared_denominator": 451339902,
+    "pos": {
+      "AJ": 20158,
+      "AV": 4017,
+      "C": 23,
+      "D": 52,
+      "I": 87,
+      "N": 810892,
+      "NG": 271,
+      "NP": 1427,
+      "PN": 71,
+      "PP": 32,
+      "SG": 29,
+      "V": 7834
+    },
+    "results": {
+      "different_scores": 0,
+      "extra_keys": 0,
+      "missing_keys": 0,
+      "production_json_sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "production_keys": 73069,
+      "recomputed_keys": 73069
+    },
+    "source_sha256": "552d7503593f077397defa2114f1f3898a07ee76e86b2d54d7471014dc5c7ee2"
+  },
+  "prior_dlexdb_audit_sha256": "8a1fe955a25133135b7d282e0aa73d5716270f0235fbece6a9f8105d20178f61",
+  "prior_frequency_audit_sha256": "5527212fc6a6fb892a8c0392b8ff34795a201f3cc4c114eec322ba7ac98439c7"
+}

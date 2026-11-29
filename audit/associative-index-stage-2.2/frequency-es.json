@@ -1,0 +1,177 @@
+{
+  "controls": {
+    "banco": {
+      "mixed/es_wordlist.lemmatized_stanza_ipm6.json": 491.11277,
+      "mixed/lifcach_1.1_all.lemma.cleaned_ipm6.json": 207.174237,
+      "normative/corpes_xxi.lemma.cleaned_ipm6.json": 189.915544,
+      "subtitles/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 92.409494,
+      "subtitles/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 92.803696
+    },
+    "escribir": {
+      "mixed/es_wordlist.lemmatized_stanza_ipm6.json": 53.499994,
+      "mixed/lifcach_1.1_all.lemma.cleaned_ipm6.json": 120.357185,
+      "normative/corpes_xxi.lemma.cleaned_ipm6.json": 304.962051,
+      "subtitles/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 326.020583,
+      "subtitles/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 323.541019
+    },
+    "escrito": {
+      "mixed/es_wordlist.lemmatized_stanza_ipm6.json": 44.376404,
+      "mixed/lifcach_1.1_all.lemma.cleaned_ipm6.json": 98.085722,
+      "normative/corpes_xxi.lemma.cleaned_ipm6.json": 48.857152,
+      "subtitles/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 4.666778,
+      "subtitles/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 4.599289
+    },
+    "regla": {
+      "mixed/es_wordlist.lemmatized_stanza_ipm6.json": 45.685793,
+      "mixed/lifcach_1.1_all.lemma.cleaned_ipm6.json": 91.268243,
+      "normative/corpes_xxi.lemma.cleaned_ipm6.json": 68.106707,
+      "subtitles/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": null,
+      "subtitles/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": null
+    },
+    "reglamentar": {
+      "mixed/es_wordlist.lemmatized_stanza_ipm6.json": 2.268308,
+      "mixed/lifcach_1.1_all.lemma.cleaned_ipm6.json": 7.10551,
+      "normative/corpes_xxi.lemma.cleaned_ipm6.json": 5.132853,
+      "subtitles/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 4.279516,
+      "subtitles/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 4.198629
+    },
+    "reja": {
+      "mixed/es_wordlist.lemmatized_stanza_ipm6.json": 5.130671,
+      "mixed/lifcach_1.1_all.lemma.cleaned_ipm6.json": 11.877966,
+      "normative/corpes_xxi.lemma.cleaned_ipm6.json": 5.420727,
+      "subtitles/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 8.536583,
+      "subtitles/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 8.435191
+    },
+    "son": {
+      "mixed/es_wordlist.lemmatized_stanza_ipm6.json": null,
+      "mixed/lifcach_1.1_all.lemma.cleaned_ipm6.json": 2.999956,
+      "normative/corpes_xxi.lemma.cleaned_ipm6.json": 6.800351,
+      "subtitles/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0.900803,
+      "subtitles/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0.900892
+    }
+  },
+  "corpora": {
+    "mixed/es_wordlist.lemmatized_stanza_ipm6.json": {
+      "bytes": 2728732,
+      "counters": {
+        "observations": 64322,
+        "rank_rows": 64322
+      },
+      "descriptor": {
+        "file": "es_wordlist.lemmatized_stanza_ipm6.json"
+      },
+      "duplicate_raw_json_keys": 0,
+      "first_examples": {},
+      "max_ipm": 110000.415284,
+      "observed_min_ipm_not_inferred_cutoff": 0.102778,
+      "sha256": "dadd74f3d1f788a594ba92d304445f1ee0ddec1b04f0cdd882f4cdda7afa95e2",
+      "static_manifest": true,
+      "unique_literal_forms": 64322,
+      "unique_normalized_forms": 64322,
+      "unique_v5_forms_exact": 64286,
+      "v5_stored_observations": {
+        "present_equal": 113915
+      }
+    },
+    "mixed/lifcach_1.1_all.lemma.cleaned_ipm6.json": {
+      "bytes": 3237604,
+      "counters": {
+        "contains_space": 1,
+        "observations": 73069,
+        "rank_rows": 73069
+      },
+      "descriptor": {
+        "file": "lifcach_1.1_all.lemma.cleaned_ipm6.json"
+      },
+      "duplicate_raw_json_keys": 0,
+      "first_examples": {
+        "contains_space": {
+          "form": "al menos",
+          "ipm": 10.490985,
+          "previous_normalized_ipm": null
+        }
+      },
+      "max_ipm": 103272.090044,
+      "observed_min_ipm_not_inferred_cutoff": 0.002216,
+      "sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "static_manifest": false,
+      "unique_literal_forms": 73069,
+      "unique_normalized_forms": 73069,
+      "unique_v5_forms_exact": 54190,
+      "v5_stored_observations": {}
+    },
+    "normative/corpes_xxi.lemma.cleaned_ipm6.json": {
+      "bytes": 4584982,
+      "counters": {
+        "observations": 101459,
+        "rank_rows": 101459
+      },
+      "descriptor": {
+        "file": "corpes_xxi.lemma.cleaned_ipm6.json"
+      },
+      "duplicate_raw_json_keys": 0,
+      "first_examples": {},
+      "max_ipm": 131733.856458,
+      "observed_min_ipm_not_inferred_cutoff": 0.005432,
+      "sha256": "75b69c18208199fb3a390abb448c06482311c06ce7b360d036af8dae6b464d34",
+      "static_manifest": false,
+      "unique_literal_forms": 101459,
+      "unique_normalized_forms": 101459,
+      "unique_v5_forms_exact": 57406,
+      "v5_stored_observations": {}
+    },
+    "subtitles/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "bytes": 34441511,
+      "counters": {
+        "observations": 777613,
+        "rank_rows": 777613
+      },
+      "descriptor": {
+        "file": "hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+      },
+      "duplicate_raw_json_keys": 0,
+      "first_examples": {},
+      "max_ipm": 34560.154535,
+      "observed_min_ipm_not_inferred_cutoff": 0.002806,
+      "sha256": "b017fcceac5f7eaac6f58ddb765414cbf31ab75e42f2501f8ceb4d8b24a2832d",
+      "static_manifest": true,
+      "unique_literal_forms": 777613,
+      "unique_normalized_forms": 777613,
+      "unique_v5_forms_exact": 777326,
+      "v5_stored_observations": {
+        "present_equal": 1474240
+      }
+    },
+    "subtitles/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "bytes": 37637514,
+      "counters": {
+        "observations": 849305,
+        "rank_rows": 849305
+      },
+      "descriptor": {
+        "file": "hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+      },
+      "duplicate_raw_json_keys": 0,
+      "first_examples": {},
+      "max_ipm": 34621.13648,
+      "observed_min_ipm_not_inferred_cutoff": 0.002371,
+      "sha256": "81cce70f6e084a18e5501ccfd49f558e1320932964e528c66843d62e198b0fca",
+      "static_manifest": true,
+      "unique_literal_forms": 849305,
+      "unique_normalized_forms": 849305,
+      "unique_v5_forms_exact": 848997,
+      "v5_stored_observations": {
+        "present_equal": 1617213
+      }
+    }
+  },
+  "distinct_v5_forms_observed_in_new_sources": 65746,
+  "distinct_v5_normalized_forms": 941521,
+  "forms_in_new_sources_missing_from_all_old_current_file_maps": 53252,
+  "language": "es",
+  "members_rows": {
+    "rows": 1796516
+  },
+  "these_forms_also_in_v5": 0,
+  "unchosen_repository_frequency_files": []
+}

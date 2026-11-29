@@ -1,0 +1,106 @@
+{
+  "conditions": "Current local frequency bytes, with and without the five sources missing from static v4; lexical form lookup only.",
+  "language": "it",
+  "results": [
+    {
+      "current_provisional_model_representatives": [
+        "scrivere"
+      ],
+      "element_type": "root",
+      "root": "scriv",
+      "rows": [
+        {
+          "current": {
+            "interval": {
+              "max": 100,
+              "min": 100
+            },
+            "score": 100,
+            "sources": {
+              "subtitles/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 393.756675,
+              "subtitles/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 396.712922,
+              "web/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 624.744981
+            }
+          },
+          "matched": true,
+          "model": {
+            "first_element": "",
+            "key": "it|fallback|scriv|scrivere",
+            "parser_confidence": "low"
+          },
+          "old_config_on_current_bytes": {
+            "interval": {
+              "max": 100,
+              "min": 100
+            },
+            "score": 100,
+            "sources": {
+              "subtitles/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 393.756675,
+              "subtitles/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 396.712922,
+              "web/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 624.744981
+            }
+          },
+          "word": "scrivere"
+        },
+        {
+          "current": {
+            "interval": {
+              "max": 46.64574523359249,
+              "min": 46.64574523359249
+            },
+            "score": 46.64574523359249,
+            "sources": {
+              "subtitles/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 2.395976,
+              "subtitles/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 2.311094,
+              "web/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 60.205265
+            }
+          },
+          "matched": false,
+          "model": null,
+          "old_config_on_current_bytes": {
+            "interval": {
+              "max": 46.64574523359249,
+              "min": 46.64574523359249
+            },
+            "score": 46.64574523359249,
+            "sources": {
+              "subtitles/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 2.395976,
+              "subtitles/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 2.311094,
+              "web/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 60.205265
+            }
+          },
+          "word": "scrittura"
+        },
+        {
+          "current": {
+            "interval": {
+              "max": 30.932833436411983,
+              "min": 30.932833436411983
+            },
+            "score": 30.932833436411983,
+            "sources": {
+              "subtitles/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0,
+              "subtitles/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0,
+              "web/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 33.149291
+            }
+          },
+          "matched": false,
+          "model": null,
+          "old_config_on_current_bytes": {
+            "interval": {
+              "max": 30.932833436411983,
+              "min": 30.932833436411983
+            },
+            "score": 30.932833436411983,
+            "sources": {
+              "subtitles/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0,
+              "subtitles/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0,
+              "web/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 33.149291
+            }
+          },
+          "word": "scritto"
+        }
+      ]
+    }
+  ]
+}

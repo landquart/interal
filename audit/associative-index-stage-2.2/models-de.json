@@ -1,0 +1,183 @@
+{
+  "conditions": "Current local frequency bytes, with and without the five sources missing from static v4; lexical form lookup only.",
+  "language": "de",
+  "results": [
+    {
+      "current_provisional_model_representatives": [
+        "regulär",
+        "Regulierung",
+        "Deregulierung"
+      ],
+      "element_type": "root",
+      "root": "regul",
+      "rows": [
+        {
+          "current": {
+            "interval": {
+              "max": 39.45479323860563,
+              "min": 39.45479323860563
+            },
+            "score": 39.45479323860563,
+            "sources": {
+              "normative/deu_lemma_rank_word_ipm_corrected.json": 19.425828,
+              "normative/dlexdb.lemma.cleaned_ipm6.json": 8.011577,
+              "subtitles/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 2.285175,
+              "web/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 16.754638
+            }
+          },
+          "matched": true,
+          "model": {
+            "first_element": "",
+            "key": "de|fallback|regul|regular",
+            "parser_confidence": "low"
+          },
+          "old_config_on_current_bytes": {
+            "interval": {
+              "max": 41.368670251921344,
+              "min": 41.368670251921344
+            },
+            "score": 41.368670251921344,
+            "sources": {
+              "normative/deu_lemma_rank_word_ipm_corrected.json": 19.425828,
+              "subtitles/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 2.285175,
+              "web/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 16.754638
+            }
+          },
+          "word": "regulär"
+        },
+        {
+          "current": {
+            "interval": {
+              "max": 27.292221455914728,
+              "min": 27.292221455914728
+            },
+            "score": 27.292221455914728,
+            "sources": {
+              "normative/deu_lemma_rank_word_ipm_corrected.json": 9.324398,
+              "normative/dlexdb.lemma.cleaned_ipm6.json": 3.768711,
+              "subtitles/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0.347604,
+              "web/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 9.520989
+            }
+          },
+          "matched": true,
+          "model": {
+            "first_element": "ierung",
+            "key": "de|root||regul|ierung",
+            "parser_confidence": "high"
+          },
+          "old_config_on_current_bytes": {
+            "interval": {
+              "max": 29.122796043525945,
+              "min": 29.122796043525945
+            },
+            "score": 29.122796043525945,
+            "sources": {
+              "normative/deu_lemma_rank_word_ipm_corrected.json": 9.324398,
+              "subtitles/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0.347604,
+              "web/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 9.520989
+            }
+          },
+          "word": "Regulierung"
+        },
+        {
+          "current": {
+            "interval": {
+              "max": 33.97366076296566,
+              "min": 0.6403274296323234
+            },
+            "score": null,
+            "sources": {
+              "normative/deu_lemma_rank_word_ipm_corrected.json": 0,
+              "normative/dlexdb.lemma.cleaned_ipm6.json": 0,
+              "subtitles/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0.115868,
+              "web/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": null
+            }
+          },
+          "matched": true,
+          "model": {
+            "first_element": "ierung",
+            "key": "de|root||regul|ierung",
+            "parser_confidence": "high"
+          },
+          "old_config_on_current_bytes": {
+            "interval": {
+              "max": 33.97366076296566,
+              "min": 0.6403274296323234
+            },
+            "score": null,
+            "sources": {
+              "normative/deu_lemma_rank_word_ipm_corrected.json": 0,
+              "subtitles/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0.115868,
+              "web/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": null
+            }
+          },
+          "word": "Regulierungen"
+        },
+        {
+          "current": {
+            "interval": {
+              "max": 16.331933441796632,
+              "min": 16.331933441796632
+            },
+            "score": 16.331933441796632,
+            "sources": {
+              "normative/deu_lemma_rank_word_ipm_corrected.json": 1.86488,
+              "normative/dlexdb.lemma.cleaned_ipm6.json": 0.343353,
+              "subtitles/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0.186676,
+              "web/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 5.561325
+            }
+          },
+          "matched": true,
+          "model": {
+            "first_element": "ierung",
+            "key": "de|root|de|regul|ierung",
+            "parser_confidence": "high"
+          },
+          "old_config_on_current_bytes": {
+            "interval": {
+              "max": 18.134543321348,
+              "min": 18.134543321348
+            },
+            "score": 18.134543321348,
+            "sources": {
+              "normative/deu_lemma_rank_word_ipm_corrected.json": 1.86488,
+              "subtitles/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0.186676,
+              "web/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 5.561325
+            }
+          },
+          "word": "Deregulierung"
+        },
+        {
+          "current": {
+            "interval": {
+              "max": 9.274538540446214,
+              "min": 9.274538540446214
+            },
+            "score": 9.274538540446214,
+            "sources": {
+              "normative/deu_lemma_rank_word_ipm_corrected.json": 0.155407,
+              "normative/dlexdb.lemma.cleaned_ipm6.json": 1.152686,
+              "subtitles/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0.012874,
+              "web/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 1.920947
+            }
+          },
+          "matched": false,
+          "model": null,
+          "old_config_on_current_bytes": {
+            "interval": {
+              "max": 7.179070312379668,
+              "min": 7.179070312379668
+            },
+            "score": 7.179070312379668,
+            "sources": {
+              "normative/deu_lemma_rank_word_ipm_corrected.json": 0.155407,
+              "subtitles/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": 0.012874,
+              "web/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 1.920947
+            }
+          },
+          "word": "Reglementierung"
+        }
+      ]
+    }
+  ]
+}
