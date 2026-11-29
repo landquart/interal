@@ -60,6 +60,14 @@ jobs:
           python "$S/archive_evidence.py" --raw "$W/work/raw" --database "$W/rebuilt" --output "$W/archive-evidence"
           python "$S/archive_evidence.py" --raw "$W/work/raw" --database "$W/rebuilt" --output "$W/archive-evidence-repeat"
           diff -qr "$W/archive-evidence" "$W/archive-evidence-repeat"
+      - name: Recompute versioned literal frequency overlay
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/etalon"
+          S=associativvordes/etalon-stage-1.2
+          python "$S/frequency_overlay.py" --database "$W/rebuilt" --audit "$W/audit" --output "$W/frequency-overlay"
+          python "$S/frequency_overlay.py" --database "$W/rebuilt" --audit "$W/audit" --output "$W/frequency-overlay-repeat"
+          diff -qr "$W/frequency-overlay" "$W/frequency-overlay-repeat"
       - name: Check audit repeatability
         run: |
           set -euo pipefail
@@ -78,4 +86,10 @@ jobs:
         with:
           name: etalon-stage-12-archive-evidence
           path: ${{ runner.temp }}/etalon/archive-evidence/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: etalon-stage-12-frequency-overlay
+          path: ${{ runner.temp }}/etalon/frequency-overlay/
           if-no-files-found: warn
