@@ -1,0 +1,1292 @@
+{
+  "algorithm": {
+    "actual_families": 28,
+    "eligible_groups": 86,
+    "method": "greedy additive group feature balancing then strict improving equal-size swaps; target internal validation only",
+    "objective": 0.0916358555653781,
+    "seed": "interal-stage-3.1-work-split-20261130-v1",
+    "target_families": 28
+  },
+  "allocation": [
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:ag",
+      "family_id": "et11:family:ag",
+      "form": "ag",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": true,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:alter",
+      "family_id": "et11:family:alter",
+      "form": "alter",
+      "group_id": "g:b352f899037a7170",
+      "prior_specific_use_or_overlap": true,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:anim",
+      "family_id": "et11:family:anim",
+      "form": "anim",
+      "group_id": "g:0bf8574b494b068c",
+      "prior_specific_use_or_overlap": true,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:aper",
+      "family_id": "et11:family:aper",
+      "form": "aper",
+      "group_id": "g:134bfb0c9beaf022",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:archa",
+      "family_id": "et11:family:archa",
+      "form": "archa",
+      "group_id": "g:efad8af00c8277a2",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:arm",
+      "family_id": "et11:family:arm",
+      "form": "arm",
+      "group_id": "g:0a2d1538c8025411",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:aud",
+      "family_id": "et11:family:aud",
+      "form": "aud",
+      "group_id": "g:00624ec57243e9f6",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:cardi",
+      "family_id": "et11:family:cardi",
+      "form": "cardi",
+      "group_id": "g:72c055f1c3fbb312",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:carn",
+      "family_id": "et11:family:carn",
+      "form": "carn",
+      "group_id": "g:0e6edd385c2fb95e",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:ced",
+      "family_id": "et11:family:ced",
+      "form": "ced",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:cert",
+      "family_id": "et11:family:cert",
+      "form": "cert",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:civ",
+      "family_id": "et11:family:civ",
+      "form": "civ",
+      "group_id": "g:65b2b77c84f6a926",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:clam",
+      "family_id": "et11:family:clam",
+      "form": "clam",
+      "group_id": "g:6cfa380e6d4fdc23",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:clud",
+      "family_id": "et11:family:clud",
+      "form": "clud",
+      "group_id": "g:1884a13827aa5b73",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:cogn",
+      "family_id": "et11:family:cogn",
+      "form": "cogn",
+      "group_id": "g:c508524ac9ca4019",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:corp",
+      "family_id": "et11:family:corp",
+      "form": "corp",
+      "group_id": "g:dc15e3c2141bb125",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:cre",
+      "family_id": "et11:family:cre",
+      "form": "cre",
+      "group_id": "g:e3d5d1417b131445",
+      "prior_specific_use_or_overlap": true,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:cred",
+      "family_id": "et11:family:cred",
+      "form": "cred",
+      "group_id": "g:84e119eb89c6fecc",
+      "prior_specific_use_or_overlap": true,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:cresc",
+      "family_id": "et11:family:cresc",
+      "form": "cresc",
+      "group_id": "g:69334691d0ca94df",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:cur",
+      "family_id": "et11:family:cur",
+      "form": "cur",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:curr",
+      "family_id": "et11:family:curr",
+      "form": "curr",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:da",
+      "family_id": "et11:family:da",
+      "form": "da",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": true,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:deb",
+      "family_id": "et11:family:deb",
+      "form": "deb",
+      "group_id": "g:f19bf94d9f2d2316",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:decid",
+      "family_id": "et11:family:decid",
+      "form": "decid",
+      "group_id": "g:181274ab0db09607",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:dent",
+      "family_id": "et11:family:dent",
+      "form": "dent",
+      "group_id": "g:41280c0a4193e07f",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:derm",
+      "family_id": "et11:family:derm",
+      "form": "derm",
+      "group_id": "g:de7363b82519481b",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:dic",
+      "family_id": "et11:family:dic",
+      "form": "dic",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:dign",
+      "family_id": "et11:family:dign",
+      "form": "dign",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:doc",
+      "family_id": "et11:family:doc",
+      "form": "doc",
+      "group_id": "g:f93e29acd588b68a",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:dorm",
+      "family_id": "et11:family:dorm",
+      "form": "dorm",
+      "group_id": "g:db3ffaf761db832b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:duc",
+      "family_id": "et11:family:duc",
+      "form": "duc",
+      "group_id": "g:f93e29acd588b68a",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:err",
+      "family_id": "et11:family:err",
+      "form": "err",
+      "group_id": "g:51e44f44fd678fa4",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:exist",
+      "family_id": "et11:family:exist",
+      "form": "exist",
+      "group_id": "g:dd2260c90eb5c739",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:fac",
+      "family_id": "et11:family:fac",
+      "form": "fac",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": true,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:ferr",
+      "family_id": "et11:family:ferr",
+      "form": "ferr",
+      "group_id": "g:6bcf80b6ac08ccb6",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:fin",
+      "family_id": "et11:family:fin",
+      "form": "fin",
+      "group_id": "g:ad1c4c2c1c4b0281",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:flex",
+      "family_id": "et11:family:flex",
+      "form": "flex",
+      "group_id": "g:a69780578a8ace09",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:flu",
+      "family_id": "et11:family:flu",
+      "form": "flu",
+      "group_id": "g:ba2d8133065812d1",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:form",
+      "family_id": "et11:family:form",
+      "form": "form",
+      "group_id": "g:b9be7bbcc83d5714",
+      "prior_specific_use_or_overlap": true,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:frag",
+      "family_id": "et11:family:frag",
+      "form": "frag",
+      "group_id": "g:52acaa730b666fee",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:fund",
+      "family_id": "et11:family:fund",
+      "form": "fund",
+      "group_id": "g:4df9e988b25c3568",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:grad",
+      "family_id": "et11:family:grad",
+      "form": "grad",
+      "group_id": "g:230ffa2c9d7ef7f2",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:grat",
+      "family_id": "et11:family:grat",
+      "form": "grat",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:habit",
+      "family_id": "et11:family:habit",
+      "form": "habit",
+      "group_id": "g:94b611108fafadcb",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:hered",
+      "family_id": "et11:family:hered",
+      "form": "hered",
+      "group_id": "g:84f1f14864e6f3e8",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:hetero",
+      "family_id": "et11:family:hetero",
+      "form": "hetero",
+      "group_id": "g:a2ac29c9e67d73a8",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:homo",
+      "family_id": "et11:family:homo",
+      "form": "homo",
+      "group_id": "g:e71da997568466d5",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:inter",
+      "family_id": "et11:family:inter",
+      "form": "inter",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": true,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:jac",
+      "family_id": "et11:family:jac",
+      "form": "jac",
+      "group_id": "g:60152741f1de6b4a",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:judic",
+      "family_id": "et11:family:judic",
+      "form": "judic",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:jur",
+      "family_id": "et11:family:jur",
+      "form": "jur",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:labor",
+      "family_id": "et11:family:labor",
+      "form": "labor",
+      "group_id": "g:ddbdc80d4f6bb209",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:leg",
+      "family_id": "et11:family:leg",
+      "form": "leg",
+      "group_id": "g:f36d307b39da20e1",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:liber",
+      "family_id": "et11:family:liber",
+      "form": "liber",
+      "group_id": "g:83019ec24fa3da87",
+      "prior_specific_use_or_overlap": true,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:lig",
+      "family_id": "et11:family:lig",
+      "form": "lig",
+      "group_id": "g:f36d307b39da20e1",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:loc",
+      "family_id": "et11:family:loc",
+      "form": "loc",
+      "group_id": "g:edd504b0bc815610",
+      "prior_specific_use_or_overlap": true,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:lud",
+      "family_id": "et11:family:lud",
+      "form": "lud",
+      "group_id": "g:bc6fb7d1691748c2",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:lumin",
+      "family_id": "et11:family:lumin",
+      "form": "lumin",
+      "group_id": "g:23f57275528fb494",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:manu",
+      "family_id": "et11:family:manu",
+      "form": "manu",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": true,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:med",
+      "family_id": "et11:family:med",
+      "form": "med",
+      "group_id": "g:72c055f1c3fbb312",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:memor",
+      "family_id": "et11:family:memor",
+      "form": "memor",
+      "group_id": "g:18e32718e2d1a877",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:ment",
+      "family_id": "et11:family:ment",
+      "form": "ment",
+      "group_id": "g:2c9851c544b9530b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:mer",
+      "family_id": "et11:family:mer",
+      "form": "mer",
+      "group_id": "g:447cd734780d2ce7",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:merc",
+      "family_id": "et11:family:merc",
+      "form": "merc",
+      "group_id": "g:e486f2f03e46ef31",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:micr",
+      "family_id": "et11:family:micr",
+      "form": "micr",
+      "group_id": "g:72c055f1c3fbb312",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:mir",
+      "family_id": "et11:family:mir",
+      "form": "mir",
+      "group_id": "g:f8eab48664fab13d",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:mod",
+      "family_id": "et11:family:mod",
+      "form": "mod",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:mon",
+      "family_id": "et11:family:mon",
+      "form": "mon",
+      "group_id": "g:05a4b2cacb5b74b9",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:mor",
+      "family_id": "et11:family:mor",
+      "form": "mor",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:mov",
+      "family_id": "et11:family:mov",
+      "form": "mov",
+      "group_id": "g:edd504b0bc815610",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:nasc",
+      "family_id": "et11:family:nasc",
+      "form": "nasc",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": true,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:nav",
+      "family_id": "et11:family:nav",
+      "form": "nav",
+      "group_id": "g:54097f02341690af",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:neg",
+      "family_id": "et11:family:neg",
+      "form": "neg",
+      "group_id": "g:ded455d8fdbc030a",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:neur",
+      "family_id": "et11:family:neur",
+      "form": "neur",
+      "group_id": "g:72c055f1c3fbb312",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:nomin",
+      "family_id": "et11:family:nomin",
+      "form": "nomin",
+      "group_id": "g:1344ca92c41332a3",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:numer",
+      "family_id": "et11:family:numer",
+      "form": "numer",
+      "group_id": "g:a70ef3b071019026",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:nutr",
+      "family_id": "et11:family:nutr",
+      "form": "nutr",
+      "group_id": "g:8d3a88c7911d0c2f",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:ocul",
+      "family_id": "et11:family:ocul",
+      "form": "ocul",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": true,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:ordin",
+      "family_id": "et11:family:ordin",
+      "form": "ordin",
+      "group_id": "g:61b470ff580eb03c",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:pac",
+      "family_id": "et11:family:pac",
+      "form": "pac",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:pan",
+      "family_id": "et11:family:pan",
+      "form": "pan",
+      "group_id": "g:34e7d4d295938115",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:pat",
+      "family_id": "et11:family:pat",
+      "form": "pat",
+      "group_id": "g:f84b482d20f9542d",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:ped",
+      "family_id": "et11:family:ped",
+      "form": "ped",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": true,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:pend",
+      "family_id": "et11:family:pend",
+      "form": "pend",
+      "group_id": "g:f385fbdbfd6346ee",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:plic",
+      "family_id": "et11:family:plic",
+      "form": "plic",
+      "group_id": "g:08d080c6cc72aad7",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:pon",
+      "family_id": "et11:family:pon",
+      "form": "pon",
+      "group_id": "g:5ddb941be5b930f3",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:port",
+      "family_id": "et11:family:port",
+      "form": "port",
+      "group_id": "g:bca375a69efb4c6e",
+      "prior_specific_use_or_overlap": true,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:prem",
+      "family_id": "et11:family:prem",
+      "form": "prem",
+      "group_id": "g:e831ca662a1960d0",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:prob",
+      "family_id": "et11:family:prob",
+      "form": "prob",
+      "group_id": "g:dff15d1dcd93b875",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:pugn",
+      "family_id": "et11:family:pugn",
+      "form": "pugn",
+      "group_id": "g:37ec24619d1ee71b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:pulmon",
+      "family_id": "et11:family:pulmon",
+      "form": "pulmon",
+      "group_id": "g:72c055f1c3fbb312",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:pur",
+      "family_id": "et11:family:pur",
+      "form": "pur",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:quis",
+      "family_id": "et11:family:quis",
+      "form": "quis",
+      "group_id": "g:61f2d696b243a25f",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:radi",
+      "family_id": "et11:family:radi",
+      "form": "radi",
+      "group_id": "g:72c055f1c3fbb312",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:radic",
+      "family_id": "et11:family:radic",
+      "form": "radic",
+      "group_id": "g:03cb820017c7cd7c",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:rat",
+      "family_id": "et11:family:rat",
+      "form": "rat",
+      "group_id": "g:023cbf3a835b92a6",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:reg",
+      "family_id": "et11:family:reg",
+      "form": "reg",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:regul",
+      "family_id": "et11:family:regul",
+      "form": "regul",
+      "group_id": "g:60fef08aa8266352",
+      "prior_specific_use_or_overlap": true,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:ren",
+      "family_id": "et11:family:ren",
+      "form": "ren",
+      "group_id": "g:b5dffc894157330d",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:rid",
+      "family_id": "et11:family:rid",
+      "form": "rid",
+      "group_id": "g:1fb11b98f4c87c2e",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:rup",
+      "family_id": "et11:family:rup",
+      "form": "rup",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:sal",
+      "family_id": "et11:family:sal",
+      "form": "sal",
+      "group_id": "g:e5b7fc1c8c84169c",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:salv",
+      "family_id": "et11:family:salv",
+      "form": "salv",
+      "group_id": "g:1a21ebbeed4eeb48",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:san",
+      "family_id": "et11:family:san",
+      "form": "san",
+      "group_id": "g:b2528fd17e135811",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:scrib",
+      "family_id": "et11:family:scrib",
+      "form": "scrib",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": true,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:sec",
+      "family_id": "et11:family:sec",
+      "form": "sec",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:sed",
+      "family_id": "et11:family:sed",
+      "form": "sed",
+      "group_id": "g:d3cd12329eab9d21",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:sent",
+      "family_id": "et11:family:sent",
+      "form": "sent",
+      "group_id": "g:3341aee946aefa89",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:sequ",
+      "family_id": "et11:family:sequ",
+      "form": "sequ",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:serv",
+      "family_id": "et11:family:serv",
+      "form": "serv",
+      "group_id": "g:b42d5efca292e8bc",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:sign",
+      "family_id": "et11:family:sign",
+      "form": "sign",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:simil",
+      "family_id": "et11:family:simil",
+      "form": "simil",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:sol",
+      "family_id": "et11:family:sol",
+      "form": "sol",
+      "group_id": "g:c7468bb6b5a9b7f8",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:solu",
+      "family_id": "et11:family:solu",
+      "form": "solu",
+      "group_id": "g:b2ce81057ec098ba",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:son",
+      "family_id": "et11:family:son",
+      "form": "son",
+      "group_id": "g:13d56e41511bea98",
+      "prior_specific_use_or_overlap": true,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:spec",
+      "family_id": "et11:family:spec",
+      "form": "spec",
+      "group_id": "g:bfbe4063fb9bb09a",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:spir",
+      "family_id": "et11:family:spir",
+      "form": "spir",
+      "group_id": "g:1f52f8348c69e8b9",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:st",
+      "family_id": "et11:family:st",
+      "form": "st",
+      "group_id": "g:1007b3eeef2b6122",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:strig",
+      "family_id": "et11:family:strig",
+      "form": "strig",
+      "group_id": "g:7475cbdfb548f092",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:struct",
+      "family_id": "et11:family:struct",
+      "form": "struct",
+      "group_id": "g:5ce5297c26267985",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:sum",
+      "family_id": "et11:family:sum",
+      "form": "sum",
+      "group_id": "g:9a597716420a3771",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:tag",
+      "family_id": "et11:family:tag",
+      "form": "tag",
+      "group_id": "g:8fbb271a7c30a322",
+      "prior_specific_use_or_overlap": true,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:tempor",
+      "family_id": "et11:family:tempor",
+      "form": "tempor",
+      "group_id": "g:5f5acbec6d930f74",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:ten",
+      "family_id": "et11:family:ten",
+      "form": "ten",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": true,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:tend",
+      "family_id": "et11:family:tend",
+      "form": "tend",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:terr",
+      "family_id": "et11:family:terr",
+      "form": "terr",
+      "group_id": "g:a44ad705fcf67965",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:tex",
+      "family_id": "et11:family:tex",
+      "form": "tex",
+      "group_id": "g:1e72aba2ea52276d",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:trah",
+      "family_id": "et11:family:trah",
+      "form": "trah",
+      "group_id": "g:0bdef2b76056d9a4",
+      "prior_specific_use_or_overlap": true,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:tribu",
+      "family_id": "et11:family:tribu",
+      "form": "tribu",
+      "group_id": "g:aa38c6e2588631aa",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:vac",
+      "family_id": "et11:family:vac",
+      "form": "vac",
+      "group_id": "g:64a68f94bba2ce58",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:val",
+      "family_id": "et11:family:val",
+      "form": "val",
+      "group_id": "g:94abec71a560da86",
+      "prior_specific_use_or_overlap": true,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:ven",
+      "family_id": "et11:family:ven",
+      "form": "ven",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:ver",
+      "family_id": "et11:family:ver",
+      "form": "ver",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:vert",
+      "family_id": "et11:family:vert",
+      "form": "vert",
+      "group_id": "g:bb25a3c0342d5b3a",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:vest",
+      "family_id": "et11:family:vest",
+      "form": "vest",
+      "group_id": "g:20e4bc8ff1a839b7",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:vid",
+      "family_id": "et11:family:vid",
+      "form": "vid",
+      "group_id": "g:aff0109512fbc229",
+      "prior_specific_use_or_overlap": false,
+      "split": "internal_validation"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:viv",
+      "family_id": "et11:family:viv",
+      "form": "viv",
+      "group_id": "g:3baac7b3b31e729b",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:voc",
+      "family_id": "et11:family:voc",
+      "form": "voc",
+      "group_id": "g:c0b62006d54bdc90",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:vol",
+      "family_id": "et11:family:vol",
+      "form": "vol",
+      "group_id": "g:f7d1af51be55de6c",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    },
+    {
+      "blind_test_eligible": false,
+      "element_id": "et11:element:volu",
+      "family_id": "et11:family:volu",
+      "form": "volu",
+      "group_id": "g:eb8486a488cfe05a",
+      "prior_specific_use_or_overlap": false,
+      "split": "development"
+    }
+  ],
+  "archive_quarantine_membership_count": 3757,
+  "disclaimer": "Internal validation only: historical labels accessible, historical use not exhaustively resolvable, no scientific gold release. No independently eligible existing family.",
+  "family_ledger_2_3_match": {
+    "actual_only": [],
+    "prior_only": []
+  },
+  "forced_groups": 14,
+  "group_count": 100,
+  "history_evidence_sha256": "fefc164a8905cf17d8e789f1ce6c8238a9d9c194e3deaf88e4f16b8fb655913e",
+  "history_extra_sha256": "7c9f1410828fe652f601b3581331f2ffa200a44a9fff4a7ad1997a51a1887e93",
+  "independent_test_families": [],
+  "independent_test_status": "deficit_no_certified_or_sealed_labels",
+  "prior_explicit_or_potential_families": 23,
+  "schema": 1,
+  "scientific_gold": false,
+  "seed": "interal-stage-3.1-work-split-20261130-v1",
+  "source_family_count": 140,
+  "source_lock_sha256": "7b1f81f0ea8504f19cd7d194f8d216ea17a8293b737ce390e770e85737e8f2ac",
+  "source_record_count": 13240,
+  "version": "3.1-work-split-v1"
+}
