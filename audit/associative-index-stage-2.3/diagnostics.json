@@ -1,0 +1,355 @@
+{
+  "schema": 1,
+  "baseline": "e924caed1e6944ef286ecb15d41b916214033267",
+  "scope": "diagnostic controls and synthetic fixtures, no estimation of population accuracy",
+  "probes": {
+    "D01_identity": {
+      "kind": "lexical controls from source audit, plus orthographic controls",
+      "rows": [
+        {
+          "language": "en",
+          "forms": [
+            "son",
+            "son"
+          ],
+          "ids": [
+            "lemma:58737f88ad2a3ebaf645",
+            "lemma:58737f88ad2a3ebaf645"
+          ],
+          "search": [
+            "son",
+            "son"
+          ]
+        },
+        {
+          "language": "de",
+          "forms": [
+            "Bank",
+            "bank"
+          ],
+          "ids": [
+            "lemma:6d1f9e89b8c2d8356b39",
+            "lemma:6d1f9e89b8c2d8356b39"
+          ],
+          "search": [
+            "bank",
+            "bank"
+          ]
+        },
+        {
+          "language": "fr",
+          "forms": [
+            "pêche",
+            "péché"
+          ],
+          "ids": [
+            "lemma:fc61a1aa05c67cf370dd",
+            "lemma:5f6f412b452d2ff1ccd8"
+          ],
+          "search": [
+            "peche",
+            "peche"
+          ]
+        },
+        {
+          "language": "es",
+          "forms": [
+            "sí",
+            "si"
+          ],
+          "ids": [
+            "lemma:b92182fafaf2608d8f83",
+            "lemma:250dc4c5f06cf7ffcbce"
+          ],
+          "search": [
+            "si",
+            "si"
+          ]
+        },
+        {
+          "language": "it",
+          "forms": [
+            "pesca",
+            "pesca"
+          ],
+          "ids": [
+            "lemma:e6e5f9ff152137d2d0e2",
+            "lemma:e6e5f9ff152137d2d0e2"
+          ],
+          "search": [
+            "pesca",
+            "pesca"
+          ]
+        },
+        {
+          "language": "ru",
+          "forms": [
+            "лук",
+            "лук"
+          ],
+          "ids": [
+            "lemma:2ead853d11846ea541fb",
+            "lemma:2ead853d11846ea541fb"
+          ],
+          "search": [
+            "luk",
+            "luk"
+          ]
+        }
+      ],
+      "interpretation": "search equality is not lexical identity; same-form distinct source records cannot be separated by legacy ID"
+    },
+    "D02_etymon": {
+      "a": [
+        "la:regio",
+        "la:regi"
+      ],
+      "b": [
+        "la:regia",
+        "la:regi"
+      ],
+      "overlap": [
+        "la:regi"
+      ],
+      "without_stripping": []
+    },
+    "D03_component_cascade": {
+      "kind": "synthetic causality fixture",
+      "source_rows": 2,
+      "english_members": [
+        {
+          "word": "zefalpha",
+          "family_ids": [
+            "ety:07639f52c06e"
+          ]
+        },
+        {
+          "word": "zefbeta",
+          "family_ids": [
+            "ety:07639f52c06e"
+          ]
+        }
+      ],
+      "evidence_words": [
+        "zefalpha",
+        "zefgamma"
+      ],
+      "component_members": {
+        "en": 2,
+        "fr": 1
+      },
+      "individually_scoped_en_count": 1,
+      "unsupported_transfer_count": 1
+    },
+    "D04_source_schema": {
+      "kind": "synthetic field-shape control",
+      "legacy_template_count": 1,
+      "alternate_schema_count": 0,
+      "unknown_not_negative": true
+    },
+    "D05_path_dedup_order": {
+      "kind": "synthetic transport fixture, actual loader",
+      "raw_paths": 2,
+      "returned": 1,
+      "forward": "A",
+      "reverse": "B",
+      "all_paths_retained": 2
+    },
+    "D06_curated_short_circuit": {
+      "raw_distinct_lemma_ids": 2,
+      "returned": [
+        "fixture-id"
+      ],
+      "scope": "fixture"
+    },
+    "D07_frequency_order": {
+      "kind": "synthetic IPM fixture",
+      "forward": 11,
+      "reverse": 2,
+      "correct_policy": "retain both source observations; do not infer sense frequencies",
+      "mean_complete_zero": 6,
+      "mean_unknown": null,
+      "F_complete": 34.09624238512829
+    },
+    "D08_frequency_fallback": {
+      "kind": "synthetic corpus and transport fixture",
+      "accented_F": 44.94304890698305,
+      "literal_F": 44.94304890698305,
+      "missing_F": null,
+      "missing_interval": {
+        "min": 0,
+        "max": 100
+      }
+    },
+    "D09_search": {
+      "kind": "documented control 2.2, flagged development family",
+      "exact_match": null,
+      "fuzzy_enabled_result": false,
+      "attested_variant_match": true,
+      "interpretation": "candidate discovery only; attested variant is not blanket membership"
+    },
+    "D10_models": {
+      "kind": "development controls 2.2",
+      "keys": {
+        "en": [
+          {
+            "word": "regulation",
+            "target": "regul",
+            "key": "en|root||regul|ation"
+          },
+          {
+            "word": "regulationism",
+            "target": "regul",
+            "key": "en|root||regul|ation"
+          },
+          {
+            "word": "animation",
+            "target": "anim",
+            "key": "en|root||anim|ation"
+          },
+          {
+            "word": "animator",
+            "target": "anim",
+            "key": "en|fallback|anim|animator"
+          }
+        ],
+        "de": [
+          {
+            "word": "Regulierung",
+            "target": "regul",
+            "key": "de|root||regul|ierung"
+          },
+          {
+            "word": "Regulierungen",
+            "target": "regul",
+            "key": "de|root||regul|ierung"
+          }
+        ],
+        "fr": [
+          {
+            "word": "règlement",
+            "target": "regl",
+            "key": "fr|root||regl|ment"
+          },
+          {
+            "word": "réglementation",
+            "target": "regl",
+            "key": "fr|root||regl|ment"
+          }
+        ],
+        "es": [
+          {
+            "word": "reglamento",
+            "target": "regl",
+            "key": "es|fallback|regl|reglamento"
+          },
+          {
+            "word": "reglamentar",
+            "target": "regl",
+            "key": "es|fallback|regl|reglamentar"
+          },
+          {
+            "word": "reglamentación",
+            "target": "regl",
+            "key": "es|fallback|regl|reglamentacion"
+          }
+        ],
+        "it": [
+          {
+            "word": "regolazione",
+            "target": "regol",
+            "key": "it|root||regol|azione"
+          },
+          {
+            "word": "regolamentazione",
+            "target": "regol",
+            "key": "it|fallback|regol|regolamentazione"
+          }
+        ],
+        "ru": [
+          {
+            "word": "регулятор",
+            "target": "regul",
+            "key": "ru|fallback|regul|reguljator"
+          },
+          {
+            "word": "регуляторы",
+            "target": "regul",
+            "key": "ru|fallback|regul|reguljatory"
+          }
+        ]
+      }
+    },
+    "D11_rep_before_confirmation": {
+      "kind": "synthetic F/decision fixture on documented model",
+      "before": [
+        "regulationism"
+      ],
+      "after": [
+        "regulation"
+      ],
+      "dropped": [
+        "regulation"
+      ]
+    },
+    "D12_numeric": {
+      "kind": "methodology controls from audit 2.1",
+      "rows": [
+        {
+          "directness": 75,
+          "field_relatedness": 100,
+          "domain_shift": 25,
+          "frequency_score": 60,
+          "A": 75,
+          "P": 69.36537825140397,
+          "reference_A": 75,
+          "reference_P": 45
+        },
+        {
+          "directness": 75,
+          "field_relatedness": 0,
+          "domain_shift": 100,
+          "frequency_score": 60,
+          "A": 33.75,
+          "P": 41.27916395890808,
+          "reference_A": 75,
+          "reference_P": 45
+        }
+      ]
+    },
+    "D13_negative_guard": {
+      "kind": "synthetic relation policy fixture",
+      "relations": [
+        {
+          "sourceLang": "en",
+          "term": "alpha",
+          "relationType": "compound_component",
+          "mergeAllowed": false,
+          "reviewRequired": false,
+          "confidence": 1,
+          "depth": 1,
+          "template": "compound",
+          "path": [
+            "args",
+            2
+          ]
+        },
+        {
+          "sourceLang": "en",
+          "term": "beta",
+          "relationType": "compound_component",
+          "mergeAllowed": false,
+          "reviewRequired": false,
+          "confidence": 1,
+          "depth": 1,
+          "template": "compound",
+          "path": [
+            "args",
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "builder_sha256": "b71e26901a26da50421f9cb3f41ebbda864b76e24303a5ad26ef606bdfed13fa"
+}

@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const get=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
+const m=get('matrix.json'), r=get('registry.json'), p=get('program.json'), e=get('exposure.json'), a=get('control-ablation.json'), d=get('diagnostics.json');
+const c=get('../associative-index-stage-2.2/census.json'), w=get('../associative-index-stage-2.2/wiktextract.json'), v=get('../associative-index-stage-2.2/validation.json');
+const langs=['en','de','fr','es','it','ru'];
+assert.deepEqual(JSON.parse(readFileSync(process.argv[2],'utf8')),d);
+assert.equal(d.baseline,m.baseline.production_sha);
+assert.equal(v.production_sha,d.baseline);
+assert.deepEqual(m.baseline.live_manifest_hashes,v.live_manifest_hashes);
+assert.equal(Object.keys(d.probes).length,13);
+assert.equal(r.categories.length,17);
+assert.deepEqual(r.categories.map(x=>x.id),Array.from({length:17},(_,i)=>i+1));
+const ids=new Set(r.causes.map(x=>x.id));assert.equal(ids.size,13);
+for(const cat of r.categories){assert.ok(cat.causes.length);for(const id of cat.causes)assert.ok(ids.has(id));}
+for(const edge of r.dependency_edges)for(const id of edge)assert.ok(ids.has(id));
+for(const [k,ref] of [['family_sizes','family_size_bands_by_source'],['family_sources','family_sources'],['family_language_counts','language_counts_by_family_source'],['relation_label_family_counts','family_relation_labels'],['component_field_counts','component_fields_by_language'],['strata_counts','stratum_sizes']])assert.deepEqual(m[k],c[ref]);
+for(const l of langs){
+ const x=m.by_language[l], f=get('../associative-index-stage-2.2/frequency-'+l+'.json');
+ assert.equal(x.membership_rows,c.member_flags_by_language[l].membership);
+ assert.equal(x.rows_without_manual_component,c.member_flags_by_language[l].only_inferred_component_types);
+ assert.equal(x.suspicious_rows,c.quality_status_by_language[l].suspicious);
+ assert.equal(x.unique_graphical_forms,f.distinct_v5_normalized_forms);
+ assert.equal(x.new_graphical_keys_missing_from_v5,f.forms_in_new_sources_missing_from_all_old_current_file_maps);
+ assert.deepEqual(x.supplied_wiktextract,w.graphical_overlap[l]);
+ assert.deepEqual(x.supplied_wiktextract_fields,w.fields[l]);
+ assert.deepEqual(x.supplied_wiktextract_senses,w.senses[l]);
+ assert.deepEqual(x.component_evidence_types,c.evidence_types_by_language[l]);
+ assert.equal(x.linguistic_error_rate,null);
+ assert.equal(x.rows_without_structured_sense_id,x.membership_rows);
+ assert.equal(x.rows_without_structured_head_id,x.membership_rows);
+ const z=get('../associative-index-stage-2.2/models-'+l+'.json');
+ const rows=z.results.flatMap(g=>g.rows.map(t=>({...t,root:g.root,element_type:g.element_type})));
+ const points=rows.filter(t=>Number.isFinite(t.current.score)&&Number.isFinite(t.old_config_on_current_bytes.score));
+ const changed=points.filter(t=>Math.abs(t.current.score-t.old_config_on_current_bytes.score)>1e-10);
+ assert.deepEqual(a.languages[l],{controls:rows.length,groups:z.results.length,matched:rows.filter(t=>t.matched).length,unresolved_model:rows.filter(t=>!t.model?.key||t.model.key.includes('fallback')).length,comparable_frequency_points:points.length,changed_frequency_points:changed.length,frequency_interval_changed:rows.filter(t=>JSON.stringify(t.current.interval)!==JSON.stringify(t.old_config_on_current_bytes.interval)).length,frequency_changes:changed.map(t=>({root:t.root,element_type:t.element_type,word:t.word,old:t.old_config_on_current_bytes.score,new:t.current.score,delta:t.current.score-t.old_config_on_current_bytes.score}))});
+}
+const sum=k=>langs.reduce((n,l)=>n+m.by_language[l][k],0);
+assert.equal(sum('membership_rows'),m.total.memberships);
+assert.equal(sum('unique_graphical_forms'),m.total.unique_graphical_lemmas);
+assert.equal(sum('suspicious_rows'),m.total.suspicious);
+assert.equal(sum('new_graphical_keys_missing_from_v5'),m.total.new_graphical_keys);
+assert.equal(m.total.memberships-sum('rows_without_manual_component'),m.total.manual_components);
+assert.equal(Object.values(m.strata_counts).reduce((a,b)=>a+b,0),m.total.memberships);
+assert.equal(v.fresh_import_rows_preserved,m.total.fresh_import_rows);
+assert.equal(v.regenerated_frequency_keys_by_trace,m.total.frequency_raw_trace_rows);
+assert.equal(v.source_lock_files_verified,m.total.source_lock_files);
+assert.equal(v.reviewed_scoped_cases,m.reviewed_case_count);
+assert.equal(v.stratified_reservoir_samples,m.reservoir_sample_count);
+assert.equal(e.rows.length,140);assert.equal(new Set(e.rows.map(x=>x.id)).size,140);
+assert.equal(e.rows.filter(x=>x.holdout_eligible).length,0);
+for(const form of r.independence.diagnostic_families_confirmed_overlap)assert.equal(e.rows.find(x=>x.form===form)?.status,'development_excluded');
+assert.equal(p.component_registry.length,27);assert.equal(p.alternative_registry.length,11);assert.equal(p.stage3.metrics.length,11);assert.equal(p.development_tasks.length,12);
+const metrics=new Set(p.stage3.metrics.map(x=>x.id)),tasks=new Set(['S3']);
+for(const t of p.development_tasks){for(const dep of t.depends_on.split(','))assert.ok(tasks.has(dep),dep);for(const metric of t.metrics)assert.ok(metrics.has(metric),metric);tasks.add(t.id);}
+assert.ok(p.architecture.entities.length>=20);assert.ok(p.migration.steps.length>=8);
+console.log(JSON.stringify({status:'passed',diagnostic_probes:13,all_languages:langs,controls:Object.values(a.languages).reduce((s,x)=>s+x.controls,0),categories:17,causes:13,components:27,alternatives:11,metrics:11,tasks:12,exposure_rows:140,holdout_allocated:false}));

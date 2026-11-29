@@ -1,0 +1,518 @@
+{
+  "schema": 1,
+  "baseline_ref": "matrix.json#/baseline",
+  "categories": [
+    {
+      "id": 1,
+      "name": "Ошибки исходных источников",
+      "causes": [
+        "R05",
+        "R06"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Ошибки импорта",
+      "causes": [
+        "R05"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Ошибки нормализации",
+      "causes": [
+        "R01"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Ошибки идентификации лексем и значений",
+      "causes": [
+        "R01",
+        "R08"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Этимологические ошибки",
+      "causes": [
+        "R03"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Морфологические ошибки",
+      "causes": [
+        "R02",
+        "R11"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Семантические ошибки",
+      "causes": [
+        "R04",
+        "R06",
+        "R12"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Ошибки национальных соответствий",
+      "causes": [
+        "R02",
+        "R03"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Ошибки обнаружения кандидатов",
+      "causes": [
+        "R07",
+        "R08",
+        "R09"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Ошибки подтверждения членств",
+      "causes": [
+        "R02",
+        "R04",
+        "R06",
+        "R08"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Ошибки определения моделей",
+      "causes": [
+        "R11"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Частотные ошибки",
+      "causes": [
+        "R09",
+        "R10"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Ошибки выбора представителей",
+      "causes": [
+        "R08",
+        "R11"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Вычислительные ошибки",
+      "causes": [
+        "R10",
+        "R12"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Архитектурные ошибки",
+      "causes": [
+        "R04",
+        "R13"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Ошибки воспроизводимости",
+      "causes": [
+        "R05",
+        "R08",
+        "R13"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Ошибки интеграции",
+      "causes": [
+        "R07",
+        "R09",
+        "R12",
+        "R13"
+      ]
+    }
+  ],
+  "causes": [
+    {
+      "id": "R01",
+      "title": "Графический ключ вместо лексемы и значения",
+      "category": [
+        3,
+        4
+      ],
+      "where": "scripts/lib/associative-family-graph.mjs: stableLemmaId; builder: wordRoots",
+      "why": "NFC+lowercase образуют ключ без POS, чтения и ветви; для поиска дополнительно снимаются диакритика и транслитерируются формы",
+      "propagation": "Общий carrier → общие компоненты → общие отношения → ошибочные членства и IPM",
+      "effect": "Омонимия, полисемия, смешение pêche/péché и Bank, pesca, лук",
+      "prior_repairs_and_limitations": "Ручные решения liber/sonus устраняли отдельные пути; ключ остался прежним",
+      "scope": "6 языков; 10 078 319 строк без sense/head IDs; частота фактических коллизий неизвестна",
+      "diagnostic": "D01, D07; 2.2 22-01/02/03",
+      "action": "SourceRecord и отдельные Lexeme/Sense/EtymologyBranch; legacy ID как carrier, поиск many-to-many",
+      "certainty": "confirmed_mechanism"
+    },
+    {
+      "id": "R02",
+      "title": "Недоказанные компоненты превращены в переносчики связей",
+      "category": [
+        6,
+        8,
+        10
+      ],
+      "where": "scripts/build-associative-exhaustive-family-index.mjs: buildDiscoveredComponents, scanEtymologies, writeAssignments",
+      "why": "Морфологическая гипотеза становится общим узлом language:component, а подтверждение одного слова распространяется всем словам узла",
+      "propagation": "Неверное членение → shared etymon → материализация всех компонентных записей",
+      "effect": "examination/nation, ambientale/tailor, ощущать/chat, sonnet/planet",
+      "prior_repairs_and_limitations": "Фильтр single-component, короткого корня, ограничение широких ключей и ручные seeds; ограничения не проверяют каждый путь",
+      "scope": "6 языков; 20 767 etymon families; точный объём ложного переноса неизвестен",
+      "diagnostic": "D03, 2.2 22-04/05/12",
+      "action": "Развести CandidatePath и Membership; требовать source-scoped связь с head для каждого sense",
+      "certainty": "confirmed_mechanism"
+    },
+    {
+      "id": "R03",
+      "title": "Сведение этимонов по усечённому написанию",
+      "category": [
+        5,
+        8
+      ],
+      "where": "builder: normalizeEtymonTerm, etymonKeys, queryForms",
+      "why": "Унификация латинских окончаний без словарного ID/морфологии; несколько различных этимонов образуют общий ключ",
+      "propagation": "Ложное ребро → кластер и параллельные aliases → многократное ложное включение",
+      "effect": "regiō/rēgia, reja/region; дублируемые scriptura/scriptur",
+      "prior_repairs_and_limitations": "Ограничения fanout и запрет proto/compound equivalence снижают часть риска, не устраняют одинаковый усечённый ключ",
+      "scope": "Все языки могут наследовать латинские маршруты; точная доля неизвестна",
+      "diagnostic": "D02, D13; 2.2 22-06",
+      "action": "Typed graph с нативными этимонами; stem normalization только retrieval",
+      "certainty": "confirmed_mechanism"
+    },
+    {
+      "id": "R04",
+      "title": "Кандидатные группы имеют статус семей",
+      "category": [
+        7,
+        10,
+        15
+      ],
+      "where": "builder: writeAssignments, surface fallback, auditFamily; family-index-loader",
+      "why": "Поверхностная группа получает ID семьи и safe_automatic; семейный bundle/verified не удостоверяет каждый член",
+      "propagation": "Кандидат → family_indexed → браузерный расчёт без обязательного normative gate",
+      "effect": "Неподтверждённое членство, циклическая самопроверка; частота и статус группы подменяют лингвистику",
+      "prior_repairs_and_limitations": "Manual curation, quarantine, v6 и normative/review есть офлайн, runtime их не вызывает",
+      "scope": "2 435 769 surface families; 8 887 из них ≥100 members; не число ложных семей",
+      "diagnostic": "D03, D06; 2.2 22-17; code audit 2.1 A21-02",
+      "action": "Legacy группы оставить только как маршруты/историю; finite decisions per sense/family",
+      "certainty": "confirmed_mechanism"
+    },
+    {
+      "id": "R05",
+      "title": "Потеря источниковых полей и несовместимость схем",
+      "category": [
+        1,
+        2,
+        16
+      ],
+      "where": "scanEtymologies, etymologyPairs; исторический input-lock",
+      "why": "Читаются только templates; глоссы, исходный record ID и альтернативные ветви не материализуются; supplied dump иной схемы, исходный исторический gzip не восстановлен",
+      "propagation": "Неполная проекция → нет локатора/смысла → непроверяемое либо пропущенное членство",
+      "effect": "Невозможность доказать историческую полноту; текстовые/links данные RU не обработаны",
+      "prior_repairs_and_limitations": "Внешний morphology import сохраняет provenance, 35 source locks; он не входит в v5",
+      "scope": "6 языков; 724906 EtymDB links и 658915 свежих импортных строк независимого контура; точные исходные потери v5 неизвестны",
+      "diagnostic": "D04; 2.2 SOURCES.md",
+      "action": "Адаптеры по версии и схеме, immutable raw records, quarantine, explicit absent/unavailable",
+      "certainty": "confirmed_mechanism"
+    },
+    {
+      "id": "R06",
+      "title": "Неявная зависимость и шум исходных источников",
+      "category": [
+        1,
+        7,
+        10
+      ],
+      "where": "source-lock, EtymDB/Wiktextract/GLeMM/MorphyNet, SWOW",
+      "why": "Один upstream Wiktionary представлен несколькими производными базами; словоформы и шум могут входить в частотный список",
+      "propagation": "Дублированное evidence ошибочно выглядит независимым; frequency hit считается лексемой",
+      "effect": "Ложное подтверждение и неверная лемматизация",
+      "prior_repairs_and_limitations": "Source-lock и corpus quality flags полезны, но не привязывают lineage и значения к каждому решению",
+      "scope": "Все 6; 4972 suspicious rows, 100212 group evidence records (19201 repeat), не оценка истинных ошибок",
+      "diagnostic": "2.2 SOURCE/FINDINGS 22-09/12/13; D13 проверяет только запрет compound",
+      "action": "Lineage DAG, separate attestations and assertions, independent dictionary review",
+      "certainty": "source_dependency_confirmed_impact_unknown"
+    },
+    {
+      "id": "R07",
+      "title": "Неполный поиск и прекращение после первого канала",
+      "category": [
+        9,
+        17
+      ],
+      "where": "root-matcher, candidate-index-loader, candidate-static-search",
+      "why": "Fuzzy stubs false; known alias with empty returns []; 8192 IDs/24 blocks suppression; fanout 25",
+      "propagation": "Не обнаружена альтернативная форма/семья → проверка и расчёт её никогда не увидят",
+      "effect": "reglement/regul пропуск, scoped fac/de пропуски; размер запроса не свидетельствует отсутствия",
+      "prior_repairs_and_limitations": "Anchored postings and curated aliases уменьшили шум, отключение approximate снизило полноту; альтернативные методы не объединены",
+      "scope": "6 языков, 0 current aliases >25; реальная частота suppression неизвестна",
+      "diagnostic": "D09; 2.1 runtime.json; 2.2 22-07/08",
+      "action": "Union of complete exact/historical/typed morphology/approximate channels; paginate, explicit partial/unknown",
+      "certainty": "confirmed_mechanism"
+    },
+    {
+      "id": "R08",
+      "title": "Дедупликация по carrier и зависимость от порядка",
+      "category": [
+        4,
+        9,
+        10,
+        13,
+        16
+      ],
+      "where": "family-index-loader.candidateEntries",
+      "why": "Map byLemma оставляет одну семью; verified заменяет previous, равные оставляют первую; curated group short circuit",
+      "propagation": "Многократные доказанные/непроверенные пути теряются до adjudication",
+      "effect": "Разная выдача при перестановке, ошибочная scoped блокировка",
+      "prior_repairs_and_limitations": "Manual override и сортированные aliases стабилизируют один артефакт, не обеспечивают инвариант множества путей",
+      "scope": "15 runtime probes; raw shared lemma IDs val/fr 1126, nat/fr 204, script/it 15; общий объём неизвестен",
+      "diagnostic": "D05,D06",
+      "action": "Unique candidate (sense, head, family, path); canonical ordering only after set union",
+      "certainty": "confirmed_mechanism"
+    },
+    {
+      "id": "R09",
+      "title": "Vocabulary ограничен старыми частотами",
+      "category": [
+        9,
+        12,
+        17
+      ],
+      "where": "static v4 / family v5 manifests vs config-frequency-sources",
+      "why": "18 файлов при сборке, 23 в direct calculator; источник поиска не обновлён",
+      "propagation": "Новое наблюдение меняет F лишь найденного слова → новые и бесчастотные лексемы отсутствуют",
+      "effect": "249261 новых графических ключей вне v5; это не количество доказанных членов",
+      "prior_repairs_and_limitations": "888463c подключил файлы, e924cae тесты v1 builder; артефакты v4/v5 не перестроены",
+      "scope": "de 120406, fr 75603, es 53252; en/it/ru 0 новых ключей данного набора",
+      "diagnostic": "2.2 frequency census all 23, D08 missing source",
+      "action": "Independent dictionary vocabulary, corpus observations separate; manifest freshness gate",
+      "certainty": "confirmed_mechanism"
+    },
+    {
+      "id": "R10",
+      "title": "Частотная идентичность и неопределённость",
+      "category": [
+        12,
+        14
+      ],
+      "where": "frequency-loader: addIpm, extractIpm, getFrequencyProfile; association-analyzer buildEvaluation",
+      "why": "Map.set overwrites case collision; accent-stripped fallback; incomplete list unknown cutoff; downstream point score discards F interval",
+      "propagation": "Ложная IPM точка или unknown → неправильное сравнение F, P и representative",
+      "effect": "Изменяемое порядком IPM; IPM омонимов не распределён по смыслу",
+      "prior_repairs_and_limitations": "meanNonZero теперь включает нули и возвращает null для unknown; интервалы F частично внедрены, но P не передаёт их",
+      "scope": "Все 6; 4419 исторических dlexDB cleaning collisions; 483643 IPM exact trace checks, не sense IPM",
+      "diagnostic": "D07,D08,D12; 2.2 frequency source checks",
+      "action": "Per-source observation identity, explicit completeness/cutoff/status, propagate bounds",
+      "certainty": "confirmed_mechanism"
+    },
+    {
+      "id": "R11",
+      "title": "Модель определяется поверхностным ключом и до подтверждения",
+      "category": [
+        6,
+        11,
+        13
+      ],
+      "where": "candidate-model-family, morpheme-model-parser, associative-calculation-runner",
+      "why": "Inferred anchors and word fallback, Russian quality suffix stripping; comparator accepts stale top-level F; preverification grouping",
+      "propagation": "Неверное разбиение/слияние → менее частотный допустимый член не анализируется → top five нарушен",
+      "effect": "reglamento/reglamentar/reglamentación; регуляторы; transcribe cribe",
+      "prior_repairs_and_limitations": "6 language rule sets, rerank with refreshed F, distinct animation/animator; правильность chain и момент отбора не гарантированы",
+      "scope": "6 языков diagnostic controls; corpus-wide model error rate unknown; v5 has no model IDs",
+      "diagnostic": "D10,D11; 2.2 models-*.json",
+      "action": "Directed derivational paths, inflection-to-lexeme, first significant element, choose after confirmed membership; retain ambiguous bounds",
+      "certainty": "confirmed_mechanism"
+    },
+    {
+      "id": "R12",
+      "title": "Расчёт расходится с утверждённой методологией",
+      "category": [
+        7,
+        14,
+        17
+      ],
+      "where": "association-analyzer.js calculateAssociationScore/calculateFinalScore; qwen-client; API reviewer",
+      "why": "Старая weighted A и power mean P; reviewer видит primary; interval min/max disagreement not source uncertainty",
+      "propagation": "P changes rankings and final decision; second model not independent",
+      "effect": "A 33.75 vs 75; P 69.365 vs 45 or 41.279 vs 45 for fixed inputs",
+      "prior_repairs_and_limitations": "SWOW bonus отключён, partial review interval added; formula version and independent review remain mismatched",
+      "scope": "Все 6; два точных numerical controls; распределение изменения итогов неизвестно",
+      "diagnostic": "D12 and 2.1 numeric.json",
+      "action": "Version-locked normative arithmetic, blind independent semantic evidence and bounded uncertainty; preserve affix-specific order",
+      "certainty": "confirmed_mechanism"
+    },
+    {
+      "id": "R13",
+      "title": "Выпуск проверяет структуру, но не семантику и свежесть",
+      "category": [
+        15,
+        16,
+        17
+      ],
+      "where": "deployment gates, v5_baseline, release_control; v6 shadow",
+      "why": "Структурные checksums, test suites and routing pass despite schema/semantic gaps; offline release gate not wired to live",
+      "propagation": "Technically valid stale index → live calculator",
+      "effect": "0 structural errors not linguistic accuracy; 699 historical IDs without current member rows",
+      "prior_repairs_and_limitations": "Prior structural certification, source-lock, mass dry-run and rollback; retain, add independent quality gates",
+      "scope": "2048 v5 shards and 143442939 v4 posting links validated; historical input lock gap",
+      "diagnostic": "2.1 static-validation/replay; 2.2 validation; D05,D12",
+      "action": "Separate source/structural/linguistic/calculation/integration gates; atomic version manifest",
+      "certainty": "confirmed_mechanism"
+    }
+  ],
+  "dependency_edges": [
+    [
+      "R05",
+      "R01"
+    ],
+    [
+      "R01",
+      "R02"
+    ],
+    [
+      "R03",
+      "R02"
+    ],
+    [
+      "R02",
+      "R04"
+    ],
+    [
+      "R06",
+      "R04"
+    ],
+    [
+      "R01",
+      "R10"
+    ],
+    [
+      "R09",
+      "R07"
+    ],
+    [
+      "R07",
+      "R11"
+    ],
+    [
+      "R08",
+      "R11"
+    ],
+    [
+      "R10",
+      "R11"
+    ],
+    [
+      "R11",
+      "R12"
+    ],
+    [
+      "R04",
+      "R12"
+    ],
+    [
+      "R13",
+      "R09"
+    ],
+    [
+      "R13",
+      "R12"
+    ]
+  ],
+  "evidence": {
+    "previous": "../associative-index-stage-2.1/{README,RESULTS,COMPONENTS}.md and machine files; ../associative-index-stage-2.2/{FINDINGS,DIAGNOSTICS,SOURCES,FREQUENCIES,REPRODUCE}.md and machine files",
+    "new": "diagnostics.mjs; diagnostics.json",
+    "no_new_gold_answers": true
+  },
+  "independence": {
+    "diagnostic_families_confirmed_overlap": [
+      "anim",
+      "fac",
+      "regul",
+      "scrib",
+      "son"
+    ],
+    "additional_legacy_seed_and_query_names": [
+      "alter",
+      "pede",
+      "ocul",
+      "manu",
+      "liber",
+      "inter",
+      "val",
+      "nat",
+      "script"
+    ],
+    "policy": "Resolve all aliases, historical family IDs, shared paths and prior review/experiment logs before assigning test; quarantine every potentially used family; no test eligibility declared for any family until exposure audit. Earlier full gold transcription and frequency/path structural checks are logged separately from algorithm tuning; all 140 potentially exposed pending classification.",
+    "heldout_allocated": false,
+    "reviewed_cases_ref": "../associative-index-stage-2.2/reviewed-cases.jsonl",
+    "runtime_ref": "../associative-index-stage-2.1/runtime.json",
+    "synthetic_fixture_policy": "Only causality; never use as lexical evidence or test negatives."
+  },
+  "outstanding": [
+    {
+      "id": "Q1",
+      "critical": true,
+      "question": "Historical 2.86GB Kaikki input and assignments not recovered",
+      "effect": "Cannot independently reconstruct original import recall; use new locked sources prospectively, do not conflate",
+      "resolution": "Recover exact bytes or preserve explicit unavailable status; audit source-specific coverage in stage 3/4"
+    },
+    {
+      "id": "Q2",
+      "critical": true,
+      "question": "No full family/sense negative reference; gold is selected representatives and transcription not complete linguistic corpus",
+      "effect": "Population precision/recall, semantic error rates unknown",
+      "resolution": "Stage 3 independent annotation and sample frame; known-positive recall distinguished from complete recall"
+    },
+    {
+      "id": "Q3",
+      "critical": true,
+      "question": "Lexical/sense IPM allocation",
+      "effect": "Unknown unless POS/reading-resolved source",
+      "resolution": "Source-level ranges; compare contextual estimates only against independently annotated occurrences"
+    },
+    {
+      "id": "Q4",
+      "critical": false,
+      "question": "Licences and source versions for Fasmer, SWOW, historical Wiktextract, raw Lexique and CORPES",
+      "effect": "Cannot redistribute unresolved originals; some cleaning trace not replayable",
+      "resolution": "Lock availability, licenses and allowed scope; keep data locally or locators only until resolved"
+    },
+    {
+      "id": "Q5",
+      "critical": true,
+      "question": "Full family exposure ledger for old 180 and previous v6 277 replays",
+      "effect": "No verified holdout yet",
+      "resolution": "Stage 3 family-level exposure/alias audit before split; expand independently if insufficient"
+    },
+    {
+      "id": "Q6",
+      "critical": true,
+      "question": "Quality of semantic association scores, cross-language scale and modern numeric specification",
+      "effect": "No independently calibrated A benchmark; old code mismatch established",
+      "resolution": "Pin exact approved methodology and independently scored cases; no scale changes"
+    },
+    {
+      "id": "Q7",
+      "critical": false,
+      "question": "Cost and graph traversal coverage at full scale",
+      "effect": "Cannot choose optimized design from limited tests",
+      "resolution": "Stage 5/6 resource profiling and monotonic coverage proof; checkpoint/resume"
+    }
+  ]
+}
