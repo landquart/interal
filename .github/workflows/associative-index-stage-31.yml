@@ -1,0 +1,107 @@
+name: Associative index stage 3.1 work partition
+on:
+  pull_request:
+    branches:
+      - audit/associative-index-stage-2.3-20261130
+    paths:
+      - 'audit/associative-index-stage-3.1/**'
+      - '.github/workflows/associative-index-stage-31.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  partition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          sparse-checkout: |
+            audit/associative-index-stage-2.1
+            audit/associative-index-stage-2.2
+            audit/associative-index-stage-2.3
+            audit/associative-index-stage-3.1
+      - uses: actions/checkout@v4
+        with:
+          ref: 4a13ffe867e5b9d2a11ecc761e00179ea61625b1
+          path: history-registry
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /audit/associative-history-registry/COVERAGE.json
+            /audit/associative-history-registry/SOURCE-OBSERVATION-REPLAY.json
+            /audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json
+            /audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json
+            /audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore exact verified checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          python audit/associative-index-stage-3.1/restore.py "$RUNNER_TEMP/etalon"
+      - name: Audit locked historical structured references
+        run: |
+          S=audit/associative-index-stage-3.1
+          python "$S/scan_history.py" --repo history-registry --output "$RUNNER_TEMP/history.json"
+          python "$S/scan_history.py" --repo history-registry --output "$RUNNER_TEMP/history-repeat.json"
+          cmp "$RUNNER_TEMP/history.json" "$RUNNER_TEMP/history-repeat.json"
+      - name: Verify and split all records twice
+        run: |
+          S=audit/associative-index-stage-3.1
+          python "$S/split.py" --checkpoint "$RUNNER_TEMP/etalon" --history-extra "$RUNNER_TEMP/history.json" --output "$RUNNER_TEMP/partition"
+          python "$S/split.py" --checkpoint "$RUNNER_TEMP/etalon" --history-extra "$RUNNER_TEMP/history.json" --output "$RUNNER_TEMP/repeat"
+          diff -qr "$RUNNER_TEMP/partition" "$RUNNER_TEMP/repeat"
+          cp "$RUNNER_TEMP/history.json" "$RUNNER_TEMP/partition/history-scan.json"
+          if test -f "$S/test_split.py"; then
+            python -m unittest discover -s "$S" -p 'test_*.py' -v
+          fi
+          if test -d "$S/results"; then
+            python - "$S/results" "$RUNNER_TEMP/partition" <<'PY'
+          import json,sys,pathlib
+          a,b=map(pathlib.Path,sys.argv[1:])
+          for f in a.glob('*.json'):
+              assert json.loads(f.read_text())==json.loads((b/f.name).read_text()),f.name
+          PY
+          fi
+      - name: Materialize scoped working data and diagnostic subsets
+        run: |
+          S=audit/associative-index-stage-3.1
+          P="$RUNNER_TEMP/partition"
+          for pair in development:developer internal_validation:evaluator archive_quarantine:archivist; do
+            split="${pair%:*}"; role="${pair#*:}"
+            python "$S/project.py" --checkpoint "$RUNNER_TEMP/etalon" --partition "$P" --output "$RUNNER_TEMP/projections/$split" --access-log "$RUNNER_TEMP/access.jsonl" --split "$split" --role "$role" --actor ci
+          done
+          python "$S/diagnostic_sets.py" --checkpoint "$RUNNER_TEMP/etalon" --partition "$P" --output "$RUNNER_TEMP/diagnostics"
+          python "$S/diagnostic_sets.py" --checkpoint "$RUNNER_TEMP/etalon" --partition "$P" --output "$RUNNER_TEMP/diagnostics-repeat"
+          diff -qr "$RUNNER_TEMP/diagnostics" "$RUNNER_TEMP/diagnostics-repeat"
+          cp "$RUNNER_TEMP/diagnostics/diagnostic-summary.json" "$P/diagnostic-summary.json"
+          python - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'projections'
+          for x in sorted(p.glob('*/projection.json')):
+              d=json.loads(x.read_text());print(d['split'],d['counts']['memberships'],len(d['withheld_cross_scope_assertions']))
+          PY
+      - name: Record only working split reports (no hidden test labels)
+        run: |
+          python - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'partition'
+          for n in ('manifest.json','profiles.json','overlaps.json','exposure-audit.json','statistics.json','ownership-summary.json','SHA256SUMS.json','history-scan.json','diagnostic-summary.json'):
+              print('BEGIN_RESULT '+n)
+              print(json.dumps(json.loads((p/n).read_text()),ensure_ascii=False,separators=(',',':')))
+              print('END_RESULT '+n)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage-31-working-partitions
+          path: ${{ runner.temp }}/partition/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage-31-working-data-not-blind
+          path: |
+            ${{ runner.temp }}/projections/
+            ${{ runner.temp }}/diagnostics/
+            ${{ runner.temp }}/access.jsonl

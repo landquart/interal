@@ -1,0 +1,1947 @@
+{
+  "limitations": "Historical 180-family work, inaccessible older conversations and every prior model output cannot be certified. Prior history registry includes 2578 blobs, 354 indexed source docs and 1187041 observations, but unresolved semantic/authority coverage. Supplement with pinned snapshot structured references; unknown exposure remains unknown and never qualifies for holdout.",
+  "rows": [
+    {
+      "blind_eligible": false,
+      "evidence": [
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:docs/associative-family-v6.md",
+          "matched_form": "act",
+          "reason": "known_or_related_v6_controls"
+        },
+        {
+          "locator": "e924caed1e6944ef286ecb15d41b916214033267:audit/associative-family-v5/manual-case-decisions.json",
+          "matched_form": "act",
+          "reason": "known_or_related_manual_repairs"
+        },
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/catalog.json",
+          "matched_form": "act",
+          "reason": "v6_catalog_approved_or_reviewed"
+        },
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/generated/head-review-ledger.json",
+          "matched_form": "act",
+          "reason": "known_v6_head_review"
+        }
+      ],
+      "family_id": "et11:family:ag",
+      "source_answers_previously_accessible": true,
+      "status": "specific_or_potential_use"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [
+        {
+          "locator": "e924caed1e6944ef286ecb15d41b916214033267:scripts/build-associative-exhaustive-family-index.mjs",
+          "matched_form": "alter",
+          "reason": "known_special_rules"
+        },
+        {
+          "locator": "e924caed1e6944ef286ecb15d41b916214033267:associativvordes/js/associative-family-registry.js",
+          "matched_form": "alter",
+          "reason": "known_special_rules"
+        },
+        {
+          "locator": "e924caed1e6944ef286ecb15d41b916214033267:tests/associative-family-production.test.mjs",
+          "matched_form": "alter",
+          "reason": "known_test_controls"
+        },
+        {
+          "locator": "00019e5d696566ba8fe135a08c8f024605453898:audit/associative-index-stage-2.3/exposure.json",
+          "matched_form": "alter",
+          "reason": "prior_quarantine"
+        },
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/catalog.json",
+          "matched_form": "alter",
+          "reason": "v6_catalog_approved_or_reviewed"
+        },
+        {
+          "locator": "stage2.3/exposure.json",
+          "matched_form": "alter",
+          "reason": "prior_exposure_quarantine"
+        },
+        {
+          "locator": "stage2.1/runtime.json:de",
+          "matched_form": "alter",
+          "reason": "prior_runtime_query"
+        }
+      ],
+      "family_id": "et11:family:alter",
+      "source_answers_previously_accessible": true,
+      "status": "specific_or_potential_use"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [
+        {
+          "locator": "3bde1d7225149885f05d4a3787c1b8dd1ae08e71:audit/associative-index-stage-2.2/DIAGNOSTICS.md",
+          "matched_form": "anim",
+          "reason": "known_diagnostic_controls"
+        },
+        {
+          "locator": "00019e5d696566ba8fe135a08c8f024605453898:audit/associative-index-stage-2.3/diagnostics.json",
+          "matched_form": "anim",
+          "reason": "known_diagnostic_controls"
+        },
+        {
+          "locator": "stage2.3/exposure.json",
+          "matched_form": "anim",
+          "reason": "prior_exposure_quarantine"
+        },
+        {
+          "locator": "stage2.2/models-en.json",
+          "matched_form": "anim",
+          "reason": "prior_model_control"
+        },
+        {
+          "locator": "stage2.2/models-en.json",
+          "matched_form": "animation",
+          "reason": "potential_overlap_with_model_control"
+        },
+        {
+          "locator": "stage2.2/models-en.json",
+          "matched_form": "animator",
+          "reason": "potential_overlap_with_model_control"
+        },
+        {
+          "locator": "stage2.2/models-en.json",
+          "matched_form": "animation",
+          "reason": "potential_overlap_with_model_control"
+        }
+      ],
+      "family_id": "et11:family:anim",
+      "source_answers_previously_accessible": true,
+      "status": "specific_or_potential_use"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:aper",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:archa",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:arm",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:aud",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:cardi",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:carn",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:ced",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:cert",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:civ",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:clam",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:clud",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:cogn",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:corp",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:docs/associative-family-v6.md",
+          "matched_form": "creat",
+          "reason": "known_or_related_v6_controls"
+        },
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/catalog.json",
+          "matched_form": "creat",
+          "reason": "v6_catalog_approved_or_reviewed"
+        },
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/generated/head-review-ledger.json",
+          "matched_form": "creat",
+          "reason": "known_v6_head_review"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json",
+          "matched_form": "creat",
+          "reason": "known_documentary_correspondence_research"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json#/entries/7/canonical_root_id",
+          "matched_form": "creat",
+          "reason": "historical_structured_reference"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/7/canonical_root_id",
+          "matched_form": "creat",
+          "reason": "historical_structured_reference"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/7/normative_form",
+          "matched_form": "creat",
+          "reason": "historical_structured_reference"
+        }
+      ],
+      "family_id": "et11:family:cre",
+      "source_answers_previously_accessible": true,
+      "status": "specific_or_potential_use"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [
+        {
+          "locator": "stage2.2/D22-15",
+          "matched_form": "créance",
+          "reason": "potential_overlap_with_reviewed_lexical_case"
+        }
+      ],
+      "family_id": "et11:family:cred",
+      "source_answers_previously_accessible": true,
+      "status": "specific_or_potential_use"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:cresc",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:cur",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:curr",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/62/scope/family_id",
+          "matched_form": "da",
+          "reason": "historical_structured_reference"
+        }
+      ],
+      "family_id": "et11:family:da",
+      "source_answers_previously_accessible": true,
+      "status": "specific_or_potential_use"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:deb",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:decid",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:dent",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:derm",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:dic",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:dign",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:doc",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:dorm",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:duc",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:err",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:exist",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:docs/associative-family-v6.md",
+          "matched_form": "fac",
+          "reason": "known_or_related_v6_controls"
+        },
+        {
+          "locator": "fff796bade7cf4f190eada671c1d9b1ffa8a03e1:associativvordes/etalon-stage-1.2/independent_decisions.json",
+          "matched_form": "fac",
+          "reason": "known_independent_review_used_in_audit"
+        },
+        {
+          "locator": "3bde1d7225149885f05d4a3787c1b8dd1ae08e71:audit/associative-index-stage-2.2/DIAGNOSTICS.md",
+          "matched_form": "fac",
+          "reason": "known_diagnostic_controls"
+        },
+        {
+          "locator": "00019e5d696566ba8fe135a08c8f024605453898:audit/associative-index-stage-2.3/diagnostics.json",
+          "matched_form": "fac",
+          "reason": "known_diagnostic_controls"
+        },
+        {
+          "locator": "stage2.3/exposure.json",
+          "matched_form": "fac",
+          "reason": "prior_exposure_quarantine"
+        },
+        {
+          "locator": "stage2.1/runtime.json:de",
+          "matched_form": "fac",
+          "reason": "prior_runtime_query"
+        }
+      ],
+      "family_id": "et11:family:fac",
+      "source_answers_previously_accessible": true,
+      "status": "specific_or_potential_use"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:ferr",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:fin",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:flex",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:flu",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:docs/associative-family-v6.md",
+          "matched_form": "form",
+          "reason": "known_or_related_v6_controls"
+        },
+        {
+          "locator": "stage2.2/D22-14",
+          "matched_form": "forme",
+          "reason": "potential_overlap_with_reviewed_lexical_case"
+        }
+      ],
+      "family_id": "et11:family:form",
+      "source_answers_previously_accessible": true,
+      "status": "specific_or_potential_use"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:frag",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:fund",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:grad",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:grat",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:habit",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:hered",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:hetero",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:homo",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [
+        {
+          "locator": "e924caed1e6944ef286ecb15d41b916214033267:scripts/build-associative-exhaustive-family-index.mjs",
+          "matched_form": "inter",
+          "reason": "known_special_rules"
+        },
+        {
+          "locator": "e924caed1e6944ef286ecb15d41b916214033267:associativvordes/js/associative-family-registry.js",
+          "matched_form": "inter",
+          "reason": "known_special_rules"
+        },
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:docs/associative-family-v6.md",
+          "matched_form": "inter",
+          "reason": "known_or_related_v6_controls"
+        },
+        {
+          "locator": "00019e5d696566ba8fe135a08c8f024605453898:audit/associative-index-stage-2.3/exposure.json",
+          "matched_form": "inter",
+          "reason": "prior_quarantine"
+        },
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/catalog.json",
+          "matched_form": "inter",
+          "reason": "v6_catalog_approved_or_reviewed"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json",
+          "matched_form": "inter",
+          "reason": "known_documentary_correspondence_research"
+        },
+        {
+          "locator": "stage2.3/exposure.json",
+          "matched_form": "inter",
+          "reason": "prior_exposure_quarantine"
+        },
+        {
+          "locator": "stage2.1/runtime.json:es",
+          "matched_form": "inter",
+          "reason": "prior_runtime_query"
+        },
+        {
+          "locator": "stage2.1/runtime.json:es",
+          "matched_form": "inter",
+          "reason": "prior_runtime_query"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json#/entries/16/canonical_root_id",
+          "matched_form": "inter",
+          "reason": "historical_structured_reference"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/18/canonical_root_id",
+          "matched_form": "inter",
+          "reason": "historical_structured_reference"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/18/normative_form",
+          "matched_form": "inter",
+          "reason": "historical_structured_reference"
+        }
+      ],
+      "family_id": "et11:family:inter",
+      "source_answers_previously_accessible": true,
+      "status": "specific_or_potential_use"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:jac",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:judic",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:jur",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:labor",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:leg",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [
+        {
+          "locator": "e924caed1e6944ef286ecb15d41b916214033267:scripts/build-associative-exhaustive-family-index.mjs",
+          "matched_form": "liber",
+          "reason": "known_special_rules"
+        },
+        {
+          "locator": "e924caed1e6944ef286ecb15d41b916214033267:tests/associative-family-production.test.mjs",
+          "matched_form": "liber",
+          "reason": "known_test_controls"
+        },
+        {
+          "locator": "00019e5d696566ba8fe135a08c8f024605453898:audit/associative-index-stage-2.3/exposure.json",
+          "matched_form": "liber",
+          "reason": "prior_quarantine"
+        },
+        {
+          "locator": "e924caed1e6944ef286ecb15d41b916214033267:audit/associative-family-v5/manual-case-decisions.json",
+          "matched_form": "liber",
+          "reason": "known_manual_repair"
+        },
+        {
+          "locator": "e924caed1e6944ef286ecb15d41b916214033267:audit/associative-family-v5/manual-case-decisions.json",
+          "matched_form": "liber",
+          "reason": "known_or_related_manual_repairs"
+        },
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/catalog.json",
+          "matched_form": "liber",
+          "reason": "v6_catalog_approved_or_reviewed"
+        },
+        {
+          "locator": "stage2.3/exposure.json",
+          "matched_form": "liber",
+          "reason": "prior_exposure_quarantine"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/8/scope/family_id",
+          "matched_form": "liber",
+          "reason": "historical_structured_reference"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/19/canonical_root_id",
+          "matched_form": "liber",
+          "reason": "historical_structured_reference"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/19/normative_form",
+          "matched_form": "liber",
+          "reason": "historical_structured_reference"
+        }
+      ],
+      "family_id": "et11:family:liber",
+      "source_answers_previously_accessible": true,
+      "status": "specific_or_potential_use"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:lig",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:docs/associative-family-v6.md",
+          "matched_form": "loc",
+          "reason": "known_or_related_v6_controls"
+        },
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/catalog.json",
+          "matched_form": "loc",
+          "reason": "v6_catalog_approved_or_reviewed"
+        },
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/generated/head-review-ledger.json",
+          "matched_form": "loc",
+          "reason": "known_v6_head_review"
+        }
+      ],
+      "family_id": "et11:family:loc",
+      "source_answers_previously_accessible": true,
+      "status": "specific_or_potential_use"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:lud",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:lumin",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [
+        {
+          "locator": "e924caed1e6944ef286ecb15d41b916214033267:scripts/build-associative-exhaustive-family-index.mjs",
+          "matched_form": "manu",
+          "reason": "known_special_rules"
+        },
+        {
+          "locator": "00019e5d696566ba8fe135a08c8f024605453898:audit/associative-index-stage-2.3/exposure.json",
+          "matched_form": "manu",
+          "reason": "prior_quarantine"
+        },
+        {
+          "locator": "54136c8b19a05ae511a8d3f67fb47713f0864bbe:audit/associative-family-v5/false-negative-gold.jsonl",
+          "matched_form": "manu",
+          "reason": "known_seed_labels_not_independently_verified"
+        },
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/catalog.json",
+          "matched_form": "manu",
+          "reason": "v6_catalog_approved_or_reviewed"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json",
+          "matched_form": "manu",
+          "reason": "known_documentary_correspondence_research"
+        },
+        {
+          "locator": "stage2.3/exposure.json",
+          "matched_form": "manu",
+          "reason": "prior_exposure_quarantine"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json#/entries/0/canonical_root_id",
+          "matched_form": "manu",
+          "reason": "historical_structured_reference"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/0/canonical_root_id",
+          "matched_form": "manu",
+          "reason": "historical_structured_reference"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/0/normative_form",
+          "matched_form": "manu",
+          "reason": "historical_structured_reference"
+        }
+      ],
+      "family_id": "et11:family:manu",
+      "source_answers_previously_accessible": true,
+      "status": "specific_or_potential_use"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:med",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:memor",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:ment",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:mer",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:merc",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:micr",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:mir",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:mod",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:mon",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:mor",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:mov",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:docs/associative-family-v6.md",
+          "matched_form": "nat",
+          "reason": "known_or_related_v6_controls"
+        },
+        {
+          "locator": "00019e5d696566ba8fe135a08c8f024605453898:audit/associative-index-stage-2.3/exposure.json",
+          "matched_form": "nat",
+          "reason": "prior_quarantine"
+        },
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/catalog.json",
+          "matched_form": "nat",
+          "reason": "v6_catalog_approved_or_reviewed"
+        },
+        {
+          "locator": "stage2.1/runtime.json:fr",
+          "matched_form": "nat",
+          "reason": "prior_runtime_query"
+        }
+      ],
+      "family_id": "et11:family:nasc",
+      "source_answers_previously_accessible": true,
+      "status": "specific_or_potential_use"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:nav",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:neg",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:neur",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:nomin",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:numer",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:nutr",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [
+        {
+          "locator": "e924caed1e6944ef286ecb15d41b916214033267:scripts/build-associative-exhaustive-family-index.mjs",
+          "matched_form": "ocul",
+          "reason": "known_special_rules"
+        },
+        {
+          "locator": "e924caed1e6944ef286ecb15d41b916214033267:associativvordes/js/associative-family-registry.js",
+          "matched_form": "ocul",
+          "reason": "known_special_rules"
+        },
+        {
+          "locator": "e924caed1e6944ef286ecb15d41b916214033267:tests/associative-family-production.test.mjs",
+          "matched_form": "ocul",
+          "reason": "known_test_controls"
+        },
+        {
+          "locator": "00019e5d696566ba8fe135a08c8f024605453898:audit/associative-index-stage-2.3/exposure.json",
+          "matched_form": "ocul",
+          "reason": "prior_quarantine"
+        },
+        {
+          "locator": "54136c8b19a05ae511a8d3f67fb47713f0864bbe:audit/associative-family-v5/false-negative-gold.jsonl",
+          "matched_form": "ocul",
+          "reason": "known_seed_labels_not_independently_verified"
+        },
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/catalog.json",
+          "matched_form": "ocul",
+          "reason": "v6_catalog_approved_or_reviewed"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json",
+          "matched_form": "ocul",
+          "reason": "known_documentary_correspondence_research"
+        },
+        {
+          "locator": "stage2.3/exposure.json",
+          "matched_form": "ocul",
+          "reason": "prior_exposure_quarantine"
+        },
+        {
+          "locator": "stage2.1/runtime.json:en",
+          "matched_form": "ocul",
+          "reason": "prior_runtime_query"
+        },
+        {
+          "locator": "stage2.1/runtime.json:fr",
+          "matched_form": "ocul",
+          "reason": "prior_runtime_query"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json#/entries/11/canonical_root_id",
+          "matched_form": "ocul",
+          "reason": "historical_structured_reference"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/12/canonical_root_id",
+          "matched_form": "ocul",
+          "reason": "historical_structured_reference"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/legacy_carriers/0/family_id",
+          "matched_form": "ocul",
+          "reason": "historical_structured_reference"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/12/normative_form",
+          "matched_form": "ocul",
+          "reason": "historical_structured_reference"
+        }
+      ],
+      "family_id": "et11:family:ocul",
+      "source_answers_previously_accessible": true,
+      "status": "specific_or_potential_use"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:ordin",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:pac",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:pan",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:pat",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [
+        {
+          "locator": "e924caed1e6944ef286ecb15d41b916214033267:scripts/build-associative-exhaustive-family-index.mjs",
+          "matched_form": "pede",
+          "reason": "known_special_rules"
+        },
+        {
+          "locator": "e924caed1e6944ef286ecb15d41b916214033267:associativvordes/js/associative-family-registry.js",
+          "matched_form": "pede",
+          "reason": "known_special_rules"
+        },
+        {
+          "locator": "e924caed1e6944ef286ecb15d41b916214033267:tests/associative-family-production.test.mjs",
+          "matched_form": "pede",
+          "reason": "known_test_controls"
+        },
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:docs/associative-family-v6.md",
+          "matched_form": "ped",
+          "reason": "known_or_related_v6_controls"
+        },
+        {
+          "locator": "00019e5d696566ba8fe135a08c8f024605453898:audit/associative-index-stage-2.3/exposure.json",
+          "matched_form": "ped",
+          "reason": "prior_quarantine"
+        },
+        {
+          "locator": "54136c8b19a05ae511a8d3f67fb47713f0864bbe:audit/associative-family-v5/false-negative-gold.jsonl",
+          "matched_form": "pede",
+          "reason": "known_seed_labels_not_independently_verified"
+        },
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/catalog.json",
+          "matched_form": "ped",
+          "reason": "v6_catalog_approved_or_reviewed"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json",
+          "matched_form": "ped",
+          "reason": "known_documentary_correspondence_research"
+        },
+        {
+          "locator": "stage2.3/exposure.json",
+          "matched_form": "ped",
+          "reason": "prior_exposure_quarantine"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json#/entries/15/canonical_root_id",
+          "matched_form": "ped",
+          "reason": "historical_structured_reference"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/16/canonical_root_id",
+          "matched_form": "ped",
+          "reason": "historical_structured_reference"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/16/normative_form",
+          "matched_form": "ped",
+          "reason": "historical_structured_reference"
+        }
+      ],
+      "family_id": "et11:family:ped",
+      "source_answers_previously_accessible": true,
+      "status": "specific_or_potential_use"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:pend",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:plic",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:pon",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [
+        {
+          "locator": "stage2.2/models-en.json",
+          "matched_form": "transport",
+          "reason": "potential_overlap_with_model_control"
+        }
+      ],
+      "family_id": "et11:family:port",
+      "source_answers_previously_accessible": true,
+      "status": "specific_or_potential_use"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:prem",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:prob",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:pugn",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:pulmon",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:pur",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:quis",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:radi",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:radic",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:rat",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:reg",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [
+        {
+          "locator": "e924caed1e6944ef286ecb15d41b916214033267:scripts/build-associative-exhaustive-family-index.mjs",
+          "matched_form": "regul",
+          "reason": "known_special_rules"
+        },
+        {
+          "locator": "e924caed1e6944ef286ecb15d41b916214033267:associativvordes/js/associative-family-registry.js",
+          "matched_form": "regul",
+          "reason": "known_special_rules"
+        },
+        {
+          "locator": "3bde1d7225149885f05d4a3787c1b8dd1ae08e71:audit/associative-index-stage-2.2/DIAGNOSTICS.md",
+          "matched_form": "regul",
+          "reason": "known_diagnostic_controls"
+        },
+        {
+          "locator": "00019e5d696566ba8fe135a08c8f024605453898:audit/associative-index-stage-2.3/diagnostics.json",
+          "matched_form": "regul",
+          "reason": "known_diagnostic_controls"
+        },
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/catalog.json",
+          "matched_form": "regul",
+          "reason": "v6_catalog_approved_or_reviewed"
+        },
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/generated/head-lifecycle-ledger.json",
+          "matched_form": "regul",
+          "reason": "known_v6_lifecycle"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json",
+          "matched_form": "regul",
+          "reason": "known_documentary_correspondence_research"
+        },
+        {
+          "locator": "stage2.3/exposure.json",
+          "matched_form": "regul",
+          "reason": "prior_exposure_quarantine"
+        },
+        {
+          "locator": "stage2.2/D22-13",
+          "matched_form": "règlement",
+          "reason": "potential_overlap_with_reviewed_lexical_case"
+        },
+        {
+          "locator": "stage2.1/runtime.json:en",
+          "matched_form": "regul",
+          "reason": "prior_runtime_query"
+        },
+        {
+          "locator": "stage2.1/runtime.json:de",
+          "matched_form": "regul",
+          "reason": "prior_runtime_query"
+        },
+        {
+          "locator": "stage2.1/runtime.json:fr",
+          "matched_form": "regul",
+          "reason": "prior_runtime_query"
+        },
+        {
+          "locator": "stage2.1/runtime.json:es",
+          "matched_form": "regul",
+          "reason": "prior_runtime_query"
+        },
+        {
+          "locator": "stage2.1/runtime.json:it",
+          "matched_form": "regul",
+          "reason": "prior_runtime_query"
+        },
+        {
+          "locator": "stage2.1/runtime.json:ru",
+          "matched_form": "regul",
+          "reason": "prior_runtime_query"
+        },
+        {
+          "locator": "stage2.2/models-en.json",
+          "matched_form": "regul",
+          "reason": "prior_model_control"
+        },
+        {
+          "locator": "stage2.2/models-en.json",
+          "matched_form": "regulation",
+          "reason": "potential_overlap_with_model_control"
+        },
+        {
+          "locator": "stage2.2/models-en.json",
+          "matched_form": "regulation",
+          "reason": "potential_overlap_with_model_control"
+        },
+        {
+          "locator": "stage2.2/models-de.json",
+          "matched_form": "regul",
+          "reason": "prior_model_control"
+        },
+        {
+          "locator": "stage2.2/models-de.json",
+          "matched_form": "regulär",
+          "reason": "potential_overlap_with_model_control"
+        },
+        {
+          "locator": "stage2.2/models-de.json",
+          "matched_form": "Regulierung",
+          "reason": "potential_overlap_with_model_control"
+        },
+        {
+          "locator": "stage2.2/models-de.json",
+          "matched_form": "Reglementierung",
+          "reason": "potential_overlap_with_model_control"
+        },
+        {
+          "locator": "stage2.2/models-fr.json",
+          "matched_form": "règlement",
+          "reason": "potential_overlap_with_model_control"
+        },
+        {
+          "locator": "stage2.2/models-fr.json",
+          "matched_form": "réglementation",
+          "reason": "potential_overlap_with_model_control"
+        },
+        {
+          "locator": "stage2.2/models-fr.json",
+          "matched_form": "réglementer",
+          "reason": "potential_overlap_with_model_control"
+        },
+        {
+          "locator": "stage2.2/models-fr.json",
+          "matched_form": "regul",
+          "reason": "prior_model_control"
+        },
+        {
+          "locator": "stage2.2/models-fr.json",
+          "matched_form": "régulation",
+          "reason": "potential_overlap_with_model_control"
+        },
+        {
+          "locator": "stage2.2/models-fr.json",
+          "matched_form": "régulateur",
+          "reason": "potential_overlap_with_model_control"
+        },
+        {
+          "locator": "stage2.2/models-es.json",
+          "matched_form": "regla",
+          "reason": "potential_overlap_with_model_control"
+        },
+        {
+          "locator": "stage2.2/models-es.json",
+          "matched_form": "reglamento",
+          "reason": "potential_overlap_with_model_control"
+        },
+        {
+          "locator": "stage2.2/models-es.json",
+          "matched_form": "reglamentar",
+          "reason": "potential_overlap_with_model_control"
+        },
+        {
+          "locator": "stage2.2/models-es.json",
+          "matched_form": "reglamentación",
+          "reason": "potential_overlap_with_model_control"
+        },
+        {
+          "locator": "stage2.2/models-ru.json",
+          "matched_form": "регуляция",
+          "reason": "potential_overlap_with_model_control"
+        },
+        {
+          "locator": "stage2.2/models-ru.json",
+          "matched_form": "регулятор",
+          "reason": "potential_overlap_with_model_control"
+        },
+        {
+          "locator": "stage2.2/models-ru.json",
+          "matched_form": "регулирование",
+          "reason": "potential_overlap_with_model_control"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/0/scope/family_id",
+          "matched_form": "regul",
+          "reason": "historical_structured_reference"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json#/entries/4/canonical_root_id",
+          "matched_form": "regul",
+          "reason": "historical_structured_reference"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/4/canonical_root_id",
+          "matched_form": "regul",
+          "reason": "historical_structured_reference"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/4/normative_form",
+          "matched_form": "regul",
+          "reason": "historical_structured_reference"
+        }
+      ],
+      "family_id": "et11:family:regul",
+      "source_answers_previously_accessible": true,
+      "status": "specific_or_potential_use"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:ren",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:rid",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:rup",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:sal",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:salv",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:san",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [
+        {
+          "locator": "3bde1d7225149885f05d4a3787c1b8dd1ae08e71:audit/associative-index-stage-2.2/DIAGNOSTICS.md",
+          "matched_form": "scrib",
+          "reason": "known_diagnostic_controls"
+        },
+        {
+          "locator": "00019e5d696566ba8fe135a08c8f024605453898:audit/associative-index-stage-2.3/diagnostics.json",
+          "matched_form": "scrib",
+          "reason": "known_diagnostic_controls"
+        },
+        {
+          "locator": "stage2.3/exposure.json",
+          "matched_form": "scrib",
+          "reason": "prior_exposure_quarantine"
+        },
+        {
+          "locator": "stage2.2/D22-18",
+          "matched_form": "escrito",
+          "reason": "potential_overlap_with_reviewed_lexical_case"
+        },
+        {
+          "locator": "stage2.2/D22-21",
+          "matched_form": "scrivere",
+          "reason": "potential_overlap_with_reviewed_lexical_case"
+        },
+        {
+          "locator": "stage2.2/models-en.json",
+          "matched_form": "transcribe",
+          "reason": "potential_overlap_with_model_control"
+        },
+        {
+          "locator": "stage2.2/models-it.json",
+          "matched_form": "scrivere",
+          "reason": "potential_overlap_with_model_control"
+        },
+        {
+          "locator": "stage2.2/models-it.json",
+          "matched_form": "scrittura",
+          "reason": "potential_overlap_with_model_control"
+        },
+        {
+          "locator": "stage2.2/models-it.json",
+          "matched_form": "scritto",
+          "reason": "potential_overlap_with_model_control"
+        }
+      ],
+      "family_id": "et11:family:scrib",
+      "source_answers_previously_accessible": true,
+      "status": "specific_or_potential_use"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:sec",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:sed",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:sent",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:sequ",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:serv",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:sign",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:simil",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:sol",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:solu",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [
+        {
+          "locator": "3bde1d7225149885f05d4a3787c1b8dd1ae08e71:audit/associative-index-stage-2.2/DIAGNOSTICS.md",
+          "matched_form": "son",
+          "reason": "known_diagnostic_controls"
+        },
+        {
+          "locator": "00019e5d696566ba8fe135a08c8f024605453898:audit/associative-index-stage-2.3/diagnostics.json",
+          "matched_form": "son",
+          "reason": "known_diagnostic_controls"
+        },
+        {
+          "locator": "61ebfc676c3d3c8f214418941b35562df3f0ec09:audit/associative-family-v5/sonus-language-decisions.json",
+          "matched_form": "son",
+          "reason": "known_manual_repair"
+        },
+        {
+          "locator": "stage2.3/exposure.json",
+          "matched_form": "son",
+          "reason": "prior_exposure_quarantine"
+        },
+        {
+          "locator": "stage2.2/D22-01",
+          "matched_form": "sonnet",
+          "reason": "potential_overlap_with_reviewed_lexical_case"
+        },
+        {
+          "locator": "stage2.2/D22-02",
+          "matched_form": "sonnet",
+          "reason": "potential_overlap_with_reviewed_lexical_case"
+        },
+        {
+          "locator": "stage2.2/D22-03",
+          "matched_form": "sonnet",
+          "reason": "potential_overlap_with_reviewed_lexical_case"
+        },
+        {
+          "locator": "stage2.2/D22-11",
+          "matched_form": "son",
+          "reason": "potential_overlap_with_reviewed_lexical_case"
+        },
+        {
+          "locator": "stage2.2/D22-12",
+          "matched_form": "sonnet",
+          "reason": "potential_overlap_with_reviewed_lexical_case"
+        }
+      ],
+      "family_id": "et11:family:son",
+      "source_answers_previously_accessible": true,
+      "status": "specific_or_potential_use"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:spec",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:spir",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:st",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:strig",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:struct",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:sum",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [
+        {
+          "locator": "e924caed1e6944ef286ecb15d41b916214033267:audit/associative-family-v5/manual-case-decisions.json",
+          "matched_form": "tag",
+          "reason": "known_or_related_manual_repairs"
+        }
+      ],
+      "family_id": "et11:family:tag",
+      "source_answers_previously_accessible": true,
+      "status": "specific_or_potential_use"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:tempor",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [
+        {
+          "locator": "e924caed1e6944ef286ecb15d41b916214033267:audit/associative-family-v5/manual-case-decisions.json",
+          "matched_form": "ten",
+          "reason": "known_or_related_manual_repairs"
+        },
+        {
+          "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/7/scope/family_id",
+          "matched_form": "ten",
+          "reason": "historical_structured_reference"
+        }
+      ],
+      "family_id": "et11:family:ten",
+      "source_answers_previously_accessible": true,
+      "status": "specific_or_potential_use"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:tend",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:terr",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:tex",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:docs/associative-family-v6.md",
+          "matched_form": "tract",
+          "reason": "known_or_related_v6_controls"
+        }
+      ],
+      "family_id": "et11:family:trah",
+      "source_answers_previously_accessible": true,
+      "status": "specific_or_potential_use"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:tribu",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:vac",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [
+        {
+          "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:docs/associative-family-v6.md",
+          "matched_form": "val",
+          "reason": "known_or_related_v6_controls"
+        },
+        {
+          "locator": "00019e5d696566ba8fe135a08c8f024605453898:audit/associative-index-stage-2.3/exposure.json",
+          "matched_form": "val",
+          "reason": "prior_quarantine"
+        },
+        {
+          "locator": "stage2.3/exposure.json",
+          "matched_form": "val",
+          "reason": "prior_exposure_quarantine"
+        },
+        {
+          "locator": "stage2.1/runtime.json:fr",
+          "matched_form": "val",
+          "reason": "prior_runtime_query"
+        }
+      ],
+      "family_id": "et11:family:val",
+      "source_answers_previously_accessible": true,
+      "status": "specific_or_potential_use"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:ven",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:ver",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:vert",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:vest",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:vid",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:viv",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:voc",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:vol",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    },
+    {
+      "blind_eligible": false,
+      "evidence": [],
+      "family_id": "et11:family:volu",
+      "source_answers_previously_accessible": true,
+      "status": "historical_use_unresolved"
+    }
+  ],
+  "unresolved_aliases": [
+    {
+      "form": "observ",
+      "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:docs/associative-family-v6.md"
+    },
+    {
+      "form": "system",
+      "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:docs/associative-family-v6.md"
+    },
+    {
+      "form": "trans",
+      "locator": "3bde1d7225149885f05d4a3787c1b8dd1ae08e71:audit/associative-index-stage-2.2/DIAGNOSTICS.md"
+    },
+    {
+      "form": "tion",
+      "locator": "3bde1d7225149885f05d4a3787c1b8dd1ae08e71:audit/associative-index-stage-2.2/DIAGNOSTICS.md"
+    },
+    {
+      "form": "script",
+      "locator": "00019e5d696566ba8fe135a08c8f024605453898:audit/associative-index-stage-2.3/exposure.json"
+    },
+    {
+      "form": "sonus",
+      "locator": "61ebfc676c3d3c8f214418941b35562df3f0ec09:audit/associative-family-v5/sonus-language-decisions.json"
+    },
+    {
+      "form": "gen",
+      "locator": "e924caed1e6944ef286ecb15d41b916214033267:audit/associative-family-v5/manual-case-decisions.json"
+    },
+    {
+      "form": "net",
+      "locator": "e924caed1e6944ef286ecb15d41b916214033267:audit/associative-family-v5/manual-case-decisions.json"
+    },
+    {
+      "form": "nitidus",
+      "locator": "e924caed1e6944ef286ecb15d41b916214033267:audit/associative-family-v5/manual-case-decisions.json"
+    },
+    {
+      "form": "genea",
+      "locator": "e924caed1e6944ef286ecb15d41b916214033267:audit/associative-family-v5/manual-case-decisions.json"
+    },
+    {
+      "form": "observ",
+      "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/catalog.json"
+    },
+    {
+      "form": "inform",
+      "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/catalog.json"
+    },
+    {
+      "form": "relat",
+      "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/catalog.json"
+    },
+    {
+      "form": "oper",
+      "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/catalog.json"
+    },
+    {
+      "form": "mut",
+      "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/catalog.json"
+    },
+    {
+      "form": "system",
+      "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/catalog.json"
+    },
+    {
+      "form": "anis",
+      "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/catalog.json"
+    },
+    {
+      "form": "atom",
+      "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/catalog.json"
+    },
+    {
+      "form": "inform",
+      "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/generated/head-review-ledger.json"
+    },
+    {
+      "form": "relat",
+      "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/generated/head-review-ledger.json"
+    },
+    {
+      "form": "mut",
+      "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/generated/head-review-ledger.json"
+    },
+    {
+      "form": "oper",
+      "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/generated/head-review-ledger.json"
+    },
+    {
+      "form": "system",
+      "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/generated/family-promotion-ledger.json"
+    },
+    {
+      "form": "anis",
+      "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/generated/family-promotion-ledger.json"
+    },
+    {
+      "form": "atom",
+      "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/generated/family-promotion-ledger.json"
+    },
+    {
+      "form": "system",
+      "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/generated/head-lifecycle-ledger.json"
+    },
+    {
+      "form": "atom",
+      "locator": "1c04d9ae48d079b56b6c37f854f96280b1915a10:associativvordes/family-index-v6/generated/head-lifecycle-ledger.json"
+    },
+    {
+      "form": "mut",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "source": "3.1-work-split-v1",
+  "status": "no_independent_gold_or_blind_test",
+  "deficit": {
+    "old_source_records_unreviewed": 13238,
+    "old_confirmed_scoped_memberships": 2,
+    "old_independently_certified_families": 0,
+    "old_independent_negative_labels": 0,
+    "independent_test_groups": 0,
+    "nominal_new_independent_groups": 28,
+    "nominal_min_new_families": 28,
+    "planning_scenario": {
+      "paired_group_win_probability": 0.7,
+      "two_sided_alpha": 0.05,
+      "desired_power": 0.8,
+      "min_groups_first_reaching_power": 49,
+      "qualification": "conditional statistical planning only; not quality acceptance threshold; ties, dependence and stratification alter sample size"
+    },
+    "new_label_record_count": null,
+    "why": "Cannot know lexical annotation count until real candidate frame and complete sense-level decisions are enumerated. 28 is the shortfall against initial 28-family independent design, not proof of statistical adequacy."
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "task": "Independently adjudicate original working labels or explicitly retain uncertainty; separate validated positives, validated scoped negatives, unresolved and corpus absence. Never use historical archive exclusions as gold negatives."
+    },
+    {
+      "id": "R2",
+      "task": "Define target population and sample frame before observing predictions. Include new normative elements with verified type (root, preposition, suffix), target sense, lengths including very short, language availability, frequency, difficult historical/allomorphic and morphological classes. Do not select only easy families or only known successes."
+    },
+    {
+      "id": "R3",
+      "task": "Independent custodian audits new family IDs, aliases, heads, senses, branches, derivation paths, source article links and earlier label-derived controls against all old development/validation data and history. Group risky connections; count independent groups, not lexical rows. Unresolved leakage disqualifies blind status."
+    },
+    {
+      "id": "R4",
+      "task": "Two independent annotators where possible; source-based proof per sense, membership, national correspondence, first meaningful derivational model and representative; record original evidence, versions, negatives, uncertainty, disagreement and adjudication. Source availability and missing IPM intervals explicit; no synthetic positives/negatives."
+    },
+    {
+      "id": "R5",
+      "task": "Create separately maintained development and validation gold packages; test answers must never enter developer repository, chat, logs, artifacts, caches, prompts or model training. Public source dictionaries/corpora are permissible inputs; answer-derived annotations are not."
+    },
+    {
+      "id": "R6",
+      "task": "Independent owner uses private storage with ACL, separate evaluator credentials and encrypted test label file. Freeze version and cryptographic commitments (salted digest of canonical labels, salt retained by custodian; signed receipt); no plaintext or secret in repository. Log authenticated reads and evaluation runs in append-only independently retained log."
+    },
+    {
+      "id": "R7",
+      "task": "Freeze metrics, paired comparisons, candidate evaluation frame, uncertainty policy, sample-size calculation and stopping rules before optimization. Use macro-by-family and macro-by-group plus micro diagnostics; group-level paired confidence intervals/resampling and explicit uncertainty. Do not treat 8844 rows as independent trials."
+    },
+    {
+      "id": "R8",
+      "task": "Final evaluation: submit immutable code SHA, source-lock digest and configuration to separate evaluator. No access to label store; evaluate frozen predictions and return aggregate metrics with uncertainty. One authorized final evaluation per locked version. If labels are opened or used to tune, retire group as holdout and obtain new independent data."
+    },
+    {
+      "id": "R9",
+      "task": "Record corpus/source licences and checksums; preserve all IDs and evidence. No production changes. Stage 3.2 must not silently revise stage 3.1 allocations."
+    }
+  ],
+  "access": {
+    "current_working_data": "historically accessible; convenience role gate only, no true ACL",
+    "future_test": "not created; no independent custodian or credentials available in current infrastructure",
+    "allowed_public": "input schema, population frame design, version, opaque signed commitment, aggregate results only",
+    "forbidden_public": "sealed labels, sensitive commitment salt and any answer-derived diagnostic details"
+  },
+  "diagnostic_policy": "Real development cases and historical scoped controls only. Proxies and uncertain cases remain unadjudicated. No holdout substitution."
+}

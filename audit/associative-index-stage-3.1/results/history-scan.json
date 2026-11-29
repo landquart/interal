@@ -1,0 +1,868 @@
+{
+  "files": [
+    {
+      "blob": "250068f12a1eb0f459a616d5aa44e3f453dd19fa",
+      "bytes": 1736901,
+      "path": "audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json",
+      "sha256": "fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374",
+      "structured_reference_count": 452,
+      "top_keys": [
+        "conflicts",
+        "coverage_complete",
+        "decisions",
+        "observations",
+        "revisions",
+        "roots",
+        "schema",
+        "sources"
+      ],
+      "traversed": {
+        "dict": 5645,
+        "list": 1361
+      },
+      "unique_form_field_count": 99
+    },
+    {
+      "blob": "e7629bee283ce9013f2dcddc925b23e691e1bb6f",
+      "bytes": 835,
+      "path": "audit/associative-history-registry/COVERAGE.json",
+      "sha256": "c8f8877867bee66a981ad230ca4de58adcdaab1f253bbd5716d8c5da7fb076a7",
+      "structured_reference_count": 0,
+      "top_keys": [
+        "alias_pairs_added",
+        "alias_pairs_removed",
+        "authority_counts",
+        "exact_delta_decisions",
+        "history_conflicts",
+        "memberships_added",
+        "memberships_removed",
+        "observation_documents",
+        "operation_commits",
+        "original_journals_modified",
+        "production_modified",
+        "reason",
+        "roots",
+        "schema",
+        "snapshot_sha256",
+        "source_blobs",
+        "source_bytes",
+        "status",
+        "uninterpreted_observations"
+      ],
+      "traversed": {
+        "dict": 3
+      },
+      "unique_form_field_count": 0
+    },
+    {
+      "blob": "275caa17a73c178b26c95d019fc28b04eaae3134",
+      "bytes": 390,
+      "path": "audit/associative-history-registry/SOURCE-OBSERVATION-REPLAY.json",
+      "sha256": "b7bcf516f46cf443e9623a7f56e79ccdabc278b1e996a47a34e1bfe59ccd5966",
+      "structured_reference_count": 0,
+      "top_keys": [
+        "all_common_decision_fields_present",
+        "all_record_pointer_hashes_verified",
+        "counts",
+        "new_linguistic_confirmations",
+        "observations",
+        "original_claims_preserved",
+        "seconds",
+        "snapshot_sha256",
+        "source_documents"
+      ],
+      "traversed": {
+        "dict": 2
+      },
+      "unique_form_field_count": 0
+    },
+    {
+      "blob": "572c31ebf1538099767e67f3360e4a2ba4796b41",
+      "bytes": 5678,
+      "path": "audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json",
+      "sha256": "7933fcfc9b15f65e62e4c6592036ada4bf48a663dc97c3acec50a5d9666814fc",
+      "structured_reference_count": 21,
+      "top_keys": [
+        "documentary_entries",
+        "entries",
+        "is_membership_gold",
+        "registry_sha256",
+        "schema"
+      ],
+      "traversed": {
+        "dict": 22,
+        "list": 22
+      },
+      "unique_form_field_count": 7
+    },
+    {
+      "blob": "b3e512cc675049a1a649b8356beb90dc8e276915",
+      "bytes": 46876,
+      "path": "audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json",
+      "sha256": "c12ca9a4494da49c3ba4233d409146bda7e0e1d9fb3d47ebd17ff37ecd0504e2",
+      "structured_reference_count": 71,
+      "top_keys": [
+        "authority",
+        "default_policy",
+        "entries",
+        "global_rules",
+        "legacy_carriers",
+        "normative_spec_commit",
+        "production_enabled",
+        "production_source_commit",
+        "root_catalog_sha256",
+        "roots",
+        "schema",
+        "sources_sha256",
+        "version"
+      ],
+      "traversed": {
+        "dict": 147,
+        "list": 149
+      },
+      "unique_form_field_count": 17
+    }
+  ],
+  "hits": [
+    {
+      "field": "family_id",
+      "form": "abr",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/109/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ado",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/184/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "amos",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/333/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "anand",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/507/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "ando",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/448/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ans",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/163/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "are",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/144/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "armi",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/364/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "arte",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/395/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ato",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/141/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "brokethemouldaftertheymadepet",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/213/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "chen",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/52/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "cheskij",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/185/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "cia",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/327/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "cil",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/70/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "da",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/62/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "dib",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/28/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "dut",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/39/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "eil",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/373/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "ela",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/124/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "eln",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/41/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "elo",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/101/scope/family_id",
+      "occurrences": 4
+    },
+    {
+      "field": "family_id",
+      "form": "enn",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/199/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "ennuy",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/495/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "ento",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/197/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "eren",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/33/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "eroticize",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/383/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "ers",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/34/scope/family_id",
+      "occurrences": 4
+    },
+    {
+      "field": "family_id",
+      "form": "esb",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/502/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ga",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/295/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "gs",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/132/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "gup",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/146/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ha",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/238/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "hei",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/416/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "helpe",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/409/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "ias",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/251/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ician",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/301/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "ico",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/236/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ido",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/279/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ija",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/447/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "illet",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/9/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "ilv",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/388/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ina",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/170/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ita",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/219/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ito",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/23/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ja",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/204/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "ka",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/404/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ken",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/202/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ko",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/73/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "liber",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/8/scope/family_id",
+      "occurrences": 4
+    },
+    {
+      "field": "family_id",
+      "form": "lof",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/361/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "lpo",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/40/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ma",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/532/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "madr",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/271/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "mef",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/118/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "mente",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/136/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "na",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/134/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "nen",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/302/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "nes",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/61/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ngs",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/177/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "nie",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/159/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "nitid",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/439/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "nni",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/183/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "nnn",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/494/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "no",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/535/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "nos",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/97/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "nost",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/1/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "nut",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/24/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ofn",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/44/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ome",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/126/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ons",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/133/scope/family_id",
+      "occurrences": 6
+    },
+    {
+      "field": "family_id",
+      "form": "ose",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/161/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ote",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/6/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ras",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/100/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "regul",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/0/scope/family_id",
+      "occurrences": 266
+    },
+    {
+      "field": "family_id",
+      "form": "ria",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/338/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ril",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/203/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "rio",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/311/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "rla",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/407/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "rrt",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/316/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "schen",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/29/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "sen",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/443/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "sja",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/113/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "skij",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/165/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "sky",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/378/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "stvo",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/176/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ted",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/10/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "ten",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/7/scope/family_id",
+      "occurrences": 3
+    },
+    {
+      "field": "family_id",
+      "form": "tes",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/58/scope/family_id",
+      "occurrences": 6
+    },
+    {
+      "field": "family_id",
+      "form": "ti",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/90/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "tnyj",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/36/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "tyj",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/190/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "u",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/20/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "vat",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/152/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "vatsja",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/74/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "who",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/418/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "yj",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/423/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "family_id",
+      "form": "za",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/501/scope/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "family_id",
+      "form": "zen",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json#/decisions/284/scope/family_id",
+      "occurrences": 2
+    },
+    {
+      "field": "canonical_root_id",
+      "form": "creat",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json#/entries/7/canonical_root_id",
+      "occurrences": 4
+    },
+    {
+      "field": "canonical_root_id",
+      "form": "inter",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json#/entries/16/canonical_root_id",
+      "occurrences": 1
+    },
+    {
+      "field": "canonical_root_id",
+      "form": "manu",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json#/entries/0/canonical_root_id",
+      "occurrences": 5
+    },
+    {
+      "field": "canonical_root_id",
+      "form": "mut",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json#/entries/17/canonical_root_id",
+      "occurrences": 2
+    },
+    {
+      "field": "canonical_root_id",
+      "form": "ocul",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json#/entries/11/canonical_root_id",
+      "occurrences": 4
+    },
+    {
+      "field": "canonical_root_id",
+      "form": "ped",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json#/entries/15/canonical_root_id",
+      "occurrences": 1
+    },
+    {
+      "field": "canonical_root_id",
+      "form": "regul",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json#/entries/4/canonical_root_id",
+      "occurrences": 4
+    },
+    {
+      "field": "canonical_root_id",
+      "form": "creat",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/7/canonical_root_id",
+      "occurrences": 7
+    },
+    {
+      "field": "normative_form",
+      "form": "creat",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/7/normative_form",
+      "occurrences": 7
+    },
+    {
+      "field": "canonical_root_id",
+      "form": "inter",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/18/canonical_root_id",
+      "occurrences": 2
+    },
+    {
+      "field": "normative_form",
+      "form": "inter",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/18/normative_form",
+      "occurrences": 2
+    },
+    {
+      "field": "canonical_root_id",
+      "form": "liber",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/19/canonical_root_id",
+      "occurrences": 3
+    },
+    {
+      "field": "normative_form",
+      "form": "liber",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/19/normative_form",
+      "occurrences": 3
+    },
+    {
+      "field": "canonical_root_id",
+      "form": "manu",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/0/canonical_root_id",
+      "occurrences": 6
+    },
+    {
+      "field": "normative_form",
+      "form": "manu",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/0/normative_form",
+      "occurrences": 6
+    },
+    {
+      "field": "canonical_root_id",
+      "form": "mut",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/21/canonical_root_id",
+      "occurrences": 4
+    },
+    {
+      "field": "normative_form",
+      "form": "mut",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/21/normative_form",
+      "occurrences": 4
+    },
+    {
+      "field": "canonical_root_id",
+      "form": "ocul",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/12/canonical_root_id",
+      "occurrences": 5
+    },
+    {
+      "field": "family_id",
+      "form": "ocul",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/legacy_carriers/0/family_id",
+      "occurrences": 1
+    },
+    {
+      "field": "normative_form",
+      "form": "ocul",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/12/normative_form",
+      "occurrences": 5
+    },
+    {
+      "field": "canonical_root_id",
+      "form": "ped",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/16/canonical_root_id",
+      "occurrences": 3
+    },
+    {
+      "field": "normative_form",
+      "form": "ped",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/16/normative_form",
+      "occurrences": 3
+    },
+    {
+      "field": "canonical_root_id",
+      "form": "regul",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/4/canonical_root_id",
+      "occurrences": 5
+    },
+    {
+      "field": "normative_form",
+      "form": "regul",
+      "locator": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1:audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json#/entries/4/normative_form",
+      "occurrences": 5
+    }
+  ],
+  "scope": "Structured positive evidence and potential family references from prior historical snapshot/protected research. No inferred use of correct answers from engineering deltas. Prior source archive and unresolved authority not certified by this scan.",
+  "source_commit": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1"
+}
