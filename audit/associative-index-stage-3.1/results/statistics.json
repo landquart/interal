@@ -1,0 +1,440 @@
+{
+  "planning": {
+    "existing_blind_groups": 0,
+    "nominal_20_percent_new_test_groups_required": 28,
+    "nominal_new_test_families_at_least": 28,
+    "notes": "Planning scenarios, not acceptance thresholds. One group is one independent unit. Actual required N depends on pre-registered effect, family-level variance, ties and overlap. New groups may require multiple families. No independent validation of gold itself at present.",
+    "precision_scenarios": [
+      {
+        "independent_groups": 28,
+        "paired_sign_power_if_win_probability_0.7": 0.5275269432568117,
+        "paired_sign_power_if_win_probability_0.75": 0.7501411294982474,
+        "worst_case_wilson_95_half_width": 0.1736687254270653
+      },
+      {
+        "independent_groups": 43,
+        "paired_sign_power_if_win_probability_0.7": 0.7080716263900357,
+        "paired_sign_power_if_win_probability_0.75": 0.9038417864326521,
+        "worst_case_wilson_95_half_width": 0.1431867689643418
+      },
+      {
+        "independent_groups": 97,
+        "paired_sign_power_if_win_probability_0.7": 0.9794471714865914,
+        "paired_sign_power_if_win_probability_0.75": 0.9992934038899535,
+        "worst_case_wilson_95_half_width": 0.09758847591538114
+      }
+    ],
+    "sign_test_n_for_80_percent_power_assumptions": {
+      "0.7": 49,
+      "0.75": 30,
+      "0.8": 20
+    }
+  },
+  "profile_limits": "Lexeme/sense records provisional; model/source claims not validated. F is conditional literal observation. Morphological/semantic transparency, historical complexity, homonymy and actual allomorph counts unlabelled; no A/P or gold performance inferred. Language representation does not establish representativeness of vocabulary.",
+  "stats": {
+    "all": {
+      "active_membership_rows": 8844,
+      "confirmed": 2,
+      "families": 140,
+      "feature_histogram": {
+        "F:0": 51,
+        "F:1": 79,
+        "F:2": 10,
+        "evidence:0": 7,
+        "evidence:1": 3,
+        "evidence:2": 98,
+        "evidence:3": 32,
+        "families:all": 140,
+        "gloss:0": 140,
+        "groups:2": 5,
+        "groups:3": 135,
+        "history:0": 4,
+        "history:1": 2,
+        "history:2": 70,
+        "history:3": 64,
+        "kind:None": 140,
+        "lang_models:de": 613,
+        "lang_models:en": 930,
+        "lang_models:es": 780,
+        "lang_models:fr": 769,
+        "lang_models:it": 766,
+        "lang_models:ru": 504,
+        "lang_presence:de": 139,
+        "lang_presence:en": 140,
+        "lang_presence:es": 140,
+        "lang_presence:fr": 140,
+        "lang_presence:it": 140,
+        "lang_presence:ru": 135,
+        "lang_rows:de": 1107,
+        "lang_rows:en": 1982,
+        "lang_rows:es": 1602,
+        "lang_rows:fr": 1546,
+        "lang_rows:it": 1605,
+        "lang_rows:ru": 1002,
+        "languages:4": 1,
+        "languages:5": 4,
+        "languages:6": 135,
+        "length:0": 61,
+        "length:1": 75,
+        "length:2": 4,
+        "models:0": 24,
+        "models:1": 53,
+        "models:2": 50,
+        "models:3": 13,
+        "nonliteral_share:0": 14,
+        "nonliteral_share:1": 32,
+        "nonliteral_share:2": 38,
+        "nonliteral_share:3": 56,
+        "size:0": 8,
+        "size:1": 67,
+        "size:2": 57,
+        "size:3": 8,
+        "uncertainty:1": 138,
+        "uncertainty:2": 2,
+        "variant:0": 18,
+        "variant:1": 76,
+        "variant:2": 44,
+        "variant:3": 2
+      },
+      "group_counts": {
+        "2": 5,
+        "3": 135
+      },
+      "group_sizes": {
+        "1": 95,
+        "2": 3,
+        "6": 1,
+        "33": 1
+      },
+      "groups": 100,
+      "language_counts": {
+        "4": 1,
+        "5": 4,
+        "6": 135
+      },
+      "languages_present_in_families": {
+        "de": 139,
+        "en": 140,
+        "es": 140,
+        "fr": 140,
+        "it": 140,
+        "ru": 135
+      },
+      "largest_group_share": 0.2357142857142857,
+      "lengths": {
+        "2": 3,
+        "3": 58,
+        "4": 52,
+        "5": 23,
+        "6": 4
+      },
+      "max_members_per_family": 232,
+      "median_members_per_family": 59,
+      "member_rows_by_language": {
+        "de": 1107,
+        "en": 1982,
+        "es": 1602,
+        "fr": 1546,
+        "it": 1605,
+        "ru": 1002
+      },
+      "models": 4362,
+      "models_by_language": {
+        "de": 613,
+        "en": 930,
+        "es": 780,
+        "fr": 769,
+        "it": 766,
+        "ru": 504
+      },
+      "normative_kinds": {
+        "None": 140
+      },
+      "reported_kinds": {
+        "root": 140
+      },
+      "scoped_archive_rows": 639
+    },
+    "development": {
+      "active_membership_rows": 7108,
+      "confirmed": 2,
+      "families": 112,
+      "feature_histogram": {
+        "F:0": 41,
+        "F:1": 63,
+        "F:2": 8,
+        "evidence:0": 6,
+        "evidence:1": 2,
+        "evidence:2": 78,
+        "evidence:3": 26,
+        "families:all": 112,
+        "gloss:0": 112,
+        "groups:2": 4,
+        "groups:3": 108,
+        "history:0": 3,
+        "history:1": 2,
+        "history:2": 56,
+        "history:3": 51,
+        "kind:None": 112,
+        "lang_models:de": 484,
+        "lang_models:en": 757,
+        "lang_models:es": 634,
+        "lang_models:fr": 624,
+        "lang_models:it": 622,
+        "lang_models:ru": 391,
+        "lang_presence:de": 111,
+        "lang_presence:en": 112,
+        "lang_presence:es": 112,
+        "lang_presence:fr": 112,
+        "lang_presence:it": 112,
+        "lang_presence:ru": 108,
+        "lang_rows:de": 875,
+        "lang_rows:en": 1595,
+        "lang_rows:es": 1299,
+        "lang_rows:fr": 1249,
+        "lang_rows:it": 1301,
+        "lang_rows:ru": 789,
+        "languages:4": 1,
+        "languages:5": 3,
+        "languages:6": 108,
+        "length:0": 49,
+        "length:1": 60,
+        "length:2": 3,
+        "models:0": 19,
+        "models:1": 43,
+        "models:2": 41,
+        "models:3": 9,
+        "nonliteral_share:0": 11,
+        "nonliteral_share:1": 26,
+        "nonliteral_share:2": 30,
+        "nonliteral_share:3": 45,
+        "size:0": 6,
+        "size:1": 54,
+        "size:2": 45,
+        "size:3": 7,
+        "uncertainty:1": 111,
+        "uncertainty:2": 1,
+        "variant:0": 14,
+        "variant:1": 61,
+        "variant:2": 35,
+        "variant:3": 2
+      },
+      "group_counts": {
+        "2": 4,
+        "3": 108
+      },
+      "group_sizes": {
+        "1": 77,
+        "2": 1,
+        "33": 1
+      },
+      "groups": 79,
+      "language_counts": {
+        "4": 1,
+        "5": 3,
+        "6": 108
+      },
+      "languages_present_in_families": {
+        "de": 111,
+        "en": 112,
+        "es": 112,
+        "fr": 112,
+        "it": 112,
+        "ru": 108
+      },
+      "largest_group_share": 0.29464285714285715,
+      "lengths": {
+        "2": 3,
+        "3": 46,
+        "4": 41,
+        "5": 19,
+        "6": 3
+      },
+      "max_members_per_family": 232,
+      "median_members_per_family": 59,
+      "member_rows_by_language": {
+        "de": 875,
+        "en": 1595,
+        "es": 1299,
+        "fr": 1249,
+        "it": 1301,
+        "ru": 789
+      },
+      "models": 3512,
+      "models_by_language": {
+        "de": 484,
+        "en": 757,
+        "es": 634,
+        "fr": 624,
+        "it": 622,
+        "ru": 391
+      },
+      "normative_kinds": {
+        "None": 112
+      },
+      "reported_kinds": {
+        "root": 112
+      },
+      "scoped_archive_rows": 543
+    },
+    "independent_test": {
+      "active_membership_rows": 0,
+      "confirmed": 0,
+      "families": 0,
+      "feature_histogram": {},
+      "group_counts": {},
+      "group_sizes": {},
+      "groups": 0,
+      "language_counts": {},
+      "languages_present_in_families": {
+        "de": 0,
+        "en": 0,
+        "es": 0,
+        "fr": 0,
+        "it": 0,
+        "ru": 0
+      },
+      "largest_group_share": null,
+      "lengths": {},
+      "max_members_per_family": 0,
+      "median_members_per_family": null,
+      "member_rows_by_language": {
+        "de": 0,
+        "en": 0,
+        "es": 0,
+        "fr": 0,
+        "it": 0,
+        "ru": 0
+      },
+      "models": 0,
+      "models_by_language": {
+        "de": 0,
+        "en": 0,
+        "es": 0,
+        "fr": 0,
+        "it": 0,
+        "ru": 0
+      },
+      "normative_kinds": {},
+      "reported_kinds": {},
+      "scoped_archive_rows": 0
+    },
+    "internal_validation": {
+      "active_membership_rows": 1736,
+      "confirmed": 0,
+      "families": 28,
+      "feature_histogram": {
+        "F:0": 10,
+        "F:1": 16,
+        "F:2": 2,
+        "evidence:0": 1,
+        "evidence:1": 1,
+        "evidence:2": 20,
+        "evidence:3": 6,
+        "families:all": 28,
+        "gloss:0": 28,
+        "groups:2": 1,
+        "groups:3": 27,
+        "history:0": 1,
+        "history:2": 14,
+        "history:3": 13,
+        "kind:None": 28,
+        "lang_models:de": 129,
+        "lang_models:en": 173,
+        "lang_models:es": 146,
+        "lang_models:fr": 145,
+        "lang_models:it": 144,
+        "lang_models:ru": 113,
+        "lang_presence:de": 28,
+        "lang_presence:en": 28,
+        "lang_presence:es": 28,
+        "lang_presence:fr": 28,
+        "lang_presence:it": 28,
+        "lang_presence:ru": 27,
+        "lang_rows:de": 232,
+        "lang_rows:en": 387,
+        "lang_rows:es": 303,
+        "lang_rows:fr": 297,
+        "lang_rows:it": 304,
+        "lang_rows:ru": 213,
+        "languages:5": 1,
+        "languages:6": 27,
+        "length:0": 12,
+        "length:1": 15,
+        "length:2": 1,
+        "models:0": 5,
+        "models:1": 10,
+        "models:2": 9,
+        "models:3": 4,
+        "nonliteral_share:0": 3,
+        "nonliteral_share:1": 6,
+        "nonliteral_share:2": 8,
+        "nonliteral_share:3": 11,
+        "size:0": 2,
+        "size:1": 13,
+        "size:2": 12,
+        "size:3": 1,
+        "uncertainty:1": 27,
+        "uncertainty:2": 1,
+        "variant:0": 4,
+        "variant:1": 15,
+        "variant:2": 9
+      },
+      "group_counts": {
+        "2": 1,
+        "3": 27
+      },
+      "group_sizes": {
+        "1": 18,
+        "2": 2,
+        "6": 1
+      },
+      "groups": 21,
+      "language_counts": {
+        "5": 1,
+        "6": 27
+      },
+      "languages_present_in_families": {
+        "de": 28,
+        "en": 28,
+        "es": 28,
+        "fr": 28,
+        "it": 28,
+        "ru": 27
+      },
+      "largest_group_share": 0.21428571428571427,
+      "lengths": {
+        "3": 12,
+        "4": 11,
+        "5": 4,
+        "6": 1
+      },
+      "max_members_per_family": 102,
+      "median_members_per_family": 58.5,
+      "member_rows_by_language": {
+        "de": 232,
+        "en": 387,
+        "es": 303,
+        "fr": 297,
+        "it": 304,
+        "ru": 213
+      },
+      "models": 850,
+      "models_by_language": {
+        "de": 129,
+        "en": 173,
+        "es": 146,
+        "fr": 145,
+        "it": 144,
+        "ru": 113
+      },
+      "normative_kinds": {
+        "None": 28
+      },
+      "reported_kinds": {
+        "root": 28
+      },
+      "scoped_archive_rows": 96
+    }
+  }
+}
