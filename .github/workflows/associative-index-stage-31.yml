@@ -59,14 +59,37 @@ jobs:
             python -m unittest discover -s "$S" -p 'test_*.py' -v
           fi
           if test -d "$S/results"; then
-            for f in "$S"/results/*.json; do cmp "$f" "$RUNNER_TEMP/partition/$(basename "$f")"; done
+            python - "$S/results" "$RUNNER_TEMP/partition" <<'PY'
+          import json,sys,pathlib
+          a,b=map(pathlib.Path,sys.argv[1:])
+          for f in a.glob('*.json'):
+              assert json.loads(f.read_text())==json.loads((b/f.name).read_text()),f.name
+          PY
           fi
+      - name: Materialize scoped working data and diagnostic subsets
+        run: |
+          S=audit/associative-index-stage-3.1
+          P="$RUNNER_TEMP/partition"
+          for pair in development:developer internal_validation:evaluator archive_quarantine:archivist; do
+            split="${pair%:*}"; role="${pair#*:}"
+            python "$S/project.py" --checkpoint "$RUNNER_TEMP/etalon" --partition "$P" --output "$RUNNER_TEMP/projections/$split" --access-log "$RUNNER_TEMP/access.jsonl" --split "$split" --role "$role" --actor ci
+          done
+          python "$S/diagnostic_sets.py" --checkpoint "$RUNNER_TEMP/etalon" --partition "$P" --output "$RUNNER_TEMP/diagnostics"
+          python "$S/diagnostic_sets.py" --checkpoint "$RUNNER_TEMP/etalon" --partition "$P" --output "$RUNNER_TEMP/diagnostics-repeat"
+          diff -qr "$RUNNER_TEMP/diagnostics" "$RUNNER_TEMP/diagnostics-repeat"
+          cp "$RUNNER_TEMP/diagnostics/diagnostic-summary.json" "$P/diagnostic-summary.json"
+          python - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'projections'
+          for x in sorted(p.glob('*/projection.json')):
+              d=json.loads(x.read_text());print(d['split'],d['counts']['memberships'],len(d['withheld_cross_scope_assertions']))
+          PY
       - name: Record only working split reports (no hidden test labels)
         run: |
           python - <<'PY'
           import json,os,pathlib
           p=pathlib.Path(os.environ['RUNNER_TEMP'])/'partition'
-          for n in ('manifest.json','profiles.json','overlaps.json','exposure-audit.json','statistics.json','ownership-summary.json','SHA256SUMS.json','history-scan.json'):
+          for n in ('manifest.json','profiles.json','overlaps.json','exposure-audit.json','statistics.json','ownership-summary.json','SHA256SUMS.json','history-scan.json','diagnostic-summary.json'):
               print('BEGIN_RESULT '+n)
               print(json.dumps(json.loads((p/n).read_text()),ensure_ascii=False,separators=(',',':')))
               print('END_RESULT '+n)
@@ -75,3 +98,10 @@ jobs:
         with:
           name: stage-31-working-partitions
           path: ${{ runner.temp }}/partition/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage-31-working-data-not-blind
+          path: |
+            ${{ runner.temp }}/projections/
+            ${{ runner.temp }}/diagnostics/
+            ${{ runner.temp }}/access.jsonl
