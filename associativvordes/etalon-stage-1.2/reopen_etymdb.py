@@ -56,10 +56,13 @@ def main(raw,source,out):
     # All source nodes inspected; distinguish exact from normalized headwords.
     wanted={(r['language'],loose(r['word'])) for r in source_rows.values()}
     anchor_requests={(language(r['anchor_language']),loose(r['anchor'])) for _,r,_ in historical if r['scope']=='original_anchor'}
-    values={};heads=C.defaultdict(list);anchor_heads=C.defaultdict(list);counts=C.Counter()
+    values={};heads=C.defaultdict(list);anchor_heads=C.defaultdict(list);counts=C.Counter();source_anomalies=[]
     for i,row in enumerate(read(paths['etymdb_values.csv']),1):
         if not row:continue
-        if len(row)!=5:raise ValueError('unexpected EtymDB values row '+str(i))
+        if len(row)!=5:
+            source_anomalies.append({'table':'etymdb_values.csv','row':i,'reason':'unexpected_column_count','raw_fields':row})
+            counts['malformed_value_rows']+=1
+            continue
         rid,lang,_,word,gloss=row
         lang=language(lang)
         values[rid]=(lang,word,gloss,i)
@@ -71,14 +74,22 @@ def main(raw,source,out):
     # No depth/count cap. Grouped parents are candidates, never a proof of derivational direction at sense level.
     reverse=C.defaultdict(list);located={}
     for i,row in enumerate(read(paths['etymdb_links_info.csv']),1):
-        if len(row)!=3:raise ValueError('unexpected EtymDB links row '+str(i))
+        if len(row)!=3:
+            source_anomalies.append({'table':'etymdb_links_info.csv','row':i,'reason':'unexpected_column_count','raw_fields':row})
+            counts['malformed_link_rows']+=1
+            continue
         typ,child,parent=row
         counts['source_relation_rows']+=1
         if i in requested:located[i]=(typ,child,parent)
         if typ not in DIRECTIONAL:continue
-        pp=expand(parent,groups)
+        try:pp=expand(parent,groups)
+        except (KeyError,ValueError) as e:
+            source_anomalies.append({'table':'etymdb_links_info.csv','row':i,'reason':'invalid_parent_group','raw_fields':row,'detail':str(e)})
+            counts['invalid_parent_group_rows']+=1
+            continue
         for pa in pp:
             if pa in values and child in values:reverse[pa].append((child,i,typ))
+            else:counts['missing_source_endpoint_occurrences']+=1
     edge_review=[];verified_paths=[];anchors=C.defaultdict(set)
     for i,r,steps in historical:
         rid=r['id'];cur=source_rows.get(rid);results=[]
@@ -86,7 +97,9 @@ def main(raw,source,out):
             actual=located.get(int(s['line']))
             item={'source_line':s['line'],'archived_type':s['type'],'archived_child':s['child'],'archived_parent':s['parent']}
             if actual:
-                typ,child,parent=actual;pp=expand(parent,groups)
+                typ,child,parent=actual
+                try:pp=expand(parent,groups)
+                except (KeyError,ValueError):pp=()
                 cm=node_match(s['child'],values[child][:2]) if child in values else 'different'
                 pm=[(p,node_match(s['parent'],values[p][:2])) for p in pp if p in values]
                 compatible=[p for p,m in pm if m!='different']
@@ -149,6 +162,7 @@ def main(raw,source,out):
                 entry={'family':fam,'source_lexeme_id':x,'language':lang,'word':word,'gloss':gloss,'value_line':line,'anchor_id':y,
                        'discovery_path':chain,'existing_working_spelling':existing,'status':'candidate_only_requires_independent_sense_form_model_review'}
                 f.write(json.dumps(entry,ensure_ascii=False,sort_keys=True)+'\n')
+    write(out/'etymdb_source_anomalies.jsonl',source_anomalies)
     report={'source':'EtymDB 2.1','source_repo':'https://github.com/clefourrier/EtymDB','source_commit':VERSION,
             'data_license':'CC-BY-SA-4.0','dependency_group':'wiktionary-derived',
             'file_sha256':manifest,'prior_zip_sha256':'0bff78b67a7405b77f49ebef85f00d2c75dec7639e022d5921ac847fa9fc5d04',
