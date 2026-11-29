@@ -38,6 +38,15 @@ class Test(unittest.TestCase):
         self.assertEqual(set(report['development_by_language']),{'en','de','fr','es','it','ru'})
         self.assertTrue(all(v.get('confirmed',0)>0 and v.get('rejected',0)>0 for v in report['development_by_language'].values()))
         self.assertFalse(j('conditional-ranking.json')['sense_specific_representative_status']=='confirmed')
+        for n,status in [('membership-positive.jsonl','confirmed'),('membership-negative.jsonl','rejected')]:
+            self.assertTrue(all(x['membership_status']==status and x['split']=='development' for x in r(n)))
+        self.assertTrue(all(x['membership_status'] not in {'confirmed','rejected'} for x in r('membership-unresolved.jsonl')))
+        self.assertEqual(sum(len(r(n)) for n in ('membership-positive.jsonl','membership-negative.jsonl','membership-unresolved.jsonl','membership-quarantine.jsonl')),len(a))
+        freq=j('frequency-report.json')
+        self.assertEqual(freq['source_count'],23)
+        self.assertEqual(freq['sense_IPM_certified'],0)
+        self.assertEqual(len(r('reviewed-conditional-F.jsonl')),len(a))
+        self.assertTrue(all(0<=x['F_min']<=x['F_max']<=100.00000001 for x in r('reviewed-conditional-F.jsonl')))
         import hashlib
         for n,h in j('SHA256SUMS.json').items():self.assertEqual(hashlib.sha256((d/n).read_bytes()).hexdigest(),h)
 if __name__=='__main__':unittest.main()
