@@ -29,7 +29,10 @@ def inspect_path(r):
     start=node(steps[0]['child'])==(r['language'],norm(r['word']))
     cont=all(node(a['parent'])==node(b['child']) for a,b in zip(steps,steps[1:]))
     terminal=node(steps[-1]['parent'])==(r['anchor_language'],norm(r['anchor']))
-    weak=any(s['weak']!=0 or s['type']=='etymologically_related_to' for s in steps)
+    strong={'inh','bor','der','derived_from','inherited_from','borrowed_from','learned_borrowing_from',
+            'unadapted_borrowing_from','semi_learned_borrowing_from','clipping_of','back-formation_from',
+            'blend_of','compound_of','cmpd+bor','der(s)'}
+    weak=any(s['weak']!=0 or s['type'] not in strong for s in steps)
     located=all(isinstance(s['line'],int) and s['line']>0 for s in steps)
     return {'start_matches_exact':start,'continuous_exact':cont,'terminal_matches_exact':terminal,
             'weak_or_nondirectional_edge':weak,'record_locators_present':located,
