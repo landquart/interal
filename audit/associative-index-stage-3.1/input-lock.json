@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "source_checkpoint": "1.2-checkpoint.1",
+  "gold_release": false,
+  "checkpoint_zip_sha256": "5d58facbab1bf7e196ea927e01ad0bdbb11224e7a69254b7e5e2babbb779f511",
+  "source_commit": "fff796bade7cf4f190eada671c1d9b1ffa8a03e1",
+  "source_run": 46304908992,
+  "baseline": "e924caed1e6944ef286ecb15d41b916214033267",
+  "audit_parent": "00019e5d696566ba8fe135a08c8f024605453898",
+  "artifacts": [
+    {
+      "id": 15327642329,
+      "name": "source-snapshot",
+      "sha256": "19d485f3daa4745d0565276cc762dc8c0887900fe643665ebdec816a3eb648ae"
+    },
+    {
+      "id": 15327312752,
+      "name": "independent-decisions",
+      "sha256": "7540c1c27eb346d0c9aad56040a8836032770070731324018949f8a4b35eb024"
+    },
+    {
+      "id": 15326873883,
+      "name": "etymdb-evidence",
+      "sha256": "ac03d88aaf804071479c51b7010027c5d446f522e8d15e083e14ac2013ab47a5"
+    },
+    {
+      "id": 15326863987,
+      "name": "frequency-overlay",
+      "sha256": "124411672515a665e85944b23b588ccc5bec575ee9e896bb2aa94cbb3d2b70ee"
+    },
+    {
+      "id": 15326619511,
+      "name": "audit",
+      "sha256": "e39ca470bc2e80870173659494ff7457156a4f50936b02a47a01fecd2df198ee"
+    },
+    {
+      "id": 15326539802,
+      "name": "archive-evidence",
+      "sha256": "cdf8024f9804f4d05c6fa2dd22130ea5a60f209041a0ef7f9ec93e4e17558620"
+    }
+  ],
+  "files": {
+    "source-snapshot/Interal_etalon_140_updated_ipm.docx": "0c8657147dd23189a2570f2f58c72059e1e520443821a8701834f05f8a7dbc63",
+    "source-snapshot/repository-lock.json": "1f50c79af4d5b21693c407b8f9ff87a162be2fd91a164a962d0aac98907fae33",
+    "source-snapshot/database.tar.xz": "2721b396d4d28ef169718066bfdc5874c45ffdfebd49f72be8242290f4398410",
+    "rebuilt/SHA256SUMS.json": "e59e99cf8c7ca2f7d278469efec77cc2646a92d4d35700490654a31be3ac9a04",
+    "independent-decisions/effective_memberships.jsonl": "98e6f5e6abd5722195de5ee63e14748f816faad8bec46111bc4acbd392cad9bc",
+    "independent-decisions/report.json": "21e05a2f29be92ae1b15986ca05f238d074b89f3eb8a8fec3bb5095301b8b2cb",
+    "independent-decisions/SHA256SUMS.json": "58e73bf6ea63a78ad787a23033dfb972e9118dc37d3a2d2e06d07f230609eee0",
+    "etymdb-evidence/etymdb_archived_path_recheck.jsonl": "b0cb4fb00a09f04fda6a5e4a2ee932ab79893eb8d76406d456f78d5d30acc78f",
+    "etymdb-evidence/etymdb_source_report.json": "863729e9f30ab8a59d11083832db683cae42a7630a71fe8714e3bc846eb7f831",
+    "archive-evidence/archive_evidence_review.jsonl": "280d35066a8e2f0f227f6f99575a54a225fea2cc9fe1244b42ff3a08cc6f5442",
+    "frequency-overlay/conditional_frequency_aggregates.jsonl": "2268d3448973e7250ec0664b9556c71a62ab95d5559b993d7ce61ab22c850a3d",
+    "audit/report.json": "447b05d351307755f02dbb94a13669809fade82385fb7df01a44c09bcd79e5a8",
+    "audit/corpus_report.json": "8bef36a863739d39e301b680c56b7b346ae441d40c0aa0c8d38c607f3d380ae5"
+  },
+  "source_limit": "Original methodology bytes and historical 2.86GB Kaikki not recovered; no silent substitution. Source snapshot and stage 1.2 independent overlay pinned, not a certified gold release."
+}
