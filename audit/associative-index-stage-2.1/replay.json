@@ -1,0 +1,458 @@
+{
+  "commit": "e924caed1e6944ef286ecb15d41b916214033267",
+  "etalon": {
+    "checked": 43,
+    "decision_report": {
+      "calculation_selection_certified": false,
+      "independently_confirmed": 2,
+      "independently_excluded": 0,
+      "independently_not_reviewed": 13238,
+      "new_calculation_representatives": 0,
+      "release_status": "blocked_pending_independent_linguistic_review",
+      "restored_full_family_memberships": 2,
+      "source_families": 140,
+      "source_records": 13240,
+      "source_rows_lost": 0,
+      "version": "1.2-checkpoint.1"
+    },
+    "differences": [],
+    "sha256": "5d58facbab1bf7e196ea927e01ad0bdbb11224e7a69254b7e5e2babbb779f511"
+  },
+  "frequency_files": {
+    "README.md": "40521700ad1b1639be6df6197891fa5ec9122ea3d9f771d0dbbcb454ead9277e",
+    "de/deu_lemma_rank_word_ipm_corrected.json": "ff4cc4c96a64f4b66496b028c723527b6d54f749be30c46b8370af3425f7632a",
+    "de/dlexdb.lemma.cleaned_ipm6.json": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+    "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": "9a316d6dbba603f5765ff05f088a553aad4a15bd68a9fb70191290ff6e3278d2",
+    "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": "3f2ff24991667137c9b7b656d1572c435e236b15e900b9bd3aefbf36265bd289",
+    "en/bnc-clean2.lemmatized_spacy_ipm6.json": "2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f",
+    "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": "e196731638caafd1dc26c1cdfc14b7042204ba7b9bbf075a99c9b1c05679b89d",
+    "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": "f2457a009c364a82bc6e43b30d591e5fd99f43ef8a763ed7fdba5a9eab7abc50",
+    "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b",
+    "es/corpes_xxi.lemma.cleaned_ipm6.json": "75b69c18208199fb3a390abb448c06482311c06ce7b360d036af8dae6b464d34",
+    "es/es_wordlist.lemmatized_stanza_ipm6.json": "dadd74f3d1f788a594ba92d304445f1ee0ddec1b04f0cdd882f4cdda7afa95e2",
+    "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": "b017fcceac5f7eaac6f58ddb765414cbf31ab75e42f2501f8ceb4d8b24a2832d",
+    "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": "81cce70f6e084a18e5501ccfd49f558e1320932964e528c66843d62e198b0fca",
+    "es/lifcach_1.1_all.lemma.cleaned_ipm6.json": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+    "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": "d93b12033496e2db2f89e67277722ecd9d9f3fca90c83e3fa845142a40ddc9b8",
+    "fr/lexik.wikipedia.lemma.cleaned_ipm6.json": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+    "fr/lexique383.livres.lemma.cleaned_ipm6.json": "c8fde28c6ba2d1c77b85ef58d0a84f0914616e13fea706c080d8a16685464671",
+    "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json": "09de70450141e70237837a9bf4df91b18b4e3e22322c61e96bcdab31e5064f2c",
+    "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": "17f53a140d7a59ba3352122437d64e0cef6d009c6ea59d6c246340a957c193f1",
+    "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": "0f651600bb46ec9a86fea54cdbc5bd661d1077bb6b75197f70990db059557418",
+    "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json": "aa1dc78b2bcf1eb34c47c34a47c315933b2ea914e4059281321efdfb531493a1",
+    "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": "2a63796590a682ec3effa86f8e56b811253fa1a907a4e01fa3796337ebd67733",
+    "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": "c832651af893bba8ec251af4c18991c2da609850590d66bf8025d077b48911c2",
+    "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": "3ef3d1d8240c41dd970bc0bbbad4783cfcc29d3ac37ca223223d7418ce988369"
+  },
+  "node": "v24.22.3",
+  "python": "3.12.14",
+  "replay": {
+    "different_files": [
+      "manifest.json"
+    ],
+    "runs": {
+      "a": {
+        "elapsed_s": 1.5633,
+        "exit": 0,
+        "file_count": 26,
+        "language": {
+          "entries": 10000,
+          "language_config_hash": "30c5eac208ae7b042a7e207a74eaabf52aca0c3ab159c2c774ac52a358703f68",
+          "shards": [
+            {
+              "entries": 925,
+              "file": "de/a.json"
+            },
+            {
+              "entries": 834,
+              "file": "de/b.json"
+            },
+            {
+              "entries": 41,
+              "file": "de/c.json"
+            },
+            {
+              "entries": 360,
+              "file": "de/d.json"
+            },
+            {
+              "entries": 706,
+              "file": "de/e.json"
+            },
+            {
+              "entries": 406,
+              "file": "de/f.json"
+            },
+            {
+              "entries": 633,
+              "file": "de/g.json"
+            },
+            {
+              "entries": 434,
+              "file": "de/h.json"
+            },
+            {
+              "entries": 181,
+              "file": "de/i.json"
+            },
+            {
+              "entries": 85,
+              "file": "de/j.json"
+            },
+            {
+              "entries": 514,
+              "file": "de/k.json"
+            },
+            {
+              "entries": 288,
+              "file": "de/l.json"
+            },
+            {
+              "entries": 396,
+              "file": "de/m.json"
+            },
+            {
+              "entries": 239,
+              "file": "de/n.json"
+            },
+            {
+              "entries": 132,
+              "file": "de/o.json"
+            },
+            {
+              "entries": 353,
+              "file": "de/p.json"
+            },
+            {
+              "entries": 21,
+              "file": "de/q.json"
+            },
+            {
+              "entries": 362,
+              "file": "de/r.json"
+            },
+            {
+              "entries": 970,
+              "file": "de/s.json"
+            },
+            {
+              "entries": 266,
+              "file": "de/t.json"
+            },
+            {
+              "entries": 431,
+              "file": "de/u.json"
+            },
+            {
+              "entries": 691,
+              "file": "de/v.json"
+            },
+            {
+              "entries": 397,
+              "file": "de/w.json"
+            },
+            {
+              "entries": 1,
+              "file": "de/y.json"
+            },
+            {
+              "entries": 334,
+              "file": "de/z.json"
+            }
+          ],
+          "source_files": [
+            "normative/dlexdb.lemma.cleaned_ipm6.json"
+          ]
+        },
+        "limit": 10000,
+        "manifest_keys": [
+          "generated_at",
+          "global_config_hash",
+          "languages",
+          "normalizer_version",
+          "version"
+        ],
+        "manifest_without_timestamp": "2c8378d82f7e2782c398aa1ab950129d12106b53aeff0c828d09395b5350ac85",
+        "output_bytes": 5569522,
+        "payload_sha256": "487a1977e53fd161f82b78dbbcf0e7999ed0e9852d8713d829eae0007ee97758",
+        "peak_rss_kib": 408960,
+        "stderr_tail": [],
+        "stdout_tail": []
+      },
+      "b": {
+        "elapsed_s": 1.4578,
+        "exit": 0,
+        "file_count": 26,
+        "language": {
+          "entries": 10000,
+          "language_config_hash": "30c5eac208ae7b042a7e207a74eaabf52aca0c3ab159c2c774ac52a358703f68",
+          "shards": [
+            {
+              "entries": 925,
+              "file": "de/a.json"
+            },
+            {
+              "entries": 834,
+              "file": "de/b.json"
+            },
+            {
+              "entries": 41,
+              "file": "de/c.json"
+            },
+            {
+              "entries": 360,
+              "file": "de/d.json"
+            },
+            {
+              "entries": 706,
+              "file": "de/e.json"
+            },
+            {
+              "entries": 406,
+              "file": "de/f.json"
+            },
+            {
+              "entries": 633,
+              "file": "de/g.json"
+            },
+            {
+              "entries": 434,
+              "file": "de/h.json"
+            },
+            {
+              "entries": 181,
+              "file": "de/i.json"
+            },
+            {
+              "entries": 85,
+              "file": "de/j.json"
+            },
+            {
+              "entries": 514,
+              "file": "de/k.json"
+            },
+            {
+              "entries": 288,
+              "file": "de/l.json"
+            },
+            {
+              "entries": 396,
+              "file": "de/m.json"
+            },
+            {
+              "entries": 239,
+              "file": "de/n.json"
+            },
+            {
+              "entries": 132,
+              "file": "de/o.json"
+            },
+            {
+              "entries": 353,
+              "file": "de/p.json"
+            },
+            {
+              "entries": 21,
+              "file": "de/q.json"
+            },
+            {
+              "entries": 362,
+              "file": "de/r.json"
+            },
+            {
+              "entries": 970,
+              "file": "de/s.json"
+            },
+            {
+              "entries": 266,
+              "file": "de/t.json"
+            },
+            {
+              "entries": 431,
+              "file": "de/u.json"
+            },
+            {
+              "entries": 691,
+              "file": "de/v.json"
+            },
+            {
+              "entries": 397,
+              "file": "de/w.json"
+            },
+            {
+              "entries": 1,
+              "file": "de/y.json"
+            },
+            {
+              "entries": 334,
+              "file": "de/z.json"
+            }
+          ],
+          "source_files": [
+            "normative/dlexdb.lemma.cleaned_ipm6.json"
+          ]
+        },
+        "limit": 10000,
+        "manifest_keys": [
+          "generated_at",
+          "global_config_hash",
+          "languages",
+          "normalizer_version",
+          "version"
+        ],
+        "manifest_without_timestamp": "2c8378d82f7e2782c398aa1ab950129d12106b53aeff0c828d09395b5350ac85",
+        "output_bytes": 5569522,
+        "payload_sha256": "3cb9a9c90e9421d876d2fa815078c8dee29e39f0a5b13c4da0cbb7e6670d9b51",
+        "peak_rss_kib": 405400,
+        "stderr_tail": [],
+        "stdout_tail": []
+      },
+      "scale": {
+        "elapsed_s": 1.9231,
+        "exit": 0,
+        "file_count": 27,
+        "language": {
+          "entries": 40000,
+          "language_config_hash": "30c5eac208ae7b042a7e207a74eaabf52aca0c3ab159c2c774ac52a358703f68",
+          "shards": [
+            {
+              "entries": 3497,
+              "file": "de/a.json"
+            },
+            {
+              "entries": 2791,
+              "file": "de/b.json"
+            },
+            {
+              "entries": 250,
+              "file": "de/c.json"
+            },
+            {
+              "entries": 1310,
+              "file": "de/d.json"
+            },
+            {
+              "entries": 2333,
+              "file": "de/e.json"
+            },
+            {
+              "entries": 1700,
+              "file": "de/f.json"
+            },
+            {
+              "entries": 2463,
+              "file": "de/g.json"
+            },
+            {
+              "entries": 2022,
+              "file": "de/h.json"
+            },
+            {
+              "entries": 664,
+              "file": "de/i.json"
+            },
+            {
+              "entries": 256,
+              "file": "de/j.json"
+            },
+            {
+              "entries": 2400,
+              "file": "de/k.json"
+            },
+            {
+              "entries": 1317,
+              "file": "de/l.json"
+            },
+            {
+              "entries": 1768,
+              "file": "de/m.json"
+            },
+            {
+              "entries": 1059,
+              "file": "de/n.json"
+            },
+            {
+              "entries": 549,
+              "file": "de/o.json"
+            },
+            {
+              "entries": 1657,
+              "file": "de/p.json"
+            },
+            {
+              "entries": 94,
+              "file": "de/q.json"
+            },
+            {
+              "entries": 1600,
+              "file": "de/r.json"
+            },
+            {
+              "entries": 4054,
+              "file": "de/s.json"
+            },
+            {
+              "entries": 1222,
+              "file": "de/t.json"
+            },
+            {
+              "entries": 1697,
+              "file": "de/u.json"
+            },
+            {
+              "entries": 2351,
+              "file": "de/v.json"
+            },
+            {
+              "entries": 1646,
+              "file": "de/w.json"
+            },
+            {
+              "entries": 4,
+              "file": "de/x.json"
+            },
+            {
+              "entries": 11,
+              "file": "de/y.json"
+            },
+            {
+              "entries": 1285,
+              "file": "de/z.json"
+            }
+          ],
+          "source_files": [
+            "normative/dlexdb.lemma.cleaned_ipm6.json"
+          ]
+        },
+        "limit": 40000,
+        "manifest_keys": [
+          "generated_at",
+          "global_config_hash",
+          "languages",
+          "normalizer_version",
+          "version"
+        ],
+        "manifest_without_timestamp": "82071020c3dce5fa2f140722134c5a0f46428e168007ef953cacb73fd5d98a3c",
+        "output_bytes": 22467346,
+        "payload_sha256": "c69240378389b5de7ee5e2274a9a41430abf191261276b3c84ad3eac980b924d",
+        "peak_rss_kib": 455748,
+        "stderr_tail": [],
+        "stdout_tail": []
+      }
+    },
+    "source": "associativvordes/frequency lists/de/dlexdb.lemma.cleaned_ipm6.json",
+    "source_bytes": 13390990,
+    "source_sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4"
+  },
+  "selected_hashes": {
+    "associativvordes/family-index-v5/manifest.json": "d259400f98939bfa518e688b3bf5c8218404aaffa3091c6ecb0fa96ed1bf9c5c",
+    "associativvordes/family-index-v5/repository-provenance.json": "d12de988f95fb50ecc174a93b1275f5771940bbe3b45f6dd34a4b6e71e0d855a",
+    "associativvordes/js/config-frequency-sources.js": "7f38aba95babb6dcae370df314d5f25517caa655bff8f34692b81eb33aa719dd",
+    "associativvordes/script.js": "ebe3bac8ffc44f820003901c85b753a99f564194b951f8f1c909985de4e9a775",
+    "associativvordes/search-index/manifest.json": "d8556bba0f36550f0224dde75c0e5a6539885ba612892d576587fb771a15a688",
+    "audit/associative-family-v5-baseline/SOURCE-LOCK.json": "ef7a8a61fc1ceb91a002d86ad44eec337ad5cab17e530187479d75fcd6a96175",
+    "data/morphology-evidence/sources/source-lock.json": "0ca240e9c42334e04ff188d329433b8e476d88a54a80da60d54eca9edaa2bbad",
+    "package-lock.json": "40d8fdd1180ce87517b32569921f1283e7b12ad9724af8a79d299864f3cbcd04",
+    "vercel.json": "6c1f31e96be73c658ebafbfd0e26118e17ce0a7439614a4f2b70441cdb3f8d00"
+  }
+}

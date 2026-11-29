@@ -1,0 +1,260 @@
+{
+  "asset_inventory": {
+    "assets": {
+      "family-index-v5": {
+        "bytes": 720895274,
+        "files": 2051,
+        "tree_sha256": "1d25c1d968076618534f4064378a6948b1ed86622daaef325014a7e517f137ad"
+      },
+      "frequency lists": {
+        "bytes": 375016820,
+        "files": 24,
+        "tree_sha256": "32350a5e17e9e53b3da8e8473912db57b54c5f83c7c72c9ceeb5074497e26632"
+      },
+      "search-index": {
+        "bytes": 766313043,
+        "files": 4712,
+        "tree_sha256": "57956ff46496aef6b9bbb4778ee02ef07549ad3a8301e5c13ccc4d455011e931"
+      },
+      "swow_association_strength": {
+        "bytes": 156480288,
+        "files": 6,
+        "tree_sha256": "56598f67e2002059313873271e33f49ee47b49ef8cffda35e8cf13bd7898a1d2"
+      }
+    },
+    "tree_format": "SHA-256 of sorted lowercase hex SHA-256, two spaces, relative UTF-8 path, newline per file"
+  },
+  "base_commit": "e924caed1e6944ef286ecb15d41b916214033267",
+  "browser_live": {
+    "console_errors": [],
+    "expected_metadata_sha256": {
+      "manifest.json": "d259400f98939bfa518e688b3bf5c8218404aaffa3091c6ecb0fa96ed1bf9c5c",
+      "report.json": "2ed317f98483f64d114f16b5b4dd4611ec279cf075b80a7df6f191ce90bcfdd7",
+      "repository-provenance.json": "d12de988f95fb50ecc174a93b1275f5771940bbe3b45f6dd34a4b6e71e0d855a"
+    },
+    "page_errors": [],
+    "platform": "Chromium 158.0.8127.0; temporary proxy launch with certificate exceptions confined to this browser process",
+    "production_url": "https://interal.vercel.app",
+    "report_sha256": "5d7273f637915494890edf3994719713e85e00e545c99fa47dd14fcd3e4f0a83",
+    "scenarios": 2,
+    "transport": [
+      "corrupt",
+      "not_found",
+      "offline",
+      "timeout"
+    ],
+    "verdict": "pass"
+  },
+  "browser_ui": {
+    "browser": "Chromium 158.0.8127.0",
+    "log_sha256": "795bb928e53d520ef22e6610e87429ae6efd6d2c60434e4eb0995f7bf06852ad",
+    "result": "pass"
+  },
+  "checks": {
+    "deployment_gate": "pass_static_legacy_skipped",
+    "family_tests": {
+      "failed": 0,
+      "passed": 18
+    },
+    "npm_ci": "pass",
+    "npm_test": {
+      "elapsed_s": 81.395,
+      "files": [
+        "tests/altervordes-multilingual-conclusion.test.mjs",
+        "tests/altervordes-prompts.test.mjs",
+        "tests/association-demographic-weighting.test.mjs",
+        "tests/associative-affix-boundary.test.mjs",
+        "tests/associative-atomic-pipeline.test.mjs",
+        "tests/associative-auto-annotation.test.mjs",
+        "tests/associative-calculation-lifecycle.test.mjs",
+        "tests/associative-calculation-numeric.test.mjs",
+        "tests/associative-calculation-services.test.mjs",
+        "tests/associative-calculation-transport.test.mjs",
+        "tests/associative-candidate-finder.test.mjs",
+        "tests/associative-candidate-index-loader-missing-shards.test.mjs",
+        "tests/associative-candidate-index-loader.test.mjs",
+        "tests/associative-candidate-integrity.test.mjs",
+        "tests/associative-candidate-search.test.mjs",
+        "tests/associative-evidence-graph.test.mjs",
+        "tests/associative-external-import.test.mjs",
+        "tests/associative-family-annotation-scoring.test.mjs",
+        "tests/associative-family-corrective-v5.test.mjs",
+        "tests/associative-family-manual-cases.test.mjs",
+        "tests/associative-family-production.test.mjs",
+        "tests/associative-family-routing-repairs.test.mjs",
+        "tests/associative-family-runtime-benchmark.test.mjs",
+        "tests/associative-family-semantic-sampling.test.mjs",
+        "tests/associative-flexor-research.test.mjs",
+        "tests/associative-frequency-top-five.test.mjs",
+        "tests/associative-index-builder.test.mjs",
+        "tests/associative-index-core.test.mjs",
+        "tests/associative-index-empty-search-form.test.mjs",
+        "tests/associative-index-large-range.test.mjs",
+        "tests/associative-index-memory-audit.test.mjs",
+        "tests/associative-index-merge.test.mjs",
+        "tests/associative-index-russian-normalization.test.mjs",
+        "tests/associative-index-validator.test.mjs",
+        "tests/associative-index-workflow.test.mjs",
+        "tests/associative-mass-dry-run.test.mjs",
+        "tests/associative-model-family.test.mjs",
+        "tests/associative-model-selection-policy.test.mjs",
+        "tests/associative-morpheme-model-parser-v2.test.mjs",
+        "tests/associative-morpheme-model-parser.test.mjs",
+        "tests/associative-normative.test.mjs",
+        "tests/associative-paint-wait.test.mjs",
+        "tests/associative-persistence-loader.test.mjs",
+        "tests/associative-pilot-evaluation.test.mjs",
+        "tests/associative-pilot-quality.test.mjs",
+        "tests/associative-postverification.test.mjs",
+        "tests/associative-production-hardening.test.mjs",
+        "tests/associative-qwen-backend-model-routing.test.mjs",
+        "tests/associative-qwen-candidate-generation.test.mjs",
+        "tests/associative-qwen-local-index.test.mjs",
+        "tests/associative-qwen-runtime-finalization.test.mjs",
+        "tests/associative-readiness-regression.test.mjs",
+        "tests/associative-release-control.test.mjs",
+        "tests/associative-repository-materialization.test.mjs",
+        "tests/associative-russian-model-family.test.mjs",
+        "tests/associative-search-runtime-patch.test.mjs",
+        "tests/associative-static-index-load-control.test.mjs",
+        "tests/associative-static-search-index.test.mjs",
+        "tests/associative-tab-width-restore.test.mjs",
+        "tests/associative-target-translation-backend.test.mjs",
+        "tests/associative-v5-baseline.test.mjs",
+        "tests/associativvordes-card-compat.test.mjs",
+        "tests/associativvordes-card-metadata.test.mjs",
+        "tests/associativvordes-card-normalization.test.mjs",
+        "tests/associativvordes-error-handling.test.mjs",
+        "tests/associativvordes-language-statuses.test.mjs",
+        "tests/associativvordes-no-data.test.mjs",
+        "tests/associativvordes-persistence.test.mjs",
+        "tests/associativvordes-qwen-review.test.mjs",
+        "tests/associativvordes-render-sources.test.mjs",
+        "tests/associativvordes-root-matcher.test.mjs",
+        "tests/associativvordes-runtime-index.test.mjs",
+        "tests/associativvordes-sources-diagnostics.test.mjs",
+        "tests/associativvordes-state-invalidation.test.mjs",
+        "tests/associativvordes-target-language-cache.test.mjs",
+        "tests/associativvordes-target-translation-batch.test.mjs",
+        "tests/associativvordes-thresholds.test.mjs",
+        "tests/button-status-controller.test.mjs",
+        "tests/button-status-success.test.mjs",
+        "tests/card-schema.test.mjs",
+        "tests/four-tools-regression.test.mjs",
+        "tests/frequency-loader-source-descriptors.test.mjs",
+        "tests/frequency-record-stream.test.mjs",
+        "tests/i18n-and-assets.test.mjs",
+        "tests/indoeuropan-hindi-persian.test.mjs",
+        "tests/instrumentes-lexeme-goal.test.mjs",
+        "tests/interal-ipa.test.mjs",
+        "tests/json-author-autosave.test.mjs",
+        "tests/json-card-utils.test.mjs",
+        "tests/liquid-glass-theme-parity.test.mjs",
+        "tests/mater-reference.test.mjs",
+        "tests/methodology-20260909.test.mjs",
+        "tests/modal-motion-runtime.test.mjs",
+        "tests/modal-motion.test.mjs",
+        "tests/persistence-helper.test.mjs",
+        "tests/registry-altervordes-ui.test.mjs",
+        "tests/target-meaning-translator.test.mjs",
+        "tests/ui-motion-components.test.mjs",
+        "tests/vercel-associative-index-gate.test.mjs"
+      ],
+      "log_sha256": "5bfccffad13d5402f7720b9c63f1f71e6b26a77fff34dfd701267d744c3726a1",
+      "result": "pass"
+    }
+  },
+  "evidence_graph_replays": {
+    "byte_identical": true,
+    "runs": {
+      "a": {
+        "elapsed_s": 0.4802,
+        "exit": 0,
+        "peak_rss_kib": 23836
+      },
+      "b": {
+        "elapsed_s": 0.4431,
+        "exit": 0,
+        "peak_rss_kib": 23836
+      }
+    },
+    "sha256": {
+      "89ee74cbd80386da25cfe7453bb3edd5bd8f15ee9514d15fc1bc9d7530579e8f/GRAPH-MANIFEST.json": "8eb2560259d51b85d9cd025d32ae4d45bb685c5bd65065839076ddbdd90986d5",
+      "89ee74cbd80386da25cfe7453bb3edd5bd8f15ee9514d15fc1bc9d7530579e8f/PILOT-RESULTS.json": "47359098140b969d9c4f55e914dbc36b1c68d15c27454ec102bcaafdc3cd451a",
+      "89ee74cbd80386da25cfe7453bb3edd5bd8f15ee9514d15fc1bc9d7530579e8f/SOURCE-CONFLICTS.json": "74adabd54d1bd3d37e9f93a2de797e2aab0ddd61941cd2f40cc8a39f0670a857",
+      "89ee74cbd80386da25cfe7453bb3edd5bd8f15ee9514d15fc1bc9d7530579e8f/aliases.ndjson": "0691f604f254a4f7aaf06756b85e5251adaf1c217e8efd2046510bdcdde4d3cd",
+      "89ee74cbd80386da25cfe7453bb3edd5bd8f15ee9514d15fc1bc9d7530579e8f/arcs.ndjson": "f848d063622dda6f6bb72cab3b3069b433f87a4c01d1e08bde94a432ed79e9db",
+      "89ee74cbd80386da25cfe7453bb3edd5bd8f15ee9514d15fc1bc9d7530579e8f/bindings.ndjson": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "89ee74cbd80386da25cfe7453bb3edd5bd8f15ee9514d15fc1bc9d7530579e8f/context_links.ndjson": "5b13dfc228792d14afc88afd85fa0857b0726353e1a2b53a465f427bd276eaa9",
+      "89ee74cbd80386da25cfe7453bb3edd5bd8f15ee9514d15fc1bc9d7530579e8f/decisions.ndjson": "1815eefb8662e7bc062c5980f461db4cab6c0fd356244c43a8bd00aa583de9f4",
+      "89ee74cbd80386da25cfe7453bb3edd5bd8f15ee9514d15fc1bc9d7530579e8f/entities.ndjson": "e2cc663e284e1009e702648b53a65a0ceb809bb7183483a03ef86eec1c133b1d",
+      "89ee74cbd80386da25cfe7453bb3edd5bd8f15ee9514d15fc1bc9d7530579e8f/existing.ndjson": "c4f15621944bada4b2067cdddc70e374727d6444cc7973969e0125ff15c8a5aa",
+      "89ee74cbd80386da25cfe7453bb3edd5bd8f15ee9514d15fc1bc9d7530579e8f/family_controls.ndjson": "4ca916b02a9962433d5321e1fa2277bbc19d6ce0aa61c933d6348d187a535611",
+      "89ee74cbd80386da25cfe7453bb3edd5bd8f15ee9514d15fc1bc9d7530579e8f/known.ndjson": "6632af0170d8040fc2df5eb7e8ac9ec829c6756298c48f189bb24d0735d60f3c",
+      "89ee74cbd80386da25cfe7453bb3edd5bd8f15ee9514d15fc1bc9d7530579e8f/observations.ndjson": "64bf18e5a52aa5ff1095fad21e90fc103b780aa6611b5ec0405c1e59cc00a757",
+      "89ee74cbd80386da25cfe7453bb3edd5bd8f15ee9514d15fc1bc9d7530579e8f/reviews.ndjson": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "89ee74cbd80386da25cfe7453bb3edd5bd8f15ee9514d15fc1bc9d7530579e8f/source-observations.ndjson": "548cb61e842a090d7ddd0c17c7d890548859b6702c933d6a9202a82a9f3700d5",
+      "89ee74cbd80386da25cfe7453bb3edd5bd8f15ee9514d15fc1bc9d7530579e8f/supports.ndjson": "e1748de89f15979f6a630d40a9f123362bfa0ddad07b309f66a61cfb3d61c85e"
+    }
+  },
+  "http_comparisons": {
+    "family-index-v5/manifest.json": {
+      "checkout_sha256": "d259400f98939bfa518e688b3bf5c8218404aaffa3091c6ecb0fa96ed1bf9c5c",
+      "live_sha256": "d259400f98939bfa518e688b3bf5c8218404aaffa3091c6ecb0fa96ed1bf9c5c",
+      "status": 200
+    },
+    "script.js": {
+      "checkout_sha256": "ebe3bac8ffc44f820003901c85b753a99f564194b951f8f1c909985de4e9a775",
+      "live_sha256": "ebe3bac8ffc44f820003901c85b753a99f564194b951f8f1c909985de4e9a775",
+      "status": 200
+    },
+    "search-index/manifest.json": {
+      "checkout_sha256": "d8556bba0f36550f0224dde75c0e5a6539885ba612892d576587fb771a15a688",
+      "live_sha256": "d8556bba0f36550f0224dde75c0e5a6539885ba612892d576587fb771a15a688",
+      "status": 200
+    }
+  },
+  "import_replays": {
+    "byte_identical": true,
+    "runs": {
+      "a": {
+        "elapsed_s": 0.0716,
+        "exit": 0,
+        "peak_rss_kib": 15360
+      },
+      "b": {
+        "elapsed_s": 0.0662,
+        "exit": 0,
+        "peak_rss_kib": 15360
+      }
+    },
+    "sha256": {
+      "bac7a762f5648a59af8b86944a97a63ffbc2611baa75b56010d30a6b33a46140/conflicts.ndjson": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bac7a762f5648a59af8b86944a97a63ffbc2611baa75b56010d30a6b33a46140/manifest.json": "c4aa63310cf7f74fedc67f5226c8bea435b36627f245e658740499c81f86d649",
+      "bac7a762f5648a59af8b86944a97a63ffbc2611baa75b56010d30a6b33a46140/normalized-relations.ndjson": "fd96c0f1160ab0f58a6b604e96f9a3a86044345cd2fc70dd1bfc10e6587ee74d",
+      "bac7a762f5648a59af8b86944a97a63ffbc2611baa75b56010d30a6b33a46140/quarantine.ndjson": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bac7a762f5648a59af8b86944a97a63ffbc2611baa75b56010d30a6b33a46140/records.ndjson.gz": "78a429e6a78ccd23982509b588c528ae71e39914fab0e03873a35ece9cda30f0",
+      "bac7a762f5648a59af8b86944a97a63ffbc2611baa75b56010d30a6b33a46140/relation-evidence.ndjson": "69889eee15c7cc29ece91da8382d1843da7ae2937597c6325b59e5f81ded709c"
+    }
+  },
+  "legacy_manifest_http_status": 404,
+  "production": {
+    "deployment_id": "dpl_8zNcfh8LD4nD7HWBL4zXsLcqxbMA",
+    "git_ref": "main",
+    "git_sha": "e924caed1e6944ef286ecb15d41b916214033267",
+    "ready_state": "READY",
+    "target": "production",
+    "url": "https://interal.vercel.app"
+  },
+  "refs_snapshot": {
+    "full_count": 735,
+    "full_sha256": "3f55d4180da2ad587245b50f93dc3d85acbaae3cbc115f2fff8e900bdd7ddec9",
+    "selected_count": 42
+  },
+  "versioned_data_bytes": {
+    "family-index-v5": 720895274,
+    "frequency lists": 375016820,
+    "search-index": 766313043,
+    "swow_association_strength": 156480288
+  }
+}
