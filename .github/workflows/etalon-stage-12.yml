@@ -29,6 +29,20 @@ jobs:
           python "$S/build.py" "$W/Interal_etalon_140_updated_ipm.docx" "$W/rebuilt" --work "$W/work"
           cmp "$W/database/SHA256SUMS.json" "$W/rebuilt/SHA256SUMS.json"
           ETALON_WORK="$W/work" ETALON_DB="$W/rebuilt" python -m unittest discover -s "$S" -p 'test_*.py' -v
+      - name: Preserve source snapshot for independent review
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/etalon"
+          mkdir -p "$W/source-snapshot"
+          cp "$W/Interal_etalon_140_updated_ipm.docx" "$W/source-snapshot/"
+          tar -cJf "$W/source-snapshot/database.tar.xz" -C "$W" rebuilt
+          cp -a associativvordes/etalon-stage-1.2 "$W/source-snapshot/audit-code"
+          cp -a associativvordes/etalon-stage-1.1/repository-lock.json "$W/source-snapshot/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: etalon-stage-12-source-snapshot
+          path: ${{ runner.temp }}/etalon/source-snapshot/
+          compression-level: 0
       - name: Test independent validation
         run: python -m unittest discover -s associativvordes/etalon-stage-1.2 -p 'test_*.py' -v
       - name: Audit every row and source
