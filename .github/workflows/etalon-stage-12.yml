@@ -1,0 +1,52 @@
+name: Etalon stage 1.2 independent checkpoint
+on:
+  push:
+    branches: [etalon-stage-1.2-audit-20261129]
+  pull_request:
+    branches: [etalon-stage-1.1-20261129]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/etalon-stage-1.1
+            associativvordes/etalon-stage-1.2
+            associativvordes/frequency lists
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore and reproduce immutable snapshot
+        run: |
+          set -euo pipefail
+          S=associativvordes/etalon-stage-1.1
+          W="$RUNNER_TEMP/etalon"
+          python "$S/assemble.py" "$S" "$W"
+          python "$S/build.py" "$W/Interal_etalon_140_updated_ipm.docx" "$W/rebuilt" --work "$W/work"
+          cmp "$W/database/SHA256SUMS.json" "$W/rebuilt/SHA256SUMS.json"
+          ETALON_WORK="$W/work" ETALON_DB="$W/rebuilt" python -m unittest discover -s "$S" -p 'test_*.py' -v
+      - name: Test independent validation
+        run: python -m unittest discover -s associativvordes/etalon-stage-1.2 -p 'test_*.py' -v
+      - name: Audit every row and source
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/etalon"
+          S=associativvordes/etalon-stage-1.2
+          python "$S/audit.py" --database "$W/rebuilt" --work "$W/work" --repo "$GITHUB_WORKSPACE" --output "$W/audit"
+      - name: Check audit repeatability
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/etalon"
+          S=associativvordes/etalon-stage-1.2
+          python "$S/audit.py" --database "$W/rebuilt" --work "$W/work" --repo "$GITHUB_WORKSPACE" --output "$W/audit-repeat"
+          cmp "$W/audit/SHA256SUMS.json" "$W/audit-repeat/SHA256SUMS.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: etalon-stage-12-audit
+          path: ${{ runner.temp }}/etalon/audit/
+          if-no-files-found: warn
