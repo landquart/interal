@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:interal:experimental-stage-3.2:v1",
+  "title": "Finite source-reviewed diagnostic case",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "id",
+        "family_id",
+        "language",
+        "lemma",
+        "pos",
+        "sense",
+        "sense_key",
+        "lexical_head_scope",
+        "proposed_correspondence",
+        "morphological_analysis",
+        "etymological_path",
+        "membership_status",
+        "correspondence_status",
+        "proposed_model",
+        "classes",
+        "origin",
+        "evidence",
+        "reason",
+        "source_membership_id",
+        "difficulty",
+        "claim_kind",
+        "role",
+        "review"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^et32:case:"
+        },
+        "family_id": {
+          "type": "string",
+          "pattern": "^et11:family:"
+        },
+        "language": {
+          "enum": [
+            "en",
+            "de",
+            "fr",
+            "es",
+            "it",
+            "ru"
+          ]
+        },
+        "lemma": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surface_form": {
+          "type": "string"
+        },
+        "pos": {
+          "type": "string"
+        },
+        "sense": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sense_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lexical_head_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proposed_correspondence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "membership_status": {
+          "$ref": "#/$defs/status"
+        },
+        "correspondence_status": {
+          "enum": [
+            "admissible",
+            "inadmissible",
+            "unresolved"
+          ]
+        },
+        "proposed_model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "classes": {
+          "$ref": "#/$defs/classes"
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        },
+        "source_membership_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "difficulty": {
+          "enum": [
+            "ordinary",
+            "hard"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "membership_status": {
+                "const": "confirmed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "correspondence_status": {
+                "const": "admissible"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "required": [
+        "id",
+        "dimension",
+        "case_ids",
+        "hypothesis",
+        "status",
+        "classes",
+        "evidence",
+        "reason",
+        "origin",
+        "role"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^et32:relation:"
+        },
+        "dimension": {
+          "enum": [
+            "derivation_direction",
+            "model_equivalence",
+            "inflection",
+            "lexical_identity",
+            "sense_assignment",
+            "affix_analysis",
+            "etymological_path",
+            "representative",
+            "literal_frequency_order"
+          ]
+        },
+        "case_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^et32:case:"
+          }
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "classes": {
+          "$ref": "#/$defs/classes"
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "status": {
+      "enum": [
+        "confirmed",
+        "rejected",
+        "insufficient_evidence",
+        "conflicting_information",
+        "not_reviewed"
+      ]
+    },
+    "classes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 21
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}
