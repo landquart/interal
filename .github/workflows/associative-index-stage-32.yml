@@ -21,6 +21,7 @@ jobs:
             associativvordes/experimental-stage-3.2
             audit/associative-index-stage-3.1
             audit/associative-index-stage-2.2
+            associativvordes/frequency lists
       - name: Restore exact verified input
         env:
           GH_TOKEN: ${{ github.token }}
@@ -30,12 +31,18 @@ jobs:
           cd associativvordes/experimental-stage-3.2
           python build.py "$RUNNER_TEMP/stage32-source" "$RUNNER_TEMP/stage32-a"
           python build.py "$RUNNER_TEMP/stage32-source" "$RUNNER_TEMP/stage32-b" >/dev/null
+          python frequency.py "$RUNNER_TEMP/stage32-source" "$RUNNER_TEMP/stage32-a"
+          python frequency.py "$RUNNER_TEMP/stage32-source" "$RUNNER_TEMP/stage32-b" >/dev/null
           diff -qr "$RUNNER_TEMP/stage32-a" "$RUNNER_TEMP/stage32-b"
           STAGE32_OUTPUT="$RUNNER_TEMP/stage32-a" python -m unittest -v test_build
           if test -f results/report.json; then cmp results/report.json "$RUNNER_TEMP/stage32-a/report.json"; fi
           echo STAGE32_REPORT_BEGIN
           cat "$RUNNER_TEMP/stage32-a/report.json"
           echo STAGE32_REPORT_END
+          if test -f results/frequency-report.json; then cmp results/frequency-report.json "$RUNNER_TEMP/stage32-a/frequency-report.json"; fi
+          echo STAGE32_FREQUENCY_BEGIN
+          cat "$RUNNER_TEMP/stage32-a/frequency-report.json"
+          echo STAGE32_FREQUENCY_END
       - uses: actions/upload-artifact@v4
         if: always()
         with:
