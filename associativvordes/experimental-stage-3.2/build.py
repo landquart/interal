@@ -124,6 +124,11 @@ def build(src,out):
         if reasons: withheld.append(cid)
         reviews.append(r)
     rr=idx(reviews)
+    # Explicit separate membership partitions, excluding any quarantined case.
+    jl(out/'membership-positive.jsonl',[x for x in reviews if x['split']=='development' and x['membership_status']=='confirmed'])
+    jl(out/'membership-negative.jsonl',[x for x in reviews if x['split']=='development' and x['membership_status']=='rejected'])
+    jl(out/'membership-unresolved.jsonl',[x for x in reviews if x['split']=='development' and x['membership_status'] not in {'confirmed','rejected'}])
+    jl(out/'membership-quarantine.jsonl',[x for x in reviews if x['split']=='quarantine'])
     # Opposite outcomes in different dimensions are not contradictory membership labels.
     rels=[]; seen=set()
     for r0 in read(HERE/'relation-cases.json')['rows']:
@@ -134,6 +139,8 @@ def build(src,out):
         r['split']='quarantine' if any(rr[c]['split']!='development' for c in r['case_ids']) else 'development'
         r['gold_release']=False;rels.append(r)
     idx(rels)
+    for dimension in sorted({r['dimension'] for r in rels}):
+        jl(out/('relations-'+dimension+'.jsonl'),[r for r in rels if r['dimension']==dimension and r['split']=='development'])
     # Candidate frame: finite family-language-spelling units, NOT sense labels.
     # Three discovery channels independent of production predictions.
     frame={}; excluded=C.Counter()
@@ -200,7 +207,7 @@ def build(src,out):
     jl(out/'prior-diagnostic-assertions.jsonl',[{'original':x,'status':'not_reviewed_in_stage32','scope':'prior_audit_assertion_not_gold'} for x in old])
     jl(out/'source-status-ledger.jsonl',ledger);jl(out/'reviewed.jsonl',reviews);jl(out/'relations.jsonl',rels)
     write(out/'evidence-registry.json',sources);jl(out/'candidate-frame.jsonl',frame_rows);jl(out/'probability-review-queue.jsonl',samples)
-    write(out/'conditional-ranking.json',{'pair':ranking,'literal_order_certified':True,'sense_specific_representative_status':'insufficient_evidence','not_gold':True})
+    write(out/'conditional-ranking.json',{'pair':ranking,'literal_order_certified':True,'sense_specific_representative_status':'insufficient_evidence','conditional_hypotheses':[{'hypothesis':'salare has greater literal F than salatura in locked source overlay','status':'confirmed','dimension':'literal_frequency_order'},{'hypothesis':'salatura has greater literal F than salare in locked source overlay','status':'rejected','dimension':'literal_frequency_order'}],'not_gold':True})
     write(out/'source-link-issues.json',link_issues)
     active=[r for r in reviews if r['split']=='development']; ar=[r for r in rels if r['split']=='development']
     coverage={}
