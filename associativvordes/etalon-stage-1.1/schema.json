@@ -1,0 +1,955 @@
+{
+  "$defs": {
+    "archived_family_labels": {
+      "properties": {
+        "id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "mapped_current_family_id": {
+          "pattern": "^(et11:|src:)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_family_id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "locator",
+        "source_family_id",
+        "mapped_current_family_id",
+        "status"
+      ],
+      "type": "object"
+    },
+    "correspondences": {
+      "properties": {
+        "family_label_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "form": {
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "lexeme_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "sense_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "locator",
+        "family_label_id",
+        "lexeme_id",
+        "sense_id",
+        "form",
+        "status"
+      ],
+      "type": "object"
+    },
+    "decisions": {
+      "properties": {
+        "correction_status": {
+          "type": "string"
+        },
+        "exclusion_class": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gold_label": {
+          "type": "null"
+        },
+        "id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "membership_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "source_status": {
+          "type": "string"
+        },
+        "working_decision": {
+          "enum": [
+            "working_included",
+            "excluded_from_working_register"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "locator",
+        "membership_id",
+        "working_decision",
+        "source_status",
+        "correction_status",
+        "reason",
+        "gold_label",
+        "exclusion_class"
+      ],
+      "type": "object"
+    },
+    "elements": {
+      "properties": {
+        "form": {
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "kind": {
+          "type": "null"
+        },
+        "kind_status": {
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "meaning": {
+          "type": "string"
+        },
+        "normative_acceptance": {
+          "type": "string"
+        },
+        "previous_labels": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "reported_kind": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "locator",
+        "form",
+        "meaning",
+        "kind",
+        "reported_kind",
+        "kind_status",
+        "normative_acceptance",
+        "previous_labels"
+      ],
+      "type": "object"
+    },
+    "evidence": {
+      "properties": {
+        "id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "citation_assertion",
+            "documented_chain"
+          ],
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "membership_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "verification": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "locator",
+        "membership_id",
+        "kind",
+        "verification"
+      ],
+      "type": "object"
+    },
+    "families": {
+      "properties": {
+        "element_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "languages": {
+          "items": {
+            "enum": [
+              "en",
+              "de",
+              "fr",
+              "es",
+              "it",
+              "ru"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "meaning": {
+          "type": "string"
+        },
+        "ordinal": {
+          "type": "integer"
+        },
+        "repository_family_alias_candidate": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_family_id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "locator",
+        "source_family_id",
+        "ordinal",
+        "element_id",
+        "meaning",
+        "languages",
+        "status",
+        "repository_family_alias_candidate"
+      ],
+      "type": "object"
+    },
+    "form_assertions": {
+      "properties": {
+        "example_membership_ids": {
+          "items": {
+            "pattern": "^(et11:|src:)",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "family_label_id": {
+          "pattern": "^(et11:|src:)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "raw": {
+          "type": "object"
+        },
+        "status": {
+          "type": "string"
+        },
+        "unresolved_source_record_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "locator",
+        "family_label_id",
+        "raw",
+        "example_membership_ids",
+        "unresolved_source_record_ids",
+        "status"
+      ],
+      "type": "object"
+    },
+    "frequency_aggregates": {
+      "properties": {
+        "id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "membership_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "previous_ipm": {
+          "type": "string"
+        },
+        "recomputed": {
+          "properties": {
+            "F_max": {
+              "type": "number"
+            },
+            "F_min": {
+              "type": "number"
+            },
+            "categories": {
+              "type": "object"
+            },
+            "scope": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "F_min",
+            "F_max",
+            "categories",
+            "scope"
+          ],
+          "type": "object"
+        },
+        "sense_frequency": {
+          "type": "null"
+        },
+        "source_F_max": {
+          "type": "string"
+        },
+        "source_F_min": {
+          "type": "string"
+        },
+        "source_ipm": {
+          "type": "string"
+        },
+        "source_ipm_scope": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "locator",
+        "membership_id",
+        "source_ipm",
+        "previous_ipm",
+        "source_F_min",
+        "source_F_max",
+        "source_ipm_scope",
+        "recomputed",
+        "sense_frequency"
+      ],
+      "type": "object"
+    },
+    "frequency_records": {
+      "properties": {
+        "category": {
+          "enum": [
+            "subtitles",
+            "normative",
+            "web",
+            "mixed"
+          ],
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "included_in_source_registry": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ipm": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ipm_max": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ipm_min": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lexeme_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "lookup_form": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lookup_method": {
+          "type": "string"
+        },
+        "membership_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "raw": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "scope": {
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "observed",
+            "observed_zero",
+            "truncated_absence",
+            "unavailable",
+            "uncertain"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "locator",
+        "lexeme_id",
+        "membership_id",
+        "source_id",
+        "category",
+        "ipm",
+        "ipm_min",
+        "ipm_max",
+        "status",
+        "lookup_form",
+        "lookup_method",
+        "scope",
+        "raw",
+        "included_in_source_registry"
+      ],
+      "type": "object"
+    },
+    "identifier_registry": {
+      "properties": {
+        "canonical_id": {
+          "type": "null"
+        },
+        "family_label_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "identity_status": {
+          "type": "string"
+        },
+        "lemma_id": {
+          "type": "null"
+        },
+        "lexeme_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "membership_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "sense_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "lexeme_id",
+        "sense_id",
+        "membership_id",
+        "family_label_id",
+        "canonical_id",
+        "lemma_id",
+        "identity_status",
+        "locator"
+      ],
+      "type": "object"
+    },
+    "issues": {
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        }
+      },
+      "required": [
+        "id",
+        "locator",
+        "code"
+      ],
+      "type": "object"
+    },
+    "lexemes": {
+      "properties": {
+        "canonical_id": {
+          "type": "null"
+        },
+        "id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "identity_status": {
+          "type": "string"
+        },
+        "language": {
+          "enum": [
+            "en",
+            "de",
+            "fr",
+            "es",
+            "it",
+            "ru"
+          ],
+          "type": "string"
+        },
+        "lemma_candidate": {
+          "type": "string"
+        },
+        "lemma_id": {
+          "type": "null"
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "lookup_forms": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "original_spelling": {
+          "type": "string"
+        },
+        "pos": {
+          "type": "string"
+        },
+        "source_record_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "locator",
+        "source_record_id",
+        "language",
+        "original_spelling",
+        "lemma_candidate",
+        "lookup_forms",
+        "pos",
+        "canonical_id",
+        "lemma_id",
+        "identity_status"
+      ],
+      "type": "object"
+    },
+    "locator": {
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "file"
+      ],
+      "type": "object"
+    },
+    "memberships": {
+      "properties": {
+        "correspondence_id": {
+          "pattern": "^(et11:|src:)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "items": {
+            "pattern": "^(et11:|src:)",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "family_id": {
+          "pattern": "^(et11:|src:)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "family_label_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "lexeme_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "model_id": {
+          "pattern": "^(et11:|src:)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "enum": [
+            "representative",
+            "member",
+            "base",
+            "unassigned",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scientific_label": {
+          "type": "null"
+        },
+        "sense_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "source_status": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "working_included",
+            "excluded_from_working_register"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "locator",
+        "family_label_id",
+        "family_id",
+        "lexeme_id",
+        "sense_id",
+        "correspondence_id",
+        "model_id",
+        "evidence_ids",
+        "status",
+        "source_status",
+        "role",
+        "scientific_label"
+      ],
+      "type": "object"
+    },
+    "models": {
+      "properties": {
+        "family_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "language": {
+          "enum": [
+            "en",
+            "de",
+            "fr",
+            "es",
+            "it",
+            "ru"
+          ],
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "source_model_id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "locator",
+        "family_id",
+        "language",
+        "source_model_id",
+        "status"
+      ],
+      "type": "object"
+    },
+    "representatives": {
+      "properties": {
+        "basis": {
+          "type": "string"
+        },
+        "candidate_membership_ids": {
+          "items": {
+            "pattern": "^(et11:|src:)",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "membership_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "model_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "unique_by_recomputed_F",
+            "provisional_or_conflicting"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "locator",
+        "model_id",
+        "membership_id",
+        "candidate_membership_ids",
+        "basis",
+        "status"
+      ],
+      "type": "object"
+    },
+    "senses": {
+      "properties": {
+        "gloss": {
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "lexeme_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "locator",
+        "lexeme_id",
+        "gloss",
+        "status"
+      ],
+      "type": "object"
+    },
+    "source_rows": {
+      "properties": {
+        "id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "membership_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "raw": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "locator",
+        "membership_id",
+        "raw"
+      ],
+      "type": "object"
+    },
+    "sources": {
+      "properties": {
+        "id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "document",
+            "frequency_list",
+            "dictionary_edition",
+            "cited_url",
+            "unparsed_citation"
+          ],
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        }
+      },
+      "required": [
+        "id",
+        "locator",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "visible_entries": {
+      "properties": {
+        "id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "ipm": {
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "membership_id": {
+          "pattern": "^(et11:|src:)",
+          "type": "string"
+        },
+        "partial": {
+          "type": "boolean"
+        },
+        "role": {
+          "enum": [
+            "base",
+            "representative"
+          ],
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "locator",
+        "membership_id",
+        "text",
+        "ipm",
+        "partial",
+        "role"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Interal etalon stage 1.1 normalized entity schemas",
+  "x-files": [
+    "archived_family_labels",
+    "correspondences",
+    "decisions",
+    "elements",
+    "evidence",
+    "families",
+    "form_assertions",
+    "frequency_aggregates",
+    "frequency_records",
+    "identifier_registry",
+    "issues",
+    "lexemes",
+    "memberships",
+    "models",
+    "representatives",
+    "senses",
+    "source_rows",
+    "sources",
+    "visible_entries"
+  ]
+}

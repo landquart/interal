@@ -1,0 +1,39 @@
+name: Validate etalon stage 1.1
+on:
+  push:
+    branches: [etalon-stage-1.1-20261129]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/etalon-stage-1.1
+            associativvordes/frequency lists
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify payload and repeat import
+        run: |
+          set -euo pipefail
+          S=associativvordes/etalon-stage-1.1
+          W="$RUNNER_TEMP/etalon"
+          python "$S/assemble.py" "$S" "$W"
+          python "$S/build.py" "$W/Interal_etalon_140_updated_ipm.docx" "$W/rebuilt" --work "$W/work"
+          cmp "$W/database/SHA256SUMS.json" "$W/rebuilt/SHA256SUMS.json"
+          ETALON_WORK="$W/work" ETALON_DB="$W/rebuilt" python -m unittest discover -s "$S" -p 'test_*.py' -v
+      - name: Check frequency lists against pinned raw blobs
+        run: |
+          S=associativvordes/etalon-stage-1.1
+          W="$RUNNER_TEMP/etalon"
+          python "$S/audit_corpora.py" --repo "$GITHUB_WORKSPACE" --database "$W/rebuilt" --report "$W/corpus-audit.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: etalon-stage-11-corpus-audit
+          path: ${{ runner.temp }}/etalon/corpus-audit.json
+          if-no-files-found: warn
