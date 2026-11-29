@@ -66,7 +66,7 @@ def main(raw,db,out):
         identity_ok=bool(cur and identity(r,cur))
         gloss_ok=bool(cur and norm(r['gloss'])==norm(cur['sense']))
         old_family_ok=bool(cur and r['family'] in (cur['family'],cur['old_family']))
-        qualified=r['qualification']!='False'
+        qualified=r['qualification']!='False' or r['check']!='exact_numbered_gloss_and_one_unqualified_anchor_passage'
         citation_ok=bool(cur and (r['article'] in cur['matching_gloss_refs'] or r['article'] in cur['same_pos_refs']))
         exact=bool(identity_ok and gloss_ok and old_family_ok and m and r['sense_index'].isdigit() and r['gloss'] and r['etymology'])
         if not exact: issue(rid,'archived_quotation_not_exactly_linked',names[2],i)
