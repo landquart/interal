@@ -1,0 +1,59 @@
+name: Associative index stage 3.1 work partition
+on:
+  pull_request:
+    branches:
+      - audit/associative-index-stage-2.3-20261130
+    paths:
+      - 'audit/associative-index-stage-3.1/**'
+      - '.github/workflows/associative-index-stage-31.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  partition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          sparse-checkout: |
+            audit/associative-index-stage-2.1
+            audit/associative-index-stage-2.2
+            audit/associative-index-stage-2.3
+            audit/associative-index-stage-3.1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore exact verified checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          python audit/associative-index-stage-3.1/restore.py "$RUNNER_TEMP/etalon"
+      - name: Verify and split all records twice
+        run: |
+          S=audit/associative-index-stage-3.1
+          python "$S/split.py" --checkpoint "$RUNNER_TEMP/etalon" --output "$RUNNER_TEMP/partition"
+          python "$S/split.py" --checkpoint "$RUNNER_TEMP/etalon" --output "$RUNNER_TEMP/repeat"
+          diff -qr "$RUNNER_TEMP/partition" "$RUNNER_TEMP/repeat"
+          if test -f "$S/test_split.py"; then
+            python -m unittest discover -s "$S" -p 'test_*.py' -v
+          fi
+          if test -d "$S/results"; then
+            for f in "$S"/results/*.json; do cmp "$f" "$RUNNER_TEMP/partition/$(basename "$f")"; done
+          fi
+      - name: Record only working split reports (no hidden test labels)
+        run: |
+          python - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'partition'
+          for n in ('manifest.json','profiles.json','overlaps.json','exposure-audit.json','statistics.json','ownership-summary.json','SHA256SUMS.json'):
+              print('BEGIN_RESULT '+n)
+              print(json.dumps(json.loads((p/n).read_text()),ensure_ascii=False,separators=(',',':')))
+              print('END_RESULT '+n)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage-31-working-partitions
+          path: ${{ runner.temp }}/partition/
