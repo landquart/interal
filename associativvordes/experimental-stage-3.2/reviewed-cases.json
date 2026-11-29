@@ -1117,6 +1117,54 @@
       "dependency_group": "Shansky/Bobrova; Ozhegov definitions",
       "source_bytes_sha256": null,
       "receipt_status": "public dictionary text inspected; paraphrased facts, not byte archive"
+    },
+    "en-free": {
+      "publisher": "Etymonline",
+      "url": "https://www.etymonline.com/word/free",
+      "article": "free",
+      "locator": "Origin and history",
+      "fact": "Old English freo, Germanic *friaz, PIE *pri- love; sense not in bondage.",
+      "edition": "Online edition; exact revision not disclosed",
+      "consulted": "2026-11-30",
+      "dependency_group": "Etymonline",
+      "source_bytes_sha256": null,
+      "receipt_status": "public dictionary text inspected; paraphrased facts, not byte archive"
+    },
+    "en-death": {
+      "publisher": "Etymonline",
+      "url": "https://www.etymonline.com/word/death",
+      "article": "death",
+      "locator": "Origin and history",
+      "fact": "Old English deaþ, Germanic *dauthuz, verbal stem *dau-, possibly PIE *dheu-.",
+      "edition": "Online edition; exact revision not disclosed",
+      "consulted": "2026-11-30",
+      "dependency_group": "Etymonline",
+      "source_bytes_sha256": null,
+      "receipt_status": "public dictionary text inspected; paraphrased facts, not byte archive"
+    },
+    "en-bread": {
+      "publisher": "Etymonline",
+      "url": "https://www.etymonline.com/word/bread",
+      "article": "bread",
+      "locator": "Origin and history",
+      "fact": "Old English bread; competing Germanic leavening vs fragment etymologies, neither establishes panis branch; food sense.",
+      "edition": "Online edition; exact revision not disclosed",
+      "consulted": "2026-11-30",
+      "dependency_group": "Etymonline",
+      "source_bytes_sha256": null,
+      "receipt_status": "public dictionary text inspected; paraphrased facts, not byte archive"
+    },
+    "en-pantry": {
+      "publisher": "Etymonline",
+      "url": "https://www.etymonline.com/word/bread",
+      "article": "pantry",
+      "locator": "Entries linking to bread: pantry",
+      "fact": "Linked entry pantry: Anglo-French panetrie, Medieval Latin panataria, Latin panis; modern storage closet.",
+      "edition": "Online edition; exact revision not disclosed",
+      "consulted": "2026-11-30",
+      "dependency_group": "Etymonline",
+      "source_bytes_sha256": null,
+      "receipt_status": "public dictionary text inspected; paraphrased facts, not byte archive"
     }
   },
   "rows": [
@@ -3964,6 +4012,132 @@
       "reason": "Place name etymology, not Latin voice; deeper name explanations do not affect exclusion.",
       "source_membership_id": null,
       "difficulty": "hard",
+      "claim_kind": "membership_and_correspondence",
+      "role": "development_diagnostic",
+      "review": "single_agent_source_review; not independent expert gold"
+    },
+    {
+      "id": "et32:case:090",
+      "family_id": "et11:family:liber",
+      "language": "en",
+      "lemma": "free",
+      "pos": "adjective",
+      "sense": "not in bondage",
+      "sense_key": "free:adjective:not in bondage",
+      "lexical_head_scope": "free:adjective:not in bondage",
+      "proposed_correspondence": "free",
+      "morphological_analysis": "inherited Germanic base",
+      "etymological_path": "Old English freo < Germanic *friaz < PIE *pri-",
+      "membership_status": "rejected",
+      "correspondence_status": "inadmissible",
+      "proposed_model": null,
+      "classes": [
+        10,
+        13,
+        14
+      ],
+      "origin": "semantic_contrast_dictionary",
+      "evidence": [
+        "en-free",
+        "en-liberty"
+      ],
+      "reason": "Same meaning, different documented inherited base and no liber correspondence.",
+      "source_membership_id": null,
+      "difficulty": "ordinary",
+      "claim_kind": "membership_and_correspondence",
+      "role": "development_diagnostic",
+      "review": "single_agent_source_review; not independent expert gold"
+    },
+    {
+      "id": "et32:case:091",
+      "family_id": "et11:family:mor",
+      "language": "en",
+      "lemma": "death",
+      "pos": "noun",
+      "sense": "cessation of life",
+      "sense_key": "death:noun:cessation of life",
+      "lexical_head_scope": "death:noun:cessation of life",
+      "proposed_correspondence": "death",
+      "morphological_analysis": "Germanic verbal stem + suffix",
+      "etymological_path": "OE deaþ < Germanic *dauthuz",
+      "membership_status": "rejected",
+      "correspondence_status": "inadmissible",
+      "proposed_model": null,
+      "classes": [
+        10,
+        13,
+        14
+      ],
+      "origin": "semantic_contrast_dictionary",
+      "evidence": [
+        "en-death",
+        "en-mortal"
+      ],
+      "reason": "Same semantic domain, attested Germanic formation different from mort-.",
+      "source_membership_id": null,
+      "difficulty": "ordinary",
+      "claim_kind": "membership_and_correspondence",
+      "role": "development_diagnostic",
+      "review": "single_agent_source_review; not independent expert gold"
+    },
+    {
+      "id": "et32:case:092",
+      "family_id": "et11:family:pan",
+      "language": "en",
+      "lemma": "bread",
+      "pos": "noun",
+      "sense": "baked grain food",
+      "sense_key": "bread:noun:baked grain food",
+      "lexical_head_scope": "bread:noun:baked grain food",
+      "proposed_correspondence": "bread",
+      "morphological_analysis": "inherited Germanic; deeper analysis disputed",
+      "etymological_path": "OE bread < Germanic; leavening or fragment theory",
+      "membership_status": "insufficient_evidence",
+      "correspondence_status": "inadmissible",
+      "proposed_model": null,
+      "classes": [
+        10,
+        13,
+        14
+      ],
+      "origin": "semantic_contrast_dictionary",
+      "evidence": [
+        "en-bread"
+      ],
+      "reason": "Proposed panis correspondence unsupported; deeper path disputed, hold membership.",
+      "source_membership_id": null,
+      "difficulty": "ordinary",
+      "claim_kind": "membership_and_correspondence",
+      "role": "development_diagnostic",
+      "review": "single_agent_source_review; not independent expert gold"
+    },
+    {
+      "id": "et32:case:093",
+      "family_id": "et11:family:pan",
+      "language": "en",
+      "lemma": "pantry",
+      "pos": "noun",
+      "sense": "food storage closet",
+      "sense_key": "pantry:noun:food storage closet",
+      "lexical_head_scope": "pantry:noun:food storage closet",
+      "proposed_correspondence": "pan",
+      "morphological_analysis": "historical panataria/panetrie",
+      "etymological_path": "Latin panis > Medieval Latin panataria > Anglo-French panetrie",
+      "membership_status": "confirmed",
+      "correspondence_status": "admissible",
+      "proposed_model": null,
+      "classes": [
+        10,
+        13,
+        14
+      ],
+      "origin": "semantic_contrast_dictionary",
+      "evidence": [
+        "en-pantry"
+      ],
+      "reason": "Documented bread-room to storage sense; historical semantic link.",
+      "source_membership_id": null,
+      "difficulty": "ordinary",
       "claim_kind": "membership_and_correspondence",
       "role": "development_diagnostic",
       "review": "single_agent_source_review; not independent expert gold"
