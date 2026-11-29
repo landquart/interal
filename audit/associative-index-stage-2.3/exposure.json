@@ -1,0 +1,859 @@
+{
+  "schema": "interal-stage23-exposure-v1",
+  "source": "Interal_etalon_stage_1_2_checkpoint_1.zip",
+  "source_sha256": "5d58facbab1bf7e196ea927e01ad0bdbb11224e7a69254b7e5e2babbb779f511",
+  "source_record": "database.tar.xz/rebuilt/elements.jsonl",
+  "fields_read_for_ledger": [
+    "id",
+    "form"
+  ],
+  "policy": "No family is certified untouched. All 140 appeared in earlier transcription/validation, which alone is not proof of algorithm tuning. Known diagnostic families excluded; historical route/alias overlap quarantined; others pending full historical exposure audit. No test split is assigned here. Stage 3 must reconcile aliases, historical 180-family work, v6 replay and earlier diagnostic/repair commits before selecting independent test families. Any family whose correct answers informed development or diagnostics is excluded.",
+  "aliases_to_resolve": [
+    "pede",
+    "nat",
+    "script"
+  ],
+  "rows": [
+    {
+      "id": "et11:element:manu",
+      "form": "manu",
+      "status": "historical_overlap_quarantine",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:ocul",
+      "form": "ocul",
+      "status": "historical_overlap_quarantine",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:regul",
+      "form": "regul",
+      "status": "development_excluded",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:ped",
+      "form": "ped",
+      "status": "historical_overlap_quarantine",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:inter",
+      "form": "inter",
+      "status": "historical_overlap_quarantine",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:scrib",
+      "form": "scrib",
+      "status": "development_excluded",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:duc",
+      "form": "duc",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:aud",
+      "form": "aud",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:mov",
+      "form": "mov",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:sent",
+      "form": "sent",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:mor",
+      "form": "mor",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:aper",
+      "form": "aper",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:ven",
+      "form": "ven",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:fac",
+      "form": "fac",
+      "status": "development_excluded",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:vid",
+      "form": "vid",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:ag",
+      "form": "ag",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:alter",
+      "form": "alter",
+      "status": "historical_overlap_quarantine",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:anim",
+      "form": "anim",
+      "status": "development_excluded",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:archa",
+      "form": "archa",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:arm",
+      "form": "arm",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:cardi",
+      "form": "cardi",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:ced",
+      "form": "ced",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:cert",
+      "form": "cert",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:civ",
+      "form": "civ",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:clam",
+      "form": "clam",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:clud",
+      "form": "clud",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:cogn",
+      "form": "cogn",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:corp",
+      "form": "corp",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:cre",
+      "form": "cre",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:cred",
+      "form": "cred",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:cresc",
+      "form": "cresc",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:curr",
+      "form": "curr",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:cur",
+      "form": "cur",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:da",
+      "form": "da",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:deb",
+      "form": "deb",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:decid",
+      "form": "decid",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:dent",
+      "form": "dent",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:derm",
+      "form": "derm",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:dic",
+      "form": "dic",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:dign",
+      "form": "dign",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:doc",
+      "form": "doc",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:dorm",
+      "form": "dorm",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:err",
+      "form": "err",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:exist",
+      "form": "exist",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:ferr",
+      "form": "ferr",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:fin",
+      "form": "fin",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:flex",
+      "form": "flex",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:flu",
+      "form": "flu",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:form",
+      "form": "form",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:frag",
+      "form": "frag",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:fund",
+      "form": "fund",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:grad",
+      "form": "grad",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:grat",
+      "form": "grat",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:habit",
+      "form": "habit",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:hered",
+      "form": "hered",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:hetero",
+      "form": "hetero",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:homo",
+      "form": "homo",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:jac",
+      "form": "jac",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:judic",
+      "form": "judic",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:jur",
+      "form": "jur",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:labor",
+      "form": "labor",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:leg",
+      "form": "leg",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:liber",
+      "form": "liber",
+      "status": "historical_overlap_quarantine",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:lig",
+      "form": "lig",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:loc",
+      "form": "loc",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:lud",
+      "form": "lud",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:lumin",
+      "form": "lumin",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:med",
+      "form": "med",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:memor",
+      "form": "memor",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:mer",
+      "form": "mer",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:ment",
+      "form": "ment",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:merc",
+      "form": "merc",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:micr",
+      "form": "micr",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:mir",
+      "form": "mir",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:mod",
+      "form": "mod",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:mon",
+      "form": "mon",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:nasc",
+      "form": "nasc",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:nav",
+      "form": "nav",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:neg",
+      "form": "neg",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:neur",
+      "form": "neur",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:nomin",
+      "form": "nomin",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:numer",
+      "form": "numer",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:nutr",
+      "form": "nutr",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:ordin",
+      "form": "ordin",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:pac",
+      "form": "pac",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:pat",
+      "form": "pat",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:pend",
+      "form": "pend",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:plic",
+      "form": "plic",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:pon",
+      "form": "pon",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:port",
+      "form": "port",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:prem",
+      "form": "prem",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:prob",
+      "form": "prob",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:pugn",
+      "form": "pugn",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:pur",
+      "form": "pur",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:quis",
+      "form": "quis",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:radi",
+      "form": "radi",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:radic",
+      "form": "radic",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:rat",
+      "form": "rat",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:reg",
+      "form": "reg",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:rid",
+      "form": "rid",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:rup",
+      "form": "rup",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:sal",
+      "form": "sal",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:salv",
+      "form": "salv",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:san",
+      "form": "san",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:sec",
+      "form": "sec",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:sed",
+      "form": "sed",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:sequ",
+      "form": "sequ",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:serv",
+      "form": "serv",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:sign",
+      "form": "sign",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:simil",
+      "form": "simil",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:sol",
+      "form": "sol",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:solu",
+      "form": "solu",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:son",
+      "form": "son",
+      "status": "development_excluded",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:spec",
+      "form": "spec",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:spir",
+      "form": "spir",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:st",
+      "form": "st",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:strig",
+      "form": "strig",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:struct",
+      "form": "struct",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:sum",
+      "form": "sum",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:tag",
+      "form": "tag",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:tempor",
+      "form": "tempor",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:ten",
+      "form": "ten",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:tend",
+      "form": "tend",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:terr",
+      "form": "terr",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:tex",
+      "form": "tex",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:trah",
+      "form": "trah",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:tribu",
+      "form": "tribu",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:vac",
+      "form": "vac",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:val",
+      "form": "val",
+      "status": "historical_overlap_quarantine",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:ver",
+      "form": "ver",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:vert",
+      "form": "vert",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:vest",
+      "form": "vest",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:viv",
+      "form": "viv",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:voc",
+      "form": "voc",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:vol",
+      "form": "vol",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:volu",
+      "form": "volu",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:pan",
+      "form": "pan",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:carn",
+      "form": "carn",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:pulmon",
+      "form": "pulmon",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    },
+    {
+      "id": "et11:element:ren",
+      "form": "ren",
+      "status": "pending_exposure_audit",
+      "holdout_eligible": false
+    }
+  ],
+  "count": 140
+}
