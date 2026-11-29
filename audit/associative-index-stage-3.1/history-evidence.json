@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "scope": "Positive evidence only; absence of a match is not proof of no earlier use. Source transcription/review is not evidence that an algorithm was tuned. All 140 source answers are accessible in prior repository history and checkpoint, so no technical blind holdout.",
+  "sources": [
+    {
+      "sha": "e924caed1e6944ef286ecb15d41b916214033267",
+      "path": "scripts/build-associative-exhaustive-family-index.mjs",
+      "classification": "known_special_rules",
+      "forms": [
+        "inter",
+        "ocul",
+        "regul",
+        "alter",
+        "pede",
+        "manu",
+        "liber"
+      ],
+      "why": "VERIFIED_SEEDS and CONTROL_WORDS; exact control overrides."
+    },
+    {
+      "sha": "e924caed1e6944ef286ecb15d41b916214033267",
+      "path": "associativvordes/js/associative-family-registry.js",
+      "blob": "042e2bdf9582acf7d2d9c33a832d178e26147446",
+      "classification": "known_special_rules",
+      "forms": [
+        "inter",
+        "ocul",
+        "regul",
+        "alter",
+        "pede"
+      ],
+      "why": "VERIFIED_ROOT_FAMILIES and explicit aliases."
+    },
+    {
+      "sha": "e924caed1e6944ef286ecb15d41b916214033267",
+      "path": "tests/associative-family-production.test.mjs",
+      "blob": "0d1271a40a91032a09c4897f2ca43f920381b9e4",
+      "classification": "known_test_controls",
+      "forms": [
+        "pede",
+        "ocul",
+        "alter",
+        "liber"
+      ],
+      "why": "Explicit controls pedicure, monocle, alter/altru and liberty; latter is identity test, not membership proof."
+    },
+    {
+      "sha": "1c04d9ae48d079b56b6c37f854f96280b1915a10",
+      "path": "docs/associative-family-v6.md",
+      "blob": "7d1abe80e07725a467f744e464c678c28fd562d6",
+      "classification": "known_or_related_v6_controls",
+      "forms": [
+        "ped",
+        "creat",
+        "observ",
+        "loc",
+        "nat",
+        "inter",
+        "act",
+        "fac",
+        "tract",
+        "form",
+        "val",
+        "system"
+      ],
+      "why": "Documented canonical/head/realization decisions and golden controls (fact/tract and information/nonformal). Match only current forms or explicit historical aliases; unresolved forms remain logged."
+    },
+    {
+      "sha": "fff796bade7cf4f190eada671c1d9b1ffa8a03e1",
+      "path": "associativvordes/etalon-stage-1.2/independent_decisions.json",
+      "classification": "known_independent_review_used_in_audit",
+      "forms": [
+        "fac"
+      ],
+      "why": "Two independently restored members cited in stage 2 audits. No model resolution."
+    },
+    {
+      "sha": "3bde1d7225149885f05d4a3787c1b8dd1ae08e71",
+      "path": "audit/associative-index-stage-2.2/DIAGNOSTICS.md",
+      "classification": "known_diagnostic_controls",
+      "forms": [
+        "anim",
+        "fac",
+        "regul",
+        "scrib",
+        "son",
+        "trans",
+        "tion"
+      ],
+      "why": "Explicit linguistic/morphological controls. Actual family overlap checked by machine data."
+    },
+    {
+      "sha": "00019e5d696566ba8fe135a08c8f024605453898",
+      "path": "audit/associative-index-stage-2.3/diagnostics.json",
+      "classification": "known_diagnostic_controls",
+      "forms": [
+        "anim",
+        "regul",
+        "scrib",
+        "son",
+        "fac"
+      ],
+      "why": "Documented probes and previous known diagnostic exposure."
+    },
+    {
+      "sha": "00019e5d696566ba8fe135a08c8f024605453898",
+      "path": "audit/associative-index-stage-2.3/exposure.json",
+      "classification": "prior_quarantine",
+      "forms": [
+        "alter",
+        "ped",
+        "ocul",
+        "manu",
+        "liber",
+        "inter",
+        "val",
+        "nat",
+        "script"
+      ],
+      "why": "Previous exposure quarantine; IDs/form list checked against actual machine snapshot, not used as source of family identity."
+    },
+    {
+      "sha": "61ebfc676c3d3c8f214418941b35562df3f0ec09",
+      "path": "audit/associative-family-v5/sonus-language-decisions.json",
+      "classification": "known_manual_repair",
+      "forms": [
+        "son",
+        "sonus"
+      ],
+      "why": "Stage 2.1 inspected documented separation of son/sons from sound family; locator referenced in prior audit."
+    },
+    {
+      "sha": "e924caed1e6944ef286ecb15d41b916214033267",
+      "path": "audit/associative-family-v5/manual-case-decisions.json",
+      "classification": "known_manual_repair",
+      "forms": [
+        "liber"
+      ],
+      "why": "Stage 2.1 identified repair of bark vs freedom."
+    }
+  ],
+  "other_history": "Full historical 180-family work, inaccessible older conversations and every prior model output cannot be certified from repository snapshots. Stage 2.1 refs.tsv contains pinned relevant historical branch tips; targeted scan records explicit family/element fields and test literals without treating every lexical occurrence as label exposure."
+}
