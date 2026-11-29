@@ -164,6 +164,59 @@
       "result": "pass"
     }
   },
+  "complete_german_morphynet_derivation": {
+    "artifact": {
+      "bytes": 1057628,
+      "format": "morphynet_derivation",
+      "id": "MorphyNet:deu.derivational.v1",
+      "language": "deu",
+      "license": "CC-BY-SA-3.0",
+      "path": "MorphyNet/deu/deu.derivational.v1.tsv",
+      "resource": "derivation",
+      "revision": "378144f64df58c78db5245af19d16a511ccecf3a",
+      "sha256": "21a5fb2432e14fd995cc3ce1b44fef0f975c25c2e8368232df006395cf97033c",
+      "source": "MorphyNet",
+      "url": "https://raw.githubusercontent.com/kbatsuren/MorphyNet/378144f64df58c78db5245af19d16a511ccecf3a/deu/deu.derivational.v1.tsv"
+    },
+    "byte_identical": true,
+    "normalized_relation_views": 29381,
+    "output_hashes": {
+      "ef7d9c603f3995877245af587f19d19ae44c755aa2b541bce492d607906f2249/conflicts.ndjson": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ef7d9c603f3995877245af587f19d19ae44c755aa2b541bce492d607906f2249/manifest.json": "1338054ce85db90848742e3165149a11a35ff7ca287c01e4adf10b6c22dcf21c",
+      "ef7d9c603f3995877245af587f19d19ae44c755aa2b541bce492d607906f2249/normalized-relations.ndjson": "52357159cb02ea4959cb913da2c148deeacd7907ecb77e25ba423b15a7f3cf3e",
+      "ef7d9c603f3995877245af587f19d19ae44c755aa2b541bce492d607906f2249/quarantine.ndjson": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ef7d9c603f3995877245af587f19d19ae44c755aa2b541bce492d607906f2249/records.ndjson.gz": "956b89b55d8120eafcb11ecf260c42e5d986521c8fe2b6b97f367dd68134c9a9",
+      "ef7d9c603f3995877245af587f19d19ae44c755aa2b541bce492d607906f2249/relation-evidence.ndjson": "e6fcd1854281c1adba103e77e6af6cef7426efe61da426baa8fd89863c613122"
+    },
+    "runs": {
+      "a": {
+        "elapsed_s": 2.7892,
+        "exit": 0,
+        "peak_rss_kib": 24044
+      },
+      "b": {
+        "elapsed_s": 2.54,
+        "exit": 0,
+        "peak_rss_kib": 24040
+      }
+    },
+    "source_records": {
+      "accepted": 29381,
+      "artifact": "MorphyNet:deu.derivational.v1",
+      "blank": 0,
+      "claims": 29381,
+      "comments": 0,
+      "duplicates": 0,
+      "headers": 0,
+      "inflections": 0,
+      "language": "de",
+      "read": 29381,
+      "rejected": 0,
+      "source": "MorphyNet",
+      "unresolved_references": 0,
+      "unresolved_secondary": 0
+    }
+  },
   "evidence_graph_replays": {
     "byte_identical": true,
     "runs": {
@@ -250,6 +303,25 @@
     "full_count": 735,
     "full_sha256": "3f55d4180da2ad587245b50f93dc3d85acbaae3cbc115f2fff8e900bdd7ddec9",
     "selected_count": 42
+  },
+  "v5_source_run_artifacts": {
+    "run_id": 35647932153,
+    "visible": [
+      {
+        "digest": "sha256:1eab4a5d97e466fd832df614bbedb879a3b39f241dcda781d5d595f63045a5fe",
+        "expired": false,
+        "id": 10664855834,
+        "name": "associative-family-v5-input-lock",
+        "size_in_bytes": 690
+      }
+    ]
+  },
+  "v6_catalog": {
+    "families": 19,
+    "production_enabled": false,
+    "realization_schema_version": 1,
+    "schema_version": 6,
+    "sha256": "8e8717ec2737b2b63e75af942036251228bba1dc468f525370f774b36a6f352f"
   },
   "versioned_data_bytes": {
     "family-index-v5": 720895274,
