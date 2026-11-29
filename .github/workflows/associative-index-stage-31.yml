@@ -22,6 +22,17 @@ jobs:
             audit/associative-index-stage-2.2
             audit/associative-index-stage-2.3
             audit/associative-index-stage-3.1
+      - uses: actions/checkout@v4
+        with:
+          ref: 4a13ffe867e5b9d2a11ecc761e00179ea61625b1
+          path: history-registry
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /audit/associative-history-registry/COVERAGE.json
+            /audit/associative-history-registry/SOURCE-OBSERVATION-REPLAY.json
+            /audit/associative-history-registry/snapshots/sha256-fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374.json
+            /audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json
+            /audit/associative-national-correspondences/NATIONAL-CORRESPONDENCE-REGISTRY.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -31,12 +42,19 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
           python audit/associative-index-stage-3.1/restore.py "$RUNNER_TEMP/etalon"
+      - name: Audit locked historical structured references
+        run: |
+          S=audit/associative-index-stage-3.1
+          python "$S/scan_history.py" --repo history-registry --output "$RUNNER_TEMP/history.json"
+          python "$S/scan_history.py" --repo history-registry --output "$RUNNER_TEMP/history-repeat.json"
+          cmp "$RUNNER_TEMP/history.json" "$RUNNER_TEMP/history-repeat.json"
       - name: Verify and split all records twice
         run: |
           S=audit/associative-index-stage-3.1
-          python "$S/split.py" --checkpoint "$RUNNER_TEMP/etalon" --output "$RUNNER_TEMP/partition"
-          python "$S/split.py" --checkpoint "$RUNNER_TEMP/etalon" --output "$RUNNER_TEMP/repeat"
+          python "$S/split.py" --checkpoint "$RUNNER_TEMP/etalon" --history-extra "$RUNNER_TEMP/history.json" --output "$RUNNER_TEMP/partition"
+          python "$S/split.py" --checkpoint "$RUNNER_TEMP/etalon" --history-extra "$RUNNER_TEMP/history.json" --output "$RUNNER_TEMP/repeat"
           diff -qr "$RUNNER_TEMP/partition" "$RUNNER_TEMP/repeat"
+          cp "$RUNNER_TEMP/history.json" "$RUNNER_TEMP/partition/history-scan.json"
           if test -f "$S/test_split.py"; then
             python -m unittest discover -s "$S" -p 'test_*.py' -v
           fi
@@ -48,7 +66,7 @@ jobs:
           python - <<'PY'
           import json,os,pathlib
           p=pathlib.Path(os.environ['RUNNER_TEMP'])/'partition'
-          for n in ('manifest.json','profiles.json','overlaps.json','exposure-audit.json','statistics.json','ownership-summary.json','SHA256SUMS.json'):
+          for n in ('manifest.json','profiles.json','overlaps.json','exposure-audit.json','statistics.json','ownership-summary.json','SHA256SUMS.json','history-scan.json'):
               print('BEGIN_RESULT '+n)
               print(json.dumps(json.loads((p/n).read_text()),ensure_ascii=False,separators=(',',':')))
               print('END_RESULT '+n)
