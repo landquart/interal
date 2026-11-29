@@ -1,0 +1,392 @@
+{
+  "version": "3.2-relations-v1",
+  "note": "Hypotheses, not actual predictions of index. Independent dimensions; not membership negatives.",
+  "rows": [
+    {
+      "id": "et32:relation:01",
+      "dimension": "derivation_direction",
+      "case_ids": [
+        "et32:case:021",
+        "et32:case:072"
+      ],
+      "hypothesis": "manual adjective → manually",
+      "status": "confirmed",
+      "classes": [
+        15
+      ],
+      "evidence": [
+        "en-manual",
+        "en-manually"
+      ],
+      "reason": "Documented suffix -ly on adjective.",
+      "origin": "controlled_dictionary_contrast",
+      "role": "development_diagnostic"
+    },
+    {
+      "id": "et32:relation:02",
+      "dimension": "derivation_direction",
+      "case_ids": [
+        "et32:case:021",
+        "et32:case:072"
+      ],
+      "hypothesis": "manually → manual adjective",
+      "status": "rejected",
+      "classes": [
+        15
+      ],
+      "evidence": [
+        "en-manual",
+        "en-manually"
+      ],
+      "reason": "Inverse of documented derivation.",
+      "origin": "controlled_dictionary_contrast",
+      "role": "development_diagnostic"
+    },
+    {
+      "id": "et32:relation:03",
+      "dimension": "model_equivalence",
+      "case_ids": [
+        "et32:case:021",
+        "et32:case:072"
+      ],
+      "hypothesis": "same first model from manu",
+      "status": "confirmed",
+      "classes": [
+        18
+      ],
+      "evidence": [
+        "en-manual",
+        "en-manually"
+      ],
+      "reason": "First significant -al; later -ly does not create first model.",
+      "origin": "controlled_dictionary_contrast",
+      "role": "development_diagnostic"
+    },
+    {
+      "id": "et32:relation:04",
+      "dimension": "model_equivalence",
+      "case_ids": [
+        "et32:case:021",
+        "et32:case:072"
+      ],
+      "hypothesis": "different first models because of -ly",
+      "status": "rejected",
+      "classes": [
+        18
+      ],
+      "evidence": [
+        "en-manual",
+        "en-manually"
+      ],
+      "reason": "Later suffix.",
+      "origin": "controlled_dictionary_contrast",
+      "role": "development_diagnostic"
+    },
+    {
+      "id": "et32:relation:05",
+      "dimension": "model_equivalence",
+      "case_ids": [
+        "et32:case:014",
+        "et32:case:015"
+      ],
+      "hypothesis": "different first models",
+      "status": "confirmed",
+      "classes": [
+        19
+      ],
+      "evidence": [
+        "en-animation",
+        "en-animator"
+      ],
+      "reason": "Explicit methodology example; -ation and -ator.",
+      "origin": "controlled_dictionary_contrast",
+      "role": "development_diagnostic"
+    },
+    {
+      "id": "et32:relation:06",
+      "dimension": "model_equivalence",
+      "case_ids": [
+        "et32:case:014",
+        "et32:case:015"
+      ],
+      "hypothesis": "same first model",
+      "status": "rejected",
+      "classes": [
+        19
+      ],
+      "evidence": [
+        "en-animation",
+        "en-animator"
+      ],
+      "reason": "Distinct first significant suffixes under methodology.",
+      "origin": "controlled_dictionary_contrast",
+      "role": "development_diagnostic"
+    },
+    {
+      "id": "et32:relation:07",
+      "dimension": "inflection",
+      "case_ids": [
+        "et32:case:024"
+      ],
+      "hypothesis": "Sonette is plural of Sonett",
+      "status": "confirmed",
+      "classes": [
+        17
+      ],
+      "evidence": [
+        "de-sonett"
+      ],
+      "reason": "Duden grammar.",
+      "origin": "controlled_dictionary_contrast",
+      "role": "development_diagnostic"
+    },
+    {
+      "id": "et32:relation:08",
+      "dimension": "model_equivalence",
+      "case_ids": [
+        "et32:case:024"
+      ],
+      "hypothesis": "Sonette plural creates separate derivational model",
+      "status": "rejected",
+      "classes": [
+        17
+      ],
+      "evidence": [
+        "de-sonett"
+      ],
+      "reason": "Inflection is not derivation.",
+      "origin": "controlled_dictionary_contrast",
+      "role": "development_diagnostic"
+    },
+    {
+      "id": "et32:relation:09",
+      "dimension": "lexical_identity",
+      "case_ids": [
+        "et32:case:039",
+        "et32:case:040"
+      ],
+      "hypothesis": "son noun and ser verb form son are identical lexemes",
+      "status": "rejected",
+      "classes": [
+        8,
+        21
+      ],
+      "evidence": [
+        "es-son",
+        "es-ser"
+      ],
+      "reason": "Different grammatical identities and histories.",
+      "origin": "controlled_dictionary_contrast",
+      "role": "development_diagnostic"
+    },
+    {
+      "id": "et32:relation:10",
+      "dimension": "inflection",
+      "case_ids": [
+        "et32:case:040"
+      ],
+      "hypothesis": "son is a third-person plural form of ser",
+      "status": "confirmed",
+      "classes": [
+        17,
+        21
+      ],
+      "evidence": [
+        "es-ser"
+      ],
+      "reason": "Conjugation table.",
+      "origin": "controlled_dictionary_contrast",
+      "role": "development_diagnostic"
+    },
+    {
+      "id": "et32:relation:11",
+      "dimension": "lexical_identity",
+      "case_ids": [
+        "et32:case:066",
+        "et32:case:067"
+      ],
+      "hypothesis": "casefolded Formal and formal identify one lexeme",
+      "status": "rejected",
+      "classes": [
+        8,
+        21
+      ],
+      "evidence": [
+        "de-formal-n",
+        "de-formaldehyd",
+        "de-formal-adj"
+      ],
+      "reason": "Chemical noun and adjective have distinct origins.",
+      "origin": "controlled_dictionary_contrast",
+      "role": "development_diagnostic"
+    },
+    {
+      "id": "et32:relation:12",
+      "dimension": "lexical_identity",
+      "case_ids": [
+        "et32:case:024"
+      ],
+      "hypothesis": "Sonett and its plural Sonette have same lemma identity",
+      "status": "confirmed",
+      "classes": [
+        21
+      ],
+      "evidence": [
+        "de-sonett"
+      ],
+      "reason": "Explicit grammatical paradigm.",
+      "origin": "controlled_dictionary_contrast",
+      "role": "development_diagnostic"
+    },
+    {
+      "id": "et32:relation:13",
+      "dimension": "sense_assignment",
+      "case_ids": [
+        "et32:case:038"
+      ],
+      "hypothesis": "RAE salero sense 4 means salt cellar",
+      "status": "rejected",
+      "classes": [
+        9
+      ],
+      "evidence": [
+        "es-salero"
+      ],
+      "reason": "Salt cellar is sense 1; sense 4 grace or charm.",
+      "origin": "controlled_dictionary_contrast",
+      "role": "development_diagnostic"
+    },
+    {
+      "id": "et32:relation:14",
+      "dimension": "sense_assignment",
+      "case_ids": [
+        "et32:case:038"
+      ],
+      "hypothesis": "RAE salero sense 1 means salt cellar",
+      "status": "confirmed",
+      "classes": [
+        9
+      ],
+      "evidence": [
+        "es-salero"
+      ],
+      "reason": "Explicit sense 1.",
+      "origin": "controlled_dictionary_contrast",
+      "role": "development_diagnostic"
+    },
+    {
+      "id": "et32:relation:15",
+      "dimension": "affix_analysis",
+      "case_ids": [
+        "et32:case:045"
+      ],
+      "hypothesis": "pan- is Greek all in panorama",
+      "status": "confirmed",
+      "classes": [
+        5
+      ],
+      "evidence": [
+        "es-panorama"
+      ],
+      "reason": "Dictionary compound analysis.",
+      "origin": "controlled_dictionary_contrast",
+      "role": "development_diagnostic"
+    },
+    {
+      "id": "et32:relation:16",
+      "dimension": "affix_analysis",
+      "case_ids": [
+        "et32:case:045"
+      ],
+      "hypothesis": "pan- in panorama is bread root",
+      "status": "rejected",
+      "classes": [
+        5
+      ],
+      "evidence": [
+        "es-panorama"
+      ],
+      "reason": "Greek pan-, not Spanish pan from panis.",
+      "origin": "controlled_dictionary_contrast",
+      "role": "development_diagnostic"
+    },
+    {
+      "id": "et32:relation:17",
+      "dimension": "etymological_path",
+      "case_ids": [
+        "et32:case:073"
+      ],
+      "hypothesis": "exact immediate donor of Russian паника is established uniquely",
+      "status": "conflicting_information",
+      "classes": [
+        10
+      ],
+      "evidence": [
+        "ru-panika-sh",
+        "ru-panika-va"
+      ],
+      "reason": "Sources differ on donor; both agree on Greek Pan.",
+      "origin": "controlled_dictionary_contrast",
+      "role": "development_diagnostic"
+    },
+    {
+      "id": "et32:relation:18",
+      "dimension": "model_equivalence",
+      "case_ids": [
+        "et32:case:050",
+        "et32:case:071"
+      ],
+      "hypothesis": "salare and salatura share first derivational model",
+      "status": "confirmed",
+      "classes": [
+        18
+      ],
+      "evidence": [
+        "it-salare",
+        "it-salatura"
+      ],
+      "reason": "salatura is explicitly derived from salare; later suffix.",
+      "origin": "controlled_dictionary_contrast",
+      "role": "development_diagnostic"
+    },
+    {
+      "id": "et32:relation:19",
+      "dimension": "representative",
+      "case_ids": [
+        "et32:case:050",
+        "et32:case:071"
+      ],
+      "hypothesis": "salare is the globally correct most frequent sense-specific representative",
+      "status": "insufficient_evidence",
+      "classes": [
+        20
+      ],
+      "evidence": [
+        "it-salare",
+        "it-salatura"
+      ],
+      "reason": "Literal F comparison is not sense-specific and candidate frame is incomplete.",
+      "origin": "controlled_dictionary_contrast",
+      "role": "development_diagnostic"
+    },
+    {
+      "id": "et32:relation:20",
+      "dimension": "etymological_path",
+      "case_ids": [
+        "et32:case:017"
+      ],
+      "hypothesis": "dent indentation has a fully established admissible tooth-root path",
+      "status": "insufficient_evidence",
+      "classes": [
+        10,
+        12
+      ],
+      "evidence": [
+        "en-dent"
+      ],
+      "reason": "History of dint and possible influence from indent needs scope analysis.",
+      "origin": "controlled_dictionary_contrast",
+      "role": "development_diagnostic"
+    }
+  ]
+}
