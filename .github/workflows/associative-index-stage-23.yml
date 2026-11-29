@@ -1,0 +1,42 @@
+name: Associative index stage 2.3 diagnostics
+on:
+  pull_request:
+    branches:
+      - audit/associative-index-stage-2.2-20261130
+    paths:
+      - 'audit/associative-index-stage-2.3/**'
+      - '.github/workflows/associative-index-stage-23.yml'
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          sparse-checkout: |
+            audit/associative-index-stage-2.1
+            audit/associative-index-stage-2.2
+            audit/associative-index-stage-2.3
+            scripts
+            shared
+            associativvordes/js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm exact revision and reproduce diagnostics twice
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          node audit/associative-index-stage-2.3/diagnostics.mjs /tmp/diagnostics-a.json
+          node audit/associative-index-stage-2.3/diagnostics.mjs /tmp/diagnostics-b.json
+          cmp /tmp/diagnostics-a.json /tmp/diagnostics-b.json
+      - name: Verify published matrix and program
+        run: |
+          if test -f audit/associative-index-stage-2.3/validate.mjs; then
+            node audit/associative-index-stage-2.3/validate.mjs /tmp/diagnostics-a.json
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage-23-diagnostics
+          path: /tmp/diagnostics-a.json
