@@ -1,0 +1,108 @@
+{
+  "version": "1.2-checkpoint.1",
+  "source_snapshot": "f31c799cc43341cc7f977df8677549de8db79504",
+  "decisions": [
+    {
+      "id": "et12:decision:1224",
+      "membership_id": "et11:membership:1224",
+      "family_id": "et11:family:fac",
+      "language": "de",
+      "pos": "verb",
+      "lemma": "rektifizieren",
+      "source_gloss": "etwas richtigstellen",
+      "sense": "richtigstellen, berichtigen (bildungssprachlich veraltet)",
+      "derivation": "Middle Latin rectificare: rectus + facere, making something right; German rekti- + -fizieren. Other senses not adjudicated.",
+      "correspondence": "-fizier-; documented -fizieren from -ficere/-ficare, related to facere; scoped to this lemma and sense only",
+      "sources": [
+        {
+          "publisher": "Dudenredaktion / Cornelsen",
+          "version": "online, revision unpublished",
+          "accessed": "2026-11-29",
+          "article_id": "rektifizieren",
+          "url": "https://www.duden.de/rechtschreibung/rektifizieren",
+          "locator": "Bedeutungen (3), sense 3; Herkunft; Wortart",
+          "relation": "Middle Latin rectificare: rectus + facere, making something right; German rekti- + -fizieren. Other senses not adjudicated.",
+          "dependency_group": "Duden",
+          "sha256": null
+        },
+        {
+          "publisher": "Dudenredaktion / Cornelsen",
+          "version": "online, revision unpublished",
+          "accessed": "2026-11-29",
+          "article_id": "_fizieren",
+          "url": "https://www.duden.de/rechtschreibung/_fizieren",
+          "locator": "Bedeutung; Herkunft",
+          "relation": "-fizieren means make, from Latin -ficere/-ficare zu facere",
+          "dependency_group": "Duden",
+          "sha256": null
+        }
+      ],
+      "old": {
+        "status": "excluded_from_working_register",
+        "scientific_label": null,
+        "family_id": null,
+        "model_id": null
+      },
+      "new": {
+        "status": "confirmed_in_full_family_not_calculation_sample",
+        "scientific_label": "confirmed",
+        "family_id": "et11:family:fac",
+        "model_id": null
+      },
+      "error_class": "frequency_only_exclusion_of_independently_attested_member",
+      "model_status": "unresolved; historical compound/derivation classification requires review",
+      "calculation_consequence": "Full-family inclusion only; no representative or sense IPM, A/P remain unknown."
+    },
+    {
+      "id": "et12:decision:1245",
+      "membership_id": "et11:membership:1245",
+      "family_id": "et11:family:fac",
+      "language": "de",
+      "pos": "verb",
+      "lemma": "purifizieren",
+      "source_gloss": "Bedeutung ⓘ reinigen, läutern",
+      "sense": "reinigen, läutern (bildungssprachlich)",
+      "derivation": "Latin purificare; German puri- + -fizieren: making pure, documented meaning cleaning/purifying.",
+      "correspondence": "-fizier-; documented -fizieren from -ficere/-ficare, related to facere; scoped to this lemma and sense only",
+      "sources": [
+        {
+          "publisher": "Dudenredaktion / Cornelsen",
+          "version": "online, revision unpublished",
+          "accessed": "2026-11-29",
+          "article_id": "purifizieren",
+          "url": "https://www.duden.de/rechtschreibung/purifizieren",
+          "locator": "Bedeutung; Herkunft; Wortart",
+          "relation": "Latin purificare; German puri- + -fizieren: making pure, documented meaning cleaning/purifying.",
+          "dependency_group": "Duden",
+          "sha256": null
+        },
+        {
+          "publisher": "Dudenredaktion / Cornelsen",
+          "version": "online, revision unpublished",
+          "accessed": "2026-11-29",
+          "article_id": "_fizieren",
+          "url": "https://www.duden.de/rechtschreibung/_fizieren",
+          "locator": "Bedeutung; Herkunft",
+          "relation": "-fizieren means make, from Latin -ficere/-ficare zu facere",
+          "dependency_group": "Duden",
+          "sha256": null
+        }
+      ],
+      "old": {
+        "status": "excluded_from_working_register",
+        "scientific_label": null,
+        "family_id": null,
+        "model_id": null
+      },
+      "new": {
+        "status": "confirmed_in_full_family_not_calculation_sample",
+        "scientific_label": "confirmed",
+        "family_id": "et11:family:fac",
+        "model_id": null
+      },
+      "error_class": "frequency_only_exclusion_of_independently_attested_member",
+      "model_status": "unresolved; historical compound/derivation classification requires review",
+      "calculation_consequence": "Full-family inclusion only; no representative or sense IPM, A/P remain unknown."
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+name: Etalon stage 1.2 independent checkpoint
+on:
+  push:
+    branches: [etalon-stage-1.2-audit-20261129]
+  pull_request:
+    branches: [etalon-stage-1.1-20261129]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            associativvordes/etalon-stage-1.1
+            associativvordes/etalon-stage-1.2
+            associativvordes/frequency lists
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore and reproduce immutable snapshot
+        run: |
+          set -euo pipefail
+          S=associativvordes/etalon-stage-1.1
+          W="$RUNNER_TEMP/etalon"
+          python "$S/assemble.py" "$S" "$W"
+          python "$S/build.py" "$W/Interal_etalon_140_updated_ipm.docx" "$W/rebuilt" --work "$W/work"
+          cmp "$W/database/SHA256SUMS.json" "$W/rebuilt/SHA256SUMS.json"
+          ETALON_WORK="$W/work" ETALON_DB="$W/rebuilt" python -m unittest discover -s "$S" -p 'test_*.py' -v
+      - name: Preserve source snapshot for independent review
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/etalon"
+          mkdir -p "$W/source-snapshot"
+          cp "$W/Interal_etalon_140_updated_ipm.docx" "$W/source-snapshot/"
+          tar -cJf "$W/source-snapshot/database.tar.xz" -C "$W" rebuilt
+          cp -a associativvordes/etalon-stage-1.2 "$W/source-snapshot/audit-code"
+          cp -a associativvordes/etalon-stage-1.1/repository-lock.json "$W/source-snapshot/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: etalon-stage-12-source-snapshot
+          path: ${{ runner.temp }}/etalon/source-snapshot/
+          compression-level: 0
+      - name: Test independent validation
+        run: python -m unittest discover -s associativvordes/etalon-stage-1.2 -p 'test_*.py' -v
+      - name: Audit every row and source
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/etalon"
+          S=associativvordes/etalon-stage-1.2
+          python "$S/audit.py" --database "$W/rebuilt" --work "$W/work" --repo "$GITHUB_WORKSPACE" --output "$W/audit"
+      - name: Inspect archived evidence for every membership
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/etalon"
+          S=associativvordes/etalon-stage-1.2
+          python "$S/archive_evidence.py" --raw "$W/work/raw" --database "$W/rebuilt" --output "$W/archive-evidence"
+          python "$S/archive_evidence.py" --raw "$W/work/raw" --database "$W/rebuilt" --output "$W/archive-evidence-repeat"
+          diff -qr "$W/archive-evidence" "$W/archive-evidence-repeat"
+      - name: Recompute versioned literal frequency overlay
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/etalon"
+          S=associativvordes/etalon-stage-1.2
+          python "$S/frequency_overlay.py" --database "$W/rebuilt" --audit "$W/audit" --output "$W/frequency-overlay"
+          python "$S/frequency_overlay.py" --database "$W/rebuilt" --audit "$W/audit" --output "$W/frequency-overlay-repeat"
+          diff -qr "$W/frequency-overlay" "$W/frequency-overlay-repeat"
+      - name: Apply independent sense-specific decisions and check repeatability
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/etalon"
+          S=associativvordes/etalon-stage-1.2
+          python "$S/apply_independent_decisions.py" --database "$W/rebuilt" --audit "$W/audit" --frequency "$W/frequency-overlay" --output "$W/independent-decisions"
+          python "$S/apply_independent_decisions.py" --database "$W/rebuilt" --audit "$W/audit" --frequency "$W/frequency-overlay" --output "$W/independent-decisions-repeat"
+          diff -qr "$W/independent-decisions" "$W/independent-decisions-repeat"
+      - name: Check audit repeatability
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/etalon"
+          S=associativvordes/etalon-stage-1.2
+          python "$S/audit.py" --database "$W/rebuilt" --work "$W/work" --repo "$GITHUB_WORKSPACE" --output "$W/audit-repeat"
+          cmp "$W/audit/SHA256SUMS.json" "$W/audit-repeat/SHA256SUMS.json"
+      - uses: actions/checkout@v4
+        with:
+          repository: clefourrier/EtymDB
+          ref: 878e5a55627048c6ed414a7b23739fe2385bd723
+          path: external-etymdb
+          persist-credentials: false
+          sparse-checkout: |
+            data/split_etymdb
+            DATA_LICENSE
+      - name: Reopen official pinned EtymDB records
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/etalon"
+          S=associativvordes/etalon-stage-1.2
+          test "$(git -C external-etymdb rev-parse HEAD)" = 878e5a55627048c6ed414a7b23739fe2385bd723
+          python "$S/reopen_etymdb.py" --raw "$W/work/raw" --source external-etymdb --output "$W/etymdb-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: etalon-stage-12-audit
+          path: ${{ runner.temp }}/etalon/audit/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: etalon-stage-12-archive-evidence
+          path: ${{ runner.temp }}/etalon/archive-evidence/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: etalon-stage-12-frequency-overlay
+          path: ${{ runner.temp }}/etalon/frequency-overlay/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: etalon-stage-12-etymdb-evidence
+          path: ${{ runner.temp }}/etalon/etymdb-evidence/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: etalon-stage-12-independent-decisions
+          path: ${{ runner.temp }}/etalon/independent-decisions/
+          if-no-files-found: warn
