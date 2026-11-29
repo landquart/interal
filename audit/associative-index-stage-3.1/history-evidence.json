@@ -137,7 +137,140 @@
         "liber"
       ],
       "why": "Stage 2.1 identified repair of bark vs freedom."
+    },
+    {
+      "sha": "54136c8b19a05ae511a8d3f67fb47713f0864bbe",
+      "path": "audit/associative-family-v5/false-negative-gold.jsonl",
+      "blob": "d48766c1a75d3185e8c246897021397594d102f5",
+      "classification": "known_seed_labels_not_independently_verified",
+      "forms": [
+        "manu",
+        "pede",
+        "ocul"
+      ],
+      "why": "Seven positive seed rows, explicitly not independently verified."
+    },
+    {
+      "sha": "e924caed1e6944ef286ecb15d41b916214033267",
+      "path": "audit/associative-family-v5/manual-case-decisions.json",
+      "blob": "7eb58730f088d7a583d53ac52867b89647150e22",
+      "classification": "known_or_related_manual_repairs",
+      "forms": [
+        "ten",
+        "liber",
+        "act",
+        "tag",
+        "gen",
+        "net",
+        "nitidus",
+        "genea"
+      ],
+      "why": "Explicit rejected and preserved records; contact/tangere and actus distinction, German -ten, net/nitidus and genea. Technical surface IDs are not canonical families."
+    },
+    {
+      "sha": "1c04d9ae48d079b56b6c37f854f96280b1915a10",
+      "path": "associativvordes/family-index-v6/catalog.json",
+      "blob": "d7400d9f327f43f69106725b0b290420fe1a306b",
+      "classification": "v6_catalog_approved_or_reviewed",
+      "forms": [
+        "inter",
+        "ocul",
+        "regul",
+        "alter",
+        "ped",
+        "manu",
+        "liber",
+        "nat",
+        "loc",
+        "observ",
+        "inform",
+        "creat",
+        "relat",
+        "oper",
+        "mut",
+        "act",
+        "system",
+        "anis",
+        "atom"
+      ],
+      "why": "19 actual entries, canonical choices, aliases, and head decisions; inter marked preposition in v6 but current etalon kind unknown. No normative overwrite."
+    },
+    {
+      "sha": "1c04d9ae48d079b56b6c37f854f96280b1915a10",
+      "path": "associativvordes/family-index-v6/generated/head-review-ledger.json",
+      "blob": "657899f28f535dcc182dc3aa713814cf147bb0ce",
+      "classification": "known_v6_head_review",
+      "forms": [
+        "inform",
+        "relat",
+        "loc",
+        "creat",
+        "mut",
+        "oper",
+        "act"
+      ],
+      "why": "39 scoped decision records: inform 3, relat 4, loc 6, creat 2, mut 5, oper 3, act 16."
+    },
+    {
+      "sha": "1c04d9ae48d079b56b6c37f854f96280b1915a10",
+      "path": "associativvordes/family-index-v6/generated/family-promotion-ledger.json",
+      "blob": "b53c47b21b0f0b8ba37dc296388648e5632b7f76",
+      "classification": "known_v6_promotion",
+      "forms": [
+        "system",
+        "anis",
+        "atom"
+      ],
+      "why": "16 finite promotions (7, 6, 3)."
+    },
+    {
+      "sha": "1c04d9ae48d079b56b6c37f854f96280b1915a10",
+      "path": "associativvordes/family-index-v6/generated/head-lifecycle-ledger.json",
+      "blob": "3729cb470ad979c69eaeed34e6d865b76e1a8029",
+      "classification": "known_v6_lifecycle",
+      "forms": [
+        "system",
+        "atom",
+        "regul"
+      ],
+      "why": "14 lifecycle decisions (1, 1, 12)."
+    },
+    {
+      "sha": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1",
+      "path": "audit/associative-national-correspondences/PROTECTED-CORRESPONDENCES.json",
+      "blob": "572c31ebf1538099767e67f3360e4a2ba4796b41",
+      "classification": "known_documentary_correspondence_research",
+      "forms": [
+        "manu",
+        "regul",
+        "creat",
+        "ocul",
+        "ped",
+        "inter",
+        "mut"
+      ],
+      "why": "21 documentary entries, explicitly not membership gold."
     }
   ],
-  "other_history": "Full historical 180-family work, inaccessible older conversations and every prior model output cannot be certified from repository snapshots. Stage 2.1 refs.tsv contains pinned relevant historical branch tips; targeted scan records explicit family/element fields and test literals without treating every lexical occurrence as label exposure."
+  "other_history": "Historical 180-family work, inaccessible older conversations and every prior model output cannot be certified. Prior history registry includes 2578 blobs, 354 indexed source docs and 1187041 observations, but unresolved semantic/authority coverage. Supplement with pinned snapshot structured references; unknown exposure remains unknown and never qualifies for holdout.",
+  "history_registry": {
+    "sha": "4a13ffe867e5b9d2a11ecc761e00179ea61625b1",
+    "coverage_blob": "e7629bee283ce9013f2dcddc925b23e691e1bb6f",
+    "snapshot_blob": "250068f12a1eb0f459a616d5aa44e3f453dd19fa",
+    "snapshot_digest": "fe87153c07976f8b4ae02fffee778b5213303cd01d5f8e1f380b08f2d0882374",
+    "source_blobs": 2578,
+    "source_bytes": 565031440,
+    "observation_documents": 354,
+    "structural_observations": 1187041,
+    "direct_family_scopes": 12471,
+    "uninterpreted_scope": 1174570,
+    "exact_delta_decisions": 545,
+    "engineering_checks": 279,
+    "research_hypotheses": 266,
+    "unresolved_source_holds": 358,
+    "pr_history": "629–678",
+    "status": "BLOCKED semantic coverage not certified",
+    "source_archive_sha256": "c7752883c164a2a10c8fdc04b8c534eae0de0d0c2f0a5d69630d9d5bf25c834b",
+    "scope": "Historical coverage report and exact normalized snapshot; raw archive 444874943 bytes not in current container; prior replay verified hashes, not authority. All old labels remain non-blind."
+  }
 }
