@@ -1,0 +1,754 @@
+{
+  "counts_by_split": {
+    "archive_quarantine": 55627,
+    "development": 131371,
+    "internal_validation": 31667,
+    "shared_source_metadata": 762
+  },
+  "membership_counts_by_split": {
+    "archive_quarantine": 3757,
+    "development": 7651,
+    "internal_validation": 1832
+  },
+  "per_table_counts": {
+    "archived_family_labels": {
+      "archive_quarantine": 44,
+      "development": 22,
+      "internal_validation": 1
+    },
+    "correspondences": {
+      "archive_quarantine": 84,
+      "development": 7106,
+      "internal_validation": 1736
+    },
+    "decisions": {
+      "archive_quarantine": 3757,
+      "development": 7651,
+      "internal_validation": 1832
+    },
+    "elements": {
+      "development": 112,
+      "internal_validation": 28
+    },
+    "evidence": {
+      "archive_quarantine": 14670,
+      "development": 29078,
+      "internal_validation": 7103
+    },
+    "families": {
+      "development": 112,
+      "internal_validation": 28
+    },
+    "form_assertions": {
+      "archive_quarantine": 54,
+      "development": 534,
+      "internal_validation": 148
+    },
+    "frequency_aggregates": {
+      "archive_quarantine": 3757,
+      "development": 7651,
+      "internal_validation": 1832
+    },
+    "frequency_records": {
+      "archive_quarantine": 14476,
+      "development": 29722,
+      "internal_validation": 7100
+    },
+    "identifier_registry": {
+      "archive_quarantine": 3757,
+      "development": 7651,
+      "internal_validation": 1832
+    },
+    "issues": {
+      "development": 197,
+      "internal_validation": 52
+    },
+    "lexemes": {
+      "archive_quarantine": 3757,
+      "development": 7651,
+      "internal_validation": 1832
+    },
+    "memberships": {
+      "archive_quarantine": 3757,
+      "development": 7651,
+      "internal_validation": 1832
+    },
+    "models": {
+      "development": 3512,
+      "internal_validation": 850
+    },
+    "representatives": {
+      "development": 3512,
+      "internal_validation": 850
+    },
+    "senses": {
+      "archive_quarantine": 3757,
+      "development": 7651,
+      "internal_validation": 1832
+    },
+    "source_rows": {
+      "archive_quarantine": 3757,
+      "development": 7651,
+      "internal_validation": 1832
+    },
+    "sources": {
+      "shared_source_metadata": 762
+    },
+    "visible_entries": {
+      "development": 3907,
+      "internal_validation": 947
+    }
+  },
+  "quarantine_cross_references": [
+    [
+      "form_assertions",
+      "et11:form-assertion:07ef134a99c590208d6521d041110fc5130d5bdc7a504262c4ed2e6601f8b9f5",
+      "example_membership_ids",
+      "et11:membership:1068"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:07ef134a99c590208d6521d041110fc5130d5bdc7a504262c4ed2e6601f8b9f5",
+      "example_membership_ids",
+      "et11:membership:1039"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:07ef134a99c590208d6521d041110fc5130d5bdc7a504262c4ed2e6601f8b9f5",
+      "example_membership_ids",
+      "et11:membership:1053"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:acd4b08437c750ed951adbc32bb239bcc96558918557c5c84020ea89e8f8e190",
+      "example_membership_ids",
+      "et11:membership:1066"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:acd4b08437c750ed951adbc32bb239bcc96558918557c5c84020ea89e8f8e190",
+      "example_membership_ids",
+      "et11:membership:1000"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:acd4b08437c750ed951adbc32bb239bcc96558918557c5c84020ea89e8f8e190",
+      "example_membership_ids",
+      "et11:membership:1065"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:a8e679960a382a56f5107d345c5a67ae30306ad031219d1920cd42f1c4b08d33",
+      "example_membership_ids",
+      "et11:membership:1942"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:a8e679960a382a56f5107d345c5a67ae30306ad031219d1920cd42f1c4b08d33",
+      "example_membership_ids",
+      "et11:membership:1935"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:a8e679960a382a56f5107d345c5a67ae30306ad031219d1920cd42f1c4b08d33",
+      "example_membership_ids",
+      "et11:membership:1943"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:33d32f557523ba7e7ac19468e3040183b86d72b38283b7c319d0cb02991b7348",
+      "example_membership_ids",
+      "et11:membership:1926"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:33d32f557523ba7e7ac19468e3040183b86d72b38283b7c319d0cb02991b7348",
+      "example_membership_ids",
+      "et11:membership:1924"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:33d32f557523ba7e7ac19468e3040183b86d72b38283b7c319d0cb02991b7348",
+      "example_membership_ids",
+      "et11:membership:1929"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:7308d0ccc202eb4bbacf23d25de4af1c95d90000c9e2c715f3cce90604c8f98d",
+      "example_membership_ids",
+      "et11:membership:1915"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:7308d0ccc202eb4bbacf23d25de4af1c95d90000c9e2c715f3cce90604c8f98d",
+      "example_membership_ids",
+      "et11:membership:1917"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:7308d0ccc202eb4bbacf23d25de4af1c95d90000c9e2c715f3cce90604c8f98d",
+      "example_membership_ids",
+      "et11:membership:1916"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:9ff4ea0c167363aaba021fd05242185e0df6a6f9b613725acd0f7a62aabc48a9",
+      "example_membership_ids",
+      "et11:membership:1946"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:9ff4ea0c167363aaba021fd05242185e0df6a6f9b613725acd0f7a62aabc48a9",
+      "example_membership_ids",
+      "et11:membership:1931"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:9ff4ea0c167363aaba021fd05242185e0df6a6f9b613725acd0f7a62aabc48a9",
+      "example_membership_ids",
+      "et11:membership:1933"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:04e9090f1b778988b7b25ae27a07279f7e5572745a7b2fe120d6882a02866fbb",
+      "example_membership_ids",
+      "et11:membership:1956"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:04e9090f1b778988b7b25ae27a07279f7e5572745a7b2fe120d6882a02866fbb",
+      "example_membership_ids",
+      "et11:membership:1949"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:04e9090f1b778988b7b25ae27a07279f7e5572745a7b2fe120d6882a02866fbb",
+      "example_membership_ids",
+      "et11:membership:1950"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:cc642fe52ed31d8d0aab6eda63fc8b2c9ce9699669df5f4fb1f5372d5ab40050",
+      "example_membership_ids",
+      "et11:membership:1953"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:cc642fe52ed31d8d0aab6eda63fc8b2c9ce9699669df5f4fb1f5372d5ab40050",
+      "example_membership_ids",
+      "et11:membership:1952"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:cc642fe52ed31d8d0aab6eda63fc8b2c9ce9699669df5f4fb1f5372d5ab40050",
+      "example_membership_ids",
+      "et11:membership:1951"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:7b46312de095e2ad064002d136fcf772348b3020e9a6b7b60c8b01d36ecc3ddd",
+      "example_membership_ids",
+      "et11:membership:1938"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:7b46312de095e2ad064002d136fcf772348b3020e9a6b7b60c8b01d36ecc3ddd",
+      "example_membership_ids",
+      "et11:membership:1939"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:7b46312de095e2ad064002d136fcf772348b3020e9a6b7b60c8b01d36ecc3ddd",
+      "example_membership_ids",
+      "et11:membership:1937"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:622e23663b110fb6acea99a963a12dbfa5bf334f11b8c61a70ceaeba43067317",
+      "example_membership_ids",
+      "et11:membership:3062"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:622e23663b110fb6acea99a963a12dbfa5bf334f11b8c61a70ceaeba43067317",
+      "example_membership_ids",
+      "et11:membership:3044"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:622e23663b110fb6acea99a963a12dbfa5bf334f11b8c61a70ceaeba43067317",
+      "example_membership_ids",
+      "et11:membership:3031"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:f83d3a8ea27d26acfa36ad980fa698f7127c066a1017eeeadab628468cc00438",
+      "example_membership_ids",
+      "et11:membership:3029"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:f83d3a8ea27d26acfa36ad980fa698f7127c066a1017eeeadab628468cc00438",
+      "example_membership_ids",
+      "et11:membership:3030"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:f83d3a8ea27d26acfa36ad980fa698f7127c066a1017eeeadab628468cc00438",
+      "example_membership_ids",
+      "et11:membership:3028"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:c8e4084e3a23fec0c5ee63d612fd5b14832f3af0e8e7417fc52490efa2a981ad",
+      "example_membership_ids",
+      "et11:membership:3053"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:c8e4084e3a23fec0c5ee63d612fd5b14832f3af0e8e7417fc52490efa2a981ad",
+      "example_membership_ids",
+      "et11:membership:3061"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:4d0793a436127bd2e7795e2fcb2b4bb0d3df627cd5561aef642a8309a00c53f9",
+      "example_membership_ids",
+      "et11:membership:3036"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:4d0793a436127bd2e7795e2fcb2b4bb0d3df627cd5561aef642a8309a00c53f9",
+      "example_membership_ids",
+      "et11:membership:3071"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:4d0793a436127bd2e7795e2fcb2b4bb0d3df627cd5561aef642a8309a00c53f9",
+      "example_membership_ids",
+      "et11:membership:3042"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:eb9664db3f4d855ecae6539922d7a08c0f93c0c5eb60e55c814e59ad12d3edcc",
+      "example_membership_ids",
+      "et11:membership:3072"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:eb9664db3f4d855ecae6539922d7a08c0f93c0c5eb60e55c814e59ad12d3edcc",
+      "example_membership_ids",
+      "et11:membership:3073"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:eb9664db3f4d855ecae6539922d7a08c0f93c0c5eb60e55c814e59ad12d3edcc",
+      "example_membership_ids",
+      "et11:membership:3040"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:f77a15f0ef82f2592b20c06a3fce04ef85f76dfdecf5c34587f47eb8a85a8549",
+      "example_membership_ids",
+      "et11:membership:7291"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:f77a15f0ef82f2592b20c06a3fce04ef85f76dfdecf5c34587f47eb8a85a8549",
+      "example_membership_ids",
+      "et11:membership:7304"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:f77a15f0ef82f2592b20c06a3fce04ef85f76dfdecf5c34587f47eb8a85a8549",
+      "example_membership_ids",
+      "et11:membership:7252"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:888eb6f02bc852cc38fd414787029d12526d5875b64d13f63c4943ba21414ea8",
+      "example_membership_ids",
+      "et11:membership:7317"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:888eb6f02bc852cc38fd414787029d12526d5875b64d13f63c4943ba21414ea8",
+      "example_membership_ids",
+      "et11:membership:7265"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:888eb6f02bc852cc38fd414787029d12526d5875b64d13f63c4943ba21414ea8",
+      "example_membership_ids",
+      "et11:membership:7318"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:476c9ad83d55834840cb94243f8cded730488ffa869d510928e1c28614a13c28",
+      "example_membership_ids",
+      "et11:membership:9989"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:476c9ad83d55834840cb94243f8cded730488ffa869d510928e1c28614a13c28",
+      "example_membership_ids",
+      "et11:membership:9987"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:476c9ad83d55834840cb94243f8cded730488ffa869d510928e1c28614a13c28",
+      "example_membership_ids",
+      "et11:membership:9991"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:33da037b83ebf7ea352109e3c625b127f32360070fe647cf729d226005a8258e",
+      "example_membership_ids",
+      "et11:membership:9978"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:33da037b83ebf7ea352109e3c625b127f32360070fe647cf729d226005a8258e",
+      "example_membership_ids",
+      "et11:membership:9955"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:33da037b83ebf7ea352109e3c625b127f32360070fe647cf729d226005a8258e",
+      "example_membership_ids",
+      "et11:membership:9986"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:cee7ac50b438284215e1bc4dfb04be19d89c6ad3bc5f64262b3c4cb8466c6c8a",
+      "example_membership_ids",
+      "et11:membership:12968"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:cee7ac50b438284215e1bc4dfb04be19d89c6ad3bc5f64262b3c4cb8466c6c8a",
+      "example_membership_ids",
+      "et11:membership:12969"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:cee7ac50b438284215e1bc4dfb04be19d89c6ad3bc5f64262b3c4cb8466c6c8a",
+      "example_membership_ids",
+      "et11:membership:12939"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:258905e594e329a0c8cb3af928bd1fc9d09b33bff830faf9bcc85ed91c53406e",
+      "example_membership_ids",
+      "et11:membership:10015"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:258905e594e329a0c8cb3af928bd1fc9d09b33bff830faf9bcc85ed91c53406e",
+      "example_membership_ids",
+      "et11:membership:10017"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:258905e594e329a0c8cb3af928bd1fc9d09b33bff830faf9bcc85ed91c53406e",
+      "example_membership_ids",
+      "et11:membership:10018"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:26f8112e1b4a36d2ee8adbb034eebf4df92cdd79f9a1a62bdbecb80dbe1fe913",
+      "example_membership_ids",
+      "et11:membership:9962"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:26f8112e1b4a36d2ee8adbb034eebf4df92cdd79f9a1a62bdbecb80dbe1fe913",
+      "example_membership_ids",
+      "et11:membership:10016"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:26f8112e1b4a36d2ee8adbb034eebf4df92cdd79f9a1a62bdbecb80dbe1fe913",
+      "example_membership_ids",
+      "et11:membership:9965"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:805397b32245c89b44e3bc1798fd3d2fc8f834434b5c09810ceae054765d751c",
+      "example_membership_ids",
+      "et11:membership:10008"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:805397b32245c89b44e3bc1798fd3d2fc8f834434b5c09810ceae054765d751c",
+      "example_membership_ids",
+      "et11:membership:10003"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:805397b32245c89b44e3bc1798fd3d2fc8f834434b5c09810ceae054765d751c",
+      "example_membership_ids",
+      "et11:membership:10009"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:2ed7f6fe0df86acedd7858557181a85903b3b9d9e53ef5b19decea58af8b5080",
+      "example_membership_ids",
+      "et11:membership:12901"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:2ed7f6fe0df86acedd7858557181a85903b3b9d9e53ef5b19decea58af8b5080",
+      "example_membership_ids",
+      "et11:membership:12902"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:7771a2117ed6b766e69a69e4e855f742f025ebad0b92efa3d675d73edd3b2765",
+      "example_membership_ids",
+      "et11:membership:10004"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:7771a2117ed6b766e69a69e4e855f742f025ebad0b92efa3d675d73edd3b2765",
+      "example_membership_ids",
+      "et11:membership:10002"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:7771a2117ed6b766e69a69e4e855f742f025ebad0b92efa3d675d73edd3b2765",
+      "example_membership_ids",
+      "et11:membership:10006"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:6858845684971a148c17b4a23a8848c0a45fdaf19e068d8ae574c6cb5fa65378",
+      "example_membership_ids",
+      "et11:membership:11011"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:6858845684971a148c17b4a23a8848c0a45fdaf19e068d8ae574c6cb5fa65378",
+      "example_membership_ids",
+      "et11:membership:11016"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:6858845684971a148c17b4a23a8848c0a45fdaf19e068d8ae574c6cb5fa65378",
+      "example_membership_ids",
+      "et11:membership:11010"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:4b7e31c297c311fe90e6abb24a02670f8d7a1a29baef67e51611b32c1ca0c3c4",
+      "example_membership_ids",
+      "et11:membership:10966"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:4b7e31c297c311fe90e6abb24a02670f8d7a1a29baef67e51611b32c1ca0c3c4",
+      "example_membership_ids",
+      "et11:membership:10967"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:4b7e31c297c311fe90e6abb24a02670f8d7a1a29baef67e51611b32c1ca0c3c4",
+      "example_membership_ids",
+      "et11:membership:10997"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:10b1456311f3468264240a469d223e4c192f497ddb9e1ad1f7a097b2e0915b60",
+      "example_membership_ids",
+      "et11:membership:11039"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:0f11ec27ee6a4d94341935f107e7eba788e40009f0d86fa60ad5f62b5336bdf9",
+      "example_membership_ids",
+      "et11:membership:11037"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:0f11ec27ee6a4d94341935f107e7eba788e40009f0d86fa60ad5f62b5336bdf9",
+      "example_membership_ids",
+      "et11:membership:11047"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:0f11ec27ee6a4d94341935f107e7eba788e40009f0d86fa60ad5f62b5336bdf9",
+      "example_membership_ids",
+      "et11:membership:10983"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:802a6f96d9907a2f1a7444b355bf48fd25b04d6250e06657b2ed56153bd09b0b",
+      "example_membership_ids",
+      "et11:membership:11012"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:d7ce5bc40466462b8951656612a7f1f57bfeb78189307b9043a448bc89823402",
+      "example_membership_ids",
+      "et11:membership:11027"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:d7ce5bc40466462b8951656612a7f1f57bfeb78189307b9043a448bc89823402",
+      "example_membership_ids",
+      "et11:membership:11028"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:d7ce5bc40466462b8951656612a7f1f57bfeb78189307b9043a448bc89823402",
+      "example_membership_ids",
+      "et11:membership:11022"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:15ef14ae4478f711f33203746c6db9d67ed9a2810f6f18cd0e6565d57c9a937e",
+      "example_membership_ids",
+      "et11:membership:11026"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:15ef14ae4478f711f33203746c6db9d67ed9a2810f6f18cd0e6565d57c9a937e",
+      "example_membership_ids",
+      "et11:membership:11025"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:154fd85d20eff00f2c6b8173a001b6bd6679a5acf06239614f2ee36ae930156e",
+      "example_membership_ids",
+      "et11:membership:10971"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:5bfa5c7181481ceb3f4231e1a8ca7b65f086455cb7004a9d72d2b6825e5832b5",
+      "example_membership_ids",
+      "et11:membership:12024"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:2a2368d1d28bf75fa44c0c3d1700f23c3792383b5f6db31ba14215f8b952dd07",
+      "example_membership_ids",
+      "et11:membership:12038"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:2a2368d1d28bf75fa44c0c3d1700f23c3792383b5f6db31ba14215f8b952dd07",
+      "example_membership_ids",
+      "et11:membership:12041"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:2a2368d1d28bf75fa44c0c3d1700f23c3792383b5f6db31ba14215f8b952dd07",
+      "example_membership_ids",
+      "et11:membership:12043"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:9bb7ea9ac6c79dd6080bf9d4b37bd764c72e75ca22a89509a2b2fa67b98935bf",
+      "example_membership_ids",
+      "et11:membership:12033"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:9bb7ea9ac6c79dd6080bf9d4b37bd764c72e75ca22a89509a2b2fa67b98935bf",
+      "example_membership_ids",
+      "et11:membership:12029"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:9bb7ea9ac6c79dd6080bf9d4b37bd764c72e75ca22a89509a2b2fa67b98935bf",
+      "example_membership_ids",
+      "et11:membership:12030"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:88402cee571a84f631975c6463224580b0b88287270c6d3c43828ee967f04007",
+      "example_membership_ids",
+      "et11:membership:12028"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:88402cee571a84f631975c6463224580b0b88287270c6d3c43828ee967f04007",
+      "example_membership_ids",
+      "et11:membership:12031"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:88402cee571a84f631975c6463224580b0b88287270c6d3c43828ee967f04007",
+      "example_membership_ids",
+      "et11:membership:12032"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:9ae34f908d8546c3cb61a2b7d76bdfb018a5e91e00386365349441a378c11b65",
+      "example_membership_ids",
+      "et11:membership:12009"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:9ae34f908d8546c3cb61a2b7d76bdfb018a5e91e00386365349441a378c11b65",
+      "example_membership_ids",
+      "et11:membership:11999"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:9ae34f908d8546c3cb61a2b7d76bdfb018a5e91e00386365349441a378c11b65",
+      "example_membership_ids",
+      "et11:membership:11987"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:d8457f5468262f33154c086156220d7f787ea784f7604a5a25ace62428bf3c57",
+      "example_membership_ids",
+      "et11:membership:12014"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:d8457f5468262f33154c086156220d7f787ea784f7604a5a25ace62428bf3c57",
+      "example_membership_ids",
+      "et11:membership:11992"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:ea1d2dd239c48799165dd8443928de63b825ff0ae6a287e1f3bf91bf68b2a10a",
+      "example_membership_ids",
+      "et11:membership:12547"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:ea1d2dd239c48799165dd8443928de63b825ff0ae6a287e1f3bf91bf68b2a10a",
+      "example_membership_ids",
+      "et11:membership:12501"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:ea1d2dd239c48799165dd8443928de63b825ff0ae6a287e1f3bf91bf68b2a10a",
+      "example_membership_ids",
+      "et11:membership:12535"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:1ede77db7ad745898df204c73d5f5921e42f31ec3cb4164f6f4f0d3d836a3264",
+      "example_membership_ids",
+      "et11:membership:12523"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:1ede77db7ad745898df204c73d5f5921e42f31ec3cb4164f6f4f0d3d836a3264",
+      "example_membership_ids",
+      "et11:membership:12543"
+    ],
+    [
+      "form_assertions",
+      "et11:form-assertion:1ede77db7ad745898df204c73d5f5921e42f31ec3cb4164f6f4f0d3d836a3264",
+      "example_membership_ids",
+      "et11:membership:12527"
+    ]
+  ],
+  "shared_sources": 762,
+  "unmapped_archive_labels": 44
+}
