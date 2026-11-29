@@ -44,6 +44,22 @@ jobs:
           name: etalon-stage-12-source-snapshot
           path: ${{ runner.temp }}/etalon/source-snapshot/
           compression-level: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: clefourrier/EtymDB
+          ref: 878e5a55627048c6ed414a7b23739fe2385bd723
+          path: external-etymdb
+          persist-credentials: false
+          sparse-checkout: |
+            data/split_etymdb
+            DATA_LICENSE
+      - name: Reopen official pinned EtymDB records
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/etalon"
+          S=associativvordes/etalon-stage-1.2
+          test "$(git -C external-etymdb rev-parse HEAD)" = 878e5a55627048c6ed414a7b23739fe2385bd723
+          python "$S/reopen_etymdb.py" --raw "$W/work/raw" --source external-etymdb --output "$W/etymdb-evidence"
       - name: Test independent validation
         run: python -m unittest discover -s associativvordes/etalon-stage-1.2 -p 'test_*.py' -v
       - name: Audit every row and source
@@ -92,4 +108,10 @@ jobs:
         with:
           name: etalon-stage-12-frequency-overlay
           path: ${{ runner.temp }}/etalon/frequency-overlay/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: etalon-stage-12-etymdb-evidence
+          path: ${{ runner.temp }}/etalon/etymdb-evidence/
           if-no-files-found: warn
