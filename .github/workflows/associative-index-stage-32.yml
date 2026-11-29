@@ -1,0 +1,44 @@
+name: Associative index stage 3.2
+on:
+  pull_request:
+    branches: [audit/associative-index-stage-3.1-20261130]
+    paths:
+      - 'associativvordes/experimental-stage-3.2/**'
+      - '.github/workflows/associative-index-stage-32.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            associativvordes/experimental-stage-3.2
+            audit/associative-index-stage-3.1
+            audit/associative-index-stage-2.2
+      - name: Restore exact verified input
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python audit/associative-index-stage-3.1/restore.py "$RUNNER_TEMP/stage32-source"
+      - name: Build twice and test
+        run: |
+          cd associativvordes/experimental-stage-3.2
+          python build.py "$RUNNER_TEMP/stage32-source" "$RUNNER_TEMP/stage32-a"
+          python build.py "$RUNNER_TEMP/stage32-source" "$RUNNER_TEMP/stage32-b" >/dev/null
+          diff -qr "$RUNNER_TEMP/stage32-a" "$RUNNER_TEMP/stage32-b"
+          STAGE32_OUTPUT="$RUNNER_TEMP/stage32-a" python -m unittest -v test_build
+          if test -f results/report.json; then cmp results/report.json "$RUNNER_TEMP/stage32-a/report.json"; fi
+          echo STAGE32_REPORT_BEGIN
+          cat "$RUNNER_TEMP/stage32-a/report.json"
+          echo STAGE32_REPORT_END
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage32-diagnostic-overlay
+          path: ${{ runner.temp }}/stage32-a
+          if-no-files-found: warn
