@@ -79,7 +79,7 @@ def match_index(exact,fold,word):
 def corpus_audit(repo,sources,frequency,lexemes,out):
     by=C.defaultdict(list)
     for r in frequency:by[r['source_id']].append(r)
-    results=[];findings=[];new=[]
+    results=[];findings=[];new=[];observations=[]
     for sid,s in sorted(sources.items()):
         if s['kind']!='frequency_list':continue
         p=repo/s['repository_path'];report={'source_id':sid,'name':s['name'],'category':s['category'],'language':s['language'],'expected_blob':s['git_blob_sha'],'missing_policy':s['missing_policy']}
@@ -91,17 +91,37 @@ def corpus_audit(repo,sources,frequency,lexemes,out):
             # Keep only candidate spellings in memory, but inspect the entire source.
             wanted={folded(r['lookup_form'] or lexemes[r['lexeme_id']]['lemma_candidate']) for r in by[sid]}
             exact=C.defaultdict(set);fold=C.defaultdict(lambda:C.defaultdict(set));count=0;zero=0
-            payload=json.loads(b,parse_float=Decimal)
+            def reject_duplicate_keys(pairs):
+                result={}
+                for k,v in pairs:
+                    if k in result:raise ValueError('duplicate raw JSON key: '+str(k))
+                    result[k]=v
+                return result
+            payload=json.loads(b,parse_float=Decimal,object_pairs_hook=reject_duplicate_keys)
             for w,v in corpus_pairs(payload):
                 if v is None:raise ValueError('null frequency')
                 count+=1;zero+=v==0
                 k=norm(w);f=folded(k)
                 if f in wanted:exact[k].add(v);fold[f][k].add(v)
             report.update(parsed_records=count,explicit_zero_rows=zero,reported_records=s['record_count'],top_level_count=len(payload),status='parsed')
+            if count!=s['record_count']:raise ValueError('parsed record count mismatch')
             stats=C.Counter()
             for r in by[sid]:
                 word=r['lookup_form'] or lexemes[r['lexeme_id']]['lemma_candidate']
-                state,values=match_index(exact,fold,word);stats[state]+=1
+                state,values=match_index(exact,fold,word);stats['lookup:'+state]+=1
+                variants={k:[str(v) for v in sorted(vv)] for k,vv in sorted(fold.get(folded(word),{}).items())}
+                # Independent observations concern the spelling query only.
+                # Preserve old values; archive matches are candidates pending lemma identity.
+                full=s['missing_policy'].startswith('observed zero in full')
+                lo=hi=ipm=None;ostatus='ambiguous_or_unverified_identity'
+                if r.get('identity_conflict'):ostatus='identity_conflict'
+                elif state=='exact':
+                    ipm=lo=hi=str(values[0]);ostatus='observed_spelling'
+                elif state=='absent' and full:
+                    ipm=lo=hi='0';ostatus='observed_zero_spelling'
+                elif state=='absent':
+                    lo='0';ostatus='truncated_or_unknown_absence'
+                observations.append({'frequency_id':r['id'],'membership_id':r['membership_id'],'source_id':sid,'source_sha256':report['sha256'],'source_git_blob_sha':git,'lookup':word,'lookup_state':state,'matched_spellings':variants,'observed_spelling_ipm':ipm,'ipm_min':lo,'ipm_max':hi,'status':ostatus,'prior_status':r['status'],'prior_ipm':r['ipm'],'prior_ipm_min':r['ipm_min'],'prior_ipm_max':r['ipm_max'],'scope':'literal_spelling_query_not_sense_or_certified_lemma','lemma_identity_status':'requires_independent_review','membership_change':False})
                 expected=dec(r['ipm'])
                 issue=None
                 if r.get('identity_conflict'):issue='source_identity_conflict'
@@ -113,7 +133,7 @@ def corpus_audit(repo,sources,frequency,lexemes,out):
                 elif state=='exact' and r['status'] in ('observed_zero','truncated_absence') and values[0]>0:issue='positive_exact_value_vs_absence'
                 elif state=='absent' and r['status']=='observed' and expected is not None and expected>0:issue='reported_positive_not_found'
                 if issue:
-                    stats[issue]+=1
+                    stats['finding:'+issue]+=1
                     record={'frequency_id':r['id'],'membership_id':r['membership_id'],'source_id':sid,'lookup':word,'finding':issue,'prior_status':r['status'],'prior_ipm':r['ipm'],'candidate_ipm':[str(x) for x in values],'proposed_action':'review_identity_and_source_policy_before_correction'}
                     findings.append(record)
                     if r['status']=='unavailable' and values and any(x>0 for x in values):new.append(record)
@@ -123,10 +143,11 @@ def corpus_audit(repo,sources,frequency,lexemes,out):
         except (OSError,ValueError,TypeError,ArithmeticError) as e:
             report.update(status='blocked',reason=str(e),checked_pairs=0)
         results.append(report)
+    emit(out/'frequency_observations.jsonl',observations,True)
     emit(out/'corpus_findings.jsonl',findings,True)
     emit(out/'restoration_candidates.jsonl',new,True)
     emit(out/'corpus_report.json',results)
-    return results,findings
+    return results,findings,observations
 def audit(db,work,out,repo=None):
     names=('families','elements','archived_family_labels','lexemes','senses','memberships','models','representatives','correspondences','evidence','sources','frequency_records','frequency_aggregates','source_rows','decisions','issues','visible_entries','form_assertions','identifier_registry')
     tables={n:read(db,n) for n in names}
@@ -188,7 +209,12 @@ def audit(db,work,out,repo=None):
             if r['status']=='unavailable':check(ipm is None and lo is None and hi is None,'unavailable_as_number',frequency=r['id'])
             if r['status']=='observed_zero':check(lo==hi==0,'zero_interval',frequency=r['id'])
             if r['status']=='observed':check(ipm==lo==hi and ipm is not None,'observed_interval',frequency=r['id'])
-            if r['status']=='truncated_absence':check(lo==0 and hi is not None,'truncation_interval',frequency=r['id'])
+            if r['status']=='truncated_absence':
+                # Unknown cutoff has no justified finite bound. Retain the null upper bound.
+                check(lo in (None,Decimal(0)),'truncation_lower_bound',frequency=r['id'])
+                if hi is None:
+                    check('cutoff unknown' in s.get('missing_policy',''),'unexplained_unknown_truncation_bound',frequency=r['id'])
+                    notes.append({'code':'truncation_cutoff_unknown','frequency_id':r['id'],'source_id':r['source_id'],'prior_ipm_min':r['ipm_min'],'prior_ipm_max':r['ipm_max'],'policy':s.get('missing_policy')})
         except (ValueError,ArithmeticError):check(False,'invalid_frequency_number',frequency=r['id'])
     agg={r['membership_id']:r for r in tables['frequency_aggregates']}
     decisions={r['membership_id']:r for r in tables['decisions']}
@@ -269,7 +295,7 @@ def audit(db,work,out,repo=None):
         check(r['visible_count']==st['active_representative']+st['active_base'],'visible_count_mismatch',family=r['family_id'],language=r['language'])
     for r in read(db,'spelling_index'):
         walk(r,'spelling_index')
-    emit(out/'structural_errors.jsonl',errors,True);emit(out/'review_ledger.jsonl',ledger,True)
+    emit(out/'structural_errors.jsonl',errors,True);emit(out/'audit_notes.jsonl',notes,True);emit(out/'review_ledger.jsonl',ledger,True)
     emit(out/'representative_review.jsonl',candidates,True)
     reportrows=[]
     for f in sorted(labels):
@@ -278,8 +304,8 @@ def audit(db,work,out,repo=None):
             st=stats[f,l]
             reportrows.append({'family_label_id':f,'language':l,'current_family':f in fam,**{k:st[k] for k in ('source_memberships','source_active','source_excluded','source_lexeme_records','source_sense_records','source_models','source_representatives','active_base','active_unassigned','active_member','independent_not_reviewed','frequency_expected_pairs','frequency_observed_pairs','frequency_truncated_pairs','frequency_unavailable_pairs','frequency_identity_conflicts','source_evidence_records','source_citation_present','source_formal_chain_present','source_semantic_chain_present','unique_source_frequency_leader','interval_overlap_or_tie','source_representative_not_possible')},'independently_confirmed':0,'independently_excluded':0,'independently_disputed':0,'unique_real_lexemes':None,'independently_verified_evidence':0})
     emit(out/'family_language_report.jsonl',reportrows,True)
-    corp,findings=corpus_audit(repo,source,tables['frequency_records'],lex,out) if repo else ([],[])
-    report={'base_commit':BASE,'stage':'1.2-audit-checkpoint','release_status':'blocked_pending_independent_linguistic_review','source_families':len(fam),'source_rows':len(raw),'source_active':len(current),'source_excluded':len(mem)-len(current),'source_models':len(models),'family_language_rows':sum(x['current_family'] for x in reportrows),'structural_errors':len(errors),'error_classes':dict(C.Counter(x['code'] for x in errors)),'review_ledger_rows':len(ledger),'independently_reviewed':0,'independently_confirmed':0,'independently_excluded':0,'review_reason_counts':dict(C.Counter(k for x in ledger for k in x['reason_codes'])),'representative_review_rows':len(candidates),'corpora_parsed':sum(x['status']=='parsed' for x in corp),'corpora_blocked':sum(x['status']=='blocked' for x in corp),'corpus_checked_pairs':sum(x['checked_pairs'] for x in corp),'corpus_findings':len(findings),'corpus_finding_classes':dict(C.Counter(x['finding'] for x in findings)),'scientific_coverage':None,'source_coverage_scope':'locked document current TSV rows and stated corpus lists; no open-world completeness claim','calculation_selection_certified':False,'data_corrections_applied':0,'production_changed':False}
+    corp,findings,observations=corpus_audit(repo,source,tables['frequency_records'],lex,out) if repo else ([],[],[])
+    report={'base_commit':BASE,'stage':'1.2-audit-checkpoint','release_status':'blocked_pending_independent_linguistic_review','source_families':len(fam),'source_rows':len(raw),'source_active':len(current),'source_excluded':len(mem)-len(current),'source_models':len(models),'family_language_rows':sum(x['current_family'] for x in reportrows),'structural_errors':len(errors),'error_classes':dict(C.Counter(x['code'] for x in errors)),'audit_note_classes':dict(C.Counter(x['code'] for x in notes)),'review_ledger_rows':len(ledger),'independently_reviewed':0,'independently_confirmed':0,'independently_excluded':0,'review_reason_counts':dict(C.Counter(k for x in ledger for k in x['reason_codes'])),'representative_review_rows':len(candidates),'corpora_parsed':sum(x['status']=='parsed' for x in corp),'corpora_blocked':sum(x['status']=='blocked' for x in corp),'corpus_checked_pairs':sum(x['checked_pairs'] for x in corp),'corpus_findings':len(findings),'spelling_observation_rows':len(observations),'spelling_observation_statuses':dict(C.Counter(x['status'] for x in observations)),'corpus_finding_classes':dict(C.Counter(x['finding'] for x in findings)),'scientific_coverage':None,'source_coverage_scope':'locked document current TSV rows and stated corpus lists; no open-world completeness claim','calculation_selection_certified':False,'data_corrections_applied':0,'production_changed':False}
     emit(out/'report.json',report);emit(out/'SHA256SUMS.json',{p.name:digest(p.read_bytes()) for p in sorted(out.iterdir()) if p.is_file() and p.name!='SHA256SUMS.json'})
     print(json.dumps(report,ensure_ascii=False,indent=2))
     return int(bool(errors or any(x['status']=='blocked' for x in corp) or not repo))
