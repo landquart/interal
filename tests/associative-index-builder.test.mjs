@@ -265,3 +265,16 @@ assert.equal(ruDryRunStats.max_ipm, 4.2, 'Russian dry-run reports max IPM from s
 assert.ok(ruDryRunStats.min_frequency_score >= 0, 'Russian frequency_score is non-negative');
 assert.equal(existsSync('.tmp/associative-index-ru-dry-run'), false, 'Russian dry-run no-write does not create files');
 assert.equal(JSON.stringify(ruDryRunStats).includes('category_breakdown'), false, 'Russian diagnostics do not print full dictionary entries');
+
+// Additional corpus fixtures: verify that low-frequency lemmas absent from the older sources survive indexing.
+for (const [entries, word, id, ipm] of [
+  [deEntries, 'photolyse', 'normative/dlexdb.lemma.cleaned_ipm6.json', 0.106276],
+  [frEntries, 'chronophotographie', 'normative/lexique383.livres.lemma.cleaned_ipm6.json', 0.121],
+  [frEntries, 'hypophosphite', 'web/lexik.wikipedia.lemma.cleaned_ipm6.json', 0.006],
+  [esEntries, 'panificador', 'normative/corpes_xxi.lemma.cleaned_ipm6.json', 0.8597],
+  [esEntries, 'primoinfección', 'mixed/lifcach_1.1_all.lemma.cleaned_ipm6.json', 0.0399]
+]) {
+  const entry = entries.find(item => item.normalized === word);
+  assert.ok(entry, `indexes additional lemma: ${word}`);
+  assert.ok(entry.sources.some(source => source.id === id && source.ipm === ipm), `preserves source IPM: ${word}`);
+}
