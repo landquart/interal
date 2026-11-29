@@ -1,0 +1,883 @@
+{
+  "schema": 1,
+  "baseline_ref": "matrix.json#/baseline",
+  "component_registry": [
+    {
+      "id": "C01",
+      "component": "data/morphology-evidence/sources; source lock acquisition/validation",
+      "status": "сохранить после исправления",
+      "basis": "35/35 SHA проверены; provenance, лицензии и ревизии дают воспроизводимость; не все старые исходники доступны",
+      "condition": "Явно моделировать недоступность, upstream lineage, лицензионные ограничения; никаких silent substitutions"
+    },
+    {
+      "id": "C02",
+      "component": "importers/morphology_import.py, rebuild.py",
+      "status": "сохранить без существенных изменений",
+      "basis": "658915/658915 новых replay rows; история 9404044/9404068 и 24 карантинных; сохраняет native ID, POS, raw fields, relation types",
+      "condition": "Проверить интеграцию и добавить versioned adapters EtymDB/Wiktextract/Fasmer независимо от существующего importer; не менять исправный контракт"
+    },
+    {
+      "id": "C03",
+      "component": "catalog_store/build_catalog/scale_index/corpus_cache/certify_corpus/verify_replay",
+      "status": "сохранить без существенных изменений",
+      "basis": "Детерминированные replay, partitions, SQLite, атомарные указатели, контроль памяти",
+      "condition": "Benchmark новой схемы, не заменять без измеренной необходимости"
+    },
+    {
+      "id": "C04",
+      "component": "legacy candidate v1 builder and frequency-record-stream",
+      "status": "частично переработать",
+      "basis": "Потоковый import и shard полезны; исходная единица графический carrier, частотный vocabulary неполон",
+      "condition": "Выделить отдельный словарный каталог; per-source observations and intervals; не утратить IDs и raw data"
+    },
+    {
+      "id": "C05",
+      "component": "build-associative-exhaustive-family-index.mjs legacy v5 builder",
+      "status": "заменить",
+      "basis": "D02/D03: этимонные усечения и component inheritance не устанавливают членство; поверхность ≠ подтверждённая семья",
+      "condition": "Сохранить frozen baseline и маршруты как discovery; новый authoritative membership projection only from accepted scoped decisions"
+    },
+    {
+      "id": "C06",
+      "component": "associative-etymology-policy.mjs; FamilyGraph",
+      "status": "частично переработать",
+      "basis": "Типы отношений и запрет compound/proto merge работают D13; union-find и term key не годятся как смысловой authority",
+      "condition": "Retain typed parse policies, directed provenance graph; only proven equivalence by scoped ID, non-equivalence paths preserved"
+    },
+    {
+      "id": "C07",
+      "component": "repository materialization; v5 repair ledgers",
+      "status": "сохранить без существенных изменений",
+      "basis": "Исторические решения, rollback, source provenance indispensable; ручные патчи не лечат general cause",
+      "condition": "Импортировать ledgers как append-only legacy evidence/decisions with scope; никогда не переписывать исходники"
+    },
+    {
+      "id": "C08",
+      "component": "v5_baseline structural certification",
+      "status": "расширить",
+      "basis": "Полный census, ID/aliases invariants, 699 missing old IDs explicitly documented",
+      "condition": "Дополнить crosswalk and semantic regression, replay independently of new algorithm"
+    },
+    {
+      "id": "C09",
+      "component": "v5 family shards and FamilyIndexLoader",
+      "status": "частично переработать",
+      "basis": "2048 shards; gzip/FNV/cache robust; D05/06 loss and ordering",
+      "condition": "Сохранить sharding transport, change API to versioned candidate paths and accepted memberships; old v5 read-only"
+    },
+    {
+      "id": "C10",
+      "component": "v4 static search builder, postings, validators",
+      "status": "сохранить после исправления",
+      "basis": "143442939 posting links validated; fast exact retrieval; old 18 lists and suppression",
+      "condition": "Use full lexical catalog, current 23 source observations, all-page deterministic query; suppression is incomplete not negative"
+    },
+    {
+      "id": "C11",
+      "component": "candidate-index-loader, root-matcher, search-normalizer, affix boundaries and registry",
+      "status": "частично переработать",
+      "basis": "Search form useful; D01,D09 and alias shortcut; arbitrary suffix/anchor not admissibility",
+      "condition": "Separate identity from search form; union independent channels; approximate within approved distances; no silent cap"
+    },
+    {
+      "id": "C12",
+      "component": "morpheme-model-parser, morphology languages, candidate-model-family",
+      "status": "частично переработать",
+      "basis": "6 language configs and some model controls correct; D10/D11 chain and fallback errors",
+      "condition": "Use directed derivation and inflection evidence; heuristic segments candidates only; unresolved model ≠ new model"
+    },
+    {
+      "id": "C13",
+      "component": "frequency-loader and source descriptors",
+      "status": "сохранить после исправления",
+      "basis": "All 23 configured; F formula and zero/unknown distinction partially correct; D07/08 overwrite/fallback",
+      "condition": "Preserve observations, exact lexeme/sense scopes, unknown cutoff, interval propagation, full category weights"
+    },
+    {
+      "id": "C14",
+      "component": "Qwen client/API, SWOW, translation, association-analyzer semantic scoring",
+      "status": "частично переработать",
+      "basis": "Auxiliary clues useful, no independent meaning-level proof; current reviewer sees primary; current A/P mismatch",
+      "condition": "LLM retrieval/reranking with source locators, blinded review; SWOW separately diagnostic; pin model/prompt/snapshot; reject fabricated citations"
+    },
+    {
+      "id": "C15",
+      "component": "calculation-runner, shared methodology and affix calculations",
+      "status": "сохранить после исправления",
+      "basis": "State lifecycle and demographic aggregation useful; D11/12 ordering and arithmetic; affix route distinct",
+      "condition": "Freeze normative reference implementation before optimization; full member vs sample; F/A/P intervals; proof-based stopping only"
+    },
+    {
+      "id": "C16",
+      "component": "associativvordes UI, state, rendering, card metadata, task registry",
+      "status": "сохранить после исправления",
+      "basis": "Browser and lifecycle tests pass in 2.1; output currently blurs confirmed/found",
+      "condition": "Explicit partial/conflict/unknown, source version, evidence trace, release manifest and compatibility adapter"
+    },
+    {
+      "id": "C17",
+      "component": "experimental v6 head architecture and replay tools",
+      "status": "дополнительно исследовать перед принятием решения",
+      "basis": "19 families, 277 historical replay artifacts; lexical heads/finite edges align with target but not quality certified",
+      "condition": "Compare contract/schema parity and six-language scalable benchmarks before reusing implementation"
+    },
+    {
+      "id": "C18",
+      "component": "evidence_graph",
+      "status": "расширить",
+      "basis": "Existing typed graph, revision/locators and SQLite valuable; cross-source sense alignment unresolved",
+      "condition": "Add sense, etymological branch, claims, lineage, head_binding, conflict and independent decisions; no auto union"
+    },
+    {
+      "id": "C19",
+      "component": "candidate_search",
+      "status": "расширить",
+      "basis": "Exact/morphological channels, checkpoints, scoped queues exist; need completeness across all channels",
+      "condition": "Add deterministic bounded-by-methodology approximate search, historical path traversal, source-level coverage counters"
+    },
+    {
+      "id": "C20",
+      "component": "flexor_research / pilot_evaluation / auto_annotation",
+      "status": "сохранить после исправления",
+      "basis": "Local experiments and blind questions useful; model predictions not gold",
+      "condition": "Freeze exposures; separate fixture, weak supervision, dev, validation, holdout; no automatic labels"
+    },
+    {
+      "id": "C21",
+      "component": "normative/review",
+      "status": "расширить",
+      "basis": "Existing scoped decisions and append-only transactions; disconnected from live",
+      "condition": "Gate authoritative membership; independent evidence check; separate forbidden/rejected/not_reviewed/ambiguous"
+    },
+    {
+      "id": "C22",
+      "component": "mass_dry_run/release_control",
+      "status": "сохранить после исправления",
+      "basis": "Atomicity, checks and rollback useful; not integrated into authoritative publication",
+      "condition": "Require acceptance report and exact SHA/manifest, identity and membership preservation, explicit user permission for release"
+    },
+    {
+      "id": "C23",
+      "component": "etalon 1.1/1.2",
+      "status": "сохранить без существенных изменений",
+      "basis": "Machine transcription with original row IDs and evidence/archives; source DOCX equality separate from linguistic gold completeness",
+      "condition": "No algorithm-induced edits; independent versioned corrections only; annotate missing types, senses/negatives if needed in stage 3"
+    },
+    {
+      "id": "C24",
+      "component": "test/deployment pipelines",
+      "status": "расширить",
+      "basis": "Strong structural tests passed, stale sources still deployable",
+      "condition": "Add freshness, semantic/identity/calc/coverage gate and exact SHA, frozen holdout runner; no production switch"
+    },
+    {
+      "id": "C25",
+      "component": "Cross-source lexeme/sense resolution, identity crosswalk",
+      "status": "разработать отсутствующий компонент",
+      "basis": "No v5 sense IDs; existing graph source records not proven canonical resolution",
+      "condition": "Evidence-backed many-to-many mappings and scoped splits, conservative unresolved default"
+    },
+    {
+      "id": "C26",
+      "component": "Automatic independent evaluation and exposure ledger",
+      "status": "разработать отсутствующий компонент",
+      "basis": "No certified global evaluation; gold selected representatives; prior pilots only",
+      "condition": "Stage 3 implement independent scoring, family groups, leakage audit, benchmark lock"
+    },
+    {
+      "id": "C27",
+      "component": "Dedicated coverage/uncertainty state and calculation sample store",
+      "status": "разработать отсутствующий компонент",
+      "basis": "No v5 model/representative entity, silent suppression, missing F interval downstream",
+      "condition": "Provenance-scoped search completion, model and representative tables, ranking interval/undetermined flags"
+    }
+  ],
+  "alternative_registry": [
+    {
+      "id": "A01",
+      "approach": "Exact lookup on separate search keys (legacy postings + dictionary catalogue)",
+      "data": "NFC/original forms, POS, source IDs, transliteration keys",
+      "benefit": "Fast deterministic high coverage of literal forms; already structurally validated",
+      "limits": "Misses opaque/changed derivatives; search collisions",
+      "language": "All six; distinct script keys for ru",
+      "history": "Only explicit variants",
+      "cost": "CPU, disk index O(vocabulary+postings)",
+      "verify": "Recall by known positives; all-page query, brute-force comparison on subsets",
+      "status": "retained_baseline"
+    },
+    {
+      "id": "A02",
+      "approach": "Approximate form retrieval (Levenshtein/automaton, BK-tree or q-gram with exhaustive verification)",
+      "data": "Search keys and exact approved distance/direction, no arbitrary root trimming",
+      "benefit": "Finds local changes not in alias table",
+      "limits": "Short forms high ambiguity; distance not proof; q-gram pruning must be complete",
+      "language": "All six, ru transliteration tested separately",
+      "history": "Local modifications only; opaque needs graph",
+      "cost": "CPU; naive scans expensive; compare indexed versions",
+      "verify": "Exact brute-force candidate set equality, per-length recall and noise",
+      "status": "hypothesis"
+    },
+    {
+      "id": "A03",
+      "approach": "Typed directed etymological graph",
+      "data": "EtymDB child/parent/group IDs, Wiktextract templates/links/text, Vasmer articles, sources",
+      "benefit": "Preserves borrowing/inheritance/derivation and alternate paths; addresses R02/03",
+      "limits": "Automated sources contain errors and shared lineage; direction/branch often missing; common ancestor not membership",
+      "language": "All six plus historical bridge languages; RU has extra source",
+      "history": "Strong candidate generator for changed forms; evidence of correspondence still needed",
+      "cost": "CPU/disk graph adjacency, visited state by sense/path, potentially large components",
+      "verify": "Edge-level type/direction/locator checks, path recall, adversarial cognate/compound negatives",
+      "status": "promising_not_selected"
+    },
+    {
+      "id": "A04",
+      "approach": "Morphological dictionaries and directed derivation networks",
+      "data": "35 locked MorphyNet, UDer, GLeMM files, POS/inflection, definitions",
+      "benefit": "Explicit chains and lexical parents; separates form_of from derivation",
+      "limits": "Coverage and licence unequal; some pairs undirected, common sources; synchronic morphology misses history",
+      "language": "All six; evaluate each resource/language independently",
+      "history": "Needs etymological supplement",
+      "cost": "CPU joins/SQLite, memory controlled",
+      "verify": "Parent-edge and first-element labels, inflection controls, source ablation",
+      "status": "supported_resource_contract"
+    },
+    {
+      "id": "A05",
+      "approach": "Rule-based morphological parser and historical correspondence rules",
+      "data": "Language morphology, attested finite allomorphs with source and sense scope",
+      "benefit": "Transparent and cheap; explicit constraints can reject arbitrary substring",
+      "limits": "Rules may oversegment and fail irregular forms; no transfer to arbitrary words/languages",
+      "language": "6 distinct language rule inventories",
+      "history": "Attested local phonetic changes/derivation only",
+      "cost": "CPU; limited candidate expansion",
+      "verify": "Compare against dictionary chains; negative boundary/correspondence cases",
+      "status": "retained_as_candidate_channel"
+    },
+    {
+      "id": "A06",
+      "approach": "Source-native ID reconciliation + contextual WSD",
+      "data": "Definitions, POS, branch, examples/corpus contexts, native IDs, separate sense inventory",
+      "benefit": "Disambiguates lexical readings, supports exact cross-source joins",
+      "limits": "Different inventories/granularity; context absent; cannot equate same translation",
+      "language": "All six in principle, actual dictionary coverage uneven",
+      "history": "Useful to distinguish historical from modern sense, not a derivation proof",
+      "cost": "CPU baseline gloss/POS retrieval; encoder inference can use batches; compare cost",
+      "verify": "Blind sense-pair and homonym labels, abstention, source-wise calibration",
+      "status": "hypothesis"
+    },
+    {
+      "id": "A07",
+      "approach": "Semantic retrieval with multilingual contextual embeddings or cross-encoder",
+      "data": "Sense glosses and attested context, target meaning, multilingual encoder versions",
+      "benefit": "Candidate reranking beyond word form; supports semantic link hypotheses",
+      "limits": "Topical similarity can mimic association; model may miss historical semantics, cannot establish form",
+      "language": "All six must be benchmarked; equal score calibration not assumed",
+      "history": "Can surface semantic shifts if text evidence exists",
+      "cost": "CPU for small batches/GPU optional; vector index disk; measure inference cost",
+      "verify": "Matched vs topical negatives, calibration and per-language ranking",
+      "status": "hypothesis"
+    },
+    {
+      "id": "A08",
+      "approach": "LLM-assisted candidate generation and evidence extraction, independent review",
+      "data": "Locked prompts/models, actual source text and locators, candidate records",
+      "benefit": "Can propose opaque and irregular forms, summarize conflicting evidence",
+      "limits": "Hallucination, nondeterminism, model dependence, review anchoring; no unsupported confirmation",
+      "language": "6 languages, separately test",
+      "history": "Potentially useful with retrieved attestations; no invented reconstruction",
+      "cost": "Local small model or remote API cost/latency; cache all responses; offline replay",
+      "verify": "Blind review of source claims, locator existence, refusal/abstention, replay",
+      "status": "hypothesis"
+    },
+    {
+      "id": "A09",
+      "approach": "Probabilistic entity resolution / evidence ranking",
+      "data": "Independent labeled pairs, features from typed graph/morphology/gloss/corpus, lineage",
+      "benefit": "Ranks uncertain links and prioritizes human review",
+      "limits": "Correlated features, biased labels, calibration drift; probability not normative proof",
+      "language": "Per-language training/calibration or transfer benchmark",
+      "history": "Depends on evidence features",
+      "cost": "CPU baseline logistic/tree; optional embeddings; training cost measured",
+      "verify": "Calibration curves, Brier, coverage-risk, cross-family validation; no automatic acceptance threshold",
+      "status": "hypothesis"
+    },
+    {
+      "id": "A10",
+      "approach": "Evidence rules and hybrid multi-channel pipeline",
+      "data": "Finite claims, scoped proof rules, candidates from A01–A09, normative specification",
+      "benefit": "Auditable confirmation; retains conflicts and alternatives, isolates search vs membership",
+      "limits": "Missing sources produce unresolved, not false; rule completeness research required",
+      "language": "Language-independent schema, language-specific evidence and function",
+      "history": "Can prove historical correspondence when source supports every link",
+      "cost": "CPU graph traversal/SQL; scalable incremental replay; model calls optional",
+      "verify": "Independent proof validation, negative rules, channel ablation, benchmark not gold tuning",
+      "status": "target_design_candidate"
+    },
+    {
+      "id": "A11",
+      "approach": "Interval arithmetic and proof-based top-k",
+      "data": "Per-source completeness and cutoff, A/F bounds, confirmed models and source version",
+      "benefit": "Avoids zero/imputation and premature pruning; separates full family and sample",
+      "limits": "Wide intervals may prevent definitive result; requires additional evidence, not arbitrary resolution",
+      "language": "All six; category normalization language-level",
+      "history": "Independent of form; applies to attested members",
+      "cost": "CPU interval propagation negligible vs retrieval; benchmark search stop cost",
+      "verify": "Analytic oracle, equality/overlap/unknown, exhaustive top-k on closed fixtures",
+      "status": "normative_constraint"
+    }
+  ],
+  "architecture": {
+    "status": "research design, not selected final algorithm; no production changes",
+    "entities": [
+      {
+        "name": "SourceRevision",
+        "contract": "id, upstream_lineage, version, checksum, licence, available, adapter_version"
+      },
+      {
+        "name": "SourceRecord",
+        "contract": "id, revision_id, native_id or immutable record_locator, raw_digest, raw_payload/ref, language, quarantine_reason"
+      },
+      {
+        "name": "LegacyCarrier",
+        "contract": "legacy_lemma_id, legacy_canonical_id, original aliases, original record, projection_version"
+      },
+      {
+        "name": "Lexeme",
+        "contract": "lemma_id, language, exact canonical spelling, POS, source_record_links, historical_aliases"
+      },
+      {
+        "name": "Sense",
+        "contract": "sense_id, lemma_id, source definitions, reading scope, sense_alignment status"
+      },
+      {
+        "name": "EtymologyBranch",
+        "contract": "branch_id, sense_ids, native etymon IDs, source assertions"
+      },
+      {
+        "name": "LexicalHead",
+        "contract": "head_id, language/period, lexical or morphemic identity, independent definitions; no fabricated substring"
+      },
+      {
+        "name": "HeadBinding",
+        "contract": "binding_id, sense_id, head_id, realization_id, evidence_claim_ids, status"
+      },
+      {
+        "name": "EvidenceClaim",
+        "contract": "claim_id, source_record_id, locator, subject/object, typed direction, assertion scope, upstream lineage, confidence/unknown, contradictory claims"
+      },
+      {
+        "name": "Relation",
+        "contract": "relation_id, typed endpoints, direction including unknown, independent claim_ids, status"
+      },
+      {
+        "name": "ElementFamily",
+        "contract": "canonical_id, normative element, type, meaning, version; stable existing ID, no minimum language count"
+      },
+      {
+        "name": "NationalRealization",
+        "contract": "realization_id, family_id, sense/head binding, attested segment/functional relation, change path, evidence"
+      },
+      {
+        "name": "CandidatePath",
+        "contract": "candidate_id, family_id, sense/head or unresolved source carrier, discovery method, proof path, search completion status; multiple paths per candidate"
+      },
+      {
+        "name": "Membership",
+        "contract": "membership_id, family_id, sense_id, head_binding_id, realization_id, evidence path, decision_id, status, version"
+      },
+      {
+        "name": "Decision",
+        "contract": "decision_id, scope family+sense+head/realization, evidence, confirmed/rejected/forbidden/unresolved/conflict/not_reviewed, supersedes, reviewer, timestamp"
+      },
+      {
+        "name": "Model",
+        "contract": "model_id, family_id, language, element type, first meaningful derivational node/prefix, proof path, status"
+      },
+      {
+        "name": "ModelAssignment",
+        "contract": "membership_id, model_id, chain claim_ids, alternatives, status"
+      },
+      {
+        "name": "FrequencyObservation",
+        "contract": "observation_id, source_revision, raw form/lemma/sense scope, raw IPM, provenance, present/complete_absent/truncated/unavailable/ambiguous, bounds"
+      },
+      {
+        "name": "ScoreSnapshot",
+        "contract": "family/sense/model/version, F/A/P intervals, per-category means and weights, uncertainty cause, normative method SHA"
+      },
+      {
+        "name": "CalculationSample",
+        "contract": "sample_id, family_id, language, method/source version, eligible model representative IDs and top five by P, unresolved rank/ties, proof of completeness or incomplete"
+      },
+      {
+        "name": "CoverageCheckpoint",
+        "contract": "input/output hashes, cursor, processed/remaining channels, proof stopping bound, resume state, metrics"
+      },
+      {
+        "name": "IdentityCrosswalk",
+        "contract": "legacy ID, target IDs, relation exact/split/merged/unresolved, scoped decision, no destructive replacement"
+      },
+      {
+        "name": "ReleaseManifest",
+        "contract": "source-lock + code + data + method SHA, schema, accepted snapshot, tests, previous manifest, rollback pointer"
+      }
+    ],
+    "pipeline": [
+      "immutable source ingest and quarantine",
+      "source record → lexical/sense resolution (not search form)",
+      "typed evidence claims and heads / bindings",
+      "multi-channel candidate paths, union by scoped identity",
+      "evidence verification and explicit membership decision",
+      "full confirmed family store plus unresolved/excluded ledger",
+      "derivational model assignments; separate affix route",
+      "per-source IPM → category mean → F → A/P bounds",
+      "choose highest-F confirmed representative/model; select up to five models by P, prove stopping only",
+      "versioned projection and calculator adapter"
+    ],
+    "invariants": [
+      "family membership requires lexeme → lexical head → proven relation → normative family with concrete meaning and documented national correspondence",
+      "search forms/aliases, approximate/semantic proximity and common ancestors never establish membership by themselves",
+      "canonical ID and legacy lemma IDs retained; split via crosswalk, multiple memberships permitted; no destructive overwrite",
+      "full family includes independently proven members regardless of F/A/number of languages; normative element acceptance thresholds separate",
+      "never infer source independence from different dump names; unknown direction not derivation; no automatic cross-language allomorph propagation",
+      "scope of ban family+meaning, no global suppression; alternative paths retained",
+      "model first meaningful element after target, root prefix models, inflection never new model; separate affix function/aggregation",
+      "category mean before F=min(100,log10(1+IPM)/log10(301)*100); category weights .30/.30/.30/.10; renormalize only language-level absent categories; P=F*A/100; no method changes",
+      "no assumed exact sense IPM; unknown/censored/available zero distinct; propagate A/F/P bounds, never stop on overlap or equality",
+      "deterministic order, cache by immutable input SHA, atomic write, checkpoints/resume, validation, version/rollback; model calls cached with prompt/version and raw reply"
+    ],
+    "storage": "SQLite/partitioned NDJSON as initial testable backend using existing catalog/evidence_graph; read-only compressed shards for browser. Compare alternative graph DB only if measured workload justifies migration. ID semantics and constraints more important than backend."
+  },
+  "stage3": {
+    "purpose": "Build independent automatic evaluation before algorithm tuning; no acceptance thresholds invented at 2.3",
+    "metrics": [
+      {
+        "id": "M01",
+        "dimension": "candidate discovery",
+        "measurement": "recall of known independently confirmed sense-membership targets; per channel and union, source availability; precision of candidates only optional",
+        "requirements": "Complete recall only in independently exhaustively reviewed closed frames; gold absence not negative",
+        "negative_cases": "hard historical forms, short roots, homographs, nonmatching source, inflection"
+      },
+      {
+        "id": "M02",
+        "dimension": "membership confirmation",
+        "measurement": "TP/FP/FN for explicit family+sense+head; precision, recall, F1, abstention, conditional coverage; macro family and language, micro",
+        "requirements": "Unreviewed predictions separately; independent positive and negative decisions; exhaustive closed frame or sampling weights",
+        "negative_cases": "coincidental string, unrelated etymon, common ancestor without correspondence, thematic similarity, false component"
+      },
+      {
+        "id": "M03",
+        "dimension": "national correspondence",
+        "measurement": "exact scoped form/segment and documented change/function, precision/recall and boundary errors",
+        "requirements": "Independent dictionary proof per realization and language",
+        "negative_cases": "allomorph applied outside attestation; deformed form; functional mismatch affix"
+      },
+      {
+        "id": "M04",
+        "dimension": "identity and sense",
+        "measurement": "pairwise entity resolution precision/recall; split/merge confusion; sense accuracy conditional on inventory; unknown",
+        "requirements": "native dictionary sense IDs, manually aligned cross-source pairs, context; no graphically inferred labels",
+        "negative_cases": "same form different branches/POS; diacritics/case; polysemy; alternative spelling vs distinct lexeme"
+      },
+      {
+        "id": "M05",
+        "dimension": "morphology and models",
+        "measurement": "edge precision/recall, direction, inflection/derivation; pairwise same/different model and exact first significant element; model coverage",
+        "requirements": "independently documented full chains; model ID scoped to element+language",
+        "negative_cases": "animation/animator separate; regulation/regulationism same; inflections same; root prefixes; intermediate nonmeaningful"
+      },
+      {
+        "id": "M06",
+        "dimension": "representatives and top-five",
+        "measurement": "exact correct highest-frequency confirmed member for model; set precision/recall, ranking disagreement; lower/upper ranking and tie unresolved",
+        "requirements": "requires closed audited model pools and all source observations; intervals overlap -> unresolved",
+        "negative_cases": "higher F unconfirmed vs lower F confirmed, stale frequency, unknown cutoff, tied rank"
+      },
+      {
+        "id": "M07",
+        "dimension": "frequency",
+        "measurement": "per-source lookup exactness/status, raw IPM error, duplicate loss, coverage, category/F numeric deviation",
+        "requirements": "locked full/truncated/unavailable sources; sense IPM only with independent attribution",
+        "negative_cases": "homonym/case/diacritic collision, missing source, complete zero, censored cutoff, source order"
+      },
+      {
+        "id": "M08",
+        "dimension": "A/P/final scores",
+        "measurement": "absolute and signed error, interval containment/width, calculation decision disagreement, FAv/FAa and other applicable outputs",
+        "requirements": "pin normative formula and independent A ratings; affix separate aggregation; no arbitrary quantitative gates",
+        "negative_cases": "arithmetic oracle, missing category vs missing word, endpoint 0/100, equal bounds, normative thresholds on acceptance only"
+      },
+      {
+        "id": "M09",
+        "dimension": "systemic regressions",
+        "measurement": "counts by cause class, family, language, size/F/type, relation and transparency, with denominators/CI when justified",
+        "requirements": "stratified random sample design with inclusion probabilities plus purposeful diagnostics kept separate",
+        "negative_cases": "adversarial graph fanout, repeated aliases, cross-source lineage, source missing"
+      },
+      {
+        "id": "M10",
+        "dimension": "performance",
+        "measurement": "wall/CPU time, RSS, disk, requests, cold/warm, throughput, scale curves, cost",
+        "requirements": "pin runner hardware/software; repeated paired tests, report uncertainty and complete workload; no silent candidate limits",
+        "negative_cases": "long queries, wide graph, >8192 IDs, >24 blocks, >25 alias routes, interruption"
+      },
+      {
+        "id": "M11",
+        "dimension": "reproducibility and integration",
+        "measurement": "hash parity on two builds, permutation invariance, resume parity, IDs and scoped decisions preserved, exact SHA tests and API result parity",
+        "requirements": "immutable lock, raw digest, deterministic outputs aside from declared operational metadata, no production deployment",
+        "negative_cases": "shuffle input, duplicate source, interrupted build, unavailable provider, rollback, stale index"
+      }
+    ],
+    "sampling": [
+      "Catalogue all 140 families, aliases and prior exposure, including old 180 and v6 replay logs. Exclude all potentially used answers from independent holdout; no holdout assignments until documented exposure audit; group whole families and closely coupled aliases/branches to avoid leakage.",
+      "Do not treat structural transcription checks as semantic labels. Verify positives and negatives independently using original sources; gold only selected representatives, never absent-as-negative. Keep disputed, insufficient evidence, unreviewed separate.",
+      "Define population/closed frames by language, normative element kind, family size, frequency, transparency, relation/source, including no corpus observation. Stratified probability sample with inclusion probability and random seed for estimates; purposeful diagnostic controls reported separately. If source missing, quantify availability.",
+      "Use independent double review of ambiguous or consequential cases, reviewer blindness to predictions, record disagreements and arbitration; freeze data/source/code and method. Validation tunes variants; final heldout evaluated only after code freeze. If exposed or reused after failure, assign a new untouched holdout, supplement external independent cases if needed.",
+      "Report per-language/family/type counts and error intervals, macro/micro with denominators; family-cluster confidence intervals only if design supports. Pre-register target metrics, tolerances based on methodological constraints and annotation reliability; not arbitrary numeric gates."
+    ],
+    "unknown_metrics": [
+      "True population recall/precision without complete frame or probability-sampled adjudication",
+      "Sense-level IPM absent independent sense frequency data",
+      "Independent quantitative association strength A without calibrated ratings",
+      "Global model coverage absent exhaustive chains; population type/realization/transparency distribution absent structured labels",
+      "Generalization after tuning if no demonstrably unexposed families"
+    ],
+    "delivery": [
+      "frozen benchmark manifest and exposure ledger",
+      "positive/negative/ambiguous cases with source IDs and proof locators",
+      "machine scorers, independent arithmetic oracle and fixtures",
+      "baseline exact-SHA replay; predeclared comparison/acceptance rules and test leakage guard",
+      "report unknown/unmeasurable dimensions and new annotation needs"
+    ]
+  },
+  "development_tasks": [
+    {
+      "id": "T4.1",
+      "stage": 4,
+      "problem": "R05/R06/R13 source loss and availability",
+      "input": "35 locks, original dictionaries, 23 frequencies, archive ledgers",
+      "alternatives": "version-specific adapters; raw-preserving normalized projections",
+      "hypotheses": "Retention/lineage removes silent schema loss",
+      "depends_on": "S3",
+      "metrics": [
+        "M07",
+        "M09",
+        "M11"
+      ],
+      "comparison": "rows+hashes; all languages; exact source scopes",
+      "risk": "historical bytes absent, licence uncertainty",
+      "completion": "every input accounted for or quarantined/unavailable; replay proof; no fabricated data",
+      "output": "source manifest, immutable record store and coverage report"
+    },
+    {
+      "id": "T4.2",
+      "stage": 4,
+      "problem": "R01 identity collisions",
+      "input": "T4.1 source records, dictionary POS/sense/branch and legacy ID registry",
+      "alternatives": "native-ID baseline; evidence rules; WSD/ probabilistic matching",
+      "hypotheses": "separate identity improves homonym distinction without losing alias recall",
+      "depends_on": "T4.1",
+      "metrics": [
+        "M04",
+        "M09",
+        "M11"
+      ],
+      "comparison": "pairwise precision/recall, split/merge errors, abstention by language",
+      "risk": "false merges/splits, unresolved inventories",
+      "completion": "independent criterion from stage 3; crosswalk and no confirmed ID loss",
+      "output": "canonical lexeme/sense/branch catalogue and mappings"
+    },
+    {
+      "id": "T4.3",
+      "stage": 4,
+      "problem": "R02/R03 typed graph and head binding",
+      "input": "T4.2; raw directed etymology and morphology",
+      "alternatives": "source graph, finite proof rules, candidate-only stem keys",
+      "hypotheses": "individual scope prevents propagation without excluding historical forms",
+      "depends_on": "T4.2",
+      "metrics": [
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M11"
+      ],
+      "comparison": "path/edge checks, directed graph ablation, common-ancestor negatives",
+      "risk": "unknown direction, high fanout, source dependency",
+      "completion": "all auto-accepted edges traceable; unknown unresolved; stage3 gates",
+      "output": "typed claims, lexical heads, bindings and proof graph"
+    },
+    {
+      "id": "T4.4",
+      "stage": 4,
+      "problem": "R07/R09 candidate discovery",
+      "input": "T4.1–3 lexicon, canonical elements, all approved frequencies",
+      "alternatives": "exact+aliases; typed graph; morph; exhaustive-verified approximate; LLM suggestion",
+      "hypotheses": "union improves known-positive recall beyond v5/v4 with explicit coverage",
+      "depends_on": "T4.3",
+      "metrics": [
+        "M01",
+        "M09",
+        "M10",
+        "M11"
+      ],
+      "comparison": "paired per-channel ablation, exhaustive oracle for form search; distinct candidate noise",
+      "risk": "large fanout, resource exhaustion, overmatching",
+      "completion": "no silent caps; resumable/paginated coverage; methodology-proved pruning only",
+      "output": "versioned candidate routes and coverage ledger"
+    },
+    {
+      "id": "T4.5",
+      "stage": 4,
+      "problem": "R04/R06 independent confirmation",
+      "input": "T4.3–4 candidates/claims and target meaning, independent labels",
+      "alternatives": "rule proof; retrieved semantic/WSD ranking; blind LLM assistance; hybrid",
+      "hypotheses": "scoped evidence gate raises precision while retaining difficult confirmed members",
+      "depends_on": "T4.4",
+      "metrics": [
+        "M02",
+        "M03",
+        "M04",
+        "M09",
+        "M11"
+      ],
+      "comparison": "reviewed closed frames, hard negatives, conflict/unknown rates",
+      "risk": "circular self-confirmation, false negatives on missing sources",
+      "completion": "no accepted membership without sufficient documented evidence and scope; measure per stage3 gates",
+      "output": "append-only decisions, complete confirmed families and unresolved candidates"
+    },
+    {
+      "id": "T4.6",
+      "stage": 4,
+      "problem": "R11 derivational model and inflections",
+      "input": "T4.2–5 confirmed links, UDer/MorphyNet/GLeMM, rules, historical chains",
+      "alternatives": "dictionary chains; rule parsing; hybrid disambiguation",
+      "hypotheses": "first significant element yields accurate models without fallback duplicates",
+      "depends_on": "T4.5",
+      "metrics": [
+        "M05",
+        "M06",
+        "M09"
+      ],
+      "comparison": "pairwise cluster and first-element accuracy; prefixes, root/suffix/preposition separately",
+      "risk": "direction unclear; model ambiguity",
+      "completion": "uncertain paths preserved, no arbitrary new model from fallback; stage3 gates",
+      "output": "model registry and scoped assignments"
+    },
+    {
+      "id": "T4.7",
+      "stage": 4,
+      "problem": "R10/R12 frequency and normative arithmetic",
+      "input": "all 23 locked lists; exact method document and existing affix calculation",
+      "alternatives": "literal observations/interval engine; independent numeric oracle; bounded ranking",
+      "hypotheses": "correct frequencies/intervals and formula remove numerical bias",
+      "depends_on": "T4.1",
+      "metrics": [
+        "M07",
+        "M08",
+        "M11"
+      ],
+      "comparison": "analytic oracle, raw trace, all source statuses, old/new config paired",
+      "risk": "sense allocation unknown; affix different aggregation",
+      "completion": "no deviation from approved formula/weights; missing uncertainty retained",
+      "output": "versioned frequency and scoring oracle; source-level audit"
+    },
+    {
+      "id": "T4.8",
+      "stage": 4,
+      "problem": "R08/R11/R12 representative and selection",
+      "input": "T4.5/6 confirmed full family; T4.7 F/A/P bounds",
+      "alternatives": "exhaustive baseline, interval branch-and-bound with proved stop, conservative ties",
+      "hypotheses": "select after membership, preserve all valid lexemes, avoid missing best model",
+      "depends_on": "T4.6,T4.7",
+      "metrics": [
+        "M06",
+        "M08",
+        "M10",
+        "M11"
+      ],
+      "comparison": "exact vs optimized results on closed frames, ordering tests",
+      "risk": "overlapping bounds, unknown A, ties",
+      "completion": "same result or explicit unresolved; no arbitrary truncation",
+      "output": "calculation sample and proof of stopping"
+    },
+    {
+      "id": "T4.9",
+      "stage": 4,
+      "problem": "R13 integration shadow",
+      "input": "T4.1–8 data and prior v6/normative/release contracts",
+      "alternatives": "parallel schema vNext, adapter; existing v6 where verified",
+      "hypotheses": "compatibility and immutable baseline prevent regression",
+      "depends_on": "T4.8",
+      "metrics": [
+        "M09",
+        "M10",
+        "M11"
+      ],
+      "comparison": "all ID/decision/evidence crosswalk, UI/API dry-run",
+      "risk": "old aliases and bans lost; source stale",
+      "completion": "no production change; every old decision mapped or unresolved; rollback replay",
+      "output": "shadow build, compatibility adapter, release manifest"
+    },
+    {
+      "id": "T5.1",
+      "stage": 5,
+      "problem": "Choose identity/graph/morph algorithms on frozen dev/validation only",
+      "input": "stage3 benchmark locks; T4 results",
+      "alternatives": "A03–A06, A09–A10",
+      "hypotheses": "compare each component and interaction rather than tuning families",
+      "depends_on": "T4.9",
+      "metrics": [
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M09",
+        "M10"
+      ],
+      "comparison": "one change at time, paired per family/language, bootstrap by family when appropriate",
+      "risk": "leakage and multiple comparisons",
+      "completion": "predeclared stage3 criteria, documented tradeoffs and regression review",
+      "output": "experiment ledger and frozen selected version"
+    },
+    {
+      "id": "T5.2",
+      "stage": 5,
+      "problem": "Optimize discovery, semantic review and ranking",
+      "input": "T5.1; dev/validation, source versions, retrieval candidates",
+      "alternatives": "A01–A02/A07–A11; channel ablation/addition, model/rule candidates",
+      "hypotheses": "improve coverage-risk and efficiency without changing methodology",
+      "depends_on": "T5.1",
+      "metrics": [
+        "M01",
+        "M02",
+        "M06",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "comparison": "baseline, each channel, union, errors by class, cost",
+      "risk": "model hallucination or tuning to frequent families",
+      "completion": "accept only independently measured improvements under predeclared gates; no arbitrary experiment count",
+      "output": "frozen algorithm config and source lock"
+    },
+    {
+      "id": "T5.3",
+      "stage": 5,
+      "problem": "Freeze candidate for independent test and handoff",
+      "input": "T5.2 validated code, heldout lock from stage3",
+      "alternatives": "single predeclared final evaluation after freeze; compare legacy",
+      "hypotheses": "independent test establishes actual performance; no tuning after test on same holdout",
+      "depends_on": "T5.2",
+      "metrics": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11"
+      ],
+      "comparison": "same workload, blind test, report per language/family; deviations and unknowns",
+      "risk": "test contamination, invalid denominator, incomplete reference",
+      "completion": "if fail, log and return to development with new untouched test; stage6 only after acceptance",
+      "output": "exact SHA benchmark report and scale test plan"
+    }
+  ],
+  "experiment_protocol": {
+    "record_fields": [
+      "experiment_id",
+      "baseline_sha",
+      "candidate_sha",
+      "hypothesis",
+      "changed_component",
+      "source_lock",
+      "benchmark_split_hash",
+      "test_scope",
+      "seed",
+      "runtime_environment",
+      "metric_deltas_by_stratum",
+      "failures",
+      "regressions",
+      "cost",
+      "decision",
+      "rollback_ref"
+    ],
+    "rules": [
+      "One isolated change first, interaction factorial only when needed",
+      "Freeze metrics and holdout before optimization; compare to current baseline and previous accepted variant",
+      "Never alter normative thresholds/scales, gold, accepted membership on prediction",
+      "Maintain previous best; reject regressions without evidence; evaluate unknown and missing sources separately",
+      "No preset experiment cap; stop only when predeclared evidence/criteria justify or document a concrete blocker; no repeated tuning on holdout"
+    ]
+  },
+  "migration": {
+    "status": "plan_only_no_production_switch",
+    "steps": [
+      "Freeze baseline main/production SHA, v5/v4 manifests, all source hashes, old repair ledgers and historical IDs; take immutable backup and verify rollback target",
+      "Build old-to-new identity crosswalk with explicit exact/split/merge/unresolved, keep legacy IDs and aliases as compatibility pointers; never reuse IDs for different senses",
+      "Import all historical members, confirmed decisions, exclusions/bans and proof locators into immutable legacy ledger; distinguish independently confirmed vs unreviewed machine rows; scoped decisions only; do not silently delete any record",
+      "Generate new shadow partitions in isolated namespace, locked inputs/checkpoints; no production pointers or automatic membership mutations",
+      "Dry-run and report each old ID, membership, proof, model and observation disposition (unchanged, migrated, ambiguous, proposed correction, unmapped); no accepted loss without independent decision",
+      "Run stage3 evaluation, regression, numeric/interval, source freshness and coverage tests; compare old and new counts and every changed confirmed record; approve exact SHA",
+      "Stage6 scale: measure disk/memory/time/latency on all six, interruption/resume, permutation invariance, checksum parity; staged read-only calculator adapter and shadow parity",
+      "Stage7 verified build and stage8 integration; only with explicit user approval and independent acceptance, publish atomic manifest pointer to approved version; rollback points to immutable old manifest, preserve both and run exact SHA CI",
+      "Post-release audit and compare runtime manifests and hashes; any unexplained loss/regression rollback; correction independent of predictions"
+    ],
+    "gates": [
+      "source lock and raw preservation",
+      "identity/decision crosswalk loss-free or documented scoped unresolved",
+      "all independent quality gates from stage3",
+      "full npm test when shared engine modified; focused and browser tests",
+      "complete index audit/CI exact SHA; reproducibility and rollback proof",
+      "explicit authorization before switching production"
+    ]
+  },
+  "bibliography": [
+    [
+      "Fourrier & Sagot 2020, EtymDB-2.0",
+      "https://aclanthology.org/2020.lrec-1.392/",
+      "Typed etymological resource, Wiktionary extraction. Resource description, not proof of Interal membership."
+    ],
+    [
+      "EtymDB 2.1 repository",
+      "https://github.com/clefourrier/EtymDB",
+      "Native child/parent/group identifiers and relation types; use locked revision from 2.2."
+    ],
+    [
+      "Batsuren et al. 2021, MorphyNet",
+      "https://aclanthology.org/2021.sigmorphon-1.5/",
+      "Derivation/inflection network; coverage and source lineage require evaluation."
+    ],
+    [
+      "Universal Derivations 1.1",
+      "https://ufal.mff.cuni.cz/universal-derivations",
+      "Harmonized lexical networks; rooted structure and resource-specific licences."
+    ],
+    [
+      "GLeMM",
+      "https://arxiv.org/abs/2604.12442",
+      "Multilingual derivational research resource; compare source provenance."
+    ],
+    [
+      "Pasini et al., XL-WSD",
+      "https://sapienzanlp.github.io/xl-wsd/",
+      "Multilingual sense evaluation methodology; external benchmark is not Interal gold."
+    ],
+    [
+      "Raganato et al., WSD evaluation",
+      "https://lcl.uniroma1.it/wsdeval/",
+      "Unified sense inventory evaluation; distinct evaluation units."
+    ],
+    [
+      "XL-WiC",
+      "https://aclanthology.org/2020.emnlp-main.584/",
+      "Context pair comparison complementary to inventory-based WSD."
+    ]
+  ]
+}
