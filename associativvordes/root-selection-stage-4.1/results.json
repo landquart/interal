@@ -5,8 +5,8 @@
   "production_sha": "e924caed1e6944ef286ecb15d41b916214033267",
   "stage_3_sha": "a6c1049dc7f2b181ad6c6e959c97e751471d696a",
   "inputs": {
-    "catalogue.json": "85c7937bf3daf54a260da9a4e59d102c5bdd47364020bd0b35f67a12d244856a",
-    "controls.json": "70ea5fdfcd12eb2a9c713131906ac0dde583607b57c8e34ffac5c709fa2ca923",
+    "catalogue.json": "d9c76aa01c5b9c3e401159ba25bfb211b7c5a452b9fa97b38dba789bf270d86b",
+    "controls.json": "d781f763653683cb70e5fc2ff395dbd34e8a6291a8161015aa54c06320338080",
     "../evaluation-stage-3.4/results/development-details.jsonl.gz": "091bc8ed22fa6a702e8af5689800b87d66c68068bdde268b61492afd0f224084",
     "../evaluation-stage-3.3/reference.py": "96daa0b5ec95d15a76aae5f20eefaff9e8bdf9468244cb4b405f135c94e34e3e",
     "../js/associative-family-registry.js": "64e1849c5798d0798421eedcd959481b17d8dc98855bbff3bb6cd19ba975c313",
@@ -23,7 +23,7 @@
     "dictionary_stem": {
       "development": {
         "normativeForm": {
-          "exact": 4
+          "exact": 5
         }
       },
       "methodology": {
@@ -65,7 +65,7 @@
       "development": {
         "normativeForm": {
           "different_from_exhaustive_reference": 3,
-          "missing": 1
+          "missing": 2
         }
       },
       "methodology": {
@@ -105,7 +105,7 @@
     "hybrid": {
       "development": {
         "normativeForm": {
-          "exact": 4
+          "exact": 5
         }
       },
       "methodology": {
@@ -144,7 +144,7 @@
       "development": {
         "normativeForm": {
           "exact": 3,
-          "missing": 1
+          "missing": 2
         }
       },
       "methodology": {
@@ -185,7 +185,8 @@
     "surface_registry": {
       "development": {
         "normativeForm": {
-          "different_from_exhaustive_reference": 4
+          "different_from_exhaustive_reference": 4,
+          "exact": 1
         }
       },
       "methodology": {
@@ -382,6 +383,38 @@
         "rows": 8,
         "forms_found": 0,
         "rows_with_completed_query": 8
+      }
+    },
+    "et11:family:manu": {
+      "en": {
+        "rows": 40,
+        "forms_found": 2,
+        "rows_with_completed_query": 40
+      },
+      "it": {
+        "rows": 15,
+        "forms_found": 2,
+        "rows_with_completed_query": 15
+      },
+      "ru": {
+        "rows": 13,
+        "forms_found": 2,
+        "rows_with_completed_query": 13
+      },
+      "de": {
+        "rows": 13,
+        "forms_found": 2,
+        "rows_with_completed_query": 13
+      },
+      "fr": {
+        "rows": 18,
+        "forms_found": 2,
+        "rows_with_completed_query": 18
+      },
+      "es": {
+        "rows": 16,
+        "forms_found": 2,
+        "rows_with_completed_query": 16
       }
     },
     "et11:family:ocul": {
@@ -2737,6 +2770,130 @@
             "status": "requires_correspondence_review"
           }
         ],
+        "computed": "undetermined",
+        "ruling": null,
+        "conflict": false,
+        "familyResearch": "pending",
+        "reason": "lexical_type_unestablished",
+        "screens": {
+          "internationalism": {
+            "outcome": "unknown",
+            "minimum": 0,
+            "maximum": 6,
+            "languages": [
+              {
+                "language": "en",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "de",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "fr",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "es",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "it",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "ru",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              }
+            ]
+          },
+          "commonIE": {
+            "outcome": "not_evaluated"
+          }
+        }
+      }
+    },
+    {
+      "id": "dev-manu",
+      "frame": "development",
+      "request": {
+        "form": "manu",
+        "kind": "word"
+      },
+      "development_family_id": "et11:family:manu",
+      "expected": {
+        "normativeForm": "manu"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "manu",
+          "route": "surface-family:manu"
+        },
+        "dictionary_stem": {
+          "normativeForm": "manu"
+        },
+        "infinitive_ending": {},
+        "historical_stem": {},
+        "hybrid": {
+          "normativeForm": "manu",
+          "lexicalType": "undetermined",
+          "status": "undetermined",
+          "familyResearch": "pending",
+          "exceptionId": null
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "word",
+          "form": "manu"
+        },
+        "status": "undetermined",
+        "lexicalType": "undetermined",
+        "rootId": "root:interal:manu:hand",
+        "normativeForm": "manu",
+        "sourceWord": {
+          "id": "word:interal:manu:hand",
+          "word": "manu",
+          "lexemeId": "lexeme:interal:manu",
+          "senseId": "sense:interal:manu:hand",
+          "gloss": "рука",
+          "partOfSpeech": "noun",
+          "branchId": "branch:interal:manu:hand",
+          "origin": {
+            "language": "la",
+            "form": "manus"
+          },
+          "standalone": true,
+          "normativeStatus": "confirmed"
+        },
+        "evidence": [
+          {
+            "id": "method-manu",
+            "title": "Методология Интераля",
+            "locator": "Редакция 2026-11-29, абзацы 98, 626–628 и 1503, manu"
+          }
+        ],
+        "morphology": {
+          "status": "resolved",
+          "normativeForm": "manu",
+          "regularForm": "manu",
+          "exceptionId": null,
+          "historicalBases": []
+        },
+        "historicalRoute": [],
         "computed": "undetermined",
         "ruling": null,
         "conflict": false,

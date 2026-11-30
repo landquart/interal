@@ -109,6 +109,11 @@
       "title": "Treccani",
       "locator": "radio¹, значение 2, радиовещание",
       "url": "https://www.treccani.it/vocabolario/radio1/"
+    },
+    {
+      "id": "method-manu",
+      "title": "Методология Интераля",
+      "locator": "Редакция 2026-11-29, абзацы 98, 626–628 и 1503, manu"
     }
   ],
   "entries": [
@@ -913,6 +918,31 @@
             }
           ]
         }
+      }
+    },
+    {
+      "sourceId": "word:interal:manu:hand",
+      "rootId": "root:interal:manu:hand",
+      "lexemeId": "lexeme:interal:manu",
+      "senseId": "sense:interal:manu:hand",
+      "branchId": "branch:interal:manu:hand",
+      "form": "manu",
+      "gloss": "рука",
+      "partOfSpeech": "noun",
+      "origin": {
+        "language": "la",
+        "form": "manus"
+      },
+      "standalone": true,
+      "normativeStatus": "confirmed",
+      "evidence": [
+        "method-manu"
+      ],
+      "analysis": {
+        "stem": "manu",
+        "evidence": [
+          "method-manu"
+        ]
       }
     }
   ],
