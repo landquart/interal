@@ -11,9 +11,9 @@
 | control-cases.json | 11 арифметических/синтетических примеров и 11 ссылочных наборов прежних диагностик, не gold |
 | run-schema.json | Контракт отчёта 3.4: версии, единицы, frame, tiers, coverage, CI, identification bounds, решение, закрытый тест |
 | reference.py | Независимые чистые вычислительные ядра, без импорта движка |
-| test_reference.py | Контрольные тесты, в том числе исчерпывающий перебор малых finite frames |
+| test_reference.py, test_schema.py | Контрольные тесты, в том числе исчерпывающий перебор малых finite frames и защитные условия отчёта |
 | validate_spec.py | Проверка полноты спецификации, хешей исходных файлов, границ применимости, генерация readiness и примеров |
-| results/ | Машиночитаемые результаты проверки спецификации (если опубликованы после CI) |
+| results/ | Машиночитаемые результаты проверки спецификации, примеры и SHA256SUMS |
 
 ## Основные предложения (не утверждённые нормативные пороги)
 
@@ -43,10 +43,16 @@
 
 ```sh
 cd associativvordes/evaluation-stage-3.3
-python -m unittest -v test_reference
+python -m pip install jsonschema==4.23.0  # dependency only for schema tests
+python -m unittest -v test_reference test_schema
 python validate_spec.py /tmp/interal-eval-spec-a
 python validate_spec.py /tmp/interal-eval-spec-b
 diff -qr /tmp/interal-eval-spec-a /tmp/interal-eval-spec-b
 ```
 
 CI exact PR-head, lock verification, schema validation and double deterministic build. Результат readiness — описание готовности метрик, не измерение качества движка. Stage 3.4 должен реализовать полноценный адаптер, actual baseline outputs, независимую оценку и performance harness согласно спецификации. Не начинать оптимизацию до утверждения критериев. Ни эталон, ни рабочие/production членства, ни закрытые метки не менялись.
+
+
+## Зафиксированная проверка
+
+Второй успешный специализированный CI: 5ad34c62766b7192771e56f7c26ca56e87ce3ac2, run 46332480311. Пройдены 42 теста, включая полный перебор 729 малых комбинаций TP/FP/FN/TN/u+/u−, проверку нулевых знаменателей, несмешение unjudged с FP, формулы F/A/P, суммирование аффиксов, неизвестный point F, строгую остановку, выбор опорного среди равных P (в том числе если шесть моделей равны), приёмку и schema guards. 13 закреплённых файлов, 20 компонентов, 117 метрик, 13 фундаментальных причин, 21 класс ошибок, 10 hard groups, 22 proposed statistical gates; два вывода совпали побайтно. results/readiness.json содержит запись для каждой метрики с причиной, почему scientific quality value сейчас не установлен. Это не измерение accuracy движка. Финальный CI также сравнивает опубликованные результаты с двумя новыми сборками. Полный evaluator — этап 3.4; source-lock точной методологии, экспертная разметка и независимый тест остаются обязательными для научной оценки.
