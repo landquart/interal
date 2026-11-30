@@ -36,3 +36,17 @@ test('explicit rejection and abstention are different diagnostic outcomes',()=>{
   assert.equal(score([r],'after','decision').explicitTN,0);
   assert.equal(compare([r],'before','after','decision').decision,'block');
 });
+
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+test('reference adapter sees only label-free observations and never emits membership',()=>{
+  const queries=rows.map(r=>({id:r.id,element:r.form,observe:[r.lemma]}));
+  const adapter=fileURLToPath(new URL('./finite-carrier-adapter.mjs',import.meta.url));
+  for(const method of ['literal_contains','folded_contains','folded_prefix']){
+    const result=JSON.parse(execFileSync(process.execPath,[adapter],{
+      input:JSON.stringify({workload:{queries},configuration:{method}}),encoding:'utf8'}));
+    assert.deepEqual(result.scoped_predictions,[]);
+    assert.equal(result.capabilities.membership,false);
+    assert.deepEqual(result.queries.map(q=>q.candidates.length>0),rows.map(r=>r.predictions[method]==='positive'));
+  }
+});
