@@ -103,7 +103,7 @@ function buildGraph(base,document,sources,elements,historicalBindings) {
       const targetBranch=row.contrastHistory?.branch??branch;
       if(row.contrastHistory&&row.history?.length) throw Error("Competing branch cannot receive a normative route");
       nodes.set(id,{id,kind:"sense",language:row.language,form:row.lemma,branch:targetBranch,
-        lexemeId:row.lexemeId,gloss:row.gloss});
+        lexemeId:row.lexemeId,gloss:row.gloss,...(row.identityScoped===true?{senseId:row.senseId}:{})});
       if(row.contrastHistory){
         const h=row.contrastHistory;
         if(![h.branch,h.form,h.language].every(text)||h.branch===branch) throw Error("Invalid distinct branch");
@@ -159,6 +159,14 @@ export function createRegistry(input,baseGraph,{historicalBindings=reviewedHisto
       if(result.status==="unique")row[operationField]=result.alignments[0];
       else if(row.reviewState!=="contradictory")row.reviewState="incomplete";
     }
+    if(row.candidateEvidence!==undefined)evidenceRefs(row.candidateEvidence,sources);
+    if(row.branchEvidence!==undefined){
+      const b=row.branchEvidence;
+      if(!row.contrastHistory||b.scope!==key||!text(b.rationale)||b.separateMorphologicalBase!==true||
+        row.stage43||row.history?.length) throw Error("Distinct branch evidence must be scoped to a reviewed contrast");
+      evidenceRefs(b.evidence,sources);
+      if(!b.evidence.every(id=>row.contrastHistory.evidence.includes(id)))throw Error("Distinct branch evidence must support the contrast");
+    }
     if(row.deformationEvidence!==undefined){
       const d=row.deformationEvidence;
       if(d.absenceOfLocalizableReflex!==true||!text(d.rationale)||!text(d.scope)||d.scope!==key)
@@ -213,6 +221,11 @@ export function createRegistry(input,baseGraph,{historicalBindings=reviewedHisto
       status="unresolved";reason=!checks.morphology?"documented_morphological_route_missing":!localized?"morphological_boundary_missing":
         functionalRequired&&functional!==true?"different_or_unproven_function":
         checks.locality!==true||checks.structuralPreservation!==true?"documented_local_alignment_missing":"review_incomplete";
+    } else if(row.branchEvidence&&!row.exclusion) {
+      const contrast=graph.paths({from:row.id+":contrast-ancestor",to:row.id+":target"});
+      if(contrast.status==="proven_path"&&contrast.exhaustive&&!historical?.route.paths.length){
+        status="different_branch";reason="documented_distinct_morphological_base";
+      }else{status="unresolved";reason="contrast_route_incomplete";}
     } else if(row.deformationEvidence&&documentedDeformation&&!row.exclusion) {
       status="deformed";reason="documented_structural_erosion_without_localizable_reflex";
     } else if(row.deformationEvidence&&!documentedDeformation&&!row.exclusion) {
@@ -230,7 +243,7 @@ export function createRegistry(input,baseGraph,{historicalBindings=reviewedHisto
         functionalRequired&&functional!==true?"different_or_unproven_function":"documented_local_alignment_missing";
     }
     const evidence=[...new Set([...(row.morphology??[]),...(row.exclusion?.evidence??[]),
-      ...(row.functional?.evidence??[]),...(exception?.evidence??[]),...(row.deformationEvidence?.evidence??[]),
+      ...(row.functional?.evidence??[]),...(exception?.evidence??[]),...(row.deformationEvidence?.evidence??[]),...(row.branchEvidence?.evidence??[]),...(row.candidateEvidence??[]),
       ...(row.operationEvidence??[]).concat(row.surfaceOperationEvidence??[]).map(o=>o.evidenceId),
       ...(row.operations??[]).concat(row.realization??[]).filter(o=>o[3]).map(o=>o[3])])].sort().map(k=>sources.get(k));
     return {id:row.id,elementId:element.id,normativeForm:element.form,kind:element.kind,
@@ -240,7 +253,7 @@ export function createRegistry(input,baseGraph,{historicalBindings=reviewedHisto
       ...(row.alignmentDiscovery?{alignmentDiscovery:row.alignmentDiscovery}:{}),
       historical,...(row.contrastHistory?{contrastHistory:{...row.contrastHistory,route:graph.paths({from:row.id+":contrast-ancestor",to:row.id+":target"})}}:{}),paradigm,paradigmEvidence:graph.evidence([...new Set(paradigm.flatMap(e=>e.evidence))].sort()),
       checks,exception:exception??null,evidence,status,reason,
-      ...(row.deformationEvidence?{deformationEvidence:row.deformationEvidence}:{}),establishesMembership:false};
+      ...(row.deformationEvidence?{deformationEvidence:row.deformationEvidence}:{}),...(row.branchEvidence?{branchEvidence:row.branchEvidence}:{}),establishesMembership:false};
   }
   for(const row of rows.values()) decisions.set(row.id,evaluate(row));
   const validScope=request=>[request.elementId,request.language,request.lexemeId,request.senseId].every(text);

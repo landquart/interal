@@ -46,6 +46,8 @@ jobs:
           node --test associativvordes/national-correspondence-stage-4.4/expanded-development.test.mjs associativvordes/national-correspondence-stage-4.4/documented-alignment.test.mjs associativvordes/national-correspondence-stage-4.4/unified-registry.test.mjs
           node associativvordes/national-correspondence-stage-4.4/expanded-development.mjs "$RUNNER_TEMP/stage44-expanded-results.json"
           node associativvordes/national-correspondence-stage-4.4/unified-registry.mjs "$RUNNER_TEMP/stage44-unified-results.json"
+          node --test associativvordes/national-correspondence-stage-4.4/fresh-development.test.mjs
+          node associativvordes/national-correspondence-stage-4.4/fresh-development.mjs "$RUNNER_TEMP/stage44-fresh-results.json"
           (cd associativvordes/evaluation-stage-3.3 && python3 -B -m unittest test_reference)
       - uses: actions/upload-artifact@v4
         if: always()
@@ -54,6 +56,7 @@ jobs:
           path: |
             ${{ runner.temp }}/stage44-expanded-results.json
             ${{ runner.temp }}/stage44-unified-results.json
+            ${{ runner.temp }}/stage44-fresh-results.json
           if-no-files-found: warn
   pinned-source-replay:
     runs-on: ubuntu-latest
