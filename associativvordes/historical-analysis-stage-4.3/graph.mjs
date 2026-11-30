@@ -35,15 +35,16 @@ function checkEvidence(ids,evidence) {
 
 function checkAnalysis(a, nodes, evidence) {
   const word = nodes.get(a.node);
-  if (!word || !["synchronous","historical"].includes(a.mode) || !stateSet.has(a.status) ||
+  if (!word || !["synchronous","historical","localized_correspondence"].includes(a.mode) || !stateSet.has(a.status) ||
       !Array.isArray(a.segments) || !a.segments.length) throw Error("Invalid analysis");
   checkEvidence(a.evidence,evidence);
   if (a.status==="proven" && !reviewed(a,evidence)) throw Error("Proven analysis requires review");
   const letters = Array.from(word.form.normalize("NFC"));
   let last=0;
   for (const s of a.segments) {
-    if (!["base","prefix","suffix","component","ending","linker"].includes(s.role) ||
+    if (!["base","prefix","suffix","component","ending","linker","unresolved"].includes(s.role) ||
         !nonempty(s.form) || (s.node && !nodes.has(s.node))) throw Error("Invalid segment");
+    if(s.role==="unresolved"&&a.mode!=="localized_correspondence") throw Error("Unclassified material requires localized correspondence mode");
     if (s.span===null) {
       if (a.mode!=="historical") throw Error("Unanchored synchronous segment");
       continue;
@@ -52,11 +53,11 @@ function checkAnalysis(a, nodes, evidence) {
         !s.span.every(Number.isSafeInteger)) throw Error("Invalid segment span");
     const [start,end]=s.span;
     if (start<last || end<=start || end>letters.length ||
-        (a.mode==="synchronous"&&start!==last) ||
+        (a.mode!=="historical"&&start!==last) ||
         letters.slice(start,end).join("")!==s.form.normalize("NFC")) throw Error("Segment does not match surface");
     last=end;
   }
-  if (a.mode==="synchronous"&&last!==letters.length) throw Error("Incomplete synchronous analysis");
+  if (a.mode!=="historical"&&last!==letters.length) throw Error("Incomplete synchronous analysis");
 }
 
 function reviewed(row,evidence) {

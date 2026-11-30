@@ -43,7 +43,7 @@ jobs:
           node --test associativvordes/national-correspondence-stage-4.4/registry.test.mjs associativvordes/historical-analysis-stage-4.3/graph.test.mjs
           node associativvordes/national-correspondence-stage-4.4/benchmark.mjs
           node associativvordes/national-correspondence-stage-4.4/development-audit.mjs
-          node --test associativvordes/national-correspondence-stage-4.4/expanded-development.test.mjs
+          node --test associativvordes/national-correspondence-stage-4.4/expanded-development.test.mjs associativvordes/national-correspondence-stage-4.4/documented-alignment.test.mjs
           node associativvordes/national-correspondence-stage-4.4/expanded-development.mjs "$RUNNER_TEMP/stage44-expanded-results.json"
           (cd associativvordes/evaluation-stage-3.3 && python3 -B -m unittest test_reference)
       - uses: actions/upload-artifact@v4

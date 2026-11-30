@@ -3,6 +3,7 @@ import {stable} from "../lexical-identity-stage-4.2/identity.mjs";
 import {formalCandidates,letters} from "./search.mjs";
 import {checkHistoricalScope,reviewedHistoricalBindings} from "./historical-scope.mjs";
 import {createHistoricalDiscovery} from "./historical-discovery.mjs";
+import {deriveAlignment} from "./documented-alignment.mjs";
 
 export const CONTROL_LANGUAGES=Object.freeze(["en","de","fr","es","it","ru"]);
 const languages=new Set(CONTROL_LANGUAGES);
@@ -125,7 +126,7 @@ function buildGraph(base,document,sources,elements,historicalBindings) {
         return {role,form,span:[start,offset]};
       });
       analyses.push({id:row.id+":boundary",node:row.stage43?.target??row.id+":target",
-        mode:"synchronous",status:"proven",segments,evidence:row.morphology,review:reviewed});
+        mode:row.boundaryMode??"synchronous",status:"proven",segments,evidence:row.morphology,review:reviewed});
     }
   }
   return compileGraph({nodes:[...nodes.values()],edges,evidence,analyses});
@@ -149,6 +150,15 @@ export function createRegistry(input,baseGraph,{historicalBindings=reviewedHisto
        row.span[0]<0||row.span[1]<=row.span[0]||row.span[1]>Array.from(row.lemma.normalize("NFC")).length||
        segmentText(row.lemma,row.span)!==(row.surface??row.nationalForm))) throw Error("Span does not locate reviewed surface");
     if(row.morphology) evidenceRefs(row.morphology,sources);
+    for(const [field,operationField,from,to,phase] of [["operationEvidence","operations",elements.get(row.elementId).form,row.nationalForm,"normative"],["surfaceOperationEvidence","realization",row.nationalForm,row.surface??row.nationalForm,"surface"]]){
+      if(row[field]===undefined)continue;
+      if(row[operationField]!==undefined)throw Error("Cannot combine supplied and discovered alignment");
+      const permitted=new Set([...(row.morphology??[]),...(row.routeEvidence??[]),...(row.history??[]).flatMap(h=>h.evidence??[]),...(row.contrastHistory?.evidence??[])]);
+      const result=deriveAlignment({from,to,assertions:row[field],scope:row,sourceIds:[...permitted].filter(id=>sources.has(id)),phase});
+      (row.alignmentDiscovery??={})[phase]=result;
+      if(result.status==="unique")row[operationField]=result.alignments[0];
+      else if(row.reviewState!=="contradictory")row.reviewState="incomplete";
+    }
     if(row.exclusion) {
       if(!["deformed","accidental","different_branch"].includes(row.exclusion.kind)||!text(row.exclusion.reason)) throw Error("Invalid exclusion");
       evidenceRefs(row.exclusion.evidence,sources);
@@ -181,7 +191,7 @@ export function createRegistry(input,baseGraph,{historicalBindings=reviewedHisto
     const realized=row.surface===undefined||row.surface===row.nationalForm ? {locality:true,structure:true}
       :alignment(row.nationalForm,row.surface,row.realization,sources,exception);
     const localized=Boolean(row.span&&(historical?.analyses??graph.analysis(row.id+":target")).some(x=>
-      x.status==="proven"&&x.mode==="synchronous"&&x.segments.some(s=>roles[element.kind].includes(s.role)&&
+      x.status==="proven"&&["synchronous","localized_correspondence"].includes(x.mode)&&x.segments.some(s=>roles[element.kind].includes(s.role)&&
         s.span?.[0]===row.span[0]&&s.span?.[1]===row.span[1]&&s.form===(row.surface??row.nationalForm))));
     const functional=row.functional ? row.functional.nationalFunction===element.function : null;
     const functionalRequired=element.kind!=="root";
@@ -209,11 +219,13 @@ export function createRegistry(input,baseGraph,{historicalBindings=reviewedHisto
     }
     const evidence=[...new Set([...(row.morphology??[]),...(row.exclusion?.evidence??[]),
       ...(row.functional?.evidence??[]),...(exception?.evidence??[]),
+      ...(row.operationEvidence??[]).concat(row.surfaceOperationEvidence??[]).map(o=>o.evidenceId),
       ...(row.operations??[]).concat(row.realization??[]).filter(o=>o[3]).map(o=>o[3])])].sort().map(k=>sources.get(k));
     return {id:row.id,elementId:element.id,normativeForm:element.form,kind:element.kind,
       language:row.language,lexemeId:row.lexemeId,senseId:row.senseId,lemma:row.lemma,gloss:row.gloss,
       nationalForm:row.nationalForm,surface:row.surface??row.nationalForm,span:row.span??null,
       transformations:row.operations??[],surfaceRealization:row.realization??[],reflexes:a.reflexes,
+      ...(row.alignmentDiscovery?{alignmentDiscovery:row.alignmentDiscovery}:{}),
       historical,...(row.contrastHistory?{contrastHistory:{...row.contrastHistory,route:graph.paths({from:row.id+":contrast-ancestor",to:row.id+":target"})}}:{}),paradigm,paradigmEvidence:graph.evidence([...new Set(paradigm.flatMap(e=>e.evidence))].sort()),
       checks,exception:exception??null,evidence,status,reason,establishesMembership:false};
   }

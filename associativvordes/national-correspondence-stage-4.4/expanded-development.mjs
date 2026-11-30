@@ -44,14 +44,21 @@ const changed={
   "et32:case:074":[["orthography","s","с",[[0,0]]],["orthography","a","а",[]],["orthography","l","л",[[0,0]]]],
   "et32:case:088":[["orthography","v","в",[[0,0]]],["orthography","o","о",[]],["orthography","c","к",[[0,0]]]]
 };
-function operations(row,root,ref){
+function operationAssertions(row,root,ref,scope){
   const form=row.proposed_correspondence;
-  if(root===form)return [["retain",root,root]];
+  if(root===form)return [];
   const ops=changed[row.id];
   if(!ops)return undefined;
   assert.equal(ops.map(o=>o[1]).join(""),root,"reviewed normative alignment");
   assert.equal(ops.map(o=>o[2]).join(""),form,"reviewed national alignment");
-  return ops.map(([type,a,b,pairs])=>type==="retain"?[type,a,b]:[type,a,b,ref,pairs]);
+  let i=0,j=0;
+  const assertions=[];
+  for(const [type,a,b,pairs] of ops){
+    if(type!=="retain")assertions.push({type,before:a,after:b,reflexes:pairs,at:[i,j],scope,
+      phase:"normative",evidenceId:ref,context:row.morphological_analysis,unit:Math.max(letters(a).length,letters(b).length)>1?"cluster":"sound"});
+    i+=letters(a).length;j+=letters(b).length;
+  }
+  return assertions;
 }
 
 function caseRealization(form,surface,language,ref){
@@ -119,15 +126,17 @@ export function project(input,annotations,base,identityRegistry=null){
       if(surface.toLocaleLowerCase(row.language)===r.nationalForm.toLocaleLowerCase(row.language)&&end<=word.length){
         r.span=[a.start,end];r.surface=surface;r.realization=caseRealization(r.nationalForm,surface,row.language,ref);
         if(r.realization===undefined)delete r.realization;
-        r.parts=[...(a.start?[["prefix",word.slice(0,a.start).join("")]]:[]),["base",surface],
-          ...(end<word.length?[["suffix",word.slice(end).join("")]]:[])];
+        r.parts=[...(a.start?[["unresolved",word.slice(0,a.start).join("")]]:[]),["base",surface],
+          ...(end<word.length?[["unresolved",word.slice(end).join("")]]:[])];
+        r.boundaryMode="localized_correspondence";
         r.morphology=refs;boundary=r.span;
       }
     }
     if(branchMatches){
       r.history=[{language:branch[0],form:branch[1],relation:"",evidence:refs,kind:"etymon"}];
       r.routeType="attested_ancestry";r.routeEvidence=refs;
-      const ops=operations(row,root,ref);if(ops)r.operations=ops;
+      const scope=Object.fromEntries(["elementId","language","lexemeId","senseId","nationalForm"].map(k=>[k,r[k]]));
+      const assertions=operationAssertions(row,root,ref,scope);if(assertions!==undefined)r.operationEvidence=assertions;
     }else if(branch){
       r.contrastHistory={branch:"stage44:documentary-branch:"+a.branch,language:branch[0],form:branch[1],evidence:refs};
       r.exclusion={kind:"different_branch",reason:"The cited reading belongs to a different documented morphological branch; this does not assert absence of deeper common ancestry.",evidence:refs};
@@ -148,6 +157,7 @@ export function project(input,annotations,base,identityRegistry=null){
     const candidates=formalCandidates(d.normativeForm,s.observationForm,row.language);
     return {...s,language:row.language,lemma:row.lemma,sense:row.gloss,status:d.status,reason:d.reason,
       checks:d.checks,span:d.span,transformations:d.transformations,surfaceRealization:d.surfaceRealization,
+      alignmentDiscovery:d.alignmentDiscovery??null,
       route:d.historical?.route??null,contrastHistory:d.contrastHistory??null,
       evidence:d.evidence,formalCandidates:candidates,
       predictions:{formal:candidates.length>0,morphology:d.checks.localizable,historical:!!d.historical?.route.paths.length,hybrid:d.status==="confirmed"},

@@ -50,3 +50,11 @@ test("replay deterministic and source observations stay separate from production
   assert.equal(report.productionChanged,false);
   assert.equal(report.independentTestUsed,false);
 });
+
+test("correspondence localization never invents affixes for unclassified remainder",()=>{
+  const r=expanded.document.rows.find(x=>x.development==="et32:case:030");
+  assert.equal(r.boundaryMode,"localized_correspondence");
+  assert.deepEqual(r.parts,[["base","son"],["unresolved","ore"]]);
+  assert.equal(result("030").status,"confirmed");
+  assert.equal(result("082").alignmentDiscovery.normative.status,"unique");
+});
