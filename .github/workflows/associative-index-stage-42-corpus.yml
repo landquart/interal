@@ -51,6 +51,11 @@ jobs:
         run: |
           node associativvordes/lexical-identity-stage-4.2/development-probe.mjs "$RUNNER_TEMP/stage42.sqlite" > "$RUNNER_TEMP/stage42-receipts/development-probe.json"
           python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); print(json.dumps(p["byLanguage"],ensure_ascii=False)); [print(json.dumps({"id":r["id"],"language":r["language"],"lemma":r["lemma"],"gloss":r["gloss"],"candidates":[{"id":x["id"],"nativeId":x["nativeId"],"form":x["form"],"gloss":x["gloss"],"locator":x["locator"],"discriminant":x["sourceDiscriminant"],"parents":[p for q in x["relations"] if q["child"]==x["nativeId"] for p in q["parents"]],"ranks":x["ranks"]} for x in r["candidates"]]},ensure_ascii=False)) for r in p["rows"]]' "$RUNNER_TEMP/stage42-receipts/development-probe.json"
+      - name: Audit immutable V6 identifiers and candidate crosswalk
+        run: |
+          set -o pipefail
+          node associativvordes/lexical-identity-stage-4.2/legacy-registry.mjs fetch "$RUNNER_TEMP/stage42-v6"
+          node associativvordes/lexical-identity-stage-4.2/legacy-registry.mjs migrate legacyRoot="$RUNNER_TEMP/stage42-v6" corpus="$RUNNER_TEMP/stage42.sqlite" output="$RUNNER_TEMP/stage42-v6-migration" | tee "$RUNNER_TEMP/stage42-receipts/legacy-migration.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
