@@ -1,0 +1,678 @@
+{
+  "schema": "interal-stage46-acceptance/1",
+  "scope": "development diagnostics and documented native readings; no independent quality claim",
+  "testedCommit": "d9c15bd24e65a181832964f17b927180fed66a8c",
+  "baseStage45": "6b71ab3744dd56bb23a67e013b944b1e5b7d81e2",
+  "development": {
+    "schema": "interal-stage46-development/1",
+    "scope": "93 open development readings and 37 prior correspondence controls; exact editorial replay, not independent gold; no new membership written",
+    "registryFingerprint": "b830202f158adeddc1b9b82dcde5d9c5a62ff4102e005d7dde302243528373ae",
+    "graphFingerprint": "5406d0a8297443fa52cca256d0043a8ae65289da7bb760db4fb38c88491aa668",
+    "sourceRows": 130,
+    "exactScopes": 127,
+    "annotations": 79,
+    "metrics": {
+      "exact_form": {
+        "labeled": 88,
+        "positive": 54,
+        "negative": 34,
+        "unresolvedReference": 5,
+        "tp": 44,
+        "fp": 15,
+        "fn": 10,
+        "tnBinary": 19,
+        "explicitNegative": 0,
+        "wrongExplicitNegative": 0,
+        "unknownPositive": 10,
+        "unknownNegative": 19,
+        "precision": 0.7457627118644068,
+        "recall": 0.8148148148148148,
+        "f1": 0.7787610619469026,
+        "decisionCoverage": 0.6704545454545454
+      },
+      "formal": {
+        "labeled": 88,
+        "positive": 54,
+        "negative": 34,
+        "unresolvedReference": 5,
+        "tp": 46,
+        "fp": 21,
+        "fn": 8,
+        "tnBinary": 13,
+        "explicitNegative": 0,
+        "wrongExplicitNegative": 0,
+        "unknownPositive": 8,
+        "unknownNegative": 13,
+        "precision": 0.6865671641791045,
+        "recall": 0.8518518518518519,
+        "f1": 0.7603305785123967,
+        "decisionCoverage": 0.7613636363636364
+      },
+      "definition_overlap": {
+        "labeled": 88,
+        "positive": 54,
+        "negative": 34,
+        "unresolvedReference": 5,
+        "tp": 27,
+        "fp": 2,
+        "fn": 27,
+        "tnBinary": 32,
+        "explicitNegative": 0,
+        "wrongExplicitNegative": 0,
+        "unknownPositive": 27,
+        "unknownNegative": 32,
+        "precision": 0.9310344827586207,
+        "recall": 0.5,
+        "f1": 0.6506024096385542,
+        "decisionCoverage": 0.32954545454545453
+      },
+      "char_ngram": {
+        "labeled": 88,
+        "positive": 54,
+        "negative": 34,
+        "unresolvedReference": 5,
+        "tp": 34,
+        "fp": 7,
+        "fn": 20,
+        "tnBinary": 27,
+        "explicitNegative": 0,
+        "wrongExplicitNegative": 0,
+        "unknownPositive": 20,
+        "unknownNegative": 27,
+        "precision": 0.8292682926829268,
+        "recall": 0.6296296296296297,
+        "f1": 0.7157894736842105,
+        "decisionCoverage": 0.4659090909090909
+      },
+      "historical": {
+        "labeled": 88,
+        "positive": 54,
+        "negative": 34,
+        "unresolvedReference": 5,
+        "tp": 54,
+        "fp": 0,
+        "fn": 0,
+        "tnBinary": 34,
+        "explicitNegative": 0,
+        "wrongExplicitNegative": 0,
+        "unknownPositive": 0,
+        "unknownNegative": 34,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "decisionCoverage": 0.6136363636363636
+      },
+      "derivational_semantics": {
+        "labeled": 88,
+        "positive": 54,
+        "negative": 34,
+        "unresolvedReference": 5,
+        "tp": 33,
+        "fp": 0,
+        "fn": 21,
+        "tnBinary": 34,
+        "explicitNegative": 0,
+        "wrongExplicitNegative": 0,
+        "unknownPositive": 21,
+        "unknownNegative": 34,
+        "precision": 1,
+        "recall": 0.6111111111111112,
+        "f1": 0.7586206896551724,
+        "decisionCoverage": 0.375
+      },
+      "semantic_graph": {
+        "labeled": 88,
+        "positive": 54,
+        "negative": 34,
+        "unresolvedReference": 5,
+        "tp": 54,
+        "fp": 2,
+        "fn": 0,
+        "tnBinary": 32,
+        "explicitNegative": 0,
+        "wrongExplicitNegative": 0,
+        "unknownPositive": 0,
+        "unknownNegative": 32,
+        "precision": 0.9642857142857143,
+        "recall": 1,
+        "f1": 0.9818181818181818,
+        "decisionCoverage": 0.6363636363636364
+      },
+      "correspondence_only": {
+        "labeled": 88,
+        "positive": 54,
+        "negative": 34,
+        "unresolvedReference": 5,
+        "tp": 54,
+        "fp": 0,
+        "fn": 0,
+        "tnBinary": 34,
+        "explicitNegative": 0,
+        "wrongExplicitNegative": 0,
+        "unknownPositive": 0,
+        "unknownNegative": 34,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "decisionCoverage": 0.6136363636363636
+      },
+      "hybrid": {
+        "labeled": 88,
+        "positive": 54,
+        "negative": 34,
+        "unresolvedReference": 5,
+        "tp": 54,
+        "fp": 0,
+        "fn": 0,
+        "tnBinary": 34,
+        "explicitNegative": 34,
+        "wrongExplicitNegative": 0,
+        "unknownPositive": 0,
+        "unknownNegative": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "decisionCoverage": 1
+      }
+    },
+    "hard": {
+      "exact_form": {
+        "labeled": 65,
+        "positive": 48,
+        "negative": 17,
+        "unresolvedReference": 3,
+        "tp": 39,
+        "fp": 5,
+        "fn": 9,
+        "tnBinary": 12,
+        "explicitNegative": 0,
+        "wrongExplicitNegative": 0,
+        "unknownPositive": 9,
+        "unknownNegative": 12,
+        "precision": 0.8863636363636364,
+        "recall": 0.8125,
+        "f1": 0.8478260869565217,
+        "decisionCoverage": 0.676923076923077
+      },
+      "formal": {
+        "labeled": 65,
+        "positive": 48,
+        "negative": 17,
+        "unresolvedReference": 3,
+        "tp": 41,
+        "fp": 11,
+        "fn": 7,
+        "tnBinary": 6,
+        "explicitNegative": 0,
+        "wrongExplicitNegative": 0,
+        "unknownPositive": 7,
+        "unknownNegative": 6,
+        "precision": 0.7884615384615384,
+        "recall": 0.8541666666666666,
+        "f1": 0.82,
+        "decisionCoverage": 0.8
+      },
+      "definition_overlap": {
+        "labeled": 65,
+        "positive": 48,
+        "negative": 17,
+        "unresolvedReference": 3,
+        "tp": 24,
+        "fp": 1,
+        "fn": 24,
+        "tnBinary": 16,
+        "explicitNegative": 0,
+        "wrongExplicitNegative": 0,
+        "unknownPositive": 24,
+        "unknownNegative": 16,
+        "precision": 0.96,
+        "recall": 0.5,
+        "f1": 0.6575342465753424,
+        "decisionCoverage": 0.38461538461538464
+      },
+      "char_ngram": {
+        "labeled": 65,
+        "positive": 48,
+        "negative": 17,
+        "unresolvedReference": 3,
+        "tp": 30,
+        "fp": 4,
+        "fn": 18,
+        "tnBinary": 13,
+        "explicitNegative": 0,
+        "wrongExplicitNegative": 0,
+        "unknownPositive": 18,
+        "unknownNegative": 13,
+        "precision": 0.8823529411764706,
+        "recall": 0.625,
+        "f1": 0.7317073170731707,
+        "decisionCoverage": 0.5230769230769231
+      },
+      "historical": {
+        "labeled": 65,
+        "positive": 48,
+        "negative": 17,
+        "unresolvedReference": 3,
+        "tp": 48,
+        "fp": 0,
+        "fn": 0,
+        "tnBinary": 17,
+        "explicitNegative": 0,
+        "wrongExplicitNegative": 0,
+        "unknownPositive": 0,
+        "unknownNegative": 17,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "decisionCoverage": 0.7384615384615385
+      },
+      "derivational_semantics": {
+        "labeled": 65,
+        "positive": 48,
+        "negative": 17,
+        "unresolvedReference": 3,
+        "tp": 31,
+        "fp": 0,
+        "fn": 17,
+        "tnBinary": 17,
+        "explicitNegative": 0,
+        "wrongExplicitNegative": 0,
+        "unknownPositive": 17,
+        "unknownNegative": 17,
+        "precision": 1,
+        "recall": 0.6458333333333334,
+        "f1": 0.7848101265822784,
+        "decisionCoverage": 0.47692307692307695
+      },
+      "semantic_graph": {
+        "labeled": 65,
+        "positive": 48,
+        "negative": 17,
+        "unresolvedReference": 3,
+        "tp": 48,
+        "fp": 0,
+        "fn": 0,
+        "tnBinary": 17,
+        "explicitNegative": 0,
+        "wrongExplicitNegative": 0,
+        "unknownPositive": 0,
+        "unknownNegative": 17,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "decisionCoverage": 0.7384615384615385
+      },
+      "correspondence_only": {
+        "labeled": 65,
+        "positive": 48,
+        "negative": 17,
+        "unresolvedReference": 3,
+        "tp": 48,
+        "fp": 0,
+        "fn": 0,
+        "tnBinary": 17,
+        "explicitNegative": 0,
+        "wrongExplicitNegative": 0,
+        "unknownPositive": 0,
+        "unknownNegative": 17,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "decisionCoverage": 0.7384615384615385
+      },
+      "hybrid": {
+        "labeled": 65,
+        "positive": 48,
+        "negative": 17,
+        "unresolvedReference": 3,
+        "tp": 48,
+        "fp": 0,
+        "fn": 0,
+        "tnBinary": 17,
+        "explicitNegative": 17,
+        "wrongExplicitNegative": 0,
+        "unknownPositive": 0,
+        "unknownNegative": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "decisionCoverage": 1
+      }
+    },
+    "senseExactReplay": {
+      "matched": 93,
+      "total": 93,
+      "scope": "preservation of the reviewed reading, not automatic native sense disambiguation"
+    },
+    "semanticPathTypes": {
+      "historical_change": 12,
+      "derivational_meaning": 47,
+      "specialization": 4,
+      "metonymy": 3,
+      "retention": 11,
+      "functional_change": 2
+    },
+    "statuses": {
+      "linguistically_admissible_frequency_unconfirmed": 73,
+      "proven_negative_membership": 47,
+      "undetermined_membership": 7
+    },
+    "headResolved": 0,
+    "workingMemberships": 0,
+    "associationAvailable": 0,
+    "unregisteredElementScopes": 12,
+    "productionChanged": false,
+    "independentTestUsed": false,
+    "reportSHA256": "b3375a80808963fefd9b47a476c5808edf9a9064283a5fd183358efb231e1f5b"
+  },
+  "native": {
+    "counts": {
+      "linguistically_admissible_frequency_unconfirmed": 18,
+      "undetermined_membership": 5,
+      "proven_negative_membership": 1
+    },
+    "byLanguage": {
+      "en": {
+        "linguistically_admissible_frequency_unconfirmed": 3,
+        "undetermined_membership": 2
+      },
+      "de": {
+        "linguistically_admissible_frequency_unconfirmed": 3
+      },
+      "fr": {
+        "linguistically_admissible_frequency_unconfirmed": 1,
+        "undetermined_membership": 2,
+        "proven_negative_membership": 1
+      },
+      "es": {
+        "linguistically_admissible_frequency_unconfirmed": 2,
+        "undetermined_membership": 1
+      },
+      "it": {
+        "linguistically_admissible_frequency_unconfirmed": 3
+      },
+      "ru": {
+        "linguistically_admissible_frequency_unconfirmed": 6
+      }
+    },
+    "readingProposals": 92,
+    "reportSHA256": "83c3794b46a82195b0195cde40e75d29449b360289ca281e4a9b7cd8198f5df0",
+    "statuses": [
+      [
+        "new:01",
+        "linguistically_admissible_frequency_unconfirmed"
+      ],
+      [
+        "new:02",
+        "linguistically_admissible_frequency_unconfirmed"
+      ],
+      [
+        "new:03",
+        "linguistically_admissible_frequency_unconfirmed"
+      ],
+      [
+        "new:04",
+        "undetermined_membership"
+      ],
+      [
+        "new:05",
+        "undetermined_membership"
+      ],
+      [
+        "new:06",
+        "linguistically_admissible_frequency_unconfirmed"
+      ],
+      [
+        "new:07",
+        "linguistically_admissible_frequency_unconfirmed"
+      ],
+      [
+        "new:08",
+        "linguistically_admissible_frequency_unconfirmed"
+      ],
+      [
+        "new:09",
+        "linguistically_admissible_frequency_unconfirmed"
+      ],
+      [
+        "new:10",
+        "undetermined_membership"
+      ],
+      [
+        "new:11",
+        "undetermined_membership"
+      ],
+      [
+        "new:12",
+        "proven_negative_membership"
+      ],
+      [
+        "new:13",
+        "linguistically_admissible_frequency_unconfirmed"
+      ],
+      [
+        "new:14",
+        "linguistically_admissible_frequency_unconfirmed"
+      ],
+      [
+        "new:15",
+        "undetermined_membership"
+      ],
+      [
+        "new:16",
+        "linguistically_admissible_frequency_unconfirmed"
+      ],
+      [
+        "new:17",
+        "linguistically_admissible_frequency_unconfirmed"
+      ],
+      [
+        "new:18",
+        "linguistically_admissible_frequency_unconfirmed"
+      ],
+      [
+        "new:19",
+        "linguistically_admissible_frequency_unconfirmed"
+      ],
+      [
+        "new:20",
+        "linguistically_admissible_frequency_unconfirmed"
+      ],
+      [
+        "new:21",
+        "linguistically_admissible_frequency_unconfirmed"
+      ],
+      [
+        "new:22",
+        "linguistically_admissible_frequency_unconfirmed"
+      ],
+      [
+        "new:23",
+        "linguistically_admissible_frequency_unconfirmed"
+      ],
+      [
+        "new:24",
+        "linguistically_admissible_frequency_unconfirmed"
+      ]
+    ]
+  },
+  "model": {
+    "schema": "stage46-model-experiment/1",
+    "status": "completed",
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "a3ded7f4d0d725c6fc251504622d65b2516a3aa1",
+    "files": {
+      "onnx/model_quint8_avx2.onnx": {
+        "sha256": "98a01d88b7de996cdea58c32ca71208c09968d143798814b2ea09d3439dc334f",
+        "bytes": 118453870
+      },
+      "tokenizer.json": {
+        "sha256": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8",
+        "bytes": 9081518
+      }
+    },
+    "inputSHA256": "a765a1da2278c621f8eea2ab1bd60929fd35ac1aeb1065caf4884f012b1056ea",
+    "configuration": {
+      "pooling": "attention-mask mean pooling, L2 normalization",
+      "maxLength": 128,
+      "batch": 12,
+      "threads": 2,
+      "quantization": "quint8 AVX2",
+      "packages": {
+        "numpy": "2.2.6",
+        "onnxruntime": "1.22.1",
+        "tokenizers": "0.21.1"
+      }
+    },
+    "elapsedSeconds": 1.8874343750000548,
+    "metrics": {
+      "gloss_cosine": {
+        "positive": 54,
+        "negative": 34,
+        "auc": 0.8567538126361656,
+        "thresholds": [
+          {
+            "diagnosticThreshold": 0.25,
+            "tp": 51,
+            "fp": 20,
+            "fn": 3,
+            "precision": 0.7183098591549296,
+            "recall": 0.9444444444444444
+          },
+          {
+            "diagnosticThreshold": 0.5,
+            "tp": 38,
+            "fp": 6,
+            "fn": 16,
+            "precision": 0.8636363636363636,
+            "recall": 0.7037037037037037
+          },
+          {
+            "diagnosticThreshold": 0.75,
+            "tp": 16,
+            "fp": 0,
+            "fn": 38,
+            "precision": 1,
+            "recall": 0.2962962962962963
+          }
+        ]
+      },
+      "context_cosine": {
+        "positive": 54,
+        "negative": 34,
+        "auc": 0.7080610021786492,
+        "thresholds": [
+          {
+            "diagnosticThreshold": 0.25,
+            "tp": 48,
+            "fp": 27,
+            "fn": 6,
+            "precision": 0.64,
+            "recall": 0.8888888888888888
+          },
+          {
+            "diagnosticThreshold": 0.5,
+            "tp": 32,
+            "fp": 5,
+            "fn": 22,
+            "precision": 0.8648648648648649,
+            "recall": 0.5925925925925926
+          },
+          {
+            "diagnosticThreshold": 0.75,
+            "tp": 1,
+            "fp": 0,
+            "fn": 53,
+            "precision": 1,
+            "recall": 0.018518518518518517
+          }
+        ]
+      }
+    },
+    "independentTestUsed": false,
+    "establishesMembership": false,
+    "affectsA": false,
+    "senseRanking": {
+      "total": 15,
+      "top1": 15,
+      "mrr": 1,
+      "scope": "editorial selected reading alternatives, not automatic native identity or independent gold"
+    }
+  },
+  "rawSourceReplay": {
+    "selectedArticles": 105,
+    "selectedSenseSlots": 116,
+    "oldReadingProposals": 92,
+    "newReviewedReadings": 24,
+    "slotsWithExamples": 43,
+    "receiptSHA256": "31dabb6fa2cb3d1df4a4669d3a6a0704658485c68293c983e6b8c231604bc950"
+  },
+  "totals": {
+    "scopes": 151,
+    "linguisticallyAdmissibleFrequencyUnconfirmed": 91,
+    "provenNegative": 48,
+    "undetermined": 12,
+    "workingMembershipsCreated": 0
+  },
+  "ci": [
+    {
+      "name": "Associative index semantics stage 4.6",
+      "id": 46490442495,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Associative Verification",
+      "id": 46490442196,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Controlled release contracts",
+      "id": 46490442199,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Pages validation",
+      "id": 46490442148,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Tests",
+      "id": 46490442212,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15412336553,
+      "name": "stage46-model-114c74a0e28bb863812a0577bd3f1b231f10fda8",
+      "digest": "sha256:ec2fcda2b18e1428a2c039ec6aa9a908281f9dddab57b3fa83b28fbbdb02835f",
+      "expiresAt": "2027-02-28T19:00:19Z",
+      "runId": 46490442495
+    },
+    {
+      "id": 15410174429,
+      "name": "stage46-development-114c74a0e28bb863812a0577bd3f1b231f10fda8",
+      "digest": "sha256:3e1963fa51dbdc09e4d90dab5d77485a71c66002f4674af86560e1a66de12649",
+      "expiresAt": "2027-02-28T19:00:19Z",
+      "runId": 46490442495
+    }
+  ],
+  "limitations": [
+    "development replay is not independent evaluation",
+    "79 historical semantic annotations use previously archived editorial summaries; 24 new readings reviewed against original raw dictionary bytes by the same reviewer",
+    "92 reading proposals do not establish canonical identity",
+    "12 unregistered element scopes lack canonical family ID",
+    "headResolved=0 for development; no working membership promoted",
+    "no real Qwen/DeepSeek A ratings or SWOW lookup in this run; A and P remain uncertain where input absent",
+    "encoder contextual variant uses documentary context, not a separately validated generative model or corpus-sense classifier",
+    "15 editorial alternative sets are a diagnostic shortlist, not general sense disambiguation accuracy",
+    "full index not built or switched; independent test not opened"
+  ],
+  "productionChanged": false,
+  "independentTestUsed": false
+}
