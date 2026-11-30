@@ -1,0 +1,806 @@
+{
+  "approved": false,
+  "blockers": [
+    "No independent test groups or custodian",
+    "Incomplete gold, 370 pending spelling sample positions plus unresolved and unenumerated senses",
+    "No independent human A or sense IPM; no full model reference",
+    "Exact raw methodology version/speaker/phonetic data not locked",
+    "Actual engine evaluation and performance baseline belong to stage 3.4",
+    "Proposed engineering thresholds require owner approval"
+  ],
+  "components": 20,
+  "error_classes_covered": 21,
+  "hard_gates": 10,
+  "labels": {
+    "frequency": {
+      "observations": 1165,
+      "sense_IPM_certified": 0,
+      "sources": 23
+    },
+    "holdout": {
+      "eligible_groups": 0,
+      "missing_nominal_groups": 28,
+      "missing_sign_test_scenario_groups": 49
+    },
+    "original_structural_reference": {
+      "gold_release": false,
+      "independently_scoped_confirmed": 2,
+      "not_reviewed": 13238,
+      "rows": 13240
+    },
+    "probability_frame": {
+      "by_evidence_tier": {
+        "archived_exact_quote_single_agent_review": {
+          "confirmed": 92,
+          "insufficient_evidence": 29,
+          "rejected": 79
+        },
+        "reopened_public_source_single_agent_review": {
+          "confirmed": 7,
+          "rejected": 5
+        }
+      },
+      "families": 86,
+      "groups": 58,
+      "population_estimate_allowed": false,
+      "queue_size": 582,
+      "review_status": {
+        "confirmed": 99,
+        "insufficient_evidence": 29,
+        "not_reviewed": 370,
+        "rejected": 84
+      },
+      "unit": "family-language-spelling"
+    },
+    "purposeful_single_agent": {
+      "families": 18,
+      "rows": 93,
+      "status": {
+        "confirmed": 54,
+        "insufficient_evidence": 5,
+        "rejected": 34
+      }
+    }
+  },
+  "locked_repo_files": 13,
+  "metric_readiness": [
+    {
+      "metric_id": "01.01",
+      "reason": "Structural locks and prior technical controls exist; actual run and source census required for index-quality gate.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "01.02",
+      "reason": "Structural locks and prior technical controls exist; actual run and source census required for index-quality gate.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "01.03",
+      "reason": "Structural locks and prior technical controls exist; actual run and source census required for index-quality gate.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "01.04",
+      "reason": "Structural locks and prior technical controls exist; actual run and source census required for index-quality gate.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "01.05",
+      "reason": "Structural locks and prior technical controls exist; actual run and source census required for index-quality gate.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "02.01",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "02.02",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "02.03",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "02.04",
+      "reason": "Structural locks and prior technical controls exist; actual run and source census required for index-quality gate.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "02.05",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "03.01",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "03.02",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "03.03",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "04.01",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "04.02",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "04.03",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "04.04",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "05.01",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "05.02",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "05.03",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "05.04",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "06.01",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "06.02",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "06.03",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "06.04",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "06.05",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "06.06",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "07.01",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "07.02",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "07.03",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "07.04",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "07.05",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "08.01",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "08.02",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "08.03",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "08.04",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "09.01",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "09.02",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "09.03",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "09.04",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "09.05",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "09.06",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "09.07",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "09.08",
+      "reason": "No matched measured full workload in stage 3.3; measure in 3.4 and later.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "09.09",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "10.01",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "10.02",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "10.03",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "10.04",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "10.05",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "11.01",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "11.02",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "11.03",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "11.04",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "11.05",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "11.06",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "11.07",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "12.01",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "12.02",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "12.03",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "12.04",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "12.05",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "12.06",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "13.01",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "13.02",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "13.03",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "13.04",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "13.05",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "14.01",
+      "reason": "No independently complete model candidate pools and sense-specific ranking/score gold.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "14.02",
+      "reason": "No independently complete model candidate pools and sense-specific ranking/score gold.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "14.03",
+      "reason": "No independently complete model candidate pools and sense-specific ranking/score gold.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "14.04",
+      "reason": "Working labels and diagnostic controls are not independently complete; no aligned new predictions and no certified blind frame.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "15.01",
+      "reason": "Locked literal frequency observations and arithmetic fixtures exist; no certified sense IPM and no evaluated new predictions.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "15.02",
+      "reason": "Locked literal frequency observations and arithmetic fixtures exist; no certified sense IPM and no evaluated new predictions.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "15.03",
+      "reason": "Locked literal frequency observations and arithmetic fixtures exist; no certified sense IPM and no evaluated new predictions.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "15.04",
+      "reason": "Locked literal frequency observations and arithmetic fixtures exist; no certified sense IPM and no evaluated new predictions.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "15.05",
+      "reason": "Locked literal frequency observations and arithmetic fixtures exist; no certified sense IPM and no evaluated new predictions.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "15.06",
+      "reason": "Locked literal frequency observations and arithmetic fixtures exist; no certified sense IPM and no evaluated new predictions.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "15.07",
+      "reason": "Locked literal frequency observations and arithmetic fixtures exist; no certified sense IPM and no evaluated new predictions.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "15.08",
+      "reason": "Locked literal frequency observations and arithmetic fixtures exist; no certified sense IPM and no evaluated new predictions.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "15.09",
+      "reason": "Locked literal frequency observations and arithmetic fixtures exist; no certified sense IPM and no evaluated new predictions.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "15.10",
+      "reason": "Locked literal frequency observations and arithmetic fixtures exist; no certified sense IPM and no evaluated new predictions.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "16.01",
+      "reason": "Accessible normative fragments and arithmetic/contract fixtures; exact methodology bytes, speaker/IPA tables and real adapter outputs required.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "16.02",
+      "reason": "Accessible normative fragments and arithmetic/contract fixtures; exact methodology bytes, speaker/IPA tables and real adapter outputs required.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "16.03",
+      "reason": "Accessible normative fragments and arithmetic/contract fixtures; exact methodology bytes, speaker/IPA tables and real adapter outputs required.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "16.04",
+      "reason": "No independent human A/recoverability observations.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "16.05",
+      "reason": "No independent human A/recoverability observations.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "16.06",
+      "reason": "Accessible normative fragments and arithmetic/contract fixtures; exact methodology bytes, speaker/IPA tables and real adapter outputs required.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "16.07",
+      "reason": "Accessible normative fragments and arithmetic/contract fixtures; exact methodology bytes, speaker/IPA tables and real adapter outputs required.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "16.08",
+      "reason": "Accessible normative fragments and arithmetic/contract fixtures; exact methodology bytes, speaker/IPA tables and real adapter outputs required.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "17.01",
+      "reason": "No independently complete model candidate pools and sense-specific ranking/score gold.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "17.02",
+      "reason": "No independently complete model candidate pools and sense-specific ranking/score gold.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "17.03",
+      "reason": "Accessible normative fragments and arithmetic/contract fixtures; exact methodology bytes, speaker/IPA tables and real adapter outputs required.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "17.04",
+      "reason": "No independently complete model candidate pools and sense-specific ranking/score gold.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "17.05",
+      "reason": "Accessible normative fragments and arithmetic/contract fixtures; exact methodology bytes, speaker/IPA tables and real adapter outputs required.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "17.06",
+      "reason": "Accessible normative fragments and arithmetic/contract fixtures; exact methodology bytes, speaker/IPA tables and real adapter outputs required.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "17.07",
+      "reason": "Accessible normative fragments and arithmetic/contract fixtures; exact methodology bytes, speaker/IPA tables and real adapter outputs required.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "17.08",
+      "reason": "Accessible normative fragments and arithmetic/contract fixtures; exact methodology bytes, speaker/IPA tables and real adapter outputs required.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "18.01",
+      "reason": "Accessible normative fragments and arithmetic/contract fixtures; exact methodology bytes, speaker/IPA tables and real adapter outputs required.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "18.02",
+      "reason": "Accessible normative fragments and arithmetic/contract fixtures; exact methodology bytes, speaker/IPA tables and real adapter outputs required.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "18.03",
+      "reason": "Accessible normative fragments and arithmetic/contract fixtures; exact methodology bytes, speaker/IPA tables and real adapter outputs required.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "18.04",
+      "reason": "Accessible normative fragments and arithmetic/contract fixtures; exact methodology bytes, speaker/IPA tables and real adapter outputs required.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "18.05",
+      "reason": "No matched measured full workload in stage 3.3; measure in 3.4 and later.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "19.01",
+      "reason": "No matched measured full workload in stage 3.3; measure in 3.4 and later.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "19.02",
+      "reason": "No matched measured full workload in stage 3.3; measure in 3.4 and later.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "19.03",
+      "reason": "No matched measured full workload in stage 3.3; measure in 3.4 and later.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "19.04",
+      "reason": "No matched measured full workload in stage 3.3; measure in 3.4 and later.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "19.05",
+      "reason": "No matched measured full workload in stage 3.3; measure in 3.4 and later.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "19.06",
+      "reason": "No matched measured full workload in stage 3.3; measure in 3.4 and later.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "19.07",
+      "reason": "No matched measured full workload in stage 3.3; measure in 3.4 and later.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "20.01",
+      "reason": "Structural locks and prior technical controls exist; actual run and source census required for index-quality gate.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "20.02",
+      "reason": "Structural locks and prior technical controls exist; actual run and source census required for index-quality gate.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "20.03",
+      "reason": "Structural locks and prior technical controls exist; actual run and source census required for index-quality gate.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "20.04",
+      "reason": "Structural locks and prior technical controls exist; actual run and source census required for index-quality gate.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "20.05",
+      "reason": "Structural locks and prior technical controls exist; actual run and source census required for index-quality gate.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "20.06",
+      "reason": "Structural locks and prior technical controls exist; actual run and source census required for index-quality gate.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    },
+    {
+      "metric_id": "20.07",
+      "reason": "Structural locks and prior technical controls exist; actual run and source census required for index-quality gate.",
+      "scientific_status": "not_assessable_in_stage_3_3",
+      "scientific_value": null
+    }
+  ],
+  "metrics": 117,
+  "planning": {
+    "independent_binary_worst_case_wilson_halfwidth": {
+      "21": 0.19662084002264799,
+      "28": 0.1736687254270653,
+      "49": 0.13481266559609337,
+      "97": 0.09758847591538114
+    },
+    "paired_mean_delta02_normal_planning": {
+      "0.05": 50,
+      "0.1": 197,
+      "0.2": 785
+    },
+    "paired_sign_p70_first_n_power80": 49,
+    "warning": "These are conditional planning scenarios, not actual sample sizes for all gates; no independence or variance assumed for existing data.",
+    "zero_failure_12_simultaneous_gates_example": {
+      "0.85": 34,
+      "0.9": 53,
+      "0.95": 107,
+      "0.98": 272,
+      "0.995": 1094
+    },
+    "zero_failure_independent_single_gate": {
+      "0.85": 19,
+      "0.9": 29,
+      "0.95": 59,
+      "0.98": 149,
+      "0.995": 598
+    }
+  },
+  "production_changed": false,
+  "proposed_quantitative_gates": 22,
+  "root_causes_covered": 13,
+  "scientific_metrics_assessed": 0,
+  "scientific_release_eligible": false,
+  "version": "3.3-readiness-v1"
+}

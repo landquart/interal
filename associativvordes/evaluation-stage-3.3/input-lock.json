@@ -1,0 +1,51 @@
+{
+  "version": "3.3-input-lock-v1",
+  "parent": "30bd74de3b3673c79008adffaa9ccdd595975c1f",
+  "production": "e924caed1e6944ef286ecb15d41b916214033267",
+  "etalon": {
+    "checkpoint_commit": "fff796bade7cf4f190eada671c1d9b1ffa8a03e1",
+    "local_checkpoint_zip_sha256": "5d58facbab1bf7e196ea927e01ad0bdbb11224e7a69254b7e5e2babbb779f511",
+    "docx_sha256": "0c8657147dd23189a2570f2f58c72059e1e520443821a8701834f05f8a7dbc63",
+    "local_hash_rechecked": true,
+    "source_rows": 13240,
+    "independently_confirmed_scoped_memberships": 2,
+    "not_independently_reviewed": 13238,
+    "source_gold_release": false
+  },
+  "repo_git_blobs": {
+    "audit/associative-index-stage-2.3/program.json": "c6130f77c5112b344a90e2d0dba73a07aaa78527",
+    "audit/associative-index-stage-2.3/registry.json": "ec6440a1ef240e8d5dfee920e707db751348a226",
+    "audit/associative-index-stage-2.3/matrix.json": "726976e7639039ee7b8d90fd66d210348812272a",
+    "audit/associative-index-stage-3.1/input-lock.json": "8f15bebb281e8c25aad209c6fc512c3d2960be3a",
+    "audit/associative-index-stage-3.1/results/manifest.json": "c2438de875212b45b2409eab1defbcc353985c06",
+    "audit/associative-index-stage-3.1/results/statistics.json": "5e6e0e5a925c5edaaf44c2dd36bb792959722ba9",
+    "associativvordes/experimental-stage-3.2/results/report.json": "539514cccf661c65841332f371f54b892184864b",
+    "associativvordes/experimental-stage-3.2/results/frequency-report.json": "ee5cb886f3fbcacc76634a561c09b9054f7682a5",
+    "associativvordes/experimental-stage-3.2/results/probability-review-report.json": "5882267ebe9d40b5db75ea9a62f862d0e122172f",
+    "associativvordes/experimental-stage-3.2/results/probability-frequency-report.json": "f123cdec016dfa4997bee56f1c05b67f503334f7",
+    "audit/associative-index-stage-2.3/diagnostics.json": "ec134b712e8a3a0adf24f849f3ff751df4e8e958",
+    "associativvordes/experimental-stage-3.2/relation-cases.json": "1558ab85a886e48327a85d1fed36de6db225c9b5",
+    "associativvordes/experimental-stage-3.2/independent-test-protocol.json": "63cdb5298685b391d7291e060a3f6fee07fedef0"
+  },
+  "methodology": {
+    "title": "Методология_Интераля_частотные_списки(1).docx",
+    "available": "indexed paragraphs pp.35–51 and earlier phonetic rules; used with project definitions 25.10.2026",
+    "original_sha256": null,
+    "raw_materialization": "denied; do not claim exact raw version lock",
+    "scope": "Formula transcription in evaluation-config.json verified against available text. Need owner-provided exact bytes/digest and reconciled routes before certifying all normative calculations.",
+    "notes": "Document uses FAr/FAp and Fa; approved definitions use FAv/FAa notation. Separate ordinary/hybrid and international/analogical affix routes; not silently unify or modify. Verify exact speaker weights and direct-correspondence rules under approved locked methodology."
+  },
+  "resources": {
+    "frequency_lists": 23,
+    "frequency_record_sum": 8250110,
+    "source_locks": "stage3.1 input-lock + stage1.2 repository-lock + stage3.2 receipts; raw frequency blobs previously verified in 3.2, not recomputed in 3.3",
+    "historical_kaikki": "original 2.86GB locked snapshot unavailable per 2.1/2.3; no substitutions",
+    "etymdb": "use exact archived recheck and locked native records, not graph reachability as labels"
+  },
+  "holdout": {
+    "groups": 0,
+    "nominal_new_groups_needed": 28,
+    "scenario_groups_needed": 49,
+    "access": "not requested or opened; none certified"
+  }
+}

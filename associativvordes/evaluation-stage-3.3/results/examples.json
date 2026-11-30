@@ -1,0 +1,146 @@
+{
+  "F_regulaer_example": "39.4547932386056208679526154198596754268020663480210312890669",
+  "affix_F_at_3_IPM": "24.2906531819197354278059950816952423444126935529836121176903",
+  "association": {
+    "A": 75,
+    "A_bounds": [
+      50,
+      75
+    ],
+    "P": 45,
+    "P_bounds": [
+      30,
+      45
+    ]
+  },
+  "binary": {
+    "F1": 0.8648648648648649,
+    "FN": 20,
+    "FP": 5,
+    "FPR": 0.09090909090909091,
+    "TN": 50,
+    "TP": 80,
+    "balanced_accuracy": 0.8545454545454545,
+    "jaccard": 0.7619047619047619,
+    "precision": 0.9411764705882353,
+    "recall": 0.8,
+    "specificity": 0.9090909090909091
+  },
+  "finite_frame_bounds": {
+    "F1": {
+      "lower": 0.7619047619047619,
+      "undefined_possible": false,
+      "upper": 0.8837209302325582
+    },
+    "FPR": {
+      "lower": 0.07692307692307693,
+      "undefined_possible": false,
+      "upper": 0.2857142857142857
+    },
+    "jaccard": {
+      "lower": 0.6153846153846154,
+      "undefined_possible": false,
+      "upper": 0.7916666666666666
+    },
+    "precision": {
+      "lower": 0.8,
+      "undefined_possible": false,
+      "upper": 0.95
+    },
+    "recall": {
+      "lower": 0.7272727272727273,
+      "undefined_possible": false,
+      "upper": 0.8260869565217391
+    },
+    "specificity": {
+      "lower": 0.7142857142857143,
+      "undefined_possible": false,
+      "upper": 0.9230769230769231
+    }
+  },
+  "scope": "arithmetic fixtures only; not index performance",
+  "sign_power_49_at_p70": 0.8100023611626854,
+  "unknown_status_example": {
+    "absolute_open_recall": null,
+    "abstain_known": 2,
+    "confirmed_output_count": 2,
+    "decision_table": [
+      {
+        "count": 1,
+        "label": "confirmed",
+        "prediction": "confirmed"
+      },
+      {
+        "count": 1,
+        "label": "confirmed",
+        "prediction": "technical_failure"
+      },
+      {
+        "count": 1,
+        "label": "not_reviewed",
+        "prediction": "confirmed"
+      },
+      {
+        "count": 1,
+        "label": "rejected",
+        "prediction": "unresolved"
+      }
+    ],
+    "decisive_coverage_known": 0.3333333333333333,
+    "explicit_negative_rejection_rate": 0.0,
+    "explicit_reject_TN": 0,
+    "explicit_wrong_reject": 0,
+    "finite_frame_bounds": {
+      "F1": {
+        "lower": 0.5,
+        "undefined_possible": false,
+        "upper": 0.8
+      },
+      "FPR": {
+        "lower": 0.0,
+        "undefined_possible": false,
+        "upper": 0.5
+      },
+      "jaccard": {
+        "lower": 0.3333333333333333,
+        "undefined_possible": false,
+        "upper": 0.6666666666666666
+      },
+      "precision": {
+        "lower": 0.5,
+        "undefined_possible": false,
+        "upper": 1.0
+      },
+      "recall": {
+        "lower": 0.5,
+        "undefined_possible": false,
+        "upper": 0.6666666666666666
+      },
+      "specificity": {
+        "lower": 0.5,
+        "undefined_possible": false,
+        "upper": 1.0
+      }
+    },
+    "frame_size": 4,
+    "known_inclusion": {
+      "F1": 0.6666666666666666,
+      "FN": 1,
+      "FP": 0,
+      "FPR": 0.0,
+      "TN": 1,
+      "TP": 1,
+      "balanced_accuracy": 0.75,
+      "jaccard": 0.5,
+      "precision": 1.0,
+      "recall": 0.5,
+      "specificity": 1.0
+    },
+    "known_label_count": 3,
+    "known_label_coverage": 0.75,
+    "prediction_judgment_coverage": 0.5,
+    "technical_failures": 1,
+    "unjudged_confirmed": 1,
+    "unjudged_nonconfirmed": 0
+  }
+}

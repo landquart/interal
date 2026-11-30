@@ -1,0 +1,394 @@
+{
+  "version": "3.3-control-cases-v1",
+  "policy": "Arithmetic/synthetic cases never enter linguistic sets. Historical references retain prior evidence tier and are not independently validated gold.",
+  "arithmetic": [
+    {
+      "id": "A01",
+      "task": "partial_label_bounds",
+      "input": {
+        "tp": 80,
+        "fp": 5,
+        "fn": 20,
+        "tn": 50,
+        "u_plus": 15,
+        "u_minus": 10
+      },
+      "expected": {
+        "precision_known": 0.9411764705882353,
+        "recall_known": 0.8,
+        "F1_known": 0.8648648648648649,
+        "precision": [
+          0.8,
+          0.95
+        ],
+        "recall": [
+          0.7272727272727273,
+          0.8260869565217391
+        ],
+        "F1": [
+          0.7619047619047619,
+          0.8837209302325582
+        ],
+        "jaccard": [
+          0.6153846153846154,
+          0.7916666666666666
+        ]
+      },
+      "scope": "synthetic finite frame"
+    },
+    {
+      "id": "A02",
+      "task": "association",
+      "input": {
+        "F": 60,
+        "primary_Di": 75,
+        "checking_Di": 50,
+        "Pr": 100,
+        "Sh": 25
+      },
+      "expected": {
+        "A": 75,
+        "P": 45,
+        "A_bounds": [
+          50,
+          75
+        ],
+        "P_bounds": [
+          30,
+          45
+        ]
+      },
+      "scope": "methodology example pp.38–39"
+    },
+    {
+      "id": "A03",
+      "task": "affix_sum",
+      "input": {
+        "single": [
+          3
+        ],
+        "multi": [
+          0.6,
+          0.6,
+          0.6,
+          0.6,
+          0.6
+        ]
+      },
+      "expected": {
+        "weighted_raw_IPM": 3,
+        "F_rounded_display": 24.29,
+        "same_support": true
+      },
+      "scope": "methodology example p.52; synthetic distinct lemmas/models"
+    },
+    {
+      "id": "A04",
+      "task": "frequency_order",
+      "input": {
+        "subtitles": [
+          2.285175
+        ],
+        "normative": [
+          19.425828,
+          8.011577
+        ],
+        "web": [
+          16.754638
+        ]
+      },
+      "expected": {
+        "category_means": {
+          "subtitles": 2.285175,
+          "normative": 13.7187025,
+          "web": 16.754638
+        },
+        "F_display": 39.45
+      },
+      "scope": "methodology example regulär p.45; point arithmetic only, not independent linguistic gold"
+    },
+    {
+      "id": "A05",
+      "task": "category_unknown",
+      "input": {
+        "subtitles": 12,
+        "normative": null
+      },
+      "expected": {
+        "F_bounds_formula": "[F(12)/2,(F(12)+100)/2]",
+        "not_renormalized": true
+      },
+      "scope": "synthetic locked configured normative list unavailable"
+    },
+    {
+      "id": "A06",
+      "task": "observed_zero",
+      "input": {
+        "category_ipm": [
+          12,
+          0
+        ]
+      },
+      "expected": {
+        "mean_IPM": 6
+      },
+      "scope": "synthetic full list absent"
+    },
+    {
+      "id": "A07",
+      "task": "strict_stop",
+      "input": {
+        "fifth_P_lower": 40,
+        "remaining_F_upper": [
+          39,
+          40,
+          null
+        ]
+      },
+      "expected": {
+        "39": true,
+        "40": false,
+        "unknown": false
+      },
+      "scope": "synthetic"
+    },
+    {
+      "id": "A08",
+      "task": "support_same_derivative",
+      "input": [
+        {
+          "id": "a",
+          "F": 60,
+          "A": 75
+        },
+        {
+          "id": "b",
+          "F": 40,
+          "A": 100
+        }
+      ],
+      "expected": {
+        "support": "a",
+        "P": 45,
+        "A": 75
+      },
+      "scope": "synthetic"
+    },
+    {
+      "id": "A09",
+      "task": "overlap_representatives",
+      "input": {
+        "a": [
+          10,
+          30
+        ],
+        "b": [
+          20,
+          40
+        ]
+      },
+      "expected": {
+        "possible": [
+          "a",
+          "b"
+        ],
+        "certified": false
+      },
+      "scope": "synthetic"
+    },
+    {
+      "id": "A10",
+      "task": "statistical_planning",
+      "input": {
+        "alpha": 0.05,
+        "success_floors": [
+          0.85,
+          0.9,
+          0.95,
+          0.98,
+          0.995
+        ]
+      },
+      "expected": {
+        "independent_zero_failure_n": [
+          19,
+          29,
+          59,
+          149,
+          598
+        ],
+        "sign_power_first_n_at_p70_80pct": 49
+      },
+      "scope": "design scenarios"
+    },
+    {
+      "id": "A11",
+      "task": "unknown_versus_negative",
+      "input": [
+        {
+          "id": "a",
+          "label": "confirmed",
+          "prediction": "confirmed"
+        },
+        {
+          "id": "b",
+          "label": "rejected",
+          "prediction": "unresolved"
+        },
+        {
+          "id": "c",
+          "label": "not_reviewed",
+          "prediction": "confirmed"
+        },
+        {
+          "id": "d",
+          "label": "confirmed",
+          "prediction": "technical_failure"
+        }
+      ],
+      "expected": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 1,
+        "TN_nonincluded": 1,
+        "TN_explicit": 0,
+        "unjudged_confirmed": 1,
+        "technical_failures": 1
+      },
+      "scope": "synthetic"
+    }
+  ],
+  "prior_controls": [
+    {
+      "path": "audit/associative-index-stage-2.3/diagnostics.json",
+      "locator": "/probes/D01_identity",
+      "metrics": [
+        "02.03",
+        "03.01",
+        "04.03"
+      ],
+      "expected_contract": "Search-key equality must not imply lexical identity. Existing legacy output is a diagnostic failure mechanism, not truth."
+    },
+    {
+      "path": "audit/associative-index-stage-2.3/diagnostics.json",
+      "locator": "/probes/D02_etymon",
+      "metrics": [
+        "06.01",
+        "06.04"
+      ],
+      "expected_contract": "Do not merge regio/regia by stripped carrier."
+    },
+    {
+      "path": "audit/associative-index-stage-2.3/diagnostics.json",
+      "locator": "/probes/D03_component_cascade",
+      "metrics": [
+        "05.03",
+        "06.04",
+        "11.07"
+      ],
+      "expected_contract": "No unsupported component propagation; synthetic only."
+    },
+    {
+      "path": "audit/associative-index-stage-2.3/diagnostics.json",
+      "locator": "/probes/D05_path_dedup_order",
+      "metrics": [
+        "12.05",
+        "20.02"
+      ],
+      "expected_contract": "Retain both proven distinct paths independent of order; synthetic transport."
+    },
+    {
+      "path": "audit/associative-index-stage-2.3/diagnostics.json",
+      "locator": "/probes/D07_frequency_order",
+      "metrics": [
+        "15.01",
+        "15.03",
+        "15.06"
+      ],
+      "expected_contract": "Retain collision observations; mean with observed zero =6; missing not zero."
+    },
+    {
+      "path": "audit/associative-index-stage-2.3/diagnostics.json",
+      "locator": "/probes/D09_search",
+      "metrics": [
+        "09.01",
+        "09.04"
+      ],
+      "expected_contract": "Approximate channel must expose candidate separately from proof; development control."
+    },
+    {
+      "path": "associativvordes/experimental-stage-3.2/relation-cases.json",
+      "ids": [
+        "et32:relation:01",
+        "et32:relation:02",
+        "et32:relation:03",
+        "et32:relation:04"
+      ],
+      "metrics": [
+        "06.02",
+        "07.03",
+        "13.03"
+      ],
+      "expected_contract": "manual→manually; later -ly not a new model; single agent dictionary tier."
+    },
+    {
+      "path": "associativvordes/experimental-stage-3.2/relation-cases.json",
+      "ids": [
+        "et32:relation:05",
+        "et32:relation:06"
+      ],
+      "metrics": [
+        "13.02",
+        "13.03"
+      ],
+      "expected_contract": "animation and animator different models (methodological example)."
+    },
+    {
+      "path": "associativvordes/experimental-stage-3.2/relation-cases.json",
+      "ids": [
+        "et32:relation:07",
+        "et32:relation:08",
+        "et32:relation:09",
+        "et32:relation:10",
+        "et32:relation:11",
+        "et32:relation:12"
+      ],
+      "metrics": [
+        "03.01",
+        "07.04",
+        "13.04"
+      ],
+      "expected_contract": "Sonett/Sonette inflection; son noun vs ser verb form; Formal/formal not identical."
+    },
+    {
+      "path": "associativvordes/experimental-stage-3.2/relation-cases.json",
+      "ids": [
+        "et32:relation:13",
+        "et32:relation:14",
+        "et32:relation:15",
+        "et32:relation:16"
+      ],
+      "metrics": [
+        "04.01",
+        "07.05",
+        "10.02"
+      ],
+      "expected_contract": "Sense 1 salero vs sense 4; Greek pan- in panorama not bread."
+    },
+    {
+      "path": "associativvordes/experimental-stage-3.2/relation-cases.json",
+      "ids": [
+        "et32:relation:17",
+        "et32:relation:18",
+        "et32:relation:19",
+        "et32:relation:20"
+      ],
+      "metrics": [
+        "06.03",
+        "13.03",
+        "14.01"
+      ],
+      "expected_contract": "Conflicting donor; same first model salare/salatura; global representative and dent path unresolved, never forced gold."
+    }
+  ]
+}
