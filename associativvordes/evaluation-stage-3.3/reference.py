@@ -371,3 +371,108 @@ def zero_failure_min_n(success_floor,alpha=.05):
     if not 0<success_floor<1 or not 0<alpha<1:raise ValueError('invalid planning input')
     from math import log
     return ceil(log(alpha)/log(success_floor))
+
+
+def macro_scores(per_unit, keys=('precision','recall','F1','jaccard')):
+    """Equal-unit macro. Undefined units counted, not assigned zero or silently
+    omitted from the report. Compare only common eligible paired units."""
+    result={}
+    for k in keys:
+        v=[x[k] for x in per_unit.values() if x.get(k) is not None]
+        result[k]={'value':mean(v) if v else None,'defined_units':len(v),
+                   'undefined_units':len(per_unit)-len(v),'total_units':len(per_unit),
+                   'worst_defined':min(v) if v else None}
+    return result
+
+def pair_decisions(rows):
+    """Explicit same/different pairs; unknown pairs never used as negatives.
+    Use separate namespaces for identity, sense, head and first derivation model."""
+    mapped=[]
+    seen=set()
+    for r in rows:
+        a,b=sorted((r['left'],r['right']))
+        k=(r['scope'],a,b)
+        if a==b or k in seen:raise ValueError('invalid duplicate or self pair')
+        seen.add(k)
+        mp={'same':'confirmed','different':'rejected','unknown':'not_reviewed'}
+        pp={'same':'confirmed','different':'rejected','unknown':'unresolved','missing':'not_emitted'}
+        mapped.append({'id':repr(k),'label':mp[r['reference']],'prediction':pp[r['prediction']]})
+    out=membership(mapped)
+    out['known_false_merges']=out['known_inclusion']['FP']
+    # Unresolved/missing same pairs are misses, not proved affirmative splits.
+    out['known_explicit_false_splits']=out['explicit_wrong_reject']
+    return out
+
+def confidence_scores(rows, edges=(0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1.)):
+    """Fixed bins and known labels only, not A values or invented confidence.
+    Infinite log loss is encoded explicitly, not nonstandard JSON Infinity."""
+    from math import log, log1p
+    if tuple(sorted(set(edges)))!=tuple(edges) or edges[0]!=0 or edges[-1]!=1:raise ValueError('bins')
+    known=[];unknown=0;missing=0
+    for r in rows:
+        if r['label'] not in KNOWN:
+            unknown+=1;continue
+        p=r.get('probability')
+        if p is None:missing+=1;continue
+        if not isfinite(p) or not 0<=p<=1:raise ValueError('not a probability')
+        known.append((p,int(r['label']=='confirmed')))
+    bins=[]
+    for i,(a,b) in enumerate(zip(edges,edges[1:])):
+        t=[(p,y) for p,y in known if a<=p<b or (i==len(edges)-2 and p==1)]
+        bins.append({'lower':a,'upper':b,'n':len(t),'mean_p':mean(p for p,y in t) if t else None,
+                     'observed_positive_fraction':mean(y for p,y in t) if t else None})
+    infinite=any((p==0 and y==1) or (p==1 and y==0) for p,y in known)
+    ll=None if infinite or not known else mean((-log(p) if y else -log1p(-p)) for p,y in known)
+    return {'known_probability_count':len(known),'unknown_label_count':unknown,'missing_probability_count':missing,
+            'Brier':mean((p-y)**2 for p,y in known) if known else None,
+            'log_loss':ll,'log_loss_infinite':infinite,'reliability':bins}
+
+def top_models_point(candidates,*,route='root_or_preposition'):
+    """Only point-valued, confirmed representatives with proven model IDs.
+    A total alphabetical tie key is used for reproducible fixture ordering;
+    ties on ranking score remain admissible alternatives in quality scoring."""
+    if route not in ('root_or_preposition','affix'):raise ValueError('route')
+    if len({r['model_id'] for r in candidates})!=len(candidates):raise ValueError('duplicate model')
+    if any(r['membership']!='confirmed' for r in candidates):raise ValueError('unconfirmed representative')
+    scored=[]
+    for r in candidates:
+        f=dec(r['F'])
+        if not 0<=f<=100:raise ValueError('F range')
+        if route=='affix':score=f
+        else:score=p_bounds((f,f),(r['A'],r['A']))[0]
+        scored.append((score,r['model_id']))
+    scored.sort(key=lambda t:(-t[0],t[1]))
+    k=min(5,len(scored))
+    if not k:return {'size':0,'selected':[],'mandatory':[],'possible':[],'tie_slots':0}
+    boundary=scored[k-1][0]
+    mandatory=sorted(x for s,x in scored if s>boundary)
+    possible=sorted(x for s,x in scored if s>=boundary)
+    return {'size':k,'selected':[x for s,x in scored[:k]],'mandatory':mandatory,
+            'possible':possible,'tie_slots':k-len(mandatory)}
+
+def valid_top_set(chosen,oracle):
+    """Any equal-score tie completion, not arbitrary order; no repeated model."""
+    s=set(chosen)
+    return len(s)==len(chosen)==oracle['size'] and set(oracle['mandatory'])<=s<=set(oracle['possible'])
+
+def quantile_nearest_rank(values,q):
+    if not 0<q<=1 or any(not isfinite(x) or x<0 for x in values):raise ValueError('invalid values')
+    if not values:return None
+    v=sorted(values)
+    return v[ceil(q*len(v))-1]
+
+def sign_power(n,p,alpha=.05):
+    if not isinstance(n,int) or n<1 or not .5<p<1 or not 0<alpha<1:raise ValueError('planning values')
+    def upper(k,prob):
+        return sum(comb(n,i)*prob**i*(1-prob)**(n-i) for i in range(k,n+1))
+    k=next((k for k in range(n//2+1,n+1) if 2*upper(k,.5)<=alpha),n+1)
+    return upper(k,p)+sum(comb(n,i)*p**i*(1-p)**(n-i) for i in range(n-k+1))
+
+def acceptance_gate(*,estimate,lower_bound,minimum,eligible,hard_violations=0,approved=False):
+    """Illustrative per-gate decision, not a global release decision.
+    A failed or unresolved hard gate cannot be overridden by a metric."""
+    if hard_violations:return 'fail_hard'
+    if not approved:return 'proposed_not_approved'
+    if not eligible or estimate is None or lower_bound is None:return 'not_assessable'
+    if not 0<=lower_bound<=estimate<=1 or not 0<=minimum<=1:raise ValueError('invalid gate input')
+    return 'pass' if lower_bound>=minimum else 'not_demonstrated'
