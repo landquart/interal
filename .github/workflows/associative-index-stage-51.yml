@@ -1,0 +1,106 @@
+name: Associative experiment stage 5.1
+on:
+  pull_request:
+    branches:
+      - audit/associative-index-stage-4.9-20261130
+    paths:
+      - 'associativvordes/experiments-stage-5.1/**'
+      - 'audit/associative-index-stage-5.1/**'
+      - '.github/workflows/associative-index-stage-51.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 64
+          show-progress: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Validate exact SHA and stage 5.1
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          stage=associativvordes/experiments-stage-5.1
+          python -B -c 'import ast,sys; ast.parse(open(sys.argv[1]).read())' "$stage/adapter-batch.py"
+          node --test "$stage"/*.test.mjs
+          node "$stage"/experiment.mjs full "$RUNNER_TEMP/interal51" > "$RUNNER_TEMP/interal51-result.json"
+          node "$stage"/experiment.mjs candidates "$RUNNER_TEMP/interal51" > "$RUNNER_TEMP/interal51-candidates.json"
+          node "$stage"/experiment.mjs candidates "$RUNNER_TEMP/interal51" > "$RUNNER_TEMP/interal51-resume.json"
+          cmp "$RUNNER_TEMP/interal51-candidates.json" "$RUNNER_TEMP/interal51-resume.json"
+      - name: Rebuild experimental indices with discovery seed channels disabled
+        run: |
+          stage=associativvordes/experiments-stage-5.1
+          folder=$(node -p 'require(process.argv[1]).folder' "$RUNNER_TEMP/interal51-result.json")
+          snapshot=$(find "$folder/cold-a" -mindepth 1 -maxdepth 1 -type d -print -quit)
+          test -n "$snapshot"
+          node "$stage"/discovery-ablation.mjs "$snapshot" "$RUNNER_TEMP/interal51-ablation" > "$RUNNER_TEMP/interal51-ablation-result.json"
+          node "$stage"/discovery-ablation.mjs "$snapshot" "$RUNNER_TEMP/interal51-ablation" > "$RUNNER_TEMP/interal51-ablation-repeat.json"
+          cmp "$RUNNER_TEMP/interal51-ablation-result.json" "$RUNNER_TEMP/interal51-ablation-repeat.json"
+      - name: Audit bottlenecks and restore a verified experimental version
+        run: |
+          stage=associativvordes/experiments-stage-5.1
+          folder=$(node -p 'require(process.argv[1]).folder' "$RUNNER_TEMP/interal51-result.json")
+          snapshot=$(find "$folder/cold-a" -mindepth 1 -maxdepth 1 -type d -print -quit)
+          python -B "$stage/snapshot-diagnostics.py" "$snapshot" "$RUNNER_TEMP/interal51-snapshot-diagnostics.json"
+          python -B "$stage/snapshot-diagnostics.py" "$snapshot" "$RUNNER_TEMP/interal51-snapshot-diagnostics-repeat.json"
+          cmp "$RUNNER_TEMP/interal51-snapshot-diagnostics.json" "$RUNNER_TEMP/interal51-snapshot-diagnostics-repeat.json"
+          ablation=$(node -p 'require(process.argv[1]).folder' "$RUNNER_TEMP/interal51-ablation-result.json")
+          node "$stage/rollback.mjs" "$ablation" all_seeds "$RUNNER_TEMP/interal51-restored.json"
+          node -e 'const a=require(process.argv[1]), b=require(process.argv[2]); if(JSON.stringify(a.index)!==JSON.stringify(b.payload)) process.exit(1)' "$RUNNER_TEMP/interal51-restored.json" "$snapshot/experimental-index.json"
+          broken=$(mktemp -d)
+          cp "$ablation"/{manifest,registration,report,all_seeds}.json "$broken/"
+          printf '\n' >> "$broken/all_seeds.json"
+          if node "$stage/rollback.mjs" "$broken" all_seeds "$RUNNER_TEMP/interal51-corrupt.json"; then exit 1; fi
+          test ! -f "$RUNNER_TEMP/interal51-corrupt.json"
+      - name: Restore locked development data (no validation or test labels)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/interal51-archives"
+          for id in 15334035661 15336788985; do
+            curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/interal51-archives/$id.zip"
+          done
+          python -B associativvordes/experiments-stage-5.1/restore-development.py "$RUNNER_TEMP/interal51-archives" "$RUNNER_TEMP/stage51-inputs"
+      - name: Run and resume the full development adapter batch using the stage 3.4 oracle
+        run: |
+          stage=associativvordes/experiments-stage-5.1
+          run_batch() {
+            python -B "$stage/adapter-batch.py" "$stage/initial-adapter-batch.json" "$RUNNER_TEMP/stage51-inputs/development" "$1" --annotations "$RUNNER_TEMP/stage51-inputs/stage32"
+          }
+          run_batch "$RUNNER_TEMP/interal51-adapters-a" > "$RUNNER_TEMP/interal51-adapters-a.json"
+          run_batch "$RUNNER_TEMP/interal51-adapters-a" > "$RUNNER_TEMP/interal51-adapters-resume.json"
+          cmp "$RUNNER_TEMP/interal51-adapters-a.json" "$RUNNER_TEMP/interal51-adapters-resume.json"
+          run_batch "$RUNNER_TEMP/interal51-adapters-b" > "$RUNNER_TEMP/interal51-adapters-b.json"
+          for path in "$RUNNER_TEMP/interal51-adapters-a/"*/report.json; do
+            dir=$(basename "$(dirname "$path")")
+            cmp "$path" "$RUNNER_TEMP/interal51-adapters-b/$dir/report.json"
+            cmp "$(dirname "$path")/adapter-output.json" "$RUNNER_TEMP/interal51-adapters-b/$dir/adapter-output.json"
+            if test -f "$(dirname "$path")/comparison.json"; then
+              cmp "$(dirname "$path")/comparison.json" "$RUNNER_TEMP/interal51-adapters-b/$dir/comparison.json"
+            fi
+          done
+          python -B -c 'import json,pathlib,sys; p=pathlib.Path(sys.argv[1]); print(json.dumps({(r:=json.loads(x.read_bytes()))["algorithm"]["id"]:{k:v["micro"] for k,v in r["sections"].items()} for x in p.glob("*/report.json")},ensure_ascii=False))' "$RUNNER_TEMP/interal51-adapters-a"
+      - name: Cross-stage tests and full repository suite
+        run: |
+          node --test associativvordes/integration-stage-4.9/*.test.mjs
+          npm ci
+          npm test
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: experiment-stage51-${{ github.event.pull_request.head.sha }}
+          path: |
+            ${{ runner.temp }}/interal51/**
+            ${{ runner.temp }}/interal51-ablation/**
+            ${{ runner.temp }}/interal51-adapters-a/**
+            ${{ runner.temp }}/interal51-adapters-b/**
+            ${{ runner.temp }}/interal51*.json

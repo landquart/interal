@@ -1,0 +1,3282 @@
+{
+  "schema": "interal-stage51-live-candidate-diagnostics/1",
+  "baseline": "9877499f3fd2255b31f3e043ab38628c67919dac",
+  "inputs": {
+    "reviewedGitBlob": "e1e0f43f653717b9db7e92ba0061e41930870c54",
+    "metadataGitBlob": "2b5abc22edbe94c0efa64ca05527c6e49b01b649"
+  },
+  "scope": "93 real open source-reviewed readings; finite diagnostic candidate frame, no proof of membership",
+  "execution": "JavaScript connector runtime; independent of checkout; same rows rescored after serialization; not a cold rebuild",
+  "independentTestUsed": false,
+  "statisticalStatus": "descriptive_nonindependent_frame",
+  "samplingCI": null,
+  "absoluteRecall": null,
+  "rows": [
+    {
+      "id": "et32:case:001",
+      "family": "et11:family:son",
+      "language": "en",
+      "classes": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "lemma": "son",
+      "form": "son",
+      "evidence": [
+        "en-son",
+        "en-sonnet"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:002",
+      "family": "et11:family:son",
+      "language": "en",
+      "classes": [
+        1,
+        2,
+        8,
+        10,
+        16
+      ],
+      "lemma": "sonnet",
+      "form": "son",
+      "evidence": [
+        "en-sonnet"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:003",
+      "family": "et11:family:liber",
+      "language": "en",
+      "classes": [
+        6,
+        8,
+        10,
+        16
+      ],
+      "lemma": "library",
+      "form": "liber",
+      "evidence": [
+        "en-library",
+        "en-liberty"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:004",
+      "family": "et11:family:liber",
+      "language": "en",
+      "classes": [
+        6,
+        8,
+        10,
+        16
+      ],
+      "lemma": "liberty",
+      "form": "liber",
+      "evidence": [
+        "en-liberty"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:005",
+      "family": "et11:family:ag",
+      "language": "en",
+      "classes": [
+        3,
+        4,
+        10,
+        16
+      ],
+      "lemma": "contact",
+      "form": "ag",
+      "evidence": [
+        "en-contact",
+        "en-act"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:006",
+      "family": "et11:family:tag",
+      "language": "en",
+      "classes": [
+        3,
+        4,
+        6,
+        7,
+        10,
+        16
+      ],
+      "lemma": "contact",
+      "form": "tag",
+      "evidence": [
+        "en-contact"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:007",
+      "family": "et11:family:ag",
+      "language": "en",
+      "classes": [
+        3,
+        4,
+        7,
+        10
+      ],
+      "lemma": "act",
+      "form": "ag",
+      "evidence": [
+        "en-act"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:008",
+      "family": "et11:family:form",
+      "language": "en",
+      "classes": [
+        3,
+        4,
+        10
+      ],
+      "lemma": "formic",
+      "form": "form",
+      "evidence": [
+        "en-formic",
+        "en-formal"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:009",
+      "family": "et11:family:form",
+      "language": "en",
+      "classes": [
+        3,
+        4,
+        10
+      ],
+      "lemma": "formal",
+      "form": "form",
+      "evidence": [
+        "en-formal"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:010",
+      "family": "et11:family:regul",
+      "language": "en",
+      "classes": [
+        6,
+        10,
+        11,
+        12,
+        16
+      ],
+      "lemma": "regal",
+      "form": "regul",
+      "evidence": [
+        "en-regal",
+        "en-regulate"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:011",
+      "family": "et11:family:regul",
+      "language": "en",
+      "classes": [
+        6,
+        10,
+        11,
+        12,
+        15,
+        16
+      ],
+      "lemma": "regulate",
+      "form": "regul",
+      "evidence": [
+        "en-regulate"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:012",
+      "family": "et11:family:regul",
+      "language": "en",
+      "classes": [
+        5,
+        15,
+        18
+      ],
+      "lemma": "deregulate",
+      "form": "regul",
+      "evidence": [
+        "en-deregulate",
+        "en-regulate"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:013",
+      "family": "et11:family:regul",
+      "language": "en",
+      "classes": [
+        15,
+        18
+      ],
+      "lemma": "deregulation",
+      "form": "regul",
+      "evidence": [
+        "en-deregulate",
+        "en-regulation",
+        "en-regulate"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:014",
+      "family": "et11:family:anim",
+      "language": "en",
+      "classes": [
+        18,
+        19
+      ],
+      "lemma": "animation",
+      "form": "anim",
+      "evidence": [
+        "en-animation"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:015",
+      "family": "et11:family:anim",
+      "language": "en",
+      "classes": [
+        18,
+        19
+      ],
+      "lemma": "animator",
+      "form": "anim",
+      "evidence": [
+        "en-animator"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:016",
+      "family": "et11:family:anim",
+      "language": "en",
+      "classes": [
+        9,
+        12
+      ],
+      "lemma": "animal",
+      "form": "anim",
+      "evidence": [
+        "en-animal"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:017",
+      "family": "et11:family:dent",
+      "language": "en",
+      "classes": [
+        3,
+        10,
+        12
+      ],
+      "lemma": "dent",
+      "form": "dent",
+      "evidence": [
+        "en-dent",
+        "en-dental"
+      ],
+      "reference": "insufficient_evidence",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:018",
+      "family": "et11:family:dent",
+      "language": "en",
+      "classes": [
+        3,
+        10,
+        12
+      ],
+      "lemma": "dental",
+      "form": "dent",
+      "evidence": [
+        "en-dental"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:019",
+      "family": "et11:family:manu",
+      "language": "en",
+      "classes": [
+        14
+      ],
+      "lemma": "hand",
+      "form": "manu",
+      "evidence": [
+        "en-hand",
+        "en-manual"
+      ],
+      "reference": "insufficient_evidence",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:020",
+      "family": "et11:family:manu",
+      "language": "en",
+      "classes": [
+        13,
+        14
+      ],
+      "lemma": "glove",
+      "form": "manu",
+      "evidence": [
+        "en-glove",
+        "en-manual"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:021",
+      "family": "et11:family:manu",
+      "language": "en",
+      "classes": [
+        13,
+        14
+      ],
+      "lemma": "manual",
+      "form": "manu",
+      "evidence": [
+        "en-manual"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:022",
+      "family": "et11:family:manu",
+      "language": "en",
+      "classes": [
+        9,
+        13,
+        14
+      ],
+      "lemma": "manual",
+      "form": "manu",
+      "evidence": [
+        "en-manual"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:023",
+      "family": "et11:family:son",
+      "language": "de",
+      "classes": [
+        2,
+        7,
+        10
+      ],
+      "lemma": "Sohn",
+      "form": "son",
+      "evidence": [
+        "de-sohn",
+        "de-sonett"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:024",
+      "family": "et11:family:son",
+      "language": "de",
+      "classes": [
+        2,
+        7,
+        10,
+        17
+      ],
+      "lemma": "Sonett",
+      "form": "son",
+      "evidence": [
+        "de-sonett",
+        "it-sonetto"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:025",
+      "family": "et11:family:son",
+      "language": "de",
+      "classes": [
+        3,
+        6,
+        7
+      ],
+      "lemma": "Sonde",
+      "form": "son",
+      "evidence": [
+        "de-sonde"
+      ],
+      "reference": "insufficient_evidence",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:026",
+      "family": "et11:family:son",
+      "language": "de",
+      "classes": [
+        3,
+        6,
+        7,
+        17
+      ],
+      "lemma": "Sonant",
+      "form": "son",
+      "evidence": [
+        "de-sonant"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:027",
+      "family": "et11:family:sal",
+      "language": "de",
+      "classes": [
+        3,
+        10,
+        13
+      ],
+      "lemma": "Salami",
+      "form": "sal",
+      "evidence": [
+        "de-salami",
+        "it-salame"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:028",
+      "family": "et11:family:sal",
+      "language": "de",
+      "classes": [
+        3,
+        4,
+        7
+      ],
+      "lemma": "Salamander",
+      "form": "sal",
+      "evidence": [
+        "de-salamander"
+      ],
+      "reference": "insufficient_evidence",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:029",
+      "family": "et11:family:son",
+      "language": "fr",
+      "classes": [
+        1,
+        8,
+        21
+      ],
+      "lemma": "son",
+      "form": "son",
+      "evidence": [
+        "fr-son",
+        "fr-sonore"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:030",
+      "family": "et11:family:son",
+      "language": "fr",
+      "classes": [
+        1,
+        8,
+        21
+      ],
+      "lemma": "sonore",
+      "form": "son",
+      "evidence": [
+        "fr-sonore",
+        "it-sonoro"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:031",
+      "family": "et11:family:son",
+      "language": "fr",
+      "classes": [
+        9,
+        12
+      ],
+      "lemma": "sonnet",
+      "form": "son",
+      "evidence": [
+        "fr-sonnet",
+        "en-sonnet"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:032",
+      "family": "et11:family:son",
+      "language": "fr",
+      "classes": [
+        15,
+        18
+      ],
+      "lemma": "sonnerie",
+      "form": "son",
+      "evidence": [
+        "fr-sonnerie",
+        "fr-sonore"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:033",
+      "family": "et11:family:sal",
+      "language": "fr",
+      "classes": [
+        1,
+        3,
+        8,
+        21
+      ],
+      "lemma": "sale",
+      "form": "sal",
+      "evidence": [
+        "fr-sale",
+        "fr-saler"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:034",
+      "family": "et11:family:sal",
+      "language": "fr",
+      "classes": [
+        3,
+        8,
+        10,
+        21
+      ],
+      "lemma": "saler",
+      "form": "sal",
+      "evidence": [
+        "fr-saler"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:035",
+      "family": "et11:family:sal",
+      "language": "fr",
+      "classes": [
+        6,
+        10,
+        13
+      ],
+      "lemma": "salière",
+      "form": "sal",
+      "evidence": [
+        "fr-saliere"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:036",
+      "family": "et11:family:sal",
+      "language": "es",
+      "classes": [
+        1,
+        3,
+        10
+      ],
+      "lemma": "salir",
+      "form": "sal",
+      "evidence": [
+        "es-salir",
+        "es-sal",
+        "fr-saler"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:037",
+      "family": "et11:family:sal",
+      "language": "es",
+      "classes": [
+        1,
+        3,
+        10
+      ],
+      "lemma": "salar",
+      "form": "sal",
+      "evidence": [
+        "es-salar",
+        "es-sal",
+        "fr-saler"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:038",
+      "family": "et11:family:sal",
+      "language": "es",
+      "classes": [
+        6,
+        10,
+        13
+      ],
+      "lemma": "salero",
+      "form": "sal",
+      "evidence": [
+        "es-salero",
+        "es-sal"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:039",
+      "family": "et11:family:son",
+      "language": "es",
+      "classes": [
+        1,
+        8,
+        17,
+        21
+      ],
+      "lemma": "son",
+      "form": "son",
+      "evidence": [
+        "es-son"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:040",
+      "family": "et11:family:son",
+      "language": "es",
+      "classes": [
+        1,
+        8,
+        17,
+        21
+      ],
+      "lemma": "ser",
+      "form": "son",
+      "evidence": [
+        "es-ser",
+        "es-son"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:041",
+      "family": "et11:family:son",
+      "language": "es",
+      "classes": [
+        1,
+        8,
+        10
+      ],
+      "lemma": "sonoro",
+      "form": "son",
+      "evidence": [
+        "es-sonoro",
+        "it-sonoro"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:042",
+      "family": "et11:family:son",
+      "language": "es",
+      "classes": [
+        9,
+        12
+      ],
+      "lemma": "soneto",
+      "form": "son",
+      "evidence": [
+        "es-soneto",
+        "it-sonetto"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:043",
+      "family": "et11:family:liber",
+      "language": "es",
+      "classes": [
+        6,
+        8,
+        10
+      ],
+      "lemma": "libro",
+      "form": "liber",
+      "evidence": [
+        "es-libro",
+        "en-library",
+        "es-libertad"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:044",
+      "family": "et11:family:liber",
+      "language": "es",
+      "classes": [
+        6,
+        8,
+        10
+      ],
+      "lemma": "libertad",
+      "form": "liber",
+      "evidence": [
+        "es-libertad",
+        "en-liberty"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:045",
+      "family": "et11:family:pan",
+      "language": "es",
+      "classes": [
+        1,
+        4,
+        5,
+        10
+      ],
+      "lemma": "panorama",
+      "form": "pan",
+      "evidence": [
+        "es-panorama",
+        "es-pan"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:046",
+      "family": "et11:family:pan",
+      "language": "es",
+      "classes": [
+        1,
+        4,
+        5,
+        10
+      ],
+      "lemma": "panadero",
+      "form": "pan",
+      "evidence": [
+        "es-panadero",
+        "es-pan"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:047",
+      "family": "et11:family:form",
+      "language": "es",
+      "classes": [
+        3,
+        4,
+        10
+      ],
+      "lemma": "fórmico",
+      "form": "form",
+      "evidence": [
+        "es-formico",
+        "es-formal"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:048",
+      "family": "et11:family:form",
+      "language": "es",
+      "classes": [
+        3,
+        4,
+        10
+      ],
+      "lemma": "formal",
+      "form": "form",
+      "evidence": [
+        "es-formal",
+        "en-formal"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:049",
+      "family": "et11:family:sal",
+      "language": "it",
+      "classes": [
+        1,
+        3,
+        10,
+        17
+      ],
+      "lemma": "salire",
+      "form": "sal",
+      "evidence": [
+        "it-salire",
+        "it-salare"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:050",
+      "family": "et11:family:sal",
+      "language": "it",
+      "classes": [
+        1,
+        3,
+        10,
+        17
+      ],
+      "lemma": "salare",
+      "form": "sal",
+      "evidence": [
+        "it-salare",
+        "fr-saler"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:051",
+      "family": "et11:family:sal",
+      "language": "it",
+      "classes": [
+        10,
+        13
+      ],
+      "lemma": "salame",
+      "form": "sal",
+      "evidence": [
+        "it-salame"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:052",
+      "family": "et11:family:son",
+      "language": "it",
+      "classes": [
+        2,
+        7,
+        10
+      ],
+      "lemma": "sonno",
+      "form": "son",
+      "evidence": [
+        "it-sonno",
+        "it-sonoro"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:053",
+      "family": "et11:family:son",
+      "language": "it",
+      "classes": [
+        2,
+        7,
+        10
+      ],
+      "lemma": "sonoro",
+      "form": "son",
+      "evidence": [
+        "it-sonoro"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:054",
+      "family": "et11:family:son",
+      "language": "it",
+      "classes": [
+        9,
+        12
+      ],
+      "lemma": "sonetto",
+      "form": "son",
+      "evidence": [
+        "it-sonetto"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:055",
+      "family": "et11:family:pan",
+      "language": "it",
+      "classes": [
+        1,
+        4,
+        5,
+        10
+      ],
+      "lemma": "panorama",
+      "form": "pan",
+      "evidence": [
+        "it-panorama",
+        "es-panorama",
+        "it-panare"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:056",
+      "family": "et11:family:pan",
+      "language": "it",
+      "classes": [
+        1,
+        4,
+        5,
+        10
+      ],
+      "lemma": "panare",
+      "form": "pan",
+      "evidence": [
+        "it-panare",
+        "es-pan"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:057",
+      "family": "et11:family:liber",
+      "language": "it",
+      "classes": [
+        6,
+        8,
+        10
+      ],
+      "lemma": "libro",
+      "form": "liber",
+      "evidence": [
+        "it-libro",
+        "it-liberta"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:058",
+      "family": "et11:family:liber",
+      "language": "it",
+      "classes": [
+        6,
+        8,
+        10
+      ],
+      "lemma": "libertà",
+      "form": "liber",
+      "evidence": [
+        "it-liberta",
+        "en-liberty"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:059",
+      "family": "et11:family:son",
+      "language": "ru",
+      "classes": [
+        1,
+        2,
+        7,
+        10
+      ],
+      "lemma": "сон",
+      "form": "son",
+      "evidence": [
+        "ru-son",
+        "ru-sonornyi",
+        "it-sonno"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:060",
+      "family": "et11:family:son",
+      "language": "ru",
+      "classes": [
+        1,
+        2,
+        7,
+        10
+      ],
+      "lemma": "сонорный",
+      "form": "son",
+      "evidence": [
+        "ru-sonornyi",
+        "it-sonoro"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:061",
+      "family": "et11:family:son",
+      "language": "ru",
+      "classes": [
+        9,
+        12
+      ],
+      "lemma": "сонет",
+      "form": "son",
+      "evidence": [
+        "ru-sonet",
+        "it-sonetto"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:062",
+      "family": "et11:family:son",
+      "language": "ru",
+      "classes": [
+        3,
+        7,
+        10
+      ],
+      "lemma": "сонант",
+      "form": "son",
+      "evidence": [
+        "ru-sonant",
+        "ru-sonant2"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:063",
+      "family": "et11:family:pan",
+      "language": "ru",
+      "classes": [
+        1,
+        8,
+        10
+      ],
+      "lemma": "пан",
+      "form": "pan",
+      "evidence": [
+        "ru-pan",
+        "ru-panir",
+        "es-pan"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:064",
+      "family": "et11:family:pan",
+      "language": "ru",
+      "classes": [
+        1,
+        8,
+        10
+      ],
+      "lemma": "панировать",
+      "form": "pan",
+      "evidence": [
+        "ru-panir",
+        "es-pan"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:065",
+      "family": "et11:family:son",
+      "language": "de",
+      "classes": [
+        3,
+        4,
+        10
+      ],
+      "lemma": "Sonntag",
+      "form": "son",
+      "evidence": [
+        "de-sonntag"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:066",
+      "family": "et11:family:form",
+      "language": "de",
+      "classes": [
+        1,
+        3,
+        8,
+        10,
+        21
+      ],
+      "lemma": "Formal",
+      "form": "form",
+      "evidence": [
+        "de-formal-n",
+        "de-formaldehyd"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:067",
+      "family": "et11:family:form",
+      "language": "de",
+      "classes": [
+        1,
+        8,
+        21
+      ],
+      "lemma": "formal",
+      "form": "form",
+      "evidence": [
+        "de-formal-adj"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:068",
+      "family": "et11:family:sal",
+      "language": "de",
+      "classes": [
+        3,
+        4,
+        10
+      ],
+      "lemma": "Salafismus",
+      "form": "sal",
+      "evidence": [
+        "de-salafismus"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:069",
+      "family": "et11:family:manu",
+      "language": "de",
+      "classes": [
+        4,
+        6,
+        7,
+        10,
+        12
+      ],
+      "lemma": "Maniküre",
+      "form": "manu",
+      "evidence": [
+        "de-manikure"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:070",
+      "family": "et11:family:sal",
+      "language": "de",
+      "classes": [
+        3,
+        4,
+        10
+      ],
+      "lemma": "Saline",
+      "form": "sal",
+      "evidence": [
+        "de-saline"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:071",
+      "family": "et11:family:sal",
+      "language": "it",
+      "classes": [
+        15,
+        18,
+        20
+      ],
+      "lemma": "salatura",
+      "form": "sal",
+      "evidence": [
+        "it-salatura"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:072",
+      "family": "et11:family:manu",
+      "language": "en",
+      "classes": [
+        15,
+        18,
+        20
+      ],
+      "lemma": "manually",
+      "form": "manu",
+      "evidence": [
+        "en-manually",
+        "en-manual"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:073",
+      "family": "et11:family:pan",
+      "language": "ru",
+      "classes": [
+        1,
+        3,
+        10,
+        16
+      ],
+      "lemma": "паника",
+      "form": "pan",
+      "evidence": [
+        "ru-panika-sh",
+        "ru-panika-va"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:074",
+      "family": "et11:family:sal",
+      "language": "ru",
+      "classes": [
+        6,
+        10,
+        12
+      ],
+      "lemma": "салат",
+      "form": "sal",
+      "evidence": [
+        "ru-salat-sh"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:075",
+      "family": "et11:family:sal",
+      "language": "ru",
+      "classes": [
+        3,
+        6,
+        10,
+        11
+      ],
+      "lemma": "салют",
+      "form": "sal",
+      "evidence": [
+        "ru-salut-sh"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:076",
+      "family": "et11:family:aud",
+      "language": "en",
+      "classes": [
+        3,
+        10,
+        12
+      ],
+      "lemma": "audit",
+      "form": "aud",
+      "evidence": [
+        "en-audit"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:077",
+      "family": "et11:family:aud",
+      "language": "en",
+      "classes": [
+        1,
+        3,
+        4,
+        10
+      ],
+      "lemma": "audacious",
+      "form": "aud",
+      "evidence": [
+        "en-audacious",
+        "en-audit"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:078",
+      "family": "et11:family:mor",
+      "language": "en",
+      "classes": [
+        3,
+        6,
+        10
+      ],
+      "lemma": "mortal",
+      "form": "mor",
+      "evidence": [
+        "en-mortal"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:079",
+      "family": "et11:family:mor",
+      "language": "en",
+      "classes": [
+        1,
+        3,
+        10
+      ],
+      "lemma": "morale",
+      "form": "mor",
+      "evidence": [
+        "en-morale",
+        "en-mortal"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:080",
+      "family": "et11:family:ped",
+      "language": "de",
+      "classes": [
+        2,
+        6,
+        10
+      ],
+      "lemma": "Pedal",
+      "form": "ped",
+      "evidence": [
+        "de-pedal"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:081",
+      "family": "et11:family:ped",
+      "language": "de",
+      "classes": [
+        2,
+        4,
+        6,
+        7,
+        10
+      ],
+      "lemma": "Pädagogik",
+      "form": "ped",
+      "evidence": [
+        "de-paedagogik",
+        "de-pedal"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:082",
+      "family": "et11:family:ferr",
+      "language": "fr",
+      "classes": [
+        2,
+        6,
+        7,
+        10
+      ],
+      "lemma": "fer",
+      "form": "ferr",
+      "evidence": [
+        "fr-fer"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:083",
+      "family": "et11:family:ferr",
+      "language": "fr",
+      "classes": [
+        3,
+        4,
+        10,
+        16
+      ],
+      "lemma": "fermer",
+      "form": "ferr",
+      "evidence": [
+        "fr-fermer",
+        "fr-fer"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:084",
+      "family": "et11:family:flu",
+      "language": "es",
+      "classes": [
+        2,
+        10
+      ],
+      "lemma": "fluir",
+      "form": "flu",
+      "evidence": [
+        "es-fluir"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:085",
+      "family": "et11:family:flu",
+      "language": "es",
+      "classes": [
+        2,
+        6,
+        7,
+        10
+      ],
+      "lemma": "flor",
+      "form": "flu",
+      "evidence": [
+        "es-flor",
+        "es-fluir"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:086",
+      "family": "et11:family:civ",
+      "language": "it",
+      "classes": [
+        3,
+        10
+      ],
+      "lemma": "civile",
+      "form": "civ",
+      "evidence": [
+        "it-civile"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:087",
+      "family": "et11:family:civ",
+      "language": "it",
+      "classes": [
+        1,
+        3,
+        4,
+        10
+      ],
+      "lemma": "civetta",
+      "form": "civ",
+      "evidence": [
+        "it-civetta",
+        "it-civile"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    },
+    {
+      "id": "et32:case:088",
+      "family": "et11:family:voc",
+      "language": "ru",
+      "classes": [
+        2,
+        6,
+        10
+      ],
+      "lemma": "вокальный",
+      "form": "voc",
+      "evidence": [
+        "ru-vokalnyi"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:089",
+      "family": "et11:family:voc",
+      "language": "ru",
+      "classes": [
+        2,
+        3,
+        4,
+        7,
+        10
+      ],
+      "lemma": "вокзал",
+      "form": "voc",
+      "evidence": [
+        "ru-vokzal-va",
+        "ru-vokalnyi"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:090",
+      "family": "et11:family:liber",
+      "language": "en",
+      "classes": [
+        10,
+        13,
+        14
+      ],
+      "lemma": "free",
+      "form": "liber",
+      "evidence": [
+        "en-free",
+        "en-liberty"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:091",
+      "family": "et11:family:mor",
+      "language": "en",
+      "classes": [
+        10,
+        13,
+        14
+      ],
+      "lemma": "death",
+      "form": "mor",
+      "evidence": [
+        "en-death",
+        "en-mortal"
+      ],
+      "reference": "rejected",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:092",
+      "family": "et11:family:pan",
+      "language": "en",
+      "classes": [
+        10,
+        13,
+        14
+      ],
+      "lemma": "bread",
+      "form": "pan",
+      "evidence": [
+        "en-bread"
+      ],
+      "reference": "insufficient_evidence",
+      "predictions": {
+        "literal_contains": false,
+        "folded_contains": false,
+        "folded_prefix": false
+      }
+    },
+    {
+      "id": "et32:case:093",
+      "family": "et11:family:pan",
+      "language": "en",
+      "classes": [
+        10,
+        13,
+        14
+      ],
+      "lemma": "pantry",
+      "form": "pan",
+      "evidence": [
+        "en-pantry"
+      ],
+      "reference": "confirmed",
+      "predictions": {
+        "literal_contains": true,
+        "folded_contains": true,
+        "folded_prefix": true
+      }
+    }
+  ],
+  "overall": {
+    "literal_contains": {
+      "knownPositive": 54,
+      "positiveHits": 44,
+      "knownNegative": 34,
+      "negativeCandidates": 15,
+      "unknownCandidates": 3,
+      "candidates": 62
+    },
+    "folded_contains": {
+      "knownPositive": 54,
+      "positiveHits": 44,
+      "knownNegative": 34,
+      "negativeCandidates": 16,
+      "unknownCandidates": 3,
+      "candidates": 63
+    },
+    "folded_prefix": {
+      "knownPositive": 54,
+      "positiveHits": 42,
+      "knownNegative": 34,
+      "negativeCandidates": 16,
+      "unknownCandidates": 3,
+      "candidates": 61
+    }
+  },
+  "byLanguage": {
+    "de": {
+      "literal_contains": {
+        "knownPositive": 7,
+        "positiveHits": 6,
+        "knownNegative": 5,
+        "negativeCandidates": 3,
+        "unknownCandidates": 2,
+        "candidates": 11
+      },
+      "folded_contains": {
+        "knownPositive": 7,
+        "positiveHits": 6,
+        "knownNegative": 5,
+        "negativeCandidates": 3,
+        "unknownCandidates": 2,
+        "candidates": 11
+      },
+      "folded_prefix": {
+        "knownPositive": 7,
+        "positiveHits": 6,
+        "knownNegative": 5,
+        "negativeCandidates": 3,
+        "unknownCandidates": 2,
+        "candidates": 11
+      }
+    },
+    "en": {
+      "literal_contains": {
+        "knownPositive": 18,
+        "positiveHits": 16,
+        "knownNegative": 10,
+        "negativeCandidates": 4,
+        "unknownCandidates": 1,
+        "candidates": 21
+      },
+      "folded_contains": {
+        "knownPositive": 18,
+        "positiveHits": 16,
+        "knownNegative": 10,
+        "negativeCandidates": 4,
+        "unknownCandidates": 1,
+        "candidates": 21
+      },
+      "folded_prefix": {
+        "knownPositive": 18,
+        "positiveHits": 14,
+        "knownNegative": 10,
+        "negativeCandidates": 4,
+        "unknownCandidates": 1,
+        "candidates": 19
+      }
+    },
+    "es": {
+      "literal_contains": {
+        "knownPositive": 9,
+        "positiveHits": 9,
+        "knownNegative": 6,
+        "negativeCandidates": 2,
+        "unknownCandidates": 0,
+        "candidates": 11
+      },
+      "folded_contains": {
+        "knownPositive": 9,
+        "positiveHits": 9,
+        "knownNegative": 6,
+        "negativeCandidates": 3,
+        "unknownCandidates": 0,
+        "candidates": 12
+      },
+      "folded_prefix": {
+        "knownPositive": 9,
+        "positiveHits": 9,
+        "knownNegative": 6,
+        "negativeCandidates": 3,
+        "unknownCandidates": 0,
+        "candidates": 12
+      }
+    },
+    "fr": {
+      "literal_contains": {
+        "knownPositive": 6,
+        "positiveHits": 5,
+        "knownNegative": 3,
+        "negativeCandidates": 2,
+        "unknownCandidates": 0,
+        "candidates": 7
+      },
+      "folded_contains": {
+        "knownPositive": 6,
+        "positiveHits": 5,
+        "knownNegative": 3,
+        "negativeCandidates": 2,
+        "unknownCandidates": 0,
+        "candidates": 7
+      },
+      "folded_prefix": {
+        "knownPositive": 6,
+        "positiveHits": 5,
+        "knownNegative": 3,
+        "negativeCandidates": 2,
+        "unknownCandidates": 0,
+        "candidates": 7
+      }
+    },
+    "it": {
+      "literal_contains": {
+        "knownPositive": 8,
+        "positiveHits": 8,
+        "knownNegative": 5,
+        "negativeCandidates": 4,
+        "unknownCandidates": 0,
+        "candidates": 12
+      },
+      "folded_contains": {
+        "knownPositive": 8,
+        "positiveHits": 8,
+        "knownNegative": 5,
+        "negativeCandidates": 4,
+        "unknownCandidates": 0,
+        "candidates": 12
+      },
+      "folded_prefix": {
+        "knownPositive": 8,
+        "positiveHits": 8,
+        "knownNegative": 5,
+        "negativeCandidates": 4,
+        "unknownCandidates": 0,
+        "candidates": 12
+      }
+    },
+    "ru": {
+      "literal_contains": {
+        "knownPositive": 6,
+        "positiveHits": 0,
+        "knownNegative": 5,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 0
+      },
+      "folded_contains": {
+        "knownPositive": 6,
+        "positiveHits": 0,
+        "knownNegative": 5,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 0
+      },
+      "folded_prefix": {
+        "knownPositive": 6,
+        "positiveHits": 0,
+        "knownNegative": 5,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 0
+      }
+    }
+  },
+  "byFamily": {
+    "et11:family:ag": {
+      "literal_contains": {
+        "knownPositive": 1,
+        "positiveHits": 0,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 0
+      },
+      "folded_contains": {
+        "knownPositive": 1,
+        "positiveHits": 0,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 0
+      },
+      "folded_prefix": {
+        "knownPositive": 1,
+        "positiveHits": 0,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 0
+      }
+    },
+    "et11:family:anim": {
+      "literal_contains": {
+        "knownPositive": 3,
+        "positiveHits": 3,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 3
+      },
+      "folded_contains": {
+        "knownPositive": 3,
+        "positiveHits": 3,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 3
+      },
+      "folded_prefix": {
+        "knownPositive": 3,
+        "positiveHits": 3,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 3
+      }
+    },
+    "et11:family:aud": {
+      "literal_contains": {
+        "knownPositive": 1,
+        "positiveHits": 1,
+        "knownNegative": 1,
+        "negativeCandidates": 1,
+        "unknownCandidates": 0,
+        "candidates": 2
+      },
+      "folded_contains": {
+        "knownPositive": 1,
+        "positiveHits": 1,
+        "knownNegative": 1,
+        "negativeCandidates": 1,
+        "unknownCandidates": 0,
+        "candidates": 2
+      },
+      "folded_prefix": {
+        "knownPositive": 1,
+        "positiveHits": 1,
+        "knownNegative": 1,
+        "negativeCandidates": 1,
+        "unknownCandidates": 0,
+        "candidates": 2
+      }
+    },
+    "et11:family:civ": {
+      "literal_contains": {
+        "knownPositive": 1,
+        "positiveHits": 1,
+        "knownNegative": 1,
+        "negativeCandidates": 1,
+        "unknownCandidates": 0,
+        "candidates": 2
+      },
+      "folded_contains": {
+        "knownPositive": 1,
+        "positiveHits": 1,
+        "knownNegative": 1,
+        "negativeCandidates": 1,
+        "unknownCandidates": 0,
+        "candidates": 2
+      },
+      "folded_prefix": {
+        "knownPositive": 1,
+        "positiveHits": 1,
+        "knownNegative": 1,
+        "negativeCandidates": 1,
+        "unknownCandidates": 0,
+        "candidates": 2
+      }
+    },
+    "et11:family:dent": {
+      "literal_contains": {
+        "knownPositive": 1,
+        "positiveHits": 1,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 1,
+        "candidates": 2
+      },
+      "folded_contains": {
+        "knownPositive": 1,
+        "positiveHits": 1,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 1,
+        "candidates": 2
+      },
+      "folded_prefix": {
+        "knownPositive": 1,
+        "positiveHits": 1,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 1,
+        "candidates": 2
+      }
+    },
+    "et11:family:ferr": {
+      "literal_contains": {
+        "knownPositive": 1,
+        "positiveHits": 0,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 0
+      },
+      "folded_contains": {
+        "knownPositive": 1,
+        "positiveHits": 0,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 0
+      },
+      "folded_prefix": {
+        "knownPositive": 1,
+        "positiveHits": 0,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 0
+      }
+    },
+    "et11:family:flu": {
+      "literal_contains": {
+        "knownPositive": 1,
+        "positiveHits": 1,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 1
+      },
+      "folded_contains": {
+        "knownPositive": 1,
+        "positiveHits": 1,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 1
+      },
+      "folded_prefix": {
+        "knownPositive": 1,
+        "positiveHits": 1,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 1
+      }
+    },
+    "et11:family:form": {
+      "literal_contains": {
+        "knownPositive": 3,
+        "positiveHits": 3,
+        "knownNegative": 3,
+        "negativeCandidates": 2,
+        "unknownCandidates": 0,
+        "candidates": 5
+      },
+      "folded_contains": {
+        "knownPositive": 3,
+        "positiveHits": 3,
+        "knownNegative": 3,
+        "negativeCandidates": 3,
+        "unknownCandidates": 0,
+        "candidates": 6
+      },
+      "folded_prefix": {
+        "knownPositive": 3,
+        "positiveHits": 3,
+        "knownNegative": 3,
+        "negativeCandidates": 3,
+        "unknownCandidates": 0,
+        "candidates": 6
+      }
+    },
+    "et11:family:liber": {
+      "literal_contains": {
+        "knownPositive": 3,
+        "positiveHits": 3,
+        "knownNegative": 4,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 3
+      },
+      "folded_contains": {
+        "knownPositive": 3,
+        "positiveHits": 3,
+        "knownNegative": 4,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 3
+      },
+      "folded_prefix": {
+        "knownPositive": 3,
+        "positiveHits": 3,
+        "knownNegative": 4,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 3
+      }
+    },
+    "et11:family:manu": {
+      "literal_contains": {
+        "knownPositive": 4,
+        "positiveHits": 3,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 3
+      },
+      "folded_contains": {
+        "knownPositive": 4,
+        "positiveHits": 3,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 3
+      },
+      "folded_prefix": {
+        "knownPositive": 4,
+        "positiveHits": 3,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 3
+      }
+    },
+    "et11:family:mor": {
+      "literal_contains": {
+        "knownPositive": 1,
+        "positiveHits": 1,
+        "knownNegative": 2,
+        "negativeCandidates": 1,
+        "unknownCandidates": 0,
+        "candidates": 2
+      },
+      "folded_contains": {
+        "knownPositive": 1,
+        "positiveHits": 1,
+        "knownNegative": 2,
+        "negativeCandidates": 1,
+        "unknownCandidates": 0,
+        "candidates": 2
+      },
+      "folded_prefix": {
+        "knownPositive": 1,
+        "positiveHits": 1,
+        "knownNegative": 2,
+        "negativeCandidates": 1,
+        "unknownCandidates": 0,
+        "candidates": 2
+      }
+    },
+    "et11:family:pan": {
+      "literal_contains": {
+        "knownPositive": 4,
+        "positiveHits": 3,
+        "knownNegative": 4,
+        "negativeCandidates": 2,
+        "unknownCandidates": 0,
+        "candidates": 5
+      },
+      "folded_contains": {
+        "knownPositive": 4,
+        "positiveHits": 3,
+        "knownNegative": 4,
+        "negativeCandidates": 2,
+        "unknownCandidates": 0,
+        "candidates": 5
+      },
+      "folded_prefix": {
+        "knownPositive": 4,
+        "positiveHits": 3,
+        "knownNegative": 4,
+        "negativeCandidates": 2,
+        "unknownCandidates": 0,
+        "candidates": 5
+      }
+    },
+    "et11:family:ped": {
+      "literal_contains": {
+        "knownPositive": 1,
+        "positiveHits": 1,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 1
+      },
+      "folded_contains": {
+        "knownPositive": 1,
+        "positiveHits": 1,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 1
+      },
+      "folded_prefix": {
+        "knownPositive": 1,
+        "positiveHits": 1,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 1
+      }
+    },
+    "et11:family:regul": {
+      "literal_contains": {
+        "knownPositive": 3,
+        "positiveHits": 3,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 3
+      },
+      "folded_contains": {
+        "knownPositive": 3,
+        "positiveHits": 3,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 3
+      },
+      "folded_prefix": {
+        "knownPositive": 3,
+        "positiveHits": 1,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 1
+      }
+    },
+    "et11:family:sal": {
+      "literal_contains": {
+        "knownPositive": 10,
+        "positiveHits": 9,
+        "knownNegative": 5,
+        "negativeCandidates": 4,
+        "unknownCandidates": 1,
+        "candidates": 14
+      },
+      "folded_contains": {
+        "knownPositive": 10,
+        "positiveHits": 9,
+        "knownNegative": 5,
+        "negativeCandidates": 4,
+        "unknownCandidates": 1,
+        "candidates": 14
+      },
+      "folded_prefix": {
+        "knownPositive": 10,
+        "positiveHits": 9,
+        "knownNegative": 5,
+        "negativeCandidates": 4,
+        "unknownCandidates": 1,
+        "candidates": 14
+      }
+    },
+    "et11:family:son": {
+      "literal_contains": {
+        "knownPositive": 14,
+        "positiveHits": 11,
+        "knownNegative": 7,
+        "negativeCandidates": 4,
+        "unknownCandidates": 1,
+        "candidates": 16
+      },
+      "folded_contains": {
+        "knownPositive": 14,
+        "positiveHits": 11,
+        "knownNegative": 7,
+        "negativeCandidates": 4,
+        "unknownCandidates": 1,
+        "candidates": 16
+      },
+      "folded_prefix": {
+        "knownPositive": 14,
+        "positiveHits": 11,
+        "knownNegative": 7,
+        "negativeCandidates": 4,
+        "unknownCandidates": 1,
+        "candidates": 16
+      }
+    },
+    "et11:family:tag": {
+      "literal_contains": {
+        "knownPositive": 1,
+        "positiveHits": 0,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 0
+      },
+      "folded_contains": {
+        "knownPositive": 1,
+        "positiveHits": 0,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 0
+      },
+      "folded_prefix": {
+        "knownPositive": 1,
+        "positiveHits": 0,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 0
+      }
+    },
+    "et11:family:voc": {
+      "literal_contains": {
+        "knownPositive": 1,
+        "positiveHits": 0,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 0
+      },
+      "folded_contains": {
+        "knownPositive": 1,
+        "positiveHits": 0,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 0
+      },
+      "folded_prefix": {
+        "knownPositive": 1,
+        "positiveHits": 0,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 0
+      }
+    }
+  },
+  "byClass": {
+    "1": {
+      "literal_contains": {
+        "knownPositive": 11,
+        "positiveHits": 9,
+        "knownNegative": 15,
+        "negativeCandidates": 11,
+        "unknownCandidates": 0,
+        "candidates": 20
+      },
+      "folded_contains": {
+        "knownPositive": 11,
+        "positiveHits": 9,
+        "knownNegative": 15,
+        "negativeCandidates": 11,
+        "unknownCandidates": 0,
+        "candidates": 20
+      },
+      "folded_prefix": {
+        "knownPositive": 11,
+        "positiveHits": 9,
+        "knownNegative": 15,
+        "negativeCandidates": 11,
+        "unknownCandidates": 0,
+        "candidates": 20
+      }
+    },
+    "2": {
+      "literal_contains": {
+        "knownPositive": 8,
+        "positiveHits": 5,
+        "knownNegative": 7,
+        "negativeCandidates": 2,
+        "unknownCandidates": 0,
+        "candidates": 7
+      },
+      "folded_contains": {
+        "knownPositive": 8,
+        "positiveHits": 5,
+        "knownNegative": 7,
+        "negativeCandidates": 2,
+        "unknownCandidates": 0,
+        "candidates": 7
+      },
+      "folded_prefix": {
+        "knownPositive": 8,
+        "positiveHits": 5,
+        "knownNegative": 7,
+        "negativeCandidates": 2,
+        "unknownCandidates": 0,
+        "candidates": 7
+      }
+    },
+    "3": {
+      "literal_contains": {
+        "knownPositive": 15,
+        "positiveHits": 12,
+        "knownNegative": 16,
+        "negativeCandidates": 10,
+        "unknownCandidates": 3,
+        "candidates": 25
+      },
+      "folded_contains": {
+        "knownPositive": 15,
+        "positiveHits": 12,
+        "knownNegative": 16,
+        "negativeCandidates": 11,
+        "unknownCandidates": 3,
+        "candidates": 26
+      },
+      "folded_prefix": {
+        "knownPositive": 15,
+        "positiveHits": 12,
+        "knownNegative": 16,
+        "negativeCandidates": 11,
+        "unknownCandidates": 3,
+        "candidates": 26
+      }
+    },
+    "4": {
+      "literal_contains": {
+        "knownPositive": 8,
+        "positiveHits": 5,
+        "knownNegative": 12,
+        "negativeCandidates": 7,
+        "unknownCandidates": 1,
+        "candidates": 13
+      },
+      "folded_contains": {
+        "knownPositive": 8,
+        "positiveHits": 5,
+        "knownNegative": 12,
+        "negativeCandidates": 8,
+        "unknownCandidates": 1,
+        "candidates": 14
+      },
+      "folded_prefix": {
+        "knownPositive": 8,
+        "positiveHits": 5,
+        "knownNegative": 12,
+        "negativeCandidates": 8,
+        "unknownCandidates": 1,
+        "candidates": 14
+      }
+    },
+    "5": {
+      "literal_contains": {
+        "knownPositive": 3,
+        "positiveHits": 3,
+        "knownNegative": 2,
+        "negativeCandidates": 2,
+        "unknownCandidates": 0,
+        "candidates": 5
+      },
+      "folded_contains": {
+        "knownPositive": 3,
+        "positiveHits": 3,
+        "knownNegative": 2,
+        "negativeCandidates": 2,
+        "unknownCandidates": 0,
+        "candidates": 5
+      },
+      "folded_prefix": {
+        "knownPositive": 3,
+        "positiveHits": 2,
+        "knownNegative": 2,
+        "negativeCandidates": 2,
+        "unknownCandidates": 0,
+        "candidates": 4
+      }
+    },
+    "6": {
+      "literal_contains": {
+        "knownPositive": 14,
+        "positiveHits": 9,
+        "knownNegative": 7,
+        "negativeCandidates": 0,
+        "unknownCandidates": 1,
+        "candidates": 10
+      },
+      "folded_contains": {
+        "knownPositive": 14,
+        "positiveHits": 9,
+        "knownNegative": 7,
+        "negativeCandidates": 0,
+        "unknownCandidates": 1,
+        "candidates": 10
+      },
+      "folded_prefix": {
+        "knownPositive": 14,
+        "positiveHits": 9,
+        "knownNegative": 7,
+        "negativeCandidates": 0,
+        "unknownCandidates": 1,
+        "candidates": 10
+      }
+    },
+    "7": {
+      "literal_contains": {
+        "knownPositive": 9,
+        "positiveHits": 3,
+        "knownNegative": 6,
+        "negativeCandidates": 1,
+        "unknownCandidates": 2,
+        "candidates": 6
+      },
+      "folded_contains": {
+        "knownPositive": 9,
+        "positiveHits": 3,
+        "knownNegative": 6,
+        "negativeCandidates": 1,
+        "unknownCandidates": 2,
+        "candidates": 6
+      },
+      "folded_prefix": {
+        "knownPositive": 9,
+        "positiveHits": 3,
+        "knownNegative": 6,
+        "negativeCandidates": 1,
+        "unknownCandidates": 2,
+        "candidates": 6
+      }
+    },
+    "8": {
+      "literal_contains": {
+        "knownPositive": 10,
+        "positiveHits": 9,
+        "knownNegative": 9,
+        "negativeCandidates": 4,
+        "unknownCandidates": 0,
+        "candidates": 13
+      },
+      "folded_contains": {
+        "knownPositive": 10,
+        "positiveHits": 9,
+        "knownNegative": 9,
+        "negativeCandidates": 4,
+        "unknownCandidates": 0,
+        "candidates": 13
+      },
+      "folded_prefix": {
+        "knownPositive": 10,
+        "positiveHits": 9,
+        "knownNegative": 9,
+        "negativeCandidates": 4,
+        "unknownCandidates": 0,
+        "candidates": 13
+      }
+    },
+    "9": {
+      "literal_contains": {
+        "knownPositive": 6,
+        "positiveHits": 5,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 5
+      },
+      "folded_contains": {
+        "knownPositive": 6,
+        "positiveHits": 5,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 5
+      },
+      "folded_prefix": {
+        "knownPositive": 6,
+        "positiveHits": 5,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 5
+      }
+    },
+    "10": {
+      "literal_contains": {
+        "knownPositive": 36,
+        "positiveHits": 27,
+        "knownNegative": 30,
+        "negativeCandidates": 13,
+        "unknownCandidates": 1,
+        "candidates": 41
+      },
+      "folded_contains": {
+        "knownPositive": 36,
+        "positiveHits": 27,
+        "knownNegative": 30,
+        "negativeCandidates": 14,
+        "unknownCandidates": 1,
+        "candidates": 42
+      },
+      "folded_prefix": {
+        "knownPositive": 36,
+        "positiveHits": 27,
+        "knownNegative": 30,
+        "negativeCandidates": 14,
+        "unknownCandidates": 1,
+        "candidates": 42
+      }
+    },
+    "11": {
+      "literal_contains": {
+        "knownPositive": 1,
+        "positiveHits": 1,
+        "knownNegative": 2,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 1
+      },
+      "folded_contains": {
+        "knownPositive": 1,
+        "positiveHits": 1,
+        "knownNegative": 2,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 1
+      },
+      "folded_prefix": {
+        "knownPositive": 1,
+        "positiveHits": 1,
+        "knownNegative": 2,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 1
+      }
+    },
+    "12": {
+      "literal_contains": {
+        "knownPositive": 10,
+        "positiveHits": 7,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 1,
+        "candidates": 8
+      },
+      "folded_contains": {
+        "knownPositive": 10,
+        "positiveHits": 7,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 1,
+        "candidates": 8
+      },
+      "folded_prefix": {
+        "knownPositive": 10,
+        "positiveHits": 7,
+        "knownNegative": 1,
+        "negativeCandidates": 0,
+        "unknownCandidates": 1,
+        "candidates": 8
+      }
+    },
+    "13": {
+      "literal_contains": {
+        "knownPositive": 7,
+        "positiveHits": 7,
+        "knownNegative": 3,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 7
+      },
+      "folded_contains": {
+        "knownPositive": 7,
+        "positiveHits": 7,
+        "knownNegative": 3,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 7
+      },
+      "folded_prefix": {
+        "knownPositive": 7,
+        "positiveHits": 7,
+        "knownNegative": 3,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 7
+      }
+    },
+    "14": {
+      "literal_contains": {
+        "knownPositive": 3,
+        "positiveHits": 3,
+        "knownNegative": 3,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 3
+      },
+      "folded_contains": {
+        "knownPositive": 3,
+        "positiveHits": 3,
+        "knownNegative": 3,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 3
+      },
+      "folded_prefix": {
+        "knownPositive": 3,
+        "positiveHits": 3,
+        "knownNegative": 3,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 3
+      }
+    },
+    "15": {
+      "literal_contains": {
+        "knownPositive": 6,
+        "positiveHits": 6,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 6
+      },
+      "folded_contains": {
+        "knownPositive": 6,
+        "positiveHits": 6,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 6
+      },
+      "folded_prefix": {
+        "knownPositive": 6,
+        "positiveHits": 4,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 4
+      }
+    },
+    "16": {
+      "literal_contains": {
+        "knownPositive": 4,
+        "positiveHits": 3,
+        "knownNegative": 5,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 3
+      },
+      "folded_contains": {
+        "knownPositive": 4,
+        "positiveHits": 3,
+        "knownNegative": 5,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 3
+      },
+      "folded_prefix": {
+        "knownPositive": 4,
+        "positiveHits": 3,
+        "knownNegative": 5,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 3
+      }
+    },
+    "17": {
+      "literal_contains": {
+        "knownPositive": 4,
+        "positiveHits": 4,
+        "knownNegative": 2,
+        "negativeCandidates": 1,
+        "unknownCandidates": 0,
+        "candidates": 5
+      },
+      "folded_contains": {
+        "knownPositive": 4,
+        "positiveHits": 4,
+        "knownNegative": 2,
+        "negativeCandidates": 1,
+        "unknownCandidates": 0,
+        "candidates": 5
+      },
+      "folded_prefix": {
+        "knownPositive": 4,
+        "positiveHits": 4,
+        "knownNegative": 2,
+        "negativeCandidates": 1,
+        "unknownCandidates": 0,
+        "candidates": 5
+      }
+    },
+    "18": {
+      "literal_contains": {
+        "knownPositive": 7,
+        "positiveHits": 7,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 7
+      },
+      "folded_contains": {
+        "knownPositive": 7,
+        "positiveHits": 7,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 7
+      },
+      "folded_prefix": {
+        "knownPositive": 7,
+        "positiveHits": 5,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 5
+      }
+    },
+    "19": {
+      "literal_contains": {
+        "knownPositive": 2,
+        "positiveHits": 2,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 2
+      },
+      "folded_contains": {
+        "knownPositive": 2,
+        "positiveHits": 2,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 2
+      },
+      "folded_prefix": {
+        "knownPositive": 2,
+        "positiveHits": 2,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 2
+      }
+    },
+    "20": {
+      "literal_contains": {
+        "knownPositive": 2,
+        "positiveHits": 2,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 2
+      },
+      "folded_contains": {
+        "knownPositive": 2,
+        "positiveHits": 2,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 2
+      },
+      "folded_prefix": {
+        "knownPositive": 2,
+        "positiveHits": 2,
+        "knownNegative": 0,
+        "negativeCandidates": 0,
+        "unknownCandidates": 0,
+        "candidates": 2
+      }
+    },
+    "21": {
+      "literal_contains": {
+        "knownPositive": 4,
+        "positiveHits": 4,
+        "knownNegative": 4,
+        "negativeCandidates": 3,
+        "unknownCandidates": 0,
+        "candidates": 7
+      },
+      "folded_contains": {
+        "knownPositive": 4,
+        "positiveHits": 4,
+        "knownNegative": 4,
+        "negativeCandidates": 3,
+        "unknownCandidates": 0,
+        "candidates": 7
+      },
+      "folded_prefix": {
+        "knownPositive": 4,
+        "positiveHits": 4,
+        "knownNegative": 4,
+        "negativeCandidates": 3,
+        "unknownCandidates": 0,
+        "candidates": 7
+      }
+    }
+  },
+  "decisions": [
+    {
+      "hypothesis": "H51-03",
+      "method": "folded_contains",
+      "decision": "reject_as_standalone",
+      "reason": "no positive gain; one additional known negative candidate",
+      "affected": [
+        "et32:case:047"
+      ]
+    },
+    {
+      "hypothesis": "H51-03",
+      "method": "folded_prefix",
+      "decision": "block",
+      "reason": "two known positive carriers lost",
+      "affected": [
+        "et32:case:012",
+        "et32:case:013"
+      ]
+    }
+  ]
+}

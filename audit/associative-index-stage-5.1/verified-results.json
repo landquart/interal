@@ -1,0 +1,531 @@
+{
+  "schema": "interal-stage51-executed-results/1",
+  "scope": "development diagnostics; no scientific release or independent test",
+  "baselineSHA": "9877499f3fd2255b31f3e043ab38628c67919dac",
+  "verifiedImplementationSHA": "33732964cbca9ac9e6a486d2b47c7bd6ba876404",
+  "sourceReceipts": {
+    "verifiedSources": 23,
+    "sourceLockSHA256": "8453fd0a27e23d3ba5a11b53d2c4edb429f37c72b02f6c8a18023ad8e3be30d1",
+    "etalonSHA": "fff796bade7cf4f190eada671c1d9b1ffa8a03e1",
+    "developmentProjectionLedgerSHA256": "7acf0962bc9057937a30f6c686597b492fcb6b6dded9023f48c39f3f455c20c4",
+    "annotationsLedgerSHA256": "5cbf269927dba79b1034f49b809d4cfc9d5e2c1c06f33f2ef14e84c4bf41b59e",
+    "stage34Lock": "associativvordes/evaluation-stage-3.4/input-lock.json"
+  },
+  "CI": {
+    "run": 46510766607,
+    "artifact": 15422382985,
+    "artifactSHA256": "21bb5d4ce2da3677156ca4b9094a713c2f6a8698dcec44c1059ec9cc85c48c33",
+    "checks": [
+      "Associative experiment stage 5.1",
+      "Tests",
+      "Pages validation",
+      "Controlled release contracts",
+      "Associative Verification"
+    ],
+    "allFiveSuccess": true
+  },
+  "baseline": {
+    "indexFingerprint": "112e53da525bfe428dc0316960ac00492df5f214f17406b371826845626050b2",
+    "indexArtifactSHA256": "aaab1d494890e151a82b999330056718775910ea91a1c0e7d65e0a9881da36c0",
+    "knownLinguisticTP": 54,
+    "TN": 34,
+    "FP": 0,
+    "FN": 0,
+    "unknownReference": 5,
+    "carrierHits": 54,
+    "archivedStage34CarrierHits": 11,
+    "positiveWorking": 2,
+    "working": 3,
+    "scopedDecisions": 151,
+    "frequencyPending": 70,
+    "excluded": 48,
+    "deferred": 30,
+    "unreviewed": 857,
+    "models": 21,
+    "modelControls": {
+      "completeClusters": 34,
+      "referenceClusters": 34
+    },
+    "correspondenceControls": {
+      "correct": 33,
+      "total": 34
+    },
+    "AReviewed": 0,
+    "FOracle": 91,
+    "POracle": 91,
+    "coldMs": [
+      53715.673,
+      54100.858
+    ],
+    "coldRSSKiB": [
+      1219880,
+      1225468
+    ],
+    "resumeMs": 3064.648,
+    "resumeRSSKiB": 388600,
+    "deterministic": true
+  },
+  "components": {
+    "scope": "same 93 documented cases; diagnostic predictions; no open-world inference",
+    "columns": [
+      "TP",
+      "FP",
+      "FN",
+      "explicitTN",
+      "abstainKnown"
+    ],
+    "methods": {
+      "exact_form": [
+        44,
+        15,
+        10,
+        0,
+        29
+      ],
+      "formal": [
+        46,
+        21,
+        8,
+        0,
+        21
+      ],
+      "definition_overlap": [
+        27,
+        2,
+        27,
+        0,
+        59
+      ],
+      "char_ngram": [
+        34,
+        7,
+        20,
+        0,
+        47
+      ],
+      "historical": [
+        54,
+        0,
+        0,
+        0,
+        34
+      ],
+      "derivational_semantics": [
+        33,
+        0,
+        21,
+        0,
+        55
+      ],
+      "semantic_graph": [
+        54,
+        2,
+        0,
+        0,
+        32
+      ],
+      "correspondence_only": [
+        54,
+        0,
+        0,
+        0,
+        34
+      ],
+      "hybrid": [
+        54,
+        0,
+        0,
+        34,
+        0
+      ],
+      "form_or_semantic": [
+        54,
+        23,
+        0,
+        0,
+        11
+      ],
+      "form_and_semantic": [
+        46,
+        0,
+        8,
+        0,
+        42
+      ],
+      "history_and_semantic": [
+        54,
+        0,
+        0,
+        0,
+        34
+      ],
+      "correspondence_and_semantic": [
+        54,
+        0,
+        0,
+        0,
+        34
+      ],
+      "integrated": [
+        54,
+        0,
+        0,
+        34,
+        0
+      ]
+    }
+  },
+  "discoveryAblation": {
+    "experimentId": "b5f4d6072169da4bbd800d8d499b83562a5d6a7e5174380b3ed8c066d3387cc2",
+    "reportSHA256": "b03759f3745c2a5bc22dd69fb778b8feaaab88fb498772a71c852b64ad558ac2",
+    "scope": "fixed source inventory, reviewed decisions, frequency and models; only seed channels changed",
+    "scenarios": [
+      {
+        "id": "all_seeds",
+        "buckets": 987,
+        "lost": 0,
+        "knownPositive": 54,
+        "exactPositive": 54,
+        "unreviewed": 857
+      },
+      {
+        "id": "no_graph_seed",
+        "buckets": 979,
+        "lost": 8,
+        "knownPositive": 54,
+        "exactPositive": 54,
+        "unreviewed": 849,
+        "lostByLanguage": {
+          "en": 4,
+          "fr": 3,
+          "it": 1
+        }
+      },
+      {
+        "id": "no_model_proposal_seed",
+        "buckets": 698,
+        "lost": 289,
+        "knownPositive": 54,
+        "exactPositive": 54,
+        "unreviewed": 572,
+        "lostByLanguage": {
+          "de": 93,
+          "ru": 91,
+          "fr": 38,
+          "es": 25,
+          "it": 22,
+          "en": 20
+        }
+      },
+      {
+        "id": "neither_seed",
+        "buckets": 687,
+        "lost": 300,
+        "knownPositive": 54,
+        "exactPositive": 54,
+        "unreviewed": 561,
+        "lostByLanguage": {
+          "de": 94,
+          "ru": 91,
+          "fr": 43,
+          "es": 25,
+          "en": 24,
+          "it": 23
+        }
+      }
+    ],
+    "decision": "retain_all_channels; unreviewed lost buckets cannot be declared false or redundant",
+    "deterministic": true,
+    "performanceMs": [
+      [
+        517.952,
+        458.183,
+        366.727,
+        358.509
+      ],
+      [
+        487.86,
+        437.366,
+        373.26,
+        337.804
+      ]
+    ],
+    "rssScope": "cumulative within each process, not per-channel isolated peak"
+  },
+  "snapshotDiagnostics": {
+    "execution": "independent read-only calculation on verified CI artifact; reproducible with snapshot-diagnostics.py",
+    "admissible": 91,
+    "registeredAdmissible": 81,
+    "withHead": 8,
+    "withFrequency": 21,
+    "withPositiveSpelling": 89,
+    "unallocatedPositiveSpelling": 68,
+    "working": 3,
+    "confirmedHeadsMissing": 83,
+    "sourceObservationStatuses": {
+      "identity_unresolved": 314,
+      "positive": 21,
+      "coverage_unknown": 13,
+      "truncated_absence": 2
+    },
+    "byLanguage": {
+      "en": [
+        26,
+        3,
+        0,
+        26,
+        0
+      ],
+      "de": [
+        12,
+        0,
+        0,
+        11,
+        0
+      ],
+      "fr": [
+        11,
+        2,
+        9,
+        11,
+        2
+      ],
+      "es": [
+        14,
+        1,
+        12,
+        14,
+        1
+      ],
+      "it": [
+        14,
+        2,
+        0,
+        14,
+        0
+      ],
+      "ru": [
+        14,
+        0,
+        0,
+        13,
+        0
+      ]
+    },
+    "byLanguageColumns": [
+      "admissible",
+      "head",
+      "frequency",
+      "positiveSpelling",
+      "working"
+    ],
+    "counterfactuals": [
+      {
+        "id": "replace_allocation_with_spelling",
+        "working": 8,
+        "extraUnsupported": 5
+      },
+      {
+        "id": "ignore_head",
+        "working": 21,
+        "extraUnsupported": 18
+      },
+      {
+        "id": "ignore_head_and_replace_allocation",
+        "working": 79,
+        "extraUnsupported": 76
+      },
+      {
+        "id": "ignore_head_and_frequency",
+        "working": 81,
+        "extraUnsupported": 78
+      }
+    ],
+    "decision": "block all shortcuts as operational acceptance rules; preserve linguistically admissible readings",
+    "terminalModel": {
+      "readings": 25,
+      "resolved": 8,
+      "exact": 5,
+      "wrong": 3,
+      "unknown": 17,
+      "wrongCases": [
+        {
+          "lemma": "deregulation",
+          "expected": "en-reg-de",
+          "terminal": "en-reg-ation"
+        },
+        {
+          "lemma": "salatura",
+          "expected": "it-sal-verb",
+          "terminal": "it-sal-atura"
+        },
+        {
+          "lemma": "manually",
+          "expected": "en-manu-al",
+          "terminal": "en-manu-ly"
+        }
+      ],
+      "decision": "block terminal component classifier as replacement"
+    }
+  },
+  "fullDevelopmentDiagnostic": {
+    "execution": "Node 22 local, locked CI source ZIPs, exact finite-carrier adapter algorithm, double run identical; scorer counts same cases separately by tier",
+    "sourceZipSHA256": {
+      "15334035661": "8bac5bd17fe1ad3e8d7fd7fc6c0b63c99605c871ca771651a1280d2b2f00e5b1",
+      "15336788985": "5cf93dbb93188165d43ef6541096b63fbf0849858ccb8590df01493e1a321b6a"
+    },
+    "queries": 669,
+    "observations": 7783,
+    "methods": [
+      "literal_contains",
+      "folded_contains",
+      "folded_prefix"
+    ],
+    "tiers": {
+      "etalon_overlay": {
+        "labels": {
+          "confirmed": 2
+        },
+        "positiveHits": [
+          0,
+          0,
+          0
+        ]
+      },
+      "targeted_review": {
+        "labels": {
+          "confirmed": 54,
+          "rejected": 34,
+          "insufficient_evidence": 5
+        },
+        "positiveHits": [
+          44,
+          44,
+          42
+        ],
+        "negativeHits": [
+          15,
+          16,
+          16
+        ],
+        "unknownHits": [
+          3,
+          3,
+          3
+        ]
+      },
+      "probability_reviewed": {
+        "labels": {
+          "confirmed": 99,
+          "rejected": 84,
+          "insufficient_evidence": 29,
+          "not_reviewed": 370
+        },
+        "positiveHits": [
+          44,
+          44,
+          28
+        ],
+        "negativeHits": [
+          20,
+          20,
+          4
+        ],
+        "insufficientEvidenceHits": [
+          11,
+          11,
+          8
+        ],
+        "unreviewedHits": [
+          142,
+          148,
+          66
+        ]
+      },
+      "working_etalon": {
+        "labels": {
+          "not_reviewed": 7106
+        },
+        "unreviewedHits": [
+          3989,
+          4145,
+          2535
+        ]
+      }
+    },
+    "probabilityByLanguage": {
+      "de": [
+        9,
+        6,
+        6,
+        2
+      ],
+      "en": [
+        13,
+        10,
+        10,
+        4
+      ],
+      "es": [
+        12,
+        9,
+        9,
+        8
+      ],
+      "fr": [
+        10,
+        7,
+        7,
+        7
+      ],
+      "it": [
+        15,
+        12,
+        12,
+        7
+      ],
+      "ru": [
+        40,
+        0,
+        0,
+        0
+      ]
+    },
+    "languageColumns": [
+      "knownPositive",
+      "literal_contains",
+      "folded_contains",
+      "folded_prefix"
+    ],
+    "decision": "block prefix-only replacement; retain diacritic matching as proposal channel only, no demonstrated gain in known positive retrieval",
+    "absoluteRecall": null
+  },
+  "decisions": {
+    "acceptedEngineering": [
+      "deterministic checkpoint reuse on same inputs",
+      "experimental isolation from production",
+      "retain existing proof and search channels pending independent audit"
+    ],
+    "rejected": [
+      "prefix-only search",
+      "folded spelling as sole search replacement",
+      "remove graph/model proposal seed channels based on biased 93-case recall",
+      "promote spelling IPM to scoped frequency",
+      "skip head proof",
+      "terminal-only model classifier",
+      "formal/semantic-only or union/intersection as proof of membership"
+    ],
+    "normativeChanges": false,
+    "productionChanged": false,
+    "independentTestUsed": false
+  },
+  "limitations": [
+    "No independently adjudicated complete working-membership or representative gold.",
+    "Stage 3.3 quantitative engineering criteria are proposals requiring user approval.",
+    "No independent test groups were created in earlier stages; none accessed.",
+    "Internal validation is unadjudicated; not used for optimization.",
+    "Raw source dictionaries and model weights may be unavailable locally; no substitutes invented.",
+    "No confidence intervals over non-independent diagnostic cases.",
+    "Finite carrier scans over supplied observed spellings are not open-vocabulary search."
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "literal_contains",
+    "mode": "development",
+    "runner": "node",
+    "adapter": "associativvordes/experiments-stage-5.1/finite-carrier-adapter.mjs",
+    "configuration": {
+      "method": "literal_contains"
+    },
+    "hypothesis": "H51-03",
+    "timeout_seconds": 60,
+    "assets": {}
+  },
+  {
+    "id": "folded_contains",
+    "mode": "development",
+    "runner": "node",
+    "adapter": "associativvordes/experiments-stage-5.1/finite-carrier-adapter.mjs",
+    "configuration": {
+      "method": "folded_contains"
+    },
+    "hypothesis": "H51-03",
+    "timeout_seconds": 60,
+    "assets": {},
+    "compare_to": "literal_contains",
+    "change_from_prior": "folded_contains"
+  },
+  {
+    "id": "folded_prefix",
+    "mode": "development",
+    "runner": "node",
+    "adapter": "associativvordes/experiments-stage-5.1/finite-carrier-adapter.mjs",
+    "configuration": {
+      "method": "folded_prefix"
+    },
+    "hypothesis": "H51-03",
+    "timeout_seconds": 60,
+    "assets": {},
+    "compare_to": "literal_contains",
+    "change_from_prior": "folded_prefix"
+  }
+]
