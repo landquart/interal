@@ -19,6 +19,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            associativvordes/semantic-stage-4.6
+            associativvordes/lexical-identity-stage-4.2
+            associativvordes/historical-analysis-stage-4.3
+            associativvordes/national-correspondence-stage-4.4
+            associativvordes/root-selection-stage-4.1
+            associativvordes/experimental-stage-3.2/reviewed-cases.json
+            audit/associative-index-stage-4.2
+            audit/associative-index-stage-4.4
+            audit/associative-index-stage-3.2
+            associativvordes/normative
+            shared
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
