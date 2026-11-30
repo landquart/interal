@@ -146,3 +146,32 @@ test("search uses NFC with code-point spans and does not cross punctuation",()=>
   assert.equal(formalCandidates("regul","re-gul","fr").some(c=>c.form.includes("-")),false);
   assert.deepEqual(formalCandidates("ó","Ωó","es").map(c=>c.span),[[1,2]]);
 });
+
+test("reused 4.3 lexeme-level path requires an exact independently reviewed reading binding",()=>{
+  for(const [key,value] of [["lexemeId","other"],["senseId","another reading"],["gloss","statute"],["development","other"]]){
+    const copy=structuredClone(data);
+    copy.rows.find(r=>r.id==="en-act")[key]=value;
+    assert.throws(()=>createRegistry(copy,base),/historical reading binding/);
+  }
+  assert.throws(()=>createRegistry(data,base,{historicalBindings:[]}),/historical reading binding/);
+  assert.match(registry.historicalBindingFingerprint,/^[a-f0-9]{64}$/);
+});
+
+test("incomplete or conflicting review cannot become confirmed or a final rejection",()=>{
+  for(const id of ["en-script","es-reja"]){
+    for(const state of ["incomplete","contradictory"]){
+      const copy=structuredClone(data);
+      const entry=copy.rows.find(r=>r.id===id);
+      entry.reviewState=state;
+      assert.equal(createRegistry(copy,base).get(entry).status,"unresolved");
+    }
+  }
+});
+
+test("4.3 other_derived_stem enum is accepted by the paradigm adapter (synthetic interface fixture)",()=>{
+  const fixture=structuredClone(base);
+  fixture.edges.find(e=>e.id==="latin-ag-supine").type="other_derived_stem";
+  const result=createRegistry(data,fixture).get(rows.get("en-act"));
+  assert.equal(result.paradigm[0].type,"other_derived_stem");
+  assert.equal(result.status,"confirmed");
+});

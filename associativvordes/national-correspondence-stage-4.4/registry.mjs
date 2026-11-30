@@ -1,6 +1,7 @@
 import {compileGraph,correspondencePacket,digest} from "../historical-analysis-stage-4.3/graph.mjs";
 import {stable} from "../lexical-identity-stage-4.2/identity.mjs";
 import {formalCandidates,letters} from "./search.mjs";
+import {checkHistoricalScope,reviewedHistoricalBindings} from "./historical-scope.mjs";
 
 export const CONTROL_LANGUAGES=Object.freeze(["en","de","fr","es","it","ru"]);
 const languages=new Set(CONTROL_LANGUAGES);
@@ -66,7 +67,7 @@ function alignment(from,to,ops,sources,exception,deformation=false) {
   return {locality,structure,reflexes};
 }
 
-function buildGraph(base,document,sources,elements) {
+function buildGraph(base,document,sources,elements,historicalBindings) {
   const nodes=new Map(base.nodes.map(n=>[n.id,n]));
   const edges=[...base.edges],analyses=[...(base.analyses??[])];
   const evidence=[...base.evidence,...[...sources.values()].map(s=>{
@@ -92,7 +93,7 @@ function buildGraph(base,document,sources,elements) {
     }
     if(row.stage43) {
       const n=nodes.get(row.stage43.target);
-      if(!n||n.language!==row.language||n.form!==row.lemma) throw Error("Stage 4.3 scope mismatch");
+      checkHistoricalScope(row,n,historicalBindings);
     } else {
       const id=row.id+":target";
       nodes.set(id,{id,kind:"sense",language:row.language,form:row.lemma,branch,
@@ -117,7 +118,8 @@ function buildGraph(base,document,sources,elements) {
   return compileGraph({nodes:[...nodes.values()],edges,evidence,analyses});
 }
 
-export function createRegistry(input,baseGraph) {
+export function createRegistry(input,baseGraph,{historicalBindings=reviewedHistoricalBindings}={}) {
+  if(!Array.isArray(historicalBindings)) throw Error("Invalid historical reading bindings");
   const data=structuredClone(input);
   const elements=index(data.elements,"element"),sources=index(data.sources,"source"),rows=index(data.rows,"record");
   const byScope=new Map(), exceptions=index(data.exceptions??[],"exception");
@@ -145,7 +147,7 @@ export function createRegistry(input,baseGraph) {
     if(!row||e.elementId!==row.elementId||e.scope!==scope(row)||e.nationalForm!==row.nationalForm||!text(e.reason)) throw Error("Exception scope mismatch");
     evidenceRefs(e.evidence,sources);
   }
-  const graph=buildGraph(baseGraph,data,sources,elements);
+  const graph=buildGraph(baseGraph,data,sources,elements,historicalBindings);
   const relationships=index(graph.relations(),"historical relation");
   const decisions=new Map();
   function evaluate(row) {
@@ -157,7 +159,7 @@ export function createRegistry(input,baseGraph) {
     const paradigm=(row.paradigmRelations??[]).map(id=>{
       const relation=relationships.get(id);
       if(!relation||relation.from!==historical?.entry.to||relation.status!=="proven"||
-         !["present_stem","supine_stem","derived_stem"].includes(relation.type)) {
+         !["present_stem","supine_stem","other_derived_stem"].includes(relation.type)) {
         throw Error("Paradigm evidence must come from the reviewed historical anchor");
       }
       return relation;
@@ -174,13 +176,17 @@ export function createRegistry(input,baseGraph) {
     const checks={locality:combine(a.locality,realized.locality),structuralPreservation:combine(a.structure,realized.structure),
       morphology:Boolean(historical?.status==="requires_4_4"&&row.morphology?.length),localizable:localized,functional};
     let status,reason;
-    if(row.exclusion) {
+    if(row.reviewState==="contradictory"||historical?.alternatives.some(x=>x.status==="contradictory")) {
+      status="unresolved";reason="conflicting_evidence";
+    } else if(row.reviewState==="incomplete") {
+      status="unresolved";reason=!checks.morphology?"documented_morphological_route_missing":!localized?"morphological_boundary_missing":
+        functionalRequired&&functional!==true?"different_or_unproven_function":
+        checks.locality!==true||checks.structuralPreservation!==true?"documented_local_alignment_missing":"review_incomplete";
+    } else if(row.exclusion) {
       if(row.exclusion.kind==="deformed"&&(!historical?.route.paths.length||localized||a.structure!==false)) {
         throw Error("Deformation requires a retained historical route and documented loss of consonant support");
       }
       status=row.exclusion.kind;reason=row.exclusion.reason;
-    } else if(row.reviewState==="contradictory"||historical?.alternatives.some(x=>x.status==="contradictory")) {
-      status="unresolved";reason="conflicting_evidence";
     } else if(checks.locality===true&&checks.structuralPreservation===true&&checks.morphology&&localized&&(!functionalRequired||functional===true)) {
       status="confirmed";reason="documented_finite_correspondence";
     } else {
@@ -219,7 +225,7 @@ export function createRegistry(input,baseGraph) {
     rejected:[...decisions.values()].filter(r=>["deformed","accidental","different_branch"].includes(r.status)),
     pending:[...decisions.values()].filter(r=>["unsupported","unresolved"].includes(r.status))});
   return {get,discover,snapshot:()=>structuredClone(grouped()),graphFingerprint:graph.fingerprint,
-    registryFingerprint:digest({graph:graph.fingerprint,data})};
+    registryFingerprint:digest({graph:graph.fingerprint,data}),historicalBindingFingerprint:digest(historicalBindings)};
 }
 
 export {scope};
