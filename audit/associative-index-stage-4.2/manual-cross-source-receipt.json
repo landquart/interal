@@ -1,0 +1,692 @@
+{
+  "schema": "stage42-manual-cross-source-result/1",
+  "reviewSHA256": "8da91b26edd9dcf29a48f082b5755d5acdb8dd0196e846fddc431d7005bd9562",
+  "archiveSHA256": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+  "developmentGitBlobSHA1": "e1e0f43f653717b9db7e92ba0061e41930870c54",
+  "legacyHeadSnapshot": "9fff76431a86a06df6db69b64d7f2ca4c871f1b7",
+  "reviewedLanguages": 6,
+  "reviewedAnchors": 7,
+  "lexemes": {
+    "manual": {
+      "same": 7,
+      "different": 6,
+      "unresolved": 0
+    },
+    "before": {
+      "same": 0,
+      "different": 0,
+      "unresolved": 13
+    },
+    "after": {
+      "same": 7,
+      "different": 6,
+      "unresolved": 0
+    }
+  },
+  "senses": {
+    "manual": {
+      "same": 6,
+      "different": 18,
+      "unresolved": 2
+    },
+    "before": {
+      "same": 0,
+      "different": 0,
+      "unresolved": 26
+    },
+    "after": {
+      "same": 6,
+      "different": 18,
+      "unresolved": 2
+    }
+  },
+  "compatibleAtRankOne": {
+    "formal": {
+      "eligibleAnchors": 6,
+      "any": 6,
+      "uniquely": 0
+    },
+    "context": {
+      "eligibleAnchors": 6,
+      "any": 6,
+      "uniquely": 1
+    },
+    "dictionary": {
+      "eligibleAnchors": 6,
+      "any": 6,
+      "uniquely": 0
+    },
+    "hybrid": {
+      "eligibleAnchors": 6,
+      "any": 6,
+      "uniquely": 1
+    }
+  },
+  "rows": [
+    {
+      "id": "en-son-offspring",
+      "language": "en",
+      "development": "et32:case:001",
+      "cases": [
+        {
+          "line": 54518,
+          "rawSHA256": "f5a26e78eb4bbf97a9d2675919c856b9d9e94dff1ffea79d5f837884cb4343ad",
+          "lexeme": {
+            "a": "stage42:lexeme:%5B%22Merriam-Webster%22%2C%22https%3A%2F%2Fwww.merriam-webster.com%2Fdictionary%2Fson%22%2C%22consulted%3A2026-11-30%22%2C%22en%22%2C%22en-son-offspring%22%2C%22article-reading%22%5D",
+            "b": "stage42:lexeme:%5B%22Wiktextract%22%2C%2298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%22%2C%22provided%20snapshot%2C%20date%20unknown%22%2C%22en%22%2C%2254518%22%2C%22article%22%5D",
+            "expected": "same",
+            "before": "unresolved",
+            "decisionId": "en-son-offspring:54518:lexeme",
+            "after": "same"
+          },
+          "senses": [
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Merriam-Webster%2522%252C%2522https%253A%252F%252Fwww.merriam-webster.com%252Fdictionary%252Fson%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522en%2522%252C%2522en-son-offspring%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522en%2522%252C%252254518%2522%252C%2522article%2522%255D%22%2C%22sense%3A0%22%5D",
+              "expected": "same",
+              "before": "unresolved",
+              "decisionId": "en-son-offspring:54518:sense:0",
+              "after": "same"
+            }
+          ]
+        },
+        {
+          "line": 54519,
+          "rawSHA256": "1c65500ebfebf5f7d0c10375034663fbd0e6f7731c4779ef50f63a7c4ac2de18",
+          "lexeme": {
+            "a": "stage42:lexeme:%5B%22Merriam-Webster%22%2C%22https%3A%2F%2Fwww.merriam-webster.com%2Fdictionary%2Fson%22%2C%22consulted%3A2026-11-30%22%2C%22en%22%2C%22en-son-offspring%22%2C%22article-reading%22%5D",
+            "b": "stage42:lexeme:%5B%22Wiktextract%22%2C%2298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%22%2C%22provided%20snapshot%2C%20date%20unknown%22%2C%22en%22%2C%2254519%22%2C%22article%22%5D",
+            "expected": "different",
+            "before": "unresolved",
+            "decisionId": "en-son-offspring:54519:lexeme",
+            "after": "different"
+          },
+          "senses": [
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Merriam-Webster%2522%252C%2522https%253A%252F%252Fwww.merriam-webster.com%252Fdictionary%252Fson%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522en%2522%252C%2522en-son-offspring%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522en%2522%252C%252254519%2522%252C%2522article%2522%255D%22%2C%22sense%3A0%22%5D",
+              "expected": "different",
+              "before": "unresolved",
+              "decisionId": "en-son-offspring:54519:sense:0",
+              "after": "different"
+            }
+          ]
+        }
+      ],
+      "topRanks": {
+        "formal": {
+          "same": 1,
+          "different": 1,
+          "unresolved": 0
+        },
+        "context": {
+          "same": 1,
+          "different": 1,
+          "unresolved": 0
+        },
+        "dictionary": {
+          "same": 1,
+          "different": 1,
+          "unresolved": 0
+        },
+        "hybrid": {
+          "same": 1,
+          "different": 1,
+          "unresolved": 0
+        }
+      },
+      "archivedHeadLinks": [],
+      "newHeadStatus": "unresolved"
+    },
+    {
+      "id": "de-pedal-device",
+      "language": "de",
+      "development": "et32:case:080",
+      "cases": [
+        {
+          "line": 2099200,
+          "rawSHA256": "0a54a0d3c9d54e41397718c9cf10eb1c0b76121c8288c8a6ecd40e08aca97c0c",
+          "lexeme": {
+            "a": "stage42:lexeme:%5B%22Duden%22%2C%22https%3A%2F%2Fwww.duden.de%2Frechtschreibung%2FPedal%22%2C%22consulted%3A2026-11-30%22%2C%22de%22%2C%22de-pedal-device%22%2C%22article-reading%22%5D",
+            "b": "stage42:lexeme:%5B%22Wiktextract%22%2C%2298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%22%2C%22provided%20snapshot%2C%20date%20unknown%22%2C%22de%22%2C%222099200%22%2C%22article%22%5D",
+            "expected": "same",
+            "before": "unresolved",
+            "decisionId": "de-pedal-device:2099200:lexeme",
+            "after": "same"
+          },
+          "senses": [
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Duden%2522%252C%2522https%253A%252F%252Fwww.duden.de%252Frechtschreibung%252FPedal%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522de%2522%252C%2522de-pedal-device%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522de%2522%252C%25222099200%2522%252C%2522article%2522%255D%22%2C%22sense%3A0%22%5D",
+              "expected": "unresolved",
+              "before": "unresolved",
+              "decisionId": null,
+              "after": "unresolved"
+            },
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Duden%2522%252C%2522https%253A%252F%252Fwww.duden.de%252Frechtschreibung%252FPedal%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522de%2522%252C%2522de-pedal-device%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522de%2522%252C%25222099200%2522%252C%2522article%2522%255D%22%2C%22sense%3A1%22%5D",
+              "expected": "different",
+              "before": "unresolved",
+              "decisionId": "de-pedal-device:2099200:sense:1",
+              "after": "different"
+            },
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Duden%2522%252C%2522https%253A%252F%252Fwww.duden.de%252Frechtschreibung%252FPedal%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522de%2522%252C%2522de-pedal-device%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522de%2522%252C%25222099200%2522%252C%2522article%2522%255D%22%2C%22sense%3A2%22%5D",
+              "expected": "different",
+              "before": "unresolved",
+              "decisionId": "de-pedal-device:2099200:sense:2",
+              "after": "different"
+            }
+          ]
+        }
+      ],
+      "topRanks": {
+        "formal": {
+          "same": 0,
+          "different": 2,
+          "unresolved": 1
+        },
+        "context": {
+          "same": 0,
+          "different": 2,
+          "unresolved": 1
+        },
+        "dictionary": {
+          "same": 0,
+          "different": 2,
+          "unresolved": 1
+        },
+        "hybrid": {
+          "same": 0,
+          "different": 2,
+          "unresolved": 1
+        }
+      },
+      "archivedHeadLinks": [
+        {
+          "legacyLemmaId": "lemma:94b0d9c4949d66588f02",
+          "headId": "head:legacy:de:94b0d9c4949d66588f02",
+          "kind": "legacy_exact_record",
+          "version": 1,
+          "sense": "unresolved_lexical_identity"
+        }
+      ],
+      "newHeadStatus": "unresolved"
+    },
+    {
+      "id": "de-pedal-foot",
+      "language": "de",
+      "development": "et32:case:080",
+      "cases": [
+        {
+          "line": 2099200,
+          "rawSHA256": "0a54a0d3c9d54e41397718c9cf10eb1c0b76121c8288c8a6ecd40e08aca97c0c",
+          "lexeme": {
+            "a": "stage42:lexeme:%5B%22Duden%22%2C%22https%3A%2F%2Fwww.duden.de%2Frechtschreibung%2FPedal%22%2C%22consulted%3A2026-11-30%22%2C%22de%22%2C%22de-pedal-foot%22%2C%22article-reading%22%5D",
+            "b": "stage42:lexeme:%5B%22Wiktextract%22%2C%2298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%22%2C%22provided%20snapshot%2C%20date%20unknown%22%2C%22de%22%2C%222099200%22%2C%22article%22%5D",
+            "expected": "same",
+            "before": "unresolved",
+            "decisionId": "de-pedal-foot:2099200:lexeme",
+            "after": "same"
+          },
+          "senses": [
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Duden%2522%252C%2522https%253A%252F%252Fwww.duden.de%252Frechtschreibung%252FPedal%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522de%2522%252C%2522de-pedal-foot%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522de%2522%252C%25222099200%2522%252C%2522article%2522%255D%22%2C%22sense%3A0%22%5D",
+              "expected": "different",
+              "before": "unresolved",
+              "decisionId": "de-pedal-foot:2099200:sense:0",
+              "after": "different"
+            },
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Duden%2522%252C%2522https%253A%252F%252Fwww.duden.de%252Frechtschreibung%252FPedal%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522de%2522%252C%2522de-pedal-foot%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522de%2522%252C%25222099200%2522%252C%2522article%2522%255D%22%2C%22sense%3A1%22%5D",
+              "expected": "different",
+              "before": "unresolved",
+              "decisionId": "de-pedal-foot:2099200:sense:1",
+              "after": "different"
+            },
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Duden%2522%252C%2522https%253A%252F%252Fwww.duden.de%252Frechtschreibung%252FPedal%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522de%2522%252C%2522de-pedal-foot%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522de%2522%252C%25222099200%2522%252C%2522article%2522%255D%22%2C%22sense%3A2%22%5D",
+              "expected": "same",
+              "before": "unresolved",
+              "decisionId": "de-pedal-foot:2099200:sense:2",
+              "after": "same"
+            }
+          ]
+        }
+      ],
+      "topRanks": {
+        "formal": {
+          "same": 1,
+          "different": 2,
+          "unresolved": 0
+        },
+        "context": {
+          "same": 1,
+          "different": 2,
+          "unresolved": 0
+        },
+        "dictionary": {
+          "same": 1,
+          "different": 2,
+          "unresolved": 0
+        },
+        "hybrid": {
+          "same": 1,
+          "different": 2,
+          "unresolved": 0
+        }
+      },
+      "archivedHeadLinks": [
+        {
+          "legacyLemmaId": "lemma:94b0d9c4949d66588f02",
+          "headId": "head:legacy:de:94b0d9c4949d66588f02",
+          "kind": "legacy_exact_record",
+          "version": 1,
+          "sense": "unresolved_lexical_identity"
+        }
+      ],
+      "newHeadStatus": "unresolved"
+    },
+    {
+      "id": "es-salir-exit",
+      "language": "es",
+      "development": "et32:case:036",
+      "cases": [
+        {
+          "line": 119431,
+          "rawSHA256": "114e1cbf420467a95797803b9d99f0ec9b818f22366ba3a23c47c95e3c1ffc8e",
+          "lexeme": {
+            "a": "stage42:lexeme:%5B%22RAE%2FASALE%2C%20DLE%2C%2024.%C2%AA%20edici%C3%B3n%22%2C%22https%3A%2F%2Fdle.rae.es%2Fsalir%22%2C%22consulted%3A2026-11-30%22%2C%22es%22%2C%22es-salir-exit%22%2C%22article-reading%22%5D",
+            "b": "stage42:lexeme:%5B%22Wiktextract%22%2C%2298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%22%2C%22provided%20snapshot%2C%20date%20unknown%22%2C%22es%22%2C%22119431%22%2C%22article%22%5D",
+            "expected": "same",
+            "before": "unresolved",
+            "decisionId": "es-salir-exit:119431:lexeme",
+            "after": "same"
+          },
+          "senses": [
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522RAE%252FASALE%252C%2520DLE%252C%252024.%25C2%25AA%2520edici%25C3%25B3n%2522%252C%2522https%253A%252F%252Fdle.rae.es%252Fsalir%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522es%2522%252C%2522es-salir-exit%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522es%2522%252C%2522119431%2522%252C%2522article%2522%255D%22%2C%22sense%3A0%22%5D",
+              "expected": "same",
+              "before": "unresolved",
+              "decisionId": "es-salir-exit:119431:sense:0",
+              "after": "same"
+            },
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522RAE%252FASALE%252C%2520DLE%252C%252024.%25C2%25AA%2520edici%25C3%25B3n%2522%252C%2522https%253A%252F%252Fdle.rae.es%252Fsalir%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522es%2522%252C%2522es-salir-exit%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522es%2522%252C%2522119431%2522%252C%2522article%2522%255D%22%2C%22sense%3A1%22%5D",
+              "expected": "different",
+              "before": "unresolved",
+              "decisionId": "es-salir-exit:119431:sense:1",
+              "after": "different"
+            },
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522RAE%252FASALE%252C%2520DLE%252C%252024.%25C2%25AA%2520edici%25C3%25B3n%2522%252C%2522https%253A%252F%252Fdle.rae.es%252Fsalir%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522es%2522%252C%2522es-salir-exit%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522es%2522%252C%2522119431%2522%252C%2522article%2522%255D%22%2C%22sense%3A2%22%5D",
+              "expected": "different",
+              "before": "unresolved",
+              "decisionId": "es-salir-exit:119431:sense:2",
+              "after": "different"
+            }
+          ]
+        }
+      ],
+      "topRanks": {
+        "formal": {
+          "same": 1,
+          "different": 2,
+          "unresolved": 0
+        },
+        "context": {
+          "same": 1,
+          "different": 2,
+          "unresolved": 0
+        },
+        "dictionary": {
+          "same": 1,
+          "different": 2,
+          "unresolved": 0
+        },
+        "hybrid": {
+          "same": 1,
+          "different": 2,
+          "unresolved": 0
+        }
+      },
+      "archivedHeadLinks": [],
+      "newHeadStatus": "unresolved"
+    },
+    {
+      "id": "fr-son-possession",
+      "language": "fr",
+      "development": "et32:case:029",
+      "cases": [
+        {
+          "line": 54528,
+          "rawSHA256": "e9d8a7f09474f9e6104b5157a90ceb8c536d8964f22c2d885f625ec368ee1952",
+          "lexeme": {
+            "a": "stage42:lexeme:%5B%22Larousse%22%2C%22https%3A%2F%2Fwww.larousse.fr%2Fdictionnaires%2Ffrancais%2Fson%2F73435%22%2C%22consulted%3A2026-11-30%22%2C%22fr%22%2C%22fr-son-possession%22%2C%22article-reading%22%5D",
+            "b": "stage42:lexeme:%5B%22Wiktextract%22%2C%2298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%22%2C%22provided%20snapshot%2C%20date%20unknown%22%2C%22fr%22%2C%2254528%22%2C%22article%22%5D",
+            "expected": "different",
+            "before": "unresolved",
+            "decisionId": "fr-son-possession:54528:lexeme",
+            "after": "different"
+          },
+          "senses": [
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Larousse%2522%252C%2522https%253A%252F%252Fwww.larousse.fr%252Fdictionnaires%252Ffrancais%252Fson%252F73435%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522fr%2522%252C%2522fr-son-possession%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522fr%2522%252C%252254528%2522%252C%2522article%2522%255D%22%2C%22sense%3A0%22%5D",
+              "expected": "different",
+              "before": "unresolved",
+              "decisionId": "fr-son-possession:54528:sense:0",
+              "after": "different"
+            }
+          ]
+        },
+        {
+          "line": 54529,
+          "rawSHA256": "c52839cd9fce0b16617d703b2e6d84af17a8862916d32a562ef351f2ac281adc",
+          "lexeme": {
+            "a": "stage42:lexeme:%5B%22Larousse%22%2C%22https%3A%2F%2Fwww.larousse.fr%2Fdictionnaires%2Ffrancais%2Fson%2F73435%22%2C%22consulted%3A2026-11-30%22%2C%22fr%22%2C%22fr-son-possession%22%2C%22article-reading%22%5D",
+            "b": "stage42:lexeme:%5B%22Wiktextract%22%2C%2298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%22%2C%22provided%20snapshot%2C%20date%20unknown%22%2C%22fr%22%2C%2254529%22%2C%22article%22%5D",
+            "expected": "same",
+            "before": "unresolved",
+            "decisionId": "fr-son-possession:54529:lexeme",
+            "after": "same"
+          },
+          "senses": [
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Larousse%2522%252C%2522https%253A%252F%252Fwww.larousse.fr%252Fdictionnaires%252Ffrancais%252Fson%252F73435%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522fr%2522%252C%2522fr-son-possession%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522fr%2522%252C%252254529%2522%252C%2522article%2522%255D%22%2C%22sense%3A0%22%5D",
+              "expected": "same",
+              "before": "unresolved",
+              "decisionId": "fr-son-possession:54529:sense:0",
+              "after": "same"
+            },
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Larousse%2522%252C%2522https%253A%252F%252Fwww.larousse.fr%252Fdictionnaires%252Ffrancais%252Fson%252F73435%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522fr%2522%252C%2522fr-son-possession%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522fr%2522%252C%252254529%2522%252C%2522article%2522%255D%22%2C%22sense%3A1%22%5D",
+              "expected": "unresolved",
+              "before": "unresolved",
+              "decisionId": null,
+              "after": "unresolved"
+            }
+          ]
+        },
+        {
+          "line": 54530,
+          "rawSHA256": "1e4a0d6129ff02ba7ba616a6d0e8a96f9f665da0d41ac26f957907168fc8d0ba",
+          "lexeme": {
+            "a": "stage42:lexeme:%5B%22Larousse%22%2C%22https%3A%2F%2Fwww.larousse.fr%2Fdictionnaires%2Ffrancais%2Fson%2F73435%22%2C%22consulted%3A2026-11-30%22%2C%22fr%22%2C%22fr-son-possession%22%2C%22article-reading%22%5D",
+            "b": "stage42:lexeme:%5B%22Wiktextract%22%2C%2298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%22%2C%22provided%20snapshot%2C%20date%20unknown%22%2C%22fr%22%2C%2254530%22%2C%22article%22%5D",
+            "expected": "different",
+            "before": "unresolved",
+            "decisionId": "fr-son-possession:54530:lexeme",
+            "after": "different"
+          },
+          "senses": [
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Larousse%2522%252C%2522https%253A%252F%252Fwww.larousse.fr%252Fdictionnaires%252Ffrancais%252Fson%252F73435%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522fr%2522%252C%2522fr-son-possession%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522fr%2522%252C%252254530%2522%252C%2522article%2522%255D%22%2C%22sense%3A0%22%5D",
+              "expected": "different",
+              "before": "unresolved",
+              "decisionId": "fr-son-possession:54530:sense:0",
+              "after": "different"
+            },
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Larousse%2522%252C%2522https%253A%252F%252Fwww.larousse.fr%252Fdictionnaires%252Ffrancais%252Fson%252F73435%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522fr%2522%252C%2522fr-son-possession%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522fr%2522%252C%252254530%2522%252C%2522article%2522%255D%22%2C%22sense%3A1%22%5D",
+              "expected": "different",
+              "before": "unresolved",
+              "decisionId": "fr-son-possession:54530:sense:1",
+              "after": "different"
+            }
+          ]
+        }
+      ],
+      "topRanks": {
+        "formal": {
+          "same": 1,
+          "different": 3,
+          "unresolved": 1
+        },
+        "context": {
+          "same": 1,
+          "different": 3,
+          "unresolved": 1
+        },
+        "dictionary": {
+          "same": 1,
+          "different": 3,
+          "unresolved": 1
+        },
+        "hybrid": {
+          "same": 1,
+          "different": 3,
+          "unresolved": 1
+        }
+      },
+      "archivedHeadLinks": [],
+      "newHeadStatus": "unresolved"
+    },
+    {
+      "id": "it-civile-civic",
+      "language": "it",
+      "development": "et32:case:086",
+      "cases": [
+        {
+          "line": 2604804,
+          "rawSHA256": "a907c4adbf26e6cf2be3cc4dc810eef0c2606309ab1ac96ad2a0d597ac6b9110",
+          "lexeme": {
+            "a": "stage42:lexeme:%5B%22Treccani%22%2C%22https%3A%2F%2Fwww.treccani.it%2Fvocabolario%2Fcivile%2F%22%2C%22consulted%3A2026-11-30%22%2C%22it%22%2C%22it-civile-civic%22%2C%22article-reading%22%5D",
+            "b": "stage42:lexeme:%5B%22Wiktextract%22%2C%2298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%22%2C%22provided%20snapshot%2C%20date%20unknown%22%2C%22it%22%2C%222604804%22%2C%22article%22%5D",
+            "expected": "same",
+            "before": "unresolved",
+            "decisionId": "it-civile-civic:2604804:lexeme",
+            "after": "same"
+          },
+          "senses": [
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Treccani%2522%252C%2522https%253A%252F%252Fwww.treccani.it%252Fvocabolario%252Fcivile%252F%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522it%2522%252C%2522it-civile-civic%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522it%2522%252C%25222604804%2522%252C%2522article%2522%255D%22%2C%22sense%3A0%22%5D",
+              "expected": "same",
+              "before": "unresolved",
+              "decisionId": "it-civile-civic:2604804:sense:0",
+              "after": "same"
+            },
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Treccani%2522%252C%2522https%253A%252F%252Fwww.treccani.it%252Fvocabolario%252Fcivile%252F%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522it%2522%252C%2522it-civile-civic%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522it%2522%252C%25222604804%2522%252C%2522article%2522%255D%22%2C%22sense%3A1%22%5D",
+              "expected": "different",
+              "before": "unresolved",
+              "decisionId": "it-civile-civic:2604804:sense:1",
+              "after": "different"
+            },
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Treccani%2522%252C%2522https%253A%252F%252Fwww.treccani.it%252Fvocabolario%252Fcivile%252F%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522it%2522%252C%2522it-civile-civic%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522it%2522%252C%25222604804%2522%252C%2522article%2522%255D%22%2C%22sense%3A2%22%5D",
+              "expected": "different",
+              "before": "unresolved",
+              "decisionId": "it-civile-civic:2604804:sense:2",
+              "after": "different"
+            },
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Treccani%2522%252C%2522https%253A%252F%252Fwww.treccani.it%252Fvocabolario%252Fcivile%252F%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522it%2522%252C%2522it-civile-civic%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522it%2522%252C%25222604804%2522%252C%2522article%2522%255D%22%2C%22sense%3A3%22%5D",
+              "expected": "different",
+              "before": "unresolved",
+              "decisionId": "it-civile-civic:2604804:sense:3",
+              "after": "different"
+            }
+          ]
+        }
+      ],
+      "topRanks": {
+        "formal": {
+          "same": 1,
+          "different": 3,
+          "unresolved": 0
+        },
+        "context": {
+          "same": 1,
+          "different": 3,
+          "unresolved": 0
+        },
+        "dictionary": {
+          "same": 1,
+          "different": 3,
+          "unresolved": 0
+        },
+        "hybrid": {
+          "same": 1,
+          "different": 3,
+          "unresolved": 0
+        }
+      },
+      "archivedHeadLinks": [],
+      "newHeadStatus": "unresolved"
+    },
+    {
+      "id": "ru-pan-title",
+      "language": "ru",
+      "development": "et32:case:063",
+      "cases": [
+        {
+          "line": 264307,
+          "rawSHA256": "f37d4047afb6640bf98118d3ebeb74660e22ed960ea7d3955a61edc99b1cb4fd",
+          "lexeme": {
+            "a": "stage42:lexeme:%5B%22%D0%91%D0%A2%D0%A1%20%D0%BF%D0%BE%D0%B4%20%D1%80%D0%B5%D0%B4.%20%D0%A1.%20%D0%90.%20%D0%9A%D1%83%D0%B7%D0%BD%D0%B5%D1%86%D0%BE%D0%B2%D0%B0%22%2C%22https%3A%2F%2Fterminy.info%2Frussian-language%2Fexplanatory-dictionary-kuznecova%2Fpan%22%2C%22consulted%3A2026-11-30%22%2C%22ru%22%2C%22ru-pan-title%22%2C%22article-reading%22%5D",
+            "b": "stage42:lexeme:%5B%22Wiktextract%22%2C%2298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%22%2C%22provided%20snapshot%2C%20date%20unknown%22%2C%22ru%22%2C%22264307%22%2C%22article%22%5D",
+            "expected": "same",
+            "before": "unresolved",
+            "decisionId": "ru-pan-title:264307:lexeme",
+            "after": "same"
+          },
+          "senses": [
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522%25D0%2591%25D0%25A2%25D0%25A1%2520%25D0%25BF%25D0%25BE%25D0%25B4%2520%25D1%2580%25D0%25B5%25D0%25B4.%2520%25D0%25A1.%2520%25D0%2590.%2520%25D0%259A%25D1%2583%25D0%25B7%25D0%25BD%25D0%25B5%25D1%2586%25D0%25BE%25D0%25B2%25D0%25B0%2522%252C%2522https%253A%252F%252Fterminy.info%252Frussian-language%252Fexplanatory-dictionary-kuznecova%252Fpan%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522ru%2522%252C%2522ru-pan-title%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522ru%2522%252C%2522264307%2522%252C%2522article%2522%255D%22%2C%22sense%3A0%22%5D",
+              "expected": "same",
+              "before": "unresolved",
+              "decisionId": "ru-pan-title:264307:sense:0",
+              "after": "same"
+            },
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522%25D0%2591%25D0%25A2%25D0%25A1%2520%25D0%25BF%25D0%25BE%25D0%25B4%2520%25D1%2580%25D0%25B5%25D0%25B4.%2520%25D0%25A1.%2520%25D0%2590.%2520%25D0%259A%25D1%2583%25D0%25B7%25D0%25BD%25D0%25B5%25D1%2586%25D0%25BE%25D0%25B2%25D0%25B0%2522%252C%2522https%253A%252F%252Fterminy.info%252Frussian-language%252Fexplanatory-dictionary-kuznecova%252Fpan%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522ru%2522%252C%2522ru-pan-title%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522ru%2522%252C%2522264307%2522%252C%2522article%2522%255D%22%2C%22sense%3A1%22%5D",
+              "expected": "different",
+              "before": "unresolved",
+              "decisionId": "ru-pan-title:264307:sense:1",
+              "after": "different"
+            }
+          ]
+        },
+        {
+          "line": 869265,
+          "rawSHA256": "104485dcab1dde61e6c85c0fb96126207ef67cb8ae82f8592183ca3afc0f3318",
+          "lexeme": {
+            "a": "stage42:lexeme:%5B%22%D0%91%D0%A2%D0%A1%20%D0%BF%D0%BE%D0%B4%20%D1%80%D0%B5%D0%B4.%20%D0%A1.%20%D0%90.%20%D0%9A%D1%83%D0%B7%D0%BD%D0%B5%D1%86%D0%BE%D0%B2%D0%B0%22%2C%22https%3A%2F%2Fterminy.info%2Frussian-language%2Fexplanatory-dictionary-kuznecova%2Fpan%22%2C%22consulted%3A2026-11-30%22%2C%22ru%22%2C%22ru-pan-title%22%2C%22article-reading%22%5D",
+            "b": "stage42:lexeme:%5B%22Wiktextract%22%2C%2298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%22%2C%22provided%20snapshot%2C%20date%20unknown%22%2C%22ru%22%2C%22869265%22%2C%22article%22%5D",
+            "expected": "different",
+            "before": "unresolved",
+            "decisionId": "ru-pan-title:869265:lexeme",
+            "after": "different"
+          },
+          "senses": [
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522%25D0%2591%25D0%25A2%25D0%25A1%2520%25D0%25BF%25D0%25BE%25D0%25B4%2520%25D1%2580%25D0%25B5%25D0%25B4.%2520%25D0%25A1.%2520%25D0%2590.%2520%25D0%259A%25D1%2583%25D0%25B7%25D0%25BD%25D0%25B5%25D1%2586%25D0%25BE%25D0%25B2%25D0%25B0%2522%252C%2522https%253A%252F%252Fterminy.info%252Frussian-language%252Fexplanatory-dictionary-kuznecova%252Fpan%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522ru%2522%252C%2522ru-pan-title%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522ru%2522%252C%2522869265%2522%252C%2522article%2522%255D%22%2C%22sense%3A0%22%5D",
+              "expected": "different",
+              "before": "unresolved",
+              "decisionId": "ru-pan-title:869265:sense:0",
+              "after": "different"
+            },
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522%25D0%2591%25D0%25A2%25D0%25A1%2520%25D0%25BF%25D0%25BE%25D0%25B4%2520%25D1%2580%25D0%25B5%25D0%25B4.%2520%25D0%25A1.%2520%25D0%2590.%2520%25D0%259A%25D1%2583%25D0%25B7%25D0%25BD%25D0%25B5%25D1%2586%25D0%25BE%25D0%25B2%25D0%25B0%2522%252C%2522https%253A%252F%252Fterminy.info%252Frussian-language%252Fexplanatory-dictionary-kuznecova%252Fpan%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522ru%2522%252C%2522ru-pan-title%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522ru%2522%252C%2522869265%2522%252C%2522article%2522%255D%22%2C%22sense%3A1%22%5D",
+              "expected": "different",
+              "before": "unresolved",
+              "decisionId": "ru-pan-title:869265:sense:1",
+              "after": "different"
+            }
+          ]
+        },
+        {
+          "line": 869266,
+          "rawSHA256": "1d5f5785b220a397b7abae4762b219487cb9aee754868851b4f8b3536167f31b",
+          "lexeme": {
+            "a": "stage42:lexeme:%5B%22%D0%91%D0%A2%D0%A1%20%D0%BF%D0%BE%D0%B4%20%D1%80%D0%B5%D0%B4.%20%D0%A1.%20%D0%90.%20%D0%9A%D1%83%D0%B7%D0%BD%D0%B5%D1%86%D0%BE%D0%B2%D0%B0%22%2C%22https%3A%2F%2Fterminy.info%2Frussian-language%2Fexplanatory-dictionary-kuznecova%2Fpan%22%2C%22consulted%3A2026-11-30%22%2C%22ru%22%2C%22ru-pan-title%22%2C%22article-reading%22%5D",
+            "b": "stage42:lexeme:%5B%22Wiktextract%22%2C%2298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%22%2C%22provided%20snapshot%2C%20date%20unknown%22%2C%22ru%22%2C%22869266%22%2C%22article%22%5D",
+            "expected": "different",
+            "before": "unresolved",
+            "decisionId": "ru-pan-title:869266:lexeme",
+            "after": "different"
+          },
+          "senses": [
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522%25D0%2591%25D0%25A2%25D0%25A1%2520%25D0%25BF%25D0%25BE%25D0%25B4%2520%25D1%2580%25D0%25B5%25D0%25B4.%2520%25D0%25A1.%2520%25D0%2590.%2520%25D0%259A%25D1%2583%25D0%25B7%25D0%25BD%25D0%25B5%25D1%2586%25D0%25BE%25D0%25B2%25D0%25B0%2522%252C%2522https%253A%252F%252Fterminy.info%252Frussian-language%252Fexplanatory-dictionary-kuznecova%252Fpan%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522ru%2522%252C%2522ru-pan-title%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522ru%2522%252C%2522869266%2522%252C%2522article%2522%255D%22%2C%22sense%3A0%22%5D",
+              "expected": "different",
+              "before": "unresolved",
+              "decisionId": "ru-pan-title:869266:sense:0",
+              "after": "different"
+            }
+          ]
+        },
+        {
+          "line": 869267,
+          "rawSHA256": "d99520777d5fe1c53644da3107f13fadb90ab88918d5fa15818c9d41ef4c7d77",
+          "lexeme": {
+            "a": "stage42:lexeme:%5B%22%D0%91%D0%A2%D0%A1%20%D0%BF%D0%BE%D0%B4%20%D1%80%D0%B5%D0%B4.%20%D0%A1.%20%D0%90.%20%D0%9A%D1%83%D0%B7%D0%BD%D0%B5%D1%86%D0%BE%D0%B2%D0%B0%22%2C%22https%3A%2F%2Fterminy.info%2Frussian-language%2Fexplanatory-dictionary-kuznecova%2Fpan%22%2C%22consulted%3A2026-11-30%22%2C%22ru%22%2C%22ru-pan-title%22%2C%22article-reading%22%5D",
+            "b": "stage42:lexeme:%5B%22Wiktextract%22%2C%2298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%22%2C%22provided%20snapshot%2C%20date%20unknown%22%2C%22ru%22%2C%22869267%22%2C%22article%22%5D",
+            "expected": "different",
+            "before": "unresolved",
+            "decisionId": "ru-pan-title:869267:lexeme",
+            "after": "different"
+          },
+          "senses": [
+            {
+              "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522%25D0%2591%25D0%25A2%25D0%25A1%2520%25D0%25BF%25D0%25BE%25D0%25B4%2520%25D1%2580%25D0%25B5%25D0%25B4.%2520%25D0%25A1.%2520%25D0%2590.%2520%25D0%259A%25D1%2583%25D0%25B7%25D0%25BD%25D0%25B5%25D1%2586%25D0%25BE%25D0%25B2%25D0%25B0%2522%252C%2522https%253A%252F%252Fterminy.info%252Frussian-language%252Fexplanatory-dictionary-kuznecova%252Fpan%2522%252C%2522consulted%253A2026-11-30%2522%252C%2522ru%2522%252C%2522ru-pan-title%2522%252C%2522article-reading%2522%255D%22%2C%22target%22%5D",
+              "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522ru%2522%252C%2522869267%2522%252C%2522article%2522%255D%22%2C%22sense%3A0%22%5D",
+              "expected": "different",
+              "before": "unresolved",
+              "decisionId": "ru-pan-title:869267:sense:0",
+              "after": "different"
+            }
+          ]
+        }
+      ],
+      "topRanks": {
+        "formal": {
+          "same": 1,
+          "different": 1,
+          "unresolved": 0
+        },
+        "context": {
+          "same": 1,
+          "different": 0,
+          "unresolved": 0
+        },
+        "dictionary": {
+          "same": 1,
+          "different": 2,
+          "unresolved": 0
+        },
+        "hybrid": {
+          "same": 1,
+          "different": 0,
+          "unresolved": 0
+        }
+      },
+      "archivedHeadLinks": [],
+      "newHeadStatus": "unresolved"
+    }
+  ],
+  "productionChanged": false,
+  "independentTestUsed": false
+}
