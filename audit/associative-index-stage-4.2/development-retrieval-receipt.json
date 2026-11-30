@@ -1,0 +1,2781 @@
+{
+  "version": "stage42-development-retrieval-receipt/1",
+  "commit": "e5af256b6c765ade2493821edf95382b70220513",
+  "runId": 46385570216,
+  "jobId": 141734917051,
+  "scope": "93 previously reviewed development diagnostics; not held-out; rank and retrieval only; no full source identity gold; reviewed subset selected after inspection, not representative",
+  "coverage": {
+    "en": {
+      "cases": 31,
+      "withCandidates": 31,
+      "candidates": 63,
+      "topRankTies": {
+        "formal": 7,
+        "context": 12,
+        "dictionary": 7,
+        "hybrid": 3
+      }
+    },
+    "de": {
+      "cases": 14,
+      "withCandidates": 8,
+      "candidates": 8,
+      "topRankTies": {
+        "formal": 0,
+        "context": 0,
+        "dictionary": 0,
+        "hybrid": 0
+      }
+    },
+    "fr": {
+      "cases": 9,
+      "withCandidates": 9,
+      "candidates": 12,
+      "topRankTies": {
+        "formal": 1,
+        "context": 0,
+        "dictionary": 1,
+        "hybrid": 0
+      }
+    },
+    "es": {
+      "cases": 15,
+      "withCandidates": 12,
+      "candidates": 12,
+      "topRankTies": {
+        "formal": 0,
+        "context": 0,
+        "dictionary": 0,
+        "hybrid": 0
+      }
+    },
+    "it": {
+      "cases": 13,
+      "withCandidates": 10,
+      "candidates": 12,
+      "topRankTies": {
+        "formal": 1,
+        "context": 1,
+        "dictionary": 1,
+        "hybrid": 1
+      }
+    },
+    "ru": {
+      "cases": 11,
+      "withCandidates": 7,
+      "candidates": 8,
+      "topRankTies": {
+        "formal": 1,
+        "context": 1,
+        "dictionary": 1,
+        "hybrid": 1
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "et32:case:001",
+      "language": "en",
+      "lemma": "son",
+      "candidates": [
+        {
+          "id": "EtymDB:1113812",
+          "nativeId": "224974",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1113812,
+            "lineEnd": 1113812
+          },
+          "ranks": {
+            "formal": 2,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 2
+          }
+        },
+        {
+          "id": "EtymDB:1123968",
+          "nativeId": "235411",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1123968,
+            "lineEnd": 1123968
+          },
+          "ranks": {
+            "formal": 2,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 2
+          }
+        },
+        {
+          "id": "EtymDB:833516",
+          "nativeId": "18047",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 833516,
+            "lineEnd": 833516
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:002",
+      "language": "en",
+      "lemma": "sonnet",
+      "candidates": [
+        {
+          "id": "EtymDB:1082760",
+          "nativeId": "204441",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1082760,
+            "lineEnd": 1082760
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:003",
+      "language": "en",
+      "lemma": "library",
+      "candidates": [
+        {
+          "id": "EtymDB:1714927",
+          "nativeId": "83063",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1714927,
+            "lineEnd": 1714927
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:004",
+      "language": "en",
+      "lemma": "liberty",
+      "candidates": [
+        {
+          "id": "EtymDB:1525741",
+          "nativeId": "64261",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1525741,
+            "lineEnd": 1525741
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 2,
+            "hybrid": 2
+          }
+        },
+        {
+          "id": "EtymDB:657267",
+          "nativeId": "1638552",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 657267,
+            "lineEnd": 657267
+          },
+          "ranks": {
+            "formal": 4,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        },
+        {
+          "id": "EtymDB:657268",
+          "nativeId": "1638553",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 657268,
+            "lineEnd": 657268
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 2,
+            "hybrid": 2
+          }
+        },
+        {
+          "id": "EtymDB:840450",
+          "nativeId": "181143",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 840450,
+            "lineEnd": 840450
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 2,
+            "hybrid": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:005",
+      "language": "en",
+      "lemma": "contact",
+      "candidates": [
+        {
+          "id": "EtymDB:213104",
+          "nativeId": "120864",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 213104,
+            "lineEnd": 213104
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:006",
+      "language": "en",
+      "lemma": "contact",
+      "candidates": [
+        {
+          "id": "EtymDB:213104",
+          "nativeId": "120864",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 213104,
+            "lineEnd": 213104
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:007",
+      "language": "en",
+      "lemma": "act",
+      "candidates": [
+        {
+          "id": "EtymDB:1110357",
+          "nativeId": "22137",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1110357,
+            "lineEnd": 1110357
+          },
+          "ranks": {
+            "formal": 5,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 5
+          }
+        },
+        {
+          "id": "EtymDB:1125223",
+          "nativeId": "236655",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1125223,
+            "lineEnd": 1125223
+          },
+          "ranks": {
+            "formal": 5,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 5
+          }
+        },
+        {
+          "id": "EtymDB:1257922",
+          "nativeId": "37451",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1257922,
+            "lineEnd": 1257922
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        },
+        {
+          "id": "EtymDB:1630527",
+          "nativeId": "745923",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1630527,
+            "lineEnd": 1630527
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        },
+        {
+          "id": "EtymDB:1727311",
+          "nativeId": "842887",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1727311,
+            "lineEnd": 1727311
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        },
+        {
+          "id": "EtymDB:316205",
+          "nativeId": "1308851",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 316205,
+            "lineEnd": 316205
+          },
+          "ranks": {
+            "formal": 5,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 5
+          }
+        },
+        {
+          "id": "EtymDB:656011",
+          "nativeId": "16373",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 656011,
+            "lineEnd": 656011
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:008",
+      "language": "en",
+      "lemma": "formic",
+      "candidates": [
+        {
+          "id": "EtymDB:1035412",
+          "nativeId": "1998841",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1035412,
+            "lineEnd": 1035412
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 2,
+            "hybrid": 2
+          }
+        },
+        {
+          "id": "EtymDB:1085094",
+          "nativeId": "204669",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1085094,
+            "lineEnd": 1085094
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        },
+        {
+          "id": "EtymDB:380881",
+          "nativeId": "137169",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 380881,
+            "lineEnd": 380881
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 2,
+            "hybrid": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:009",
+      "language": "en",
+      "lemma": "formal",
+      "candidates": [
+        {
+          "id": "EtymDB:521631",
+          "nativeId": "150720",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 521631,
+            "lineEnd": 521631
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:010",
+      "language": "en",
+      "lemma": "regal",
+      "candidates": [
+        {
+          "id": "EtymDB:705027",
+          "nativeId": "168317",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 705027,
+            "lineEnd": 705027
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:011",
+      "language": "en",
+      "lemma": "regulate",
+      "candidates": [
+        {
+          "id": "EtymDB:593067",
+          "nativeId": "157649",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 593067,
+            "lineEnd": 593067
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:012",
+      "language": "en",
+      "lemma": "deregulate",
+      "candidates": [
+        {
+          "id": "EtymDB:1295903",
+          "nativeId": "412425",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1295903,
+            "lineEnd": 1295903
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:013",
+      "language": "en",
+      "lemma": "deregulation",
+      "candidates": [
+        {
+          "id": "EtymDB:1214910",
+          "nativeId": "329727",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1214910,
+            "lineEnd": 1214910
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:014",
+      "language": "en",
+      "lemma": "animation",
+      "candidates": [
+        {
+          "id": "EtymDB:1328000",
+          "nativeId": "44477",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1328000,
+            "lineEnd": 1328000
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 2,
+            "hybrid": 2
+          }
+        },
+        {
+          "id": "EtymDB:1794386",
+          "nativeId": "90992",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1794386,
+            "lineEnd": 1794386
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        },
+        {
+          "id": "EtymDB:1863235",
+          "nativeId": "978411",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1863235,
+            "lineEnd": 1863235
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 2,
+            "hybrid": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:015",
+      "language": "en",
+      "lemma": "animator",
+      "candidates": [
+        {
+          "id": "EtymDB:1275666",
+          "nativeId": "392504",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1275666,
+            "lineEnd": 1275666
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:016",
+      "language": "en",
+      "lemma": "animal",
+      "candidates": [
+        {
+          "id": "EtymDB:528707",
+          "nativeId": "15141",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 528707,
+            "lineEnd": 528707
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        },
+        {
+          "id": "EtymDB:620494",
+          "nativeId": "1603014",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 620494,
+            "lineEnd": 620494
+          },
+          "ranks": {
+            "formal": 2,
+            "context": 1,
+            "dictionary": 2,
+            "hybrid": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:017",
+      "language": "en",
+      "lemma": "dent",
+      "candidates": [
+        {
+          "id": "EtymDB:57394",
+          "nativeId": "105626",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 57394,
+            "lineEnd": 57394
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        },
+        {
+          "id": "EtymDB:747698",
+          "nativeId": "1724053",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 747698,
+            "lineEnd": 747698
+          },
+          "ranks": {
+            "formal": 2,
+            "context": 1,
+            "dictionary": 2,
+            "hybrid": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:018",
+      "language": "en",
+      "lemma": "dental",
+      "candidates": [
+        {
+          "id": "EtymDB:24283",
+          "nativeId": "102382",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 24283,
+            "lineEnd": 24283
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:019",
+      "language": "en",
+      "lemma": "hand",
+      "candidates": [
+        {
+          "id": "EtymDB:1111015",
+          "nativeId": "222060",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1111015,
+            "lineEnd": 1111015
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 2,
+            "dictionary": 1,
+            "hybrid": 2
+          }
+        },
+        {
+          "id": "EtymDB:1350929",
+          "nativeId": "467686",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1350929,
+            "lineEnd": 1350929
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 2,
+            "dictionary": 1,
+            "hybrid": 2
+          }
+        },
+        {
+          "id": "EtymDB:1355261",
+          "nativeId": "472090",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1355261,
+            "lineEnd": 1355261
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 2,
+            "dictionary": 1,
+            "hybrid": 2
+          }
+        },
+        {
+          "id": "EtymDB:1717867",
+          "nativeId": "833493",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1717867,
+            "lineEnd": 1717867
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 2,
+            "dictionary": 1,
+            "hybrid": 2
+          }
+        },
+        {
+          "id": "EtymDB:478629",
+          "nativeId": "1465883",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 478629,
+            "lineEnd": 478629
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        },
+        {
+          "id": "EtymDB:522849",
+          "nativeId": "15084",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 522849,
+            "lineEnd": 522849
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 2,
+            "dictionary": 1,
+            "hybrid": 2
+          }
+        },
+        {
+          "id": "EtymDB:525019",
+          "nativeId": "15105",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 525019,
+            "lineEnd": 525019
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 2,
+            "dictionary": 1,
+            "hybrid": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:020",
+      "language": "en",
+      "lemma": "glove",
+      "candidates": [
+        {
+          "id": "EtymDB:199459",
+          "nativeId": "119526",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 199459,
+            "lineEnd": 199459
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:021",
+      "language": "en",
+      "lemma": "manual",
+      "candidates": [
+        {
+          "id": "EtymDB:1112117",
+          "nativeId": "223220",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1112117,
+            "lineEnd": 1112117
+          },
+          "ranks": {
+            "formal": 2,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 2
+          }
+        },
+        {
+          "id": "EtymDB:1590306",
+          "nativeId": "70654",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1590306,
+            "lineEnd": 1590306
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:022",
+      "language": "en",
+      "lemma": "manual",
+      "candidates": [
+        {
+          "id": "EtymDB:1112117",
+          "nativeId": "223220",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1112117,
+            "lineEnd": 1112117
+          },
+          "ranks": {
+            "formal": 2,
+            "context": 1,
+            "dictionary": 2,
+            "hybrid": 2
+          }
+        },
+        {
+          "id": "EtymDB:1590306",
+          "nativeId": "70654",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1590306,
+            "lineEnd": 1590306
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:023",
+      "language": "de",
+      "lemma": "Sohn",
+      "candidates": [
+        {
+          "id": "EtymDB:834979",
+          "nativeId": "18061",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 834979,
+            "lineEnd": 834979
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:024",
+      "language": "de",
+      "lemma": "Sonett",
+      "candidates": [
+        {
+          "id": "EtymDB:1460261",
+          "nativeId": "577576",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1460261,
+            "lineEnd": 1460261
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:025",
+      "language": "de",
+      "lemma": "Sonde",
+      "candidates": [
+        {
+          "id": "EtymDB:259957",
+          "nativeId": "1253902",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 259957,
+            "lineEnd": 259957
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:026",
+      "language": "de",
+      "lemma": "Sonant",
+      "candidates": []
+    },
+    {
+      "id": "et32:case:027",
+      "language": "de",
+      "lemma": "Salami",
+      "candidates": []
+    },
+    {
+      "id": "et32:case:028",
+      "language": "de",
+      "lemma": "Salamander",
+      "candidates": [
+        {
+          "id": "EtymDB:404393",
+          "nativeId": "1394224",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 404393,
+            "lineEnd": 404393
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:029",
+      "language": "fr",
+      "lemma": "son",
+      "candidates": [
+        {
+          "id": "EtymDB:1579234",
+          "nativeId": "695806",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1579234,
+            "lineEnd": 1579234
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:030",
+      "language": "fr",
+      "lemma": "sonore",
+      "candidates": [
+        {
+          "id": "EtymDB:1372913",
+          "nativeId": "490270",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1372913,
+            "lineEnd": 1372913
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:031",
+      "language": "fr",
+      "lemma": "sonnet",
+      "candidates": [
+        {
+          "id": "EtymDB:1082826",
+          "nativeId": "204447",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1082826,
+            "lineEnd": 1082826
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:032",
+      "language": "fr",
+      "lemma": "sonnerie",
+      "candidates": [
+        {
+          "id": "EtymDB:1699983",
+          "nativeId": "815684",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1699983,
+            "lineEnd": 1699983
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:033",
+      "language": "fr",
+      "lemma": "sale",
+      "candidates": [
+        {
+          "id": "EtymDB:1343348",
+          "nativeId": "460121",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1343348,
+            "lineEnd": 1343348
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        },
+        {
+          "id": "EtymDB:191166",
+          "nativeId": "1187139",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 191166,
+            "lineEnd": 191166
+          },
+          "ranks": {
+            "formal": 2,
+            "context": 2,
+            "dictionary": 2,
+            "hybrid": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:034",
+      "language": "fr",
+      "lemma": "saler",
+      "candidates": [
+        {
+          "id": "EtymDB:1151931",
+          "nativeId": "26486",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1151931,
+            "lineEnd": 1151931
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:035",
+      "language": "fr",
+      "lemma": "salière",
+      "candidates": [
+        {
+          "id": "EtymDB:1173167",
+          "nativeId": "286876",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1173167,
+            "lineEnd": 1173167
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:036",
+      "language": "es",
+      "lemma": "salir",
+      "candidates": [
+        {
+          "id": "EtymDB:1152035",
+          "nativeId": "26497",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1152035,
+            "lineEnd": 1152035
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:037",
+      "language": "es",
+      "lemma": "salar",
+      "candidates": [
+        {
+          "id": "EtymDB:583471",
+          "nativeId": "156724",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 583471,
+            "lineEnd": 583471
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:038",
+      "language": "es",
+      "lemma": "salero",
+      "candidates": []
+    },
+    {
+      "id": "et32:case:039",
+      "language": "es",
+      "lemma": "son",
+      "candidates": [
+        {
+          "id": "EtymDB:839799",
+          "nativeId": "18108",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 839799,
+            "lineEnd": 839799
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:040",
+      "language": "es",
+      "lemma": "ser",
+      "candidates": [
+        {
+          "id": "EtymDB:1250841",
+          "nativeId": "36707",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1250841,
+            "lineEnd": 1250841
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:041",
+      "language": "es",
+      "lemma": "sonoro",
+      "candidates": [
+        {
+          "id": "EtymDB:1372291",
+          "nativeId": "489658",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1372291,
+            "lineEnd": 1372291
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:042",
+      "language": "es",
+      "lemma": "soneto",
+      "candidates": [
+        {
+          "id": "EtymDB:1460660",
+          "nativeId": "577974",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1460660,
+            "lineEnd": 1460660
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:043",
+      "language": "es",
+      "lemma": "libro",
+      "candidates": [
+        {
+          "id": "EtymDB:1425943",
+          "nativeId": "54329",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1425943,
+            "lineEnd": 1425943
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:044",
+      "language": "es",
+      "lemma": "libertad",
+      "candidates": [
+        {
+          "id": "EtymDB:1613506",
+          "nativeId": "728909",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1613506,
+            "lineEnd": 1613506
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:045",
+      "language": "es",
+      "lemma": "panorama",
+      "candidates": []
+    },
+    {
+      "id": "et32:case:046",
+      "language": "es",
+      "lemma": "panadero",
+      "candidates": [
+        {
+          "id": "EtymDB:1451240",
+          "nativeId": "568621",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1451240,
+            "lineEnd": 1451240
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:047",
+      "language": "es",
+      "lemma": "fórmico",
+      "candidates": []
+    },
+    {
+      "id": "et32:case:048",
+      "language": "es",
+      "lemma": "formal",
+      "candidates": [
+        {
+          "id": "EtymDB:521738",
+          "nativeId": "150731",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 521738,
+            "lineEnd": 521738
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:049",
+      "language": "it",
+      "lemma": "salire",
+      "candidates": [
+        {
+          "id": "EtymDB:832037",
+          "nativeId": "180326",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 832037,
+            "lineEnd": 832037
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:050",
+      "language": "it",
+      "lemma": "salare",
+      "candidates": [
+        {
+          "id": "EtymDB:1123353",
+          "nativeId": "234778",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1123353,
+            "lineEnd": 1123353
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:051",
+      "language": "it",
+      "lemma": "salame",
+      "candidates": [
+        {
+          "id": "EtymDB:1251120",
+          "nativeId": "367371",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1251120,
+            "lineEnd": 1251120
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        },
+        {
+          "id": "EtymDB:642543",
+          "nativeId": "162430",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 642543,
+            "lineEnd": 642543
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        },
+        {
+          "id": "EtymDB:642621",
+          "nativeId": "162438",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 642621,
+            "lineEnd": 642621
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 3,
+            "hybrid": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:052",
+      "language": "it",
+      "lemma": "sonno",
+      "candidates": [
+        {
+          "id": "EtymDB:1122752",
+          "nativeId": "234161",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1122752,
+            "lineEnd": 1122752
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:053",
+      "language": "it",
+      "lemma": "sonoro",
+      "candidates": [
+        {
+          "id": "EtymDB:1372289",
+          "nativeId": "489656",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1372289,
+            "lineEnd": 1372289
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:054",
+      "language": "it",
+      "lemma": "sonetto",
+      "candidates": [
+        {
+          "id": "EtymDB:1082782",
+          "nativeId": "204443",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1082782,
+            "lineEnd": 1082782
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:055",
+      "language": "it",
+      "lemma": "panorama",
+      "candidates": []
+    },
+    {
+      "id": "et32:case:056",
+      "language": "it",
+      "lemma": "panare",
+      "candidates": []
+    },
+    {
+      "id": "et32:case:057",
+      "language": "it",
+      "lemma": "libro",
+      "candidates": [
+        {
+          "id": "EtymDB:1006091",
+          "nativeId": "197080",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1006091,
+            "lineEnd": 1006091
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:058",
+      "language": "it",
+      "lemma": "libertà",
+      "candidates": [
+        {
+          "id": "EtymDB:836214",
+          "nativeId": "180729",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 836214,
+            "lineEnd": 836214
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:059",
+      "language": "ru",
+      "lemma": "сон",
+      "candidates": [
+        {
+          "id": "Vasmer:13159",
+          "nativeId": null,
+          "locator": {
+            "artifactSha256": "1ed5e4c0232d2370597a793cd6f763acd50846d132aecc3058349ba460f127e7",
+            "line": 13159,
+            "lineEnd": 13159,
+            "pages": "3,716-717"
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:060",
+      "language": "ru",
+      "lemma": "сонорный",
+      "candidates": []
+    },
+    {
+      "id": "et32:case:061",
+      "language": "ru",
+      "lemma": "сонет",
+      "candidates": [
+        {
+          "id": "Vasmer:13162",
+          "nativeId": null,
+          "locator": {
+            "artifactSha256": "1ed5e4c0232d2370597a793cd6f763acd50846d132aecc3058349ba460f127e7",
+            "line": 13162,
+            "lineEnd": 13162,
+            "pages": "3,717"
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:062",
+      "language": "ru",
+      "lemma": "сонант",
+      "candidates": []
+    },
+    {
+      "id": "et32:case:063",
+      "language": "ru",
+      "lemma": "пан",
+      "candidates": [
+        {
+          "id": "Vasmer:9664",
+          "nativeId": null,
+          "locator": {
+            "artifactSha256": "1ed5e4c0232d2370597a793cd6f763acd50846d132aecc3058349ba460f127e7",
+            "line": 9664,
+            "lineEnd": 9664,
+            "pages": "3,195-196"
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        },
+        {
+          "id": "Vasmer:9665",
+          "nativeId": null,
+          "locator": {
+            "artifactSha256": "1ed5e4c0232d2370597a793cd6f763acd50846d132aecc3058349ba460f127e7",
+            "line": 9665,
+            "lineEnd": 9665,
+            "pages": "3,196"
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:064",
+      "language": "ru",
+      "lemma": "панировать",
+      "candidates": []
+    },
+    {
+      "id": "et32:case:065",
+      "language": "de",
+      "lemma": "Sonntag",
+      "candidates": [
+        {
+          "id": "EtymDB:1678399",
+          "nativeId": "794",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1678399,
+            "lineEnd": 1678399
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:066",
+      "language": "de",
+      "lemma": "Formal",
+      "candidates": []
+    },
+    {
+      "id": "et32:case:067",
+      "language": "de",
+      "lemma": "formal",
+      "candidates": []
+    },
+    {
+      "id": "et32:case:068",
+      "language": "de",
+      "lemma": "Salafismus",
+      "candidates": []
+    },
+    {
+      "id": "et32:case:069",
+      "language": "de",
+      "lemma": "Maniküre",
+      "candidates": []
+    },
+    {
+      "id": "et32:case:070",
+      "language": "de",
+      "lemma": "Saline",
+      "candidates": [
+        {
+          "id": "EtymDB:280564",
+          "nativeId": "1274152",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 280564,
+            "lineEnd": 280564
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:071",
+      "language": "it",
+      "lemma": "salatura",
+      "candidates": []
+    },
+    {
+      "id": "et32:case:072",
+      "language": "en",
+      "lemma": "manually",
+      "candidates": [
+        {
+          "id": "EtymDB:1126723",
+          "nativeId": "238218",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1126723,
+            "lineEnd": 1126723
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:073",
+      "language": "ru",
+      "lemma": "паника",
+      "candidates": [
+        {
+          "id": "Vasmer:9677",
+          "nativeId": null,
+          "locator": {
+            "artifactSha256": "1ed5e4c0232d2370597a793cd6f763acd50846d132aecc3058349ba460f127e7",
+            "line": 9677,
+            "lineEnd": 9677,
+            "pages": "3,197"
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:074",
+      "language": "ru",
+      "lemma": "салат",
+      "candidates": [
+        {
+          "id": "Vasmer:12187",
+          "nativeId": null,
+          "locator": {
+            "artifactSha256": "1ed5e4c0232d2370597a793cd6f763acd50846d132aecc3058349ba460f127e7",
+            "line": 12187,
+            "lineEnd": 12187,
+            "pages": "3,549"
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:075",
+      "language": "ru",
+      "lemma": "салют",
+      "candidates": [
+        {
+          "id": "Vasmer:12206",
+          "nativeId": null,
+          "locator": {
+            "artifactSha256": "1ed5e4c0232d2370597a793cd6f763acd50846d132aecc3058349ba460f127e7",
+            "line": 12206,
+            "lineEnd": 12206,
+            "pages": "3,551"
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:076",
+      "language": "en",
+      "lemma": "audit",
+      "candidates": [
+        {
+          "id": "EtymDB:361181",
+          "nativeId": "135271",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 361181,
+            "lineEnd": 361181
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:077",
+      "language": "en",
+      "lemma": "audacious",
+      "candidates": [
+        {
+          "id": "EtymDB:1067838",
+          "nativeId": "202982",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1067838,
+            "lineEnd": 1067838
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:078",
+      "language": "en",
+      "lemma": "mortal",
+      "candidates": [
+        {
+          "id": "EtymDB:237547",
+          "nativeId": "123239",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 237547,
+            "lineEnd": 237547
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:079",
+      "language": "en",
+      "lemma": "morale",
+      "candidates": [
+        {
+          "id": "EtymDB:1177382",
+          "nativeId": "291124",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1177382,
+            "lineEnd": 1177382
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:080",
+      "language": "de",
+      "lemma": "Pedal",
+      "candidates": [
+        {
+          "id": "EtymDB:1495936",
+          "nativeId": "612890",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1495936,
+            "lineEnd": 1495936
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:081",
+      "language": "de",
+      "lemma": "Pädagogik",
+      "candidates": [
+        {
+          "id": "EtymDB:632156",
+          "nativeId": "1614228",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 632156,
+            "lineEnd": 632156
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:082",
+      "language": "fr",
+      "lemma": "fer",
+      "candidates": [
+        {
+          "id": "EtymDB:1416600",
+          "nativeId": "533922",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1416600,
+            "lineEnd": 1416600
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:083",
+      "language": "fr",
+      "lemma": "fermer",
+      "candidates": [
+        {
+          "id": "EtymDB:145548",
+          "nativeId": "1142793",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 145548,
+            "lineEnd": 145548
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 2,
+            "dictionary": 1,
+            "hybrid": 2
+          }
+        },
+        {
+          "id": "EtymDB:1728333",
+          "nativeId": "843929",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1728333,
+            "lineEnd": 1728333
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        },
+        {
+          "id": "EtymDB:379501",
+          "nativeId": "137038",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 379501,
+            "lineEnd": 379501
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 2,
+            "dictionary": 1,
+            "hybrid": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:084",
+      "language": "es",
+      "lemma": "fluir",
+      "candidates": [
+        {
+          "id": "EtymDB:1124474",
+          "nativeId": "235920",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1124474,
+            "lineEnd": 1124474
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:085",
+      "language": "es",
+      "lemma": "flor",
+      "candidates": [
+        {
+          "id": "EtymDB:1281077",
+          "nativeId": "397994",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1281077,
+            "lineEnd": 1281077
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:086",
+      "language": "it",
+      "lemma": "civile",
+      "candidates": [
+        {
+          "id": "EtymDB:1271254",
+          "nativeId": "387968",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1271254,
+            "lineEnd": 1271254
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:087",
+      "language": "it",
+      "lemma": "civetta",
+      "candidates": [
+        {
+          "id": "EtymDB:369058",
+          "nativeId": "136030",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 369058,
+            "lineEnd": 369058
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:088",
+      "language": "ru",
+      "lemma": "вокальный",
+      "candidates": []
+    },
+    {
+      "id": "et32:case:089",
+      "language": "ru",
+      "lemma": "вокзал",
+      "candidates": [
+        {
+          "id": "Vasmer:2158",
+          "nativeId": null,
+          "locator": {
+            "artifactSha256": "1ed5e4c0232d2370597a793cd6f763acd50846d132aecc3058349ba460f127e7",
+            "line": 2158,
+            "lineEnd": 2158,
+            "pages": "1,335"
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:090",
+      "language": "en",
+      "lemma": "free",
+      "candidates": [
+        {
+          "id": "EtymDB:1273222",
+          "nativeId": "39",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1273222,
+            "lineEnd": 1273222
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        },
+        {
+          "id": "EtymDB:1688253",
+          "nativeId": "803912",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1688253,
+            "lineEnd": 1688253
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        },
+        {
+          "id": "EtymDB:1784316",
+          "nativeId": "9",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1784316,
+            "lineEnd": 1784316
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        },
+        {
+          "id": "EtymDB:749729",
+          "nativeId": "1725984",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 749729,
+            "lineEnd": 749729
+          },
+          "ranks": {
+            "formal": 4,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:091",
+      "language": "en",
+      "lemma": "death",
+      "candidates": [
+        {
+          "id": "EtymDB:1110056",
+          "nativeId": "221061",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1110056,
+            "lineEnd": 1110056
+          },
+          "ranks": {
+            "formal": 2,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 2
+          }
+        },
+        {
+          "id": "EtymDB:1282836",
+          "nativeId": "39977",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1282836,
+            "lineEnd": 1282836
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:092",
+      "language": "en",
+      "lemma": "bread",
+      "candidates": [
+        {
+          "id": "EtymDB:1224797",
+          "nativeId": "33998",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1224797,
+            "lineEnd": 1224797
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        },
+        {
+          "id": "EtymDB:1774895",
+          "nativeId": "89055",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1774895,
+            "lineEnd": 1774895
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        },
+        {
+          "id": "EtymDB:1856127",
+          "nativeId": "971342",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1856127,
+            "lineEnd": 1856127
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        },
+        {
+          "id": "EtymDB:1868625",
+          "nativeId": "983654",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 1868625,
+            "lineEnd": 1868625
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "et32:case:093",
+      "language": "en",
+      "lemma": "pantry",
+      "candidates": [
+        {
+          "id": "EtymDB:884193",
+          "nativeId": "185344",
+          "locator": {
+            "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+            "line": 884193,
+            "lineEnd": 884193
+          },
+          "ranks": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        }
+      ]
+    }
+  ],
+  "readingDiagnostics": [
+    {
+      "caseId": "et32:case:008",
+      "candidateId": "EtymDB:1035412",
+      "nativeId": "1998841",
+      "language": "en",
+      "lemma": "formic",
+      "label": "reading_incompatible",
+      "evidenceRef": "en-formic",
+      "reason": "Prairie hawk is not the chemical adjective reading.",
+      "locator": {
+        "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+        "line": 1035412,
+        "lineEnd": 1035412
+      },
+      "ranks": {
+        "formal": 1,
+        "context": 1,
+        "dictionary": 2,
+        "hybrid": 2
+      }
+    },
+    {
+      "caseId": "et32:case:008",
+      "candidateId": "EtymDB:1085094",
+      "nativeId": "204669",
+      "language": "en",
+      "lemma": "formic",
+      "label": "branch_compatible",
+      "evidenceRef": "en-formic",
+      "reason": "Latin formica is the documented branch; source lacks a gloss for this exact reading.",
+      "locator": {
+        "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+        "line": 1085094,
+        "lineEnd": 1085094
+      },
+      "ranks": {
+        "formal": 1,
+        "context": 1,
+        "dictionary": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "caseId": "et32:case:023",
+      "candidateId": "EtymDB:834979",
+      "nativeId": "18061",
+      "language": "de",
+      "lemma": "Sohn",
+      "label": "reading_compatible",
+      "evidenceRef": "de-sohn",
+      "reason": "Translation son and documented Germanic cognate forms support the male-child reading.",
+      "locator": {
+        "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+        "line": 834979,
+        "lineEnd": 834979
+      },
+      "ranks": {
+        "formal": 1,
+        "context": 1,
+        "dictionary": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "caseId": "et32:case:029",
+      "candidateId": "EtymDB:1579234",
+      "nativeId": "695806",
+      "language": "fr",
+      "lemma": "son",
+      "label": "reading_incompatible",
+      "evidenceRef": "fr-son",
+      "reason": "The supplied translation bran does not designate the possessive reading.",
+      "locator": {
+        "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+        "line": 1579234,
+        "lineEnd": 1579234
+      },
+      "ranks": {
+        "formal": 1,
+        "context": 1,
+        "dictionary": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "caseId": "et32:case:033",
+      "candidateId": "EtymDB:1343348",
+      "nativeId": "460121",
+      "language": "fr",
+      "lemma": "sale",
+      "label": "reading_compatible",
+      "evidenceRef": "fr-sale",
+      "reason": "Dirty is the documented reading.",
+      "locator": {
+        "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+        "line": 1343348,
+        "lineEnd": 1343348
+      },
+      "ranks": {
+        "formal": 1,
+        "context": 1,
+        "dictionary": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "caseId": "et32:case:043",
+      "candidateId": "EtymDB:1425943",
+      "nativeId": "54329",
+      "language": "es",
+      "lemma": "libro",
+      "label": "reading_compatible",
+      "evidenceRef": "es-libro",
+      "reason": "Book with Latin liber branch.",
+      "locator": {
+        "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+        "line": 1425943,
+        "lineEnd": 1425943
+      },
+      "ranks": {
+        "formal": 1,
+        "context": 1,
+        "dictionary": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "caseId": "et32:case:051",
+      "candidateId": "EtymDB:642543",
+      "nativeId": "162430",
+      "language": "it",
+      "lemma": "salame",
+      "label": "reading_compatible",
+      "evidenceRef": "it-salame",
+      "reason": "Salami and documented salt branch.",
+      "locator": {
+        "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+        "line": 642543,
+        "lineEnd": 642543
+      },
+      "ranks": {
+        "formal": 1,
+        "context": 1,
+        "dictionary": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "caseId": "et32:case:052",
+      "candidateId": "EtymDB:1122752",
+      "nativeId": "234161",
+      "language": "it",
+      "lemma": "sonno",
+      "label": "reading_compatible",
+      "evidenceRef": "it-sonno",
+      "reason": "Sleep with Latin somnus branch.",
+      "locator": {
+        "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+        "line": 1122752,
+        "lineEnd": 1122752
+      },
+      "ranks": {
+        "formal": 1,
+        "context": 1,
+        "dictionary": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "caseId": "et32:case:057",
+      "candidateId": "EtymDB:1006091",
+      "nativeId": "197080",
+      "language": "it",
+      "lemma": "libro",
+      "label": "reading_compatible",
+      "evidenceRef": "it-libro",
+      "reason": "Book; two Latin homographic parents retained, exact branch resolution not granted.",
+      "locator": {
+        "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+        "line": 1006091,
+        "lineEnd": 1006091
+      },
+      "ranks": {
+        "formal": 1,
+        "context": 1,
+        "dictionary": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "caseId": "et32:case:082",
+      "candidateId": "EtymDB:1416600",
+      "nativeId": "533922",
+      "language": "fr",
+      "lemma": "fer",
+      "label": "reading_compatible",
+      "evidenceRef": "fr-fer",
+      "reason": "Iron is the reviewed reading.",
+      "locator": {
+        "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+        "line": 1416600,
+        "lineEnd": 1416600
+      },
+      "ranks": {
+        "formal": 1,
+        "context": 1,
+        "dictionary": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "caseId": "et32:case:083",
+      "candidateId": "EtymDB:1728333",
+      "nativeId": "843929",
+      "language": "fr",
+      "lemma": "fermer",
+      "label": "reading_compatible",
+      "evidenceRef": "fr-fermer",
+      "reason": "Close/shut is the reviewed modern reading; no automatic equivalence to the branch-only record.",
+      "locator": {
+        "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+        "line": 1728333,
+        "lineEnd": 1728333
+      },
+      "ranks": {
+        "formal": 1,
+        "context": 1,
+        "dictionary": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "caseId": "et32:case:083",
+      "candidateId": "EtymDB:379501",
+      "nativeId": "137038",
+      "language": "fr",
+      "lemma": "fermer",
+      "label": "branch_compatible",
+      "evidenceRef": "fr-fermer",
+      "reason": "Latin firmāre matches documented etymology; missing gloss, reading remains unresolved.",
+      "locator": {
+        "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+        "line": 379501,
+        "lineEnd": 379501
+      },
+      "ranks": {
+        "formal": 1,
+        "context": 2,
+        "dictionary": 1,
+        "hybrid": 2
+      }
+    },
+    {
+      "caseId": "et32:case:085",
+      "candidateId": "EtymDB:1281077",
+      "nativeId": "397994",
+      "language": "es",
+      "lemma": "flor",
+      "label": "reading_compatible",
+      "evidenceRef": "es-flor",
+      "reason": "Flower matches the documented reading.",
+      "locator": {
+        "artifactSha256": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+        "line": 1281077,
+        "lineEnd": 1281077
+      },
+      "ranks": {
+        "formal": 1,
+        "context": 1,
+        "dictionary": 1,
+        "hybrid": 1
+      }
+    }
+  ],
+  "score": {
+    "formal": {
+      "reading_compatible": {
+        "n": 9,
+        "topRankIncludingTies": 9
+      },
+      "reading_incompatible": {
+        "n": 2,
+        "topRankIncludingTies": 2
+      },
+      "branch_compatible": {
+        "n": 2,
+        "topRankIncludingTies": 2
+      }
+    },
+    "context": {
+      "reading_compatible": {
+        "n": 9,
+        "topRankIncludingTies": 9
+      },
+      "reading_incompatible": {
+        "n": 2,
+        "topRankIncludingTies": 2
+      },
+      "branch_compatible": {
+        "n": 2,
+        "topRankIncludingTies": 1
+      }
+    },
+    "dictionary": {
+      "reading_compatible": {
+        "n": 9,
+        "topRankIncludingTies": 9
+      },
+      "reading_incompatible": {
+        "n": 2,
+        "topRankIncludingTies": 1
+      },
+      "branch_compatible": {
+        "n": 2,
+        "topRankIncludingTies": 2
+      }
+    },
+    "hybrid": {
+      "reading_compatible": {
+        "n": 9,
+        "topRankIncludingTies": 9
+      },
+      "reading_incompatible": {
+        "n": 2,
+        "topRankIncludingTies": 1
+      },
+      "branch_compatible": {
+        "n": 2,
+        "topRankIncludingTies": 1
+      }
+    }
+  },
+  "scientificMetrics": null,
+  "independentTest": false,
+  "productionChanged": false
+}
