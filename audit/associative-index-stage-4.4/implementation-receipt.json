@@ -1,0 +1,1634 @@
+{
+  "schema": "interal-stage44-implementation-receipt/1",
+  "implementationCommit": "e1d7b43e2c7b16958257b6079db2a204ac71d4b8",
+  "baseline": "e924caed1e6944ef286ecb15d41b916214033267",
+  "scope": "stage 4.4 engineering implementation; open documentary development diagnostics, not independent gold",
+  "diagnostic": {
+    "overall": {
+      "total": 93,
+      "labeled": 90,
+      "unresolvedReference": 3,
+      "statuses": {
+        "different_branch": 36,
+        "confirmed": 54,
+        "unresolved": 3
+      },
+      "methods": {
+        "formal": {
+          "tp": 46,
+          "fp": 22,
+          "fn": 8,
+          "tn": 14,
+          "precision": 0.6764705882352942,
+          "recall": 0.8518518518518519,
+          "decisionCoverage": 1,
+          "abstained": 0
+        },
+        "morphology": {
+          "tp": 54,
+          "fp": 21,
+          "fn": 0,
+          "tn": 15,
+          "precision": 0.72,
+          "recall": 1,
+          "decisionCoverage": 1,
+          "abstained": 0
+        },
+        "historical": {
+          "tp": 54,
+          "fp": 0,
+          "fn": 0,
+          "tn": 36,
+          "precision": 1,
+          "recall": 1,
+          "decisionCoverage": 1,
+          "abstained": 0
+        },
+        "hybrid": {
+          "tp": 54,
+          "fp": 0,
+          "fn": 0,
+          "tn": 36,
+          "precision": 1,
+          "recall": 1,
+          "decisionCoverage": 1,
+          "abstained": 0
+        }
+      },
+      "localizedPositive": 54,
+      "positiveReference": 54,
+      "allomorphs": {
+        "reference": 22,
+        "confirmed": 22
+      }
+    },
+    "byLanguage": {
+      "en": {
+        "total": 31,
+        "labeled": 30,
+        "unresolvedReference": 1,
+        "statuses": {
+          "different_branch": 12,
+          "confirmed": 18,
+          "unresolved": 1
+        },
+        "methods": {
+          "formal": {
+            "tp": 16,
+            "fp": 6,
+            "fn": 2,
+            "tn": 6,
+            "precision": 0.7272727272727273,
+            "recall": 0.8888888888888888,
+            "decisionCoverage": 1,
+            "abstained": 0
+          },
+          "morphology": {
+            "tp": 18,
+            "fp": 10,
+            "fn": 0,
+            "tn": 2,
+            "precision": 0.6428571428571429,
+            "recall": 1,
+            "decisionCoverage": 1,
+            "abstained": 0
+          },
+          "historical": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0,
+            "tn": 12,
+            "precision": 1,
+            "recall": 1,
+            "decisionCoverage": 1,
+            "abstained": 0
+          },
+          "hybrid": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0,
+            "tn": 12,
+            "precision": 1,
+            "recall": 1,
+            "decisionCoverage": 1,
+            "abstained": 0
+          }
+        },
+        "localizedPositive": 18,
+        "positiveReference": 18,
+        "allomorphs": {
+          "reference": 12,
+          "confirmed": 12
+        }
+      },
+      "de": {
+        "total": 14,
+        "labeled": 12,
+        "unresolvedReference": 2,
+        "statuses": {
+          "different_branch": 5,
+          "confirmed": 7,
+          "unresolved": 2
+        },
+        "methods": {
+          "formal": {
+            "tp": 7,
+            "fp": 3,
+            "fn": 0,
+            "tn": 2,
+            "precision": 0.7,
+            "recall": 1,
+            "decisionCoverage": 1,
+            "abstained": 0
+          },
+          "morphology": {
+            "tp": 7,
+            "fp": 1,
+            "fn": 0,
+            "tn": 4,
+            "precision": 0.875,
+            "recall": 1,
+            "decisionCoverage": 1,
+            "abstained": 0
+          },
+          "historical": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": 1,
+            "recall": 1,
+            "decisionCoverage": 1,
+            "abstained": 0
+          },
+          "hybrid": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": 1,
+            "recall": 1,
+            "decisionCoverage": 1,
+            "abstained": 0
+          }
+        },
+        "localizedPositive": 7,
+        "positiveReference": 7,
+        "allomorphs": {
+          "reference": 5,
+          "confirmed": 5
+        }
+      },
+      "fr": {
+        "total": 9,
+        "labeled": 9,
+        "unresolvedReference": 0,
+        "statuses": {
+          "different_branch": 3,
+          "confirmed": 6
+        },
+        "methods": {
+          "formal": {
+            "tp": 6,
+            "fp": 3,
+            "fn": 0,
+            "tn": 0,
+            "precision": 0.6666666666666666,
+            "recall": 1,
+            "decisionCoverage": 1,
+            "abstained": 0
+          },
+          "morphology": {
+            "tp": 6,
+            "fp": 2,
+            "fn": 0,
+            "tn": 1,
+            "precision": 0.75,
+            "recall": 1,
+            "decisionCoverage": 1,
+            "abstained": 0
+          },
+          "historical": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "tn": 3,
+            "precision": 1,
+            "recall": 1,
+            "decisionCoverage": 1,
+            "abstained": 0
+          },
+          "hybrid": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "tn": 3,
+            "precision": 1,
+            "recall": 1,
+            "decisionCoverage": 1,
+            "abstained": 0
+          }
+        },
+        "localizedPositive": 6,
+        "positiveReference": 6,
+        "allomorphs": {
+          "reference": 3,
+          "confirmed": 3
+        }
+      },
+      "es": {
+        "total": 15,
+        "labeled": 15,
+        "unresolvedReference": 0,
+        "statuses": {
+          "different_branch": 6,
+          "confirmed": 9
+        },
+        "methods": {
+          "formal": {
+            "tp": 9,
+            "fp": 5,
+            "fn": 0,
+            "tn": 1,
+            "precision": 0.6428571428571429,
+            "recall": 1,
+            "decisionCoverage": 1,
+            "abstained": 0
+          },
+          "morphology": {
+            "tp": 9,
+            "fp": 3,
+            "fn": 0,
+            "tn": 3,
+            "precision": 0.75,
+            "recall": 1,
+            "decisionCoverage": 1,
+            "abstained": 0
+          },
+          "historical": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "tn": 6,
+            "precision": 1,
+            "recall": 1,
+            "decisionCoverage": 1,
+            "abstained": 0
+          },
+          "hybrid": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "tn": 6,
+            "precision": 1,
+            "recall": 1,
+            "decisionCoverage": 1,
+            "abstained": 0
+          }
+        },
+        "localizedPositive": 9,
+        "positiveReference": 9,
+        "allomorphs": {
+          "reference": 6,
+          "confirmed": 6
+        }
+      },
+      "it": {
+        "total": 13,
+        "labeled": 13,
+        "unresolvedReference": 0,
+        "statuses": {
+          "different_branch": 5,
+          "confirmed": 8
+        },
+        "methods": {
+          "formal": {
+            "tp": 8,
+            "fp": 5,
+            "fn": 0,
+            "tn": 0,
+            "precision": 0.6153846153846154,
+            "recall": 1,
+            "decisionCoverage": 1,
+            "abstained": 0
+          },
+          "morphology": {
+            "tp": 8,
+            "fp": 2,
+            "fn": 0,
+            "tn": 3,
+            "precision": 0.8,
+            "recall": 1,
+            "decisionCoverage": 1,
+            "abstained": 0
+          },
+          "historical": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": 1,
+            "recall": 1,
+            "decisionCoverage": 1,
+            "abstained": 0
+          },
+          "hybrid": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": 1,
+            "recall": 1,
+            "decisionCoverage": 1,
+            "abstained": 0
+          }
+        },
+        "localizedPositive": 8,
+        "positiveReference": 8,
+        "allomorphs": {
+          "reference": 5,
+          "confirmed": 5
+        }
+      },
+      "ru": {
+        "total": 11,
+        "labeled": 11,
+        "unresolvedReference": 0,
+        "statuses": {
+          "different_branch": 5,
+          "confirmed": 6
+        },
+        "methods": {
+          "formal": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 6,
+            "tn": 5,
+            "precision": null,
+            "recall": 0,
+            "decisionCoverage": 1,
+            "abstained": 0
+          },
+          "morphology": {
+            "tp": 6,
+            "fp": 3,
+            "fn": 0,
+            "tn": 2,
+            "precision": 0.6666666666666666,
+            "recall": 1,
+            "decisionCoverage": 1,
+            "abstained": 0
+          },
+          "historical": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": 1,
+            "recall": 1,
+            "decisionCoverage": 1,
+            "abstained": 0
+          },
+          "hybrid": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "precision": 1,
+            "recall": 1,
+            "decisionCoverage": 1,
+            "abstained": 0
+          }
+        },
+        "localizedPositive": 6,
+        "positiveReference": 6,
+        "allomorphs": {
+          "reference": 4,
+          "confirmed": 4
+        }
+      }
+    },
+    "statusRows": [
+      [
+        "et32:case:001",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:002",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:003",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:004",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:005",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:006",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:007",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:008",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:009",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:010",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:011",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:012",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:013",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:014",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:015",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:016",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:017",
+        "unresolved",
+        "unresolved"
+      ],
+      [
+        "et32:case:018",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:019",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:020",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:021",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:022",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:023",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:024",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:025",
+        "unresolved",
+        "unresolved"
+      ],
+      [
+        "et32:case:026",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:027",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:028",
+        "unresolved",
+        "unresolved"
+      ],
+      [
+        "et32:case:029",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:030",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:031",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:032",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:033",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:034",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:035",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:036",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:037",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:038",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:039",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:040",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:041",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:042",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:043",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:044",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:045",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:046",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:047",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:048",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:049",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:050",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:051",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:052",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:053",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:054",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:055",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:056",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:057",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:058",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:059",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:060",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:061",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:062",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:063",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:064",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:065",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:066",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:067",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:068",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:069",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:070",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:071",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:072",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:073",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:074",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:075",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:076",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:077",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:078",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:079",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:080",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:081",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:082",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:083",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:084",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:085",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:086",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:087",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:088",
+        "confirmed",
+        "admissible"
+      ],
+      [
+        "et32:case:089",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:090",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:091",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:092",
+        "different_branch",
+        "inadmissible"
+      ],
+      [
+        "et32:case:093",
+        "confirmed",
+        "admissible"
+      ]
+    ],
+    "reportSHA256": "6e2cd73e977fec63902fb4db8d07f15b7d0b935350a89196fa654354235861e3",
+    "annotationDigest": "4647f73f6fd434bada8f79b8bafded7248d5c0c19466d255a25c63f3bccb2bf0",
+    "identityFingerprint": "cea0882395016b98b8c47ca3afbe7428dcc0bb06faee28f820a5a26a0205bf55",
+    "graphFingerprint": "a72a2f85b0f353b73f8d161f18a90bb17ea7bc7b546df828b6351b85c5f3422d"
+  },
+  "unified": {
+    "schema": "interal-stage44-unified/1",
+    "scope": "documentary development only",
+    "counts": {
+      "confirmed": 67,
+      "rejected": 41,
+      "pending": 6
+    },
+    "sourceDecisions": 117,
+    "identityObservations": 117,
+    "explicitIdentityCrosswalks": [
+      {
+        "id": "stage44:crosswalk:lexeme:en-act",
+        "type": "same_lexeme",
+        "a": "stage42:lexeme:%5B%22stage4.4-review%22%2C%22stage44-reviews-v1%22%2C%22stage44-reviews-v1%22%2C%22en%22%2C%22en-act%22%2C%22entry%22%5D",
+        "b": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A007%22%2C%22entry%22%5D",
+        "reviewer": "Stage 4.4 documentary identity crosswalk",
+        "rationale": "Both dictionary controls identify the English noun in the deed/performed act reading.",
+        "evidenceIds": [
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage4.4-review%2522%252C%2522stage44-reviews-v1%2522%252C%2522stage44-reviews-v1%2522%252C%2522en%2522%252C%2522en-act%2522%252C%2522entry%2522%255D%22%5D",
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A007%2522%252C%2522entry%2522%255D%22%5D"
+        ]
+      },
+      {
+        "id": "stage44:crosswalk:sense:en-act",
+        "type": "same_sense",
+        "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage4.4-review%2522%252C%2522stage44-reviews-v1%2522%252C%2522stage44-reviews-v1%2522%252C%2522en%2522%252C%2522en-act%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A007%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "reviewer": "Stage 4.4 documentary identity crosswalk",
+        "rationale": "Both dictionary controls identify the English noun in the deed/performed act reading.",
+        "evidenceIds": [
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage4.4-review%2522%252C%2522stage44-reviews-v1%2522%252C%2522stage44-reviews-v1%2522%252C%2522en%2522%252C%2522en-act%2522%252C%2522entry%2522%255D%22%5D",
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A007%2522%252C%2522entry%2522%255D%22%5D"
+        ]
+      },
+      {
+        "id": "stage44:crosswalk:lexeme:en-dental",
+        "type": "same_lexeme",
+        "a": "stage42:lexeme:%5B%22stage4.4-review%22%2C%22stage44-reviews-v1%22%2C%22stage44-reviews-v1%22%2C%22en%22%2C%22en-dental%22%2C%22entry%22%5D",
+        "b": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A018%22%2C%22entry%22%5D",
+        "reviewer": "Stage 4.4 documentary identity crosswalk",
+        "rationale": "Both controls identify the adjective pertaining to teeth, not the indentation noun.",
+        "evidenceIds": [
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage4.4-review%2522%252C%2522stage44-reviews-v1%2522%252C%2522stage44-reviews-v1%2522%252C%2522en%2522%252C%2522en-dental%2522%252C%2522entry%2522%255D%22%5D",
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A018%2522%252C%2522entry%2522%255D%22%5D"
+        ]
+      },
+      {
+        "id": "stage44:crosswalk:sense:en-dental",
+        "type": "same_sense",
+        "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage4.4-review%2522%252C%2522stage44-reviews-v1%2522%252C%2522stage44-reviews-v1%2522%252C%2522en%2522%252C%2522en-dental%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A018%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "reviewer": "Stage 4.4 documentary identity crosswalk",
+        "rationale": "Both controls identify the adjective pertaining to teeth, not the indentation noun.",
+        "evidenceIds": [
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage4.4-review%2522%252C%2522stage44-reviews-v1%2522%252C%2522stage44-reviews-v1%2522%252C%2522en%2522%252C%2522en-dental%2522%252C%2522entry%2522%255D%22%5D",
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A018%2522%252C%2522entry%2522%255D%22%5D"
+        ]
+      },
+      {
+        "id": "stage44:crosswalk:lexeme:en-dent-indent",
+        "type": "same_lexeme",
+        "a": "stage42:lexeme:%5B%22stage4.4-review%22%2C%22stage44-reviews-v1%22%2C%22stage44-reviews-v1%22%2C%22en%22%2C%22en-dent-indent%22%2C%22entry%22%5D",
+        "b": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A017%22%2C%22entry%22%5D",
+        "reviewer": "Stage 4.4 documentary identity crosswalk",
+        "rationale": "Both controls identify the noun depression/indentation left by pressure or impact. Their correspondence verdicts differ; identity does not resolve that conflict.",
+        "evidenceIds": [
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage4.4-review%2522%252C%2522stage44-reviews-v1%2522%252C%2522stage44-reviews-v1%2522%252C%2522en%2522%252C%2522en-dent-indent%2522%252C%2522entry%2522%255D%22%5D",
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A017%2522%252C%2522entry%2522%255D%22%5D"
+        ]
+      },
+      {
+        "id": "stage44:crosswalk:sense:en-dent-indent",
+        "type": "same_sense",
+        "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage4.4-review%2522%252C%2522stage44-reviews-v1%2522%252C%2522stage44-reviews-v1%2522%252C%2522en%2522%252C%2522en-dent-indent%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A017%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "reviewer": "Stage 4.4 documentary identity crosswalk",
+        "rationale": "Both controls identify the noun depression/indentation left by pressure or impact. Their correspondence verdicts differ; identity does not resolve that conflict.",
+        "evidenceIds": [
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage4.4-review%2522%252C%2522stage44-reviews-v1%2522%252C%2522stage44-reviews-v1%2522%252C%2522en%2522%252C%2522en-dent-indent%2522%252C%2522entry%2522%255D%22%5D",
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A017%2522%252C%2522entry%2522%255D%22%5D"
+        ]
+      }
+    ],
+    "elementAliases": {
+      "stage44:element:dent": "et11:element:dent",
+      "stage44:element:ped": "et11:element:ped"
+    },
+    "identityFingerprint": "afe645f751df971bb4a716f3563b3c77260d9b1f29d0ebb77e431e4fbc607257",
+    "headsAvailable": 0,
+    "conflicts": [
+      {
+        "lemma": "dent",
+        "status": "unresolved",
+        "reason": "conflicting_or_incomplete_scoped_decisions",
+        "decisions": [
+          {
+            "id": "et32:case:017",
+            "status": "unresolved",
+            "source": "development-3.2"
+          },
+          {
+            "id": "en-dent-indent",
+            "status": "accidental",
+            "source": "original-4.4"
+          }
+        ]
+      }
+    ],
+    "productionChanged": false,
+    "independentTestUsed": false,
+    "reportSHA256": "753867ff358b8b895b113f6b6cdb1d040eaad743b8d1feae699802c077a034f2"
+  },
+  "sourceReplay": {
+    "schema": "interal-stage44-source-probe/1",
+    "scope": "all permitted 93 development cases; raw-source retrieval, not adjudicated identity",
+    "summary": {
+      "cases": 93,
+      "withCandidates": 77,
+      "withSourceClaims": 72,
+      "observations": 115,
+      "uniqueEvidence": 412,
+      "uniqueClaims": 412,
+      "automaticallyPromoted": 0,
+      "reviewedHistoricalBindings": 2
+    },
+    "byLanguage": {
+      "en": {
+        "cases": 31,
+        "withCandidates": 31,
+        "withSourceClaims": 29,
+        "observations": 63
+      },
+      "de": {
+        "cases": 14,
+        "withCandidates": 8,
+        "withSourceClaims": 5,
+        "observations": 8
+      },
+      "fr": {
+        "cases": 9,
+        "withCandidates": 9,
+        "withSourceClaims": 9,
+        "observations": 12
+      },
+      "es": {
+        "cases": 15,
+        "withCandidates": 12,
+        "withSourceClaims": 12,
+        "observations": 12
+      },
+      "it": {
+        "cases": 13,
+        "withCandidates": 10,
+        "withSourceClaims": 10,
+        "observations": 12
+      },
+      "ru": {
+        "cases": 11,
+        "withCandidates": 7,
+        "withSourceClaims": 7,
+        "observations": 8
+      }
+    },
+    "bySource": {
+      "EtymDB": {
+        "records": 404,
+        "claims": 404
+      },
+      "Vasmer": {
+        "records": 8,
+        "claims": 8
+      }
+    },
+    "inventory": [
+      {
+        "id": "locked-etymdb-vasmer",
+        "status": "queried",
+        "reason": null,
+        "receipt": {
+          "version": "stage42-corpus-index-v1",
+          "logicalSHA256": "cdf7322fc1a45762e24852c7ebafd6b36e8b4f7781a08ea795c9a71c459c9b1c",
+          "coverage": {
+            "etymdb": {
+              "checks": {
+                "unknownChildren": 0,
+                "unknownGroupMembers": 0,
+                "unknownGroupedParents": 0,
+                "unknownSimpleParents": 0
+              },
+              "counts": {
+                "de": 27009,
+                "en": 911086,
+                "es": 22213,
+                "fr": 34488,
+                "it": 31295,
+                "ru": 24187
+              },
+              "emptyGroups": 1,
+              "groupRows": 79711,
+              "physical": 1885106,
+              "relationRows": 724906,
+              "status": "verified"
+            },
+            "vasmer": {
+              "counts": {
+                "de": 0,
+                "en": 0,
+                "es": 0,
+                "fr": 0,
+                "it": 0,
+                "ru": 18279
+              },
+              "physical": 18279,
+              "status": "verified"
+            },
+            "wiktextract": {
+              "status": "unavailable"
+            }
+          }
+        }
+      },
+      {
+        "id": "morphynet-uder",
+        "status": "unavailable",
+        "reason": "Pinned external morphology partitions not materialized in this runner",
+        "receipt": null
+      },
+      {
+        "id": "original-glemm",
+        "status": "unavailable",
+        "reason": "Pinned offline archive not exposed to this runner",
+        "receipt": null
+      },
+      {
+        "id": "original-wiktextract",
+        "status": "unavailable",
+        "reason": "Original pinned archive not exposed to this runner",
+        "receipt": null
+      }
+    ],
+    "verifiedHistoricalBindings": [
+      {
+        "id": "etymdb-german-son",
+        "status": "verified_historical_edge",
+        "nativeEndpoints": {
+          "parent": "6058",
+          "child": "18061"
+        },
+        "evidenceId": "stage42:stage43-source:%5B%22EtymDB%22%2C%22878e5a55627048c6ed414a7b23739fe2385bd723%22%2C%7B%22artifactSha256%22%3A%22d7c91df0e4fdc549ad26208ea99a7c881603dcd9cbc6b80d6200b0fed9363c10%22%2C%22line%22%3A22989%2C%22revision%22%3A%22878e5a55627048c6ed414a7b23739fe2385bd723%22%7D%2C%22afd961f80af45a6007b8e8643cdf3e0277591cb089aa993c25dbd4e2a3630612%22%5D",
+        "locator": {
+          "revision": "878e5a55627048c6ed414a7b23739fe2385bd723",
+          "artifactSha256": "d7c91df0e4fdc549ad26208ea99a7c881603dcd9cbc6b80d6200b0fed9363c10",
+          "line": 22989
+        },
+        "sourceSHA256": "afd961f80af45a6007b8e8643cdf3e0277591cb089aa993c25dbd4e2a3630612"
+      },
+      {
+        "id": "etymdb-spanish-exit",
+        "status": "verified_historical_edge",
+        "nativeEndpoints": {
+          "parent": "168328",
+          "child": "26497"
+        },
+        "evidenceId": "stage42:stage43-source:%5B%22EtymDB%22%2C%22878e5a55627048c6ed414a7b23739fe2385bd723%22%2C%7B%22artifactSha256%22%3A%22d7c91df0e4fdc549ad26208ea99a7c881603dcd9cbc6b80d6200b0fed9363c10%22%2C%22line%22%3A630627%2C%22revision%22%3A%22878e5a55627048c6ed414a7b23739fe2385bd723%22%7D%2C%22b9ffa3a79f1a3d255b0238f0a5396353b9f9ca7ad6548fff4b57452480b251a2%22%5D",
+        "locator": {
+          "revision": "878e5a55627048c6ed414a7b23739fe2385bd723",
+          "artifactSha256": "d7c91df0e4fdc549ad26208ea99a7c881603dcd9cbc6b80d6200b0fed9363c10",
+          "line": 630627
+        },
+        "sourceSHA256": "b9ffa3a79f1a3d255b0238f0a5396353b9f9ca7ad6548fff4b57452480b251a2"
+      }
+    ],
+    "sourceClaimDigest": "4749914fd78ee41cdb28397c64c78491d9eb5ff720995c6c6fc7a7f3a101e188",
+    "productionChanged": false,
+    "independentTestUsed": false,
+    "reportSHA256": "4faa9f41bb0f3719271310b4ef4baf70b58fe1d28046a1ba48fb207c5ca8237f"
+  },
+  "nativeDiscovery": {
+    "summary": {
+      "families": 18,
+      "withExactAnchorCandidates": 18,
+      "proposedAnchors": 42,
+      "distinctCandidateNativeIds": 938,
+      "graphEdges": 2779,
+      "allExhaustive": true,
+      "automaticallyConfirmed": 0
+    },
+    "families": [
+      {
+        "familyId": "et11:family:ag",
+        "elementId": "et11:element:ag",
+        "anchorIds": [
+          "166516",
+          "35361",
+          "86132"
+        ],
+        "distinctCandidateNativeIds": 21,
+        "byLanguage": {
+          "en": 2,
+          "de": 4,
+          "fr": 2,
+          "es": 7,
+          "it": 6,
+          "ru": 0
+        },
+        "status": "unreviewed_anchor_candidates"
+      },
+      {
+        "familyId": "et11:family:anim",
+        "elementId": "et11:element:anim",
+        "anchorIds": [
+          "15146",
+          "275439",
+          "78736"
+        ],
+        "distinctCandidateNativeIds": 545,
+        "byLanguage": {
+          "en": 520,
+          "de": 3,
+          "fr": 7,
+          "es": 9,
+          "it": 5,
+          "ru": 1
+        },
+        "status": "unreviewed_anchor_candidates"
+      },
+      {
+        "familyId": "et11:family:aud",
+        "elementId": "et11:element:aud",
+        "anchorIds": [
+          "105271"
+        ],
+        "distinctCandidateNativeIds": 11,
+        "byLanguage": {
+          "en": 4,
+          "de": 1,
+          "fr": 2,
+          "es": 3,
+          "it": 0,
+          "ru": 1
+        },
+        "status": "unreviewed_anchor_candidates"
+      },
+      {
+        "familyId": "et11:family:civ",
+        "elementId": "et11:element:civ",
+        "anchorIds": [
+          "44203"
+        ],
+        "distinctCandidateNativeIds": 0,
+        "byLanguage": {
+          "en": 0,
+          "de": 0,
+          "fr": 0,
+          "es": 0,
+          "it": 0,
+          "ru": 0
+        },
+        "status": "unreviewed_anchor_candidates"
+      },
+      {
+        "familyId": "et11:family:dent",
+        "elementId": "et11:element:dent",
+        "anchorIds": [
+          "99290"
+        ],
+        "distinctCandidateNativeIds": 12,
+        "byLanguage": {
+          "en": 5,
+          "de": 0,
+          "fr": 6,
+          "es": 1,
+          "it": 0,
+          "ru": 0
+        },
+        "status": "unreviewed_anchor_candidates"
+      },
+      {
+        "familyId": "et11:family:ferr",
+        "elementId": "et11:element:ferr",
+        "anchorIds": [
+          "10465",
+          "99484",
+          "99486"
+        ],
+        "distinctCandidateNativeIds": 32,
+        "byLanguage": {
+          "en": 8,
+          "de": 0,
+          "fr": 10,
+          "es": 10,
+          "it": 4,
+          "ru": 0
+        },
+        "status": "unreviewed_anchor_candidates"
+      },
+      {
+        "familyId": "et11:family:flu",
+        "elementId": "et11:element:flu",
+        "anchorIds": [
+          "108282",
+          "178394",
+          "61027"
+        ],
+        "distinctCandidateNativeIds": 18,
+        "byLanguage": {
+          "en": 11,
+          "de": 0,
+          "fr": 0,
+          "es": 1,
+          "it": 6,
+          "ru": 0
+        },
+        "status": "unreviewed_anchor_candidates"
+      },
+      {
+        "familyId": "et11:family:form",
+        "elementId": "et11:element:form",
+        "anchorIds": [
+          "44595"
+        ],
+        "distinctCandidateNativeIds": 17,
+        "byLanguage": {
+          "en": 6,
+          "de": 1,
+          "fr": 4,
+          "es": 3,
+          "it": 3,
+          "ru": 0
+        },
+        "status": "unreviewed_anchor_candidates"
+      },
+      {
+        "familyId": "et11:family:liber",
+        "elementId": "et11:element:liber",
+        "anchorIds": [
+          "181",
+          "181147",
+          "4023"
+        ],
+        "distinctCandidateNativeIds": 20,
+        "byLanguage": {
+          "en": 3,
+          "de": 2,
+          "fr": 5,
+          "es": 4,
+          "it": 5,
+          "ru": 1
+        },
+        "status": "unreviewed_anchor_candidates"
+      },
+      {
+        "familyId": "et11:family:manu",
+        "elementId": "et11:element:manu",
+        "anchorIds": [
+          "50110",
+          "6125",
+          "6157",
+          "780862",
+          "780895"
+        ],
+        "distinctCandidateNativeIds": 95,
+        "byLanguage": {
+          "en": 22,
+          "de": 5,
+          "fr": 19,
+          "es": 23,
+          "it": 19,
+          "ru": 7
+        },
+        "status": "unreviewed_anchor_candidates"
+      },
+      {
+        "familyId": "et11:family:mor",
+        "elementId": "et11:element:mor",
+        "anchorIds": [
+          "123235",
+          "127848",
+          "1285108",
+          "98194"
+        ],
+        "distinctCandidateNativeIds": 15,
+        "byLanguage": {
+          "en": 4,
+          "de": 0,
+          "fr": 4,
+          "es": 4,
+          "it": 3,
+          "ru": 0
+        },
+        "status": "unreviewed_anchor_candidates"
+      },
+      {
+        "familyId": "et11:family:pan",
+        "elementId": "et11:element:pan",
+        "anchorIds": [
+          "59411"
+        ],
+        "distinctCandidateNativeIds": 15,
+        "byLanguage": {
+          "en": 6,
+          "de": 3,
+          "fr": 3,
+          "es": 3,
+          "it": 0,
+          "ru": 0
+        },
+        "status": "unreviewed_anchor_candidates"
+      },
+      {
+        "familyId": "et11:family:ped",
+        "elementId": "et11:element:ped",
+        "anchorIds": [
+          "1184097",
+          "16202",
+          "308"
+        ],
+        "distinctCandidateNativeIds": 31,
+        "byLanguage": {
+          "en": 7,
+          "de": 2,
+          "fr": 11,
+          "es": 4,
+          "it": 5,
+          "ru": 2
+        },
+        "status": "unreviewed_anchor_candidates"
+      },
+      {
+        "familyId": "et11:family:regul",
+        "elementId": "et11:element:regul",
+        "anchorIds": [
+          "28260"
+        ],
+        "distinctCandidateNativeIds": 6,
+        "byLanguage": {
+          "en": 2,
+          "de": 0,
+          "fr": 1,
+          "es": 2,
+          "it": 1,
+          "ru": 0
+        },
+        "status": "unreviewed_anchor_candidates"
+      },
+      {
+        "familyId": "et11:family:sal",
+        "elementId": "et11:element:sal",
+        "anchorIds": [
+          "13650",
+          "20981",
+          "26501",
+          "83263"
+        ],
+        "distinctCandidateNativeIds": 59,
+        "byLanguage": {
+          "en": 12,
+          "de": 2,
+          "fr": 14,
+          "es": 12,
+          "it": 12,
+          "ru": 7
+        },
+        "status": "unreviewed_anchor_candidates"
+      },
+      {
+        "familyId": "et11:family:son",
+        "elementId": "et11:element:son",
+        "anchorIds": [
+          "3276",
+          "6067",
+          "835544"
+        ],
+        "distinctCandidateNativeIds": 17,
+        "byLanguage": {
+          "en": 5,
+          "de": 1,
+          "fr": 3,
+          "es": 4,
+          "it": 3,
+          "ru": 1
+        },
+        "status": "unreviewed_anchor_candidates"
+      },
+      {
+        "familyId": "et11:family:tag",
+        "elementId": "et11:element:tag",
+        "anchorIds": [
+          "43948"
+        ],
+        "distinctCandidateNativeIds": 20,
+        "byLanguage": {
+          "en": 4,
+          "de": 0,
+          "fr": 4,
+          "es": 5,
+          "it": 7,
+          "ru": 0
+        },
+        "status": "unreviewed_anchor_candidates"
+      },
+      {
+        "familyId": "et11:family:voc",
+        "elementId": "et11:element:voc",
+        "anchorIds": [
+          "16577"
+        ],
+        "distinctCandidateNativeIds": 6,
+        "byLanguage": {
+          "en": 3,
+          "de": 0,
+          "fr": 2,
+          "es": 0,
+          "it": 0,
+          "ru": 1
+        },
+        "status": "unreviewed_anchor_candidates"
+      }
+    ],
+    "source": {
+      "name": "EtymDB 2.1",
+      "revision": "878e5a55627048c6ed414a7b23739fe2385bd723",
+      "fingerprint": "e76838ab1c81e39bb1d98ab5161ea151ee3f1aa4b3841cf234c5d96a6ad0cabc",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Camille Fourrier and Benoît Sagot, EtymDB; https://github.com/clefourrier/EtymDB"
+    },
+    "reportSHA256": "970fea032a8beb88d0ecee01d8cd01f912cbc776b6e6ef3d8a581ffe3dbab893"
+  },
+  "morphologyReplay": {
+    "summary": {
+      "cases": 93,
+      "withCandidates": 90,
+      "uniqueEvidence": 2092,
+      "uniqueClaims": 2027,
+      "observations": 2721,
+      "automaticallyPromoted": 0
+    },
+    "byLanguage": {
+      "en": {
+        "cases": 31,
+        "withCandidates": 31,
+        "candidateObservations": 603
+      },
+      "de": {
+        "cases": 14,
+        "withCandidates": 11,
+        "candidateObservations": 107
+      },
+      "fr": {
+        "cases": 9,
+        "withCandidates": 9,
+        "candidateObservations": 190
+      },
+      "es": {
+        "cases": 15,
+        "withCandidates": 15,
+        "candidateObservations": 817
+      },
+      "it": {
+        "cases": 13,
+        "withCandidates": 13,
+        "candidateObservations": 248
+      },
+      "ru": {
+        "cases": 11,
+        "withCandidates": 11,
+        "candidateObservations": 180
+      }
+    },
+    "sourceProjectionSHA256": "62b0f179a0457b6cd9e1d3e7182e668bce8695d413dee02f8e2fd36bcec5c92b",
+    "sourceClaimDigest": "d78c4127c51c34b1cd8c5a23a0ac7b47092e29e449a05bcf735e12c8c082b3eb",
+    "reportSHA256": "26f090c7722d7b28232313cab2c3c2e6780d517dc5e9c1251b2a7f547b787867"
+  },
+  "testCounts": {
+    "javascript": 41,
+    "python": 35,
+    "failed": 0,
+    "additionalReplays": [
+      "original frozen 24 controls",
+      "expanded 93 controls",
+      "unified scoped registry",
+      "full EtymDB and Vasmer source reconstruction",
+      "native candidate graph",
+      "full locked MorphyNet/UDer projection"
+    ]
+  },
+  "workflows": [
+    {
+      "name": "Controlled release contracts",
+      "id": 46430638834,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Associative index national correspondences",
+      "id": 46430638740,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Pages validation",
+      "id": 46430638790,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Associative Verification",
+      "id": 46430638692,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Tests",
+      "id": 46430638769,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "specializedJobs": [
+    {
+      "id": 141889159581,
+      "name": "pinned-source-replay",
+      "conclusion": "success"
+    },
+    {
+      "id": 141889159948,
+      "name": "pinned-morphology-replay",
+      "conclusion": "success"
+    },
+    {
+      "id": 141889160160,
+      "name": "national-correspondences",
+      "conclusion": "success"
+    }
+  ],
+  "scientificLimits": {
+    "sharedDocumentarySources": true,
+    "independentTestUsed": false,
+    "verifiedCorpusWideSenseCrosswalk": false,
+    "automaticRawClaimPromotion": false,
+    "sourceAvailability": {
+      "etymdb": "verified",
+      "vasmer": "verified",
+      "morphynet": "verified",
+      "uder": "verified",
+      "wiktextract": "original archive unavailable to current runner; prior 4.3 receipt preserved",
+      "glemm": "offline archive unavailable to current runner; prior 4.3 receipt preserved"
+    },
+    "productionChanged": false
+  }
+}
