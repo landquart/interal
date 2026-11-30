@@ -1,0 +1,45 @@
+name: Associative index stage 5.3
+on:
+  pull_request:
+    branches:
+      - audit/associative-index-stage-5.2-20261201
+    paths:
+      - 'associativvordes/experiments-stage-5.3/**'
+      - 'associativvordes/semantic-stage-4.6/**'
+      - 'associativvordes/integration-stage-4.9/**'
+      - 'audit/associative-index-stage-5.3/**'
+      - '.github/workflows/associative-index-stage-53.yml'
+permissions:
+  contents: read
+jobs:
+  semantic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          show-progress: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact SHA and structural controls
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          node --test associativvordes/experiments-stage-5.3/*.test.mjs associativvordes/semantic-stage-4.6/*.test.mjs associativvordes/integration-stage-4.9/*.test.mjs
+      - name: Compare semantic variants and frequency-confirmed memberships
+        run: |
+          stage=associativvordes/experiments-stage-5.3
+          mkdir -p "$RUNNER_TEMP/stage53"
+          node "$stage/replay.mjs" "$RUNNER_TEMP/stage53/replay.json"
+          node "$stage/replay.mjs" "$RUNNER_TEMP/stage53/replay-repeat.json"
+          cmp "$RUNNER_TEMP/stage53/replay.json" "$RUNNER_TEMP/stage53/replay-repeat.json"
+      - name: Full repository tests
+        run: |
+          npm ci
+          npm test
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: stage53-replay-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/stage53/
