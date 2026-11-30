@@ -1,0 +1,248 @@
+{
+  "indexFingerprint": "112e53da525bfe428dc0316960ac00492df5f214f17406b371826845626050b2",
+  "audit": {
+    "scopedDecisions": 151,
+    "working": 3,
+    "frequencyPending": 70,
+    "excluded": 48,
+    "deferred": 30,
+    "unreviewed": 857,
+    "models": 21,
+    "calculationEntries": 3,
+    "repeatedModels": 0
+  },
+  "routes": {
+    "affix": {
+      "planned": 1,
+      "registered": 0
+    },
+    "preposition": {
+      "planned": 1,
+      "registered": 0
+    },
+    "root": {
+      "planned": 22,
+      "registered": 18
+    }
+  },
+  "sourceCount": 23,
+  "verifiedSources": 23,
+  "baseline": "e924caed1e6944ef286ecb15d41b916214033267",
+  "evaluation": {
+    "overall": {
+      "baselineCarrierHits": 11,
+      "baselineCarrierRecall": 0.2037037037037037,
+      "caseCount": 93,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 54,
+        "decision_table": [
+          {
+            "count": 54,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 2,
+            "label": "insufficient_evidence",
+            "prediction": "rejected"
+          },
+          {
+            "count": 3,
+            "label": "insufficient_evidence",
+            "prediction": "unresolved"
+          },
+          {
+            "count": 34,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1,
+        "explicit_negative_rejection_rate": 1,
+        "explicit_reject_TN": 34,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 93,
+        "known_inclusion": {
+          "F1": 1,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0,
+          "TN": 34,
+          "TP": 54,
+          "balanced_accuracy": 1,
+          "jaccard": 1,
+          "precision": 1,
+          "recall": 1,
+          "specificity": 1
+        },
+        "known_label_count": 88,
+        "known_label_coverage": 0.946236559139785,
+        "prediction_judgment_coverage": 1,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 5
+      },
+      "exactScopedReadingsRetrieved": 84,
+      "experimentalCarrierHits": 54,
+      "experimentalCarrierRecall": 1,
+      "linguisticLabels": {
+        "confirmed": 54,
+        "insufficient_evidence": 5,
+        "rejected": 34
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 22,
+      "positiveMorphologyEvidence": 54,
+      "positiveMorphologyReviewed": 54,
+      "recognizedDocumentarySenses": 93,
+      "workingCoverageOfLinguisticPositives": 0.037037037037037035
+    },
+    "correspondenceControls": {
+      "count": 34,
+      "exact": 33
+    },
+    "documentaryModelControls": {
+      "completeClusterCoverage": 1,
+      "completeClusters": 34,
+      "differentPairs": 44,
+      "emitted": 52,
+      "exactComponentMatches": 52,
+      "falseMerge": 0,
+      "falseSplit": 0,
+      "incorrectUnsupportedAssignments": 0,
+      "modelCoverage": 1,
+      "modelsWithAnyAssignment": 34,
+      "pairAccuracy": 1,
+      "referenceModels": 34,
+      "samePairs": 25,
+      "unassessedPairs": 0,
+      "unassignedPositive": 0,
+      "unresolved": 8
+    },
+    "calculationOracle": {
+      "A_point_reviewed": 0,
+      "F": 91,
+      "P": 91
+    },
+    "discovery": {
+      "candidateBuckets": 987,
+      "finitePasses": 24,
+      "graphSteps": 63,
+      "matchedFrequencySources": 23,
+      "modelSearch": {
+        "common": 127,
+        "commonWithGraph": 2,
+        "exhaustive": false,
+        "graph": 38,
+        "graphModelCandidates": 36,
+        "proposals": 728,
+        "rows": 756,
+        "stopped": false,
+        "withPositiveSpelling": 629
+      },
+      "openVocabularyExhausted": false,
+      "processedTasks": 1131,
+      "records": 2418,
+      "sourceScope": "documented development readings and exact observations for 4.5 proposals/graph targets"
+    },
+    "regressionCount": {
+      "carrierLossVsProduction": 0,
+      "nonworkingPositiveReadings": 52,
+      "remainingMissedPositiveCarriers": 0,
+      "unresolvedReference": 5,
+      "wrongInclusions": 0
+    },
+    "limitations": [
+      "baseline archived carrier only",
+      "linguistic labels reused by documentary stages",
+      "no working-status gold",
+      "preposition and affix scopes lack registered development families"
+    ]
+  },
+  "heads": [
+    {
+      "scope": {
+        "familyId": "et11:family:son",
+        "elementId": "et11:element:son",
+        "language": "fr",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22fr%22%2C%22et32%3Acase%3A032%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522fr%2522%252C%2522et32%253Acase%253A032%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "nationalForm": "son",
+        "lemma": "sonnerie"
+      },
+      "head": "head:interal-reviewed:a9731de6e5d65d5fec4c6c3db6079a514b2e933f4ce76efd6c046ebec229a6de",
+      "confidence": "confirmed",
+      "frequency": [
+        3.5200258942394247,
+        41.931157989333045
+      ],
+      "observations": [
+        {
+          "source": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "rank": "12367",
+          "ipm": [
+            1.654,
+            1.654
+          ]
+        }
+      ]
+    },
+    {
+      "scope": {
+        "familyId": "et11:family:sal",
+        "elementId": "et11:element:sal",
+        "language": "es",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22es%22%2C%22et32%3Acase%3A038%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522es%2522%252C%2522et32%253Acase%253A038%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "nationalForm": "sal",
+        "lemma": "salero"
+      },
+      "head": "head:interal-reviewed:a058b61447ae1edfcde6d8fd0ef6717e8d1002b006a13d462cdaa19d26f496e3",
+      "confidence": "confirmed",
+      "frequency": [
+        0.19466127436683148,
+        20.110932555241273
+      ],
+      "observations": [
+        {
+          "source": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+          "rank": "28852",
+          "ipm": [
+            0.161741,
+            0.161741
+          ]
+        }
+      ]
+    },
+    {
+      "scope": {
+        "familyId": "et11:family:regul",
+        "elementId": "root:interal:regular:regulate",
+        "language": "fr",
+        "lexemeId": "stage42:lexeme:%5B%22stage4.4-review%22%2C%22stage44-reviews-v1%22%2C%22stage44-reviews-v1%22%2C%22fr%22%2C%22fr-reglement%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage4.4-review%2522%252C%2522stage44-reviews-v1%2522%252C%2522stage44-reviews-v1%2522%252C%2522fr%2522%252C%2522fr-reglement%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "nationalForm": "règl",
+        "lemma": "règlement"
+      },
+      "head": "head:interal-reviewed:6374b45c322298a06eb6787d748da2306331005e4d0bcdf80c71ccf712d91d07",
+      "confidence": "confirmed",
+      "frequency": [
+        16.762212882179472,
+        83.60005466094213
+      ],
+      "observations": [
+        {
+          "source": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "rank": "2346",
+          "ipm": [
+            33.271,
+            33.271
+          ]
+        }
+      ]
+    }
+  ]
+}

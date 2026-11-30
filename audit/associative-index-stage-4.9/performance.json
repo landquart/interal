@@ -1,0 +1,123 @@
+{
+  "scope": "local Linux and Node 24, diagnostic inventory of 987 candidate buckets, not a scale benchmark",
+  "indexFingerprint": "112e53da525bfe428dc0316960ac00492df5f214f17406b371826845626050b2",
+  "indexArtifactSHA256": "aaab1d494890e151a82b999330056718775910ea91a1c0e7d65e0a9881da36c0",
+  "evaluationInputSHA256": "fba2c8fc8268a46b946d3df47f5b6e377ae8be22828e63430ed982e5074a7258",
+  "cold": [
+    {
+      "ms": 59492.789514,
+      "maxRSSKiB": 1186628,
+      "indexBytes": 7414381,
+      "candidateBucketsPerSecond": 16.590245777057348,
+      "stages": [
+        {
+          "name": "model-search",
+          "cached": false,
+          "ms": 27314.644934,
+          "maxRSSKiB": 1152628
+        },
+        {
+          "name": "family-discovery",
+          "cached": false,
+          "ms": 262.274887,
+          "maxRSSKiB": 1152628
+        },
+        {
+          "name": "frequency",
+          "cached": false,
+          "ms": 28716.076114,
+          "maxRSSKiB": 1186628
+        },
+        {
+          "name": "model-registry",
+          "cached": false,
+          "ms": 10.277517,
+          "maxRSSKiB": 1186628
+        },
+        {
+          "name": "experimental-index",
+          "cached": false,
+          "ms": 168.277852,
+          "maxRSSKiB": 1186628
+        }
+      ]
+    },
+    {
+      "ms": 55393.971584,
+      "maxRSSKiB": 1180232,
+      "indexBytes": 7414381,
+      "candidateBucketsPerSecond": 17.81782334388685,
+      "stages": [
+        {
+          "name": "model-search",
+          "cached": false,
+          "ms": 26471.770155,
+          "maxRSSKiB": 1127056
+        },
+        {
+          "name": "family-discovery",
+          "cached": false,
+          "ms": 248.641144,
+          "maxRSSKiB": 1127056
+        },
+        {
+          "name": "frequency",
+          "cached": false,
+          "ms": 25656.316081,
+          "maxRSSKiB": 1180232
+        },
+        {
+          "name": "model-registry",
+          "cached": false,
+          "ms": 11.884828,
+          "maxRSSKiB": 1180232
+        },
+        {
+          "name": "experimental-index",
+          "cached": false,
+          "ms": 231.820398,
+          "maxRSSKiB": 1180232
+        }
+      ]
+    }
+  ],
+  "resume": {
+    "ms": 3056.574836,
+    "maxRSSKiB": 372348,
+    "indexBytes": 7414381,
+    "candidateBucketsPerSecond": 322.91046447651905,
+    "stages": [
+      {
+        "name": "model-search",
+        "cached": true,
+        "ms": 9.553562,
+        "maxRSSKiB": 290204
+      },
+      {
+        "name": "family-discovery",
+        "cached": true,
+        "ms": 52.03349,
+        "maxRSSKiB": 322556
+      },
+      {
+        "name": "frequency",
+        "cached": true,
+        "ms": 265.878229,
+        "maxRSSKiB": 372348
+      },
+      {
+        "name": "model-registry",
+        "cached": true,
+        "ms": 11.288957,
+        "maxRSSKiB": 372348
+      },
+      {
+        "name": "experimental-index",
+        "cached": true,
+        "ms": 105.677155,
+        "maxRSSKiB": 372348
+      }
+    ]
+  },
+  "identical": true
+}

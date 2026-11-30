@@ -1,0 +1,3651 @@
+{
+  "byClass": {
+    "1": {
+      "baselineCarrierHits": 1,
+      "baselineCarrierRecall": 0.09090909090909091,
+      "caseCount": 26,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 11,
+        "decision_table": [
+          {
+            "count": 11,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 15,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 15,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 26,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 15,
+          "TP": 11,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 26,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 25,
+      "experimentalCarrierHits": 11,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 11,
+        "rejected": 15
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 4,
+      "positiveMorphologyEvidence": 11,
+      "positiveMorphologyReviewed": 11,
+      "recognizedDocumentarySenses": 26,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "10": {
+      "baselineCarrierHits": 7,
+      "baselineCarrierRecall": 0.19444444444444445,
+      "caseCount": 68,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 36,
+        "decision_table": [
+          {
+            "count": 36,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 1,
+            "label": "insufficient_evidence",
+            "prediction": "rejected"
+          },
+          {
+            "count": 1,
+            "label": "insufficient_evidence",
+            "prediction": "unresolved"
+          },
+          {
+            "count": 30,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 30,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 68,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 30,
+          "TP": 36,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 66,
+        "known_label_coverage": 0.9705882352941176,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 2
+      },
+      "exactScopedReadingsRetrieved": 62,
+      "experimentalCarrierHits": 36,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 36,
+        "insufficient_evidence": 2,
+        "rejected": 30
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 9,
+      "positiveMorphologyEvidence": 36,
+      "positiveMorphologyReviewed": 36,
+      "recognizedDocumentarySenses": 68,
+      "workingCoverageOfLinguisticPositives": 0.027777777777777776
+    },
+    "11": {
+      "baselineCarrierHits": 0,
+      "baselineCarrierRecall": 0.0,
+      "caseCount": 3,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 1,
+        "decision_table": [
+          {
+            "count": 1,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 2,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 2,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 3,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 2,
+          "TP": 1,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 3,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 3,
+      "experimentalCarrierHits": 1,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 1,
+        "rejected": 2
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 0,
+      "positiveMorphologyEvidence": 1,
+      "positiveMorphologyReviewed": 1,
+      "recognizedDocumentarySenses": 3,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "12": {
+      "baselineCarrierHits": 2,
+      "baselineCarrierRecall": 0.2,
+      "caseCount": 12,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 10,
+        "decision_table": [
+          {
+            "count": 10,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 1,
+            "label": "insufficient_evidence",
+            "prediction": "unresolved"
+          },
+          {
+            "count": 1,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 1,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 12,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 1,
+          "TP": 10,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 11,
+        "known_label_coverage": 0.9166666666666666,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 1
+      },
+      "exactScopedReadingsRetrieved": 12,
+      "experimentalCarrierHits": 10,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 10,
+        "insufficient_evidence": 1,
+        "rejected": 1
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 5,
+      "positiveMorphologyEvidence": 10,
+      "positiveMorphologyReviewed": 10,
+      "recognizedDocumentarySenses": 12,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "13": {
+      "baselineCarrierHits": 3,
+      "baselineCarrierRecall": 0.42857142857142855,
+      "caseCount": 11,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 7,
+        "decision_table": [
+          {
+            "count": 7,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 1,
+            "label": "insufficient_evidence",
+            "prediction": "rejected"
+          },
+          {
+            "count": 3,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 3,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 11,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 3,
+          "TP": 7,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 10,
+        "known_label_coverage": 0.9090909090909091,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 1
+      },
+      "exactScopedReadingsRetrieved": 7,
+      "experimentalCarrierHits": 7,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 7,
+        "insufficient_evidence": 1,
+        "rejected": 3
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 4,
+      "positiveMorphologyEvidence": 7,
+      "positiveMorphologyReviewed": 7,
+      "recognizedDocumentarySenses": 11,
+      "workingCoverageOfLinguisticPositives": 0.14285714285714285
+    },
+    "14": {
+      "baselineCarrierHits": 3,
+      "baselineCarrierRecall": 1.0,
+      "caseCount": 8,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 3,
+        "decision_table": [
+          {
+            "count": 3,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 2,
+            "label": "insufficient_evidence",
+            "prediction": "rejected"
+          },
+          {
+            "count": 3,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 3,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 8,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 3,
+          "TP": 3,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 6,
+        "known_label_coverage": 0.75,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 2
+      },
+      "exactScopedReadingsRetrieved": 3,
+      "experimentalCarrierHits": 3,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 3,
+        "insufficient_evidence": 2,
+        "rejected": 3
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 2,
+      "positiveMorphologyEvidence": 3,
+      "positiveMorphologyReviewed": 3,
+      "recognizedDocumentarySenses": 8,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "15": {
+      "baselineCarrierHits": 0,
+      "baselineCarrierRecall": 0.0,
+      "caseCount": 6,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 6,
+        "decision_table": [
+          {
+            "count": 6,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": null,
+        "explicit_reject_TN": 0,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 6,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": null,
+          "TN": 0,
+          "TP": 6,
+          "balanced_accuracy": null,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null
+        },
+        "known_label_count": 6,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 6,
+      "experimentalCarrierHits": 6,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 6
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 5,
+      "positiveMorphologyEvidence": 6,
+      "positiveMorphologyReviewed": 6,
+      "recognizedDocumentarySenses": 6,
+      "workingCoverageOfLinguisticPositives": 0.16666666666666666
+    },
+    "16": {
+      "baselineCarrierHits": 2,
+      "baselineCarrierRecall": 0.5,
+      "caseCount": 9,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 4,
+        "decision_table": [
+          {
+            "count": 4,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 5,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 5,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 9,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 5,
+          "TP": 4,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 9,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 9,
+      "experimentalCarrierHits": 4,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 4,
+        "rejected": 5
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 1,
+      "positiveMorphologyEvidence": 4,
+      "positiveMorphologyReviewed": 4,
+      "recognizedDocumentarySenses": 9,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "17": {
+      "baselineCarrierHits": 0,
+      "baselineCarrierRecall": 0.0,
+      "caseCount": 6,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 4,
+        "decision_table": [
+          {
+            "count": 4,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 2,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 2,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 6,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 2,
+          "TP": 4,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 6,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 5,
+      "experimentalCarrierHits": 4,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 4,
+        "rejected": 2
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 2,
+      "positiveMorphologyEvidence": 4,
+      "positiveMorphologyReviewed": 4,
+      "recognizedDocumentarySenses": 6,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "18": {
+      "baselineCarrierHits": 0,
+      "baselineCarrierRecall": 0.0,
+      "caseCount": 7,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 7,
+        "decision_table": [
+          {
+            "count": 7,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": null,
+        "explicit_reject_TN": 0,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 7,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": null,
+          "TN": 0,
+          "TP": 7,
+          "balanced_accuracy": null,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null
+        },
+        "known_label_count": 7,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 7,
+      "experimentalCarrierHits": 7,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 7
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 7,
+      "positiveMorphologyEvidence": 7,
+      "positiveMorphologyReviewed": 7,
+      "recognizedDocumentarySenses": 7,
+      "workingCoverageOfLinguisticPositives": 0.14285714285714285
+    },
+    "19": {
+      "baselineCarrierHits": 0,
+      "baselineCarrierRecall": 0.0,
+      "caseCount": 2,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 2,
+        "decision_table": [
+          {
+            "count": 2,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": null,
+        "explicit_reject_TN": 0,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 2,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": null,
+          "TN": 0,
+          "TP": 2,
+          "balanced_accuracy": null,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null
+        },
+        "known_label_count": 2,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 2,
+      "experimentalCarrierHits": 2,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 2
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 2,
+      "positiveMorphologyEvidence": 2,
+      "positiveMorphologyReviewed": 2,
+      "recognizedDocumentarySenses": 2,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "2": {
+      "baselineCarrierHits": 3,
+      "baselineCarrierRecall": 0.375,
+      "caseCount": 15,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 8,
+        "decision_table": [
+          {
+            "count": 8,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 7,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 7,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 15,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 7,
+          "TP": 8,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 15,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 12,
+      "experimentalCarrierHits": 8,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 8,
+        "rejected": 7
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 2,
+      "positiveMorphologyEvidence": 8,
+      "positiveMorphologyReviewed": 8,
+      "recognizedDocumentarySenses": 15,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "20": {
+      "baselineCarrierHits": 0,
+      "baselineCarrierRecall": 0.0,
+      "caseCount": 2,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 2,
+        "decision_table": [
+          {
+            "count": 2,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": null,
+        "explicit_reject_TN": 0,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 2,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": null,
+          "TN": 0,
+          "TP": 2,
+          "balanced_accuracy": null,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null
+        },
+        "known_label_count": 2,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 2,
+      "experimentalCarrierHits": 2,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 2
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 2,
+      "positiveMorphologyEvidence": 2,
+      "positiveMorphologyReviewed": 2,
+      "recognizedDocumentarySenses": 2,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "21": {
+      "baselineCarrierHits": 0,
+      "baselineCarrierRecall": 0.0,
+      "caseCount": 8,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 4,
+        "decision_table": [
+          {
+            "count": 4,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 4,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 4,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 8,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 4,
+          "TP": 4,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 8,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 7,
+      "experimentalCarrierHits": 4,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 4,
+        "rejected": 4
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 1,
+      "positiveMorphologyEvidence": 4,
+      "positiveMorphologyReviewed": 4,
+      "recognizedDocumentarySenses": 8,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "3": {
+      "baselineCarrierHits": 0,
+      "baselineCarrierRecall": 0.0,
+      "caseCount": 34,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 15,
+        "decision_table": [
+          {
+            "count": 15,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 3,
+            "label": "insufficient_evidence",
+            "prediction": "unresolved"
+          },
+          {
+            "count": 16,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 16,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 34,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 16,
+          "TP": 15,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 31,
+        "known_label_coverage": 0.9117647058823529,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 3
+      },
+      "exactScopedReadingsRetrieved": 34,
+      "experimentalCarrierHits": 15,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 15,
+        "insufficient_evidence": 3,
+        "rejected": 16
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 4,
+      "positiveMorphologyEvidence": 15,
+      "positiveMorphologyReviewed": 15,
+      "recognizedDocumentarySenses": 34,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "4": {
+      "baselineCarrierHits": 0,
+      "baselineCarrierRecall": 0.0,
+      "caseCount": 21,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 8,
+        "decision_table": [
+          {
+            "count": 8,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 1,
+            "label": "insufficient_evidence",
+            "prediction": "unresolved"
+          },
+          {
+            "count": 12,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 12,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 21,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 12,
+          "TP": 8,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 20,
+        "known_label_coverage": 0.9523809523809523,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 1
+      },
+      "exactScopedReadingsRetrieved": 20,
+      "experimentalCarrierHits": 8,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 8,
+        "insufficient_evidence": 1,
+        "rejected": 12
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 0,
+      "positiveMorphologyEvidence": 8,
+      "positiveMorphologyReviewed": 8,
+      "recognizedDocumentarySenses": 21,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "5": {
+      "baselineCarrierHits": 0,
+      "baselineCarrierRecall": 0.0,
+      "caseCount": 5,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 3,
+        "decision_table": [
+          {
+            "count": 3,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 2,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 2,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 5,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 2,
+          "TP": 3,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 5,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 5,
+      "experimentalCarrierHits": 3,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 3,
+        "rejected": 2
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 1,
+      "positiveMorphologyEvidence": 3,
+      "positiveMorphologyReviewed": 3,
+      "recognizedDocumentarySenses": 5,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "6": {
+      "baselineCarrierHits": 5,
+      "baselineCarrierRecall": 0.35714285714285715,
+      "caseCount": 22,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 14,
+        "decision_table": [
+          {
+            "count": 14,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 1,
+            "label": "insufficient_evidence",
+            "prediction": "unresolved"
+          },
+          {
+            "count": 7,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 7,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 22,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 7,
+          "TP": 14,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 21,
+        "known_label_coverage": 0.9545454545454546,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 1
+      },
+      "exactScopedReadingsRetrieved": 20,
+      "experimentalCarrierHits": 14,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 14,
+        "insufficient_evidence": 1,
+        "rejected": 7
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 2,
+      "positiveMorphologyEvidence": 14,
+      "positiveMorphologyReviewed": 14,
+      "recognizedDocumentarySenses": 22,
+      "workingCoverageOfLinguisticPositives": 0.07142857142857142
+    },
+    "7": {
+      "baselineCarrierHits": 1,
+      "baselineCarrierRecall": 0.1111111111111111,
+      "caseCount": 17,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 9,
+        "decision_table": [
+          {
+            "count": 9,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 2,
+            "label": "insufficient_evidence",
+            "prediction": "unresolved"
+          },
+          {
+            "count": 6,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 6,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 17,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 6,
+          "TP": 9,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 15,
+        "known_label_coverage": 0.8823529411764706,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 2
+      },
+      "exactScopedReadingsRetrieved": 14,
+      "experimentalCarrierHits": 9,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 9,
+        "insufficient_evidence": 2,
+        "rejected": 6
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 1,
+      "positiveMorphologyEvidence": 9,
+      "positiveMorphologyReviewed": 9,
+      "recognizedDocumentarySenses": 17,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "8": {
+      "baselineCarrierHits": 4,
+      "baselineCarrierRecall": 0.4,
+      "caseCount": 19,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 10,
+        "decision_table": [
+          {
+            "count": 10,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 9,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 9,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 19,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 9,
+          "TP": 10,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 19,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 18,
+      "experimentalCarrierHits": 10,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 10,
+        "rejected": 9
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 3,
+      "positiveMorphologyEvidence": 10,
+      "positiveMorphologyReviewed": 10,
+      "recognizedDocumentarySenses": 19,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "9": {
+      "baselineCarrierHits": 3,
+      "baselineCarrierRecall": 0.5,
+      "caseCount": 6,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 6,
+        "decision_table": [
+          {
+            "count": 6,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": null,
+        "explicit_reject_TN": 0,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 6,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": null,
+          "TN": 0,
+          "TP": 6,
+          "balanced_accuracy": null,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null
+        },
+        "known_label_count": 6,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 6,
+      "experimentalCarrierHits": 6,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 6
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 5,
+      "positiveMorphologyEvidence": 6,
+      "positiveMorphologyReviewed": 6,
+      "recognizedDocumentarySenses": 6,
+      "workingCoverageOfLinguisticPositives": 0.0
+    }
+  },
+  "byDifficulty": {
+    "hard": {
+      "baselineCarrierHits": 9,
+      "baselineCarrierRecall": 0.1875,
+      "caseCount": 68,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 48,
+        "decision_table": [
+          {
+            "count": 48,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 3,
+            "label": "insufficient_evidence",
+            "prediction": "unresolved"
+          },
+          {
+            "count": 17,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 17,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 68,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 17,
+          "TP": 48,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 65,
+        "known_label_coverage": 0.9558823529411765,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 3
+      },
+      "exactScopedReadingsRetrieved": 66,
+      "experimentalCarrierHits": 48,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 48,
+        "insufficient_evidence": 3,
+        "rejected": 17
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 22,
+      "positiveMorphologyEvidence": 48,
+      "positiveMorphologyReviewed": 48,
+      "recognizedDocumentarySenses": 68,
+      "workingCoverageOfLinguisticPositives": 0.041666666666666664
+    },
+    "ordinary": {
+      "baselineCarrierHits": 2,
+      "baselineCarrierRecall": 0.3333333333333333,
+      "caseCount": 25,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 6,
+        "decision_table": [
+          {
+            "count": 6,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 2,
+            "label": "insufficient_evidence",
+            "prediction": "rejected"
+          },
+          {
+            "count": 17,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 17,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 25,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 17,
+          "TP": 6,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 23,
+        "known_label_coverage": 0.92,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 2
+      },
+      "exactScopedReadingsRetrieved": 18,
+      "experimentalCarrierHits": 6,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 6,
+        "insufficient_evidence": 2,
+        "rejected": 17
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 0,
+      "positiveMorphologyEvidence": 6,
+      "positiveMorphologyReviewed": 6,
+      "recognizedDocumentarySenses": 25,
+      "workingCoverageOfLinguisticPositives": 0.0
+    }
+  },
+  "byElementKind": {
+    "root": {
+      "baselineCarrierHits": 11,
+      "baselineCarrierRecall": 0.2037037037037037,
+      "caseCount": 93,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 54,
+        "decision_table": [
+          {
+            "count": 54,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 2,
+            "label": "insufficient_evidence",
+            "prediction": "rejected"
+          },
+          {
+            "count": 3,
+            "label": "insufficient_evidence",
+            "prediction": "unresolved"
+          },
+          {
+            "count": 34,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 34,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 93,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 34,
+          "TP": 54,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 88,
+        "known_label_coverage": 0.946236559139785,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 5
+      },
+      "exactScopedReadingsRetrieved": 84,
+      "experimentalCarrierHits": 54,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 54,
+        "insufficient_evidence": 5,
+        "rejected": 34
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 22,
+      "positiveMorphologyEvidence": 54,
+      "positiveMorphologyReviewed": 54,
+      "recognizedDocumentarySenses": 93,
+      "workingCoverageOfLinguisticPositives": 0.037037037037037035
+    }
+  },
+  "byFamily": {
+    "et11:family:ag": {
+      "baselineCarrierHits": 0,
+      "baselineCarrierRecall": 0.0,
+      "caseCount": 2,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 1,
+        "decision_table": [
+          {
+            "count": 1,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 1,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 1,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 2,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 1,
+          "TP": 1,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 2,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 2,
+      "experimentalCarrierHits": 1,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 1,
+        "rejected": 1
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 0,
+      "positiveMorphologyEvidence": 1,
+      "positiveMorphologyReviewed": 1,
+      "recognizedDocumentarySenses": 2,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "et11:family:anim": {
+      "baselineCarrierHits": 0,
+      "baselineCarrierRecall": 0.0,
+      "caseCount": 3,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 3,
+        "decision_table": [
+          {
+            "count": 3,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": null,
+        "explicit_reject_TN": 0,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 3,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": null,
+          "TN": 0,
+          "TP": 3,
+          "balanced_accuracy": null,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null
+        },
+        "known_label_count": 3,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 3,
+      "experimentalCarrierHits": 3,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 3
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 2,
+      "positiveMorphologyEvidence": 3,
+      "positiveMorphologyReviewed": 3,
+      "recognizedDocumentarySenses": 3,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "et11:family:aud": {
+      "baselineCarrierHits": 0,
+      "baselineCarrierRecall": 0.0,
+      "caseCount": 2,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 1,
+        "decision_table": [
+          {
+            "count": 1,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 1,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 1,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 2,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 1,
+          "TP": 1,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 2,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 2,
+      "experimentalCarrierHits": 1,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 1,
+        "rejected": 1
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 0,
+      "positiveMorphologyEvidence": 1,
+      "positiveMorphologyReviewed": 1,
+      "recognizedDocumentarySenses": 2,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "et11:family:civ": {
+      "baselineCarrierHits": 0,
+      "baselineCarrierRecall": 0.0,
+      "caseCount": 2,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 1,
+        "decision_table": [
+          {
+            "count": 1,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 1,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 1,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 2,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 1,
+          "TP": 1,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 2,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 2,
+      "experimentalCarrierHits": 1,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 1,
+        "rejected": 1
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 0,
+      "positiveMorphologyEvidence": 1,
+      "positiveMorphologyReviewed": 1,
+      "recognizedDocumentarySenses": 2,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "et11:family:dent": {
+      "baselineCarrierHits": 0,
+      "baselineCarrierRecall": 0.0,
+      "caseCount": 2,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 1,
+        "decision_table": [
+          {
+            "count": 1,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 1,
+            "label": "insufficient_evidence",
+            "prediction": "unresolved"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": null,
+        "explicit_reject_TN": 0,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 2,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": null,
+          "TN": 0,
+          "TP": 1,
+          "balanced_accuracy": null,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null
+        },
+        "known_label_count": 1,
+        "known_label_coverage": 0.5,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 1
+      },
+      "exactScopedReadingsRetrieved": 2,
+      "experimentalCarrierHits": 1,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 1,
+        "insufficient_evidence": 1
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 1,
+      "positiveMorphologyEvidence": 1,
+      "positiveMorphologyReviewed": 1,
+      "recognizedDocumentarySenses": 2,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "et11:family:ferr": {
+      "baselineCarrierHits": 1,
+      "baselineCarrierRecall": 1.0,
+      "caseCount": 2,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 1,
+        "decision_table": [
+          {
+            "count": 1,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 1,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 1,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 2,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 1,
+          "TP": 1,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 2,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 2,
+      "experimentalCarrierHits": 1,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 1,
+        "rejected": 1
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 0,
+      "positiveMorphologyEvidence": 1,
+      "positiveMorphologyReviewed": 1,
+      "recognizedDocumentarySenses": 2,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "et11:family:flu": {
+      "baselineCarrierHits": 0,
+      "baselineCarrierRecall": 0.0,
+      "caseCount": 2,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 1,
+        "decision_table": [
+          {
+            "count": 1,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 1,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 1,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 2,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 1,
+          "TP": 1,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 2,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 1,
+      "experimentalCarrierHits": 1,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 1,
+        "rejected": 1
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 0,
+      "positiveMorphologyEvidence": 1,
+      "positiveMorphologyReviewed": 1,
+      "recognizedDocumentarySenses": 2,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "et11:family:form": {
+      "baselineCarrierHits": 0,
+      "baselineCarrierRecall": 0.0,
+      "caseCount": 6,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 3,
+        "decision_table": [
+          {
+            "count": 3,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 3,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 3,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 6,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 3,
+          "TP": 3,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 6,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 6,
+      "experimentalCarrierHits": 3,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 3,
+        "rejected": 3
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 0,
+      "positiveMorphologyEvidence": 3,
+      "positiveMorphologyReviewed": 3,
+      "recognizedDocumentarySenses": 6,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "et11:family:liber": {
+      "baselineCarrierHits": 3,
+      "baselineCarrierRecall": 1.0,
+      "caseCount": 7,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 3,
+        "decision_table": [
+          {
+            "count": 3,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 4,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 4,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 7,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 4,
+          "TP": 3,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 7,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 6,
+      "experimentalCarrierHits": 3,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 3,
+        "rejected": 4
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 0,
+      "positiveMorphologyEvidence": 3,
+      "positiveMorphologyReviewed": 3,
+      "recognizedDocumentarySenses": 7,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "et11:family:manu": {
+      "baselineCarrierHits": 2,
+      "baselineCarrierRecall": 0.5,
+      "caseCount": 6,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 4,
+        "decision_table": [
+          {
+            "count": 4,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 1,
+            "label": "insufficient_evidence",
+            "prediction": "rejected"
+          },
+          {
+            "count": 1,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 1,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 6,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 1,
+          "TP": 4,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 5,
+        "known_label_coverage": 0.8333333333333334,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 1
+      },
+      "exactScopedReadingsRetrieved": 4,
+      "experimentalCarrierHits": 4,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 4,
+        "insufficient_evidence": 1,
+        "rejected": 1
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 3,
+      "positiveMorphologyEvidence": 4,
+      "positiveMorphologyReviewed": 4,
+      "recognizedDocumentarySenses": 6,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "et11:family:mor": {
+      "baselineCarrierHits": 0,
+      "baselineCarrierRecall": 0.0,
+      "caseCount": 3,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 1,
+        "decision_table": [
+          {
+            "count": 1,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 2,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 2,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 3,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 2,
+          "TP": 1,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 3,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 2,
+      "experimentalCarrierHits": 1,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 1,
+        "rejected": 2
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 0,
+      "positiveMorphologyEvidence": 1,
+      "positiveMorphologyReviewed": 1,
+      "recognizedDocumentarySenses": 3,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "et11:family:pan": {
+      "baselineCarrierHits": 1,
+      "baselineCarrierRecall": 0.25,
+      "caseCount": 9,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 4,
+        "decision_table": [
+          {
+            "count": 4,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 1,
+            "label": "insufficient_evidence",
+            "prediction": "rejected"
+          },
+          {
+            "count": 4,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 4,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 9,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 4,
+          "TP": 4,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 8,
+        "known_label_coverage": 0.8888888888888888,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 1
+      },
+      "exactScopedReadingsRetrieved": 8,
+      "experimentalCarrierHits": 4,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 4,
+        "insufficient_evidence": 1,
+        "rejected": 4
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 1,
+      "positiveMorphologyEvidence": 4,
+      "positiveMorphologyReviewed": 4,
+      "recognizedDocumentarySenses": 9,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "et11:family:ped": {
+      "baselineCarrierHits": 1,
+      "baselineCarrierRecall": 1.0,
+      "caseCount": 2,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 1,
+        "decision_table": [
+          {
+            "count": 1,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 1,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 1,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 2,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 1,
+          "TP": 1,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 2,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 1,
+      "experimentalCarrierHits": 1,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 1,
+        "rejected": 1
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 0,
+      "positiveMorphologyEvidence": 1,
+      "positiveMorphologyReviewed": 1,
+      "recognizedDocumentarySenses": 2,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "et11:family:regul": {
+      "baselineCarrierHits": 0,
+      "baselineCarrierRecall": 0.0,
+      "caseCount": 4,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 3,
+        "decision_table": [
+          {
+            "count": 3,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 1,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 1,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 4,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 1,
+          "TP": 3,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 4,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 4,
+      "experimentalCarrierHits": 3,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 3,
+        "rejected": 1
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 2,
+      "positiveMorphologyEvidence": 3,
+      "positiveMorphologyReviewed": 3,
+      "recognizedDocumentarySenses": 4,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "et11:family:sal": {
+      "baselineCarrierHits": 0,
+      "baselineCarrierRecall": 0.0,
+      "caseCount": 16,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 10,
+        "decision_table": [
+          {
+            "count": 10,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 1,
+            "label": "insufficient_evidence",
+            "prediction": "unresolved"
+          },
+          {
+            "count": 5,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 5,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 16,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 5,
+          "TP": 10,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 15,
+        "known_label_coverage": 0.9375,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 1
+      },
+      "exactScopedReadingsRetrieved": 16,
+      "experimentalCarrierHits": 10,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 10,
+        "insufficient_evidence": 1,
+        "rejected": 5
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 6,
+      "positiveMorphologyEvidence": 10,
+      "positiveMorphologyReviewed": 10,
+      "recognizedDocumentarySenses": 16,
+      "workingCoverageOfLinguisticPositives": 0.1
+    },
+    "et11:family:son": {
+      "baselineCarrierHits": 3,
+      "baselineCarrierRecall": 0.21428571428571427,
+      "caseCount": 22,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 14,
+        "decision_table": [
+          {
+            "count": 14,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 1,
+            "label": "insufficient_evidence",
+            "prediction": "unresolved"
+          },
+          {
+            "count": 7,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 7,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 22,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 7,
+          "TP": 14,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 21,
+        "known_label_coverage": 0.9545454545454546,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 1
+      },
+      "exactScopedReadingsRetrieved": 20,
+      "experimentalCarrierHits": 14,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 14,
+        "insufficient_evidence": 1,
+        "rejected": 7
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 7,
+      "positiveMorphologyEvidence": 14,
+      "positiveMorphologyReviewed": 14,
+      "recognizedDocumentarySenses": 22,
+      "workingCoverageOfLinguisticPositives": 0.07142857142857142
+    },
+    "et11:family:tag": {
+      "baselineCarrierHits": 0,
+      "baselineCarrierRecall": 0.0,
+      "caseCount": 1,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 1,
+        "decision_table": [
+          {
+            "count": 1,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": null,
+        "explicit_reject_TN": 0,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 1,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": null,
+          "TN": 0,
+          "TP": 1,
+          "balanced_accuracy": null,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": null
+        },
+        "known_label_count": 1,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 1,
+      "experimentalCarrierHits": 1,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 1
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 0,
+      "positiveMorphologyEvidence": 1,
+      "positiveMorphologyReviewed": 1,
+      "recognizedDocumentarySenses": 1,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "et11:family:voc": {
+      "baselineCarrierHits": 0,
+      "baselineCarrierRecall": 0.0,
+      "caseCount": 2,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 1,
+        "decision_table": [
+          {
+            "count": 1,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 1,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 1,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 2,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 1,
+          "TP": 1,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 2,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 2,
+      "experimentalCarrierHits": 1,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 1,
+        "rejected": 1
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 0,
+      "positiveMorphologyEvidence": 1,
+      "positiveMorphologyReviewed": 1,
+      "recognizedDocumentarySenses": 2,
+      "workingCoverageOfLinguisticPositives": 0.0
+    }
+  },
+  "byLanguage": {
+    "de": {
+      "baselineCarrierHits": 1,
+      "baselineCarrierRecall": 0.14285714285714285,
+      "caseCount": 14,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 7,
+        "decision_table": [
+          {
+            "count": 7,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 2,
+            "label": "insufficient_evidence",
+            "prediction": "unresolved"
+          },
+          {
+            "count": 5,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 5,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 14,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 5,
+          "TP": 7,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 12,
+        "known_label_coverage": 0.8571428571428571,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 2
+      },
+      "exactScopedReadingsRetrieved": 12,
+      "experimentalCarrierHits": 7,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 7,
+        "insufficient_evidence": 2,
+        "rejected": 5
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 1,
+      "positiveMorphologyEvidence": 7,
+      "positiveMorphologyReviewed": 7,
+      "recognizedDocumentarySenses": 14,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "en": {
+      "baselineCarrierHits": 5,
+      "baselineCarrierRecall": 0.2777777777777778,
+      "caseCount": 31,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 18,
+        "decision_table": [
+          {
+            "count": 18,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 2,
+            "label": "insufficient_evidence",
+            "prediction": "rejected"
+          },
+          {
+            "count": 1,
+            "label": "insufficient_evidence",
+            "prediction": "unresolved"
+          },
+          {
+            "count": 10,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 10,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 31,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 10,
+          "TP": 18,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 28,
+        "known_label_coverage": 0.9032258064516129,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 3
+      },
+      "exactScopedReadingsRetrieved": 26,
+      "experimentalCarrierHits": 18,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 18,
+        "insufficient_evidence": 3,
+        "rejected": 10
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 9,
+      "positiveMorphologyEvidence": 18,
+      "positiveMorphologyReviewed": 18,
+      "recognizedDocumentarySenses": 31,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "es": {
+      "baselineCarrierHits": 1,
+      "baselineCarrierRecall": 0.1111111111111111,
+      "caseCount": 15,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 9,
+        "decision_table": [
+          {
+            "count": 9,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 6,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 6,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 15,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 6,
+          "TP": 9,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 15,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 13,
+      "experimentalCarrierHits": 9,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 9,
+        "rejected": 6
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 3,
+      "positiveMorphologyEvidence": 9,
+      "positiveMorphologyReviewed": 9,
+      "recognizedDocumentarySenses": 15,
+      "workingCoverageOfLinguisticPositives": 0.1111111111111111
+    },
+    "fr": {
+      "baselineCarrierHits": 2,
+      "baselineCarrierRecall": 0.3333333333333333,
+      "caseCount": 9,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 6,
+        "decision_table": [
+          {
+            "count": 6,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 3,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 3,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 9,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 3,
+          "TP": 6,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 9,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 9,
+      "experimentalCarrierHits": 6,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 6,
+        "rejected": 3
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 4,
+      "positiveMorphologyEvidence": 6,
+      "positiveMorphologyReviewed": 6,
+      "recognizedDocumentarySenses": 9,
+      "workingCoverageOfLinguisticPositives": 0.16666666666666666
+    },
+    "it": {
+      "baselineCarrierHits": 2,
+      "baselineCarrierRecall": 0.25,
+      "caseCount": 13,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 8,
+        "decision_table": [
+          {
+            "count": 8,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 5,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 5,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 13,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 5,
+          "TP": 8,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 13,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 13,
+      "experimentalCarrierHits": 8,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 8,
+        "rejected": 5
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 3,
+      "positiveMorphologyEvidence": 8,
+      "positiveMorphologyReviewed": 8,
+      "recognizedDocumentarySenses": 13,
+      "workingCoverageOfLinguisticPositives": 0.0
+    },
+    "ru": {
+      "baselineCarrierHits": 0,
+      "baselineCarrierRecall": 0.0,
+      "caseCount": 11,
+      "documentedLinguisticDecision": {
+        "absolute_open_recall": null,
+        "abstain_known": 0,
+        "confirmed_output_count": 6,
+        "decision_table": [
+          {
+            "count": 6,
+            "label": "confirmed",
+            "prediction": "confirmed"
+          },
+          {
+            "count": 5,
+            "label": "rejected",
+            "prediction": "rejected"
+          }
+        ],
+        "decisive_coverage_known": 1.0,
+        "explicit_negative_rejection_rate": 1.0,
+        "explicit_reject_TN": 5,
+        "explicit_wrong_reject": 0,
+        "finite_frame_bounds": null,
+        "frame_size": 11,
+        "known_inclusion": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 5,
+          "TP": 6,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "known_label_count": 11,
+        "known_label_coverage": 1.0,
+        "prediction_judgment_coverage": 1.0,
+        "technical_failures": 0,
+        "unjudged_confirmed": 0,
+        "unjudged_nonconfirmed": 0
+      },
+      "exactScopedReadingsRetrieved": 11,
+      "experimentalCarrierHits": 6,
+      "experimentalCarrierRecall": 1.0,
+      "linguisticLabels": {
+        "confirmed": 6,
+        "rejected": 5
+      },
+      "originalScopedDecisionsEmitted": 0,
+      "positiveAssignedModels": 2,
+      "positiveMorphologyEvidence": 6,
+      "positiveMorphologyReviewed": 6,
+      "recognizedDocumentarySenses": 11,
+      "workingCoverageOfLinguisticPositives": 0.0
+    }
+  },
+  "calculationOracle": {
+    "A_point_reviewed": 0,
+    "F": 91,
+    "P": 91
+  },
+  "componentDiagnostics": {
+    "char_ngram": {
+      "absolute_open_recall": null,
+      "abstain_known": 47,
+      "confirmed_output_count": 42,
+      "decision_table": [
+        {
+          "count": 34,
+          "label": "confirmed",
+          "prediction": "confirmed"
+        },
+        {
+          "count": 20,
+          "label": "confirmed",
+          "prediction": "unresolved"
+        },
+        {
+          "count": 1,
+          "label": "insufficient_evidence",
+          "prediction": "confirmed"
+        },
+        {
+          "count": 4,
+          "label": "insufficient_evidence",
+          "prediction": "unresolved"
+        },
+        {
+          "count": 7,
+          "label": "rejected",
+          "prediction": "confirmed"
+        },
+        {
+          "count": 27,
+          "label": "rejected",
+          "prediction": "unresolved"
+        }
+      ],
+      "decisive_coverage_known": 0.4659090909090909,
+      "explicit_negative_rejection_rate": 0.0,
+      "explicit_reject_TN": 0,
+      "explicit_wrong_reject": 0,
+      "finite_frame_bounds": null,
+      "frame_size": 93,
+      "known_inclusion": {
+        "F1": 0.7157894736842105,
+        "FN": 20,
+        "FP": 7,
+        "FPR": 0.20588235294117646,
+        "TN": 27,
+        "TP": 34,
+        "balanced_accuracy": 0.7118736383442266,
+        "jaccard": 0.5573770491803278,
+        "precision": 0.8292682926829268,
+        "recall": 0.6296296296296297,
+        "specificity": 0.7941176470588235
+      },
+      "known_label_count": 88,
+      "known_label_coverage": 0.946236559139785,
+      "prediction_judgment_coverage": 0.9761904761904762,
+      "technical_failures": 0,
+      "unjudged_confirmed": 1,
+      "unjudged_nonconfirmed": 4
+    },
+    "correspondence_only": {
+      "absolute_open_recall": null,
+      "abstain_known": 34,
+      "confirmed_output_count": 54,
+      "decision_table": [
+        {
+          "count": 54,
+          "label": "confirmed",
+          "prediction": "confirmed"
+        },
+        {
+          "count": 5,
+          "label": "insufficient_evidence",
+          "prediction": "unresolved"
+        },
+        {
+          "count": 34,
+          "label": "rejected",
+          "prediction": "unresolved"
+        }
+      ],
+      "decisive_coverage_known": 0.6136363636363636,
+      "explicit_negative_rejection_rate": 0.0,
+      "explicit_reject_TN": 0,
+      "explicit_wrong_reject": 0,
+      "finite_frame_bounds": null,
+      "frame_size": 93,
+      "known_inclusion": {
+        "F1": 1.0,
+        "FN": 0,
+        "FP": 0,
+        "FPR": 0.0,
+        "TN": 34,
+        "TP": 54,
+        "balanced_accuracy": 1.0,
+        "jaccard": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0
+      },
+      "known_label_count": 88,
+      "known_label_coverage": 0.946236559139785,
+      "prediction_judgment_coverage": 1.0,
+      "technical_failures": 0,
+      "unjudged_confirmed": 0,
+      "unjudged_nonconfirmed": 5
+    },
+    "definition_overlap": {
+      "absolute_open_recall": null,
+      "abstain_known": 59,
+      "confirmed_output_count": 30,
+      "decision_table": [
+        {
+          "count": 27,
+          "label": "confirmed",
+          "prediction": "confirmed"
+        },
+        {
+          "count": 27,
+          "label": "confirmed",
+          "prediction": "unresolved"
+        },
+        {
+          "count": 1,
+          "label": "insufficient_evidence",
+          "prediction": "confirmed"
+        },
+        {
+          "count": 4,
+          "label": "insufficient_evidence",
+          "prediction": "unresolved"
+        },
+        {
+          "count": 2,
+          "label": "rejected",
+          "prediction": "confirmed"
+        },
+        {
+          "count": 32,
+          "label": "rejected",
+          "prediction": "unresolved"
+        }
+      ],
+      "decisive_coverage_known": 0.32954545454545453,
+      "explicit_negative_rejection_rate": 0.0,
+      "explicit_reject_TN": 0,
+      "explicit_wrong_reject": 0,
+      "finite_frame_bounds": null,
+      "frame_size": 93,
+      "known_inclusion": {
+        "F1": 0.6506024096385542,
+        "FN": 27,
+        "FP": 2,
+        "FPR": 0.058823529411764705,
+        "TN": 32,
+        "TP": 27,
+        "balanced_accuracy": 0.7205882352941176,
+        "jaccard": 0.48214285714285715,
+        "precision": 0.9310344827586207,
+        "recall": 0.5,
+        "specificity": 0.9411764705882353
+      },
+      "known_label_count": 88,
+      "known_label_coverage": 0.946236559139785,
+      "prediction_judgment_coverage": 0.9666666666666667,
+      "technical_failures": 0,
+      "unjudged_confirmed": 1,
+      "unjudged_nonconfirmed": 4
+    },
+    "exact_form": {
+      "absolute_open_recall": null,
+      "abstain_known": 29,
+      "confirmed_output_count": 62,
+      "decision_table": [
+        {
+          "count": 44,
+          "label": "confirmed",
+          "prediction": "confirmed"
+        },
+        {
+          "count": 10,
+          "label": "confirmed",
+          "prediction": "unresolved"
+        },
+        {
+          "count": 3,
+          "label": "insufficient_evidence",
+          "prediction": "confirmed"
+        },
+        {
+          "count": 2,
+          "label": "insufficient_evidence",
+          "prediction": "unresolved"
+        },
+        {
+          "count": 15,
+          "label": "rejected",
+          "prediction": "confirmed"
+        },
+        {
+          "count": 19,
+          "label": "rejected",
+          "prediction": "unresolved"
+        }
+      ],
+      "decisive_coverage_known": 0.6704545454545454,
+      "explicit_negative_rejection_rate": 0.0,
+      "explicit_reject_TN": 0,
+      "explicit_wrong_reject": 0,
+      "finite_frame_bounds": null,
+      "frame_size": 93,
+      "known_inclusion": {
+        "F1": 0.7787610619469026,
+        "FN": 10,
+        "FP": 15,
+        "FPR": 0.4411764705882353,
+        "TN": 19,
+        "TP": 44,
+        "balanced_accuracy": 0.6868191721132897,
+        "jaccard": 0.6376811594202898,
+        "precision": 0.7457627118644068,
+        "recall": 0.8148148148148148,
+        "specificity": 0.5588235294117647
+      },
+      "known_label_count": 88,
+      "known_label_coverage": 0.946236559139785,
+      "prediction_judgment_coverage": 0.9516129032258065,
+      "technical_failures": 0,
+      "unjudged_confirmed": 3,
+      "unjudged_nonconfirmed": 2
+    },
+    "formal": {
+      "absolute_open_recall": null,
+      "abstain_known": 21,
+      "confirmed_output_count": 70,
+      "decision_table": [
+        {
+          "count": 46,
+          "label": "confirmed",
+          "prediction": "confirmed"
+        },
+        {
+          "count": 8,
+          "label": "confirmed",
+          "prediction": "unresolved"
+        },
+        {
+          "count": 3,
+          "label": "insufficient_evidence",
+          "prediction": "confirmed"
+        },
+        {
+          "count": 2,
+          "label": "insufficient_evidence",
+          "prediction": "unresolved"
+        },
+        {
+          "count": 21,
+          "label": "rejected",
+          "prediction": "confirmed"
+        },
+        {
+          "count": 13,
+          "label": "rejected",
+          "prediction": "unresolved"
+        }
+      ],
+      "decisive_coverage_known": 0.7613636363636364,
+      "explicit_negative_rejection_rate": 0.0,
+      "explicit_reject_TN": 0,
+      "explicit_wrong_reject": 0,
+      "finite_frame_bounds": null,
+      "frame_size": 93,
+      "known_inclusion": {
+        "F1": 0.7603305785123967,
+        "FN": 8,
+        "FP": 21,
+        "FPR": 0.6176470588235294,
+        "TN": 13,
+        "TP": 46,
+        "balanced_accuracy": 0.6171023965141612,
+        "jaccard": 0.6133333333333333,
+        "precision": 0.6865671641791045,
+        "recall": 0.8518518518518519,
+        "specificity": 0.38235294117647056
+      },
+      "known_label_count": 88,
+      "known_label_coverage": 0.946236559139785,
+      "prediction_judgment_coverage": 0.9571428571428572,
+      "technical_failures": 0,
+      "unjudged_confirmed": 3,
+      "unjudged_nonconfirmed": 2
+    },
+    "historical": {
+      "absolute_open_recall": null,
+      "abstain_known": 34,
+      "confirmed_output_count": 54,
+      "decision_table": [
+        {
+          "count": 54,
+          "label": "confirmed",
+          "prediction": "confirmed"
+        },
+        {
+          "count": 5,
+          "label": "insufficient_evidence",
+          "prediction": "unresolved"
+        },
+        {
+          "count": 34,
+          "label": "rejected",
+          "prediction": "unresolved"
+        }
+      ],
+      "decisive_coverage_known": 0.6136363636363636,
+      "explicit_negative_rejection_rate": 0.0,
+      "explicit_reject_TN": 0,
+      "explicit_wrong_reject": 0,
+      "finite_frame_bounds": null,
+      "frame_size": 93,
+      "known_inclusion": {
+        "F1": 1.0,
+        "FN": 0,
+        "FP": 0,
+        "FPR": 0.0,
+        "TN": 34,
+        "TP": 54,
+        "balanced_accuracy": 1.0,
+        "jaccard": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0
+      },
+      "known_label_count": 88,
+      "known_label_coverage": 0.946236559139785,
+      "prediction_judgment_coverage": 1.0,
+      "technical_failures": 0,
+      "unjudged_confirmed": 0,
+      "unjudged_nonconfirmed": 5
+    },
+    "hybrid": {
+      "absolute_open_recall": null,
+      "abstain_known": 0,
+      "confirmed_output_count": 54,
+      "decision_table": [
+        {
+          "count": 54,
+          "label": "confirmed",
+          "prediction": "confirmed"
+        },
+        {
+          "count": 2,
+          "label": "insufficient_evidence",
+          "prediction": "rejected"
+        },
+        {
+          "count": 3,
+          "label": "insufficient_evidence",
+          "prediction": "unresolved"
+        },
+        {
+          "count": 34,
+          "label": "rejected",
+          "prediction": "rejected"
+        }
+      ],
+      "decisive_coverage_known": 1.0,
+      "explicit_negative_rejection_rate": 1.0,
+      "explicit_reject_TN": 34,
+      "explicit_wrong_reject": 0,
+      "finite_frame_bounds": null,
+      "frame_size": 93,
+      "known_inclusion": {
+        "F1": 1.0,
+        "FN": 0,
+        "FP": 0,
+        "FPR": 0.0,
+        "TN": 34,
+        "TP": 54,
+        "balanced_accuracy": 1.0,
+        "jaccard": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0
+      },
+      "known_label_count": 88,
+      "known_label_coverage": 0.946236559139785,
+      "prediction_judgment_coverage": 1.0,
+      "technical_failures": 0,
+      "unjudged_confirmed": 0,
+      "unjudged_nonconfirmed": 5
+    },
+    "semantic_graph": {
+      "absolute_open_recall": null,
+      "abstain_known": 32,
+      "confirmed_output_count": 58,
+      "decision_table": [
+        {
+          "count": 54,
+          "label": "confirmed",
+          "prediction": "confirmed"
+        },
+        {
+          "count": 2,
+          "label": "insufficient_evidence",
+          "prediction": "confirmed"
+        },
+        {
+          "count": 3,
+          "label": "insufficient_evidence",
+          "prediction": "unresolved"
+        },
+        {
+          "count": 2,
+          "label": "rejected",
+          "prediction": "confirmed"
+        },
+        {
+          "count": 32,
+          "label": "rejected",
+          "prediction": "unresolved"
+        }
+      ],
+      "decisive_coverage_known": 0.6363636363636364,
+      "explicit_negative_rejection_rate": 0.0,
+      "explicit_reject_TN": 0,
+      "explicit_wrong_reject": 0,
+      "finite_frame_bounds": null,
+      "frame_size": 93,
+      "known_inclusion": {
+        "F1": 0.9818181818181818,
+        "FN": 0,
+        "FP": 2,
+        "FPR": 0.058823529411764705,
+        "TN": 32,
+        "TP": 54,
+        "balanced_accuracy": 0.9705882352941176,
+        "jaccard": 0.9642857142857143,
+        "precision": 0.9642857142857143,
+        "recall": 1.0,
+        "specificity": 0.9411764705882353
+      },
+      "known_label_count": 88,
+      "known_label_coverage": 0.946236559139785,
+      "prediction_judgment_coverage": 0.9655172413793104,
+      "technical_failures": 0,
+      "unjudged_confirmed": 2,
+      "unjudged_nonconfirmed": 3
+    }
+  },
+  "correspondenceControls": {
+    "count": 34,
+    "exact": 33
+  },
+  "discovery": {
+    "candidateBuckets": 987,
+    "finitePasses": 24,
+    "graphSteps": 63,
+    "matchedFrequencySources": 23,
+    "modelSearch": {
+      "common": 127,
+      "commonWithGraph": 2,
+      "exhaustive": false,
+      "graph": 38,
+      "graphModelCandidates": 36,
+      "proposals": 728,
+      "rows": 756,
+      "stopped": false,
+      "withPositiveSpelling": 629
+    },
+    "openVocabularyExhausted": false,
+    "processedTasks": 1131,
+    "records": 2418,
+    "sourceScope": "documented development readings and exact observations for 4.5 proposals/graph targets"
+  },
+  "documentaryModelControls": {
+    "completeClusterCoverage": 1,
+    "completeClusters": 34,
+    "differentPairs": 44,
+    "emitted": 52,
+    "exactComponentMatches": 52,
+    "falseMerge": 0,
+    "falseSplit": 0,
+    "incorrectUnsupportedAssignments": 0,
+    "modelCoverage": 1,
+    "modelsWithAnyAssignment": 34,
+    "pairAccuracy": 1,
+    "referenceModels": 34,
+    "samePairs": 25,
+    "unassessedPairs": 0,
+    "unassignedPositive": 0,
+    "unresolved": 8
+  },
+  "independentTestUsed": false,
+  "integrationContracts": [
+    {
+      "check": "control_languages",
+      "kind": "formal_contract",
+      "status": "pass"
+    },
+    {
+      "check": "catalog_sample_separation",
+      "kind": "formal_contract",
+      "status": "pass"
+    },
+    {
+      "check": "confirmed_retention",
+      "kind": "formal_contract",
+      "status": "pass"
+    },
+    {
+      "check": "no_arbitrary_family_cap",
+      "kind": "formal_contract",
+      "status": "pass"
+    },
+    {
+      "check": "national_correspondence_admissibility",
+      "kind": "linguistic_review_required",
+      "status": "unassessed"
+    },
+    {
+      "check": "unique_models",
+      "kind": "formal_contract",
+      "status": "pass"
+    },
+    {
+      "check": "element_acceptance",
+      "kind": "linguistic_review_required",
+      "status": "unassessed"
+    }
+  ],
+  "limitations": [
+    "baseline archived carrier only",
+    "linguistic labels reused by documentary stages",
+    "no working-status gold",
+    "preposition and affix scopes lack registered development families"
+  ],
+  "overall": {
+    "baselineCarrierHits": 11,
+    "baselineCarrierRecall": 0.2037037037037037,
+    "caseCount": 93,
+    "documentedLinguisticDecision": {
+      "absolute_open_recall": null,
+      "abstain_known": 0,
+      "confirmed_output_count": 54,
+      "decision_table": [
+        {
+          "count": 54,
+          "label": "confirmed",
+          "prediction": "confirmed"
+        },
+        {
+          "count": 2,
+          "label": "insufficient_evidence",
+          "prediction": "rejected"
+        },
+        {
+          "count": 3,
+          "label": "insufficient_evidence",
+          "prediction": "unresolved"
+        },
+        {
+          "count": 34,
+          "label": "rejected",
+          "prediction": "rejected"
+        }
+      ],
+      "decisive_coverage_known": 1.0,
+      "explicit_negative_rejection_rate": 1.0,
+      "explicit_reject_TN": 34,
+      "explicit_wrong_reject": 0,
+      "finite_frame_bounds": null,
+      "frame_size": 93,
+      "known_inclusion": {
+        "F1": 1.0,
+        "FN": 0,
+        "FP": 0,
+        "FPR": 0.0,
+        "TN": 34,
+        "TP": 54,
+        "balanced_accuracy": 1.0,
+        "jaccard": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0
+      },
+      "known_label_count": 88,
+      "known_label_coverage": 0.946236559139785,
+      "prediction_judgment_coverage": 1.0,
+      "technical_failures": 0,
+      "unjudged_confirmed": 0,
+      "unjudged_nonconfirmed": 5
+    },
+    "exactScopedReadingsRetrieved": 84,
+    "experimentalCarrierHits": 54,
+    "experimentalCarrierRecall": 1.0,
+    "linguisticLabels": {
+      "confirmed": 54,
+      "insufficient_evidence": 5,
+      "rejected": 34
+    },
+    "originalScopedDecisionsEmitted": 0,
+    "positiveAssignedModels": 22,
+    "positiveMorphologyEvidence": 54,
+    "positiveMorphologyReviewed": 54,
+    "recognizedDocumentarySenses": 93,
+    "workingCoverageOfLinguisticPositives": 0.037037037037037035
+  },
+  "regressions": {
+    "carrierLossVsProduction": [],
+    "nonworkingPositiveReadings": [
+      "et32:case:002",
+      "et32:case:004",
+      "et32:case:006",
+      "et32:case:007",
+      "et32:case:009",
+      "et32:case:011",
+      "et32:case:012",
+      "et32:case:013",
+      "et32:case:014",
+      "et32:case:015",
+      "et32:case:016",
+      "et32:case:018",
+      "et32:case:021",
+      "et32:case:022",
+      "et32:case:024",
+      "et32:case:026",
+      "et32:case:027",
+      "et32:case:030",
+      "et32:case:031",
+      "et32:case:034",
+      "et32:case:035",
+      "et32:case:037",
+      "et32:case:039",
+      "et32:case:041",
+      "et32:case:042",
+      "et32:case:044",
+      "et32:case:046",
+      "et32:case:048",
+      "et32:case:050",
+      "et32:case:051",
+      "et32:case:053",
+      "et32:case:054",
+      "et32:case:056",
+      "et32:case:058",
+      "et32:case:060",
+      "et32:case:061",
+      "et32:case:062",
+      "et32:case:064",
+      "et32:case:067",
+      "et32:case:069",
+      "et32:case:070",
+      "et32:case:071",
+      "et32:case:072",
+      "et32:case:074",
+      "et32:case:076",
+      "et32:case:078",
+      "et32:case:080",
+      "et32:case:082",
+      "et32:case:084",
+      "et32:case:086",
+      "et32:case:088",
+      "et32:case:093"
+    ],
+    "remainingMissedPositiveCarriers": [],
+    "unresolvedReference": [
+      "et32:case:017",
+      "et32:case:019",
+      "et32:case:025",
+      "et32:case:028",
+      "et32:case:092"
+    ],
+    "wrongInclusions": []
+  },
+  "scope": "same 93 documented stage 3.2 cases; replay on a development inventory",
+  "source": "e924caed1e6944ef286ecb15d41b916214033267"
+}

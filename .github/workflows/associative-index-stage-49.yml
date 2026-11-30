@@ -1,0 +1,57 @@
+name: Associative index integration stage 4.9
+on:
+  pull_request:
+    branches:
+      - audit/associative-index-stage-4.8-20261130
+    paths:
+      - 'associativvordes/integration-stage-4.9/**'
+      - 'audit/associative-index-stage-4.9/**'
+      - '.github/workflows/associative-index-stage-49.yml'
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          show-progress: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Run cross-stage contracts
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          node --test associativvordes/root-selection-stage-4.1/classifier.test.mjs associativvordes/lexical-identity-stage-4.2/scope.test.mjs associativvordes/historical-analysis-stage-4.3/graph.test.mjs associativvordes/national-correspondence-stage-4.4/registry.test.mjs associativvordes/discovery-stage-4.5/engine.test.mjs associativvordes/semantic-stage-4.6/*.test.mjs associativvordes/frequency-stage-4.7/*.test.mjs associativvordes/model-stage-4.8/*.test.mjs associativvordes/integration-stage-4.9/*.test.mjs
+      - name: Build, resume, compare and audit the experimental index
+        run: |
+          stage=associativvordes/integration-stage-4.9
+          audit=audit/associative-index-stage-4.9
+          build="$RUNNER_TEMP/stage49"
+          mkdir -p "$build"
+          node "$stage"/pipeline.mjs "$build/first" > "$build/first.json"
+          node "$stage"/pipeline.mjs "$build/second" > "$build/second.json"
+          node "$stage"/pipeline.mjs "$build/first" > "$build/resume.json"
+          path_of() { node -p 'require(process.argv[1]).directory' "$1"; }
+          first=$(path_of "$build/first.json")
+          second=$(path_of "$build/second.json")
+          cmp "$first/experimental-index.json" "$second/experimental-index.json"
+          cmp "$first/evaluation-input.json" "$second/evaluation-input.json"
+          node -e 'if(!require(process.argv[1]).performance.stages.every(row=>row.cached)) process.exit(1)' "$build/resume.json"
+          python -B "$stage"/evaluate.py "$first" > "$build/evaluation.json"
+          node "$stage"/summarize.mjs "$first" "$build/evaluation.json" > "$build/summary.json"
+          diff -q "$audit/summary.json" "$build/summary.json"
+          node -e 'const fs=require("node:fs"); process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(process.argv[1])).payload))' "$first/frequency.json" > "$build/frequency-snapshot.json"
+          python -B associativvordes/frequency-stage-4.7/verify-replay.py "$build/frequency-snapshot.json" > "$build/independent-IPM.json"
+          rm -- "$build/frequency-snapshot.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: experimental-index-${{ github.event.pull_request.head.sha }}
+          path: |
+            ${{ runner.temp }}/stage49/first/
+            ${{ runner.temp }}/stage49/*.json
