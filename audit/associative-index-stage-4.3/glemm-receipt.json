@@ -1,0 +1,237 @@
+{
+  "archiveSHA256": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40",
+  "codeSHA256": "6cc42b2e72c849ab1309ef80e3e252f6f170de511f9c9480d816e38bbe2e87eb",
+  "independentTest": false,
+  "lexicalObservations": 5605230,
+  "partitions": {
+    "deu": {
+      "artifacts": [
+        {
+          "artifact": "GLeMM:deu:defs.tsv.bz2",
+          "bytes": 1636674,
+          "expected": 42438,
+          "records": 42438,
+          "sha256": "c22cb69cfdf677d78e25d806079f0768b65382e5d34ce9cce26e41811fc92f54",
+          "status": "verified"
+        },
+        {
+          "artifact": "GLeMM:deu:pairs.tsv.bz2",
+          "bytes": 1067083,
+          "expected": 136248,
+          "records": 136248,
+          "sha256": "2463ba12123fabb48542327ea241ca4bdb26a5acb1d6c864cac4e828eb7d8d40",
+          "status": "verified"
+        }
+      ],
+      "claims": 178686,
+      "existingLexemeIds": 357372,
+      "independentTest": false,
+      "inflections": 0,
+      "language": "de",
+      "lexicalObservations": 357372,
+      "logicalProjectionSHA256": "3b20a42696db64be4ec234942b652faa6bfd4495d4b94e75072ad25e935a964f",
+      "lookupRows": 407940,
+      "partition": "glemm-deu-v1.0.2",
+      "productionChanged": false,
+      "records": 178686,
+      "runtime": {
+        "python": "3.12.14",
+        "sqlite": "3.53.1",
+        "unicode": "15.0.0"
+      },
+      "status": "PASS"
+    },
+    "eng": {
+      "artifacts": [
+        {
+          "artifact": "GLeMM:eng:defs.tsv.bz2",
+          "bytes": 7094764,
+          "expected": 271496,
+          "records": 271496,
+          "sha256": "8dc73d48dfe8f687c3686230371d0e3218719852f9e3f924cbe9bb6f8ba6a09e",
+          "status": "verified"
+        },
+        {
+          "artifact": "GLeMM:eng:pairs.tsv.bz2",
+          "bytes": 5578736,
+          "expected": 779170,
+          "records": 779170,
+          "sha256": "67073ab267768413b9e407080743d4e4e2aa36fed932600fc18fcd80f35b15db",
+          "status": "verified"
+        }
+      ],
+      "claims": 1050666,
+      "existingLexemeIds": 2101332,
+      "independentTest": false,
+      "inflections": 0,
+      "language": "en",
+      "lexicalObservations": 2101332,
+      "logicalProjectionSHA256": "79bf64ddf0cf59487991accc4ef0b5281cc40053c7267cb4cf4e28353537d2a6",
+      "lookupRows": 2102257,
+      "partition": "glemm-eng-v1.0.2",
+      "productionChanged": false,
+      "records": 1050666,
+      "runtime": {
+        "python": "3.12.14",
+        "sqlite": "3.53.1",
+        "unicode": "15.0.0"
+      },
+      "status": "PASS"
+    },
+    "esp": {
+      "artifacts": [
+        {
+          "artifact": "GLeMM:esp:defs.tsv.bz2",
+          "bytes": 666727,
+          "expected": 19548,
+          "records": 19548,
+          "sha256": "388e44640608d0b7ca31bf08f6f1ec30fa5517864182e75efabdeabfc5d18266",
+          "status": "verified"
+        },
+        {
+          "artifact": "GLeMM:esp:pairs.tsv.bz2",
+          "bytes": 537465,
+          "expected": 70531,
+          "records": 70531,
+          "sha256": "033a3e8679e49d0788f39c10e7e1bc641250290a6fbae8877df0653f10b81754",
+          "status": "verified"
+        }
+      ],
+      "claims": 90079,
+      "existingLexemeIds": 180158,
+      "independentTest": false,
+      "inflections": 0,
+      "language": "es",
+      "lexicalObservations": 180158,
+      "logicalProjectionSHA256": "e37ddc771a4344ecb306ec55695b38098f8c7e21edff352dd2996f656b4f7f93",
+      "lookupRows": 208704,
+      "partition": "glemm-esp-v1.0.2",
+      "productionChanged": false,
+      "records": 90079,
+      "runtime": {
+        "python": "3.12.14",
+        "sqlite": "3.53.1",
+        "unicode": "15.0.0"
+      },
+      "status": "PASS"
+    },
+    "fra": {
+      "artifacts": [
+        {
+          "artifact": "GLeMM:fra:defs.tsv.bz2",
+          "bytes": 2653817,
+          "expected": 86526,
+          "records": 86526,
+          "sha256": "d18c771f78332d03c8e2717a7a140ed541462f57de3d1262e616e7c69d00a6b4",
+          "status": "verified"
+        },
+        {
+          "artifact": "GLeMM:fra:pairs.tsv.bz2",
+          "bytes": 1960093,
+          "expected": 271343,
+          "records": 271343,
+          "sha256": "d88e7d532994f6b03f09e6dc2913c7a2ae92b91749e476c54b75074a69dfc8b2",
+          "status": "verified"
+        }
+      ],
+      "claims": 357869,
+      "existingLexemeIds": 715738,
+      "independentTest": false,
+      "inflections": 0,
+      "language": "fr",
+      "lexicalObservations": 715738,
+      "logicalProjectionSHA256": "26ab78d7a26d5886d23b4ca49f5c9687d58f5e246daf7147c4e392ee07a13f38",
+      "lookupRows": 938450,
+      "partition": "glemm-fra-v1.0.2",
+      "productionChanged": false,
+      "records": 357869,
+      "runtime": {
+        "python": "3.12.14",
+        "sqlite": "3.53.1",
+        "unicode": "15.0.0"
+      },
+      "status": "PASS"
+    },
+    "ita": {
+      "artifacts": [
+        {
+          "artifact": "GLeMM:ita:defs.tsv.bz2",
+          "bytes": 315630,
+          "expected": 9569,
+          "records": 9569,
+          "sha256": "be2fac7b7be3147ce004be6cf5f8a26524983c6744e669f293b36f6007e85491",
+          "status": "verified"
+        },
+        {
+          "artifact": "GLeMM:ita:pairs.tsv.bz2",
+          "bytes": 903092,
+          "expected": 121400,
+          "records": 121400,
+          "sha256": "d536c3d310f95d367ac7446f5e7fb6a16c9e49c5d14f95bbc4094cdc8abf38cc",
+          "status": "verified"
+        }
+      ],
+      "claims": 130969,
+      "existingLexemeIds": 261938,
+      "independentTest": false,
+      "inflections": 0,
+      "language": "it",
+      "lexicalObservations": 261938,
+      "logicalProjectionSHA256": "ac509092b9046de3cfa08c7cbdb3c57ef905b427e50410ee6ac928c8e9d96da2",
+      "lookupRows": 268212,
+      "partition": "glemm-ita-v1.0.2",
+      "productionChanged": false,
+      "records": 130969,
+      "runtime": {
+        "python": "3.12.14",
+        "sqlite": "3.53.1",
+        "unicode": "15.0.0"
+      },
+      "status": "PASS"
+    },
+    "rus": {
+      "artifacts": [
+        {
+          "artifact": "GLeMM:rus:defs.tsv.bz2",
+          "bytes": 5082025,
+          "expected": 261713,
+          "records": 261713,
+          "sha256": "45faa636451ec9021e96e3c281aafdb24eb0e03cf4d7051fbe69dc9b04da58e4",
+          "status": "verified"
+        },
+        {
+          "artifact": "GLeMM:rus:pairs.tsv.bz2",
+          "bytes": 4796104,
+          "expected": 732633,
+          "records": 732633,
+          "sha256": "ceb1e57f137c808ba677dbe70115b36570a15109e8ba8e19b2b6e7a034f69f92",
+          "status": "verified"
+        }
+      ],
+      "claims": 994346,
+      "existingLexemeIds": 1988692,
+      "independentTest": false,
+      "inflections": 0,
+      "language": "ru",
+      "lexicalObservations": 1988692,
+      "logicalProjectionSHA256": "31760faaa013d2c80f78a5d3e942b8f673e463144707c21b74a5bef8504dada9",
+      "lookupRows": 2425179,
+      "partition": "glemm-rus-v1.0.2",
+      "productionChanged": false,
+      "records": 994346,
+      "runtime": {
+        "python": "3.12.14",
+        "sqlite": "3.53.1",
+        "unicode": "15.0.0"
+      },
+      "status": "PASS"
+    }
+  },
+  "productionChanged": false,
+  "records": 2802615,
+  "sourceLockGitBlob": "1686e39064507876468f88112b89a7c3786bb22f",
+  "sourceRevision": "395020177a96a81177582fb59664509ff015f934",
+  "status": "PASS",
+  "verifiedArtifacts": 12,
+  "version": "stage42-glemm-offline/1"
+}

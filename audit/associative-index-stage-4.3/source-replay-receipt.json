@@ -1,0 +1,623 @@
+{
+  "scope": "93 permitted development probes; unique source claims; archival morphology excerpts independently counted",
+  "developmentGitBlob": "e1e0f43f653717b9db7e92ba0061e41930870c54",
+  "fixtureGitBlob": "8705e07c6f07f7ebac74f752a9ccdc55c6e9da1d",
+  "probes": 93,
+  "sourceInventory": {
+    "MorphyNet": {
+      "status": "verified_development_projection",
+      "logicalSHA256": "62b0f179a0457b6cd9e1d3e7182e668bce8695d413dee02f8e2fd36bcec5c92b"
+    },
+    "UDer": {
+      "status": "verified_development_projection",
+      "logicalSHA256": "62b0f179a0457b6cd9e1d3e7182e668bce8695d413dee02f8e2fd36bcec5c92b"
+    },
+    "corpus": {
+      "status": "queried",
+      "reason": null,
+      "coverage": {
+        "etymdb": {
+          "checks": {
+            "unknownChildren": 0,
+            "unknownGroupMembers": 0,
+            "unknownGroupedParents": 0,
+            "unknownSimpleParents": 0
+          },
+          "counts": {
+            "de": 27009,
+            "en": 911086,
+            "es": 22213,
+            "fr": 34488,
+            "it": 31295,
+            "ru": 24187
+          },
+          "emptyGroups": 1,
+          "groupRows": 79711,
+          "physical": 1885106,
+          "relationRows": 724906,
+          "status": "verified"
+        },
+        "vasmer": {
+          "counts": {
+            "de": 0,
+            "en": 0,
+            "es": 0,
+            "fr": 0,
+            "it": 0,
+            "ru": 18279
+          },
+          "physical": 18279,
+          "status": "verified"
+        },
+        "wiktextract": {
+          "counts": {
+            "de": 95123,
+            "en": 72487,
+            "es": 16677,
+            "fr": 33244,
+            "it": 17569,
+            "ru": 490093
+          },
+          "physical": 2737018,
+          "redirectsOrOther": 2011825,
+          "status": "verified"
+        }
+      },
+      "partition": null,
+      "logicalSHA256": "074b7d6e7aeb9e6da6538107bb2623729023743cd5375b0cf5080a7eda922ed1"
+    },
+    "glemm-deu": {
+      "status": "queried",
+      "reason": null,
+      "coverage": null,
+      "partition": "glemm-deu-v1.0.2",
+      "logicalSHA256": "3b20a42696db64be4ec234942b652faa6bfd4495d4b94e75072ad25e935a964f"
+    },
+    "glemm-eng": {
+      "status": "queried",
+      "reason": null,
+      "coverage": null,
+      "partition": "glemm-eng-v1.0.2",
+      "logicalSHA256": "79bf64ddf0cf59487991accc4ef0b5281cc40053c7267cb4cf4e28353537d2a6"
+    },
+    "glemm-esp": {
+      "status": "queried",
+      "reason": null,
+      "coverage": null,
+      "partition": "glemm-esp-v1.0.2",
+      "logicalSHA256": "e37ddc771a4344ecb306ec55695b38098f8c7e21edff352dd2996f656b4f7f93"
+    },
+    "glemm-fra": {
+      "status": "queried",
+      "reason": null,
+      "coverage": null,
+      "partition": "glemm-fra-v1.0.2",
+      "logicalSHA256": "26ab78d7a26d5886d23b4ca49f5c9687d58f5e246daf7147c4e392ee07a13f38"
+    },
+    "glemm-ita": {
+      "status": "queried",
+      "reason": null,
+      "coverage": null,
+      "partition": "glemm-ita-v1.0.2",
+      "logicalSHA256": "ac509092b9046de3cfa08c7cbdb3c57ef905b427e50410ee6ac928c8e9d96da2"
+    },
+    "glemm-rus": {
+      "status": "queried",
+      "reason": null,
+      "coverage": null,
+      "partition": "glemm-rus-v1.0.2",
+      "logicalSHA256": "31760faaa013d2c80f78a5d3e942b8f673e463144707c21b74a5bef8504dada9"
+    }
+  },
+  "replay": {
+    "bySource": {
+      "EtymDB": {
+        "records": 404,
+        "claims": 404,
+        "types": {
+          "inheritance": 97,
+          "borrowing": 62,
+          "origin_unspecified": 28,
+          "cognacy": 171,
+          "derivation": 38,
+          "composition": 8
+        },
+        "rawTypes": {
+          "inh": 97,
+          "bor": 62,
+          "der": 28,
+          "cog": 171,
+          "der(s)": 38,
+          "cmpd+bor": 8
+        }
+      },
+      "GLeMM": {
+        "records": 3330,
+        "claims": 3330,
+        "types": {
+          "morphological_relatedness": 3330
+        },
+        "rawTypes": {
+          "morphological_relatedness": 3330
+        }
+      },
+      "MorphyNet": {
+        "records": 1970,
+        "claims": 1970,
+        "types": {
+          "derivation": 629,
+          "inflection": 1341
+        },
+        "rawTypes": {
+          "direct_derivation": 629,
+          "inflection": 1341
+        }
+      },
+      "UDer": {
+        "records": 122,
+        "claims": 57,
+        "types": {
+          "derivation": 57
+        },
+        "rawTypes": {
+          "direct_derivation": 57
+        }
+      },
+      "Vasmer": {
+        "records": 8,
+        "claims": 8,
+        "types": {
+          "origin_unspecified": 8
+        },
+        "rawTypes": {
+          "article_context": 8
+        }
+      },
+      "Wiktextract": {
+        "records": 104,
+        "claims": 537,
+        "types": {
+          "origin_unspecified": 537
+        },
+        "rawTypes": {
+          "derived": 79,
+          "etymology_context": 97,
+          "listed_form": 361
+        }
+      }
+    },
+    "evidence": 5938,
+    "claims": 6306,
+    "logicalSHA256": "406284d5f6603890828c9534050f10a7a4588cad115d99a7cdf87fe7b335b834"
+  },
+  "morphologyFixture": {
+    "bySource": {
+      "GLeMM": {
+        "records": 24,
+        "claims": 24,
+        "types": {
+          "morphological_relatedness": 24
+        },
+        "rawTypes": {
+          "morphological_relatedness": 24
+        }
+      },
+      "MorphyNet": {
+        "records": 26,
+        "claims": 26,
+        "types": {
+          "derivation": 12,
+          "inflection": 14
+        },
+        "rawTypes": {
+          "direct_derivation": 12,
+          "inflection": 14
+        }
+      },
+      "UDer": {
+        "records": 20,
+        "claims": 7,
+        "types": {
+          "derivation": 6,
+          "composition": 1
+        },
+        "rawTypes": {
+          "direct_derivation": 6,
+          "compounding": 1
+        }
+      }
+    },
+    "evidence": 70,
+    "claims": 57,
+    "logicalSHA256": "9faf8d2c342b297aa1f3896906f59f49da466d0283a53fdbcd59f256e30da524"
+  },
+  "automaticallyPromoted": 0,
+  "explicitSourceBindings": [
+    {
+      "id": "etymdb-german-son",
+      "type": "inheritance",
+      "nativeEndpoints": {
+        "parent": "6058",
+        "child": "18061"
+      },
+      "locator": {
+        "revision": "878e5a55627048c6ed414a7b23739fe2385bd723",
+        "artifactSha256": "d7c91df0e4fdc549ad26208ea99a7c881603dcd9cbc6b80d6200b0fed9363c10",
+        "line": 22989
+      },
+      "evidenceSHA256": "afd961f80af45a6007b8e8643cdf3e0277591cb089aa993c25dbd4e2a3630612"
+    },
+    {
+      "id": "etymdb-spanish-exit",
+      "type": "inheritance",
+      "nativeEndpoints": {
+        "parent": "168328",
+        "child": "26497"
+      },
+      "locator": {
+        "revision": "878e5a55627048c6ed414a7b23739fe2385bd723",
+        "artifactSha256": "d7c91df0e4fdc549ad26208ea99a7c881603dcd9cbc6b80d6200b0fed9363c10",
+        "line": 630627
+      },
+      "evidenceSHA256": "b9ffa3a79f1a3d255b0238f0a5396353b9f9ca7ad6548fff4b57452480b251a2"
+    }
+  ],
+  "sourceAmbiguity": [
+    {
+      "line": 596902,
+      "rawType": "inh",
+      "nativeEndpoints": {
+        "child": "695806",
+        "parents": [
+          "18098"
+        ],
+        "group": null
+      },
+      "reason": "native article marked bran; cannot bind to sound or possessive by spelling"
+    },
+    {
+      "line": 596903,
+      "rawType": "cog",
+      "nativeEndpoints": {
+        "child": "695806",
+        "parents": [
+          "18102"
+        ],
+        "group": null
+      },
+      "reason": "native article marked bran; cannot bind to sound or possessive by spelling"
+    },
+    {
+      "line": 596904,
+      "rawType": "cog",
+      "nativeEndpoints": {
+        "child": "695806",
+        "parents": [
+          "695805"
+        ],
+        "group": null
+      },
+      "reason": "native article marked bran; cannot bind to sound or possessive by spelling"
+    },
+    {
+      "line": 596905,
+      "rawType": "inh",
+      "nativeEndpoints": {
+        "child": "695806",
+        "parents": [
+          "5752"
+        ],
+        "group": null
+      },
+      "reason": "native article marked bran; cannot bind to sound or possessive by spelling"
+    }
+  ],
+  "morphologyProjection": {
+    "scope": "full locked source parser counters; exact NFC development record projection",
+    "developmentGitBlob": "e1e0f43f653717b9db7e92ba0061e41930870c54",
+    "inputs": [
+      {
+        "id": "UDer:de-DErivBase",
+        "sha256": "b541cc6a120dcc0741cbb3ca638a778753d682c61a77d129f07caea0507871f6",
+        "language": "de",
+        "counts": {
+          "read": 280775,
+          "accepted": 280775,
+          "rejected": 0,
+          "claims": 43367,
+          "inflections": 0
+        },
+        "selected": 10
+      },
+      {
+        "id": "UDer:en-CatVar",
+        "sha256": "48a2a1c4a6e5123a811ff6d968ff4308703b566a19bfd3714cb4191143a1e344",
+        "language": "en",
+        "counts": {
+          "read": 82675,
+          "accepted": 82675,
+          "rejected": 0,
+          "claims": 24628,
+          "inflections": 0
+        },
+        "selected": 45
+      },
+      {
+        "id": "UDer:en-WordNet",
+        "sha256": "5f8d01d65bb2bdde94a60a05d52e245bdaf4ba5a28d63923296430d99d42c5be",
+        "language": "en",
+        "counts": {
+          "read": 13813,
+          "accepted": 13813,
+          "rejected": 0,
+          "claims": 7855,
+          "inflections": 0
+        },
+        "selected": 19
+      },
+      {
+        "id": "UDer:es-DeriNetES",
+        "sha256": "cf68c43f6c52f490c4a517d394a7197ff99e429f34e5a6edb58f890da45ab7d4",
+        "language": "es",
+        "counts": {
+          "read": 151173,
+          "accepted": 151173,
+          "rejected": 0,
+          "claims": 42825,
+          "inflections": 0
+        },
+        "selected": 15
+      },
+      {
+        "id": "UDer:fr-Demonette",
+        "sha256": "1271bef98f1d1fc37546471d6d950d78e3e77cf612d56073b9f265c1e0f47cee",
+        "language": "fr",
+        "counts": {
+          "read": 22060,
+          "accepted": 22060,
+          "rejected": 0,
+          "claims": 13808,
+          "inflections": 0
+        },
+        "selected": 3
+      },
+      {
+        "id": "UDer:it-DerIvaTario",
+        "sha256": "055badea929d67c76e8011d7b3e0444db325a865d87443fd0c376413e39e2d1c",
+        "language": "it",
+        "counts": {
+          "read": 8267,
+          "accepted": 8267,
+          "rejected": 0,
+          "claims": 1783,
+          "inflections": 0
+        },
+        "selected": 0
+      },
+      {
+        "id": "UDer:ru-DeriNetRU",
+        "sha256": "5c769d95a2e49caa7f50f75fdacb1db1f1d2a23aa06a9d3de0364b03ca92ac55",
+        "language": "ru",
+        "counts": {
+          "read": 337632,
+          "accepted": 337632,
+          "rejected": 0,
+          "claims": 164725,
+          "inflections": 0
+        },
+        "selected": 12
+      },
+      {
+        "id": "UDer:ru-DerivBaseRU",
+        "sha256": "960c5f5ca0af8410223722ec9a34007d59c7ab3caf34c2cfbdbc3efadbbb7bed",
+        "language": "ru",
+        "counts": {
+          "read": 270473,
+          "accepted": 270473,
+          "rejected": 0,
+          "claims": 134024,
+          "inflections": 0
+        },
+        "selected": 11
+      },
+      {
+        "id": "UDer:ru-EtymWordNetRU",
+        "sha256": "c3f5bd75ed34a9f92150aca1c164b60ee626c23b74df4296129231af62f4418b",
+        "language": "ru",
+        "counts": {
+          "read": 4005,
+          "accepted": 4005,
+          "rejected": 0,
+          "claims": 3227,
+          "inflections": 0
+        },
+        "selected": 1
+      },
+      {
+        "id": "UDer:ru-GoldenCompoundAnalyses",
+        "sha256": "004965acd2a4b7f2405a30af9ec6d4be2140dfae6b5e0f3673b67f1f2ca24782",
+        "language": "ru",
+        "counts": {
+          "read": 4931,
+          "accepted": 4931,
+          "rejected": 0,
+          "claims": 1639,
+          "inflections": 0
+        },
+        "selected": 6
+      },
+      {
+        "id": "MorphyNet:deu.derivational.v1",
+        "sha256": "21a5fb2432e14fd995cc3ce1b44fef0f975c25c2e8368232df006395cf97033c",
+        "language": "deu",
+        "counts": {
+          "read": 29381,
+          "accepted": 29381,
+          "rejected": 0,
+          "claims": 29381,
+          "inflections": 0
+        },
+        "selected": 12
+      },
+      {
+        "id": "MorphyNet:deu.inflectional.v1",
+        "sha256": "a5715136406aa37e2b8aa7e1ad4e5f228bc4d9885fd0abe4f29950c4aa020c86",
+        "language": "deu",
+        "counts": {
+          "read": 490331,
+          "accepted": 490331,
+          "rejected": 0,
+          "claims": 0,
+          "inflections": 490331
+        },
+        "selected": 85
+      },
+      {
+        "id": "MorphyNet:eng.derivational.v1",
+        "sha256": "5920edacc1888b14464fc5cd96beea0a721221d56d1dc0e49de22f4c7c537c50",
+        "language": "eng",
+        "counts": {
+          "read": 225131,
+          "accepted": 225131,
+          "rejected": 0,
+          "claims": 225131,
+          "inflections": 0
+        },
+        "selected": 386
+      },
+      {
+        "id": "MorphyNet:eng.inflectional.v1",
+        "sha256": "6295cd9a0e72e260298d8d80dc1e512e5d37ea44617dd2df6fbeef02f50bcc3f",
+        "language": "eng",
+        "counts": {
+          "read": 649593,
+          "accepted": 649593,
+          "rejected": 0,
+          "claims": 0,
+          "inflections": 649593
+        },
+        "selected": 97
+      },
+      {
+        "id": "MorphyNet:fra.derivational.v1",
+        "sha256": "eaf40688e3175f21d05ee89fe3669d6f3b224e6a99b43260e24e0e1744563447",
+        "language": "fra",
+        "counts": {
+          "read": 72952,
+          "accepted": 72952,
+          "rejected": 0,
+          "claims": 72952,
+          "inflections": 0
+        },
+        "selected": 67
+      },
+      {
+        "id": "MorphyNet:fra.inflectional.v1",
+        "sha256": "191f644875cd64cb0de7d5bf020dc1e4fa6fb7d4fb820c9c06bb8a24810b99b8",
+        "language": "fra",
+        "counts": {
+          "read": 453228,
+          "accepted": 453228,
+          "rejected": 0,
+          "claims": 0,
+          "inflections": 453228
+        },
+        "selected": 119
+      },
+      {
+        "id": "MorphyNet:ita.derivational.v1",
+        "sha256": "b0988c57afdaef185bf6d9e557f994d9c960b634eb6cf9f5040c1de02f66ed99",
+        "language": "ita",
+        "counts": {
+          "read": 58848,
+          "accepted": 58848,
+          "rejected": 0,
+          "claims": 58848,
+          "inflections": 0
+        },
+        "selected": 60
+      },
+      {
+        "id": "MorphyNet:ita.inflectional.v1",
+        "sha256": "06fda3d9db2d0884e4aa2bccf6e1efcb1578cc2bb42bd3a90afe64bde5441b74",
+        "language": "ita",
+        "counts": {
+          "read": 712021,
+          "accepted": 712021,
+          "rejected": 0,
+          "claims": 0,
+          "inflections": 712021
+        },
+        "selected": 190
+      },
+      {
+        "id": "MorphyNet:rus.derivational.v1",
+        "sha256": "ad3c778df01ee168cb5fbebc25ef9d02195ce2337feb29e8b70405af4a6419a0",
+        "language": "rus",
+        "counts": {
+          "read": 93039,
+          "accepted": 93039,
+          "rejected": 0,
+          "claims": 93039,
+          "inflections": 0
+        },
+        "selected": 40
+      },
+      {
+        "id": "MorphyNet:rus.inflectional.v1",
+        "sha256": "80b2c608f220a25049d632340377a5c06282c4de1db39e35277591951445f9d9",
+        "language": "rus",
+        "counts": {
+          "read": 1321024,
+          "accepted": 1321024,
+          "rejected": 0,
+          "claims": 0,
+          "inflections": 1321024
+        },
+        "selected": 110
+      },
+      {
+        "id": "MorphyNet:spa.derivational.v1",
+        "sha256": "1f1d98ec6ffa7ba1ef55dcae1db3d98931f749db5390c810887c71f80a20d519",
+        "language": "spa",
+        "counts": {
+          "read": 30777,
+          "accepted": 30777,
+          "rejected": 0,
+          "claims": 30777,
+          "inflections": 0
+        },
+        "selected": 64
+      },
+      {
+        "id": "MorphyNet:spa.inflectional.v1.part1",
+        "sha256": "135afd6bfad6c1e2774349cde2eba052a35c5d697e89ae92a526521ede83a057",
+        "language": "spa",
+        "counts": {
+          "read": 750000,
+          "accepted": 749983,
+          "rejected": 17,
+          "claims": 0,
+          "inflections": 749983
+        },
+        "selected": 709
+      },
+      {
+        "id": "MorphyNet:spa.inflectional.v1.part2",
+        "sha256": "accad9db6e5f9b8a4691fc3aefc6af06ef30fbfc6a1b8d42950c8a08ce211f6a",
+        "language": "spa",
+        "counts": {
+          "read": 539324,
+          "accepted": 539317,
+          "rejected": 7,
+          "claims": 0,
+          "inflections": 539317
+        },
+        "selected": 31
+      }
+    ],
+    "projectedSHA256": "62b0f179a0457b6cd9e1d3e7182e668bce8695d413dee02f8e2fd36bcec5c92b"
+  },
+  "independentTestUsed": false,
+  "productionChanged": false
+}
