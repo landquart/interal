@@ -1,0 +1,160 @@
+name: Associative index discovery stage 4.5
+on:
+  push:
+    branches:
+      - 'audit/associative-index-stage-4.5-*'
+  pull_request:
+    branches:
+      - audit/associative-index-stage-4.4-20261130
+    paths:
+      - 'associativvordes/discovery-stage-4.5/**'
+      - '.github/workflows/associative-index-stage-45.yml'
+permissions:
+  contents: read
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            associativvordes/discovery-stage-4.5
+            associativvordes/lexical-identity-stage-4.2
+            associativvordes/national-correspondence-stage-4.4
+            associativvordes/historical-analysis-stage-4.3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          node --test associativvordes/discovery-stage-4.5/*.test.mjs
+  full-source-discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            associativvordes/discovery-stage-4.5
+            associativvordes/national-correspondence-stage-4.4
+            associativvordes/lexical-identity-stage-4.2
+            associativvordes/historical-analysis-stage-4.3
+            associativvordes/root-selection-stage-4.1
+            associativvordes/js
+            associativvordes/frequency lists
+            associativvordes/experimental-stage-3.2/reviewed-cases.json
+            audit/associative-index-stage-4.2/manual-cross-source-receipt.json
+            audit/associative-index-stage-4.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire and verify locked EtymDB and Vasmer
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          mkdir -p "$RUNNER_TEMP/etymdb" "$RUNNER_TEMP/vasmer"
+          for name in etymdb_values.csv etymdb_links_index.csv etymdb_links_info.csv; do
+            curl --fail --location --retry 2 -o "$RUNNER_TEMP/etymdb/$name" "https://raw.githubusercontent.com/clefourrier/EtymDB/878e5a55627048c6ed414a7b23739fe2385bd723/data/split_etymdb/$name"
+          done
+          curl --fail --location --retry 2 -o "$RUNNER_TEMP/vasmer/articles.csv" "https://raw.githubusercontent.com/tamila-krashtan/vasmer/e69d552f2f2cfac393a51fa4655e48a4191f7290/articles.csv"
+          node associativvordes/lexical-identity-stage-4.2/stream-index.mjs build etymdbRoot="$RUNNER_TEMP/etymdb" vasmerRoot="$RUNNER_TEMP/vasmer" output="$RUNNER_TEMP/stage42.sqlite" > "$RUNNER_TEMP/stage42-receipt.json"
+          node associativvordes/national-correspondence-stage-4.4/native-discovery.mjs "$RUNNER_TEMP/stage42.sqlite" "$RUNNER_TEMP/native.json"
+      - name: Construct complete finite source inventory
+        run: |
+          set -euo pipefail
+          node associativvordes/discovery-stage-4.5/source-db.mjs output="$RUNNER_TEMP/stage45.sqlite" frequencyRoot="associativvordes/frequency lists" stage42="$RUNNER_TEMP/stage42.sqlite"
+      - name: Verify every cached model proposal against frequency inventory
+        run: |
+          node associativvordes/discovery-stage-4.5/model-frequency-audit.mjs "$RUNNER_TEMP/stage45.sqlite" associativvordes/discovery-stage-4.5/model-cache.json "$RUNNER_TEMP/model-frequency-audit.json"
+      - name: Search every word in all available source inventories
+        run: |
+          set -euo pipefail
+          node --max-old-space-size=6144 associativvordes/discovery-stage-4.5/replay.mjs db="$RUNNER_TEMP/stage45.sqlite" output="$RUNNER_TEMP/stage45-results" nativePath="$RUNNER_TEMP/native.json" modelPath="associativvordes/discovery-stage-4.5/model-cache.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage45-corpus-search-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/stage42-receipt.json
+            ${{ runner.temp }}/native.json
+            ${{ runner.temp }}/stage45-results/
+            ${{ runner.temp }}/model-frequency-audit.json
+          if-no-files-found: warn
+  morphology-discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            associativvordes/discovery-stage-4.5
+            associativvordes/national-correspondence-stage-4.4
+            associativvordes/lexical-identity-stage-4.2
+            associativvordes/historical-analysis-stage-4.3
+            associativvordes/root-selection-stage-4.1
+            associativvordes/experimental-stage-3.2/reviewed-cases.json
+            associativvordes/importers
+            data/morphology-evidence/sources
+            audit/associative-external-preparation/import-validation
+            audit/associative-index-stage-4.2/manual-cross-source-receipt.json
+            audit/associative-index-stage-4.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch and verify all locked morphology partitions
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          for partition in uder morphynet-deu morphynet-eng morphynet-fra morphynet-ita morphynet-rus morphynet-spa; do
+            python3 associativvordes/importers/fetch_sources.py --lock "data/morphology-evidence/sources/locks/$partition.json" --raw-root "$RUNNER_TEMP/stage45-morph-raw"
+          done
+      - name: Build complete source inventory and search every lemma
+        run: |
+          set -euo pipefail
+          python3 associativvordes/discovery-stage-4.5/morphology_inventory.py "$RUNNER_TEMP/stage45-morph-raw" "$RUNNER_TEMP/morph.sqlite"
+          node associativvordes/discovery-stage-4.5/raw-audit.mjs "$RUNNER_TEMP/morph.sqlite" associativvordes/discovery-stage-4.5/raw-plan.json "$RUNNER_TEMP/morph-candidates.sqlite"
+          node associativvordes/discovery-stage-4.5/morphology-audit.mjs "$RUNNER_TEMP/morph.sqlite" "$RUNNER_TEMP/morph-candidates.sqlite" "$RUNNER_TEMP/morph-branches.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage45-morphology-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/morph-candidates.sqlite
+            ${{ runner.temp }}/morph-candidates.sqlite.receipt.json
+            ${{ runner.temp }}/morph-branches.json
+          if-no-files-found: warn
+  context-corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            associativvordes/discovery-stage-4.5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Fetch complete pinned parallel corpus files and licenses
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          node -e 'const fs=require("fs");for(const s of JSON.parse(fs.readFileSync("associativvordes/discovery-stage-4.5/corpus-lock.json")).sources)console.log([s.language,s.repository,s.revision,s.path,s.licensePath].join("\t"))' | while IFS=$'\t' read -r lang repo rev file lic; do
+            mkdir -p "$RUNNER_TEMP/pud/$lang"
+            curl --fail --location --retry 2 -o "$RUNNER_TEMP/pud/$lang/$file" "https://raw.githubusercontent.com/$repo/$rev/$file"
+            curl --fail --location --retry 2 -o "$RUNNER_TEMP/pud/$lang/$lic" "https://raw.githubusercontent.com/$repo/$rev/$lic"
+          done
+          node associativvordes/discovery-stage-4.5/corpus-audit.mjs "$RUNNER_TEMP/pud" associativvordes/discovery-stage-4.5/raw-plan.json associativvordes/discovery-stage-4.5/model-cache.json "$RUNNER_TEMP/context-corpus.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage45-context-corpus-${{ github.sha }}
+          path: ${{ runner.temp }}/context-corpus.json

@@ -1,0 +1,266 @@
+{
+  "schema": "interal-stage45-final-audit/1",
+  "scope": "24 development elements, six control languages, eight exhaustive finite-source partitions; candidate spelling buckets, not lexeme or sense identity; development only",
+  "baseSHA": "4725171a98a554c2d1d0507b68f625c69456d069",
+  "candidateWords": 1721084,
+  "sourceAttestedWords": 1721032,
+  "proposalOnly": 52,
+  "byLanguage": {
+    "de": 689420,
+    "en": 404822,
+    "es": 237996,
+    "fr": 166606,
+    "it": 164282,
+    "ru": 57958
+  },
+  "referenceByLanguage": {
+    "de": [
+      7,
+      7
+    ],
+    "en": [
+      18,
+      18
+    ],
+    "es": [
+      9,
+      9
+    ],
+    "fr": [
+      6,
+      6
+    ],
+    "it": [
+      8,
+      8
+    ],
+    "ru": [
+      6,
+      6
+    ]
+  },
+  "metrics": {
+    "confirmedDevelopmentCases": 54,
+    "retrieved": 54,
+    "baselineExact": 44,
+    "baselineExactAndApproximate": 46,
+    "allomorphs": [
+      35,
+      35
+    ],
+    "annotatedModels": [
+      3,
+      3
+    ],
+    "highFrequencyDiagnostic": [
+      8,
+      8
+    ],
+    "negativeWordExposure": [
+      27,
+      34
+    ],
+    "insufficientEvidenceCases": 5,
+    "automaticallyConfirmedNewMemberships": 0
+  },
+  "byChannel": {
+    "approximate_formal": 1295841,
+    "confirmed_allomorph": 127115,
+    "context_corpus": 6645,
+    "cross_script": 55417,
+    "dictionary": 973,
+    "dictionary_example": 204,
+    "dictionary_reference": 1257,
+    "etymological": 2,
+    "etymological_source_claim": 938,
+    "etymology": 249897,
+    "exact_formal": 482875,
+    "frequency": 1072935,
+    "historical_stem": 167019,
+    "language_model": 728,
+    "morphological_source_claim": 807
+  },
+  "positiveRetrievalByChannel": {
+    "approximate_formal": 18,
+    "confirmed_allomorph": 52,
+    "context_corpus": 10,
+    "cross_script": 6,
+    "derivational": 0,
+    "dictionary_reference": 16,
+    "etymological": 2,
+    "etymological_source_claim": 17,
+    "exact_formal": 44,
+    "historical_stem": 4,
+    "language_model": 8,
+    "morphological": 0,
+    "morphological_source_claim": 23
+  },
+  "exclusivePartitions": {
+    "context_corpus": 1228,
+    "corpus": 1022455,
+    "dictionary_reference": 499,
+    "external_branches": 33,
+    "external_formal": 280442,
+    "morphology_branches": 14,
+    "morphology_formal": 105970
+  },
+  "partitions": [
+    [
+      "context_corpus",
+      6645
+    ],
+    [
+      "corpus",
+      1269186
+    ],
+    [
+      "dictionary_reference",
+      1257
+    ],
+    [
+      "external_branches",
+      529
+    ],
+    [
+      "external_formal",
+      537600
+    ],
+    [
+      "model_dictionary",
+      728
+    ],
+    [
+      "morphology_branches",
+      594
+    ],
+    [
+      "morphology_formal",
+      374881
+    ]
+  ],
+  "models": {
+    "proposals": 728,
+    "prompts": 144,
+    "dictionaryAttested": 558,
+    "frequencyAttested": 656,
+    "bothAttested": 508,
+    "contextCorpusAttested": 205,
+    "bothDictionaryAndContextCorpus": 193,
+    "bothDictionaryAndAnyCorpus": 513,
+    "newToOrdinarySearch": 92,
+    "newBothAttested": 53,
+    "pendingMembershipReview": 728,
+    "model": "GPT-6.2",
+    "exactBackendRevision": null,
+    "temperature": null,
+    "seed": null
+  },
+  "depth": {
+    "anchors": 42,
+    "distinctNativeIds": 938,
+    "familyNativeCandidatePairs": 940,
+    "histogram": {
+      "1": 61,
+      "2": 389,
+      "3": 123,
+      "4": 322,
+      "5": 39,
+      "6": 5,
+      "7": 1
+    },
+    "hypotheticalLossAtDepth": {
+      "1": 879,
+      "2": 490,
+      "3": 367,
+      "4": 45,
+      "5": 6
+    },
+    "capApplied": false
+  },
+  "sources": {
+    "frequencyAndEtymDB": {
+      "observations": 9318667,
+      "spellings": 5986563,
+      "frequencyFiles": 23,
+      "EtymDBNativeValues": 1885106,
+      "EtymDBRelations": 724906,
+      "VasmerRecords": 18279,
+      "elapsedMs": 182811,
+      "peakRssBytes": 2366480384
+    },
+    "WiktextractAndGLeMM": {
+      "wordInventory": 2190539,
+      "wikiRecords": 1862157,
+      "GLeMMRows": 2802615,
+      "formalCandidates": 537600,
+      "formalPaths": 597660,
+      "states": 317
+    },
+    "MorphyNetAndUDer": {
+      "partitions": 23,
+      "occurrences": 7111557,
+      "relations": 949656,
+      "inflections": 4915497,
+      "malformedRows": 24,
+      "distinctSpellings": 1659248,
+      "formalCandidates": 374881,
+      "formalPaths": 431461,
+      "branchCandidates": 594
+    },
+    "dictionaryLinks": {
+      "articles": 1862157,
+      "links": 1908974,
+      "paths": 1514,
+      "candidates": 1257,
+      "additionalToLocalFormal": 564
+    },
+    "contextCorpus": {
+      "release": "UD PUD 2.17",
+      "sentences": 6000,
+      "candidates": 6645,
+      "tokenObservations": 24764,
+      "license": "CC BY-SA 3.0",
+      "frequencyUse": false
+    }
+  },
+  "artifactRuns": {
+    "frequencyAndEtymDB": {
+      "headSHA": "b5607af5f137f5615ca40ac4d352931b5e77bf15",
+      "run": 46479564553,
+      "artifact": 15407835547,
+      "sha256": "7d26fb79fea6f8905eca398e83a58db238ea9de582d3d20ef2744a4594af2f01"
+    },
+    "morphology": {
+      "headSHA": "b5607af5f137f5615ca40ac4d352931b5e77bf15",
+      "run": 46479564553,
+      "artifact": 15406214989
+    },
+    "contextCorpus": {
+      "headSHA": "aee981a9e43b1cf3043ec36e25d0020b8931b1b0",
+      "run": 46482162054,
+      "artifact": 15407347820
+    }
+  },
+  "localFiles": {
+    "final-union-receipt.json": "45479dcbb68f3113c04896d46dac2d089bebac04bea4269595902bd02a2062e0",
+    "dictionary-reference-audit.json": "4f3086787a6f238e72c7a2d36913369218f70f69124fea237fd3c19ad815927e",
+    "raw-branch-receipt.json": "dee9993b36c6a57d5a32310f86884c98d88fcee91b52fd07904cef8e2dea06e6",
+    "model-dictionary-audit.json": "46989967e70803f1a53878c7eecddd8cd2ab96d9df76935c3601593d68114e88",
+    "context-corpus.json": "471f5db82029d2b8eaf059f508638fa4cf5896d8f13649504b7f6f4dd1d55045",
+    "raw-candidates.sqlite": "42470be8968e48cba6a0ad397f3ac441780eac22eeb8e463c80fe1557f733a9d",
+    "morph-candidates.sqlite": "2703d5d6e3096875b836a24569025c5827b41beb3d90c41b8264b4be3627c166",
+    "union.sqlite": "4c7f6f291ef37016de4e8fc766b414baea46f7f7dbd6021299454221e13474b2",
+    "depth-diagnostics.json": "44baf1bf4944209f900a8320831517cfbd33eae71575338c2b99e4dd4b5fa28b"
+  },
+  "productionChanged": false,
+  "independentTestUsed": false,
+  "limitations": [
+    "54/54 is retrieval of source-attested spelling buckets in open development, not independent recall of all family memberships or senses.",
+    "Only three annotated model representatives; no inference of exhaustive model coverage.",
+    "High-frequency diagnostic uses >=100 IPM in any observed approved source, not a normative threshold.",
+    "Source claims and dictionary references require sense alignment and direction review; graph of proven edges is sparse.",
+    "Per-partition contribution is measured exactly; not all individual-source leave-one-out deltas measured.",
+    "PUD parallel translations are not independent language evidence; corpus nonattestation is not a rejection.",
+    "Exact model backend revision, temperature and seed are unavailable; frozen proposals are replay inputs."
+  ]
+}
