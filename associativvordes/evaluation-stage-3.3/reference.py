@@ -163,7 +163,7 @@ def ipm_observation(state,lo=None,hi=None):
     raise ValueError('invalid frequency status')
 
 def f_score(ipm):
-    if ipm is None:return Decimal(100) # upper bound only for unbounded nonnegative IPM
+    if ipm is None:raise ValueError('unknown IPM has no point F')
     x=dec(ipm)
     if x<0:raise ValueError('negative IPM')
     with localcontext() as ctx:
@@ -188,7 +188,7 @@ def frequency(source_categories,observations):
         ctx.prec=60
         w=sum(WEIGHTS[k] for k in cats)
         ms={k:mean_bounds(v) for k,v in sorted(cats.items())}
-        fs={k:(f_score(lo),f_score(hi)) for k,(lo,hi) in ms.items()}
+        fs={k:(f_score(lo),Decimal(100) if hi is None else f_score(hi)) for k,(lo,hi) in ms.items()}
         final=tuple(sum(WEIGHTS[k]*v[i] for k,v in fs.items())/w for i in (0,1))
         raw=(sum(WEIGHTS[k]*v[0] for k,v in ms.items())/w,
              None if any(v[1] is None for v in ms.values()) else sum(WEIGHTS[k]*v[1] for k,v in ms.items())/w)
@@ -248,10 +248,12 @@ def possible_representatives(members,*,complete):
     Correlated constraints may narrow this set; no final winner if pool incomplete."""
     if len({x['id'] for x in members})!=len(members):raise ValueError('duplicate member')
     a={r['id']:interval(*r['F'],maximum=Decimal(100)) for r in members if r['membership']=='confirmed'}
-    if not a:return {'possible':[],'certified':False}
+    if not a:return {'possible':[],'certified':False,'status':'no_confirmed_eligible'}
     possible=sorted(k for k,(lo,hi) in a.items() if hi>=max(v[0] for v in a.values()))
-    certified=complete and all(r['membership'] in ('confirmed','rejected') for r in members) and len(possible)==1
-    return {'possible':possible,'certified':certified}
+    pool_certified=complete and all(r['membership'] in ('confirmed','rejected') for r in members)
+    certified=pool_certified and len(possible)==1
+    status=('pool_incomplete' if not pool_certified else 'unique' if certified else 'exact_tie' if all(a[k][0]==a[k][1] for k in possible) else 'interval_unresolved')
+    return {'possible':possible,'certified':certified,'status':status}
 
 def can_stop(*,remaining_complete,remaining_upper_F,retained_lower_P,exhausted=False):
     if exhausted:return bool(remaining_complete and not remaining_upper_F)
@@ -428,9 +430,11 @@ def confidence_scores(rows, edges=(0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1.)):
             'log_loss':ll,'log_loss_infinite':infinite,'reliability':bins}
 
 def top_models_point(candidates,*,route='root_or_preposition'):
-    """Only point-valued, confirmed representatives with proven model IDs.
-    A total alphabetical tie key is used for reproducible fixture ordering;
-    ties on ranking score remain admissible alternatives in quality scoring."""
+    """Only point-valued confirmed representatives with proven model IDs.
+    Equal cutoff scores admit multiple sets, but a root/preposition's
+    normatively selected support must be present in any accepted set.
+    Alphabetical collation key is supplied by the frozen language contract.
+    """
     if route not in ('root_or_preposition','affix'):raise ValueError('route')
     if len({r['model_id'] for r in candidates})!=len(candidates):raise ValueError('duplicate model')
     if any(r['membership']!='confirmed' for r in candidates):raise ValueError('unconfirmed representative')
@@ -438,17 +442,22 @@ def top_models_point(candidates,*,route='root_or_preposition'):
     for r in candidates:
         f=dec(r['F'])
         if not 0<=f<=100:raise ValueError('F range')
-        if route=='affix':score=f
-        else:score=p_bounds((f,f),(r['A'],r['A']))[0]
-        scored.append((score,r['model_id']))
-    scored.sort(key=lambda t:(-t[0],t[1]))
+        if route=='affix':
+            score=f;a=Decimal(0);alpha=''
+        else:
+            a=dec(r['A']);score=p_bounds((f,f),(a,a))[0];alpha=r['alphabetical_key']
+        scored.append((score,a,f,alpha,r['model_id']))
+    scored.sort(key=lambda t:(-t[0],-t[1],-t[2],t[3],t[4]))
     k=min(5,len(scored))
-    if not k:return {'size':0,'selected':[],'mandatory':[],'possible':[],'tie_slots':0}
+    if not k:return {'size':0,'selected':[],'mandatory':[],'possible':[],'tie_slots':0,'support_model_id':None}
     boundary=scored[k-1][0]
-    mandatory=sorted(x for s,x in scored if s>boundary)
-    possible=sorted(x for s,x in scored if s>=boundary)
-    return {'size':k,'selected':[x for s,x in scored[:k]],'mandatory':mandatory,
-            'possible':possible,'tie_slots':k-len(mandatory)}
+    required={x[4] for x in scored if x[0]>boundary}
+    support=scored[0][4] if route=='root_or_preposition' else None
+    if support is not None:required.add(support)
+    mandatory=sorted(required)
+    possible=sorted(x[4] for x in scored if x[0]>=boundary)
+    return {'size':k,'selected':[x[4] for x in scored[:k]],'mandatory':mandatory,
+            'possible':possible,'tie_slots':k-len(mandatory),'support_model_id':support}
 
 def valid_top_set(chosen,oracle):
     """Any equal-score tie completion, not arbitrary order; no repeated model."""

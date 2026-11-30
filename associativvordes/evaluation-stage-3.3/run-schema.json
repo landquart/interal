@@ -14,7 +14,8 @@
     "metric_records",
     "hard_gates",
     "decision",
-    "holdout"
+    "holdout",
+    "quantitative_gates"
   ],
   "properties": {
     "schema_version": {
@@ -249,7 +250,25 @@
               "type": "string"
             }
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "pass"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "violations": {
+                  "const": 0
+                }
+              }
+            }
+          }
+        ]
       }
     },
     "decision": {
@@ -257,7 +276,8 @@
       "required": [
         "status",
         "reason",
-        "approved_protocol"
+        "approved_protocol",
+        "approved_production"
       ],
       "properties": {
         "status": {
@@ -307,6 +327,85 @@
           "type": "integer",
           "minimum": 0
         }
+      }
+    },
+    "quantitative_gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "metric_id",
+          "stratum",
+          "aggregation",
+          "status",
+          "threshold",
+          "lower_bound",
+          "evidence"
+        ],
+        "properties": {
+          "metric_id": {
+            "type": "string"
+          },
+          "stratum": {
+            "type": "object"
+          },
+          "aggregation": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "not_demonstrated",
+              "not_assessable",
+              "not_applicable",
+              "proposed_not_approved"
+            ]
+          },
+          "threshold": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "lower_bound": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "pass"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "threshold": {
+                  "type": "number"
+                },
+                "lower_bound": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        ]
       }
     }
   },
@@ -556,6 +655,25 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "measured"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": [
+                  "number",
+                  "object"
+                ]
+              }
+            }
+          }
         }
       ]
     }
@@ -667,6 +785,29 @@
               },
               "independent_design_certified": {
                 "const": true
+              }
+            }
+          },
+          "purpose": {
+            "const": "independent_final"
+          },
+          "hard_gates": {
+            "minItems": 10,
+            "items": {
+              "properties": {
+                "status": {
+                  "const": "pass"
+                }
+              }
+            }
+          },
+          "quantitative_gates": {
+            "minItems": 22,
+            "items": {
+              "properties": {
+                "status": {
+                  "const": "pass"
+                }
               }
             }
           }

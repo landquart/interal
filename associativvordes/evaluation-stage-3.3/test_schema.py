@@ -12,7 +12,7 @@ def fixture():
        'environment':{'hardware':{},'os':'fixture','runtime':{},'cache_state':'not_applicable','concurrency':1,'workload_sha256':v},
        'scope':{'frame_id':'synthetic-01','frame_kind':'synthetic','label_tier':'synthetic','family_count':0,'group_count':0,'language_coverage':[],'sampling_design':{},'independent_design_certified':False},
        'metric_records':[{'metric_id':'11.01.precision','aggregation':'diagnostic','stratum':{},'unit':'synthetic proposition','label_tier':'synthetic','status':'undefined','value':None,'denominator':0,'numerator':0,'known_count':0,'unknown_count':0,'independent_groups':0,'coverage':None,'confidence_interval':None,'identification_bounds':None,'reason':'zero denominator','frame_id':'synthetic-01'}],
-       'hard_gates':[],'decision':{'status':'fixture_only','reason':'synthetic schema test','approved_protocol':False,'approved_production':False},'holdout':{'sealed':False,'labels_accessed_by_developer':False,'custodian_attestation':None,'evaluation_count':0}}
+       'hard_gates':[],'quantitative_gates':[],'decision':{'status':'fixture_only','reason':'synthetic schema test','approved_protocol':False,'approved_production':False},'holdout':{'sealed':False,'labels_accessed_by_developer':False,'custodian_attestation':None,'evaluation_count':0}}
 class Schema(unittest.TestCase):
     def setUp(self):self.validator=Draft202012Validator(SCHEMA)
     def test_schema(self):
@@ -30,4 +30,10 @@ class Schema(unittest.TestCase):
         a['decision']['status']='blocked';self.validator.validate(a)
     def test_acceptance_rejects_unapproved(self):
         a=fixture();a['decision']['status']='accepted'
+        self.assertFalse(self.validator.is_valid(a))
+    def test_hard_pass_requires_zero(self):
+        a=fixture();a['hard_gates']=[{'gate_id':'G01','status':'pass','violations':1,'scope':'fixture','evidence':[]}]
+        self.assertFalse(self.validator.is_valid(a))
+    def test_measured_requires_value(self):
+        a=fixture();a['metric_records'][0]['status']='measured'
         self.assertFalse(self.validator.is_valid(a))

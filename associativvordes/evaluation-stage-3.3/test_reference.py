@@ -99,6 +99,7 @@ class NormativeOracle(unittest.TestCase):
         self.assertEqual(r.f_score(500),100)
         self.assertAlmostEqual(float(r.f_score(3)),100*math.log10(4)/math.log10(301))
         with self.assertRaises(ValueError):r.f_score(-1)
+        with self.assertRaises(ValueError):r.f_score(None)
     def test_methodology_regulaer(self):
         x=r.frequency({'s':'subtitles','a':'normative','b':'normative','w':'web'},{'s':C(2.285175),'a':C(19.425828),'b':C(8.011577),'w':C(16.754638)})
         self.assertEqual(x['category_mean_IPM']['normative'],(D(13.7187025),D(13.7187025)))
@@ -145,10 +146,11 @@ class NormativeOracle(unittest.TestCase):
         self.assertEqual(r.levenshtein('','a'),1)
     def test_representative_uncertain(self):
         a=[{'id':'a','F':[10,30],'membership':'confirmed'},{'id':'b','F':[20,40],'membership':'confirmed'}]
-        self.assertEqual(r.possible_representatives(a,complete=True),{'possible':['a','b'],'certified':False})
+        self.assertEqual(r.possible_representatives(a,complete=True),{'possible':['a','b'],'certified':False,'status':'interval_unresolved'})
         a[0]['F']=[10,19]
         self.assertTrue(r.possible_representatives(a,complete=True)['certified'])
         self.assertFalse(r.possible_representatives(a,complete=False)['certified'])
+        self.assertEqual(r.possible_representatives([{'id':'a','F':[40,40],'membership':'confirmed'},{'id':'b','F':[40,40],'membership':'confirmed'}],complete=True)['status'],'exact_tie')
         a.append({'id':'c','membership':'not_reviewed','F':[90,100]})
         self.assertFalse(r.possible_representatives(a,complete=True)['certified'])
     def test_stop_strict(self):
@@ -164,14 +166,21 @@ class NormativeOracle(unittest.TestCase):
         self.assertEqual(r.choose_support([z('a',60,50),z('b',40,75)])['id'],'b')
         self.assertEqual(r.choose_support([z('c',60,50),z('b',60,50)])['id'],'b')
     def test_top_five_ties_and_affix(self):
-        a=[{'model_id':str(i),'F':100-i if i<4 else 96,'A':100,'membership':'confirmed'} for i in range(7)]
+        a=[{'model_id':str(i),'F':100-i if i<4 else 96,'A':100,'alphabetical_key':str(i),'membership':'confirmed'} for i in range(7)]
         x=r.top_models_point(a)
         self.assertEqual(x['size'],5)
         self.assertTrue(r.valid_top_set(['0','1','2','3','6'],x))
         self.assertFalse(r.valid_top_set(['0','1','2','3','3'],x))
-        b=[{'model_id':'x','F':100,'A':10,'membership':'confirmed'},{'model_id':'y','F':50,'A':100,'membership':'confirmed'}]
+        b=[{'model_id':'x','F':100,'A':10,'alphabetical_key':'x','membership':'confirmed'},{'model_id':'y','F':50,'A':100,'alphabetical_key':'y','membership':'confirmed'}]
         self.assertEqual(r.top_models_point(b,route='affix')['selected'],['x','y'])
         self.assertEqual(r.top_models_point(b)['selected'],['y','x'])
+    def test_top_five_support_not_lost_on_tie(self):
+        a=[{'model_id':str(i),'F':60,'A':50,'alphabetical_key':str(i),'membership':'confirmed'} for i in range(6)]
+        a[-1].update(F=40,A=75) # all P=30, last has highest A
+        x=r.top_models_point(a)
+        self.assertEqual(x['support_model_id'],'5')
+        self.assertFalse(r.valid_top_set(['0','1','2','3','4'],x))
+        self.assertTrue(r.valid_top_set(['0','1','2','3','5'],x))
     def test_aggregate_scenario(self):
         n={'en':100,'de':50,'fr':50}
         v=r.aggregate_support(n,{'en':{'P':45,'A':75},'de':{'P':30,'A':60}})
