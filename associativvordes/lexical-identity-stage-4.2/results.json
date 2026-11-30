@@ -1,0 +1,141 @@
+{
+  "scope": "development diagnostics and existing importer pilot, not population accuracy or independent gold",
+  "oldIdentityControls": [
+    {
+      "language": "en",
+      "legacyIdCollision": true,
+      "legacySearchCollision": true,
+      "newCanonicalCollision": true
+    },
+    {
+      "language": "de",
+      "legacyIdCollision": true,
+      "legacySearchCollision": true,
+      "newCanonicalCollision": false
+    },
+    {
+      "language": "fr",
+      "legacyIdCollision": false,
+      "legacySearchCollision": true,
+      "newCanonicalCollision": false
+    },
+    {
+      "language": "es",
+      "legacyIdCollision": false,
+      "legacySearchCollision": true,
+      "newCanonicalCollision": false
+    },
+    {
+      "language": "it",
+      "legacyIdCollision": true,
+      "legacySearchCollision": true,
+      "newCanonicalCollision": true
+    },
+    {
+      "language": "ru",
+      "legacyIdCollision": true,
+      "legacySearchCollision": true,
+      "newCanonicalCollision": true
+    }
+  ],
+  "developmentRows": 93,
+  "pairs": [
+    {
+      "a": "et32:case:066",
+      "b": "et32:case:067",
+      "language": "de",
+      "expected": "different",
+      "formal": "same",
+      "context": "different",
+      "dictionary": "unresolved",
+      "hybrid": "unresolved"
+    },
+    {
+      "a": "et32:case:005",
+      "b": "et32:case:006",
+      "language": "en",
+      "expected": "same",
+      "formal": "same",
+      "context": "same",
+      "dictionary": "unresolved",
+      "hybrid": "unresolved"
+    },
+    {
+      "a": "et32:case:021",
+      "b": "et32:case:022",
+      "language": "en",
+      "expected": "different",
+      "formal": "same",
+      "context": "different",
+      "dictionary": "unresolved",
+      "hybrid": "unresolved"
+    }
+  ],
+  "comparison": {
+    "formal": {
+      "correct": 1,
+      "wrong": 2,
+      "unresolved": 0,
+      "falseMerges": 2,
+      "falseSplits": 0
+    },
+    "dictionary": {
+      "correct": 0,
+      "wrong": 0,
+      "unresolved": 3,
+      "falseMerges": 0,
+      "falseSplits": 0
+    },
+    "context": {
+      "correct": 3,
+      "wrong": 0,
+      "unresolved": 0,
+      "falseMerges": 0,
+      "falseSplits": 0
+    },
+    "hybrid": {
+      "correct": 0,
+      "wrong": 0,
+      "unresolved": 3,
+      "falseMerges": 0,
+      "falseSplits": 0
+    }
+  },
+  "pilot": {
+    "de": {
+      "sourceObservations": 16,
+      "sourceNativeIds": 2,
+      "unresolved": 14
+    },
+    "en": {
+      "sourceObservations": 18,
+      "sourceNativeIds": 4,
+      "unresolved": 14
+    },
+    "es": {
+      "sourceObservations": 18,
+      "sourceNativeIds": 2,
+      "unresolved": 16
+    },
+    "fr": {
+      "sourceObservations": 16,
+      "sourceNativeIds": 2,
+      "unresolved": 14
+    },
+    "it": {
+      "sourceObservations": 16,
+      "sourceNativeIds": 2,
+      "unresolved": 14
+    },
+    "ru": {
+      "sourceObservations": 22,
+      "sourceNativeIds": 8,
+      "unresolved": 14
+    }
+  },
+  "pilotRawRecords": 70,
+  "pilotLexicalObservations": 106,
+  "scientificMetrics": null,
+  "assertions": 49,
+  "base": "2418cbf27872cdd9f49971c27f14a24faabed61b"
+}
