@@ -1,0 +1,60 @@
+name: Associative index frequency stage 4.7
+on:
+  pull_request:
+    branches:
+      - audit/associative-index-stage-4.6-20261130
+    paths:
+      - 'associativvordes/frequency-stage-4.7/**'
+      - 'associativvordes/semantic-stage-4.6/**'
+      - 'audit/associative-index-stage-4.7/**'
+      - 'associativvordes/frequency lists/**'
+      - '.github/workflows/associative-index-stage-47.yml'
+permissions:
+  contents: read
+jobs:
+  frequency:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          show-progress: false
+          sparse-checkout: |
+            associativvordes/frequency-stage-4.7
+            associativvordes/frequency lists
+            associativvordes/semantic-stage-4.6
+            associativvordes/lexical-identity-stage-4.2
+            associativvordes/historical-analysis-stage-4.3
+            associativvordes/national-correspondence-stage-4.4
+            associativvordes/root-selection-stage-4.1
+            associativvordes/experimental-stage-3.2/reviewed-cases.json
+            audit/associative-index-stage-4.2
+            audit/associative-index-stage-4.4
+            audit/associative-index-stage-3.2
+            audit/associative-index-stage-4.7
+            associativvordes/normative
+            associativvordes/js
+            shared
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Reproduce stage 4.7 and verify archived results
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          stage=associativvordes/frequency-stage-4.7
+          audit=audit/associative-index-stage-4.7
+          node --test "$stage"/*.test.mjs associativvordes/semantic-stage-4.6/*.test.mjs
+          node "$stage"/replay.mjs "$RUNNER_TEMP/stage47-before" --no-attestations
+          node "$stage"/replay.mjs "$RUNNER_TEMP/stage47" --previous "$RUNNER_TEMP/stage47-before/snapshot.json"
+          diff -q "$audit/report.json" "$RUNNER_TEMP/stage47/report.json"
+          diff -q "$audit/excluded.json" "$RUNNER_TEMP/stage47/excluded.json"
+          python "$stage"/verify-replay.py "$RUNNER_TEMP/stage47/snapshot.json" > "$RUNNER_TEMP/stage47/independent.json"
+          diff -q "$audit/independent.json" "$RUNNER_TEMP/stage47/independent.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: stage47-frequency-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/stage47/

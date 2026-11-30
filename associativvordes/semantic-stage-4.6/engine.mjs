@@ -80,18 +80,30 @@ export function createMembershipEngine({identityLookup,correspondenceLookup,sema
   if(provenExclusion)return finish(STATUS.negative,["documented_correspondence_exclusion",g.status]);
   if(sem.status==="documented_contrast")return finish(STATUS.negative,["documented_semantic_contrast"]);
   const missing=Object.entries(base.gates).filter(([,v])=>!v).map(([k])=>k);if(missing.length)return finish(STATUS.unknown,missing.map(k=>"unverified_"+k));
-  // A, IPM and head availability cannot erase a documented linguistic
-  // relationship. Working composition is gated by a reviewed head and 4.7.
-  const f=frequencyLookup?.(q);
-  if(!f)return finish(STATUS.noFrequency,["linguistic_gates_satisfied","frequency_stage4_7_not_evaluated",...(base.lexicalHead?[]:["lexical_head_unresolved"])],{linguisticStatus:STATUS.admissible,establishesLinguisticMembership:true});
-  assert.ok(f.scope===scopeKey(q)&&["confirmed","unconfirmed","unknown","contradictory"].includes(f.status)&&f.verifier==="stage4.7","frequency receipt scope/verifier mismatch");
-  base.frequency=structuredClone(f);
-  if(f.status==="contradictory")return finish(STATUS.conflict,["contradictory_frequency_receipt"],{linguisticStatus:STATUS.admissible,establishesLinguisticMembership:true});
-  if(f.status!=="confirmed"||!base.lexicalHead)return finish(STATUS.noFrequency,[f.status!=="confirmed"?"frequency_unconfirmed":"lexical_head_unresolved"],{linguisticStatus:STATUS.admissible,establishesLinguisticMembership:true});
-  assert.ok(f.evidence?.length&&/^[a-f0-9]{64}$/.test(f.receiptSHA256??""));
-  return finish(STATUS.working,["all_linguistic_gates_and_frequency_verified"],{linguisticStatus:STATUS.admissible,establishesLinguisticMembership:true,workingMembership:true,establishesMembership:true});
+  return applyFrequencyReceipt(finish(STATUS.noFrequency, ["frequency_stage4_7_not_evaluated"], {
+   linguisticStatus:STATUS.admissible,establishesLinguisticMembership:true
+  }),frequencyLookup?.(q));
  }
  return {evaluate,semanticFingerprint:semanticGraph.fingerprint};
+}
+// A frequency refresh projects new observations onto an archived linguistic decision.
+export function applyFrequencyReceipt(decision, receipt) {
+ if(decision.linguisticStatus!==STATUS.admissible)return decision;
+ const base={...decision,workingMembership:false,establishesMembership:false};
+ if(!receipt)return {...base,status:STATUS.noFrequency,reasons:["linguistic_gates_satisfied","frequency_stage4_7_not_evaluated",...(base.lexicalHead?[]:["lexical_head_unresolved"])]};
+ assert.ok(receipt.scope===scopeKey(base.scope)&&["confirmed","unconfirmed","unknown","contradictory"].includes(receipt.status)&&receipt.verifier==="stage4.7","frequency receipt scope/verifier mismatch");
+ base.frequency=structuredClone(receipt);
+ if(receipt.status==="contradictory")return {...base,status:STATUS.conflict,reasons:["contradictory_frequency_receipt"]};
+ if(receipt.status==="confirmed"){
+  assert.ok(/^[a-f0-9]{64}$/.test(receipt.receiptSHA256??"")&&receipt.evidence?.some(e=>
+   e.lexemeId===base.lexemeId&&e.language===base.scope.language&&
+   (e.senseId===null||e.senseId===base.senseId)&&e.ipm?.[0]>0&&
+   receipt.observations?.some(o=>o.sourceId===e.sourceId&&o.sourceSHA256===e.sourceSHA256&&o.status==="positive")),
+  "confirmed frequency requires a scoped positive IPM observation");
+ }
+ if(receipt.status!=="confirmed"||!base.lexicalHead||!base.scope.familyId)return {...base,status:STATUS.noFrequency,
+  reasons:[...(receipt.status!=="confirmed"?["frequency_unconfirmed"]:[]),...(base.lexicalHead?[]:["lexical_head_unresolved"]),...(base.scope.familyId?[]:["family_unregistered"])]};
+ return {...base,status:STATUS.working,reasons:["all_linguistic_gates_and_frequency_verified"],workingMembership:true,establishesMembership:true};
 }
 // 4.5 spelling buckets carry discovery provenance, not lexical identities.
 export function candidateReadings(bucket,{familyId,elementId,nationalForm}){

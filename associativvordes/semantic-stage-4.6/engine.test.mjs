@@ -44,11 +44,13 @@ test("negative vs unknown, identity and family isolation, contradictory evidence
  const conflict={...corr,status:"unresolved",decisions:[proof,{...proof,status:"accidental"}]};assert.equal(create(undefined,conflict).evaluate(q).status,STATUS.conflict);
 });
 test("stage 4.7 receipt and actual head required for working membership",()=>{
- const f={scope,status:"confirmed",verifier:"stage4.7",receiptSHA256:"0".repeat(64),evidence:["fixture"]};
+ const e={lexemeId:q.lexemeId,senseId:q.senseId,language:q.language,sourceId:"en/fixture.json",sourceSHA256:"a".repeat(64),ipm:[0.000001,0.000001]};
+ const f={scope,status:"confirmed",verifier:"stage4.7",receiptSHA256:"0".repeat(64),evidence:[e],observations:[{...e,status:"positive"}]};
  assert.equal(create(undefined,corr,identity,()=>f).evaluate(q).status,STATUS.noFrequency);
  const withHead={...identity,heads:[{headId:"head:1",status:"confirmed"}]};
  assert.equal(create(undefined,corr,withHead,()=>f).evaluate(q).status,STATUS.working);
  assert.throws(()=>create(undefined,corr,withHead,()=>({...f,scope:"foreign"})).evaluate(q));
+ assert.throws(()=>create(undefined,corr,withHead,()=>({...f,evidence:[{...e,ipm:[0,1]}]})).evaluate(q));
 });
 test("4.5 spelling buckets do not merge source senses or turn form-only records into lexemes",()=>{
  const b={language:"en",lemma:"scribe",paths:["fixture"],observations:[{id:"a",language:"en",lexemeId:"a",senseIds:["s1","s2"]},{id:"b",language:"en",lexemeId:"b",senseIds:["s3"]},{id:"inf",language:"en",formOnly:true}]};
