@@ -1,0 +1,84 @@
+{
+  "version": "3.2-pass2-v1",
+  "reviewer": "same agent; source reopening, not independent expert annotation",
+  "scope": "Focused second-pass verification, not every case. Source statements compared, not prior label votes.",
+  "checks": [
+    {
+      "case_ids": [
+        "et32:case:010",
+        "et32:case:011",
+        "et32:case:012",
+        "et32:case:013"
+      ],
+      "sources": [
+        "en-regal",
+        "en-regulate"
+      ],
+      "finding": "Reopened origin entries: rex/regis versus regula, common deeper *reg-. Deregulate explicitly de- + regulate; deregulation attested but exact derivative direction not settled. No transfer from deeper root to regul."
+    },
+    {
+      "case_ids": [
+        "et32:case:038"
+      ],
+      "sources": [
+        "es-salero"
+      ],
+      "finding": "Reopened RAE senses 1,4,6,7. Salt cellar and grace distinct; no negative membership for military senses without further historical analysis."
+    },
+    {
+      "case_ids": [
+        "et32:case:069"
+      ],
+      "sources": [
+        "de-manikure"
+      ],
+      "finding": "Reopened Duden sense 1 and Herkunft: French manicure, manus + cura; hands/nails sense only, not person or equipment senses."
+    },
+    {
+      "case_ids": [
+        "et32:case:066",
+        "et32:case:067"
+      ],
+      "sources": [
+        "de-formal-n",
+        "de-formaldehyd",
+        "de-formal-adj"
+      ],
+      "finding": "Reopened noun and adjective articles. Chemical shortening and Latin formalis must remain distinct despite casefold collision."
+    },
+    {
+      "case_ids": [
+        "et32:case:073",
+        "et32:case:074",
+        "et32:case:075"
+      ],
+      "sources": [
+        "ru-panika-sh",
+        "ru-panika-va",
+        "ru-salat-sh",
+        "ru-salut-sh"
+      ],
+      "finding": "Reopened aggregate pages showing named dictionary texts. Паника immediate donor differs, Greek Pan common. Салат salt branch; салют health branch. Replaced inaccessible direct locators with working aggregate article and named source sections."
+    },
+    {
+      "case_ids": [
+        "et32:case:080",
+        "et32:case:081",
+        "et32:case:082",
+        "et32:case:083",
+        "et32:case:086",
+        "et32:case:087"
+      ],
+      "sources": [
+        "de-pedal",
+        "de-paedagogik",
+        "fr-fer",
+        "fr-fermer",
+        "it-civile",
+        "it-civetta"
+      ],
+      "finding": "Cross-checked contrastive etymologies: foot versus education; ferrum versus firmare; civilis versus sound imitation. No transfer by surface prefix."
+    }
+  ],
+  "unreviewed_second_pass": "Other rows have one source-review pass; independent reviewer still required."
+}

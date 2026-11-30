@@ -1,0 +1,35 @@
+{
+  "version": "3.2-sealed-test-design-v1",
+  "status": "blocked_no_independent_custodian_or_sealed_storage",
+  "existing_independent_groups": 0,
+  "nominal_missing_groups": 28,
+  "scenario_missing_groups": 49,
+  "scenario": {
+    "test": "paired exact sign test; two sided",
+    "alpha": 0.05,
+    "power": 0.8,
+    "probability_of_win": 0.7,
+    "ties": "excluded; 49 usable independent pairs",
+    "not_universal_requirement": true
+  },
+  "selection": {
+    "actor": "independent custodian not developing index",
+    "population": "new, real normative elements, sampled before observing predictions; audit normative kind and meaning; no replacement of old 140 families",
+    "strata": [
+      "normative type: root, preposition, suffix",
+      "length and morphology",
+      "six-language coverage",
+      "historical opacity, allomorphy, ambiguity, source availability",
+      "expected frequency strata without prediction outcomes"
+    ],
+    "exclusion": "Apply stage 3.1 graph, lexical-head, sense, dictionary-article, normalized-spelling, etymological-path and prior exposure audit to all existing development and validation groups. Join intersecting elements into groups before allocation; use independent groups, not word count.",
+    "sampling": "Freeze population, stratified random seed, inclusion probabilities, group IDs and audit with custodian before annotation. No selection by existing index success."
+  },
+  "annotation": {
+    "units": "family × language × sense × correspondence; derivative model and representative separate",
+    "procedure": "Two independent annotators with source-lock, complete bounded candidate frame, explicit unresolved status; adjudicator resolves disagreements before evaluating frozen index.",
+    "storage": "sealed independent storage with access control; publish only manifest, hashes and aggregate evaluation statistics. Development process must not see labels, even via source excerpts or leaked sample keys.",
+    "metrics": "group-level intervals and paired comparisons; report micro/macro separately, uncertainty excluded from definitive confusion counts and reported separately; no prevalence extrapolation from stress tests."
+  },
+  "blocker": "Current chat and repository expose source decisions to developer; no authorized independent reviewer or protected holdout channel. Do not select or publish alleged blind families here. Deficit is not cured by renaming working data."
+}

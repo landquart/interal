@@ -1,0 +1,111 @@
+{
+  "version": "3.2-taxonomy-v1",
+  "classes": [
+    {
+      "id": 1,
+      "name": "Случайное совпадение написания",
+      "primary_dimension": "membership"
+    },
+    {
+      "id": 2,
+      "name": "Случайное фонетическое сходство",
+      "primary_dimension": "membership"
+    },
+    {
+      "id": 3,
+      "name": "Подстрока без морфологической связи",
+      "primary_dimension": "membership"
+    },
+    {
+      "id": 4,
+      "name": "Ложное выделение корня",
+      "primary_dimension": "membership"
+    },
+    {
+      "id": 5,
+      "name": "Неправильное выделение аффикса",
+      "primary_dimension": "affix_analysis"
+    },
+    {
+      "id": 6,
+      "name": "Неподтверждённый алломорф",
+      "primary_dimension": "correspondence"
+    },
+    {
+      "id": 7,
+      "name": "Ложная фонетическая реконструкция",
+      "primary_dimension": "correspondence"
+    },
+    {
+      "id": 8,
+      "name": "Объединение омонимов",
+      "primary_dimension": "lexical_identity"
+    },
+    {
+      "id": 9,
+      "name": "Неверное значение полисемичной лексемы",
+      "primary_dimension": "sense_assignment"
+    },
+    {
+      "id": 10,
+      "name": "Неверная этимологическая ветвь",
+      "primary_dimension": "membership"
+    },
+    {
+      "id": 11,
+      "name": "Отдалённое родство без допустимого соответствия",
+      "primary_dimension": "membership"
+    },
+    {
+      "id": 12,
+      "name": "Общая этимология без нужного морфосемантического отношения",
+      "primary_dimension": "membership"
+    },
+    {
+      "id": 13,
+      "name": "Тематическая близость",
+      "primary_dimension": "membership"
+    },
+    {
+      "id": 14,
+      "name": "Семантическое сходство без допустимого соответствия",
+      "primary_dimension": "membership"
+    },
+    {
+      "id": 15,
+      "name": "Неверное направление деривации",
+      "primary_dimension": "derivation_direction"
+    },
+    {
+      "id": 16,
+      "name": "Ложное распространение по графу",
+      "primary_dimension": "membership"
+    },
+    {
+      "id": 17,
+      "name": "Смешение словоизменения и словообразования",
+      "primary_dimension": "inflection/model_equivalence"
+    },
+    {
+      "id": 18,
+      "name": "Ошибочное разделение модели",
+      "primary_dimension": "model_equivalence"
+    },
+    {
+      "id": 19,
+      "name": "Ошибочное объединение моделей",
+      "primary_dimension": "model_equivalence"
+    },
+    {
+      "id": 20,
+      "name": "Неверный представитель",
+      "primary_dimension": "representative"
+    },
+    {
+      "id": 21,
+      "name": "Ложное отождествление при нормализации",
+      "primary_dimension": "lexical_identity"
+    }
+  ],
+  "note": "A class on a confirmed membership is a contrast/challenge tag, not a mistake. Relation hypotheses are separate evaluation units. Frequency/strength never establishes negative membership."
+}

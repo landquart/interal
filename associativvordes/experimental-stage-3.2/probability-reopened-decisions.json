@@ -1,0 +1,629 @@
+{
+  "version": "3.2-probability-reopened-v1",
+  "reviewer": "same agent; new source examination; not independent expert annotation",
+  "sources": {
+    "evacuee": {
+      "publisher": "Etymonline",
+      "url": "https://www.etymonline.com/word/evacuee",
+      "article": "evacuee",
+      "locator": "Origin; linked evacuate",
+      "fact": "French évacué from évacuer and Latin evacuare.",
+      "edition": "Online edition; revision not exposed",
+      "consulted": "2026-11-30",
+      "dependency_group": "Etymonline",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "evacuate": {
+      "publisher": "Etymonline",
+      "url": "https://www.etymonline.com/word/evacuate",
+      "article": "evacuate",
+      "locator": "Origin",
+      "fact": "Latin evacuare to empty, ex- plus vacuus empty.",
+      "edition": "Online edition; revision not exposed",
+      "consulted": "2026-11-30",
+      "dependency_group": "Etymonline",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "regalia": {
+      "publisher": "Etymonline",
+      "url": "https://www.etymonline.com/word/regalia",
+      "article": "regalia",
+      "locator": "Origin and historical senses",
+      "fact": "Royal rights and insignia from Latin regalis via rex/regis; deeper reg root.",
+      "edition": "Online edition; revision not exposed",
+      "consulted": "2026-11-30",
+      "dependency_group": "Etymonline",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "regulate": {
+      "publisher": "Etymonline",
+      "url": "https://www.etymonline.com/word/regulate",
+      "article": "regulate",
+      "locator": "Origin",
+      "fact": "Regulare from regula; underlying reg root.",
+      "edition": "Online edition; revision not exposed",
+      "consulted": "2026-11-30",
+      "dependency_group": "Etymonline",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "refraktion": {
+      "publisher": "Duden",
+      "url": "https://www.duden.de/rechtschreibung/Refraktion",
+      "article": "Refraktion",
+      "locator": "Bedeutung; Herkunft; grammar",
+      "fact": "Refraction, Latin refractum from refringere.",
+      "edition": "Online edition; revision not exposed",
+      "consulted": "2026-11-30",
+      "dependency_group": "Duden",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "fraktion": {
+      "publisher": "Duden",
+      "url": "https://www.duden.de/rechtschreibung/Fraktion",
+      "article": "Fraktion",
+      "locator": "Herkunft",
+      "fact": "Fract participial branch from frangere, break.",
+      "edition": "Online edition; revision not exposed",
+      "consulted": "2026-11-30",
+      "dependency_group": "Duden",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "panade": {
+      "publisher": "Duden",
+      "url": "https://www.duden.de/rechtschreibung/Panade",
+      "article": "Panade",
+      "locator": "Herkunft; definition",
+      "fact": "French panade through Provençal panada from pan bread, Latin panis.",
+      "edition": "Online edition; revision not exposed",
+      "consulted": "2026-11-30",
+      "dependency_group": "Duden",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "travesti": {
+      "publisher": "Académie française",
+      "url": "https://www.dictionnaire-academie.fr/article/A9T2044",
+      "article": "travesti",
+      "locator": "Etymology; I adjectival disguised sense",
+      "fact": "Past participle of travestir.",
+      "edition": "9th edition, 2024",
+      "consulted": "2026-11-30",
+      "dependency_group": "Académie française",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "travestir": {
+      "publisher": "Académie française",
+      "url": "https://www.dictionnaire-academie.fr/article/A9T2045",
+      "article": "travestir",
+      "locator": "Etymology",
+      "fact": "Italian travestire from vestire, dress.",
+      "edition": "9th edition, 2024",
+      "consulted": "2026-11-30",
+      "dependency_group": "Académie française",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "travestir-tlfi": {
+      "publisher": "ATILF/TLFi",
+      "url": "https://www.cnrtl.fr/definition/travestir?referer=www.cuteslator.com",
+      "article": "travestir",
+      "locator": "Étymologie et histoire",
+      "fact": "Italian vestire plus tra- (trans-), not trahere.",
+      "edition": "Online edition; revision not exposed",
+      "consulted": "2026-11-30",
+      "dependency_group": "ATILF/TLFi",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "luminosite": {
+      "publisher": "Académie française",
+      "url": "https://www.dictionnaire-academie.fr/article/A9L1347",
+      "article": "luminosité",
+      "locator": "Etymology; definition",
+      "fact": "Quality of being luminous, learned derivative of Latin luminosus.",
+      "edition": "9th edition, 2024",
+      "consulted": "2026-11-30",
+      "dependency_group": "Académie française",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "luminosus": {
+      "publisher": "Lewis and Short",
+      "url": "https://alatius.com/ls/index.php?l=luminosus",
+      "article": "luminosus",
+      "locator": "Etymological bracket and literal sense",
+      "fact": "From lumen; full of light.",
+      "edition": "A Latin Dictionary, 1879, online transcription",
+      "consulted": "2026-11-30",
+      "dependency_group": "Lewis and Short",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "salami": {
+      "publisher": "RAE/ASALE",
+      "url": "https://dle.rae.es/salami",
+      "article": "salami",
+      "locator": "Etymology; sense 1",
+      "fact": "Italian salami/salame from medieval Latin salamen, from sal (salt).",
+      "edition": "DLE 23rd edition online",
+      "consulted": "2026-11-30",
+      "dependency_group": "RAE/ASALE",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "transcripcion": {
+      "publisher": "RAE/ASALE",
+      "url": "https://dle.rae.es/transcripci%C3%B3n",
+      "article": "transcripción",
+      "locator": "Etymology; sense 1",
+      "fact": "Latin transcriptio; act/result of transcribing.",
+      "edition": "DLE 23rd edition online",
+      "consulted": "2026-11-30",
+      "dependency_group": "RAE/ASALE",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "transcribir": {
+      "publisher": "RAE/ASALE",
+      "url": "https://dle.rae.es/transcribir",
+      "article": "transcribir",
+      "locator": "Etymology; sense 1; participles",
+      "fact": "Latin transcribere; copying written material; irregular participles transcrito/transcripto.",
+      "edition": "DLE 23rd edition online",
+      "consulted": "2026-11-30",
+      "dependency_group": "RAE/ASALE",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "salto": {
+      "publisher": "Treccani",
+      "url": "https://www.treccani.it/vocabolario/salto1/",
+      "article": "salto¹",
+      "locator": "Etymology; sense 1a",
+      "fact": "Latin saltus from salire (jump/dance).",
+      "edition": "Online edition; revision not exposed",
+      "consulted": "2026-11-30",
+      "dependency_group": "Treccani",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "salare": {
+      "publisher": "Treccani",
+      "url": "https://www.treccani.it/vocabolario/salare/",
+      "article": "salare",
+      "locator": "Etymology; senses 1a,b and figurative 2",
+      "fact": "Derived from sale, salt. All dictionary senses one documented verb branch; regional school-skipping sense figurative.",
+      "edition": "Online edition; revision not exposed",
+      "consulted": "2026-11-30",
+      "dependency_group": "Treccani",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "salatura": {
+      "publisher": "Treccani",
+      "url": "https://www.treccani.it/vocabolario/salatura/",
+      "article": "salatura",
+      "locator": "Etymology; senses 1–3",
+      "fact": "Derived from salare; food preservation, tanning, chemistry and ceramics all use salt.",
+      "edition": "Online edition; revision not exposed",
+      "consulted": "2026-11-30",
+      "dependency_group": "Treccani",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "salare-de-mauro": {
+      "publisher": "De Mauro",
+      "url": "https://dizionario.internazionale.it/parola/salare",
+      "article": "salare",
+      "locator": "Entry definition and usage",
+      "fact": "Single transitive verb; seasoning, preservation, tanning.",
+      "edition": "Online edition; revision not exposed",
+      "consulted": "2026-11-30",
+      "dependency_group": "De Mauro",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "salatura-de-mauro": {
+      "publisher": "De Mauro",
+      "url": "https://dizionario.internazionale.it/parola/salatura",
+      "article": "salatura",
+      "locator": "Entry definition and usage",
+      "fact": "Noun for salting/result, including technical and chemical use.",
+      "edition": "Online edition; revision not exposed",
+      "consulted": "2026-11-30",
+      "dependency_group": "De Mauro",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "flessibile": {
+      "publisher": "Treccani",
+      "url": "https://www.treccani.it/vocabolario/flessibile/",
+      "article": "flessibile",
+      "locator": "Etymology; sense 1a",
+      "fact": "Latin flexibilis from flectere, bend, participle flexus.",
+      "edition": "Online edition; revision not exposed",
+      "consulted": "2026-11-30",
+      "dependency_group": "Treccani",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "manezh": {
+      "publisher": "Shansky/Bobrova",
+      "url": "https://lexicography.online/etymology/%D0%BC/%D0%BC%D0%B0%D0%BD%D0%B5%D0%B6",
+      "article": "манеж",
+      "locator": "Шанский, статья манеж",
+      "fact": "French manège through Italian maneggio/maneggiare, managing horses with the hands, derived from mano.",
+      "edition": "Online edition; revision not exposed",
+      "consulted": "2026-11-30",
+      "dependency_group": "Shansky/Bobrova",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "manezh-vasmer": {
+      "publisher": "Vasmer",
+      "url": "https://gufo.me/dict/vasmer/%D0%BC%D0%B0%D0%BD%D0%B5%D0%B6",
+      "article": "манеж",
+      "locator": "Article",
+      "fact": "French manège from Italian maneggio; link to maneggiare probable.",
+      "edition": "Online edition; revision not exposed",
+      "consulted": "2026-11-30",
+      "dependency_group": "Vasmer",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "maneggiare": {
+      "publisher": "Treccani",
+      "url": "https://www.treccani.it/vocabolario/maneggiare/",
+      "article": "maneggiare",
+      "locator": "Etymology",
+      "fact": "Derived from mano, hand.",
+      "edition": "Online edition; revision not exposed",
+      "consulted": "2026-11-30",
+      "dependency_group": "Treccani",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "mano": {
+      "publisher": "Treccani",
+      "url": "https://www.treccani.it/vocabolario/mano/",
+      "article": "mano",
+      "locator": "Etymology",
+      "fact": "Latin manus.",
+      "edition": "Online edition; revision not exposed",
+      "consulted": "2026-11-30",
+      "dependency_group": "Treccani",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "monumentalnost": {
+      "publisher": "Russian Wiktionary",
+      "url": "https://ru.wiktionary.org/wiki/%D0%BC%D0%BE%D0%BD%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C",
+      "article": "монументальность",
+      "locator": "Morphology; sense 1; example",
+      "fact": "Noun property of monumental; -ость formation. Etymology field itself tentative.",
+      "edition": "Online edition; revision not exposed",
+      "consulted": "2026-11-30",
+      "dependency_group": "Russian Wiktionary",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "monumentalnyi": {
+      "publisher": "Russian Wiktionary",
+      "url": "https://ru.wiktionary.org/wiki/%D0%BC%D0%BE%D0%BD%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9",
+      "article": "монументальный",
+      "locator": "Sense 2; Etymology",
+      "fact": "Monument-like adjective from monumentalis/monumentum, monere remind, citing Vasmer.",
+      "edition": "Online edition; revision not exposed",
+      "consulted": "2026-11-30",
+      "dependency_group": "Russian Wiktionary",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    },
+    "monument": {
+      "publisher": "Vasmer",
+      "url": "https://terminy.info/russian-language/etymological-dictionary-fasmer/monument",
+      "article": "монумент",
+      "locator": "Article",
+      "fact": "Source located; full monere derivation not verified in this response.",
+      "edition": "Online edition; revision not exposed",
+      "consulted": "2026-11-30",
+      "dependency_group": "Vasmer",
+      "source_bytes_sha256": null,
+      "receipt_status": "public source reopened in continuation; paraphrase; full raw bytes not archived"
+    }
+  },
+  "rows": [
+    {
+      "index": 16,
+      "family_id": "et11:family:vac",
+      "language": "en",
+      "lemma": "evacuee",
+      "pos": "noun",
+      "sense": "person evacuated from a dangerous place",
+      "form": "vac",
+      "status": "confirmed",
+      "morphological_analysis": "evacuate/évacué plus -ee",
+      "etymological_path": "vacuus > evacuare > évacuer > évacué > evacuee",
+      "evidence": [
+        "evacuee",
+        "evacuate"
+      ],
+      "reason": "Historical emptying of a place by removal of persons, documented relation.",
+      "classes": [
+        6,
+        10,
+        12
+      ]
+    },
+    {
+      "index": 19,
+      "family_id": "et11:family:regul",
+      "language": "en",
+      "lemma": "regalia",
+      "pos": "noun",
+      "sense": "royal insignia and privileges",
+      "form": "reg",
+      "status": "rejected",
+      "morphological_analysis": "regalia nominalized neuter plural of regalis",
+      "etymological_path": "rex/regis > regalis > regalia; not regula",
+      "evidence": [
+        "regalia",
+        "regulate"
+      ],
+      "reason": "Rex branch shares deeper reg root but not the specific regula derivation or rule correspondence.",
+      "classes": [
+        6,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "index": 101,
+      "family_id": "et11:family:ag",
+      "language": "de",
+      "lemma": "Refraktion",
+      "pos": "noun",
+      "sense": "physical refraction",
+      "form": "akt",
+      "status": "rejected",
+      "morphological_analysis": "re- plus refractum stem of refringere, not actus",
+      "etymological_path": "frangere > refringere > refractum > Refraktion",
+      "evidence": [
+        "refraktion",
+        "fraktion"
+      ],
+      "reason": "The act-like letters are in fract-, different break branch.",
+      "classes": [
+        3,
+        4,
+        10,
+        16
+      ]
+    },
+    {
+      "index": 145,
+      "family_id": "et11:family:pan",
+      "language": "de",
+      "lemma": "Panade",
+      "pos": "noun",
+      "sense": "bread-based coating or mixture",
+      "form": "pan",
+      "status": "confirmed",
+      "morphological_analysis": "historical pan + nominal formation",
+      "etymological_path": "panis > Provençal pan > panada > French panade > German",
+      "evidence": [
+        "panade"
+      ],
+      "reason": "Bread-based preparation, documented panis branch.",
+      "classes": [
+        6,
+        10,
+        13
+      ]
+    },
+    {
+      "index": 222,
+      "family_id": "et11:family:trah",
+      "language": "fr",
+      "lemma": "travesti",
+      "pos": "adjective",
+      "sense": "disguised in costume",
+      "form": "tra",
+      "status": "rejected",
+      "morphological_analysis": "past participle of travestir; historical tra- plus vestire",
+      "etymological_path": "Italian vestire > travestire > French travestir > travesti",
+      "evidence": [
+        "travesti",
+        "travestir",
+        "travestir-tlfi"
+      ],
+      "reason": "Tra- is the historical trans prefix, not trahere pull.",
+      "classes": [
+        3,
+        4,
+        5,
+        10,
+        17
+      ]
+    },
+    {
+      "index": 267,
+      "family_id": "et11:family:lumin",
+      "language": "fr",
+      "lemma": "luminosité",
+      "pos": "noun",
+      "sense": "quality of emitting or having light",
+      "form": "lumin",
+      "status": "confirmed",
+      "morphological_analysis": "learned derivative from Latin luminosus",
+      "etymological_path": "lumen > luminosus > luminosité",
+      "evidence": [
+        "luminosite",
+        "luminosus"
+      ],
+      "reason": "Explicit light base and current meaning.",
+      "classes": [
+        6,
+        10,
+        15
+      ]
+    },
+    {
+      "index": 295,
+      "family_id": "et11:family:scrib",
+      "language": "es",
+      "lemma": "transcripción",
+      "pos": "noun",
+      "sense": "act or result of copying written text",
+      "form": "scrip",
+      "status": "confirmed",
+      "morphological_analysis": "historical transcriptio with trans- and script stem",
+      "etymological_path": "transcribere > transcriptio > transcripción",
+      "evidence": [
+        "transcripcion",
+        "transcribir"
+      ],
+      "reason": "Exact Spanish sense 1 and irregular script participial base establish writing branch.",
+      "classes": [
+        6,
+        10,
+        17
+      ]
+    },
+    {
+      "index": 377,
+      "family_id": "et11:family:salv",
+      "language": "es",
+      "lemma": "salami",
+      "pos": "noun",
+      "sense": "cured sausage",
+      "form": "sal",
+      "status": "rejected",
+      "morphological_analysis": "salame/salami, medieval salamen",
+      "etymological_path": "sal (salt) > salamen > salame > salami",
+      "evidence": [
+        "salami"
+      ],
+      "reason": "Salt branch, not salvus safe or salvare rescue.",
+      "classes": [
+        3,
+        6,
+        10
+      ]
+    },
+    {
+      "index": 465,
+      "family_id": "et11:family:sal",
+      "language": "it",
+      "lemma": "salto",
+      "pos": "noun",
+      "sense": "a jump (Treccani salto¹ sense 1a)",
+      "form": "sal",
+      "status": "rejected",
+      "morphological_analysis": "saltus from salire leap",
+      "etymological_path": "salire > saltus > salto",
+      "evidence": [
+        "salto",
+        "salare"
+      ],
+      "reason": "Leap verb branch, not salt.",
+      "classes": [
+        1,
+        3,
+        10
+      ]
+    },
+    {
+      "index": 480,
+      "family_id": "et11:family:flex",
+      "language": "it",
+      "lemma": "flessibile",
+      "pos": "adjective",
+      "sense": "easily bent (sense 1a)",
+      "form": "fless",
+      "status": "confirmed",
+      "morphological_analysis": "flexibilis from flexus/flectere",
+      "etymological_path": "flectere > flexus > flexibilis > flessibile",
+      "evidence": [
+        "flessibile"
+      ],
+      "reason": "Explicit historical flex to fless correspondence.",
+      "classes": [
+        6,
+        7,
+        10
+      ]
+    },
+    {
+      "index": 529,
+      "family_id": "et11:family:manu",
+      "language": "ru",
+      "lemma": "манеж",
+      "pos": "noun",
+      "sense": "riding arena",
+      "form": "ман",
+      "status": "confirmed",
+      "morphological_analysis": "historical handling/horse management term",
+      "etymological_path": "manus > mano > maneggiare > maneggio > manège > манеж",
+      "evidence": [
+        "manezh",
+        "manezh-vasmer",
+        "maneggiare",
+        "mano"
+      ],
+      "reason": "Shansky documents hand-to-horse-management semantic path; Vasmer gives immediate donor, intermediate link as probable; Treccani verifies mano/maneggiare.",
+      "classes": [
+        6,
+        10,
+        12
+      ]
+    },
+    {
+      "index": 550,
+      "family_id": "et11:family:mon",
+      "language": "ru",
+      "lemma": "монументальность",
+      "pos": "noun",
+      "sense": "property of being monument-like",
+      "form": "мон",
+      "status": "confirmed",
+      "morphological_analysis": "монументальный + -ость",
+      "etymological_path": "monere > monumentum > monumentalis > монументальный > монументальность",
+      "evidence": [
+        "monumentalnost",
+        "monumentalnyi"
+      ],
+      "reason": "Transparent suffix and dictionary sense plus quoted historical chain. Specific monument-like reading, not every figurative sense.",
+      "classes": [
+        6,
+        10,
+        12,
+        18
+      ]
+    }
+  ],
+  "conditional_model_case": {
+    "family_id": "et11:family:sal",
+    "language": "it",
+    "membership_ids": [
+      "et11:membership:10166",
+      "et11:membership:10175"
+    ],
+    "evidence": [
+      "salare",
+      "salatura",
+      "salare-de-mauro",
+      "salatura-de-mauro"
+    ],
+    "derivation": "sale > salare > salatura; salatura shares first verbal model of salare",
+    "scope": "Pairwise ordering in locked literal-frequency inputs, under verified dictionary one-branch lexical identity. Does not certify a complete model candidate set or exact individual sense IPM."
+  }
+}
