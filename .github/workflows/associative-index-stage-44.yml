@@ -1,0 +1,45 @@
+name: Associative index national correspondences
+on:
+  push:
+    branches:
+      - 'audit/associative-index-stage-4.4-*'
+  pull_request:
+    branches:
+      - audit/associative-index-stage-4.3-20261130
+    paths:
+      - 'associativvordes/national-correspondence-stage-4.4/**'
+      - 'audit/associative-index-stage-4.4/**'
+      - '.github/workflows/associative-index-stage-44.yml'
+permissions:
+  contents: read
+jobs:
+  national-correspondences:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            associativvordes/national-correspondence-stage-4.4
+            associativvordes/js
+            associativvordes/historical-analysis-stage-4.3
+            associativvordes/lexical-identity-stage-4.2
+            associativvordes/root-selection-stage-4.1
+            associativvordes/evidence_graph/fixtures
+            associativvordes/experimental-stage-3.2/reviewed-cases.json
+            associativvordes/evaluation-stage-3.3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay development diagnostics at the exact revision
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          node --test associativvordes/national-correspondence-stage-4.4/registry.test.mjs associativvordes/historical-analysis-stage-4.3/graph.test.mjs
+          node associativvordes/national-correspondence-stage-4.4/benchmark.mjs
+          (cd associativvordes/evaluation-stage-3.3 && python3 -B -m unittest test_reference)

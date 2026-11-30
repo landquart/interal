@@ -1,0 +1,148 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import test from "node:test";
+import {createRegistry} from "./registry.mjs";
+import {approximateLimit,formalCandidates} from "./search.mjs";
+
+const read=name=>JSON.parse(readFileSync(new URL(name,import.meta.url)));
+const data=read("review-data.json");
+const base=read("../historical-analysis-stage-4.3/reviewed-graph.json");
+const controls=read("controls.json");
+const registry=createRegistry(data,base);
+const rows=new Map(data.rows.map(r=>[r.id,r]));
+const decision=id=>registry.get(rows.get(id));
+
+test("all documentary cases replay their reviewed result and exact boundaries",()=>{
+  for(const c of controls.cases) {
+    const result=decision(c.id);
+    assert.equal(result.id,c.id);
+    assert.equal(result.establishesMembership,false);
+    if(c.expected===null) {
+      assert.ok(["unresolved","unsupported"].includes(result.status),c.id);
+    } else assert.equal(result.status,c.expected,c.id);
+    if(c.span) {
+      assert.deepEqual(result.span,c.span,c.id);
+      assert.ok(result.checks.locality&&result.checks.structuralPreservation&&result.checks.morphology&&result.checks.localizable,c.id);
+      const actual=Array.from(result.lemma).slice(...result.span).join("");
+      assert.equal(actual,result.surface,c.id);
+    }
+  }
+});
+
+test("validation keys include the normative element, language, lexeme and sense",()=>{
+  const r=rows.get("en-script");
+  for(const candidate of [{...r,elementId:"stage44:element:ped"},{...r,language:"de"},
+    {...r,lexemeId:"other"},{...r,senseId:"different"},{...r,lemma:"transcript"},
+    {...r,span:[1,6]},{...r,nationalForm:"scrit"},{...r,senseId:undefined}]) {
+    assert.equal(registry.get(candidate).status,"unsupported");
+  }
+  const pending=rows.get("fr-reglement-payment");
+  assert.equal(registry.discover(pending).documented.length,0);
+  assert.ok(registry.discover({elementId:r.elementId,language:r.language,lemma:"scribe"}).formal.length);
+});
+
+test("stage 4.3 packet carries the original agere-to-act path across a short root",()=>{
+  const r=decision("en-act");
+  assert.equal(r.historical.status,"requires_4_4");
+  assert.equal(r.historical.target.id,"en-act");
+  assert.ok(r.historical.relations.some(e=>e.id==="latin-act-action"));
+  assert.ok(r.paradigm.some(e=>e.id==="latin-ag-supine"&&e.type==="supine_stem"));
+  assert.ok(r.paradigmEvidence.length);
+  const candidates=registry.discover(rows.get("en-act"));
+  assert.equal(candidates.formal.length,0);
+  assert.equal(candidates.documented[0].nationalForm,"act");
+});
+
+test("edit distance never vetoes a verified cross-script or superseding form",()=>{
+  const input=rows.get("ru-script");
+  const candidates=registry.discover(input);
+  assert.deepEqual(candidates.formal,[]);
+  assert.equal(candidates.documented[0].nationalForm,"скрипт");
+  assert.deepEqual(decision("es-escrito").span,[0,6]);
+  assert.equal(decision("es-escrito").nationalForm,"scrit");
+  assert.equal(decision("es-escrito").surface,"escrit");
+});
+
+test("erosion removes structural support despite the preserved historical route",()=>{
+  for(const id of ["es-reja","en-pioneer","en-vamp"]) {
+    const r=decision(id);
+    assert.equal(r.status,"deformed");
+    assert.ok(r.historical.route.paths.length);
+    assert.equal(r.checks.structuralPreservation,false);
+    assert.equal(r.checks.localizable,false);
+    assert.equal(registry.discover(rows.get(id)).documented.length,0);
+  }
+  const fake=structuredClone(data);
+  delete fake.rows.find(r=>r.id==="es-reja").operations;
+  assert.throws(()=>createRegistry(fake,base),/documented loss/);
+});
+
+test("spelling and segmentation alone do not resolve branch or function",()=>{
+  const dent=rows.get("en-dent-indent");
+  assert.ok(registry.discover(dent).formal.some(c=>c.distance===0));
+  assert.equal(registry.get(dent).status,"accidental");
+  const adverb=decision("fr-ment-manner"), noun=decision("fr-ment-result");
+  assert.equal(adverb.checks.localizable,true);
+  assert.equal(adverb.checks.functional,false);
+  assert.equal(noun.checks.functional,true);
+  assert.ok(registry.discover(rows.get("fr-ment-result")).formal.some(c=>c.form==="ment"));
+  assert.equal(decision("fr-interstellaire").checks.functional,true);
+});
+
+test("similarity never overrides a missing alignment, route, or segmentation",()=>{
+  for(const property of ["operations","history","parts"]){
+    const copy=structuredClone(data);
+    const entry=copy.rows.find(r=>r.id==="en-script");
+    delete entry[property];
+    assert.equal(createRegistry(copy,base).get(entry).status,"unsupported");
+  }
+  const copy=structuredClone(data);
+  const row=copy.rows.find(r=>r.id==="en-script");
+  row.reviewState="contradictory";
+  assert.equal(createRegistry(copy,base).get(row).status,"unresolved");
+});
+
+test("an application of a grammar exception is bound to the reviewed scope",()=>{
+  assert.equal(decision("en-position").exception.id,"grammar:poner:position");
+  assert.equal(decision("en-structure").exception.id,"grammar:struct:structure");
+  const copy=structuredClone(data);
+  copy.rows.find(r=>r.id==="en-script").exception="grammar:poner:position";
+  assert.throws(()=>createRegistry(copy,base),/belongs to another reading/);
+});
+
+test("a boundary, evidence reference, and reflex mapping are validated",()=>{
+  for(const contaminate of [
+    r=>{r.span=[0,5];},
+    r=>{r.morphology=["undefined-source"];},
+    r=>{r.operations[1][4]=[[0,0],[0,1]];},
+  ]) {
+    const copy=structuredClone(data);
+    contaminate(copy.rows.find(r=>r.id==="en-script"));
+    assert.throws(()=>createRegistry(copy,base),/Span does not locate|Missing documented evidence|Invalid consonant reflex/);
+  }
+});
+
+test("reported statuses are separated and callers cannot mutate the source registry",()=>{
+  const {confirmed,rejected,pending}=registry.snapshot();
+  assert.deepEqual([confirmed.length,rejected.length,pending.length],[15,6,3]);
+  confirmed[0].nationalForm="mutated";
+  assert.equal(decision("en-script").nationalForm,"script");
+  assert.equal(createRegistry(data,base).registryFingerprint,registry.registryFingerprint);
+});
+
+test("search thresholds operate on the normative length including very short exact forms",()=>{
+  assert.deepEqual([0,1,2,3,4,5,6,8,9,11,12,16,31].map(approximateLimit),
+    [null,null,null,null,1,1,2,2,2,2,3,4,7]);
+  assert.ok(formalCandidates("a","de-A","fr").some(c=>c.span[0]===3&&c.span[1]===4&&c.distance===0));
+  assert.equal(formalCandidates("abc","axc","en").length,0);
+  assert.ok(formalCandidates("regul","reglar","es").some(c=>c.form==="regl"&&c.distance===1));
+  const large=formalCandidates("abcdefghijkl","abqdefghqjkl","en");
+  assert.ok(large.some(c=>c.form.length===12&&c.distance===2));
+  assert.ok(large.every(c=>c.establishesCorrespondence===false));
+});
+
+test("search uses NFC with code-point spans and does not cross punctuation",()=>{
+  assert.ok(formalCandidates("règl","re\u0300glement","fr").some(c=>c.form==="règl"&&c.distance===0&&c.span[1]===4));
+  assert.equal(formalCandidates("regul","re-gul","fr").some(c=>c.form.includes("-")),false);
+  assert.deepEqual(formalCandidates("ó","Ωó","es").map(c=>c.span),[[1,2]]);
+});
