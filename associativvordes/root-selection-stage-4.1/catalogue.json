@@ -1,0 +1,950 @@
+{
+  "version": "interal-root-selection-4.1-v1",
+  "sources": [
+    {
+      "id": "directive",
+      "title": "Решение пользователя, этап 4.1",
+      "locator": "Пункты 4 и 5. Лексический тип глаголов и нормативные формы"
+    },
+    {
+      "id": "method-verbs",
+      "title": "Методология Интераля",
+      "locator": "Редакция 2026-11-29, §§ 75–79, абзацы 1135, 1155–1176"
+    },
+    {
+      "id": "method-ocule",
+      "title": "Методология Интераля",
+      "locator": "Редакция 2026-11-29, абзацы 245–251, ocule"
+    },
+    {
+      "id": "method-roots",
+      "title": "Методология Интераля",
+      "locator": "Редакция 2026-11-29, абзацы 368–370 и 119: интернационализмы и общие индоевропейские слова"
+    },
+    {
+      "id": "dcc-ag-aud",
+      "title": "Dickinson College Commentaries, Agricola Latin core vocabulary",
+      "locator": "Статьи agō и audiō",
+      "url": "https://dcc.dickinson.edu/sites/default/files/Agricola42corevocab.pdf"
+    },
+    {
+      "id": "dcc-stems",
+      "title": "Allen & Greenough, New Latin Grammar",
+      "locator": "Stems",
+      "url": "https://dcc.dickinson.edu/grammar/latin/stems"
+    },
+    {
+      "id": "dcc-supine",
+      "title": "Allen & Greenough, New Latin Grammar",
+      "locator": "Formation of the Supine",
+      "url": "https://dcc.dickinson.edu/grammar/latin/formation-supine"
+    },
+    {
+      "id": "lat-scribo",
+      "title": "Lewis & Short, A Latin Dictionary via Logeion",
+      "locator": "Статья scribo",
+      "url": "https://logeion.uchicago.edu/scribo"
+    },
+    {
+      "id": "lat-pono",
+      "title": "Lewis & Short, A Latin Dictionary via Logeion",
+      "locator": "Статья pono",
+      "url": "https://logeion.uchicago.edu/pono"
+    },
+    {
+      "id": "lat-construo",
+      "title": "Lewis & Short, A Latin Dictionary via Logeion",
+      "locator": "Статья construo",
+      "url": "https://logeion.uchicago.edu/construo"
+    },
+    {
+      "id": "lat-facio",
+      "title": "Lewis & Short, A Latin Dictionary via Logeion",
+      "locator": "Статья facio",
+      "url": "https://logeion.uchicago.edu/facio"
+    },
+    {
+      "id": "lat-rego",
+      "title": "Lewis & Short, A Latin Dictionary via Logeion",
+      "locator": "Статья rego",
+      "url": "https://logeion.uchicago.edu/rego"
+    },
+    {
+      "id": "lat-tendo",
+      "title": "Lewis & Short, A Latin Dictionary via Logeion",
+      "locator": "Статья tendo",
+      "url": "https://logeion.uchicago.edu/tendo"
+    },
+    {
+      "id": "method-radio",
+      "title": "Методология Интераля",
+      "locator": "Редакция 2026-11-29, абзац 99, пример radio"
+    },
+    {
+      "id": "radio-en",
+      "title": "Cambridge Dictionary",
+      "locator": "radio, noun, broadcasting",
+      "url": "https://dictionary.cambridge.org/dictionary/english/radio"
+    },
+    {
+      "id": "radio-de",
+      "title": "Duden",
+      "locator": "Radio, значение 2.1, Rundfunk; этимология",
+      "url": "https://www.duden.de/rechtschreibung/Radio"
+    },
+    {
+      "id": "radio-fr",
+      "title": "Larousse",
+      "locator": "radio, nom féminin, сокращение radiodiffusion",
+      "url": "https://www.larousse.fr/dictionnaires/francais/radio/66020"
+    },
+    {
+      "id": "radio-es",
+      "title": "RAE / ASALE, DLE, 24-е издание",
+      "locator": "radio³, значение 1, radiodifusión",
+      "url": "https://dle.rae.es/radio"
+    },
+    {
+      "id": "radio-it",
+      "title": "Treccani",
+      "locator": "radio¹, значение 2, радиовещание",
+      "url": "https://www.treccani.it/vocabolario/radio1/"
+    }
+  ],
+  "entries": [
+    {
+      "sourceId": "word:interal:migrar:migrate",
+      "rootId": "root:interal:migrar:migrate",
+      "lexemeId": "lexeme:interal:migrar:migrate",
+      "senseId": "sense:interal:migrar:migrate",
+      "branchId": "branch:interal:migrar:migrate",
+      "form": "migrar",
+      "gloss": "мигрировать",
+      "partOfSpeech": "verb",
+      "origin": {
+        "language": "la",
+        "form": "migrare"
+      },
+      "standalone": true,
+      "normativeStatus": "confirmed",
+      "evidence": [
+        "directive"
+      ],
+      "analysis": {
+        "stem": "migr",
+        "evidence": [
+          "directive"
+        ],
+        "classVowel": "a",
+        "ending": "r",
+        "stemRole": "present"
+      },
+      "ruling": {
+        "type": "internationalism",
+        "authority": "project_owner",
+        "evidence": [
+          "directive"
+        ]
+      }
+    },
+    {
+      "sourceId": "word:interal:mutar:mutate",
+      "rootId": "root:interal:mutar:mutate",
+      "lexemeId": "lexeme:interal:mutar:mutate",
+      "senseId": "sense:interal:mutar:mutate",
+      "branchId": "branch:interal:mutar:mutate",
+      "form": "mutar",
+      "gloss": "мутировать",
+      "partOfSpeech": "verb",
+      "origin": {
+        "language": "la",
+        "form": "mutare"
+      },
+      "standalone": true,
+      "normativeStatus": "confirmed",
+      "evidence": [
+        "directive"
+      ],
+      "analysis": {
+        "stem": "mut",
+        "evidence": [
+          "directive"
+        ],
+        "classVowel": "a",
+        "ending": "r",
+        "stemRole": "present"
+      },
+      "ruling": {
+        "type": "internationalism",
+        "authority": "project_owner",
+        "evidence": [
+          "directive"
+        ]
+      }
+    },
+    {
+      "sourceId": "word:interal:operar:operate",
+      "rootId": "root:interal:operar:operate",
+      "lexemeId": "lexeme:interal:operar:operate",
+      "senseId": "sense:interal:operar:operate",
+      "branchId": "branch:interal:operar:operate",
+      "form": "operar",
+      "gloss": "оперировать",
+      "partOfSpeech": "verb",
+      "origin": {
+        "language": "la",
+        "form": "operari"
+      },
+      "standalone": true,
+      "normativeStatus": "confirmed",
+      "evidence": [
+        "directive"
+      ],
+      "analysis": {
+        "stem": "oper",
+        "evidence": [
+          "directive"
+        ],
+        "classVowel": "a",
+        "ending": "r",
+        "stemRole": "present"
+      },
+      "ruling": {
+        "type": "internationalism",
+        "authority": "project_owner",
+        "evidence": [
+          "directive"
+        ]
+      }
+    },
+    {
+      "sourceId": "word:interal:adaptar:adapt",
+      "rootId": "root:interal:adaptar:adapt",
+      "lexemeId": "lexeme:interal:adaptar:adapt",
+      "senseId": "sense:interal:adaptar:adapt",
+      "branchId": "branch:interal:adaptar:adapt",
+      "form": "adaptar",
+      "gloss": "приспосабливать",
+      "partOfSpeech": "verb",
+      "origin": {
+        "language": "la",
+        "form": "adaptare"
+      },
+      "standalone": true,
+      "normativeStatus": "confirmed",
+      "evidence": [
+        "directive"
+      ],
+      "analysis": {
+        "stem": "adapt",
+        "evidence": [
+          "directive"
+        ],
+        "classVowel": "a",
+        "ending": "r",
+        "stemRole": "present"
+      },
+      "ruling": {
+        "type": "internationalism",
+        "authority": "project_owner",
+        "evidence": [
+          "directive"
+        ]
+      }
+    },
+    {
+      "sourceId": "word:interal:audir:hear",
+      "rootId": "root:interal:audir:hear",
+      "lexemeId": "lexeme:interal:audir:hear",
+      "senseId": "sense:interal:audir:hear",
+      "branchId": "branch:interal:audir:hear",
+      "form": "audir",
+      "gloss": "слышать",
+      "partOfSpeech": "verb",
+      "origin": {
+        "language": "la",
+        "form": "audire"
+      },
+      "standalone": true,
+      "normativeStatus": "confirmed",
+      "evidence": [
+        "directive",
+        "method-verbs",
+        "dcc-ag-aud"
+      ],
+      "analysis": {
+        "stem": "aud",
+        "evidence": [
+          "directive",
+          "method-verbs",
+          "dcc-ag-aud"
+        ],
+        "classVowel": "i",
+        "ending": "r",
+        "stemRole": "present",
+        "historicalBases": [
+          {
+            "form": "audit",
+            "role": "supine",
+            "evidence": [
+              "dcc-ag-aud"
+            ]
+          }
+        ]
+      },
+      "familyResearchEvidence": [
+        "directive"
+      ]
+    },
+    {
+      "sourceId": "word:interal:scriber:write",
+      "rootId": "root:interal:scriber:write",
+      "lexemeId": "lexeme:interal:scriber:write",
+      "senseId": "sense:interal:scriber:write",
+      "branchId": "branch:interal:scriber:write",
+      "form": "scriber",
+      "gloss": "писать",
+      "partOfSpeech": "verb",
+      "origin": {
+        "language": "la",
+        "form": "scribere"
+      },
+      "standalone": true,
+      "normativeStatus": "confirmed",
+      "evidence": [
+        "directive",
+        "method-verbs",
+        "lat-scribo"
+      ],
+      "analysis": {
+        "stem": "scrib",
+        "evidence": [
+          "directive",
+          "method-verbs",
+          "lat-scribo"
+        ],
+        "classVowel": "e",
+        "ending": "r",
+        "stemRole": "present",
+        "historicalBases": [
+          {
+            "form": "script",
+            "role": "supine",
+            "evidence": [
+              "lat-scribo"
+            ]
+          }
+        ]
+      },
+      "familyResearchEvidence": [
+        "directive"
+      ]
+    },
+    {
+      "sourceId": "word:interal:ager:act",
+      "rootId": "root:interal:ager:act",
+      "lexemeId": "lexeme:interal:ager:act",
+      "senseId": "sense:interal:ager:act",
+      "branchId": "branch:interal:ager:act",
+      "form": "ager",
+      "gloss": "действовать",
+      "partOfSpeech": "verb",
+      "origin": {
+        "language": "la",
+        "form": "agere"
+      },
+      "standalone": true,
+      "normativeStatus": "confirmed",
+      "evidence": [
+        "directive",
+        "method-verbs",
+        "dcc-ag-aud"
+      ],
+      "analysis": {
+        "stem": "ag",
+        "evidence": [
+          "directive",
+          "method-verbs",
+          "dcc-ag-aud"
+        ],
+        "classVowel": "e",
+        "ending": "r",
+        "stemRole": "present",
+        "historicalBases": [
+          {
+            "form": "act",
+            "role": "supine",
+            "evidence": [
+              "dcc-ag-aud"
+            ]
+          }
+        ]
+      },
+      "familyResearchEvidence": [
+        "directive"
+      ]
+    },
+    {
+      "sourceId": "word:interal:finir:finish",
+      "rootId": "root:interal:finir:finish",
+      "lexemeId": "lexeme:interal:finir:finish",
+      "senseId": "sense:interal:finir:finish",
+      "branchId": "branch:interal:finir:finish",
+      "form": "finir",
+      "gloss": "заканчивать",
+      "partOfSpeech": "verb",
+      "origin": {
+        "language": "la",
+        "form": "finire"
+      },
+      "standalone": true,
+      "normativeStatus": "confirmed",
+      "evidence": [
+        "directive",
+        "method-verbs"
+      ],
+      "analysis": {
+        "stem": "fin",
+        "evidence": [
+          "directive",
+          "method-verbs"
+        ],
+        "classVowel": "i",
+        "ending": "r",
+        "stemRole": "present"
+      }
+    },
+    {
+      "sourceId": "word:interal:regular:regulate",
+      "rootId": "root:interal:regular:regulate",
+      "lexemeId": "lexeme:interal:regular:regulate",
+      "senseId": "sense:interal:regular:regulate",
+      "branchId": "branch:interal:regular:regulate",
+      "form": "regular",
+      "gloss": "регулировать",
+      "partOfSpeech": "verb",
+      "origin": {
+        "language": "la",
+        "form": "regulare"
+      },
+      "standalone": true,
+      "normativeStatus": "confirmed",
+      "evidence": [
+        "directive"
+      ],
+      "analysis": {
+        "stem": "regul",
+        "evidence": [
+          "directive"
+        ],
+        "classVowel": "a",
+        "ending": "r",
+        "stemRole": "present"
+      }
+    },
+    {
+      "sourceId": "word:interal:dar:give",
+      "rootId": "root:interal:dar:give",
+      "lexemeId": "lexeme:interal:dar:give",
+      "senseId": "sense:interal:dar:give",
+      "branchId": "branch:interal:dar:give",
+      "form": "dar",
+      "gloss": "давать",
+      "partOfSpeech": "verb",
+      "origin": {
+        "language": "la",
+        "form": "dare"
+      },
+      "standalone": true,
+      "normativeStatus": "confirmed",
+      "evidence": [
+        "directive"
+      ],
+      "analysis": {
+        "stem": "d",
+        "evidence": [
+          "directive"
+        ],
+        "classVowel": "a",
+        "ending": "r",
+        "stemRole": "present"
+      }
+    },
+    {
+      "sourceId": "word:interal:ir:go",
+      "rootId": "root:interal:ir:go",
+      "lexemeId": "lexeme:interal:ir:go",
+      "senseId": "sense:interal:ir:go",
+      "branchId": "branch:interal:ir:go",
+      "form": "ir",
+      "gloss": "идти",
+      "partOfSpeech": "verb",
+      "origin": {
+        "language": "la",
+        "form": "ire"
+      },
+      "standalone": true,
+      "normativeStatus": "confirmed",
+      "evidence": [
+        "directive"
+      ],
+      "analysis": {
+        "stem": "",
+        "evidence": [
+          "directive"
+        ],
+        "classVowel": "i",
+        "ending": "r",
+        "stemRole": "present"
+      }
+    },
+    {
+      "sourceId": "word:interal:poner:put",
+      "rootId": "root:interal:poner:put",
+      "lexemeId": "lexeme:interal:poner:put",
+      "senseId": "sense:interal:poner:put",
+      "branchId": "branch:interal:poner:put",
+      "form": "poner",
+      "gloss": "класть",
+      "partOfSpeech": "verb",
+      "origin": {
+        "language": "la",
+        "form": "ponere"
+      },
+      "standalone": true,
+      "normativeStatus": "confirmed",
+      "evidence": [
+        "directive",
+        "method-verbs",
+        "lat-pono"
+      ],
+      "analysis": {
+        "stem": "pon",
+        "evidence": [
+          "directive",
+          "method-verbs",
+          "lat-pono"
+        ],
+        "classVowel": "e",
+        "ending": "r",
+        "stemRole": "present",
+        "historicalBases": [
+          {
+            "form": "pon",
+            "role": "present",
+            "evidence": [
+              "lat-pono"
+            ]
+          },
+          {
+            "form": "posit",
+            "role": "supine",
+            "evidence": [
+              "lat-pono"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "word:interal:constructer:build",
+      "rootId": "root:interal:constructer:build",
+      "lexemeId": "lexeme:interal:constructer:build",
+      "senseId": "sense:interal:constructer:build",
+      "branchId": "branch:interal:constructer:build",
+      "form": "constructer",
+      "gloss": "строить",
+      "partOfSpeech": "verb",
+      "origin": {
+        "language": "la",
+        "form": "construere"
+      },
+      "standalone": true,
+      "normativeStatus": "confirmed",
+      "evidence": [
+        "method-verbs",
+        "lat-construo"
+      ],
+      "analysis": {
+        "stem": "construct",
+        "evidence": [
+          "method-verbs",
+          "lat-construo"
+        ],
+        "classVowel": "e",
+        "ending": "r",
+        "stemRole": "interal_documented_stem",
+        "historicalBases": [
+          {
+            "form": "constru",
+            "role": "present",
+            "evidence": [
+              "lat-construo"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "word:interal:facer:make",
+      "rootId": "root:interal:facer:make",
+      "lexemeId": "lexeme:interal:facer:make",
+      "senseId": "sense:interal:facer:make",
+      "branchId": "branch:interal:facer:make",
+      "form": "facer",
+      "gloss": "делать",
+      "partOfSpeech": "verb",
+      "origin": {
+        "language": "la",
+        "form": "facere"
+      },
+      "standalone": true,
+      "normativeStatus": "confirmed",
+      "evidence": [
+        "method-verbs",
+        "lat-facio"
+      ],
+      "analysis": {
+        "stem": "fac",
+        "evidence": [
+          "method-verbs",
+          "lat-facio"
+        ],
+        "classVowel": "e",
+        "ending": "r",
+        "stemRole": "present",
+        "historicalBases": [
+          {
+            "form": "fact",
+            "role": "supine",
+            "evidence": [
+              "lat-facio"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "word:interal:reger:rule",
+      "rootId": "root:interal:reger:rule",
+      "lexemeId": "lexeme:interal:reger:rule",
+      "senseId": "sense:interal:reger:rule",
+      "branchId": "branch:interal:reger:rule",
+      "form": "reger",
+      "gloss": "править",
+      "partOfSpeech": "verb",
+      "origin": {
+        "language": "la",
+        "form": "regere"
+      },
+      "standalone": true,
+      "normativeStatus": "confirmed",
+      "evidence": [
+        "method-verbs",
+        "lat-rego"
+      ],
+      "analysis": {
+        "stem": "reg",
+        "evidence": [
+          "method-verbs",
+          "lat-rego"
+        ],
+        "classVowel": "e",
+        "ending": "r",
+        "stemRole": "present",
+        "historicalBases": [
+          {
+            "form": "rect",
+            "role": "supine",
+            "evidence": [
+              "lat-rego"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "word:interal:tender:stretch",
+      "rootId": "root:interal:tender:stretch",
+      "lexemeId": "lexeme:interal:tender:stretch",
+      "senseId": "sense:interal:tender:stretch",
+      "branchId": "branch:interal:tender:stretch",
+      "form": "tender",
+      "gloss": "натягивать",
+      "partOfSpeech": "verb",
+      "origin": {
+        "language": "la",
+        "form": "tendere"
+      },
+      "standalone": true,
+      "normativeStatus": "confirmed",
+      "evidence": [
+        "method-verbs",
+        "lat-tendo"
+      ],
+      "analysis": {
+        "stem": "tend",
+        "evidence": [
+          "method-verbs",
+          "lat-tendo"
+        ],
+        "classVowel": "e",
+        "ending": "r",
+        "stemRole": "present",
+        "historicalBases": [
+          {
+            "form": "tens",
+            "role": "supine",
+            "evidence": [
+              "method-verbs"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sourceId": "word:interal:-ceder:bound",
+      "rootId": "root:interal:-ceder:bound",
+      "lexemeId": "lexeme:interal:-ceder:bound",
+      "senseId": "sense:interal:-ceder:bound",
+      "branchId": "branch:interal:-ceder:bound",
+      "form": "-ceder",
+      "gloss": "корневой элемент без самостоятельного перевода",
+      "partOfSpeech": "verb",
+      "origin": {
+        "language": "la",
+        "form": "cedere"
+      },
+      "standalone": false,
+      "normativeStatus": "confirmed",
+      "evidence": [
+        "method-verbs"
+      ]
+    },
+    {
+      "sourceId": "word:interal:ocule:eye",
+      "rootId": "root:interal:ocule:eye",
+      "lexemeId": "lexeme:interal:ocule:eye",
+      "senseId": "sense:interal:ocule:eye",
+      "branchId": "branch:interal:ocule:eye",
+      "form": "ocule",
+      "gloss": "глаз",
+      "partOfSpeech": "noun",
+      "origin": {
+        "language": "la",
+        "form": "oculus"
+      },
+      "standalone": true,
+      "normativeStatus": "confirmed",
+      "evidence": [
+        "method-ocule"
+      ],
+      "analysis": {
+        "stem": "ocul",
+        "evidence": [
+          "method-ocule"
+        ],
+        "suffix": "e"
+      },
+      "internationalism": {
+        "en": {
+          "complete": false,
+          "alternatives": [
+            {
+              "form": "eye",
+              "equivalent": true,
+              "partOfSpeech": "noun",
+              "evidence": [
+                "method-ocule"
+              ]
+            }
+          ]
+        },
+        "de": {
+          "complete": false,
+          "alternatives": [
+            {
+              "form": "Auge",
+              "equivalent": true,
+              "partOfSpeech": "noun",
+              "evidence": [
+                "method-ocule"
+              ]
+            }
+          ]
+        },
+        "fr": {
+          "complete": false,
+          "alternatives": [
+            {
+              "form": "œil",
+              "equivalent": true,
+              "partOfSpeech": "noun",
+              "evidence": [
+                "method-ocule"
+              ]
+            }
+          ]
+        },
+        "es": {
+          "complete": false,
+          "alternatives": [
+            {
+              "form": "ojo",
+              "equivalent": true,
+              "partOfSpeech": "noun",
+              "evidence": [
+                "method-ocule"
+              ]
+            }
+          ]
+        },
+        "it": {
+          "complete": false,
+          "alternatives": [
+            {
+              "form": "occhio",
+              "equivalent": true,
+              "partOfSpeech": "noun",
+              "evidence": [
+                "method-ocule"
+              ]
+            }
+          ]
+        },
+        "ru": {
+          "complete": false,
+          "alternatives": [
+            {
+              "form": "глаз",
+              "equivalent": true,
+              "partOfSpeech": "noun",
+              "evidence": [
+                "method-ocule"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sourceId": "word:interal:radio:broadcasting",
+      "rootId": "root:interal:radio:broadcasting",
+      "lexemeId": "lexeme:interal:radio",
+      "senseId": "sense:interal:radio:broadcasting",
+      "branchId": "branch:interal:radio:broadcasting",
+      "form": "radio",
+      "gloss": "радиовещание",
+      "partOfSpeech": "noun",
+      "origin": {
+        "language": "en",
+        "form": "radio",
+        "relationship": "documented international form; direct donor unestablished"
+      },
+      "standalone": true,
+      "normativeStatus": "confirmed",
+      "evidence": [
+        "method-radio",
+        "radio-de"
+      ],
+      "internationalism": {
+        "en": {
+          "complete": false,
+          "alternatives": [
+            {
+              "form": "radio",
+              "partOfSpeech": "noun",
+              "equivalent": true,
+              "evidence": [
+                "radio-en"
+              ]
+            }
+          ]
+        },
+        "de": {
+          "complete": false,
+          "alternatives": [
+            {
+              "form": "Radio",
+              "partOfSpeech": "noun",
+              "equivalent": true,
+              "evidence": [
+                "radio-de"
+              ]
+            }
+          ]
+        },
+        "fr": {
+          "complete": false,
+          "alternatives": [
+            {
+              "form": "radio",
+              "partOfSpeech": "noun",
+              "equivalent": true,
+              "evidence": [
+                "radio-fr"
+              ]
+            }
+          ]
+        },
+        "es": {
+          "complete": false,
+          "alternatives": [
+            {
+              "form": "radio",
+              "partOfSpeech": "noun",
+              "equivalent": true,
+              "evidence": [
+                "radio-es"
+              ]
+            }
+          ]
+        },
+        "it": {
+          "complete": false,
+          "alternatives": [
+            {
+              "form": "radio",
+              "partOfSpeech": "noun",
+              "equivalent": true,
+              "evidence": [
+                "radio-it"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "declarations": [
+    {
+      "rootId": "root:interal:struct:grammar",
+      "form": "struct",
+      "exceptionId": "grammar:struct",
+      "evidence": [
+        "directive",
+        "method-verbs",
+        "lat-construo"
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "grammar:poner",
+      "sourceId": "word:interal:poner:put",
+      "normativeForm": "posit",
+      "evidence": [
+        "directive",
+        "method-verbs"
+      ]
+    },
+    {
+      "id": "grammar:constructer",
+      "sourceId": "word:interal:constructer:build",
+      "normativeForm": "construct",
+      "evidence": [
+        "method-verbs"
+      ]
+    }
+  ]
+}

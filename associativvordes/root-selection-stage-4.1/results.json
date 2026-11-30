@@ -1,0 +1,3706 @@
+{
+  "version": "stage-4.1-benchmark-v1",
+  "controls_version": "interal-root-selection-controls-v1",
+  "catalogue_version": "interal-root-selection-4.1-v1",
+  "production_sha": "e924caed1e6944ef286ecb15d41b916214033267",
+  "stage_3_sha": "a6c1049dc7f2b181ad6c6e959c97e751471d696a",
+  "inputs": {
+    "catalogue.json": "85c7937bf3daf54a260da9a4e59d102c5bdd47364020bd0b35f67a12d244856a",
+    "controls.json": "70ea5fdfcd12eb2a9c713131906ac0dde583607b57c8e34ffac5c709fa2ca923",
+    "../evaluation-stage-3.4/results/development-details.jsonl.gz": "091bc8ed22fa6a702e8af5689800b87d66c68068bdde268b61492afd0f224084",
+    "../evaluation-stage-3.3/reference.py": "96daa0b5ec95d15a76aae5f20eefaff9e8bdf9468244cb4b405f135c94e34e3e",
+    "../js/associative-family-registry.js": "64e1849c5798d0798421eedcd959481b17d8dc98855bbff3bb6cd19ba975c313",
+    "../js/search-normalizer.js": "1a1347389cc6a855d6bda2c83e00fce0ae171991e8b5e3a6b95b124b5de96587",
+    "../../shared/methodology-calculation.mjs": "93226d39526df319ab1f45cf74a9dea835ba061ea57279b62290e56a2034c17a",
+    "../../internationalismes/script.js": "67eb3923007996eacf8355c7b7d7cc9efa11fab2383fced2c786710e46fbc15d",
+    "../../indoeuropanvordes/index.html": "5a1b49337f6072e8a7c3ede56fad69f71814ed59bb202367a0b45196f3b451e1",
+    "../../scripts/build-associative-exhaustive-family-index.mjs": "b71e26901a26da50421f9cb3f41ebbda864b76e24303a5ad26ef606bdfed13fa"
+  },
+  "scope": "fixed controls and subset of the public development replay",
+  "independent_test_used": false,
+  "validation_used": false,
+  "scores": {
+    "dictionary_stem": {
+      "development": {
+        "normativeForm": {
+          "exact": 4
+        }
+      },
+      "methodology": {
+        "exceptionId": {
+          "missing": 1
+        },
+        "lexicalType": {
+          "missing": 1
+        },
+        "normativeForm": {
+          "exact": 1,
+          "missing": 1
+        },
+        "status": {
+          "missing": 5
+        }
+      },
+      "owner": {
+        "exceptionId": {
+          "missing": 2
+        },
+        "familyResearch": {
+          "missing": 3
+        },
+        "lexicalType": {
+          "missing": 4
+        },
+        "normativeForm": {
+          "different_from_exhaustive_reference": 2,
+          "exact": 5,
+          "missing": 2
+        },
+        "status": {
+          "missing": 4
+        }
+      }
+    },
+    "historical_stem": {
+      "development": {
+        "normativeForm": {
+          "different_from_exhaustive_reference": 3,
+          "missing": 1
+        }
+      },
+      "methodology": {
+        "exceptionId": {
+          "missing": 1
+        },
+        "lexicalType": {
+          "missing": 1
+        },
+        "normativeForm": {
+          "missing": 2
+        },
+        "status": {
+          "missing": 5
+        }
+      },
+      "owner": {
+        "exceptionId": {
+          "missing": 2
+        },
+        "familyResearch": {
+          "missing": 3
+        },
+        "lexicalType": {
+          "missing": 4
+        },
+        "normativeForm": {
+          "different_from_exhaustive_reference": 3,
+          "exact": 1,
+          "missing": 5
+        },
+        "status": {
+          "missing": 4
+        }
+      }
+    },
+    "hybrid": {
+      "development": {
+        "normativeForm": {
+          "exact": 4
+        }
+      },
+      "methodology": {
+        "exceptionId": {
+          "exact": 1
+        },
+        "lexicalType": {
+          "exact": 1
+        },
+        "normativeForm": {
+          "exact": 2
+        },
+        "status": {
+          "exact": 5
+        }
+      },
+      "owner": {
+        "exceptionId": {
+          "exact": 2
+        },
+        "familyResearch": {
+          "exact": 3
+        },
+        "lexicalType": {
+          "exact": 4
+        },
+        "normativeForm": {
+          "exact": 9
+        },
+        "status": {
+          "exact": 4
+        }
+      }
+    },
+    "infinitive_ending": {
+      "development": {
+        "normativeForm": {
+          "exact": 3,
+          "missing": 1
+        }
+      },
+      "methodology": {
+        "exceptionId": {
+          "missing": 1
+        },
+        "lexicalType": {
+          "missing": 1
+        },
+        "normativeForm": {
+          "exact": 1,
+          "missing": 1
+        },
+        "status": {
+          "missing": 5
+        }
+      },
+      "owner": {
+        "exceptionId": {
+          "missing": 2
+        },
+        "familyResearch": {
+          "missing": 3
+        },
+        "lexicalType": {
+          "missing": 4
+        },
+        "normativeForm": {
+          "different_from_exhaustive_reference": 2,
+          "exact": 5,
+          "missing": 2
+        },
+        "status": {
+          "missing": 4
+        }
+      }
+    },
+    "surface_registry": {
+      "development": {
+        "normativeForm": {
+          "different_from_exhaustive_reference": 4
+        }
+      },
+      "methodology": {
+        "exceptionId": {
+          "missing": 1
+        },
+        "lexicalType": {
+          "missing": 1
+        },
+        "normativeForm": {
+          "different_from_exhaustive_reference": 1,
+          "exact": 1
+        },
+        "status": {
+          "missing": 5
+        }
+      },
+      "owner": {
+        "exceptionId": {
+          "missing": 2
+        },
+        "familyResearch": {
+          "missing": 3
+        },
+        "lexicalType": {
+          "missing": 4
+        },
+        "normativeForm": {
+          "different_from_exhaustive_reference": 8,
+          "exact": 1
+        },
+        "status": {
+          "missing": 4
+        }
+      }
+    }
+  },
+  "baseline_development_routes": {
+    "et11:family:ag": {
+      "en": {
+        "rows": 25,
+        "forms_found": 0,
+        "rows_with_completed_query": 25
+      },
+      "de": {
+        "rows": 20,
+        "forms_found": 0,
+        "rows_with_completed_query": 20
+      },
+      "fr": {
+        "rows": 23,
+        "forms_found": 0,
+        "rows_with_completed_query": 23
+      },
+      "es": {
+        "rows": 23,
+        "forms_found": 0,
+        "rows_with_completed_query": 23
+      },
+      "it": {
+        "rows": 23,
+        "forms_found": 0,
+        "rows_with_completed_query": 23
+      },
+      "ru": {
+        "rows": 20,
+        "forms_found": 0,
+        "rows_with_completed_query": 20
+      }
+    },
+    "et11:family:aud": {
+      "en": {
+        "rows": 16,
+        "forms_found": 0,
+        "rows_with_completed_query": 16
+      },
+      "de": {
+        "rows": 9,
+        "forms_found": 0,
+        "rows_with_completed_query": 9
+      },
+      "fr": {
+        "rows": 10,
+        "forms_found": 0,
+        "rows_with_completed_query": 10
+      },
+      "es": {
+        "rows": 11,
+        "forms_found": 0,
+        "rows_with_completed_query": 11
+      },
+      "it": {
+        "rows": 10,
+        "forms_found": 0,
+        "rows_with_completed_query": 10
+      },
+      "ru": {
+        "rows": 10,
+        "forms_found": 2,
+        "rows_with_completed_query": 10
+      }
+    },
+    "et11:family:da": {
+      "en": {
+        "rows": 13,
+        "forms_found": 0,
+        "rows_with_completed_query": 13
+      },
+      "de": {
+        "rows": 9,
+        "forms_found": 0,
+        "rows_with_completed_query": 9
+      },
+      "fr": {
+        "rows": 12,
+        "forms_found": 0,
+        "rows_with_completed_query": 12
+      },
+      "es": {
+        "rows": 12,
+        "forms_found": 0,
+        "rows_with_completed_query": 12
+      },
+      "it": {
+        "rows": 12,
+        "forms_found": 0,
+        "rows_with_completed_query": 12
+      },
+      "ru": {
+        "rows": 10,
+        "forms_found": 0,
+        "rows_with_completed_query": 10
+      }
+    },
+    "et11:family:fac": {
+      "en": {
+        "rows": 73,
+        "forms_found": 0,
+        "rows_with_completed_query": 73
+      },
+      "de": {
+        "rows": 20,
+        "forms_found": 0,
+        "rows_with_completed_query": 20
+      },
+      "fr": {
+        "rows": 30,
+        "forms_found": 0,
+        "rows_with_completed_query": 30
+      },
+      "es": {
+        "rows": 44,
+        "forms_found": 2,
+        "rows_with_completed_query": 44
+      },
+      "it": {
+        "rows": 42,
+        "forms_found": 0,
+        "rows_with_completed_query": 42
+      },
+      "ru": {
+        "rows": 21,
+        "forms_found": 0,
+        "rows_with_completed_query": 21
+      }
+    },
+    "et11:family:fin": {
+      "en": {
+        "rows": 15,
+        "forms_found": 0,
+        "rows_with_completed_query": 15
+      },
+      "de": {
+        "rows": 10,
+        "forms_found": 0,
+        "rows_with_completed_query": 10
+      },
+      "fr": {
+        "rows": 14,
+        "forms_found": 1,
+        "rows_with_completed_query": 14
+      },
+      "es": {
+        "rows": 13,
+        "forms_found": 1,
+        "rows_with_completed_query": 13
+      },
+      "it": {
+        "rows": 12,
+        "forms_found": 0,
+        "rows_with_completed_query": 12
+      },
+      "ru": {
+        "rows": 8,
+        "forms_found": 0,
+        "rows_with_completed_query": 8
+      }
+    },
+    "et11:family:ocul": {
+      "en": {
+        "rows": 14,
+        "forms_found": 3,
+        "rows_with_completed_query": 14
+      },
+      "de": {
+        "rows": 4,
+        "forms_found": 1,
+        "rows_with_completed_query": 4
+      },
+      "fr": {
+        "rows": 8,
+        "forms_found": 2,
+        "rows_with_completed_query": 8
+      },
+      "es": {
+        "rows": 7,
+        "forms_found": 2,
+        "rows_with_completed_query": 7
+      },
+      "it": {
+        "rows": 9,
+        "forms_found": 2,
+        "rows_with_completed_query": 9
+      },
+      "ru": {
+        "rows": 6,
+        "forms_found": 2,
+        "rows_with_completed_query": 6
+      }
+    },
+    "et11:family:pon": {
+      "en": {
+        "rows": 20,
+        "forms_found": 0,
+        "rows_with_completed_query": 20
+      },
+      "de": {
+        "rows": 13,
+        "forms_found": 0,
+        "rows_with_completed_query": 13
+      },
+      "fr": {
+        "rows": 19,
+        "forms_found": 0,
+        "rows_with_completed_query": 19
+      },
+      "es": {
+        "rows": 19,
+        "forms_found": 0,
+        "rows_with_completed_query": 19
+      },
+      "it": {
+        "rows": 18,
+        "forms_found": 0,
+        "rows_with_completed_query": 18
+      },
+      "ru": {
+        "rows": 9,
+        "forms_found": 0,
+        "rows_with_completed_query": 9
+      }
+    },
+    "et11:family:reg": {
+      "it": {
+        "rows": 22,
+        "forms_found": 0,
+        "rows_with_completed_query": 22
+      },
+      "ru": {
+        "rows": 18,
+        "forms_found": 0,
+        "rows_with_completed_query": 18
+      },
+      "en": {
+        "rows": 25,
+        "forms_found": 0,
+        "rows_with_completed_query": 25
+      },
+      "de": {
+        "rows": 17,
+        "forms_found": 0,
+        "rows_with_completed_query": 17
+      },
+      "fr": {
+        "rows": 21,
+        "forms_found": 0,
+        "rows_with_completed_query": 21
+      },
+      "es": {
+        "rows": 22,
+        "forms_found": 1,
+        "rows_with_completed_query": 22
+      }
+    },
+    "et11:family:regul": {
+      "en": {
+        "rows": 10,
+        "forms_found": 2,
+        "rows_with_completed_query": 10
+      },
+      "de": {
+        "rows": 12,
+        "forms_found": 2,
+        "rows_with_completed_query": 12
+      },
+      "fr": {
+        "rows": 14,
+        "forms_found": 2,
+        "rows_with_completed_query": 14
+      },
+      "es": {
+        "rows": 11,
+        "forms_found": 2,
+        "rows_with_completed_query": 11
+      },
+      "it": {
+        "rows": 11,
+        "forms_found": 2,
+        "rows_with_completed_query": 11
+      },
+      "ru": {
+        "rows": 12,
+        "forms_found": 2,
+        "rows_with_completed_query": 12
+      }
+    },
+    "et11:family:scrib": {
+      "en": {
+        "rows": 27,
+        "forms_found": 1,
+        "rows_with_completed_query": 27
+      },
+      "de": {
+        "rows": 12,
+        "forms_found": 0,
+        "rows_with_completed_query": 12
+      },
+      "fr": {
+        "rows": 5,
+        "forms_found": 0,
+        "rows_with_completed_query": 5
+      },
+      "es": {
+        "rows": 13,
+        "forms_found": 0,
+        "rows_with_completed_query": 13
+      },
+      "it": {
+        "rows": 13,
+        "forms_found": 0,
+        "rows_with_completed_query": 13
+      },
+      "ru": {
+        "rows": 8,
+        "forms_found": 0,
+        "rows_with_completed_query": 8
+      }
+    },
+    "et11:family:struct": {
+      "en": {
+        "rows": 16,
+        "forms_found": 0,
+        "rows_with_completed_query": 16
+      },
+      "de": {
+        "rows": 13,
+        "forms_found": 0,
+        "rows_with_completed_query": 13
+      },
+      "fr": {
+        "rows": 15,
+        "forms_found": 0,
+        "rows_with_completed_query": 15
+      },
+      "es": {
+        "rows": 17,
+        "forms_found": 0,
+        "rows_with_completed_query": 17
+      },
+      "it": {
+        "rows": 17,
+        "forms_found": 0,
+        "rows_with_completed_query": 17
+      },
+      "ru": {
+        "rows": 13,
+        "forms_found": 0,
+        "rows_with_completed_query": 13
+      }
+    },
+    "et11:family:tend": {
+      "en": {
+        "rows": 21,
+        "forms_found": 2,
+        "rows_with_completed_query": 21
+      },
+      "de": {
+        "rows": 11,
+        "forms_found": 1,
+        "rows_with_completed_query": 11
+      },
+      "fr": {
+        "rows": 18,
+        "forms_found": 2,
+        "rows_with_completed_query": 18
+      },
+      "es": {
+        "rows": 19,
+        "forms_found": 0,
+        "rows_with_completed_query": 19
+      },
+      "it": {
+        "rows": 19,
+        "forms_found": 0,
+        "rows_with_completed_query": 19
+      },
+      "ru": {
+        "rows": 9,
+        "forms_found": 0,
+        "rows_with_completed_query": 9
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "owner-migrar",
+      "frame": "owner",
+      "request": {
+        "form": "migrar",
+        "kind": "word"
+      },
+      "development_family_id": null,
+      "expected": {
+        "lexicalType": "internationalism",
+        "status": "excluded"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "migrar",
+          "route": "surface-family:migrar"
+        },
+        "dictionary_stem": {
+          "normativeForm": "migr"
+        },
+        "infinitive_ending": {
+          "normativeForm": "migr"
+        },
+        "historical_stem": {},
+        "hybrid": {
+          "normativeForm": "migr",
+          "lexicalType": "internationalism",
+          "status": "excluded",
+          "familyResearch": "excluded",
+          "exceptionId": null
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "word",
+          "form": "migrar"
+        },
+        "status": "excluded",
+        "lexicalType": "internationalism",
+        "rootId": "root:interal:migrar:migrate",
+        "normativeForm": "migr",
+        "sourceWord": {
+          "id": "word:interal:migrar:migrate",
+          "word": "migrar",
+          "lexemeId": "lexeme:interal:migrar:migrate",
+          "senseId": "sense:interal:migrar:migrate",
+          "gloss": "мигрировать",
+          "partOfSpeech": "verb",
+          "branchId": "branch:interal:migrar:migrate",
+          "origin": {
+            "language": "la",
+            "form": "migrare"
+          },
+          "standalone": true,
+          "normativeStatus": "confirmed"
+        },
+        "evidence": [
+          {
+            "id": "directive",
+            "title": "Решение пользователя, этап 4.1",
+            "locator": "Пункты 4 и 5. Лексический тип глаголов и нормативные формы"
+          }
+        ],
+        "morphology": {
+          "status": "resolved",
+          "normativeForm": "migr",
+          "regularForm": "migr",
+          "exceptionId": null,
+          "historicalBases": []
+        },
+        "historicalRoute": [],
+        "computed": "undetermined",
+        "ruling": {
+          "type": "internationalism",
+          "authority": "project_owner",
+          "evidence": [
+            "directive"
+          ]
+        },
+        "conflict": false,
+        "familyResearch": "excluded",
+        "reason": "internationalism",
+        "screens": {
+          "internationalism": {
+            "outcome": "unknown",
+            "minimum": 0,
+            "maximum": 6,
+            "languages": [
+              {
+                "language": "en",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "de",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "fr",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "es",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "it",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "ru",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              }
+            ]
+          },
+          "commonIE": {
+            "outcome": "not_evaluated"
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-mutar",
+      "frame": "owner",
+      "request": {
+        "form": "mutar",
+        "kind": "word"
+      },
+      "development_family_id": null,
+      "expected": {
+        "lexicalType": "internationalism",
+        "status": "excluded"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "mutar",
+          "route": "surface-family:mutar"
+        },
+        "dictionary_stem": {
+          "normativeForm": "mut"
+        },
+        "infinitive_ending": {
+          "normativeForm": "mut"
+        },
+        "historical_stem": {},
+        "hybrid": {
+          "normativeForm": "mut",
+          "lexicalType": "internationalism",
+          "status": "excluded",
+          "familyResearch": "excluded",
+          "exceptionId": null
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "word",
+          "form": "mutar"
+        },
+        "status": "excluded",
+        "lexicalType": "internationalism",
+        "rootId": "root:interal:mutar:mutate",
+        "normativeForm": "mut",
+        "sourceWord": {
+          "id": "word:interal:mutar:mutate",
+          "word": "mutar",
+          "lexemeId": "lexeme:interal:mutar:mutate",
+          "senseId": "sense:interal:mutar:mutate",
+          "gloss": "мутировать",
+          "partOfSpeech": "verb",
+          "branchId": "branch:interal:mutar:mutate",
+          "origin": {
+            "language": "la",
+            "form": "mutare"
+          },
+          "standalone": true,
+          "normativeStatus": "confirmed"
+        },
+        "evidence": [
+          {
+            "id": "directive",
+            "title": "Решение пользователя, этап 4.1",
+            "locator": "Пункты 4 и 5. Лексический тип глаголов и нормативные формы"
+          }
+        ],
+        "morphology": {
+          "status": "resolved",
+          "normativeForm": "mut",
+          "regularForm": "mut",
+          "exceptionId": null,
+          "historicalBases": []
+        },
+        "historicalRoute": [],
+        "computed": "undetermined",
+        "ruling": {
+          "type": "internationalism",
+          "authority": "project_owner",
+          "evidence": [
+            "directive"
+          ]
+        },
+        "conflict": false,
+        "familyResearch": "excluded",
+        "reason": "internationalism",
+        "screens": {
+          "internationalism": {
+            "outcome": "unknown",
+            "minimum": 0,
+            "maximum": 6,
+            "languages": [
+              {
+                "language": "en",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "de",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "fr",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "es",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "it",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "ru",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              }
+            ]
+          },
+          "commonIE": {
+            "outcome": "not_evaluated"
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-operar",
+      "frame": "owner",
+      "request": {
+        "form": "operar",
+        "kind": "word"
+      },
+      "development_family_id": null,
+      "expected": {
+        "lexicalType": "internationalism",
+        "status": "excluded"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "operar",
+          "route": "surface-family:operar"
+        },
+        "dictionary_stem": {
+          "normativeForm": "oper"
+        },
+        "infinitive_ending": {
+          "normativeForm": "oper"
+        },
+        "historical_stem": {},
+        "hybrid": {
+          "normativeForm": "oper",
+          "lexicalType": "internationalism",
+          "status": "excluded",
+          "familyResearch": "excluded",
+          "exceptionId": null
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "word",
+          "form": "operar"
+        },
+        "status": "excluded",
+        "lexicalType": "internationalism",
+        "rootId": "root:interal:operar:operate",
+        "normativeForm": "oper",
+        "sourceWord": {
+          "id": "word:interal:operar:operate",
+          "word": "operar",
+          "lexemeId": "lexeme:interal:operar:operate",
+          "senseId": "sense:interal:operar:operate",
+          "gloss": "оперировать",
+          "partOfSpeech": "verb",
+          "branchId": "branch:interal:operar:operate",
+          "origin": {
+            "language": "la",
+            "form": "operari"
+          },
+          "standalone": true,
+          "normativeStatus": "confirmed"
+        },
+        "evidence": [
+          {
+            "id": "directive",
+            "title": "Решение пользователя, этап 4.1",
+            "locator": "Пункты 4 и 5. Лексический тип глаголов и нормативные формы"
+          }
+        ],
+        "morphology": {
+          "status": "resolved",
+          "normativeForm": "oper",
+          "regularForm": "oper",
+          "exceptionId": null,
+          "historicalBases": []
+        },
+        "historicalRoute": [],
+        "computed": "undetermined",
+        "ruling": {
+          "type": "internationalism",
+          "authority": "project_owner",
+          "evidence": [
+            "directive"
+          ]
+        },
+        "conflict": false,
+        "familyResearch": "excluded",
+        "reason": "internationalism",
+        "screens": {
+          "internationalism": {
+            "outcome": "unknown",
+            "minimum": 0,
+            "maximum": 6,
+            "languages": [
+              {
+                "language": "en",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "de",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "fr",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "es",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "it",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "ru",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              }
+            ]
+          },
+          "commonIE": {
+            "outcome": "not_evaluated"
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-adaptar",
+      "frame": "owner",
+      "request": {
+        "form": "adaptar",
+        "kind": "word"
+      },
+      "development_family_id": null,
+      "expected": {
+        "lexicalType": "internationalism",
+        "status": "excluded"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "adaptar",
+          "route": "surface-family:adaptar"
+        },
+        "dictionary_stem": {
+          "normativeForm": "adapt"
+        },
+        "infinitive_ending": {
+          "normativeForm": "adapt"
+        },
+        "historical_stem": {},
+        "hybrid": {
+          "normativeForm": "adapt",
+          "lexicalType": "internationalism",
+          "status": "excluded",
+          "familyResearch": "excluded",
+          "exceptionId": null
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "word",
+          "form": "adaptar"
+        },
+        "status": "excluded",
+        "lexicalType": "internationalism",
+        "rootId": "root:interal:adaptar:adapt",
+        "normativeForm": "adapt",
+        "sourceWord": {
+          "id": "word:interal:adaptar:adapt",
+          "word": "adaptar",
+          "lexemeId": "lexeme:interal:adaptar:adapt",
+          "senseId": "sense:interal:adaptar:adapt",
+          "gloss": "приспосабливать",
+          "partOfSpeech": "verb",
+          "branchId": "branch:interal:adaptar:adapt",
+          "origin": {
+            "language": "la",
+            "form": "adaptare"
+          },
+          "standalone": true,
+          "normativeStatus": "confirmed"
+        },
+        "evidence": [
+          {
+            "id": "directive",
+            "title": "Решение пользователя, этап 4.1",
+            "locator": "Пункты 4 и 5. Лексический тип глаголов и нормативные формы"
+          }
+        ],
+        "morphology": {
+          "status": "resolved",
+          "normativeForm": "adapt",
+          "regularForm": "adapt",
+          "exceptionId": null,
+          "historicalBases": []
+        },
+        "historicalRoute": [],
+        "computed": "undetermined",
+        "ruling": {
+          "type": "internationalism",
+          "authority": "project_owner",
+          "evidence": [
+            "directive"
+          ]
+        },
+        "conflict": false,
+        "familyResearch": "excluded",
+        "reason": "internationalism",
+        "screens": {
+          "internationalism": {
+            "outcome": "unknown",
+            "minimum": 0,
+            "maximum": 6,
+            "languages": [
+              {
+                "language": "en",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "de",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "fr",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "es",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "it",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "ru",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              }
+            ]
+          },
+          "commonIE": {
+            "outcome": "not_evaluated"
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-audir",
+      "frame": "owner",
+      "request": {
+        "form": "audir",
+        "kind": "word"
+      },
+      "development_family_id": "et11:family:aud",
+      "expected": {
+        "normativeForm": "aud",
+        "familyResearch": "requested"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "audir",
+          "route": "surface-family:audir"
+        },
+        "dictionary_stem": {
+          "normativeForm": "aud"
+        },
+        "infinitive_ending": {
+          "normativeForm": "aud"
+        },
+        "historical_stem": {
+          "normativeForm": "audit"
+        },
+        "hybrid": {
+          "normativeForm": "aud",
+          "lexicalType": "undetermined",
+          "status": "undetermined",
+          "familyResearch": "requested",
+          "exceptionId": null
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "word",
+          "form": "audir"
+        },
+        "status": "undetermined",
+        "lexicalType": "undetermined",
+        "rootId": "root:interal:audir:hear",
+        "normativeForm": "aud",
+        "sourceWord": {
+          "id": "word:interal:audir:hear",
+          "word": "audir",
+          "lexemeId": "lexeme:interal:audir:hear",
+          "senseId": "sense:interal:audir:hear",
+          "gloss": "слышать",
+          "partOfSpeech": "verb",
+          "branchId": "branch:interal:audir:hear",
+          "origin": {
+            "language": "la",
+            "form": "audire"
+          },
+          "standalone": true,
+          "normativeStatus": "confirmed"
+        },
+        "evidence": [
+          {
+            "id": "dcc-ag-aud",
+            "title": "Dickinson College Commentaries, Agricola Latin core vocabulary",
+            "locator": "Статьи agō и audiō",
+            "url": "https://dcc.dickinson.edu/sites/default/files/Agricola42corevocab.pdf"
+          },
+          {
+            "id": "directive",
+            "title": "Решение пользователя, этап 4.1",
+            "locator": "Пункты 4 и 5. Лексический тип глаголов и нормативные формы"
+          },
+          {
+            "id": "method-verbs",
+            "title": "Методология Интераля",
+            "locator": "Редакция 2026-11-29, §§ 75–79, абзацы 1135, 1155–1176"
+          }
+        ],
+        "morphology": {
+          "status": "resolved",
+          "normativeForm": "aud",
+          "regularForm": "aud",
+          "exceptionId": null,
+          "historicalBases": [
+            {
+              "form": "audit",
+              "role": "supine",
+              "evidence": [
+                "dcc-ag-aud"
+              ]
+            }
+          ]
+        },
+        "historicalRoute": [
+          {
+            "form": "audit",
+            "role": "supine",
+            "evidence": [
+              "dcc-ag-aud"
+            ],
+            "status": "requires_correspondence_review"
+          }
+        ],
+        "computed": "undetermined",
+        "ruling": null,
+        "conflict": false,
+        "familyResearch": "requested",
+        "reason": "lexical_type_unestablished",
+        "screens": {
+          "internationalism": {
+            "outcome": "unknown",
+            "minimum": 0,
+            "maximum": 6,
+            "languages": [
+              {
+                "language": "en",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "de",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "fr",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "es",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "it",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "ru",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              }
+            ]
+          },
+          "commonIE": {
+            "outcome": "not_evaluated"
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-scriber",
+      "frame": "owner",
+      "request": {
+        "form": "scriber",
+        "kind": "word"
+      },
+      "development_family_id": "et11:family:scrib",
+      "expected": {
+        "normativeForm": "scrib",
+        "familyResearch": "requested"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "scriber",
+          "route": "surface-family:scriber"
+        },
+        "dictionary_stem": {
+          "normativeForm": "scrib"
+        },
+        "infinitive_ending": {
+          "normativeForm": "scrib"
+        },
+        "historical_stem": {
+          "normativeForm": "script"
+        },
+        "hybrid": {
+          "normativeForm": "scrib",
+          "lexicalType": "undetermined",
+          "status": "undetermined",
+          "familyResearch": "requested",
+          "exceptionId": null
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "word",
+          "form": "scriber"
+        },
+        "status": "undetermined",
+        "lexicalType": "undetermined",
+        "rootId": "root:interal:scriber:write",
+        "normativeForm": "scrib",
+        "sourceWord": {
+          "id": "word:interal:scriber:write",
+          "word": "scriber",
+          "lexemeId": "lexeme:interal:scriber:write",
+          "senseId": "sense:interal:scriber:write",
+          "gloss": "писать",
+          "partOfSpeech": "verb",
+          "branchId": "branch:interal:scriber:write",
+          "origin": {
+            "language": "la",
+            "form": "scribere"
+          },
+          "standalone": true,
+          "normativeStatus": "confirmed"
+        },
+        "evidence": [
+          {
+            "id": "directive",
+            "title": "Решение пользователя, этап 4.1",
+            "locator": "Пункты 4 и 5. Лексический тип глаголов и нормативные формы"
+          },
+          {
+            "id": "lat-scribo",
+            "title": "Lewis & Short, A Latin Dictionary via Logeion",
+            "locator": "Статья scribo",
+            "url": "https://logeion.uchicago.edu/scribo"
+          },
+          {
+            "id": "method-verbs",
+            "title": "Методология Интераля",
+            "locator": "Редакция 2026-11-29, §§ 75–79, абзацы 1135, 1155–1176"
+          }
+        ],
+        "morphology": {
+          "status": "resolved",
+          "normativeForm": "scrib",
+          "regularForm": "scrib",
+          "exceptionId": null,
+          "historicalBases": [
+            {
+              "form": "script",
+              "role": "supine",
+              "evidence": [
+                "lat-scribo"
+              ]
+            }
+          ]
+        },
+        "historicalRoute": [
+          {
+            "form": "script",
+            "role": "supine",
+            "evidence": [
+              "lat-scribo"
+            ],
+            "status": "requires_correspondence_review"
+          }
+        ],
+        "computed": "undetermined",
+        "ruling": null,
+        "conflict": false,
+        "familyResearch": "requested",
+        "reason": "lexical_type_unestablished",
+        "screens": {
+          "internationalism": {
+            "outcome": "unknown",
+            "minimum": 0,
+            "maximum": 6,
+            "languages": [
+              {
+                "language": "en",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "de",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "fr",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "es",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "it",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "ru",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              }
+            ]
+          },
+          "commonIE": {
+            "outcome": "not_evaluated"
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-ager",
+      "frame": "owner",
+      "request": {
+        "form": "ager",
+        "kind": "word"
+      },
+      "development_family_id": "et11:family:ag",
+      "expected": {
+        "normativeForm": "ag",
+        "familyResearch": "requested"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "ager",
+          "route": "surface-family:ager"
+        },
+        "dictionary_stem": {
+          "normativeForm": "ag"
+        },
+        "infinitive_ending": {
+          "normativeForm": "ag"
+        },
+        "historical_stem": {
+          "normativeForm": "act"
+        },
+        "hybrid": {
+          "normativeForm": "ag",
+          "lexicalType": "undetermined",
+          "status": "undetermined",
+          "familyResearch": "requested",
+          "exceptionId": null
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "word",
+          "form": "ager"
+        },
+        "status": "undetermined",
+        "lexicalType": "undetermined",
+        "rootId": "root:interal:ager:act",
+        "normativeForm": "ag",
+        "sourceWord": {
+          "id": "word:interal:ager:act",
+          "word": "ager",
+          "lexemeId": "lexeme:interal:ager:act",
+          "senseId": "sense:interal:ager:act",
+          "gloss": "действовать",
+          "partOfSpeech": "verb",
+          "branchId": "branch:interal:ager:act",
+          "origin": {
+            "language": "la",
+            "form": "agere"
+          },
+          "standalone": true,
+          "normativeStatus": "confirmed"
+        },
+        "evidence": [
+          {
+            "id": "dcc-ag-aud",
+            "title": "Dickinson College Commentaries, Agricola Latin core vocabulary",
+            "locator": "Статьи agō и audiō",
+            "url": "https://dcc.dickinson.edu/sites/default/files/Agricola42corevocab.pdf"
+          },
+          {
+            "id": "directive",
+            "title": "Решение пользователя, этап 4.1",
+            "locator": "Пункты 4 и 5. Лексический тип глаголов и нормативные формы"
+          },
+          {
+            "id": "method-verbs",
+            "title": "Методология Интераля",
+            "locator": "Редакция 2026-11-29, §§ 75–79, абзацы 1135, 1155–1176"
+          }
+        ],
+        "morphology": {
+          "status": "resolved",
+          "normativeForm": "ag",
+          "regularForm": "ag",
+          "exceptionId": null,
+          "historicalBases": [
+            {
+              "form": "act",
+              "role": "supine",
+              "evidence": [
+                "dcc-ag-aud"
+              ]
+            }
+          ]
+        },
+        "historicalRoute": [
+          {
+            "form": "act",
+            "role": "supine",
+            "evidence": [
+              "dcc-ag-aud"
+            ],
+            "status": "requires_correspondence_review"
+          }
+        ],
+        "computed": "undetermined",
+        "ruling": null,
+        "conflict": false,
+        "familyResearch": "requested",
+        "reason": "lexical_type_unestablished",
+        "screens": {
+          "internationalism": {
+            "outcome": "unknown",
+            "minimum": 0,
+            "maximum": 6,
+            "languages": [
+              {
+                "language": "en",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "de",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "fr",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "es",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "it",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "ru",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              }
+            ]
+          },
+          "commonIE": {
+            "outcome": "not_evaluated"
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-finir",
+      "frame": "owner",
+      "request": {
+        "form": "finir",
+        "kind": "word"
+      },
+      "development_family_id": "et11:family:fin",
+      "expected": {
+        "normativeForm": "fin"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "finir",
+          "route": "surface-family:finir"
+        },
+        "dictionary_stem": {
+          "normativeForm": "fin"
+        },
+        "infinitive_ending": {
+          "normativeForm": "fin"
+        },
+        "historical_stem": {},
+        "hybrid": {
+          "normativeForm": "fin",
+          "lexicalType": "undetermined",
+          "status": "undetermined",
+          "familyResearch": "pending",
+          "exceptionId": null
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "word",
+          "form": "finir"
+        },
+        "status": "undetermined",
+        "lexicalType": "undetermined",
+        "rootId": "root:interal:finir:finish",
+        "normativeForm": "fin",
+        "sourceWord": {
+          "id": "word:interal:finir:finish",
+          "word": "finir",
+          "lexemeId": "lexeme:interal:finir:finish",
+          "senseId": "sense:interal:finir:finish",
+          "gloss": "заканчивать",
+          "partOfSpeech": "verb",
+          "branchId": "branch:interal:finir:finish",
+          "origin": {
+            "language": "la",
+            "form": "finire"
+          },
+          "standalone": true,
+          "normativeStatus": "confirmed"
+        },
+        "evidence": [
+          {
+            "id": "directive",
+            "title": "Решение пользователя, этап 4.1",
+            "locator": "Пункты 4 и 5. Лексический тип глаголов и нормативные формы"
+          },
+          {
+            "id": "method-verbs",
+            "title": "Методология Интераля",
+            "locator": "Редакция 2026-11-29, §§ 75–79, абзацы 1135, 1155–1176"
+          }
+        ],
+        "morphology": {
+          "status": "resolved",
+          "normativeForm": "fin",
+          "regularForm": "fin",
+          "exceptionId": null,
+          "historicalBases": []
+        },
+        "historicalRoute": [],
+        "computed": "undetermined",
+        "ruling": null,
+        "conflict": false,
+        "familyResearch": "pending",
+        "reason": "lexical_type_unestablished",
+        "screens": {
+          "internationalism": {
+            "outcome": "unknown",
+            "minimum": 0,
+            "maximum": 6,
+            "languages": [
+              {
+                "language": "en",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "de",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "fr",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "es",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "it",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "ru",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              }
+            ]
+          },
+          "commonIE": {
+            "outcome": "not_evaluated"
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-regular",
+      "frame": "owner",
+      "request": {
+        "form": "regular",
+        "kind": "word"
+      },
+      "development_family_id": "et11:family:regul",
+      "expected": {
+        "normativeForm": "regul"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "regular",
+          "route": "surface-family:regular"
+        },
+        "dictionary_stem": {
+          "normativeForm": "regul"
+        },
+        "infinitive_ending": {
+          "normativeForm": "regul"
+        },
+        "historical_stem": {},
+        "hybrid": {
+          "normativeForm": "regul",
+          "lexicalType": "undetermined",
+          "status": "undetermined",
+          "familyResearch": "pending",
+          "exceptionId": null
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "word",
+          "form": "regular"
+        },
+        "status": "undetermined",
+        "lexicalType": "undetermined",
+        "rootId": "root:interal:regular:regulate",
+        "normativeForm": "regul",
+        "sourceWord": {
+          "id": "word:interal:regular:regulate",
+          "word": "regular",
+          "lexemeId": "lexeme:interal:regular:regulate",
+          "senseId": "sense:interal:regular:regulate",
+          "gloss": "регулировать",
+          "partOfSpeech": "verb",
+          "branchId": "branch:interal:regular:regulate",
+          "origin": {
+            "language": "la",
+            "form": "regulare"
+          },
+          "standalone": true,
+          "normativeStatus": "confirmed"
+        },
+        "evidence": [
+          {
+            "id": "directive",
+            "title": "Решение пользователя, этап 4.1",
+            "locator": "Пункты 4 и 5. Лексический тип глаголов и нормативные формы"
+          }
+        ],
+        "morphology": {
+          "status": "resolved",
+          "normativeForm": "regul",
+          "regularForm": "regul",
+          "exceptionId": null,
+          "historicalBases": []
+        },
+        "historicalRoute": [],
+        "computed": "undetermined",
+        "ruling": null,
+        "conflict": false,
+        "familyResearch": "pending",
+        "reason": "lexical_type_unestablished",
+        "screens": {
+          "internationalism": {
+            "outcome": "unknown",
+            "minimum": 0,
+            "maximum": 6,
+            "languages": [
+              {
+                "language": "en",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "de",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "fr",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "es",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "it",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "ru",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              }
+            ]
+          },
+          "commonIE": {
+            "outcome": "not_evaluated"
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-dar",
+      "frame": "owner",
+      "request": {
+        "form": "dar",
+        "kind": "word"
+      },
+      "development_family_id": "et11:family:da",
+      "expected": {
+        "normativeForm": "da"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "dar",
+          "route": "surface-family:dar"
+        },
+        "dictionary_stem": {
+          "normativeForm": "d"
+        },
+        "infinitive_ending": {
+          "normativeForm": "d"
+        },
+        "historical_stem": {},
+        "hybrid": {
+          "normativeForm": "da",
+          "lexicalType": "undetermined",
+          "status": "undetermined",
+          "familyResearch": "pending",
+          "exceptionId": null
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "word",
+          "form": "dar"
+        },
+        "status": "undetermined",
+        "lexicalType": "undetermined",
+        "rootId": "root:interal:dar:give",
+        "normativeForm": "da",
+        "sourceWord": {
+          "id": "word:interal:dar:give",
+          "word": "dar",
+          "lexemeId": "lexeme:interal:dar:give",
+          "senseId": "sense:interal:dar:give",
+          "gloss": "давать",
+          "partOfSpeech": "verb",
+          "branchId": "branch:interal:dar:give",
+          "origin": {
+            "language": "la",
+            "form": "dare"
+          },
+          "standalone": true,
+          "normativeStatus": "confirmed"
+        },
+        "evidence": [
+          {
+            "id": "directive",
+            "title": "Решение пользователя, этап 4.1",
+            "locator": "Пункты 4 и 5. Лексический тип глаголов и нормативные формы"
+          }
+        ],
+        "morphology": {
+          "status": "resolved",
+          "normativeForm": "da",
+          "regularForm": "da",
+          "exceptionId": null,
+          "historicalBases": []
+        },
+        "historicalRoute": [],
+        "computed": "undetermined",
+        "ruling": null,
+        "conflict": false,
+        "familyResearch": "pending",
+        "reason": "lexical_type_unestablished",
+        "screens": {
+          "internationalism": {
+            "outcome": "unknown",
+            "minimum": 0,
+            "maximum": 6,
+            "languages": [
+              {
+                "language": "en",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "de",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "fr",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "es",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "it",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "ru",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              }
+            ]
+          },
+          "commonIE": {
+            "outcome": "not_evaluated"
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-ir",
+      "frame": "owner",
+      "request": {
+        "form": "ir",
+        "kind": "word"
+      },
+      "development_family_id": null,
+      "expected": {
+        "normativeForm": "i"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "ir",
+          "route": "surface-family:ir"
+        },
+        "dictionary_stem": {
+          "normativeForm": ""
+        },
+        "infinitive_ending": {
+          "normativeForm": ""
+        },
+        "historical_stem": {},
+        "hybrid": {
+          "normativeForm": "i",
+          "lexicalType": "undetermined",
+          "status": "undetermined",
+          "familyResearch": "pending",
+          "exceptionId": null
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "word",
+          "form": "ir"
+        },
+        "status": "undetermined",
+        "lexicalType": "undetermined",
+        "rootId": "root:interal:ir:go",
+        "normativeForm": "i",
+        "sourceWord": {
+          "id": "word:interal:ir:go",
+          "word": "ir",
+          "lexemeId": "lexeme:interal:ir:go",
+          "senseId": "sense:interal:ir:go",
+          "gloss": "идти",
+          "partOfSpeech": "verb",
+          "branchId": "branch:interal:ir:go",
+          "origin": {
+            "language": "la",
+            "form": "ire"
+          },
+          "standalone": true,
+          "normativeStatus": "confirmed"
+        },
+        "evidence": [
+          {
+            "id": "directive",
+            "title": "Решение пользователя, этап 4.1",
+            "locator": "Пункты 4 и 5. Лексический тип глаголов и нормативные формы"
+          }
+        ],
+        "morphology": {
+          "status": "resolved",
+          "normativeForm": "i",
+          "regularForm": "i",
+          "exceptionId": null,
+          "historicalBases": []
+        },
+        "historicalRoute": [],
+        "computed": "undetermined",
+        "ruling": null,
+        "conflict": false,
+        "familyResearch": "pending",
+        "reason": "lexical_type_unestablished",
+        "screens": {
+          "internationalism": {
+            "outcome": "unknown",
+            "minimum": 0,
+            "maximum": 6,
+            "languages": [
+              {
+                "language": "en",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "de",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "fr",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "es",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "it",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "ru",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              }
+            ]
+          },
+          "commonIE": {
+            "outcome": "not_evaluated"
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-struct",
+      "frame": "owner",
+      "request": {
+        "form": "struct-",
+        "kind": "normative_root"
+      },
+      "development_family_id": "et11:family:struct",
+      "expected": {
+        "normativeForm": "struct",
+        "exceptionId": "grammar:struct"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "struct",
+          "route": "surface-family:struct"
+        },
+        "dictionary_stem": {},
+        "infinitive_ending": {},
+        "historical_stem": {},
+        "hybrid": {
+          "normativeForm": "struct",
+          "lexicalType": "undetermined",
+          "status": "undetermined",
+          "exceptionId": "grammar:struct"
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "normative_root",
+          "form": "struct-"
+        },
+        "status": "undetermined",
+        "lexicalType": "undetermined",
+        "rootId": "root:interal:struct:grammar",
+        "normativeForm": "struct",
+        "sourceWord": null,
+        "evidence": [
+          {
+            "id": "directive",
+            "title": "Решение пользователя, этап 4.1",
+            "locator": "Пункты 4 и 5. Лексический тип глаголов и нормативные формы"
+          },
+          {
+            "id": "method-verbs",
+            "title": "Методология Интераля",
+            "locator": "Редакция 2026-11-29, §§ 75–79, абзацы 1135, 1155–1176"
+          },
+          {
+            "id": "lat-construo",
+            "title": "Lewis & Short, A Latin Dictionary via Logeion",
+            "locator": "Статья construo",
+            "url": "https://logeion.uchicago.edu/construo"
+          }
+        ],
+        "exceptionId": "grammar:struct",
+        "reason": "normative_form_only"
+      }
+    },
+    {
+      "id": "owner-poner",
+      "frame": "owner",
+      "request": {
+        "form": "Poner",
+        "kind": "word"
+      },
+      "development_family_id": "et11:family:pon",
+      "expected": {
+        "normativeForm": "posit",
+        "exceptionId": "grammar:poner"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "poner",
+          "route": "surface-family:poner"
+        },
+        "dictionary_stem": {
+          "normativeForm": "pon"
+        },
+        "infinitive_ending": {
+          "normativeForm": "pon"
+        },
+        "historical_stem": {
+          "normativeForm": "posit"
+        },
+        "hybrid": {
+          "normativeForm": "posit",
+          "lexicalType": "undetermined",
+          "status": "undetermined",
+          "familyResearch": "pending",
+          "exceptionId": "grammar:poner"
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "word",
+          "form": "Poner"
+        },
+        "status": "undetermined",
+        "lexicalType": "undetermined",
+        "rootId": "root:interal:poner:put",
+        "normativeForm": "posit",
+        "sourceWord": {
+          "id": "word:interal:poner:put",
+          "word": "poner",
+          "lexemeId": "lexeme:interal:poner:put",
+          "senseId": "sense:interal:poner:put",
+          "gloss": "класть",
+          "partOfSpeech": "verb",
+          "branchId": "branch:interal:poner:put",
+          "origin": {
+            "language": "la",
+            "form": "ponere"
+          },
+          "standalone": true,
+          "normativeStatus": "confirmed"
+        },
+        "evidence": [
+          {
+            "id": "directive",
+            "title": "Решение пользователя, этап 4.1",
+            "locator": "Пункты 4 и 5. Лексический тип глаголов и нормативные формы"
+          },
+          {
+            "id": "lat-pono",
+            "title": "Lewis & Short, A Latin Dictionary via Logeion",
+            "locator": "Статья pono",
+            "url": "https://logeion.uchicago.edu/pono"
+          },
+          {
+            "id": "method-verbs",
+            "title": "Методология Интераля",
+            "locator": "Редакция 2026-11-29, §§ 75–79, абзацы 1135, 1155–1176"
+          }
+        ],
+        "morphology": {
+          "status": "resolved",
+          "normativeForm": "posit",
+          "regularForm": "pon",
+          "exceptionId": "grammar:poner",
+          "historicalBases": [
+            {
+              "form": "pon",
+              "role": "present",
+              "evidence": [
+                "lat-pono"
+              ]
+            }
+          ]
+        },
+        "historicalRoute": [
+          {
+            "form": "pon",
+            "role": "present",
+            "evidence": [
+              "lat-pono"
+            ],
+            "status": "requires_correspondence_review"
+          }
+        ],
+        "computed": "undetermined",
+        "ruling": null,
+        "conflict": false,
+        "familyResearch": "pending",
+        "reason": "lexical_type_unestablished",
+        "screens": {
+          "internationalism": {
+            "outcome": "unknown",
+            "minimum": 0,
+            "maximum": 6,
+            "languages": [
+              {
+                "language": "en",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "de",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "fr",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "es",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "it",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "ru",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              }
+            ]
+          },
+          "commonIE": {
+            "outcome": "not_evaluated"
+          }
+        }
+      }
+    },
+    {
+      "id": "dev-facer",
+      "frame": "development",
+      "request": {
+        "form": "facer",
+        "kind": "word"
+      },
+      "development_family_id": "et11:family:fac",
+      "expected": {
+        "normativeForm": "fac"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "facer",
+          "route": "surface-family:facer"
+        },
+        "dictionary_stem": {
+          "normativeForm": "fac"
+        },
+        "infinitive_ending": {
+          "normativeForm": "fac"
+        },
+        "historical_stem": {
+          "normativeForm": "fact"
+        },
+        "hybrid": {
+          "normativeForm": "fac",
+          "lexicalType": "undetermined",
+          "status": "undetermined",
+          "familyResearch": "pending",
+          "exceptionId": null
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "word",
+          "form": "facer"
+        },
+        "status": "undetermined",
+        "lexicalType": "undetermined",
+        "rootId": "root:interal:facer:make",
+        "normativeForm": "fac",
+        "sourceWord": {
+          "id": "word:interal:facer:make",
+          "word": "facer",
+          "lexemeId": "lexeme:interal:facer:make",
+          "senseId": "sense:interal:facer:make",
+          "gloss": "делать",
+          "partOfSpeech": "verb",
+          "branchId": "branch:interal:facer:make",
+          "origin": {
+            "language": "la",
+            "form": "facere"
+          },
+          "standalone": true,
+          "normativeStatus": "confirmed"
+        },
+        "evidence": [
+          {
+            "id": "lat-facio",
+            "title": "Lewis & Short, A Latin Dictionary via Logeion",
+            "locator": "Статья facio",
+            "url": "https://logeion.uchicago.edu/facio"
+          },
+          {
+            "id": "method-verbs",
+            "title": "Методология Интераля",
+            "locator": "Редакция 2026-11-29, §§ 75–79, абзацы 1135, 1155–1176"
+          }
+        ],
+        "morphology": {
+          "status": "resolved",
+          "normativeForm": "fac",
+          "regularForm": "fac",
+          "exceptionId": null,
+          "historicalBases": [
+            {
+              "form": "fact",
+              "role": "supine",
+              "evidence": [
+                "lat-facio"
+              ]
+            }
+          ]
+        },
+        "historicalRoute": [
+          {
+            "form": "fact",
+            "role": "supine",
+            "evidence": [
+              "lat-facio"
+            ],
+            "status": "requires_correspondence_review"
+          }
+        ],
+        "computed": "undetermined",
+        "ruling": null,
+        "conflict": false,
+        "familyResearch": "pending",
+        "reason": "lexical_type_unestablished",
+        "screens": {
+          "internationalism": {
+            "outcome": "unknown",
+            "minimum": 0,
+            "maximum": 6,
+            "languages": [
+              {
+                "language": "en",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "de",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "fr",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "es",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "it",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "ru",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              }
+            ]
+          },
+          "commonIE": {
+            "outcome": "not_evaluated"
+          }
+        }
+      }
+    },
+    {
+      "id": "dev-reger",
+      "frame": "development",
+      "request": {
+        "form": "reger",
+        "kind": "word"
+      },
+      "development_family_id": "et11:family:reg",
+      "expected": {
+        "normativeForm": "reg"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "reger",
+          "route": "surface-family:reger"
+        },
+        "dictionary_stem": {
+          "normativeForm": "reg"
+        },
+        "infinitive_ending": {
+          "normativeForm": "reg"
+        },
+        "historical_stem": {
+          "normativeForm": "rect"
+        },
+        "hybrid": {
+          "normativeForm": "reg",
+          "lexicalType": "undetermined",
+          "status": "undetermined",
+          "familyResearch": "pending",
+          "exceptionId": null
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "word",
+          "form": "reger"
+        },
+        "status": "undetermined",
+        "lexicalType": "undetermined",
+        "rootId": "root:interal:reger:rule",
+        "normativeForm": "reg",
+        "sourceWord": {
+          "id": "word:interal:reger:rule",
+          "word": "reger",
+          "lexemeId": "lexeme:interal:reger:rule",
+          "senseId": "sense:interal:reger:rule",
+          "gloss": "править",
+          "partOfSpeech": "verb",
+          "branchId": "branch:interal:reger:rule",
+          "origin": {
+            "language": "la",
+            "form": "regere"
+          },
+          "standalone": true,
+          "normativeStatus": "confirmed"
+        },
+        "evidence": [
+          {
+            "id": "lat-rego",
+            "title": "Lewis & Short, A Latin Dictionary via Logeion",
+            "locator": "Статья rego",
+            "url": "https://logeion.uchicago.edu/rego"
+          },
+          {
+            "id": "method-verbs",
+            "title": "Методология Интераля",
+            "locator": "Редакция 2026-11-29, §§ 75–79, абзацы 1135, 1155–1176"
+          }
+        ],
+        "morphology": {
+          "status": "resolved",
+          "normativeForm": "reg",
+          "regularForm": "reg",
+          "exceptionId": null,
+          "historicalBases": [
+            {
+              "form": "rect",
+              "role": "supine",
+              "evidence": [
+                "lat-rego"
+              ]
+            }
+          ]
+        },
+        "historicalRoute": [
+          {
+            "form": "rect",
+            "role": "supine",
+            "evidence": [
+              "lat-rego"
+            ],
+            "status": "requires_correspondence_review"
+          }
+        ],
+        "computed": "undetermined",
+        "ruling": null,
+        "conflict": false,
+        "familyResearch": "pending",
+        "reason": "lexical_type_unestablished",
+        "screens": {
+          "internationalism": {
+            "outcome": "unknown",
+            "minimum": 0,
+            "maximum": 6,
+            "languages": [
+              {
+                "language": "en",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "de",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "fr",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "es",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "it",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "ru",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              }
+            ]
+          },
+          "commonIE": {
+            "outcome": "not_evaluated"
+          }
+        }
+      }
+    },
+    {
+      "id": "dev-tender",
+      "frame": "development",
+      "request": {
+        "form": "tender",
+        "kind": "word"
+      },
+      "development_family_id": "et11:family:tend",
+      "expected": {
+        "normativeForm": "tend"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "tender",
+          "route": "surface-family:tender"
+        },
+        "dictionary_stem": {
+          "normativeForm": "tend"
+        },
+        "infinitive_ending": {
+          "normativeForm": "tend"
+        },
+        "historical_stem": {
+          "normativeForm": "tens"
+        },
+        "hybrid": {
+          "normativeForm": "tend",
+          "lexicalType": "undetermined",
+          "status": "undetermined",
+          "familyResearch": "pending",
+          "exceptionId": null
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "word",
+          "form": "tender"
+        },
+        "status": "undetermined",
+        "lexicalType": "undetermined",
+        "rootId": "root:interal:tender:stretch",
+        "normativeForm": "tend",
+        "sourceWord": {
+          "id": "word:interal:tender:stretch",
+          "word": "tender",
+          "lexemeId": "lexeme:interal:tender:stretch",
+          "senseId": "sense:interal:tender:stretch",
+          "gloss": "натягивать",
+          "partOfSpeech": "verb",
+          "branchId": "branch:interal:tender:stretch",
+          "origin": {
+            "language": "la",
+            "form": "tendere"
+          },
+          "standalone": true,
+          "normativeStatus": "confirmed"
+        },
+        "evidence": [
+          {
+            "id": "lat-tendo",
+            "title": "Lewis & Short, A Latin Dictionary via Logeion",
+            "locator": "Статья tendo",
+            "url": "https://logeion.uchicago.edu/tendo"
+          },
+          {
+            "id": "method-verbs",
+            "title": "Методология Интераля",
+            "locator": "Редакция 2026-11-29, §§ 75–79, абзацы 1135, 1155–1176"
+          }
+        ],
+        "morphology": {
+          "status": "resolved",
+          "normativeForm": "tend",
+          "regularForm": "tend",
+          "exceptionId": null,
+          "historicalBases": [
+            {
+              "form": "tens",
+              "role": "supine",
+              "evidence": [
+                "method-verbs"
+              ]
+            }
+          ]
+        },
+        "historicalRoute": [
+          {
+            "form": "tens",
+            "role": "supine",
+            "evidence": [
+              "method-verbs"
+            ],
+            "status": "requires_correspondence_review"
+          }
+        ],
+        "computed": "undetermined",
+        "ruling": null,
+        "conflict": false,
+        "familyResearch": "pending",
+        "reason": "lexical_type_unestablished",
+        "screens": {
+          "internationalism": {
+            "outcome": "unknown",
+            "minimum": 0,
+            "maximum": 6,
+            "languages": [
+              {
+                "language": "en",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "de",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "fr",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "es",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "it",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "ru",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              }
+            ]
+          },
+          "commonIE": {
+            "outcome": "not_evaluated"
+          }
+        }
+      }
+    },
+    {
+      "id": "dev-ocule",
+      "frame": "development",
+      "request": {
+        "form": "ocule",
+        "kind": "word"
+      },
+      "development_family_id": "et11:family:ocul",
+      "expected": {
+        "normativeForm": "ocul"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "ocule",
+          "route": "surface-family:ocule"
+        },
+        "dictionary_stem": {
+          "normativeForm": "ocul"
+        },
+        "infinitive_ending": {},
+        "historical_stem": {},
+        "hybrid": {
+          "normativeForm": "ocul",
+          "lexicalType": "undetermined",
+          "status": "undetermined",
+          "familyResearch": "pending",
+          "exceptionId": null
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "word",
+          "form": "ocule"
+        },
+        "status": "undetermined",
+        "lexicalType": "undetermined",
+        "rootId": "root:interal:ocule:eye",
+        "normativeForm": "ocul",
+        "sourceWord": {
+          "id": "word:interal:ocule:eye",
+          "word": "ocule",
+          "lexemeId": "lexeme:interal:ocule:eye",
+          "senseId": "sense:interal:ocule:eye",
+          "gloss": "глаз",
+          "partOfSpeech": "noun",
+          "branchId": "branch:interal:ocule:eye",
+          "origin": {
+            "language": "la",
+            "form": "oculus"
+          },
+          "standalone": true,
+          "normativeStatus": "confirmed"
+        },
+        "evidence": [
+          {
+            "id": "method-ocule",
+            "title": "Методология Интераля",
+            "locator": "Редакция 2026-11-29, абзацы 245–251, ocule"
+          }
+        ],
+        "morphology": {
+          "status": "resolved",
+          "normativeForm": "ocul",
+          "regularForm": "ocul",
+          "exceptionId": null,
+          "historicalBases": []
+        },
+        "historicalRoute": [],
+        "computed": "undetermined",
+        "ruling": null,
+        "conflict": false,
+        "familyResearch": "pending",
+        "reason": "lexical_type_unestablished",
+        "screens": {
+          "internationalism": {
+            "outcome": "unknown",
+            "minimum": 0,
+            "maximum": 6,
+            "languages": [
+              {
+                "language": "en",
+                "status": "unknown",
+                "alternatives": [
+                  {
+                    "form": "eye",
+                    "equivalent": true,
+                    "partOfSpeech": "noun",
+                    "evidence": [
+                      "method-ocule"
+                    ],
+                    "comparison": {
+                      "left": "ocule",
+                      "right": "eye",
+                      "distance": 4,
+                      "passes": false
+                    },
+                    "qualifies": false
+                  }
+                ],
+                "evidence": []
+              },
+              {
+                "language": "de",
+                "status": "unknown",
+                "alternatives": [
+                  {
+                    "form": "Auge",
+                    "equivalent": true,
+                    "partOfSpeech": "noun",
+                    "evidence": [
+                      "method-ocule"
+                    ],
+                    "comparison": {
+                      "left": "ocule",
+                      "right": "auge",
+                      "distance": 3,
+                      "passes": false
+                    },
+                    "qualifies": false
+                  }
+                ],
+                "evidence": []
+              },
+              {
+                "language": "fr",
+                "status": "unknown",
+                "alternatives": [
+                  {
+                    "form": "œil",
+                    "equivalent": true,
+                    "partOfSpeech": "noun",
+                    "evidence": [
+                      "method-ocule"
+                    ],
+                    "comparison": {
+                      "left": "ocule",
+                      "right": "il",
+                      "distance": 4,
+                      "passes": false
+                    },
+                    "qualifies": false
+                  }
+                ],
+                "evidence": []
+              },
+              {
+                "language": "es",
+                "status": "unknown",
+                "alternatives": [
+                  {
+                    "form": "ojo",
+                    "equivalent": true,
+                    "partOfSpeech": "noun",
+                    "evidence": [
+                      "method-ocule"
+                    ],
+                    "comparison": {
+                      "left": "ocule",
+                      "right": "ojo",
+                      "distance": 4,
+                      "passes": false
+                    },
+                    "qualifies": false
+                  }
+                ],
+                "evidence": []
+              },
+              {
+                "language": "it",
+                "status": "unknown",
+                "alternatives": [
+                  {
+                    "form": "occhio",
+                    "equivalent": true,
+                    "partOfSpeech": "noun",
+                    "evidence": [
+                      "method-ocule"
+                    ],
+                    "comparison": {
+                      "left": "ocule",
+                      "right": "occhio",
+                      "distance": 4,
+                      "passes": false
+                    },
+                    "qualifies": false
+                  }
+                ],
+                "evidence": []
+              },
+              {
+                "language": "ru",
+                "status": "unknown",
+                "alternatives": [
+                  {
+                    "form": "глаз",
+                    "equivalent": true,
+                    "partOfSpeech": "noun",
+                    "evidence": [
+                      "method-ocule"
+                    ],
+                    "comparison": {
+                      "left": "ocule",
+                      "right": "glaz",
+                      "distance": 5,
+                      "passes": false
+                    },
+                    "qualifies": false
+                  }
+                ],
+                "evidence": []
+              }
+            ]
+          },
+          "commonIE": {
+            "outcome": "not_evaluated"
+          }
+        }
+      }
+    },
+    {
+      "id": "method-bound",
+      "frame": "methodology",
+      "request": {
+        "form": "-ceder",
+        "kind": "word"
+      },
+      "development_family_id": null,
+      "expected": {
+        "status": "excluded"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "ceder",
+          "route": "surface-family:ceder"
+        },
+        "dictionary_stem": {},
+        "infinitive_ending": {
+          "normativeForm": "-ced"
+        },
+        "historical_stem": {},
+        "hybrid": {
+          "normativeForm": null,
+          "lexicalType": "undetermined",
+          "status": "excluded"
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "word",
+          "form": "-ceder"
+        },
+        "status": "excluded",
+        "lexicalType": "undetermined",
+        "rootId": "root:interal:-ceder:bound",
+        "normativeForm": null,
+        "sourceWord": {
+          "id": "word:interal:-ceder:bound",
+          "word": "-ceder",
+          "lexemeId": "lexeme:interal:-ceder:bound",
+          "senseId": "sense:interal:-ceder:bound",
+          "gloss": "корневой элемент без самостоятельного перевода",
+          "partOfSpeech": "verb",
+          "branchId": "branch:interal:-ceder:bound",
+          "origin": {
+            "language": "la",
+            "form": "cedere"
+          },
+          "standalone": false,
+          "normativeStatus": "confirmed"
+        },
+        "evidence": [
+          {
+            "id": "method-verbs",
+            "title": "Методология Интераля",
+            "locator": "Редакция 2026-11-29, §§ 75–79, абзацы 1135, 1155–1176"
+          }
+        ],
+        "morphology": {
+          "status": "undetermined",
+          "reason": "morphology_unreviewed"
+        },
+        "historicalRoute": [],
+        "reason": "bound_morphology"
+      }
+    },
+    {
+      "id": "method-constructer",
+      "frame": "methodology",
+      "request": {
+        "form": "constructer",
+        "kind": "word"
+      },
+      "development_family_id": null,
+      "expected": {
+        "normativeForm": "construct",
+        "exceptionId": "grammar:constructer"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "constructer",
+          "route": "surface-family:constructer"
+        },
+        "dictionary_stem": {
+          "normativeForm": "construct"
+        },
+        "infinitive_ending": {
+          "normativeForm": "construct"
+        },
+        "historical_stem": {},
+        "hybrid": {
+          "normativeForm": "construct",
+          "lexicalType": "undetermined",
+          "status": "undetermined",
+          "familyResearch": "pending",
+          "exceptionId": "grammar:constructer"
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "word",
+          "form": "constructer"
+        },
+        "status": "undetermined",
+        "lexicalType": "undetermined",
+        "rootId": "root:interal:constructer:build",
+        "normativeForm": "construct",
+        "sourceWord": {
+          "id": "word:interal:constructer:build",
+          "word": "constructer",
+          "lexemeId": "lexeme:interal:constructer:build",
+          "senseId": "sense:interal:constructer:build",
+          "gloss": "строить",
+          "partOfSpeech": "verb",
+          "branchId": "branch:interal:constructer:build",
+          "origin": {
+            "language": "la",
+            "form": "construere"
+          },
+          "standalone": true,
+          "normativeStatus": "confirmed"
+        },
+        "evidence": [
+          {
+            "id": "lat-construo",
+            "title": "Lewis & Short, A Latin Dictionary via Logeion",
+            "locator": "Статья construo",
+            "url": "https://logeion.uchicago.edu/construo"
+          },
+          {
+            "id": "method-verbs",
+            "title": "Методология Интераля",
+            "locator": "Редакция 2026-11-29, §§ 75–79, абзацы 1135, 1155–1176"
+          }
+        ],
+        "morphology": {
+          "status": "resolved",
+          "normativeForm": "construct",
+          "regularForm": "construct",
+          "exceptionId": "grammar:constructer",
+          "historicalBases": [
+            {
+              "form": "constru",
+              "role": "present",
+              "evidence": [
+                "lat-construo"
+              ]
+            }
+          ]
+        },
+        "historicalRoute": [
+          {
+            "form": "constru",
+            "role": "present",
+            "evidence": [
+              "lat-construo"
+            ],
+            "status": "requires_correspondence_review"
+          }
+        ],
+        "computed": "undetermined",
+        "ruling": null,
+        "conflict": false,
+        "familyResearch": "pending",
+        "reason": "lexical_type_unestablished",
+        "screens": {
+          "internationalism": {
+            "outcome": "unknown",
+            "minimum": 0,
+            "maximum": 6,
+            "languages": [
+              {
+                "language": "en",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "de",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "fr",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "es",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "it",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "ru",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              }
+            ]
+          },
+          "commonIE": {
+            "outcome": "not_evaluated"
+          }
+        }
+      }
+    },
+    {
+      "id": "method-preposition",
+      "frame": "methodology",
+      "request": {
+        "form": "inter",
+        "kind": "preposition"
+      },
+      "development_family_id": null,
+      "expected": {
+        "status": "not_applicable"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "inter",
+          "route": "prefix-family:inter"
+        },
+        "dictionary_stem": {},
+        "infinitive_ending": {},
+        "historical_stem": {},
+        "hybrid": {
+          "normativeForm": null,
+          "lexicalType": "undetermined",
+          "status": "not_applicable"
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "preposition",
+          "form": "inter"
+        },
+        "status": "not_applicable",
+        "lexicalType": "undetermined",
+        "rootId": null,
+        "normativeForm": null,
+        "sourceWord": null,
+        "evidence": [],
+        "reason": "route_to_element_methodology"
+      }
+    },
+    {
+      "id": "method-affix",
+      "frame": "methodology",
+      "request": {
+        "form": "-ion",
+        "kind": "affix"
+      },
+      "development_family_id": null,
+      "expected": {
+        "status": "not_applicable"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "ion",
+          "route": "surface-family:ion"
+        },
+        "dictionary_stem": {},
+        "infinitive_ending": {},
+        "historical_stem": {},
+        "hybrid": {
+          "normativeForm": null,
+          "lexicalType": "undetermined",
+          "status": "not_applicable"
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "affix",
+          "form": "-ion"
+        },
+        "status": "not_applicable",
+        "lexicalType": "undetermined",
+        "rootId": null,
+        "normativeForm": null,
+        "sourceWord": null,
+        "evidence": [],
+        "reason": "route_to_element_methodology"
+      }
+    },
+    {
+      "id": "method-supine",
+      "frame": "methodology",
+      "request": {
+        "form": "script",
+        "kind": "normative_root"
+      },
+      "development_family_id": null,
+      "expected": {
+        "status": "undetermined"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "script",
+          "route": "surface-family:script"
+        },
+        "dictionary_stem": {},
+        "infinitive_ending": {},
+        "historical_stem": {},
+        "hybrid": {
+          "normativeForm": null,
+          "lexicalType": "undetermined",
+          "status": "undetermined"
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "normative_root",
+          "form": "script"
+        },
+        "status": "undetermined",
+        "lexicalType": "undetermined",
+        "rootId": null,
+        "normativeForm": null,
+        "sourceWord": null,
+        "evidence": [],
+        "reason": "source_word_unestablished",
+        "alternatives": []
+      }
+    },
+    {
+      "id": "method-radio",
+      "frame": "methodology",
+      "request": {
+        "form": "radio",
+        "kind": "word"
+      },
+      "development_family_id": null,
+      "expected": {
+        "lexicalType": "internationalism",
+        "status": "excluded"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "radio",
+          "route": "surface-family:radio"
+        },
+        "dictionary_stem": {},
+        "infinitive_ending": {},
+        "historical_stem": {},
+        "hybrid": {
+          "normativeForm": null,
+          "lexicalType": "internationalism",
+          "status": "excluded",
+          "familyResearch": "excluded"
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "word",
+          "form": "radio"
+        },
+        "status": "excluded",
+        "lexicalType": "internationalism",
+        "rootId": "root:interal:radio:broadcasting",
+        "normativeForm": null,
+        "sourceWord": {
+          "id": "word:interal:radio:broadcasting",
+          "word": "radio",
+          "lexemeId": "lexeme:interal:radio",
+          "senseId": "sense:interal:radio:broadcasting",
+          "gloss": "радиовещание",
+          "partOfSpeech": "noun",
+          "branchId": "branch:interal:radio:broadcasting",
+          "origin": {
+            "language": "en",
+            "form": "radio",
+            "relationship": "documented international form; direct donor unestablished"
+          },
+          "standalone": true,
+          "normativeStatus": "confirmed"
+        },
+        "evidence": [
+          {
+            "id": "method-radio",
+            "title": "Методология Интераля",
+            "locator": "Редакция 2026-11-29, абзац 99, пример radio"
+          },
+          {
+            "id": "radio-de",
+            "title": "Duden",
+            "locator": "Radio, значение 2.1, Rundfunk; этимология",
+            "url": "https://www.duden.de/rechtschreibung/Radio"
+          },
+          {
+            "id": "radio-en",
+            "title": "Cambridge Dictionary",
+            "locator": "radio, noun, broadcasting",
+            "url": "https://dictionary.cambridge.org/dictionary/english/radio"
+          },
+          {
+            "id": "radio-es",
+            "title": "RAE / ASALE, DLE, 24-е издание",
+            "locator": "radio³, значение 1, radiodifusión",
+            "url": "https://dle.rae.es/radio"
+          },
+          {
+            "id": "radio-fr",
+            "title": "Larousse",
+            "locator": "radio, nom féminin, сокращение radiodiffusion",
+            "url": "https://www.larousse.fr/dictionnaires/francais/radio/66020"
+          },
+          {
+            "id": "radio-it",
+            "title": "Treccani",
+            "locator": "radio¹, значение 2, радиовещание",
+            "url": "https://www.treccani.it/vocabolario/radio1/"
+          }
+        ],
+        "morphology": {
+          "status": "undetermined",
+          "reason": "morphology_unreviewed"
+        },
+        "historicalRoute": [],
+        "computed": "internationalism",
+        "ruling": null,
+        "conflict": false,
+        "familyResearch": "excluded",
+        "reason": "internationalism",
+        "screens": {
+          "internationalism": {
+            "outcome": "pass",
+            "minimum": 5,
+            "maximum": 6,
+            "languages": [
+              {
+                "language": "en",
+                "status": "pass",
+                "alternatives": [
+                  {
+                    "form": "radio",
+                    "partOfSpeech": "noun",
+                    "equivalent": true,
+                    "evidence": [
+                      "radio-en"
+                    ],
+                    "comparison": {
+                      "left": "radio",
+                      "right": "radio",
+                      "distance": 0,
+                      "passes": true
+                    },
+                    "qualifies": true
+                  }
+                ],
+                "evidence": []
+              },
+              {
+                "language": "de",
+                "status": "pass",
+                "alternatives": [
+                  {
+                    "form": "Radio",
+                    "partOfSpeech": "noun",
+                    "equivalent": true,
+                    "evidence": [
+                      "radio-de"
+                    ],
+                    "comparison": {
+                      "left": "radio",
+                      "right": "radio",
+                      "distance": 0,
+                      "passes": true
+                    },
+                    "qualifies": true
+                  }
+                ],
+                "evidence": []
+              },
+              {
+                "language": "fr",
+                "status": "pass",
+                "alternatives": [
+                  {
+                    "form": "radio",
+                    "partOfSpeech": "noun",
+                    "equivalent": true,
+                    "evidence": [
+                      "radio-fr"
+                    ],
+                    "comparison": {
+                      "left": "radio",
+                      "right": "radio",
+                      "distance": 0,
+                      "passes": true
+                    },
+                    "qualifies": true
+                  }
+                ],
+                "evidence": []
+              },
+              {
+                "language": "es",
+                "status": "pass",
+                "alternatives": [
+                  {
+                    "form": "radio",
+                    "partOfSpeech": "noun",
+                    "equivalent": true,
+                    "evidence": [
+                      "radio-es"
+                    ],
+                    "comparison": {
+                      "left": "radio",
+                      "right": "radio",
+                      "distance": 0,
+                      "passes": true
+                    },
+                    "qualifies": true
+                  }
+                ],
+                "evidence": []
+              },
+              {
+                "language": "it",
+                "status": "pass",
+                "alternatives": [
+                  {
+                    "form": "radio",
+                    "partOfSpeech": "noun",
+                    "equivalent": true,
+                    "evidence": [
+                      "radio-it"
+                    ],
+                    "comparison": {
+                      "left": "radio",
+                      "right": "radio",
+                      "distance": 0,
+                      "passes": true
+                    },
+                    "qualifies": true
+                  }
+                ],
+                "evidence": []
+              },
+              {
+                "language": "ru",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              }
+            ]
+          },
+          "commonIE": {
+            "outcome": "not_evaluated"
+          }
+        }
+      }
+    },
+    {
+      "id": "method-known-root",
+      "frame": "methodology",
+      "request": {
+        "form": "regul",
+        "kind": "normative_root"
+      },
+      "development_family_id": null,
+      "expected": {
+        "normativeForm": "regul"
+      },
+      "predictions": {
+        "surface_registry": {
+          "normativeForm": "regul",
+          "route": "family:regul"
+        },
+        "dictionary_stem": {},
+        "infinitive_ending": {},
+        "historical_stem": {},
+        "hybrid": {
+          "normativeForm": "regul",
+          "lexicalType": "undetermined",
+          "status": "undetermined",
+          "familyResearch": "pending",
+          "exceptionId": null
+        }
+      },
+      "decision": {
+        "version": "interal-root-selection-4.1-v1",
+        "input": {
+          "kind": "normative_root",
+          "form": "regul"
+        },
+        "status": "undetermined",
+        "lexicalType": "undetermined",
+        "rootId": "root:interal:regular:regulate",
+        "normativeForm": "regul",
+        "sourceWord": {
+          "id": "word:interal:regular:regulate",
+          "word": "regular",
+          "lexemeId": "lexeme:interal:regular:regulate",
+          "senseId": "sense:interal:regular:regulate",
+          "gloss": "регулировать",
+          "partOfSpeech": "verb",
+          "branchId": "branch:interal:regular:regulate",
+          "origin": {
+            "language": "la",
+            "form": "regulare"
+          },
+          "standalone": true,
+          "normativeStatus": "confirmed"
+        },
+        "evidence": [
+          {
+            "id": "directive",
+            "title": "Решение пользователя, этап 4.1",
+            "locator": "Пункты 4 и 5. Лексический тип глаголов и нормативные формы"
+          }
+        ],
+        "morphology": {
+          "status": "resolved",
+          "normativeForm": "regul",
+          "regularForm": "regul",
+          "exceptionId": null,
+          "historicalBases": []
+        },
+        "historicalRoute": [],
+        "computed": "undetermined",
+        "ruling": null,
+        "conflict": false,
+        "familyResearch": "pending",
+        "reason": "lexical_type_unestablished",
+        "screens": {
+          "internationalism": {
+            "outcome": "unknown",
+            "minimum": 0,
+            "maximum": 6,
+            "languages": [
+              {
+                "language": "en",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "de",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "fr",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "es",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "it",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              },
+              {
+                "language": "ru",
+                "status": "unknown",
+                "alternatives": [],
+                "evidence": []
+              }
+            ]
+          },
+          "commonIE": {
+            "outcome": "not_evaluated"
+          }
+        }
+      }
+    }
+  ]
+}
