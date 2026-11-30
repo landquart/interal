@@ -2,7 +2,7 @@
 from collections import Counter
 import gzip
 
-from inputs import HERE, read, rows
+from inputs import HERE, digest, read, rows
 import reference as ref
 
 POS = {'supported_scoped', 'confirmed_missing_materialized_link'}
@@ -12,6 +12,9 @@ NEG = {'false_membership', 'false_for_specified_reading', 'false_join', 'false_c
 def audit():
     root = HERE.parents[1]
     directory = root / 'audit/associative-index-stage-2.2'
+    for name, sha in read(HERE/'input-lock.json')['audit_controls'].items():
+        if digest((directory / name).read_bytes()) != sha:
+            raise ValueError(f'development control differs: {name}')
     locators = read(directory/'family-locators.json')
     result = []
     shards = {}

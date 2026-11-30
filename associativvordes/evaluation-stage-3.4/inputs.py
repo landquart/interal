@@ -56,6 +56,9 @@ def source_inputs(mode, projection, annotations=None):
     if projection.name != mode or (mode != 'development' and annotations is not None):
         raise ValueError('projection or annotations are outside the requested mode')
     lock = read(HERE / 'input-lock.json')
+    for name, sha in lock['evaluator_protocol_files'].items():
+        if digest((HERE.parent / 'evaluation-stage-3.3' / name).read_bytes()) != sha:
+            raise ValueError(f'evaluation specification differs: {name}')
     tables = verified_read(projection, ['projection.json', 'families.jsonl', 'elements.jsonl',
         'effective_memberships.jsonl', 'lexemes.jsonl', 'senses.jsonl'], lock['projections'][mode])
     if tables['projection.json']['split'] != mode:
@@ -95,7 +98,8 @@ def source_inputs(mode, projection, annotations=None):
     relations = []
     if annotations is not None:
         files = ['reviewed.jsonl', 'probability-source-decisions.jsonl', 'probability-review-status.jsonl',
-                 'relations.jsonl', 'reviewed-frequency-observations.jsonl', 'probability-frequency-observations.jsonl']
+                 'relations.jsonl', 'reviewed-frequency-observations.jsonl', 'probability-frequency-observations.jsonl',
+                 'reviewed-conditional-F.jsonl', 'probability-conditional-F.jsonl']
         docs = verified_read(annotations, files, lock['annotations'])
         for filename, tier in [('reviewed.jsonl', 'targeted_review'),
                                ('probability-source-decisions.jsonl', 'probability_reviewed')]:
@@ -115,6 +119,10 @@ def source_inputs(mode, projection, annotations=None):
     else:
         frequency = []
     case_by_id = unique(cases)
+    if annotations is not None:
+        conditional = docs['reviewed-conditional-F.jsonl'] + docs['probability-conditional-F.jsonl']
+        for row in unique(conditional, 'case_id').values():
+            case_by_id[row['case_id']]['literal_F_reference'] = [row.get('F_min'), row.get('F_max')]
     for rel in unique(relations).values():
         if any(case not in case_by_id for case in rel['case_ids']):
             raise ValueError('unresolved relation reference')

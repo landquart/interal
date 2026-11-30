@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 from artifacts import atomic, checkpoint
-from evaluate import assess, ref, scope_index, summarize, validate
+from evaluate import assess, ref, scope_index, scoped_discovery, summarize, validate
 from experiment import compare
 from inputs import SCHEMA, canonical
 from methodology import check_trace
@@ -43,6 +43,19 @@ class EvaluatorTests(unittest.TestCase):
         self.assertEqual(score['unjudged_confirmed'], 1)
         self.assertEqual(score['explicit_reject_TN'], 1)
         self.assertEqual([e['class'] for e in errors], ['membership_not_confirmed', 'false_membership'])
+
+    def test_discovery_separates_scoped_channels(self):
+        q = {'q': {'family_id': 'f', 'language': 'en'}}
+        answers = {'q': {'candidates': [
+            {'lexeme_id': 'l0', 'sense_id': 's0', 'channel': 'exact'},
+            {'lexeme_id': 'l0', 'sense_id': 's0', 'channel': 'graph'},
+            {'lexeme_id': 'l1', 'sense_id': 's1', 'channel': 'graph'},
+            {'lexeme_id': 'l2', 'channel': 'exact'},
+        ]}}
+        scores = scoped_discovery(self.cases, q, answers, {}, True)
+        self.assertEqual(scores['union_recall'], 1)
+        self.assertEqual(scores['channels']['graph']['unique_known'], 1)
+        self.assertEqual(scores['channels']['exact']['unique_known'], 0)
 
     def test_no_guessed_aliases_or_senses(self):
         self.add((0, 'another-family', 'confirmed'), (2, 'f', 'confirmed'))

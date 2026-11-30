@@ -33,7 +33,6 @@ def capture(mode, projection, annotations, output, cache):
     for name, sha in lock['production_manifests'].items():
         if digest((RUNTIME / 'associativvordes' / name).read_bytes()) != sha:
             raise ValueError(f'baseline asset differs: {name}')
-    repo = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=RUNTIME, text=True).strip()
     # Audit commits may add files. Verify the production paths against the pinned
     # stage 3.3 base, which inherited the exact deployment bytes.
     paths = ['associativvordes/js', 'associativvordes/family-index-v5', 'associativvordes/search-index',
@@ -71,7 +70,7 @@ def capture(mode, projection, annotations, output, cache):
         'adapter_sha256': adapter_sha},
         mode=mode, workload_sha256=workload_sha,
         capabilities={'candidate_carrier': True, 'membership': False, 'frequency_literal': True,
-                      'arithmetic': True}, scoped_predictions=[], source_sha=repo)
+                      'arithmetic': True}, scoped_predictions=[], source_sha=base)
     atomic(output, canonical(data))
     atomic(output.with_suffix('.performance.json'), canonical(existing['performance']))
 
