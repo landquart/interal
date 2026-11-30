@@ -29,3 +29,14 @@ Adapters for the audited Wiktextract field shape, EtymDB value rows and Vasmer a
 `cacheSnapshot` writes deterministic external immutable snapshots and migration reports, keyed by code/runtime/inputs/decisions; corrupt caches are rejected, partial writes use private directories and atomic rename. `migrationAudit` lists unresolved and ambiguous legacy IDs without rewriting them. Cache verification checks content digests; no production writes. This is a finite in-memory implementation, not scalable full-source certification. Do not pass an unverified existing-head registry or unauthenticated review input. 
 
 Run `node associativvordes/lexical-identity-stage-4.2/extended.test.mjs` as well as benchmark. The previous limitations on source availability and independent validation continue to apply. 
+
+## Revision 3 — full-source disk staging
+
+The disk index uses the exact JS adapter and lookup policy. It stores one immutable observation per physical source row, multiple candidate lookup keys, all EtymDB native IDs (including non-control languages for reference integrity), parent groups and relation records without inferring identity or direction. It stages the 6-language EtymDB value subset, Vasmer articles and optionally the supplied Wiktextract snapshot. Source bytes are checked against stage-2.2 SHA-256 and size before import, with expected counts and EtymDB endpoint integrity checks. Raw source files remain external; the SQLite DB and source data are never published in Git. Querying the disk index projects all matching candidate observations through the same stage42 registry; matching spelling is not an identity decision. There is no implicit cap on candidate count. The disk database is built in a private file and atomically published only after integrity checks. The receipt pins code, source lock and runtime. Rebuild uses a new output file; rollback is removal of that isolated file. The in-memory decision and cache interface handles scoped review. Persisted review storage for entire corpora and complete canonical registry migration remain open.
+
+```sh
+node associativvordes/lexical-identity-stage-4.2/stream-index.mjs build etymdbRoot=/external/etymdb vasmerRoot=/external/vasmer output=/external/stage42.sqlite
+node associativvordes/lexical-identity-stage-4.2/stream-index.mjs lookup /external/stage42.sqlite ru лук
+```
+
+Wiktextract is optional only when explicitly unavailable; pass `wiktextractRoot=/external/wiki` for the supplied dump after retaining the exact original bytes. Source status is recorded; no synthetic replacement. GitHub CI acquires the public EtymDB and Vasmer files at their audited revisions, verifies exact hashes, runs the six-language source lookup controls and uploads only the receipt. This cannot measure linguistic accuracy without adjudicated source-alignment labels.
