@@ -1,0 +1,36 @@
+name: Associative index lexical identity
+on:
+  push:
+    branches:
+      - 'audit/associative-index-stage-4.2-*'
+  pull_request:
+    branches:
+      - audit/associative-index-stage-4.1-20261130
+permissions:
+  contents: read
+jobs:
+  identity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            associativvordes/lexical-identity-stage-4.2
+            associativvordes/experimental-stage-3.2/reviewed-cases.json
+            associativvordes/evidence_graph/fixtures
+            audit/associative-index-stage-2.3/diagnostics.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exact revision replay
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          node associativvordes/lexical-identity-stage-4.2/benchmark.mjs
+          node associativvordes/lexical-identity-stage-4.2/extended.test.mjs
+          node associativvordes/lexical-identity-stage-4.2/alignment.test.mjs
+          node associativvordes/lexical-identity-stage-4.2/scope.test.mjs
+          node associativvordes/lexical-identity-stage-4.2/federated.test.mjs
+          node associativvordes/lexical-identity-stage-4.2/sense-features.test.mjs
+          node --check associativvordes/lexical-identity-stage-4.2/manual-cross-source-review.mjs

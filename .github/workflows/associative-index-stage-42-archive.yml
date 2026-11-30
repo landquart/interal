@@ -1,0 +1,60 @@
+name: Stage 4.2 complete legacy reference preservation
+on:
+  push:
+    branches:
+      - 'audit/associative-index-stage-4.2-*'
+    paths:
+      - 'associativvordes/lexical-identity-stage-4.2/v5-reference-projection.py'
+      - 'associativvordes/lexical-identity-stage-4.2/etalon-id-audit.py'
+      - '.github/workflows/associative-index-stage-42-archive.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  v5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/lexical-identity-stage-4.2
+      - uses: actions/checkout@v4
+        with:
+          ref: e924caed1e6944ef286ecb15d41b916214033267
+          path: legacy
+          sparse-checkout: |
+            associativvordes/family-index-v5
+      - name: Verify and project all original V5 shards
+        run: |
+          set -o pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          test "$(git -C legacy rev-parse HEAD)" = e924caed1e6944ef286ecb15d41b916214033267
+          python3 associativvordes/lexical-identity-stage-4.2/v5-reference-projection.py --repo legacy --output "$RUNNER_TEMP/v5-refs.sqlite" | tee "$RUNNER_TEMP/v5-receipt.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage42-v5-reference-receipt-${{ github.sha }}
+          path: ${{ runner.temp }}/v5-receipt.txt
+  etalon-inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/lexical-identity-stage-4.2
+            audit/associative-index-stage-3.1
+      - name: Restore exact checkpoint (archival identity audit only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          python3 audit/associative-index-stage-3.1/restore.py "$RUNNER_TEMP/etalon"
+          set -o pipefail
+          python3 associativvordes/lexical-identity-stage-4.2/etalon-id-audit.py --checkpoint "$RUNNER_TEMP/etalon" --lock audit/associative-index-stage-3.1/input-lock.json | tee "$RUNNER_TEMP/etalon-identity-receipt.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage42-etalon-id-receipt-${{ github.sha }}
+          path: ${{ runner.temp }}/etalon-identity-receipt.json

@@ -1,0 +1,390 @@
+{
+  "scope": "Executed offline on exact user GLeMM archive and locked 93-case projection. Results are reading compatibility diagnostics on all available definition slots; Python diagnostic rankers, not acceptance metrics of the JS identity system. Non-English targets translated post-hoc; no scientific gold.",
+  "archiveSHA256": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40",
+  "queryProjectionSHA256": "7192b2de7671e4e87b65df837e56993278c42763a70d781092199cd3aca2d0fc",
+  "developmentGitBlob": "e1e0f43f653717b9db7e92ba0061e41930870c54",
+  "sourceRecords": 2802615,
+  "coverage": {
+    "en": {
+      "cases": 31,
+      "withCandidates": 31,
+      "withDefinitions": 14,
+      "observations": 2570,
+      "definitionSlots": 37
+    },
+    "de": {
+      "cases": 14,
+      "withCandidates": 9,
+      "withDefinitions": 2,
+      "observations": 117,
+      "definitionSlots": 4
+    },
+    "fr": {
+      "cases": 9,
+      "withCandidates": 9,
+      "withDefinitions": 3,
+      "observations": 294,
+      "definitionSlots": 4
+    },
+    "es": {
+      "cases": 15,
+      "withCandidates": 12,
+      "withDefinitions": 3,
+      "observations": 203,
+      "definitionSlots": 9
+    },
+    "it": {
+      "cases": 13,
+      "withCandidates": 12,
+      "withDefinitions": 1,
+      "observations": 160,
+      "definitionSlots": 1
+    },
+    "ru": {
+      "cases": 11,
+      "withCandidates": 10,
+      "withDefinitions": 1,
+      "observations": 187,
+      "definitionSlots": 3
+    }
+  },
+  "totals": {
+    "cases": 93,
+    "withCandidates": 83,
+    "withDefinitions": 24,
+    "observations": 3531,
+    "definitionSlots": 58
+  },
+  "labels": {
+    "N": 34,
+    "U": 11,
+    "P": 13
+  },
+  "methods": {
+    "formal": {
+      "queries": 24,
+      "topSlots": 58,
+      "topCompatible": 13,
+      "topIncompatible": 34,
+      "topUncertain": 11,
+      "queriesWithCompatible": 11,
+      "queriesWithCompatibleAtTop": 11,
+      "queriesWithIncompatibleAtTop": 16,
+      "topTieQueries": 13
+    },
+    "context": {
+      "queries": 24,
+      "topSlots": 31,
+      "topCompatible": 12,
+      "topIncompatible": 13,
+      "topUncertain": 6,
+      "queriesWithCompatible": 11,
+      "queriesWithCompatibleAtTop": 10,
+      "queriesWithIncompatibleAtTop": 10,
+      "topTieQueries": 5
+    },
+    "dictionary": {
+      "queries": 24,
+      "topSlots": 48,
+      "topCompatible": 13,
+      "topIncompatible": 24,
+      "topUncertain": 11,
+      "queriesWithCompatible": 11,
+      "queriesWithCompatibleAtTop": 11,
+      "queriesWithIncompatibleAtTop": 15,
+      "topTieQueries": 13
+    },
+    "hybrid": {
+      "queries": 24,
+      "topSlots": 31,
+      "topCompatible": 12,
+      "topIncompatible": 13,
+      "topUncertain": 6,
+      "queriesWithCompatible": 11,
+      "queriesWithCompatibleAtTop": 10,
+      "queriesWithIncompatibleAtTop": 10,
+      "topTieQueries": 5
+    }
+  },
+  "byLanguage": {
+    "en": {
+      "formal": {
+        "queries": 14,
+        "topSlots": 37,
+        "topCompatible": 5,
+        "topIncompatible": 25,
+        "topUncertain": 7,
+        "queriesWithCompatible": 5,
+        "queriesWithCompatibleAtTop": 5,
+        "queriesWithIncompatibleAtTop": 10,
+        "topTieQueries": 7
+      },
+      "context": {
+        "queries": 14,
+        "topSlots": 18,
+        "topCompatible": 5,
+        "topIncompatible": 9,
+        "topUncertain": 4,
+        "queriesWithCompatible": 5,
+        "queriesWithCompatibleAtTop": 5,
+        "queriesWithIncompatibleAtTop": 7,
+        "topTieQueries": 3
+      },
+      "dictionary": {
+        "queries": 14,
+        "topSlots": 28,
+        "topCompatible": 5,
+        "topIncompatible": 16,
+        "topUncertain": 7,
+        "queriesWithCompatible": 5,
+        "queriesWithCompatibleAtTop": 5,
+        "queriesWithIncompatibleAtTop": 9,
+        "topTieQueries": 7
+      },
+      "hybrid": {
+        "queries": 14,
+        "topSlots": 18,
+        "topCompatible": 5,
+        "topIncompatible": 9,
+        "topUncertain": 4,
+        "queriesWithCompatible": 5,
+        "queriesWithCompatibleAtTop": 5,
+        "queriesWithIncompatibleAtTop": 7,
+        "topTieQueries": 3
+      }
+    },
+    "de": {
+      "formal": {
+        "queries": 2,
+        "topSlots": 4,
+        "topCompatible": 1,
+        "topIncompatible": 2,
+        "topUncertain": 1,
+        "queriesWithCompatible": 1,
+        "queriesWithCompatibleAtTop": 1,
+        "queriesWithIncompatibleAtTop": 1,
+        "topTieQueries": 2
+      },
+      "context": {
+        "queries": 2,
+        "topSlots": 3,
+        "topCompatible": 1,
+        "topIncompatible": 2,
+        "topUncertain": 0,
+        "queriesWithCompatible": 1,
+        "queriesWithCompatibleAtTop": 1,
+        "queriesWithIncompatibleAtTop": 1,
+        "topTieQueries": 1
+      },
+      "dictionary": {
+        "queries": 2,
+        "topSlots": 4,
+        "topCompatible": 1,
+        "topIncompatible": 2,
+        "topUncertain": 1,
+        "queriesWithCompatible": 1,
+        "queriesWithCompatibleAtTop": 1,
+        "queriesWithIncompatibleAtTop": 1,
+        "topTieQueries": 2
+      },
+      "hybrid": {
+        "queries": 2,
+        "topSlots": 3,
+        "topCompatible": 1,
+        "topIncompatible": 2,
+        "topUncertain": 0,
+        "queriesWithCompatible": 1,
+        "queriesWithCompatibleAtTop": 1,
+        "queriesWithIncompatibleAtTop": 1,
+        "topTieQueries": 1
+      }
+    },
+    "fr": {
+      "formal": {
+        "queries": 3,
+        "topSlots": 4,
+        "topCompatible": 1,
+        "topIncompatible": 3,
+        "topUncertain": 0,
+        "queriesWithCompatible": 1,
+        "queriesWithCompatibleAtTop": 1,
+        "queriesWithIncompatibleAtTop": 3,
+        "topTieQueries": 1
+      },
+      "context": {
+        "queries": 3,
+        "topSlots": 3,
+        "topCompatible": 1,
+        "topIncompatible": 2,
+        "topUncertain": 0,
+        "queriesWithCompatible": 1,
+        "queriesWithCompatibleAtTop": 1,
+        "queriesWithIncompatibleAtTop": 2,
+        "topTieQueries": 0
+      },
+      "dictionary": {
+        "queries": 3,
+        "topSlots": 4,
+        "topCompatible": 1,
+        "topIncompatible": 3,
+        "topUncertain": 0,
+        "queriesWithCompatible": 1,
+        "queriesWithCompatibleAtTop": 1,
+        "queriesWithIncompatibleAtTop": 3,
+        "topTieQueries": 1
+      },
+      "hybrid": {
+        "queries": 3,
+        "topSlots": 3,
+        "topCompatible": 1,
+        "topIncompatible": 2,
+        "topUncertain": 0,
+        "queriesWithCompatible": 1,
+        "queriesWithCompatibleAtTop": 1,
+        "queriesWithIncompatibleAtTop": 2,
+        "topTieQueries": 0
+      }
+    },
+    "es": {
+      "formal": {
+        "queries": 3,
+        "topSlots": 9,
+        "topCompatible": 3,
+        "topIncompatible": 4,
+        "topUncertain": 2,
+        "queriesWithCompatible": 3,
+        "queriesWithCompatibleAtTop": 3,
+        "queriesWithIncompatibleAtTop": 2,
+        "topTieQueries": 2
+      },
+      "context": {
+        "queries": 3,
+        "topSlots": 3,
+        "topCompatible": 2,
+        "topIncompatible": 0,
+        "topUncertain": 1,
+        "queriesWithCompatible": 3,
+        "queriesWithCompatibleAtTop": 2,
+        "queriesWithIncompatibleAtTop": 0,
+        "topTieQueries": 0
+      },
+      "dictionary": {
+        "queries": 3,
+        "topSlots": 8,
+        "topCompatible": 3,
+        "topIncompatible": 3,
+        "topUncertain": 2,
+        "queriesWithCompatible": 3,
+        "queriesWithCompatibleAtTop": 3,
+        "queriesWithIncompatibleAtTop": 2,
+        "topTieQueries": 2
+      },
+      "hybrid": {
+        "queries": 3,
+        "topSlots": 3,
+        "topCompatible": 2,
+        "topIncompatible": 0,
+        "topUncertain": 1,
+        "queriesWithCompatible": 3,
+        "queriesWithCompatibleAtTop": 2,
+        "queriesWithIncompatibleAtTop": 0,
+        "topTieQueries": 0
+      }
+    },
+    "it": {
+      "formal": {
+        "queries": 1,
+        "topSlots": 1,
+        "topCompatible": 0,
+        "topIncompatible": 0,
+        "topUncertain": 1,
+        "queriesWithCompatible": 0,
+        "queriesWithCompatibleAtTop": 0,
+        "queriesWithIncompatibleAtTop": 0,
+        "topTieQueries": 0
+      },
+      "context": {
+        "queries": 1,
+        "topSlots": 1,
+        "topCompatible": 0,
+        "topIncompatible": 0,
+        "topUncertain": 1,
+        "queriesWithCompatible": 0,
+        "queriesWithCompatibleAtTop": 0,
+        "queriesWithIncompatibleAtTop": 0,
+        "topTieQueries": 0
+      },
+      "dictionary": {
+        "queries": 1,
+        "topSlots": 1,
+        "topCompatible": 0,
+        "topIncompatible": 0,
+        "topUncertain": 1,
+        "queriesWithCompatible": 0,
+        "queriesWithCompatibleAtTop": 0,
+        "queriesWithIncompatibleAtTop": 0,
+        "topTieQueries": 0
+      },
+      "hybrid": {
+        "queries": 1,
+        "topSlots": 1,
+        "topCompatible": 0,
+        "topIncompatible": 0,
+        "topUncertain": 1,
+        "queriesWithCompatible": 0,
+        "queriesWithCompatibleAtTop": 0,
+        "queriesWithIncompatibleAtTop": 0,
+        "topTieQueries": 0
+      }
+    },
+    "ru": {
+      "formal": {
+        "queries": 1,
+        "topSlots": 3,
+        "topCompatible": 3,
+        "topIncompatible": 0,
+        "topUncertain": 0,
+        "queriesWithCompatible": 1,
+        "queriesWithCompatibleAtTop": 1,
+        "queriesWithIncompatibleAtTop": 0,
+        "topTieQueries": 1
+      },
+      "context": {
+        "queries": 1,
+        "topSlots": 3,
+        "topCompatible": 3,
+        "topIncompatible": 0,
+        "topUncertain": 0,
+        "queriesWithCompatible": 1,
+        "queriesWithCompatibleAtTop": 1,
+        "queriesWithIncompatibleAtTop": 0,
+        "topTieQueries": 1
+      },
+      "dictionary": {
+        "queries": 1,
+        "topSlots": 3,
+        "topCompatible": 3,
+        "topIncompatible": 0,
+        "topUncertain": 0,
+        "queriesWithCompatible": 1,
+        "queriesWithCompatibleAtTop": 1,
+        "queriesWithIncompatibleAtTop": 0,
+        "topTieQueries": 1
+      },
+      "hybrid": {
+        "queries": 1,
+        "topSlots": 3,
+        "topCompatible": 3,
+        "topIncompatible": 0,
+        "topUncertain": 0,
+        "queriesWithCompatible": 1,
+        "queriesWithCompatibleAtTop": 1,
+        "queriesWithIncompatibleAtTop": 0,
+        "topTieQueries": 1
+      }
+    }
+  },
+  "independentTest": false,
+  "productionChanged": false,
+  "confirmedIdentityAlignments": 0
+}

@@ -1,0 +1,69 @@
+name: Stage 4.2 pinned corpus replay
+on:
+  push:
+    branches:
+      - 'audit/associative-index-stage-4.2-*'
+    paths:
+      - 'associativvordes/lexical-identity-stage-4.2/**'
+      - '.github/workflows/associative-index-stage-42-corpus.yml'
+permissions:
+  contents: read
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/lexical-identity-stage-4.2
+            associativvordes/experimental-stage-3.2/reviewed-cases.json
+            associativvordes/evidence_graph/fixtures
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire exact published source bytes
+        run: |
+          mkdir -p "$RUNNER_TEMP/etymdb" "$RUNNER_TEMP/vasmer" "$RUNNER_TEMP/stage42-receipts"
+          for name in etymdb_values.csv etymdb_links_index.csv etymdb_links_info.csv; do
+            curl --fail --location --retry 2 -o "$RUNNER_TEMP/etymdb/$name" "https://raw.githubusercontent.com/clefourrier/EtymDB/878e5a55627048c6ed414a7b23739fe2385bd723/data/split_etymdb/$name"
+          done
+          curl --fail --location --retry 2 -o "$RUNNER_TEMP/vasmer/articles.csv" "https://raw.githubusercontent.com/tamila-krashtan/vasmer/e69d552f2f2cfac393a51fa4655e48a4191f7290/articles.csv"
+      - name: Build exact source index and receipts
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          set -o pipefail
+          node associativvordes/lexical-identity-stage-4.2/stream-index.mjs build etymdbRoot="$RUNNER_TEMP/etymdb" vasmerRoot="$RUNNER_TEMP/vasmer" output="$RUNNER_TEMP/stage42.sqlite" | tee "$RUNNER_TEMP/stage42-receipts/corpus.json"
+          node --input-type=module - "$RUNNER_TEMP/stage42.sqlite" <<'JS'
+          import assert from 'node:assert/strict';
+          import { lookupIndex } from './associativvordes/lexical-identity-stage-4.2/stream-index.mjs';
+          for (const [language,word] of [['en','son'],['de','Bank'],['fr','pêche'],['es','sí'],['it','pesca'],['ru','лук']]) {
+            const data=lookupIndex(process.argv[2],language,word);
+            assert.ok(data.lexemes.length>0,language);
+            assert.ok(data.lexemes.every(x=>x.language===language),language);
+            assert.equal(data.heads.length,0);
+            console.log(language,word,data.lexemes.length,data.senses.length);
+          }
+          JS
+      - name: Replay permitted development candidate probes
+        run: |
+          node associativvordes/lexical-identity-stage-4.2/development-probe.mjs "$RUNNER_TEMP/stage42.sqlite" > "$RUNNER_TEMP/stage42-receipts/development-probe.json"
+          python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); print(json.dumps(p["byLanguage"],ensure_ascii=False)); [print(json.dumps({"id":r["id"],"language":r["language"],"lemma":r["lemma"],"gloss":r["gloss"],"candidates":[{"id":x["id"],"nativeId":x["nativeId"],"form":x["form"],"gloss":x["gloss"],"locator":x["locator"],"discriminant":x["sourceDiscriminant"],"parents":[p for q in x["relations"] if q["child"]==x["nativeId"] for p in q["parents"]],"ranks":x["ranks"]} for x in r["candidates"]]},ensure_ascii=False)) for r in p["rows"]]' "$RUNNER_TEMP/stage42-receipts/development-probe.json"
+      - name: Verify federated source lookup on real morphology fixtures
+        run: |
+          set -o pipefail
+          node associativvordes/lexical-identity-stage-4.2/federated-corpus.test.mjs "$RUNNER_TEMP/stage42.sqlite" | tee "$RUNNER_TEMP/stage42-receipts/federated.json"
+      - name: Audit immutable V6 identifiers and candidate crosswalk
+        run: |
+          set -o pipefail
+          node associativvordes/lexical-identity-stage-4.2/legacy-registry.mjs fetch "$RUNNER_TEMP/stage42-v6"
+          node associativvordes/lexical-identity-stage-4.2/legacy-registry.mjs migrate legacyRoot="$RUNNER_TEMP/stage42-v6" corpus="$RUNNER_TEMP/stage42.sqlite" output="$RUNNER_TEMP/stage42-v6-migration" | tee "$RUNNER_TEMP/stage42-receipts/legacy-migration.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage42-source-receipts-${{ github.sha }}
+          path: ${{ runner.temp }}/stage42-receipts
+          if-no-files-found: warn

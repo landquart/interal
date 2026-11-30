@@ -1,0 +1,195 @@
+{
+  "corpusLogicalObservationSHA256": "074b7d6e7aeb9e6da6538107bb2623729023743cd5375b0cf5080a7eda922ed1",
+  "candidateCoverageByKind": {
+    "withoutCandidates": 17668,
+    "withLexicalCandidates": 4138,
+    "onlyUnreviewedFormObservations": 16
+  },
+  "reproduction": {
+    "runs": 2,
+    "byteIdentical": true
+  },
+  "receipt": {
+    "version": "stage42-legacy-migration/1",
+    "sourceCommit": "9fff76431a86a06df6db69b64d7f2ca4c871f1b7",
+    "sourceFiles": {
+      "baseline-corrections.json": {
+        "gitBlobSha": "f685faf2708c3770d87f4d410f41fae3ac6ec2e2",
+        "bytes": 503,
+        "sha256": "ccd4ef8d53b73f007637965544c055ed594230406b13d08faad945448ce5798c"
+      },
+      "catalog.json": {
+        "gitBlobSha": "d7400d9f327f43f69106725b0b290420fe1a306b",
+        "bytes": 248758,
+        "sha256": "8e8717ec2737b2b63e75af942036251228bba1dc468f525370f774b36a6f352f"
+      },
+      "family-promotions.json": {
+        "gitBlobSha": "e220ee080e955eeec45e68cdb66bb49ec7df8482",
+        "bytes": 325,
+        "sha256": "12c44947a3747e44e7bae46b36fbaff85a3d7ef0cf170c48065809a20cbdabe7"
+      },
+      "generated/baseline-correction-ledger.json": {
+        "gitBlobSha": "1e86d0a0e295b155be538b3fb88af619cc90de2d",
+        "bytes": 557065,
+        "sha256": "d6efb245f11120d785439b4b5d5334612a9c083c5a5687dfbe6703c3f8a68784"
+      },
+      "generated/baseline-memberships.json.gz": {
+        "gitBlobSha": "5c602f2f69b9263850fa6ce05325f0163a715bd4",
+        "bytes": 1341361,
+        "sha256": "194a4aee9e416929be1fe62414aa879655775eeb328fd8af2a7ba787faa8886d"
+      },
+      "generated/correction-verdicts.json.gz": {
+        "gitBlobSha": "92ae2eec8d019f835ea4fe5e7bc3a2a21fa208b5",
+        "bytes": 24987,
+        "sha256": "b9b77a14d1176ac3b26619ae613b39e1351410b15b7f6b3fe61f7200d47124e8"
+      },
+      "generated/edges.json.gz": {
+        "gitBlobSha": "9db20d73ba7dd939643bd1a78635a00b7fa89b75",
+        "bytes": 1254634,
+        "sha256": "ffd55d6a1772dec9f7ab54dd74c662856d028c59e46708e4554cfa772519d1eb"
+      },
+      "generated/family-promotion-ledger.json": {
+        "gitBlobSha": "b53c47b21b0f0b8ba37dc296388648e5632b7f76",
+        "bytes": 16362,
+        "sha256": "ae8ea38513d1652a60c6822a783bd2a02c32690bcac70d352b0636193f56582b"
+      },
+      "generated/head-lifecycle-ledger.json": {
+        "gitBlobSha": "3729cb470ad979c69eaeed34e6d865b76e1a8029",
+        "bytes": 751895,
+        "sha256": "cc2ad27d929c39e5c5640eb6599a8f451afb95302100ebf624ef383c8e975e8b"
+      },
+      "generated/head-review-ledger.json": {
+        "gitBlobSha": "657899f28f535dcc182dc3aa713814cf147bb0ce",
+        "bytes": 159183,
+        "sha256": "0df0a017697c3c5eb41cfb5a56de8344b7d96c5b4ca41eaacafaf650625b2eb4"
+      },
+      "generated/heads.json.gz": {
+        "gitBlobSha": "c886b717337eb4850baa99f9a1e71dbcd5539f71",
+        "bytes": 1336136,
+        "sha256": "98604a1510bb1c8b25bd02e5fbc0a8f56fad4f58a3926b6bf78c2bbad496d151"
+      },
+      "generated/lemma-head-links.json.gz": {
+        "gitBlobSha": "09782c35660497c98d0cb1ba791be0d630069367",
+        "bytes": 1575712,
+        "sha256": "bc987f9f7383cd9ee66a34f94daf44b78137e7c67bcdcda04d352b2c12f56263"
+      },
+      "generated/manifest.json": {
+        "gitBlobSha": "f5c5092af70f27be40d189f8a8a276aae4ed53f6",
+        "bytes": 26839,
+        "sha256": "acd2d06c06b4b20dbb545c5ba832f58a57bac9043bc97fde1a7585d1561274ab"
+      },
+      "generated/memberships.json.gz": {
+        "gitBlobSha": "deb5e562f7cf4c94dcb73a2cc248c8649f7173ab",
+        "bytes": 1438041,
+        "sha256": "90b19fbfddfecb6a7eff80aab93e1a77cc13853260cf57e563aa9bd0150f2e40"
+      },
+      "generated/migration-report.json": {
+        "gitBlobSha": "c089c6c7fe11ef6b9c47e0f933f14f6029884647",
+        "bytes": 8572,
+        "sha256": "075682078ef4bf6c919c9fc5ec1ca236791c5b157c2ce6657856028ee6e638b6"
+      },
+      "generated/reflexes.json": {
+        "gitBlobSha": "8a184c4bd4c78e1f51a68e100ee0ce7070dd6bb1",
+        "bytes": 131021,
+        "sha256": "e3cc89cd4d0fc675d71f379f1087e475fe400852d85bbf51d46c36aaa4e49bf9"
+      },
+      "head-lifecycle.json": {
+        "gitBlobSha": "9d2ff581658a924bfe1ac76abd759715151b561b",
+        "bytes": 2730,
+        "sha256": "ff84b3325745ad3377ad10e28cc8fef9046f332ef00869063b34e55b1f979bc4"
+      },
+      "schema.json": {
+        "gitBlobSha": "eec5bb31a25c98382ed35da6b83148c90ec694f2",
+        "bytes": 10038,
+        "sha256": "bd329b36c4b9872ff00e1db62cf9c72b24818d08195a34757df4c442d280c8bc"
+      }
+    },
+    "counts": {
+      "families": 19,
+      "heads": 18602,
+      "edges": 18769,
+      "links": 22021,
+      "memberships": 21359,
+      "baselineMemberships": 19967,
+      "corrections": 266,
+      "lemmaIds": 21822,
+      "aliases": 88,
+      "aliasAndLegacyRefs": 104
+    },
+    "headKinds": {
+      "historically_reviewed_lexical_head": 124,
+      "lexical_head": 118,
+      "legacy_exact_record": 18360
+    },
+    "statusCounts": {
+      "edges:excluded": 83,
+      "edges:accepted": 18639,
+      "edges:uncertain": 47,
+      "corrections:uncertain": 259,
+      "corrections:excluded": 7
+    },
+    "findings": {
+      "unknownHead": 0,
+      "unknownFamily": 0,
+      "headLanguageMismatch": 0,
+      "missingLemmaId": 0,
+      "missingWord": 0
+    },
+    "candidateCoverage": {
+      "unresolved": 17668,
+      "singleCandidate": 3241,
+      "multipleCandidates": 913,
+      "conflictingLegacyForms": 0,
+      "byLanguage": {
+        "de": {
+          "lemmaIds": 10770,
+          "unresolved": 10074,
+          "singleCandidate": 582,
+          "multipleCandidates": 114
+        },
+        "es": {
+          "lemmaIds": 2790,
+          "unresolved": 2540,
+          "singleCandidate": 173,
+          "multipleCandidates": 77
+        },
+        "ru": {
+          "lemmaIds": 1365,
+          "unresolved": 667,
+          "singleCandidate": 642,
+          "multipleCandidates": 56
+        },
+        "fr": {
+          "lemmaIds": 1747,
+          "unresolved": 1303,
+          "singleCandidate": 245,
+          "multipleCandidates": 199
+        },
+        "it": {
+          "lemmaIds": 2104,
+          "unresolved": 1779,
+          "singleCandidate": 248,
+          "multipleCandidates": 77
+        },
+        "en": {
+          "lemmaIds": 3046,
+          "unresolved": 1305,
+          "singleCandidate": 1351,
+          "multipleCandidates": 390
+        }
+      }
+    },
+    "idDigests": {
+      "families": "d79f3df7fd2e5903cb01d94eac6976c67eea3179a585f05f24e8da966ba982fc",
+      "heads": "4f77eef3dad7a8f41bb4215a405cc4d8c82237a2fb2abeac784ff1aadea6c951",
+      "lemmasBefore": "b1ea674699b2f39006b5903e7a3202df75c63f97bd58cd82dd7cf21bb3543176",
+      "lemmasAfter": "b1ea674699b2f39006b5903e7a3202df75c63f97bd58cd82dd7cf21bb3543176",
+      "aliases": "e696b67463e0b0a7495750000a9bfb04cac204ff8fa8b33265926a171033f6d9"
+    },
+    "migrationSHA256": "4f074ea2f46a11a7f838015a169fa30281d2eed4222fdd0c331e1286bba829c5",
+    "sourceIDsChanged": 0,
+    "confirmedNewAlignments": 0,
+    "productionChanged": false,
+    "independentTest": false
+  }
+}

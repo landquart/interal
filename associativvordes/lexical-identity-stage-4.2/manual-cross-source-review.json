@@ -1,0 +1,62 @@
+{
+  "version": "stage42-manual-cross-source/1",
+  "reviewedOn": "2026-11-30",
+  "scope": "Six established development words, seven dictionary anchors. Labels were decided by consulting editorial dictionaries and the pinned Wiktextract entries. No family or independent test labels.",
+  "cases": [
+    {
+      "id": "en-son-offspring", "development": "et32:case:001", "language": "en", "lemma": "son", "pos": "noun",
+      "dictionary": {"name":"Merriam-Webster","url":"https://www.merriam-webster.com/dictionary/son","locator":"noun 1a","definition":"A parent's male offspring."},
+      "entries": [
+        {"line":54518,"lexeme":"same","why":"The noun names a parent's son.","senses":[["same","The literal kinship reading matches noun 1a."]]},
+        {"line":54519,"lexeme":"different","why":"The second entry gives a variant of the word for the sun.","senses":[["different","A variant of sun has a separate denotation."]]}
+      ]
+    },
+    {
+      "id": "de-pedal-device", "development": "et32:case:080", "language": "de", "lemma": "Pedal", "pos": "noun",
+      "dictionary": {"name":"Duden","url":"https://www.duden.de/rechtschreibung/Pedal","locator":"Bedeutungen 1–4, with sense 3 as the comparison anchor","definition":"Eine Vorrichtung, die bei einer Maschine mit dem Fuß betätigt wird."},
+      "entries": [
+        {"line":2099200,"lexeme":"same","why":"The article and the three readings describe one German noun that Duden treats as polysemous.","senses":[["unresolved","The unqualified translation covers several Duden readings. No example restricts it to machines under sense 3."],["different","A step or footrest does not entail operating a machine."],["different","The jocular anatomical reading has a different denotation."]]}
+      ]
+    },
+    {
+      "id": "de-pedal-foot", "development": "et32:case:080", "language": "de", "lemma": "Pedal", "pos": "noun",
+      "dictionary": {"name":"Duden","url":"https://www.duden.de/rechtschreibung/Pedal","locator":"Bedeutung 6","definition":"Scherzhafte umgangssprachliche Bezeichnung für den Fuß."},
+      "entries": [
+        {"line":2099200,"lexeme":"same","why":"Duden includes the body-part use within the same noun article.","senses":[["different","A pedal mechanism is a device."],["different","A footrest or step is an object."],["same","The source explicitly marks the anatomical use as colloquial."]]}
+      ]
+    },
+    {
+      "id": "es-salir-exit", "development": "et32:case:036", "language": "es", "lemma": "salir", "pos": "verb",
+      "dictionary": {"name":"RAE/ASALE, DLE, 24.ª edición","url":"https://dle.rae.es/salir","locator":"acepciones 1.a, 1.b y 2.a","definition":"Ir fuera desde el interior de un lugar."},
+      "entries": [
+        {"line":119431,"lexeme":"same","why":"The three uses occur under the same verb article in both sources.","senses":[["same","The ordinary exit reading matches 1.a."],["different","The departure of transport is explicitly illustrated under 1.b."],["different","The rising sun example is explicitly under 2.a."]]}
+      ]
+    },
+    {
+      "id": "fr-son-possession", "development": "et32:case:029", "language": "fr", "lemma": "son", "pos": "determiner",
+      "dictionary": {"name":"Larousse","url":"https://www.larousse.fr/dictionnaires/francais/son/73435","locator":"adjectif possessif, sens 1","definition":"Déterminant indiquant un possesseur à la troisième personne du singulier.","additionalUrls":["https://www.larousse.fr/dictionnaires/francais-chinois/son_sa_ses/36480"]},
+      "entries": [
+        {"line":54528,"lexeme":"different","why":"The homograph names sound and is nominal, as Larousse's cross-reference confirms.","senses":[["different","Acoustic sense."]]},
+        {"line":54529,"lexeme":"same","why":"The use before a possessed noun matches the Larousse determiner despite the original pron tag.","senses":[["same","French third-person possessive translated by his or her in the source."],["unresolved","The reflexive gloss lacks enough contextual restriction for an exact slot alignment."]]},
+        {"line":54530,"lexeme":"different","why":"This material noun is distinct from the determiner, including the cereal use attested by Larousse.","senses":[["different","Cereal bran."],["different","Stuffing material."]]}
+      ]
+    },
+    {
+      "id": "it-civile-civic", "development": "et32:case:086", "language": "it", "lemma": "civile", "pos": "adjective",
+      "dictionary": {"name":"Treccani","url":"https://www.treccani.it/vocabolario/civile/","locator":"accezioni 1, 3, 4–5","definition":"Relativo ai cittadini e alla convivenza nello Stato."},
+      "entries": [
+        {"line":2604804,"lexeme":"same","why":"Treccani treats the civic, civilian and manners readings as uses of one adjective.","senses":[["same","Civic reading scoped to citizens."],["different","Nonmilitary use is listed separately under 3."],["different","Civilized describes cultural development."],["different","Polite usage refers to manners under 4."]]}
+      ]
+    },
+    {
+      "id": "ru-pan-title", "development": "et32:case:063", "language": "ru", "lemma": "пан", "pos": "noun",
+      "dictionary": {"name":"БТС под ред. С. А. Кузнецова","url":"https://terminy.info/russian-language/explanatory-dictionary-kuznecova/pan","locator":"ПАН, значения 1–3","definition":"Вежливое обращение к мужчине в Польше и некоторых других странах.","additionalUrls":["https://ozhegov.info/slovar/?ex=Y&q=%D0%9F%D0%90%D0%9D"]},
+      "entries": [
+        {"line":264307,"lexeme":"same","why":"The editorial entry records one borrowed noun with address and historical social uses.","senses":[["same","The form of address matches the editorial definition."],["different","A historical landowner is separately numbered as sense 1."]]},
+        {"line":869265,"lexeme":"different","why":"Uppercase initialisms are unrelated to the borrowed noun.","senses":[["different","Academy initialism."],["different","Polymer initialism."]]},
+        {"line":869266,"lexeme":"different","why":"The borrowed title and the theonym belong to distinct lexical items.","senses":[["different","Name of a Greek deity."]]},
+        {"line":869267,"lexeme":"different","why":"Korean proper name belongs to an unrelated lexical item.","senses":[["different","Korean surname."]]}
+      ]
+    }
+  ]
+}

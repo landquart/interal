@@ -1,0 +1,58 @@
+name: Stage 4.2 morphology source identity
+on:
+  push:
+    branches:
+      - 'audit/associative-index-stage-4.2-*'
+    paths:
+      - 'associativvordes/lexical-identity-stage-4.2/morph-index.mjs'
+      - 'associativvordes/lexical-identity-stage-4.2/identity.mjs'
+      - '.github/workflows/associative-index-stage-42-morphology.yml'
+permissions:
+  contents: read
+jobs:
+  partitions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        partition: [uder-v1.0.2,morphynet-deu-v1.0.2,morphynet-eng-v1.0.2,morphynet-fra-v1.0.2,morphynet-ita-v1.0.2,morphynet-rus-v1.0.2,morphynet-spa-v1.0.2,glemm-deu-v1.0.2,glemm-eng-v1.0.2,glemm-esp-v1.0.2,glemm-fra-v1.0.2,glemm-ita-v1.0.2,glemm-rus-v1.0.2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/importers
+            associativvordes/lexical-identity-stage-4.2
+            data/morphology-evidence/sources
+            audit/associative-external-preparation/import-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Acquire and independently verify source partition
+        env:
+          PARTITION: ${{ matrix.partition }}
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          mkdir -p "$RUNNER_TEMP/stage42-morph"
+          /usr/bin/python3 associativvordes/importers/validate_sources.py --fetch --partition "$PARTITION" --raw-root "$RUNNER_TEMP/morph-raw" --output-root "$RUNNER_TEMP/morph-builds" --receipts "$RUNNER_TEMP/stage42-morph/source" || {
+            if [[ "$PARTITION" != glemm-* ]]; then exit 1; fi
+            /usr/bin/python3 associativvordes/importers/fetch_glemm_git.py --raw-root "$RUNNER_TEMP/morph-raw"
+            /usr/bin/python3 associativvordes/importers/validate_sources.py --partition "$PARTITION" --raw-root "$RUNNER_TEMP/morph-raw" --output-root "$RUNNER_TEMP/morph-builds" --receipts "$RUNNER_TEMP/stage42-morph/source-fallback"
+          }
+      - name: Build stage 4.2 source identity index
+        env:
+          PARTITION: ${{ matrix.partition }}
+        run: |
+          set -o pipefail
+          receipt="$RUNNER_TEMP/stage42-morph/source/SUMMARY.json"
+          if [[ -f "$RUNNER_TEMP/stage42-morph/source-fallback/SUMMARY.json" ]]; then receipt="$RUNNER_TEMP/stage42-morph/source-fallback/SUMMARY.json"; fi
+          snapshot="$(find "$RUNNER_TEMP/morph-builds/$PARTITION" -mindepth 2 -maxdepth 2 -name manifest.json -print -quit)"
+          test -n "$snapshot"
+          node associativvordes/lexical-identity-stage-4.2/morph-index.mjs build snapshot="$(dirname "$snapshot")" receipt="$receipt" partition="$PARTITION" output="$RUNNER_TEMP/stage42-morph.sqlite" | tee "$RUNNER_TEMP/stage42-morph/identity.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage42-morph-${{ matrix.partition }}-${{ github.sha }}
+          path: ${{ runner.temp }}/stage42-morph
+          if-no-files-found: warn

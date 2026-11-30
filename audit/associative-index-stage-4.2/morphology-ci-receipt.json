@@ -1,0 +1,201 @@
+{
+  "version": "stage42-morphology-ci/1",
+  "commit": "52f8397f162e2158858787887bc2515459f4e7ce",
+  "runId": 46383714264,
+  "status": "partial_ci_success",
+  "completedPartitions": 7,
+  "failedPartitions": [
+    "glemm-deu",
+    "glemm-eng",
+    "glemm-esp",
+    "glemm-fra",
+    "glemm-ita",
+    "glemm-rus"
+  ],
+  "failureReason": "Upstream source acquisition failed via HTTP API/raw and git. Separate offline recovery receipt.",
+  "reports": {
+    "uder-v1.0.2": {
+      "jobId": 141728722756,
+      "partition": "uder-v1.0.2",
+      "sourceLockSHA256": "dd8d650f932e5234467142108d86654d01d312ac716d9e265c7640208a6c43a6",
+      "sourceManifestSHA256": "d1f719d29ddebda9c345664007cf28b5010c5306754bae0167da67641e1d65a9",
+      "recordsSHA256": "061a71ea91b79d69cc9e7981c94d7657dddf7f82d5d2a79773e2d7a847ea36fa",
+      "records": 1175804,
+      "lexicalObservations": 1175804,
+      "inflections": 0,
+      "claims": 437881,
+      "byLanguage": {
+        "de": {
+          "lexicalObservations": 280775,
+          "formClaims": 0
+        },
+        "en": {
+          "lexicalObservations": 96488,
+          "formClaims": 0
+        },
+        "es": {
+          "lexicalObservations": 151173,
+          "formClaims": 0
+        },
+        "fr": {
+          "lexicalObservations": 22060,
+          "formClaims": 0
+        },
+        "it": {
+          "lexicalObservations": 8267,
+          "formClaims": 0
+        },
+        "ru": {
+          "lexicalObservations": 617041,
+          "formClaims": 0
+        }
+      },
+      "productionChanged": false,
+      "independentTest": false,
+      "existingLexemeIds": 1175804,
+      "lookupRows": 1860287,
+      "logicalProjectionSHA256": "820101c2501df9b88e953f23388aeda036aaf3855e5860a56256e71891e08069"
+    },
+    "morphynet-deu-v1.0.2": {
+      "jobId": 141728722775,
+      "partition": "morphynet-deu-v1.0.2",
+      "sourceLockSHA256": "872a1dda91affd74d43b7e7455e8812165348dfdecf3c956ebdc9a1266e5b461",
+      "sourceManifestSHA256": "5818df0030e4513bf77d6f2a6daacded322f3d4e8580fd7206c829fd3f487144",
+      "recordsSHA256": "2ee29823115e94a15396b5fe90f9e3fa693fa5b165c01561ccb06ccf0ffd4848",
+      "records": 519712,
+      "lexicalObservations": 549093,
+      "inflections": 490331,
+      "claims": 29381,
+      "byLanguage": {
+        "de": {
+          "lexicalObservations": 549093,
+          "formClaims": 490331
+        }
+      },
+      "productionChanged": false,
+      "independentTest": false,
+      "existingLexemeIds": 540289,
+      "lookupRows": 1720733,
+      "logicalProjectionSHA256": "5247e20ddd1fad36608822e3b6b5c319d1f1a2bcb0c4c6d0448a51427d96063d"
+    },
+    "morphynet-ita-v1.0.2": {
+      "jobId": 141728722787,
+      "partition": "morphynet-ita-v1.0.2",
+      "sourceLockSHA256": "9bc24302abb3a7a7723bce35b958afa9afb2e5450c968d8d10f4cb338c88a3ad",
+      "sourceManifestSHA256": "e13215fd2d3f5fd53c0e511e5c8881c3840cdff04bebd38d39ee06226c3980f7",
+      "recordsSHA256": "3c46f9a025346b4874ff56b3b871f4ffcf8cdabe666d7ed30988a47cb5f9ad8d",
+      "records": 770869,
+      "lexicalObservations": 829717,
+      "inflections": 712021,
+      "claims": 58848,
+      "byLanguage": {
+        "it": {
+          "lexicalObservations": 829717,
+          "formClaims": 712021
+        }
+      },
+      "productionChanged": false,
+      "independentTest": false,
+      "existingLexemeIds": 827513,
+      "lookupRows": 1581365,
+      "logicalProjectionSHA256": "10b277c94c7af242c54b94e1a9b78cfe26e7d7304d4318aa236a000acb097e04"
+    },
+    "morphynet-rus-v1.0.2": {
+      "jobId": 141728722805,
+      "partition": "morphynet-rus-v1.0.2",
+      "sourceLockSHA256": "0fe745d7d15a8dfe9d4b006eeaa8850c66df5326f34f273625811ee669f5f9cd",
+      "sourceManifestSHA256": "4e3b4e66a37d6ded7b92274f6d9cda0b8c9cb04ff7dabc53d476a9722072d880",
+      "recordsSHA256": "cc601d7b110423b4c8429a1260022d6bdf86283e1ea310fd056e4d8d55a1706c",
+      "records": 1414063,
+      "lexicalObservations": 1507102,
+      "inflections": 1321024,
+      "claims": 93039,
+      "byLanguage": {
+        "ru": {
+          "lexicalObservations": 1507102,
+          "formClaims": 1321024
+        }
+      },
+      "productionChanged": false,
+      "independentTest": false,
+      "existingLexemeIds": 1472250,
+      "lookupRows": 3434493,
+      "logicalProjectionSHA256": "28ee012250c7322c5a2d67b40ad72ba6327d2d8b5852e5fd18fca975ea1bd6f8"
+    },
+    "morphynet-fra-v1.0.2": {
+      "jobId": 141728722832,
+      "partition": "morphynet-fra-v1.0.2",
+      "sourceLockSHA256": "15bd12a5697d966f7a3558ba3723062840fa05feb4cff669949f70d717235d76",
+      "sourceManifestSHA256": "6e549da558c1d17ca802ad1da2c00dd80533bca95c81bfab39365aabc0ffe026",
+      "recordsSHA256": "8450ab6fc46c130fc343f99eeeacdfde0b3da96cef94007bee7b91a72832e342",
+      "records": 526180,
+      "lexicalObservations": 599132,
+      "inflections": 453228,
+      "claims": 72952,
+      "byLanguage": {
+        "fr": {
+          "lexicalObservations": 599132,
+          "formClaims": 453228
+        }
+      },
+      "productionChanged": false,
+      "independentTest": false,
+      "existingLexemeIds": 593801,
+      "lookupRows": 1439541,
+      "logicalProjectionSHA256": "9c31ff6adcd72b0278d202c63e50bf47c83a732bd8a98de23c2a6e63ffbb7fc2"
+    },
+    "morphynet-eng-v1.0.2": {
+      "jobId": 141728722839,
+      "partition": "morphynet-eng-v1.0.2",
+      "sourceLockSHA256": "9d9051075d57bbf345cf0961d43df66338182525dddc7271dc9fad8da7965398",
+      "sourceManifestSHA256": "27855dfdd0e9b0913e424e5b8739d26aad94e6a946fbb73bc90113eac7765daf",
+      "recordsSHA256": "2d7776ef087dbcbda4698dd645800dbc208f3c1d98c40ba1f584c8749ec2a4e8",
+      "records": 874724,
+      "lexicalObservations": 1099855,
+      "inflections": 649593,
+      "claims": 225131,
+      "byLanguage": {
+        "en": {
+          "lexicalObservations": 1099855,
+          "formClaims": 649593
+        }
+      },
+      "productionChanged": false,
+      "independentTest": false,
+      "existingLexemeIds": 1099486,
+      "lookupRows": 1825306,
+      "logicalProjectionSHA256": "4d76d68414a307d546fb09a73aacaf336ca80a9864384547efd22ab461c3e833"
+    },
+    "morphynet-spa-v1.0.2": {
+      "jobId": 141728722868,
+      "partition": "morphynet-spa-v1.0.2",
+      "sourceLockSHA256": "9d825114bbf22fea5a3d0717c54ea8218972f6a0ae5c34ce11cd768997e584a9",
+      "sourceManifestSHA256": "9b17d6aa8637807834d07ffb4a8412ea057405a39198bc2ef137f791940bb42f",
+      "recordsSHA256": "2c8dc5450bc50e4afd0d12661726b8c851d315c3b56935a84ae7ff6566b9c0da",
+      "records": 1320077,
+      "lexicalObservations": 1350854,
+      "inflections": 1289300,
+      "claims": 30777,
+      "byLanguage": {
+        "es": {
+          "lexicalObservations": 1350854,
+          "formClaims": 1289300
+        }
+      },
+      "productionChanged": false,
+      "independentTest": false,
+      "existingLexemeIds": 1346386,
+      "lookupRows": 3329265,
+      "logicalProjectionSHA256": "d6f75a1556cf709963eae0352bd6397673cadef7cb25c104e0b2ff1c997ee1a8"
+    }
+  },
+  "totals": {
+    "records": 6601429,
+    "lexicalObservations": 7111557,
+    "inflections": 4915497,
+    "claims": 948009,
+    "lookupRows": 15190990
+  },
+  "productionChanged": false,
+  "independentTest": false
+}
