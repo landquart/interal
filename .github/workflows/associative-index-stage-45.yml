@@ -1,0 +1,24 @@
+name: Associative index discovery stage 4.5
+on:
+  push:
+    branches:
+      - 'audit/associative-index-stage-4.5-*'
+permissions:
+  contents: read
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/discovery-stage-4.5
+            associativvordes/lexical-identity-stage-4.2
+            associativvordes/national-correspondence-stage-4.4
+            associativvordes/historical-analysis-stage-4.3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node --test associativvordes/discovery-stage-4.5/*.test.mjs
