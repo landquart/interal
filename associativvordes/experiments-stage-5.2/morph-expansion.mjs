@@ -18,12 +18,12 @@ assert.equal(receipt.inventory.length,23);
 assert.equal(receipt.independentTestUsed,false);
 const artifacts=new Map(receipt.inventory.map(a=>[a.id,a]));
 const {linguistic,plans,review}=await collectInputs();
-const planIds=new Set(plans.map(p=>p.elementId));
+const planIds=new Set(plans.map(p=>p.elementId)),byElement=new Map(plans.map(p=>[p.elementId,p]));
 const find=db.prepare('SELECT id FROM words WHERE language=? AND lemma=?');
 const outgoing=db.prepare("SELECT r.*,w.lemma target_lemma,w.language target_language,o.raw_sha FROM relations r JOIN words w ON w.id=r.target_word JOIN occurrences o ON o.artifact=r.artifact AND o.physical=r.physical AND o.word_id=r.target_word WHERE r.source_word=? ORDER BY r.artifact,r.physical,r.slot");
 const incoming=db.prepare("SELECT r.*,w.lemma target_lemma,w.language target_language,o.raw_sha FROM relations r JOIN words w ON w.id=r.source_word JOIN occurrences o ON o.artifact=r.artifact AND o.physical=r.physical AND o.word_id=r.target_word WHERE r.target_word=? ORDER BY r.artifact,r.physical,r.slot");
 const permitted=new Set(['direct_derivation','compounding','conversion','univerbisation','orthographic_variant']);
-const seeds=new Map(old.seeds.map(x=>[scopeKey(x.reviewedScope),{...x,stage:'4.5'}]));
+const seeds=new Map(old.seeds.map(x=>{const p=byElement.get(x.elementId);assert.ok(p);const q={...x.reviewedScope,familyId:p.familyId,...(p.unregisteredScopeId?{unregisteredScopeId:p.unregisteredScopeId}:{})};return [scopeKey(q),{...x,stage:'4.5'}]}));
 for(const row of linguistic){
  const q=row.scope,d=row.correspondence;
  if(d?.status!=='confirmed'||!d.decisions?.some(x=>x.status==='confirmed'&&x.checks?.localizable))continue;
