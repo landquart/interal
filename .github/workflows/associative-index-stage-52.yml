@@ -1,0 +1,177 @@
+name: Associative index stage 5.2
+on:
+  pull_request:
+    branches:
+      - audit/associative-index-stage-5.1-20261130
+    paths:
+      - 'associativvordes/experiments-stage-5.2/**'
+      - 'audit/associative-index-stage-5.2/**'
+      - '.github/workflows/associative-index-stage-52.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  components:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 64
+          show-progress: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Restore development only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          mkdir -p "$RUNNER_TEMP/archives"
+          for id in 15334035661 15336788985 15422104222; do
+            curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/archives/$id.zip"
+          done
+          python -B associativvordes/experiments-stage-5.1/restore-development.py "$RUNNER_TEMP/archives" "$RUNNER_TEMP/inputs"
+      - name: Compare exact matcher, graph, normative and identity controls
+        run: |
+          stage=associativvordes/experiments-stage-5.2
+          mkdir -p "$RUNNER_TEMP/stage52"
+          node "$stage/component-replay.mjs" "$RUNNER_TEMP/inputs/development" "$RUNNER_TEMP/inputs/stage32" "$RUNNER_TEMP/stage52/components.json"
+          node "$stage/component-replay.mjs" "$RUNNER_TEMP/inputs/development" "$RUNNER_TEMP/inputs/stage32" "$RUNNER_TEMP/stage52/components-repeat.json" >/dev/null
+          cmp "$RUNNER_TEMP/stage52/components.json" "$RUNNER_TEMP/stage52/components-repeat.json"
+          mapfile -t identity_tests < <(find associativvordes/lexical-identity-stage-4.2 -maxdepth 1 -name "*.test.mjs" ! -name federated-corpus.test.mjs | sort)
+          node --test associativvordes/root-selection-stage-4.1/*.test.mjs "${identity_tests[@]}" associativvordes/historical-analysis-stage-4.3/*.test.mjs associativvordes/national-correspondence-stage-4.4/*.test.mjs associativvordes/discovery-stage-4.5/*.test.mjs
+      - name: Replay optimized iterative discovery against exact 4.9 snapshot
+        run: |
+          echo "bacdae968246561fa0350130a17bebf94fe98fe2bbabfb652cccf8d43eae506b  $RUNNER_TEMP/archives/15422104222.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/archives/15422104222.zip" "*/cold-a/*/model-search.json" "*/cold-a/*/family-discovery.json" -d "$RUNNER_TEMP/base49"
+          snapshot=$(dirname "$(find "$RUNNER_TEMP/base49" -name family-discovery.json -print -quit)")
+          stage=associativvordes/experiments-stage-5.2
+          node "$stage/replay-runtime.mjs" "$snapshot" "$RUNNER_TEMP/stage52/iterative.json"
+          node "$stage/replay-runtime.mjs" "$snapshot" "$RUNNER_TEMP/stage52/iterative-repeat.json"
+          cmp "$RUNNER_TEMP/stage52/iterative.json" "$RUNNER_TEMP/stage52/iterative-repeat.json"
+          node "$stage/identity-review-queue.mjs" "$RUNNER_TEMP/stage52/identity-queue.json"
+          node "$stage/identity-review-queue.mjs" "$RUNNER_TEMP/stage52/identity-queue-repeat.json"
+          cmp "$RUNNER_TEMP/stage52/identity-queue.json" "$RUNNER_TEMP/stage52/identity-queue-repeat.json"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: stage52-components-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/stage52/
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          show-progress: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Restore locked archived source partitions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          mkdir -p "$RUNNER_TEMP/archives" "$RUNNER_TEMP/stage52"
+          for id in 15334035661 15336788985 15407835547 15406214989 15407347820 15422104222; do
+            curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/archives/$id.zip"
+          done
+          python -B associativvordes/experiments-stage-5.1/restore-development.py "$RUNNER_TEMP/archives" "$RUNNER_TEMP/inputs"
+      - name: Build candidate overlay and evaluate all development observations
+        run: |
+          stage=associativvordes/experiments-stage-5.2
+          python -B "$stage/restore-inventory.py" "$RUNNER_TEMP/archives" "$RUNNER_TEMP/stage52/inventory.sqlite" "$RUNNER_TEMP/stage52/inventory.json"
+          python -B "$stage/restore-inventory.py" "$RUNNER_TEMP/archives" "$RUNNER_TEMP/stage52/inventory-repeat.sqlite" "$RUNNER_TEMP/stage52/inventory-repeat.json"
+          cmp "$RUNNER_TEMP/stage52/inventory.json" "$RUNNER_TEMP/stage52/inventory-repeat.json"
+          cmp "$RUNNER_TEMP/stage52/inventory.sqlite" "$RUNNER_TEMP/stage52/inventory-repeat.sqlite"
+          rm "$RUNNER_TEMP/stage52/inventory-repeat.sqlite"
+          python -B "$stage/evaluate-overlay.py" "$RUNNER_TEMP/stage52/inventory.sqlite" "$RUNNER_TEMP/inputs/development" "$RUNNER_TEMP/inputs/stage32" "$RUNNER_TEMP/stage52/eval"
+          python -B "$stage/evaluate-overlay.py" "$RUNNER_TEMP/stage52/inventory.sqlite" "$RUNNER_TEMP/inputs/development" "$RUNNER_TEMP/inputs/stage32" "$RUNNER_TEMP/stage52/eval"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: stage52-inventory-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/stage52/
+  etymology:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          sparse-checkout: |
+            associativvordes/lexical-identity-stage-4.2
+            associativvordes/evidence_graph
+            associativvordes/national-correspondence-stage-4.4
+            associativvordes/historical-analysis-stage-4.3
+            associativvordes/root-selection-stage-4.1
+            associativvordes/experimental-stage-3.2
+            audit/associative-index-stage-4.2
+            audit/associative-index-stage-4.4
+            shared
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Rebuild exact EtymDB and Vasmer corpus and run federated source test
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          mkdir -p "$RUNNER_TEMP/etymdb" "$RUNNER_TEMP/vasmer" "$RUNNER_TEMP/stage52"
+          for name in etymdb_values.csv etymdb_links_index.csv etymdb_links_info.csv; do
+            curl --fail --location --retry 2 -o "$RUNNER_TEMP/etymdb/$name" "https://raw.githubusercontent.com/clefourrier/EtymDB/878e5a55627048c6ed414a7b23739fe2385bd723/data/split_etymdb/$name"
+          done
+          curl --fail --location --retry 2 -o "$RUNNER_TEMP/vasmer/articles.csv" "https://raw.githubusercontent.com/tamila-krashtan/vasmer/e69d552f2f2cfac393a51fa4655e48a4191f7290/articles.csv"
+          node associativvordes/lexical-identity-stage-4.2/stream-index.mjs build etymdbRoot="$RUNNER_TEMP/etymdb" vasmerRoot="$RUNNER_TEMP/vasmer" output="$RUNNER_TEMP/stage42.sqlite" > "$RUNNER_TEMP/stage52/etymology-receipt.json"
+          node associativvordes/lexical-identity-stage-4.2/federated-corpus.test.mjs "$RUNNER_TEMP/stage42.sqlite" > "$RUNNER_TEMP/stage52/federated.json"
+          node associativvordes/national-correspondence-stage-4.4/native-discovery.mjs "$RUNNER_TEMP/stage42.sqlite" "$RUNNER_TEMP/stage52/native.json"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: stage52-etymology-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/stage52/
+  morphology:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          show-progress: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Restore 23 locked morphology partitions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          mkdir -p "$RUNNER_TEMP/stage52" "$RUNNER_TEMP/prior"
+          for partition in uder morphynet-deu morphynet-eng morphynet-fra morphynet-ita morphynet-rus morphynet-spa; do
+            python3 associativvordes/importers/fetch_sources.py --lock "data/morphology-evidence/sources/locks/$partition.json" --raw-root "$RUNNER_TEMP/morph-raw"
+          done
+          curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15406214989/zip" -o "$RUNNER_TEMP/prior.zip"
+          echo "cbc887b2ba97ce2fad3b6f860b329ef169f732c795b69b526450bd3c43160afe  $RUNNER_TEMP/prior.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/prior.zip" -d "$RUNNER_TEMP/prior"
+          python3 associativvordes/discovery-stage-4.5/morphology_inventory.py "$RUNNER_TEMP/morph-raw" "$RUNNER_TEMP/morph.sqlite"
+      - name: Measure individual source contributions and repeat expansion on all confirmed scopes
+        run: |
+          stage=associativvordes/experiments-stage-5.2
+          python -B "$stage/morph-source-audit.py" "$RUNNER_TEMP/morph.sqlite" "$RUNNER_TEMP/prior/morph-candidates.sqlite" "$RUNNER_TEMP/stage52/morph-source-audit.json"
+          node "$stage/morph-expansion.mjs" "$RUNNER_TEMP/morph.sqlite" "$RUNNER_TEMP/prior/morph-branches.json" "$RUNNER_TEMP/prior/morph-candidates.sqlite" "$RUNNER_TEMP/stage52/morph-expansion.json"
+          node "$stage/morph-expansion.mjs" "$RUNNER_TEMP/morph.sqlite" "$RUNNER_TEMP/prior/morph-branches.json" "$RUNNER_TEMP/prior/morph-candidates.sqlite" "$RUNNER_TEMP/stage52/morph-expansion-repeat.json"
+          cmp "$RUNNER_TEMP/stage52/morph-expansion.json" "$RUNNER_TEMP/stage52/morph-expansion-repeat.json"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: stage52-morphology-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/stage52/
