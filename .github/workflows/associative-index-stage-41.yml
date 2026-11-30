@@ -1,0 +1,42 @@
+name: Associative index root selection
+on:
+  push:
+    branches:
+      - 'audit/associative-index-stage-4.1-*'
+  pull_request:
+    branches:
+      - audit/associative-index-stage-3.4-20261130
+    paths:
+      - 'associativvordes/root-selection-stage-4.1/**'
+      - '.github/workflows/associative-index-stage-41.yml'
+permissions:
+  contents: read
+jobs:
+  root-selection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            associativvordes/root-selection-stage-4.1
+            associativvordes/evaluation-stage-3.3
+            associativvordes/evaluation-stage-3.4/results
+            associativvordes/js
+            shared
+            internationalismes
+            indoeuropanvordes
+            scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay and check the exact revision
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          node --test associativvordes/root-selection-stage-4.1/classifier.test.mjs
+          node associativvordes/root-selection-stage-4.1/benchmark.mjs --check
+          (cd associativvordes/evaluation-stage-3.3 && python -B -m unittest test_reference)
