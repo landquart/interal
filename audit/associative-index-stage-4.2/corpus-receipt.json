@@ -1,0 +1,134 @@
+{
+  "verifiedCodeCommit": "f74dff829f4c4ae5a9603cecf74f2822502d65a8",
+  "runId": 46381438001,
+  "jobId": 141721239086,
+  "result": "success",
+  "receipt": {
+    "version": "stage42-corpus-index-v1",
+    "sourceLockSha256": "401a2c2f41ea19e7ce68f1d62a9b5a949ded9b1ff99388261ec913f9d02c3d27",
+    "sources": {
+      "etymdb": {
+        "status": "verified",
+        "physical": 1885106,
+        "groupRows": 79711,
+        "emptyGroups": 1,
+        "relationRows": 724906,
+        "counts": {
+          "de": 27009,
+          "en": 911086,
+          "es": 22213,
+          "fr": 34488,
+          "it": 31295,
+          "ru": 24187
+        },
+        "checks": {
+          "unknownChildren": 0,
+          "unknownSimpleParents": 0,
+          "unknownGroupedParents": 0,
+          "unknownGroupMembers": 0
+        }
+      },
+      "vasmer": {
+        "status": "verified",
+        "physical": 18279,
+        "counts": {
+          "de": 0,
+          "en": 0,
+          "es": 0,
+          "fr": 0,
+          "it": 0,
+          "ru": 18279
+        }
+      },
+      "wiktextract": {
+        "status": "unavailable"
+      }
+    },
+    "productionChanged": false,
+    "independentTest": false,
+    "indexedObservations": 1068557,
+    "logicalObservationSHA256": "33d087347fd48e99a083c21498b180847aad3faf271eda634f5059a0b28be83f",
+    "lookupRows": 1271308,
+    "ambiguousCanonicalGroups": [
+      {
+        "language": "de",
+        "n": 495
+      },
+      {
+        "language": "en",
+        "n": 7020
+      },
+      {
+        "language": "es",
+        "n": 197
+      },
+      {
+        "language": "fr",
+        "n": 664
+      },
+      {
+        "language": "it",
+        "n": 211
+      },
+      {
+        "language": "ru",
+        "n": 797
+      }
+    ],
+    "codeSHA256": {
+      "stream-index.mjs": "9d71c1798c12646831b9d77fdade3d6af1b7dbf744c05adc400fc641f678aa62",
+      "identity.mjs": "a131783bd2064a8e7f54e4d9f81d59f9b96b7661681d2440fdb94bf3cff53b2e",
+      "adapters.mjs": "57243dab40a6da895dc426d1dcc4122aa393766794a79c323d0c089033e76b30",
+      "vasmer_rows.py": "67dbfe933218f20fcfbe467bc1a6bac66b8dbe5844a23f8bfca46f0d6efbb0c7",
+      "etymdb_rows.py": "a9bd6a9e384e25bfd08947ec885c59f98511b2509c8f39e8780e9d16252901ce"
+    },
+    "runtime": {
+      "node": "v24.22.3",
+      "unicode": "17.0"
+    }
+  },
+  "lookupControls": [
+    {
+      "language": "en",
+      "query": "son",
+      "observations": 3,
+      "senses": 3
+    },
+    {
+      "language": "de",
+      "query": "Bank",
+      "observations": 1,
+      "senses": 1
+    },
+    {
+      "language": "fr",
+      "query": "pêche",
+      "observations": 2,
+      "senses": 1
+    },
+    {
+      "language": "es",
+      "query": "sí",
+      "observations": 2,
+      "senses": 2
+    },
+    {
+      "language": "it",
+      "query": "pesca",
+      "observations": 1,
+      "senses": 0
+    },
+    {
+      "language": "ru",
+      "query": "лук",
+      "observations": 2,
+      "senses": 0
+    }
+  ],
+  "scope": "Verified full EtymDB and Vasmer source replay; no Wiktextract bytes or independent gold. Counts measure source coverage and reference integrity, not alignment accuracy.",
+  "limitations": [
+    "One source parent group has zero parents; preserved without invented relations.",
+    "No automatic cross-dictionary semantic adjudication or full legacy registry migration.",
+    "No production membership changes."
+  ]
+}
