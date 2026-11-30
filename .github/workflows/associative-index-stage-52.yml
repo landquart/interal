@@ -54,6 +54,9 @@ jobs:
           node "$stage/replay-runtime.mjs" "$snapshot" "$RUNNER_TEMP/stage52/iterative.json"
           node "$stage/replay-runtime.mjs" "$snapshot" "$RUNNER_TEMP/stage52/iterative-repeat.json"
           cmp "$RUNNER_TEMP/stage52/iterative.json" "$RUNNER_TEMP/stage52/iterative-repeat.json"
+          node "$stage/identity-review-queue.mjs" "$RUNNER_TEMP/stage52/identity-queue.json"
+          node "$stage/identity-review-queue.mjs" "$RUNNER_TEMP/stage52/identity-queue-repeat.json"
+          cmp "$RUNNER_TEMP/stage52/identity-queue.json" "$RUNNER_TEMP/stage52/identity-queue-repeat.json"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
