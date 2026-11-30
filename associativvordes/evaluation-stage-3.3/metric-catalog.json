@@ -1,0 +1,1734 @@
+{
+  "version": "3.3-spec-v1",
+  "status": "proposed_preoptimization_evaluation_spec",
+  "primitives": {
+    "ratio": "n/d; if d=0 return null with reason and both counts. Counts nonnegative; denominator is eligible units, not only successful outputs.",
+    "set_PR": "On unique canonical scoped keys, T=|G∩S|, E=|S\\G|, M=|G\\S|. P=T/(T+E), R=T/(T+M), F1=2T/(2T+E+M), J=T/(T+E+M). E only in closed/adjudicated frame, otherwise unknown. Empty denominators null.",
+    "binary": "See protocol: confirmed predictions vs known positive/negative, and separately explicit negative vs abstain. P=TP/(TP+FP), R=TP/(TP+FN), F1=2TP/(2TP+FP+FN); specificity=TN/(TN+FP) only binary inclusion matrix; explicit rejection rate separate. FPR=FP/(TN+FP), balanced=(R+specificity)/2. Null if denominator undefined. Report U+/U−.",
+    "exact": "Count outputs in independently certified acceptable answer set / all adjudicable units. Missing output on adjudicable unit is a miss; partial and unresolved separate. For a required set of analyses use set_PR, not any-one acceptance.",
+    "pairs": "Within declared scope, compare explicit adjudicated pairs of identities or equivalence, using binary. same/different only from proof, never from unaligned IDs or absent pairs. Report false merges and splits separately. Overlapping models: multi-valued equivalence relation scoped to derivation path, not forced partition.",
+    "numeric": "For point references: signed e=pred-ref, MAE=sum|e|/n, RMSE=sqrt(sum(e²)/n), max|e|, bias=sum(e)/n, relative |e|/|ref| only ref≠0; zero exact mismatch separately. Report missing values and coverage; do not score unavailable values as zero.",
+    "interval": "Bounds [lo,hi], endpoint discrepancy vs oracle; containment of known point, fraction covering reference interval, mean width, undercoverage and excess width. If ref interval is not a single truth, report disjointness and possible/guaranteed agreement; no point MAE by midpoint. Null endpoints mean unbounded/unknown with status.",
+    "alternative": "Per adjudicated unit compare normalized typed structures against authorized equivalent alternatives. Exact iff one full alternative matches; partial edges/boundaries via set_PR against each same-scope alternative, report best compatible partial with reference ID; wrong only if contradiction/exhaustive reference, otherwise unassessed. Missing output separately.",
+    "count": "Exact integer count of deduplicated scoped violations/events; supply universe, per-stratum counts and whether census or sample. Zero means no observed events within universe.",
+    "time": "Raw measurement seconds, CPU seconds, bytes, rates or cost; paired repeated runs, quantile via nearest rank ceil(q*n), median, max, interval and failure count. No ratio for missing run; timeout/censoring reported.",
+    "hash": "Exact equality of declared canonical payload hash across replay, permutation, resume; number of mismatched hashes/IDs and manifests. Exclude only documented operational metadata.",
+    "confidence": "Among adjudicated probability outputs Brier=mean((p-y)^2); log loss=mean(-y log p-(1-y)log(1-p)), infinite on confidently wrong boundary; reliability bins with counts, mean p and empirical fraction; risk versus coverage at fixed thresholds. No invented probabilities, no extrapolation from stress tests.",
+    "survey": "HT total sum(y_i/pi_i), stratified SRSWOR variance sum(N_h²(1-n_h/N_h)s_h²/n_h); ratio estimator only for unknown denominator, design-based interval, unresolved lower/upper scenarios. See protocol.",
+    "agreement": "Report raw agreement, confusion matrix, ordinal Krippendorff alpha with specified distance or weighted kappa for two raters, confidence intervals by group/participant; disagreement and missing ratings separate. Not proof of validity."
+  },
+  "components": [
+    {
+      "id": "01",
+      "name": "Импорт",
+      "entities": [
+        "SourceRevision",
+        "SourceRecord",
+        "LegacyCarrier"
+      ],
+      "root_causes": [
+        "R05",
+        "R06",
+        "R13"
+      ],
+      "error_classes": [],
+      "default_unit": "source revision × native record/locator",
+      "required_inputs": "locked raw bytes, parser specification, source census, independent parser controls",
+      "limitations": "Completeness only for accessible source revisions; quarantine is not silent loss.",
+      "metrics": [
+        {
+          "id": "01.01",
+          "name": "Учет записей",
+          "formula": "ratio",
+          "reference_answer": "Each source record accounted exactly once as imported or explicit quarantine.",
+          "unit": "source revision × native record/locator",
+          "inputs": "locked raw bytes, parser specification, source census, independent parser controls",
+          "limitations": "Completeness only for accessible source revisions; quarantine is not silent loss.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "01.02",
+          "name": "Сохранность полей",
+          "formula": "exact",
+          "reference_answer": "Expected language, native ID, raw digest, evidence locators, license/version, relation type and direction.",
+          "unit": "source revision × native record/locator",
+          "inputs": "locked raw bytes, parser specification, source census, independent parser controls",
+          "limitations": "Completeness only for accessible source revisions; quarantine is not silent loss.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "01.03",
+          "name": "Потери и дубликаты",
+          "formula": "count",
+          "reference_answer": "No silent loss, unexpected duplication or overwritten source record.",
+          "unit": "source revision × native record/locator",
+          "inputs": "locked raw bytes, parser specification, source census, independent parser controls",
+          "limitations": "Completeness only for accessible source revisions; quarantine is not silent loss.",
+          "interpretation": "Report separately by applicable strata with denominators; lower is better; no inference beyond measured frame."
+        },
+        {
+          "id": "01.04",
+          "name": "Ошибки адаптера и карантин",
+          "formula": "count",
+          "reference_answer": "Classify malformed input, unsupported schema, unavailable source separately.",
+          "unit": "source revision × native record/locator",
+          "inputs": "locked raw bytes, parser specification, source census, independent parser controls",
+          "limitations": "Completeness only for accessible source revisions; quarantine is not silent loss.",
+          "interpretation": "Report separately by applicable strata with denominators; lower is better; no inference beyond measured frame."
+        },
+        {
+          "id": "01.05",
+          "name": "Покрытие источников",
+          "formula": "ratio",
+          "reference_answer": "All approved source revisions accessible / approved revisions; separately records, not substitute other sources.",
+          "unit": "source revision × native record/locator",
+          "inputs": "locked raw bytes, parser specification, source census, independent parser controls",
+          "limitations": "Completeness only for accessible source revisions; quarantine is not silent loss.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "name": "Нормализация",
+      "entities": [
+        "SourceRecord",
+        "Lexeme",
+        "IdentityCrosswalk",
+        "CandidatePath"
+      ],
+      "root_causes": [
+        "R01",
+        "R03",
+        "R07"
+      ],
+      "error_classes": [
+        1,
+        2,
+        7,
+        8,
+        21
+      ],
+      "default_unit": "raw form × normalization operation",
+      "required_inputs": "versioned normalization spec, Unicode/IPA pairs and source identity controls",
+      "limitations": "Retrieval equality is allowed for different identities; identity equivalence needs separate evidence.",
+      "metrics": [
+        {
+          "id": "02.01",
+          "name": "Корректность поиска",
+          "formula": "exact",
+          "reference_answer": "Expected search keys and reversible provenance for NFC, case, accents, transliteration.",
+          "unit": "raw form × normalization operation",
+          "inputs": "versioned normalization spec, Unicode/IPA pairs and source identity controls",
+          "limitations": "Retrieval equality is allowed for different identities; identity equivalence needs separate evidence.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "02.02",
+          "name": "Коллизии поиска",
+          "formula": "count",
+          "reference_answer": "Shared key with distinct independently established lexemes; descriptive, not necessarily error.",
+          "unit": "raw form × normalization operation",
+          "inputs": "versioned normalization spec, Unicode/IPA pairs and source identity controls",
+          "limitations": "Retrieval equality is allowed for different identities; identity equivalence needs separate evidence.",
+          "interpretation": "Report separately by applicable strata with denominators; lower is better; no inference beyond measured frame."
+        },
+        {
+          "id": "02.03",
+          "name": "Ошибочное слияние идентичности",
+          "formula": "pairs",
+          "reference_answer": "same/different lexical identity; normalization must not equate distinct senses.",
+          "unit": "raw form × normalization operation",
+          "inputs": "versioned normalization spec, Unicode/IPA pairs and source identity controls",
+          "limitations": "Retrieval equality is allowed for different identities; identity equivalence needs separate evidence.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "02.04",
+          "name": "Инвариантность",
+          "formula": "hash",
+          "reference_answer": "NFC-equivalent inputs, declared equivalent symbols, permuted source records.",
+          "unit": "raw form × normalization operation",
+          "inputs": "versioned normalization spec, Unicode/IPA pairs and source identity controls",
+          "limitations": "Retrieval equality is allowed for different identities; identity equivalence needs separate evidence.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "02.05",
+          "name": "Формальная дистанция",
+          "formula": "numeric",
+          "reference_answer": "Independent Levenshtein/phonetic-feature oracle on fixed version; unknown IPA not zero.",
+          "unit": "raw form × normalization operation",
+          "inputs": "versioned normalization spec, Unicode/IPA pairs and source identity controls",
+          "limitations": "Retrieval equality is allowed for different identities; identity equivalence needs separate evidence.",
+          "interpretation": "Report separately by applicable strata with denominators; lower discrepancy with adequate coverage is better."
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "name": "Идентификация лексем",
+      "entities": [
+        "Lexeme",
+        "LegacyCarrier",
+        "IdentityCrosswalk"
+      ],
+      "root_causes": [
+        "R01",
+        "R08",
+        "R13"
+      ],
+      "error_classes": [
+        8,
+        21
+      ],
+      "default_unit": "pair of scoped source records",
+      "required_inputs": "independently aligned dictionary entries, POS, lemma, inflection and historical identity",
+      "limitations": "Do not use graphical ID as truth; absence of alignment is unknown.",
+      "metrics": [
+        {
+          "id": "03.01",
+          "name": "Точность и полнота идентичности",
+          "formula": "pairs",
+          "reference_answer": "Same lexical lemma versus distinct lexemes.",
+          "unit": "pair of scoped source records",
+          "inputs": "independently aligned dictionary entries, POS, lemma, inflection and historical identity",
+          "limitations": "Do not use graphical ID as truth; absence of alignment is unknown.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "03.02",
+          "name": "Потери/слияния ID",
+          "formula": "count",
+          "reference_answer": "All previous confirmed IDs preserved or explicitly scoped crosswalk; wrong splits/merges.",
+          "unit": "pair of scoped source records",
+          "inputs": "independently aligned dictionary entries, POS, lemma, inflection and historical identity",
+          "limitations": "Do not use graphical ID as truth; absence of alignment is unknown.",
+          "interpretation": "Report separately by applicable strata with denominators; lower is better; no inference beyond measured frame."
+        },
+        {
+          "id": "03.03",
+          "name": "Лемматизация",
+          "formula": "exact",
+          "reference_answer": "Accepted lemma/POS/inflection analyses, including alternatives.",
+          "unit": "pair of scoped source records",
+          "inputs": "independently aligned dictionary entries, POS, lemma, inflection and historical identity",
+          "limitations": "Do not use graphical ID as truth; absence of alignment is unknown.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "name": "Идентификация значений",
+      "entities": [
+        "Sense",
+        "Lexeme",
+        "EtymologyBranch"
+      ],
+      "root_causes": [
+        "R01",
+        "R04",
+        "R08"
+      ],
+      "error_classes": [
+        8,
+        9,
+        10,
+        21
+      ],
+      "default_unit": "lexeme × source sense or context",
+      "required_inputs": "source sense inventory, aligned senses and contexts, independent scoped sense labels",
+      "limitations": "Polysemy may overlap; unknown sense attribution cannot become exact IPM or a negative.",
+      "metrics": [
+        {
+          "id": "04.01",
+          "name": "Соответствие значения",
+          "formula": "alternative",
+          "reference_answer": "Acceptable sense or set of equivalent sense IDs with context.",
+          "unit": "lexeme × source sense or context",
+          "inputs": "source sense inventory, aligned senses and contexts, independent scoped sense labels",
+          "limitations": "Polysemy may overlap; unknown sense attribution cannot become exact IPM or a negative.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "04.02",
+          "name": "Сохранение значений",
+          "formula": "set_PR",
+          "reference_answer": "Known senses and independently checked distinct/merged ones.",
+          "unit": "lexeme × source sense or context",
+          "inputs": "source sense inventory, aligned senses and contexts, independent scoped sense labels",
+          "limitations": "Polysemy may overlap; unknown sense attribution cannot become exact IPM or a negative.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "04.03",
+          "name": "Ложное объединение/разделение значений",
+          "formula": "pairs",
+          "reference_answer": "Judged same/different reading or historical branch.",
+          "unit": "lexeme × source sense or context",
+          "inputs": "source sense inventory, aligned senses and contexts, independent scoped sense labels",
+          "limitations": "Polysemy may overlap; unknown sense attribution cannot become exact IPM or a negative.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "04.04",
+          "name": "Неопределенность значений",
+          "formula": "ratio",
+          "reference_answer": "Unresolved/ambiguous sense decisions / all relevant units.",
+          "unit": "lexeme × source sense or context",
+          "inputs": "source sense inventory, aligned senses and contexts, independent scoped sense labels",
+          "limitations": "Polysemy may overlap; unknown sense attribution cannot become exact IPM or a negative.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "name": "Lexical heads",
+      "entities": [
+        "LexicalHead",
+        "HeadBinding",
+        "Sense",
+        "NationalRealization"
+      ],
+      "root_causes": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R08"
+      ],
+      "error_classes": [
+        3,
+        4,
+        6,
+        7,
+        8,
+        10,
+        16
+      ],
+      "default_unit": "sense × candidate head binding",
+      "required_inputs": "native head/root identifiers, attested sense-specific binding and proof; alias crosswalk",
+      "limitations": "Gold heads not established in original 140; use diagnostic fixtures and independent new annotations.",
+      "metrics": [
+        {
+          "id": "05.01",
+          "name": "Идентичность head",
+          "formula": "pairs",
+          "reference_answer": "Scoped head pairs same/different; branches distinct.",
+          "unit": "sense × candidate head binding",
+          "inputs": "native head/root identifiers, attested sense-specific binding and proof; alias crosswalk",
+          "limitations": "Gold heads not established in original 140; use diagnostic fixtures and independent new annotations.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "05.02",
+          "name": "Привязки к head",
+          "formula": "set_PR",
+          "reference_answer": "Confirmed sense→head→realization bindings, multiple valid bindings allowed.",
+          "unit": "sense × candidate head binding",
+          "inputs": "native head/root identifiers, attested sense-specific binding and proof; alias crosswalk",
+          "limitations": "Gold heads not established in original 140; use diagnostic fixtures and independent new annotations.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "05.03",
+          "name": "Ложные подстрочные heads",
+          "formula": "count",
+          "reference_answer": "Attested invalid fabricated component/head or propagated binding.",
+          "unit": "sense × candidate head binding",
+          "inputs": "native head/root identifiers, attested sense-specific binding and proof; alias crosswalk",
+          "limitations": "Gold heads not established in original 140; use diagnostic fixtures and independent new annotations.",
+          "interpretation": "Report separately by applicable strata with denominators; lower is better; no inference beyond measured frame."
+        },
+        {
+          "id": "05.04",
+          "name": "Покрытие доказательств head",
+          "formula": "ratio",
+          "reference_answer": "Bindings with content-verified source assertions / asserted bindings.",
+          "unit": "sense × candidate head binding",
+          "inputs": "native head/root identifiers, attested sense-specific binding and proof; alias crosswalk",
+          "limitations": "Gold heads not established in original 140; use diagnostic fixtures and independent new annotations.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "name": "Этимология",
+      "entities": [
+        "EtymologyBranch",
+        "Relation",
+        "EvidenceClaim",
+        "HeadBinding"
+      ],
+      "root_causes": [
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "error_classes": [
+        6,
+        7,
+        10,
+        11,
+        12,
+        15,
+        16
+      ],
+      "default_unit": "typed directed relation/path scoped to sense",
+      "required_inputs": "versioned native source records, independently established relation direction and alternative paths",
+      "limitations": "Common ancestor or graph reachability is not evidence for a specific family; preserve unknown direction.",
+      "metrics": [
+        {
+          "id": "06.01",
+          "name": "Типизированные ребра",
+          "formula": "set_PR",
+          "reference_answer": "Source-scoped subject, object, type, direction, historical stage.",
+          "unit": "typed directed relation/path scoped to sense",
+          "inputs": "versioned native source records, independently established relation direction and alternative paths",
+          "limitations": "Common ancestor or graph reachability is not evidence for a specific family; preserve unknown direction.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "06.02",
+          "name": "Корректность направления",
+          "formula": "exact",
+          "reference_answer": "documented direction(s) or specifically unknown.",
+          "unit": "typed directed relation/path scoped to sense",
+          "inputs": "versioned native source records, independently established relation direction and alternative paths",
+          "limitations": "Common ancestor or graph reachability is not evidence for a specific family; preserve unknown direction.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "06.03",
+          "name": "Полный путь и альтернативы",
+          "formula": "alternative",
+          "reference_answer": "Any independently admissible complete directed path; no inventing transitive semantic proof.",
+          "unit": "typed directed relation/path scoped to sense",
+          "inputs": "versioned native source records, independently established relation direction and alternative paths",
+          "limitations": "Common ancestor or graph reachability is not evidence for a specific family; preserve unknown direction.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "06.04",
+          "name": "Ложный перенос по графу",
+          "formula": "count",
+          "reference_answer": "Known invalid inherited bindings or unsupported membership transfer.",
+          "unit": "typed directed relation/path scoped to sense",
+          "inputs": "versioned native source records, independently established relation direction and alternative paths",
+          "limitations": "Common ancestor or graph reachability is not evidence for a specific family; preserve unknown direction.",
+          "interpretation": "Report separately by applicable strata with denominators; lower is better; no inference beyond measured frame."
+        },
+        {
+          "id": "06.05",
+          "name": "Ветви и омонимы",
+          "formula": "pairs",
+          "reference_answer": "Same vs distinct etymological branch.",
+          "unit": "typed directed relation/path scoped to sense",
+          "inputs": "versioned native source records, independently established relation direction and alternative paths",
+          "limitations": "Common ancestor or graph reachability is not evidence for a specific family; preserve unknown direction.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "06.06",
+          "name": "Независимость доказательств",
+          "formula": "exact",
+          "reference_answer": "Correct grouping by upstream source lineage, not file count.",
+          "unit": "typed directed relation/path scoped to sense",
+          "inputs": "versioned native source records, independently established relation direction and alternative paths",
+          "limitations": "Common ancestor or graph reachability is not evidence for a specific family; preserve unknown direction.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "name": "Морфология",
+      "entities": [
+        "LexicalHead",
+        "Relation",
+        "ModelAssignment",
+        "NationalRealization"
+      ],
+      "root_causes": [
+        "R02",
+        "R03",
+        "R11"
+      ],
+      "error_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        15,
+        17,
+        18,
+        19
+      ],
+      "default_unit": "lexeme/sense × analysis",
+      "required_inputs": "audited segmentation, derivational chain, inflection and affix roles",
+      "limitations": "Do not reward correct end decision with wrong derivation; alternatives evaluated separately.",
+      "metrics": [
+        {
+          "id": "07.01",
+          "name": "Точное членение",
+          "formula": "alternative",
+          "reference_answer": "Acceptable complete morpheme spans with typed functional labels.",
+          "unit": "lexeme/sense × analysis",
+          "inputs": "audited segmentation, derivational chain, inflection and affix roles",
+          "limitations": "Do not reward correct end decision with wrong derivation; alternatives evaluated separately.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "07.02",
+          "name": "Границы морфем",
+          "formula": "set_PR",
+          "reference_answer": "Audited boundaries/spans; partial separate from exact.",
+          "unit": "lexeme/sense × analysis",
+          "inputs": "audited segmentation, derivational chain, inflection and affix roles",
+          "limitations": "Do not reward correct end decision with wrong derivation; alternatives evaluated separately.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "07.03",
+          "name": "Деривационные ребра",
+          "formula": "set_PR",
+          "reference_answer": "Typed derivation and inflection edges.",
+          "unit": "lexeme/sense × analysis",
+          "inputs": "audited segmentation, derivational chain, inflection and affix roles",
+          "limitations": "Do not reward correct end decision with wrong derivation; alternatives evaluated separately.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "07.04",
+          "name": "Словоизменение против словообразования",
+          "formula": "exact",
+          "reference_answer": "Correct inflection/derivation/unknown relation.",
+          "unit": "lexeme/sense × analysis",
+          "inputs": "audited segmentation, derivational chain, inflection and affix roles",
+          "limitations": "Do not reward correct end decision with wrong derivation; alternatives evaluated separately.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "07.05",
+          "name": "Выделение аффикса и функции",
+          "formula": "alternative",
+          "reference_answer": "Documented affix and comparable function; wrong functional segmentation separately.",
+          "unit": "lexeme/sense × analysis",
+          "inputs": "audited segmentation, derivational chain, inflection and affix roles",
+          "limitations": "Do not reward correct end decision with wrong derivation; alternatives evaluated separately.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "name": "Семантика",
+      "entities": [
+        "Sense",
+        "EvidenceClaim",
+        "Relation",
+        "Decision"
+      ],
+      "root_causes": [
+        "R04",
+        "R06",
+        "R12"
+      ],
+      "error_classes": [
+        9,
+        10,
+        12,
+        13,
+        14
+      ],
+      "default_unit": "family meaning × lexeme sense × relation hypothesis",
+      "required_inputs": "independent meanings, semantic bridge evidence and competing interpretations",
+      "limitations": "Membership semantic bridge distinct from modern recoverability A; no thematic-only acceptance.",
+      "metrics": [
+        {
+          "id": "08.01",
+          "name": "Доказанность семантического моста",
+          "formula": "exact",
+          "reference_answer": "Valid/invalid/insufficient/conflict judged against source contents.",
+          "unit": "family meaning × lexeme sense × relation hypothesis",
+          "inputs": "independent meanings, semantic bridge evidence and competing interpretations",
+          "limitations": "Membership semantic bridge distinct from modern recoverability A; no thematic-only acceptance.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "08.02",
+          "name": "Семантические ошибки",
+          "formula": "count",
+          "reference_answer": "Theme-only, synonym-only, inappropriate sense; classified separately.",
+          "unit": "family meaning × lexeme sense × relation hypothesis",
+          "inputs": "independent meanings, semantic bridge evidence and competing interpretations",
+          "limitations": "Membership semantic bridge distinct from modern recoverability A; no thematic-only acceptance.",
+          "interpretation": "Report separately by applicable strata with denominators; lower is better; no inference beyond measured frame."
+        },
+        {
+          "id": "08.03",
+          "name": "Альтернативный семантический анализ",
+          "formula": "alternative",
+          "reference_answer": "Documented semantic histories; correct alternatives not penalized.",
+          "unit": "family meaning × lexeme sense × relation hypothesis",
+          "inputs": "independent meanings, semantic bridge evidence and competing interpretations",
+          "limitations": "Membership semantic bridge distinct from modern recoverability A; no thematic-only acceptance.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "08.04",
+          "name": "Необоснованная уверенность",
+          "formula": "confidence",
+          "reference_answer": "Probabilities only if architecture genuinely emits calibrated probabilities.",
+          "unit": "family meaning × lexeme sense × relation hypothesis",
+          "inputs": "independent meanings, semantic bridge evidence and competing interpretations",
+          "limitations": "Membership semantic bridge distinct from modern recoverability A; no thematic-only acceptance.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "name": "Обнаружение кандидатов",
+      "entities": [
+        "CandidatePath",
+        "Membership",
+        "NationalRealization",
+        "CoverageCheckpoint"
+      ],
+      "root_causes": [
+        "R07",
+        "R08",
+        "R09",
+        "R13"
+      ],
+      "error_classes": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        10,
+        11,
+        16,
+        21
+      ],
+      "default_unit": "family × sense/head or unresolved source carrier × discovery channel",
+      "required_inputs": "confirmed targets, known representatives, verified realization keys, all candidate paths, completion states",
+      "limitations": "Known-positive recall is not absolute recall; carrier recall and exact sense recall separately. Failed queries are not empty successful searches.",
+      "metrics": [
+        {
+          "id": "09.01",
+          "name": "Recall известных членств",
+          "formula": "ratio",
+          "reference_answer": "Known confirmed targets retrieved / all known confirmed targets in frame.",
+          "unit": "family × sense/head or unresolved source carrier × discovery channel",
+          "inputs": "confirmed targets, known representatives, verified realization keys, all candidate paths, completion states",
+          "limitations": "Known-positive recall is not absolute recall; carrier recall and exact sense recall separately. Failed queries are not empty successful searches.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "09.02",
+          "name": "Recall представителей",
+          "formula": "ratio",
+          "reference_answer": "Known verified representatives retrieved / known representatives.",
+          "unit": "family × sense/head or unresolved source carrier × discovery channel",
+          "inputs": "confirmed targets, known representatives, verified realization keys, all candidate paths, completion states",
+          "limitations": "Known-positive recall is not absolute recall; carrier recall and exact sense recall separately. Failed queries are not empty successful searches.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "09.03",
+          "name": "Recall соответствий",
+          "formula": "ratio",
+          "reference_answer": "Known scoped realization targets retrieved / known scoped realizations.",
+          "unit": "family × sense/head or unresolved source carrier × discovery channel",
+          "inputs": "confirmed targets, known representatives, verified realization keys, all candidate paths, completion states",
+          "limitations": "Known-positive recall is not absolute recall; carrier recall and exact sense recall separately. Failed queries are not empty successful searches.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "09.04",
+          "name": "Recall алломорфов",
+          "formula": "ratio",
+          "reference_answer": "Known independently attested family/language/sense realizations retrieved.",
+          "unit": "family × sense/head or unresolved source carrier × discovery channel",
+          "inputs": "confirmed targets, known representatives, verified realization keys, all candidate paths, completion states",
+          "limitations": "Known-positive recall is not absolute recall; carrier recall and exact sense recall separately. Failed queries are not empty successful searches.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "09.05",
+          "name": "Вклад каналов",
+          "formula": "ratio",
+          "reference_answer": "For exact/fuzzy/morph/etym/semantic/model/other: per-channel recall, union recall, unique contribution |C_c\\union(other)∩G|/|G| and leave-one-out delta.",
+          "unit": "family × sense/head or unresolved source carrier × discovery channel",
+          "inputs": "confirmed targets, known representatives, verified realization keys, all candidate paths, completion states",
+          "limitations": "Known-positive recall is not absolute recall; carrier recall and exact sense recall separately. Failed queries are not empty successful searches.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "09.06",
+          "name": "Нагрузка кандидатов",
+          "formula": "count",
+          "reference_answer": "Unique scoped candidates, unique carriers, paths, duplicates and residual unknown identities.",
+          "unit": "family × sense/head or unresolved source carrier × discovery channel",
+          "inputs": "confirmed targets, known representatives, verified realization keys, all candidate paths, completion states",
+          "limitations": "Known-positive recall is not absolute recall; carrier recall and exact sense recall separately. Failed queries are not empty successful searches.",
+          "interpretation": "Report separately by applicable strata with denominators; lower is better; no inference beyond measured frame."
+        },
+        {
+          "id": "09.07",
+          "name": "Нерелевантные проверенные кандидаты",
+          "formula": "ratio",
+          "reference_answer": "Known rejected candidates / adjudicated candidates; unknown fraction and sample design separately.",
+          "unit": "family × sense/head or unresolved source carrier × discovery channel",
+          "inputs": "confirmed targets, known representatives, verified realization keys, all candidate paths, completion states",
+          "limitations": "Known-positive recall is not absolute recall; carrier recall and exact sense recall separately. Failed queries are not empty successful searches.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "09.08",
+          "name": "Стоимость поиска",
+          "formula": "time",
+          "reference_answer": "Wall/CPU, requests, bytes, memory, cost per query/target.",
+          "unit": "family × sense/head or unresolved source carrier × discovery channel",
+          "inputs": "confirmed targets, known representatives, verified realization keys, all candidate paths, completion states",
+          "limitations": "Known-positive recall is not absolute recall; carrier recall and exact sense recall separately. Failed queries are not empty successful searches.",
+          "interpretation": "Report separately by applicable strata with denominators; lower latency/resource or higher throughput is preferable only at fixed quality and workload."
+        },
+        {
+          "id": "09.09",
+          "name": "Пропуски до подтверждения",
+          "formula": "count",
+          "reference_answer": "Known positives never retrieved, retrieved-only carrier unresolved, retrieved but not confirmed, incomplete search separately.",
+          "unit": "family × sense/head or unresolved source carrier × discovery channel",
+          "inputs": "confirmed targets, known representatives, verified realization keys, all candidate paths, completion states",
+          "limitations": "Known-positive recall is not absolute recall; carrier recall and exact sense recall separately. Failed queries are not empty successful searches.",
+          "interpretation": "Report separately by applicable strata with denominators; lower is better; no inference beyond measured frame."
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Национальные соответствия",
+      "entities": [
+        "NationalRealization",
+        "HeadBinding",
+        "ElementFamily"
+      ],
+      "root_causes": [
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "error_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        16
+      ],
+      "default_unit": "family × language × sense × correspondence",
+      "required_inputs": "verified form/function, segment spans, attested allomorphs and change paths",
+      "limitations": "Each scoped realization separate; no automatic transfer to another word/language. Weak A does not invalidate admissibility.",
+      "metrics": [
+        {
+          "id": "10.01",
+          "name": "Допустимость",
+          "formula": "binary",
+          "reference_answer": "Explicitly admissible vs inadmissible correspondence.",
+          "unit": "family × language × sense × correspondence",
+          "inputs": "verified form/function, segment spans, attested allomorphs and change paths",
+          "limitations": "Each scoped realization separate; no automatic transfer to another word/language. Weak A does not invalidate admissibility.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "10.02",
+          "name": "Точная реализация и границы",
+          "formula": "alternative",
+          "reference_answer": "Complete acceptable scoped form/function/segment; phonological and historical realizations allowed.",
+          "unit": "family × language × sense × correspondence",
+          "inputs": "verified form/function, segment spans, attested allomorphs and change paths",
+          "limitations": "Each scoped realization separate; no automatic transfer to another word/language. Weak A does not invalidate admissibility.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "10.03",
+          "name": "Алломорфы",
+          "formula": "set_PR",
+          "reference_answer": "Adjudicated scoped allomorph occurrences, not arbitrary substrings or family-global labels.",
+          "unit": "family × language × sense × correspondence",
+          "inputs": "verified form/function, segment spans, attested allomorphs and change paths",
+          "limitations": "Each scoped realization separate; no automatic transfer to another word/language. Weak A does not invalidate admissibility.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "10.04",
+          "name": "Неправомерный перенос",
+          "formula": "count",
+          "reference_answer": "Unsupported extension of correspondence across words, senses or languages.",
+          "unit": "family × language × sense × correspondence",
+          "inputs": "verified form/function, segment spans, attested allomorphs and change paths",
+          "limitations": "Each scoped realization separate; no automatic transfer to another word/language. Weak A does not invalidate admissibility.",
+          "interpretation": "Report separately by applicable strata with denominators; lower is better; no inference beyond measured frame."
+        },
+        {
+          "id": "10.05",
+          "name": "Формальная и историческая доказательность",
+          "formula": "exact",
+          "reference_answer": "Correct reason and documented change/function, independent of final membership.",
+          "unit": "family × language × sense × correspondence",
+          "inputs": "verified form/function, segment spans, attested allomorphs and change paths",
+          "limitations": "Each scoped realization separate; no automatic transfer to another word/language. Weak A does not invalidate admissibility.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Членство",
+      "entities": [
+        "Membership",
+        "Decision",
+        "EvidenceClaim"
+      ],
+      "root_causes": [
+        "R02",
+        "R04",
+        "R06",
+        "R08"
+      ],
+      "error_classes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16,
+        21
+      ],
+      "default_unit": "family × scoped sense/head binding/realization",
+      "required_inputs": "adjudicated positive, negative, unresolved and prediction decisions",
+      "limitations": "Deduplicate semantically equivalent accepted paths; evaluate membership proposition once, each alternative path separately. Unreviewed predictions not FP.",
+      "metrics": [
+        {
+          "id": "11.01",
+          "name": "Precision, recall, F1",
+          "formula": "binary",
+          "reference_answer": "Known true/false membership; explicit rejection and abstention separately.",
+          "unit": "family × scoped sense/head binding/realization",
+          "inputs": "adjudicated positive, negative, unresolved and prediction decisions",
+          "limitations": "Deduplicate semantically equivalent accepted paths; evaluate membership proposition once, each alternative path separately. Unreviewed predictions not FP.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "11.02",
+          "name": "Specificity, FPR, balanced accuracy",
+          "formula": "binary",
+          "reference_answer": "Binary inclusion decision on proven negatives, not lexicon complement.",
+          "unit": "family × scoped sense/head binding/realization",
+          "inputs": "adjudicated positive, negative, unresolved and prediction decisions",
+          "limitations": "Deduplicate semantically equivalent accepted paths; evaluate membership proposition once, each alternative path separately. Unreviewed predictions not FP.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "11.03",
+          "name": "Покрытие и воздержание",
+          "formula": "ratio",
+          "reference_answer": "Adjudicated predictions / all confirmed predictions; decisive outputs / judged units; unknown rates.",
+          "unit": "family × scoped sense/head binding/realization",
+          "inputs": "adjudicated positive, negative, unresolved and prediction decisions",
+          "limitations": "Deduplicate semantically equivalent accepted paths; evaluate membership proposition once, each alternative path separately. Unreviewed predictions not FP.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "11.04",
+          "name": "Границы открытой оценки",
+          "formula": "survey",
+          "reference_answer": "Finite-frame partial identification and probability-sampled prediction audit, not global recall.",
+          "unit": "family × scoped sense/head binding/realization",
+          "inputs": "adjudicated positive, negative, unresolved and prediction decisions",
+          "limitations": "Deduplicate semantically equivalent accepted paths; evaluate membership proposition once, each alternative path separately. Unreviewed predictions not FP.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "11.05",
+          "name": "Сквозной пропуск",
+          "formula": "count",
+          "reference_answer": "Known FN split by retrieval miss, wrong decision, unresolved, technical failure.",
+          "unit": "family × scoped sense/head binding/realization",
+          "inputs": "adjudicated positive, negative, unresolved and prediction decisions",
+          "limitations": "Deduplicate semantically equivalent accepted paths; evaluate membership proposition once, each alternative path separately. Unreviewed predictions not FP.",
+          "interpretation": "Report separately by applicable strata with denominators; lower is better; no inference beyond measured frame."
+        },
+        {
+          "id": "11.06",
+          "name": "Уверенность и калибровка",
+          "formula": "confidence",
+          "reference_answer": "Actual probabilities and independently judged labels.",
+          "unit": "family × scoped sense/head binding/realization",
+          "inputs": "adjudicated positive, negative, unresolved and prediction decisions",
+          "limitations": "Deduplicate semantically equivalent accepted paths; evaluate membership proposition once, each alternative path separately. Unreviewed predictions not FP.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "11.07",
+          "name": "Качество объяснения",
+          "formula": "exact",
+          "reference_answer": "Membership and required valid evidence/analysis jointly correct.",
+          "unit": "family × scoped sense/head binding/realization",
+          "inputs": "adjudicated positive, negative, unresolved and prediction decisions",
+          "limitations": "Deduplicate semantically equivalent accepted paths; evaluate membership proposition once, each alternative path separately. Unreviewed predictions not FP.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Структура семей",
+      "entities": [
+        "ElementFamily",
+        "Membership",
+        "IdentityCrosswalk",
+        "Relation"
+      ],
+      "root_causes": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R08",
+        "R13"
+      ],
+      "error_classes": [
+        8,
+        10,
+        12,
+        16,
+        21
+      ],
+      "default_unit": "family × known membership set or scoped family pair",
+      "required_inputs": "aligned normative IDs, overlapping membership incidences, explicit same/different family decisions",
+      "limitations": "Do not use partition-only clustering metrics. Same sense in several families permitted. Jaccard only adjudicated/closed frame; unknown bounds separate.",
+      "metrics": [
+        {
+          "id": "12.01",
+          "name": "Состав семьи",
+          "formula": "set_PR",
+          "reference_answer": "Known memberships per family; Jaccard and precision/recall, FP/FN.",
+          "unit": "family × known membership set or scoped family pair",
+          "inputs": "aligned normative IDs, overlapping membership incidences, explicit same/different family decisions",
+          "limitations": "Do not use partition-only clustering metrics. Same sense in several families permitted. Jaccard only adjudicated/closed frame; unknown bounds separate.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "12.02",
+          "name": "Ложное объединение семей",
+          "formula": "count",
+          "reference_answer": "Explicit incompatible normative families merged or evidence crossed, not shared member alone.",
+          "unit": "family × known membership set or scoped family pair",
+          "inputs": "aligned normative IDs, overlapping membership incidences, explicit same/different family decisions",
+          "limitations": "Do not use partition-only clustering metrics. Same sense in several families permitted. Jaccard only adjudicated/closed frame; unknown bounds separate.",
+          "interpretation": "Report separately by applicable strata with denominators; lower is better; no inference beyond measured frame."
+        },
+        {
+          "id": "12.03",
+          "name": "Необоснованное разделение",
+          "formula": "count",
+          "reference_answer": "One proven normative family fragmented across technical IDs without canonical alias mapping.",
+          "unit": "family × known membership set or scoped family pair",
+          "inputs": "aligned normative IDs, overlapping membership incidences, explicit same/different family decisions",
+          "limitations": "Do not use partition-only clustering metrics. Same sense in several families permitted. Jaccard only adjudicated/closed frame; unknown bounds separate.",
+          "interpretation": "Report separately by applicable strata with denominators; lower is better; no inference beyond measured frame."
+        },
+        {
+          "id": "12.04",
+          "name": "Сохранность многопринадлежности",
+          "formula": "ratio",
+          "reference_answer": "All independently proven distinct family incidences preserved.",
+          "unit": "family × known membership set or scoped family pair",
+          "inputs": "aligned normative IDs, overlapping membership incidences, explicit same/different family decisions",
+          "limitations": "Do not use partition-only clustering metrics. Same sense in several families permitted. Jaccard only adjudicated/closed frame; unknown bounds separate.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "12.05",
+          "name": "Сохранность чтений, соответствий и путей",
+          "formula": "set_PR",
+          "reference_answer": "Known scoped sense, realization and proven path/alternative sets; each task reported separately.",
+          "unit": "family × known membership set or scoped family pair",
+          "inputs": "aligned normative IDs, overlapping membership incidences, explicit same/different family decisions",
+          "limitations": "Do not use partition-only clustering metrics. Same sense in several families permitted. Jaccard only adjudicated/closed frame; unknown bounds separate.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "12.06",
+          "name": "Ложные пустые/необследованные семьи",
+          "formula": "count",
+          "reference_answer": "Known members lost, unknown/failed fetch marked empty, arbitrary family elimination.",
+          "unit": "family × known membership set or scoped family pair",
+          "inputs": "aligned normative IDs, overlapping membership incidences, explicit same/different family decisions",
+          "limitations": "Do not use partition-only clustering metrics. Same sense in several families permitted. Jaccard only adjudicated/closed frame; unknown bounds separate.",
+          "interpretation": "Report separately by applicable strata with denominators; lower is better; no inference beyond measured frame."
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "Словообразовательные модели",
+      "entities": [
+        "Model",
+        "ModelAssignment",
+        "Membership"
+      ],
+      "root_causes": [
+        "R08",
+        "R11"
+      ],
+      "error_classes": [
+        5,
+        15,
+        17,
+        18,
+        19
+      ],
+      "default_unit": "family × language × confirmed membership/derivation path",
+      "required_inputs": "independently proved first significant derivational node/function and root prefix, validated aliases",
+      "limitations": "Model identity is semantic structure, not technical ID; allow documented alternative analyses; later suffix/inflection not new model.",
+      "metrics": [
+        {
+          "id": "13.01",
+          "name": "Покрытие моделей",
+          "formula": "set_PR",
+          "reference_answer": "Canonical model signatures with confirmed chains; exact reference only closed frame.",
+          "unit": "family × language × confirmed membership/derivation path",
+          "inputs": "independently proved first significant derivational node/function and root prefix, validated aliases",
+          "limitations": "Model identity is semantic structure, not technical ID; allow documented alternative analyses; later suffix/inflection not new model.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "13.02",
+          "name": "Правильность распределения",
+          "formula": "alternative",
+          "reference_answer": "Admissible model assignment(s) for each scoped derivation.",
+          "unit": "family × language × confirmed membership/derivation path",
+          "inputs": "independently proved first significant derivational node/function and root prefix, validated aliases",
+          "limitations": "Model identity is semantic structure, not technical ID; allow documented alternative analyses; later suffix/inflection not new model.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "13.03",
+          "name": "Слияние и дробление моделей",
+          "formula": "pairs",
+          "reference_answer": "Explicit same/different first-model pairs; FP same=merge, FN same=split.",
+          "unit": "family × language × confirmed membership/derivation path",
+          "inputs": "independently proved first significant derivational node/function and root prefix, validated aliases",
+          "limitations": "Model identity is semantic structure, not technical ID; allow documented alternative analyses; later suffix/inflection not new model.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "13.04",
+          "name": "Повторы в расчётной выборке",
+          "formula": "count",
+          "reference_answer": "Repeated canonical models in same family/language calculation sample.",
+          "unit": "family × language × confirmed membership/derivation path",
+          "inputs": "independently proved first significant derivational node/function and root prefix, validated aliases",
+          "limitations": "Model identity is semantic structure, not technical ID; allow documented alternative analyses; later suffix/inflection not new model.",
+          "interpretation": "Report separately by applicable strata with denominators; lower is better; no inference beyond measured frame."
+        },
+        {
+          "id": "13.05",
+          "name": "Модель на неверном членстве",
+          "formula": "count",
+          "reference_answer": "Model assigned as confirmed despite unresolved/rejected member.",
+          "unit": "family × language × confirmed membership/derivation path",
+          "inputs": "independently proved first significant derivational node/function and root prefix, validated aliases",
+          "limitations": "Model identity is semantic structure, not technical ID; allow documented alternative analyses; later suffix/inflection not new model.",
+          "interpretation": "Report separately by applicable strata with denominators; lower is better; no inference beyond measured frame."
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Представители моделей",
+      "entities": [
+        "ModelAssignment",
+        "FrequencyObservation",
+        "ScoreSnapshot",
+        "CalculationSample"
+      ],
+      "root_causes": [
+        "R08",
+        "R10",
+        "R11"
+      ],
+      "error_classes": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "default_unit": "family × language × canonical model",
+      "required_inputs": "complete confirmed derivative set and comparable sense-scoped frequency intervals",
+      "limitations": "Pairwise rank is not global representative. Unknown overlapping intervals require possible winner set; no single correct answer invented.",
+      "metrics": [
+        {
+          "id": "14.01",
+          "name": "Правильный представитель",
+          "formula": "exact",
+          "reference_answer": "Unique highest-F confirmed member when complete and strictly dominant; exact ties acceptable unless normative tie rule specified.",
+          "unit": "family × language × canonical model",
+          "inputs": "complete confirmed derivative set and comparable sense-scoped frequency intervals",
+          "limitations": "Pairwise rank is not global representative. Unknown overlapping intervals require possible winner set; no single correct answer invented.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "14.02",
+          "name": "Возможные представители",
+          "formula": "set_PR",
+          "reference_answer": "All feasible winners under joint constraints; interval overlap gives conservative possible set.",
+          "unit": "family × language × canonical model",
+          "inputs": "complete confirmed derivative set and comparable sense-scoped frequency intervals",
+          "limitations": "Pairwise rank is not global representative. Unknown overlapping intervals require possible winner set; no single correct answer invented.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "14.03",
+          "name": "Доказанное сожаление F",
+          "formula": "interval",
+          "reference_answer": "For selected j, lower regret=max(0,max_i L_i-U_j), upper=max(0,max_{i≠j} U_i-L_j); require complete pool, eligible members only.",
+          "unit": "family × language × canonical model",
+          "inputs": "complete confirmed derivative set and comparable sense-scoped frequency intervals",
+          "limitations": "Pairwise rank is not global representative. Unknown overlapping intervals require possible winner set; no single correct answer invented.",
+          "interpretation": "Report separately by applicable strata with denominators; lower discrepancy with adequate coverage is better."
+        },
+        {
+          "id": "14.04",
+          "name": "Неправомерная замена",
+          "formula": "count",
+          "reference_answer": "Selecting unconfirmed/strictly dominated member, stale frequency or false unique winner.",
+          "unit": "family × language × canonical model",
+          "inputs": "complete confirmed derivative set and comparable sense-scoped frequency intervals",
+          "limitations": "Pairwise rank is not global representative. Unknown overlapping intervals require possible winner set; no single correct answer invented.",
+          "interpretation": "Report separately by applicable strata with denominators; lower is better; no inference beyond measured frame."
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "Частотность",
+      "entities": [
+        "FrequencyObservation",
+        "SourceRevision",
+        "ScoreSnapshot"
+      ],
+      "root_causes": [
+        "R01",
+        "R05",
+        "R09",
+        "R10"
+      ],
+      "error_classes": [
+        8,
+        21
+      ],
+      "default_unit": "source revision × lexeme/sense × frequency observation",
+      "required_inputs": "all 23 locked corpus lists, lookup scope, cutoff, category, raw IPM, independent recomputation",
+      "limitations": "Frequency by spelling not sense. Unavailable source ≠ complete zero; separate corpus data defects from engine defects.",
+      "metrics": [
+        {
+          "id": "15.01",
+          "name": "Совпадение лемм и значений",
+          "formula": "exact",
+          "reference_answer": "Correct source key and lexical/sense attribution or explicit ambiguity.",
+          "unit": "source revision × lexeme/sense × frequency observation",
+          "inputs": "all 23 locked corpus lists, lookup scope, cutoff, category, raw IPM, independent recomputation",
+          "limitations": "Frequency by spelling not sense. Unavailable source ≠ complete zero; separate corpus data defects from engine defects.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "15.02",
+          "name": "IPM по источнику",
+          "formula": "numeric",
+          "reference_answer": "Exact source IPM, point only when same scope.",
+          "unit": "source revision × lexeme/sense × frequency observation",
+          "inputs": "all 23 locked corpus lists, lookup scope, cutoff, category, raw IPM, independent recomputation",
+          "limitations": "Frequency by spelling not sense. Unavailable source ≠ complete zero; separate corpus data defects from engine defects.",
+          "interpretation": "Report separately by applicable strata with denominators; lower discrepancy with adequate coverage is better."
+        },
+        {
+          "id": "15.03",
+          "name": "Статус отсутствия",
+          "formula": "exact",
+          "reference_answer": "present/complete_absent/truncated/unavailable/ambiguous; intervals and raw lookup evidence.",
+          "unit": "source revision × lexeme/sense × frequency observation",
+          "inputs": "all 23 locked corpus lists, lookup scope, cutoff, category, raw IPM, independent recomputation",
+          "limitations": "Frequency by spelling not sense. Unavailable source ≠ complete zero; separate corpus data defects from engine defects.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "15.04",
+          "name": "Интервалы IPM",
+          "formula": "interval",
+          "reference_answer": "Bounds from locked cutoff or explicit unknown; no false precision.",
+          "unit": "source revision × lexeme/sense × frequency observation",
+          "inputs": "all 23 locked corpus lists, lookup scope, cutoff, category, raw IPM, independent recomputation",
+          "limitations": "Frequency by spelling not sense. Unavailable source ≠ complete zero; separate corpus data defects from engine defects.",
+          "interpretation": "Report separately by applicable strata with denominators; lower discrepancy with adequate coverage is better."
+        },
+        {
+          "id": "15.05",
+          "name": "Категории и веса",
+          "formula": "exact",
+          "reference_answer": "Approved source-category map, renormalize only structurally absent language category.",
+          "unit": "source revision × lexeme/sense × frequency observation",
+          "inputs": "all 23 locked corpus lists, lookup scope, cutoff, category, raw IPM, independent recomputation",
+          "limitations": "Frequency by spelling not sense. Unavailable source ≠ complete zero; separate corpus data defects from engine defects.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "15.06",
+          "name": "Средний IPM категории",
+          "formula": "numeric",
+          "reference_answer": "Mean of all approved lists per category incl observed zero, uncertainty propagated.",
+          "unit": "source revision × lexeme/sense × frequency observation",
+          "inputs": "all 23 locked corpus lists, lookup scope, cutoff, category, raw IPM, independent recomputation",
+          "limitations": "Frequency by spelling not sense. Unavailable source ≠ complete zero; separate corpus data defects from engine defects.",
+          "interpretation": "Report separately by applicable strata with denominators; lower discrepancy with adequate coverage is better."
+        },
+        {
+          "id": "15.07",
+          "name": "Преобразование и итог F",
+          "formula": "numeric",
+          "reference_answer": "F_category=min(100,100 log10(1+meanIPM)/log10(301)); weighted by category; full precision.",
+          "unit": "source revision × lexeme/sense × frequency observation",
+          "inputs": "all 23 locked corpus lists, lookup scope, cutoff, category, raw IPM, independent recomputation",
+          "limitations": "Frequency by spelling not sense. Unavailable source ≠ complete zero; separate corpus data defects from engine defects.",
+          "interpretation": "Report separately by applicable strata with denominators; lower discrepancy with adequate coverage is better."
+        },
+        {
+          "id": "15.08",
+          "name": "Границы F",
+          "formula": "interval",
+          "reference_answer": "Monotone propagation through mean, F and category weights.",
+          "unit": "source revision × lexeme/sense × frequency observation",
+          "inputs": "all 23 locked corpus lists, lookup scope, cutoff, category, raw IPM, independent recomputation",
+          "limitations": "Frequency by spelling not sense. Unavailable source ≠ complete zero; separate corpus data defects from engine defects.",
+          "interpretation": "Report separately by applicable strata with denominators; lower discrepancy with adequate coverage is better."
+        },
+        {
+          "id": "15.09",
+          "name": "Аффиксные суммы",
+          "formula": "numeric",
+          "reference_answer": "First sum selected distinct lemmas in each source, mean sums within category, transform then weight; separate weighted IPM sum.",
+          "unit": "source revision × lexeme/sense × frequency observation",
+          "inputs": "all 23 locked corpus lists, lookup scope, cutoff, category, raw IPM, independent recomputation",
+          "limitations": "Frequency by spelling not sense. Unavailable source ≠ complete zero; separate corpus data defects from engine defects.",
+          "interpretation": "Report separately by applicable strata with denominators; lower discrepancy with adequate coverage is better."
+        },
+        {
+          "id": "15.10",
+          "name": "Потери и загрязнение списка",
+          "formula": "count",
+          "reference_answer": "Duplicates, artifacts, scope/case collisions, incorrect zero, source missing; data vs engine labels.",
+          "unit": "source revision × lexeme/sense × frequency observation",
+          "inputs": "all 23 locked corpus lists, lookup scope, cutoff, category, raw IPM, independent recomputation",
+          "limitations": "Frequency by spelling not sense. Unavailable source ≠ complete zero; separate corpus data defects from engine defects.",
+          "interpretation": "Report separately by applicable strata with denominators; lower is better; no inference beyond measured frame."
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Ассоциативность",
+      "entities": [
+        "ScoreSnapshot",
+        "FrequencyObservation",
+        "NationalRealization",
+        "ElementFamily"
+      ],
+      "root_causes": [
+        "R10",
+        "R12"
+      ],
+      "error_classes": [
+        9,
+        12,
+        13,
+        14
+      ],
+      "default_unit": "family × language × confirmed derivative/element",
+      "required_inputs": "methodology version, fixed input values, two independent model requests, later independent human ratings",
+      "limitations": "A=Di, Pr/Sh explanations only. Model agreement is not empirical truth. No human A gold available.",
+      "metrics": [
+        {
+          "id": "16.01",
+          "name": "Формальная близость",
+          "formula": "numeric",
+          "reference_answer": "Ordinary edit distance and normative phonetic/graphic oracle only where applicable; not membership proof.",
+          "unit": "family × language × confirmed derivative/element",
+          "inputs": "methodology version, fixed input values, two independent model requests, later independent human ratings",
+          "limitations": "A=Di, Pr/Sh explanations only. Model agreement is not empirical truth. No human A gold available.",
+          "interpretation": "Report separately by applicable strata with denominators; lower discrepancy with adequate coverage is better."
+        },
+        {
+          "id": "16.02",
+          "name": "Расчёт A, P",
+          "formula": "numeric",
+          "reference_answer": "A=primary Di, P=F*A/100; exact arithmetic and valid input ranges.",
+          "unit": "family × language × confirmed derivative/element",
+          "inputs": "methodology version, fixed input values, two independent model requests, later independent human ratings",
+          "limitations": "A=Di, Pr/Sh explanations only. Model agreement is not empirical truth. No human A gold available.",
+          "interpretation": "Report separately by applicable strata with denominators; lower discrepancy with adequate coverage is better."
+        },
+        {
+          "id": "16.03",
+          "name": "Диапазоны A/P",
+          "formula": "interval",
+          "reference_answer": "Min/max Di across independent requests; no review -> [0,100], preliminary; P bounds products of nonnegative endpoints.",
+          "unit": "family × language × confirmed derivative/element",
+          "inputs": "methodology version, fixed input values, two independent model requests, later independent human ratings",
+          "limitations": "A=Di, Pr/Sh explanations only. Model agreement is not empirical truth. No human A gold available.",
+          "interpretation": "Report separately by applicable strata with denominators; lower discrepancy with adequate coverage is better."
+        },
+        {
+          "id": "16.04",
+          "name": "Эмпирическая восстановимость",
+          "formula": "agreement",
+          "reference_answer": "Human ratings anchored 0/25/50/75/100, language/participant repeated measures; separate understanding task.",
+          "unit": "family × language × confirmed derivative/element",
+          "inputs": "methodology version, fixed input values, two independent model requests, later independent human ratings",
+          "limitations": "A=Di, Pr/Sh explanations only. Model agreement is not empirical truth. No human A gold available.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "16.05",
+          "name": "Ошибка A относительно людей",
+          "formula": "numeric",
+          "reference_answer": "Independent adjudicated ordinal/point ratings only, MAE/bias/ordinal distance, not other model as truth.",
+          "unit": "family × language × confirmed derivative/element",
+          "inputs": "methodology version, fixed input values, two independent model requests, later independent human ratings",
+          "limitations": "A=Di, Pr/Sh explanations only. Model agreement is not empirical truth. No human A gold available.",
+          "interpretation": "Report separately by applicable strata with denominators; lower discrepancy with adequate coverage is better."
+        },
+        {
+          "id": "16.06",
+          "name": "Итоговые показатели и охват",
+          "formula": "numeric",
+          "reference_answer": "Weighted FA_r/FA_p (FAv where applicable), same-derivative Abar, Fa, C and represented set; joint scenarios.",
+          "unit": "family × language × confirmed derivative/element",
+          "inputs": "methodology version, fixed input values, two independent model requests, later independent human ratings",
+          "limitations": "A=Di, Pr/Sh explanations only. Model agreement is not empirical truth. No human A gold available.",
+          "interpretation": "Report separately by applicable strata with denominators; lower discrepancy with adequate coverage is better."
+        },
+        {
+          "id": "16.07",
+          "name": "Решение о принятии элемента",
+          "formula": "exact",
+          "reference_answer": "Route-specific normative criteria, pass/fail/preliminary/unknown; not family existence.",
+          "unit": "family × language × confirmed derivative/element",
+          "inputs": "methodology version, fixed input values, two independent model requests, later independent human ratings",
+          "limitations": "A=Di, Pr/Sh explanations only. Model agreement is not empirical truth. No human A gold available.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "16.08",
+          "name": "Согласие двух запросов",
+          "formula": "agreement",
+          "reference_answer": "Di differences and rationale disagreement, not human reliability or confidence interval.",
+          "unit": "family × language × confirmed derivative/element",
+          "inputs": "methodology version, fixed input values, two independent model requests, later independent human ratings",
+          "limitations": "A=Di, Pr/Sh explanations only. Model agreement is not empirical truth. No human A gold available.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "Расчётная выборка",
+      "entities": [
+        "CalculationSample",
+        "Model",
+        "ScoreSnapshot",
+        "CoverageCheckpoint"
+      ],
+      "root_causes": [
+        "R07",
+        "R09",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "error_classes": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "default_unit": "family × language × calculation route",
+      "required_inputs": "confirmed model candidates, F/A/P bounds, normative tie rules, completion proof",
+      "limitations": "Representatives max F then top-five by P for roots/prepositions; affixes frequency route; no arbitrary tie order or early stop.",
+      "metrics": [
+        {
+          "id": "17.01",
+          "name": "Совпадение выбранных моделей",
+          "formula": "set_PR",
+          "reference_answer": "Certified top-k set or admissible alternatives; unknown rank not failure by itself.",
+          "unit": "family × language × calculation route",
+          "inputs": "confirmed model candidates, F/A/P bounds, normative tie rules, completion proof",
+          "limitations": "Representatives max F then top-five by P for roots/prepositions; affixes frequency route; no arbitrary tie order or early stop.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "17.02",
+          "name": "Полнота значимых моделей",
+          "formula": "ratio",
+          "reference_answer": "Known definitely in top set retrieved / all definitely in top set.",
+          "unit": "family × language × calculation route",
+          "inputs": "confirmed model candidates, F/A/P bounds, normative tie rules, completion proof",
+          "limitations": "Representatives max F then top-five by P for roots/prepositions; affixes frequency route; no arbitrary tie order or early stop.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "17.03",
+          "name": "Порядок",
+          "formula": "pairs",
+          "reference_answer": "Only definitely ordered pairs (strict bounds or known rule); ties no penalty unless normative tie-break.",
+          "unit": "family × language × calculation route",
+          "inputs": "confirmed model candidates, F/A/P bounds, normative tie rules, completion proof",
+          "limitations": "Representatives max F then top-five by P for roots/prepositions; affixes frequency route; no arbitrary tie order or early stop.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "17.04",
+          "name": "Опорный дериват",
+          "formula": "exact",
+          "reference_answer": "Max P, tie higher A then F then alphabetical; P and A from same derivative.",
+          "unit": "family × language × calculation route",
+          "inputs": "confirmed model candidates, F/A/P bounds, normative tie rules, completion proof",
+          "limitations": "Representatives max F then top-five by P for roots/prepositions; affixes frequency route; no arbitrary tie order or early stop.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "17.05",
+          "name": "Повторы и размер",
+          "formula": "count",
+          "reference_answer": "No duplicate canonical model, no >5 where normative; no unsupported selection.",
+          "unit": "family × language × calculation route",
+          "inputs": "confirmed model candidates, F/A/P bounds, normative tie rules, completion proof",
+          "limitations": "Representatives max F then top-five by P for roots/prepositions; affixes frequency route; no arbitrary tie order or early stop.",
+          "interpretation": "Report separately by applicable strata with denominators; lower is better; no inference beyond measured frame."
+        },
+        {
+          "id": "17.06",
+          "name": "Остановка",
+          "formula": "exact",
+          "reference_answer": "Complete enumeration or valid strict bound max remaining F_upper < fifth P_lower; unknown/equality continues; separate affix route.",
+          "unit": "family × language × calculation route",
+          "inputs": "confirmed model candidates, F/A/P bounds, normative tie rules, completion proof",
+          "limitations": "Representatives max F then top-five by P for roots/prepositions; affixes frequency route; no arbitrary tie order or early stop.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "17.07",
+          "name": "Итоговый расчёт",
+          "formula": "numeric",
+          "reference_answer": "Deviation in normative outputs, preserve status/intervals and joint possible scenarios.",
+          "unit": "family × language × calculation route",
+          "inputs": "confirmed model candidates, F/A/P bounds, normative tie rules, completion proof",
+          "limitations": "Representatives max F then top-five by P for roots/prepositions; affixes frequency route; no arbitrary tie order or early stop.",
+          "interpretation": "Report separately by applicable strata with denominators; lower discrepancy with adequate coverage is better."
+        },
+        {
+          "id": "17.08",
+          "name": "Ошибочная окончательность",
+          "formula": "count",
+          "reference_answer": "Final decision despite unresolved influential score/coverage/source/search.",
+          "unit": "family × language × calculation route",
+          "inputs": "confirmed model candidates, F/A/P bounds, normative tie rules, completion proof",
+          "limitations": "Representatives max F then top-five by P for roots/prepositions; affixes frequency route; no arbitrary tie order or early stop.",
+          "interpretation": "Report separately by applicable strata with denominators; lower is better; no inference beyond measured frame."
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "name": "Калькулятор",
+      "entities": [
+        "CalculationSample",
+        "ScoreSnapshot",
+        "ReleaseManifest"
+      ],
+      "root_causes": [
+        "R07",
+        "R09",
+        "R12",
+        "R13"
+      ],
+      "error_classes": [],
+      "default_unit": "versioned request × response field × route",
+      "required_inputs": "API/UI/CLI fixtures, same frozen index and oracle, error and fallback logs",
+      "limitations": "Do not use legacy calculator as truth; compare oracle and production adapter only on same lock.",
+      "metrics": [
+        {
+          "id": "18.01",
+          "name": "Паритет результата",
+          "formula": "exact",
+          "reference_answer": "Same family, sense scope, model representatives, output, evidence and status in API/UI/CLI.",
+          "unit": "versioned request × response field × route",
+          "inputs": "API/UI/CLI fixtures, same frozen index and oracle, error and fallback logs",
+          "limitations": "Do not use legacy calculator as truth; compare oracle and production adapter only on same lock.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "18.02",
+          "name": "Вычислительный паритет",
+          "formula": "numeric",
+          "reference_answer": "Same unrounded outputs as normative oracle.",
+          "unit": "versioned request × response field × route",
+          "inputs": "API/UI/CLI fixtures, same frozen index and oracle, error and fallback logs",
+          "limitations": "Do not use legacy calculator as truth; compare oracle and production adapter only on same lock.",
+          "interpretation": "Report separately by applicable strata with denominators; lower discrepancy with adequate coverage is better."
+        },
+        {
+          "id": "18.03",
+          "name": "Обработка ошибок",
+          "formula": "exact",
+          "reference_answer": "No-data, unavailable source, incomplete index, ambiguous alias and timeout distinct.",
+          "unit": "versioned request × response field × route",
+          "inputs": "API/UI/CLI fixtures, same frozen index and oracle, error and fallback logs",
+          "limitations": "Do not use legacy calculator as truth; compare oracle and production adapter only on same lock.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "18.04",
+          "name": "Отображение доказательств и неопределенности",
+          "formula": "exact",
+          "reference_answer": "Source and interval/status preserved, no automatic false finalization.",
+          "unit": "versioned request × response field × route",
+          "inputs": "API/UI/CLI fixtures, same frozen index and oracle, error and fallback logs",
+          "limitations": "Do not use legacy calculator as truth; compare oracle and production adapter only on same lock.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "18.05",
+          "name": "Задержка и отказ",
+          "formula": "time",
+          "reference_answer": "Cold/warm latency, p50/p95/p99, errors/timeouts, no silent fallback.",
+          "unit": "versioned request × response field × route",
+          "inputs": "API/UI/CLI fixtures, same frozen index and oracle, error and fallback logs",
+          "limitations": "Do not use legacy calculator as truth; compare oracle and production adapter only on same lock.",
+          "interpretation": "Report separately by applicable strata with denominators; lower latency/resource or higher throughput is preferable only at fixed quality and workload."
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "name": "Производительность",
+      "entities": [
+        "CoverageCheckpoint",
+        "ReleaseManifest"
+      ],
+      "root_causes": [
+        "R07",
+        "R09",
+        "R13"
+      ],
+      "error_classes": [],
+      "default_unit": "workload × environment × run",
+      "required_inputs": "pinned hardware, OS/runtime, data/code/cache lock, workload and repeated traces",
+      "limitations": "Fixed complete workload, record missing outputs and failed runs, no faster by deleting data.",
+      "metrics": [
+        {
+          "id": "19.01",
+          "name": "Полная сборка и обновление",
+          "formula": "time",
+          "reference_answer": "Wall, CPU, throughput records/sec, update delta size and full build parity.",
+          "unit": "workload × environment × run",
+          "inputs": "pinned hardware, OS/runtime, data/code/cache lock, workload and repeated traces",
+          "limitations": "Fixed complete workload, record missing outputs and failed runs, no faster by deleting data.",
+          "interpretation": "Report separately by applicable strata with denominators; lower latency/resource or higher throughput is preferable only at fixed quality and workload."
+        },
+        {
+          "id": "19.02",
+          "name": "Поиск и калькулятор",
+          "formula": "time",
+          "reference_answer": "Cold/warm and concurrent query latency distributions and throughput.",
+          "unit": "workload × environment × run",
+          "inputs": "pinned hardware, OS/runtime, data/code/cache lock, workload and repeated traces",
+          "limitations": "Fixed complete workload, record missing outputs and failed runs, no faster by deleting data.",
+          "interpretation": "Report separately by applicable strata with denominators; lower latency/resource or higher throughput is preferable only at fixed quality and workload."
+        },
+        {
+          "id": "19.03",
+          "name": "Память/диск/передача",
+          "formula": "time",
+          "reference_answer": "Peak process tree RSS, disk/temporary and compressed artifact bytes, I/O.",
+          "unit": "workload × environment × run",
+          "inputs": "pinned hardware, OS/runtime, data/code/cache lock, workload and repeated traces",
+          "limitations": "Fixed complete workload, record missing outputs and failed runs, no faster by deleting data.",
+          "interpretation": "Report separately by applicable strata with denominators; lower latency/resource or higher throughput is preferable only at fixed quality and workload."
+        },
+        {
+          "id": "19.04",
+          "name": "Кеш",
+          "formula": "ratio",
+          "reference_answer": "Hits / eligible requests; cold vs warm speed, false/stale hit count separately.",
+          "unit": "workload × environment × run",
+          "inputs": "pinned hardware, OS/runtime, data/code/cache lock, workload and repeated traces",
+          "limitations": "Fixed complete workload, record missing outputs and failed runs, no faster by deleting data.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "19.05",
+          "name": "Восстановление",
+          "formula": "time",
+          "reference_answer": "Time to resume after controlled interruption, repeated work, final hash parity.",
+          "unit": "workload × environment × run",
+          "inputs": "pinned hardware, OS/runtime, data/code/cache lock, workload and repeated traces",
+          "limitations": "Fixed complete workload, record missing outputs and failed runs, no faster by deleting data.",
+          "interpretation": "Report separately by applicable strata with denominators; lower latency/resource or higher throughput is preferable only at fixed quality and workload."
+        },
+        {
+          "id": "19.06",
+          "name": "Стоимость",
+          "formula": "time",
+          "reference_answer": "CPU-hours, GPU-hours if used, external tokens/requests and actual billed currency with date; unknown price null.",
+          "unit": "workload × environment × run",
+          "inputs": "pinned hardware, OS/runtime, data/code/cache lock, workload and repeated traces",
+          "limitations": "Fixed complete workload, record missing outputs and failed runs, no faster by deleting data.",
+          "interpretation": "Report separately by applicable strata with denominators; lower latency/resource or higher throughput is preferable only at fixed quality and workload."
+        },
+        {
+          "id": "19.07",
+          "name": "Масштаб",
+          "formula": "time",
+          "reference_answer": "Measured multiple source/family sizes; fitted curve with residuals and uncertainty, extrapolation labeled prediction.",
+          "unit": "workload × environment × run",
+          "inputs": "pinned hardware, OS/runtime, data/code/cache lock, workload and repeated traces",
+          "limitations": "Fixed complete workload, record missing outputs and failed runs, no faster by deleting data.",
+          "interpretation": "Report separately by applicable strata with denominators; lower latency/resource or higher throughput is preferable only at fixed quality and workload."
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "Воспроизводимость",
+      "entities": [
+        "SourceRevision",
+        "CoverageCheckpoint",
+        "IdentityCrosswalk",
+        "ReleaseManifest",
+        "Decision"
+      ],
+      "root_causes": [
+        "R05",
+        "R08",
+        "R13"
+      ],
+      "error_classes": [],
+      "default_unit": "locked build/run/rollback × declared artifact",
+      "required_inputs": "source-lock, code/config/seed/env/prompt/cache versions, output manifest, interruption fixtures",
+      "limitations": "LLM nondeterminism separated from deterministic replay of frozen responses; no silent substitutions.",
+      "metrics": [
+        {
+          "id": "20.01",
+          "name": "Повторная сборка",
+          "formula": "hash",
+          "reference_answer": "Identical canonical payload and sorted stable ID hashes.",
+          "unit": "locked build/run/rollback × declared artifact",
+          "inputs": "source-lock, code/config/seed/env/prompt/cache versions, output manifest, interruption fixtures",
+          "limitations": "LLM nondeterminism separated from deterministic replay of frozen responses; no silent substitutions.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "20.02",
+          "name": "Перестановки и resume",
+          "formula": "hash",
+          "reference_answer": "Permuted inputs and checkpoint/resume produce identical semantic payload.",
+          "unit": "locked build/run/rollback × declared artifact",
+          "inputs": "source-lock, code/config/seed/env/prompt/cache versions, output manifest, interruption fixtures",
+          "limitations": "LLM nondeterminism separated from deterministic replay of frozen responses; no silent substitutions.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "20.03",
+          "name": "Сохранность истории",
+          "formula": "count",
+          "reference_answer": "Lost stable IDs, aliases, evidence, bans, independent decisions or rollback links.",
+          "unit": "locked build/run/rollback × declared artifact",
+          "inputs": "source-lock, code/config/seed/env/prompt/cache versions, output manifest, interruption fixtures",
+          "limitations": "LLM nondeterminism separated from deterministic replay of frozen responses; no silent substitutions.",
+          "interpretation": "Report separately by applicable strata with denominators; lower is better; no inference beyond measured frame."
+        },
+        {
+          "id": "20.04",
+          "name": "Утечка",
+          "formula": "count",
+          "reference_answer": "Confirmed cross-split answer exposure, invalid split/group reuse, sealed label leakage.",
+          "unit": "locked build/run/rollback × declared artifact",
+          "inputs": "source-lock, code/config/seed/env/prompt/cache versions, output manifest, interruption fixtures",
+          "limitations": "LLM nondeterminism separated from deterministic replay of frozen responses; no silent substitutions.",
+          "interpretation": "Report separately by applicable strata with denominators; lower is better; no inference beyond measured frame."
+        },
+        {
+          "id": "20.05",
+          "name": "Фиксация окружения",
+          "formula": "exact",
+          "reference_answer": "All required locks, prompt/model responses, versioned schema and exact CI SHA.",
+          "unit": "locked build/run/rollback × declared artifact",
+          "inputs": "source-lock, code/config/seed/env/prompt/cache versions, output manifest, interruption fixtures",
+          "limitations": "LLM nondeterminism separated from deterministic replay of frozen responses; no silent substitutions.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "20.06",
+          "name": "Rollback",
+          "formula": "hash",
+          "reference_answer": "Restore previous manifest and exact prior semantic output.",
+          "unit": "locked build/run/rollback × declared artifact",
+          "inputs": "source-lock, code/config/seed/env/prompt/cache versions, output manifest, interruption fixtures",
+          "limitations": "LLM nondeterminism separated from deterministic replay of frozen responses; no silent substitutions.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        },
+        {
+          "id": "20.07",
+          "name": "Доказательная полнота",
+          "formula": "ratio",
+          "reference_answer": "Locators and locked native records / asserted claims; separately independently content-verified sufficient proofs / confirmed memberships; unresolved/conflict count.",
+          "unit": "locked build/run/rollback × declared artifact",
+          "inputs": "source-lock, code/config/seed/env/prompt/cache versions, output manifest, interruption fixtures",
+          "limitations": "LLM nondeterminism separated from deterministic replay of frozen responses; no silent substitutions.",
+          "interpretation": "Report separately by applicable strata with denominators; higher agreement/coverage is better; not a universal population estimate."
+        }
+      ]
+    }
+  ],
+  "global_rules": [
+    "Each metric returns value or null, reason, numerator/denominator where applicable, unit/frame/label tier, coverage, group count, strata and uncertainty; no scalar overall score.",
+    "All formulas are measurement definitions, not new normative Interal formulas.",
+    "Independently adjudicated negatives only. Unknown, contradictory, partial, missing and technical errors distinct.",
+    "Reference answer alternatives and ID crosswalk must be independent of evaluated predictions.",
+    "Every derived metric has primary task scope; no mixing membership, identity, correspondence, model, representative or arithmetic denominators."
+  ]
+}
