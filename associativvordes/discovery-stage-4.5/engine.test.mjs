@@ -50,3 +50,14 @@ test("model proposals need attestation; missing evidence is kept, never turned i
  assert.equal(result.candidates.find(x=>x.lemma==="opaque").modelVerification.status,"attested_in_dictionary_and_corpus_inventory");
  assert.equal(result.unresolvedProposals.length,1);assert.equal(result.candidates.find(x=>x.lemma==="invented").observations.length,0);
 });
+
+test("optimized matcher is equivalent to stage 4.4 on exhaustive small variants",()=>{
+ const alphabet=["a","b","é","я","-"];
+ function words(n){if(n===0)return [""];return words(n-1).flatMap(w=>alphabet.map(a=>w+a))}
+ for(const root of ["abab","abéa","яaba","абвгд","abcdef","abcdefghi"]){
+  for(const w of [...words(4),...words(5), "abcde","abcxefghi","éabéa","a\u0301baba","aΣbΣ","abcdefghi"]){
+   const expected=formalCandidates(root,w,"en");
+   for(const mode of ["exact","approximate"])assert.deepEqual(matches(root,w,"en",mode),expected.filter(h=>mode==="exact"?h.distance===0:h.distance>0));
+  }
+ }
+});

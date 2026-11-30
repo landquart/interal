@@ -7,7 +7,7 @@ import {createGunzip,inflateRawSync} from "node:zlib";
 import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {stable,id,normalize} from "../lexical-identity-stage-4.2/identity.mjs";
-import {LANGS,blocks,matches,digest} from "./engine.mjs";
+import {LANGS,blocks,compileMatcher,digest} from "./engine.mjs";
 import {LANGUAGE_SOURCES,CATEGORY_ORDER} from "../js/config-frequency-sources.js";
 import {normalizeLanguageSource} from "../js/language-source-descriptor.js";
 const sha=async path=>{const h=createHash("sha256");for await(const b of createReadStream(path))h.update(b);return h.digest("hex")};
@@ -49,10 +49,11 @@ export function openSource(path){
  const neighbor=db.prepare("SELECT e.payload,r.payload target FROM relations e JOIN records r ON r.id=e.target_id WHERE e.language=? AND e.lemma=? ORDER BY e.id,e.target_id");
  return {fingerprint,receipt,inventory:receipt.inventory,close:()=>db.close(),*search(language,form,mode){
   const b=blocks(form,language,mode);assert.ok(b.length&&b.every(Boolean));
-  const where=b.map(()=>"(instr(search_key,?)>0)").join(" OR ");
+  const where=b.map(()=>"(instr(search_key,?)>0)").join(" OR ")+" OR instr(lemma,'Σ')>0";
+  const matcher=compileMatcher(form,language,mode);
   const query=db.prepare("SELECT lemma FROM words WHERE language=? AND ("+where+") ORDER BY lemma");
   for(const {lemma} of query.iterate(language,...b)){
-   const hits=matches(form,lemma,language,mode);if(hits.length)yield {lemma,hits};
+   const hits=matcher(lemma);if(hits.length)yield {lemma,hits};
   }
  },lookup(language,lemma){return lookup.all(language,nfc(lemma)).map(r=>JSON.parse(r.payload))},
  neighbors(language,lemma){return neighbor.all(language,nfc(lemma)).map(r=>({...JSON.parse(r.payload),target:JSON.parse(r.target)}))}};
@@ -74,7 +75,7 @@ function observation(o,kind){
 }
 async function ingestFrequency(writer,root,inventory){
  for(const language of LANGS)for(const category of CATEGORY_ORDER)for(const raw of LANGUAGE_SOURCES[language][category]??[]){
-  const desc=normalizeLanguageSource(category,raw),path=join(root,desc.fileName),source=language+":"+desc.sourceId;
+  const desc=normalizeLanguageSource(category,raw),path=join(root,language,desc.fileName),source=language+":"+desc.sourceId;
   if(!existsSync(path)){inventory.push({id:source,status:desc.optional?"unavailable_optional":"unavailable_required",reason:"file not present"});continue}
   const bytes=readFileSync(path),revision=createHash("sha256").update(bytes).digest("hex"),data=JSON.parse(bytes.toString("utf8"));
   assert.ok(data&&typeof data==="object"&&!Array.isArray(data),source);
@@ -93,7 +94,7 @@ async function ingestFrequency(writer,root,inventory){
 function ingestStage42(writer,path,inventory){
  const db=new DatabaseSync(path,{readOnly:true});try{
   const receipt=JSON.parse(db.prepare("SELECT value FROM metadata WHERE key='receipt'").get().value);
-  assert.equal(receipt.version,"stage42-corpus-index-v1");assert.equal(receipt.productionChanged,false);assert.equal(receipt.independentTest,false);
+  assert.equal(receipt.version,"stage42-corpus-index-v1");assert.equal(receipt.sourceLockSha256,createHash("sha256").update(readFileSync(new URL("../lexical-identity-stage-4.2/corpus-lock.json",import.meta.url))).digest("hex"));assert.equal(receipt.productionChanged,false);assert.equal(receipt.independentTest,false);
   const counts={};
   for(const r of db.prepare("SELECT source,physical,observation FROM observations ORDER BY source,physical").iterate()){
    const o=JSON.parse(typeof r.observation==="string"?r.observation:inflateRawSync(r.observation).toString("utf8"));

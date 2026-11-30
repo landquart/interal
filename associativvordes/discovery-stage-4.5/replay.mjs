@@ -8,6 +8,7 @@ import {performance} from "node:perf_hooks";
 import {buildPlans} from "./plan.mjs";
 import {discoverFamily,graphProvider,digest,LANGS} from "./engine.mjs";
 import {openSource,mergeSources} from "./source-db.mjs";
+import {openExternalSource} from "./external-source.mjs";
 import {normalize,stable} from "../lexical-identity-stage-4.2/identity.mjs";
 import {formalCandidates} from "../national-correspondence-stage-4.4/search.mjs";
 const json=n=>JSON.parse(readFileSync(new URL(n,import.meta.url)));
@@ -69,9 +70,9 @@ async function writeGzip(path,result){
  for(const p of result.unresolvedProposals)await write({kind:"unresolved_proposal",data:p});
  gzip.end();await once(out,"close");renameSync(tmp,path);
 }
-export async function run({dbs,output,nativePath,modelPath}){
+export async function run({dbs,externalDbs=[],output,nativePath,modelPath}){
  const native=nativePath?JSON.parse(readFileSync(nativePath,"utf8")):undefined;
- const source=mergeSources(dbs.map(openSource)),{plans,graph,reviewEvaluator,sourceRegistryFingerprint}=buildPlans(native),provider=graphProvider(graph);
+ const source=mergeSources([...dbs.map(openSource),...externalDbs.map(openExternalSource)]),{plans,graph,reviewEvaluator,sourceRegistryFingerprint}=buildPlans(native),provider=graphProvider(graph);
  const dev=json("../experimental-stage-3.2/reviewed-cases.json");
  assert.ok(dev.rows.every(r=>r.role==="development_diagnostic"));
  const models=modelPath?JSON.parse(readFileSync(modelPath,"utf8")):[];
@@ -105,7 +106,7 @@ export async function run({dbs,output,nativePath,modelPath}){
  return summary;
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
- const opts={dbs:[]};
- for(const a of process.argv.slice(2)){const i=a.indexOf("="),k=a.slice(0,i),v=a.slice(i+1);if(k==="db")opts.dbs.push(v);else if(["output","nativePath","modelPath"].includes(k))opts[k]=v;else throw Error("Unknown option "+k)}
+ const opts={dbs:[],externalDbs:[]};
+ for(const a of process.argv.slice(2)){const i=a.indexOf("="),k=a.slice(0,i),v=a.slice(i+1);if(k==="db")opts.dbs.push(v);else if(k==="externalDb")opts.externalDbs.push(v);else if(["output","nativePath","modelPath"].includes(k))opts[k]=v;else throw Error("Unknown option "+k)}
  await run(opts);
 }

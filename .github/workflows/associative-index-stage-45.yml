@@ -3,6 +3,12 @@ on:
   push:
     branches:
       - 'audit/associative-index-stage-4.5-*'
+  pull_request:
+    branches:
+      - audit/associative-index-stage-4.4-20261130
+    paths:
+      - 'associativvordes/discovery-stage-4.5/**'
+      - '.github/workflows/associative-index-stage-45.yml'
 permissions:
   contents: read
 jobs:
@@ -11,6 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           sparse-checkout: |
             associativvordes/discovery-stage-4.5
             associativvordes/lexical-identity-stage-4.2
@@ -20,7 +27,7 @@ jobs:
         with:
           node-version: '24'
       - run: |
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           node --test associativvordes/discovery-stage-4.5/*.test.mjs
   full-source-discovery:
     runs-on: ubuntu-latest
@@ -28,6 +35,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           sparse-checkout: |
             associativvordes/discovery-stage-4.5
             associativvordes/national-correspondence-stage-4.4
@@ -48,7 +56,7 @@ jobs:
       - name: Acquire and verify locked EtymDB and Vasmer
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           mkdir -p "$RUNNER_TEMP/etymdb" "$RUNNER_TEMP/vasmer"
           for name in etymdb_values.csv etymdb_links_index.csv etymdb_links_info.csv; do
             curl --fail --location --retry 2 -o "$RUNNER_TEMP/etymdb/$name" "https://raw.githubusercontent.com/clefourrier/EtymDB/878e5a55627048c6ed414a7b23739fe2385bd723/data/split_etymdb/$name"
@@ -63,7 +71,7 @@ jobs:
       - name: Search every word in all available source inventories
         run: |
           set -euo pipefail
-          node --max-old-space-size=6144 associativvordes/discovery-stage-4.5/replay.mjs db="$RUNNER_TEMP/stage45.sqlite" output="$RUNNER_TEMP/stage45-results" nativePath="$RUNNER_TEMP/native.json"
+          node --max-old-space-size=6144 associativvordes/discovery-stage-4.5/replay.mjs db="$RUNNER_TEMP/stage45.sqlite" output="$RUNNER_TEMP/stage45-results" nativePath="$RUNNER_TEMP/native.json" modelPath="associativvordes/discovery-stage-4.5/model-cache.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

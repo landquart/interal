@@ -15,11 +15,42 @@ export function blocks(form,language,mode){
  const k=mode==="approximate"?(approximateLimit(units.length)??0):0;
  return Array.from({length:k+1},(_,i)=>units.slice(Math.floor(i*units.length/(k+1)),Math.floor((i+1)*units.length/(k+1))).join(""));
 }
-export function matches(form,word,language,mode){
- const lower=normalize(language,word).exact;
- if(!blocks(form,language,mode).some(b=>lower.includes(b)))return [];
- return formalCandidates(form,word,language).filter(h=>mode==="exact"?h.distance===0:h.distance>0);
+const units=s=>{const n=s.normalize("NFC");return /^[\p{Script=Latin}\p{Script=Cyrillic}0-9 _.,'"-]+$/u.test(n)&&!/\p{M}/u.test(n)?Array.from(n):letters(n)};
+const letter=/^\p{L}\p{M}*$/u;
+function editDistance(a,b,start,len,k){
+ if(k===0){if(a.length!==len)return 1;for(let i=0;i<len;i++)if(a[i]!==b[start+i])return 1;return 0}
+ if(k===1){
+  if(len===a.length){let d=0;for(let i=0;i<len;i++)if(a[i]!==b[start+i]&&++d>1)return d;return d}
+  let i=0,j=0,d=0;
+  while(i<a.length&&j<len){if(a[i]===b[start+j]){i++;j++;continue}if(++d>1)return d;if(a.length>len)i++;else j++}
+  return d+(a.length-i)+(len-j);
+ }
+ let prev=Array.from({length:len+1},(_,i)=>i),row=new Array(len+1);
+ for(let i=1;i<=a.length;i++){
+  row[0]=i;let minimum=row[0];
+  for(let j=1;j<=len;j++){row[j]=Math.min(prev[j]+1,row[j-1]+1,prev[j-1]+Number(a[i-1]!==b[start+j-1]));minimum=Math.min(minimum,row[j])}
+  if(minimum>k)return k+1;[prev,row]=[row,prev];
+ }
+ return prev[len];
 }
+export function compileMatcher(form,language,mode){
+ const a=units(form).map(c=>c.toLocaleLowerCase(language)),n=a.length,k=mode==="approximate"?(approximateLimit(n)??0):0;
+ const pre=blocks(form,language,mode);
+ return word=>{
+  if(mode==="approximate"&&k===0)return [];
+  const target=units(word),b=target.map(c=>c.toLocaleLowerCase(language)),joined=b.join("");
+  if(!pre.some(v=>joined.includes(v)))return [];
+  const off=[0],bad=[0];for(const u of target){off.push(off.at(-1)+Array.from(u).length);bad.push(bad.at(-1)+Number(!letter.test(u)))}
+  const out=[];
+  for(let i=0;i<target.length;i++)for(let len=Math.max(1,n-k);len<=n+k&&i+len<=target.length;len++){
+   if(bad[i+len]!==bad[i])continue;
+   const d=editDistance(a,b,i,len,k);
+   if(d<=k&&(mode==="exact"?d===0:d>0))out.push({form:target.slice(i,i+len).join(""),span:[off[i],off[i+len]],distance:d,channel:d===0?"exact_search":"approximate_search",establishesCorrespondence:false});
+  }
+  return out;
+ };
+}
+export function matches(form,word,language,mode){return compileMatcher(form,language,mode)(word)}
 const scopeKey=t=>stable(t.kind==="form"?[t.kind,t.language,t.form,t.mode]:t.kind==="graph"?[t.kind,t.nodeId]:[t.kind,t.language,t.lemma]);
 function mergeOrigin(map,origin){map.set(stable(origin),origin)}
 function validateRecord(r){
@@ -38,8 +69,9 @@ export function makeMemorySource(records,relations=[]){
   v.push({...e,target:byId.get(e.to)});edges.set(k,v);
  }
  return {fingerprint:digest({records,relations}),inventory:[],*search(language,form,mode){
+  const matcher=compileMatcher(form,language,mode);
   for(const rows of byWord.values()){const {lemma,language:l}=rows[0];if(l!==language)continue;
-   const hits=matches(form,lemma,language,mode);if(hits.length)yield {lemma,hits};}
+   const hits=matcher(lemma);if(hits.length)yield {lemma,hits};}
  },lookup(language,lemma){return byWord.get(wordKey(language,lemma))??[]},
  neighbors(language,lemma){return edges.get(wordKey(language,lemma))??[]}};
 }
@@ -174,5 +206,5 @@ export function discoverFamily({plan,source,graph,modelCache=[],reviewedSeeds=[]
    sourceFingerprint:source.fingerprint,scope:"finite source inventory; no automatic membership",
    exhaustive,processed:done.size,frontier:queue.filter(k=>!done.has(k)),tasks:state.tasks,
    candidates:state.candidates,paths:state.paths,unresolvedProposals:state.rejections,stats:state.stats,
-   productionChanged:false,independentTestUsed:false,checkpoint:{...state,sha256:digest(state)}};
+   productionChanged:false,independentTestUsed:false,checkpoint:exhaustive?null:{...state,sha256:digest(state)}};
 }
