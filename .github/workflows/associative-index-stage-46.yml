@@ -46,3 +46,41 @@ jobs:
           path: |
             ${{ runner.temp }}/stage46-development.json
             ${{ runner.temp }}/stage46-native.json
+
+  encoder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            associativvordes/semantic-stage-4.6
+            associativvordes/lexical-identity-stage-4.2
+            associativvordes/historical-analysis-stage-4.3
+            associativvordes/national-correspondence-stage-4.4
+            associativvordes/root-selection-stage-4.1
+            associativvordes/experimental-stage-3.2/reviewed-cases.json
+            audit/associative-index-stage-4.2
+            audit/associative-index-stage-4.4
+            audit/associative-index-stage-3.2
+            associativvordes/normative
+            shared
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          python -m pip install numpy==2.2.6 onnxruntime==1.22.1 tokenizers==0.21.1
+          node associativvordes/semantic-stage-4.6/model-input.mjs "$RUNNER_TEMP/stage46-model-input.json"
+          python associativvordes/semantic-stage-4.6/encoder-experiment.py "$RUNNER_TEMP/stage46-model-input.json" "$RUNNER_TEMP/stage46-model-result.json" "$RUNNER_TEMP/stage46-model"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage46-model-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/stage46-model-input.json
+            ${{ runner.temp }}/stage46-model-result.json
