@@ -29,6 +29,7 @@ jobs:
             associativvordes/evidence_graph/fixtures
             associativvordes/experimental-stage-3.2/reviewed-cases.json
             associativvordes/evaluation-stage-3.3
+            audit/associative-index-stage-4.2/manual-cross-source-receipt.json
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -50,6 +51,8 @@ jobs:
           node associativvordes/national-correspondence-stage-4.4/fresh-development.mjs "$RUNNER_TEMP/stage44-fresh-results.json"
           node --test associativvordes/national-correspondence-stage-4.4/complete-registry.test.mjs
           node associativvordes/national-correspondence-stage-4.4/complete-registry.mjs "$RUNNER_TEMP/stage44-complete-registry.json"
+          node --test associativvordes/national-correspondence-stage-4.4/archived-identity-bridge.test.mjs
+          node associativvordes/national-correspondence-stage-4.4/archived-identity-bridge.mjs "$RUNNER_TEMP/stage44-archived-bridge.json"
           (cd associativvordes/evaluation-stage-3.3 && python3 -B -m unittest test_reference)
       - uses: actions/upload-artifact@v4
         if: always()
@@ -60,6 +63,7 @@ jobs:
             ${{ runner.temp }}/stage44-unified-results.json
             ${{ runner.temp }}/stage44-fresh-results.json
             ${{ runner.temp }}/stage44-complete-registry.json
+            ${{ runner.temp }}/stage44-archived-bridge.json
           if-no-files-found: warn
   pinned-source-replay:
     runs-on: ubuntu-latest
