@@ -39,7 +39,7 @@ export function createHistoricalDiscovery(graph) {
           (target.senseId??target.id)===senseId;
         const candidate={elementId,language,lemma:target.form,targetId:target.id,anchorId:anchor,
           scope:exactScope?"exact_graph_sense":target.kind==="sense"?"unbound_graph_sense":"lexeme_or_affix_only",
-          packet,possibleBoundaries:packet.analyses.filter(a=>a.mode==="synchronous"&&a.status==="proven"),
+          packet,possibleBoundaries:packet.analyses.filter(a=>["synchronous","localized_correspondence"].includes(a.mode)&&a.status==="proven"),
           status:"requires_review",establishesCorrespondence:false,establishesMembership:false};
         if(packet.status==="requires_4_4") candidates.push(candidate);
         else if(!packet.route.exhaustive||packet.alternatives.length||targetId!==undefined) unresolved.push(candidate);

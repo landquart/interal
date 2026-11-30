@@ -10,7 +10,6 @@ import {formalCandidates} from "./search.mjs";
 
 const read=n=>readFileSync(new URL(n,import.meta.url));
 const json=n=>JSON.parse(read(n));
-const rootPrefix="et11:family:";
 const normativeIds={ag:"root:interal:ager:act",aud:"root:interal:audir:hear",
   regul:"root:interal:regular:regulate",manu:"root:interal:manu:hand"};
 const letters=s=>Array.from(s.normalize("NFC"));
@@ -88,6 +87,8 @@ export function project(input,annotations,base,identityRegistry=null){
     matches.set(r.originalId,obs);
   }
   const elements=new Map(),sources=new Map(),reviewRows=[],scopeRows=[];
+  const familyMeta=new Map(annotations.familyMetadata.rows.map(x=>[x.familyId,x]));
+  assert.equal(familyMeta.size,annotations.familyMetadata.rows.length);
   function source(k){
     const v=input.sources[k];
     assert.ok(v&&v.fact&&v.url&&v.locator&&v.edition&&v.publisher,"missing archived dictionary assertion");
@@ -99,9 +100,9 @@ export function project(input,annotations,base,identityRegistry=null){
   for(const row of rows){
     const a=review.get(row.id);
     assert.ok(a&&row.evidence.includes(a.source),"source must be scoped to original lexical reading");
-    const root=row.family_id.startsWith(rootPrefix)?row.family_id.slice(rootPrefix.length):null;
-    assert.ok(root&&annotations.branches[root],"unmapped development family");
-    const elementId=normativeIds[root]??row.family_id;
+    const meta=familyMeta.get(row.family_id);
+    assert.ok(meta?.form&&meta.reportedKind==="root"&&annotations.branches[meta.form],"unmapped development family");
+    const root=meta.form,elementId=normativeIds[root]??meta.elementId;
     elements.set(elementId,{id:elementId,kind:"root",form:root});
     const ids=matches.get(row.id);
     assert.ok(ids?.lexemeId&&ids?.senseId,"exact 4.2 observation/sense required");
@@ -144,7 +145,7 @@ export function project(input,annotations,base,identityRegistry=null){
     reviewRows.push(r);
     scopeRows.push({id:row.id,rowId:r.id,familyId:row.family_id,identity,observationId:ids.id,
       lexicalHeadState:identity.heads.length?"reviewed":"unresolved",normativeId:elementId,
-      normativeScope:normativeIds[root]?"stage4.1":"development_family_id",
+      normativeScope:normativeIds[root]?"stage4.1":"stage1.1_reported_element",
       proposedForm:r.nationalForm,observationForm:row.surface_form??row.lemma,
       sourceRefs:refs,documentedBranch:a.branch,ancestor:branch??null,
       historicalNote:row.etymological_path,morphologicalNote:row.morphological_analysis,
