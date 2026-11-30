@@ -23,7 +23,7 @@ export function rankAlignments(left,rights,method="hybrid"){
  if(!["formal","context","dictionary","hybrid"].includes(method))throw Error("unknown method");
  const result=rights.filter(r=>r.language===left.language).map(r=>{
   const f=alignmentFeatures(left,r);
-  const vectors={formal:[+f.canonical,+f.caseInsensitive,+f.searchOverlap],context:[+(f.glossExact===true),f.glossOverlap??-1,known(f.pos)],dictionary:[f.exactDictionaryRefs.length,known(f.pos),f.branchOverlap??-1,f.sharedMorphology.length],hybrid:[f.exactDictionaryRefs.length,known(f.pos),+(f.glossExact===true),f.glossOverlap??-1,f.branchOverlap??-1,f.sharedMorphology.length,+f.canonical,+f.caseInsensitive,+f.searchOverlap]};
+  const vectors={formal:[+f.canonical,+f.caseInsensitive,+f.searchOverlap],context:[+(f.glossExact===true),f.glossOverlap??0,known(f.pos)],dictionary:[f.exactDictionaryRefs.length,known(f.pos),f.branchOverlap??0,f.sharedMorphology.length],hybrid:[f.exactDictionaryRefs.length,known(f.pos),+(f.glossExact===true),f.glossOverlap??0,f.branchOverlap??0,f.sharedMorphology.length,+f.canonical,+f.caseInsensitive,+f.searchOverlap]};
   return {id:r.id,features:f,rankVector:vectors[method],status:"candidate_only",establishesIdentity:false,establishesMembership:false};
  });
  const order=(a,b)=>{for(let i=0;i<a.rankVector.length;i++)if(a.rankVector[i]!==b.rankVector[i])return b.rankVector[i]-a.rankVector[i];return strCompare(a.id,b.id)};

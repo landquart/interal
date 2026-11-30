@@ -30,7 +30,7 @@ export function legacyHeadReferences(legacy,lemmaId){
 function unique(items,key,label){if(!Array.isArray(items))throw Error("invalid "+label);const out=new Map();for(const x of items){const k=x[key];if(typeof k!=="string"||!k||out.has(k))throw Error("duplicate or invalid "+label+" id "+k);out.set(k,x)}return out}
 export function makeLegacyMigration({legacyRoot,corpus,output,repo=process.cwd()}){
  const target=outside(output,repo);mkdirSync(dirname(target),{recursive:true});if(existsSync(target))throw Error("immutable migration target exists");
- const l=loadLegacy(legacyRoot),families=unique(l.catalog.families,"id","family"),heads=unique(l.heads,"id","head"),lemmas=new Map(),findings={unknownHead:0,unknownFamily:0,headLanguageMismatch:0,missingLemmaId:0,missingWord:0},kindCounts={},statusCounts={},aliasIds=new Set(),aliasCount=0;
+ const l=loadLegacy(legacyRoot),families=unique(l.catalog.families,"id","family"),heads=unique(l.heads,"id","head"),lemmas=new Map(),findings={unknownHead:0,unknownFamily:0,headLanguageMismatch:0,missingLemmaId:0,missingWord:0},kindCounts={},statusCounts={},aliasIds=new Set();let aliasCount=0;
  for(const f of families.values()){for(const a of f.aliases??[]){aliasCount++;aliasIds.add(stable([f.id,a]))}for(const a of f.legacy_ids??[])aliasIds.add(stable([f.id,"legacy",a]))}
  for(const h of heads.values())kindCounts[h.identity_kind]=(kindCounts[h.identity_kind]??0)+1;
  for(const [table,rows] of [["edges",l.edges],["links",l.links],["memberships",l.memberships],["baseline",l.baseline],["corrections",l.corrections]]){
