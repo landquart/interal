@@ -6,4 +6,4 @@ with open(sys.argv[1],encoding="utf-8",newline="") as stream:
     for number,row in enumerate(reader,2):
         if None in row or any(v is None for v in row.values()):
             raise ValueError("malformed article")
-        print(json.dumps({"number":number,"lineEnd":reader.line_num,"row":row},ensure_ascii=False,separators=(",",":")))
+        print(json.dumps({"number":number,"lineEnd":reader.line_num,"row":row},ensure_ascii=True,separators=(",",":")))
