@@ -50,7 +50,7 @@ def run(src,out):
                 quotes[qkey(m)].append((mid,t))
     # Count actual coverage in the frozen queue, independent of review choices.
     expected={i for i,q in enumerate(queue) if quotes[(q['language'],frame[q['candidate_id']]['normalized_spelling'])]}
-    assert len(expected)==196
+    assert len(expected)==200
     manual={}
     for line in (HERE/'probability-archive-decisions.tsv').read_text(encoding='utf-8').splitlines():
         if not line or line.startswith('#'):continue
@@ -111,7 +111,7 @@ def run(src,out):
             elif 'source_register' in fr['origins']:reason='source registry candidate available but no exact reviewed sense quotation or reopened dictionary'
             else:reason='formal/approximate retrieval only; specific dictionary meaning and historical branch not reviewed'
         status_rows.append({**c,'normalized_spelling':w,'spellings':fr['spellings'],'review_status':status,'evidence_tier':tier,'decision_id':row['id'] if row else None,'exact_archive_quote_options':len(opt),'reason':reason,'all_senses_adjudicated':False,'population_estimate_eligible':False})
-    idx(decision_rows);assert len(status_rows)==582 and len(decision_rows)==208
+    idx(decision_rows);assert len(status_rows)==582 and len(decision_rows)==212
     assert all(r['membership_status'] in {'confirmed','rejected','insufficient_evidence'} for r in decision_rows)
     # Pairwise representative check; not a claim about a complete candidate set.
     mcase=data['conditional_model_case'];a,b=mcase['membership_ids']
