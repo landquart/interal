@@ -81,3 +81,50 @@ jobs:
             ${{ runner.temp }}/native.json
             ${{ runner.temp }}/stage45-results/
           if-no-files-found: warn
+  morphology-discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            associativvordes/discovery-stage-4.5
+            associativvordes/national-correspondence-stage-4.4
+            associativvordes/lexical-identity-stage-4.2
+            associativvordes/historical-analysis-stage-4.3
+            associativvordes/root-selection-stage-4.1
+            associativvordes/experimental-stage-3.2/reviewed-cases.json
+            associativvordes/importers
+            data/morphology-evidence/sources
+            audit/associative-external-preparation/import-validation
+            audit/associative-index-stage-4.2/manual-cross-source-receipt.json
+            audit/associative-index-stage-4.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch and verify all locked morphology partitions
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          for partition in uder morphynet-deu morphynet-eng morphynet-fra morphynet-ita morphynet-rus morphynet-spa; do
+            python3 associativvordes/importers/fetch_sources.py --lock "data/morphology-evidence/sources/locks/$partition.json" --raw-root "$RUNNER_TEMP/stage45-morph-raw"
+          done
+      - name: Build complete source inventory and search every lemma
+        run: |
+          set -euo pipefail
+          python3 associativvordes/discovery-stage-4.5/morphology_inventory.py "$RUNNER_TEMP/stage45-morph-raw" "$RUNNER_TEMP/morph.sqlite"
+          node associativvordes/discovery-stage-4.5/raw-audit.mjs "$RUNNER_TEMP/morph.sqlite" associativvordes/discovery-stage-4.5/raw-plan.json "$RUNNER_TEMP/morph-candidates.sqlite"
+          node associativvordes/discovery-stage-4.5/morphology-audit.mjs "$RUNNER_TEMP/morph.sqlite" "$RUNNER_TEMP/morph-candidates.sqlite" "$RUNNER_TEMP/morph-branches.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage45-morphology-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/morph-candidates.sqlite
+            ${{ runner.temp }}/morph-candidates.sqlite.receipt.json
+            ${{ runner.temp }}/morph-branches.json
+          if-no-files-found: warn
