@@ -1,0 +1,499 @@
+{
+  "version": "3.3-proposed-v1",
+  "approval": {
+    "status": "requires_user_approval_before_optimization",
+    "approved": false,
+    "scope": "engineering acceptance and statistical design only; no normative thresholds changed"
+  },
+  "languages": [
+    "en",
+    "de",
+    "fr",
+    "es",
+    "it",
+    "ru"
+  ],
+  "language_groups": {
+    "en": "Germanic",
+    "de": "Germanic",
+    "fr": "Romance",
+    "es": "Romance",
+    "it": "Romance",
+    "ru": "Slavic"
+  },
+  "strata": [
+    "family_id",
+    "connected_group_id",
+    "language",
+    "language_group",
+    "element_kind",
+    "error_class",
+    "frequency_band",
+    "family_size_band",
+    "morphological_complexity",
+    "semantic_transparency",
+    "evidence_quality",
+    "source_availability",
+    "discovery_channel"
+  ],
+  "unknown_stratum": "unknown (retained; never dropped)",
+  "label_tiers": {
+    "independent_gold": {
+      "eligible_for_confirmatory": true,
+      "requires": "independently adjudicated, scope-aligned, version locked and appropriate design"
+    },
+    "single_agent_public_source": {
+      "eligible_for_confirmatory": false,
+      "use": "diagnostic only"
+    },
+    "archived_quote": {
+      "eligible_for_confirmatory": false,
+      "use": "documentary diagnostic only; reopen originals and resolve sense/segment"
+    },
+    "working_etalon": {
+      "eligible_for_confirmatory": false,
+      "use": "transcription/working comparison only"
+    },
+    "unreviewed": {
+      "eligible_for_confirmatory": false,
+      "use": "unknown; never negative"
+    },
+    "synthetic": {
+      "eligible_for_confirmatory": false,
+      "use": "arithmetic/invariant tests only"
+    }
+  },
+  "roles": {
+    "development": "exploration and algorithm creation; no independent quality claim",
+    "internal_validation": "fixed family groups; only after adjudication; comparisons and model selection; repeated reuse logged",
+    "independent_test": "sealed custodian; evaluation once after code+config freeze; no current eligible groups"
+  },
+  "normative": {
+    "status": "transcription of available methodology excerpts, not a new version",
+    "version_locator": "Методология_Интераля_частотные_списки(1).docx, pp.35–51; indexed text; original bytes not accessible",
+    "methodology_raw_sha256": null,
+    "frequency": {
+      "formula": "min(100,100*log10(1+IPM)/log10(301))",
+      "weights": {
+        "subtitles": 0.3,
+        "normative": 0.3,
+        "web": 0.3,
+        "mixed": 0.1
+      },
+      "order": [
+        "mean IPM within configured category",
+        "F transform",
+        "weighted category mean"
+      ],
+      "renormalize": "only if category not configured at language level; missing list/word in configured category remains interval/unknown",
+      "affix": "sum IPM of distinct eligible selected lexemes per source before category mean and F; separately weighted raw IPM"
+    },
+    "association": {
+      "A": "primary Di",
+      "anchors": [
+        0,
+        25,
+        50,
+        75,
+        100
+      ],
+      "Pr_Sh": "explanatory only",
+      "A_bounds": "min/max primary and checking Di; mandatory check absent: [0,100], preliminary",
+      "P": "F*A/100",
+      "P_bounds": "[F_lo*A_lo/100,F_hi*A_hi/100]",
+      "representative": "highest F confirmed derivative per scoped model",
+      "sample": "up to 5 distinct models ranked by P; affixes by frequency",
+      "support": "max P; tie higher A, then F, then alphabetical; same derivative provides A",
+      "aggregate": "ordinary root/preposition FA_x weighted mean of P* over represented R; Abar from same derivatives; C=sum N_R/sum N_all; unknown representation evaluated jointly; empty R -> FA/Abar null, C=0",
+      "speaker_counts": "must lock methodology-specific speaker vector; no live substitution; examples use explicitly supplied vector only"
+    },
+    "search": {
+      "exact": "any length",
+      "approximate": ">=4 letters",
+      "levenshtein_max": {
+        "4-5": 1,
+        "6-8": 2,
+        ">8": "max(2,floor(length/4))"
+      },
+      "stopping": "all remaining upper F strictly below lower P of fifth retained result; equality/unknown or uncertified unseen candidates -> continue; exhausted or separately justified normative completion",
+      "scope": "complete family index remains independent from truncated calculation sample"
+    },
+    "acceptance_routes": {
+      "ordinary_associative_root": "per frequency-list methodology pp.46–47: confirmed derivational support in >=3 control languages without direct equivalents, >=2 groups, FA_r>=35; reconcile terminology with approved definitions before full evaluator",
+      "hybrid_root": "4 direct correspondences + at least one of other two languages with P>=35; no FA threshold on hybrid route",
+      "preposition": "at least 3 languages, >=2 groups, FA_p>=35 and mandatory grammatical/short requirements",
+      "analogical_affix": "at least 3 languages and 2 groups, weighted sum IPM>=3 per represented language, Fa>=15",
+      "international_affix": "separate route >=5/6 and immediate recognizability per methodology",
+      "short_grammatical": "brevity, ease of pronunciation, no conflict mandatory; cognateness desirable; no compensatory score"
+    },
+    "normative_guard": "Apply actual approved type and method version; ambiguous type or conflicting normative documents -> unresolved, never invent a route. Numeric rules below are engineering criteria, not element admission."
+  },
+  "hard_gates": [
+    {
+      "id": "G01",
+      "metric_ids": [
+        "01.01",
+        "01.03",
+        "01.05",
+        "20.05"
+      ],
+      "criterion": "100% accounted accessible records, zero silent loss/overwrites, required source-lock and availability explicit; missing required source prevents release unless explicitly approved limited scope"
+    },
+    {
+      "id": "G02",
+      "metric_ids": [
+        "03.02",
+        "05.03",
+        "12.02",
+        "12.03",
+        "12.04",
+        "20.03"
+      ],
+      "criterion": "zero established destructive ID/confirmed membership/evidence/ban losses or unsupported head/merge/split; preserve valid multi-membership and historical crosswalk"
+    },
+    {
+      "id": "G03",
+      "metric_ids": [
+        "06.04",
+        "06.06",
+        "10.04",
+        "11.07",
+        "20.07"
+      ],
+      "criterion": "zero known unsupported confirmations, unlawful graph propagation or cross-scope reuse in audited critical controls; each confirmed claim must have traceable sufficient evidence; unverified claims cannot be labeled confirmed"
+    },
+    {
+      "id": "G04",
+      "metric_ids": [
+        "13.04",
+        "13.05",
+        "14.04",
+        "17.05",
+        "17.06",
+        "17.08"
+      ],
+      "criterion": "zero duplicate canonical models, invalid selected members, proven wrong representatives, premature stop or false finalization on exhaustive deterministic controls"
+    },
+    {
+      "id": "G05",
+      "metric_ids": [
+        "15.02",
+        "15.03",
+        "15.05",
+        "15.06",
+        "15.07",
+        "15.08",
+        "15.09",
+        "16.02",
+        "16.03",
+        "16.06",
+        "16.07",
+        "17.04",
+        "17.07",
+        "18.02"
+      ],
+      "criterion": "all deterministic cases match independent arithmetic/status oracle; no early rounding, zero imputation, wrong route or formula"
+    },
+    {
+      "id": "G06",
+      "metric_ids": [
+        "20.04"
+      ],
+      "criterion": "zero known leakage; if independence not demonstrated, no confirmatory pass"
+    },
+    {
+      "id": "G07",
+      "metric_ids": [
+        "02.04",
+        "20.01",
+        "20.02",
+        "20.05",
+        "20.06"
+      ],
+      "criterion": "canonical hashes exact on deterministic replay, permutations, interruption/resume, rollback; lock prompt/responses for reproducible replay"
+    },
+    {
+      "id": "G08",
+      "metric_ids": [
+        "18.01",
+        "18.03",
+        "18.04"
+      ],
+      "criterion": "all audited integration contract tests pass, failures and uncertainty displayed explicitly; no unapproved fallback/source substitution"
+    },
+    {
+      "id": "G09",
+      "metric_ids": [
+        "09.09",
+        "11.05",
+        "12.06"
+      ],
+      "criterion": "no arbitrary suppression/candidate cap treated as completed search, every independently proven removed item must have documented superseding scoped decision"
+    },
+    {
+      "id": "G10",
+      "metric_ids": [
+        "20.07"
+      ],
+      "criterion": "100% required provenance fields on confirmed materialized claims; zero contradicted/unresolved decisions presented as proof; semantic sufficiency assessed separately, not by link count"
+    }
+  ],
+  "quantitative": {
+    "status": "proposal_only; no scientific release using current annotations",
+    "basis": "Explicit error budgets per 100 applicable audited decisions, not measurements of old engine. False positives pollute reusable proof graph and downstream results, so membership precision stricter than known-positive recall. Candidate discovery is cheap relative to verification and should miss at most 2/100 before later gates. These are engineering risk tolerances to approve, not literature-derived universal constants.",
+    "minimum_and_target": [
+      {
+        "metric": "09.01",
+        "name": "Known member discovery recall",
+        "min": 0.98,
+        "target": 0.995,
+        "per_language_type_min": 0.95,
+        "reason": "At most 2 retrieval losses per 100 known positives; target at most 1/200. No compensating FP at confirmation."
+      },
+      {
+        "metric": "09.02",
+        "name": "Known representative discovery recall",
+        "min": 0.98,
+        "target": 0.995,
+        "per_language_type_min": 0.95,
+        "reason": "Missed representative can change normative decision; same loss budget."
+      },
+      {
+        "metric": "09.03",
+        "name": "Known realization recall",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "At most 5 missed documented realizations per 100; target 2."
+      },
+      {
+        "metric": "09.04",
+        "name": "Known allomorph recall",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "Historical and opaque realizations separately tested, not filtered by A."
+      },
+      {
+        "metric": "11.01.precision",
+        "name": "Membership precision",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "At most 1 unsupported membership per 20 confirmed claims in sampled release frame; target 1/50. Critical known errors zero."
+      },
+      {
+        "metric": "11.01.recall",
+        "name": "Known membership recall",
+        "min": 0.9,
+        "target": 0.95,
+        "per_language_type_min": 0.85,
+        "reason": "At most 10 known missed members per 100; target 5. True open-world recall unmeasured."
+      },
+      {
+        "metric": "10.01.precision",
+        "name": "Correspondence precision",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "Wrong realization contaminates future reuse; same error budget as membership."
+      },
+      {
+        "metric": "10.01.recall",
+        "name": "Known correspondence recall",
+        "min": 0.9,
+        "target": 0.95,
+        "per_language_type_min": 0.85,
+        "reason": "Do not gain precision by excluding historical variants."
+      },
+      {
+        "metric": "03.01.precision",
+        "name": "Lexeme identity pair precision",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "False merges contaminate all downstream labels."
+      },
+      {
+        "metric": "03.01.recall",
+        "name": "Lexeme identity pair recall",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "Fragmentation duplicates decisions/frequency."
+      },
+      {
+        "metric": "04.01",
+        "name": "Sense exact admissible analysis",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "Error can change membership and scope."
+      },
+      {
+        "metric": "05.02.precision",
+        "name": "Head-binding precision",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "Incorrect reusable binding propagates errors."
+      },
+      {
+        "metric": "06.01.precision",
+        "name": "Typed etymological edge precision",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "Incorrect edges multiply; known invalid propagation is hard failure."
+      },
+      {
+        "metric": "07.01",
+        "name": "Admissible morphology exact",
+        "min": 0.9,
+        "target": 0.95,
+        "per_language_type_min": 0.85,
+        "reason": "Explicit alternatives reduce false mismatch; missing analysis still counted."
+      },
+      {
+        "metric": "08.01",
+        "name": "Verified semantic bridge decision",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "Semantic link necessary for membership, not only thematic."
+      },
+      {
+        "metric": "13.01.recall",
+        "name": "Known model coverage",
+        "min": 0.9,
+        "target": 0.95,
+        "per_language_type_min": 0.85,
+        "reason": "Avoid loss of productive families/models."
+      },
+      {
+        "metric": "13.02",
+        "name": "Correct model assignments",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "Wrong model changes independence and sampling."
+      },
+      {
+        "metric": "13.03.precision",
+        "name": "Same-model pair precision",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "False merge hides distinct models."
+      },
+      {
+        "metric": "13.03.recall",
+        "name": "Same-model pair recall",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "False split inflates evidence."
+      },
+      {
+        "metric": "14.01",
+        "name": "Correct representative in independently complete determinate model",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "Wrong selection distorts P; ties/intervals outside determinate denominator disclosed."
+      },
+      {
+        "metric": "17.02",
+        "name": "Recall definitely eligible top models",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "Missing strongest models impacts decision; exact deterministic selection is hard gate."
+      }
+    ],
+    "decision": "minimum requires lower simultaneous one-sided 95% confidence bound >= min on predeclared eligible design, and stratum-specific lower bounds >= floor. Target assessed similarly, separately. A metric lacking gold/frame/support/CI is not_assessable, cannot pass. Diagnostic point estimates never gate scientific release. Global micro plus equal-family and equal-group macro guards; no substitution. For open precision use conservative lower design-based endpoint plus sampling uncertainty; closed known recall labeled as such. True open recall and empirical A cannot be certified from existing data.",
+    "no_threshold_yet": [
+      "absolute open-world recall",
+      "human A validity and ordinal agreement",
+      "confidence calibration (until predictive probabilities and representative labels available)",
+      "global model/representative completeness outside bounded frames",
+      "performance costs until deployment/workload budget approved"
+    ],
+    "critical_classes": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "critical_rule": "zero established new critical systematic violations on known controls; remediate all affected records or block release; zero observed is not zero population risk"
+  },
+  "statistics": {
+    "alpha": 0.05,
+    "power": 0.8,
+    "bootstrap_replicates": 10000,
+    "permutation_monte_carlo_replicates": 100000,
+    "seed": "interal-stage-3.3-eval-v1",
+    "primary_independent_unit": "connected_group_id",
+    "confirmatory_multiplicity": "Holm over frozen primary comparisons; Bonferroni simultaneous one-sided bounds for all preregistered acceptance gates including language/type; exploratory families labeled separately",
+    "primary_endpoints": [
+      "11.01.precision",
+      "11.01.recall",
+      "13.02"
+    ],
+    "minimum_practical_improvement_absolute": 0.02,
+    "noninferiority_global_margin": 0.01,
+    "noninferiority_stratum_margin": 0.02,
+    "interpretation": "Proposed 2 fewer errors/misses per 100 is practically material; max 1 additional per 100 globally or 2 per 100 stratum for non-primary endpoints, only with bound excluding larger loss and no critical regression. User approval required. Not a data-derived threshold.",
+    "ties": "paired sign test on nonzero independent group differences only; report ties and magnitude; no lexeme-level pseudo-replication",
+    "sampling_design": "closed frames exact census; stratified probability design HT totals and design-based variance; group bootstrap for future-group generalization only if sampling design supports; no inferential CI on purposeful diagnostics",
+    "small_sample": "null/blocked when sampling assumptions unmet, degenerate bootstrap, too few independent units for defensible bound; never use zero estimated variance to certify 100% risk-free",
+    "sensitivity": "leave-one-group-out, group-size concentration, source tier, difficult classes, uncertainty scenarios; all same seeds and frames"
+  },
+  "performance": {
+    "status": "proposed engineering budgets; confirm on fixed reference runner/client before optimization",
+    "workloads": [
+      "full snapshot build",
+      "incremental update same delta",
+      "known/unknown/ambiguous query",
+      "wide fanout >8192 IDs, >24 blocks, aliases >25",
+      "6 languages, short/opaque families, cold/warm cache",
+      "calculator end-to-end local and remote separated",
+      "interruption/resume and rollback",
+      "scale at 10%,25%,50%,100% source snapshot with stratified fixed subsets; no arbitrary cap"
+    ],
+    "repeats": {
+      "build_min": 3,
+      "query_rounds_min": 5,
+      "requests_per_stratum_min": 1000,
+      "notes": "proposals for measurement precision, not statistically independent if same cache/process; record timeouts, run order alternating, multiple cold/warm cycles, workload seeds"
+    },
+    "absolute_proposals": {
+      "local_cached_search_p95_ms_min": 1000,
+      "local_cached_search_p95_ms_target": 300,
+      "local_calculator_p95_ms_min": 2000,
+      "local_calculator_p95_ms_target": 1000,
+      "peak_process_tree_rss_fraction_of_available_budget_max": 0.75,
+      "disk_peak_fraction_of_allocated_budget_max": 0.75,
+      "reason": "interactive response budget, reserve 25% headroom for OS, concurrent tasks and temporary artifacts; remote provider time separate, no arbitrary absolute full-build SLA without target infrastructure"
+    },
+    "regression": {
+      "latency_or_build_time_relative_max": 0.1,
+      "peak_memory_or_disk_relative_max": 0.1,
+      "throughput_relative_loss_max": 0.1,
+      "reason": "Proposed maximum tolerated 10% resource loss on matched workload; larger trade-off requires explicit approval and measured quality benefit; no quality deletion."
+    },
+    "full_build_update_cost_sla": null,
+    "measurement": "wall/CPU, peak process-tree RSS, disk high-water, query p50/p95/p99 and failures, requests/tokens/billed cost, cache hit/stale counts, recovery time; record hardware OS versions runtime locks thread/concurrency/cache/network/environment; measured versus extrapolated separated"
+  }
+}
