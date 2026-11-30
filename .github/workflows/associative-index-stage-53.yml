@@ -65,9 +65,43 @@ jobs:
           python -m pip install numpy==2.2.6 onnxruntime==1.22.1 tokenizers==0.21.1
           mkdir -p "$RUNNER_TEMP/stage53-model"
           node associativvordes/semantic-stage-4.6/model-input.mjs "$RUNNER_TEMP/stage53-model/input.json"
-          python associativvordes/experiments-stage-5.3/encoder-experiment.py "$RUNNER_TEMP/stage53-model/input.json" "$RUNNER_TEMP/stage53-model/results.json" "$RUNNER_TEMP/model-cache"
+          python associativvordes/experiments-stage-5.3/encoder-experiment.py "$RUNNER_TEMP/stage53-model/input.json" "$RUNNER_TEMP/stage53-model/results.json" "$RUNNER_TEMP/model-cache" "$RUNNER_TEMP/pud-cache"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: stage53-encoder-${{ github.event.pull_request.head.sha }}
           path: ${{ runner.temp }}/stage53-model/
+
+  completion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          show-progress: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Complete documentary review and association audit
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          stage=associativvordes/experiments-stage-5.3
+          mkdir -p "$RUNNER_TEMP/stage53-completion"
+          node "$stage/completion.mjs" "$RUNNER_TEMP/stage53-completion/result.json"
+          node "$stage/completion.mjs" "$RUNNER_TEMP/stage53-completion/repeat.json"
+          cmp "$RUNNER_TEMP/stage53-completion/result.json" "$RUNNER_TEMP/stage53-completion/repeat.json"
+      - name: Frozen internal-validation scope and official evaluator
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15334035661/zip" -o "$RUNNER_TEMP/validation.zip"
+          python -B associativvordes/experiments-stage-5.3/validation-audit.py "$RUNNER_TEMP/validation.zip" "$RUNNER_TEMP/stage53-completion/validation"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: stage53-completion-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/stage53-completion/

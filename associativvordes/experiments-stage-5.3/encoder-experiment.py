@@ -70,5 +70,12 @@ for item in data["senseRanking"]:
     scores=[sim(a,x) for x in b];order=sorted(range(len(scores)),key=lambda i:(-scores[i],i))
     ranking.append({**item,"scores":scores,"order":order,"rank":order.index(item["selected"])+1})
 result={"schema":"stage53-model-experiment/1","status":"completed","model":MODEL,"revision":REVISION,"files":files,"inputSHA256":filehash(source),"configuration":{"pooling":"attention-mask mean pooling, L2 normalization","maxLength":128,"batch":12,"threads":2,"quantization":"quint8 AVX2","packages":{p:version(p) for p in ["numpy","onnxruntime","tokenizers"]}},"elapsedSeconds":time.monotonic()-started,"metrics":{k:metrics(predictions,k) for k in METHODS},"byLanguage":{l:{k:metrics([r for r in predictions if r["language"]==l],k) for k in METHODS} for l in ["en","de","fr","es","it","ru"]},"byFamily":{f:{k:metrics([r for r in predictions if r["familyId"]==f],k) for k in METHODS} for f in sorted(set(r["familyId"] for r in predictions))},"senseRanking":{"total":len(ranking),"top1":sum(r["rank"]==1 for r in ranking),"mrr":sum(1/r["rank"] for r in ranking)/len(ranking),"scope":"editorial selected reading alternatives, not automatic native identity or independent gold","rows":ranking},"predictions":predictions,"independentTestUsed":False,"establishesMembership":False,"affectsA":False,"thresholdPolicy":"Pre-existing diagnostic thresholds only; no membership or A threshold, no validation/test access."}
+if len(sys.argv)>4:
+    import importlib.util
+    spec=importlib.util.spec_from_file_location('pud_context',pathlib.Path(__file__).with_name('pud-context.py'))
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    context=module.run(rows,predictions,A,B,encode,sim,metrics,pathlib.Path(sys.argv[4]))
+    out.with_name('pud-context.json').write_text(json.dumps(context,ensure_ascii=False,indent=2)+"\n")
+    print("stage53 pud "+json.dumps({k:v for k,v in context.items() if k not in ['rows','sourceReceipts','uncovered','byLanguage']},ensure_ascii=False))
 out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
 print("stage46 encoder "+json.dumps({k:v for k,v in result.items() if k not in ["predictions","byLanguage","byFamily","senseRanking"]}|{"senseRanking":{k:v for k,v in result["senseRanking"].items() if k!="rows"}},ensure_ascii=False))
