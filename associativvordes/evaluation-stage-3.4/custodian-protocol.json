@@ -1,0 +1,14 @@
+{
+  "version": "3.4-v1",
+  "working_cli": {"development": true, "internal_validation": true, "independent_test": false},
+  "sealed_executor_status": "infrastructure_and_new_labels_not_available",
+  "custodian_input": {
+    "required_frozen_pins": ["baseline_sha", "challenger_sha", "config_sha256", "metric_catalog_sha256", "source_lock_sha256", "opaque_split_commitment", "review_protocol_sha256"],
+    "labels_location": "separately administered storage, not ordinary repository or CI",
+    "release_timing": "after freeze and explicit authorization",
+    "runner_output": "predictions only, no labels visible to either algorithm",
+    "export_policy": "reviewed aggregate report, no row-level test cases, review queues or proof excerpts"
+  },
+  "privileged_access_required": ["independent_custodian", "versioned_access_log", "one_run_release_per_frozen_version"],
+  "confirmation_blocked": ["no_sealed_test", "no_independently_adjudicated_validation", "quantitative_gates_unapproved"]
+}

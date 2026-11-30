@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema", "mode", "algorithm", "capabilities", "queries", "scoped_predictions", "workload_sha256"],
+  "properties": {
+    "schema": {"const": "interal-evaluation-3.4-v1"},
+    "mode": {"enum": ["development", "internal_validation"]},
+    "workload_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "algorithm": {"type": "object", "required": ["id", "version", "configuration"], "properties": {
+      "id": {"type": "string", "minLength": 1}, "version": {"type": "string", "minLength": 1},
+      "configuration": {"type": "object"}
+    }},
+    "capabilities": {"type": "object", "additionalProperties": {"type": "boolean"}},
+    "queries": {"type": "array", "items": {"type": "object", "required": ["id", "status", "candidates"], "properties": {
+      "id": {"type": "string", "minLength": 1},
+      "status": {"enum": ["completed", "incomplete", "technical_failure"]},
+      "candidates": {"type": "array", "items": {"type": "object", "required": ["word"], "properties": {
+        "word": {"type": "string", "minLength": 1}, "lemma_id": {"type": ["string", "null"]},
+        "family_id": {"type": ["string", "null"]}, "channel": {"type": ["string", "null"]},
+        "sense_id": {"type": ["string", "null"]}, "head_id": {"type": ["string", "null"]}
+      }}},
+      "diagnostics": {"type": "object"}
+    }}},
+    "scoped_predictions": {"type": "array", "items": {"type": "object",
+      "required": ["family_id", "language", "lexeme_id", "sense_id", "status"], "properties": {
+        "family_id": {"type": "string", "minLength": 1}, "lexeme_id": {"type": "string", "minLength": 1},
+        "sense_id": {"type": "string", "minLength": 1}, "language": {"enum": ["de", "en", "es", "fr", "it", "ru"]},
+        "status": {"enum": ["confirmed", "rejected", "unresolved", "not_emitted", "technical_failure", "not_reviewed", "conflicting_information"]},
+        "analyses": {"type": "object", "additionalProperties": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}},
+        "evidence": {"type": "array"}, "reason": {"type": ["string", "null"]},
+        "diagnostics": {"type": "object"}
+      }
+    }},
+    "methodology_trace": {"type": "object"}, "profiles": {"type": "array"},
+    "arithmetic": {"type": "array"}, "asset_shas": {"type": "object"}
+  }
+}
