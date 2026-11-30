@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import {rankAlignments,alignmentFeatures} from "./alignment.mjs";
+const left={language:"en",lemma:"bank",pos:"NOUN",definition:"financial institution",definitionLanguage:"en",lineage:["Wiktionary"]};
+const rows=[{...left,id:"a",definition:"river edge"},{...left,id:"b",definition:"financial institution"},{...left,id:"c",definitionLanguage:null},{...left,id:"d",lemma:"banks",pos:"VERB",definition:"financial institution"}];
+assert.equal(rankAlignments(left,rows,"hybrid")[0].id,"b");
+assert.equal(rankAlignments(left,rows,"context")[0].rank,1);
+assert.equal(rankAlignments(left,rows,"formal").filter(x=>x.rank===1).length,3);
+assert.deepEqual(rankAlignments(left,rows,"hybrid"),rankAlignments(left,[...rows].reverse(),"hybrid"));
+assert.equal(alignmentFeatures(left,rows[2]).glossExact,null);
+assert.deepEqual(alignmentFeatures(left,rows[1]).sharedLineage,["Wiktionary"]);
+assert.ok(rankAlignments(left,rows).every(x=>x.status==="candidate_only"&&!x.establishesIdentity&&!x.establishesMembership));
+assert.throws(()=>alignmentFeatures(left,{...rows[0],language:"fr"}),/cross-language/);
+console.log("alignment candidates: passed");

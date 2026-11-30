@@ -1,2 +1,3 @@
 import "../associativvordes/lexical-identity-stage-4.2/benchmark.mjs";
 import "../associativvordes/lexical-identity-stage-4.2/extended.test.mjs";
+import "../associativvordes/lexical-identity-stage-4.2/alignment.test.mjs";
