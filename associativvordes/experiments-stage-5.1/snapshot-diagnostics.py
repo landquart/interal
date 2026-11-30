@@ -57,6 +57,12 @@ def analyze(snapshot):
     models = {r['scope']:m['id'] for m in index['modelRegistry']['models'] for r in m['readings']}
     if len(models) != sum(len(m['readings']) for m in index['modelRegistry']['models']):
         raise ValueError('duplicate model assignment')
+    discovery=read_envelope(snapshot,'family-discovery',fp)
+    carriers={(f['elementId'],c['language'],c['lemma']) for f in discovery['families'] for c in f['candidates']}
+    scope_fields=('familyId','unregisteredScopeId','elementId','language','lexemeId','senseId','nationalForm')
+    exact={tuple(s.get(k) for k in scope_fields) for f in discovery['families'] for c in f['candidates'] for s in c['scopes']}
+    plans={p['elementId']:p for p in index['plans']}
+    selected={m['representative'] for m in index['modelRegistry']['models'] if m['representative']}
     diagnoses = []
     for bucket,r in rows:
         scope=r['scope']
@@ -72,6 +78,22 @@ def analyze(snapshot):
         registered=bool(scope['familyId'])
         head=bool(r.get('lexicalHead'))
         working=bool(r['workingMembership'])
+        plan=plans[scope['elementId']]
+        policy=plan['policy']
+        root_decision=policy.get('rootDecision') or {}
+        gates=r.get('gates',{})
+        found=(scope['elementId'],scope['language'],scope['lemma']) in carriers
+        exact_found=tuple(scope.get(k) for k in scope_fields) in exact
+        trace={
+            'lexical_type':root_decision.get('lexicalType') if plan['kind']=='root' else 'grammatical_function_review',
+            'normative_root':(root_decision.get('morphology') or {}).get('status') if plan['kind']=='root' else 'not_applicable',
+            'lexeme_identity':gates.get('existence'),'sense_and_homonymy':gates.get('sense'),
+            'candidate_search':found,'exact_candidate_scope':exact_found,
+            'etymology':bool(r.get('etymologicalPaths')),'morphology':bool(r.get('morphologicalAnalysis')),
+            'national_correspondence':(r.get('correspondence') or {}).get('status'),
+            'semantics':(r.get('semantic') or {}).get('status'),'lexical_head':head,
+            'frequency':frequency['status'],'model':models.get(r['id']),
+            'representative':r['id'] in selected,'association':(r.get('association') or {}).get('status')}
         missing=sorted({GATE_STAGE.get(g,g) for g,v in r.get('gates',{}).items() if v is False})
         if not registered: missing.append('normative_family_registration')
         if ling and not head: missing.append('lexical_head')
@@ -86,7 +108,8 @@ def analyze(snapshot):
             'frequencyConfirmed':confirmed,'positiveSpelling':positive_spelling,'working':working,
             'model':models.get(r['id']),'associationReviewed':bool((r.get('association') or {}).get('reviewComplete')),
             'frequencyStatuses':dict(Counter(o['status'] for o in observations)),
-            'blockers':missing,'reasonCodes':r['reasons'],
+            'trace':trace,'blockers':missing,'reasonCodes':r['reasons'],
+            'diagnosticKind':'documented_exclusion' if bucket=='excluded' else 'unresolved_or_incomplete' if not working else 'working',
             'rootCauseStatus':'observed_blockers_not_causal_proof',
             'sourceRows':r.get('sourceRows',[]),
             'counterfactuals': {
