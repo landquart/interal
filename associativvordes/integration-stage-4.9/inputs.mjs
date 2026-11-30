@@ -50,14 +50,14 @@ export function bindReviewedHeads(rows, bindings, reviews, graph) {
   });
 }
 
-export async function collectInputs() {
+export async function collectInputs(options) {
   const [catalogue, historical, bindingRows, reviews] = await Promise.all([
     '../root-selection-stage-4.1/catalogue.json', '../historical-analysis-stage-4.3/reviewed-graph.json',
     '../model-stage-4.8/bindings.json', './head-reviews.json'
   ].map(path => readJson(local(path))));
   const rootClassifier = createRootClassifier(catalogue);
-  const review = evaluateDevelopment();
-  const native = replayNative();
+  const review = evaluateDevelopment(options);
+  const native = replayNative(options);
   const prior = [...review.decisions, ...native.decisions.map(row => row.decision)];
   const byReference = new Map();
   for (const row of prior) {

@@ -1,0 +1,347 @@
+{
+  "schema": "stage53-exact-reading-review/1",
+  "scope": "additional development documentary adjudication; archived reading proxies only; no canonical alias or independent gold",
+  "reviews": [
+    {
+      "reference": "fr-reglement-payment",
+      "familyId": "et11:family:regul",
+      "elementId": "root:interal:regular:regulate",
+      "language": "fr",
+      "lemma": "règlement",
+      "nationalForm": "règl",
+      "gloss": "Settlement of an account",
+      "form": "regul",
+      "targetGloss": "правило",
+      "sources": [
+        {
+          "id": "s53-fr-rule",
+          "name": "ATILF TLFi",
+          "version": "TLFi 1960–1990, online",
+          "locator": "règle, étymologie I–II",
+          "url": "https://www.cnrtl.fr/etymologie/r%C3%A8gle",
+          "summary": "French règle continues Latin regula; the moral rule meaning is documented around 1200.",
+          "lineage": "TLFi",
+          "accessed": "2026-12-01"
+        },
+        {
+          "id": "s53-fr-payverb",
+          "name": "ATILF TLFi",
+          "version": "TLFi 1960–1990, online",
+          "locator": "régler, definition IV B; étymologie I 1, 5 and final derivation",
+          "url": "https://www.cnrtl.fr/definition/Regler",
+          "summary": "Régler derives from règle with -er. Governing or rule-following uses are dated to the Middle Ages; the payment sense is attested in 1690 and listed under concluding or settling an affair.",
+          "lineage": "TLFi",
+          "accessed": "2026-12-01"
+        },
+        {
+          "id": "s53-fr-paynoun",
+          "name": "ATILF TLFi",
+          "version": "TLFi 1960–1990, online",
+          "locator": "règlement, definition I B 2; étymologie 3–4",
+          "url": "https://www.cnrtl.fr/definition/r%C3%A8glement",
+          "summary": "The payment/settlement noun sense is dated to 1824; the entry derives règlement from régler with -ment and explicitly includes settling an account or debt.",
+          "lineage": "TLFi",
+          "accessed": "2026-12-01"
+        }
+      ],
+      "operations": [
+        [
+          "retain",
+          "r",
+          "r"
+        ],
+        [
+          "orthography",
+          "e",
+          "è",
+          "s53-fr-paynoun",
+          []
+        ],
+        [
+          "retain",
+          "g",
+          "g"
+        ],
+        [
+          "vowel_loss",
+          "u",
+          "",
+          "s53-fr-rule",
+          []
+        ],
+        [
+          "retain",
+          "l",
+          "l"
+        ]
+      ],
+      "history": [
+        {
+          "form": "regula",
+          "language": "la",
+          "relation": "",
+          "evidence": [
+            "s53-fr-rule"
+          ]
+        },
+        {
+          "form": "règle",
+          "language": "fr",
+          "relation": "borrowing",
+          "evidence": [
+            "s53-fr-rule"
+          ]
+        },
+        {
+          "form": "régler",
+          "language": "fr",
+          "relation": "derivation",
+          "evidence": [
+            "s53-fr-payverb"
+          ]
+        }
+      ],
+      "routeType": "derivation",
+      "parts": [
+        [
+          "base",
+          "règl"
+        ],
+        [
+          "linker",
+          "e"
+        ],
+        [
+          "suffix",
+          "ment"
+        ]
+      ],
+      "span": [
+        0,
+        4
+      ],
+      "intermediate": "régler — settle or pay a debt",
+      "steps": [
+        {
+          "type": "historical_change",
+          "explanation": "TLFi documents régler from règle and the extension from governing/ordering to settling and payment."
+        },
+        {
+          "type": "derivational_meaning",
+          "explanation": "The dated payment noun is the action of the payment sense of régler, with -ment."
+        }
+      ],
+      "headProposal": {
+        "form": "régler",
+        "gloss": "pay or settle a debt",
+        "status": "proposed",
+        "reason": "exact derived meaning is documented; canonical head binding remains unverified"
+      }
+    },
+    {
+      "reference": "it-regol-unreviewed",
+      "familyId": "et11:family:regul",
+      "elementId": "root:interal:regular:regulate",
+      "language": "it",
+      "lemma": "regolatore",
+      "nationalForm": "regol",
+      "gloss": "Device that regulates",
+      "form": "regul",
+      "targetGloss": "правило",
+      "sources": [
+        {
+          "id": "s53-it-verb",
+          "name": "Treccani",
+          "version": "Online Vocabolario, edition date not specified",
+          "locator": "regolare², etymology and sense 1a",
+          "url": "https://www.treccani.it/vocabolario/regolare2/",
+          "summary": "The verb comes from late Latin regulare, derived from regula. Its first sense includes setting rules and regulating the operation of devices and mechanical processes.",
+          "lineage": "Treccani",
+          "accessed": "2026-12-01"
+        },
+        {
+          "id": "s53-it-device",
+          "name": "Treccani",
+          "version": "Online Vocabolario, edition date not specified",
+          "locator": "regolatore, etymology and technical noun sense 2",
+          "url": "https://www.treccani.it/vocabolario/regolatore/",
+          "summary": "Regolatore derives from regolare². Sense 2 denotes a device or component that controls a physical quantity or an apparatus's operation.",
+          "lineage": "Treccani",
+          "accessed": "2026-12-01"
+        }
+      ],
+      "operations": [
+        [
+          "retain",
+          "reg",
+          "reg"
+        ],
+        [
+          "vowel_alternation",
+          "u",
+          "o",
+          "s53-it-verb",
+          []
+        ],
+        [
+          "retain",
+          "l",
+          "l"
+        ]
+      ],
+      "history": [
+        {
+          "form": "regula",
+          "language": "la",
+          "relation": "",
+          "evidence": [
+            "s53-it-verb"
+          ]
+        },
+        {
+          "form": "regulare",
+          "language": "la",
+          "relation": "derivation",
+          "evidence": [
+            "s53-it-verb"
+          ]
+        },
+        {
+          "form": "regolare",
+          "language": "it",
+          "relation": "borrowing",
+          "evidence": [
+            "s53-it-verb"
+          ]
+        }
+      ],
+      "routeType": "derivation",
+      "parts": [
+        [
+          "base",
+          "regol"
+        ],
+        [
+          "linker",
+          "a"
+        ],
+        [
+          "suffix",
+          "tore"
+        ]
+      ],
+      "span": [
+        0,
+        5
+      ],
+      "intermediate": "regolare — regulate a process or mechanism",
+      "steps": [
+        {
+          "type": "derivational_meaning",
+          "explanation": "Treccani explicitly connects rule and the process-regulation verb through regula and regulare."
+        },
+        {
+          "type": "derivational_meaning",
+          "explanation": "The technical noun is an instrument performing the documented action of regolare."
+        }
+      ],
+      "headProposal": {
+        "form": "regolare",
+        "gloss": "regulate a mechanism or process",
+        "status": "proposed",
+        "reason": "documented derivation; exact canonical head binding remains unverified"
+      }
+    }
+  ],
+  "unresolvedRechecks": [
+    {
+      "reference": "et32:case:017",
+      "lemma": "dent",
+      "disposition": "keep unresolved; competing morphological history must be adjudicated at the noun scope, not the verb or tooth homonym",
+      "sources": [
+        {
+          "id": "s53-dent-ahd",
+          "name": "American Heritage Dictionary",
+          "version": "online",
+          "locator": "dent¹, noun, word history",
+          "url": "https://www.ahdictionary.com/word/search.html?q=+DENT",
+          "summary": "Indentation noun is traced to the Middle English variant of dint, from Old English dynt.",
+          "lineage": "AHD",
+          "accessed": "2026-12-01"
+        },
+        {
+          "id": "s53-dent-ety",
+          "name": "Etymonline",
+          "version": "online",
+          "locator": "dent (n.), origin and history",
+          "url": "https://www.etymonline.com/word/dent",
+          "summary": "The indentation meaning is reported as influenced by indent, but the earlier blow noun is traced to dint/dunt.",
+          "lineage": "Etymonline",
+          "accessed": "2026-12-01"
+        },
+        {
+          "id": "s53-dent-mw",
+          "name": "Merriam-Webster",
+          "version": "online",
+          "locator": "dent, verb etymology; noun (1) vs noun (2)",
+          "url": "https://www.merriam-webster.com/dictionary/dent",
+          "summary": "The verb is explained as shortened from indenten; the tooth noun is separately traced through French to Latin dens. The entry does not explicitly settle the morphology of indentation noun (1).",
+          "lineage": "Merriam-Webster",
+          "accessed": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "reference": "et32:case:025",
+      "lemma": "Sonde",
+      "disposition": "origin unresolved; do not infer sonus",
+      "url": "https://www.duden.de/rechtschreibung/Sonde",
+      "locator": "Herkunft; French sonde, origin unclear"
+    },
+    {
+      "reference": "et32:case:028",
+      "lemma": "Salamander",
+      "disposition": "deeper origin unresolved; no salt-root proof",
+      "url": "https://www.duden.de/rechtschreibung/Salamander",
+      "locator": "Herkunft; Greek salamandra, origin unclear"
+    },
+    {
+      "reference": "fresh:de-regal-shelf",
+      "lemma": "Regal",
+      "disposition": "hypothetical rigole route, no confirmed regul correspondence",
+      "url": "https://www.duden.de/rechtschreibung/Regal_Gestell",
+      "locator": "Herkunft; origin unclear, possible rigole route"
+    },
+    {
+      "reference": "en-script-generic",
+      "lemma": "script",
+      "disposition": "keep unspecified reading unresolved; separate reviewed en-script already exists; no transfer",
+      "url": "https://www.etymonline.com/word/script",
+      "locator": "script (n.) and script (v.), distinct uses and histories"
+    },
+    {
+      "reference": "native46:new:10",
+      "lemma": "civilisation",
+      "disposition": "retain alternative; exact native translated slot does not distinguish process/result/collective culture",
+      "url": "https://www.dictionnaire-academie.fr/article/A9C2448",
+      "locator": "multiple numbered definitions"
+    },
+    {
+      "reference": "native46:new:05",
+      "lemma": "dandelion",
+      "disposition": "semantic path retained; no documented admissible localizable dent reflex"
+    },
+    {
+      "reference": "native46:new:11",
+      "lemma": "citoyen",
+      "disposition": "semantic path retained; no documented admissible localizable civ reflex"
+    },
+    {
+      "reference": "native46:new:15",
+      "lemma": "ciudadano",
+      "disposition": "semantic path retained; no documented admissible localizable civ reflex"
+    }
+  ],
+  "independentTestUsed": false,
+  "productionChanged": false
+}

@@ -22,7 +22,7 @@ function ngrams(s){const out=new Set();for(const t of tokens(s)){const x=" "+t+"
 function overlap(a,b){return [...a].filter(x=>b.has(x)).length}
 function jaccard(a,b){return overlap(a,b)/(new Set([...a,...b]).size||1)}
 // Prediction inputs intentionally omit membership/correspondence gold labels.
-export function compileDevelopment(){
+export function compileDevelopment({graphCompiler=compileSemanticGraph}={}){
  const dev=json("../experimental-stage-3.2/reviewed-cases.json"),old=json("../national-correspondence-stage-4.4/review-data.json"),fresh=json("../national-correspondence-stage-4.4/fresh-review.json");
  const ann=json("semantic-annotations.json"),meta=json("../national-correspondence-stage-4.4/documentary-annotations.json").familyMetadata;
  assert.equal(ann.schema,"interal-stage46-semantic-annotations/1");assert.ok(dev.rows.every(r=>r.role==="development_diagnostic"));
@@ -74,7 +74,7 @@ export function compileDevelopment(){
   for(const x of sourceRows){assert.ok(!byId.has(x.id));byId.set(x.id,{q,plan:m,gloss:x.raw.sense??x.raw.gloss,sourceKind:x.kind})}
  }
  assert.equal(mappedAnnotations.size,annotation.size);assert.equal(byId.size,130);assert.equal(queries.length,127);
- const graph=compileSemanticGraph(doc),engine=createMembershipEngine({identityLookup:q=>identities.get(scopeKey(q)),correspondenceLookup:q=>unified.lookup(q),semanticGraph:graph});
+ const graph=graphCompiler(doc),engine=createMembershipEngine({identityLookup:q=>identities.get(scopeKey(q)),correspondenceLookup:q=>unified.lookup(q),semanticGraph:graph});
  return {queries,byId,doc,graph,engine,plan,registryFingerprint:report.sourceRegistryFingerprint,dev,originalControls:json("../national-correspondence-stage-4.4/controls.json"),freshControls:json("../national-correspondence-stage-4.4/fresh-controls.json")};
 }
 const ratio=(n,d)=>d?n/d:null;
@@ -85,8 +85,8 @@ export function metrics(rows,method){
  const explicitNeg=negative.filter(r=>r.predictions[method]==="negative").length,wrongNeg=positive.filter(r=>r.predictions[method]==="negative").length,up=positive.filter(r=>r.predictions[method]==="unknown").length,un=negative.filter(r=>r.predictions[method]==="unknown").length;
  return {labeled:known.length,positive:positive.length,negative:negative.length,unresolvedReference:rows.length-known.length,tp,fp,fn,tnBinary:tn,explicitNegative:explicitNeg,wrongExplicitNegative:wrongNeg,unknownPositive:up,unknownNegative:un,precision:ratio(tp,tp+fp),recall:ratio(tp,tp+fn),f1:ratio(2*tp,2*tp+fp+fn),decisionCoverage:ratio(known.length-up-un,known.length)};
 }
-export function run(){
- const c=compileDevelopment(),decisions=new Map(),cases=[];
+export function run(options){
+ const c=compileDevelopment(options),decisions=new Map(),cases=[];
  for(const item of c.queries){
   const d=c.engine.evaluate(item.q);assert.equal(d.workingMembership,false);
   const request=associationRequest(item.q,{form:item.plan.form,targetMeaning:item.plan.meaning,gloss:item.gloss,swow:{status:"unavailable",forward:null,reverse:null}});

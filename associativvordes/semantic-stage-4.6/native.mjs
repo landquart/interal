@@ -14,7 +14,7 @@ export function nativeRecords(){
  for(const a of manifest.archives)assert.equal(new Set(rows.filter(r=>r.edition===a.edition).map(r=>r.line)).size,a.checkedRecords);
  return {manifest,rows};
 }
-export function replayNative(){
+export function replayNative({graphCompiler=compileSemanticGraph}={}){
  const {manifest,rows}=nativeRecords(),dev=compileDevelopment(),notes=json("native-new-review.json"),byId=new Map(rows.map(r=>[r.id,r]));
  const plans=new Map([...dev.plan.values()].map(e=>[e.form,e]));
  const sources=[],elements=new Map(),registrar=[],queries=[],doc={schema:"stage46-native-semantic-graph/1",nodes:[],sources:[],edges:[],contrasts:[]},identities=new Map();
@@ -54,7 +54,7 @@ export function replayNative(){
   registrar.push(row);queries.push({id:n.id,q,review:n,locator:r});
  }
  const registry=createRegistry({version:"stage46-native-1",elements:[...elements.values()],sources,rows:registrar,exceptions:[]},json("../historical-analysis-stage-4.3/reviewed-graph.json"));
- const graph=compileSemanticGraph(doc),engine=createMembershipEngine({identityLookup:q=>identities.get(scopeKey(q)),correspondenceLookup:q=>{const d=registry.get(q);return {...d,decisions:[d]}},semanticGraph:graph});
+ const graph=graphCompiler(doc),engine=createMembershipEngine({identityLookup:q=>identities.get(scopeKey(q)),correspondenceLookup:q=>{const d=registry.get(q);return {...d,decisions:[d]}},semanticGraph:graph});
  const decisions=queries.map(x=>({...x,decision:engine.evaluate(x.q)}));
  const counts={};for(const d of decisions)counts[d.decision.status]=(counts[d.decision.status]??0)+1;
  const proposals=rows.filter(r=>!r.id.startsWith("new:")).map(r=>{const old=dev.byId.get(r.id.replace(/^original:/,""));assert.ok(old&&old.q.language===r.language&&old.q.lemma===r.lemma);return {locator:r,editorialScope:old.q,status:"reading_alignment_proposal_not_identity_equivalence",establishesMembership:false}});

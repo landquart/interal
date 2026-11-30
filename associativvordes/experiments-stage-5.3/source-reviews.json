@@ -1,0 +1,76 @@
+{
+  "schema": "stage53-documentary-review/1",
+  "scope": "open native development, supplemental review; not independent labels",
+  "reviews": [
+    {
+      "id": "libertine-specialization",
+      "anchor": "native46:new:04",
+      "line": 105283,
+      "senseSlot": 2,
+      "rawSHA256": "8ab825ad32a620a7e11499ec824709ec6cb498072529df62a28e1de90f26dd14",
+      "language": "en",
+      "targetGloss": "свободный",
+      "nationalGloss": "распутник, развратник",
+      "source": {
+        "source": "Webster's Revised Unabridged Dictionary",
+        "revision": "1913",
+        "locator": "Libertine, noun, etymology and sense 3",
+        "url": "https://www.websters1913.com/words/Libertine",
+        "fact": "The noun is traced through Latin libertinus and libertus to liber 'free'; sense 3 first describes a person free of restraint and then explicitly narrows the meaning to a debauchee.",
+        "lineage": "Webster 1913; mirrors and later Webster editions are not independent",
+        "accessed": "2026-12-01"
+      },
+      "intermediate": {
+        "language": "en",
+        "gloss": "person free from restraint"
+      },
+      "steps": [
+        {
+          "type": "derivational_meaning",
+          "explanation": "The entry connects the noun to Latin liber and documents the generalized absence of restraint."
+        },
+        {
+          "type": "specialization",
+          "explanation": "Sense 3 explicitly narrows the broader reading to debauchee, matching the exact Russian gloss of slot 2."
+        }
+      ]
+    },
+    {
+      "id": "civilisation-alignment",
+      "anchor": "native46:new:10",
+      "line": 73296,
+      "senseSlot": 0,
+      "rawSHA256": "47be805a96806444d9744d744b21e2685ae96fc4910c6137ad775afc48271f60",
+      "language": "fr",
+      "targetGloss": "гражданин",
+      "nationalGloss": "цивилизация",
+      "source": {
+        "source": "Dictionnaire de l'Académie française",
+        "revision": "9e édition",
+        "locator": "civilisation, étymologie et article A9C2448",
+        "url": "https://www.dictionnaire-academie.fr/article/A9C2448",
+        "fact": "The noun is derived from civiliser and the entry distinguishes multiple readings, including a process and forms of social or cultural development.",
+        "lineage": "Académie française",
+        "accessed": "2026-12-01"
+      },
+      "proposed": {
+        "type": "historical_change",
+        "explanation": "The generic translated slot does not identify which numbered reading is intended; no exact sense alignment can be certified."
+      }
+    }
+  ],
+  "otherPending": [
+    {
+      "anchor": "native46:new:05",
+      "disposition": "national_correspondence_unresolved"
+    },
+    {
+      "anchor": "native46:new:11",
+      "disposition": "national_correspondence_unresolved"
+    },
+    {
+      "anchor": "native46:new:15",
+      "disposition": "national_correspondence_unresolved"
+    }
+  ]
+}
