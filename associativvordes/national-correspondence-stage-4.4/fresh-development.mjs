@@ -60,7 +60,7 @@ export function projectDocumentary(input,base,allowedFamilies){
   const doc={version:input.schema,elements:input.elements.map(({id,form,kind})=>({id,form,kind})),sources:input.sources,rows:reviewRows,exceptions:[]};
   const registry=createRegistry(doc,base);
   const output=reviewRows.map(r=>({...registry.get(r),formal:formalCandidates(elements.get(r.elementId).form,r.lemma,r.language)}));
-  return {output,registry,identityFingerprint:digest(snap)};
+  return {output,registry,observations,identityFingerprint:digest(snap)};
 }
 export function replayFresh(){
   const data=json("fresh-review.json"),controls=json("fresh-controls.json"),dev=json("documentary-annotations.json");

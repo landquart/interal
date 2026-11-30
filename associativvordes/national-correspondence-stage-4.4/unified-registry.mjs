@@ -7,6 +7,7 @@ import {scopeIdentity} from "../historical-analysis-stage-4.3/identity-bridge.mj
 import {digest} from "../historical-analysis-stage-4.3/graph.mjs";
 import {createRegistry} from "./registry.mjs";
 import {developmentInput,project} from "./expanded-development.mjs";
+import {projectDocumentary} from "./fresh-development.mjs";
 
 const json=n=>JSON.parse(readFileSync(new URL(n,import.meta.url)));
 const mappings=[
@@ -37,11 +38,13 @@ function originalObservation(row,document){
     raw:row,locator:row.id,claims:[]};
 }
 
-export function createUnifiedRegistry(input,annotations,base,original,controls,{additionalObservations=[],additionalDecisions=[],heads=[],relations=[]}={}){
+export function createUnifiedRegistry(input,annotations,base,original,controls,{additionalObservations=[],additionalDecisions=[],heads=[],relations=[],documentaryInputs=[]}={}){
   const rows=new Map(input.rows.map(r=>[r.id,r])),oldRows=new Map(original.rows.map(r=>[r.id,r]));
   const controlMap=new Map(controls.cases.map(r=>[r.id,r]));
+  const allowedFamilies=new Set(annotations.familyMetadata.rows.map(r=>r.familyId));
+  const additionalDocuments=documentaryInputs.map(doc=>projectDocumentary(doc,base,allowedFamilies));
   const observations=[...input.rows.map(r=>adaptDevelopment(r,input.version,input.sources)),
-    ...original.rows.map(r=>originalObservation(r,original)),...additionalObservations];
+    ...original.rows.map(r=>originalObservation(r,original)),...additionalDocuments.flatMap(x=>x.observations),...additionalObservations];
   const initial=build(observations),obs=observationMap(initial),decisions=[],canonical=new Map();
   for(const m of mappings){
     const a=oldRows.get(m.old),b=rows.get(m.development);
@@ -84,6 +87,10 @@ export function createUnifiedRegistry(input,annotations,base,original,controls,{
     const identity=scopeIdentity(identities,{language:row.language,form:row.lemma},{lexemeId:o.lexemeId,senseId:o.senseId});
     add(oldRegistry.get(row),identity,"original-4.4");
   }
+  for(const doc of additionalDocuments)for(const r of doc.output){
+    const identity=scopeIdentity(identities,{language:r.language,form:r.lemma},{lexemeId:r.lexemeId,senseId:r.senseId});
+    add(r,identity,"additional-documentary");
+  }
   const finalized=new Map();
   for(const [key,g] of groups){
     const states=[...new Set(g.decisions.map(d=>d.status))];
@@ -119,9 +126,9 @@ export function createUnifiedRegistry(input,annotations,base,original,controls,{
   }
   return {lookup,snapshot,identities,identityCrosswalk:decisions,elementAliases,expanded,originalRegistry:oldRegistry};
 }
-export function replayUnified(){
+export function replayUnified(options={}){
   const input=developmentInput(json("../experimental-stage-3.2/reviewed-cases.json"));
-  const unified=createUnifiedRegistry(input,json("documentary-annotations.json"),json("../historical-analysis-stage-4.3/reviewed-graph.json"),json("review-data.json"),json("controls.json"));
+  const unified=createUnifiedRegistry(input,json("documentary-annotations.json"),json("../historical-analysis-stage-4.3/reviewed-graph.json"),json("review-data.json"),json("controls.json"),options);
   const registry=unified.snapshot(),identity=unified.identities.snapshot();
   const report={schema:"interal-stage44-unified/1",scope:"documentary development only",
     counts:Object.fromEntries(Object.entries(registry).map(([k,v])=>[k,v.length])),
