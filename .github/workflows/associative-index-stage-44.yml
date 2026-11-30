@@ -153,3 +153,52 @@ jobs:
             ${{ runner.temp }}/stage44-morph-receipt.json
             ${{ runner.temp }}/stage44-morphology-results.json
           if-no-files-found: warn
+  glemm-source-recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            associativvordes/national-correspondence-stage-4.4
+            associativvordes/lexical-identity-stage-4.2
+            associativvordes/historical-analysis-stage-4.3
+            associativvordes/importers
+            associativvordes/experimental-stage-3.2/reviewed-cases.json
+            data/morphology-evidence/sources
+            audit/associative-index-stage-4.3/source-replay-receipt.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover original GLeMM source or record explicit acquisition blocker
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/glemm-raw"
+          python3 -m py_compile associativvordes/national-correspondence-stage-4.4/glemm-replay.py
+          if timeout 100 bash -c 'set -e; for lang in deu eng esp fra ita rus; do python3 associativvordes/importers/fetch_sources.py --lock "data/morphology-evidence/sources/locks/glemm-$lang.json" --raw-root "$1"; done' _ "$RUNNER_TEMP/glemm-raw" > "$RUNNER_TEMP/glemm-acquisition.log" 2>&1; then
+            echo "GLeMM acquisition verified"
+          elif timeout 90 python3 associativvordes/importers/fetch_glemm_git.py --raw-root "$RUNNER_TEMP/glemm-raw" >> "$RUNNER_TEMP/glemm-acquisition.log" 2>&1; then
+            echo "GLeMM acquisition verified by Git"
+          else
+            echo '{"status":"unavailable","reason":"Exact pinned direct and official Git acquisition did not complete within CI budget; previous 4.3 verified receipt preserved","replayed":false}' > "$RUNNER_TEMP/stage44-glemm-status.json"
+            cat "$RUNNER_TEMP/stage44-glemm-status.json"
+            exit 0
+          fi
+          python3 associativvordes/national-correspondence-stage-4.4/glemm-replay.py "$RUNNER_TEMP/glemm-raw" "$RUNNER_TEMP/stage44-glemm-selected.ndjson" > "$RUNNER_TEMP/stage44-glemm-receipt.json"
+          node associativvordes/national-correspondence-stage-4.4/morphology-replay.mjs "$RUNNER_TEMP/stage44-glemm-selected.ndjson" "$RUNNER_TEMP/stage44-glemm-receipt.json" "$RUNNER_TEMP/stage44-glemm-results.json"
+          echo '{"status":"verified","replayed":true}' > "$RUNNER_TEMP/stage44-glemm-status.json"
+          cat "$RUNNER_TEMP/stage44-glemm-status.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage44-glemm-recovery-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/stage44-glemm-status.json
+            ${{ runner.temp }}/stage44-glemm-receipt.json
+            ${{ runner.temp }}/stage44-glemm-results.json
+            ${{ runner.temp }}/glemm-acquisition.log
+          if-no-files-found: warn

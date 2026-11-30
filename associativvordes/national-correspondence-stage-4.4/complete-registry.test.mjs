@@ -30,3 +30,14 @@ test("deterministic immutable output and replay",()=>{
   assert.throws(()=>writeAtomic(path,report),/Immutable/);
  }finally{rmSync(dir,{recursive:true,force:true})}
 });
+
+test("old editorial IDs remain usable and a changed boundary cannot retrieve permission",()=>{
+ const record=report.registry.confirmed.find(g=>g.decisions.some(d=>d.id==="en-script"));
+ const old=record.decisions.find(d=>d.id==="en-script");
+ assert.equal(unified.lookup(old).status,"confirmed");
+ assert.equal(unified.lookup({...old,span:[1,6]}).status,"unsupported");
+ assert.equal(unified.lookup({...record,span:[0,5]}).status,"unsupported");
+ assert.equal(unified.lookup({...record,lemma:"transcript"}).status,"unsupported");
+ assert.equal(unified.lookup({...record,span:[0,6]}).status,"confirmed");
+ assert.equal(unified.lookup({...old,senseId:"unreviewed-reading"}).status,"unsupported");
+});

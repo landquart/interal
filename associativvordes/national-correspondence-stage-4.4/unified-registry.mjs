@@ -72,6 +72,13 @@ export function createUnifiedRegistry(input,annotations,base,original,controls,{
     const oldKey=scopeKey({...record,...identity});
     const previous=exactKeys.get(oldKey);if(previous&&previous!==key)throw Error("Conflicting exact scope crosswalk");
     exactKeys.set(oldKey,key);
+    // Preserve the explicitly paired pre-4.2 editorial identifiers. The source
+    // observation was created from this exact row, not a homograph search.
+    if(kind==="original-4.4"){
+      const editorialKey=scopeKey(record),old=exactKeys.get(editorialKey);
+      if(old&&old!==key)throw Error("Conflicting original correspondence ID");
+      exactKeys.set(editorialKey,key);
+    }
     if(!groups.has(key))groups.set(key,{elementId:element(record.elementId),language:record.language,
       lexemeId:unified.lexemeId,senseId:unified.senseId,nationalForm:record.nationalForm,
       lemma:record.lemma,identityAliases:[],decisions:[]});
@@ -101,19 +108,27 @@ export function createUnifiedRegistry(input,annotations,base,original,controls,{
     else{status=excluded?"rejected":"unresolved";reason="multiple_exclusion_reasons";}
     finalized.set(key,{...g,status,reason,heads:identities.heads(g.lexemeId,g.senseId),establishesMembership:false});
   }
+  function requestedSpanMatches(group,query){
+    if(!Object.hasOwn(query,"span"))return true;
+    const spans=new Set(group.decisions.map(d=>stable(d.span??null)));
+    return spans.size===1&&spans.has(stable(query.span));
+  }
   function lookup(query){
     if(!["elementId","language","lexemeId","senseId","nationalForm"].every(k=>typeof query[k]==="string"&&query[k].length))
       throw Error("Exact correspondence scope required");
     const direct=exactKeys.get(scopeKey(query))??scopeKey(query);
     const result=finalized.get(direct);
-    if(result&&(!query.lemma||query.lemma===result.lemma))return structuredClone(result);
+    if(result){
+      if((!query.lemma||query.lemma===result.lemma)&&requestedSpanMatches(result,query))return structuredClone(result);
+      return {status:"unsupported",reason:"exact_scope_lemma_or_boundary_mismatch",establishesMembership:false};
+    }
     // Cross-source alignment is possible only through explicit stage 4.2 review
     // decisions, never via spelling, shared gloss or a lexical head alone.
     const snapshot=identities.snapshot();
     if(!snapshot.lexemes.some(x=>x.id===query.lexemeId)||!snapshot.senses.some(s=>s.id===query.senseId&&s.lexemeId===query.lexemeId))
       return {status:"unsupported",reason:"unreviewed_exact_identity",establishesMembership:false};
     const matches=[...finalized.values()].filter(g=>g.elementId===element(query.elementId)&&g.language===query.language&&
-      g.nationalForm===query.nationalForm&&(!query.lemma||query.lemma===g.lemma)&&g.identityAliases.some(a=>
+      g.nationalForm===query.nationalForm&&(!query.lemma||query.lemma===g.lemma)&&requestedSpanMatches(g,query)&&g.identityAliases.some(a=>
       identities.compareLexemes(a.lexemeId,query.lexemeId).status==="same"&&identities.compareSenses(a.senseId,query.senseId).status==="same"));
     if(matches.length===1)return structuredClone(matches[0]);
     return {status:matches.length?"unresolved":"unsupported",reason:matches.length?"ambiguous_reviewed_crosswalk":"unreviewed_exact_identity",
