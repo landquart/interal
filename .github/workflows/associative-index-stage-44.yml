@@ -53,6 +53,7 @@ jobs:
           node associativvordes/national-correspondence-stage-4.4/complete-registry.mjs "$RUNNER_TEMP/stage44-complete-registry.json"
           node --test associativvordes/national-correspondence-stage-4.4/archived-identity-bridge.test.mjs
           node associativvordes/national-correspondence-stage-4.4/archived-identity-bridge.mjs "$RUNNER_TEMP/stage44-archived-bridge.json"
+          node --test associativvordes/national-correspondence-stage-4.4/correspondence-engine.test.mjs
           (cd associativvordes/evaluation-stage-3.3 && python3 -B -m unittest test_reference)
       - uses: actions/upload-artifact@v4
         if: always()
@@ -80,6 +81,7 @@ jobs:
             associativvordes/root-selection-stage-4.1
             associativvordes/experimental-stage-3.2/reviewed-cases.json
             associativvordes/evaluation-stage-3.3
+            audit/associative-index-stage-4.2/manual-cross-source-receipt.json
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -106,6 +108,7 @@ jobs:
           node --test associativvordes/national-correspondence-stage-4.4/native-discovery.test.mjs associativvordes/national-correspondence-stage-4.4/projection-search.test.mjs
           node associativvordes/national-correspondence-stage-4.4/native-discovery.mjs "$RUNNER_TEMP/stage44.sqlite" "$RUNNER_TEMP/stage44-native-discovery.json"
           node associativvordes/national-correspondence-stage-4.4/native-candidate-audit.mjs "$RUNNER_TEMP/stage44-native-discovery.json" "$RUNNER_TEMP/stage44-native-candidate-audit.json"
+          node associativvordes/national-correspondence-stage-4.4/correspondence-engine.mjs "$RUNNER_TEMP/stage44-integrated-engine.json" "$RUNNER_TEMP/stage44-native-discovery.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -115,6 +118,7 @@ jobs:
             ${{ runner.temp }}/stage44-source-probe.json
             ${{ runner.temp }}/stage44-native-discovery.json
             ${{ runner.temp }}/stage44-native-candidate-audit.json
+            ${{ runner.temp }}/stage44-integrated-engine.json
           if-no-files-found: warn
   pinned-morphology-replay:
     runs-on: ubuntu-latest
