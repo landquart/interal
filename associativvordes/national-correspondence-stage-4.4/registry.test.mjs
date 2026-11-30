@@ -94,6 +94,10 @@ test("similarity never overrides a missing alignment, route, or segmentation",()
     const copy=structuredClone(data);
     const entry=copy.rows.find(r=>r.id==="en-script");
     delete entry[property];
+    // Preserve the independently cited operation evidence while removing only
+    // the historical route. Otherwise the new scope guard correctly rejects
+    // the invalid input before the missing-route assertion can run.
+    if(property==="history")entry.morphology.push("dcc");
     assert.equal(createRegistry(copy,base).get(entry).status,"unsupported");
   }
   const copy=structuredClone(data);
