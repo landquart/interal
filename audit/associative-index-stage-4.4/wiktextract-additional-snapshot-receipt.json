@@ -1,0 +1,95 @@
+{
+  "schema": "interal-stage44-wiktextract-additional-snapshot-receipt/1",
+  "scope": "Actual local complete scan of the separately supplied German edition. No replacement of the prior Russian edition.",
+  "archiveSHA256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+  "bytes": 312173123,
+  "uncompressedSHA256": "3dfbaec631e5eee6e70587c02587474949920a3dbf10f1545c86f026d93f7af0",
+  "definitionLanguage": "de",
+  "edition": "German extraction; dump date unknown",
+  "previousSnapshotSHA256": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+  "previousSnapshotBytes": 285783049,
+  "previousSnapshotReplayed": false,
+  "physicalRows": 1344153,
+  "controlRecords": {
+    "de": 1023951,
+    "en": 70914,
+    "es": 6958,
+    "fr": 13452,
+    "it": 17914,
+    "ru": 3775
+  },
+  "controlRecordsWithEtymology": {
+    "de": 132514,
+    "en": 4475,
+    "es": 943,
+    "fr": 3015,
+    "it": 1504,
+    "ru": 749
+  },
+  "controlSenses": {
+    "de": 3236841,
+    "en": 80109,
+    "es": 9458,
+    "fr": 16928,
+    "it": 28469,
+    "ru": 4990
+  },
+  "otherOrRedirect": 207189,
+  "queryGitBlob": "93328de6b388c1fd81063c37c654a5de54ffed35",
+  "querySHA256": "ee6b307b2b9142cb79654d788654f3eb06def2605260d862977464df11a6294e",
+  "cases": 106,
+  "casesWithCandidates": 58,
+  "selectedRecords": 70,
+  "selectedRecordsWithEtymology": 20,
+  "selectedSenses": 166,
+  "byLanguage": {
+    "de": {
+      "cases": 17,
+      "covered": 17,
+      "records": 19,
+      "senses": 43
+    },
+    "en": {
+      "cases": 33,
+      "covered": 19,
+      "records": 25,
+      "senses": 47
+    },
+    "es": {
+      "cases": 17,
+      "covered": 6,
+      "records": 8,
+      "senses": 28
+    },
+    "fr": {
+      "cases": 11,
+      "covered": 7,
+      "records": 7,
+      "senses": 10
+    },
+    "it": {
+      "cases": 15,
+      "covered": 8,
+      "records": 10,
+      "senses": 36
+    },
+    "ru": {
+      "cases": 13,
+      "covered": 1,
+      "records": 1,
+      "senses": 2
+    }
+  },
+  "scriptGitBlob": "a61547bb036c36af87f74f6b939008bc8f",
+  "scriptSHA256": "4293707c282ed55dda2304e27f266e912f2abb9a4f2bbfcfa263cb5de0829e51",
+  "reportSHA256": "379dcb23d24550dae3e7b25735f78d26fe086807019cb9c9119f1f8926715475",
+  "reportBytes": 48464,
+  "automaticallyPromoted": 0,
+  "productionChanged": false,
+  "independentTestUsed": false,
+  "limitations": [
+    "No exact original Russian-edition replay; source digest and edition differ.",
+    "Exact normalized spelling retrieval only; source entries may be inflections, homographs, or unrelated senses.",
+    "German edition and Russian edition share the Wiktionary project lineage; independence of assertions not presumed."
+  ]
+}
