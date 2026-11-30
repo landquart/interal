@@ -6,8 +6,8 @@ export const TYPES=Object.freeze(["retention","specialization","generalization",
 export const STATUS=Object.freeze({admissible:"linguistically_admissible",working:"confirmed_working_membership",negative:"proven_negative_membership",unknown:"undetermined_membership",conflict:"contradictory_evidence",noFrequency:"linguistically_admissible_frequency_unconfirmed"});
 const nonempty=x=>typeof x==="string"&&x.trim().length>0;
 const sorted=a=>[...a].sort((a,b)=>a<b?-1:a>b?1:0);
-export const scopeKey=q=>stable([q.familyId,q.elementId,q.language,q.lexemeId,q.senseId,q.nationalForm]);
-const verifiedScope=q=>["familyId","elementId","lexemeId","senseId","nationalForm","lemma"].every(k=>nonempty(q[k]))&&LANGS.includes(q.language);
+export const scopeKey=q=>stable([q.familyId??null,q.unregisteredScopeId??null,q.elementId,q.language,q.lexemeId,q.senseId,q.nationalForm]);
+const verifiedScope=q=>(nonempty(q.familyId)||q.familyId===null&&nonempty(q.unregisteredScopeId))&&["elementId","lexemeId","senseId","nationalForm","lemma"].every(k=>nonempty(q[k]))&&LANGS.includes(q.language);
 const rejectStates=new Set(["deformed","accidental","different_branch","rejected"]);
 function index(rows,label){const m=new Map();for(const r of rows){assert.ok(nonempty(r.id)&&!m.has(r.id),"duplicate/invalid "+label);m.set(r.id,r)}return m}
 function evidenceCheck(ids,source,scope){assert.ok(Array.isArray(ids)&&ids.length&&new Set(ids).size===ids.length);return ids.map(id=>{const s=source.get(id);assert.ok(s&&s.scope===scope,"foreign/missing evidence");return s})}
@@ -68,7 +68,7 @@ export function createMembershipEngine({identityLookup,correspondenceLookup,sema
   const finish=(status,reasons,extra={})=>({...base,...extra,status,reasons});
   if(!verifiedScope(q))return finish(STATUS.unknown,["exact_family_lexeme_sense_correspondence_required"]);
   const identity=identityLookup(q);
-  if(!identity||!exact(identity,q)||identity.familyId!==q.familyId||identity.exists!==true||identity.senseVerified!==true||!nonempty(identity.gloss)||!Array.isArray(identity.sources)||!identity.sources.length)return finish(STATUS.unknown,["exact_lexical_reading_not_verified"]);
+  if(!identity||!exact(identity,q)||identity.familyId!==q.familyId||identity.unregisteredScopeId!==q.unregisteredScopeId||identity.exists!==true||identity.senseVerified!==true||!nonempty(identity.gloss)||!Array.isArray(identity.sources)||!identity.sources.length)return finish(STATUS.unknown,["exact_lexical_reading_not_verified"]);
   const heads=identity.heads??[];base.headAlternatives=structuredClone(heads);base.lexicalHead=heads.length===1?heads[0].id??heads[0].headId??null:null;base.identity=identity;
   const g=correspondenceLookup(q),sem=semanticGraph.query(q);base.correspondence=g??null;base.semantic=sem;base.sources=[...identity.sources,...(sem.evidence??[])];
   const scoped=exact(g,q),proof=scoped?lookupProof(g):[],contradiction=scoped&&g.status==="unresolved"&&g.decisions?.some(d=>d.status==="confirmed")&&g.decisions.some(d=>rejectStates.has(d.status));

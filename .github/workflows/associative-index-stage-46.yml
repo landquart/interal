@@ -1,0 +1,33 @@
+name: Associative index semantics stage 4.6
+on:
+  push:
+    branches:
+      - 'audit/associative-index-stage-4.6-*'
+  pull_request:
+    branches:
+      - audit/associative-index-stage-4.5-20261130
+    paths:
+      - 'associativvordes/semantic-stage-4.6/**'
+      - 'audit/associative-index-stage-4.6/**'
+      - '.github/workflows/associative-index-stage-46.yml'
+permissions:
+  contents: read
+jobs:
+  semantic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          node --test associativvordes/semantic-stage-4.6/*.test.mjs
+          node associativvordes/semantic-stage-4.6/development.mjs "$RUNNER_TEMP/stage46-development.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage46-development-${{ github.sha }}
+          path: ${{ runner.temp }}/stage46-development.json
