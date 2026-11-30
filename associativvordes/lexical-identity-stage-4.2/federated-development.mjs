@@ -64,8 +64,24 @@ function totals(rows,mode) {
   };
 }
 
+function verifyReadings(controls,observations,sourceSHA256) {
+  const slots = observations.filter(o=>o.source==="Wiktextract")
+    .flatMap(o=>o.senses.map(s=>({line:o.locator.line,slot:s.locator,sha:o.locator.artifactSha256})));
+  const report = {compatible:0,incompatible:0,uncertain:0};
+  const expected = Object.values(controls).reduce((n,slots)=>n+Object.keys(slots).length,0);
+  if (slots.length !== expected) throw Error("Wiktextract control reading count changed");
+  for (const {line,slot,sha} of slots) {
+    const verdict = controls[line]?.[slot]?.[0];
+    if (sha!==sourceSHA256 || !Object.hasOwn(report,verdict)) throw Error("Wiktextract control locator changed");
+    report[verdict]++;
+  }
+  return report;
+}
+
 export async function replay(config) {
   const document = loadDevelopment(), reports = [], inventory = new Map();
+  const controls = JSON.parse(readFileSync(new URL("wiktextract-reading-controls.json",import.meta.url)));
+  const readingReview = {};
   for (const row of document.rows) {
     const {language,lemma:word} = row;
     const context = {
@@ -74,6 +90,9 @@ export async function replay(config) {
       lineage:row.evidence.map(id=>document.sources[id]?.dependency_group).filter(Boolean)
     };
     const data = await collectCandidates(config,language,word);
+    if (Object.hasOwn(controls.rows,row.id)) {
+      readingReview[row.id] = verifyReadings(controls.rows[row.id],data.observations,controls.sourceSHA256);
+    }
     for (const source of data.sourceStatus) {
       if (source.status === "not_applicable") continue;
       const compact = sourceReceipt(source), previous = inventory.get(source.id);
@@ -88,6 +107,9 @@ export async function replay(config) {
     reports.push({id:row.id,language,modes:Object.fromEntries(modes.map(mode=>[
       mode,summarizes(candidateView({...data,observations:subsets[mode]},language,word,context),language,word)
     ]))});
+  }
+  if (Object.keys(readingReview).length !== Object.keys(controls.rows).length) {
+    throw Error("Wiktextract control query missing");
   }
   const sources = [...inventory.values()].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
   const corpus = sources.filter(source=>source.sources);
@@ -104,7 +126,7 @@ export async function replay(config) {
     schema:"stage42-federated-development/1",
     scope:"stage 3.2 development diagnostics only",
     inputGitBlobSha:document.inputGitBlobSha,
-    sources,summary,rows:reports,
+    sources,summary,rows:reports,readingReview:{version:controls.version,scope:controls.scope,rows:readingReview},
     confirmedIdentities:0,confirmedMemberships:0,semanticAccuracy:null,
     independentTestUsed:false,productionChanged:false
   };

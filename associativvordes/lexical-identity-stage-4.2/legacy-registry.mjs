@@ -6,6 +6,7 @@ import {dirname,join,resolve,relative,isAbsolute,sep} from "node:path";
 import {pathToFileURL} from "node:url";
 import {normalize,stable,id} from "./identity.mjs";
 import {verifyGitBlob,sha256} from "./persistence.mjs";
+import {decodeObservation} from "./stream-index.mjs";
 const lock=JSON.parse(readFileSync(new URL("legacy-lock.json",import.meta.url),"utf8"));
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 const sorted=a=>[...a].sort(cmp);
@@ -49,7 +50,7 @@ export function makeLegacyMigration({legacyRoot,corpus,output,repo=process.cwd()
  try{
  const q=db.prepare("SELECT o.observation FROM lookup k JOIN observations o ON o.source=k.source AND o.physical=k.physical WHERE k.language=? AND k.key=? ORDER BY o.source,o.physical");
  function candidates(form){const key=stable([form.language,form.word]);if(cache.has(key))return cache.get(key);let n;try{n=normalize(form.language,form.word)}catch{return []}
- const found=new Map();for(const k of n.keys)for(const r of q.iterate(form.language,k)){const o=JSON.parse(r.observation),ns=[o.source,o.resource,o.revision,o.language,o.recordId,o.role];const oid=id("observation",...ns);found.set(oid,{observationId:oid,lexemeId:o.observationKind==="form_only"?null:id("lexeme",...ns),source:o.source,sourceRecordId:o.recordId,locator:o.locator,exactCanonical:normalize(o.language,o.lemma).canonical===n.canonical,status:"candidate_only"})}
+ const found=new Map();for(const k of n.keys)for(const r of q.iterate(form.language,k)){const o=decodeObservation(r.observation),ns=[o.source,o.resource,o.revision,o.language,o.recordId,o.role];const oid=id("observation",...ns);found.set(oid,{observationId:oid,lexemeId:o.observationKind==="form_only"?null:id("lexeme",...ns),source:o.source,sourceRecordId:o.recordId,locator:o.locator,exactCanonical:normalize(o.language,o.lemma).canonical===n.canonical,status:"candidate_only"})}
  const result=[...found.values()].sort((a,b)=>cmp(a.observationId,b.observationId));cache.set(key,result);return result}
  const stats={unresolved:0,singleCandidate:0,multipleCandidates:0,conflictingLegacyForms:0,byLanguage:{}},hash=createHash("sha256"),written=new Set();fd=openSync(join(tmp,"lemma-migration.jsonl"),"wx");
  for(const key of sorted(lemmas.keys())){const old=lemmas.get(key),forms=[...old.forms.values()].sort((a,b)=>cmp(stable(a),stable(b))),options=new Map();for(const form of forms)for(const c of candidates(form))options.set(c.observationId,c);

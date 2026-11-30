@@ -1,0 +1,1220 @@
+{
+  "schema": "stage42-federated-development/1",
+  "scope": "stage 3.2 development diagnostics only",
+  "inputGitBlobSha": "e1e0f43f653717b9db7e92ba0061e41930870c54",
+  "sources": [
+    {
+      "id": "exact-corpus",
+      "status": "queried",
+      "sourceLockSha256": "bbbdbde596767867fd3859dee217eb384234df3cd3c2fa4abf7f2c1d5f170843",
+      "logicalObservationSHA256": "074b7d6e7aeb9e6da6538107bb2623729023743cd5375b0cf5080a7eda922ed1",
+      "sources": {
+        "etymdb": {
+          "checks": {
+            "unknownChildren": 0,
+            "unknownGroupMembers": 0,
+            "unknownGroupedParents": 0,
+            "unknownSimpleParents": 0
+          },
+          "counts": {
+            "de": 27009,
+            "en": 911086,
+            "es": 22213,
+            "fr": 34488,
+            "it": 31295,
+            "ru": 24187
+          },
+          "emptyGroups": 1,
+          "groupRows": 79711,
+          "physical": 1885106,
+          "relationRows": 724906,
+          "status": "verified"
+        },
+        "vasmer": {
+          "counts": {
+            "de": 0,
+            "en": 0,
+            "es": 0,
+            "fr": 0,
+            "it": 0,
+            "ru": 18279
+          },
+          "physical": 18279,
+          "status": "verified"
+        },
+        "wiktextract": {
+          "counts": {
+            "de": 95123,
+            "en": 72487,
+            "es": 16677,
+            "fr": 33244,
+            "it": 17569,
+            "ru": 490093
+          },
+          "physical": 2737018,
+          "redirectsOrOther": 2011825,
+          "status": "verified"
+        }
+      }
+    },
+    {
+      "id": "glemm-deu",
+      "status": "queried",
+      "partition": "glemm-deu-v1.0.2",
+      "language": "de",
+      "logicalObservationSHA256": "3b20a42696db64be4ec234942b652faa6bfd4495d4b94e75072ad25e935a964f",
+      "recordsSHA256": null,
+      "sourceArtifacts": [
+        {
+          "artifact": "GLeMM:deu:defs.tsv.bz2",
+          "bytes": 1636674,
+          "expected": 42438,
+          "records": 42438,
+          "sha256": "c22cb69cfdf677d78e25d806079f0768b65382e5d34ce9cce26e41811fc92f54",
+          "status": "verified"
+        },
+        {
+          "artifact": "GLeMM:deu:pairs.tsv.bz2",
+          "bytes": 1067083,
+          "expected": 136248,
+          "records": 136248,
+          "sha256": "2463ba12123fabb48542327ea241ca4bdb26a5acb1d6c864cac4e828eb7d8d40",
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "glemm-eng",
+      "status": "queried",
+      "partition": "glemm-eng-v1.0.2",
+      "language": "en",
+      "logicalObservationSHA256": "79bf64ddf0cf59487991accc4ef0b5281cc40053c7267cb4cf4e28353537d2a6",
+      "recordsSHA256": null,
+      "sourceArtifacts": [
+        {
+          "artifact": "GLeMM:eng:defs.tsv.bz2",
+          "bytes": 7094764,
+          "expected": 271496,
+          "records": 271496,
+          "sha256": "8dc73d48dfe8f687c3686230371d0e3218719852f9e3f924cbe9bb6f8ba6a09e",
+          "status": "verified"
+        },
+        {
+          "artifact": "GLeMM:eng:pairs.tsv.bz2",
+          "bytes": 5578736,
+          "expected": 779170,
+          "records": 779170,
+          "sha256": "67073ab267768413b9e407080743d4e4e2aa36fed932600fc18fcd80f35b15db",
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "glemm-esp",
+      "status": "queried",
+      "partition": "glemm-esp-v1.0.2",
+      "language": "es",
+      "logicalObservationSHA256": "e37ddc771a4344ecb306ec55695b38098f8c7e21edff352dd2996f656b4f7f93",
+      "recordsSHA256": null,
+      "sourceArtifacts": [
+        {
+          "artifact": "GLeMM:esp:defs.tsv.bz2",
+          "bytes": 666727,
+          "expected": 19548,
+          "records": 19548,
+          "sha256": "388e44640608d0b7ca31bf08f6f1ec30fa5517864182e75efabdeabfc5d18266",
+          "status": "verified"
+        },
+        {
+          "artifact": "GLeMM:esp:pairs.tsv.bz2",
+          "bytes": 537465,
+          "expected": 70531,
+          "records": 70531,
+          "sha256": "033a3e8679e49d0788f39c10e7e1bc641250290a6fbae8877df0653f10b81754",
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "glemm-fra",
+      "status": "queried",
+      "partition": "glemm-fra-v1.0.2",
+      "language": "fr",
+      "logicalObservationSHA256": "26ab78d7a26d5886d23b4ca49f5c9687d58f5e246daf7147c4e392ee07a13f38",
+      "recordsSHA256": null,
+      "sourceArtifacts": [
+        {
+          "artifact": "GLeMM:fra:defs.tsv.bz2",
+          "bytes": 2653817,
+          "expected": 86526,
+          "records": 86526,
+          "sha256": "d18c771f78332d03c8e2717a7a140ed541462f57de3d1262e616e7c69d00a6b4",
+          "status": "verified"
+        },
+        {
+          "artifact": "GLeMM:fra:pairs.tsv.bz2",
+          "bytes": 1960093,
+          "expected": 271343,
+          "records": 271343,
+          "sha256": "d88e7d532994f6b03f09e6dc2913c7a2ae92b91749e476c54b75074a69dfc8b2",
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "glemm-ita",
+      "status": "queried",
+      "partition": "glemm-ita-v1.0.2",
+      "language": "it",
+      "logicalObservationSHA256": "ac509092b9046de3cfa08c7cbdb3c57ef905b427e50410ee6ac928c8e9d96da2",
+      "recordsSHA256": null,
+      "sourceArtifacts": [
+        {
+          "artifact": "GLeMM:ita:defs.tsv.bz2",
+          "bytes": 315630,
+          "expected": 9569,
+          "records": 9569,
+          "sha256": "be2fac7b7be3147ce004be6cf5f8a26524983c6744e669f293b36f6007e85491",
+          "status": "verified"
+        },
+        {
+          "artifact": "GLeMM:ita:pairs.tsv.bz2",
+          "bytes": 903092,
+          "expected": 121400,
+          "records": 121400,
+          "sha256": "d536c3d310f95d367ac7446f5e7fb6a16c9e49c5d14f95bbc4094cdc8abf38cc",
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "glemm-rus",
+      "status": "queried",
+      "partition": "glemm-rus-v1.0.2",
+      "language": "ru",
+      "logicalObservationSHA256": "31760faaa013d2c80f78a5d3e942b8f673e463144707c21b74a5bef8504dada9",
+      "recordsSHA256": null,
+      "sourceArtifacts": [
+        {
+          "artifact": "GLeMM:rus:defs.tsv.bz2",
+          "bytes": 5082025,
+          "expected": 261713,
+          "records": 261713,
+          "sha256": "45faa636451ec9021e96e3c281aafdb24eb0e03cf4d7051fbe69dc9b04da58e4",
+          "status": "verified"
+        },
+        {
+          "artifact": "GLeMM:rus:pairs.tsv.bz2",
+          "bytes": 4796104,
+          "expected": 732633,
+          "records": 732633,
+          "sha256": "ceb1e57f137c808ba677dbe70115b36570a15109e8ba8e19b2b6e7a034f69f92",
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "morphynet-deu",
+      "status": "unavailable",
+      "reason": "Verified in partition-replay CI; no partition database supplied to this joint replay."
+    },
+    {
+      "id": "morphynet-eng",
+      "status": "unavailable",
+      "reason": "Verified in partition-replay CI; no partition database supplied to this joint replay."
+    },
+    {
+      "id": "morphynet-fra",
+      "status": "unavailable",
+      "reason": "Verified in partition-replay CI; no partition database supplied to this joint replay."
+    },
+    {
+      "id": "morphynet-ita",
+      "status": "unavailable",
+      "reason": "Verified in partition-replay CI; no partition database supplied to this joint replay."
+    },
+    {
+      "id": "morphynet-rus",
+      "status": "unavailable",
+      "reason": "Verified in partition-replay CI; no partition database supplied to this joint replay."
+    },
+    {
+      "id": "morphynet-spa",
+      "status": "unavailable",
+      "reason": "Verified in partition-replay CI; no partition database supplied to this joint replay."
+    },
+    {
+      "id": "uder",
+      "status": "unavailable",
+      "reason": "Verified in partition-replay CI; no partition database supplied to this joint replay."
+    }
+  ],
+  "summary": {
+    "etymdbVasmer": {
+      "total": {
+        "cases": 93,
+        "casesWithCandidates": 77,
+        "casesWithExactCanonical": 72,
+        "casesWithSenseSlots": 41,
+        "observations": 115,
+        "lexicalCandidates": 115,
+        "senseSlots": 68,
+        "topTies": {
+          "formal": 10,
+          "context": 14,
+          "dictionary": 10,
+          "hybrid": 5
+        },
+        "senseTopTies": {
+          "formal": 9,
+          "context": 13,
+          "dictionary": 10,
+          "hybrid": 5
+        }
+      },
+      "byLanguage": {
+        "de": {
+          "cases": 14,
+          "casesWithCandidates": 8,
+          "casesWithExactCanonical": 8,
+          "casesWithSenseSlots": 1,
+          "observations": 8,
+          "lexicalCandidates": 8,
+          "senseSlots": 1,
+          "topTies": {
+            "formal": 0,
+            "context": 0,
+            "dictionary": 0,
+            "hybrid": 0
+          },
+          "senseTopTies": {
+            "formal": 0,
+            "context": 0,
+            "dictionary": 0,
+            "hybrid": 0
+          }
+        },
+        "en": {
+          "cases": 31,
+          "casesWithCandidates": 31,
+          "casesWithExactCanonical": 31,
+          "casesWithSenseSlots": 31,
+          "observations": 63,
+          "lexicalCandidates": 63,
+          "senseSlots": 56,
+          "topTies": {
+            "formal": 7,
+            "context": 12,
+            "dictionary": 7,
+            "hybrid": 3
+          },
+          "senseTopTies": {
+            "formal": 7,
+            "context": 12,
+            "dictionary": 8,
+            "hybrid": 4
+          }
+        },
+        "es": {
+          "cases": 15,
+          "casesWithCandidates": 12,
+          "casesWithExactCanonical": 12,
+          "casesWithSenseSlots": 2,
+          "observations": 12,
+          "lexicalCandidates": 12,
+          "senseSlots": 2,
+          "topTies": {
+            "formal": 0,
+            "context": 0,
+            "dictionary": 0,
+            "hybrid": 0
+          },
+          "senseTopTies": {
+            "formal": 0,
+            "context": 0,
+            "dictionary": 0,
+            "hybrid": 0
+          }
+        },
+        "fr": {
+          "cases": 9,
+          "casesWithCandidates": 9,
+          "casesWithExactCanonical": 9,
+          "casesWithSenseSlots": 4,
+          "observations": 12,
+          "lexicalCandidates": 12,
+          "senseSlots": 5,
+          "topTies": {
+            "formal": 1,
+            "context": 0,
+            "dictionary": 1,
+            "hybrid": 0
+          },
+          "senseTopTies": {
+            "formal": 1,
+            "context": 0,
+            "dictionary": 1,
+            "hybrid": 0
+          }
+        },
+        "it": {
+          "cases": 13,
+          "casesWithCandidates": 10,
+          "casesWithExactCanonical": 10,
+          "casesWithSenseSlots": 3,
+          "observations": 12,
+          "lexicalCandidates": 12,
+          "senseSlots": 4,
+          "topTies": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          },
+          "senseTopTies": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          }
+        },
+        "ru": {
+          "cases": 11,
+          "casesWithCandidates": 7,
+          "casesWithExactCanonical": 2,
+          "casesWithSenseSlots": 0,
+          "observations": 8,
+          "lexicalCandidates": 8,
+          "senseSlots": 0,
+          "topTies": {
+            "formal": 1,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          },
+          "senseTopTies": {
+            "formal": 0,
+            "context": 0,
+            "dictionary": 0,
+            "hybrid": 0
+          }
+        }
+      }
+    },
+    "withWiktextract": {
+      "total": {
+        "cases": 93,
+        "casesWithCandidates": 87,
+        "casesWithExactCanonical": 86,
+        "casesWithSenseSlots": 83,
+        "observations": 224,
+        "lexicalCandidates": 224,
+        "senseSlots": 305,
+        "topTies": {
+          "formal": 63,
+          "context": 11,
+          "dictionary": 10,
+          "hybrid": 4
+        },
+        "senseTopTies": {
+          "formal": 51,
+          "context": 34,
+          "dictionary": 37,
+          "hybrid": 35
+        }
+      },
+      "byLanguage": {
+        "de": {
+          "cases": 14,
+          "casesWithCandidates": 11,
+          "casesWithExactCanonical": 10,
+          "casesWithSenseSlots": 11,
+          "observations": 19,
+          "lexicalCandidates": 19,
+          "senseSlots": 17,
+          "topTies": {
+            "formal": 8,
+            "context": 0,
+            "dictionary": 0,
+            "hybrid": 0
+          },
+          "senseTopTies": {
+            "formal": 3,
+            "context": 2,
+            "dictionary": 2,
+            "hybrid": 2
+          }
+        },
+        "en": {
+          "cases": 31,
+          "casesWithCandidates": 31,
+          "casesWithExactCanonical": 31,
+          "casesWithSenseSlots": 31,
+          "observations": 106,
+          "lexicalCandidates": 106,
+          "senseSlots": 158,
+          "topTies": {
+            "formal": 25,
+            "context": 5,
+            "dictionary": 4,
+            "hybrid": 1
+          },
+          "senseTopTies": {
+            "formal": 25,
+            "context": 15,
+            "dictionary": 16,
+            "hybrid": 15
+          }
+        },
+        "es": {
+          "cases": 15,
+          "casesWithCandidates": 14,
+          "casesWithExactCanonical": 14,
+          "casesWithSenseSlots": 12,
+          "observations": 24,
+          "lexicalCandidates": 24,
+          "senseSlots": 24,
+          "topTies": {
+            "formal": 10,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 1
+          },
+          "senseTopTies": {
+            "formal": 5,
+            "context": 3,
+            "dictionary": 3,
+            "hybrid": 3
+          }
+        },
+        "fr": {
+          "cases": 9,
+          "casesWithCandidates": 9,
+          "casesWithExactCanonical": 9,
+          "casesWithSenseSlots": 8,
+          "observations": 23,
+          "lexicalCandidates": 23,
+          "senseSlots": 31,
+          "topTies": {
+            "formal": 8,
+            "context": 1,
+            "dictionary": 1,
+            "hybrid": 0
+          },
+          "senseTopTies": {
+            "formal": 5,
+            "context": 2,
+            "dictionary": 4,
+            "hybrid": 4
+          }
+        },
+        "it": {
+          "cases": 13,
+          "casesWithCandidates": 11,
+          "casesWithExactCanonical": 11,
+          "casesWithSenseSlots": 10,
+          "observations": 21,
+          "lexicalCandidates": 21,
+          "senseSlots": 23,
+          "topTies": {
+            "formal": 8,
+            "context": 0,
+            "dictionary": 0,
+            "hybrid": 0
+          },
+          "senseTopTies": {
+            "formal": 6,
+            "context": 4,
+            "dictionary": 4,
+            "hybrid": 4
+          }
+        },
+        "ru": {
+          "cases": 11,
+          "casesWithCandidates": 11,
+          "casesWithExactCanonical": 11,
+          "casesWithSenseSlots": 11,
+          "observations": 31,
+          "lexicalCandidates": 31,
+          "senseSlots": 52,
+          "topTies": {
+            "formal": 4,
+            "context": 4,
+            "dictionary": 4,
+            "hybrid": 2
+          },
+          "senseTopTies": {
+            "formal": 7,
+            "context": 8,
+            "dictionary": 8,
+            "hybrid": 7
+          }
+        }
+      }
+    },
+    "allConfigured": {
+      "total": {
+        "cases": 93,
+        "casesWithCandidates": 89,
+        "casesWithExactCanonical": 87,
+        "casesWithSenseSlots": 83,
+        "observations": 7286,
+        "lexicalCandidates": 3755,
+        "senseSlots": 363,
+        "topTies": {
+          "formal": 86,
+          "context": 66,
+          "dictionary": 83,
+          "hybrid": 68
+        },
+        "senseTopTies": {
+          "formal": 59,
+          "context": 36,
+          "dictionary": 47,
+          "hybrid": 38
+        }
+      },
+      "byLanguage": {
+        "de": {
+          "cases": 14,
+          "casesWithCandidates": 12,
+          "casesWithExactCanonical": 10,
+          "casesWithSenseSlots": 11,
+          "observations": 253,
+          "lexicalCandidates": 136,
+          "senseSlots": 21,
+          "topTies": {
+            "formal": 11,
+            "context": 9,
+            "dictionary": 9,
+            "hybrid": 3
+          },
+          "senseTopTies": {
+            "formal": 5,
+            "context": 4,
+            "dictionary": 4,
+            "hybrid": 4
+          }
+        },
+        "en": {
+          "cases": 31,
+          "casesWithCandidates": 31,
+          "casesWithExactCanonical": 31,
+          "casesWithSenseSlots": 31,
+          "observations": 5246,
+          "lexicalCandidates": 2676,
+          "senseSlots": 195,
+          "topTies": {
+            "formal": 31,
+            "context": 20,
+            "dictionary": 31,
+            "hybrid": 22
+          },
+          "senseTopTies": {
+            "formal": 27,
+            "context": 11,
+            "dictionary": 20,
+            "hybrid": 12
+          }
+        },
+        "es": {
+          "cases": 15,
+          "casesWithCandidates": 14,
+          "casesWithExactCanonical": 14,
+          "casesWithSenseSlots": 12,
+          "observations": 430,
+          "lexicalCandidates": 227,
+          "senseSlots": 33,
+          "topTies": {
+            "formal": 13,
+            "context": 11,
+            "dictionary": 13,
+            "hybrid": 13
+          },
+          "senseTopTies": {
+            "formal": 8,
+            "context": 6,
+            "dictionary": 6,
+            "hybrid": 6
+          }
+        },
+        "fr": {
+          "cases": 9,
+          "casesWithCandidates": 9,
+          "casesWithExactCanonical": 9,
+          "casesWithSenseSlots": 8,
+          "observations": 611,
+          "lexicalCandidates": 317,
+          "senseSlots": 35,
+          "topTies": {
+            "formal": 9,
+            "context": 6,
+            "dictionary": 8,
+            "hybrid": 8
+          },
+          "senseTopTies": {
+            "formal": 5,
+            "context": 2,
+            "dictionary": 4,
+            "hybrid": 4
+          }
+        },
+        "it": {
+          "cases": 13,
+          "casesWithCandidates": 12,
+          "casesWithExactCanonical": 12,
+          "casesWithSenseSlots": 10,
+          "observations": 341,
+          "lexicalCandidates": 181,
+          "senseSlots": 24,
+          "topTies": {
+            "formal": 12,
+            "context": 10,
+            "dictionary": 12,
+            "hybrid": 12
+          },
+          "senseTopTies": {
+            "formal": 7,
+            "context": 5,
+            "dictionary": 5,
+            "hybrid": 5
+          }
+        },
+        "ru": {
+          "cases": 11,
+          "casesWithCandidates": 11,
+          "casesWithExactCanonical": 11,
+          "casesWithSenseSlots": 11,
+          "observations": 405,
+          "lexicalCandidates": 218,
+          "senseSlots": 55,
+          "topTies": {
+            "formal": 10,
+            "context": 10,
+            "dictionary": 10,
+            "hybrid": 10
+          },
+          "senseTopTies": {
+            "formal": 7,
+            "context": 8,
+            "dictionary": 8,
+            "hybrid": 7
+          }
+        }
+      }
+    }
+  },
+  "readingReview": {
+    "version": "stage42-wiktextract-development-readings/1",
+    "scope": "Post hoc reading controls on six existing development queries. Labels concern the target reading, with no cross-source identity or membership decision.",
+    "rows": {
+      "et32:case:001": {
+        "compatible": 1,
+        "incompatible": 1,
+        "uncertain": 0
+      },
+      "et32:case:029": {
+        "compatible": 1,
+        "incompatible": 3,
+        "uncertain": 1
+      },
+      "et32:case:036": {
+        "compatible": 1,
+        "incompatible": 1,
+        "uncertain": 1
+      },
+      "et32:case:063": {
+        "compatible": 1,
+        "incompatible": 4,
+        "uncertain": 1
+      },
+      "et32:case:080": {
+        "compatible": 1,
+        "incompatible": 2,
+        "uncertain": 0
+      },
+      "et32:case:086": {
+        "compatible": 1,
+        "incompatible": 3,
+        "uncertain": 0
+      }
+    }
+  },
+  "confirmedIdentities": 0,
+  "confirmedMemberships": 0,
+  "semanticAccuracy": null,
+  "independentTestUsed": false,
+  "productionChanged": false,
+  "reproduction": {
+    "runs": 2,
+    "byteIdentical": true,
+    "fullReportSHA256": "9d1566346cfc610f174580c451d0295a560dc2a27ffde634d583af67127e7802"
+  },
+  "caseFingerprints": {
+    "et32:case:001": {
+      "etymdbVasmer": "32270b8844afb560d9c82ddc0dc0aafd99fdaa3a1c1e1228b1f9f1fc918d3b9d",
+      "withWiktextract": "6c5fa4cd35774687d211c24e4357d56f0776042c61fcadcdab4c1bd816698c8e",
+      "allConfigured": "ddbe1e86d7e309ef9fc1c8c2bc9f327c2bf066b4fde1be34f8ceacf682b35754"
+    },
+    "et32:case:002": {
+      "etymdbVasmer": "c90fb00452cb29fd8622bcb4aa0970e8c5802c959c00d06a88cdd3653bf31f11",
+      "withWiktextract": "c90fb00452cb29fd8622bcb4aa0970e8c5802c959c00d06a88cdd3653bf31f11",
+      "allConfigured": "796fbd23dc12432d757fbacafb22b4b4fbe7652d08d72cb3a42667e0289cb764"
+    },
+    "et32:case:003": {
+      "etymdbVasmer": "d942a9309d935d3f5bd11352a70a78f2be7c9e363a3413f1086b1b08bd539a8e",
+      "withWiktextract": "69e8315b49bf1f7e33d097d6988eac81a83551736572d298a5785f19e9971c3d",
+      "allConfigured": "21257090ee6f42aa834bf6b92402e8df8bf94ea52f5a1c513ff8e1e21b2c56dd"
+    },
+    "et32:case:004": {
+      "etymdbVasmer": "0151ec4d901d1cc8b55bb7f41b5b58444714ae1716f54864446272d2a63efae8",
+      "withWiktextract": "9de28335ed90911c7086d3d6bb59a46fb9910c4f903c809bd7bbe44ef791e5fc",
+      "allConfigured": "0a27185aab8affd7be9e10f03c494da52c7afb3bd15d2e5b6e6d51271080c93a"
+    },
+    "et32:case:005": {
+      "etymdbVasmer": "b3aa5d3195ad3457dced316f686ad3116e14cce44af39847552fbd9a01d17992",
+      "withWiktextract": "53766b44fa818075658010ae3b27aeffb5b1f4807a5a85cd0f45192e13cf0128",
+      "allConfigured": "8d758cc16e1705cd2037fbe18317d9ed54f93c71056f48dd9226b6be5b26f4fb"
+    },
+    "et32:case:006": {
+      "etymdbVasmer": "b76d3969290554c1d233606a9cb95594b16854fd6946f4e4fbc48801f34c6115",
+      "withWiktextract": "1b6f9a1b334a8ebb4a5a3abde4cbba2163c9e5f0b523e688f9b1ade3825b9641",
+      "allConfigured": "3c70e1015ae1a903dff6ad0f34f5b33ef9a8de5a2d1866c44cdf92d051c795ce"
+    },
+    "et32:case:007": {
+      "etymdbVasmer": "2c857bcfa5002fc7a12eaa1d2a1ce74ec41087760f36c4ef9c414e594887e575",
+      "withWiktextract": "91f7fd5cee2a38ffc7b80fc1ab0b4d872dc0cc2668422b26b7fd10fb2268251e",
+      "allConfigured": "888830c44d167dd53693ed31f7a32ad4988bface0696302d2db6f78e86cfbc19"
+    },
+    "et32:case:008": {
+      "etymdbVasmer": "2df88777187ec00c655bf445c69f945e903e13c18b99d488efd1a74382f85e48",
+      "withWiktextract": "dd5887632a7c19ab16c305aec714dd6fe06316ac2d3541600250c7861deba02d",
+      "allConfigured": "37653fa364372e8fe8db6bf491246ec476b2e49546040644ee0da9d74b3a5ee0"
+    },
+    "et32:case:009": {
+      "etymdbVasmer": "904a8645ab6bf4ed11789fc7be4174af5103eaa6585e4d221808ba6c1af9713c",
+      "withWiktextract": "7bcc3ae49f3cf3e584b4cf190c7120ea44dace9477ec96d305904c2c0f5f4c4a",
+      "allConfigured": "c5c309b855f9971fe5c7b48e56c667e8df87afc28b87e8f3fc253faa7ae3aede"
+    },
+    "et32:case:010": {
+      "etymdbVasmer": "3d6bf86d266ce380f082e205e9121379396b0f9f6492b21207ab9c63767d1358",
+      "withWiktextract": "3d6bf86d266ce380f082e205e9121379396b0f9f6492b21207ab9c63767d1358",
+      "allConfigured": "2f88980ed9ef6560a4db733a936163c9c8599c3ed502b3e67b983d5539d9bc61"
+    },
+    "et32:case:011": {
+      "etymdbVasmer": "e0319ecfd2db8b6e1b2b148dd69071f7e3e84eb3928fa44cd957973591667a25",
+      "withWiktextract": "7e744086281f09e23f62f1b7818d872e79a2a9280b9bc8b34e9a4d7b1a1e227d",
+      "allConfigured": "5606014d8ca946e48ae51677e92f0505602017588fdf72f03bdd8e0fc8875d6b"
+    },
+    "et32:case:012": {
+      "etymdbVasmer": "71f0871b31ad549eb88286372e02ac0f030199b821d224fe273ea234090cf83b",
+      "withWiktextract": "71f0871b31ad549eb88286372e02ac0f030199b821d224fe273ea234090cf83b",
+      "allConfigured": "c5027d786f83615be8c639997f1fd98eadbca179f21148cca293ac2b6ebe1641"
+    },
+    "et32:case:013": {
+      "etymdbVasmer": "9ada62bc29c62d25c6861554ab3cbb2639437b9f3e8d507b35580f5a23839953",
+      "withWiktextract": "38dd00669d394c9b7c24775b9bd02953591933a872f8cdee46295bc5291a7ed4",
+      "allConfigured": "07d09f034ead3e232a3426351688c67594c3f2b809e17df9fc7892f906fdeff5"
+    },
+    "et32:case:014": {
+      "etymdbVasmer": "b7aeb0f8b174ea87550e7f6ead8e0cfe848267f80884049f14e1f972052dd4d2",
+      "withWiktextract": "bd953b69a9373dadb4ea781d13f1c9d6b2369b1fccfba52dc1729db4f61583cf",
+      "allConfigured": "17bae7a3a3e1701ff6ca191ff5ab6ff693470e5e21b0da2df1a616cfc3152703"
+    },
+    "et32:case:015": {
+      "etymdbVasmer": "cf9d168f772cfc19d05a847a2583b37f90ea6d1a43f445ec858803502cf15467",
+      "withWiktextract": "19cb8d1d25e3c4cd1f53c904d30946f5c86fd9f60bc432c8dabfe1dcfb8c8afd",
+      "allConfigured": "9feda9aa02f961b656cdc13e8dcba33a40e343192bf46b0a43f294ec22d8a6ed"
+    },
+    "et32:case:016": {
+      "etymdbVasmer": "f8ca7c3ed41cafe8297e17bdf31de939b1b77142da29e817c442471f5a30daa4",
+      "withWiktextract": "de31456293912871ca6c592507beb5493bc5bca48ba20b29804588d05e8ad50c",
+      "allConfigured": "232a0f079943ef4a9ac8b1e820d331449193970414e60cde6f03f89e07ce0c02"
+    },
+    "et32:case:017": {
+      "etymdbVasmer": "2c44cd6b83b4dbfebe9a2f7d196106570d84c727a2305ce9e7e3c9b216d63941",
+      "withWiktextract": "5681ae06a952ed6929d31306f19ab0ce07e18166e903c0aef87a97dbec0bf7c7",
+      "allConfigured": "19227af606f972d118f9f8b1265d57a64b32559a4dff2e651d7bf880ed773de6"
+    },
+    "et32:case:018": {
+      "etymdbVasmer": "0da3a0d4403c3314b764b6cd4a0d48209009ce429d7176908f019a8ca9b4776e",
+      "withWiktextract": "7c5a71053f0d16add3c09f81d836fa44331f8f5fb369175442a395668e916802",
+      "allConfigured": "c0e2a4646d17a21148c9822fab232df4dad452e169329ff49b724815f2a7e751"
+    },
+    "et32:case:019": {
+      "etymdbVasmer": "765cd46c28687a3de92b0310d15055514043e7eef91d3b2372c280b8148e6df1",
+      "withWiktextract": "baa2c3bf7b8eeab0eff3fb878b41bd84abb1db1452695addaafa9601211f6748",
+      "allConfigured": "1252ca032eafe472d6ac4006ae60645ceefbadca455315b97f7f17203d47949f"
+    },
+    "et32:case:020": {
+      "etymdbVasmer": "719fadaf64429250c8d43f186cb4600626c793e60591467b5b47194d17817686",
+      "withWiktextract": "6ed4b094af91579d637de905c6d4e50166a6bd76f8b9621caf914387fc5de9f9",
+      "allConfigured": "b14a97dd689273a6435d96200eb4967968d9f7b40c32b5ceb67b58de6fa418d6"
+    },
+    "et32:case:021": {
+      "etymdbVasmer": "a5801c6f24d70d7b527d2fe5248862774635f54e150f810a72ad36187463a1eb",
+      "withWiktextract": "196d38f585d856f5ebc268c96ce6e38aa722ca6eb952489d5b3efdb5ef2fe2d5",
+      "allConfigured": "d5cd3f8fe16575e9903a0e4b4e89e1605f585872e759079fdfca66e2c50835f5"
+    },
+    "et32:case:022": {
+      "etymdbVasmer": "7625a11b2c06558344c48e24b8c75c7c6d6e078503fb80c6379aaf9d9babc24e",
+      "withWiktextract": "fad79c68972a1e00b7594c27fc19265e8899ce63c5560f2129b2fa823fa3e3d0",
+      "allConfigured": "ac3458ec2dd95a159cb04166d515b2ec032d97e6c325c23befea3bce70c9d3f7"
+    },
+    "et32:case:023": {
+      "etymdbVasmer": "55c80572766f8ab714840abb2baf2ba06cb8b3867043606525bc70d8bb3d10c1",
+      "withWiktextract": "f0f213df72822fd2e40b5fafd6528237009b993b1a3425a5fb9bb90e58955705",
+      "allConfigured": "e1796f71f80de5d81fff5347b9d2ee7647f58b793e63a9e3c94761d19152f8c4"
+    },
+    "et32:case:024": {
+      "etymdbVasmer": "ede4686fb6a501c31ac11506293bac37b26b5caca2083822d1cbbb671f604b0b",
+      "withWiktextract": "46fe796f3f6a673041e4956fd3883297fc2db3c221a5f149a87f672d075faebd",
+      "allConfigured": "b960b74a9ab0853ca5195ab74e87448f73d585a07849a100ec9dbd1578810002"
+    },
+    "et32:case:025": {
+      "etymdbVasmer": "e7107811c61251465cad8b26a2f484e220390f3319f7d246a988e028c96961b8",
+      "withWiktextract": "9abd4d9d1dd33e47d90fc84625e0be5af7c7caa8b9176c9a9aae9c71e38f347e",
+      "allConfigured": "666ebd6f4ce8937f507b769738b3885b5a3b8509901e638b8e9b9ca287a9ef16"
+    },
+    "et32:case:026": {
+      "etymdbVasmer": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593",
+      "withWiktextract": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593",
+      "allConfigured": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593"
+    },
+    "et32:case:027": {
+      "etymdbVasmer": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593",
+      "withWiktextract": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593",
+      "allConfigured": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593"
+    },
+    "et32:case:028": {
+      "etymdbVasmer": "f39b49a728cdaa6652cd930f9b58db943218e1116615d23745e0c53a1484d593",
+      "withWiktextract": "dc092aeeaaf12169c9978893f18b9d9e01fa22b95539be53ce555f182f5e4acd",
+      "allConfigured": "dc092aeeaaf12169c9978893f18b9d9e01fa22b95539be53ce555f182f5e4acd"
+    },
+    "et32:case:029": {
+      "etymdbVasmer": "4c8c89cbcf7e595c696eaf4726866bb4e5526ce51f4aac47949b7af7040d137c",
+      "withWiktextract": "85ed4a4535934df174d8a1edbc55d91ffbfb4584717d765f0badf045adfe2451",
+      "allConfigured": "97b24364dc4c97ef5fa389adfa9e451be692bbe05aea48e3b4793dc2998c5d53"
+    },
+    "et32:case:030": {
+      "etymdbVasmer": "ca137489f8bd14034ca60f2c4759a9127a5244d943a7db4152fdc7ed3ea8067e",
+      "withWiktextract": "ca137489f8bd14034ca60f2c4759a9127a5244d943a7db4152fdc7ed3ea8067e",
+      "allConfigured": "44a8ed97283cbff407d786e12bdf3ecfaa3e5904442638e0f7756ba6e6e145b8"
+    },
+    "et32:case:031": {
+      "etymdbVasmer": "b783c350ff66a8ea5907fc96695ab53dc8355b28297cd7eaf74937c06293d776",
+      "withWiktextract": "a7a790c2aab1605f5d83682080a11463a42725fb26e2857db6989d0adc495836",
+      "allConfigured": "ba350cd4fef940d6473519004b3df22d3896877878355ed79165affb9fcb07e2"
+    },
+    "et32:case:032": {
+      "etymdbVasmer": "5e623765779a72a537e5a3618756e2515438eda48471b931880f003e4e3a773c",
+      "withWiktextract": "4c346e16af622ead211a63a7dfce39399dc4fb58b366320c1ccf97b219886228",
+      "allConfigured": "5ac9b59b6403cec48dda8b614de3807bf8ca023320a2751394233dab9c213b46"
+    },
+    "et32:case:033": {
+      "etymdbVasmer": "70a996d3f87105b0cf52d4c7947b649d12bd5c5e5c9817af2e0b1a4915b0727b",
+      "withWiktextract": "521cc91ed746c44acb9f5f73dec810fe951a13403326372cea1132605b0cc929",
+      "allConfigured": "5c716f91247c6b818f94fe5f24a40978cff1217d8486b2aa226e2f0cf2bbaa90"
+    },
+    "et32:case:034": {
+      "etymdbVasmer": "8fddb2d502616af7ac03d423746cde35a9dea4b02246e4682153602346ec5198",
+      "withWiktextract": "de12bad92ce812e370f4524d285f622ebe1238ee93e4970ca03c55a5ecf2c296",
+      "allConfigured": "da4b297ce258bd3c61fb37e5be8a994438eccadd2571c4b99812f7e598804c37"
+    },
+    "et32:case:035": {
+      "etymdbVasmer": "21ae77cfec94dcc2ba5076f45a9cc07377ebd41c493dd6f057ec3b0c1d5db415",
+      "withWiktextract": "4d4af6f1d0439a308425ed8e701482d78c09e0317fc8bd6cb0047586d8fa090c",
+      "allConfigured": "c43298372030fb5b764257bfdb776802abf8d53b5fb3c31349441c27f3bed44f"
+    },
+    "et32:case:036": {
+      "etymdbVasmer": "21968ea86beaa00fed508f6d50d138f1185d40bda1881edd48a9dee701919334",
+      "withWiktextract": "ebc146cd440ab156188072f78143b5329adcdf49f1dee0a822605742e566c79a",
+      "allConfigured": "6582338da770375c9abf4f12208ad233131f0b4fd575293378409e1b94f457c5"
+    },
+    "et32:case:037": {
+      "etymdbVasmer": "bbd3db9d9c06387674134b43a39876ff026e39c19c9c912e75d8893bd8dfb158",
+      "withWiktextract": "5bb16fe9b67d0f759072974fa1ff29f3ef97fa257d7bbe4a9990859a81af44d1",
+      "allConfigured": "e080da3203242ee5a836f2bf385d32077afd21ffdb4b4afe20bb19801e8b3859"
+    },
+    "et32:case:038": {
+      "etymdbVasmer": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593",
+      "withWiktextract": "b4530cf5e28f0e6f80bcac6b1713fda79ebf27d47f402395b55738e7a072a186",
+      "allConfigured": "a27485ad159dd1b8d0cc0473384d187131f18381345440125e018c4be48ef6cf"
+    },
+    "et32:case:039": {
+      "etymdbVasmer": "5a3f0d388da8aa0befabeb4b48cb76abb12a6a77e89204010c3e2afc1b9d809c",
+      "withWiktextract": "5a3f0d388da8aa0befabeb4b48cb76abb12a6a77e89204010c3e2afc1b9d809c",
+      "allConfigured": "4d97d8a81d839a1bb2f96a6593946cede738c63bc530825fe7d0fdb793d6b683"
+    },
+    "et32:case:040": {
+      "etymdbVasmer": "cad1bf7ad532736c4247ac9d56cbe11a1b622c4b2e68e34fb056813a20163ddc",
+      "withWiktextract": "b980b00153b1ad5aa465f42174d1ec0921478f1c0ab735bc3d6041de49ed640d",
+      "allConfigured": "b980b00153b1ad5aa465f42174d1ec0921478f1c0ab735bc3d6041de49ed640d"
+    },
+    "et32:case:041": {
+      "etymdbVasmer": "c6351fd8ce74081c840675448ce1d4fa87e7ead86de40351929b1851e7cf55ac",
+      "withWiktextract": "105bf16925edd066e13ed44f790d19416e42a9d2c7d2324287a93ce270f01426",
+      "allConfigured": "de5b4c687b64c0827c8639dfb6a770a1baeaf7371bdb795c48bda969ca9041dd"
+    },
+    "et32:case:042": {
+      "etymdbVasmer": "835951a1851e7338f79d1887773264e3ca58b9a16e3e86b2316cbf64d8a93dc0",
+      "withWiktextract": "068c3f5613d2a001b0abbfc7371fb4be2ed6d47329230579352fecd76e233bc0",
+      "allConfigured": "381dd50407804297c3e454b7cd6ef2da4c1bcf7dc50a38649c6e2235fe7087da"
+    },
+    "et32:case:043": {
+      "etymdbVasmer": "2c7f69360fef25d01d6c82f250fcb917f4c0785de9900cd2a7a8b686f2ce0e06",
+      "withWiktextract": "fb3335455f76dc47196a14265f2c5bd43c13b9440fb608b4cd60d9cba85653c9",
+      "allConfigured": "ca1feb1a4d74d4968060643d654b8ed6189750329cb80398b4150867068a2d3b"
+    },
+    "et32:case:044": {
+      "etymdbVasmer": "d0dbd1c3d162fd158601f279d871f91fea81a88118bd3243fcb1b9153a276f1e",
+      "withWiktextract": "7d0a0c74398421cf7362d38b1eea665184439b858b96ef79b4ddbecb2916372c",
+      "allConfigured": "5c03d02a5fc74531030035f6228d7d27687f523735f402f3791c13c66ce2d7d9"
+    },
+    "et32:case:045": {
+      "etymdbVasmer": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593",
+      "withWiktextract": "e579d353389f441fa8ea59e7c8335016e09d24f34965a7d94ff47904b7692414",
+      "allConfigured": "e579d353389f441fa8ea59e7c8335016e09d24f34965a7d94ff47904b7692414"
+    },
+    "et32:case:046": {
+      "etymdbVasmer": "0c45faedd68161730cd76c625fb5cb8faa40d75d3ad1da1c6f26a91e5518305b",
+      "withWiktextract": "0c45faedd68161730cd76c625fb5cb8faa40d75d3ad1da1c6f26a91e5518305b",
+      "allConfigured": "e50f6b296a20f78890abf3d641b9e30d3bf08f5661063934f7dadc5da9797409"
+    },
+    "et32:case:047": {
+      "etymdbVasmer": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593",
+      "withWiktextract": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593",
+      "allConfigured": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593"
+    },
+    "et32:case:048": {
+      "etymdbVasmer": "f038b83b7f1b842e5a8fa645db31aa9b1fed2941ed4e0137dcdc55a55a93ea6e",
+      "withWiktextract": "a91d90084471fe00e6d8728c33646de15ba265b90f97e4c8c96d85d6335cc71b",
+      "allConfigured": "7ea64da89839bf8e5db806e9ac9d4dd209a55249dc39a7ea3b6f097ad91f0b0f"
+    },
+    "et32:case:049": {
+      "etymdbVasmer": "de98cdb5217a303825f50caf1f69d68619630f7f2e01dd38ee8941370d5b377b",
+      "withWiktextract": "61ddda9f3c50411873df1be3af5c93205488202303ad6d1bcbb3ac59beca47ff",
+      "allConfigured": "a4529eae2001075b96600021c8715363adb76cff921a53477b156952ef7135d0"
+    },
+    "et32:case:050": {
+      "etymdbVasmer": "e499a14e5345fcccee9f6d29c4d85dc7ff72d68fd7831fd67dbc2570fe2a0874",
+      "withWiktextract": "4ac10e590310f002a4ab48c475d3ae807e00c707bf21a51a54185fda82e69050",
+      "allConfigured": "886160d2901557fc333b2aa37808bece97a5af1539e0ca327d818eccfcb33f42"
+    },
+    "et32:case:051": {
+      "etymdbVasmer": "f73211b5ded36c4cf9ba6fbe90692b03c5ca0b8620de28e07654acc9249abe62",
+      "withWiktextract": "46ff2ebb86d1e98cec9df5196a14e08ebc90af2edec37f9730167ba49c7be39e",
+      "allConfigured": "cc6f0b15d6aee013fb80b1d9dd1458598cad4885c9c8e1e10985cf9d10894d9a"
+    },
+    "et32:case:052": {
+      "etymdbVasmer": "fdadebacff1354f51133ffa441cb67648de12a000b5b24a9ba4eb8db2bba9726",
+      "withWiktextract": "fdadebacff1354f51133ffa441cb67648de12a000b5b24a9ba4eb8db2bba9726",
+      "allConfigured": "64f15ceb0d0abaf64fa1fbe3af709d3ae0ad733001d28d206e7c50ada8010c4d"
+    },
+    "et32:case:053": {
+      "etymdbVasmer": "7969516a8ea72bc754a2bf5a71a8648d602f06c72c50c95349503a02cfb62cde",
+      "withWiktextract": "7bd22680fc639a2acc8c2cd547a7e1f48806eb97d3dc6deb566325e2a09b35d4",
+      "allConfigured": "59741d1a12a2f58c33d8b69383e1a2545019181cf2f220711ee8819224a01314"
+    },
+    "et32:case:054": {
+      "etymdbVasmer": "5292ae349973a4fdf0d6db114ae4331b29a98cd8baf8b614f33a384ff559ec97",
+      "withWiktextract": "5292ae349973a4fdf0d6db114ae4331b29a98cd8baf8b614f33a384ff559ec97",
+      "allConfigured": "816a44f70a1cc84cf56f5512563df59778442147d5c775fbca39f41d3a97cb5f"
+    },
+    "et32:case:055": {
+      "etymdbVasmer": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593",
+      "withWiktextract": "acdb6d5c0043aa6920723dd7a4af55272475fbc220f67c8b8adecebe3c1256f1",
+      "allConfigured": "a877f9259391bfac79ef21ab226db672fb090ac9a4e14d6be09d1a6fdaae1fcc"
+    },
+    "et32:case:056": {
+      "etymdbVasmer": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593",
+      "withWiktextract": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593",
+      "allConfigured": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593"
+    },
+    "et32:case:057": {
+      "etymdbVasmer": "8bc1a03b3882d7cf24daf1c7e21da7ba42c7227f9eb5ed1a438febec5d42e031",
+      "withWiktextract": "757fc099fcda91aae16d84e1c0b10460df34b07229f143835d6946aab82fdee9",
+      "allConfigured": "11a0fa7086db555722eab6b5283f69b8643bfeda9e3b056a6d2bd520c0ff71ad"
+    },
+    "et32:case:058": {
+      "etymdbVasmer": "9ff8122827181e32734354f271ce0a3a43197f750a978ad2d42c5c7ad7c94575",
+      "withWiktextract": "998a0def749fc52e21dc82cd3d4886107faa438698bbd7d82feea517a4c80499",
+      "allConfigured": "1b5edd6948dea2e78b34eb91bd99859eb8c4ee9bc409cb8e17a7d8c633448d3f"
+    },
+    "et32:case:059": {
+      "etymdbVasmer": "2046c98c0ab86e68c24f8effb2bff69bd33b3bdde37b860cd4aef886127b7865",
+      "withWiktextract": "7d276320c22f8c51f781866e1a36cbd0a78ce6da4b7f98d0b3dc370ec7785080",
+      "allConfigured": "4bed241772566360541d772d17f686882cc27abd01d4261e84246fab1cec8c2d"
+    },
+    "et32:case:060": {
+      "etymdbVasmer": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593",
+      "withWiktextract": "61c8b3bd968af52e17fc8b0805f23fca123919534c34dfdb4cb786c36f322e62",
+      "allConfigured": "61c8b3bd968af52e17fc8b0805f23fca123919534c34dfdb4cb786c36f322e62"
+    },
+    "et32:case:061": {
+      "etymdbVasmer": "e75e9a44ccc14a6785f5af046cc8f39cd5a40f6da7d76706b8c0f8cde6c7d364",
+      "withWiktextract": "b4dfb8e70409d3e2d80c3660c775f3d66b2a4d74ad7aa7b2ae7fc38634466fa5",
+      "allConfigured": "d5249b1bb9c9ffb0196b8b7c267f50812f367e4247be9dee26bcfece28c7e423"
+    },
+    "et32:case:062": {
+      "etymdbVasmer": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593",
+      "withWiktextract": "7060fb439acd9088b750190ce5c4b5951fe4dee165f6012b7ec9bd4990104081",
+      "allConfigured": "f97cbc6ef9e5a7bf8db64e7163a72cb0f0854789239056dcbdcdda70d9718975"
+    },
+    "et32:case:063": {
+      "etymdbVasmer": "01df3c9399f10805a01cf065e89755e885faf1a38862ae113d29e4754125f639",
+      "withWiktextract": "21af9ea36e8d6f86cd6a86aec32b9474141d2408098cf8ce970d9446132813a7",
+      "allConfigured": "814cceda670c3dc3cca00fd6ee96de2c8a1519672ed8444582a5ad4dce23b3b3"
+    },
+    "et32:case:064": {
+      "etymdbVasmer": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593",
+      "withWiktextract": "6bbbf834c1602ceae9318218d4376c3c863b0a9885b0c1755666c538fe5d9da3",
+      "allConfigured": "68e1159c19d33514754ccdb81f678fcfe5c944afcf6fd9a22e12c6ba814c72c0"
+    },
+    "et32:case:065": {
+      "etymdbVasmer": "5d3578d52e8fb5d1ae1f1540f28e8227734dd20b04355d08e22d29e8577750bc",
+      "withWiktextract": "35b86e2dc275fe4d4d9ab53b9c12c91be21a3520e1a2505b2c9fc3eec409b586",
+      "allConfigured": "129db11d040a99c2ea53ca6256a4eacddc5228c49364399b6b811f47e49b4b24"
+    },
+    "et32:case:066": {
+      "etymdbVasmer": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593",
+      "withWiktextract": "ec04f58a2c68b40947625cb70acb2cd7ace63fd6829beb2566c2098665d672b7",
+      "allConfigured": "ff50db3c97319ea48fb1e41259aad9be31a9ed2e1874ee243a9c423e0f1c3e0b"
+    },
+    "et32:case:067": {
+      "etymdbVasmer": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593",
+      "withWiktextract": "11d57833f10c0b01e6c65649ab50896badcb5374dce877afac66f6f7aed40fea",
+      "allConfigured": "0140cc012011446ae664a3931bb49cb11ad779be395a584d12585a3f2bed8223"
+    },
+    "et32:case:068": {
+      "etymdbVasmer": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593",
+      "withWiktextract": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593",
+      "allConfigured": "2cd21d9b6e4436acbfbe021aaa8f7916647089c9a525b37bc055d1e0e960da9d"
+    },
+    "et32:case:069": {
+      "etymdbVasmer": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593",
+      "withWiktextract": "c36edddbf287e50f4fd647a96e268fd388408329cc97dba0993f3a39fdb18d80",
+      "allConfigured": "1b69e042914b205773aa2d07364d3168d2c2630899224533159aa7a586dba037"
+    },
+    "et32:case:070": {
+      "etymdbVasmer": "be3850ca09d5aa6e42050cfefc0cfaabd7989488bcfc9bda7693ac9c584262ea",
+      "withWiktextract": "bdc417127c99f08ba3bcc422523c1335d9bc7c959ab9aa9e714f82eb781895c2",
+      "allConfigured": "bdc417127c99f08ba3bcc422523c1335d9bc7c959ab9aa9e714f82eb781895c2"
+    },
+    "et32:case:071": {
+      "etymdbVasmer": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593",
+      "withWiktextract": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593",
+      "allConfigured": "5c6d2fa33a48cd6d740f63b7b7401b99069549d9dc33077a1758937ede69f9a6"
+    },
+    "et32:case:072": {
+      "etymdbVasmer": "da35a421e67dc9c197045ac2ff75643dd629938cd6b823f03d456fe9a05f5ea2",
+      "withWiktextract": "09fe8ad757ca6d58d1314ff76e5107dc4d0f6e14cf9afdceb049c50cf2a22ec0",
+      "allConfigured": "06941bce7aff513d2d9296fa81d47f6a9af9c620388454a5f611c70e09b54ea7"
+    },
+    "et32:case:073": {
+      "etymdbVasmer": "1510967004aa9020989b0ee57d1f279e7ec132ea956fea1ded213352fd9986cf",
+      "withWiktextract": "9e165332f96b07e02ffaf169ae3a0eb8a639fbd7dc008a015c7328f11618ec55",
+      "allConfigured": "1218583a8405403d0e0dba84a4a2e8b076be327dd3e57e6b80e3c1771f9ee8e1"
+    },
+    "et32:case:074": {
+      "etymdbVasmer": "064a518c855feea19b1f8564487a64f0c5e561d09db38f46910aa8c05804ca9b",
+      "withWiktextract": "df4d5fc28f8e6676b3248d42204cd4f8379726a1df908c3c431487ac420c8fd0",
+      "allConfigured": "a027ed460fa54762c2b2bc3fd6d1d70fea8c1daab98b0cf3d27c6569b4dcfcaa"
+    },
+    "et32:case:075": {
+      "etymdbVasmer": "70cf8953ac31cd411a8d7c0cdacdd38648ab5ec0d8d0878063fa6cc320518130",
+      "withWiktextract": "3ac2a8d95e07fc8977ed77aec3a855cb11d8b431762a37b37040ab8953b23523",
+      "allConfigured": "ae6b5da0d9e666999015ed7d1c4fe0805937f31109fc07b3ae4683ae7e3d604b"
+    },
+    "et32:case:076": {
+      "etymdbVasmer": "be71dd11c590f66edc2f5d2cc94a6a30195ac14fc03b6b424ec84c08e0632a8d",
+      "withWiktextract": "be71dd11c590f66edc2f5d2cc94a6a30195ac14fc03b6b424ec84c08e0632a8d",
+      "allConfigured": "516b4b6b39adec1f0483b2c4569abc3c6f00287323da908765dd88925ed18b5a"
+    },
+    "et32:case:077": {
+      "etymdbVasmer": "9fd438f4eba6c515a14a68b3cfe8bfdf4ca81f1c73daedc2b2df808bb33c9451",
+      "withWiktextract": "9fd438f4eba6c515a14a68b3cfe8bfdf4ca81f1c73daedc2b2df808bb33c9451",
+      "allConfigured": "ad77a8eb941cbd026e3b5d288d03f302fd56c3edeee8a37534b25ae51a70ca4a"
+    },
+    "et32:case:078": {
+      "etymdbVasmer": "6769497cc8fcee6d1ea26b07a7bc2016183c49a469629790d2a119d94ce6ec93",
+      "withWiktextract": "d9a4890e2f4dc3154e7afc39ec7a663095ff192871e31bd1f44d14806fabb580",
+      "allConfigured": "a9997cf913d97a7f02a97d7e6dd7845fe4317615b37a21ee81f8a9e963cf8b7b"
+    },
+    "et32:case:079": {
+      "etymdbVasmer": "f257cd23eb6ea0a79948ae379ed75d150ef077339abbee7b15bff04f816662e3",
+      "withWiktextract": "f257cd23eb6ea0a79948ae379ed75d150ef077339abbee7b15bff04f816662e3",
+      "allConfigured": "198b44b1211a0c9402c59118777b067f9043e0db31940c0937bcf295376bc5a4"
+    },
+    "et32:case:080": {
+      "etymdbVasmer": "28cad604c88e37e849b03b01ccd287ab57fcbdd61417518cf564c3d1572536a9",
+      "withWiktextract": "d2a4b49b645957923adb828998665087aba847ac3d688be8bb4036b933de5d8c",
+      "allConfigured": "d2a4b49b645957923adb828998665087aba847ac3d688be8bb4036b933de5d8c"
+    },
+    "et32:case:081": {
+      "etymdbVasmer": "57296ac296ff599627eaf72cdb6af34f8a877fde0272e71a08413656bd9a9c64",
+      "withWiktextract": "3452a8d7bcffd6796b7ab4c476f510e79925e5d9a978ea2cee95adfd08f42176",
+      "allConfigured": "929ff2d44aa66e407d4f0bc8c87bc7e6be3d6451582fb5c3ade6f9217dae06ac"
+    },
+    "et32:case:082": {
+      "etymdbVasmer": "83f46b9a2183b8f4d0e88f0d7065b1236ab536cf821b23abb1cfbe5971d9af1e",
+      "withWiktextract": "b3b4ac10a5e4b20f936404cc62d49a10fca97da199d879690502496cee17887b",
+      "allConfigured": "7969aa7f17a626410f52b3bf780b2d689bbad675ad1bfdbdca489b591010864f"
+    },
+    "et32:case:083": {
+      "etymdbVasmer": "e4f3243a54fc59db50798f93c3a6111580b745cf694ef625bc4e701f6aba1e42",
+      "withWiktextract": "985cf5d8fa602c4ac8b62a61df538ca8b3882ed310a28201fc347dc7f4197ba7",
+      "allConfigured": "394565a192ad72beb59177fddcaf74616bc76e28a56194356cc04c5a9134dd30"
+    },
+    "et32:case:084": {
+      "etymdbVasmer": "1651f095d7de7ddffa8e9aae87c97dee713c45dffde9e9721405de4e8024d15d",
+      "withWiktextract": "786fa1bd780e61b82febe3ca474869caa32c2a3992bf6b926dd7c98beabf46de",
+      "allConfigured": "364944849fcffd7ca2206e313c4e4f8c1c05220d85b808990f706a9704c54a89"
+    },
+    "et32:case:085": {
+      "etymdbVasmer": "41233a8e8485235ca4a01625825e2781dfb605810a884df2ab757864f82ac1bf",
+      "withWiktextract": "426efd115de99dd17d1c06b45359f5f222b05a7201c3d52a08ba802ccea59a58",
+      "allConfigured": "ba7d6d99d654dcd3d97900460504e66f35bc04ee8418340fcc1be797c854dfca"
+    },
+    "et32:case:086": {
+      "etymdbVasmer": "170e82a4d314b842593af4ad26f8505a9a6036814ef84273809c9e68b339c1d8",
+      "withWiktextract": "d565a5e0cc408b61f283ff6341a3b118f5d168dbf5c0d9d7129fd83d366d042d",
+      "allConfigured": "ef5d02d686a6f0ee1b61993a581a9dc139cb013f63f29b29edf01d68b29f4ffd"
+    },
+    "et32:case:087": {
+      "etymdbVasmer": "8d20b92f538ddcdc41585bc4daceddb27a402ec2d41308d0be2dc953ef09f9ac",
+      "withWiktextract": "96056fbe55ba52edab97fb4a1f34ae67daf3f989b819e82ed336e277ab1c7438",
+      "allConfigured": "d9197c414d9c67224f1992993540ca2660493590ba96608d73f33a4ddd8fc2af"
+    },
+    "et32:case:088": {
+      "etymdbVasmer": "a28ca0304e063333b99cdfaced7c36d0761722ecdc7dae52117105c683ffe593",
+      "withWiktextract": "da94481de47bcc9618e17a6486f83f63c7a5b1125b31717df84caf89178a0ef8",
+      "allConfigured": "94cecd4f8b470c9280238a6725ecec7d43cde1ebe5ebecf9d477de134b55d455"
+    },
+    "et32:case:089": {
+      "etymdbVasmer": "0db95a73395092135dbb9dfc9b35fba72d67fa3ad2c86d9becc28833b6b01954",
+      "withWiktextract": "04fcba44ea404ed9e2ab04f9ab4884f2ee1960a5fb6e7e3ecf2668b8796880a0",
+      "allConfigured": "20f34a01561ac26a9f48419c3c2408a2681495120c9d935b4ae231ea71da1091"
+    },
+    "et32:case:090": {
+      "etymdbVasmer": "b7b3c1670e17d2d3108b34e4213f218a0141d4aaf2482d1bdd28a234847ecfb3",
+      "withWiktextract": "4a52fdc9bdaf0a57b6cb4189fda52cbf05481521a3f1bcae0611097058264ccb",
+      "allConfigured": "1a08c4d8e8caba50333683fbebc1e3e23fe9acd84f0dae0769f60e5d20cc2b22"
+    },
+    "et32:case:091": {
+      "etymdbVasmer": "03d51d0fc38923ec643e9bbb5050c449318cd83516072ffcb745a3f8af3a1eb7",
+      "withWiktextract": "8af1c3d109eb72fb72f164f2f6ea2a67c81c5ed787f4385551ca32f113a9b1bb",
+      "allConfigured": "82891812e4d1063475d5599fbd44b148ed8fc317d360622f22b31da2528df18b"
+    },
+    "et32:case:092": {
+      "etymdbVasmer": "8faa4a1f7a821f64e05fbf326d481057341575332c47f5aef835e8d00ae0cc1b",
+      "withWiktextract": "edb442c7ff1339227a6292de3478af6d361761b13338d9924239c991cd9f282f",
+      "allConfigured": "cf242cf807de1a032e95c315ce8f6c2068c971eebe6d87da879ee98ea8b6beaf"
+    },
+    "et32:case:093": {
+      "etymdbVasmer": "fc8e6cfe24698d367e91f6f11d4c90f6c7de7fa6c88954f08efaff48751b46ea",
+      "withWiktextract": "881c81ec7b2380c099ab2c2fcd541a6ba925b4bd2e5b627e67933bc035deefa8",
+      "allConfigured": "fde910684aa384db72786f826b9344b734272c595afd00e7fcb194936cbeb5a5"
+    }
+  }
+}

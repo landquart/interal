@@ -1,0 +1,110 @@
+{
+  "repositoryCommit": "c39e3ad13474d7c4c93f4c2fc4668829f1942d58",
+  "run": "local source-locked replay",
+  "archiveSHA256": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+  "databaseBytes": 2371977216,
+  "elapsedSeconds": 168.84,
+  "receipt": {
+    "version": "stage42-corpus-index-v1",
+    "wiktextractObservationEncoding": "deflate-raw",
+    "sourceLockSha256": "bbbdbde596767867fd3859dee217eb384234df3cd3c2fa4abf7f2c1d5f170843",
+    "sources": {
+      "etymdb": {
+        "status": "verified",
+        "physical": 1885106,
+        "groupRows": 79711,
+        "emptyGroups": 1,
+        "relationRows": 724906,
+        "counts": {
+          "de": 27009,
+          "en": 911086,
+          "es": 22213,
+          "fr": 34488,
+          "it": 31295,
+          "ru": 24187
+        },
+        "checks": {
+          "unknownChildren": 0,
+          "unknownSimpleParents": 0,
+          "unknownGroupedParents": 0,
+          "unknownGroupMembers": 0
+        }
+      },
+      "vasmer": {
+        "status": "verified",
+        "physical": 18279,
+        "counts": {
+          "de": 0,
+          "en": 0,
+          "es": 0,
+          "fr": 0,
+          "it": 0,
+          "ru": 18279
+        }
+      },
+      "wiktextract": {
+        "status": "verified",
+        "physical": 2737018,
+        "counts": {
+          "de": 95123,
+          "en": 72487,
+          "es": 16677,
+          "fr": 33244,
+          "it": 17569,
+          "ru": 490093
+        },
+        "redirectsOrOther": 2011825
+      }
+    },
+    "productionChanged": false,
+    "independentTest": false,
+    "indexedObservations": 1793750,
+    "logicalObservationSHA256": "074b7d6e7aeb9e6da6538107bb2623729023743cd5375b0cf5080a7eda922ed1",
+    "lookupRows": 2349883,
+    "ambiguousCanonicalGroups": [
+      {
+        "language": "de",
+        "n": 17527
+      },
+      {
+        "language": "en",
+        "n": 59447
+      },
+      {
+        "language": "es",
+        "n": 6822
+      },
+      {
+        "language": "fr",
+        "n": 15639
+      },
+      {
+        "language": "it",
+        "n": 7802
+      },
+      {
+        "language": "ru",
+        "n": 14471
+      }
+    ],
+    "codeSHA256": {
+      "stream-index.mjs": "98f68010622f45313de177f125978bb793e8cef7333050b67789adaa806632af",
+      "identity.mjs": "0be512c59a41b43678c4c865f34a0c5a59719604e8a3c28c1327fc2919015e62",
+      "adapters.mjs": "4773a009191e00ed5c7c7f2802fc24fcc9679d4e1b1ec03e20998e19e17c29ca",
+      "vasmer_rows.py": "67dbfe933218f20fcfbe467bc1a6bac66b8dbe5844a23f8bfca46f0d6efbb0c7",
+      "etymdb_rows.py": "a9bd6a9e384e25bfd08947ec885c59f98511b2509c8f39e8780e9d16252901ce"
+    },
+    "runtime": {
+      "node": "v24.22.3",
+      "unicode": "17.0"
+    }
+  },
+  "readBackVerification": {
+    "logicalObservationSHA256": "074b7d6e7aeb9e6da6538107bb2623729023743cd5375b0cf5080a7eda922ed1",
+    "identicalToWriteDigest": true,
+    "counts": {
+      "text": 1068557,
+      "blob": 725193
+    }
+  }
+}
