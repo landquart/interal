@@ -34,6 +34,15 @@ jobs:
           node "$stage"/experiment.mjs candidates "$RUNNER_TEMP/interal51" > "$RUNNER_TEMP/interal51-candidates.json"
           node "$stage"/experiment.mjs candidates "$RUNNER_TEMP/interal51" > "$RUNNER_TEMP/interal51-resume.json"
           cmp "$RUNNER_TEMP/interal51-candidates.json" "$RUNNER_TEMP/interal51-resume.json"
+      - name: Rebuild experimental indices with discovery seed channels disabled
+        run: |
+          stage=associativvordes/experiments-stage-5.1
+          folder=$(node -p 'require(process.argv[1]).folder' "$RUNNER_TEMP/interal51-result.json")
+          snapshot=$(find "$folder/cold-a" -mindepth 1 -maxdepth 1 -type d -print -quit)
+          test -n "$snapshot"
+          node "$stage"/discovery-ablation.mjs "$snapshot" "$RUNNER_TEMP/interal51-ablation" > "$RUNNER_TEMP/interal51-ablation-result.json"
+          node "$stage"/discovery-ablation.mjs "$snapshot" "$RUNNER_TEMP/interal51-ablation" > "$RUNNER_TEMP/interal51-ablation-repeat.json"
+          cmp "$RUNNER_TEMP/interal51-ablation-result.json" "$RUNNER_TEMP/interal51-ablation-repeat.json"
       - name: Cross-stage tests and full repository suite
         run: |
           node --test associativvordes/integration-stage-4.9/*.test.mjs
