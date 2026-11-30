@@ -1,0 +1,290 @@
+{
+  "schema": "interal-stage51-hypotheses/1",
+  "baseline": "9877499f3fd2255b31f3e043ab38628c67919dac",
+  "priorityPolicy": "dependency order, evidence and downstream impact; no numeric acceptance thresholds added",
+  "hypotheses": [
+    {
+      "id": "H51-01",
+      "priority": 1,
+      "component": "lexical_type",
+      "problem": "18/22 root routes registered; 0/1 affix and 0/1 preposition",
+      "evidence": [
+        {
+          "path": "audit/associative-index-stage-4.9/STAGE-5.md"
+        },
+        {
+          "path": "audit/associative-index-stage-4.9/summary.json"
+        }
+      ],
+      "mechanism": "missing independently verified standalone equivalents and grammatical functions",
+      "proposal": "source-scoped equivalence and ordered lexical screens",
+      "alternatives": [
+        "dictionary comparison",
+        "reviewer-assisted validation"
+      ],
+      "requiredData": "six/nine languages as required, native senses and function records",
+      "expected": "reduce unresolved routes",
+      "metrics": "route coverage and incorrect routes",
+      "regressions": "misclassification; loss of family IDs",
+      "compute": "dictionary lookup and review",
+      "acceptance": "documentary proof per new route; no loss of valid IDs",
+      "status": "unverified_hypothesis"
+    },
+    {
+      "id": "H51-02",
+      "priority": 2,
+      "component": "lexical_identity_and_head",
+      "problem": "83 of 91 admissible readings lack exact reviewed head in 4.9",
+      "evidence": [
+        {
+          "path": "audit/associative-index-stage-4.9/STAGE-5.md"
+        },
+        {
+          "path": "audit/associative-index-stage-4.9/summary.json"
+        }
+      ],
+      "mechanism": "cross-source lexical IDs and sense-scoped directed derivation not resolved",
+      "proposal": "bind exact native sense and directed head proof",
+      "alternatives": [
+        "Wiktextract",
+        "GLeMM",
+        "MorphyNet",
+        "UDer",
+        "typed graph"
+      ],
+      "requiredData": "locked resources with versions, locators, sense/head pair labels",
+      "expected": "increase proven head coverage",
+      "metrics": "head coverage, false merges, false splits, conflict rate",
+      "regressions": "homonyms merged; wrong derivation direction",
+      "compute": "indexed dictionary and graph processing",
+      "acceptance": "independently reviewed new head pairs; preserve previous supported members",
+      "status": "unverified_hypothesis"
+    },
+    {
+      "id": "H51-03",
+      "priority": 3,
+      "component": "candidate_search",
+      "problem": "54/54 diagnostic carriers but 857 unreviewed and open inventory not exhaustive; literal search misses all 6 Russian positives",
+      "evidence": [
+        {
+          "path": "audit/associative-index-stage-4.9/STAGE-5.md"
+        },
+        {
+          "path": "audit/associative-index-stage-4.9/summary.json"
+        }
+      ],
+      "mechanism": "finite replay inventory and orthographic restriction",
+      "proposal": "multi-channel source-scoped candidate expansion",
+      "alternatives": [
+        "literal/diacritic/prefix diagnostics",
+        "morphology",
+        "historical graph",
+        "model proposals",
+        "combinations"
+      ],
+      "requiredData": "locked source inventory and independent discovery audit",
+      "expected": "more scoped candidates without losing positives",
+      "metrics": "known-positive recall, unique channel contribution, review cost",
+      "regressions": "silent loss of noninitial roots; extra false carriers",
+      "compute": "time/RSS per channel",
+      "acceptance": "preserve known positive carriers; independently verify new scoped candidates",
+      "status": "initial_candidate_diagnostics"
+    },
+    {
+      "id": "H51-04",
+      "priority": 4,
+      "component": "etymology_and_morphology",
+      "problem": "25/81 registered-family readings with documented model; open vocabulary not exhausted",
+      "evidence": [
+        {
+          "path": "audit/associative-index-stage-4.9/STAGE-5.md"
+        },
+        {
+          "path": "audit/associative-index-stage-4.9/summary.json"
+        }
+      ],
+      "mechanism": "missing directed derivational and historical branches",
+      "proposal": "typed graph with provenance and independently checked paths",
+      "alternatives": [
+        "native morphological analyzer",
+        "historical dictionary",
+        "hybrid"
+      ],
+      "requiredData": "source-scoped etymology and derivative records",
+      "expected": "recover paths and first formative",
+      "metrics": "path validity, unresolved, model coverage",
+      "regressions": "spurious transitive relationships; direction reversal",
+      "compute": "graph traversal, source indexing",
+      "acceptance": "proof of each additional directed path and no new known false paths",
+      "status": "unverified_hypothesis"
+    },
+    {
+      "id": "H51-05",
+      "priority": 5,
+      "component": "national_correspondence",
+      "problem": "33/34 exact controls; en-dent-indent conflict",
+      "evidence": [
+        {
+          "path": "audit/associative-index-stage-4.9/STAGE-5.md"
+        },
+        {
+          "path": "audit/associative-index-stage-4.9/summary.json"
+        }
+      ],
+      "mechanism": "conflicting same-sense archived decisions; no adjudication",
+      "proposal": "scope-specific evidence reconciliation",
+      "alternatives": [
+        "primary sources",
+        "historical and formal methods as discovery only"
+      ],
+      "requiredData": "exact sense and original etymological evidence",
+      "expected": "resolve conflict without transferring forms",
+      "metrics": "exact correspondence, conflict resolution, false admissions",
+      "regressions": "propagate allomorph outside scope",
+      "compute": "source reading, conflict graph",
+      "acceptance": "independent primary evidence and decision history preserved",
+      "status": "unverified_hypothesis"
+    },
+    {
+      "id": "H51-06",
+      "priority": 6,
+      "component": "semantics_membership",
+      "problem": "54 TP/34 TN replay from reused annotations; 5 open labels; 52/54 not working",
+      "evidence": [
+        {
+          "path": "audit/associative-index-stage-4.9/STAGE-5.md"
+        },
+        {
+          "path": "audit/associative-index-stage-4.9/summary.json"
+        }
+      ],
+      "mechanism": "documented semantic paths cover selected cases; generalization unmeasured",
+      "proposal": "evidence-backed semantic path with separate candidate ranker",
+      "alternatives": [
+        "definition overlap",
+        "embeddings",
+        "language models",
+        "graph",
+        "rule combinations"
+      ],
+      "requiredData": "native glosses, scoped evidence, independent development annotations",
+      "expected": "more correct scoped decisions; distinguish abstention",
+      "metrics": "precision, recall, explicit rejection, unknown, proof coverage",
+      "regressions": "theme similarity promoted to membership; false exclusions",
+      "compute": "CPU embeddings or approved model resources",
+      "acceptance": "no unsupported admissions; no known regressions; independent additional review",
+      "status": "unverified_hypothesis"
+    },
+    {
+      "id": "H51-07",
+      "priority": 7,
+      "component": "frequency",
+      "problem": "70 frequencyPending; 21 readings have confirmed allocation; 5 cutoffs unknown",
+      "evidence": [
+        {
+          "path": "audit/associative-index-stage-4.9/STAGE-5.md"
+        },
+        {
+          "path": "audit/associative-index-stage-4.9/summary.json"
+        }
+      ],
+      "mechanism": "lemma-to-sense allocation and truncated-list bounds missing",
+      "proposal": "source-aware interval allocation and checked POS/context",
+      "alternatives": [
+        "corpus evidence",
+        "indexed lookup",
+        "streaming"
+      ],
+      "requiredData": "23 approved lists, cutoff metadata, corpus contexts",
+      "expected": "recover justified IPM and reduce F interval widths",
+      "metrics": "raw IPM correctness, coverage, interval width, F/P oracle",
+      "regressions": "false homonym frequency; absent source counted zero",
+      "compute": "corpus scan/index memory and review",
+      "acceptance": "preserve raw IPM, source lock and formula; independent allocation evidence",
+      "status": "unverified_hypothesis"
+    },
+    {
+      "id": "H51-08",
+      "priority": 8,
+      "component": "models_representatives",
+      "problem": "21 model registry entries and 3 calculation entries; controls 34/34 replay",
+      "evidence": [
+        {
+          "path": "audit/associative-index-stage-4.9/STAGE-5.md"
+        },
+        {
+          "path": "audit/associative-index-stage-4.9/summary.json"
+        }
+      ],
+      "mechanism": "limited covered branches and complete rival sets",
+      "proposal": "first meaningful formative via directed graph; rank verified competing derivatives",
+      "alternatives": [
+        "morphological parser",
+        "documentary graph",
+        "hybrid"
+      ],
+      "requiredData": "complete model sets and source frequency intervals",
+      "expected": "more complete model coverage and correct representative",
+      "metrics": "false merge/split, model coverage, representative error",
+      "regressions": "secondary derivation split; frequency uncertainty hidden",
+      "compute": "graph and frequency lookup",
+      "acceptance": "one representative per family/language/model; no membership loss",
+      "status": "unverified_hypothesis"
+    },
+    {
+      "id": "H51-09",
+      "priority": 9,
+      "component": "association",
+      "problem": "91 P intervals, 0 independently reviewed A",
+      "evidence": [
+        {
+          "path": "audit/associative-index-stage-4.9/STAGE-5.md"
+        },
+        {
+          "path": "audit/associative-index-stage-4.9/summary.json"
+        }
+      ],
+      "mechanism": "missing independent scores; ranking uncertain",
+      "proposal": "obtain paired independent approved evaluations",
+      "alternatives": [
+        "Qwen and DeepSeek",
+        "native speaker review"
+      ],
+      "requiredData": "approved task, fixed prompts, receipts, scores",
+      "expected": "narrow intervals without artificial precision",
+      "metrics": "A agreement, interval width, ranking stability",
+      "regressions": "substitution of cosine or guessed A",
+      "compute": "model access, human review",
+      "acceptance": "approved method and documented independent evaluation",
+      "status": "unverified_hypothesis"
+    },
+    {
+      "id": "H51-10",
+      "priority": 10,
+      "component": "performance",
+      "problem": "4.9 archived cold 55–59 seconds, peak RSS 1.18m KiB; repeat 3.06 seconds",
+      "evidence": [
+        {
+          "path": "audit/associative-index-stage-4.9/STAGE-5.md"
+        },
+        {
+          "path": "audit/associative-index-stage-4.9/summary.json"
+        }
+      ],
+      "mechanism": "frequency source reads dominate diagnostic run",
+      "proposal": "reuse checked observations / stream and index by source",
+      "alternatives": [
+        "streaming",
+        "indexed DB",
+        "current repeated scans"
+      ],
+      "requiredData": "same locked input bytes",
+      "expected": "lower time/RSS with identical output",
+      "metrics": "cold/warm time, RSS, exact output digest",
+      "regressions": "stale caches, lost observations",
+      "compute": "disk, RAM, CPU",
+      "acceptance": "bitwise equal substantive outputs and no source loss",
+      "status": "unverified_hypothesis"
+    }
+  ]
+}
