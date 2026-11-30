@@ -44,3 +44,30 @@ jobs:
         with:
           name: stage53-replay-${{ github.event.pull_request.head.sha }}
           path: ${{ runner.temp }}/stage53/
+
+  encoder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          show-progress: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Pinned multilingual model, diagnostic development only
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          python -m pip install numpy==2.2.6 onnxruntime==1.22.1 tokenizers==0.21.1
+          mkdir -p "$RUNNER_TEMP/stage53-model"
+          node associativvordes/semantic-stage-4.6/model-input.mjs "$RUNNER_TEMP/stage53-model/input.json"
+          python associativvordes/experiments-stage-5.3/encoder-experiment.py "$RUNNER_TEMP/stage53-model/input.json" "$RUNNER_TEMP/stage53-model/results.json" "$RUNNER_TEMP/model-cache"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: stage53-encoder-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/stage53-model/
