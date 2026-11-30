@@ -61,13 +61,42 @@ def run(dbfile,projection,annotations,out):
  assert a.keys()==b.keys()
  changes=[{'id':k,'family':r['family_id'],'language':r['language'],'tier':r['tier'],'lemma':r['lemma'],'label':r['label'],'before':r['carrier_found'],'after':b[k]['carrier_found']} for k,r in a.items() if r['carrier_found']!=b[k]['carrier_found']]
  assert not any(c['before'] and not c['after'] for c in changes)
+ # Rank diagnostics use the existing literal-F intervals from 3.2, never
+ # infer sense IPM or introduce a frequency threshold for admission.
+ frows={};fobs=collections.defaultdict(list)
+ for name in ('reviewed','probability'):
+  for line in (annotations/(name+'-conditional-F.jsonl')).read_text().splitlines():
+   x=json.loads(line);assert x['scope']=='conditional_literal_F' and x['sense_IPM'] is None
+   assert x['case_id'] not in frows;frows[x['case_id']]=x
+  for line in (annotations/(name+'-frequency-observations.jsonl')).read_text().splitlines():
+   x=json.loads(line);assert x['scope']=='literal_spelling_not_sense';fobs[x['case_id']].append(x)
+ ranked=[]
+ for k,r in b.items():
+  if r['label']!='confirmed' or r['family_id'] not in mapping or k not in frows:continue
+  x=frows[k]
+  ranked.append({'id':k,'family':r['family_id'],'language':r['language'],'lemma':r['lemma'],'tier':r['tier'],
+    'F_min':x['F_min'],'F_max':x['F_max'],'senseIPM':None,
+    'baselineFound':a[k]['carrier_found'],'restoredFound':r['carrier_found'],'sourceObservations':fobs[k]})
+ ranked.sort(key=lambda r:(-(r['F_min'] if r['F_min'] is not None else -1),r['id']))
+ curve=[]
+ for tier in sorted(set(r['tier'] for r in ranked)):
+  group=[r for r in ranked if r['tier']==tier]
+  # At each observed lower-bound value, include all ties, expose intervals,
+  # and never claim the lower-bound order is the true frequency order.
+  for low in sorted({r['F_min'] for r in group if r['F_min'] is not None},reverse=True):
+   cohort=[r for r in group if r['F_min'] is not None and r['F_min']>=low]
+   curve.append({'tier':tier,'observedLowerBound':low,'count':len(cohort),
+    'baselineHits':sum(r['baselineFound'] for r in cohort),'restoredHits':sum(r['restoredFound'] for r in cohort)})
+ frequencyDiagnostics={'scope':'literal F, not a confirmed sense-specific frequency or representative',
+   'knownPositiveRows':ranked,'observedLowerBoundRecallCurve':curve,
+   'remainingMisses':[r for r in ranked if not r['restoredFound']]}
  result={'schema':'interal-stage52-overlay-evaluation/1','queries':len(queries),'observations':len(cases),
    'coveredFamilies':len(mapping),'allDevelopmentFamilies':len({q['family_id'] for q in queries.values()}),
-   'workloadSHA256':digest(canonical(workload)),'methods':summaries,'changes':changes,'knownPositiveGains':sum(c['label']=='confirmed' and c['after'] for c in changes),
+   'workloadSHA256':digest(canonical(workload)),'frequencyDiagnostics':frequencyDiagnostics,'methods':summaries,'changes':changes,'knownPositiveGains':sum(c['label']=='confirmed' and c['after'] for c in changes),
    'knownPositiveLosses':0,'independentTestUsed':False,'absoluteRecall':None,
    'scope':'same 3.4 development projection; archive coverage expansion, not new algorithm accuracy'}
  atomic(out/'summary.json',canonical(result))
- print(json.dumps({k:v for k,v in result.items() if k not in ('methods','changes')},ensure_ascii=False))
+ print(json.dumps({k:v for k,v in result.items() if k not in ('methods','changes','frequencyDiagnostics')},ensure_ascii=False))
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('database',type=pathlib.Path);p.add_argument('projection',type=pathlib.Path);p.add_argument('annotations',type=pathlib.Path);p.add_argument('output',type=pathlib.Path)
  a=p.parse_args();run(a.database,a.projection,a.annotations,a.output)
