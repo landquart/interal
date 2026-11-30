@@ -1,0 +1,83 @@
+name: Associative index stage 5.2
+on:
+  pull_request:
+    branches:
+      - audit/associative-index-stage-5.1-20261130
+    paths:
+      - 'associativvordes/experiments-stage-5.2/**'
+      - 'audit/associative-index-stage-5.2/**'
+      - '.github/workflows/associative-index-stage-52.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  components:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 64
+          show-progress: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Restore development only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          mkdir -p "$RUNNER_TEMP/archives"
+          for id in 15334035661 15336788985; do
+            curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/archives/$id.zip"
+          done
+          python -B associativvordes/experiments-stage-5.1/restore-development.py "$RUNNER_TEMP/archives" "$RUNNER_TEMP/inputs"
+      - name: Compare exact matcher, graph, normative and identity controls
+        run: |
+          stage=associativvordes/experiments-stage-5.2
+          mkdir -p "$RUNNER_TEMP/stage52"
+          node "$stage/component-replay.mjs" "$RUNNER_TEMP/inputs/development" "$RUNNER_TEMP/inputs/stage32" "$RUNNER_TEMP/stage52/components.json"
+          node "$stage/component-replay.mjs" "$RUNNER_TEMP/inputs/development" "$RUNNER_TEMP/inputs/stage32" "$RUNNER_TEMP/stage52/components-repeat.json" >/dev/null
+          cmp "$RUNNER_TEMP/stage52/components.json" "$RUNNER_TEMP/stage52/components-repeat.json"
+          node --test associativvordes/root-selection-stage-4.1/*.test.mjs associativvordes/lexical-identity-stage-4.2/*.test.mjs associativvordes/historical-analysis-stage-4.3/*.test.mjs associativvordes/national-correspondence-stage-4.4/*.test.mjs associativvordes/discovery-stage-4.5/*.test.mjs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: stage52-components-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/stage52/
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          show-progress: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Restore locked archived source partitions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          mkdir -p "$RUNNER_TEMP/archives" "$RUNNER_TEMP/stage52"
+          for id in 15334035661 15336788985 15407835547 15406214989 15407347820 15422104222; do
+            curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/archives/$id.zip"
+          done
+          python -B associativvordes/experiments-stage-5.1/restore-development.py "$RUNNER_TEMP/archives" "$RUNNER_TEMP/inputs"
+      - name: Build candidate overlay and evaluate all development observations
+        run: |
+          stage=associativvordes/experiments-stage-5.2
+          python -B "$stage/restore-inventory.py" "$RUNNER_TEMP/archives" "$RUNNER_TEMP/stage52/inventory.sqlite" "$RUNNER_TEMP/stage52/inventory.json"
+          python -B "$stage/evaluate-overlay.py" "$RUNNER_TEMP/stage52/inventory.sqlite" "$RUNNER_TEMP/inputs/development" "$RUNNER_TEMP/inputs/stage32" "$RUNNER_TEMP/stage52/eval"
+          python -B "$stage/evaluate-overlay.py" "$RUNNER_TEMP/stage52/inventory.sqlite" "$RUNNER_TEMP/inputs/development" "$RUNNER_TEMP/inputs/stage32" "$RUNNER_TEMP/stage52/eval"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: stage52-inventory-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/stage52/
