@@ -8,14 +8,14 @@ class ProbabilityReview(unittest.TestCase):
         self.d=rows(self.out/'probability-source-decisions.jsonl')
     def test_complete_status_ledger(self):
         self.assertEqual(len(self.q),582)
-        self.assertEqual(len(self.d),208)
+        self.assertEqual(len(self.d),212)
         self.assertEqual(len({r['candidate_id'] for r in self.q}),582)
-        self.assertEqual(sum(r['review_status']=='not_reviewed' for r in self.q),374)
+        self.assertEqual(sum(r['review_status']=='not_reviewed' for r in self.q),370)
         self.assertEqual({r['decision_id'] for r in self.q if r['decision_id']},{r['id'] for r in self.d})
         self.assertTrue(all(not r['population_estimate_eligible'] for r in self.q))
     def test_evidence_tiers_and_scope(self):
         self.assertEqual(sum(r['source_text_reopened'] for r in self.d),12)
-        self.assertEqual(sum(not r['source_text_reopened'] for r in self.d),196)
+        self.assertEqual(sum(not r['source_text_reopened'] for r in self.d),200)
         self.assertTrue(all(r['split']=='development' and not r['gold_release'] and r['old_label_not_used_as_evidence'] for r in self.d))
         self.assertTrue(all(r['evidence'] and r['sense_id'] and r['lexeme_id'] for r in self.d))
         self.assertTrue(all(r['A'] is None and r['P'] is None for r in self.d))
