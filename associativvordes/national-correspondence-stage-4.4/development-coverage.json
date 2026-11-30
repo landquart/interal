@@ -1,0 +1,2164 @@
+{
+  "schema": "interal-stage44-development-coverage/1",
+  "scope": "development_diagnostic_only",
+  "interpretation": "Explicit reviewed identity coverage; unbound records are not predictions or negative labels.",
+  "overall": {
+    "total": 93,
+    "reference": {
+      "admissible": 54,
+      "inadmissible": 36,
+      "unresolved": 3
+    },
+    "linked": 3,
+    "unbound": 90,
+    "knownLabels": 90,
+    "knownLinked": 2,
+    "matchingLinked": 2,
+    "conflictingLinked": 0,
+    "positiveDecisionsAvailable": 2,
+    "negativeDecisionsAvailable": 0
+  },
+  "byLanguage": {
+    "en": {
+      "total": 31,
+      "reference": {
+        "admissible": 18,
+        "inadmissible": 12,
+        "unresolved": 1
+      },
+      "linked": 3,
+      "unbound": 28,
+      "knownLabels": 30,
+      "knownLinked": 2,
+      "matchingLinked": 2,
+      "conflictingLinked": 0,
+      "positiveDecisionsAvailable": 2,
+      "negativeDecisionsAvailable": 0
+    },
+    "de": {
+      "total": 14,
+      "reference": {
+        "admissible": 7,
+        "inadmissible": 5,
+        "unresolved": 2
+      },
+      "linked": 0,
+      "unbound": 14,
+      "knownLabels": 12,
+      "knownLinked": 0,
+      "matchingLinked": 0,
+      "conflictingLinked": 0,
+      "positiveDecisionsAvailable": 0,
+      "negativeDecisionsAvailable": 0
+    },
+    "fr": {
+      "total": 9,
+      "reference": {
+        "admissible": 6,
+        "inadmissible": 3,
+        "unresolved": 0
+      },
+      "linked": 0,
+      "unbound": 9,
+      "knownLabels": 9,
+      "knownLinked": 0,
+      "matchingLinked": 0,
+      "conflictingLinked": 0,
+      "positiveDecisionsAvailable": 0,
+      "negativeDecisionsAvailable": 0
+    },
+    "es": {
+      "total": 15,
+      "reference": {
+        "admissible": 9,
+        "inadmissible": 6,
+        "unresolved": 0
+      },
+      "linked": 0,
+      "unbound": 15,
+      "knownLabels": 15,
+      "knownLinked": 0,
+      "matchingLinked": 0,
+      "conflictingLinked": 0,
+      "positiveDecisionsAvailable": 0,
+      "negativeDecisionsAvailable": 0
+    },
+    "it": {
+      "total": 13,
+      "reference": {
+        "admissible": 8,
+        "inadmissible": 5,
+        "unresolved": 0
+      },
+      "linked": 0,
+      "unbound": 13,
+      "knownLabels": 13,
+      "knownLinked": 0,
+      "matchingLinked": 0,
+      "conflictingLinked": 0,
+      "positiveDecisionsAvailable": 0,
+      "negativeDecisionsAvailable": 0
+    },
+    "ru": {
+      "total": 11,
+      "reference": {
+        "admissible": 6,
+        "inadmissible": 5,
+        "unresolved": 0
+      },
+      "linked": 0,
+      "unbound": 11,
+      "knownLabels": 11,
+      "knownLinked": 0,
+      "matchingLinked": 0,
+      "conflictingLinked": 0,
+      "positiveDecisionsAvailable": 0,
+      "negativeDecisionsAvailable": 0
+    }
+  },
+  "records": [
+    {
+      "developmentId": "et32:case:001",
+      "familyId": "et11:family:son",
+      "language": "en",
+      "lemma": "son",
+      "senseKey": "son:noun:child",
+      "proposedForm": "son",
+      "reference": "inadmissible",
+      "classes": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "evidenceIds": [
+        "en-son",
+        "en-sonnet"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:002",
+      "familyId": "et11:family:son",
+      "language": "en",
+      "lemma": "sonnet",
+      "senseKey": "sonnet:noun:poem",
+      "proposedForm": "son",
+      "reference": "admissible",
+      "classes": [
+        1,
+        2,
+        8,
+        10,
+        16
+      ],
+      "evidenceIds": [
+        "en-sonnet"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:003",
+      "familyId": "et11:family:liber",
+      "language": "en",
+      "lemma": "library",
+      "senseKey": "library:noun:books",
+      "proposedForm": "libr",
+      "reference": "inadmissible",
+      "classes": [
+        6,
+        8,
+        10,
+        16
+      ],
+      "evidenceIds": [
+        "en-library",
+        "en-liberty"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:004",
+      "familyId": "et11:family:liber",
+      "language": "en",
+      "lemma": "liberty",
+      "senseKey": "liberty:noun:freedom",
+      "proposedForm": "liber",
+      "reference": "admissible",
+      "classes": [
+        6,
+        8,
+        10,
+        16
+      ],
+      "evidenceIds": [
+        "en-liberty"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:005",
+      "familyId": "et11:family:ag",
+      "language": "en",
+      "lemma": "contact",
+      "senseKey": "contact:noun:touch",
+      "proposedForm": "act",
+      "reference": "inadmissible",
+      "classes": [
+        3,
+        4,
+        10,
+        16
+      ],
+      "evidenceIds": [
+        "en-contact",
+        "en-act"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:006",
+      "familyId": "et11:family:tag",
+      "language": "en",
+      "lemma": "contact",
+      "senseKey": "contact:noun:touch",
+      "proposedForm": "tact",
+      "reference": "admissible",
+      "classes": [
+        3,
+        4,
+        6,
+        7,
+        10,
+        16
+      ],
+      "evidenceIds": [
+        "en-contact"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:007",
+      "familyId": "et11:family:ag",
+      "language": "en",
+      "lemma": "act",
+      "senseKey": "act:noun:deed",
+      "proposedForm": "act",
+      "reference": "admissible",
+      "classes": [
+        3,
+        4,
+        7,
+        10
+      ],
+      "evidenceIds": [
+        "en-act"
+      ],
+      "bindingStatus": "exact_editorial_link",
+      "rowId": "en-act",
+      "decisionStatus": "confirmed",
+      "decisionLabel": "admissible"
+    },
+    {
+      "developmentId": "et32:case:008",
+      "familyId": "et11:family:form",
+      "language": "en",
+      "lemma": "formic",
+      "senseKey": "formic:adj:ant",
+      "proposedForm": "form",
+      "reference": "inadmissible",
+      "classes": [
+        3,
+        4,
+        10
+      ],
+      "evidenceIds": [
+        "en-formic",
+        "en-formal"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:009",
+      "familyId": "et11:family:form",
+      "language": "en",
+      "lemma": "formal",
+      "senseKey": "formal:adj:form",
+      "proposedForm": "form",
+      "reference": "admissible",
+      "classes": [
+        3,
+        4,
+        10
+      ],
+      "evidenceIds": [
+        "en-formal"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:010",
+      "familyId": "et11:family:regul",
+      "language": "en",
+      "lemma": "regal",
+      "senseKey": "regal:adj:royal",
+      "proposedForm": "reg",
+      "reference": "inadmissible",
+      "classes": [
+        6,
+        10,
+        11,
+        12,
+        16
+      ],
+      "evidenceIds": [
+        "en-regal",
+        "en-regulate"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:011",
+      "familyId": "et11:family:regul",
+      "language": "en",
+      "lemma": "regulate",
+      "senseKey": "regulate:verb:rule",
+      "proposedForm": "regul",
+      "reference": "admissible",
+      "classes": [
+        6,
+        10,
+        11,
+        12,
+        15,
+        16
+      ],
+      "evidenceIds": [
+        "en-regulate"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:012",
+      "familyId": "et11:family:regul",
+      "language": "en",
+      "lemma": "deregulate",
+      "senseKey": "deregulate:verb:remove_rules",
+      "proposedForm": "regul",
+      "reference": "admissible",
+      "classes": [
+        5,
+        15,
+        18
+      ],
+      "evidenceIds": [
+        "en-deregulate",
+        "en-regulate"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:013",
+      "familyId": "et11:family:regul",
+      "language": "en",
+      "lemma": "deregulation",
+      "senseKey": "deregulation:noun:remove_rules",
+      "proposedForm": "regul",
+      "reference": "admissible",
+      "classes": [
+        15,
+        18
+      ],
+      "evidenceIds": [
+        "en-deregulate",
+        "en-regulation",
+        "en-regulate"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:014",
+      "familyId": "et11:family:anim",
+      "language": "en",
+      "lemma": "animation",
+      "senseKey": "animation:noun:enliven",
+      "proposedForm": "anim",
+      "reference": "admissible",
+      "classes": [
+        18,
+        19
+      ],
+      "evidenceIds": [
+        "en-animation"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:015",
+      "familyId": "et11:family:anim",
+      "language": "en",
+      "lemma": "animator",
+      "senseKey": "animator:noun:film",
+      "proposedForm": "anim",
+      "reference": "admissible",
+      "classes": [
+        18,
+        19
+      ],
+      "evidenceIds": [
+        "en-animator"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:016",
+      "familyId": "et11:family:anim",
+      "language": "en",
+      "lemma": "animal",
+      "senseKey": "animal:noun:creature",
+      "proposedForm": "anim",
+      "reference": "admissible",
+      "classes": [
+        9,
+        12
+      ],
+      "evidenceIds": [
+        "en-animal"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:017",
+      "familyId": "et11:family:dent",
+      "language": "en",
+      "lemma": "dent",
+      "senseKey": "dent:noun:indentation",
+      "proposedForm": "dent",
+      "reference": "unresolved",
+      "classes": [
+        3,
+        10,
+        12
+      ],
+      "evidenceIds": [
+        "en-dent",
+        "en-dental"
+      ],
+      "bindingStatus": "exact_editorial_link",
+      "rowId": "en-dent-indent",
+      "decisionStatus": "accidental",
+      "decisionLabel": "inadmissible"
+    },
+    {
+      "developmentId": "et32:case:018",
+      "familyId": "et11:family:dent",
+      "language": "en",
+      "lemma": "dental",
+      "senseKey": "dental:adj:tooth",
+      "proposedForm": "dent",
+      "reference": "admissible",
+      "classes": [
+        3,
+        10,
+        12
+      ],
+      "evidenceIds": [
+        "en-dental"
+      ],
+      "bindingStatus": "exact_editorial_link",
+      "rowId": "en-dental",
+      "decisionStatus": "confirmed",
+      "decisionLabel": "admissible"
+    },
+    {
+      "developmentId": "et32:case:019",
+      "familyId": "et11:family:manu",
+      "language": "en",
+      "lemma": "hand",
+      "senseKey": "hand:noun:body",
+      "proposedForm": "hand",
+      "reference": "inadmissible",
+      "classes": [
+        14
+      ],
+      "evidenceIds": [
+        "en-hand",
+        "en-manual"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:020",
+      "familyId": "et11:family:manu",
+      "language": "en",
+      "lemma": "glove",
+      "senseKey": "glove:noun:cover",
+      "proposedForm": "glove",
+      "reference": "inadmissible",
+      "classes": [
+        13,
+        14
+      ],
+      "evidenceIds": [
+        "en-glove",
+        "en-manual"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:021",
+      "familyId": "et11:family:manu",
+      "language": "en",
+      "lemma": "manual",
+      "senseKey": "manual:adj:hand",
+      "proposedForm": "manu",
+      "reference": "admissible",
+      "classes": [
+        13,
+        14
+      ],
+      "evidenceIds": [
+        "en-manual"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:022",
+      "familyId": "et11:family:manu",
+      "language": "en",
+      "lemma": "manual",
+      "senseKey": "manual:noun:handbook",
+      "proposedForm": "manu",
+      "reference": "admissible",
+      "classes": [
+        9,
+        13,
+        14
+      ],
+      "evidenceIds": [
+        "en-manual"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:023",
+      "familyId": "et11:family:son",
+      "language": "de",
+      "lemma": "Sohn",
+      "senseKey": "Sohn:noun:child",
+      "proposedForm": "sohn",
+      "reference": "inadmissible",
+      "classes": [
+        2,
+        7,
+        10
+      ],
+      "evidenceIds": [
+        "de-sohn",
+        "de-sonett"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:024",
+      "familyId": "et11:family:son",
+      "language": "de",
+      "lemma": "Sonett",
+      "senseKey": "Sonett:noun:poem",
+      "proposedForm": "son",
+      "reference": "admissible",
+      "classes": [
+        2,
+        7,
+        10,
+        17
+      ],
+      "evidenceIds": [
+        "de-sonett",
+        "it-sonetto"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:025",
+      "familyId": "et11:family:son",
+      "language": "de",
+      "lemma": "Sonde",
+      "senseKey": "Sonde:noun:probe",
+      "proposedForm": "son",
+      "reference": "unresolved",
+      "classes": [
+        3,
+        6,
+        7
+      ],
+      "evidenceIds": [
+        "de-sonde"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:026",
+      "familyId": "et11:family:son",
+      "language": "de",
+      "lemma": "Sonant",
+      "senseKey": "Sonant:noun:syllabic_sound",
+      "proposedForm": "son",
+      "reference": "admissible",
+      "classes": [
+        3,
+        6,
+        7,
+        17
+      ],
+      "evidenceIds": [
+        "de-sonant"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:027",
+      "familyId": "et11:family:sal",
+      "language": "de",
+      "lemma": "Salami",
+      "senseKey": "Salami:noun:sausage",
+      "proposedForm": "sal",
+      "reference": "admissible",
+      "classes": [
+        3,
+        10,
+        13
+      ],
+      "evidenceIds": [
+        "de-salami",
+        "it-salame"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:028",
+      "familyId": "et11:family:sal",
+      "language": "de",
+      "lemma": "Salamander",
+      "senseKey": "Salamander:noun:amphibian",
+      "proposedForm": "sal",
+      "reference": "unresolved",
+      "classes": [
+        3,
+        4,
+        7
+      ],
+      "evidenceIds": [
+        "de-salamander"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:029",
+      "familyId": "et11:family:son",
+      "language": "fr",
+      "lemma": "son",
+      "senseKey": "son:possessive:suus",
+      "proposedForm": "son",
+      "reference": "inadmissible",
+      "classes": [
+        1,
+        8,
+        21
+      ],
+      "evidenceIds": [
+        "fr-son",
+        "fr-sonore"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:030",
+      "familyId": "et11:family:son",
+      "language": "fr",
+      "lemma": "sonore",
+      "senseKey": "sonore:adj:sound",
+      "proposedForm": "son",
+      "reference": "admissible",
+      "classes": [
+        1,
+        8,
+        21
+      ],
+      "evidenceIds": [
+        "fr-sonore",
+        "it-sonoro"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:031",
+      "familyId": "et11:family:son",
+      "language": "fr",
+      "lemma": "sonnet",
+      "senseKey": "sonnet:noun:poem",
+      "proposedForm": "son",
+      "reference": "admissible",
+      "classes": [
+        9,
+        12
+      ],
+      "evidenceIds": [
+        "fr-sonnet",
+        "en-sonnet"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:032",
+      "familyId": "et11:family:son",
+      "language": "fr",
+      "lemma": "sonnerie",
+      "senseKey": "sonnerie:noun:ring",
+      "proposedForm": "son",
+      "reference": "admissible",
+      "classes": [
+        15,
+        18
+      ],
+      "evidenceIds": [
+        "fr-sonnerie",
+        "fr-sonore"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:033",
+      "familyId": "et11:family:sal",
+      "language": "fr",
+      "lemma": "sale",
+      "senseKey": "sale:adj:dirty",
+      "proposedForm": "sal",
+      "reference": "inadmissible",
+      "classes": [
+        1,
+        3,
+        8,
+        21
+      ],
+      "evidenceIds": [
+        "fr-sale",
+        "fr-saler"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:034",
+      "familyId": "et11:family:sal",
+      "language": "fr",
+      "lemma": "saler",
+      "senseKey": "saler:verb:salt",
+      "proposedForm": "sal",
+      "reference": "admissible",
+      "classes": [
+        3,
+        8,
+        10,
+        21
+      ],
+      "evidenceIds": [
+        "fr-saler"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:035",
+      "familyId": "et11:family:sal",
+      "language": "fr",
+      "lemma": "salière",
+      "senseKey": "saliere:noun:container",
+      "proposedForm": "sal",
+      "reference": "admissible",
+      "classes": [
+        6,
+        10,
+        13
+      ],
+      "evidenceIds": [
+        "fr-saliere"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:036",
+      "familyId": "et11:family:sal",
+      "language": "es",
+      "lemma": "salir",
+      "senseKey": "salir:verb:exit",
+      "proposedForm": "sal",
+      "reference": "inadmissible",
+      "classes": [
+        1,
+        3,
+        10
+      ],
+      "evidenceIds": [
+        "es-salir",
+        "es-sal",
+        "fr-saler"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:037",
+      "familyId": "et11:family:sal",
+      "language": "es",
+      "lemma": "salar",
+      "senseKey": "salar:verb:preserve",
+      "proposedForm": "sal",
+      "reference": "admissible",
+      "classes": [
+        1,
+        3,
+        10
+      ],
+      "evidenceIds": [
+        "es-salar",
+        "es-sal",
+        "fr-saler"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:038",
+      "familyId": "et11:family:sal",
+      "language": "es",
+      "lemma": "salero",
+      "senseKey": "salero:noun:container",
+      "proposedForm": "sal",
+      "reference": "admissible",
+      "classes": [
+        6,
+        10,
+        13
+      ],
+      "evidenceIds": [
+        "es-salero",
+        "es-sal"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:039",
+      "familyId": "et11:family:son",
+      "language": "es",
+      "lemma": "son",
+      "senseKey": "son:noun:sound",
+      "proposedForm": "son",
+      "reference": "admissible",
+      "classes": [
+        1,
+        8,
+        17,
+        21
+      ],
+      "evidenceIds": [
+        "es-son"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:040",
+      "familyId": "et11:family:son",
+      "language": "es",
+      "lemma": "ser",
+      "senseKey": "ser:verb:present3pl",
+      "proposedForm": "son",
+      "reference": "inadmissible",
+      "classes": [
+        1,
+        8,
+        17,
+        21
+      ],
+      "evidenceIds": [
+        "es-ser",
+        "es-son"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:041",
+      "familyId": "et11:family:son",
+      "language": "es",
+      "lemma": "sonoro",
+      "senseKey": "sonoro:adj:sound",
+      "proposedForm": "son",
+      "reference": "admissible",
+      "classes": [
+        1,
+        8,
+        10
+      ],
+      "evidenceIds": [
+        "es-sonoro",
+        "it-sonoro"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:042",
+      "familyId": "et11:family:son",
+      "language": "es",
+      "lemma": "soneto",
+      "senseKey": "soneto:noun:poem",
+      "proposedForm": "son",
+      "reference": "admissible",
+      "classes": [
+        9,
+        12
+      ],
+      "evidenceIds": [
+        "es-soneto",
+        "it-sonetto"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:043",
+      "familyId": "et11:family:liber",
+      "language": "es",
+      "lemma": "libro",
+      "senseKey": "libro:noun:book",
+      "proposedForm": "libr",
+      "reference": "inadmissible",
+      "classes": [
+        6,
+        8,
+        10
+      ],
+      "evidenceIds": [
+        "es-libro",
+        "en-library",
+        "es-libertad"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:044",
+      "familyId": "et11:family:liber",
+      "language": "es",
+      "lemma": "libertad",
+      "senseKey": "libertad:noun:freedom",
+      "proposedForm": "liber",
+      "reference": "admissible",
+      "classes": [
+        6,
+        8,
+        10
+      ],
+      "evidenceIds": [
+        "es-libertad",
+        "en-liberty"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:045",
+      "familyId": "et11:family:pan",
+      "language": "es",
+      "lemma": "panorama",
+      "senseKey": "panorama:noun:view",
+      "proposedForm": "pan",
+      "reference": "inadmissible",
+      "classes": [
+        1,
+        4,
+        5,
+        10
+      ],
+      "evidenceIds": [
+        "es-panorama",
+        "es-pan"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:046",
+      "familyId": "et11:family:pan",
+      "language": "es",
+      "lemma": "panadero",
+      "senseKey": "panadero:noun:baker",
+      "proposedForm": "pan",
+      "reference": "admissible",
+      "classes": [
+        1,
+        4,
+        5,
+        10
+      ],
+      "evidenceIds": [
+        "es-panadero",
+        "es-pan"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:047",
+      "familyId": "et11:family:form",
+      "language": "es",
+      "lemma": "fórmico",
+      "senseKey": "formico:adj:ant",
+      "proposedForm": "form",
+      "reference": "inadmissible",
+      "classes": [
+        3,
+        4,
+        10
+      ],
+      "evidenceIds": [
+        "es-formico",
+        "es-formal"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:048",
+      "familyId": "et11:family:form",
+      "language": "es",
+      "lemma": "formal",
+      "senseKey": "formal:adj:form",
+      "proposedForm": "form",
+      "reference": "admissible",
+      "classes": [
+        3,
+        4,
+        10
+      ],
+      "evidenceIds": [
+        "es-formal",
+        "en-formal"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:049",
+      "familyId": "et11:family:sal",
+      "language": "it",
+      "lemma": "salire",
+      "senseKey": "salire:verb:ascend",
+      "proposedForm": "sal",
+      "reference": "inadmissible",
+      "classes": [
+        1,
+        3,
+        10,
+        17
+      ],
+      "evidenceIds": [
+        "it-salire",
+        "it-salare"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:050",
+      "familyId": "et11:family:sal",
+      "language": "it",
+      "lemma": "salare",
+      "senseKey": "salare:verb:salt",
+      "proposedForm": "sal",
+      "reference": "admissible",
+      "classes": [
+        1,
+        3,
+        10,
+        17
+      ],
+      "evidenceIds": [
+        "it-salare",
+        "fr-saler"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:051",
+      "familyId": "et11:family:sal",
+      "language": "it",
+      "lemma": "salame",
+      "senseKey": "salame:noun:sausage",
+      "proposedForm": "sal",
+      "reference": "admissible",
+      "classes": [
+        10,
+        13
+      ],
+      "evidenceIds": [
+        "it-salame"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:052",
+      "familyId": "et11:family:son",
+      "language": "it",
+      "lemma": "sonno",
+      "senseKey": "sonno:noun:sleep",
+      "proposedForm": "son",
+      "reference": "inadmissible",
+      "classes": [
+        2,
+        7,
+        10
+      ],
+      "evidenceIds": [
+        "it-sonno",
+        "it-sonoro"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:053",
+      "familyId": "et11:family:son",
+      "language": "it",
+      "lemma": "sonoro",
+      "senseKey": "sonoro:adj:sound",
+      "proposedForm": "son",
+      "reference": "admissible",
+      "classes": [
+        2,
+        7,
+        10
+      ],
+      "evidenceIds": [
+        "it-sonoro"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:054",
+      "familyId": "et11:family:son",
+      "language": "it",
+      "lemma": "sonetto",
+      "senseKey": "sonetto:noun:poem",
+      "proposedForm": "son",
+      "reference": "admissible",
+      "classes": [
+        9,
+        12
+      ],
+      "evidenceIds": [
+        "it-sonetto"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:055",
+      "familyId": "et11:family:pan",
+      "language": "it",
+      "lemma": "panorama",
+      "senseKey": "panorama:noun:view",
+      "proposedForm": "pan",
+      "reference": "inadmissible",
+      "classes": [
+        1,
+        4,
+        5,
+        10
+      ],
+      "evidenceIds": [
+        "it-panorama",
+        "es-panorama",
+        "it-panare"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:056",
+      "familyId": "et11:family:pan",
+      "language": "it",
+      "lemma": "panare",
+      "senseKey": "panare:verb:bread",
+      "proposedForm": "pan",
+      "reference": "admissible",
+      "classes": [
+        1,
+        4,
+        5,
+        10
+      ],
+      "evidenceIds": [
+        "it-panare",
+        "es-pan"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:057",
+      "familyId": "et11:family:liber",
+      "language": "it",
+      "lemma": "libro",
+      "senseKey": "libro:noun:book",
+      "proposedForm": "libr",
+      "reference": "inadmissible",
+      "classes": [
+        6,
+        8,
+        10
+      ],
+      "evidenceIds": [
+        "it-libro",
+        "it-liberta"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:058",
+      "familyId": "et11:family:liber",
+      "language": "it",
+      "lemma": "libertà",
+      "senseKey": "liberta:noun:freedom",
+      "proposedForm": "liber",
+      "reference": "admissible",
+      "classes": [
+        6,
+        8,
+        10
+      ],
+      "evidenceIds": [
+        "it-liberta",
+        "en-liberty"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:059",
+      "familyId": "et11:family:son",
+      "language": "ru",
+      "lemma": "сон",
+      "senseKey": "сон:noun:sleep",
+      "proposedForm": "сон",
+      "reference": "inadmissible",
+      "classes": [
+        1,
+        2,
+        7,
+        10
+      ],
+      "evidenceIds": [
+        "ru-son",
+        "ru-sonornyi",
+        "it-sonno"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:060",
+      "familyId": "et11:family:son",
+      "language": "ru",
+      "lemma": "сонорный",
+      "senseKey": "сонорный:adj:phonetics",
+      "proposedForm": "сон",
+      "reference": "admissible",
+      "classes": [
+        1,
+        2,
+        7,
+        10
+      ],
+      "evidenceIds": [
+        "ru-sonornyi",
+        "it-sonoro"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:061",
+      "familyId": "et11:family:son",
+      "language": "ru",
+      "lemma": "сонет",
+      "senseKey": "сонет:noun:poem",
+      "proposedForm": "сон",
+      "reference": "admissible",
+      "classes": [
+        9,
+        12
+      ],
+      "evidenceIds": [
+        "ru-sonet",
+        "it-sonetto"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:062",
+      "familyId": "et11:family:son",
+      "language": "ru",
+      "lemma": "сонант",
+      "senseKey": "сонант:noun:syllabic",
+      "proposedForm": "сон",
+      "reference": "admissible",
+      "classes": [
+        3,
+        7,
+        10
+      ],
+      "evidenceIds": [
+        "ru-sonant",
+        "ru-sonant2"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:063",
+      "familyId": "et11:family:pan",
+      "language": "ru",
+      "lemma": "пан",
+      "senseKey": "пан:noun:title",
+      "proposedForm": "пан",
+      "reference": "inadmissible",
+      "classes": [
+        1,
+        8,
+        10
+      ],
+      "evidenceIds": [
+        "ru-pan",
+        "ru-panir",
+        "es-pan"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:064",
+      "familyId": "et11:family:pan",
+      "language": "ru",
+      "lemma": "панировать",
+      "senseKey": "панировать:verb:bread",
+      "proposedForm": "пан",
+      "reference": "admissible",
+      "classes": [
+        1,
+        8,
+        10
+      ],
+      "evidenceIds": [
+        "ru-panir",
+        "es-pan"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:065",
+      "familyId": "et11:family:son",
+      "language": "de",
+      "lemma": "Sonntag",
+      "senseKey": "Sonntag:noun:weekday",
+      "proposedForm": "son",
+      "reference": "inadmissible",
+      "classes": [
+        3,
+        4,
+        10
+      ],
+      "evidenceIds": [
+        "de-sonntag"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:066",
+      "familyId": "et11:family:form",
+      "language": "de",
+      "lemma": "Formal",
+      "senseKey": "Formal:noun:chemical",
+      "proposedForm": "form",
+      "reference": "inadmissible",
+      "classes": [
+        1,
+        3,
+        8,
+        10,
+        21
+      ],
+      "evidenceIds": [
+        "de-formal-n",
+        "de-formaldehyd"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:067",
+      "familyId": "et11:family:form",
+      "language": "de",
+      "lemma": "formal",
+      "senseKey": "formal:adj:form",
+      "proposedForm": "form",
+      "reference": "admissible",
+      "classes": [
+        1,
+        8,
+        21
+      ],
+      "evidenceIds": [
+        "de-formal-adj"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:068",
+      "familyId": "et11:family:sal",
+      "language": "de",
+      "lemma": "Salafismus",
+      "senseKey": "Salafismus:noun:movement",
+      "proposedForm": "sal",
+      "reference": "inadmissible",
+      "classes": [
+        3,
+        4,
+        10
+      ],
+      "evidenceIds": [
+        "de-salafismus"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:069",
+      "familyId": "et11:family:manu",
+      "language": "de",
+      "lemma": "Maniküre",
+      "senseKey": "Maniküre:noun:care",
+      "proposedForm": "mani",
+      "reference": "admissible",
+      "classes": [
+        4,
+        6,
+        7,
+        10,
+        12
+      ],
+      "evidenceIds": [
+        "de-manikure"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:070",
+      "familyId": "et11:family:sal",
+      "language": "de",
+      "lemma": "Saline",
+      "senseKey": "Saline:noun:saltworks",
+      "proposedForm": "sal",
+      "reference": "admissible",
+      "classes": [
+        3,
+        4,
+        10
+      ],
+      "evidenceIds": [
+        "de-saline"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:071",
+      "familyId": "et11:family:sal",
+      "language": "it",
+      "lemma": "salatura",
+      "senseKey": "salatura:noun:salting",
+      "proposedForm": "sal",
+      "reference": "admissible",
+      "classes": [
+        15,
+        18,
+        20
+      ],
+      "evidenceIds": [
+        "it-salatura"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:072",
+      "familyId": "et11:family:manu",
+      "language": "en",
+      "lemma": "manually",
+      "senseKey": "manually:adv:hand",
+      "proposedForm": "manu",
+      "reference": "admissible",
+      "classes": [
+        15,
+        18,
+        20
+      ],
+      "evidenceIds": [
+        "en-manually",
+        "en-manual"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:073",
+      "familyId": "et11:family:pan",
+      "language": "ru",
+      "lemma": "паника",
+      "senseKey": "паника:noun:fear",
+      "proposedForm": "пан",
+      "reference": "inadmissible",
+      "classes": [
+        1,
+        3,
+        10,
+        16
+      ],
+      "evidenceIds": [
+        "ru-panika-sh",
+        "ru-panika-va"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:074",
+      "familyId": "et11:family:sal",
+      "language": "ru",
+      "lemma": "салат",
+      "senseKey": "салат:noun:food",
+      "proposedForm": "сал",
+      "reference": "admissible",
+      "classes": [
+        6,
+        10,
+        12
+      ],
+      "evidenceIds": [
+        "ru-salat-sh"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:075",
+      "familyId": "et11:family:sal",
+      "language": "ru",
+      "lemma": "салют",
+      "senseKey": "салют:noun:greeting",
+      "proposedForm": "сал",
+      "reference": "inadmissible",
+      "classes": [
+        3,
+        6,
+        10,
+        11
+      ],
+      "evidenceIds": [
+        "ru-salut-sh"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:076",
+      "familyId": "et11:family:aud",
+      "language": "en",
+      "lemma": "audit",
+      "senseKey": "audit:noun:accounts",
+      "proposedForm": "aud",
+      "reference": "admissible",
+      "classes": [
+        3,
+        10,
+        12
+      ],
+      "evidenceIds": [
+        "en-audit"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:077",
+      "familyId": "et11:family:aud",
+      "language": "en",
+      "lemma": "audacious",
+      "senseKey": "audacious:adj:daring",
+      "proposedForm": "aud",
+      "reference": "inadmissible",
+      "classes": [
+        1,
+        3,
+        4,
+        10
+      ],
+      "evidenceIds": [
+        "en-audacious",
+        "en-audit"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:078",
+      "familyId": "et11:family:mor",
+      "language": "en",
+      "lemma": "mortal",
+      "senseKey": "mortal:adj:death",
+      "proposedForm": "mort",
+      "reference": "admissible",
+      "classes": [
+        3,
+        6,
+        10
+      ],
+      "evidenceIds": [
+        "en-mortal"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:079",
+      "familyId": "et11:family:mor",
+      "language": "en",
+      "lemma": "morale",
+      "senseKey": "morale:noun:confidence",
+      "proposedForm": "mor",
+      "reference": "inadmissible",
+      "classes": [
+        1,
+        3,
+        10
+      ],
+      "evidenceIds": [
+        "en-morale",
+        "en-mortal"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:080",
+      "familyId": "et11:family:ped",
+      "language": "de",
+      "lemma": "Pedal",
+      "senseKey": "Pedal:noun:mechanism",
+      "proposedForm": "ped",
+      "reference": "admissible",
+      "classes": [
+        2,
+        6,
+        10
+      ],
+      "evidenceIds": [
+        "de-pedal"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:081",
+      "familyId": "et11:family:ped",
+      "language": "de",
+      "lemma": "Pädagogik",
+      "senseKey": "Pädagogik:noun:education",
+      "proposedForm": "päd",
+      "reference": "inadmissible",
+      "classes": [
+        2,
+        4,
+        6,
+        7,
+        10
+      ],
+      "evidenceIds": [
+        "de-paedagogik",
+        "de-pedal"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:082",
+      "familyId": "et11:family:ferr",
+      "language": "fr",
+      "lemma": "fer",
+      "senseKey": "fer:noun:iron",
+      "proposedForm": "fer",
+      "reference": "admissible",
+      "classes": [
+        2,
+        6,
+        7,
+        10
+      ],
+      "evidenceIds": [
+        "fr-fer"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:083",
+      "familyId": "et11:family:ferr",
+      "language": "fr",
+      "lemma": "fermer",
+      "senseKey": "fermer:verb:close",
+      "proposedForm": "fer",
+      "reference": "inadmissible",
+      "classes": [
+        3,
+        4,
+        10,
+        16
+      ],
+      "evidenceIds": [
+        "fr-fermer",
+        "fr-fer"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:084",
+      "familyId": "et11:family:flu",
+      "language": "es",
+      "lemma": "fluir",
+      "senseKey": "fluir:verb:flow",
+      "proposedForm": "flu",
+      "reference": "admissible",
+      "classes": [
+        2,
+        10
+      ],
+      "evidenceIds": [
+        "es-fluir"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:085",
+      "familyId": "et11:family:flu",
+      "language": "es",
+      "lemma": "flor",
+      "senseKey": "flor:noun:flower",
+      "proposedForm": "flor",
+      "reference": "inadmissible",
+      "classes": [
+        2,
+        6,
+        7,
+        10
+      ],
+      "evidenceIds": [
+        "es-flor",
+        "es-fluir"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:086",
+      "familyId": "et11:family:civ",
+      "language": "it",
+      "lemma": "civile",
+      "senseKey": "civile:adj:citizen",
+      "proposedForm": "civ",
+      "reference": "admissible",
+      "classes": [
+        3,
+        10
+      ],
+      "evidenceIds": [
+        "it-civile"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:087",
+      "familyId": "et11:family:civ",
+      "language": "it",
+      "lemma": "civetta",
+      "senseKey": "civetta:noun:owl",
+      "proposedForm": "civ",
+      "reference": "inadmissible",
+      "classes": [
+        1,
+        3,
+        4,
+        10
+      ],
+      "evidenceIds": [
+        "it-civetta",
+        "it-civile"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:088",
+      "familyId": "et11:family:voc",
+      "language": "ru",
+      "lemma": "вокальный",
+      "senseKey": "вокальный:adj:singing",
+      "proposedForm": "вок",
+      "reference": "admissible",
+      "classes": [
+        2,
+        6,
+        10
+      ],
+      "evidenceIds": [
+        "ru-vokalnyi"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:089",
+      "familyId": "et11:family:voc",
+      "language": "ru",
+      "lemma": "вокзал",
+      "senseKey": "вокзал:noun:station",
+      "proposedForm": "вок",
+      "reference": "inadmissible",
+      "classes": [
+        2,
+        3,
+        4,
+        7,
+        10
+      ],
+      "evidenceIds": [
+        "ru-vokzal-va",
+        "ru-vokalnyi"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:090",
+      "familyId": "et11:family:liber",
+      "language": "en",
+      "lemma": "free",
+      "senseKey": "free:adjective:not in bondage",
+      "proposedForm": "free",
+      "reference": "inadmissible",
+      "classes": [
+        10,
+        13,
+        14
+      ],
+      "evidenceIds": [
+        "en-free",
+        "en-liberty"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:091",
+      "familyId": "et11:family:mor",
+      "language": "en",
+      "lemma": "death",
+      "senseKey": "death:noun:cessation of life",
+      "proposedForm": "death",
+      "reference": "inadmissible",
+      "classes": [
+        10,
+        13,
+        14
+      ],
+      "evidenceIds": [
+        "en-death",
+        "en-mortal"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:092",
+      "familyId": "et11:family:pan",
+      "language": "en",
+      "lemma": "bread",
+      "senseKey": "bread:noun:baked grain food",
+      "proposedForm": "bread",
+      "reference": "inadmissible",
+      "classes": [
+        10,
+        13,
+        14
+      ],
+      "evidenceIds": [
+        "en-bread"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    },
+    {
+      "developmentId": "et32:case:093",
+      "familyId": "et11:family:pan",
+      "language": "en",
+      "lemma": "pantry",
+      "senseKey": "pantry:noun:food storage closet",
+      "proposedForm": "pan",
+      "reference": "admissible",
+      "classes": [
+        10,
+        13,
+        14
+      ],
+      "evidenceIds": [
+        "en-pantry"
+      ],
+      "bindingStatus": "unbound",
+      "rowId": null,
+      "decisionStatus": null,
+      "decisionLabel": null
+    }
+  ]
+}
