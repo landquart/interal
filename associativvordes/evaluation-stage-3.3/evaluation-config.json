@@ -248,7 +248,13 @@
         "min": 0.98,
         "target": 0.995,
         "per_language_type_min": 0.95,
-        "reason": "At most 2 retrieval losses per 100 known positives; target at most 1/200. No compensating FP at confirmation."
+        "reason": "At most 2 retrieval losses per 100 known positives; target at most 1/200. No compensating FP at confirmation.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate"
       },
       {
         "metric": "09.02",
@@ -256,7 +262,13 @@
         "min": 0.98,
         "target": 0.995,
         "per_language_type_min": 0.95,
-        "reason": "Missed representative can change normative decision; same loss budget."
+        "reason": "Missed representative can change normative decision; same loss budget.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate"
       },
       {
         "metric": "09.03",
@@ -264,7 +276,13 @@
         "min": 0.95,
         "target": 0.98,
         "per_language_type_min": 0.9,
-        "reason": "At most 5 missed documented realizations per 100; target 2."
+        "reason": "At most 5 missed documented realizations per 100; target 2.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate"
       },
       {
         "metric": "09.04",
@@ -272,7 +290,13 @@
         "min": 0.95,
         "target": 0.98,
         "per_language_type_min": 0.9,
-        "reason": "Historical and opaque realizations separately tested, not filtered by A."
+        "reason": "Historical and opaque realizations separately tested, not filtered by A.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate"
       },
       {
         "metric": "11.01.precision",
@@ -280,7 +304,13 @@
         "min": 0.95,
         "target": 0.98,
         "per_language_type_min": 0.9,
-        "reason": "At most 1 unsupported membership per 20 confirmed claims in sampled release frame; target 1/50. Critical known errors zero."
+        "reason": "At most 1 unsupported membership per 20 confirmed claims in sampled release frame; target 1/50. Critical known errors zero.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate"
       },
       {
         "metric": "11.01.recall",
@@ -288,7 +318,13 @@
         "min": 0.9,
         "target": 0.95,
         "per_language_type_min": 0.85,
-        "reason": "At most 10 known missed members per 100; target 5. True open-world recall unmeasured."
+        "reason": "At most 10 known missed members per 100; target 5. True open-world recall unmeasured.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate"
       },
       {
         "metric": "10.01.precision",
@@ -296,7 +332,13 @@
         "min": 0.95,
         "target": 0.98,
         "per_language_type_min": 0.9,
-        "reason": "Wrong realization contaminates future reuse; same error budget as membership."
+        "reason": "Wrong realization contaminates future reuse; same error budget as membership.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate"
       },
       {
         "metric": "10.01.recall",
@@ -304,7 +346,13 @@
         "min": 0.9,
         "target": 0.95,
         "per_language_type_min": 0.85,
-        "reason": "Do not gain precision by excluding historical variants."
+        "reason": "Do not gain precision by excluding historical variants.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate"
       },
       {
         "metric": "03.01.precision",
@@ -312,7 +360,13 @@
         "min": 0.95,
         "target": 0.98,
         "per_language_type_min": 0.9,
-        "reason": "False merges contaminate all downstream labels."
+        "reason": "False merges contaminate all downstream labels.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate"
       },
       {
         "metric": "03.01.recall",
@@ -320,7 +374,13 @@
         "min": 0.95,
         "target": 0.98,
         "per_language_type_min": 0.9,
-        "reason": "Fragmentation duplicates decisions/frequency."
+        "reason": "Fragmentation duplicates decisions/frequency.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate"
       },
       {
         "metric": "04.01",
@@ -328,7 +388,13 @@
         "min": 0.95,
         "target": 0.98,
         "per_language_type_min": 0.9,
-        "reason": "Error can change membership and scope."
+        "reason": "Error can change membership and scope.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate"
       },
       {
         "metric": "05.02.precision",
@@ -336,7 +402,13 @@
         "min": 0.95,
         "target": 0.98,
         "per_language_type_min": 0.9,
-        "reason": "Incorrect reusable binding propagates errors."
+        "reason": "Incorrect reusable binding propagates errors.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate"
       },
       {
         "metric": "06.01.precision",
@@ -344,7 +416,13 @@
         "min": 0.95,
         "target": 0.98,
         "per_language_type_min": 0.9,
-        "reason": "Incorrect edges multiply; known invalid propagation is hard failure."
+        "reason": "Incorrect edges multiply; known invalid propagation is hard failure.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate"
       },
       {
         "metric": "07.01",
@@ -352,7 +430,13 @@
         "min": 0.9,
         "target": 0.95,
         "per_language_type_min": 0.85,
-        "reason": "Explicit alternatives reduce false mismatch; missing analysis still counted."
+        "reason": "Explicit alternatives reduce false mismatch; missing analysis still counted.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate"
       },
       {
         "metric": "08.01",
@@ -360,7 +444,13 @@
         "min": 0.95,
         "target": 0.98,
         "per_language_type_min": 0.9,
-        "reason": "Semantic link necessary for membership, not only thematic."
+        "reason": "Semantic link necessary for membership, not only thematic.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate"
       },
       {
         "metric": "13.01.recall",
@@ -368,7 +458,13 @@
         "min": 0.9,
         "target": 0.95,
         "per_language_type_min": 0.85,
-        "reason": "Avoid loss of productive families/models."
+        "reason": "Avoid loss of productive families/models.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate"
       },
       {
         "metric": "13.02",
@@ -376,7 +472,13 @@
         "min": 0.95,
         "target": 0.98,
         "per_language_type_min": 0.9,
-        "reason": "Wrong model changes independence and sampling."
+        "reason": "Wrong model changes independence and sampling.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate"
       },
       {
         "metric": "13.03.precision",
@@ -384,7 +486,13 @@
         "min": 0.95,
         "target": 0.98,
         "per_language_type_min": 0.9,
-        "reason": "False merge hides distinct models."
+        "reason": "False merge hides distinct models.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate"
       },
       {
         "metric": "13.03.recall",
@@ -392,7 +500,13 @@
         "min": 0.95,
         "target": 0.98,
         "per_language_type_min": 0.9,
-        "reason": "False split inflates evidence."
+        "reason": "False split inflates evidence.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate"
       },
       {
         "metric": "14.01",
@@ -400,7 +514,13 @@
         "min": 0.95,
         "target": 0.98,
         "per_language_type_min": 0.9,
-        "reason": "Wrong selection distorts P; ties/intervals outside determinate denominator disclosed."
+        "reason": "Wrong selection distorts P; ties/intervals outside determinate denominator disclosed.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate"
       },
       {
         "metric": "17.02",
@@ -408,7 +528,27 @@
         "min": 0.95,
         "target": 0.98,
         "per_language_type_min": 0.9,
-        "reason": "Missing strongest models impacts decision; exact deterministic selection is hard gate."
+        "reason": "Missing strongest models impacts decision; exact deterministic selection is hard gate.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate"
+      },
+      {
+        "metric": "11.02.specificity",
+        "name": "Specificity of binary non-inclusion on representative proved-negative frame",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "Budget <=5 false confirmations per 100 verified negative propositions, target <=2; only on declared representative negative frame, not arbitrary lexicon complement or targeted stress tests. Explicit rejection separately; abstention cannot compensate recall.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate"
       }
     ],
     "decision": "minimum requires lower simultaneous one-sided 95% confidence bound >= min on predeclared eligible design, and stratum-specific lower bounds >= floor. Target assessed similarly, separately. A metric lacking gold/frame/support/CI is not_assessable, cannot pass. Diagnostic point estimates never gate scientific release. Global micro plus equal-family and equal-group macro guards; no substitution. For open precision use conservative lower design-based endpoint plus sampling uncertainty; closed known recall labeled as such. True open recall and empirical A cannot be certified from existing data.",
@@ -436,7 +576,8 @@
       20,
       21
     ],
-    "critical_rule": "zero established new critical systematic violations on known controls; remediate all affected records or block release; zero observed is not zero population risk"
+    "critical_rule": "zero established new critical systematic violations on known controls; remediate all affected records or block release; zero observed is not zero population risk",
+    "gate_scope": "Hard gates concern exact structural/arithmetic contracts and known deterministic or systemic critical failures. Statistical tolerances concern residual error risk in an independently sampled declared population, not permission to materialize already proven errors. Record scored frozen outputs before any corrections. If a revealed holdout error leads to a changed algorithm or scoped decisions, evaluate that changed version with a new independent holdout; preserve earlier results. Noncritical adjudicated errors must be resolved through versioned independent decisions before publication; no cherry-picking or relabeling for metrics."
   },
   "statistics": {
     "alpha": 0.05,
