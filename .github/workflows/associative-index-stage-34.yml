@@ -1,0 +1,37 @@
+name: Associative index evaluator
+on:
+  push:
+    branches:
+      - 'audit/associative-index-stage-3.4-*'
+    paths:
+      - 'associativvordes/evaluation-stage-3.4/**'
+      - '.github/workflows/associative-index-stage-34.yml'
+  pull_request:
+    branches:
+      - audit/associative-index-stage-3.3-20261130
+    paths:
+      - 'associativvordes/evaluation-stage-3.4/**'
+      - '.github/workflows/associative-index-stage-34.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            associativvordes/evaluation-stage-3.3
+            associativvordes/evaluation-stage-3.4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check exact revision and evaluator contracts
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          node --check associativvordes/evaluation-stage-3.4/baseline.mjs
+          (cd associativvordes/evaluation-stage-3.3 && python -B -m unittest -v test_reference)
+          (cd associativvordes/evaluation-stage-3.4 && python -B -m unittest -v test_evaluation)

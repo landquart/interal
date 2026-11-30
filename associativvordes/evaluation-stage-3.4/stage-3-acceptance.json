@@ -1,0 +1,59 @@
+{
+  "version": "stage-3-acceptance-v1",
+  "date": "2026-11-30",
+  "decision_source": "Explicit project owner instruction in conversation: accept stage 3; scientific acceptance requires independently annotated validation, a closed sample under separate control, and agreed quantitative criteria.",
+  "engineering_stage": {
+    "status": "accepted_for_development_transition",
+    "scope": "stage 3 evaluation infrastructure, metric specification, working datasets and baseline replay; not acceptance of current index linguistic quality or production release",
+    "verified_implementation_sha": "6b0dc180bde55c082741426fd658010b56f75f0c",
+    "verified_ci": [
+      46357439095,
+      46357439117,
+      46357439139,
+      46357439115,
+      46357439079
+    ],
+    "substage_3_3_sha": "c6d1c82f8ca1cf95b454e362d18acd7d1a1f6e8b"
+  },
+  "scientific_acceptance": {
+    "status": "pending",
+    "mandatory_conditions": [
+      {
+        "id": "SA01",
+        "requirement": "Independently annotated validation set",
+        "status": "not_met",
+        "evidence": "Current 28 internal validation families, 1736 working records without independent decisions."
+      },
+      {
+        "id": "SA02",
+        "requirement": "Closed independent test sample under separate custodian control",
+        "status": "not_met",
+        "evidence": "No certified sealed groups or independent custodian; see custodian-protocol.json."
+      },
+      {
+        "id": "SA03",
+        "requirement": "Agreed quantitative quality criteria",
+        "status": "not_met",
+        "evidence": "Stage 3.3 thresholds are proposals; this instruction does not approve their numeric values."
+      }
+    ],
+    "other_existing_methodology_and_integrity_gates": "remain in force; no relaxation of source evidence, sense scope, normative arithmetic or required data availability",
+    "current_index_quality_accepted": false
+  },
+  "next_stage": {
+    "engineering_development": "may proceed on working development data and fixed diagnostic criteria",
+    "optimization": "quantitative criteria must be agreed before experimental optimization according to stage 3.3 protocol",
+    "independent_test_use": "not for metric selection or tuning"
+  },
+  "limitations_preserved": [
+    "Incomplete independent annotation and sense alignment",
+    "No independent empirical A or certified sense IPM",
+    "No complete representative pools",
+    "Normative raw source lock and full oracle incomplete",
+    "Production baseline fails A/P arithmetic controls"
+  ],
+  "production": {
+    "authorized": false,
+    "changed": false
+  }
+}
