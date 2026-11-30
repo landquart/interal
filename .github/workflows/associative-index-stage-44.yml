@@ -104,3 +104,46 @@ jobs:
             ${{ runner.temp }}/stage44-source-probe.json
             ${{ runner.temp }}/stage44-native-discovery.json
           if-no-files-found: warn
+  pinned-morphology-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            associativvordes/national-correspondence-stage-4.4
+            associativvordes/lexical-identity-stage-4.2
+            associativvordes/historical-analysis-stage-4.3
+            associativvordes/importers
+            associativvordes/experimental-stage-3.2/reviewed-cases.json
+            data/morphology-evidence/sources
+            audit/associative-external-preparation/import-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch and verify the exact locked morphology partitions
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          for partition in uder morphynet-deu morphynet-eng morphynet-fra morphynet-ita morphynet-rus morphynet-spa; do
+            python3 associativvordes/importers/fetch_sources.py --lock "data/morphology-evidence/sources/locks/$partition.json" --raw-root "$RUNNER_TEMP/stage44-morph-raw"
+          done
+      - name: Project all locked morphology rows and replay development candidates
+        run: |
+          set -euo pipefail
+          python3 associativvordes/historical-analysis-stage-4.3/source-morphology.py "$RUNNER_TEMP/stage44-morph-raw" "$RUNNER_TEMP/stage44-morph-selected.ndjson" > "$RUNNER_TEMP/stage44-morph-receipt.json"
+          node associativvordes/national-correspondence-stage-4.4/morphology-replay.mjs "$RUNNER_TEMP/stage44-morph-selected.ndjson" "$RUNNER_TEMP/stage44-morph-receipt.json" "$RUNNER_TEMP/stage44-morphology-results.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage44-morphology-receipt-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/stage44-morph-receipt.json
+            ${{ runner.temp }}/stage44-morphology-results.json
+          if-no-files-found: warn

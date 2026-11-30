@@ -203,3 +203,25 @@ test("historical discovery preserves lexical scope and reports a budget-limited 
   assert.equal(registry.discoverHistorical({...request,language:"fr"}).candidates.length,0);
   assert.equal(registry.discoverHistorical({elementId:"root:interal:ager:act",language:"en",lemma:"son",targetId:"en-son"}).candidates.length,0);
 });
+
+test("documented structural erosion is classified without a preassigned exclusion verdict",()=>{
+  for(const id of ["es-reja","en-pioneer","en-vamp"]){
+    const copy=structuredClone(data),row=copy.rows.find(r=>r.id===id);
+    const evidence=row.exclusion.evidence,rationale=row.exclusion.reason;
+    delete row.exclusion;
+    row.deformationEvidence={absenceOfLocalizableReflex:true,rationale,evidence,
+      scope:JSON.stringify([row.elementId,row.language,row.lexemeId,row.senseId])};
+    const result=createRegistry(copy,base).get(row);
+    assert.equal(result.status,"deformed");
+    assert.equal(result.reason,"documented_structural_erosion_without_localizable_reflex");
+    assert.ok(result.historical.route.paths.length);
+    assert.equal(result.checks.structuralPreservation,false);
+    assert.equal(result.checks.localizable,false);
+    // Missing historical or structural information is not proof of deformation.
+    const missing=structuredClone(copy),incomplete=missing.rows.find(r=>r.id===id);
+    delete incomplete.history;
+    assert.equal(createRegistry(missing,base).get(incomplete).status,"unresolved");
+    const wrong=structuredClone(copy);wrong.rows.find(r=>r.id===id).deformationEvidence.scope="other reading";
+    assert.throws(()=>createRegistry(wrong,base),/exact reading/);
+  }
+});

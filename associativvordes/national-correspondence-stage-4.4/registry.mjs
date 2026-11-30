@@ -159,6 +159,12 @@ export function createRegistry(input,baseGraph,{historicalBindings=reviewedHisto
       if(result.status==="unique")row[operationField]=result.alignments[0];
       else if(row.reviewState!=="contradictory")row.reviewState="incomplete";
     }
+    if(row.deformationEvidence!==undefined){
+      const d=row.deformationEvidence;
+      if(d.absenceOfLocalizableReflex!==true||!text(d.rationale)||!text(d.scope)||d.scope!==key)
+        throw Error("Deformation evidence must describe the absence of a localizable reflex in the exact reading");
+      evidenceRefs(d.evidence,sources);
+    }
     if(row.exclusion) {
       if(!["deformed","accidental","different_branch"].includes(row.exclusion.kind)||!text(row.exclusion.reason)) throw Error("Invalid exclusion");
       evidenceRefs(row.exclusion.evidence,sources);
@@ -187,7 +193,7 @@ export function createRegistry(input,baseGraph,{historicalBindings=reviewedHisto
       }
       return relation;
     });
-    const a=alignment(element.form,row.nationalForm,row.operations,sources,exception,row.exclusion?.kind==="deformed");
+    const a=alignment(element.form,row.nationalForm,row.operations,sources,exception,row.exclusion?.kind==="deformed"||row.deformationEvidence!==undefined);
     const realized=row.surface===undefined||row.surface===row.nationalForm ? {locality:true,structure:true}
       :alignment(row.nationalForm,row.surface,row.realization,sources,exception);
     const localized=Boolean(row.span&&(historical?.analyses??graph.analysis(row.id+":target")).some(x=>
@@ -198,6 +204,8 @@ export function createRegistry(input,baseGraph,{historicalBindings=reviewedHisto
     const combine=(a,b)=>a===null||b===null?null:a&&b;
     const checks={locality:combine(a.locality,realized.locality),structuralPreservation:combine(a.structure,realized.structure),
       morphology:Boolean(historical?.status==="requires_4_4"&&row.morphology?.length),localizable:localized,functional};
+    const documentedDeformation=Boolean(row.deformationEvidence&&historical?.status==="requires_4_4"&&historical.route.paths.length&&
+      checks.morphology&&!localized&&a.structure===false&&row.operations?.some(op=>op[0]==="erosion"));
     let status,reason;
     if(row.reviewState==="contradictory"||historical?.alternatives.some(x=>x.status==="contradictory")) {
       status="unresolved";reason="conflicting_evidence";
@@ -205,6 +213,10 @@ export function createRegistry(input,baseGraph,{historicalBindings=reviewedHisto
       status="unresolved";reason=!checks.morphology?"documented_morphological_route_missing":!localized?"morphological_boundary_missing":
         functionalRequired&&functional!==true?"different_or_unproven_function":
         checks.locality!==true||checks.structuralPreservation!==true?"documented_local_alignment_missing":"review_incomplete";
+    } else if(row.deformationEvidence&&documentedDeformation&&!row.exclusion) {
+      status="deformed";reason="documented_structural_erosion_without_localizable_reflex";
+    } else if(row.deformationEvidence&&!documentedDeformation&&!row.exclusion) {
+      status="unresolved";reason="deformation_evidence_requires_consistent_route_and_structural_loss";
     } else if(row.exclusion) {
       if(row.exclusion.kind==="deformed"&&(!historical?.route.paths.length||localized||a.structure!==false)) {
         throw Error("Deformation requires a retained historical route and documented loss of consonant support");
@@ -218,7 +230,7 @@ export function createRegistry(input,baseGraph,{historicalBindings=reviewedHisto
         functionalRequired&&functional!==true?"different_or_unproven_function":"documented_local_alignment_missing";
     }
     const evidence=[...new Set([...(row.morphology??[]),...(row.exclusion?.evidence??[]),
-      ...(row.functional?.evidence??[]),...(exception?.evidence??[]),
+      ...(row.functional?.evidence??[]),...(exception?.evidence??[]),...(row.deformationEvidence?.evidence??[]),
       ...(row.operationEvidence??[]).concat(row.surfaceOperationEvidence??[]).map(o=>o.evidenceId),
       ...(row.operations??[]).concat(row.realization??[]).filter(o=>o[3]).map(o=>o[3])])].sort().map(k=>sources.get(k));
     return {id:row.id,elementId:element.id,normativeForm:element.form,kind:element.kind,
@@ -227,7 +239,8 @@ export function createRegistry(input,baseGraph,{historicalBindings=reviewedHisto
       transformations:row.operations??[],surfaceRealization:row.realization??[],reflexes:a.reflexes,
       ...(row.alignmentDiscovery?{alignmentDiscovery:row.alignmentDiscovery}:{}),
       historical,...(row.contrastHistory?{contrastHistory:{...row.contrastHistory,route:graph.paths({from:row.id+":contrast-ancestor",to:row.id+":target"})}}:{}),paradigm,paradigmEvidence:graph.evidence([...new Set(paradigm.flatMap(e=>e.evidence))].sort()),
-      checks,exception:exception??null,evidence,status,reason,establishesMembership:false};
+      checks,exception:exception??null,evidence,status,reason,
+      ...(row.deformationEvidence?{deformationEvidence:row.deformationEvidence}:{}),establishesMembership:false};
   }
   for(const row of rows.values()) decisions.set(row.id,evaluate(row));
   const validScope=request=>[request.elementId,request.language,request.lexemeId,request.senseId].every(text);
