@@ -1,0 +1,49 @@
+name: Associative index stage 3.3 specification
+on:
+  pull_request:
+    branches:
+      - audit/associative-index-stage-3.2-20261130
+    paths:
+      - 'associativvordes/evaluation-stage-3.3/**'
+      - '.github/workflows/associative-index-stage-33.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  specification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            associativvordes/evaluation-stage-3.3
+            associativvordes/experimental-stage-3.2
+            audit/associative-index-stage-2.3
+            audit/associative-index-stage-3.1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test-only schema validator
+        run: python -m pip install jsonschema==4.23.0
+      - name: Verify exact SHA, independent calculation kernels and specification
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          cd associativvordes/evaluation-stage-3.3
+          python -m unittest -v test_reference test_schema
+          python validate_spec.py "$RUNNER_TEMP/stage33-a"
+          python validate_spec.py "$RUNNER_TEMP/stage33-b" >/dev/null
+          diff -qr "$RUNNER_TEMP/stage33-a" "$RUNNER_TEMP/stage33-b"
+          if test -d results; then
+            for f in results/*.json; do cmp "$f" "$RUNNER_TEMP/stage33-a/$(basename "$f")"; done
+          fi
+          for n in readiness examples SHA256SUMS; do
+            echo "STAGE33-$n-BEGIN"
+            cat "$RUNNER_TEMP/stage33-a/$n.json"
+            echo "STAGE33-$n-END"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage33-specification-checks
+          path: ${{ runner.temp }}/stage33-a
