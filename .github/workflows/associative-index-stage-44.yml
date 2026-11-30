@@ -55,3 +55,49 @@ jobs:
             ${{ runner.temp }}/stage44-expanded-results.json
             ${{ runner.temp }}/stage44-unified-results.json
           if-no-files-found: warn
+  pinned-source-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            associativvordes/national-correspondence-stage-4.4
+            associativvordes/js
+            associativvordes/historical-analysis-stage-4.3
+            associativvordes/lexical-identity-stage-4.2
+            associativvordes/root-selection-stage-4.1
+            associativvordes/experimental-stage-3.2/reviewed-cases.json
+            associativvordes/evaluation-stage-3.3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire the previously locked public source bytes
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/etymdb" "$RUNNER_TEMP/vasmer"
+          for name in etymdb_values.csv etymdb_links_index.csv etymdb_links_info.csv; do
+            curl --fail --location --retry 2 -o "$RUNNER_TEMP/etymdb/$name" "https://raw.githubusercontent.com/clefourrier/EtymDB/878e5a55627048c6ed414a7b23739fe2385bd723/data/split_etymdb/$name"
+          done
+          curl --fail --location --retry 2 -o "$RUNNER_TEMP/vasmer/articles.csv" "https://raw.githubusercontent.com/tamila-krashtan/vasmer/e69d552f2f2cfac393a51fa4655e48a4191f7290/articles.csv"
+      - name: Rebuild locked corpus and replay all 93 permitted queries
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -o pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          node associativvordes/lexical-identity-stage-4.2/stream-index.mjs build etymdbRoot="$RUNNER_TEMP/etymdb" vasmerRoot="$RUNNER_TEMP/vasmer" output="$RUNNER_TEMP/stage44.sqlite" | tee "$RUNNER_TEMP/stage44-corpus-receipt.json"
+          python3 -c 'import json,sys;json.dump({"sources":[{"id":"locked-etymdb-vasmer","kind":"corpus","path":sys.argv[1]},{"id":"original-wiktextract","kind":"corpus","unavailableReason":"Original pinned archive not exposed to this runner"},{"id":"original-glemm","kind":"glemm","unavailableReason":"Pinned offline archive not exposed to this runner"},{"id":"morphynet-uder","kind":"morphology","unavailableReason":"Pinned external morphology partitions not materialized in this runner"}]},open(sys.argv[2],"w"))' "$RUNNER_TEMP/stage44.sqlite" "$RUNNER_TEMP/stage44-sources.json"
+          node associativvordes/national-correspondence-stage-4.4/source-probe.mjs "$RUNNER_TEMP/stage44-sources.json" "$RUNNER_TEMP/stage44-source-probe.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage44-source-receipt-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/stage44-corpus-receipt.json
+            ${{ runner.temp }}/stage44-source-probe.json
+          if-no-files-found: warn
