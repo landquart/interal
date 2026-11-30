@@ -10,7 +10,7 @@ const collections={observations:payloadId,decisions:x=>x.id,heads:x=>x.id,relati
 function checkedPath(path,repo){const p=resolve(path),base=realpathSync(repo);mkdirSync(dirname(p),{recursive:true});const real=resolve(realpathSync(dirname(p)),p.split(sep).pop()),rel=relative(base,real);if(!rel||(!rel.startsWith(".."+sep)&&rel!==".."&&!isAbsolute(rel)))throw Error("review ledger inside checkout");if(existsSync(real)&&realpathSync(real)!==real)throw Error("symlink ledger");return real}
 export function openLedger(path,repo=process.cwd()){
  const db=new DatabaseSync(checkedPath(path,repo));db.exec("PRAGMA journal_mode=WAL;PRAGMA synchronous=FULL;PRAGMA foreign_keys=ON;CREATE TABLE IF NOT EXISTS commits(seq INTEGER PRIMARY KEY,hash TEXT UNIQUE,parent TEXT,payload TEXT NOT NULL);CREATE TABLE IF NOT EXISTS objects(kind TEXT,id TEXT,hash TEXT,payload TEXT NOT NULL,seq INTEGER REFERENCES commits(seq),PRIMARY KEY(kind,id));");
- const head=()=>db.prepare("SELECT seq,hash FROM commits ORDER BY seq DESC LIMIT 1").get()??{seq:0,hash:null};
+ const head=()=>{const row=db.prepare("SELECT seq,hash FROM commits ORDER BY seq DESC LIMIT 1").get();return row?{seq:row.seq,hash:row.hash}:{seq:0,hash:null}};
  const materialize=(seq=head().seq)=>{const out={};for(const kind of Object.keys(collections))out[kind]=db.prepare("SELECT payload FROM objects WHERE kind=? AND seq<=? ORDER BY id").all(kind,seq).map(x=>JSON.parse(x.payload));return out};
  function verify(){
   let parent=null,seq=0;const objects=new Map();
