@@ -150,6 +150,14 @@ export function createRegistry(input,baseGraph,{historicalBindings=reviewedHisto
        row.span[0]<0||row.span[1]<=row.span[0]||row.span[1]>Array.from(row.lemma.normalize("NFC")).length||
        segmentText(row.lemma,row.span)!==(row.surface??row.nationalForm))) throw Error("Span does not locate reviewed surface");
     if(row.morphology) evidenceRefs(row.morphology,sources);
+    const scopedOperationSources=new Set([...(row.morphology??[]),...(row.routeEvidence??[]),
+      ...(row.history??[]).flatMap(h=>h.evidence??[]),...(row.contrastHistory?.evidence??[]),
+      ...(row.exclusion?.evidence??[]),...(row.deformationEvidence?.evidence??[]),
+      ...(row.functional?.evidence??[]),...(exceptions.get(row.exception)?.evidence??[])]);
+    for(const op of (row.operations??[]).concat(row.realization??[])){
+      if(op[0]!=="retain"&&!scopedOperationSources.has(op[3]))
+        throw Error("Operation evidence must belong to this reviewed reading");
+    }
     for(const [field,operationField,from,to,phase] of [["operationEvidence","operations",elements.get(row.elementId).form,row.nationalForm,"normative"],["surfaceOperationEvidence","realization",row.nationalForm,row.surface??row.nationalForm,"surface"]]){
       if(row[field]===undefined)continue;
       if(row[operationField]!==undefined)throw Error("Cannot combine supplied and discovered alignment");

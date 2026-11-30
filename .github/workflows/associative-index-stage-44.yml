@@ -105,6 +105,7 @@ jobs:
           node associativvordes/national-correspondence-stage-4.4/source-probe.mjs "$RUNNER_TEMP/stage44-sources.json" "$RUNNER_TEMP/stage44-source-probe.json"
           node --test associativvordes/national-correspondence-stage-4.4/native-discovery.test.mjs
           node associativvordes/national-correspondence-stage-4.4/native-discovery.mjs "$RUNNER_TEMP/stage44.sqlite" "$RUNNER_TEMP/stage44-native-discovery.json"
+          node associativvordes/national-correspondence-stage-4.4/native-candidate-audit.mjs "$RUNNER_TEMP/stage44-native-discovery.json" "$RUNNER_TEMP/stage44-native-candidate-audit.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -113,6 +114,7 @@ jobs:
             ${{ runner.temp }}/stage44-corpus-receipt.json
             ${{ runner.temp }}/stage44-source-probe.json
             ${{ runner.temp }}/stage44-native-discovery.json
+            ${{ runner.temp }}/stage44-native-candidate-audit.json
           if-no-files-found: warn
   pinned-morphology-replay:
     runs-on: ubuntu-latest

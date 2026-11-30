@@ -225,3 +225,9 @@ test("documented structural erosion is classified without a preassigned exclusio
     assert.throws(()=>createRegistry(wrong,base),/exact reading/);
   }
 });
+
+test("a documented operation cannot borrow an unrelated article from the same registry",()=>{
+ const copy=structuredClone(data),row=copy.rows.find(r=>r.id==="en-script");
+ row.operations.find(o=>o[0]!=="retain")[3]="dle-reja";
+ assert.throws(()=>createRegistry(copy,base),/Operation evidence must belong to this reviewed reading/);
+});
