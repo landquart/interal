@@ -1,0 +1,37 @@
+{
+  "version":"stage43-development-controls/1",
+  "paths":[
+    {"id":"english-inherited-son","language":"en","dev":"et32:case:001","from":"oe-sunu","to":"en-son","expected":["en-inherits-son"]},
+    {"id":"english-acoustic-homograph","language":"en","dev":"et32:case:001","from":"la-sonus","to":"en-son","expected":[]},
+    {"id":"english-prefix","language":"en","dev":"et32:case:012","from":"en-regulate","to":"en-deregulate","expected":["en-prefix"]},
+    {"id":"english-prefix-reverse","language":"en","dev":"et32:case:011","from":"en-deregulate","to":"en-regulate","expected":[],"direction":true},
+    {"id":"english-borrowed-act","language":"en","dev":"et32:case:007","from":"la-agere","to":"en-act","expected":["latin-act-action","act-to-french","act-to-english"],"historical":true},
+    {"id":"english-borrowed-audit","language":"en","dev":"et32:case:076","from":"la-audire","to":"en-audit","expected":["aud-auditus","audit-medieval","audit-loan"],"historical":true},
+    {"id":"german-inheritance-chain","language":"de","dev":"et32:case:023","from":"ohg-sunu","to":"de-sohn","expected":["de-early-son","de-late-son"]},
+    {"id":"german-english-cognates","language":"de","dev":"et32:case:023","from":"oe-sunu","to":"de-sohn","expected":[]},
+    {"id":"german-inflection-is-not-derivative","language":"de","from":"de-sohn","to":"de-soehne","expected":[]},
+    {"id":"french-sound-chain","language":"fr","from":"la-sonus","to":"fr-son","expected":["fr-old-sound","fr-modern-sound"],"historical":true},
+    {"id":"french-possessive-homograph","language":"fr","dev":"et32:case:029","from":"la-sonus","to":"fr-poss","expected":[]},
+    {"id":"french-bread-following-derivative","language":"fr","from":"fr-pain","to":"fr-panure","expected":["fr-bread-verb","fr-panure"],"historical":true},
+    {"id":"spanish-suffix","language":"es","dev":"et32:case:038","from":"es-sal","to":"es-salero","expected":["es-salt-vessel"]},
+    {"id":"spanish-salt-exit","language":"es","dev":"et32:case:036","from":"es-sal","to":"es-salir","expected":[]},
+    {"id":"spanish-exit","language":"es","dev":"et32:case:036","from":"la-salire","to":"es-salir","expected":["es-exit-origin"]},
+    {"id":"italian-two-steps","language":"it","dev":"et32:case:071","from":"it-sale","to":"it-salatura","expected":["it-salt-verb","it-salt-noun"],"historical":true},
+    {"id":"italian-derivation-reverse","language":"it","dev":"et32:case:050","from":"it-salatura","to":"it-salare","expected":[],"direction":true},
+    {"id":"russian-title-loan","language":"ru","dev":"et32:case:063","from":"pl-pan","to":"ru-pan","expected":["ru-title-loan"]},
+    {"id":"russian-title-bread","language":"ru","dev":"et32:case:064","from":"ru-pan","to":"ru-panir","expected":[]},
+    {"id":"russian-bread-loan","language":"ru","dev":"et32:case:064","from":"fr-pain","to":"ru-panir","expected":["fr-bread-verb","fr-to-de-pani","de-to-ru-panir"],"historical":true},
+    {"id":"russian-uncertain-deep-ancestry","language":"ru","dev":"et32:case:063","from":"proto-gpan","to":"ru-pan","expected":null},
+    {"id":"latin-ag-present","language":"la","from":"la-agere","to":"la-ag","expected":["latin-ag-present"],"stem":true},
+    {"id":"latin-act-supine","language":"la","from":"la-agere","to":"la-act","expected":["latin-ag-supine"],"stem":true},
+    {"id":"latin-script-supine","language":"la","from":"la-scribere","to":"la-script","expected":["latin-scrib-supine"],"stem":true},
+    {"id":"latin-audit-supine","language":"la","from":"la-audire","to":"la-audit","expected":["latin-aud-supine"],"stem":true}
+  ],
+  "analyses":[
+    {"node":"en-deregulate","mode":"synchronous","spans":[["prefix","de",0,2],["base","regulate",2,10]]},
+    {"node":"es-salero","mode":"synchronous","spans":[["base","sal",0,3],["suffix","ero",3,6]]},
+    {"node":"en-railroad","mode":"synchronous","spans":[["component","rail",0,4],["component","road",4,8]]},
+    {"node":"fr-paner","mode":"historical","spans":[["base","pain",null,null],["ending","er",3,5]]},
+    {"node":"en-act","mode":"historical","spans":[["base","actus",null,null]]}
+  ]
+}

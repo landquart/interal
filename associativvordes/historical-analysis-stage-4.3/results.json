@@ -1,0 +1,1149 @@
+{
+  "schema": "interal-stage43-diagnostics/1",
+  "graphFingerprint": "3554a35a8b98df9af11de90a338457d1fb626714f4a6188212767245afe9f068",
+  "developmentGitBlob": "e1e0f43f653717b9db7e92ba0061e41930870c54",
+  "controlsSHA256": "f514acb9ced4b3e0f7c6880088a69aaebb6161ff405570a9fd0c59fc87a85cd5",
+  "rootInventorySHA256": "79999f8b35741f41e0485588626079ff991a4844e9c68c0e5c10e3fcb7359e2a",
+  "scope": "finite reviewed controls and earlier development examples; compares policies, no population generalization",
+  "metrics": {
+    "substring": {
+      "TP": 2,
+      "FP": 3,
+      "FN": 14,
+      "TN": 5,
+      "precision": 0.4,
+      "recall": 0.125,
+      "F1": 0.19047619047619047,
+      "jaccard": 0.10526315789473684,
+      "specificity": 0.625,
+      "FPR": 0.375,
+      "balanced_accuracy": 0.375
+    },
+    "untyped": {
+      "TP": 16,
+      "FP": 4,
+      "FN": 0,
+      "TN": 4,
+      "precision": 0.8,
+      "recall": 1,
+      "F1": 0.8888888888888888,
+      "jaccard": 0.8,
+      "specificity": 0.5,
+      "FPR": 0.5,
+      "balanced_accuracy": 0.75
+    },
+    "typed": {
+      "TP": 16,
+      "FP": 0,
+      "FN": 0,
+      "TN": 8,
+      "precision": 1,
+      "recall": 1,
+      "F1": 1,
+      "jaccard": 1,
+      "specificity": 1,
+      "FPR": 0,
+      "balanced_accuracy": 1
+    }
+  },
+  "categoryPredictions": {
+    "historical": {
+      "controls": 6,
+      "predicted": {
+        "substring": 0,
+        "untyped": 6,
+        "typed": 6
+      }
+    },
+    "directionContrasts": {
+      "controls": 2,
+      "predicted": {
+        "substring": 0,
+        "untyped": 2,
+        "typed": 0
+      }
+    },
+    "sourceUncertain": {
+      "controls": 1,
+      "predicted": {
+        "substring": 0,
+        "untyped": 1,
+        "typed": 0
+      }
+    },
+    "derivativeStems": {
+      "controls": 4,
+      "predicted": {
+        "substring": 0,
+        "untyped": 4,
+        "typed": 4
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "english-inherited-son",
+      "language": "en",
+      "dev": "et32:case:001",
+      "from": "oe-sunu",
+      "to": "en-son",
+      "expected": [
+        "en-inherits-son"
+      ],
+      "predictions": {
+        "substring": false,
+        "untyped": true,
+        "typed": true
+      },
+      "paths": [
+        {
+          "steps": [
+            "en-inherits-son"
+          ],
+          "evidence": [
+            "m-w"
+          ],
+          "derivations": []
+        }
+      ]
+    },
+    {
+      "id": "english-acoustic-homograph",
+      "language": "en",
+      "dev": "et32:case:001",
+      "from": "la-sonus",
+      "to": "en-son",
+      "expected": [],
+      "predictions": {
+        "substring": false,
+        "untyped": false,
+        "typed": false
+      },
+      "paths": []
+    },
+    {
+      "id": "english-prefix",
+      "language": "en",
+      "dev": "et32:case:012",
+      "from": "en-regulate",
+      "to": "en-deregulate",
+      "expected": [
+        "en-prefix"
+      ],
+      "predictions": {
+        "substring": true,
+        "untyped": true,
+        "typed": true
+      },
+      "paths": [
+        {
+          "steps": [
+            "en-prefix"
+          ],
+          "evidence": [
+            "en-de"
+          ],
+          "derivations": [
+            {
+              "id": "en-prefix",
+              "formation": "prefixal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "english-prefix-reverse",
+      "language": "en",
+      "dev": "et32:case:011",
+      "from": "en-deregulate",
+      "to": "en-regulate",
+      "expected": [],
+      "direction": true,
+      "predictions": {
+        "substring": false,
+        "untyped": true,
+        "typed": false
+      },
+      "paths": []
+    },
+    {
+      "id": "english-borrowed-act",
+      "language": "en",
+      "dev": "et32:case:007",
+      "from": "la-agere",
+      "to": "en-act",
+      "expected": [
+        "latin-act-action",
+        "act-to-french",
+        "act-to-english"
+      ],
+      "historical": true,
+      "predictions": {
+        "substring": false,
+        "untyped": true,
+        "typed": true
+      },
+      "paths": [
+        {
+          "steps": [
+            "latin-act-action",
+            "act-to-french",
+            "act-to-english"
+          ],
+          "evidence": [
+            "en-act"
+          ],
+          "derivations": [
+            {
+              "id": "latin-act-action",
+              "formation": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "english-borrowed-audit",
+      "language": "en",
+      "dev": "et32:case:076",
+      "from": "la-audire",
+      "to": "en-audit",
+      "expected": [
+        "aud-auditus",
+        "audit-medieval",
+        "audit-loan"
+      ],
+      "historical": true,
+      "predictions": {
+        "substring": false,
+        "untyped": true,
+        "typed": true
+      },
+      "paths": [
+        {
+          "steps": [
+            "aud-auditus",
+            "audit-medieval",
+            "audit-loan"
+          ],
+          "evidence": [
+            "en-audit",
+            "supine"
+          ],
+          "derivations": [
+            {
+              "id": "aud-auditus",
+              "formation": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "german-inheritance-chain",
+      "language": "de",
+      "dev": "et32:case:023",
+      "from": "ohg-sunu",
+      "to": "de-sohn",
+      "expected": [
+        "de-early-son",
+        "de-late-son"
+      ],
+      "predictions": {
+        "substring": false,
+        "untyped": true,
+        "typed": true
+      },
+      "paths": [
+        {
+          "steps": [
+            "de-early-son",
+            "de-late-son"
+          ],
+          "evidence": [
+            "de-sohn"
+          ],
+          "derivations": []
+        }
+      ]
+    },
+    {
+      "id": "german-english-cognates",
+      "language": "de",
+      "dev": "et32:case:023",
+      "from": "oe-sunu",
+      "to": "de-sohn",
+      "expected": [],
+      "predictions": {
+        "substring": false,
+        "untyped": true,
+        "typed": false
+      },
+      "paths": []
+    },
+    {
+      "id": "german-inflection-is-not-derivative",
+      "language": "de",
+      "from": "de-sohn",
+      "to": "de-soehne",
+      "expected": [],
+      "predictions": {
+        "substring": true,
+        "untyped": true,
+        "typed": false
+      },
+      "paths": []
+    },
+    {
+      "id": "french-sound-chain",
+      "language": "fr",
+      "from": "la-sonus",
+      "to": "fr-son",
+      "expected": [
+        "fr-old-sound",
+        "fr-modern-sound"
+      ],
+      "historical": true,
+      "predictions": {
+        "substring": false,
+        "untyped": true,
+        "typed": true
+      },
+      "paths": [
+        {
+          "steps": [
+            "fr-old-sound",
+            "fr-modern-sound"
+          ],
+          "evidence": [
+            "fr-son"
+          ],
+          "derivations": []
+        }
+      ]
+    },
+    {
+      "id": "french-possessive-homograph",
+      "language": "fr",
+      "dev": "et32:case:029",
+      "from": "la-sonus",
+      "to": "fr-poss",
+      "expected": [],
+      "predictions": {
+        "substring": false,
+        "untyped": false,
+        "typed": false
+      },
+      "paths": []
+    },
+    {
+      "id": "french-bread-following-derivative",
+      "language": "fr",
+      "from": "fr-pain",
+      "to": "fr-panure",
+      "expected": [
+        "fr-bread-verb",
+        "fr-panure"
+      ],
+      "historical": true,
+      "predictions": {
+        "substring": false,
+        "untyped": true,
+        "typed": true
+      },
+      "paths": [
+        {
+          "steps": [
+            "fr-bread-verb",
+            "fr-panure"
+          ],
+          "evidence": [
+            "fr-paner"
+          ],
+          "derivations": [
+            {
+              "id": "fr-bread-verb",
+              "formation": "suffixal_historical"
+            },
+            {
+              "id": "fr-panure",
+              "formation": "suffixal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spanish-suffix",
+      "language": "es",
+      "dev": "et32:case:038",
+      "from": "es-sal",
+      "to": "es-salero",
+      "expected": [
+        "es-salt-vessel"
+      ],
+      "predictions": {
+        "substring": true,
+        "untyped": true,
+        "typed": true
+      },
+      "paths": [
+        {
+          "steps": [
+            "es-salt-vessel"
+          ],
+          "evidence": [
+            "es-salero"
+          ],
+          "derivations": [
+            {
+              "id": "es-salt-vessel",
+              "formation": "suffixal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spanish-salt-exit",
+      "language": "es",
+      "dev": "et32:case:036",
+      "from": "es-sal",
+      "to": "es-salir",
+      "expected": [],
+      "predictions": {
+        "substring": true,
+        "untyped": false,
+        "typed": false
+      },
+      "paths": []
+    },
+    {
+      "id": "spanish-exit",
+      "language": "es",
+      "dev": "et32:case:036",
+      "from": "la-salire",
+      "to": "es-salir",
+      "expected": [
+        "es-exit-origin"
+      ],
+      "predictions": {
+        "substring": false,
+        "untyped": true,
+        "typed": true
+      },
+      "paths": [
+        {
+          "steps": [
+            "es-exit-origin"
+          ],
+          "evidence": [
+            "es-salir"
+          ],
+          "derivations": []
+        }
+      ]
+    },
+    {
+      "id": "italian-two-steps",
+      "language": "it",
+      "dev": "et32:case:071",
+      "from": "it-sale",
+      "to": "it-salatura",
+      "expected": [
+        "it-salt-verb",
+        "it-salt-noun"
+      ],
+      "historical": true,
+      "predictions": {
+        "substring": false,
+        "untyped": true,
+        "typed": true
+      },
+      "paths": [
+        {
+          "steps": [
+            "it-salt-verb",
+            "it-salt-noun"
+          ],
+          "evidence": [
+            "it-salare",
+            "it-salatura"
+          ],
+          "derivations": [
+            {
+              "id": "it-salt-verb",
+              "formation": "suffixal"
+            },
+            {
+              "id": "it-salt-noun",
+              "formation": "suffixal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "italian-derivation-reverse",
+      "language": "it",
+      "dev": "et32:case:050",
+      "from": "it-salatura",
+      "to": "it-salare",
+      "expected": [],
+      "direction": true,
+      "predictions": {
+        "substring": false,
+        "untyped": true,
+        "typed": false
+      },
+      "paths": []
+    },
+    {
+      "id": "russian-title-loan",
+      "language": "ru",
+      "dev": "et32:case:063",
+      "from": "pl-pan",
+      "to": "ru-pan",
+      "expected": [
+        "ru-title-loan"
+      ],
+      "predictions": {
+        "substring": false,
+        "untyped": true,
+        "typed": true
+      },
+      "paths": [
+        {
+          "steps": [
+            "ru-title-loan"
+          ],
+          "evidence": [
+            "ru-pan",
+            "ru-vasmer"
+          ],
+          "derivations": []
+        }
+      ]
+    },
+    {
+      "id": "russian-title-bread",
+      "language": "ru",
+      "dev": "et32:case:064",
+      "from": "ru-pan",
+      "to": "ru-panir",
+      "expected": [],
+      "predictions": {
+        "substring": true,
+        "untyped": false,
+        "typed": false
+      },
+      "paths": []
+    },
+    {
+      "id": "russian-bread-loan",
+      "language": "ru",
+      "dev": "et32:case:064",
+      "from": "fr-pain",
+      "to": "ru-panir",
+      "expected": [
+        "fr-bread-verb",
+        "fr-to-de-pani",
+        "de-to-ru-panir"
+      ],
+      "historical": true,
+      "predictions": {
+        "substring": false,
+        "untyped": true,
+        "typed": true
+      },
+      "paths": [
+        {
+          "steps": [
+            "fr-bread-verb",
+            "fr-to-de-pani",
+            "de-to-ru-panir"
+          ],
+          "evidence": [
+            "de-pani",
+            "fr-paner",
+            "ru-bread"
+          ],
+          "derivations": [
+            {
+              "id": "fr-bread-verb",
+              "formation": "suffixal_historical"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "russian-uncertain-deep-ancestry",
+      "language": "ru",
+      "dev": "et32:case:063",
+      "from": "proto-gpan",
+      "to": "ru-pan",
+      "expected": null,
+      "predictions": {
+        "substring": false,
+        "untyped": true,
+        "typed": false
+      },
+      "paths": []
+    },
+    {
+      "id": "latin-ag-present",
+      "language": "la",
+      "from": "la-agere",
+      "to": "la-ag",
+      "expected": [
+        "latin-ag-present"
+      ],
+      "stem": true,
+      "predictions": {
+        "substring": false,
+        "untyped": true,
+        "typed": true
+      },
+      "paths": [
+        {
+          "steps": [
+            "latin-ag-present"
+          ],
+          "evidence": [
+            "ag-aud"
+          ],
+          "derivations": []
+        }
+      ]
+    },
+    {
+      "id": "latin-act-supine",
+      "language": "la",
+      "from": "la-agere",
+      "to": "la-act",
+      "expected": [
+        "latin-ag-supine"
+      ],
+      "stem": true,
+      "predictions": {
+        "substring": false,
+        "untyped": true,
+        "typed": true
+      },
+      "paths": [
+        {
+          "steps": [
+            "latin-ag-supine"
+          ],
+          "evidence": [
+            "ag-aud",
+            "supine"
+          ],
+          "derivations": []
+        }
+      ]
+    },
+    {
+      "id": "latin-script-supine",
+      "language": "la",
+      "from": "la-scribere",
+      "to": "la-script",
+      "expected": [
+        "latin-scrib-supine"
+      ],
+      "stem": true,
+      "predictions": {
+        "substring": false,
+        "untyped": true,
+        "typed": true
+      },
+      "paths": [
+        {
+          "steps": [
+            "latin-scrib-supine"
+          ],
+          "evidence": [
+            "supine"
+          ],
+          "derivations": []
+        }
+      ]
+    },
+    {
+      "id": "latin-audit-supine",
+      "language": "la",
+      "from": "la-audire",
+      "to": "la-audit",
+      "expected": [
+        "latin-aud-supine"
+      ],
+      "stem": true,
+      "predictions": {
+        "substring": false,
+        "untyped": true,
+        "typed": true
+      },
+      "paths": [
+        {
+          "steps": [
+            "latin-aud-supine"
+          ],
+          "evidence": [
+            "supine"
+          ],
+          "derivations": []
+        }
+      ]
+    }
+  ],
+  "analyses": [
+    {
+      "node": "en-deregulate",
+      "mode": "synchronous",
+      "spans": [
+        [
+          "prefix",
+          "de",
+          0,
+          2
+        ],
+        [
+          "base",
+          "regulate",
+          2,
+          10
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "node": "es-salero",
+      "mode": "synchronous",
+      "spans": [
+        [
+          "base",
+          "sal",
+          0,
+          3
+        ],
+        [
+          "suffix",
+          "ero",
+          3,
+          6
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "node": "en-railroad",
+      "mode": "synchronous",
+      "spans": [
+        [
+          "component",
+          "rail",
+          0,
+          4
+        ],
+        [
+          "component",
+          "road",
+          4,
+          8
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "node": "fr-paner",
+      "mode": "historical",
+      "spans": [
+        [
+          "base",
+          "pain",
+          null,
+          null
+        ],
+        [
+          "ending",
+          "er",
+          3,
+          5
+        ]
+      ],
+      "exact": true
+    },
+    {
+      "node": "en-act",
+      "mode": "historical",
+      "spans": [
+        [
+          "base",
+          "actus",
+          null,
+          null
+        ]
+      ],
+      "exact": true
+    }
+  ],
+  "requested": [
+    {
+      "version": "interal-historical-evidence/1",
+      "element": {
+        "id": "root:interal:ager:act",
+        "language": "interal",
+        "form": "ag",
+        "branch": "drive-do",
+        "kind": "element"
+      },
+      "target": {
+        "id": "en-act",
+        "language": "en",
+        "form": "act",
+        "branch": "drive-do",
+        "kind": "lexeme"
+      },
+      "entry": {
+        "from": "root:interal:ager:act",
+        "to": "la-agere",
+        "paths": [
+          {
+            "steps": [
+              "ag-normative-anchor"
+            ],
+            "evidence": [
+              "stage41"
+            ]
+          }
+        ],
+        "status": "attested_anchor"
+      },
+      "route": {
+        "from": "la-agere",
+        "to": "en-act",
+        "status": "proven_path",
+        "exhaustive": true,
+        "explored": 6,
+        "paths": [
+          {
+            "steps": [
+              "latin-act-action",
+              "act-to-french",
+              "act-to-english"
+            ],
+            "evidence": [
+              "en-act"
+            ],
+            "derivations": [
+              {
+                "id": "latin-act-action",
+                "formation": null
+              }
+            ]
+          }
+        ],
+        "establishesCorrespondence": false,
+        "establishesMembership": false
+      },
+      "relations": [
+        {
+          "id": "act-to-english",
+          "to": "en-act",
+          "type": "borrowing",
+          "status": "proven",
+          "direction": "base_to_result",
+          "evidence": [
+            "en-act"
+          ],
+          "review": {
+            "reviewer": "Codex documentary development review",
+            "rationale": "Anglo-French is a documented contributor, not the sole donor."
+          },
+          "from": "fro-acte",
+          "reportedStatus": "proven",
+          "pathEligible": true
+        },
+        {
+          "id": "act-to-french",
+          "to": "fro-acte",
+          "type": "borrowing",
+          "status": "proven",
+          "direction": "base_to_result",
+          "evidence": [
+            "en-act"
+          ],
+          "review": {
+            "reviewer": "Codex documentary development review",
+            "rationale": "Latin action noun is one documented source of Anglo-French acte."
+          },
+          "from": "la-actus",
+          "reportedStatus": "proven",
+          "pathEligible": true
+        },
+        {
+          "id": "ag-normative-anchor",
+          "to": "la-agere",
+          "type": "normative_anchor",
+          "status": "proven",
+          "direction": "base_to_result",
+          "evidence": [
+            "stage41"
+          ],
+          "review": {
+            "reviewer": "Codex documentary development review",
+            "rationale": "Stage 4.1 anchors this scope in the Latin verb."
+          },
+          "from": "root:interal:ager:act",
+          "reportedStatus": "proven",
+          "pathEligible": false
+        },
+        {
+          "id": "latin-act-action",
+          "to": "la-actus",
+          "type": "derivation",
+          "status": "proven",
+          "direction": "base_to_result",
+          "evidence": [
+            "en-act"
+          ],
+          "review": {
+            "reviewer": "Codex documentary development review",
+            "rationale": "Attested Latin action noun, not the participial homograph."
+          },
+          "from": "la-agere",
+          "reportedStatus": "proven",
+          "pathEligible": true
+        }
+      ],
+      "alternatives": [],
+      "analyses": [
+        {
+          "id": "en-act-history",
+          "node": "en-act",
+          "mode": "historical",
+          "segments": [
+            {
+              "role": "base",
+              "form": "actus",
+              "span": null
+            }
+          ],
+          "evidence": [
+            "en-act"
+          ],
+          "status": "proven",
+          "review": {
+            "reviewer": "Codex documentary development review",
+            "rationale": "Borrowing path does not provide a synchronous English segmentation."
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "id": "en-act",
+          "source": "Merriam-Webster",
+          "version": "consulted:2026-11-30",
+          "locator": "Word history, noun",
+          "raw": {
+            "url": "https://www.merriam-webster.com/dictionary/act",
+            "note": "Acte appears in the source English borrowing history. Its Anglo-French antecedent is partly from the Latin action noun actus, which belongs to the verb agere."
+          },
+          "sha256": "4bc151db2b57f3b81bbe3165c26077f7d458e1c69a38cc9d7c2a2155543dcf41",
+          "authority": "documentary"
+        },
+        {
+          "id": "stage41",
+          "source": "Interal stage 4.1",
+          "version": "consulted:2026-11-30",
+          "locator": "ager and audir identity rows",
+          "raw": {
+            "url": "https://github.com/landquart/interal/blob/2418cbf27872cdd9f49971c27f14a24faabed61b/associativvordes/root-selection-stage-4.1/catalogue.json",
+            "note": "The two stable normalized root IDs have Latin anchor verbs. Eligibility for a family is unresolved."
+          },
+          "sha256": "04d52e6f32d8a9548a260dda1142cc73181efbdd0cce5ef8fd550b087901a516",
+          "authority": "documentary"
+        }
+      ],
+      "status": "requires_4_4",
+      "establishesMembership": false
+    },
+    {
+      "version": "interal-historical-evidence/1",
+      "element": {
+        "id": "root:interal:audir:hear",
+        "language": "interal",
+        "form": "aud",
+        "branch": "hear",
+        "kind": "element"
+      },
+      "target": {
+        "id": "en-audit",
+        "language": "en",
+        "form": "audit",
+        "branch": "hear",
+        "kind": "lexeme"
+      },
+      "entry": {
+        "from": "root:interal:audir:hear",
+        "to": "la-audire",
+        "paths": [
+          {
+            "steps": [
+              "aud-normative-anchor"
+            ],
+            "evidence": [
+              "stage41"
+            ]
+          }
+        ],
+        "status": "attested_anchor"
+      },
+      "route": {
+        "from": "la-audire",
+        "to": "en-audit",
+        "status": "proven_path",
+        "exhaustive": true,
+        "explored": 6,
+        "paths": [
+          {
+            "steps": [
+              "aud-auditus",
+              "audit-medieval",
+              "audit-loan"
+            ],
+            "evidence": [
+              "en-audit",
+              "supine"
+            ],
+            "derivations": [
+              {
+                "id": "aud-auditus",
+                "formation": null
+              }
+            ]
+          }
+        ],
+        "establishesCorrespondence": false,
+        "establishesMembership": false
+      },
+      "relations": [
+        {
+          "id": "aud-auditus",
+          "to": "la-auditus",
+          "type": "derivation",
+          "status": "proven",
+          "direction": "base_to_result",
+          "evidence": [
+            "en-audit",
+            "supine"
+          ],
+          "review": {
+            "reviewer": "Codex documentary development review",
+            "rationale": "Merriam-Webster identifies the classical action noun derived with -tus, distinct from the participial homograph."
+          },
+          "from": "la-audire",
+          "reportedStatus": "proven",
+          "pathEligible": true
+        },
+        {
+          "id": "aud-normative-anchor",
+          "to": "la-audire",
+          "type": "normative_anchor",
+          "status": "proven",
+          "direction": "base_to_result",
+          "evidence": [
+            "stage41"
+          ],
+          "review": {
+            "reviewer": "Codex documentary development review",
+            "rationale": "Stage 4.1 anchors this scope in the Latin verb."
+          },
+          "from": "root:interal:audir:hear",
+          "reportedStatus": "proven",
+          "pathEligible": false
+        },
+        {
+          "id": "audit-loan",
+          "to": "en-audit",
+          "type": "borrowing",
+          "status": "proven",
+          "direction": "base_to_result",
+          "evidence": [
+            "en-audit"
+          ],
+          "review": {
+            "reviewer": "Codex documentary development review",
+            "rationale": "Merriam-Webster specifically identifies the medieval Latin noun as the immediate source."
+          },
+          "from": "mla-auditus",
+          "reportedStatus": "proven",
+          "pathEligible": true
+        },
+        {
+          "id": "audit-medieval",
+          "from": "la-auditus",
+          "to": "mla-auditus",
+          "type": "inheritance",
+          "status": "proven",
+          "direction": "base_to_result",
+          "evidence": [
+            "en-audit"
+          ],
+          "review": {
+            "reviewer": "Codex documentary development review",
+            "rationale": "The medieval Latin noun continues the classical action noun with an expanded judicial/accounting meaning."
+          },
+          "reportedStatus": "proven",
+          "pathEligible": true
+        }
+      ],
+      "alternatives": [],
+      "analyses": [],
+      "evidence": [
+        {
+          "id": "en-audit",
+          "source": "Merriam-Webster",
+          "version": "consulted:2026-11-30",
+          "locator": "Word history, noun",
+          "raw": {
+            "url": "https://www.merriam-webster.com/dictionary/audit",
+            "note": "The English noun was borrowed from medieval Latin auditus. The classical action noun auditus derives from audire with -tus."
+          },
+          "sha256": "4746413b417b11dd94431b5d7c28544bb66787169f9886cc062f6f74773bb363",
+          "authority": "documentary"
+        },
+        {
+          "id": "stage41",
+          "source": "Interal stage 4.1",
+          "version": "consulted:2026-11-30",
+          "locator": "ager and audir identity rows",
+          "raw": {
+            "url": "https://github.com/landquart/interal/blob/2418cbf27872cdd9f49971c27f14a24faabed61b/associativvordes/root-selection-stage-4.1/catalogue.json",
+            "note": "The two stable normalized root IDs have Latin anchor verbs. Eligibility for a family is unresolved."
+          },
+          "sha256": "04d52e6f32d8a9548a260dda1142cc73181efbdd0cce5ef8fd550b087901a516",
+          "authority": "documentary"
+        },
+        {
+          "id": "supine",
+          "source": "Allen & Greenough §178",
+          "version": "consulted:2026-11-30",
+          "locator": "Supine formation, note 1",
+          "raw": {
+            "url": "https://dcc.dickinson.edu/grammar/latin/formation-supine",
+            "note": "The supine class preserves audit- and attests script- with bt to pt in formation from scrib-."
+          },
+          "sha256": "79cfadad16c500795c20f071d75a6401ec554f849c74614aa0c961e2541d6d10",
+          "authority": "documentary"
+        }
+      ],
+      "status": "requires_4_4",
+      "establishesMembership": false
+    }
+  ],
+  "productionChanged": false,
+  "independentTestUsed": false
+}

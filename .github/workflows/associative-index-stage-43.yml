@@ -1,0 +1,43 @@
+name: Associative index historical evidence
+on:
+  push:
+    branches:
+      - 'audit/associative-index-stage-4.3-*'
+  pull_request:
+    branches:
+      - audit/associative-index-stage-4.2-20261130
+    paths:
+      - 'associativvordes/historical-analysis-stage-4.3/**'
+      - 'audit/associative-index-stage-4.3/**'
+      - '.github/workflows/associative-index-stage-43.yml'
+permissions:
+  contents: read
+jobs:
+  historical-analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            associativvordes/historical-analysis-stage-4.3
+            associativvordes/lexical-identity-stage-4.2
+            associativvordes/root-selection-stage-4.1
+            associativvordes/evidence_graph/fixtures
+            associativvordes/experimental-stage-3.2/reviewed-cases.json
+            associativvordes/evaluation-stage-3.3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact revision and replay historical controls
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          node --test associativvordes/historical-analysis-stage-4.3/graph.test.mjs
+          node --check associativvordes/historical-analysis-stage-4.3/source-replay.mjs
+          python3 -m py_compile associativvordes/historical-analysis-stage-4.3/source-census.py associativvordes/historical-analysis-stage-4.3/source-morphology.py
+          node associativvordes/historical-analysis-stage-4.3/benchmark.mjs
+          (cd associativvordes/evaluation-stage-3.3 && python3 -B -m unittest test_reference)
