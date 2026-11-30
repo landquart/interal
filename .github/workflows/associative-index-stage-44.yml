@@ -30,6 +30,7 @@ jobs:
             associativvordes/experimental-stage-3.2/reviewed-cases.json
             associativvordes/evaluation-stage-3.3
             audit/associative-index-stage-4.2/manual-cross-source-receipt.json
+            audit/associative-index-stage-4.4/glemm-archive-recovery-receipt.json
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -53,7 +54,7 @@ jobs:
           node associativvordes/national-correspondence-stage-4.4/complete-registry.mjs "$RUNNER_TEMP/stage44-complete-registry.json"
           node --test associativvordes/national-correspondence-stage-4.4/archived-identity-bridge.test.mjs
           node associativvordes/national-correspondence-stage-4.4/archived-identity-bridge.mjs "$RUNNER_TEMP/stage44-archived-bridge.json"
-          node --test associativvordes/national-correspondence-stage-4.4/correspondence-engine.test.mjs
+          node --test associativvordes/national-correspondence-stage-4.4/correspondence-engine.test.mjs associativvordes/national-correspondence-stage-4.4/glemm-locator-index.test.mjs
           (cd associativvordes/evaluation-stage-3.3 && python3 -B -m unittest test_reference)
       - uses: actions/upload-artifact@v4
         if: always()

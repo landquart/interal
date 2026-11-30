@@ -7,6 +7,7 @@ import {createProjectionSearch} from "./projection-search.mjs";
 import {formalCandidates} from "./search.mjs";
 import {completeRegistry} from "./complete-registry.mjs";
 import {archivedBridge} from "./archived-identity-bridge.mjs";
+import {createGlemmLocatorIndex} from "./glemm-locator-index.mjs";
 const json=n=>JSON.parse(readFileSync(new URL(n,import.meta.url)));
 const text=x=>typeof x==="string"&&x.trim().length>0;
 const langs=new Set(["en","de","fr","es","it","ru"]);
@@ -48,7 +49,7 @@ export function createNativeWordIndex(report,revision){
  });
 }
 
-export function createCorrespondenceEngine({unified,originalElements,metadata,projectionData,baseGraph,archived,nativeIndex}){
+export function createCorrespondenceEngine({unified,originalElements,metadata,projectionData,baseGraph,archived,nativeIndex,glemmIndex}){
  const canonical=id=>unified.elementAliases[id]??id;
  const catalog=new Map(),familyMap=new Map(),byWord=new Map();
  const originalIds=new Map(),expandedIds=new Map();
@@ -113,6 +114,7 @@ export function createCorrespondenceEngine({unified,originalElements,metadata,pr
   }
   const native=nativeIndex&&familyId?nativeIndex({familyId,language:q.language,lemma:q.lemma}):
    {status:nativeIndex?"not_indexed":"not_supplied",exhaustive:false,candidates:[]};
+  const glemm=glemmIndex?glemmIndex.lookup({language:q.language,lemma:q.lemma}):{status:"not_supplied",exhaustiveForProjection:false,exhaustiveForCorrespondence:false,candidates:[]};
   const proposedForms=new Set(byWord.get(wordKey(id,q.language,q.lemma))??[]);
   if(text(q.nationalForm))proposedForms.add(q.nationalForm);
   const reviewed=[];
@@ -121,24 +123,24 @@ export function createCorrespondenceEngine({unified,originalElements,metadata,pr
    if(decision.status!=="unsupported"||nationalForm===q.nationalForm)reviewed.push({nationalForm,decision});
   }
   return {elementId:id,familyId:familyId??null,language:q.language,lemma:q.lemma,
-    candidates:unique(candidates),historical:historic,native,reviewed,
+    candidates:unique(candidates),historical:historic,native,glemm,reviewed,
     identityProvided:!!q.lexemeId,establishesMembership:false,productionChanged:false};
  }
  return {evaluate,discover,catalog:()=>structuredClone([...catalog.values()])};
 }
 
-export function replayEngine(nativeReport){
+export function replayEngine(nativeReport,glemmIndex){
  const {unified,report}=completeRegistry();
  const original=json("review-data.json"),metadata=json("documentary-annotations.json").familyMetadata;
  const engine=createCorrespondenceEngine({unified,originalElements:original.elements,metadata,
   projectionData:json("search-projections.json"),baseGraph:json("../historical-analysis-stage-4.3/reviewed-graph.json"),
-  archived:archivedBridge(),...(nativeReport?{nativeIndex:createNativeWordIndex(nativeReport,
+  archived:archivedBridge(),glemmIndex,...(nativeReport?{nativeIndex:createNativeWordIndex(nativeReport,
     json("../lexical-identity-stage-4.2/corpus-lock.json").etymdb.revision)}:{})});
  return {engine,report};
 }
 
-export function auditEngine(nativeReport){
- const {engine,report}=replayEngine(nativeReport);
+export function auditEngine(nativeReport,glemmIndex){
+ const {engine,report}=replayEngine(nativeReport,glemmIndex);
  const records=Object.values(report.registry).flat().map(g=>{
   const q={elementId:g.elementId,language:g.language,lemma:g.lemma,lexemeId:g.lexemeId,senseId:g.senseId,nationalForm:g.nationalForm};
   const verified=engine.evaluate(q);
@@ -149,17 +151,19 @@ export function auditEngine(nativeReport){
   assert.equal(noIdentity.reviewed.length,0);
   assert.ok(discovered.candidates.every(x=>!x.establishesCorrespondence&&!x.establishesMembership));
   assert.ok(discovered.native.candidates.every(x=>!x.establishesCorrespondence&&!x.establishesMembership));
+  assert.ok(discovered.glemm.candidates.every(x=>!x.establishesCorrespondence&&!x.establishesMembership));
   return {elementId:g.elementId,language:g.language,lemma:g.lemma,lexemeId:g.lexemeId,senseId:g.senseId,nationalForm:g.nationalForm,
    status:g.status,formalOrProjected:discovered.candidates.length,historicalCandidates:discovered.historical.reduce((n,h)=>n+h.candidates.length,0),
-   nativeCandidates:discovered.native.candidates.length,identitylessDecisions:0};
+   nativeCandidates:discovered.native.candidates.length,glemmCandidates:discovered.glemm.candidates.length,glemmStatus:discovered.glemm.status,identitylessDecisions:0};
  });
  return {schema:"interal-stage44-integrated-engine-audit/1",scope:"all exact reviewed development scopes; interface consistency, not independent evaluation",
   counts:report.counts,records:records.length,matching:records.length,identitylessDecisions:0,
-  nativeInput:!!nativeReport,recordsDetail:records,productionChanged:false,independentTestUsed:false};
+  nativeInput:!!nativeReport,glemmInput:glemmIndex?.summary??null,recordsDetail:records,productionChanged:false,independentTestUsed:false};
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
- const native=process.argv[3]?JSON.parse(readFileSync(process.argv[3],"utf8")):undefined;
- const report=auditEngine(native),content=JSON.stringify(report,null,2)+"\n";
+ const native=process.argv[3]&&process.argv[3]!=="-"?JSON.parse(readFileSync(process.argv[3],"utf8")):undefined;
+ const glemm=process.argv[4]?createGlemmLocatorIndex(json("../../audit/associative-index-stage-4.4/glemm-archive-recovery-receipt.json"),readFileSync(new URL("glemm-archive-queries.json",import.meta.url)),readFileSync(process.argv[4])):undefined;
+ const report=auditEngine(native,glemm),content=JSON.stringify(report,null,2)+"\n";
  if(process.argv[2])writeFileSync(process.argv[2],content,{flag:"wx"});
  const {recordsDetail,...summary}=report;
  console.log("integrated engine "+JSON.stringify({...summary,reportSHA256:createHash("sha256").update(content).digest("hex")}));
