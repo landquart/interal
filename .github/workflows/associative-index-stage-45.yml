@@ -132,3 +132,29 @@ jobs:
             ${{ runner.temp }}/morph-candidates.sqlite.receipt.json
             ${{ runner.temp }}/morph-branches.json
           if-no-files-found: warn
+  context-corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            associativvordes/discovery-stage-4.5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Fetch complete pinned parallel corpus files and licenses
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          node -e 'const fs=require("fs");for(const s of JSON.parse(fs.readFileSync("associativvordes/discovery-stage-4.5/corpus-lock.json")).sources)console.log([s.language,s.repository,s.revision,s.path,s.licensePath].join("\t"))' | while IFS=$'\t' read -r lang repo rev file lic; do
+            mkdir -p "$RUNNER_TEMP/pud/$lang"
+            curl --fail --location --retry 2 -o "$RUNNER_TEMP/pud/$lang/$file" "https://raw.githubusercontent.com/$repo/$rev/$file"
+            curl --fail --location --retry 2 -o "$RUNNER_TEMP/pud/$lang/$lic" "https://raw.githubusercontent.com/$repo/$rev/$lic"
+          done
+          node associativvordes/discovery-stage-4.5/corpus-audit.mjs "$RUNNER_TEMP/pud" associativvordes/discovery-stage-4.5/raw-plan.json associativvordes/discovery-stage-4.5/model-cache.json "$RUNNER_TEMP/context-corpus.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage45-context-corpus-${{ github.sha }}
+          path: ${{ runner.temp }}/context-corpus.json
