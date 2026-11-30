@@ -1,0 +1,584 @@
+{
+  "schema": "interal-stage44-final-scope-receipt/1",
+  "implementationCommit": "d0e03fb3e7fe8d5704cc394890cf492ed288fe0f",
+  "scope": "Stage 4.4: determination of admissible national correspondences; development implementation, not corpus-wide identity or independent validation",
+  "criteria": {
+    "locality": "implemented and tested",
+    "structuralPreservation": "implemented and tested",
+    "documentedMorphology": "implemented and tested",
+    "localizableBoundary": "implemented and tested",
+    "grammarExceptions": "implemented and tested",
+    "affixPrepositionFunction": "implemented and tested",
+    "exactAndApproximateThresholds": "unchanged",
+    "mandatoryControls": "passed",
+    "scopedRegistry": "127 reviewed scopes",
+    "candidateRetrieval": "separate from correspondence",
+    "productionChanged": false
+  },
+  "integratedAudit": {
+    "schema": "interal-stage44-integrated-engine-audit/1",
+    "scope": "all exact reviewed development scopes; interface consistency, not independent evaluation",
+    "counts": {
+      "confirmed": 73,
+      "rejected": 47,
+      "pending": 7
+    },
+    "records": 127,
+    "matching": 127,
+    "identitylessDecisions": 0,
+    "nativeInput": true,
+    "glemmInput": null,
+    "productionChanged": false,
+    "independentTestUsed": false,
+    "reportSHA256": "d248f08e2a1418b80c0d79637ecda9ab18acd78ae455dd822179974832442543"
+  },
+  "candidateAudit": {
+    "schema": "interal-stage44-native-candidate-audit/1",
+    "scope": "word-level candidate retrieval on open development only, not correspondence classification",
+    "interpretation": "An inadmissible reading can share a lemma with an admissible reading. Negative word exposure is not a false correspondence acceptance. No sense-level precision or recall is inferred.",
+    "sourceFingerprint": "e76838ab1c81e39bb1d98ab5161ea151ee3f1aa4b3841cf234c5d96a6ad0cabc",
+    "projectionFingerprint": "1f04a4e1623fde522a336a0a87b52744d559dec24929dddd03b5043c374e7149",
+    "overall": {
+      "total": 106,
+      "positive": 60,
+      "negative": 42,
+      "unresolved": 4,
+      "methods": {
+        "formal": {
+          "positiveRetrieved": 51,
+          "positiveWordRecall": 0.85,
+          "negativeWordExposure": 26,
+          "negativeWordExposureRate": 0.6190476190476191,
+          "unresolvedRetrieved": 4
+        },
+        "native": {
+          "positiveRetrieved": 18,
+          "positiveWordRecall": 0.3,
+          "negativeWordExposure": 4,
+          "negativeWordExposureRate": 0.09523809523809523,
+          "unresolvedRetrieved": 0
+        },
+        "union": {
+          "positiveRetrieved": 51,
+          "positiveWordRecall": 0.85,
+          "negativeWordExposure": 26,
+          "negativeWordExposureRate": 0.6190476190476191,
+          "unresolvedRetrieved": 4
+        },
+        "stem": {
+          "positiveRetrieved": 4,
+          "positiveWordRecall": 0.06666666666666667,
+          "negativeWordExposure": 1,
+          "negativeWordExposureRate": 0.023809523809523808,
+          "unresolvedRetrieved": 0
+        },
+        "crossScript": {
+          "positiveRetrieved": 7,
+          "positiveWordRecall": 0.11666666666666667,
+          "negativeWordExposure": 6,
+          "negativeWordExposureRate": 0.14285714285714285,
+          "unresolvedRetrieved": 0
+        },
+        "expandedUnion": {
+          "positiveRetrieved": 60,
+          "positiveWordRecall": 1,
+          "negativeWordExposure": 33,
+          "negativeWordExposureRate": 0.7857142857142857,
+          "unresolvedRetrieved": 4
+        }
+      }
+    },
+    "missedPositive": [],
+    "byCohort": {
+      "stage3.2": {
+        "total": 93,
+        "positive": 54,
+        "negative": 36,
+        "unresolved": 3,
+        "methods": {
+          "formal": {
+            "positiveRetrieved": 46,
+            "positiveWordRecall": 0.8518518518518519,
+            "negativeWordExposure": 21,
+            "negativeWordExposureRate": 0.5833333333333334,
+            "unresolvedRetrieved": 3
+          },
+          "native": {
+            "positiveRetrieved": 17,
+            "positiveWordRecall": 0.3148148148148148,
+            "negativeWordExposure": 3,
+            "negativeWordExposureRate": 0.08333333333333333,
+            "unresolvedRetrieved": 0
+          },
+          "union": {
+            "positiveRetrieved": 46,
+            "positiveWordRecall": 0.8518518518518519,
+            "negativeWordExposure": 21,
+            "negativeWordExposureRate": 0.5833333333333334,
+            "unresolvedRetrieved": 3
+          },
+          "stem": {
+            "positiveRetrieved": 3,
+            "positiveWordRecall": 0.05555555555555555,
+            "negativeWordExposure": 1,
+            "negativeWordExposureRate": 0.027777777777777776,
+            "unresolvedRetrieved": 0
+          },
+          "crossScript": {
+            "positiveRetrieved": 6,
+            "positiveWordRecall": 0.1111111111111111,
+            "negativeWordExposure": 5,
+            "negativeWordExposureRate": 0.1388888888888889,
+            "unresolvedRetrieved": 0
+          },
+          "expandedUnion": {
+            "positiveRetrieved": 54,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 27,
+            "negativeWordExposureRate": 0.75,
+            "unresolvedRetrieved": 3
+          }
+        }
+      },
+      "fresh-documentary": {
+        "total": 13,
+        "positive": 6,
+        "negative": 6,
+        "unresolved": 1,
+        "methods": {
+          "formal": {
+            "positiveRetrieved": 5,
+            "positiveWordRecall": 0.8333333333333334,
+            "negativeWordExposure": 5,
+            "negativeWordExposureRate": 0.8333333333333334,
+            "unresolvedRetrieved": 1
+          },
+          "native": {
+            "positiveRetrieved": 1,
+            "positiveWordRecall": 0.16666666666666666,
+            "negativeWordExposure": 1,
+            "negativeWordExposureRate": 0.16666666666666666,
+            "unresolvedRetrieved": 0
+          },
+          "union": {
+            "positiveRetrieved": 5,
+            "positiveWordRecall": 0.8333333333333334,
+            "negativeWordExposure": 5,
+            "negativeWordExposureRate": 0.8333333333333334,
+            "unresolvedRetrieved": 1
+          },
+          "stem": {
+            "positiveRetrieved": 1,
+            "positiveWordRecall": 0.16666666666666666,
+            "negativeWordExposure": 0,
+            "negativeWordExposureRate": 0,
+            "unresolvedRetrieved": 0
+          },
+          "crossScript": {
+            "positiveRetrieved": 1,
+            "positiveWordRecall": 0.16666666666666666,
+            "negativeWordExposure": 1,
+            "negativeWordExposureRate": 0.16666666666666666,
+            "unresolvedRetrieved": 0
+          },
+          "expandedUnion": {
+            "positiveRetrieved": 6,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 6,
+            "negativeWordExposureRate": 1,
+            "unresolvedRetrieved": 1
+          }
+        }
+      }
+    },
+    "byLanguage": {
+      "en": {
+        "total": 33,
+        "positive": 19,
+        "negative": 13,
+        "unresolved": 1,
+        "methods": {
+          "formal": {
+            "positiveRetrieved": 17,
+            "positiveWordRecall": 0.8947368421052632,
+            "negativeWordExposure": 7,
+            "negativeWordExposureRate": 0.5384615384615384,
+            "unresolvedRetrieved": 1
+          },
+          "native": {
+            "positiveRetrieved": 5,
+            "positiveWordRecall": 0.2631578947368421,
+            "negativeWordExposure": 1,
+            "negativeWordExposureRate": 0.07692307692307693,
+            "unresolvedRetrieved": 0
+          },
+          "union": {
+            "positiveRetrieved": 17,
+            "positiveWordRecall": 0.8947368421052632,
+            "negativeWordExposure": 7,
+            "negativeWordExposureRate": 0.5384615384615384,
+            "unresolvedRetrieved": 1
+          },
+          "stem": {
+            "positiveRetrieved": 4,
+            "positiveWordRecall": 0.21052631578947367,
+            "negativeWordExposure": 1,
+            "negativeWordExposureRate": 0.07692307692307693,
+            "unresolvedRetrieved": 0
+          },
+          "crossScript": {
+            "positiveRetrieved": 0,
+            "positiveWordRecall": 0,
+            "negativeWordExposure": 0,
+            "negativeWordExposureRate": 0,
+            "unresolvedRetrieved": 0
+          },
+          "expandedUnion": {
+            "positiveRetrieved": 19,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 8,
+            "negativeWordExposureRate": 0.6153846153846154,
+            "unresolvedRetrieved": 1
+          }
+        }
+      },
+      "de": {
+        "total": 17,
+        "positive": 8,
+        "negative": 6,
+        "unresolved": 3,
+        "methods": {
+          "formal": {
+            "positiveRetrieved": 8,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 4,
+            "negativeWordExposureRate": 0.6666666666666666,
+            "unresolvedRetrieved": 3
+          },
+          "native": {
+            "positiveRetrieved": 1,
+            "positiveWordRecall": 0.125,
+            "negativeWordExposure": 0,
+            "negativeWordExposureRate": 0,
+            "unresolvedRetrieved": 0
+          },
+          "union": {
+            "positiveRetrieved": 8,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 4,
+            "negativeWordExposureRate": 0.6666666666666666,
+            "unresolvedRetrieved": 3
+          },
+          "stem": {
+            "positiveRetrieved": 0,
+            "positiveWordRecall": 0,
+            "negativeWordExposure": 0,
+            "negativeWordExposureRate": 0,
+            "unresolvedRetrieved": 0
+          },
+          "crossScript": {
+            "positiveRetrieved": 0,
+            "positiveWordRecall": 0,
+            "negativeWordExposure": 0,
+            "negativeWordExposureRate": 0,
+            "unresolvedRetrieved": 0
+          },
+          "expandedUnion": {
+            "positiveRetrieved": 8,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 4,
+            "negativeWordExposureRate": 0.6666666666666666,
+            "unresolvedRetrieved": 3
+          }
+        }
+      },
+      "fr": {
+        "total": 11,
+        "positive": 7,
+        "negative": 4,
+        "unresolved": 0,
+        "methods": {
+          "formal": {
+            "positiveRetrieved": 7,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 4,
+            "negativeWordExposureRate": 1,
+            "unresolvedRetrieved": 0
+          },
+          "native": {
+            "positiveRetrieved": 4,
+            "positiveWordRecall": 0.5714285714285714,
+            "negativeWordExposure": 0,
+            "negativeWordExposureRate": 0,
+            "unresolvedRetrieved": 0
+          },
+          "union": {
+            "positiveRetrieved": 7,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 4,
+            "negativeWordExposureRate": 1,
+            "unresolvedRetrieved": 0
+          },
+          "stem": {
+            "positiveRetrieved": 0,
+            "positiveWordRecall": 0,
+            "negativeWordExposure": 0,
+            "negativeWordExposureRate": 0,
+            "unresolvedRetrieved": 0
+          },
+          "crossScript": {
+            "positiveRetrieved": 0,
+            "positiveWordRecall": 0,
+            "negativeWordExposure": 0,
+            "negativeWordExposureRate": 0,
+            "unresolvedRetrieved": 0
+          },
+          "expandedUnion": {
+            "positiveRetrieved": 7,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 4,
+            "negativeWordExposureRate": 1,
+            "unresolvedRetrieved": 0
+          }
+        }
+      },
+      "es": {
+        "total": 17,
+        "positive": 10,
+        "negative": 7,
+        "unresolved": 0,
+        "methods": {
+          "formal": {
+            "positiveRetrieved": 10,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 5,
+            "negativeWordExposureRate": 0.7142857142857143,
+            "unresolvedRetrieved": 0
+          },
+          "native": {
+            "positiveRetrieved": 6,
+            "positiveWordRecall": 0.6,
+            "negativeWordExposure": 2,
+            "negativeWordExposureRate": 0.2857142857142857,
+            "unresolvedRetrieved": 0
+          },
+          "union": {
+            "positiveRetrieved": 10,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 5,
+            "negativeWordExposureRate": 0.7142857142857143,
+            "unresolvedRetrieved": 0
+          },
+          "stem": {
+            "positiveRetrieved": 0,
+            "positiveWordRecall": 0,
+            "negativeWordExposure": 0,
+            "negativeWordExposureRate": 0,
+            "unresolvedRetrieved": 0
+          },
+          "crossScript": {
+            "positiveRetrieved": 0,
+            "positiveWordRecall": 0,
+            "negativeWordExposure": 0,
+            "negativeWordExposureRate": 0,
+            "unresolvedRetrieved": 0
+          },
+          "expandedUnion": {
+            "positiveRetrieved": 10,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 5,
+            "negativeWordExposureRate": 0.7142857142857143,
+            "unresolvedRetrieved": 0
+          }
+        }
+      },
+      "it": {
+        "total": 15,
+        "positive": 9,
+        "negative": 6,
+        "unresolved": 0,
+        "methods": {
+          "formal": {
+            "positiveRetrieved": 9,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 6,
+            "negativeWordExposureRate": 1,
+            "unresolvedRetrieved": 0
+          },
+          "native": {
+            "positiveRetrieved": 2,
+            "positiveWordRecall": 0.2222222222222222,
+            "negativeWordExposure": 1,
+            "negativeWordExposureRate": 0.16666666666666666,
+            "unresolvedRetrieved": 0
+          },
+          "union": {
+            "positiveRetrieved": 9,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 6,
+            "negativeWordExposureRate": 1,
+            "unresolvedRetrieved": 0
+          },
+          "stem": {
+            "positiveRetrieved": 0,
+            "positiveWordRecall": 0,
+            "negativeWordExposure": 0,
+            "negativeWordExposureRate": 0,
+            "unresolvedRetrieved": 0
+          },
+          "crossScript": {
+            "positiveRetrieved": 0,
+            "positiveWordRecall": 0,
+            "negativeWordExposure": 0,
+            "negativeWordExposureRate": 0,
+            "unresolvedRetrieved": 0
+          },
+          "expandedUnion": {
+            "positiveRetrieved": 9,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 6,
+            "negativeWordExposureRate": 1,
+            "unresolvedRetrieved": 0
+          }
+        }
+      },
+      "ru": {
+        "total": 13,
+        "positive": 7,
+        "negative": 6,
+        "unresolved": 0,
+        "methods": {
+          "formal": {
+            "positiveRetrieved": 0,
+            "positiveWordRecall": 0,
+            "negativeWordExposure": 0,
+            "negativeWordExposureRate": 0,
+            "unresolvedRetrieved": 0
+          },
+          "native": {
+            "positiveRetrieved": 0,
+            "positiveWordRecall": 0,
+            "negativeWordExposure": 0,
+            "negativeWordExposureRate": 0,
+            "unresolvedRetrieved": 0
+          },
+          "union": {
+            "positiveRetrieved": 0,
+            "positiveWordRecall": 0,
+            "negativeWordExposure": 0,
+            "negativeWordExposureRate": 0,
+            "unresolvedRetrieved": 0
+          },
+          "stem": {
+            "positiveRetrieved": 0,
+            "positiveWordRecall": 0,
+            "negativeWordExposure": 0,
+            "negativeWordExposureRate": 0,
+            "unresolvedRetrieved": 0
+          },
+          "crossScript": {
+            "positiveRetrieved": 7,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 6,
+            "negativeWordExposureRate": 1,
+            "unresolvedRetrieved": 0
+          },
+          "expandedUnion": {
+            "positiveRetrieved": 7,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 6,
+            "negativeWordExposureRate": 1,
+            "unresolvedRetrieved": 0
+          }
+        }
+      }
+    },
+    "productionChanged": false,
+    "independentTestUsed": false,
+    "reportSHA256": "a299439be673b447332948e7fcb731df15597f1d1b787714cf36ec21a5e0618c"
+  },
+  "sourceRecovery": {
+    "GLeMM": {
+      "verifiedFiles": 12,
+      "physicalRows": 2802615,
+      "selectedRecords": 3606,
+      "sourceObservations": 7212,
+      "casesWithCandidates": 96,
+      "receipt": "glemm-archive-recovery-receipt.json",
+      "archiveSHA256": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40"
+    },
+    "Wiktextract": {
+      "status": "raw_replay_blocked",
+      "expectedBytes": 285783049,
+      "expectedSHA256": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+      "reason": "Original library item and earlier audit archive found; platform denied authorized raw-byte materialization. Previous stage 4.2 receipt and four exact reading crosswalks retained."
+    }
+  },
+  "tests": {
+    "javascript": 64,
+    "python": 35,
+    "failed": 0,
+    "specializedJobs": [
+      {
+        "id": 142007203588,
+        "name": "pinned-source-replay",
+        "conclusion": "success"
+      },
+      {
+        "id": 142007203942,
+        "name": "national-correspondences",
+        "conclusion": "success"
+      },
+      {
+        "id": 142007204070,
+        "name": "glemm-source-recovery",
+        "conclusion": "success"
+      },
+      {
+        "id": 142007204165,
+        "name": "pinned-morphology-replay",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "workflowsAtPublication": [
+    {
+      "id": 46463897457,
+      "name": "Pages validation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46463897453,
+      "name": "Associative Verification",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 46463897472,
+      "name": "Controlled release contracts",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46463897257,
+      "name": "Associative index national correspondences",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46463897283,
+      "name": "Tests",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "limitations": [
+    "Development retrieval and classification figures use a known development frame, not independent gold.",
+    "Raw Wiktextract replay cannot be repeated without authorized original bytes; no substitute used.",
+    "Global canonical cross-source identity and lexical heads remain stage 4.2 dependencies; no fabricated heads.",
+    "Full corpus candidate search, membership and scaling remain separate stages."
+  ],
+  "independentTestUsed": false,
+  "productionChanged": false
+}

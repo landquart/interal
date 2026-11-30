@@ -1,0 +1,123 @@
+{
+  "schema": "interal-stage44-search-projections/1",
+  "scope": "Candidate retrieval only; not national correspondences, permission rules, automatic membership or phonetic derivation",
+  "sources": [
+    {
+      "id": "latin-principal-parts",
+      "name": "Lewis and Short, A Latin Dictionary (1879), CLD Berlin-Brandenburg Academy",
+      "url": "https://cld.bbaw.de/lemma/lat/tango",
+      "locator": "tango, principal parts and older form tago",
+      "fact": "The dictionary records tango, tetigi, tactum and an older alternative tago."
+    },
+    {
+      "id": "latin-russian-reading",
+      "name": "Russian Latin course, Tomsk State University",
+      "url": "https://philology.tsu.ru/sites/default/files/cunning_files/latyazfilologia.pdf",
+      "locator": "Latin alphabet and sound correspondences",
+      "fact": "Basic Latin vowels and most consonants correspond approximately to Russian sounds; c before front vowels may be ts, elsewhere k."
+    },
+    {
+      "id": "latin-russian-alphabet",
+      "name": "Latin course, Russian State Agrarian University",
+      "url": "https://elib.timacad.ru/dl/full/s2062023Latin_VSA.pdf/download/s2062023Latin_VSA.pdf",
+      "locator": "Introduction, alphabet table",
+      "fact": "The alphabet table gives Russian sound approximations, including c as ц/к, v as в, e as э, and s as с/з."
+    }
+  ],
+  "historical": [
+    {
+      "familyId": "et11:family:tag",
+      "normativeForm": "tag",
+      "language": "la",
+      "lemma": "tango",
+      "principalPart": "tactum",
+      "form": "tact",
+      "suffix": "um",
+      "type": "supine_stem",
+      "evidence": [
+        "latin-principal-parts"
+      ],
+      "scope": "Editorial candidate anchor from documented principal parts; tag-to-tango hypothesis is already recorded in the open development metadata. No modern reading is approved."
+    }
+  ],
+  "crossScript": {
+    "language": "ru",
+    "method": "Restricted exact cross-alphabet sound-key proposals; each character must have an explicit table entry. Not a transcription of complete words and not a historical sound law.",
+    "evidence": [
+      "latin-russian-reading",
+      "latin-russian-alphabet"
+    ],
+    "letters": {
+      "a": [
+        "а"
+      ],
+      "b": [
+        "б"
+      ],
+      "c": [
+        "к",
+        "ц"
+      ],
+      "d": [
+        "д"
+      ],
+      "e": [
+        "е",
+        "э"
+      ],
+      "f": [
+        "ф"
+      ],
+      "g": [
+        "г"
+      ],
+      "i": [
+        "и"
+      ],
+      "j": [
+        "й"
+      ],
+      "k": [
+        "к"
+      ],
+      "l": [
+        "л"
+      ],
+      "m": [
+        "м"
+      ],
+      "n": [
+        "н"
+      ],
+      "o": [
+        "о"
+      ],
+      "p": [
+        "п"
+      ],
+      "r": [
+        "р"
+      ],
+      "s": [
+        "с",
+        "з"
+      ],
+      "t": [
+        "т"
+      ],
+      "u": [
+        "у"
+      ],
+      "v": [
+        "в"
+      ],
+      "x": [
+        "кс"
+      ],
+      "z": [
+        "з"
+      ]
+    },
+    "notes": "For isolated stems, the following historical phonetic context of c is unknown, so both documented readings are searched. е/э are orthographic approximations of e; not a claim of a phonetic change. Unspecified letters do not generate a proposal. Latin quantities are not erased outside the separate historical stem projection."
+  }
+}

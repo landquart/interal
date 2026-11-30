@@ -1,0 +1,1838 @@
+{
+  "version": "stage44-reviews-v1",
+  "elements": [
+    {
+      "id": "root:interal:scriber:write",
+      "kind": "root",
+      "form": "scrib"
+    },
+    {
+      "id": "root:interal:regular:regulate",
+      "kind": "root",
+      "form": "regul"
+    },
+    {
+      "id": "root:interal:ager:act",
+      "kind": "root",
+      "form": "ag"
+    },
+    {
+      "id": "root:interal:poner:put",
+      "kind": "root",
+      "form": "posit"
+    },
+    {
+      "id": "stage44:element:solu",
+      "kind": "root",
+      "form": "solu"
+    },
+    {
+      "id": "stage44:element:ped",
+      "kind": "root",
+      "form": "ped"
+    },
+    {
+      "id": "stage44:element:dent",
+      "kind": "root",
+      "form": "dent"
+    },
+    {
+      "id": "stage44:element:inter",
+      "kind": "preposition",
+      "form": "inter",
+      "function": "between_objects"
+    },
+    {
+      "id": "stage44:element:-ment",
+      "kind": "affix",
+      "form": "ment",
+      "function": "action_result_noun"
+    },
+    {
+      "id": "root:interal:struct:grammar",
+      "form": "struct",
+      "kind": "root"
+    }
+  ],
+  "sources": [
+    {
+      "id": "dcc",
+      "name": "Allen & Greenough, DCC",
+      "url": "https://dcc.dickinson.edu/grammar/latin/formation-supine",
+      "locator": "§178, note 1",
+      "summary": "The Latin supine can add t. Historical bt becomes pt and gt becomes ct. Scriptum is explicitly discussed.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "mw-script",
+      "name": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/script",
+      "locator": "Word History, noun; computing sense",
+      "summary": "English script continues Latin scriptum, an inflected/substantivized form linked to scribere. The dictionary records the computing sense.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "dle-escrito",
+      "name": "RAE/ASALE, DLE",
+      "url": "https://dle.rae.es/escrito",
+      "locator": "Etymology and noun senses",
+      "summary": "Escrito is linked to escribir and Latin scriptus. Written material, rather than an unrelated homograph, is reviewed.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "romance-s",
+      "name": "John Hewson, A Workbook for Historical Romance Linguistics",
+      "url": "https://www.mun.ca/linguistics/media/production/memorial/academic/faculty-of-humanities-and-social-sciences/linguistics/media-library/more/e-books/Historical_Romance_Linguistics.pdf",
+      "locator": "Chapter 1, p. 14, Prothesis",
+      "summary": "The handbook documents vowel prothesis before initial Latin s-clusters in Romance. Here the grammatical boundary remains after escrit, rather than after a fabricated prefix.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "trec-scrivere",
+      "name": "Treccani",
+      "url": "https://www.treccani.it/vocabolario/scrivere/",
+      "locator": "Etymology; main verb sense",
+      "summary": "Italian scrivere continues Latin scribere and denotes writing.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "duden-skript",
+      "name": "Duden",
+      "url": "https://www.duden.de/rechtschreibung/Skript",
+      "locator": "Etymology; script or written text",
+      "summary": "Skript is traced through English script and Old French escript to Latin scriptum.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "bre-script",
+      "name": "Большая российская энциклопедия, воспроизведённая статья",
+      "url": "https://bre.ruwiki.ru/wiki/Скрипт",
+      "locator": "Скрипт, определение и заимствование",
+      "summary": "The Russian computing noun is explicitly identified as English script; the reviewed referent is a command file or script.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "dle-reglar",
+      "name": "RAE/ASALE, DLE",
+      "url": "https://dle.rae.es/reglar",
+      "locator": "reglar¹, etymology; put in order",
+      "summary": "Reglar¹ is derived from regla.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "dle-regla",
+      "name": "RAE/ASALE, DLE",
+      "url": "https://dle.rae.es/regla",
+      "locator": "regla, etymology",
+      "summary": "Regla continues Latin regula.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "trec-regolare",
+      "name": "Treccani",
+      "url": "https://www.treccani.it/vocabolario/regolare2/",
+      "locator": "regolare², etymology and sense 1a",
+      "summary": "Regolare the verb is traced to Late Latin regulare from regula. The modern form has the base regol before are.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "cnrtl-regle",
+      "name": "TLFi via CNRTL",
+      "url": "https://www.cnrtl.fr/etymologie/r%C3%A8gle",
+      "locator": "Etymology of règle",
+      "summary": "Règle is tied to Latin regula. Greek and unrelated same-spelling lexical forms are outside this review.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "cnrtl-regler",
+      "name": "TLFi via CNRTL",
+      "url": "https://www.cnrtl.fr/etymologie/r%C3%A9gler",
+      "locator": "Étymologie et histoire",
+      "summary": "Régler is derived from règle in the rule-setting lineage.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "cnrtl-reglement",
+      "name": "TLFi via CNRTL",
+      "url": "https://www.cnrtl.fr/etymologie/r%C3%A8glement",
+      "locator": "Étymologie; régler and -ment¹",
+      "summary": "Règlement derives from régler plus nominal -ment; the prescribed rule/result reading is selected.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "mw-solve",
+      "name": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/solve",
+      "locator": "Word History and current problem-solving sense",
+      "summary": "English solve comes from Latin solvere. The same sequence of support consonants is present modulo the conventional U/V representation.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "latin-uv",
+      "name": "Allen & Greenough, DCC",
+      "url": "https://dcc.dickinson.edu/grammar/latin/alphabet",
+      "locator": "Latin alphabet, U/V convention",
+      "summary": "Latin orthography used one letter for vocalic and consonantal u; modern editorial practice distinguishes u and v.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "interal-44",
+      "name": "Interal methodology",
+      "url": "https://github.com/landquart/interal/blob/e6e6b360243487a8e5c827ffccd624e140efc21e/audit/associative-index-stage-4.3/README.md",
+      "locator": "Methodology §§260–268 and stage 4.4 controls",
+      "summary": "The user explicitly lists the target admissible correspondences and the three deformations. Individual lexical claims are documented separately.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "mw-act",
+      "name": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/act",
+      "locator": "Word History, noun 1",
+      "summary": "The deed noun is linked to Latin actus/actum and agere through documented historical contributors.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "dle-reja",
+      "name": "RAE/ASALE, DLE",
+      "url": "https://dle.rae.es/reja",
+      "locator": "reja¹, etymology and grille sense",
+      "summary": "Reja¹ traces back to Latin regula in the bar sense. Its modern root no longer exposes individually recognizable g and l reflexes.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "mw-pioneer",
+      "name": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/pioneer",
+      "locator": "Word History and pawn¹ cross-reference",
+      "summary": "Pioneer descends from the French foot-soldier derivative. The first-explorer meaning is a later use.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "ety-pioneer",
+      "name": "Online Etymology Dictionary",
+      "url": "https://www.etymonline.com/word/pioneer",
+      "locator": "pioneer and pawn n.2",
+      "summary": "The documented ancestor chain goes via French peon and Medieval Latin pedonem to pes/pedis. The modern word does not contain a separately recoverable ped- constituent.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "mw-vamp",
+      "name": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/vamp",
+      "locator": "Word History, shoe-upper noun",
+      "summary": "The footwear word goes back to Anglo-French avanpié with Latin pes/pedis. The precise truncation intermediate is presented as probable.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "ety-vamp",
+      "name": "Online Etymology Dictionary",
+      "url": "https://www.etymonline.com/word/vamp",
+      "locator": "vamp n.1",
+      "summary": "The footwear word is traced through Anglo-French vampe to avantpié. The modern item has no distinct ped- reflex.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "mw-dental",
+      "name": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/dental",
+      "locator": "Word History, adjectival tooth sense",
+      "summary": "Dental comes from Latin dentalis and the dental base dent- of dens.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "mw-dent",
+      "name": "Online Etymology Dictionary",
+      "url": "https://www.etymonline.com/word/dent",
+      "locator": "dent (n.), indentation reading",
+      "summary": "The indentation noun developed from a word for a blow, with probable semantic influence from indent. The semantic influence does not establish tooth-root morphology.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "cnrtl-regule",
+      "name": "TLFi via CNRTL",
+      "url": "https://www.cnrtl.fr/etymologie/r%C3%A9gule",
+      "locator": "régule, metal sense",
+      "summary": "The metal word comes from Latin regulus, the diminutive of rex; the rule lineage through regula is separate.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "fr-inter",
+      "name": "Larousse",
+      "url": "https://www.larousse.fr/dictionnaires/francais/interstellaire/43863",
+      "locator": "interstellaire, astronomical meaning",
+      "summary": "The term denotes the space or medium between stars; inter- realizes the relation between.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "fr-inter-prefix",
+      "name": "TLFi via CNRTL",
+      "url": "https://www.cnrtl.fr/definition/inter-/pr%C3%A9fixe",
+      "locator": "Élément formant, I.A.1 and etymology",
+      "summary": "The prefix is of Latin origin and expresses the relation between. The exact astronomical scope is established by Larousse.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "ment-function",
+      "name": "TLFi via CNRTL",
+      "url": "https://www.cnrtl.fr/definition/-ment",
+      "locator": "-ment¹, B and C.1.a; nominal result function",
+      "summary": "Nominal -ment in règlement forms an action or result noun; adverbial -ment has a distinct role.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "mw-position",
+      "name": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/position",
+      "locator": "Word History, noun",
+      "summary": "Position is tied via Anglo-French posicioun to Latin positio from ponere.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "stage41-poner",
+      "name": "Interal stage 4.1 catalogue",
+      "url": "https://github.com/landquart/interal/blob/e6e6b360243487a8e5c827ffccd624e140efc21e/associativvordes/root-selection-stage-4.1/catalogue.json",
+      "locator": "grammar:poner",
+      "summary": "Poner uses posit as the normative form in the documented exception.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "acad-heureusement",
+      "name": "Dictionnaire de l’Académie française, 9e éd.",
+      "url": "https://dictionnaire-academie.fr/article/A9H0630",
+      "locator": "Heureusement, adverb, etymology and sense 1",
+      "summary": "An adverb of manner derived from heureux.",
+      "version": "9e édition (2024)"
+    },
+    {
+      "id": "stage41-struct",
+      "name": "Interal stage 4.1, scoped grammar declaration",
+      "url": "https://github.com/landquart/interal/blob/e6e6b360243487a8e5c827ffccd624e140efc21e/associativvordes/root-selection-stage-4.1/catalogue.json",
+      "locator": "declarations, root:interal:struct:grammar and grammar:struct",
+      "summary": "The normative element is explicitly declared struct. It is distinct from the word-based constructer case.",
+      "version": "e6e6b360243487a8e5c827ffccd624e140efc21e"
+    },
+    {
+      "id": "ox-structure",
+      "name": "Latin Suffixal Derivatives in English and Their Indo-European Ancestry, Oxford University Press",
+      "url": "https://files.znu.edu.ua/files/Bibliobooks/Kushynova/0033892.pdf",
+      "locator": "§3.9.2, p. 121, STRUCTURE",
+      "summary": "Documents STRUCTURE, Latin structūra, and the verb paradigm struere/structum in the sense of arranging or building.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "ety-structure",
+      "name": "Online Etymology Dictionary",
+      "url": "https://www.etymonline.com/word/structure",
+      "locator": "structure (n.); Latin structura and structus",
+      "summary": "Documents Latin structura based on structus of struere, and English structure in the building and arrangement readings.",
+      "version": "consulted:2026-11-30"
+    }
+  ],
+  "rows": [
+    {
+      "id": "en-script",
+      "elementId": "root:interal:scriber:write",
+      "language": "en",
+      "lemma": "script",
+      "lexemeId": "dictionary:en:script:written",
+      "senseId": "dictionary:en:script:written:reading",
+      "gloss": "Written text used for performance",
+      "nationalForm": "script",
+      "operations": [
+        [
+          "retain",
+          "scri",
+          "scri"
+        ],
+        [
+          "supine",
+          "b",
+          "pt",
+          "dcc",
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      ],
+      "morphology": [
+        "mw-script"
+      ],
+      "history": [
+        {
+          "form": "scribere",
+          "language": "la",
+          "relation": "",
+          "evidence": [
+            "dcc"
+          ]
+        },
+        {
+          "form": "script",
+          "language": "la",
+          "relation": "supine_stem",
+          "evidence": [
+            "dcc"
+          ],
+          "kind": "stem"
+        },
+        {
+          "form": "scriptum",
+          "language": "la",
+          "relation": "derivation",
+          "evidence": [
+            "mw-script"
+          ]
+        }
+      ],
+      "routeType": "borrowing",
+      "routeEvidence": [
+        "mw-script"
+      ],
+      "parts": [
+        [
+          "base",
+          "script"
+        ]
+      ],
+      "span": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "es-escrito",
+      "elementId": "root:interal:scriber:write",
+      "language": "es",
+      "lemma": "escrito",
+      "lexemeId": "dictionary:es:escrito:written",
+      "senseId": "dictionary:es:escrito:written:reading",
+      "gloss": "Written text, noun",
+      "nationalForm": "scrit",
+      "operations": [
+        [
+          "retain",
+          "scri",
+          "scri"
+        ],
+        [
+          "derived_stem",
+          "b",
+          "t",
+          "dle-escrito",
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      ],
+      "morphology": [
+        "dle-escrito",
+        "romance-s"
+      ],
+      "history": [
+        {
+          "form": "scribere",
+          "language": "la",
+          "relation": "",
+          "evidence": [
+            "dcc"
+          ]
+        },
+        {
+          "form": "script",
+          "language": "la",
+          "relation": "supine_stem",
+          "evidence": [
+            "dcc"
+          ],
+          "kind": "stem"
+        },
+        {
+          "form": "scriptus",
+          "language": "la",
+          "relation": "derivation",
+          "evidence": [
+            "dle-escrito"
+          ]
+        }
+      ],
+      "routeType": "inheritance",
+      "routeEvidence": [
+        "dle-escrito",
+        "romance-s"
+      ],
+      "parts": [
+        [
+          "base",
+          "escrit"
+        ],
+        [
+          "ending",
+          "o"
+        ]
+      ],
+      "span": [
+        0,
+        6
+      ],
+      "surface": "escrit",
+      "realization": [
+        [
+          "prothesis",
+          "",
+          "e",
+          "romance-s",
+          []
+        ],
+        [
+          "retain",
+          "scrit",
+          "scrit"
+        ]
+      ]
+    },
+    {
+      "id": "it-scrivere",
+      "elementId": "root:interal:scriber:write",
+      "language": "it",
+      "lemma": "scrivere",
+      "lexemeId": "dictionary:it:scrivere:write",
+      "senseId": "dictionary:it:scrivere:write:reading",
+      "gloss": "To write",
+      "nationalForm": "scriv",
+      "operations": [
+        [
+          "retain",
+          "scri",
+          "scri"
+        ],
+        [
+          "consonant_change",
+          "b",
+          "v",
+          "trec-scrivere",
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      ],
+      "morphology": [
+        "trec-scrivere"
+      ],
+      "history": [
+        {
+          "form": "scribere",
+          "language": "la",
+          "relation": "",
+          "evidence": [
+            "trec-scrivere"
+          ]
+        }
+      ],
+      "routeType": "inheritance",
+      "routeEvidence": [
+        "trec-scrivere"
+      ],
+      "parts": [
+        [
+          "base",
+          "scriv"
+        ],
+        [
+          "ending",
+          "ere"
+        ]
+      ],
+      "span": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "de-skript",
+      "elementId": "root:interal:scriber:write",
+      "language": "de",
+      "lemma": "Skript",
+      "lexemeId": "dictionary:de:Skript:written",
+      "senseId": "dictionary:de:Skript:written:reading",
+      "gloss": "Script or prepared written text",
+      "nationalForm": "Skript",
+      "operations": [
+        [
+          "orthography",
+          "s",
+          "S",
+          "duden-skript",
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        [
+          "orthography",
+          "c",
+          "k",
+          "duden-skript",
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        [
+          "retain",
+          "ri",
+          "ri"
+        ],
+        [
+          "supine",
+          "b",
+          "pt",
+          "dcc",
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      ],
+      "morphology": [
+        "duden-skript",
+        "dcc"
+      ],
+      "history": [
+        {
+          "form": "scribere",
+          "language": "la",
+          "relation": "",
+          "evidence": [
+            "dcc"
+          ]
+        },
+        {
+          "form": "script",
+          "language": "la",
+          "relation": "supine_stem",
+          "evidence": [
+            "dcc"
+          ],
+          "kind": "stem"
+        },
+        {
+          "form": "scriptum",
+          "language": "la",
+          "relation": "derivation",
+          "evidence": [
+            "mw-script"
+          ]
+        },
+        {
+          "form": "escript",
+          "language": "fro",
+          "relation": "borrowing",
+          "evidence": [
+            "duden-skript"
+          ]
+        },
+        {
+          "form": "script",
+          "language": "en",
+          "relation": "borrowing",
+          "evidence": [
+            "duden-skript"
+          ]
+        }
+      ],
+      "routeType": "borrowing",
+      "routeEvidence": [
+        "duden-skript",
+        "dcc"
+      ],
+      "parts": [
+        [
+          "base",
+          "Skript"
+        ]
+      ],
+      "span": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "ru-script",
+      "elementId": "root:interal:scriber:write",
+      "language": "ru",
+      "lemma": "скрипт",
+      "lexemeId": "dictionary:ru:скрипт:computer",
+      "senseId": "dictionary:ru:скрипт:computer:reading",
+      "gloss": "Computer command script",
+      "nationalForm": "скрипт",
+      "operations": [
+        [
+          "orthography",
+          "s",
+          "с",
+          "bre-script",
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        [
+          "orthography",
+          "c",
+          "к",
+          "bre-script",
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        [
+          "orthography",
+          "r",
+          "р",
+          "bre-script",
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        [
+          "orthography",
+          "i",
+          "и",
+          "bre-script",
+          []
+        ],
+        [
+          "supine",
+          "b",
+          "пт",
+          "dcc",
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      ],
+      "morphology": [
+        "bre-script",
+        "mw-script",
+        "dcc"
+      ],
+      "history": [
+        {
+          "form": "scribere",
+          "language": "la",
+          "relation": "",
+          "evidence": [
+            "dcc"
+          ]
+        },
+        {
+          "form": "script",
+          "language": "la",
+          "relation": "supine_stem",
+          "evidence": [
+            "dcc"
+          ],
+          "kind": "stem"
+        },
+        {
+          "form": "scriptum",
+          "language": "la",
+          "relation": "derivation",
+          "evidence": [
+            "mw-script"
+          ]
+        },
+        {
+          "form": "script",
+          "language": "en",
+          "relation": "borrowing",
+          "evidence": [
+            "mw-script"
+          ]
+        }
+      ],
+      "routeType": "borrowing",
+      "routeEvidence": [
+        "bre-script",
+        "mw-script",
+        "dcc"
+      ],
+      "parts": [
+        [
+          "base",
+          "скрипт"
+        ]
+      ],
+      "span": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "es-reglar",
+      "elementId": "root:interal:regular:regulate",
+      "language": "es",
+      "lemma": "reglar",
+      "lexemeId": "dictionary:es:reglar:order",
+      "senseId": "dictionary:es:reglar:order:reading",
+      "gloss": "Put under a rule or in order",
+      "nationalForm": "regl",
+      "operations": [
+        [
+          "retain",
+          "reg",
+          "reg"
+        ],
+        [
+          "vowel_loss",
+          "u",
+          "",
+          "dle-regla",
+          []
+        ],
+        [
+          "retain",
+          "l",
+          "l"
+        ]
+      ],
+      "morphology": [
+        "dle-reglar",
+        "dle-regla"
+      ],
+      "history": [
+        {
+          "form": "regula",
+          "language": "la",
+          "relation": "",
+          "evidence": [
+            "dle-regla"
+          ]
+        },
+        {
+          "form": "regla",
+          "language": "es",
+          "relation": "inheritance",
+          "evidence": [
+            "dle-regla"
+          ]
+        }
+      ],
+      "routeType": "derivation",
+      "routeEvidence": [
+        "dle-reglar",
+        "dle-regla"
+      ],
+      "parts": [
+        [
+          "base",
+          "regl"
+        ],
+        [
+          "ending",
+          "ar"
+        ]
+      ],
+      "span": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "it-regolare",
+      "elementId": "root:interal:regular:regulate",
+      "language": "it",
+      "lemma": "regolare",
+      "lexemeId": "dictionary:it:regolare:regulate",
+      "senseId": "dictionary:it:regolare:regulate:reading",
+      "gloss": "Control or put in order",
+      "nationalForm": "regol",
+      "operations": [
+        [
+          "retain",
+          "reg",
+          "reg"
+        ],
+        [
+          "vowel_alternation",
+          "u",
+          "o",
+          "trec-regolare",
+          []
+        ],
+        [
+          "retain",
+          "l",
+          "l"
+        ]
+      ],
+      "morphology": [
+        "trec-regolare"
+      ],
+      "history": [
+        {
+          "form": "regula",
+          "language": "la",
+          "relation": "",
+          "evidence": [
+            "trec-regolare"
+          ]
+        },
+        {
+          "form": "regulare",
+          "language": "la",
+          "relation": "derivation",
+          "evidence": [
+            "trec-regolare"
+          ]
+        }
+      ],
+      "routeType": "borrowing",
+      "routeEvidence": [
+        "trec-regolare"
+      ],
+      "parts": [
+        [
+          "base",
+          "regol"
+        ],
+        [
+          "ending",
+          "are"
+        ]
+      ],
+      "span": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "fr-reglement",
+      "elementId": "root:interal:regular:regulate",
+      "language": "fr",
+      "lemma": "règlement",
+      "lexemeId": "dictionary:fr:règlement:rule",
+      "senseId": "dictionary:fr:règlement:rule:reading",
+      "gloss": "Prescribed regulation or body of rules",
+      "nationalForm": "règl",
+      "operations": [
+        [
+          "retain",
+          "r",
+          "r"
+        ],
+        [
+          "orthography",
+          "e",
+          "è",
+          "cnrtl-reglement",
+          []
+        ],
+        [
+          "retain",
+          "g",
+          "g"
+        ],
+        [
+          "vowel_loss",
+          "u",
+          "",
+          "cnrtl-regle",
+          []
+        ],
+        [
+          "retain",
+          "l",
+          "l"
+        ]
+      ],
+      "morphology": [
+        "cnrtl-reglement",
+        "cnrtl-regler"
+      ],
+      "history": [
+        {
+          "form": "regula",
+          "language": "la",
+          "relation": "",
+          "evidence": [
+            "cnrtl-regle"
+          ]
+        },
+        {
+          "form": "règle",
+          "language": "fr",
+          "relation": "borrowing",
+          "evidence": [
+            "cnrtl-regle"
+          ]
+        },
+        {
+          "form": "régler",
+          "language": "fr",
+          "relation": "derivation",
+          "evidence": [
+            "cnrtl-regler"
+          ]
+        }
+      ],
+      "routeType": "derivation",
+      "routeEvidence": [
+        "cnrtl-reglement",
+        "cnrtl-regler"
+      ],
+      "parts": [
+        [
+          "base",
+          "règl"
+        ],
+        [
+          "linker",
+          "e"
+        ],
+        [
+          "suffix",
+          "ment"
+        ]
+      ],
+      "span": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "en-solve",
+      "elementId": "stage44:element:solu",
+      "language": "en",
+      "lemma": "solve",
+      "lexemeId": "dictionary:en:solve:solve",
+      "senseId": "dictionary:en:solve:solve:reading",
+      "gloss": "Find a solution or resolve",
+      "nationalForm": "solv",
+      "operations": [
+        [
+          "retain",
+          "sol",
+          "sol"
+        ],
+        [
+          "orthography",
+          "u",
+          "v",
+          "latin-uv",
+          []
+        ]
+      ],
+      "morphology": [
+        "mw-solve",
+        "latin-uv",
+        "interal-44"
+      ],
+      "history": [
+        {
+          "form": "solvere",
+          "language": "la",
+          "relation": "",
+          "evidence": [
+            "mw-solve"
+          ]
+        }
+      ],
+      "routeType": "borrowing",
+      "routeEvidence": [
+        "mw-solve",
+        "latin-uv",
+        "interal-44"
+      ],
+      "parts": [
+        [
+          "base",
+          "solv"
+        ],
+        [
+          "ending",
+          "e"
+        ]
+      ],
+      "span": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "en-act",
+      "elementId": "root:interal:ager:act",
+      "language": "en",
+      "lemma": "act",
+      "lexemeId": "dictionary:en:act:deed",
+      "senseId": "dictionary:en:act:deed:reading",
+      "gloss": "Something done, deed",
+      "nationalForm": "act",
+      "operations": [
+        [
+          "retain",
+          "a",
+          "a"
+        ],
+        [
+          "supine",
+          "g",
+          "ct",
+          "dcc",
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      ],
+      "morphology": [
+        "dcc",
+        "mw-act"
+      ],
+      "parts": [
+        [
+          "base",
+          "act"
+        ]
+      ],
+      "span": [
+        0,
+        3
+      ],
+      "stage43": {
+        "anchor": "la-agere",
+        "target": "en-act"
+      },
+      "development": "et32:case:007",
+      "paradigmRelations": [
+        "latin-ag-supine"
+      ]
+    },
+    {
+      "id": "en-dental",
+      "elementId": "stage44:element:dent",
+      "language": "en",
+      "lemma": "dental",
+      "lexemeId": "dictionary:en:dental:tooth",
+      "senseId": "dictionary:en:dental:tooth:reading",
+      "gloss": "Of or pertaining to the teeth",
+      "nationalForm": "dent",
+      "operations": [
+        [
+          "retain",
+          "dent",
+          "dent"
+        ]
+      ],
+      "morphology": [
+        "mw-dental"
+      ],
+      "history": [
+        {
+          "form": "dens",
+          "language": "la",
+          "relation": "",
+          "evidence": [
+            "mw-dental"
+          ]
+        },
+        {
+          "form": "dent",
+          "language": "la",
+          "relation": "other_derived_stem",
+          "evidence": [
+            "mw-dental"
+          ],
+          "kind": "stem"
+        },
+        {
+          "form": "dentalis",
+          "language": "la",
+          "relation": "derivation",
+          "evidence": [
+            "mw-dental"
+          ]
+        }
+      ],
+      "routeType": "borrowing",
+      "routeEvidence": [
+        "mw-dental"
+      ],
+      "parts": [
+        [
+          "base",
+          "dent"
+        ],
+        [
+          "suffix",
+          "al"
+        ]
+      ],
+      "span": [
+        0,
+        4
+      ],
+      "development": "et32:case:018"
+    },
+    {
+      "id": "en-position",
+      "elementId": "root:interal:poner:put",
+      "language": "en",
+      "lemma": "position",
+      "lexemeId": "dictionary:en:position:placement",
+      "senseId": "dictionary:en:position:placement:reading",
+      "gloss": "Placement or location",
+      "nationalForm": "posit",
+      "operations": [
+        [
+          "retain",
+          "posit",
+          "posit"
+        ]
+      ],
+      "morphology": [
+        "mw-position",
+        "stage41-poner"
+      ],
+      "history": [
+        {
+          "form": "ponere",
+          "language": "la",
+          "relation": "",
+          "evidence": [
+            "stage41-poner",
+            "mw-position"
+          ]
+        },
+        {
+          "form": "positio",
+          "language": "la",
+          "relation": "derivation",
+          "evidence": [
+            "mw-position"
+          ]
+        },
+        {
+          "form": "posicioun",
+          "language": "xno",
+          "relation": "borrowing",
+          "evidence": [
+            "mw-position"
+          ]
+        }
+      ],
+      "routeType": "borrowing",
+      "routeEvidence": [
+        "mw-position",
+        "stage41-poner"
+      ],
+      "parts": [
+        [
+          "base",
+          "posit"
+        ],
+        [
+          "suffix",
+          "ion"
+        ]
+      ],
+      "span": [
+        0,
+        5
+      ],
+      "exception": "grammar:poner:position"
+    },
+    {
+      "id": "fr-interstellaire",
+      "elementId": "stage44:element:inter",
+      "language": "fr",
+      "lemma": "interstellaire",
+      "lexemeId": "dictionary:fr:interstellaire:between-stars",
+      "senseId": "dictionary:fr:interstellaire:between-stars:reading",
+      "gloss": "Situated between stars",
+      "nationalForm": "inter",
+      "operations": [
+        [
+          "retain",
+          "inter",
+          "inter"
+        ]
+      ],
+      "morphology": [
+        "fr-inter",
+        "fr-inter-prefix"
+      ],
+      "history": [
+        {
+          "form": "inter",
+          "language": "la",
+          "relation": "",
+          "evidence": [
+            "fr-inter-prefix"
+          ],
+          "kind": "affix"
+        },
+        {
+          "form": "inter",
+          "language": "fr",
+          "relation": "borrowing",
+          "evidence": [
+            "fr-inter-prefix"
+          ],
+          "kind": "affix"
+        }
+      ],
+      "routeType": "derivation",
+      "routeEvidence": [
+        "fr-inter",
+        "fr-inter-prefix"
+      ],
+      "parts": [
+        [
+          "prefix",
+          "inter"
+        ],
+        [
+          "base",
+          "stellaire"
+        ]
+      ],
+      "span": [
+        0,
+        5
+      ],
+      "functional": {
+        "nationalFunction": "between_objects",
+        "evidence": [
+          "fr-inter"
+        ]
+      }
+    },
+    {
+      "id": "fr-ment-result",
+      "elementId": "stage44:element:-ment",
+      "language": "fr",
+      "lemma": "règlement",
+      "lexemeId": "dictionary:fr:règlement:rule",
+      "senseId": "dictionary:fr:règlement:rule:reading",
+      "gloss": "Prescribed regulation, result of setting rules",
+      "nationalForm": "ment",
+      "operations": [
+        [
+          "retain",
+          "ment",
+          "ment"
+        ]
+      ],
+      "morphology": [
+        "cnrtl-reglement",
+        "ment-function"
+      ],
+      "history": [
+        {
+          "form": "ment",
+          "language": "fr",
+          "relation": "",
+          "evidence": [
+            "ment-function",
+            "cnrtl-reglement"
+          ],
+          "kind": "affix"
+        }
+      ],
+      "routeType": "derivation",
+      "routeEvidence": [
+        "cnrtl-reglement",
+        "ment-function"
+      ],
+      "parts": [
+        [
+          "base",
+          "règle"
+        ],
+        [
+          "suffix",
+          "ment"
+        ]
+      ],
+      "span": [
+        5,
+        9
+      ],
+      "functional": {
+        "nationalFunction": "action_result_noun",
+        "evidence": [
+          "cnrtl-reglement",
+          "ment-function"
+        ]
+      }
+    },
+    {
+      "id": "es-reja",
+      "elementId": "root:interal:regular:regulate",
+      "language": "es",
+      "lemma": "reja",
+      "lexemeId": "dictionary:es:reja:grille",
+      "senseId": "dictionary:es:reja:grille:reading",
+      "gloss": "Iron grille or bars",
+      "nationalForm": "reja",
+      "morphology": [
+        "dle-reja"
+      ],
+      "history": [
+        {
+          "form": "regula",
+          "language": "la",
+          "relation": "",
+          "evidence": [
+            "dle-reja"
+          ]
+        }
+      ],
+      "routeType": "inheritance",
+      "routeEvidence": [
+        "dle-reja"
+      ],
+      "exclusion": {
+        "kind": "deformed",
+        "reason": "The separate support consonants g and l have no distinguishable modern reflexes in reja.",
+        "evidence": [
+          "dle-reja",
+          "interal-44"
+        ]
+      },
+      "operations": [
+        [
+          "retain",
+          "r",
+          "r"
+        ],
+        [
+          "erosion",
+          "egul",
+          "eja",
+          "dle-reja",
+          []
+        ]
+      ]
+    },
+    {
+      "id": "en-pioneer",
+      "elementId": "stage44:element:ped",
+      "language": "en",
+      "lemma": "pioneer",
+      "lexemeId": "dictionary:en:pioneer:first",
+      "senseId": "dictionary:en:pioneer:first:reading",
+      "gloss": "One who first explores or initiates a practice",
+      "nationalForm": "pioneer",
+      "morphology": [
+        "mw-pioneer",
+        "ety-pioneer"
+      ],
+      "history": [
+        {
+          "form": "pes",
+          "language": "la",
+          "relation": "",
+          "evidence": [
+            "ety-pioneer"
+          ]
+        },
+        {
+          "form": "pedo",
+          "language": "la-med",
+          "relation": "derivation",
+          "evidence": [
+            "ety-pioneer"
+          ]
+        },
+        {
+          "form": "peon",
+          "language": "fro",
+          "relation": "borrowing",
+          "evidence": [
+            "ety-pioneer"
+          ]
+        },
+        {
+          "form": "pionnier",
+          "language": "frm",
+          "relation": "derivation",
+          "evidence": [
+            "mw-pioneer",
+            "ety-pioneer"
+          ]
+        }
+      ],
+      "routeType": "borrowing",
+      "routeEvidence": [
+        "mw-pioneer",
+        "ety-pioneer"
+      ],
+      "exclusion": {
+        "kind": "deformed",
+        "reason": "The foot base is reconstructible through earlier peon/pedo forms. The modern spelling cannot localize a recognizable ped reflex.",
+        "evidence": [
+          "mw-pioneer",
+          "ety-pioneer",
+          "interal-44"
+        ]
+      },
+      "operations": [
+        [
+          "retain",
+          "p",
+          "p"
+        ],
+        [
+          "erosion",
+          "ed",
+          "ioneer",
+          "ety-pioneer",
+          []
+        ]
+      ]
+    },
+    {
+      "id": "en-vamp",
+      "elementId": "stage44:element:ped",
+      "language": "en",
+      "lemma": "vamp",
+      "lexemeId": "dictionary:en:vamp:footwear",
+      "senseId": "dictionary:en:vamp:footwear:reading",
+      "gloss": "Upper front of the shoe",
+      "nationalForm": "vamp",
+      "morphology": [
+        "ety-vamp",
+        "mw-vamp"
+      ],
+      "history": [
+        {
+          "form": "pes",
+          "language": "la",
+          "relation": "",
+          "evidence": [
+            "mw-vamp"
+          ]
+        },
+        {
+          "form": "pié",
+          "language": "fro",
+          "relation": "inheritance",
+          "evidence": [
+            "mw-vamp"
+          ]
+        },
+        {
+          "form": "avantpié",
+          "language": "fro",
+          "relation": "composition",
+          "evidence": [
+            "mw-vamp"
+          ],
+          "componentRole": "foot"
+        },
+        {
+          "form": "vampe",
+          "language": "xno",
+          "relation": "phonetic_change",
+          "evidence": [
+            "ety-vamp"
+          ]
+        }
+      ],
+      "routeType": "borrowing",
+      "routeEvidence": [
+        "ety-vamp",
+        "mw-vamp"
+      ],
+      "exclusion": {
+        "kind": "deformed",
+        "reason": "The compound has contracted until the foot constituent cannot be independently located in the modern word; MW treats one truncation intermediate as probable.",
+        "evidence": [
+          "ety-vamp",
+          "mw-vamp",
+          "interal-44"
+        ]
+      },
+      "operations": [
+        [
+          "erosion",
+          "ped",
+          "vamp",
+          "ety-vamp",
+          []
+        ]
+      ]
+    },
+    {
+      "id": "en-dent-indent",
+      "elementId": "stage44:element:dent",
+      "language": "en",
+      "lemma": "dent",
+      "lexemeId": "dictionary:en:dent:indentation",
+      "senseId": "dictionary:en:dent:indentation:reading",
+      "gloss": "Depression left by an impact",
+      "nationalForm": "dent",
+      "operations": [
+        [
+          "retain",
+          "dent",
+          "dent"
+        ]
+      ],
+      "development": "et32:case:017",
+      "exclusion": {
+        "kind": "accidental",
+        "reason": "The dent/dint indentation lineage is independent of Latin dens tooth.",
+        "evidence": [
+          "mw-dent",
+          "mw-dental"
+        ]
+      }
+    },
+    {
+      "id": "fr-regule-metal",
+      "elementId": "root:interal:regular:regulate",
+      "language": "fr",
+      "lemma": "régule",
+      "lexemeId": "dictionary:fr:régule:metal",
+      "senseId": "dictionary:fr:régule:metal:reading",
+      "gloss": "Metal alloy",
+      "nationalForm": "régul",
+      "operations": [
+        [
+          "retain",
+          "r",
+          "r"
+        ],
+        [
+          "orthography",
+          "e",
+          "é",
+          "cnrtl-regule",
+          []
+        ],
+        [
+          "retain",
+          "gul",
+          "gul"
+        ]
+      ],
+      "exclusion": {
+        "kind": "different_branch",
+        "reason": "The metal name is from regulus, a diminutive of rex; Latin regula and regulus are distinct morphological branches.",
+        "evidence": [
+          "cnrtl-regule",
+          "cnrtl-regle"
+        ]
+      }
+    },
+    {
+      "id": "fr-reglement-payment",
+      "elementId": "root:interal:regular:regulate",
+      "language": "fr",
+      "lemma": "règlement",
+      "lexemeId": "dictionary:fr:règlement:debt",
+      "senseId": "dictionary:fr:règlement:debt:reading",
+      "gloss": "Settlement of an account",
+      "nationalForm": "règl",
+      "reviewState": "incomplete"
+    },
+    {
+      "id": "it-regol-unreviewed",
+      "elementId": "root:interal:regular:regulate",
+      "language": "it",
+      "lemma": "regolatore",
+      "lexemeId": "dictionary:it:regolatore:device",
+      "senseId": "dictionary:it:regolatore:device:reading",
+      "gloss": "Device that regulates",
+      "nationalForm": "regol",
+      "reviewState": "incomplete"
+    },
+    {
+      "id": "en-script-generic",
+      "elementId": "root:interal:scriber:write",
+      "language": "en",
+      "lemma": "script",
+      "lexemeId": "dictionary:en:script:unknown-reading",
+      "senseId": "dictionary:en:script:unknown-reading:reading",
+      "gloss": "Unspecified homographic reading",
+      "nationalForm": "script"
+    },
+    {
+      "id": "fr-ment-manner",
+      "elementId": "stage44:element:-ment",
+      "language": "fr",
+      "lemma": "heureusement",
+      "lexemeId": "dictionary:fr:heureusement:manner",
+      "senseId": "dictionary:fr:heureusement:manner:reading",
+      "gloss": "Fortunately, adverb",
+      "nationalForm": "ment",
+      "operations": [
+        [
+          "retain",
+          "ment",
+          "ment"
+        ]
+      ],
+      "parts": [
+        [
+          "base",
+          "heureuse"
+        ],
+        [
+          "suffix",
+          "ment"
+        ]
+      ],
+      "span": [
+        8,
+        12
+      ],
+      "functional": {
+        "nationalFunction": "manner_adverb",
+        "evidence": [
+          "ment-function"
+        ]
+      },
+      "exclusion": {
+        "kind": "different_branch",
+        "reason": "Adverbial -ment has a different function from nominal result -ment.",
+        "evidence": [
+          "ment-function",
+          "acad-heureusement"
+        ]
+      },
+      "morphology": [
+        "acad-heureusement",
+        "ment-function"
+      ]
+    },
+    {
+      "id": "en-structure",
+      "elementId": "root:interal:struct:grammar",
+      "language": "en",
+      "lemma": "structure",
+      "lexemeId": "dictionary:en:structure:building",
+      "senseId": "dictionary:en:structure:building:reading",
+      "gloss": "Something built or constructed",
+      "nationalForm": "struct",
+      "operations": [
+        [
+          "retain",
+          "struct",
+          "struct"
+        ]
+      ],
+      "morphology": [
+        "ox-structure",
+        "ety-structure",
+        "stage41-struct"
+      ],
+      "history": [
+        {
+          "form": "struere",
+          "language": "la",
+          "relation": "",
+          "evidence": [
+            "stage41-struct",
+            "ox-structure"
+          ]
+        },
+        {
+          "form": "struct",
+          "language": "la",
+          "relation": "supine_stem",
+          "kind": "stem",
+          "evidence": [
+            "ox-structure",
+            "ety-structure"
+          ]
+        },
+        {
+          "form": "structura",
+          "language": "la",
+          "relation": "derivation",
+          "evidence": [
+            "ox-structure",
+            "ety-structure"
+          ]
+        }
+      ],
+      "routeType": "borrowing",
+      "routeEvidence": [
+        "ox-structure",
+        "ety-structure"
+      ],
+      "parts": [
+        [
+          "base",
+          "struct"
+        ],
+        [
+          "suffix",
+          "ure"
+        ]
+      ],
+      "span": [
+        0,
+        6
+      ],
+      "exception": "grammar:struct:structure"
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "grammar:poner:position",
+      "rowId": "en-position",
+      "elementId": "root:interal:poner:put",
+      "nationalForm": "posit",
+      "scope": "[\"root:interal:poner:put\",\"en\",\"dictionary:en:position:placement\",\"dictionary:en:position:placement:reading\"]",
+      "reason": "Apply the normative posit- form according to the stage 4.1 exception for poner.",
+      "evidence": [
+        "stage41-poner"
+      ]
+    },
+    {
+      "id": "grammar:struct:structure",
+      "elementId": "root:interal:struct:grammar",
+      "rowId": "en-structure",
+      "scope": "[\"root:interal:struct:grammar\",\"en\",\"dictionary:en:structure:building\",\"dictionary:en:structure:building:reading\"]",
+      "nationalForm": "struct",
+      "reason": "The 4.1 normative declaration retains struct- as a grammar exception; the English reading has independent evidence.",
+      "evidence": [
+        "stage41-struct",
+        "ox-structure"
+      ]
+    }
+  ]
+}

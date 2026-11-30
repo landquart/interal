@@ -1,0 +1,585 @@
+{
+  "schema": "interal-stage44-fresh-documentary/1",
+  "scope": "additional hand-reviewed development readings in already open stage 3.2 families; source facts and editorial local alignments only",
+  "elements": [
+    {
+      "id": "root:interal:audir:hear",
+      "form": "aud",
+      "kind": "root",
+      "familyId": "et11:family:aud",
+      "anchor": {
+        "language": "la",
+        "form": "audire"
+      }
+    },
+    {
+      "id": "root:interal:regular:regulate",
+      "form": "regul",
+      "kind": "root",
+      "familyId": "et11:family:regul",
+      "anchor": {
+        "language": "la",
+        "form": "regula"
+      }
+    },
+    {
+      "id": "et11:element:form",
+      "form": "form",
+      "kind": "root",
+      "familyId": "et11:family:form",
+      "anchor": {
+        "language": "la",
+        "form": "forma"
+      }
+    },
+    {
+      "id": "et11:element:ferr",
+      "form": "ferr",
+      "kind": "root",
+      "familyId": "et11:family:ferr",
+      "anchor": {
+        "language": "la",
+        "form": "ferrum"
+      }
+    },
+    {
+      "id": "et11:element:sal",
+      "form": "sal",
+      "kind": "root",
+      "familyId": "et11:family:sal",
+      "anchor": {
+        "language": "la",
+        "form": "sal"
+      }
+    },
+    {
+      "id": "et11:element:liber",
+      "form": "liber",
+      "kind": "root",
+      "familyId": "et11:family:liber",
+      "anchor": {
+        "language": "la",
+        "form": "liber (free)"
+      }
+    },
+    {
+      "id": "et11:element:pan",
+      "form": "pan",
+      "kind": "root",
+      "familyId": "et11:family:pan",
+      "anchor": {
+        "language": "la",
+        "form": "panis"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "fresh:en-audition:0",
+      "name": "Online Etymology Dictionary",
+      "url": "https://www.etymonline.com/word/audition",
+      "locator": "audition (n.), origin and sense development",
+      "summary": "The performance-test reading developed from a noun ultimately based on audire via Latin auditio and French audicion. The earlier reading concerned hearing.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "fresh:en-formidable:0",
+      "name": "Online Etymology Dictionary",
+      "url": "https://www.etymonline.com/word/formidable",
+      "locator": "formidable (adj.), origin",
+      "summary": "The adjective derives through French and Latin formidabilis from formidare and the fear noun formido.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "fresh:de-regel:0",
+      "name": "Duden",
+      "url": "https://www.duden.de/rechtschreibung/Regel",
+      "locator": "Bedeutung 1; Herkunft",
+      "summary": "The rule reading is traced through Middle High German regel(e) and Old High German regula to Latin regula. The whole German noun preserves r, g and l.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "fresh:de-regal-right:0",
+      "name": "Duden",
+      "url": "https://www.duden.de/rechtschreibung/Regal_Koenigsrecht",
+      "locator": "Bedeutung; Herkunft",
+      "summary": "The sovereign-right noun is from medieval Latin regale and ultimately rex through regalis.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "fresh:de-regal-shelf:0",
+      "name": "Duden",
+      "url": "https://www.duden.de/rechtschreibung/Regal_Gestell",
+      "locator": "Herkunft; shelving sense",
+      "summary": "The origin of the shelving noun is uncertain; a possible path through French rigole and medieval Latin rigulus is mentioned.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "fresh:fr-regulier:0",
+      "name": "TLFi / CNRTL",
+      "url": "https://www.cnrtl.fr/definition/r%C3%A9guli%C3%A8re",
+      "locator": "Étymologie et histoire, regularis and suffix substitution",
+      "summary": "The adjective was borrowed from Latin regularis, itself derived from regula; French reguler was reshaped with -ier.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "fresh:fr-ferme:0",
+      "name": "TLFi / CNRTL",
+      "url": "https://www.cnrtl.fr/definition/ferme/adjectif",
+      "locator": "Étymologie et histoire",
+      "summary": "The adjective ferme continues classical Latin firmus in its solid, secure reading.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "fresh:es-salario:0",
+      "name": "RAE/ASALE DLE, 24th edition",
+      "url": "https://dle.rae.es/salario",
+      "locator": "Etymology; sense 1a",
+      "summary": "The remuneration noun is from Latin salarium, which the dictionary derives from sal meaning salt. This supports historical morphological correspondence despite semantic change.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "fresh:es-salto:0",
+      "name": "RAE/ASALE DLE, 24th edition",
+      "url": "https://dle.rae.es/salto",
+      "locator": "Etymology; sense 1a",
+      "summary": "The jumping noun continues Latin saltus and denotes the action of saltar.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "fresh:it-ferrato:0",
+      "name": "Treccani",
+      "url": "https://www.treccani.it/vocabolario/ferrato1/",
+      "locator": "ferrato¹, etymology and sense 1",
+      "summary": "The adjective is a participle of ferrare or a direct derivative of ferro, with an iron-reinforced sense.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "fresh:it-ferrato:1",
+      "name": "Treccani",
+      "url": "https://www.treccani.it/vocabolario/ferro/",
+      "locator": "ferro, etymology",
+      "summary": "The iron noun continues Latin ferrum.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "fresh:it-libello:0",
+      "name": "Treccani",
+      "url": "https://www.treccani.it/vocabolario/libello/",
+      "locator": "Etymology; sense 1",
+      "summary": "The noun derives from Latin libellus, a diminutive of liber in the book sense.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "fresh:ru-regularnyi:0",
+      "name": "Vasmer and Shansky, digitized entries",
+      "url": "https://lexicography.online/etymology/%D1%80/%D1%80%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B9",
+      "locator": "регулярный, both entries",
+      "summary": "The Russian adjective was borrowed via Polish regularny from Latin regularis, based on regula.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "fresh:ru-pandemiya:0",
+      "name": "Etymological Dictionary of the Ukrainian Language, digital edition",
+      "url": "https://goroh.pp.ua/%D0%95%D1%82%D0%B8%D0%BC%D0%BE%D0%BB%D0%BE%D0%B3%D1%96%D1%8F/pandemic",
+      "locator": "пандемія, cognate Russian borrowing and Greek components",
+      "summary": "The dictionary groups the Russian and Ukrainian international borrowings and traces the formation to the Greek all/people components.",
+      "version": "consulted:2026-11-30"
+    },
+    {
+      "id": "fresh:ru-pandemiya:1",
+      "name": "Russian Wiktionary",
+      "url": "https://ru.wiktionary.org/wiki/%D0%BF%D0%B0%D0%BD%D0%B4%D0%B5%D0%BC%D0%B8%D1%8F",
+      "locator": "Этимология",
+      "summary": "The Russian entry records Greek πανδημία and analyzes the all and people components.",
+      "version": "consulted:2026-11-30"
+    }
+  ],
+  "rows": [
+    {
+      "id": "fresh:en-audition",
+      "elementId": "root:interal:audir:hear",
+      "language": "en",
+      "lemma": "audition",
+      "pos": "noun",
+      "gloss": "A trial of a performer",
+      "nationalForm": "aud",
+      "ancestor": {
+        "language": "la",
+        "form": "audire"
+      },
+      "span": [
+        0,
+        3
+      ],
+      "changes": [],
+      "evidence": [
+        "fresh:en-audition:0"
+      ]
+    },
+    {
+      "id": "fresh:en-formidable",
+      "elementId": "et11:element:form",
+      "language": "en",
+      "lemma": "formidable",
+      "pos": "adjective",
+      "gloss": "Causing fear or apprehension",
+      "nationalForm": "form",
+      "ancestor": {
+        "language": "la",
+        "form": "formido"
+      },
+      "span": null,
+      "changes": [],
+      "evidence": [
+        "fresh:en-formidable:0"
+      ],
+      "contrastRationale": "The fear noun formido and its verb formidare supply the attested base; the form- substring is not established as the base forma."
+    },
+    {
+      "id": "fresh:de-regel",
+      "elementId": "root:interal:regular:regulate",
+      "language": "de",
+      "lemma": "Regel",
+      "pos": "noun",
+      "gloss": "Rule or prescribed principle",
+      "nationalForm": "Regel",
+      "ancestor": {
+        "language": "la",
+        "form": "regula"
+      },
+      "span": [
+        0,
+        5
+      ],
+      "changes": [
+        {
+          "type": "orthography",
+          "before": "r",
+          "after": "R",
+          "at": [
+            0,
+            0
+          ],
+          "reflexes": [
+            [
+              0,
+              0
+            ]
+          ],
+          "context": "Local alignment of the cited historical base and this exact modern reading; editorial analysis",
+          "unit": "sound",
+          "evidenceId": "fresh:de-regel:0"
+        },
+        {
+          "type": "vowel_alternation",
+          "before": "u",
+          "after": "e",
+          "at": [
+            3,
+            3
+          ],
+          "reflexes": [],
+          "context": "Local alignment of the cited historical base and this exact modern reading; editorial analysis",
+          "unit": "sound",
+          "evidenceId": "fresh:de-regel:0"
+        }
+      ],
+      "evidence": [
+        "fresh:de-regel:0"
+      ]
+    },
+    {
+      "id": "fresh:de-regal-right",
+      "elementId": "root:interal:regular:regulate",
+      "language": "de",
+      "lemma": "Regal",
+      "pos": "noun",
+      "gloss": "Historical sovereign right",
+      "nationalForm": "Regal",
+      "ancestor": {
+        "language": "la",
+        "form": "rex"
+      },
+      "span": null,
+      "changes": [],
+      "evidence": [
+        "fresh:de-regal-right:0"
+      ],
+      "contrastRationale": "The recorded base is rex via regalis; this royal-right branch does not derive morphologically from regula."
+    },
+    {
+      "id": "fresh:de-regal-shelf",
+      "elementId": "root:interal:regular:regulate",
+      "language": "de",
+      "lemma": "Regal",
+      "pos": "noun",
+      "gloss": "Shelving unit",
+      "nationalForm": "Regal",
+      "ancestor": null,
+      "span": null,
+      "changes": [],
+      "evidence": [
+        "fresh:de-regal-shelf:0"
+      ],
+      "uncertainty": "Duden explicitly leaves the origin unresolved, with a possible rigole/rigulus account. No definite branch or normative correspondence is established."
+    },
+    {
+      "id": "fresh:fr-regulier",
+      "elementId": "root:interal:regular:regulate",
+      "language": "fr",
+      "lemma": "régulier",
+      "pos": "adjective",
+      "gloss": "Conforming to a rule",
+      "nationalForm": "régul",
+      "ancestor": {
+        "language": "la",
+        "form": "regula"
+      },
+      "span": [
+        0,
+        5
+      ],
+      "changes": [
+        {
+          "type": "orthography",
+          "before": "e",
+          "after": "é",
+          "at": [
+            1,
+            1
+          ],
+          "reflexes": [],
+          "context": "Local alignment of the cited historical base and this exact modern reading; editorial analysis",
+          "unit": "sound",
+          "evidenceId": "fresh:fr-regulier:0"
+        }
+      ],
+      "evidence": [
+        "fresh:fr-regulier:0"
+      ]
+    },
+    {
+      "id": "fresh:fr-ferme",
+      "elementId": "et11:element:ferr",
+      "language": "fr",
+      "lemma": "ferme",
+      "pos": "adjective",
+      "gloss": "Firm, solid",
+      "nationalForm": "fer",
+      "ancestor": {
+        "language": "la",
+        "form": "firmus"
+      },
+      "span": null,
+      "changes": [],
+      "evidence": [
+        "fresh:fr-ferme:0"
+      ],
+      "contrastRationale": "The adjective continues firmus; the proposed fer fragment is not the iron noun ferrum despite graphical proximity."
+    },
+    {
+      "id": "fresh:es-salario",
+      "elementId": "et11:element:sal",
+      "language": "es",
+      "lemma": "salario",
+      "pos": "noun",
+      "gloss": "Regular remuneration",
+      "nationalForm": "sal",
+      "ancestor": {
+        "language": "la",
+        "form": "sal"
+      },
+      "span": [
+        0,
+        3
+      ],
+      "changes": [],
+      "evidence": [
+        "fresh:es-salario:0"
+      ]
+    },
+    {
+      "id": "fresh:es-salto",
+      "elementId": "et11:element:sal",
+      "language": "es",
+      "lemma": "salto",
+      "pos": "noun",
+      "gloss": "Act of jumping",
+      "nationalForm": "sal",
+      "ancestor": {
+        "language": "la",
+        "form": "saltus"
+      },
+      "span": null,
+      "changes": [],
+      "evidence": [
+        "fresh:es-salto:0"
+      ],
+      "contrastRationale": "The action noun has the jumping base saltus; sal in this reading is not the salt noun."
+    },
+    {
+      "id": "fresh:it-ferrato",
+      "elementId": "et11:element:ferr",
+      "language": "it",
+      "lemma": "ferrato",
+      "pos": "adjective",
+      "gloss": "Reinforced with iron",
+      "nationalForm": "ferr",
+      "ancestor": {
+        "language": "la",
+        "form": "ferrum"
+      },
+      "span": [
+        0,
+        4
+      ],
+      "changes": [],
+      "evidence": [
+        "fresh:it-ferrato:0",
+        "fresh:it-ferrato:1"
+      ]
+    },
+    {
+      "id": "fresh:it-libello",
+      "elementId": "et11:element:liber",
+      "language": "it",
+      "lemma": "libello",
+      "pos": "noun",
+      "gloss": "Small book (historical sense)",
+      "nationalForm": "libel",
+      "ancestor": {
+        "language": "la",
+        "form": "liber (book)"
+      },
+      "span": null,
+      "changes": [],
+      "evidence": [
+        "fresh:it-libello:0"
+      ],
+      "contrastRationale": "The diminutive libellus belongs to liber in the book reading, separate from the normative free-adjective base."
+    },
+    {
+      "id": "fresh:ru-regularnyi",
+      "elementId": "root:interal:regular:regulate",
+      "language": "ru",
+      "lemma": "регулярный",
+      "pos": "adjective",
+      "gloss": "Regular, conforming to a rule",
+      "nationalForm": "регул",
+      "ancestor": {
+        "language": "la",
+        "form": "regula"
+      },
+      "span": [
+        0,
+        5
+      ],
+      "changes": [
+        {
+          "type": "orthography",
+          "before": "r",
+          "after": "р",
+          "at": [
+            0,
+            0
+          ],
+          "reflexes": [
+            [
+              0,
+              0
+            ]
+          ],
+          "context": "Local alignment of the cited historical base and this exact modern reading; editorial analysis",
+          "unit": "sound",
+          "evidenceId": "fresh:ru-regularnyi:0"
+        },
+        {
+          "type": "orthography",
+          "before": "e",
+          "after": "е",
+          "at": [
+            1,
+            1
+          ],
+          "reflexes": [],
+          "context": "Local alignment of the cited historical base and this exact modern reading; editorial analysis",
+          "unit": "sound",
+          "evidenceId": "fresh:ru-regularnyi:0"
+        },
+        {
+          "type": "orthography",
+          "before": "g",
+          "after": "г",
+          "at": [
+            2,
+            2
+          ],
+          "reflexes": [
+            [
+              0,
+              0
+            ]
+          ],
+          "context": "Local alignment of the cited historical base and this exact modern reading; editorial analysis",
+          "unit": "sound",
+          "evidenceId": "fresh:ru-regularnyi:0"
+        },
+        {
+          "type": "orthography",
+          "before": "u",
+          "after": "у",
+          "at": [
+            3,
+            3
+          ],
+          "reflexes": [],
+          "context": "Local alignment of the cited historical base and this exact modern reading; editorial analysis",
+          "unit": "sound",
+          "evidenceId": "fresh:ru-regularnyi:0"
+        },
+        {
+          "type": "orthography",
+          "before": "l",
+          "after": "л",
+          "at": [
+            4,
+            4
+          ],
+          "reflexes": [
+            [
+              0,
+              0
+            ]
+          ],
+          "context": "Local alignment of the cited historical base and this exact modern reading; editorial analysis",
+          "unit": "sound",
+          "evidenceId": "fresh:ru-regularnyi:0"
+        }
+      ],
+      "evidence": [
+        "fresh:ru-regularnyi:0"
+      ]
+    },
+    {
+      "id": "fresh:ru-pandemiya",
+      "elementId": "et11:element:pan",
+      "language": "ru",
+      "lemma": "пандемия",
+      "pos": "noun",
+      "gloss": "Widespread epidemic",
+      "nationalForm": "пан",
+      "ancestor": {
+        "language": "grc",
+        "form": "πᾶν"
+      },
+      "span": null,
+      "changes": [],
+      "evidence": [
+        "fresh:ru-pandemiya:0",
+        "fresh:ru-pandemiya:1"
+      ],
+      "contrastRationale": "Greek pan meaning all is the recorded component; it is a separate base from Latin panis bread."
+    }
+  ]
+}

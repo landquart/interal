@@ -1,0 +1,1004 @@
+{
+  "schema": "interal-stage44-glemm-local-recovery-receipt/1",
+  "scope": "Actual local scan of the previously supplied and exactly pinned GLeMM archive. Candidate retrieval only.",
+  "sourceRevision": "395020177a96a81177582fb59664509ff015f934",
+  "archiveSHA256": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40",
+  "scriptGitBlob": "86a58e03c6551b4484aea0717f88611ce27e0f32",
+  "scriptSHA256": "bae04addb5d4a245840341cba9c75e82a781b72dc527a512c016ca4ba5ade03b",
+  "queryGitBlob": "93328de6b388c1fd81063c37c654a5de54ffed35",
+  "querySHA256": "ee6b307b2b9142cb79654d788654f3eb06def2605260d862977464df11a6294e",
+  "completeAuditSHA256": "08676cd03147a4b29030f01bb0ce143a9cf5ce26dd01e9be66333c9c7323b16f",
+  "fullLocatorFileSHA256": "040084e7c79dee947e301e130cb8be4cc87717a1b1303db891ec6b04fc236a5e",
+  "locatorDigest": "58f2ace8772a6856fcff493418b611ac9e858cada1d9f2a5c42e45031b7d4b88",
+  "verifiedFiles": 12,
+  "physicalRows": 2802615,
+  "selectedRecords": 3606,
+  "sourceObservations": 7212,
+  "cases": 106,
+  "casesWithCandidates": 96,
+  "previousCasesWithCandidates": 83,
+  "newCasesWithCandidates": 13,
+  "automaticallyPromoted": 0,
+  "artifacts": [
+    {
+      "artifact": "GLeMM:deu:defs.tsv.bz2",
+      "language": "de",
+      "bytes": 1636674,
+      "records": 42438,
+      "selected": 49,
+      "sha256": "c22cb69cfdf677d78e25d806079f0768b65382e5d34ce9cce26e41811fc92f54"
+    },
+    {
+      "artifact": "GLeMM:deu:pairs.tsv.bz2",
+      "language": "de",
+      "bytes": 1067083,
+      "records": 136248,
+      "selected": 152,
+      "sha256": "2463ba12123fabb48542327ea241ca4bdb26a5acb1d6c864cac4e828eb7d8d40"
+    },
+    {
+      "artifact": "GLeMM:eng:defs.tsv.bz2",
+      "language": "en",
+      "bytes": 7094764,
+      "records": 271496,
+      "selected": 706,
+      "sha256": "8dc73d48dfe8f687c3686230371d0e3218719852f9e3f924cbe9bb6f8ba6a09e"
+    },
+    {
+      "artifact": "GLeMM:eng:pairs.tsv.bz2",
+      "language": "en",
+      "bytes": 5578736,
+      "records": 779170,
+      "selected": 1726,
+      "sha256": "67073ab267768413b9e407080743d4e4e2aa36fed932600fc18fcd80f35b15db"
+    },
+    {
+      "artifact": "GLeMM:esp:defs.tsv.bz2",
+      "language": "es",
+      "bytes": 666727,
+      "records": 19548,
+      "selected": 63,
+      "sha256": "388e44640608d0b7ca31bf08f6f1ec30fa5517864182e75efabdeabfc5d18266"
+    },
+    {
+      "artifact": "GLeMM:esp:pairs.tsv.bz2",
+      "language": "es",
+      "bytes": 537465,
+      "records": 70531,
+      "selected": 160,
+      "sha256": "033a3e8679e49d0788f39c10e7e1bc641250290a6fbae8877df0653f10b81754"
+    },
+    {
+      "artifact": "GLeMM:fra:defs.tsv.bz2",
+      "language": "fr",
+      "bytes": 2653817,
+      "records": 86526,
+      "selected": 106,
+      "sha256": "d18c771f78332d03c8e2717a7a140ed541462f57de3d1262e616e7c69d00a6b4"
+    },
+    {
+      "artifact": "GLeMM:fra:pairs.tsv.bz2",
+      "language": "fr",
+      "bytes": 1960093,
+      "records": 271343,
+      "selected": 262,
+      "sha256": "d88e7d532994f6b03f09e6dc2913c7a2ae92b91749e476c54b75074a69dfc8b2"
+    },
+    {
+      "artifact": "GLeMM:ita:defs.tsv.bz2",
+      "language": "it",
+      "bytes": 315630,
+      "records": 9569,
+      "selected": 23,
+      "sha256": "be2fac7b7be3147ce004be6cf5f8a26524983c6744e669f293b36f6007e85491"
+    },
+    {
+      "artifact": "GLeMM:ita:pairs.tsv.bz2",
+      "language": "it",
+      "bytes": 903092,
+      "records": 121400,
+      "selected": 140,
+      "sha256": "d536c3d310f95d367ac7446f5e7fb6a16c9e49c5d14f95bbc4094cdc8abf38cc"
+    },
+    {
+      "artifact": "GLeMM:rus:defs.tsv.bz2",
+      "language": "ru",
+      "bytes": 5082025,
+      "records": 261713,
+      "selected": 67,
+      "sha256": "45faa636451ec9021e96e3c281aafdb24eb0e03cf4d7051fbe69dc9b04da58e4"
+    },
+    {
+      "artifact": "GLeMM:rus:pairs.tsv.bz2",
+      "language": "ru",
+      "bytes": 4796104,
+      "records": 732633,
+      "selected": 152,
+      "sha256": "ceb1e57f137c808ba677dbe70115b36570a15109e8ba8e19b2b6e7a034f69f92"
+    }
+  ],
+  "caseSummaries": [
+    {
+      "id": "et32:case:001",
+      "language": "en",
+      "lemma": "son",
+      "candidateRecords": 63,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:002",
+      "language": "en",
+      "lemma": "sonnet",
+      "candidateRecords": 38,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:003",
+      "language": "en",
+      "lemma": "library",
+      "candidateRecords": 55,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:004",
+      "language": "en",
+      "lemma": "liberty",
+      "candidateRecords": 31,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:005",
+      "language": "en",
+      "lemma": "contact",
+      "candidateRecords": 112,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:006",
+      "language": "en",
+      "lemma": "contact",
+      "candidateRecords": 112,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:007",
+      "language": "en",
+      "lemma": "act",
+      "candidateRecords": 186,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:008",
+      "language": "en",
+      "lemma": "formic",
+      "candidateRecords": 16,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:009",
+      "language": "en",
+      "lemma": "formal",
+      "candidateRecords": 96,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:010",
+      "language": "en",
+      "lemma": "regal",
+      "candidateRecords": 34,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:011",
+      "language": "en",
+      "lemma": "regulate",
+      "candidateRecords": 142,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:012",
+      "language": "en",
+      "lemma": "deregulate",
+      "candidateRecords": 13,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:013",
+      "language": "en",
+      "lemma": "deregulation",
+      "candidateRecords": 16,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:014",
+      "language": "en",
+      "lemma": "animation",
+      "candidateRecords": 59,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:015",
+      "language": "en",
+      "lemma": "animator",
+      "candidateRecords": 14,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:016",
+      "language": "en",
+      "lemma": "animal",
+      "candidateRecords": 138,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:017",
+      "language": "en",
+      "lemma": "dent",
+      "candidateRecords": 30,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:018",
+      "language": "en",
+      "lemma": "dental",
+      "candidateRecords": 70,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:019",
+      "language": "en",
+      "lemma": "hand",
+      "candidateRecords": 523,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:020",
+      "language": "en",
+      "lemma": "glove",
+      "candidateRecords": 69,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:021",
+      "language": "en",
+      "lemma": "manual",
+      "candidateRecords": 61,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:022",
+      "language": "en",
+      "lemma": "manual",
+      "candidateRecords": 61,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:023",
+      "language": "de",
+      "lemma": "Sohn",
+      "candidateRecords": 18,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:024",
+      "language": "de",
+      "lemma": "Sonett",
+      "candidateRecords": 3,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:025",
+      "language": "de",
+      "lemma": "Sonde",
+      "candidateRecords": 7,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:026",
+      "language": "de",
+      "lemma": "Sonant",
+      "candidateRecords": 0,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:027",
+      "language": "de",
+      "lemma": "Salami",
+      "candidateRecords": 0,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:028",
+      "language": "de",
+      "lemma": "Salamander",
+      "candidateRecords": 0,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:029",
+      "language": "fr",
+      "lemma": "son",
+      "candidateRecords": 65,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:030",
+      "language": "fr",
+      "lemma": "sonore",
+      "candidateRecords": 28,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:031",
+      "language": "fr",
+      "lemma": "sonnet",
+      "candidateRecords": 3,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:032",
+      "language": "fr",
+      "lemma": "sonnerie",
+      "candidateRecords": 12,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:033",
+      "language": "fr",
+      "lemma": "sale",
+      "candidateRecords": 38,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:034",
+      "language": "fr",
+      "lemma": "saler",
+      "candidateRecords": 36,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:035",
+      "language": "fr",
+      "lemma": "salière",
+      "candidateRecords": 5,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:036",
+      "language": "es",
+      "lemma": "salir",
+      "candidateRecords": 20,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:037",
+      "language": "es",
+      "lemma": "salar",
+      "candidateRecords": 16,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:038",
+      "language": "es",
+      "lemma": "salero",
+      "candidateRecords": 7,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:039",
+      "language": "es",
+      "lemma": "son",
+      "candidateRecords": 4,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:040",
+      "language": "es",
+      "lemma": "ser",
+      "candidateRecords": 0,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:041",
+      "language": "es",
+      "lemma": "sonoro",
+      "candidateRecords": 9,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:042",
+      "language": "es",
+      "lemma": "soneto",
+      "candidateRecords": 8,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:043",
+      "language": "es",
+      "lemma": "libro",
+      "candidateRecords": 52,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:044",
+      "language": "es",
+      "lemma": "libertad",
+      "candidateRecords": 8,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:045",
+      "language": "es",
+      "lemma": "panorama",
+      "candidateRecords": 0,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:046",
+      "language": "es",
+      "lemma": "panadero",
+      "candidateRecords": 4,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:047",
+      "language": "es",
+      "lemma": "fórmico",
+      "candidateRecords": 0,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:048",
+      "language": "es",
+      "lemma": "formal",
+      "candidateRecords": 20,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:049",
+      "language": "it",
+      "lemma": "salire",
+      "candidateRecords": 9,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:050",
+      "language": "it",
+      "lemma": "salare",
+      "candidateRecords": 14,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:051",
+      "language": "it",
+      "lemma": "salame",
+      "candidateRecords": 8,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:052",
+      "language": "it",
+      "lemma": "sonno",
+      "candidateRecords": 5,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:053",
+      "language": "it",
+      "lemma": "sonoro",
+      "candidateRecords": 12,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:054",
+      "language": "it",
+      "lemma": "sonetto",
+      "candidateRecords": 10,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:055",
+      "language": "it",
+      "lemma": "panorama",
+      "candidateRecords": 5,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:056",
+      "language": "it",
+      "lemma": "panare",
+      "candidateRecords": 0,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:057",
+      "language": "it",
+      "lemma": "libro",
+      "candidateRecords": 42,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:058",
+      "language": "it",
+      "lemma": "libertà",
+      "candidateRecords": 23,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:059",
+      "language": "ru",
+      "lemma": "сон",
+      "candidateRecords": 43,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:060",
+      "language": "ru",
+      "lemma": "сонорный",
+      "candidateRecords": 0,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:061",
+      "language": "ru",
+      "lemma": "сонет",
+      "candidateRecords": 5,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:062",
+      "language": "ru",
+      "lemma": "сонант",
+      "candidateRecords": 3,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:063",
+      "language": "ru",
+      "lemma": "пан",
+      "candidateRecords": 29,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:064",
+      "language": "ru",
+      "lemma": "панировать",
+      "candidateRecords": 20,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:065",
+      "language": "de",
+      "lemma": "Sonntag",
+      "candidateRecords": 48,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:066",
+      "language": "de",
+      "lemma": "Formal",
+      "candidateRecords": 6,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:067",
+      "language": "de",
+      "lemma": "formal",
+      "candidateRecords": 6,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:068",
+      "language": "de",
+      "lemma": "Salafismus",
+      "candidateRecords": 9,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:069",
+      "language": "de",
+      "lemma": "Maniküre",
+      "candidateRecords": 3,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:070",
+      "language": "de",
+      "lemma": "Saline",
+      "candidateRecords": 0,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:071",
+      "language": "it",
+      "lemma": "salatura",
+      "candidateRecords": 2,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:072",
+      "language": "en",
+      "lemma": "manually",
+      "candidateRecords": 8,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:073",
+      "language": "ru",
+      "lemma": "паника",
+      "candidateRecords": 24,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:074",
+      "language": "ru",
+      "lemma": "салат",
+      "candidateRecords": 13,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:075",
+      "language": "ru",
+      "lemma": "салют",
+      "candidateRecords": 21,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:076",
+      "language": "en",
+      "lemma": "audit",
+      "candidateRecords": 50,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:077",
+      "language": "en",
+      "lemma": "audacious",
+      "candidateRecords": 13,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:078",
+      "language": "en",
+      "lemma": "mortal",
+      "candidateRecords": 57,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:079",
+      "language": "en",
+      "lemma": "morale",
+      "candidateRecords": 11,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:080",
+      "language": "de",
+      "lemma": "Pedal",
+      "candidateRecords": 0,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:081",
+      "language": "de",
+      "lemma": "Pädagogik",
+      "candidateRecords": 17,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:082",
+      "language": "fr",
+      "lemma": "fer",
+      "candidateRecords": 48,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:083",
+      "language": "fr",
+      "lemma": "fermer",
+      "candidateRecords": 59,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:084",
+      "language": "es",
+      "lemma": "fluir",
+      "candidateRecords": 12,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:085",
+      "language": "es",
+      "lemma": "flor",
+      "candidateRecords": 43,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:086",
+      "language": "it",
+      "lemma": "civile",
+      "candidateRecords": 18,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:087",
+      "language": "it",
+      "lemma": "civetta",
+      "candidateRecords": 12,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:088",
+      "language": "ru",
+      "lemma": "вокальный",
+      "candidateRecords": 16,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:089",
+      "language": "ru",
+      "lemma": "вокзал",
+      "candidateRecords": 13,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:090",
+      "language": "en",
+      "lemma": "free",
+      "candidateRecords": 163,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:091",
+      "language": "en",
+      "lemma": "death",
+      "candidateRecords": 135,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:092",
+      "language": "en",
+      "lemma": "bread",
+      "candidateRecords": 176,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "et32:case:093",
+      "language": "en",
+      "lemma": "pantry",
+      "candidateRecords": 18,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "fresh:en-audition",
+      "language": "en",
+      "lemma": "audition",
+      "candidateRecords": 30,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "fresh:en-formidable",
+      "language": "en",
+      "lemma": "formidable",
+      "candidateRecords": 18,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "fresh:de-regel",
+      "language": "de",
+      "lemma": "Regel",
+      "candidateRecords": 51,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "fresh:de-regal-right",
+      "language": "de",
+      "lemma": "Regal",
+      "candidateRecords": 39,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "fresh:de-regal-shelf",
+      "language": "de",
+      "lemma": "Regal",
+      "candidateRecords": 39,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "fresh:fr-regulier",
+      "language": "fr",
+      "lemma": "régulier",
+      "candidateRecords": 24,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "fresh:fr-ferme",
+      "language": "fr",
+      "lemma": "ferme",
+      "candidateRecords": 65,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "fresh:es-salario",
+      "language": "es",
+      "lemma": "salario",
+      "candidateRecords": 5,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "fresh:es-salto",
+      "language": "es",
+      "lemma": "salto",
+      "candidateRecords": 15,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "fresh:it-ferrato",
+      "language": "it",
+      "lemma": "ferrato",
+      "candidateRecords": 3,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "fresh:it-libello",
+      "language": "it",
+      "lemma": "libello",
+      "candidateRecords": 2,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "fresh:ru-regularnyi",
+      "language": "ru",
+      "lemma": "регулярный",
+      "candidateRecords": 17,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    },
+    {
+      "id": "fresh:ru-pandemiya",
+      "language": "ru",
+      "lemma": "пандемия",
+      "candidateRecords": 15,
+      "establishesCorrespondence": false,
+      "establishesMembership": false
+    }
+  ],
+  "byLanguage": {
+    "de": {
+      "queries": 17,
+      "covered": 12,
+      "candidateRecordAssociations": 246
+    },
+    "en": {
+      "queries": 33,
+      "covered": 33,
+      "candidateRecordAssociations": 2618
+    },
+    "es": {
+      "queries": 17,
+      "covered": 14,
+      "candidateRecordAssociations": 223
+    },
+    "fr": {
+      "queries": 11,
+      "covered": 11,
+      "candidateRecordAssociations": 383
+    },
+    "it": {
+      "queries": 15,
+      "covered": 14,
+      "candidateRecordAssociations": 165
+    },
+    "ru": {
+      "queries": 13,
+      "covered": 12,
+      "candidateRecordAssociations": 219
+    }
+  },
+  "productionChanged": false,
+  "independentTestUsed": false
+}

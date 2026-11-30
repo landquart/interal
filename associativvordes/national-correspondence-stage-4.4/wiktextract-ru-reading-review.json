@@ -1,0 +1,208 @@
+{
+  "schema": "interal-stage44-wiktextract-ru-reading-review/1",
+  "archiveSHA256": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+  "projectionSHA256": "3f1c448a1c696ef3363e685f6035fc9c5b6cd31c0c8cb05e875515b25725a597",
+  "scope": "Explicit editorial reading crosswalks based on observed exact Russian source glosses and existing 4.4 documentary readings; no correspondence status used as identity evidence.",
+  "reviewer": "Stage 4.4 source reading review",
+  "rows": [
+    {
+      "decisionId": "en-act",
+      "line": 31572,
+      "slot": 0,
+      "rawSHA256": "5aafab02671bbb1515c1bd33154ba84a84eb70803f27a2b43dab51a282f1c799",
+      "language": "en",
+      "lemma": "act",
+      "pos": "noun",
+      "definition": [
+        "дело, поступок, деяние, действие"
+      ],
+      "rationale": "The noun denotes a deed or action, matching the original exact deed reading; statute and theatrical readings excluded.",
+      "establishesMembership": false
+    },
+    {
+      "decisionId": "it-scrivere",
+      "line": 861313,
+      "slot": 0,
+      "rawSHA256": "275280843e04ae06b392ceec66d925747f363c7f92c510dd144f9d134d70b27c",
+      "language": "it",
+      "lemma": "scrivere",
+      "pos": "verb",
+      "definition": [
+        "писа́ть"
+      ],
+      "rationale": "The verb explicitly means to write.",
+      "establishesMembership": false
+    },
+    {
+      "decisionId": "ru-script",
+      "line": 254574,
+      "slot": 0,
+      "rawSHA256": "f46abaa42439d2e1ccf64c6194865156bbdecef6059d0b57f14887aa72c1b9c6",
+      "language": "ru",
+      "lemma": "скрипт",
+      "pos": "noun",
+      "definition": [
+        "прогр. последовательность команд, инструкций на сценарном языке, использующаяся для автоматизации рутинных задач, описания поведения персонажа в компьютерной игре и т. п."
+      ],
+      "rationale": "Programming command sequence matches the computer script reading; lecture and marketing senses excluded.",
+      "establishesMembership": false
+    },
+    {
+      "decisionId": "en-solve",
+      "line": 552887,
+      "slot": 0,
+      "rawSHA256": "9e9fc8c9f17f41f39730c6370f0c7e8f1fa9c6498c61a17f24aa2e01b712bb8d",
+      "language": "en",
+      "lemma": "solve",
+      "pos": "verb",
+      "definition": [
+        "решать, разрешать (задачу, проблему и т. п.)"
+      ],
+      "rationale": "Resolving a task or problem is the exact solve reading, separate from dissolution and debt payment.",
+      "establishesMembership": false
+    },
+    {
+      "decisionId": "en-dental",
+      "line": 2154724,
+      "slot": 0,
+      "rawSHA256": "d51bd74ef146f89d965cd93e34175ab0193b2eb6e10686daa047ad58cf8033ca",
+      "language": "en",
+      "lemma": "dental",
+      "pos": "adj",
+      "definition": [
+        "зубной"
+      ],
+      "rationale": "The adjective pertains to teeth; the dental practice reading is separate.",
+      "establishesMembership": false
+    },
+    {
+      "decisionId": "en-position",
+      "line": 3475,
+      "slot": 0,
+      "rawSHA256": "122b7421f7b6e894bf44aa52ed7f250bff9c8aa79e2901e379d6f086f5ceb36e",
+      "language": "en",
+      "lemma": "position",
+      "pos": "noun",
+      "definition": [
+        "положение, местоположение; место; позиция, расположение"
+      ],
+      "rationale": "Physical location or placement matches the reviewed noun reading.",
+      "establishesMembership": false
+    },
+    {
+      "decisionId": "fr-reglement-payment",
+      "line": 661275,
+      "slot": 3,
+      "rawSHA256": "a488a3598b5e36eb5bc9d3f97572d0cebe9982e95046ccae587ed286ee15f55f",
+      "language": "fr",
+      "lemma": "règlement",
+      "pos": "noun",
+      "definition": [
+        "расчёт; плата (в окончательный расчёт)"
+      ],
+      "rationale": "Final settlement or payment of an account is the explicitly separate payment reading.",
+      "establishesMembership": false
+    },
+    {
+      "decisionId": "en-vamp",
+      "line": 2122960,
+      "slot": 0,
+      "rawSHA256": "b6f85877dc88d392d0cd9a89c72be759a404d3fee1d3097e1305d03680b4df2e",
+      "language": "en",
+      "lemma": "vamp",
+      "pos": "noun",
+      "definition": [
+        "передок (ботинка); союзка"
+      ],
+      "rationale": "The front upper of a shoe matches the reviewed shoe component; the femme fatale and verb homographs are separate.",
+      "establishesMembership": false
+    },
+    {
+      "decisionId": "fr-ment-manner",
+      "line": 112148,
+      "slot": 0,
+      "rawSHA256": "c5d134f74a3726109fe6f17d1c728437ffeb75c122b6def4b95ec95685e2afa4",
+      "language": "fr",
+      "lemma": "heureusement",
+      "pos": "adv",
+      "definition": [
+        "по счастью, к счастью"
+      ],
+      "rationale": "The fortunately reading is exact; the successfully reading is not transferred.",
+      "establishesMembership": false
+    },
+    {
+      "decisionId": "fresh:de-regel",
+      "line": 64777,
+      "slot": 0,
+      "rawSHA256": "2ace320980d39b173132a9c4d8e7189745a4f486c8efafe1424a6bb0b70d8c0c",
+      "language": "de",
+      "lemma": "Regel",
+      "pos": "noun",
+      "definition": [
+        "правило, предписание"
+      ],
+      "rationale": "Rule or prescription matches the reviewed rule reading; other numbered readings are excluded.",
+      "establishesMembership": false
+    },
+    {
+      "decisionId": "fresh:fr-regulier",
+      "line": 1127756,
+      "slot": 2,
+      "rawSHA256": "31a8ae3036cc825e8f8be2c7bb756608957cafd51579ba810ada5e28744e6426",
+      "language": "fr",
+      "lemma": "régulier",
+      "pos": "adj",
+      "definition": [
+        "правильный, соответствующий правилам; законный"
+      ],
+      "rationale": "The sense explicitly says conforming to rules; periodicity and other readings are not transferred.",
+      "establishesMembership": false
+    },
+    {
+      "decisionId": "fresh:fr-ferme",
+      "line": 77570,
+      "slot": 0,
+      "rawSHA256": "23b586ffeb0c5383bd88c66b68acf03468149b6f08705ab1acc9cab83fef7004",
+      "language": "fr",
+      "lemma": "ferme",
+      "pos": "adj",
+      "definition": [
+        "твёрдый, прочный, крепкий"
+      ],
+      "rationale": "Firm, solid adjective matches; the farm noun and other homographs are excluded.",
+      "establishesMembership": false
+    },
+    {
+      "decisionId": "fresh:es-salto",
+      "line": 141071,
+      "slot": 0,
+      "rawSHA256": "08f4ce5d0b3cfbd0b58861a93f2733f67651da5643d7395f3e4f0fa9795e1d41",
+      "language": "es",
+      "lemma": "salto",
+      "pos": "noun",
+      "definition": [
+        "прыжок; скачок"
+      ],
+      "rationale": "Jump or leap is the reviewed action noun reading, not the other numbered meanings.",
+      "establishesMembership": false
+    },
+    {
+      "decisionId": "fresh:ru-pandemiya",
+      "line": 232031,
+      "slot": 0,
+      "rawSHA256": "a24e858ace2091a63eee8adc5af0c529022ee6e7955d604eaf59c93468ce7371",
+      "language": "ru",
+      "lemma": "пандемия",
+      "pos": "noun",
+      "definition": [
+        "мед. эпидемия, охватывающая население целой области, значительной части страны или ряда стран"
+      ],
+      "rationale": "The medical sense describes a geographically widespread epidemic. This does not equate its Greek morphological branch with the bread family.",
+      "establishesMembership": false
+    }
+  ],
+  "canonicalHeadsCreated": 0,
+  "productionChanged": false,
+  "independentTestUsed": false
+}

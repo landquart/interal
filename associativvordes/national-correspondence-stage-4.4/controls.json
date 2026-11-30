@@ -1,0 +1,30 @@
+{
+  "version": "interal-national-correspondence-controls/1",
+  "purpose": "Development diagnostics from the methodology controls, independently cited dictionary readings, and already open stage 3.2 development records. No held-out cases.",
+  "cases": [
+    {"id":"en-script","expected":"confirmed","span":[0,6],"classes":["supine"]},
+    {"id":"es-escrito","expected":"confirmed","span":[0,6],"classes":["supine","cluster","prothesis"]},
+    {"id":"it-scrivere","expected":"confirmed","span":[0,5],"classes":["consonant"]},
+    {"id":"de-skript","expected":"confirmed","span":[0,6],"classes":["supine","orthography"]},
+    {"id":"ru-script","expected":"confirmed","span":[0,6],"classes":["supine","orthography"]},
+    {"id":"es-reglar","expected":"confirmed","span":[0,4],"classes":["vowel_loss"]},
+    {"id":"it-regolare","expected":"confirmed","span":[0,5],"classes":["vowel_alternation"]},
+    {"id":"fr-reglement","expected":"confirmed","span":[0,4],"classes":["vowel_loss","vowel_alternation"]},
+    {"id":"en-solve","expected":"confirmed","span":[0,4],"classes":["orthography"]},
+    {"id":"en-act","expected":"confirmed","span":[0,3],"classes":["short","supine","cluster"],"developmentId":"et32:case:007"},
+    {"id":"en-dental","expected":"confirmed","span":[0,4],"classes":["exact","homonym"],"developmentId":"et32:case:018"},
+    {"id":"en-structure","expected":"confirmed","span":[0,6],"classes":["exception","supine"]},
+    {"id":"en-position","expected":"confirmed","span":[0,5],"classes":["exception"]},
+    {"id":"fr-interstellaire","expected":"confirmed","span":[0,5],"classes":["preposition","exact"]},
+    {"id":"fr-ment-result","expected":"confirmed","span":[5,9],"classes":["affix","exact"]},
+    {"id":"es-reja","expected":"deformed","classes":["deformation"]},
+    {"id":"en-pioneer","expected":"deformed","classes":["deformation","short"]},
+    {"id":"en-vamp","expected":"deformed","classes":["deformation","short"]},
+    {"id":"en-dent-indent","expected":"accidental","classes":["exact","homonym"],"developmentId":"et32:case:017"},
+    {"id":"fr-regule-metal","expected":"different_branch","classes":["homonym"]},
+    {"id":"fr-ment-manner","expected":"different_branch","classes":["affix","exact"]},
+    {"id":"fr-reglement-payment","expected":null,"classes":["unresolved","homonym"]},
+    {"id":"it-regol-unreviewed","expected":null,"classes":["unresolved"]},
+    {"id":"en-script-generic","expected":null,"classes":["unreviewed","homonym","supine"]}
+  ]
+}

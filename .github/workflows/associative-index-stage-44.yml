@@ -1,0 +1,217 @@
+name: Associative index national correspondences
+on:
+  push:
+    branches:
+      - 'audit/associative-index-stage-4.4-*'
+  pull_request:
+    branches:
+      - audit/associative-index-stage-4.3-20261130
+    paths:
+      - 'associativvordes/national-correspondence-stage-4.4/**'
+      - 'audit/associative-index-stage-4.4/**'
+      - '.github/workflows/associative-index-stage-44.yml'
+permissions:
+  contents: read
+jobs:
+  national-correspondences:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            associativvordes/national-correspondence-stage-4.4
+            associativvordes/js
+            associativvordes/historical-analysis-stage-4.3
+            associativvordes/lexical-identity-stage-4.2
+            associativvordes/root-selection-stage-4.1
+            associativvordes/evidence_graph/fixtures
+            associativvordes/experimental-stage-3.2/reviewed-cases.json
+            associativvordes/evaluation-stage-3.3
+            audit/associative-index-stage-4.2/manual-cross-source-receipt.json
+            audit/associative-index-stage-4.4/wiktextract-ru-recovery-receipt.json
+            audit/associative-index-stage-4.4/glemm-archive-recovery-receipt.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay development diagnostics at the exact revision
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          node --test associativvordes/national-correspondence-stage-4.4/registry.test.mjs associativvordes/historical-analysis-stage-4.3/graph.test.mjs
+          node associativvordes/national-correspondence-stage-4.4/benchmark.mjs
+          node associativvordes/national-correspondence-stage-4.4/development-audit.mjs
+          node --test associativvordes/national-correspondence-stage-4.4/expanded-development.test.mjs associativvordes/national-correspondence-stage-4.4/documented-alignment.test.mjs associativvordes/national-correspondence-stage-4.4/unified-registry.test.mjs
+          node associativvordes/national-correspondence-stage-4.4/expanded-development.mjs "$RUNNER_TEMP/stage44-expanded-results.json"
+          node associativvordes/national-correspondence-stage-4.4/unified-registry.mjs "$RUNNER_TEMP/stage44-unified-results.json"
+          node --test associativvordes/national-correspondence-stage-4.4/fresh-development.test.mjs
+          node associativvordes/national-correspondence-stage-4.4/fresh-development.mjs "$RUNNER_TEMP/stage44-fresh-results.json"
+          node --test associativvordes/national-correspondence-stage-4.4/complete-registry.test.mjs
+          node associativvordes/national-correspondence-stage-4.4/complete-registry.mjs "$RUNNER_TEMP/stage44-complete-registry.json"
+          node --test associativvordes/national-correspondence-stage-4.4/archived-identity-bridge.test.mjs
+          node associativvordes/national-correspondence-stage-4.4/archived-identity-bridge.mjs "$RUNNER_TEMP/stage44-archived-bridge.json"
+          node --test associativvordes/national-correspondence-stage-4.4/correspondence-engine.test.mjs associativvordes/national-correspondence-stage-4.4/glemm-locator-index.test.mjs associativvordes/national-correspondence-stage-4.4/wiktextract-recovery.test.mjs
+          (cd associativvordes/evaluation-stage-3.3 && python3 -B -m unittest test_reference)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage44-expanded-results-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/stage44-expanded-results.json
+            ${{ runner.temp }}/stage44-unified-results.json
+            ${{ runner.temp }}/stage44-fresh-results.json
+            ${{ runner.temp }}/stage44-complete-registry.json
+            ${{ runner.temp }}/stage44-archived-bridge.json
+          if-no-files-found: warn
+  pinned-source-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            associativvordes/national-correspondence-stage-4.4
+            associativvordes/js
+            associativvordes/historical-analysis-stage-4.3
+            associativvordes/lexical-identity-stage-4.2
+            associativvordes/root-selection-stage-4.1
+            associativvordes/experimental-stage-3.2/reviewed-cases.json
+            associativvordes/evaluation-stage-3.3
+            audit/associative-index-stage-4.2/manual-cross-source-receipt.json
+            audit/associative-index-stage-4.4/wiktextract-ru-recovery-receipt.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire the previously locked public source bytes
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/etymdb" "$RUNNER_TEMP/vasmer"
+          for name in etymdb_values.csv etymdb_links_index.csv etymdb_links_info.csv; do
+            curl --fail --location --retry 2 -o "$RUNNER_TEMP/etymdb/$name" "https://raw.githubusercontent.com/clefourrier/EtymDB/878e5a55627048c6ed414a7b23739fe2385bd723/data/split_etymdb/$name"
+          done
+          curl --fail --location --retry 2 -o "$RUNNER_TEMP/vasmer/articles.csv" "https://raw.githubusercontent.com/tamila-krashtan/vasmer/e69d552f2f2cfac393a51fa4655e48a4191f7290/articles.csv"
+      - name: Rebuild locked corpus and replay all 93 permitted queries
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -o pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          node associativvordes/lexical-identity-stage-4.2/stream-index.mjs build etymdbRoot="$RUNNER_TEMP/etymdb" vasmerRoot="$RUNNER_TEMP/vasmer" output="$RUNNER_TEMP/stage44.sqlite" | tee "$RUNNER_TEMP/stage44-corpus-receipt.json"
+          python3 -c 'import json,sys;json.dump({"sources":[{"id":"locked-etymdb-vasmer","kind":"corpus","path":sys.argv[1]},{"id":"original-wiktextract","kind":"corpus","unavailableReason":"Original pinned archive not exposed to this runner"},{"id":"original-glemm","kind":"glemm","unavailableReason":"Pinned offline archive not exposed to this runner"},{"id":"morphynet-uder","kind":"morphology","unavailableReason":"Pinned external morphology partitions not materialized in this runner"}]},open(sys.argv[2],"w"))' "$RUNNER_TEMP/stage44.sqlite" "$RUNNER_TEMP/stage44-sources.json"
+          node associativvordes/national-correspondence-stage-4.4/source-probe.mjs "$RUNNER_TEMP/stage44-sources.json" "$RUNNER_TEMP/stage44-source-probe.json"
+          node --test associativvordes/national-correspondence-stage-4.4/native-discovery.test.mjs associativvordes/national-correspondence-stage-4.4/projection-search.test.mjs
+          node associativvordes/national-correspondence-stage-4.4/native-discovery.mjs "$RUNNER_TEMP/stage44.sqlite" "$RUNNER_TEMP/stage44-native-discovery.json"
+          node associativvordes/national-correspondence-stage-4.4/native-candidate-audit.mjs "$RUNNER_TEMP/stage44-native-discovery.json" "$RUNNER_TEMP/stage44-native-candidate-audit.json"
+          node associativvordes/national-correspondence-stage-4.4/correspondence-engine.mjs "$RUNNER_TEMP/stage44-integrated-engine.json" "$RUNNER_TEMP/stage44-native-discovery.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage44-source-receipt-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/stage44-corpus-receipt.json
+            ${{ runner.temp }}/stage44-source-probe.json
+            ${{ runner.temp }}/stage44-native-discovery.json
+            ${{ runner.temp }}/stage44-native-candidate-audit.json
+            ${{ runner.temp }}/stage44-integrated-engine.json
+          if-no-files-found: warn
+  pinned-morphology-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            associativvordes/national-correspondence-stage-4.4
+            associativvordes/lexical-identity-stage-4.2
+            associativvordes/historical-analysis-stage-4.3
+            associativvordes/importers
+            associativvordes/experimental-stage-3.2/reviewed-cases.json
+            data/morphology-evidence/sources
+            audit/associative-external-preparation/import-validation
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch and verify the exact locked morphology partitions
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          for partition in uder morphynet-deu morphynet-eng morphynet-fra morphynet-ita morphynet-rus morphynet-spa; do
+            python3 associativvordes/importers/fetch_sources.py --lock "data/morphology-evidence/sources/locks/$partition.json" --raw-root "$RUNNER_TEMP/stage44-morph-raw"
+          done
+      - name: Project all locked morphology rows and replay development candidates
+        run: |
+          set -euo pipefail
+          python3 associativvordes/historical-analysis-stage-4.3/source-morphology.py "$RUNNER_TEMP/stage44-morph-raw" "$RUNNER_TEMP/stage44-morph-selected.ndjson" > "$RUNNER_TEMP/stage44-morph-receipt.json"
+          node associativvordes/national-correspondence-stage-4.4/morphology-replay.mjs "$RUNNER_TEMP/stage44-morph-selected.ndjson" "$RUNNER_TEMP/stage44-morph-receipt.json" "$RUNNER_TEMP/stage44-morphology-results.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage44-morphology-receipt-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/stage44-morph-receipt.json
+            ${{ runner.temp }}/stage44-morphology-results.json
+          if-no-files-found: warn
+  glemm-source-recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: |
+            associativvordes/national-correspondence-stage-4.4
+            associativvordes/lexical-identity-stage-4.2
+            associativvordes/historical-analysis-stage-4.3
+            associativvordes/importers
+            associativvordes/experimental-stage-3.2/reviewed-cases.json
+            data/morphology-evidence/sources
+            audit/associative-index-stage-4.3/source-replay-receipt.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover original GLeMM source or record explicit acquisition blocker
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/glemm-raw"
+          python3 -m py_compile associativvordes/national-correspondence-stage-4.4/glemm-replay.py
+          if timeout 100 bash -c 'set -e; for lang in deu eng esp fra ita rus; do python3 associativvordes/importers/fetch_sources.py --lock "data/morphology-evidence/sources/locks/glemm-$lang.json" --raw-root "$1"; done' _ "$RUNNER_TEMP/glemm-raw" > "$RUNNER_TEMP/glemm-acquisition.log" 2>&1; then
+            echo "GLeMM acquisition verified"
+          elif timeout 90 python3 associativvordes/importers/fetch_glemm_git.py --raw-root "$RUNNER_TEMP/glemm-raw" >> "$RUNNER_TEMP/glemm-acquisition.log" 2>&1; then
+            echo "GLeMM acquisition verified by Git"
+          else
+            echo '{"status":"unavailable","reason":"Exact pinned direct and official Git acquisition did not complete within CI budget; previous 4.3 verified receipt preserved","replayed":false}' > "$RUNNER_TEMP/stage44-glemm-status.json"
+            cat "$RUNNER_TEMP/stage44-glemm-status.json"
+            exit 0
+          fi
+          python3 associativvordes/national-correspondence-stage-4.4/glemm-replay.py "$RUNNER_TEMP/glemm-raw" "$RUNNER_TEMP/stage44-glemm-selected.ndjson" > "$RUNNER_TEMP/stage44-glemm-receipt.json"
+          node associativvordes/national-correspondence-stage-4.4/morphology-replay.mjs "$RUNNER_TEMP/stage44-glemm-selected.ndjson" "$RUNNER_TEMP/stage44-glemm-receipt.json" "$RUNNER_TEMP/stage44-glemm-results.json"
+          echo '{"status":"verified","replayed":true}' > "$RUNNER_TEMP/stage44-glemm-status.json"
+          cat "$RUNNER_TEMP/stage44-glemm-status.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage44-glemm-recovery-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/stage44-glemm-status.json
+            ${{ runner.temp }}/stage44-glemm-receipt.json
+            ${{ runner.temp }}/stage44-glemm-results.json
+            ${{ runner.temp }}/glemm-acquisition.log
+          if-no-files-found: warn

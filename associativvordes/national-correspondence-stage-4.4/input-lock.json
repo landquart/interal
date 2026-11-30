@@ -1,0 +1,69 @@
+{
+  "schema": "interal-national-correspondence-input-lock/1",
+  "parentCommit": "e6e6b360243487a8e5c827ffccd624e140efc21e",
+  "productionBaselineCommit": "e924caed1e6944ef286ecb15d41b916214033267",
+  "scope": "development_only",
+  "inputs": [
+    {
+      "path": "associativvordes/historical-analysis-stage-4.3/reviewed-graph.json",
+      "sha256": "84d0f52ad62fe93b82df1b0c138153b75b4b0cf65448d7600cc876eeeaebf560"
+    },
+    {
+      "path": "associativvordes/root-selection-stage-4.1/catalogue.json",
+      "sha256": "d9c76aa01c5b9c3e401159ba25bfb211b7c5a452b9fa97b38dba789bf270d86b"
+    },
+    {
+      "path": "associativvordes/lexical-identity-stage-4.2/input-lock.json",
+      "sha256": "5c86faddb74dc346fe129abcb214f59435d8348de36a3c40d4ebb7dd0d6a4ae6"
+    },
+    {
+      "path": "associativvordes/experimental-stage-3.2/reviewed-cases.json",
+      "sha256": "8b2467c31606da67a21552f281cd71191c75bae055f498d9031c9f3bb7020035"
+    },
+    {
+      "path": "associativvordes/evaluation-stage-3.3/reference.py",
+      "sha256": "96daa0b5ec95d15a76aae5f20eefaff9e8bdf9468244cb4b405f135c94e34e3e"
+    },
+    {
+      "path": "associativvordes/js/root-matcher.js",
+      "sha256": "25caa0174273e252b7b371e25cddf269872c8b728d1fd10e5e09cb3509884728"
+    },
+    {
+      "path": "associativvordes/js/associative-family-registry.js",
+      "sha256": "64e1849c5798d0798421eedcd959481b17d8dc98855bbff3bb6cd19ba975c313"
+    },
+    {
+      "path": "associativvordes/js/search-normalizer.js",
+      "sha256": "1a1347389cc6a855d6bda2c83e00fce0ae171991e8b5e3a6b95b124b5de96587"
+    },
+    {
+      "path": "associativvordes/js/affix-search-config.js",
+      "sha256": "ca1b6d3b4a025c0557aaab51eaa247aae018df00c3ea3ebdcb7029d3a16d6c59"
+    },
+    {
+      "path": "associativvordes/national-correspondence-stage-4.4/controls.json",
+      "sha256": "1001e1cc3441eaeffa8e5c95f32c9ad399554d4924171d13b67e62517373be49"
+    },
+    {
+      "path": "associativvordes/national-correspondence-stage-4.4/review-data.json",
+      "sha256": "7d7ff487c6a3670fa8f03e068bc55f23f116740a0fa723d7f6f0f20328112160"
+    }
+  ],
+  "referenceMaterials": [
+    {
+      "type": "user_methodology",
+      "location": "Interal project, paragraphs 253–268 and affix definitions",
+      "sha256": "2870f54af9ace3200707fa967fe99b040da825e9eb5dbbeeb6db15b5022a3d4c"
+    },
+    {
+      "type": "user_project_instructions",
+      "location": "Interal project",
+      "sha256": "39d4e4e98f31b78c684debc3c21ce83e29e9a79f20676515b1c04dfc80250751"
+    }
+  ],
+  "externalArticles": {
+    "binding": "review-data.json: sources",
+    "commitment": "hash of reviewed evidence excerpt metadata, not remote website bytes",
+    "liveRequestsDuringReplay": false
+  }
+}

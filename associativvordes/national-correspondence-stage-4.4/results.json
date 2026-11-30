@@ -1,0 +1,4031 @@
+{
+  "schema": "interal-national-correspondence-diagnostics/1",
+  "controlsVersion": "interal-national-correspondence-controls/1",
+  "reviewVersion": "stage44-reviews-v1",
+  "baselineCommit": "e924caed1e6944ef286ecb15d41b916214033267",
+  "inputLockDigest": "e600349a5b5883bfd385768828952998889a1aacc1d5653e1011beb1c5ba326b",
+  "controlDigest": "98ff5d52a26ade91dd45f18ce2297bb00fc558b5fbb0664a1dd0fb70c6d0f7ce",
+  "developmentDigest": "e1e0f43f653717b9db7e92ba0061e41930870c54",
+  "graphFingerprint": "629d305a94eb6d8555dc1a13e2c0d5ac9901a26774ed3b8afdca49f9a72e66ed",
+  "registryFingerprint": "fe130109d6bd9df67aac97b1e25fc2d6807e421d669a75d75a036967d32664ce",
+  "scope": "development_only",
+  "coverage": {
+    "allomorphInventory": "unknown",
+    "caseFrame": "fixed_documentary_diagnostics",
+    "heldOutRead": false,
+    "expectedDistinctReviewedForms": 15,
+    "acceptedDistinctReviewedForms": 15
+  },
+  "overall": {
+    "labeled": 21,
+    "unknown": 3,
+    "methods": {
+      "legacy": {
+        "TP": 5,
+        "FP": 2,
+        "FN": 10,
+        "TN": 4,
+        "precision": 0.7142857142857143,
+        "recall": 0.3333333333333333,
+        "F1": 0.45454545454545453,
+        "jaccard": 0.29411764705882354,
+        "specificity": 0.6666666666666666,
+        "FPR": 0.3333333333333333,
+        "balanced_accuracy": 0.5,
+        "localization": {
+          "exact": 5,
+          "referenceSpans": 15
+        },
+        "deformedAccepted": {
+          "count": 0,
+          "denominator": 3
+        }
+      },
+      "formal": {
+        "TP": 11,
+        "FP": 3,
+        "FN": 4,
+        "TN": 3,
+        "precision": 0.7857142857142857,
+        "recall": 0.7333333333333333,
+        "F1": 0.7586206896551724,
+        "jaccard": 0.6111111111111112,
+        "specificity": 0.5,
+        "FPR": 0.5,
+        "balanced_accuracy": 0.6166666666666667,
+        "localization": {
+          "exact": 9,
+          "referenceSpans": 15
+        },
+        "deformedAccepted": {
+          "count": 0,
+          "denominator": 3
+        }
+      },
+      "morphology": {
+        "TP": 15,
+        "FP": 1,
+        "FN": 0,
+        "TN": 5,
+        "precision": 0.9375,
+        "recall": 1,
+        "F1": 0.967741935483871,
+        "jaccard": 0.9375,
+        "specificity": 0.8333333333333334,
+        "FPR": 0.16666666666666666,
+        "balanced_accuracy": 0.9166666666666667,
+        "localization": {
+          "exact": 15,
+          "referenceSpans": 15
+        },
+        "deformedAccepted": {
+          "count": 0,
+          "denominator": 3
+        }
+      },
+      "historical": {
+        "TP": 15,
+        "FP": 3,
+        "FN": 0,
+        "TN": 3,
+        "precision": 0.8333333333333334,
+        "recall": 1,
+        "F1": 0.9090909090909091,
+        "jaccard": 0.8333333333333334,
+        "specificity": 0.5,
+        "FPR": 0.5,
+        "balanced_accuracy": 0.75,
+        "localization": null,
+        "deformedAccepted": {
+          "count": 3,
+          "denominator": 3
+        }
+      },
+      "hybrid": {
+        "TP": 15,
+        "FP": 0,
+        "FN": 0,
+        "TN": 6,
+        "precision": 1,
+        "recall": 1,
+        "F1": 1,
+        "jaccard": 1,
+        "specificity": 1,
+        "FPR": 0,
+        "balanced_accuracy": 1,
+        "localization": {
+          "exact": 15,
+          "referenceSpans": 15
+        },
+        "deformedAccepted": {
+          "count": 0,
+          "denominator": 3
+        }
+      }
+    }
+  },
+  "byLanguage": {
+    "en": {
+      "labeled": 9,
+      "unknown": 1,
+      "methods": {
+        "legacy": {
+          "TP": 3,
+          "FP": 1,
+          "FN": 3,
+          "TN": 2,
+          "precision": 0.75,
+          "recall": 0.5,
+          "F1": 0.6,
+          "jaccard": 0.42857142857142855,
+          "specificity": 0.6666666666666666,
+          "FPR": 0.3333333333333333,
+          "balanced_accuracy": 0.5833333333333333,
+          "localization": {
+            "exact": 3,
+            "referenceSpans": 6
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 2
+          }
+        },
+        "formal": {
+          "TP": 5,
+          "FP": 1,
+          "FN": 1,
+          "TN": 2,
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "F1": 0.8333333333333334,
+          "jaccard": 0.7142857142857143,
+          "specificity": 0.6666666666666666,
+          "FPR": 0.3333333333333333,
+          "balanced_accuracy": 0.75,
+          "localization": {
+            "exact": 4,
+            "referenceSpans": 6
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 2
+          }
+        },
+        "morphology": {
+          "TP": 6,
+          "FP": 0,
+          "FN": 0,
+          "TN": 3,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": 1,
+          "localization": {
+            "exact": 6,
+            "referenceSpans": 6
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 2
+          }
+        },
+        "historical": {
+          "TP": 6,
+          "FP": 2,
+          "FN": 0,
+          "TN": 1,
+          "precision": 0.75,
+          "recall": 1,
+          "F1": 0.8571428571428571,
+          "jaccard": 0.75,
+          "specificity": 0.3333333333333333,
+          "FPR": 0.6666666666666666,
+          "balanced_accuracy": 0.6666666666666666,
+          "localization": null,
+          "deformedAccepted": {
+            "count": 2,
+            "denominator": 2
+          }
+        },
+        "hybrid": {
+          "TP": 6,
+          "FP": 0,
+          "FN": 0,
+          "TN": 3,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": 1,
+          "localization": {
+            "exact": 6,
+            "referenceSpans": 6
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 2
+          }
+        }
+      }
+    },
+    "de": {
+      "labeled": 1,
+      "unknown": 0,
+      "methods": {
+        "legacy": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 1,
+          "TN": 0,
+          "precision": null,
+          "recall": 0,
+          "F1": 0,
+          "jaccard": 0,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "formal": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 1,
+          "TN": 0,
+          "precision": null,
+          "recall": 0,
+          "F1": 0,
+          "jaccard": 0,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "morphology": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "historical": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": null,
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "hybrid": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        }
+      }
+    },
+    "fr": {
+      "labeled": 5,
+      "unknown": 1,
+      "methods": {
+        "legacy": {
+          "TP": 1,
+          "FP": 1,
+          "FN": 2,
+          "TN": 1,
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "F1": 0.4,
+          "jaccard": 0.25,
+          "specificity": 0.5,
+          "FPR": 0.5,
+          "balanced_accuracy": 0.41666666666666663,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 3
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "formal": {
+          "TP": 2,
+          "FP": 2,
+          "FN": 1,
+          "TN": 0,
+          "precision": 0.5,
+          "recall": 0.6666666666666666,
+          "F1": 0.5714285714285714,
+          "jaccard": 0.4,
+          "specificity": 0,
+          "FPR": 1,
+          "balanced_accuracy": 0.3333333333333333,
+          "localization": {
+            "exact": 2,
+            "referenceSpans": 3
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "morphology": {
+          "TP": 3,
+          "FP": 1,
+          "FN": 0,
+          "TN": 1,
+          "precision": 0.75,
+          "recall": 1,
+          "F1": 0.8571428571428571,
+          "jaccard": 0.75,
+          "specificity": 0.5,
+          "FPR": 0.5,
+          "balanced_accuracy": 0.75,
+          "localization": {
+            "exact": 3,
+            "referenceSpans": 3
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "historical": {
+          "TP": 3,
+          "FP": 0,
+          "FN": 0,
+          "TN": 2,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": 1,
+          "localization": null,
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "hybrid": {
+          "TP": 3,
+          "FP": 0,
+          "FN": 0,
+          "TN": 2,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": 1,
+          "localization": {
+            "exact": 3,
+            "referenceSpans": 3
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        }
+      }
+    },
+    "es": {
+      "labeled": 3,
+      "unknown": 0,
+      "methods": {
+        "legacy": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 2,
+          "TN": 1,
+          "precision": null,
+          "recall": 0,
+          "F1": 0,
+          "jaccard": 0,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": 0.5,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 1
+          }
+        },
+        "formal": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 1,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": 1,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 1
+          }
+        },
+        "morphology": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 1,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": 1,
+          "localization": {
+            "exact": 2,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 1
+          }
+        },
+        "historical": {
+          "TP": 2,
+          "FP": 1,
+          "FN": 0,
+          "TN": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1,
+          "F1": 0.8,
+          "jaccard": 0.6666666666666666,
+          "specificity": 0,
+          "FPR": 1,
+          "balanced_accuracy": 0.5,
+          "localization": null,
+          "deformedAccepted": {
+            "count": 1,
+            "denominator": 1
+          }
+        },
+        "hybrid": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 1,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": 1,
+          "localization": {
+            "exact": 2,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 1
+          }
+        }
+      }
+    },
+    "it": {
+      "labeled": 2,
+      "unknown": 1,
+      "methods": {
+        "legacy": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 1,
+          "TN": 0,
+          "precision": 1,
+          "recall": 0.5,
+          "F1": 0.6666666666666666,
+          "jaccard": 0.5,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "formal": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 2,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "morphology": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 2,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "historical": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": null,
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "hybrid": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 2,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        }
+      }
+    },
+    "ru": {
+      "labeled": 1,
+      "unknown": 0,
+      "methods": {
+        "legacy": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 1,
+          "TN": 0,
+          "precision": null,
+          "recall": 0,
+          "F1": 0,
+          "jaccard": 0,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "formal": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 1,
+          "TN": 0,
+          "precision": null,
+          "recall": 0,
+          "F1": 0,
+          "jaccard": 0,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "morphology": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "historical": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": null,
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "hybrid": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        }
+      }
+    }
+  },
+  "byClass": {
+    "affix": {
+      "labeled": 2,
+      "unknown": 0,
+      "methods": {
+        "legacy": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 1,
+          "TN": 1,
+          "precision": null,
+          "recall": 0,
+          "F1": 0,
+          "jaccard": 0,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": 0.5,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "formal": {
+          "TP": 1,
+          "FP": 1,
+          "FN": 0,
+          "TN": 0,
+          "precision": 0.5,
+          "recall": 1,
+          "F1": 0.6666666666666666,
+          "jaccard": 0.5,
+          "specificity": 0,
+          "FPR": 1,
+          "balanced_accuracy": 0.5,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "morphology": {
+          "TP": 1,
+          "FP": 1,
+          "FN": 0,
+          "TN": 0,
+          "precision": 0.5,
+          "recall": 1,
+          "F1": 0.6666666666666666,
+          "jaccard": 0.5,
+          "specificity": 0,
+          "FPR": 1,
+          "balanced_accuracy": 0.5,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "historical": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 1,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": 1,
+          "localization": null,
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "hybrid": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 1,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": 1,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        }
+      }
+    },
+    "cluster": {
+      "labeled": 2,
+      "unknown": 0,
+      "methods": {
+        "legacy": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 2,
+          "TN": 0,
+          "precision": null,
+          "recall": 0,
+          "F1": 0,
+          "jaccard": 0,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "formal": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 1,
+          "TN": 0,
+          "precision": 1,
+          "recall": 0.5,
+          "F1": 0.6666666666666666,
+          "jaccard": 0.5,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "morphology": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 2,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "historical": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": null,
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "hybrid": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 2,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        }
+      }
+    },
+    "consonant": {
+      "labeled": 1,
+      "unknown": 0,
+      "methods": {
+        "legacy": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 1,
+          "TN": 0,
+          "precision": null,
+          "recall": 0,
+          "F1": 0,
+          "jaccard": 0,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "formal": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "morphology": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "historical": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": null,
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "hybrid": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        }
+      }
+    },
+    "deformation": {
+      "labeled": 3,
+      "unknown": 0,
+      "methods": {
+        "legacy": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 3,
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "jaccard": null,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 0
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 3
+          }
+        },
+        "formal": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 3,
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "jaccard": null,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 0
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 3
+          }
+        },
+        "morphology": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 3,
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "jaccard": null,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 0
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 3
+          }
+        },
+        "historical": {
+          "TP": 0,
+          "FP": 3,
+          "FN": 0,
+          "TN": 0,
+          "precision": 0,
+          "recall": null,
+          "F1": 0,
+          "jaccard": 0,
+          "specificity": 0,
+          "FPR": 1,
+          "balanced_accuracy": null,
+          "localization": null,
+          "deformedAccepted": {
+            "count": 3,
+            "denominator": 3
+          }
+        },
+        "hybrid": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 3,
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "jaccard": null,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 0
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 3
+          }
+        }
+      }
+    },
+    "exact": {
+      "labeled": 5,
+      "unknown": 0,
+      "methods": {
+        "legacy": {
+          "TP": 2,
+          "FP": 1,
+          "FN": 1,
+          "TN": 1,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "F1": 0.6666666666666666,
+          "jaccard": 0.5,
+          "specificity": 0.5,
+          "FPR": 0.5,
+          "balanced_accuracy": 0.5833333333333333,
+          "localization": {
+            "exact": 2,
+            "referenceSpans": 3
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "formal": {
+          "TP": 3,
+          "FP": 2,
+          "FN": 0,
+          "TN": 0,
+          "precision": 0.6,
+          "recall": 1,
+          "F1": 0.75,
+          "jaccard": 0.6,
+          "specificity": 0,
+          "FPR": 1,
+          "balanced_accuracy": 0.5,
+          "localization": {
+            "exact": 3,
+            "referenceSpans": 3
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "morphology": {
+          "TP": 3,
+          "FP": 1,
+          "FN": 0,
+          "TN": 1,
+          "precision": 0.75,
+          "recall": 1,
+          "F1": 0.8571428571428571,
+          "jaccard": 0.75,
+          "specificity": 0.5,
+          "FPR": 0.5,
+          "balanced_accuracy": 0.75,
+          "localization": {
+            "exact": 3,
+            "referenceSpans": 3
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "historical": {
+          "TP": 3,
+          "FP": 0,
+          "FN": 0,
+          "TN": 2,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": 1,
+          "localization": null,
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "hybrid": {
+          "TP": 3,
+          "FP": 0,
+          "FN": 0,
+          "TN": 2,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": 1,
+          "localization": {
+            "exact": 3,
+            "referenceSpans": 3
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        }
+      }
+    },
+    "exception": {
+      "labeled": 2,
+      "unknown": 0,
+      "methods": {
+        "legacy": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 2,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "formal": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 2,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "morphology": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 2,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "historical": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": null,
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "hybrid": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 2,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        }
+      }
+    },
+    "homonym": {
+      "labeled": 3,
+      "unknown": 2,
+      "methods": {
+        "legacy": {
+          "TP": 1,
+          "FP": 2,
+          "FN": 0,
+          "TN": 0,
+          "precision": 0.3333333333333333,
+          "recall": 1,
+          "F1": 0.5,
+          "jaccard": 0.3333333333333333,
+          "specificity": 0,
+          "FPR": 1,
+          "balanced_accuracy": 0.5,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "formal": {
+          "TP": 1,
+          "FP": 2,
+          "FN": 0,
+          "TN": 0,
+          "precision": 0.3333333333333333,
+          "recall": 1,
+          "F1": 0.5,
+          "jaccard": 0.3333333333333333,
+          "specificity": 0,
+          "FPR": 1,
+          "balanced_accuracy": 0.5,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "morphology": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 2,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": 1,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "historical": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 2,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": 1,
+          "localization": null,
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "hybrid": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 2,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": 1,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        }
+      }
+    },
+    "orthography": {
+      "labeled": 3,
+      "unknown": 0,
+      "methods": {
+        "legacy": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 3,
+          "TN": 0,
+          "precision": null,
+          "recall": 0,
+          "F1": 0,
+          "jaccard": 0,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 3
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "formal": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 2,
+          "TN": 0,
+          "precision": 1,
+          "recall": 0.3333333333333333,
+          "F1": 0.5,
+          "jaccard": 0.3333333333333333,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 3
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "morphology": {
+          "TP": 3,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 3,
+            "referenceSpans": 3
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "historical": {
+          "TP": 3,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": null,
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "hybrid": {
+          "TP": 3,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 3,
+            "referenceSpans": 3
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        }
+      }
+    },
+    "preposition": {
+      "labeled": 1,
+      "unknown": 0,
+      "methods": {
+        "legacy": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "formal": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "morphology": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "historical": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": null,
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "hybrid": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        }
+      }
+    },
+    "prothesis": {
+      "labeled": 1,
+      "unknown": 0,
+      "methods": {
+        "legacy": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 1,
+          "TN": 0,
+          "precision": null,
+          "recall": 0,
+          "F1": 0,
+          "jaccard": 0,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "formal": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "morphology": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "historical": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": null,
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "hybrid": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        }
+      }
+    },
+    "short": {
+      "labeled": 3,
+      "unknown": 0,
+      "methods": {
+        "legacy": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 1,
+          "TN": 2,
+          "precision": null,
+          "recall": 0,
+          "F1": 0,
+          "jaccard": 0,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": 0.5,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 2
+          }
+        },
+        "formal": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 1,
+          "TN": 2,
+          "precision": null,
+          "recall": 0,
+          "F1": 0,
+          "jaccard": 0,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": 0.5,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 2
+          }
+        },
+        "morphology": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 2,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": 1,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 2
+          }
+        },
+        "historical": {
+          "TP": 1,
+          "FP": 2,
+          "FN": 0,
+          "TN": 0,
+          "precision": 0.3333333333333333,
+          "recall": 1,
+          "F1": 0.5,
+          "jaccard": 0.3333333333333333,
+          "specificity": 0,
+          "FPR": 1,
+          "balanced_accuracy": 0.5,
+          "localization": null,
+          "deformedAccepted": {
+            "count": 2,
+            "denominator": 2
+          }
+        },
+        "hybrid": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 2,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": 1,
+          "FPR": 0,
+          "balanced_accuracy": 1,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 1
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 2
+          }
+        }
+      }
+    },
+    "supine": {
+      "labeled": 6,
+      "unknown": 1,
+      "methods": {
+        "legacy": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 5,
+          "TN": 0,
+          "precision": 1,
+          "recall": 0.16666666666666666,
+          "F1": 0.2857142857142857,
+          "jaccard": 0.16666666666666666,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 6
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "formal": {
+          "TP": 3,
+          "FP": 0,
+          "FN": 3,
+          "TN": 0,
+          "precision": 1,
+          "recall": 0.5,
+          "F1": 0.6666666666666666,
+          "jaccard": 0.5,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 6
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "morphology": {
+          "TP": 6,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 6,
+            "referenceSpans": 6
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "historical": {
+          "TP": 6,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": null,
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "hybrid": {
+          "TP": 6,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 6,
+            "referenceSpans": 6
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        }
+      }
+    },
+    "unresolved": {
+      "labeled": 0,
+      "unknown": 2,
+      "methods": {
+        "legacy": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "jaccard": null,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 0
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "formal": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "jaccard": null,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 0
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "morphology": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "jaccard": null,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 0
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "historical": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "jaccard": null,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": null,
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "hybrid": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "jaccard": null,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 0
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        }
+      }
+    },
+    "unreviewed": {
+      "labeled": 0,
+      "unknown": 1,
+      "methods": {
+        "legacy": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "jaccard": null,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 0
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "formal": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "jaccard": null,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 0
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "morphology": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "jaccard": null,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 0
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "historical": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "jaccard": null,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": null,
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "hybrid": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "jaccard": null,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 0
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        }
+      }
+    },
+    "vowel_alternation": {
+      "labeled": 2,
+      "unknown": 0,
+      "methods": {
+        "legacy": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 1,
+          "TN": 0,
+          "precision": 1,
+          "recall": 0.5,
+          "F1": 0.6666666666666666,
+          "jaccard": 0.5,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "formal": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 1,
+          "TN": 0,
+          "precision": 1,
+          "recall": 0.5,
+          "F1": 0.6666666666666666,
+          "jaccard": 0.5,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "morphology": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 2,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "historical": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": null,
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "hybrid": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 2,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        }
+      }
+    },
+    "vowel_loss": {
+      "labeled": 2,
+      "unknown": 0,
+      "methods": {
+        "legacy": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 2,
+          "TN": 0,
+          "precision": null,
+          "recall": 0,
+          "F1": 0,
+          "jaccard": 0,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 0,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "formal": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 1,
+          "TN": 0,
+          "precision": 1,
+          "recall": 0.5,
+          "F1": 0.6666666666666666,
+          "jaccard": 0.5,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 1,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "morphology": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 2,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "historical": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": null,
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        },
+        "hybrid": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "precision": 1,
+          "recall": 1,
+          "F1": 1,
+          "jaccard": 1,
+          "specificity": null,
+          "FPR": null,
+          "balanced_accuracy": null,
+          "localization": {
+            "exact": 2,
+            "referenceSpans": 2
+          },
+          "deformedAccepted": {
+            "count": 0,
+            "denominator": 0
+          }
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "en-script",
+      "language": "en",
+      "element": "root:interal:scriber:write",
+      "kind": "root",
+      "lemma": "script",
+      "senseId": "dictionary:en:script:written:reading",
+      "nationalForm": "script",
+      "surface": "script",
+      "classes": [
+        "supine"
+      ],
+      "expected": "confirmed",
+      "developmentId": null,
+      "status": "confirmed",
+      "reason": "documented_finite_correspondence",
+      "checks": {
+        "locality": true,
+        "structuralPreservation": true,
+        "morphology": true,
+        "localizable": true,
+        "functional": null
+      },
+      "reviewSpan": [
+        0,
+        6
+      ],
+      "span": [
+        0,
+        6
+      ],
+      "historicalPaths": [
+        {
+          "steps": [
+            "en-script:edge:1",
+            "en-script:edge:2",
+            "en-script:last"
+          ],
+          "evidence": [
+            "dcc",
+            "mw-script"
+          ],
+          "derivations": [
+            {
+              "id": "en-script:edge:2",
+              "formation": null
+            }
+          ]
+        }
+      ],
+      "paradigmRelationIds": [],
+      "evidenceIds": [
+        "dcc",
+        "mw-script"
+      ],
+      "predictions": {
+        "legacy": false,
+        "formal": true,
+        "morphology": true,
+        "historical": true,
+        "hybrid": true
+      },
+      "location": {
+        "legacy": null,
+        "formal": false,
+        "morphology": true,
+        "hybrid": true
+      }
+    },
+    {
+      "id": "es-escrito",
+      "language": "es",
+      "element": "root:interal:scriber:write",
+      "kind": "root",
+      "lemma": "escrito",
+      "senseId": "dictionary:es:escrito:written:reading",
+      "nationalForm": "scrit",
+      "surface": "escrit",
+      "classes": [
+        "supine",
+        "cluster",
+        "prothesis"
+      ],
+      "expected": "confirmed",
+      "developmentId": null,
+      "status": "confirmed",
+      "reason": "documented_finite_correspondence",
+      "checks": {
+        "locality": true,
+        "structuralPreservation": true,
+        "morphology": true,
+        "localizable": true,
+        "functional": null
+      },
+      "reviewSpan": [
+        0,
+        6
+      ],
+      "span": [
+        0,
+        6
+      ],
+      "historicalPaths": [
+        {
+          "steps": [
+            "es-escrito:edge:1",
+            "es-escrito:edge:2",
+            "es-escrito:last"
+          ],
+          "evidence": [
+            "dcc",
+            "dle-escrito",
+            "romance-s"
+          ],
+          "derivations": [
+            {
+              "id": "es-escrito:edge:2",
+              "formation": null
+            }
+          ]
+        }
+      ],
+      "paradigmRelationIds": [],
+      "evidenceIds": [
+        "dle-escrito",
+        "romance-s"
+      ],
+      "predictions": {
+        "legacy": false,
+        "formal": true,
+        "morphology": true,
+        "historical": true,
+        "hybrid": true
+      },
+      "location": {
+        "legacy": null,
+        "formal": false,
+        "morphology": true,
+        "hybrid": true
+      }
+    },
+    {
+      "id": "it-scrivere",
+      "language": "it",
+      "element": "root:interal:scriber:write",
+      "kind": "root",
+      "lemma": "scrivere",
+      "senseId": "dictionary:it:scrivere:write:reading",
+      "nationalForm": "scriv",
+      "surface": "scriv",
+      "classes": [
+        "consonant"
+      ],
+      "expected": "confirmed",
+      "developmentId": null,
+      "status": "confirmed",
+      "reason": "documented_finite_correspondence",
+      "checks": {
+        "locality": true,
+        "structuralPreservation": true,
+        "morphology": true,
+        "localizable": true,
+        "functional": null
+      },
+      "reviewSpan": [
+        0,
+        5
+      ],
+      "span": [
+        0,
+        5
+      ],
+      "historicalPaths": [
+        {
+          "steps": [
+            "it-scrivere:last"
+          ],
+          "evidence": [
+            "trec-scrivere"
+          ],
+          "derivations": []
+        }
+      ],
+      "paradigmRelationIds": [],
+      "evidenceIds": [
+        "trec-scrivere"
+      ],
+      "predictions": {
+        "legacy": false,
+        "formal": true,
+        "morphology": true,
+        "historical": true,
+        "hybrid": true
+      },
+      "location": {
+        "legacy": null,
+        "formal": true,
+        "morphology": true,
+        "hybrid": true
+      }
+    },
+    {
+      "id": "de-skript",
+      "language": "de",
+      "element": "root:interal:scriber:write",
+      "kind": "root",
+      "lemma": "Skript",
+      "senseId": "dictionary:de:Skript:written:reading",
+      "nationalForm": "Skript",
+      "surface": "Skript",
+      "classes": [
+        "supine",
+        "orthography"
+      ],
+      "expected": "confirmed",
+      "developmentId": null,
+      "status": "confirmed",
+      "reason": "documented_finite_correspondence",
+      "checks": {
+        "locality": true,
+        "structuralPreservation": true,
+        "morphology": true,
+        "localizable": true,
+        "functional": null
+      },
+      "reviewSpan": [
+        0,
+        6
+      ],
+      "span": [
+        0,
+        6
+      ],
+      "historicalPaths": [
+        {
+          "steps": [
+            "de-skript:edge:1",
+            "de-skript:edge:2",
+            "de-skript:edge:3",
+            "de-skript:edge:4",
+            "de-skript:last"
+          ],
+          "evidence": [
+            "dcc",
+            "duden-skript",
+            "mw-script"
+          ],
+          "derivations": [
+            {
+              "id": "de-skript:edge:2",
+              "formation": null
+            }
+          ]
+        }
+      ],
+      "paradigmRelationIds": [],
+      "evidenceIds": [
+        "dcc",
+        "duden-skript"
+      ],
+      "predictions": {
+        "legacy": false,
+        "formal": false,
+        "morphology": true,
+        "historical": true,
+        "hybrid": true
+      },
+      "location": {
+        "legacy": null,
+        "formal": false,
+        "morphology": true,
+        "hybrid": true
+      }
+    },
+    {
+      "id": "ru-script",
+      "language": "ru",
+      "element": "root:interal:scriber:write",
+      "kind": "root",
+      "lemma": "скрипт",
+      "senseId": "dictionary:ru:скрипт:computer:reading",
+      "nationalForm": "скрипт",
+      "surface": "скрипт",
+      "classes": [
+        "supine",
+        "orthography"
+      ],
+      "expected": "confirmed",
+      "developmentId": null,
+      "status": "confirmed",
+      "reason": "documented_finite_correspondence",
+      "checks": {
+        "locality": true,
+        "structuralPreservation": true,
+        "morphology": true,
+        "localizable": true,
+        "functional": null
+      },
+      "reviewSpan": [
+        0,
+        6
+      ],
+      "span": [
+        0,
+        6
+      ],
+      "historicalPaths": [
+        {
+          "steps": [
+            "ru-script:edge:1",
+            "ru-script:edge:2",
+            "ru-script:edge:3",
+            "ru-script:last"
+          ],
+          "evidence": [
+            "bre-script",
+            "dcc",
+            "mw-script"
+          ],
+          "derivations": [
+            {
+              "id": "ru-script:edge:2",
+              "formation": null
+            }
+          ]
+        }
+      ],
+      "paradigmRelationIds": [],
+      "evidenceIds": [
+        "bre-script",
+        "dcc",
+        "mw-script"
+      ],
+      "predictions": {
+        "legacy": false,
+        "formal": false,
+        "morphology": true,
+        "historical": true,
+        "hybrid": true
+      },
+      "location": {
+        "legacy": null,
+        "formal": false,
+        "morphology": true,
+        "hybrid": true
+      }
+    },
+    {
+      "id": "es-reglar",
+      "language": "es",
+      "element": "root:interal:regular:regulate",
+      "kind": "root",
+      "lemma": "reglar",
+      "senseId": "dictionary:es:reglar:order:reading",
+      "nationalForm": "regl",
+      "surface": "regl",
+      "classes": [
+        "vowel_loss"
+      ],
+      "expected": "confirmed",
+      "developmentId": null,
+      "status": "confirmed",
+      "reason": "documented_finite_correspondence",
+      "checks": {
+        "locality": true,
+        "structuralPreservation": true,
+        "morphology": true,
+        "localizable": true,
+        "functional": null
+      },
+      "reviewSpan": [
+        0,
+        4
+      ],
+      "span": [
+        0,
+        4
+      ],
+      "historicalPaths": [
+        {
+          "steps": [
+            "es-reglar:edge:1",
+            "es-reglar:last"
+          ],
+          "evidence": [
+            "dle-regla",
+            "dle-reglar"
+          ],
+          "derivations": [
+            {
+              "id": "es-reglar:last",
+              "formation": null
+            }
+          ]
+        }
+      ],
+      "paradigmRelationIds": [],
+      "evidenceIds": [
+        "dle-regla",
+        "dle-reglar"
+      ],
+      "predictions": {
+        "legacy": false,
+        "formal": true,
+        "morphology": true,
+        "historical": true,
+        "hybrid": true
+      },
+      "location": {
+        "legacy": null,
+        "formal": true,
+        "morphology": true,
+        "hybrid": true
+      }
+    },
+    {
+      "id": "it-regolare",
+      "language": "it",
+      "element": "root:interal:regular:regulate",
+      "kind": "root",
+      "lemma": "regolare",
+      "senseId": "dictionary:it:regolare:regulate:reading",
+      "nationalForm": "regol",
+      "surface": "regol",
+      "classes": [
+        "vowel_alternation"
+      ],
+      "expected": "confirmed",
+      "developmentId": null,
+      "status": "confirmed",
+      "reason": "documented_finite_correspondence",
+      "checks": {
+        "locality": true,
+        "structuralPreservation": true,
+        "morphology": true,
+        "localizable": true,
+        "functional": null
+      },
+      "reviewSpan": [
+        0,
+        5
+      ],
+      "span": [
+        0,
+        5
+      ],
+      "historicalPaths": [
+        {
+          "steps": [
+            "it-regolare:edge:1",
+            "it-regolare:last"
+          ],
+          "evidence": [
+            "trec-regolare"
+          ],
+          "derivations": [
+            {
+              "id": "it-regolare:edge:1",
+              "formation": null
+            }
+          ]
+        }
+      ],
+      "paradigmRelationIds": [],
+      "evidenceIds": [
+        "trec-regolare"
+      ],
+      "predictions": {
+        "legacy": true,
+        "formal": true,
+        "morphology": true,
+        "historical": true,
+        "hybrid": true
+      },
+      "location": {
+        "legacy": [
+          0,
+          5
+        ],
+        "formal": true,
+        "morphology": true,
+        "hybrid": true
+      }
+    },
+    {
+      "id": "fr-reglement",
+      "language": "fr",
+      "element": "root:interal:regular:regulate",
+      "kind": "root",
+      "lemma": "règlement",
+      "senseId": "dictionary:fr:règlement:rule:reading",
+      "nationalForm": "règl",
+      "surface": "règl",
+      "classes": [
+        "vowel_loss",
+        "vowel_alternation"
+      ],
+      "expected": "confirmed",
+      "developmentId": null,
+      "status": "confirmed",
+      "reason": "documented_finite_correspondence",
+      "checks": {
+        "locality": true,
+        "structuralPreservation": true,
+        "morphology": true,
+        "localizable": true,
+        "functional": null
+      },
+      "reviewSpan": [
+        0,
+        4
+      ],
+      "span": [
+        0,
+        4
+      ],
+      "historicalPaths": [
+        {
+          "steps": [
+            "fr-reglement:edge:1",
+            "fr-reglement:edge:2",
+            "fr-reglement:last"
+          ],
+          "evidence": [
+            "cnrtl-regle",
+            "cnrtl-reglement",
+            "cnrtl-regler"
+          ],
+          "derivations": [
+            {
+              "id": "fr-reglement:edge:2",
+              "formation": null
+            },
+            {
+              "id": "fr-reglement:last",
+              "formation": null
+            }
+          ]
+        }
+      ],
+      "paradigmRelationIds": [],
+      "evidenceIds": [
+        "cnrtl-regle",
+        "cnrtl-reglement",
+        "cnrtl-regler"
+      ],
+      "predictions": {
+        "legacy": false,
+        "formal": false,
+        "morphology": true,
+        "historical": true,
+        "hybrid": true
+      },
+      "location": {
+        "legacy": null,
+        "formal": false,
+        "morphology": true,
+        "hybrid": true
+      }
+    },
+    {
+      "id": "en-solve",
+      "language": "en",
+      "element": "stage44:element:solu",
+      "kind": "root",
+      "lemma": "solve",
+      "senseId": "dictionary:en:solve:solve:reading",
+      "nationalForm": "solv",
+      "surface": "solv",
+      "classes": [
+        "orthography"
+      ],
+      "expected": "confirmed",
+      "developmentId": null,
+      "status": "confirmed",
+      "reason": "documented_finite_correspondence",
+      "checks": {
+        "locality": true,
+        "structuralPreservation": true,
+        "morphology": true,
+        "localizable": true,
+        "functional": null
+      },
+      "reviewSpan": [
+        0,
+        4
+      ],
+      "span": [
+        0,
+        4
+      ],
+      "historicalPaths": [
+        {
+          "steps": [
+            "en-solve:last"
+          ],
+          "evidence": [
+            "interal-44",
+            "latin-uv",
+            "mw-solve"
+          ],
+          "derivations": []
+        }
+      ],
+      "paradigmRelationIds": [],
+      "evidenceIds": [
+        "interal-44",
+        "latin-uv",
+        "mw-solve"
+      ],
+      "predictions": {
+        "legacy": false,
+        "formal": true,
+        "morphology": true,
+        "historical": true,
+        "hybrid": true
+      },
+      "location": {
+        "legacy": null,
+        "formal": true,
+        "morphology": true,
+        "hybrid": true
+      }
+    },
+    {
+      "id": "en-act",
+      "language": "en",
+      "element": "root:interal:ager:act",
+      "kind": "root",
+      "lemma": "act",
+      "senseId": "dictionary:en:act:deed:reading",
+      "nationalForm": "act",
+      "surface": "act",
+      "classes": [
+        "short",
+        "supine",
+        "cluster"
+      ],
+      "expected": "confirmed",
+      "developmentId": "et32:case:007",
+      "status": "confirmed",
+      "reason": "documented_finite_correspondence",
+      "checks": {
+        "locality": true,
+        "structuralPreservation": true,
+        "morphology": true,
+        "localizable": true,
+        "functional": null
+      },
+      "reviewSpan": [
+        0,
+        3
+      ],
+      "span": [
+        0,
+        3
+      ],
+      "historicalPaths": [
+        {
+          "steps": [
+            "latin-act-action",
+            "act-to-french",
+            "act-to-english"
+          ],
+          "evidence": [
+            "en-act"
+          ],
+          "derivations": [
+            {
+              "id": "latin-act-action",
+              "formation": null
+            }
+          ]
+        }
+      ],
+      "paradigmRelationIds": [
+        "latin-ag-supine"
+      ],
+      "evidenceIds": [
+        "dcc",
+        "mw-act"
+      ],
+      "predictions": {
+        "legacy": false,
+        "formal": false,
+        "morphology": true,
+        "historical": true,
+        "hybrid": true
+      },
+      "location": {
+        "legacy": null,
+        "formal": false,
+        "morphology": true,
+        "hybrid": true
+      }
+    },
+    {
+      "id": "en-dental",
+      "language": "en",
+      "element": "stage44:element:dent",
+      "kind": "root",
+      "lemma": "dental",
+      "senseId": "dictionary:en:dental:tooth:reading",
+      "nationalForm": "dent",
+      "surface": "dent",
+      "classes": [
+        "exact",
+        "homonym"
+      ],
+      "expected": "confirmed",
+      "developmentId": "et32:case:018",
+      "status": "confirmed",
+      "reason": "documented_finite_correspondence",
+      "checks": {
+        "locality": true,
+        "structuralPreservation": true,
+        "morphology": true,
+        "localizable": true,
+        "functional": null
+      },
+      "reviewSpan": [
+        0,
+        4
+      ],
+      "span": [
+        0,
+        4
+      ],
+      "historicalPaths": [
+        {
+          "steps": [
+            "en-dental:edge:1",
+            "en-dental:edge:2",
+            "en-dental:last"
+          ],
+          "evidence": [
+            "mw-dental"
+          ],
+          "derivations": [
+            {
+              "id": "en-dental:edge:2",
+              "formation": null
+            }
+          ]
+        }
+      ],
+      "paradigmRelationIds": [],
+      "evidenceIds": [
+        "mw-dental"
+      ],
+      "predictions": {
+        "legacy": true,
+        "formal": true,
+        "morphology": true,
+        "historical": true,
+        "hybrid": true
+      },
+      "location": {
+        "legacy": [
+          0,
+          4
+        ],
+        "formal": true,
+        "morphology": true,
+        "hybrid": true
+      }
+    },
+    {
+      "id": "en-structure",
+      "language": "en",
+      "element": "root:interal:struct:grammar",
+      "kind": "root",
+      "lemma": "structure",
+      "senseId": "dictionary:en:structure:building:reading",
+      "nationalForm": "struct",
+      "surface": "struct",
+      "classes": [
+        "exception",
+        "supine"
+      ],
+      "expected": "confirmed",
+      "developmentId": null,
+      "status": "confirmed",
+      "reason": "documented_finite_correspondence",
+      "checks": {
+        "locality": true,
+        "structuralPreservation": true,
+        "morphology": true,
+        "localizable": true,
+        "functional": null
+      },
+      "reviewSpan": [
+        0,
+        6
+      ],
+      "span": [
+        0,
+        6
+      ],
+      "historicalPaths": [
+        {
+          "steps": [
+            "en-structure:edge:1",
+            "en-structure:edge:2",
+            "en-structure:last"
+          ],
+          "evidence": [
+            "ety-structure",
+            "ox-structure"
+          ],
+          "derivations": [
+            {
+              "id": "en-structure:edge:2",
+              "formation": null
+            }
+          ]
+        }
+      ],
+      "paradigmRelationIds": [],
+      "evidenceIds": [
+        "ety-structure",
+        "ox-structure",
+        "stage41-struct"
+      ],
+      "predictions": {
+        "legacy": true,
+        "formal": true,
+        "morphology": true,
+        "historical": true,
+        "hybrid": true
+      },
+      "location": {
+        "legacy": [
+          0,
+          6
+        ],
+        "formal": true,
+        "morphology": true,
+        "hybrid": true
+      }
+    },
+    {
+      "id": "en-position",
+      "language": "en",
+      "element": "root:interal:poner:put",
+      "kind": "root",
+      "lemma": "position",
+      "senseId": "dictionary:en:position:placement:reading",
+      "nationalForm": "posit",
+      "surface": "posit",
+      "classes": [
+        "exception"
+      ],
+      "expected": "confirmed",
+      "developmentId": null,
+      "status": "confirmed",
+      "reason": "documented_finite_correspondence",
+      "checks": {
+        "locality": true,
+        "structuralPreservation": true,
+        "morphology": true,
+        "localizable": true,
+        "functional": null
+      },
+      "reviewSpan": [
+        0,
+        5
+      ],
+      "span": [
+        0,
+        5
+      ],
+      "historicalPaths": [
+        {
+          "steps": [
+            "en-position:edge:1",
+            "en-position:edge:2",
+            "en-position:last"
+          ],
+          "evidence": [
+            "mw-position",
+            "stage41-poner"
+          ],
+          "derivations": [
+            {
+              "id": "en-position:edge:1",
+              "formation": null
+            }
+          ]
+        }
+      ],
+      "paradigmRelationIds": [],
+      "evidenceIds": [
+        "mw-position",
+        "stage41-poner"
+      ],
+      "predictions": {
+        "legacy": true,
+        "formal": true,
+        "morphology": true,
+        "historical": true,
+        "hybrid": true
+      },
+      "location": {
+        "legacy": [
+          0,
+          5
+        ],
+        "formal": true,
+        "morphology": true,
+        "hybrid": true
+      }
+    },
+    {
+      "id": "fr-interstellaire",
+      "language": "fr",
+      "element": "stage44:element:inter",
+      "kind": "preposition",
+      "lemma": "interstellaire",
+      "senseId": "dictionary:fr:interstellaire:between-stars:reading",
+      "nationalForm": "inter",
+      "surface": "inter",
+      "classes": [
+        "preposition",
+        "exact"
+      ],
+      "expected": "confirmed",
+      "developmentId": null,
+      "status": "confirmed",
+      "reason": "documented_finite_correspondence",
+      "checks": {
+        "locality": true,
+        "structuralPreservation": true,
+        "morphology": true,
+        "localizable": true,
+        "functional": true
+      },
+      "reviewSpan": [
+        0,
+        5
+      ],
+      "span": [
+        0,
+        5
+      ],
+      "historicalPaths": [
+        {
+          "steps": [
+            "fr-interstellaire:edge:1",
+            "fr-interstellaire:last"
+          ],
+          "evidence": [
+            "fr-inter",
+            "fr-inter-prefix"
+          ],
+          "derivations": [
+            {
+              "id": "fr-interstellaire:last",
+              "formation": null
+            }
+          ]
+        }
+      ],
+      "paradigmRelationIds": [],
+      "evidenceIds": [
+        "fr-inter",
+        "fr-inter-prefix"
+      ],
+      "predictions": {
+        "legacy": true,
+        "formal": true,
+        "morphology": true,
+        "historical": true,
+        "hybrid": true
+      },
+      "location": {
+        "legacy": [
+          0,
+          5
+        ],
+        "formal": true,
+        "morphology": true,
+        "hybrid": true
+      }
+    },
+    {
+      "id": "fr-ment-result",
+      "language": "fr",
+      "element": "stage44:element:-ment",
+      "kind": "affix",
+      "lemma": "règlement",
+      "senseId": "dictionary:fr:règlement:rule:reading",
+      "nationalForm": "ment",
+      "surface": "ment",
+      "classes": [
+        "affix",
+        "exact"
+      ],
+      "expected": "confirmed",
+      "developmentId": null,
+      "status": "confirmed",
+      "reason": "documented_finite_correspondence",
+      "checks": {
+        "locality": true,
+        "structuralPreservation": true,
+        "morphology": true,
+        "localizable": true,
+        "functional": true
+      },
+      "reviewSpan": [
+        5,
+        9
+      ],
+      "span": [
+        5,
+        9
+      ],
+      "historicalPaths": [
+        {
+          "steps": [
+            "fr-ment-result:last"
+          ],
+          "evidence": [
+            "cnrtl-reglement",
+            "ment-function"
+          ],
+          "derivations": [
+            {
+              "id": "fr-ment-result:last",
+              "formation": null
+            }
+          ]
+        }
+      ],
+      "paradigmRelationIds": [],
+      "evidenceIds": [
+        "cnrtl-reglement",
+        "ment-function"
+      ],
+      "predictions": {
+        "legacy": false,
+        "formal": true,
+        "morphology": true,
+        "historical": true,
+        "hybrid": true
+      },
+      "location": {
+        "legacy": null,
+        "formal": true,
+        "morphology": true,
+        "hybrid": true
+      }
+    },
+    {
+      "id": "es-reja",
+      "language": "es",
+      "element": "root:interal:regular:regulate",
+      "kind": "root",
+      "lemma": "reja",
+      "senseId": "dictionary:es:reja:grille:reading",
+      "nationalForm": "reja",
+      "surface": "reja",
+      "classes": [
+        "deformation"
+      ],
+      "expected": "deformed",
+      "developmentId": null,
+      "status": "deformed",
+      "reason": "The separate support consonants g and l have no distinguishable modern reflexes in reja.",
+      "checks": {
+        "locality": false,
+        "structuralPreservation": false,
+        "morphology": true,
+        "localizable": false,
+        "functional": null
+      },
+      "reviewSpan": null,
+      "span": null,
+      "historicalPaths": [
+        {
+          "steps": [
+            "es-reja:last"
+          ],
+          "evidence": [
+            "dle-reja"
+          ],
+          "derivations": []
+        }
+      ],
+      "paradigmRelationIds": [],
+      "evidenceIds": [
+        "dle-reja",
+        "interal-44"
+      ],
+      "predictions": {
+        "legacy": false,
+        "formal": false,
+        "morphology": false,
+        "historical": true,
+        "hybrid": false
+      },
+      "location": {
+        "legacy": null,
+        "formal": false,
+        "morphology": false,
+        "hybrid": false
+      }
+    },
+    {
+      "id": "en-pioneer",
+      "language": "en",
+      "element": "stage44:element:ped",
+      "kind": "root",
+      "lemma": "pioneer",
+      "senseId": "dictionary:en:pioneer:first:reading",
+      "nationalForm": "pioneer",
+      "surface": "pioneer",
+      "classes": [
+        "deformation",
+        "short"
+      ],
+      "expected": "deformed",
+      "developmentId": null,
+      "status": "deformed",
+      "reason": "The foot base is reconstructible through earlier peon/pedo forms. The modern spelling cannot localize a recognizable ped reflex.",
+      "checks": {
+        "locality": false,
+        "structuralPreservation": false,
+        "morphology": true,
+        "localizable": false,
+        "functional": null
+      },
+      "reviewSpan": null,
+      "span": null,
+      "historicalPaths": [
+        {
+          "steps": [
+            "en-pioneer:edge:1",
+            "en-pioneer:edge:2",
+            "en-pioneer:edge:3",
+            "en-pioneer:last"
+          ],
+          "evidence": [
+            "ety-pioneer",
+            "mw-pioneer"
+          ],
+          "derivations": [
+            {
+              "id": "en-pioneer:edge:1",
+              "formation": null
+            },
+            {
+              "id": "en-pioneer:edge:3",
+              "formation": null
+            }
+          ]
+        }
+      ],
+      "paradigmRelationIds": [],
+      "evidenceIds": [
+        "ety-pioneer",
+        "interal-44",
+        "mw-pioneer"
+      ],
+      "predictions": {
+        "legacy": false,
+        "formal": false,
+        "morphology": false,
+        "historical": true,
+        "hybrid": false
+      },
+      "location": {
+        "legacy": null,
+        "formal": false,
+        "morphology": false,
+        "hybrid": false
+      }
+    },
+    {
+      "id": "en-vamp",
+      "language": "en",
+      "element": "stage44:element:ped",
+      "kind": "root",
+      "lemma": "vamp",
+      "senseId": "dictionary:en:vamp:footwear:reading",
+      "nationalForm": "vamp",
+      "surface": "vamp",
+      "classes": [
+        "deformation",
+        "short"
+      ],
+      "expected": "deformed",
+      "developmentId": null,
+      "status": "deformed",
+      "reason": "The compound has contracted until the foot constituent cannot be independently located in the modern word; MW treats one truncation intermediate as probable.",
+      "checks": {
+        "locality": false,
+        "structuralPreservation": false,
+        "morphology": true,
+        "localizable": false,
+        "functional": null
+      },
+      "reviewSpan": null,
+      "span": null,
+      "historicalPaths": [
+        {
+          "steps": [
+            "en-vamp:edge:1",
+            "en-vamp:edge:2",
+            "en-vamp:edge:3",
+            "en-vamp:last"
+          ],
+          "evidence": [
+            "ety-vamp",
+            "mw-vamp"
+          ],
+          "derivations": [
+            {
+              "id": "en-vamp:edge:2",
+              "formation": null
+            }
+          ]
+        }
+      ],
+      "paradigmRelationIds": [],
+      "evidenceIds": [
+        "ety-vamp",
+        "interal-44",
+        "mw-vamp"
+      ],
+      "predictions": {
+        "legacy": false,
+        "formal": false,
+        "morphology": false,
+        "historical": true,
+        "hybrid": false
+      },
+      "location": {
+        "legacy": null,
+        "formal": false,
+        "morphology": false,
+        "hybrid": false
+      }
+    },
+    {
+      "id": "en-dent-indent",
+      "language": "en",
+      "element": "stage44:element:dent",
+      "kind": "root",
+      "lemma": "dent",
+      "senseId": "dictionary:en:dent:indentation:reading",
+      "nationalForm": "dent",
+      "surface": "dent",
+      "classes": [
+        "exact",
+        "homonym"
+      ],
+      "expected": "accidental",
+      "developmentId": "et32:case:017",
+      "status": "accidental",
+      "reason": "The dent/dint indentation lineage is independent of Latin dens tooth.",
+      "checks": {
+        "locality": true,
+        "structuralPreservation": true,
+        "morphology": false,
+        "localizable": false,
+        "functional": null
+      },
+      "reviewSpan": null,
+      "span": null,
+      "historicalPaths": [],
+      "paradigmRelationIds": [],
+      "evidenceIds": [
+        "mw-dent",
+        "mw-dental"
+      ],
+      "predictions": {
+        "legacy": true,
+        "formal": true,
+        "morphology": false,
+        "historical": false,
+        "hybrid": false
+      },
+      "location": {
+        "legacy": [
+          0,
+          4
+        ],
+        "formal": false,
+        "morphology": false,
+        "hybrid": false
+      }
+    },
+    {
+      "id": "fr-regule-metal",
+      "language": "fr",
+      "element": "root:interal:regular:regulate",
+      "kind": "root",
+      "lemma": "régule",
+      "senseId": "dictionary:fr:régule:metal:reading",
+      "nationalForm": "régul",
+      "surface": "régul",
+      "classes": [
+        "homonym"
+      ],
+      "expected": "different_branch",
+      "developmentId": null,
+      "status": "different_branch",
+      "reason": "The metal name is from regulus, a diminutive of rex; Latin regula and regulus are distinct morphological branches.",
+      "checks": {
+        "locality": true,
+        "structuralPreservation": true,
+        "morphology": false,
+        "localizable": false,
+        "functional": null
+      },
+      "reviewSpan": null,
+      "span": null,
+      "historicalPaths": [],
+      "paradigmRelationIds": [],
+      "evidenceIds": [
+        "cnrtl-regle",
+        "cnrtl-regule"
+      ],
+      "predictions": {
+        "legacy": true,
+        "formal": true,
+        "morphology": false,
+        "historical": false,
+        "hybrid": false
+      },
+      "location": {
+        "legacy": [
+          0,
+          5
+        ],
+        "formal": false,
+        "morphology": false,
+        "hybrid": false
+      }
+    },
+    {
+      "id": "fr-ment-manner",
+      "language": "fr",
+      "element": "stage44:element:-ment",
+      "kind": "affix",
+      "lemma": "heureusement",
+      "senseId": "dictionary:fr:heureusement:manner:reading",
+      "nationalForm": "ment",
+      "surface": "ment",
+      "classes": [
+        "affix",
+        "exact"
+      ],
+      "expected": "different_branch",
+      "developmentId": null,
+      "status": "different_branch",
+      "reason": "Adverbial -ment has a different function from nominal result -ment.",
+      "checks": {
+        "locality": true,
+        "structuralPreservation": true,
+        "morphology": false,
+        "localizable": true,
+        "functional": false
+      },
+      "reviewSpan": null,
+      "span": [
+        8,
+        12
+      ],
+      "historicalPaths": [],
+      "paradigmRelationIds": [],
+      "evidenceIds": [
+        "acad-heureusement",
+        "ment-function"
+      ],
+      "predictions": {
+        "legacy": false,
+        "formal": true,
+        "morphology": true,
+        "historical": false,
+        "hybrid": false
+      },
+      "location": {
+        "legacy": null,
+        "formal": false,
+        "morphology": false,
+        "hybrid": false
+      }
+    },
+    {
+      "id": "fr-reglement-payment",
+      "language": "fr",
+      "element": "root:interal:regular:regulate",
+      "kind": "root",
+      "lemma": "règlement",
+      "senseId": "dictionary:fr:règlement:debt:reading",
+      "nationalForm": "règl",
+      "surface": "règl",
+      "classes": [
+        "unresolved",
+        "homonym"
+      ],
+      "expected": null,
+      "developmentId": null,
+      "status": "unresolved",
+      "reason": "documented_morphological_route_missing",
+      "checks": {
+        "locality": null,
+        "structuralPreservation": null,
+        "morphology": false,
+        "localizable": false,
+        "functional": null
+      },
+      "reviewSpan": null,
+      "span": null,
+      "historicalPaths": [],
+      "paradigmRelationIds": [],
+      "evidenceIds": [],
+      "predictions": {
+        "legacy": false,
+        "formal": false,
+        "morphology": false,
+        "historical": false,
+        "hybrid": false
+      },
+      "location": {
+        "legacy": null,
+        "formal": false,
+        "morphology": false,
+        "hybrid": false
+      }
+    },
+    {
+      "id": "it-regol-unreviewed",
+      "language": "it",
+      "element": "root:interal:regular:regulate",
+      "kind": "root",
+      "lemma": "regolatore",
+      "senseId": "dictionary:it:regolatore:device:reading",
+      "nationalForm": "regol",
+      "surface": "regol",
+      "classes": [
+        "unresolved"
+      ],
+      "expected": null,
+      "developmentId": null,
+      "status": "unresolved",
+      "reason": "documented_morphological_route_missing",
+      "checks": {
+        "locality": null,
+        "structuralPreservation": null,
+        "morphology": false,
+        "localizable": false,
+        "functional": null
+      },
+      "reviewSpan": null,
+      "span": null,
+      "historicalPaths": [],
+      "paradigmRelationIds": [],
+      "evidenceIds": [],
+      "predictions": {
+        "legacy": true,
+        "formal": true,
+        "morphology": false,
+        "historical": false,
+        "hybrid": false
+      },
+      "location": {
+        "legacy": [
+          0,
+          5
+        ],
+        "formal": false,
+        "morphology": false,
+        "hybrid": false
+      }
+    },
+    {
+      "id": "en-script-generic",
+      "language": "en",
+      "element": "root:interal:scriber:write",
+      "kind": "root",
+      "lemma": "script",
+      "senseId": "dictionary:en:script:unknown-reading:reading",
+      "nationalForm": "script",
+      "surface": "script",
+      "classes": [
+        "unreviewed",
+        "homonym",
+        "supine"
+      ],
+      "expected": null,
+      "developmentId": null,
+      "status": "unsupported",
+      "reason": "documented_morphological_route_missing",
+      "checks": {
+        "locality": null,
+        "structuralPreservation": null,
+        "morphology": false,
+        "localizable": false,
+        "functional": null
+      },
+      "reviewSpan": null,
+      "span": null,
+      "historicalPaths": [],
+      "paradigmRelationIds": [],
+      "evidenceIds": [],
+      "predictions": {
+        "legacy": false,
+        "formal": true,
+        "morphology": false,
+        "historical": false,
+        "hybrid": false
+      },
+      "location": {
+        "legacy": null,
+        "formal": false,
+        "morphology": false,
+        "hybrid": false
+      }
+    }
+  ]
+}
