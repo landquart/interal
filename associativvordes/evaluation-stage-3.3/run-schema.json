@@ -295,7 +295,7 @@
           "type": "boolean"
         },
         "labels_accessed_by_developer": {
-          "const": false
+          "type": "boolean"
         },
         "custodian_attestation": {
           "type": [
@@ -582,6 +582,9 @@
               },
               "evaluation_count": {
                 "const": 1
+              },
+              "labels_accessed_by_developer": {
+                "const": false
               }
             }
           },
@@ -599,6 +602,71 @@
             "properties": {
               "methodology_sha256": {
                 "$ref": "#/$defs/hash"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "holdout": {
+            "properties": {
+              "labels_accessed_by_developer": {
+                "const": true
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "properties": {
+              "status": {
+                "const": "blocked"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "properties": {
+              "status": {
+                "const": "accepted"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "properties": {
+              "approved_protocol": {
+                "const": true
+              }
+            }
+          },
+          "locks": {
+            "properties": {
+              "methodology_sha256": {
+                "$ref": "#/$defs/hash"
+              }
+            }
+          },
+          "scope": {
+            "properties": {
+              "label_tier": {
+                "const": "independent_gold"
+              },
+              "independent_design_certified": {
+                "const": true
               }
             }
           }
