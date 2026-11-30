@@ -68,6 +68,9 @@ jobs:
         run: |
           set -euo pipefail
           node associativvordes/discovery-stage-4.5/source-db.mjs output="$RUNNER_TEMP/stage45.sqlite" frequencyRoot="associativvordes/frequency lists" stage42="$RUNNER_TEMP/stage42.sqlite"
+      - name: Verify every cached model proposal against frequency inventory
+        run: |
+          node associativvordes/discovery-stage-4.5/model-frequency-audit.mjs "$RUNNER_TEMP/stage45.sqlite" associativvordes/discovery-stage-4.5/model-cache.json "$RUNNER_TEMP/model-frequency-audit.json"
       - name: Search every word in all available source inventories
         run: |
           set -euo pipefail
@@ -80,6 +83,7 @@ jobs:
             ${{ runner.temp }}/stage42-receipt.json
             ${{ runner.temp }}/native.json
             ${{ runner.temp }}/stage45-results/
+            ${{ runner.temp }}/model-frequency-audit.json
           if-no-files-found: warn
   morphology-discovery:
     runs-on: ubuntu-latest

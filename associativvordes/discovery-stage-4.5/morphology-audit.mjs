@@ -11,7 +11,7 @@ assert.equal(receipt.schema,"interal-stage45-morphology-db/1");
 assert.equal(receipt.inventory.length,23);assert.equal(receipt.productionChanged,false);assert.equal(receipt.independentTestUsed,false);
 const {plans,reviewEvaluator}=buildPlans(),find=db.prepare("SELECT id FROM words WHERE language=? AND lemma=?");
 const outgoing=db.prepare("SELECT r.*,w.lemma target_lemma,w.language target_language,o.raw_sha FROM relations r JOIN words w ON w.id=r.target_word JOIN occurrences o ON o.artifact=r.artifact AND o.physical=r.physical AND o.word_id=r.target_word WHERE r.source_word=? ORDER BY r.artifact,r.physical,r.slot");
-const incoming=db.prepare("SELECT r.*,w.lemma target_lemma,w.language target_language,o.raw_sha FROM relations r JOIN words w ON w.id=r.source_word JOIN occurrences o ON o.artifact=r.artifact AND o.physical=r.physical AND o.word_id=r.source_word WHERE r.target_word=? ORDER BY r.artifact,r.physical,r.slot");
+const incoming=db.prepare("SELECT r.*,w.lemma target_lemma,w.language target_language,o.raw_sha FROM relations r JOIN words w ON w.id=r.source_word JOIN occurrences o ON o.artifact=r.artifact AND o.physical=r.physical AND o.word_id=r.target_word WHERE r.target_word=? ORDER BY r.artifact,r.physical,r.slot");
 const has=formal.prepare("SELECT 1 FROM paths WHERE element=? AND word_id=? LIMIT 1");
 const paths=[],unique=new Set(),newWords=new Set(),counts={},seeds=[];
 for(const p of plans)for(const s of p.reviewedSeeds){
