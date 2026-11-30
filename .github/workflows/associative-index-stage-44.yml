@@ -103,7 +103,7 @@ jobs:
           node associativvordes/lexical-identity-stage-4.2/stream-index.mjs build etymdbRoot="$RUNNER_TEMP/etymdb" vasmerRoot="$RUNNER_TEMP/vasmer" output="$RUNNER_TEMP/stage44.sqlite" | tee "$RUNNER_TEMP/stage44-corpus-receipt.json"
           python3 -c 'import json,sys;json.dump({"sources":[{"id":"locked-etymdb-vasmer","kind":"corpus","path":sys.argv[1]},{"id":"original-wiktextract","kind":"corpus","unavailableReason":"Original pinned archive not exposed to this runner"},{"id":"original-glemm","kind":"glemm","unavailableReason":"Pinned offline archive not exposed to this runner"},{"id":"morphynet-uder","kind":"morphology","unavailableReason":"Pinned external morphology partitions not materialized in this runner"}]},open(sys.argv[2],"w"))' "$RUNNER_TEMP/stage44.sqlite" "$RUNNER_TEMP/stage44-sources.json"
           node associativvordes/national-correspondence-stage-4.4/source-probe.mjs "$RUNNER_TEMP/stage44-sources.json" "$RUNNER_TEMP/stage44-source-probe.json"
-          node --test associativvordes/national-correspondence-stage-4.4/native-discovery.test.mjs
+          node --test associativvordes/national-correspondence-stage-4.4/native-discovery.test.mjs associativvordes/national-correspondence-stage-4.4/projection-search.test.mjs
           node associativvordes/national-correspondence-stage-4.4/native-discovery.mjs "$RUNNER_TEMP/stage44.sqlite" "$RUNNER_TEMP/stage44-native-discovery.json"
           node associativvordes/national-correspondence-stage-4.4/native-candidate-audit.mjs "$RUNNER_TEMP/stage44-native-discovery.json" "$RUNNER_TEMP/stage44-native-candidate-audit.json"
       - uses: actions/upload-artifact@v4
