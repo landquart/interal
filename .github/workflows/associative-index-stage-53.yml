@@ -34,6 +34,7 @@ jobs:
           node "$stage/replay.mjs" "$RUNNER_TEMP/stage53/replay.json"
           node "$stage/replay.mjs" "$RUNNER_TEMP/stage53/replay-repeat.json"
           cmp "$RUNNER_TEMP/stage53/replay.json" "$RUNNER_TEMP/stage53/replay-repeat.json"
+          node "$stage/review-experiment.mjs" "$RUNNER_TEMP/stage53/supplement.json"
       - name: Full repository tests
         run: |
           npm ci
