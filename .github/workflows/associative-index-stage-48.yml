@@ -1,0 +1,65 @@
+name: Associative index lexical models stage 4.8
+on:
+  pull_request:
+    branches:
+      - audit/associative-index-stage-4.7-20261130
+    paths:
+      - 'associativvordes/model-stage-4.8/**'
+      - 'audit/associative-index-stage-4.8/**'
+      - '.github/workflows/associative-index-stage-48.yml'
+permissions:
+  contents: read
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          show-progress: false
+          sparse-checkout: |
+            associativvordes/model-stage-4.8
+            associativvordes/frequency-stage-4.7
+            associativvordes/frequency lists
+            associativvordes/semantic-stage-4.6
+            associativvordes/discovery-stage-4.5/model-cache.json
+            associativvordes/lexical-identity-stage-4.2
+            associativvordes/historical-analysis-stage-4.3
+            associativvordes/national-correspondence-stage-4.4
+            associativvordes/root-selection-stage-4.1
+            associativvordes/experimental-stage-3.2/reviewed-cases.json
+            associativvordes/evaluation-stage-3.3
+            associativvordes/evaluation-stage-3.4
+            audit/associative-index-stage-4.2
+            audit/associative-index-stage-4.4
+            audit/associative-index-stage-3.2
+            audit/associative-index-stage-4.8
+            associativvordes/normative
+            associativvordes/js
+            shared
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Reproduce the models and run the evaluation oracle
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          stage=associativvordes/model-stage-4.8
+          audit=audit/associative-index-stage-4.8
+          node --test "$stage"/*.test.mjs associativvordes/frequency-stage-4.7/*.test.mjs associativvordes/historical-analysis-stage-4.3/*.test.mjs
+          node associativvordes/frequency-stage-4.7/replay.mjs "$RUNNER_TEMP/stage47"
+          node "$stage"/replay.mjs "$RUNNER_TEMP/stage47/snapshot.json" "$RUNNER_TEMP/stage48"
+          node --input-type=module -e 'import { oracleTrace } from "./associativvordes/model-stage-4.8/selection-controls.mjs"; console.log(JSON.stringify(oracleTrace()))' > "$RUNNER_TEMP/stage48/trace.json"
+          python -B "$stage"/verify-selection.py "$RUNNER_TEMP/stage48/trace.json" > "$RUNNER_TEMP/stage48/oracle.json"
+          diff -q "$audit/report.json" "$RUNNER_TEMP/stage48/report.json"
+          diff -q "$audit/comparison.json" "$RUNNER_TEMP/stage48/comparison.json"
+          diff -q "$audit/oracle.json" "$RUNNER_TEMP/stage48/oracle.json"
+          node -e 'const fs=require("node:fs"); process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(process.argv[1])).models,null,2)+"\n")' "$RUNNER_TEMP/stage48/registry.json" > "$RUNNER_TEMP/stage48/models.json"
+          diff -q "$audit/models.json" "$RUNNER_TEMP/stage48/models.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: stage48-models-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/stage48/
