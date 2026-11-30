@@ -29,6 +29,7 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
           stage=associativvordes/experiments-stage-5.1
+          python -B -c 'import ast,sys; ast.parse(open(sys.argv[1]).read())' "$stage/adapter-batch.py"
           node --test "$stage"/*.test.mjs
           node "$stage"/experiment.mjs full "$RUNNER_TEMP/interal51" > "$RUNNER_TEMP/interal51-result.json"
           node "$stage"/experiment.mjs candidates "$RUNNER_TEMP/interal51" > "$RUNNER_TEMP/interal51-candidates.json"
