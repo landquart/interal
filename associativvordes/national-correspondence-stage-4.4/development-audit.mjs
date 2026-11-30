@@ -41,7 +41,7 @@ const records=selected.map(x=>{
     bindingStatus:binding?"exact_editorial_link":"unbound",rowId:binding?.id??null,
     decisionStatus:decision?.status??null,decisionLabel:decision?toLabel(decision.status):null};
 });
-rows=>{
+const summarize=rows=>{
   const known=rows.filter(r=>r.reference!=="unresolved"),linked=rows.filter(r=>r.bindingStatus==="exact_editorial_link");
   const count=label=>rows.filter(r=>r.reference===label).length;
   return {total:rows.length,reference:{admissible:count("admissible"),inadmissible:count("inadmissible"),unresolved:count("unresolved")},
@@ -50,7 +50,8 @@ rows=>{
     matchingLinked:linked.filter(r=>r.reference!=="unresolved"&&r.reference===r.decisionLabel).length,
     conflictingLinked:linked.filter(r=>r.reference!=="unresolved"&&r.reference!==r.decisionLabel).length,
     positiveDecisionsAvailable:rows.filter(r=>r.reference==="admissible"&&r.decisionLabel==="admissible").length,
-    negativeDecisionsAvailable:rows.filter(r=>r.reference==="inadmissible"&&r.decisionLabel==="inadmissible").length};
+    negativeDecisionsAvailable:rows.filter(r=>r.reference==="inadmissible"&&r.decisionLabel==="inadmissible").length,
+    unresolvedReferencesWithDecisions:linked.filter(r=>r.reference==="unresolved"&&["admissible","inadmissible"].includes(r.decisionLabel)).length};
 }
 const report={schema:"interal-stage44-development-coverage/1",scope:"development_diagnostic_only",
   interpretation:"Explicit reviewed identity coverage; unbound records are not predictions or negative labels.",
