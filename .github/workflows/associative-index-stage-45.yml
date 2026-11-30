@@ -22,3 +22,54 @@ jobs:
       - run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           node --test associativvordes/discovery-stage-4.5/*.test.mjs
+  full-source-discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/discovery-stage-4.5
+            associativvordes/national-correspondence-stage-4.4
+            associativvordes/lexical-identity-stage-4.2
+            associativvordes/historical-analysis-stage-4.3
+            associativvordes/root-selection-stage-4.1
+            associativvordes/js
+            associativvordes/frequency lists
+            associativvordes/experimental-stage-3.2/reviewed-cases.json
+            audit/associative-index-stage-4.2/manual-cross-source-receipt.json
+            audit/associative-index-stage-4.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire and verify locked EtymDB and Vasmer
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p "$RUNNER_TEMP/etymdb" "$RUNNER_TEMP/vasmer"
+          for name in etymdb_values.csv etymdb_links_index.csv etymdb_links_info.csv; do
+            curl --fail --location --retry 2 -o "$RUNNER_TEMP/etymdb/$name" "https://raw.githubusercontent.com/clefourrier/EtymDB/878e5a55627048c6ed414a7b23739fe2385bd723/data/split_etymdb/$name"
+          done
+          curl --fail --location --retry 2 -o "$RUNNER_TEMP/vasmer/articles.csv" "https://raw.githubusercontent.com/tamila-krashtan/vasmer/e69d552f2f2cfac393a51fa4655e48a4191f7290/articles.csv"
+          node associativvordes/lexical-identity-stage-4.2/stream-index.mjs build etymdbRoot="$RUNNER_TEMP/etymdb" vasmerRoot="$RUNNER_TEMP/vasmer" output="$RUNNER_TEMP/stage42.sqlite" > "$RUNNER_TEMP/stage42-receipt.json"
+          node associativvordes/national-correspondence-stage-4.4/native-discovery.mjs "$RUNNER_TEMP/stage42.sqlite" "$RUNNER_TEMP/native.json"
+      - name: Construct complete finite source inventory
+        run: |
+          set -euo pipefail
+          node associativvordes/discovery-stage-4.5/source-db.mjs output="$RUNNER_TEMP/stage45.sqlite" frequencyRoot="associativvordes/frequency lists" stage42="$RUNNER_TEMP/stage42.sqlite"
+      - name: Search every word in all available source inventories
+        run: |
+          set -euo pipefail
+          node --max-old-space-size=6144 associativvordes/discovery-stage-4.5/replay.mjs db="$RUNNER_TEMP/stage45.sqlite" output="$RUNNER_TEMP/stage45-results" nativePath="$RUNNER_TEMP/native.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage45-corpus-search-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/stage42-receipt.json
+            ${{ runner.temp }}/native.json
+            ${{ runner.temp }}/stage45-results/
+          if-no-files-found: warn
