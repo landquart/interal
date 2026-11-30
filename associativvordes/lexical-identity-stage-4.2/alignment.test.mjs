@@ -11,3 +11,4 @@ assert.deepEqual(alignmentFeatures(left,rows[1]).sharedLineage,["Wiktionary"]);
 assert.ok(rankAlignments(left,rows).every(x=>x.status==="candidate_only"&&!x.establishesIdentity&&!x.establishesMembership));
 assert.throws(()=>alignmentFeatures(left,{...rows[0],language:"fr"}),/cross-language/);
 console.log("alignment candidates: passed");
+const close={language:"fr",lemma:"fermer",pos:"VERB",definition:"close",definitionLanguage:"en"};const missing={...close,id:"missing",definition:null,pos:null};const translation={...close,id:"known",definition:"close, shut",pos:null,definitionKind:"translation"};assert.equal(rankAlignments(close,[missing,translation],"context")[0].id,"known");assert.equal(rankAlignments(close,[missing,translation],"hybrid")[0].id,"known");assert.equal(alignmentFeatures(close,{...translation,definition:"fermer"}).glossOverlap,null);

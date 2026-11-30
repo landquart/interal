@@ -9,7 +9,7 @@ export function wiktextract(row,lock,line){
 }
 export function etymdb(row,lock,line){
  const locator=pinned(lock,line);if(!Array.isArray(row)||row.length<5)throw Error("invalid EtymDB value row");const [native,language,discriminant,form,...gloss]=row;if(!LANGS.has(language))return null;
- return {recordId:String(line),role:"value",source:"EtymDB",resource:lock.sha256,revision:lock.revision,language,original:form,lemma:form,pos:null,nativeLexemeKey:native,sourceIdentified:false,branchKey:discriminant,definition:gloss.join("\t")||null,raw:row,locator,sourceLineage:[{dependency:"Wiktionary",exactRowDependency:null}],claims:[{kind:"value_id",native,discriminant}]};
+ return {recordId:String(line),role:"value",source:"EtymDB",resource:lock.sha256,revision:lock.revision,language,original:form,lemma:form,pos:null,nativeLexemeKey:native,sourceIdentified:false,branchKey:discriminant,definition:gloss.join("\t")||null,definitionLanguage:"en",definitionKind:"translation",raw:row,locator,sourceLineage:[{dependency:"Wiktionary",exactRowDependency:null}],claims:[{kind:"value_id",native,discriminant}]};
 }
 export function vasmer(row,lock,line){
  const locator=pinned(lock,line);if(!row||typeof row.word!=="string"||!row.word.trim()||typeof row.pages!=="string")throw Error("invalid Vasmer article");
