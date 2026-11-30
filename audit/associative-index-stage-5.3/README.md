@@ -8,3 +8,33 @@ Base: c4ace2325942f94d59c16e2272085a8ddd0c1b86, stage 5.2. No changes to product
 - Report reasons and exact scope for each evidence gap, preserve source locators, semantic paths, alternatives and actual frequency receipt. Distinguish morphology and correspondence gaps, identity, semantic proof, head, normative type and IPM. A source receipt is not a membership proof. A remains as specified, no semantic cosine substitution.
 ## Acceptance boundary
 Engineering: existing documented decisions and working membership scopes must not regress; deterministic replay; endpoint and conflict controls; full tests. Independent empirical acceptance is blocked by unavailable independent validation sense/membership labels, missing raw Wiktextract/GLeMM snapshots (see 5.2), missing heads and sense-specific frequency receipts. No numerical scientific threshold invented. New lexical discoveries and independent generalization are not established by this experiment. CI results must be checked for the exact published SHA, not inferred.
+
+## Completion record (2026-12-01)
+Tested implementation: `8afdc0391e23cdaf6fccee0f5931f42af27b5fc4`. PR #725. [Exact-SHA run](https://github.com/landquart/interal/actions/runs/46529512613).
+The earlier protocol above describes the starting point; the completion experiment additionally runs the pinned encoder, six pinned PUD corpora, source-native documentary review, and the frozen validation probe.
+
+### Documentary results (151 exact scopes)
+| Status | Stage 5.2 | Stage 5.3 completion |
+|---|---:|---:|
+| Linguistically admissible (including working) | 91 | 94 |
+| Proven negative | 48 | 48 |
+| Unresolved | 12 | 9 |
+| Working, frequency-confirmed | 3 | 3 |
+
+Three transitions: libertine (native new:04), French règlement (payment/settlement) and Italian regolatore (regulating device). Each has exact reading-specific documentary evidence and preserved prior decision. See the review manifests and completion artifact; no canonical aliases or independent labels created. Unresolved lexical heads and sense-specific IPM prevent promotion of the three. The nine remaining scopes and specific blockers are recorded in the pending review manifest. No negative or working membership lost; no changes to production, etalon, formula, or source-lock parameters.
+
+### Semantic models and retrieval
+Development only, not independent gold. The pinned MiniLM model is rerun; historical context / definition / lemma comparisons are in the encoder artifact. PUD context matches 26 of 93 diagnostic readings (10 labelled positive, 14 negative, 2 unspecified), 729 case-level token occurrences; the 67 unmatched readings are not negatives. On the common labelled cohort: definition AUC 0.9642857; corpus-mean 0.8214286; corpus-max 0.6928571; definition-selected corpus context 0.8071429; definition+corpus mean 0.9214286. These are exploratory ranking comparisons on available lemma occurrences, not sense-labelled corpus evidence. No cosine score establishes membership or A.
+
+Additional archived language-model channel check (stage 4.5 source-locked receipt, artifact 15407835547, SHA-256 7d26fb79fea6f8905eca398e83a58db238ea9de582d3d20ef2744a4594af2f01): 728 language-model candidates; 194 model-only candidates; 2 model-verified, 0 automatically confirmed new members. Among 54 known targeted positives, 52 retrieved overall; cumulative recall already reaches 52 before the language-model channel. The language-model channel retrieves eight positives but adds zero to that cumulative total. This is a fixed archived experiment, not a fresh independent test. Reproduce from stage45-results/receipt.json inside the pinned ZIP using fields channelContribution.language_model, modelOnly, modelVerified, automaticallyConfirmedNewMembers, aggregate, perChannel and cumulative. PUD archive 15407347820 (SHA-256 59d920935c07a26a2a3f2e69af199c6e75ce8c8bc14cf7eb6be8b6b0b7b8b7a7): 205 of 728 cached model proposals are attested as exact lemmas; 148 overlap the formal-context candidate set, 57 are outside that set. Attestation is not a proof of the particular sense or membership; no new model-only confirmation. Retain the model as a discovery/ranking channel.
+
+### A and F
+51,005 arithmetic combinations (101 x 101 directness score pairs x five F intervals) passed; 19 missing A requests restored, all 94 admissible readings have A requests. No fresh independent human/model A scores exist; keep A uncertainty [0,100] and the existing P interval formula. No calibrated association-strength accuracy claimed. No new threshold, scale, or coefficient selected.
+
+### Generalization probe and acceptance limits
+Frozen stage-5.3 implementation evaluated with the existing stage-3.4 evaluator on the actual validation projection, 28 families, 167 requests, 1,736 rows, all six languages. Source archive 15334035661 SHA-256 8bac5bd17fe1ad3e8d7fd7fc6c0b63c99605c871ca771651a1280d2b2f00e5b1; ledger SHA-256 0ddc2458809ce9b266fdb43db9f9903585450d2417c0e34c4e7efffd00868024. All rows are not_reviewed, exact reviewed documentary graph coverage is 0. Both engines return unresolved for all 1,736; no cross-scope proof transfer and no technical errors in this probe. Precision, recall and F1 are undefined. This is a scope/isolation probe, not proof of semantic generalization or exhaustive discovery. No validation tuning; no independent test accessed. Raw locked Wiktextract/GLeMM dumps remain unavailable; no synthetic replacements. Scientific acceptance cannot be asserted without source recovery, exact-scope coverage and independent labels. Engineering completion is restricted to the verified experiments and documented blocking conditions; default/production compiler remains unchanged.
+
+### Reproducible outputs
+- [Completion, A audit, frozen validation](https://github.com/landquart/interal/actions/runs/46529512613/artifacts/15430928335), SHA-256 a794852108906e41311182770762e663c9c69f94187769c38b79e1ec9e494fbd.
+- [Encoder and PUD context results](https://github.com/landquart/interal/actions/runs/46529512613/artifacts/15432180355), SHA-256 9cd95180d4950aa5de4631ae194032fc1769f9394ddd15918b410790b8082a42.
+- Exact implementation SHA CI is linked above; its final status is independently verified in the PR. The encoder and completion jobs succeeded, including byte-identical repeated completion results. The documentation-only follow-up does not alter implementation or data.
