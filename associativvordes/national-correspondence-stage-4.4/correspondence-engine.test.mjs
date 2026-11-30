@@ -33,3 +33,21 @@ test("raw native search remains optional and explicitly incomplete when absent",
  assert.equal(r.native.status,"not_supplied");assert.equal(r.native.exhaustive,false);
  assert.throws(()=>createNativeWordIndex({schema:"bad"},"revision"));
 });
+
+test("mandatory-control forms are available as exact search hypotheses for new words",()=>{
+ for(const [id,word,key] of [["en-script","transcription","script"],["it-scrivere","scrivania","scriv"],["ru-script","скриптовый","скрипт"],["en-solve","solvent","solv"]]){
+  const g=find(id);assert.ok(g);
+  const r=engine.discover({elementId:g.elementId,language:g.language,lemma:word});
+  const hit=r.candidates.find(c=>c.channel==="reviewed_form_key"&&c.form===key);
+  assert.ok(hit,word);assert.ok(hit.projection.origins.some(o=>o.decisionId===id));
+  assert.equal(hit.establishesCorrespondence,false);assert.equal(hit.establishesMembership,false);
+  assert.equal(r.reviewed.length,0);
+  assert.equal(engine.evaluate({elementId:g.elementId,language:g.language,lemma:word,nationalForm:key,lexemeId:"unreviewed",senseId:"unreviewed"}).status,"unsupported");
+ }
+});
+test("search keys remain scoped to element and language; exclusions never generate a key",()=>{
+ const g=find("en-script"),r=engine.discover({elementId:g.elementId,language:"fr",lemma:"script"});
+ assert.equal(r.candidates.some(c=>c.channel==="reviewed_form_key"&&c.projection.key==="script"),false);
+ const a=find("es-reja"),b=engine.discover({elementId:a.elementId,language:a.language,lemma:a.lemma});
+ assert.equal(b.candidates.some(c=>c.channel==="reviewed_form_key"&&c.projection.key==="reja"),false);
+});

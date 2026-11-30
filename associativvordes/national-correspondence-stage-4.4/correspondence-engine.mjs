@@ -51,7 +51,7 @@ export function createNativeWordIndex(report,revision){
 
 export function createCorrespondenceEngine({unified,originalElements,metadata,projectionData,baseGraph,archived,nativeIndex,glemmIndex}){
  const canonical=id=>unified.elementAliases[id]??id;
- const catalog=new Map(),familyMap=new Map(),byWord=new Map();
+ const catalog=new Map(),familyMap=new Map(),byWord=new Map(),reviewedKeys=new Map();
  const originalIds=new Map(),expandedIds=new Map();
  function addElement(e,owner){
   const id=canonical(e.id),previous=catalog.get(id);
@@ -73,6 +73,21 @@ export function createCorrespondenceEngine({unified,originalElements,metadata,pr
   assert.ok(catalog.has(canonical(g.elementId)),"Unregistered normative element");
   const key=wordKey(canonical(g.elementId),g.language,g.lemma),list=byWord.get(key)??[];
   list.push(g.nationalForm);byWord.set(key,list);
+  // Previously confirmed localized forms can be exact *search keys* for this
+  // element and language. The supporting reading remains separate. These keys
+  // confer no permission on the word being searched, even if it is identical.
+  if(g.status==="confirmed"&&catalog.get(canonical(g.elementId)).kind==="root"){
+   const k=stable([canonical(g.elementId),g.language]),forms=reviewedKeys.get(k)??new Map();
+   for(const d of g.decisions){
+    if(d.status!=="confirmed"||!d.span||!d.checks?.localizable||!d.evidence?.length)continue;
+    const form=d.surface??g.nationalForm;
+    if(!/^\p{L}[\p{L}\p{M}]*$/u.test(form))continue;
+    const refs=forms.get(form)??[];
+    refs.push({decisionId:d.id,lexemeId:g.lexemeId,senseId:g.senseId,lemma:g.lemma,span:d.span,evidence:d.evidence.map(e=>e.id)});
+    forms.set(form,refs);
+   }
+   reviewedKeys.set(k,forms);
+  }
  }
  for(const d of archived?.summary.diagnostics??[]){
   if(d.scopeStatus!=="reviewed_exact_reading")continue;
@@ -104,6 +119,13 @@ export function createCorrespondenceEngine({unified,originalElements,metadata,pr
   const form=element.kind==="affix"?element.form.replace(/^-|-$/g,""):element.form;
   const candidates=(familyId?projected({familyId,language:q.language,word:q.lemma}):
     formalCandidates(form,q.lemma,q.language)).map(candidate);
+  for(const [key,origins] of reviewedKeys.get(stable([id,q.language]))??[]){
+   if(key.toLocaleLowerCase(q.language)===form.toLocaleLowerCase(q.language))continue;
+   for(const hit of formalCandidates(key,q.lemma,q.language).filter(h=>h.distance===0)){
+    candidates.push(candidate({...hit,channel:"reviewed_form_key",projection:{key,elementId:id,language:q.language,
+      origins:structuredClone(origins),scope:"search_hypothesis_only"}}));
+   }
+  }
   const historic=[];
   for(const [owner,ids,registry] of [["original",originalIds,unified.originalRegistry],["expanded",expandedIds,unified.expanded.registry]]){
    const local=ids.get(id);if(!local)continue;
