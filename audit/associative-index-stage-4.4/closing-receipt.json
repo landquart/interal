@@ -1,0 +1,865 @@
+{
+  "schema": "interal-stage44-closing-receipt/1",
+  "implementationCommit": "42fbce5e301c75f520d65d42a271c69211215985",
+  "scope": "development-only algorithm implementation and source retrieval diagnostics",
+  "registry": {
+    "schema": "interal-stage44-complete-registry/1",
+    "scope": "complete reviewed development register; no production membership writes",
+    "counts": {
+      "confirmed": 73,
+      "rejected": 47,
+      "pending": 7
+    },
+    "sourceDecisions": 130,
+    "identityObservations": 130,
+    "explicitIdentityCrosswalks": [
+      {
+        "id": "stage44:crosswalk:lexeme:en-act",
+        "type": "same_lexeme",
+        "a": "stage42:lexeme:%5B%22stage4.4-review%22%2C%22stage44-reviews-v1%22%2C%22stage44-reviews-v1%22%2C%22en%22%2C%22en-act%22%2C%22entry%22%5D",
+        "b": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A007%22%2C%22entry%22%5D",
+        "reviewer": "Stage 4.4 documentary identity crosswalk",
+        "rationale": "Both dictionary controls identify the English noun in the deed/performed act reading.",
+        "evidenceIds": [
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage4.4-review%2522%252C%2522stage44-reviews-v1%2522%252C%2522stage44-reviews-v1%2522%252C%2522en%2522%252C%2522en-act%2522%252C%2522entry%2522%255D%22%5D",
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A007%2522%252C%2522entry%2522%255D%22%5D"
+        ]
+      },
+      {
+        "id": "stage44:crosswalk:sense:en-act",
+        "type": "same_sense",
+        "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage4.4-review%2522%252C%2522stage44-reviews-v1%2522%252C%2522stage44-reviews-v1%2522%252C%2522en%2522%252C%2522en-act%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A007%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "reviewer": "Stage 4.4 documentary identity crosswalk",
+        "rationale": "Both dictionary controls identify the English noun in the deed/performed act reading.",
+        "evidenceIds": [
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage4.4-review%2522%252C%2522stage44-reviews-v1%2522%252C%2522stage44-reviews-v1%2522%252C%2522en%2522%252C%2522en-act%2522%252C%2522entry%2522%255D%22%5D",
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A007%2522%252C%2522entry%2522%255D%22%5D"
+        ]
+      },
+      {
+        "id": "stage44:crosswalk:lexeme:en-dental",
+        "type": "same_lexeme",
+        "a": "stage42:lexeme:%5B%22stage4.4-review%22%2C%22stage44-reviews-v1%22%2C%22stage44-reviews-v1%22%2C%22en%22%2C%22en-dental%22%2C%22entry%22%5D",
+        "b": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A018%22%2C%22entry%22%5D",
+        "reviewer": "Stage 4.4 documentary identity crosswalk",
+        "rationale": "Both controls identify the adjective pertaining to teeth, not the indentation noun.",
+        "evidenceIds": [
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage4.4-review%2522%252C%2522stage44-reviews-v1%2522%252C%2522stage44-reviews-v1%2522%252C%2522en%2522%252C%2522en-dental%2522%252C%2522entry%2522%255D%22%5D",
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A018%2522%252C%2522entry%2522%255D%22%5D"
+        ]
+      },
+      {
+        "id": "stage44:crosswalk:sense:en-dental",
+        "type": "same_sense",
+        "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage4.4-review%2522%252C%2522stage44-reviews-v1%2522%252C%2522stage44-reviews-v1%2522%252C%2522en%2522%252C%2522en-dental%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A018%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "reviewer": "Stage 4.4 documentary identity crosswalk",
+        "rationale": "Both controls identify the adjective pertaining to teeth, not the indentation noun.",
+        "evidenceIds": [
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage4.4-review%2522%252C%2522stage44-reviews-v1%2522%252C%2522stage44-reviews-v1%2522%252C%2522en%2522%252C%2522en-dental%2522%252C%2522entry%2522%255D%22%5D",
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A018%2522%252C%2522entry%2522%255D%22%5D"
+        ]
+      },
+      {
+        "id": "stage44:crosswalk:lexeme:en-dent-indent",
+        "type": "same_lexeme",
+        "a": "stage42:lexeme:%5B%22stage4.4-review%22%2C%22stage44-reviews-v1%22%2C%22stage44-reviews-v1%22%2C%22en%22%2C%22en-dent-indent%22%2C%22entry%22%5D",
+        "b": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A017%22%2C%22entry%22%5D",
+        "reviewer": "Stage 4.4 documentary identity crosswalk",
+        "rationale": "Both controls identify the noun depression/indentation left by pressure or impact. Their correspondence verdicts differ; identity does not resolve that conflict.",
+        "evidenceIds": [
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage4.4-review%2522%252C%2522stage44-reviews-v1%2522%252C%2522stage44-reviews-v1%2522%252C%2522en%2522%252C%2522en-dent-indent%2522%252C%2522entry%2522%255D%22%5D",
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A017%2522%252C%2522entry%2522%255D%22%5D"
+        ]
+      },
+      {
+        "id": "stage44:crosswalk:sense:en-dent-indent",
+        "type": "same_sense",
+        "a": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage4.4-review%2522%252C%2522stage44-reviews-v1%2522%252C%2522stage44-reviews-v1%2522%252C%2522en%2522%252C%2522en-dent-indent%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "b": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A017%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "reviewer": "Stage 4.4 documentary identity crosswalk",
+        "rationale": "Both controls identify the noun depression/indentation left by pressure or impact. Their correspondence verdicts differ; identity does not resolve that conflict.",
+        "evidenceIds": [
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage4.4-review%2522%252C%2522stage44-reviews-v1%2522%252C%2522stage44-reviews-v1%2522%252C%2522en%2522%252C%2522en-dent-indent%2522%252C%2522entry%2522%255D%22%5D",
+          "stage42:evidence:%5B%22stage42%3Aobservation%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A017%2522%252C%2522entry%2522%255D%22%5D"
+        ]
+      }
+    ],
+    "elementAliases": {
+      "stage44:element:dent": "et11:element:dent",
+      "stage44:element:ped": "et11:element:ped"
+    },
+    "identityFingerprint": "d664756c56917376b8669d67766b651755bfa8f34381d25d8c5f5ea0f661f74c",
+    "headsAvailable": 0,
+    "conflicts": [
+      {
+        "lemma": "dent",
+        "status": "unresolved",
+        "reason": "conflicting_or_incomplete_scoped_decisions",
+        "decisions": [
+          {
+            "id": "et32:case:017",
+            "status": "unresolved",
+            "source": "development-3.2"
+          },
+          {
+            "id": "en-dent-indent",
+            "status": "accidental",
+            "source": "original-4.4"
+          }
+        ]
+      }
+    ],
+    "productionChanged": false,
+    "independentTestUsed": false,
+    "freshInputFingerprint": "685bd31b48ccfc76586ac4a9c7a4cda3fa396ae842d3a03cc4abd152cb8988a7",
+    "freshRegistryFingerprint": "655e1d25236a8bba0278fe6a6747e761d237f24d547534cb49cc0c8e50158f5b",
+    "previousDecisionCount": 117,
+    "previousRegistryFingerprint": "14fce3e4100191c05f22ca5ae8a9d98020502608371c152f5c99d92066024f10",
+    "sourceRegistryFingerprint": "b830202f158adeddc1b9b82dcde5d9c5a62ff4102e005d7dde302243528373ae",
+    "reportSHA256": "c20d5acb453faf83979838a2cc202eb2f84686edaa0cf01d5bf3dca57561604f"
+  },
+  "freshDocumentary": {
+    "schema": "stage44-fresh-results/1",
+    "scope": "new editorial development examples in existing development families; documentary consistency, not independent gold",
+    "total": 13,
+    "matching": 13,
+    "localized": 6,
+    "counts": {
+      "confirmed": 6,
+      "rejected": 6,
+      "pending": 1
+    },
+    "scores": {
+      "formal": {
+        "tp": 5,
+        "fp": 5,
+        "fn": 1,
+        "tn": 1,
+        "precision": 0.5,
+        "recall": 0.8333333333333334
+      },
+      "historical": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 6,
+        "precision": 1,
+        "recall": 1
+      },
+      "hybrid": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 6,
+        "precision": 1,
+        "recall": 1
+      }
+    },
+    "identityFingerprint": "c3c7272e28aa9fd757ea567b15ff6ec9b9b0a73c95accaf328d64a79908630b2",
+    "inputFingerprint": "685bd31b48ccfc76586ac4a9c7a4cda3fa396ae842d3a03cc4abd152cb8988a7",
+    "registryFingerprint": "655e1d25236a8bba0278fe6a6747e761d237f24d547534cb49cc0c8e50158f5b",
+    "productionChanged": false,
+    "independentTestUsed": false,
+    "statuses": [
+      [
+        "fresh:en-audition",
+        "confirmed",
+        "confirmed"
+      ],
+      [
+        "fresh:en-formidable",
+        "different_branch",
+        "different_branch"
+      ],
+      [
+        "fresh:de-regel",
+        "confirmed",
+        "confirmed"
+      ],
+      [
+        "fresh:de-regal-right",
+        "different_branch",
+        "different_branch"
+      ],
+      [
+        "fresh:de-regal-shelf",
+        "unresolved",
+        "unresolved"
+      ],
+      [
+        "fresh:fr-regulier",
+        "confirmed",
+        "confirmed"
+      ],
+      [
+        "fresh:fr-ferme",
+        "different_branch",
+        "different_branch"
+      ],
+      [
+        "fresh:es-salario",
+        "confirmed",
+        "confirmed"
+      ],
+      [
+        "fresh:es-salto",
+        "different_branch",
+        "different_branch"
+      ],
+      [
+        "fresh:it-ferrato",
+        "confirmed",
+        "confirmed"
+      ],
+      [
+        "fresh:it-libello",
+        "different_branch",
+        "different_branch"
+      ],
+      [
+        "fresh:ru-regularnyi",
+        "confirmed",
+        "confirmed"
+      ],
+      [
+        "fresh:ru-pandemiya",
+        "different_branch",
+        "different_branch"
+      ]
+    ],
+    "reportSHA256": "24866e60473b50ff7047f1e80c254e7f1469939135b4f194497bea5264b72af9"
+  },
+  "archivedIdentityBridge": {
+    "schema": "interal-stage44-archived-cross-source-bridge/1",
+    "scope": "previously verified stage 4.2 archive receipt; no new raw Wiktextract replay",
+    "sourceReceiptSHA256": "84beacc922fac5310e0aa51a29d9d1328cb458d1a33bfdeeb9bfab3039f9aebb",
+    "reviewSHA256": "8da91b26edd9dcf29a48f082b5755d5acdb8dd0196e846fddc431d7005bd9562",
+    "archiveSHA256": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+    "records": 26,
+    "reviewedExactScopes": 4,
+    "scopeNotEstablished": 2,
+    "identityNotConfirmed": 20,
+    "canonicalHeadsCreated": 0,
+    "productionChanged": false,
+    "independentTestUsed": false,
+    "reportSHA256": "32e5173e94d0450e76f1089a0234a8bf031bbaee782b069bf6aea55f409db349"
+  },
+  "nativeCandidateAudit": {
+    "schema": "interal-stage44-native-candidate-audit/1",
+    "scope": "word-level candidate retrieval on open development only, not correspondence classification",
+    "interpretation": "An inadmissible reading can share a lemma with an admissible reading. Negative word exposure is not a false correspondence acceptance. No sense-level precision or recall is inferred.",
+    "sourceFingerprint": "e76838ab1c81e39bb1d98ab5161ea151ee3f1aa4b3841cf234c5d96a6ad0cabc",
+    "overall": {
+      "total": 106,
+      "positive": 60,
+      "negative": 42,
+      "unresolved": 4,
+      "methods": {
+        "formal": {
+          "positiveRetrieved": 51,
+          "positiveWordRecall": 0.85,
+          "negativeWordExposure": 26,
+          "negativeWordExposureRate": 0.6190476190476191,
+          "unresolvedRetrieved": 4
+        },
+        "native": {
+          "positiveRetrieved": 18,
+          "positiveWordRecall": 0.3,
+          "negativeWordExposure": 4,
+          "negativeWordExposureRate": 0.09523809523809523,
+          "unresolvedRetrieved": 0
+        },
+        "union": {
+          "positiveRetrieved": 51,
+          "positiveWordRecall": 0.85,
+          "negativeWordExposure": 26,
+          "negativeWordExposureRate": 0.6190476190476191,
+          "unresolvedRetrieved": 4
+        }
+      }
+    },
+    "byCohort": {
+      "stage3.2": {
+        "total": 93,
+        "positive": 54,
+        "negative": 36,
+        "unresolved": 3,
+        "methods": {
+          "formal": {
+            "positiveRetrieved": 46,
+            "positiveWordRecall": 0.8518518518518519,
+            "negativeWordExposure": 21,
+            "negativeWordExposureRate": 0.5833333333333334,
+            "unresolvedRetrieved": 3
+          },
+          "native": {
+            "positiveRetrieved": 17,
+            "positiveWordRecall": 0.3148148148148148,
+            "negativeWordExposure": 3,
+            "negativeWordExposureRate": 0.08333333333333333,
+            "unresolvedRetrieved": 0
+          },
+          "union": {
+            "positiveRetrieved": 46,
+            "positiveWordRecall": 0.8518518518518519,
+            "negativeWordExposure": 21,
+            "negativeWordExposureRate": 0.5833333333333334,
+            "unresolvedRetrieved": 3
+          }
+        }
+      },
+      "fresh-documentary": {
+        "total": 13,
+        "positive": 6,
+        "negative": 6,
+        "unresolved": 1,
+        "methods": {
+          "formal": {
+            "positiveRetrieved": 5,
+            "positiveWordRecall": 0.8333333333333334,
+            "negativeWordExposure": 5,
+            "negativeWordExposureRate": 0.8333333333333334,
+            "unresolvedRetrieved": 1
+          },
+          "native": {
+            "positiveRetrieved": 1,
+            "positiveWordRecall": 0.16666666666666666,
+            "negativeWordExposure": 1,
+            "negativeWordExposureRate": 0.16666666666666666,
+            "unresolvedRetrieved": 0
+          },
+          "union": {
+            "positiveRetrieved": 5,
+            "positiveWordRecall": 0.8333333333333334,
+            "negativeWordExposure": 5,
+            "negativeWordExposureRate": 0.8333333333333334,
+            "unresolvedRetrieved": 1
+          }
+        }
+      }
+    },
+    "byLanguage": {
+      "en": {
+        "total": 33,
+        "positive": 19,
+        "negative": 13,
+        "unresolved": 1,
+        "methods": {
+          "formal": {
+            "positiveRetrieved": 17,
+            "positiveWordRecall": 0.8947368421052632,
+            "negativeWordExposure": 7,
+            "negativeWordExposureRate": 0.5384615384615384,
+            "unresolvedRetrieved": 1
+          },
+          "native": {
+            "positiveRetrieved": 5,
+            "positiveWordRecall": 0.2631578947368421,
+            "negativeWordExposure": 1,
+            "negativeWordExposureRate": 0.07692307692307693,
+            "unresolvedRetrieved": 0
+          },
+          "union": {
+            "positiveRetrieved": 17,
+            "positiveWordRecall": 0.8947368421052632,
+            "negativeWordExposure": 7,
+            "negativeWordExposureRate": 0.5384615384615384,
+            "unresolvedRetrieved": 1
+          }
+        }
+      },
+      "de": {
+        "total": 17,
+        "positive": 8,
+        "negative": 6,
+        "unresolved": 3,
+        "methods": {
+          "formal": {
+            "positiveRetrieved": 8,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 4,
+            "negativeWordExposureRate": 0.6666666666666666,
+            "unresolvedRetrieved": 3
+          },
+          "native": {
+            "positiveRetrieved": 1,
+            "positiveWordRecall": 0.125,
+            "negativeWordExposure": 0,
+            "negativeWordExposureRate": 0,
+            "unresolvedRetrieved": 0
+          },
+          "union": {
+            "positiveRetrieved": 8,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 4,
+            "negativeWordExposureRate": 0.6666666666666666,
+            "unresolvedRetrieved": 3
+          }
+        }
+      },
+      "fr": {
+        "total": 11,
+        "positive": 7,
+        "negative": 4,
+        "unresolved": 0,
+        "methods": {
+          "formal": {
+            "positiveRetrieved": 7,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 4,
+            "negativeWordExposureRate": 1,
+            "unresolvedRetrieved": 0
+          },
+          "native": {
+            "positiveRetrieved": 4,
+            "positiveWordRecall": 0.5714285714285714,
+            "negativeWordExposure": 0,
+            "negativeWordExposureRate": 0,
+            "unresolvedRetrieved": 0
+          },
+          "union": {
+            "positiveRetrieved": 7,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 4,
+            "negativeWordExposureRate": 1,
+            "unresolvedRetrieved": 0
+          }
+        }
+      },
+      "es": {
+        "total": 17,
+        "positive": 10,
+        "negative": 7,
+        "unresolved": 0,
+        "methods": {
+          "formal": {
+            "positiveRetrieved": 10,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 5,
+            "negativeWordExposureRate": 0.7142857142857143,
+            "unresolvedRetrieved": 0
+          },
+          "native": {
+            "positiveRetrieved": 6,
+            "positiveWordRecall": 0.6,
+            "negativeWordExposure": 2,
+            "negativeWordExposureRate": 0.2857142857142857,
+            "unresolvedRetrieved": 0
+          },
+          "union": {
+            "positiveRetrieved": 10,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 5,
+            "negativeWordExposureRate": 0.7142857142857143,
+            "unresolvedRetrieved": 0
+          }
+        }
+      },
+      "it": {
+        "total": 15,
+        "positive": 9,
+        "negative": 6,
+        "unresolved": 0,
+        "methods": {
+          "formal": {
+            "positiveRetrieved": 9,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 6,
+            "negativeWordExposureRate": 1,
+            "unresolvedRetrieved": 0
+          },
+          "native": {
+            "positiveRetrieved": 2,
+            "positiveWordRecall": 0.2222222222222222,
+            "negativeWordExposure": 1,
+            "negativeWordExposureRate": 0.16666666666666666,
+            "unresolvedRetrieved": 0
+          },
+          "union": {
+            "positiveRetrieved": 9,
+            "positiveWordRecall": 1,
+            "negativeWordExposure": 6,
+            "negativeWordExposureRate": 1,
+            "unresolvedRetrieved": 0
+          }
+        }
+      },
+      "ru": {
+        "total": 13,
+        "positive": 7,
+        "negative": 6,
+        "unresolved": 0,
+        "methods": {
+          "formal": {
+            "positiveRetrieved": 0,
+            "positiveWordRecall": 0,
+            "negativeWordExposure": 0,
+            "negativeWordExposureRate": 0,
+            "unresolvedRetrieved": 0
+          },
+          "native": {
+            "positiveRetrieved": 0,
+            "positiveWordRecall": 0,
+            "negativeWordExposure": 0,
+            "negativeWordExposureRate": 0,
+            "unresolvedRetrieved": 0
+          },
+          "union": {
+            "positiveRetrieved": 0,
+            "positiveWordRecall": 0,
+            "negativeWordExposure": 0,
+            "negativeWordExposureRate": 0,
+            "unresolvedRetrieved": 0
+          }
+        }
+      }
+    },
+    "productionChanged": false,
+    "independentTestUsed": false,
+    "reportSHA256": "31ba4e3414eda6a77ae193705685f1e9ba7e1a42e8fffa15275e89c92d017f1e"
+  },
+  "sourceReplay": {
+    "schema": "interal-stage44-source-probe/1",
+    "scope": "all permitted 93 development cases; raw-source retrieval, not adjudicated identity",
+    "summary": {
+      "cases": 93,
+      "withCandidates": 77,
+      "withSourceClaims": 72,
+      "observations": 115,
+      "uniqueEvidence": 412,
+      "uniqueClaims": 412,
+      "automaticallyPromoted": 0,
+      "reviewedHistoricalBindings": 2
+    },
+    "byLanguage": {
+      "en": {
+        "cases": 31,
+        "withCandidates": 31,
+        "withSourceClaims": 29,
+        "observations": 63
+      },
+      "de": {
+        "cases": 14,
+        "withCandidates": 8,
+        "withSourceClaims": 5,
+        "observations": 8
+      },
+      "fr": {
+        "cases": 9,
+        "withCandidates": 9,
+        "withSourceClaims": 9,
+        "observations": 12
+      },
+      "es": {
+        "cases": 15,
+        "withCandidates": 12,
+        "withSourceClaims": 12,
+        "observations": 12
+      },
+      "it": {
+        "cases": 13,
+        "withCandidates": 10,
+        "withSourceClaims": 10,
+        "observations": 12
+      },
+      "ru": {
+        "cases": 11,
+        "withCandidates": 7,
+        "withSourceClaims": 7,
+        "observations": 8
+      }
+    },
+    "bySource": {
+      "EtymDB": {
+        "records": 404,
+        "claims": 404
+      },
+      "Vasmer": {
+        "records": 8,
+        "claims": 8
+      }
+    },
+    "inventory": [
+      {
+        "id": "locked-etymdb-vasmer",
+        "status": "queried",
+        "reason": null,
+        "receipt": {
+          "version": "stage42-corpus-index-v1",
+          "logicalSHA256": "cdf7322fc1a45762e24852c7ebafd6b36e8b4f7781a08ea795c9a71c459c9b1c",
+          "coverage": {
+            "etymdb": {
+              "checks": {
+                "unknownChildren": 0,
+                "unknownGroupMembers": 0,
+                "unknownGroupedParents": 0,
+                "unknownSimpleParents": 0
+              },
+              "counts": {
+                "de": 27009,
+                "en": 911086,
+                "es": 22213,
+                "fr": 34488,
+                "it": 31295,
+                "ru": 24187
+              },
+              "emptyGroups": 1,
+              "groupRows": 79711,
+              "physical": 1885106,
+              "relationRows": 724906,
+              "status": "verified"
+            },
+            "vasmer": {
+              "counts": {
+                "de": 0,
+                "en": 0,
+                "es": 0,
+                "fr": 0,
+                "it": 0,
+                "ru": 18279
+              },
+              "physical": 18279,
+              "status": "verified"
+            },
+            "wiktextract": {
+              "status": "unavailable"
+            }
+          }
+        }
+      },
+      {
+        "id": "morphynet-uder",
+        "status": "unavailable",
+        "reason": "Pinned external morphology partitions not materialized in this runner",
+        "receipt": null
+      },
+      {
+        "id": "original-glemm",
+        "status": "unavailable",
+        "reason": "Pinned offline archive not exposed to this runner",
+        "receipt": null
+      },
+      {
+        "id": "original-wiktextract",
+        "status": "unavailable",
+        "reason": "Original pinned archive not exposed to this runner",
+        "receipt": null
+      }
+    ],
+    "verifiedHistoricalBindings": [
+      {
+        "id": "etymdb-german-son",
+        "status": "verified_historical_edge",
+        "nativeEndpoints": {
+          "parent": "6058",
+          "child": "18061"
+        },
+        "evidenceId": "stage42:stage43-source:%5B%22EtymDB%22%2C%22878e5a55627048c6ed414a7b23739fe2385bd723%22%2C%7B%22artifactSha256%22%3A%22d7c91df0e4fdc549ad26208ea99a7c881603dcd9cbc6b80d6200b0fed9363c10%22%2C%22line%22%3A22989%2C%22revision%22%3A%22878e5a55627048c6ed414a7b23739fe2385bd723%22%7D%2C%22afd961f80af45a6007b8e8643cdf3e0277591cb089aa993c25dbd4e2a3630612%22%5D",
+        "locator": {
+          "revision": "878e5a55627048c6ed414a7b23739fe2385bd723",
+          "artifactSha256": "d7c91df0e4fdc549ad26208ea99a7c881603dcd9cbc6b80d6200b0fed9363c10",
+          "line": 22989
+        },
+        "sourceSHA256": "afd961f80af45a6007b8e8643cdf3e0277591cb089aa993c25dbd4e2a3630612"
+      },
+      {
+        "id": "etymdb-spanish-exit",
+        "status": "verified_historical_edge",
+        "nativeEndpoints": {
+          "parent": "168328",
+          "child": "26497"
+        },
+        "evidenceId": "stage42:stage43-source:%5B%22EtymDB%22%2C%22878e5a55627048c6ed414a7b23739fe2385bd723%22%2C%7B%22artifactSha256%22%3A%22d7c91df0e4fdc549ad26208ea99a7c881603dcd9cbc6b80d6200b0fed9363c10%22%2C%22line%22%3A630627%2C%22revision%22%3A%22878e5a55627048c6ed414a7b23739fe2385bd723%22%7D%2C%22b9ffa3a79f1a3d255b0238f0a5396353b9f9ca7ad6548fff4b57452480b251a2%22%5D",
+        "locator": {
+          "revision": "878e5a55627048c6ed414a7b23739fe2385bd723",
+          "artifactSha256": "d7c91df0e4fdc549ad26208ea99a7c881603dcd9cbc6b80d6200b0fed9363c10",
+          "line": 630627
+        },
+        "sourceSHA256": "b9ffa3a79f1a3d255b0238f0a5396353b9f9ca7ad6548fff4b57452480b251a2"
+      }
+    ],
+    "sourceClaimDigest": "4749914fd78ee41cdb28397c64c78491d9eb5ff720995c6c6fc7a7f3a101e188",
+    "productionChanged": false,
+    "independentTestUsed": false,
+    "reportSHA256": "4faa9f41bb0f3719271310b4ef4baf70b58fe1d28046a1ba48fb207c5ca8237f"
+  },
+  "morphologyReplay": {
+    "summary": {
+      "cases": 93,
+      "withCandidates": 90,
+      "uniqueEvidence": 2092,
+      "uniqueClaims": 2027,
+      "observations": 2721,
+      "automaticallyPromoted": 0
+    },
+    "byLanguage": {
+      "en": {
+        "cases": 31,
+        "withCandidates": 31,
+        "candidateObservations": 603
+      },
+      "de": {
+        "cases": 14,
+        "withCandidates": 11,
+        "candidateObservations": 107
+      },
+      "fr": {
+        "cases": 9,
+        "withCandidates": 9,
+        "candidateObservations": 190
+      },
+      "es": {
+        "cases": 15,
+        "withCandidates": 15,
+        "candidateObservations": 817
+      },
+      "it": {
+        "cases": 13,
+        "withCandidates": 13,
+        "candidateObservations": 248
+      },
+      "ru": {
+        "cases": 11,
+        "withCandidates": 11,
+        "candidateObservations": 180
+      }
+    },
+    "sourceProjectionSHA256": "62b0f179a0457b6cd9e1d3e7182e668bce8695d413dee02f8e2fd36bcec5c92b",
+    "sourceClaimDigest": "d78c4127c51c34b1cd8c5a23a0ac7b47092e29e449a05bcf735e12c8c082b3eb",
+    "reportSHA256": "26f090c7722d7b28232313cab2c3c2e6780d517dc5e9c1251b2a7f547b787867"
+  },
+  "glemmAcquisition": {
+    "status": "unavailable",
+    "reason": "Exact pinned direct and official Git acquisition did not complete within CI budget; previous 4.3 verified receipt preserved",
+    "replayed": false
+  },
+  "tests": {
+    "javascript": 52,
+    "python": 35,
+    "failed": 0
+  },
+  "workflows": [
+    {
+      "name": "Tests",
+      "id": 46435853291,
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "name": "Controlled release contracts",
+      "id": 46435852800,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Associative index national correspondences",
+      "id": 46435852960,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Pages validation",
+      "id": 46435852701,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Associative Verification",
+      "id": 46435853011,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "specializedJobs": [
+    {
+      "id": 141907525075,
+      "name": "glemm-source-recovery",
+      "conclusion": "success"
+    },
+    {
+      "id": 141907525520,
+      "name": "national-correspondences",
+      "conclusion": "success"
+    },
+    {
+      "id": 141907525554,
+      "name": "pinned-morphology-replay",
+      "conclusion": "success"
+    },
+    {
+      "id": 141907525684,
+      "name": "pinned-source-replay",
+      "conclusion": "success"
+    }
+  ],
+  "sourceVerification": {
+    "date": "2026-11-30",
+    "kind": "repeat reading of public dictionary entries for fresh development examples; source assertions distinct from editorial boundaries",
+    "articles": [
+      [
+        "en-audition",
+        "https://www.etymonline.com/word/audition"
+      ],
+      [
+        "en-formidable",
+        "https://www.etymonline.com/word/formidable"
+      ],
+      [
+        "de-regel",
+        "https://www.duden.de/rechtschreibung/Regel"
+      ],
+      [
+        "de-regal-right",
+        "https://www.duden.de/rechtschreibung/Regal_Koenigsrecht"
+      ],
+      [
+        "de-regal-shelf",
+        "https://www.duden.de/rechtschreibung/Regal_Gestell"
+      ],
+      [
+        "fr-regulier",
+        "https://www.cnrtl.fr/etymologie/r%C3%A9gulier"
+      ],
+      [
+        "fr-ferme",
+        "https://www.cnrtl.fr/etymologie/ferme/adjectif"
+      ],
+      [
+        "es-salario",
+        "https://dle.rae.es/salario"
+      ],
+      [
+        "es-salto",
+        "https://dle.rae.es/salto"
+      ],
+      [
+        "it-ferrato",
+        "https://www.treccani.it/vocabolario/ferrato1/",
+        "https://www.treccani.it/vocabolario/ferro/"
+      ],
+      [
+        "it-libello",
+        "https://www.treccani.it/vocabolario/libello/"
+      ],
+      [
+        "ru-regularnyi",
+        "https://lexicography.online/etymology/%D1%80/%D1%80%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B9"
+      ],
+      [
+        "ru-pandemiya",
+        "https://goroh.pp.ua/%D0%95%D1%82%D0%B8%D0%BC%D0%BE%D0%BB%D0%BE%D0%B3%D1%96%D1%8F/pandemic",
+        "https://ru.wiktionary.org/wiki/%D0%BF%D0%B0%D0%BD%D0%B4%D0%B5%D0%BC%D0%B8%D1%8F"
+      ]
+    ]
+  },
+  "limitations": [
+    "Candidate discovery recall on the 106 diagnostic cases is 51/60; the raw EtymDB traversal alone retrieves 18/60. These word-level metrics do not establish sense-level correspondence precision.",
+    "Archival Wiktextract receipt reused for four reviewed exact scopes, not a new raw archive replay. GLeMM acquisition blocked; previous 4.3 verified receipt retained.",
+    "No invented lexical heads; corpus-wide canonical cross-source identity remains a stage 4.2 dependency.",
+    "Shared documentary evidence is not an independent evaluation. Held-out data intentionally not used."
+  ],
+  "productionChanged": false,
+  "independentTestUsed": false
+}
