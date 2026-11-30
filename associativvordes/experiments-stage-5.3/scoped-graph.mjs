@@ -28,7 +28,7 @@ export function compileScopedGraph(document,{conflicts='route'}={}) {
     return {found,parent};
   }
   const routeEdges=(edges,t,r)=>{
-    const f=visit(t,adjacency(edges)),b=visit(r,adjacency(edges,true));
+    const f=visit(t,adjacency(edges)),b=visit(r,adjacency(edges,true),true);
     return {connected:f.found.has(r),parent:f.parent,edges:edges.filter(e=>f.found.has(e.from)&&b.found.has(e.to))};
   };
   const receipts=rows=>[...new Set(rows.flatMap(e=>e.evidence))].sort().map(id=>sources.get(id));
