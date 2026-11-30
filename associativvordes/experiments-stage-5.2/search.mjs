@@ -83,3 +83,40 @@ export function prunedPaths(graph){
     establishesCorrespondence:false,establishesMembership:false};
  };
 }
+
+// Lazy postings shared across repeated expansion tasks. Preserve source
+// fingerprint and exact lookup/neighbors; postings are purely retrieval.
+export function indexedMemorySource(base,records){
+ const byLanguage=new Map(),postings=new Map(),cache=new Map();
+ for(const r of records){
+  const words=byLanguage.get(r.language)??new Map();
+  if(!words.has(r.lemma))words.set(r.lemma,words.size);
+  byLanguage.set(r.language,words);
+ }
+ const stats={queryCount:0,matchChecks:0,referenceChecks:0,cacheHits:0,postingBuilds:0};
+ function getPostings(language,n){
+  const key=stable([language,n]);
+  if(postings.has(key))return postings.get(key);
+  const words=byLanguage.get(language)??new Map(),map=new Map();
+  for(const [word,i] of words){
+   const units=Array.from(letters(word).map(c=>c.toLocaleLowerCase(language)).join(''));
+   const seen=new Set();
+   for(let j=0;j+n<=units.length;j++)seen.add(units.slice(j,j+n).join(''));
+   for(const block of seen){const list=map.get(block)??[];list.push(i);map.set(block,list)}
+  }
+  stats.postingBuilds++;postings.set(key,map);return map;
+ }
+ return {...base,stats,*search(language,form,mode){
+  const words=byLanguage.get(language)??new Map(),key=stable([language,form,mode]);
+  stats.queryCount++;stats.referenceChecks+=words.size;
+  if(cache.has(key)){stats.cacheHits++;yield* cache.get(key);return}
+  const indexes=new Set();
+  for(const block of blocks(form,language,mode))for(const i of getPostings(language,Array.from(block).length).get(block)??[])indexes.add(i);
+  const all=[...words.keys()],matcher=compileMatcher(form,language,mode),hits=[];
+  for(const i of [...indexes].sort((a,b)=>a-b)){
+   stats.matchChecks++;const lemma=all[i],matches=matcher(lemma);
+   if(matches.length)hits.push({lemma,hits:matches});
+  }
+  cache.set(key,hits);yield* hits;
+ }};
+}
