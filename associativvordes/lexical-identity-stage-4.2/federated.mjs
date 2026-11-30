@@ -3,7 +3,7 @@ import {spawn} from "node:child_process";
 import {createInterface} from "node:readline";
 import {fileURLToPath,pathToFileURL} from "node:url";
 import {resolve} from "node:path";
-import {build,adaptMorphology,normalize,stable,id} from "./identity.mjs";
+import {build,adaptMorphology,normalize,pos,stable,id} from "./identity.mjs";
 import {lookupObservations,etymologicalRelations} from "./stream-index.mjs";
 import {lookupMorphObservations} from "./morph-index.mjs";
 import {rankAlignments} from "./alignment.mjs";
@@ -21,10 +21,30 @@ async function glemm(path,word){
  const done=new Promise(res=>{p.once("error",e=>{failure=e;res()});p.once("close",c=>{if(c!==0)failure=Error("GLeMM lookup failed "+c);res()})});
  const out=[];try{for await(const line of createInterface({input:p.stdout,crlfDelay:Infinity}))out.push(...adaptMorphology(JSON.parse(line)));await done;if(failure)throw failure;return out}finally{if(p.exitCode===null)p.kill()}
 }
-function feature(o,relations){
+// These signatures represent source claims only. Undirected co-attestation never establishes derivation or identity.
+export function sourceMorphologyFeatures(o){
+ const ns=o.raw?.body?.normalized,features=[];
+ if(ns&&Array.isArray(ns.lexemes)&&o.existingLexemeId){
+  const entries=new Map(ns.lexemes.map(x=>[x.id,x]));
+  for(const claim of ns.claims??[]){
+   if(!Array.isArray(claim.participants)||!claim.participants.includes(o.existingLexemeId)||claim.participants.length<2||!claim.participants.every(x=>entries.has(x)))continue;
+   const parts=claim.participants.map(x=>{const p=entries.get(x);return {language:p.language,lemma:normalize(p.language,p.lemma).canonical,pos:pos(p.pos??p.native_pos).upos}});
+   const unordered=sort([...parts]);
+   features.push({kind:"reported_morphological_pair",participants:unordered});
+   features.push({kind:"reported_typed_relation",type:claim.type??null,direction:claim.direction??"unknown",participants:claim.direction==="directed"?parts:unordered,parameters:claim.parameters??null});
+  }
+ }
+ for(const form of o.forms??[])if(form.derivational_model===false)features.push({kind:"reported_inflection",language:o.language,lemma:normalize(o.language,o.lemma).canonical,form:normalize(o.language,form.form).canonical,grammar:form.tags??null});
+ const unique=new Map(features.map(x=>[stable(x),x]));return [...unique.entries()].sort((a,b)=>cmp(a[0],b[0])).map(x=>x[1]);
+}
+function feature(o,relations,sense=null){
  const rs=relations.filter(r=>r.child.nativeId===o.nativeLexemeKey);
  const lineage=o.sourceLineage??[];const dictionaryRefs=o.sourceIdentified===true&&o.nativeLexemeKey!=null?[{source:o.source,revision:o.revision,resource:o.resource,entryId:o.nativeLexemeKey}]:[];
- return {id:oid(o),language:o.language,lemma:o.lemma,pos:o.pos,definition:o.definition??(o.senses??[]).flatMap(s=>s.definition??[]),definitionLanguage:o.definitionLanguage??null,definitionKind:o.definitionKind??null,branch:rs.length?rs.flatMap(r=>r.parents.map(p=>p.raw[3])):null,branchLanguage:rs.length?"etymological-notation":null,morphology:[],dictionaryRefs,lineage:[...new Set(lineage.flatMap(l=>l?[l.dependency??l.upstream??null]:[]).filter(Boolean))].sort()}
+ const slots=o.senses??[];const one=slots.length===1?slots[0]:null;
+ // A multi-sense article must not contribute the best gloss of an unrelated meaning.
+ const definition=sense?sense.definition??null:slots.length>1?null:one?one.definition??null:o.definition??null;
+ const definitionLanguage=sense?sense.definitionLanguage??null:slots.length>1?null:one?one.definitionLanguage??o.definitionLanguage??null:o.definitionLanguage??null;
+ return {id:sense?sense.id:oid(o),language:o.language,lemma:o.lemma,pos:o.pos,definition,definitionLanguage,definitionKind:o.definitionKind??null,branch:rs.length?rs.flatMap(r=>r.parents.map(p=>p.raw[3])):null,branchLanguage:rs.length?"etymological-notation":null,morphology:sourceMorphologyFeatures(o),dictionaryRefs,lineage:[...new Set(lineage.flatMap(l=>l?[l.dependency??l.upstream??null]:[]).filter(Boolean))].sort()}
 }
 export async function collectCandidates(config,language,word){
  normalize(language,word);if(!Array.isArray(config.sources))throw Error("explicit source inventory required");
@@ -47,18 +67,19 @@ export async function collectCandidates(config,language,word){
    if(r.status!=="PASS"||r.language!==language||r.partition!==spec.partition)throw Error("wrong GLeMM receipt");
    observations=await glemm(spec.path,word);
   }
-  groups.push(observations);statuses.push({id:spec.id,status:"queried",observations:observations.length,receipt:r});
+  groups.push(observations);statuses.push({id:spec.id,status:"queried",observations:observations.length,receipt:r,coverage:r.sources??null});
  }
  const observations=observationUnion(groups);
  return {observations,relations,sourceStatus:statuses.sort((a,b)=>cmp(a.id,b.id))};
 }
 export function candidateView({observations,relations=new Map(),sourceStatus=[]},language,word,context={},review={}){
- const registry=build(observations,review.decisions??[],review.heads??[],review.relations??[]);
- const n=normalize(language,word);
- const options=observations.filter(o=>o.language===language&&o.observationKind!=="form_only").map(o=>feature(o,relations.get(oid(o))??[]));
- // Keep related lexical participants as context but do not rank them as matching spellings.
- const matching=options.filter(o=>normalize(language,o.lemma).keys.some(k=>n.keys.includes(k)));
- return {snapshot:registry.snapshot(),lemmatization:registry.lemmatize(language,word),aliases:registry.aliasLookup(language,word),ranks:Object.fromEntries(["formal","context","dictionary","hybrid"].map(m=>[m,rankAlignments({...context,language,lemma:word},matching,m)])),relations:[...relations.entries()].sort((a,b)=>cmp(a[0],b[0])),sourceStatus,productionChanged:false,independentTest:false};
+ const registry=build(observations,review.decisions??[],review.heads??[],review.relations??[]),snapshot=registry.snapshot();
+ const n=normalize(language,word),obsById=new Map(snapshot.observations.map(o=>[o.id,o])),senseById=new Map(snapshot.senses.map(s=>[s.id,s]));
+ const matched=observations.filter(o=>o.language===language&&o.observationKind!=="form_only"&&normalize(language,o.lemma).keys.some(k=>n.keys.includes(k)));
+ const matching=matched.map(o=>feature(o,relations.get(oid(o))??[]));
+ const senseOptions=matched.flatMap(o=>(obsById.get(oid(o))?.senseIds??[]).map(k=>feature(o,relations.get(oid(o))??[],senseById.get(k))));
+ const ranks=options=>Object.fromEntries(["formal","context","dictionary","hybrid"].map(m=>[m,rankAlignments({...context,language,lemma:word},options,m)]));
+ return {snapshot,lemmatization:registry.lemmatize(language,word),aliases:registry.aliasLookup(language,word),ranks:ranks(matching),senseRanks:ranks(senseOptions),relations:[...relations.entries()].sort((a,b)=>cmp(a[0],b[0])),sourceStatus,productionChanged:false,independentTest:false};
 }
 export async function query(config,language,word,context={},review={}){return candidateView(await collectCandidates(config,language,word),language,word,context,review)}
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){

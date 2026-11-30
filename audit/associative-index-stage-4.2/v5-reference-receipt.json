@@ -1,0 +1,77 @@
+{
+  "verifiedCommit": "a51ab837b55c0efb15aa85fbaf37c0b5aee03f5c",
+  "workflowRun": 46408076480,
+  "jobId": 141811500136,
+  "result": "success",
+  "receipt": {
+    "byLanguage": {
+      "de": {
+        "distinctLegacyLemmaIds": 1113447,
+        "idsWithDifferentStoredSpellings": 0,
+        "membershipRows": 2205038
+      },
+      "en": {
+        "distinctLegacyLemmaIds": 1130945,
+        "idsWithDifferentStoredSpellings": 0,
+        "membershipRows": 2619261
+      },
+      "es": {
+        "distinctLegacyLemmaIds": 941521,
+        "idsWithDifferentStoredSpellings": 0,
+        "membershipRows": 1796516
+      },
+      "fr": {
+        "distinctLegacyLemmaIds": 558904,
+        "idsWithDifferentStoredSpellings": 0,
+        "membershipRows": 1143061
+      },
+      "it": {
+        "distinctLegacyLemmaIds": 610087,
+        "idsWithDifferentStoredSpellings": 0,
+        "membershipRows": 1187709
+      },
+      "ru": {
+        "distinctLegacyLemmaIds": 569377,
+        "idsWithDifferentStoredSpellings": 0,
+        "membershipRows": 1126734
+      }
+    },
+    "confirmedNewAlignments": 0,
+    "counts": {
+      "aliasKeys": 1934050,
+      "aliasRows": 2486153,
+      "aliasTargets": 2486153,
+      "families": 2456543,
+      "memberships": 10078319
+    },
+    "findings": {
+      "orphanAliasTargets": 0,
+      "orphanMembershipRows": 0
+    },
+    "independentTest": false,
+    "productionChanged": false,
+    "referenceDigests": {
+      "aliases": {
+        "input": "ad00abc2be7c4a590fc2800d3ce84e5e03aa79d94f6d39b6b9ed4231b3fb2eef",
+        "output": "ad00abc2be7c4a590fc2800d3ce84e5e03aa79d94f6d39b6b9ed4231b3fb2eef",
+        "rows": 2486153
+      },
+      "families": {
+        "input": "717ff5aa34a3e5d0fe305d448dbaf46d90535948b55d386b35fadf1349051d39",
+        "output": "717ff5aa34a3e5d0fe305d448dbaf46d90535948b55d386b35fadf1349051d39",
+        "rows": 2456543
+      },
+      "memberships": {
+        "input": "c77e8d14d27b43d5c7515a1a178cc123c34fa611db76de31322bc4caf148348b",
+        "output": "c77e8d14d27b43d5c7515a1a178cc123c34fa611db76de31322bc4caf148348b",
+        "rows": 10078319
+      }
+    },
+    "schema": "stage42-v5-reference-projection/1",
+    "scope": "all materialized V5 reference rows; full original content accessible at immutable source shard and slot; no new lexical identity or membership",
+    "sourceCommit": "e924caed1e6944ef286ecb15d41b916214033267",
+    "sourceFiles": 2051,
+    "sourceIDsChanged": 0,
+    "sourceInventorySHA256": "46dc0da84c470d263d91ad566e0f7c29790f33477140fa05d56f7fa357c93889"
+  }
+}

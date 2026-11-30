@@ -1,0 +1,23 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {adaptMorphology} from "./identity.mjs";
+import {wiktextract} from "./adapters.mjs";
+import {candidateView,sourceMorphologyFeatures} from "./federated.mjs";
+const lock={revision:"fixture-only",sha256:"0".repeat(64)};
+const obs=wiktextract({word:"bank",lang_code:"en",pos:"noun",senses:[{glosses:["river edge"]},{glosses:["financial institution"]}]},lock,1);
+// The artificial fixture explicitly identifies the gloss language; the real adapter cannot infer dump edition.
+obs.senses=obs.senses.map(s=>({...s,definitionLanguage:"en"}));
+const q=candidateView({observations:[obs]},"en","bank",{definition:"financial institution",definitionLanguage:"en",pos:"NOUN"});
+assert.equal(q.ranks.hybrid.length,1);
+assert.equal(q.ranks.hybrid[0].features.glossExact,null);
+assert.equal(q.senseRanks.hybrid.length,2);
+assert.equal(q.senseRanks.hybrid[0].features.glossExact,true);
+assert.equal(q.snapshot.senses.find(s=>s.id===q.senseRanks.hybrid[0].id).definition[0],"financial institution");
+assert.ok(q.senseRanks.hybrid.every(s=>!s.establishesIdentity&&!s.establishesMembership));
+const rows=readFileSync(new URL("../evidence_graph/fixtures/records.ndjson",import.meta.url),"utf8").trim().split("\n").map(JSON.parse).flatMap(adaptMorphology);
+const real=rows.find(o=>sourceMorphologyFeatures(o).some(f=>f.kind==="reported_morphological_pair"));
+assert.ok(real);
+const sig=sourceMorphologyFeatures(real),view=candidateView({observations:[real]},real.language,real.lemma,{morphology:sig});
+assert.ok(view.ranks.hybrid[0].features.sharedMorphology.length>0);
+assert.equal(view.ranks.hybrid[0].establishesIdentity,false);
+console.log("Separated sense ranking and real morphology source signatures: passed");
