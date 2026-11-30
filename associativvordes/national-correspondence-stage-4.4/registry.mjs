@@ -8,7 +8,7 @@ export const CONTROL_LANGUAGES=Object.freeze(["en","de","fr","es","it","ru"]);
 const languages=new Set(CONTROL_LANGUAGES);
 const roles={root:["base","component"],preposition:["base","prefix","component"],affix:["prefix","suffix"]};
 const changes=new Set(["vowel_alternation","vowel_loss","vowel_insertion","consonant_change","cluster_change",
-  "orthography","supine","derived_stem","grammar","gemination","prothesis"]);
+  "orthography","supine","derived_stem","grammar","gemination","degemination","prothesis"]);
 const vowel=s=>/^[aeiouyаеёиоуыэюя]$/iu.test(s.normalize("NFD").replace(/\p{M}/gu,""));
 const consonant=s=>/^\p{L}\p{M}*$/u.test(s)&&!vowel(s);
 const text=s=>typeof s==="string"&&s.trim().length>0;
@@ -44,7 +44,8 @@ function alignment(from,to,ops,sources,exception,deformation=false) {
       const documentedCluster=["cluster_change","supine","derived_stem","orthography"].includes(type);
       const literalLocal=Math.max(left.length,right.length)<=1||
         documentedCluster&&left.length>0&&right.length>0&&[...left,...right].every(consonant)||
-        type==="gemination"&&left.length===1&&right.length===2&&right.every(x=>x===left[0]);
+        type==="gemination"&&left.length===1&&right.length===2&&right.every(x=>x===left[0])||
+        type==="degemination"&&left.length===2&&right.length===1&&left.every(x=>x===right[0])&&consonant(right[0]);
       locality &&= type!=="erosion"&&(literalLocal || (type==="grammar"&&exception!==undefined));
       if(type==="vowel_loss"&&!(left.length===1&&vowel(left[0])&&!right.length)||
          ["vowel_insertion","prothesis"].includes(type)&&!(!left.length&&right.length===1&&vowel(right[0]))||
@@ -55,11 +56,12 @@ function alignment(from,to,ops,sources,exception,deformation=false) {
       let prev=[-1,-1];
       for(const pair of pairs??[]) {
         const [i,j]=pair;
-        if(!Number.isSafeInteger(i)||!Number.isSafeInteger(j)||i<=prev[0]||j<=prev[1]||
+        if(!Number.isSafeInteger(i)||!Number.isSafeInteger(j)||i<=prev[0]||(type==="degemination"?j<prev[1]:j<=prev[1])||
            !left[i]||!right[j]||!consonant(left[i])||!consonant(right[j])) throw Error("Invalid consonant reflex");
         reflexes.push([letters(f).length+i,letters(t).length+j]);
         prev=pair;
       }
+      if(type==="degemination"&&!(left.length===2&&right.length===1&&left.every(x=>x===right[0])&&consonant(right[0]))) throw Error("Invalid degemination");
       structure &&= left.every((x,i)=>!consonant(x)||(pairs??[]).some(p=>p[0]===i));
     }
     f+=before;t+=after;
@@ -97,8 +99,18 @@ function buildGraph(base,document,sources,elements,historicalBindings) {
       checkHistoricalScope(row,n,historicalBindings);
     } else {
       const id=row.id+":target";
-      nodes.set(id,{id,kind:"sense",language:row.language,form:row.lemma,branch,
+      const targetBranch=row.contrastHistory?.branch??branch;
+      if(row.contrastHistory&&row.history?.length) throw Error("Competing branch cannot receive a normative route");
+      nodes.set(id,{id,kind:"sense",language:row.language,form:row.lemma,branch:targetBranch,
         lexemeId:row.lexemeId,gloss:row.gloss});
+      if(row.contrastHistory){
+        const h=row.contrastHistory;
+        if(![h.branch,h.form,h.language].every(text)||h.branch===branch) throw Error("Invalid distinct branch");
+        evidenceRefs(h.evidence,sources);
+        const contrastId=row.id+":contrast-ancestor";
+        nodes.set(contrastId,{id:contrastId,kind:"etymon",language:h.language,form:h.form,branch:targetBranch});
+        edges.push({id:row.id+":contrast-edge",from:contrastId,to:id,type:"attested_ancestry",direction:"base_to_result",status:"proven",evidence:h.evidence,review:reviewed});
+      }
       if(row.history?.length) {
         evidenceRefs(row.routeEvidence,sources);
         edges.push({id:row.id+":last",from:row.id+":history:"+(row.history.length-1),to:id,type:row.routeType,
@@ -202,7 +214,7 @@ export function createRegistry(input,baseGraph,{historicalBindings=reviewedHisto
       language:row.language,lexemeId:row.lexemeId,senseId:row.senseId,lemma:row.lemma,gloss:row.gloss,
       nationalForm:row.nationalForm,surface:row.surface??row.nationalForm,span:row.span??null,
       transformations:row.operations??[],surfaceRealization:row.realization??[],reflexes:a.reflexes,
-      historical,paradigm,paradigmEvidence:graph.evidence([...new Set(paradigm.flatMap(e=>e.evidence))].sort()),
+      historical,...(row.contrastHistory?{contrastHistory:{...row.contrastHistory,route:graph.paths({from:row.id+":contrast-ancestor",to:row.id+":target"})}}:{}),paradigm,paradigmEvidence:graph.evidence([...new Set(paradigm.flatMap(e=>e.evidence))].sort()),
       checks,exception:exception??null,evidence,status,reason,establishesMembership:false};
   }
   for(const row of rows.values()) decisions.set(row.id,evaluate(row));

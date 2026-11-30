@@ -3,12 +3,12 @@ import {stable} from "../lexical-identity-stage-4.2/identity.mjs";
 
 export const VERSION = "interal-historical-evidence/1";
 export const TYPES = Object.freeze([
-  "derivation","borrowing","inheritance","composition","morphological_alternation","phonetic_change",
+  "derivation","borrowing","inheritance","attested_ancestry","composition","morphological_alternation","phonetic_change",
   "orthographic_correspondence","present_stem","supine_stem","other_derived_stem","inflection",
   "cognacy","hypothetical_cognacy","alternative_etymology","origin_unspecified","normative_anchor","morphological_relatedness"
 ]);
 const inactive = new Set(["inflection","cognacy","hypothetical_cognacy","alternative_etymology","origin_unspecified","normative_anchor","morphological_relatedness"]);
-const historicallyDirected = new Set(["derivation","borrowing","inheritance","composition","phonetic_change",
+const historicallyDirected = new Set(["derivation","borrowing","inheritance","attested_ancestry","composition","phonetic_change",
   "present_stem","supine_stem","other_derived_stem","inflection"]);
 const stemTypes = new Set(["present_stem","supine_stem","other_derived_stem"]);
 const stateSet = new Set(["proven","hypothesized","contradictory","unknown"]);

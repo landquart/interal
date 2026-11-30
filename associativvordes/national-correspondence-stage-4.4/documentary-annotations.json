@@ -1,0 +1,751 @@
+{
+  "schema": "interal-stage44-documentary-annotations/1",
+  "scope": "stage3.2 public development only",
+  "sourceBasis": "Previously inspected dictionary summaries and locators, not new original byte archives. Branch and boundary judgments are editorial inputs, not predicted labels. No automatic transfer to another reading.",
+  "branches": {
+    "son": [
+      "la",
+      "sonus"
+    ],
+    "liber": [
+      "la",
+      "liber (free)"
+    ],
+    "ag": [
+      "la",
+      "agere"
+    ],
+    "tag": [
+      "ine-pro",
+      "*tag-"
+    ],
+    "form": [
+      "la",
+      "forma"
+    ],
+    "regul": [
+      "la",
+      "regula"
+    ],
+    "anim": [
+      "la",
+      "anima"
+    ],
+    "dent": [
+      "la",
+      "dens, dentis"
+    ],
+    "manu": [
+      "la",
+      "manus"
+    ],
+    "sal": [
+      "la",
+      "sal"
+    ],
+    "pan": [
+      "la",
+      "panis"
+    ],
+    "aud": [
+      "la",
+      "audire"
+    ],
+    "mor": [
+      "la",
+      "mors, mortis"
+    ],
+    "ped": [
+      "la",
+      "pes, pedis"
+    ],
+    "ferr": [
+      "la",
+      "ferrum"
+    ],
+    "flu": [
+      "la",
+      "fluere"
+    ],
+    "civ": [
+      "la",
+      "civis"
+    ],
+    "voc": [
+      "la",
+      "vox, vocis"
+    ],
+    "offspring": [
+      "gem-pro",
+      "*sunus"
+    ],
+    "book": [
+      "la",
+      "liber (book, bark)"
+    ],
+    "ant": [
+      "la",
+      "formica"
+    ],
+    "royal": [
+      "la",
+      "rex, regis"
+    ],
+    "hand": [
+      "gem-pro",
+      "*handuz"
+    ],
+    "glove": [
+      "gem-pro",
+      "*galofo"
+    ],
+    "possessive": [
+      "la",
+      "suus, suum"
+    ],
+    "dirty": [
+      "frk",
+      "*salo"
+    ],
+    "leap": [
+      "la",
+      "salire (leap)"
+    ],
+    "being": [
+      "es",
+      "ser"
+    ],
+    "all": [
+      "grc",
+      "pan- (all)"
+    ],
+    "sleep": [
+      "la",
+      "somnus"
+    ],
+    "slavicSleep": [
+      "cu",
+      "сънъ"
+    ],
+    "title": [
+      "pl",
+      "pan"
+    ],
+    "sun": [
+      "de",
+      "Sonne"
+    ],
+    "salaf": [
+      "ar",
+      "salaf"
+    ],
+    "theonym": [
+      "grc",
+      "Pan"
+    ],
+    "health": [
+      "la",
+      "salus"
+    ],
+    "daring": [
+      "la",
+      "audere"
+    ],
+    "custom": [
+      "la",
+      "mos, moris"
+    ],
+    "education": [
+      "grc",
+      "paidagogike"
+    ],
+    "firm": [
+      "la",
+      "firmare"
+    ],
+    "flower": [
+      "la",
+      "flos, floris"
+    ],
+    "owl": [
+      "und",
+      "onomatopoeia"
+    ],
+    "station": [
+      "en",
+      "Vauxhall"
+    ],
+    "free": [
+      "ang",
+      "freo"
+    ],
+    "death": [
+      "ang",
+      "deaþ"
+    ],
+    "bread": [
+      "ang",
+      "bread"
+    ]
+  },
+  "annotations": [
+    {
+      "id": "et32:case:001",
+      "branch": "offspring",
+      "start": 0,
+      "source": "en-son"
+    },
+    {
+      "id": "et32:case:002",
+      "branch": "son",
+      "start": 0,
+      "source": "en-sonnet"
+    },
+    {
+      "id": "et32:case:003",
+      "branch": "book",
+      "start": 0,
+      "source": "en-library"
+    },
+    {
+      "id": "et32:case:004",
+      "branch": "liber",
+      "start": 0,
+      "source": "en-liberty"
+    },
+    {
+      "id": "et32:case:005",
+      "branch": "tag",
+      "start": null,
+      "source": "en-contact"
+    },
+    {
+      "id": "et32:case:006",
+      "branch": "tag",
+      "start": 3,
+      "source": "en-contact"
+    },
+    {
+      "id": "et32:case:007",
+      "branch": "ag",
+      "start": 0,
+      "source": "en-act"
+    },
+    {
+      "id": "et32:case:008",
+      "branch": "ant",
+      "start": null,
+      "source": "en-formic"
+    },
+    {
+      "id": "et32:case:009",
+      "branch": "form",
+      "start": 0,
+      "source": "en-formal"
+    },
+    {
+      "id": "et32:case:010",
+      "branch": "royal",
+      "start": 0,
+      "source": "en-regal"
+    },
+    {
+      "id": "et32:case:011",
+      "branch": "regul",
+      "start": 0,
+      "source": "en-regulate"
+    },
+    {
+      "id": "et32:case:012",
+      "branch": "regul",
+      "start": 2,
+      "source": "en-deregulate"
+    },
+    {
+      "id": "et32:case:013",
+      "branch": "regul",
+      "start": 2,
+      "source": "en-deregulate"
+    },
+    {
+      "id": "et32:case:014",
+      "branch": "anim",
+      "start": 0,
+      "source": "en-animation"
+    },
+    {
+      "id": "et32:case:015",
+      "branch": "anim",
+      "start": 0,
+      "source": "en-animator"
+    },
+    {
+      "id": "et32:case:016",
+      "branch": "anim",
+      "start": 0,
+      "source": "en-animal"
+    },
+    {
+      "id": "et32:case:017",
+      "branch": null,
+      "start": null,
+      "source": "en-dent"
+    },
+    {
+      "id": "et32:case:018",
+      "branch": "dent",
+      "start": 0,
+      "source": "en-dental"
+    },
+    {
+      "id": "et32:case:019",
+      "branch": "hand",
+      "start": 0,
+      "source": "en-hand"
+    },
+    {
+      "id": "et32:case:020",
+      "branch": "glove",
+      "start": 0,
+      "source": "en-glove"
+    },
+    {
+      "id": "et32:case:021",
+      "branch": "manu",
+      "start": 0,
+      "source": "en-manual"
+    },
+    {
+      "id": "et32:case:022",
+      "branch": "manu",
+      "start": 0,
+      "source": "en-manual"
+    },
+    {
+      "id": "et32:case:023",
+      "branch": "offspring",
+      "start": 0,
+      "source": "de-sohn"
+    },
+    {
+      "id": "et32:case:024",
+      "branch": "son",
+      "start": 0,
+      "source": "de-sonett"
+    },
+    {
+      "id": "et32:case:025",
+      "branch": null,
+      "start": null,
+      "source": "de-sonde"
+    },
+    {
+      "id": "et32:case:026",
+      "branch": "son",
+      "start": 0,
+      "source": "de-sonant"
+    },
+    {
+      "id": "et32:case:027",
+      "branch": "sal",
+      "start": 0,
+      "source": "de-salami"
+    },
+    {
+      "id": "et32:case:028",
+      "branch": null,
+      "start": null,
+      "source": "de-salamander"
+    },
+    {
+      "id": "et32:case:029",
+      "branch": "possessive",
+      "start": 0,
+      "source": "fr-son"
+    },
+    {
+      "id": "et32:case:030",
+      "branch": "son",
+      "start": 0,
+      "source": "fr-sonore"
+    },
+    {
+      "id": "et32:case:031",
+      "branch": "son",
+      "start": 0,
+      "source": "fr-sonnet"
+    },
+    {
+      "id": "et32:case:032",
+      "branch": "son",
+      "start": 0,
+      "source": "fr-sonnerie"
+    },
+    {
+      "id": "et32:case:033",
+      "branch": "dirty",
+      "start": 0,
+      "source": "fr-sale"
+    },
+    {
+      "id": "et32:case:034",
+      "branch": "sal",
+      "start": 0,
+      "source": "fr-saler"
+    },
+    {
+      "id": "et32:case:035",
+      "branch": "sal",
+      "start": 0,
+      "source": "fr-saliere"
+    },
+    {
+      "id": "et32:case:036",
+      "branch": "leap",
+      "start": 0,
+      "source": "es-salir"
+    },
+    {
+      "id": "et32:case:037",
+      "branch": "sal",
+      "start": 0,
+      "source": "es-salar"
+    },
+    {
+      "id": "et32:case:038",
+      "branch": "sal",
+      "start": 0,
+      "source": "es-salero"
+    },
+    {
+      "id": "et32:case:039",
+      "branch": "son",
+      "start": 0,
+      "source": "es-son"
+    },
+    {
+      "id": "et32:case:040",
+      "branch": "being",
+      "start": null,
+      "source": "es-ser"
+    },
+    {
+      "id": "et32:case:041",
+      "branch": "son",
+      "start": 0,
+      "source": "es-sonoro"
+    },
+    {
+      "id": "et32:case:042",
+      "branch": "son",
+      "start": 0,
+      "source": "es-soneto"
+    },
+    {
+      "id": "et32:case:043",
+      "branch": "book",
+      "start": 0,
+      "source": "es-libro"
+    },
+    {
+      "id": "et32:case:044",
+      "branch": "liber",
+      "start": 0,
+      "source": "es-libertad"
+    },
+    {
+      "id": "et32:case:045",
+      "branch": "all",
+      "start": null,
+      "source": "es-panorama"
+    },
+    {
+      "id": "et32:case:046",
+      "branch": "pan",
+      "start": 0,
+      "source": "es-panadero"
+    },
+    {
+      "id": "et32:case:047",
+      "branch": "ant",
+      "start": null,
+      "source": "es-formico"
+    },
+    {
+      "id": "et32:case:048",
+      "branch": "form",
+      "start": 0,
+      "source": "es-formal"
+    },
+    {
+      "id": "et32:case:049",
+      "branch": "leap",
+      "start": 0,
+      "source": "it-salire"
+    },
+    {
+      "id": "et32:case:050",
+      "branch": "sal",
+      "start": 0,
+      "source": "it-salare"
+    },
+    {
+      "id": "et32:case:051",
+      "branch": "sal",
+      "start": 0,
+      "source": "it-salame"
+    },
+    {
+      "id": "et32:case:052",
+      "branch": "sleep",
+      "start": null,
+      "source": "it-sonno"
+    },
+    {
+      "id": "et32:case:053",
+      "branch": "son",
+      "start": 0,
+      "source": "it-sonoro"
+    },
+    {
+      "id": "et32:case:054",
+      "branch": "son",
+      "start": 0,
+      "source": "it-sonetto"
+    },
+    {
+      "id": "et32:case:055",
+      "branch": "all",
+      "start": null,
+      "source": "it-panorama"
+    },
+    {
+      "id": "et32:case:056",
+      "branch": "pan",
+      "start": 0,
+      "source": "it-panare"
+    },
+    {
+      "id": "et32:case:057",
+      "branch": "book",
+      "start": 0,
+      "source": "it-libro"
+    },
+    {
+      "id": "et32:case:058",
+      "branch": "liber",
+      "start": 0,
+      "source": "it-liberta"
+    },
+    {
+      "id": "et32:case:059",
+      "branch": "slavicSleep",
+      "start": 0,
+      "source": "ru-son"
+    },
+    {
+      "id": "et32:case:060",
+      "branch": "son",
+      "start": 0,
+      "source": "ru-sonornyi"
+    },
+    {
+      "id": "et32:case:061",
+      "branch": "son",
+      "start": 0,
+      "source": "ru-sonet"
+    },
+    {
+      "id": "et32:case:062",
+      "branch": "son",
+      "start": 0,
+      "source": "ru-sonant"
+    },
+    {
+      "id": "et32:case:063",
+      "branch": "title",
+      "start": 0,
+      "source": "ru-pan"
+    },
+    {
+      "id": "et32:case:064",
+      "branch": "pan",
+      "start": 0,
+      "source": "ru-panir"
+    },
+    {
+      "id": "et32:case:065",
+      "branch": "sun",
+      "start": null,
+      "source": "de-sonntag"
+    },
+    {
+      "id": "et32:case:066",
+      "branch": "ant",
+      "start": null,
+      "source": "de-formaldehyd"
+    },
+    {
+      "id": "et32:case:067",
+      "branch": "form",
+      "start": 0,
+      "source": "de-formal-adj"
+    },
+    {
+      "id": "et32:case:068",
+      "branch": "salaf",
+      "start": null,
+      "source": "de-salafismus"
+    },
+    {
+      "id": "et32:case:069",
+      "branch": "manu",
+      "start": 0,
+      "source": "de-manikure"
+    },
+    {
+      "id": "et32:case:070",
+      "branch": "sal",
+      "start": 0,
+      "source": "de-saline"
+    },
+    {
+      "id": "et32:case:071",
+      "branch": "sal",
+      "start": 0,
+      "source": "it-salatura"
+    },
+    {
+      "id": "et32:case:072",
+      "branch": "manu",
+      "start": 0,
+      "source": "en-manually"
+    },
+    {
+      "id": "et32:case:073",
+      "branch": "theonym",
+      "start": 0,
+      "source": "ru-panika-sh"
+    },
+    {
+      "id": "et32:case:074",
+      "branch": "sal",
+      "start": 0,
+      "source": "ru-salat-sh"
+    },
+    {
+      "id": "et32:case:075",
+      "branch": "health",
+      "start": 0,
+      "source": "ru-salut-sh"
+    },
+    {
+      "id": "et32:case:076",
+      "branch": "aud",
+      "start": 0,
+      "source": "en-audit"
+    },
+    {
+      "id": "et32:case:077",
+      "branch": "daring",
+      "start": 0,
+      "source": "en-audacious"
+    },
+    {
+      "id": "et32:case:078",
+      "branch": "mor",
+      "start": 0,
+      "source": "en-mortal"
+    },
+    {
+      "id": "et32:case:079",
+      "branch": "custom",
+      "start": 0,
+      "source": "en-morale"
+    },
+    {
+      "id": "et32:case:080",
+      "branch": "ped",
+      "start": 0,
+      "source": "de-pedal"
+    },
+    {
+      "id": "et32:case:081",
+      "branch": "education",
+      "start": null,
+      "source": "de-paedagogik"
+    },
+    {
+      "id": "et32:case:082",
+      "branch": "ferr",
+      "start": 0,
+      "source": "fr-fer"
+    },
+    {
+      "id": "et32:case:083",
+      "branch": "firm",
+      "start": null,
+      "source": "fr-fermer"
+    },
+    {
+      "id": "et32:case:084",
+      "branch": "flu",
+      "start": 0,
+      "source": "es-fluir"
+    },
+    {
+      "id": "et32:case:085",
+      "branch": "flower",
+      "start": 0,
+      "source": "es-flor"
+    },
+    {
+      "id": "et32:case:086",
+      "branch": "civ",
+      "start": 0,
+      "source": "it-civile"
+    },
+    {
+      "id": "et32:case:087",
+      "branch": "owl",
+      "start": null,
+      "source": "it-civetta"
+    },
+    {
+      "id": "et32:case:088",
+      "branch": "voc",
+      "start": 0,
+      "source": "ru-vokalnyi"
+    },
+    {
+      "id": "et32:case:089",
+      "branch": "station",
+      "start": null,
+      "source": "ru-vokzal-va"
+    },
+    {
+      "id": "et32:case:090",
+      "branch": "free",
+      "start": 0,
+      "source": "en-free"
+    },
+    {
+      "id": "et32:case:091",
+      "branch": "death",
+      "start": 0,
+      "source": "en-death"
+    },
+    {
+      "id": "et32:case:092",
+      "branch": "bread",
+      "start": 0,
+      "source": "en-bread"
+    },
+    {
+      "id": "et32:case:093",
+      "branch": "pan",
+      "start": 0,
+      "source": "en-pantry"
+    }
+  ]
+}
