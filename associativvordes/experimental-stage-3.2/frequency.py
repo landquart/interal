@@ -4,10 +4,13 @@ import argparse, collections as C, hashlib, json, sys
 from decimal import Decimal
 from pathlib import Path
 from build import read, rows, write, jl, sha, REPO
-def run(src,out):
+def run(src,out,probability=False):
+    prefix='probability' if probability else 'reviewed'
+    reportname='probability-frequency-report.json' if probability else 'frequency-report.json'
+    receiptname='probability-frequency-source-receipts.json' if probability else 'frequency-source-receipts.json'
     sys.path.insert(0,str(src/'source-snapshot/audit-code'))
     from audit import corpus_pairs, match_index, norm, folded, score
-    records=rows(out/'reviewed.jsonl')
+    records=rows(out/('probability-source-decisions.jsonl' if probability else 'reviewed.jsonl'))
     # Include disputed and negative examples too; frequency is independent.
     sources=[r for r in rows(src/'rebuilt/sources.jsonl') if r['kind']=='frequency_list']
     assert len(sources)==23
@@ -48,13 +51,13 @@ def run(src,out):
     outrows=[]
     for r in records:
         rr=by[r['id']];fl,fu=score(rr,expected[r['language']])
-        outrows.append({'case_id':r['id'],'language':r['language'],'lemma':r['lemma'],'F_min':fl,'F_max':fu,'scope':'conditional_literal_F','sense_IPM':None,'A':None,'P':None,'membership_status':r['membership_status'],'positive_spelling_not_in_working_etalon':r['membership_status']=='confirmed' and not r['working_spelling_present'],'scientific_representative_certified':False})
-    jl(out/'reviewed-frequency-observations.jsonl',obs)
-    jl(out/'reviewed-conditional-F.jsonl',outrows)
-    write(out/'frequency-source-receipts.json',receipts)
+        outrows.append({'case_id':r['id'],'language':r['language'],'lemma':r['lemma'],'F_min':fl,'F_max':fu,'scope':'conditional_literal_F','sense_IPM':None,'A':None,'P':None,'membership_status':r['membership_status'],'positive_spelling_not_in_working_etalon':(r['membership_status']=='confirmed' and not r['working_spelling_present']) if 'working_spelling_present' in r else None,'scientific_representative_certified':False})
+    jl(out/(prefix+'-frequency-observations.jsonl'),obs)
+    jl(out/(prefix+'-conditional-F.jsonl'),outrows)
+    write(out/receiptname,receipts)
     report={'source_count':len(receipts),'source_records_sum':sum(x['records'] for x in receipts),'observations':len(obs),'status':dict(sorted(C.Counter(x['status'] for x in obs).items())),'reviewed_cases':len(outrows),'positive_missing_spelling_conditional_F':[x for x in outrows if x['positive_spelling_not_in_working_etalon']],'rare_positive_literal_F_upper_le_25':[x['case_id'] for x in outrows if x['membership_status']=='confirmed' and x['F_max']<=25],'sense_IPM_certified':0,'scientific_representative_certified':0}
-    write(out/'frequency-report.json',report)
+    write(out/reportname,report)
     write(out/'SHA256SUMS.json',{p.name:sha(p) for p in sorted(out.iterdir()) if p.is_file() and p.name!='SHA256SUMS.json'})
     print(json.dumps(report,ensure_ascii=False,sort_keys=True))
 if __name__=='__main__':
-    a=argparse.ArgumentParser();a.add_argument('source',type=Path);a.add_argument('output',type=Path);x=a.parse_args();run(x.source,x.output)
+    a=argparse.ArgumentParser();a.add_argument('source',type=Path);a.add_argument('output',type=Path);a.add_argument('--probability',action='store_true');x=a.parse_args();run(x.source,x.output,x.probability)
