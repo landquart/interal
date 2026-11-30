@@ -1,0 +1,2383 @@
+[
+  {
+    "id": "model:066b952897b095f3df9de140c991f7243cad3dd0fcadcac214f64d49c10f456f",
+    "familyId": "et11:family:sal",
+    "language": "es",
+    "kind": "root",
+    "component": {
+      "id": "es-sal-ero",
+      "language": "es",
+      "role": "suffix",
+      "form": "ero",
+      "function": "container for salt",
+      "aliases": [
+        "-ero"
+      ],
+      "elements": [
+        "sal"
+      ]
+    },
+    "readings": [
+      {
+        "scope": "[\"et11:family:sal\",null,\"et11:element:sal\",\"es\",\"stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22es%22%2C%22et32%3Acase%3A038%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522es%2522%252C%2522et32%253Acase%253A038%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"sal\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22es%22%2C%22et32%3Acase%3A038%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522es%2522%252C%2522et32%253Acase%253A038%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "salero",
+        "alternatives": [
+          {
+            "anchor": "es-sal",
+            "target": "es-salero",
+            "component": "es-sal-ero",
+            "complete": true,
+            "chain": [
+              {
+                "id": "es-salt-vessel",
+                "from": "es-sal",
+                "to": "es-salero",
+                "relation": "derivation",
+                "component": "es-sal-ero",
+                "evidence": [
+                  "es-salero"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "es-salero"
+            ]
+          }
+        ],
+        "evidence": [
+          "es-salero"
+        ]
+      }
+    ],
+    "working": [],
+    "possibleRepresentatives": [],
+    "pending": [],
+    "representative": null,
+    "representativeLexeme": null
+  },
+  {
+    "id": "model:11c679f04677584c82f0c945a3960be7f65af5c189642c906b8d077044c95f4f",
+    "familyId": "et11:family:son",
+    "language": "fr",
+    "kind": "root",
+    "component": {
+      "id": "fr-son-et",
+      "language": "fr",
+      "role": "suffix",
+      "form": "et",
+      "function": "diminutive referring to a short song",
+      "aliases": [
+        "ett",
+        "etto",
+        "ет"
+      ],
+      "elements": []
+    },
+    "readings": [
+      {
+        "scope": "[\"et11:family:son\",null,\"et11:element:son\",\"fr\",\"stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22fr%22%2C%22et32%3Acase%3A031%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522fr%2522%252C%2522et32%253Acase%253A031%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"son\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22fr%22%2C%22et32%3Acase%3A031%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522fr%2522%252C%2522et32%253Acase%253A031%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "sonnet",
+        "alternatives": [
+          {
+            "anchor": "la-sonus",
+            "target": "m48:fr-sonnet",
+            "component": "fr-son-et",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:occitan-son",
+                "from": "la-sonus",
+                "to": "m48:pro-son",
+                "relation": "inheritance",
+                "component": null,
+                "evidence": [
+                  "m48:son-en"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:occitan-diminutive",
+                "from": "m48:pro-son",
+                "to": "m48:pro-sonet",
+                "relation": "derivation",
+                "component": "fr-son-et",
+                "evidence": [
+                  "m48:son-en"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:it-sonetto",
+                "from": "m48:pro-sonet",
+                "to": "m48:it-sonetto",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:fr-sonnet",
+                "from": "m48:it-sonetto",
+                "to": "m48:fr-sonnet",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-fr"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:son-en",
+              "m48:son-fr",
+              "m48:son-it"
+            ]
+          },
+          {
+            "anchor": "la-sonus",
+            "target": "m48:fr-sonnet",
+            "component": "fr-son-et",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:old-french-son",
+                "from": "la-sonus",
+                "to": "m48:fro-son",
+                "relation": "inheritance",
+                "component": null,
+                "evidence": [
+                  "m48:son-es",
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:old-french-diminutive",
+                "from": "m48:fro-son",
+                "to": "m48:fro-sonet",
+                "relation": "derivation",
+                "component": "fr-son-et",
+                "evidence": [
+                  "m48:son-es",
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:occitan-song",
+                "from": "m48:fro-sonet",
+                "to": "m48:pro-sonet",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-es",
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:it-sonetto",
+                "from": "m48:pro-sonet",
+                "to": "m48:it-sonetto",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:fr-sonnet",
+                "from": "m48:it-sonetto",
+                "to": "m48:fr-sonnet",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-fr"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:son-es",
+              "m48:son-fr",
+              "m48:son-it"
+            ]
+          }
+        ],
+        "evidence": [
+          "m48:son-en",
+          "m48:son-es",
+          "m48:son-fr",
+          "m48:son-it"
+        ]
+      }
+    ],
+    "working": [],
+    "possibleRepresentatives": [],
+    "pending": [],
+    "representative": null,
+    "representativeLexeme": null
+  },
+  {
+    "id": "model:211cac057c621322bf27251796f0660c7d09b55ecc7662313e9477a9cca70b23",
+    "familyId": "et11:family:pan",
+    "language": "ru",
+    "kind": "root",
+    "component": {
+      "id": "ru-pan-verb",
+      "language": "ru",
+      "role": "verbalization",
+      "form": "панировать",
+      "function": "culinary verbalization inherited through French and German",
+      "aliases": [],
+      "elements": []
+    },
+    "readings": [
+      {
+        "scope": "[\"et11:family:pan\",null,\"et11:element:pan\",\"ru\",\"stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22ru%22%2C%22et32%3Acase%3A064%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522ru%2522%252C%2522et32%253Acase%253A064%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"пан\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22ru%22%2C%22et32%3Acase%3A064%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522ru%2522%252C%2522et32%253Acase%253A064%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "панировать",
+        "alternatives": [
+          {
+            "anchor": "fr-pain",
+            "target": "ru-panir",
+            "component": "ru-pan-verb",
+            "complete": true,
+            "chain": [
+              {
+                "id": "fr-bread-verb",
+                "from": "fr-pain",
+                "to": "fr-paner",
+                "relation": "derivation",
+                "component": "ru-pan-verb",
+                "evidence": [
+                  "fr-paner"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "fr-to-de-pani",
+                "from": "fr-paner",
+                "to": "de-panieren",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "de-pani"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "de-to-ru-panir",
+                "from": "de-panieren",
+                "to": "ru-panir",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "ru-bread"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "de-pani",
+              "fr-paner",
+              "ru-bread"
+            ]
+          }
+        ],
+        "evidence": [
+          "de-pani",
+          "fr-paner",
+          "ru-bread"
+        ]
+      }
+    ],
+    "working": [],
+    "possibleRepresentatives": [],
+    "pending": [],
+    "representative": null,
+    "representativeLexeme": null
+  },
+  {
+    "id": "model:317566456712db607a7d3f67d318cd946a3cf4182d393e08aaa3e6d2b569e7c9",
+    "familyId": "et11:family:son",
+    "language": "fr",
+    "kind": "root",
+    "component": {
+      "id": "fr-son-erie",
+      "language": "fr",
+      "role": "suffix",
+      "form": "erie",
+      "function": "ringing, or a mechanism producing a ring",
+      "aliases": [],
+      "elements": []
+    },
+    "readings": [
+      {
+        "scope": "[\"et11:family:son\",null,\"et11:element:son\",\"fr\",\"stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22fr%22%2C%22et32%3Acase%3A032%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522fr%2522%252C%2522et32%253Acase%253A032%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"son\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22fr%22%2C%22et32%3Acase%3A032%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522fr%2522%252C%2522et32%253Acase%253A032%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "sonnerie",
+        "alternatives": [
+          {
+            "anchor": "m48:la-sonare",
+            "target": "m48:fr-sonnerie",
+            "component": "fr-son-erie",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:fr-sonner",
+                "from": "m48:la-sonare",
+                "to": "m48:fr-sonner",
+                "relation": "inheritance",
+                "component": null,
+                "evidence": [
+                  "m48:fr-sonner"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:fr-sonnerie",
+                "from": "m48:fr-sonner",
+                "to": "m48:fr-sonnerie",
+                "relation": "derivation",
+                "component": "fr-son-erie",
+                "evidence": [
+                  "m48:fr-sonnerie"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:fr-sonner",
+              "m48:fr-sonnerie"
+            ]
+          }
+        ],
+        "evidence": [
+          "m48:fr-sonner",
+          "m48:fr-sonnerie"
+        ]
+      }
+    ],
+    "working": [],
+    "possibleRepresentatives": [],
+    "pending": [],
+    "representative": null,
+    "representativeLexeme": null
+  },
+  {
+    "id": "model:4d375ca054a0c30e42441c79288225b80a743f88c6c376248b14cbcfd664dd13",
+    "familyId": "et11:family:regul",
+    "language": "en",
+    "kind": "root",
+    "component": {
+      "id": "en-reg-de",
+      "language": "en",
+      "role": "prefix",
+      "form": "de",
+      "function": "removal of regulatory control",
+      "aliases": [
+        "de-"
+      ],
+      "elements": [
+        "regul"
+      ]
+    },
+    "readings": [
+      {
+        "scope": "[\"et11:family:regul\",null,\"root:interal:regular:regulate\",\"en\",\"stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A012%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A012%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"regul\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A012%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A012%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "deregulate",
+        "alternatives": [
+          {
+            "anchor": "en-regulate",
+            "target": "en-deregulate",
+            "component": "en-reg-de",
+            "complete": true,
+            "chain": [
+              {
+                "id": "en-prefix",
+                "from": "en-regulate",
+                "to": "en-deregulate",
+                "relation": "derivation",
+                "component": "en-reg-de",
+                "evidence": [
+                  "en-de"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "en-de"
+            ]
+          }
+        ],
+        "evidence": [
+          "en-de"
+        ]
+      },
+      {
+        "scope": "[\"et11:family:regul\",null,\"root:interal:regular:regulate\",\"en\",\"stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A013%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A013%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"regul\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A013%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A013%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "deregulation",
+        "alternatives": [
+          {
+            "anchor": "en-regulate",
+            "target": "m48:en-deregulation",
+            "component": "en-reg-de",
+            "complete": true,
+            "chain": [
+              {
+                "id": "en-prefix",
+                "from": "en-regulate",
+                "to": "en-deregulate",
+                "relation": "derivation",
+                "component": "en-reg-de",
+                "evidence": [
+                  "en-de"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:deregulation",
+                "from": "en-deregulate",
+                "to": "m48:en-deregulation",
+                "relation": "derivation",
+                "component": "en-reg-ation",
+                "evidence": [
+                  "m48:deregulate"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "en-de",
+              "m48:deregulate"
+            ]
+          }
+        ],
+        "evidence": [
+          "en-de",
+          "m48:deregulate"
+        ]
+      }
+    ],
+    "working": [],
+    "possibleRepresentatives": [],
+    "pending": [],
+    "representative": null,
+    "representativeLexeme": null
+  },
+  {
+    "id": "model:629fa65033069f5435548c0ebc2e42ae6cc7d1a91b9cdef166a32034bb024262",
+    "familyId": "et11:family:son",
+    "language": "ru",
+    "kind": "root",
+    "component": {
+      "id": "ru-son-et",
+      "language": "ru",
+      "role": "suffix",
+      "form": "et",
+      "function": "diminutive referring to a short song",
+      "aliases": [
+        "ett",
+        "etto",
+        "ет"
+      ],
+      "elements": []
+    },
+    "readings": [
+      {
+        "scope": "[\"et11:family:son\",null,\"et11:element:son\",\"ru\",\"stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22ru%22%2C%22et32%3Acase%3A061%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522ru%2522%252C%2522et32%253Acase%253A061%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"сон\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22ru%22%2C%22et32%3Acase%3A061%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522ru%2522%252C%2522et32%253Acase%253A061%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "сонет",
+        "alternatives": [
+          {
+            "anchor": "la-sonus",
+            "target": "m48:ru-sonnet",
+            "component": "ru-son-et",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:occitan-son",
+                "from": "la-sonus",
+                "to": "m48:pro-son",
+                "relation": "inheritance",
+                "component": null,
+                "evidence": [
+                  "m48:son-en"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:occitan-diminutive",
+                "from": "m48:pro-son",
+                "to": "m48:pro-sonet",
+                "relation": "derivation",
+                "component": "ru-son-et",
+                "evidence": [
+                  "m48:son-en"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:it-sonetto",
+                "from": "m48:pro-sonet",
+                "to": "m48:it-sonetto",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:ru-sonnet",
+                "from": "m48:it-sonetto",
+                "to": "m48:ru-sonnet",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-ru"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:son-en",
+              "m48:son-it",
+              "m48:son-ru"
+            ]
+          },
+          {
+            "anchor": "la-sonus",
+            "target": "m48:ru-sonnet",
+            "component": "ru-son-et",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:old-french-son",
+                "from": "la-sonus",
+                "to": "m48:fro-son",
+                "relation": "inheritance",
+                "component": null,
+                "evidence": [
+                  "m48:son-es",
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:old-french-diminutive",
+                "from": "m48:fro-son",
+                "to": "m48:fro-sonet",
+                "relation": "derivation",
+                "component": "ru-son-et",
+                "evidence": [
+                  "m48:son-es",
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:occitan-song",
+                "from": "m48:fro-sonet",
+                "to": "m48:pro-sonet",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-es",
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:it-sonetto",
+                "from": "m48:pro-sonet",
+                "to": "m48:it-sonetto",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:ru-sonnet",
+                "from": "m48:it-sonetto",
+                "to": "m48:ru-sonnet",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-ru"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:son-es",
+              "m48:son-it",
+              "m48:son-ru"
+            ]
+          }
+        ],
+        "evidence": [
+          "m48:son-en",
+          "m48:son-es",
+          "m48:son-it",
+          "m48:son-ru"
+        ]
+      }
+    ],
+    "working": [],
+    "possibleRepresentatives": [],
+    "pending": [],
+    "representative": null,
+    "representativeLexeme": null
+  },
+  {
+    "id": "model:696d52aed7222ec8da0d8ee6ef6e57dd7652c79a59abd05230b985e220b2029f",
+    "familyId": "et11:family:sal",
+    "language": "fr",
+    "kind": "root",
+    "component": {
+      "id": "fr-sal-arius",
+      "language": "fr",
+      "role": "suffix",
+      "form": "arius",
+      "function": "relation to salt",
+      "aliases": [
+        "ier",
+        "ière"
+      ],
+      "elements": []
+    },
+    "readings": [
+      {
+        "scope": "[\"et11:family:sal\",null,\"et11:element:sal\",\"fr\",\"stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22fr%22%2C%22et32%3Acase%3A035%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522fr%2522%252C%2522et32%253Acase%253A035%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"sal\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22fr%22%2C%22et32%3Acase%3A035%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522fr%2522%252C%2522et32%253Acase%253A035%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "salière",
+        "alternatives": [
+          {
+            "anchor": "m48:la-sal",
+            "target": "m48:fr-saliere",
+            "component": "fr-sal-arius",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:fr-sal-arius",
+                "from": "m48:la-sal",
+                "to": "m48:la-salarius",
+                "relation": "derivation",
+                "component": "fr-sal-arius",
+                "evidence": [
+                  "m48:fr-saliere"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:fr-saliere",
+                "from": "m48:la-salarius",
+                "to": "m48:fr-saliere",
+                "relation": "inheritance",
+                "component": null,
+                "evidence": [
+                  "m48:fr-saliere"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:fr-saliere"
+            ]
+          }
+        ],
+        "evidence": [
+          "m48:fr-saliere"
+        ]
+      }
+    ],
+    "working": [],
+    "possibleRepresentatives": [],
+    "pending": [],
+    "representative": null,
+    "representativeLexeme": null
+  },
+  {
+    "id": "model:73fec5f849b791ac345c8d6d369abb94d5f1a3db5ae5f0b35daeece05abb4d45",
+    "familyId": "et11:family:pan",
+    "language": "de",
+    "kind": "root",
+    "component": {
+      "id": "de-pan-verb",
+      "language": "de",
+      "role": "verbalization",
+      "form": "panieren",
+      "function": "culinary verbalization inherited through French",
+      "aliases": [],
+      "elements": []
+    },
+    "readings": [
+      {
+        "scope": "[\"et11:family:pan\",null,\"et11:element:pan\",\"de\",\"stage42:lexeme:%5B%22Wiktextract%22%2C%223405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe%22%2C%22German%20extraction%3B%20dump%20date%20unknown%22%2C%22de%22%2C%223338%22%2C%22article%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%25223405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe%2522%252C%2522German%2520extraction%253B%2520dump%2520date%2520unknown%2522%252C%2522de%2522%252C%25223338%2522%252C%2522article%2522%255D%22%2C%22sense%3A0%22%5D\",\"pan\"]",
+        "lexemeId": "stage42:lexeme:%5B%22Wiktextract%22%2C%223405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe%22%2C%22German%20extraction%3B%20dump%20date%20unknown%22%2C%22de%22%2C%223338%22%2C%22article%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%25223405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe%2522%252C%2522German%2520extraction%253B%2520dump%2520date%2520unknown%2522%252C%2522de%2522%252C%25223338%2522%252C%2522article%2522%255D%22%2C%22sense%3A0%22%5D",
+        "lemma": "panieren",
+        "alternatives": [
+          {
+            "anchor": "fr-pain",
+            "target": "de-panieren",
+            "component": "de-pan-verb",
+            "complete": true,
+            "chain": [
+              {
+                "id": "fr-bread-verb",
+                "from": "fr-pain",
+                "to": "fr-paner",
+                "relation": "derivation",
+                "component": "de-pan-verb",
+                "evidence": [
+                  "fr-paner"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "fr-to-de-pani",
+                "from": "fr-paner",
+                "to": "de-panieren",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "de-pani"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "de-pani",
+              "fr-paner"
+            ]
+          }
+        ],
+        "evidence": [
+          "de-pani",
+          "fr-paner"
+        ]
+      }
+    ],
+    "working": [],
+    "possibleRepresentatives": [],
+    "pending": [],
+    "representative": null,
+    "representativeLexeme": null
+  },
+  {
+    "id": "model:a3f47d2548b55117edd56ab1fe123c5f64192648ff8f379c4d4287dd330edc76",
+    "familyId": "et11:family:anim",
+    "language": "en",
+    "kind": "root",
+    "component": {
+      "id": "en-anim-ation",
+      "language": "en",
+      "role": "suffix",
+      "form": "ation",
+      "function": "action or process of animating",
+      "aliases": [],
+      "elements": []
+    },
+    "readings": [
+      {
+        "scope": "[\"et11:family:anim\",null,\"et11:element:anim\",\"en\",\"stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A014%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A014%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"anim\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A014%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A014%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "animation",
+        "alternatives": [
+          {
+            "anchor": "m48:la-animare",
+            "target": "m48:en-animation",
+            "component": "en-anim-ation",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:anim-stem",
+                "from": "m48:la-animare",
+                "to": "m48:la-animat",
+                "relation": "other_derived_stem",
+                "component": null,
+                "evidence": [
+                  "m48:animation",
+                  "m48:animator"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:la-formation-animation",
+                "from": "m48:la-animat",
+                "to": "m48:la-animatio",
+                "relation": "derivation",
+                "component": "en-anim-ation",
+                "evidence": [
+                  "m48:animation"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:en-borrow-animation",
+                "from": "m48:la-animatio",
+                "to": "m48:en-animation",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:animation"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:animation",
+              "m48:animator"
+            ]
+          }
+        ],
+        "evidence": [
+          "m48:animation",
+          "m48:animator"
+        ]
+      }
+    ],
+    "working": [],
+    "possibleRepresentatives": [],
+    "pending": [],
+    "representative": null,
+    "representativeLexeme": null
+  },
+  {
+    "id": "model:a52c2efb24900881fde1d9af01c679c7d46bcff86f226264e23f961a60275f71",
+    "familyId": "et11:family:sal",
+    "language": "it",
+    "kind": "root",
+    "component": {
+      "id": "it-sal-verb",
+      "language": "it",
+      "role": "verbalization",
+      "form": "salare",
+      "function": "verbalization meaning apply salt",
+      "aliases": [],
+      "elements": []
+    },
+    "readings": [
+      {
+        "scope": "[\"et11:family:sal\",null,\"et11:element:sal\",\"it\",\"stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22it%22%2C%22et32%3Acase%3A050%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522it%2522%252C%2522et32%253Acase%253A050%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"sal\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22it%22%2C%22et32%3Acase%3A050%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522it%2522%252C%2522et32%253Acase%253A050%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "salare",
+        "alternatives": [
+          {
+            "anchor": "it-sale",
+            "target": "it-salare",
+            "component": "it-sal-verb",
+            "complete": true,
+            "chain": [
+              {
+                "id": "it-salt-verb",
+                "from": "it-sale",
+                "to": "it-salare",
+                "relation": "derivation",
+                "component": "it-sal-verb",
+                "evidence": [
+                  "it-salare"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "it-salare"
+            ]
+          }
+        ],
+        "evidence": [
+          "it-salare"
+        ]
+      },
+      {
+        "scope": "[\"et11:family:sal\",null,\"et11:element:sal\",\"it\",\"stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22it%22%2C%22et32%3Acase%3A071%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522it%2522%252C%2522et32%253Acase%253A071%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"sal\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22it%22%2C%22et32%3Acase%3A071%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522it%2522%252C%2522et32%253Acase%253A071%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "salatura",
+        "alternatives": [
+          {
+            "anchor": "it-sale",
+            "target": "it-salatura",
+            "component": "it-sal-verb",
+            "complete": true,
+            "chain": [
+              {
+                "id": "it-salt-verb",
+                "from": "it-sale",
+                "to": "it-salare",
+                "relation": "derivation",
+                "component": "it-sal-verb",
+                "evidence": [
+                  "it-salare"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "it-salt-noun",
+                "from": "it-salare",
+                "to": "it-salatura",
+                "relation": "derivation",
+                "component": "it-sal-atura",
+                "evidence": [
+                  "it-salatura"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "it-salare",
+              "it-salatura"
+            ]
+          }
+        ],
+        "evidence": [
+          "it-salare",
+          "it-salatura"
+        ]
+      }
+    ],
+    "working": [],
+    "possibleRepresentatives": [],
+    "pending": [],
+    "representative": null,
+    "representativeLexeme": null
+  },
+  {
+    "id": "model:aac171979f9102069cb868f890099e6864224b807c66e53d85f63d81e420da25",
+    "familyId": "et11:family:son",
+    "language": "it",
+    "kind": "root",
+    "component": {
+      "id": "it-son-et",
+      "language": "it",
+      "role": "suffix",
+      "form": "et",
+      "function": "diminutive referring to a short song",
+      "aliases": [
+        "ett",
+        "etto",
+        "ет"
+      ],
+      "elements": []
+    },
+    "readings": [
+      {
+        "scope": "[\"et11:family:son\",null,\"et11:element:son\",\"it\",\"stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22it%22%2C%22et32%3Acase%3A054%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522it%2522%252C%2522et32%253Acase%253A054%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"son\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22it%22%2C%22et32%3Acase%3A054%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522it%2522%252C%2522et32%253Acase%253A054%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "sonetto",
+        "alternatives": [
+          {
+            "anchor": "la-sonus",
+            "target": "m48:it-sonetto",
+            "component": "it-son-et",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:occitan-son",
+                "from": "la-sonus",
+                "to": "m48:pro-son",
+                "relation": "inheritance",
+                "component": null,
+                "evidence": [
+                  "m48:son-en"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:occitan-diminutive",
+                "from": "m48:pro-son",
+                "to": "m48:pro-sonet",
+                "relation": "derivation",
+                "component": "it-son-et",
+                "evidence": [
+                  "m48:son-en"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:it-sonetto",
+                "from": "m48:pro-sonet",
+                "to": "m48:it-sonetto",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:son-en",
+              "m48:son-it"
+            ]
+          },
+          {
+            "anchor": "la-sonus",
+            "target": "m48:it-sonetto",
+            "component": "it-son-et",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:old-french-son",
+                "from": "la-sonus",
+                "to": "m48:fro-son",
+                "relation": "inheritance",
+                "component": null,
+                "evidence": [
+                  "m48:son-es",
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:old-french-diminutive",
+                "from": "m48:fro-son",
+                "to": "m48:fro-sonet",
+                "relation": "derivation",
+                "component": "it-son-et",
+                "evidence": [
+                  "m48:son-es",
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:occitan-song",
+                "from": "m48:fro-sonet",
+                "to": "m48:pro-sonet",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-es",
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:it-sonetto",
+                "from": "m48:pro-sonet",
+                "to": "m48:it-sonetto",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:son-es",
+              "m48:son-it"
+            ]
+          }
+        ],
+        "evidence": [
+          "m48:son-en",
+          "m48:son-es",
+          "m48:son-it"
+        ]
+      }
+    ],
+    "working": [],
+    "possibleRepresentatives": [],
+    "pending": [],
+    "representative": null,
+    "representativeLexeme": null
+  },
+  {
+    "id": "model:ab4d0b365add34295fe8222825eb34994ab7cddf3119b0c4f55c35c8321a0916",
+    "familyId": "et11:family:sal",
+    "language": "es",
+    "kind": "root",
+    "component": {
+      "id": "es-sal-arium",
+      "language": "es",
+      "role": "suffix",
+      "form": "arium",
+      "function": "salt allotment or money associated with salt",
+      "aliases": [],
+      "elements": []
+    },
+    "readings": [
+      {
+        "scope": "[\"et11:family:sal\",null,\"et11:element:sal\",\"es\",\"stage42:lexeme:%5B%22stage4.4-fresh-documentary%22%2C%22interal-stage44-fresh-documentary%2F1%22%2C%22interal-stage44-fresh-documentary%2F1%22%2C%22es%22%2C%22fresh%3Aes-salario%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage4.4-fresh-documentary%2522%252C%2522interal-stage44-fresh-documentary%252F1%2522%252C%2522interal-stage44-fresh-documentary%252F1%2522%252C%2522es%2522%252C%2522fresh%253Aes-salario%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"sal\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage4.4-fresh-documentary%22%2C%22interal-stage44-fresh-documentary%2F1%22%2C%22interal-stage44-fresh-documentary%2F1%22%2C%22es%22%2C%22fresh%3Aes-salario%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage4.4-fresh-documentary%2522%252C%2522interal-stage44-fresh-documentary%252F1%2522%252C%2522interal-stage44-fresh-documentary%252F1%2522%252C%2522es%2522%252C%2522fresh%253Aes-salario%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "salario",
+        "alternatives": [
+          {
+            "anchor": "m48:la-sal",
+            "target": "m48:es-salario",
+            "component": "es-sal-arium",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:salarium",
+                "from": "m48:la-sal",
+                "to": "m48:la-salarium",
+                "relation": "derivation",
+                "component": "es-sal-arium",
+                "evidence": [
+                  "m48:es-salario"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:es-salario",
+                "from": "m48:la-salarium",
+                "to": "m48:es-salario",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:es-salario"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:es-salario"
+            ]
+          }
+        ],
+        "evidence": [
+          "m48:es-salario"
+        ]
+      }
+    ],
+    "working": [],
+    "possibleRepresentatives": [],
+    "pending": [],
+    "representative": null,
+    "representativeLexeme": null
+  },
+  {
+    "id": "model:bf1fe28252e557551ef48e5b9f89b29cd1d17afe69d5fe1345338e4c3b1a5a8a",
+    "familyId": "et11:family:son",
+    "language": "es",
+    "kind": "root",
+    "component": {
+      "id": "es-son-et",
+      "language": "es",
+      "role": "suffix",
+      "form": "et",
+      "function": "diminutive referring to a short song",
+      "aliases": [
+        "ett",
+        "etto",
+        "ет"
+      ],
+      "elements": []
+    },
+    "readings": [
+      {
+        "scope": "[\"et11:family:son\",null,\"et11:element:son\",\"es\",\"stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22es%22%2C%22et32%3Acase%3A042%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522es%2522%252C%2522et32%253Acase%253A042%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"son\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22es%22%2C%22et32%3Acase%3A042%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522es%2522%252C%2522et32%253Acase%253A042%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "soneto",
+        "alternatives": [
+          {
+            "anchor": "la-sonus",
+            "target": "m48:es-sonnet",
+            "component": "es-son-et",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:occitan-son",
+                "from": "la-sonus",
+                "to": "m48:pro-son",
+                "relation": "inheritance",
+                "component": null,
+                "evidence": [
+                  "m48:son-en"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:occitan-diminutive",
+                "from": "m48:pro-son",
+                "to": "m48:pro-sonet",
+                "relation": "derivation",
+                "component": "es-son-et",
+                "evidence": [
+                  "m48:son-en"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:it-sonetto",
+                "from": "m48:pro-sonet",
+                "to": "m48:it-sonetto",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:es-sonnet",
+                "from": "m48:it-sonetto",
+                "to": "m48:es-sonnet",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-es"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:son-en",
+              "m48:son-es",
+              "m48:son-it"
+            ]
+          },
+          {
+            "anchor": "la-sonus",
+            "target": "m48:es-sonnet",
+            "component": "es-son-et",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:old-french-son",
+                "from": "la-sonus",
+                "to": "m48:fro-son",
+                "relation": "inheritance",
+                "component": null,
+                "evidence": [
+                  "m48:son-es",
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:old-french-diminutive",
+                "from": "m48:fro-son",
+                "to": "m48:fro-sonet",
+                "relation": "derivation",
+                "component": "es-son-et",
+                "evidence": [
+                  "m48:son-es",
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:occitan-song",
+                "from": "m48:fro-sonet",
+                "to": "m48:pro-sonet",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-es",
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:it-sonetto",
+                "from": "m48:pro-sonet",
+                "to": "m48:it-sonetto",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:es-sonnet",
+                "from": "m48:it-sonetto",
+                "to": "m48:es-sonnet",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-es"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:son-es",
+              "m48:son-it"
+            ]
+          }
+        ],
+        "evidence": [
+          "m48:son-en",
+          "m48:son-es",
+          "m48:son-it"
+        ]
+      }
+    ],
+    "working": [],
+    "possibleRepresentatives": [],
+    "pending": [],
+    "representative": null,
+    "representativeLexeme": null
+  },
+  {
+    "id": "model:c4ec5586bb6207b63b03ede11de8d10da5e502dbe0c7e397cf27fca3b2caeceb",
+    "familyId": "et11:family:anim",
+    "language": "en",
+    "kind": "root",
+    "component": {
+      "id": "en-anim-ator",
+      "language": "en",
+      "role": "suffix",
+      "form": "ator",
+      "function": "agent of animating",
+      "aliases": [],
+      "elements": []
+    },
+    "readings": [
+      {
+        "scope": "[\"et11:family:anim\",null,\"et11:element:anim\",\"en\",\"stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A015%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A015%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"anim\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A015%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A015%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "animator",
+        "alternatives": [
+          {
+            "anchor": "m48:la-animare",
+            "target": "m48:en-animator",
+            "component": "en-anim-ator",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:anim-stem",
+                "from": "m48:la-animare",
+                "to": "m48:la-animat",
+                "relation": "other_derived_stem",
+                "component": null,
+                "evidence": [
+                  "m48:animation",
+                  "m48:animator"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:la-formation-animator",
+                "from": "m48:la-animat",
+                "to": "m48:la-animator",
+                "relation": "derivation",
+                "component": "en-anim-ator",
+                "evidence": [
+                  "m48:animator"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:en-borrow-animator",
+                "from": "m48:la-animator",
+                "to": "m48:en-animator",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:animator"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:animation",
+              "m48:animator"
+            ]
+          }
+        ],
+        "evidence": [
+          "m48:animation",
+          "m48:animator"
+        ]
+      }
+    ],
+    "working": [],
+    "possibleRepresentatives": [],
+    "pending": [],
+    "representative": null,
+    "representativeLexeme": null
+  },
+  {
+    "id": "model:d08d0ec319299047e6c37b1bf07d734297c4c8c4c754cc8995e78d6821a12031",
+    "familyId": "et11:family:sal",
+    "language": "es",
+    "kind": "root",
+    "component": {
+      "id": "es-sal-verb",
+      "language": "es",
+      "role": "verbalization",
+      "form": "salar",
+      "function": "verbalization meaning apply salt",
+      "aliases": [],
+      "elements": []
+    },
+    "readings": [
+      {
+        "scope": "[\"et11:family:sal\",null,\"et11:element:sal\",\"es\",\"stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22es%22%2C%22et32%3Acase%3A037%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522es%2522%252C%2522et32%253Acase%253A037%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"sal\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22es%22%2C%22et32%3Acase%3A037%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522es%2522%252C%2522et32%253Acase%253A037%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "salar",
+        "alternatives": [
+          {
+            "anchor": "m48:la-sal",
+            "target": "m48:es-salar",
+            "component": "es-sal-verb",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:sal-verbalization",
+                "from": "m48:la-sal",
+                "to": "m48:la-salare",
+                "relation": "derivation",
+                "component": "es-sal-verb",
+                "evidence": [
+                  "m48:fr-saler"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:es-salar",
+                "from": "m48:la-salare",
+                "to": "m48:es-salar",
+                "relation": "inheritance",
+                "component": null,
+                "evidence": [
+                  "m48:fr-saler"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:fr-saler"
+            ]
+          }
+        ],
+        "evidence": [
+          "m48:fr-saler"
+        ]
+      }
+    ],
+    "working": [],
+    "possibleRepresentatives": [],
+    "pending": [],
+    "representative": null,
+    "representativeLexeme": null
+  },
+  {
+    "id": "model:d3d06f54325ac9b22162d31dc91c5d32eaab4241010ec4c292c86d1545affc5f",
+    "familyId": "et11:family:manu",
+    "language": "en",
+    "kind": "root",
+    "component": {
+      "id": "en-manu-al",
+      "language": "en",
+      "role": "suffix",
+      "form": "al",
+      "function": "pertaining to the hand",
+      "aliases": [],
+      "elements": []
+    },
+    "readings": [
+      {
+        "scope": "[\"et11:family:manu\",null,\"root:interal:manu:hand\",\"en\",\"stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A021%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A021%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"manu\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A021%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A021%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "manual",
+        "alternatives": [
+          {
+            "anchor": "m48:la-manus",
+            "target": "m48:en-manual",
+            "component": "en-manu-al",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:manualis",
+                "from": "m48:la-manus",
+                "to": "m48:la-manualis",
+                "relation": "derivation",
+                "component": "en-manu-al",
+                "evidence": [
+                  "m48:en-manual"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:en-manual-adj",
+                "from": "m48:la-manualis",
+                "to": "m48:en-manual",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:en-manual"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:en-manual"
+            ]
+          }
+        ],
+        "evidence": [
+          "m48:en-manual"
+        ]
+      },
+      {
+        "scope": "[\"et11:family:manu\",null,\"root:interal:manu:hand\",\"en\",\"stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A022%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A022%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"manu\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A022%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A022%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "manual",
+        "alternatives": [
+          {
+            "anchor": "m48:la-manus",
+            "target": "m48:en-manual-noun",
+            "component": "en-manu-al",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:manualis",
+                "from": "m48:la-manus",
+                "to": "m48:la-manualis",
+                "relation": "derivation",
+                "component": "en-manu-al",
+                "evidence": [
+                  "m48:en-manual"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:la-manuale",
+                "from": "m48:la-manualis",
+                "to": "m48:la-manuale",
+                "relation": "derivation",
+                "component": null,
+                "evidence": [
+                  "m48:en-manual"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:en-manual-noun",
+                "from": "m48:la-manuale",
+                "to": "m48:en-manual-noun",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:en-manual"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:en-manual"
+            ]
+          }
+        ],
+        "evidence": [
+          "m48:en-manual"
+        ]
+      },
+      {
+        "scope": "[\"et11:family:manu\",null,\"root:interal:manu:hand\",\"en\",\"stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A072%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A072%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"manu\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A072%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A072%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "manually",
+        "alternatives": [
+          {
+            "anchor": "m48:la-manus",
+            "target": "m48:en-manually",
+            "component": "en-manu-al",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:manualis",
+                "from": "m48:la-manus",
+                "to": "m48:la-manualis",
+                "relation": "derivation",
+                "component": "en-manu-al",
+                "evidence": [
+                  "m48:en-manual"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:en-manual-adj",
+                "from": "m48:la-manualis",
+                "to": "m48:en-manual",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:en-manual"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:en-manually",
+                "from": "m48:en-manual",
+                "to": "m48:en-manually",
+                "relation": "derivation",
+                "component": "en-manu-ly",
+                "evidence": [
+                  "m48:en-manual"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:en-manual"
+            ]
+          }
+        ],
+        "evidence": [
+          "m48:en-manual"
+        ]
+      }
+    ],
+    "working": [],
+    "possibleRepresentatives": [],
+    "pending": [],
+    "representative": null,
+    "representativeLexeme": null
+  },
+  {
+    "id": "model:dd750b876a9ec5ab03b58b9952caedbbfcd5cdcadb96855baa5d12c42103aabd",
+    "familyId": "et11:family:sal",
+    "language": "fr",
+    "kind": "root",
+    "component": {
+      "id": "fr-sal-verb",
+      "language": "fr",
+      "role": "verbalization",
+      "form": "saler",
+      "function": "verbalization meaning apply salt",
+      "aliases": [],
+      "elements": []
+    },
+    "readings": [
+      {
+        "scope": "[\"et11:family:sal\",null,\"et11:element:sal\",\"fr\",\"stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22fr%22%2C%22et32%3Acase%3A034%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522fr%2522%252C%2522et32%253Acase%253A034%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"sal\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22fr%22%2C%22et32%3Acase%3A034%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522fr%2522%252C%2522et32%253Acase%253A034%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "saler",
+        "alternatives": [
+          {
+            "anchor": "m48:la-sal",
+            "target": "m48:fr-saler",
+            "component": "fr-sal-verb",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:sal-verbalization",
+                "from": "m48:la-sal",
+                "to": "m48:la-salare",
+                "relation": "derivation",
+                "component": "fr-sal-verb",
+                "evidence": [
+                  "m48:fr-saler"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:fr-saler",
+                "from": "m48:la-salare",
+                "to": "m48:fr-saler",
+                "relation": "inheritance",
+                "component": null,
+                "evidence": [
+                  "m48:fr-saler"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:fr-saler"
+            ]
+          }
+        ],
+        "evidence": [
+          "m48:fr-saler"
+        ]
+      }
+    ],
+    "working": [],
+    "possibleRepresentatives": [],
+    "pending": [],
+    "representative": null,
+    "representativeLexeme": null
+  },
+  {
+    "id": "model:e562efdf161df22b1c19961923323dae6d2afe41dff0d8870a4fd2364c156da9",
+    "familyId": "et11:family:regul",
+    "language": "fr",
+    "kind": "root",
+    "component": {
+      "id": "fr-reg-ment",
+      "language": "fr",
+      "role": "suffix",
+      "form": "ment",
+      "function": "action, result or rule produced by setting",
+      "aliases": [],
+      "elements": []
+    },
+    "readings": [
+      {
+        "scope": "[\"et11:family:regul\",null,\"root:interal:regular:regulate\",\"fr\",\"stage42:lexeme:%5B%22stage4.4-review%22%2C%22stage44-reviews-v1%22%2C%22stage44-reviews-v1%22%2C%22fr%22%2C%22fr-reglement%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage4.4-review%2522%252C%2522stage44-reviews-v1%2522%252C%2522stage44-reviews-v1%2522%252C%2522fr%2522%252C%2522fr-reglement%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"règl\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage4.4-review%22%2C%22stage44-reviews-v1%22%2C%22stage44-reviews-v1%22%2C%22fr%22%2C%22fr-reglement%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage4.4-review%2522%252C%2522stage44-reviews-v1%2522%252C%2522stage44-reviews-v1%2522%252C%2522fr%2522%252C%2522fr-reglement%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "règlement",
+        "alternatives": [
+          {
+            "anchor": "m48:fr-regler",
+            "target": "m48:fr-reglement",
+            "component": "fr-reg-ment",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:fr-reglement",
+                "from": "m48:fr-regler",
+                "to": "m48:fr-reglement",
+                "relation": "derivation",
+                "component": "fr-reg-ment",
+                "evidence": [
+                  "m48:fr-ment"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:fr-ment"
+            ]
+          }
+        ],
+        "evidence": [
+          "m48:fr-ment"
+        ]
+      }
+    ],
+    "working": [],
+    "possibleRepresentatives": [],
+    "pending": [],
+    "representative": null,
+    "representativeLexeme": null
+  },
+  {
+    "id": "model:e59f6290d9005be20ed8908aee5b9ac4ab5a272c5b2ca07e86924ddfb84d92ce",
+    "familyId": "et11:family:dent",
+    "language": "en",
+    "kind": "root",
+    "component": {
+      "id": "en-dent-al",
+      "language": "en",
+      "role": "suffix",
+      "form": "al",
+      "function": "pertaining to teeth",
+      "aliases": [],
+      "elements": []
+    },
+    "readings": [
+      {
+        "scope": "[\"et11:family:dent\",null,\"et11:element:dent\",\"en\",\"stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A018%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A018%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"dent\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A018%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A018%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "dental",
+        "alternatives": [
+          {
+            "anchor": "m48:la-dens",
+            "target": "m48:en-dental",
+            "component": "en-dent-al",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:dentalis",
+                "from": "m48:la-dens",
+                "to": "m48:la-dentalis",
+                "relation": "derivation",
+                "component": "en-dent-al",
+                "evidence": [
+                  "m48:en-dental"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:en-dental-from-la",
+                "from": "m48:la-dentalis",
+                "to": "m48:en-dental",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:en-dental"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:en-dental"
+            ]
+          },
+          {
+            "anchor": "m48:la-dens",
+            "target": "m48:en-dental",
+            "component": "en-dent-al",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:dentalis",
+                "from": "m48:la-dens",
+                "to": "m48:la-dentalis",
+                "relation": "derivation",
+                "component": "en-dent-al",
+                "evidence": [
+                  "m48:en-dental"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:fr-dental",
+                "from": "m48:la-dentalis",
+                "to": "m48:fr-dental",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:en-dental"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:en-dental-from-fr",
+                "from": "m48:fr-dental",
+                "to": "m48:en-dental",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:en-dental"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:en-dental"
+            ]
+          }
+        ],
+        "evidence": [
+          "m48:en-dental"
+        ]
+      }
+    ],
+    "working": [],
+    "possibleRepresentatives": [],
+    "pending": [],
+    "representative": null,
+    "representativeLexeme": null
+  },
+  {
+    "id": "model:e5a48bf8a22a732da24d9bd081adf3d672c4572772d462771ec14ff93205084e",
+    "familyId": "et11:family:son",
+    "language": "de",
+    "kind": "root",
+    "component": {
+      "id": "de-son-et",
+      "language": "de",
+      "role": "suffix",
+      "form": "et",
+      "function": "diminutive referring to a short song",
+      "aliases": [
+        "ett",
+        "etto",
+        "ет"
+      ],
+      "elements": []
+    },
+    "readings": [
+      {
+        "scope": "[\"et11:family:son\",null,\"et11:element:son\",\"de\",\"stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22de%22%2C%22et32%3Acase%3A024%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522de%2522%252C%2522et32%253Acase%253A024%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"son\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22de%22%2C%22et32%3Acase%3A024%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522de%2522%252C%2522et32%253Acase%253A024%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "Sonett",
+        "alternatives": [
+          {
+            "anchor": "la-sonus",
+            "target": "m48:de-sonnet",
+            "component": "de-son-et",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:occitan-son",
+                "from": "la-sonus",
+                "to": "m48:pro-son",
+                "relation": "inheritance",
+                "component": null,
+                "evidence": [
+                  "m48:son-en"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:occitan-diminutive",
+                "from": "m48:pro-son",
+                "to": "m48:pro-sonet",
+                "relation": "derivation",
+                "component": "de-son-et",
+                "evidence": [
+                  "m48:son-en"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:it-sonetto",
+                "from": "m48:pro-sonet",
+                "to": "m48:it-sonetto",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:de-sonnet",
+                "from": "m48:it-sonetto",
+                "to": "m48:de-sonnet",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-de"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:son-de",
+              "m48:son-en",
+              "m48:son-it"
+            ]
+          },
+          {
+            "anchor": "la-sonus",
+            "target": "m48:de-sonnet",
+            "component": "de-son-et",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:old-french-son",
+                "from": "la-sonus",
+                "to": "m48:fro-son",
+                "relation": "inheritance",
+                "component": null,
+                "evidence": [
+                  "m48:son-es",
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:old-french-diminutive",
+                "from": "m48:fro-son",
+                "to": "m48:fro-sonet",
+                "relation": "derivation",
+                "component": "de-son-et",
+                "evidence": [
+                  "m48:son-es",
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:occitan-song",
+                "from": "m48:fro-sonet",
+                "to": "m48:pro-sonet",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-es",
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:it-sonetto",
+                "from": "m48:pro-sonet",
+                "to": "m48:it-sonetto",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:de-sonnet",
+                "from": "m48:it-sonetto",
+                "to": "m48:de-sonnet",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-de"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:son-de",
+              "m48:son-es",
+              "m48:son-it"
+            ]
+          }
+        ],
+        "evidence": [
+          "m48:son-de",
+          "m48:son-en",
+          "m48:son-es",
+          "m48:son-it"
+        ]
+      }
+    ],
+    "working": [],
+    "possibleRepresentatives": [],
+    "pending": [],
+    "representative": null,
+    "representativeLexeme": null
+  },
+  {
+    "id": "model:ef06a2825c8abf6adaab35e2f472531b8d2b421325c9c6f6db9d59e0d220ad7e",
+    "familyId": "et11:family:son",
+    "language": "en",
+    "kind": "root",
+    "component": {
+      "id": "en-son-et",
+      "language": "en",
+      "role": "suffix",
+      "form": "et",
+      "function": "diminutive referring to a short song",
+      "aliases": [
+        "ett",
+        "etto",
+        "ет"
+      ],
+      "elements": []
+    },
+    "readings": [
+      {
+        "scope": "[\"et11:family:son\",null,\"et11:element:son\",\"en\",\"stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A002%22%2C%22entry%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A002%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D\",\"son\"]",
+        "lexemeId": "stage42:lexeme:%5B%22stage3.2-review%22%2C%223.2-source-reviewed-development-v1%22%2C%223.2-source-reviewed-development-v1%22%2C%22en%22%2C%22et32%3Acase%3A002%22%2C%22entry%22%5D",
+        "senseId": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522stage3.2-review%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%25223.2-source-reviewed-development-v1%2522%252C%2522en%2522%252C%2522et32%253Acase%253A002%2522%252C%2522entry%2522%255D%22%2C%22observation%22%5D",
+        "lemma": "sonnet",
+        "alternatives": [
+          {
+            "anchor": "la-sonus",
+            "target": "m48:en-sonnet",
+            "component": "en-son-et",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:occitan-son",
+                "from": "la-sonus",
+                "to": "m48:pro-son",
+                "relation": "inheritance",
+                "component": null,
+                "evidence": [
+                  "m48:son-en"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:occitan-diminutive",
+                "from": "m48:pro-son",
+                "to": "m48:pro-sonet",
+                "relation": "derivation",
+                "component": "en-son-et",
+                "evidence": [
+                  "m48:son-en"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:it-sonetto",
+                "from": "m48:pro-sonet",
+                "to": "m48:it-sonetto",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:en-sonnet-from-it",
+                "from": "m48:it-sonetto",
+                "to": "m48:en-sonnet",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-en"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:son-en",
+              "m48:son-it"
+            ]
+          },
+          {
+            "anchor": "la-sonus",
+            "target": "m48:en-sonnet",
+            "component": "en-son-et",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:occitan-son",
+                "from": "la-sonus",
+                "to": "m48:pro-son",
+                "relation": "inheritance",
+                "component": null,
+                "evidence": [
+                  "m48:son-en"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:occitan-diminutive",
+                "from": "m48:pro-son",
+                "to": "m48:pro-sonet",
+                "relation": "derivation",
+                "component": "en-son-et",
+                "evidence": [
+                  "m48:son-en"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:it-sonetto",
+                "from": "m48:pro-sonet",
+                "to": "m48:it-sonetto",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:fr-sonnet",
+                "from": "m48:it-sonetto",
+                "to": "m48:fr-sonnet",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-fr"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:en-sonnet-from-fr",
+                "from": "m48:fr-sonnet",
+                "to": "m48:en-sonnet",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-en"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:son-en",
+              "m48:son-fr",
+              "m48:son-it"
+            ]
+          },
+          {
+            "anchor": "la-sonus",
+            "target": "m48:en-sonnet",
+            "component": "en-son-et",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:old-french-son",
+                "from": "la-sonus",
+                "to": "m48:fro-son",
+                "relation": "inheritance",
+                "component": null,
+                "evidence": [
+                  "m48:son-es",
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:old-french-diminutive",
+                "from": "m48:fro-son",
+                "to": "m48:fro-sonet",
+                "relation": "derivation",
+                "component": "en-son-et",
+                "evidence": [
+                  "m48:son-es",
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:occitan-song",
+                "from": "m48:fro-sonet",
+                "to": "m48:pro-sonet",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-es",
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:it-sonetto",
+                "from": "m48:pro-sonet",
+                "to": "m48:it-sonetto",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:en-sonnet-from-it",
+                "from": "m48:it-sonetto",
+                "to": "m48:en-sonnet",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-en"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:son-en",
+              "m48:son-es",
+              "m48:son-it"
+            ]
+          },
+          {
+            "anchor": "la-sonus",
+            "target": "m48:en-sonnet",
+            "component": "en-son-et",
+            "complete": true,
+            "chain": [
+              {
+                "id": "m48:old-french-son",
+                "from": "la-sonus",
+                "to": "m48:fro-son",
+                "relation": "inheritance",
+                "component": null,
+                "evidence": [
+                  "m48:son-es",
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:old-french-diminutive",
+                "from": "m48:fro-son",
+                "to": "m48:fro-sonet",
+                "relation": "derivation",
+                "component": "en-son-et",
+                "evidence": [
+                  "m48:son-es",
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:occitan-song",
+                "from": "m48:fro-sonet",
+                "to": "m48:pro-sonet",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-es",
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:it-sonetto",
+                "from": "m48:pro-sonet",
+                "to": "m48:it-sonetto",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-it"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:fr-sonnet",
+                "from": "m48:it-sonetto",
+                "to": "m48:fr-sonnet",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-fr"
+                ],
+                "unresolved": false
+              },
+              {
+                "id": "m48:en-sonnet-from-fr",
+                "from": "m48:fr-sonnet",
+                "to": "m48:en-sonnet",
+                "relation": "borrowing",
+                "component": null,
+                "evidence": [
+                  "m48:son-en"
+                ],
+                "unresolved": false
+              }
+            ],
+            "evidence": [
+              "m48:son-en",
+              "m48:son-es",
+              "m48:son-fr",
+              "m48:son-it"
+            ]
+          }
+        ],
+        "evidence": [
+          "m48:son-en",
+          "m48:son-es",
+          "m48:son-fr",
+          "m48:son-it"
+        ]
+      }
+    ],
+    "working": [],
+    "possibleRepresentatives": [],
+    "pending": [],
+    "representative": null,
+    "representativeLexeme": null
+  }
+]
