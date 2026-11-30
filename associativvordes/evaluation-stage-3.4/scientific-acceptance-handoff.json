@@ -1,0 +1,39 @@
+{
+  "version": "scientific-acceptance-handoff-v1",
+  "status": "not_scientifically_accepted",
+  "decision_reference": "stage-3-acceptance.json",
+  "validation_packet": {
+    "status": "prepared_for_external_independent_review",
+    "filename": "Interal_independent_validation_review_packet.zip",
+    "sha256": "a37d27d6c8070b1cdacee1c5e15dbaadebf407d8dfff12cd2aeab61679c96929",
+    "candidate_frame_sha256": "aef4ebe0ea58c58e7c8d7b87df7109f4a788e4c4b9ea1396d005c47f7ba18a87",
+    "blank_template_sha256": "6fa709ff0f0eb193ffb3cea174375abcbd745b11966494b27065cff9ff8b103e",
+    "checkpoint_sha256": "5d58facbab1bf7e196ea927e01ad0bdbb11224e7a69254b7e5e2babbb779f511",
+    "allocation_sha": "cc6eb7e846034bc5277ea33dc61232d9c5b1b280",
+    "families": 28,
+    "groups": 21,
+    "source_working_rows": 1736,
+    "source_archive_rows": 96,
+    "distinct_spelling_candidates": 2569,
+    "by_language": {
+      "de": 288,
+      "en": 593,
+      "es": 465,
+      "fr": 553,
+      "it": 413,
+      "ru": 257
+    },
+    "selection": "source register and EtymDB candidates; nonprobability spelling frame; not exhaustive",
+    "old_labels_and_predictions_exported": false,
+    "independent_reviews_received": 0,
+    "repeat_build_byte_equal": true,
+    "json_schema_checked": true,
+    "distribution": "provided separately to owner, not published as closed test"
+  },
+  "scientific_conditions": {
+    "independently_annotated_validation": "pending external independent review and adjudication",
+    "separately_controlled_closed_test": "pending independent custodian and sealed data; no closed answers generated",
+    "agreed_quantitative_criteria": "pending explicit approval of values in stage 3.3 evaluation-config.json"
+  },
+  "production_changed": false
+}
