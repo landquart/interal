@@ -11,7 +11,7 @@ const verifiedScope=q=>(nonempty(q.familyId)||q.familyId===null&&nonempty(q.unre
 const rejectStates=new Set(["deformed","accidental","different_branch","rejected"]);
 function index(rows,label){const m=new Map();for(const r of rows){assert.ok(nonempty(r.id)&&!m.has(r.id),"duplicate/invalid "+label);m.set(r.id,r)}return m}
 function evidenceCheck(ids,source,scope){assert.ok(Array.isArray(ids)&&ids.length&&new Set(ids).size===ids.length);return ids.map(id=>{const s=source.get(id);assert.ok(s&&s.scope===scope,"foreign/missing evidence");return s})}
-const reviewed=(r,s)=>r.review?.method==="documentary_reading_review"&&nonempty(r.review.reviewer)&&nonempty(r.review.rationale)&&s.some(x=>x.authority==="reviewed_documentary_summary"||x.authority==="verified_documentary_record");
+const reviewed=(r,s)=>r.review?.method==="documentary_reading_review"&&nonempty(r.review.reviewer)&&nonempty(r.review.rationale)&&s.length>0&&s.every(x=>x.authority==="reviewed_documentary_summary"||x.authority==="verified_documentary_record");
 // Trusted, reviewed input only. Stage 4.5 source claims and model proposals
 // are retained as hypotheses, never silently elevated to proof edges.
 export function compileSemanticGraph(document){
@@ -69,7 +69,7 @@ export function createMembershipEngine({identityLookup,correspondenceLookup,sema
   if(!verifiedScope(q))return finish(STATUS.unknown,["exact_family_lexeme_sense_correspondence_required"]);
   const identity=identityLookup(q);
   if(!identity||!exact(identity,q)||identity.familyId!==q.familyId||identity.unregisteredScopeId!==q.unregisteredScopeId||identity.exists!==true||identity.senseVerified!==true||!nonempty(identity.gloss)||!Array.isArray(identity.sources)||!identity.sources.length)return finish(STATUS.unknown,["exact_lexical_reading_not_verified"]);
-  const heads=identity.heads??[];base.headAlternatives=structuredClone(heads);base.lexicalHead=heads.length===1?heads[0].id??heads[0].headId??null:null;base.identity=identity;
+  const heads=(identity.heads??[]).filter(h=>h.status==="confirmed"&&nonempty(h.id??h.headId));base.headAlternatives=structuredClone(identity.heads??[]);base.lexicalHead=heads.length===1?heads[0].id??heads[0].headId??null:null;base.identity=identity;
   const g=correspondenceLookup(q),sem=semanticGraph.query(q);base.correspondence=g??null;base.semantic=sem;base.sources=[...identity.sources,...(sem.evidence??[])];
   const scoped=exact(g,q),proof=scoped?lookupProof(g):[],contradiction=scoped&&g.status==="unresolved"&&g.decisions?.some(d=>d.status==="confirmed")&&g.decisions.some(d=>rejectStates.has(d.status));
   base.morphologicalAnalysis=proof.map(d=>({id:d.id,checks:d.checks,span:d.span,transformations:d.transformations,analysis:d.historical?.analyses??null,note:d.morphologicalNote??null}));

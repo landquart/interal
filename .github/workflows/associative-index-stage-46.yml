@@ -38,8 +38,11 @@ jobs:
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           node --test associativvordes/semantic-stage-4.6/*.test.mjs
           node associativvordes/semantic-stage-4.6/development.mjs "$RUNNER_TEMP/stage46-development.json"
+          node associativvordes/semantic-stage-4.6/native.mjs "$RUNNER_TEMP/stage46-native.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: stage46-development-${{ github.sha }}
-          path: ${{ runner.temp }}/stage46-development.json
+          path: |
+            ${{ runner.temp }}/stage46-development.json
+            ${{ runner.temp }}/stage46-native.json
