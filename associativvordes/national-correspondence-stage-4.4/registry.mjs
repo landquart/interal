@@ -2,6 +2,7 @@ import {compileGraph,correspondencePacket,digest} from "../historical-analysis-s
 import {stable} from "../lexical-identity-stage-4.2/identity.mjs";
 import {formalCandidates,letters} from "./search.mjs";
 import {checkHistoricalScope,reviewedHistoricalBindings} from "./historical-scope.mjs";
+import {createHistoricalDiscovery} from "./historical-discovery.mjs";
 
 export const CONTROL_LANGUAGES=Object.freeze(["en","de","fr","es","it","ru"]);
 const languages=new Set(CONTROL_LANGUAGES);
@@ -224,7 +225,7 @@ export function createRegistry(input,baseGraph,{historicalBindings=reviewedHisto
   const grouped=()=>({confirmed:[...decisions.values()].filter(r=>r.status==="confirmed"),
     rejected:[...decisions.values()].filter(r=>["deformed","accidental","different_branch"].includes(r.status)),
     pending:[...decisions.values()].filter(r=>["unsupported","unresolved"].includes(r.status))});
-  return {get,discover,snapshot:()=>structuredClone(grouped()),graphFingerprint:graph.fingerprint,
+  return {get,discover,discoverHistorical:createHistoricalDiscovery(graph),snapshot:()=>structuredClone(grouped()),graphFingerprint:graph.fingerprint,
     registryFingerprint:digest({graph:graph.fingerprint,data}),historicalBindingFingerprint:digest(historicalBindings)};
 }
 

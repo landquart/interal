@@ -175,3 +175,31 @@ test("4.3 other_derived_stem enum is accepted by the paradigm adapter (synthetic
   assert.equal(result.paradigm[0].type,"other_derived_stem");
   assert.equal(result.status,"confirmed");
 });
+
+test("historical graph independently discovers an unregistered normative element and lexeme",()=>{
+  const result=registry.discoverHistorical({elementId:"root:interal:audir:hear",language:"en",lemma:"audit"});
+  assert.equal(result.exhaustive,true);
+  assert.equal(result.candidates.length,1);
+  const c=result.candidates[0];
+  assert.equal(c.targetId,"en-audit");
+  assert.equal(c.scope,"lexeme_or_affix_only");
+  assert.equal(c.status,"requires_review");
+  assert.equal(c.establishesCorrespondence,false);
+  assert.equal(c.establishesMembership,false);
+  assert.ok(c.packet.route.paths.some(p=>p.steps.includes("audit-loan")));
+  assert.equal(registry.get({elementId:"root:interal:audir:hear",language:"en",lexemeId:"en-audit",
+    senseId:"unknown",nationalForm:"aud"}).status,"unsupported");
+});
+
+test("historical discovery preserves lexical scope and reports a budget-limited search",()=>{
+  const request={elementId:"root:interal:ager:act",language:"en",lemma:"act",targetId:"en-act"};
+  const result=registry.discoverHistorical({...request,lexemeId:"wrong",senseId:"wrong"});
+  assert.equal(result.candidates[0].scope,"lexeme_or_affix_only");
+  assert.equal(result.candidates[0].establishesCorrespondence,false);
+  const limited=registry.discoverHistorical({...request,maxStates:1});
+  assert.equal(limited.exhaustive,false);
+  assert.equal(limited.candidates.length,0);
+  assert.equal(limited.unresolved.length,1);
+  assert.equal(registry.discoverHistorical({...request,language:"fr"}).candidates.length,0);
+  assert.equal(registry.discoverHistorical({elementId:"root:interal:ager:act",language:"en",lemma:"son",targetId:"en-son"}).candidates.length,0);
+});
