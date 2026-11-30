@@ -8,6 +8,7 @@ import {formalCandidates} from "./search.mjs";
 import {completeRegistry} from "./complete-registry.mjs";
 import {archivedBridge} from "./archived-identity-bridge.mjs";
 import {createGlemmLocatorIndex} from "./glemm-locator-index.mjs";
+import {createWiktextractSourceIndex,createRecoveredReadingBridge} from "./wiktextract-recovery.mjs";
 const json=n=>JSON.parse(readFileSync(new URL(n,import.meta.url)));
 const text=x=>typeof x==="string"&&x.trim().length>0;
 const langs=new Set(["en","de","fr","es","it","ru"]);
@@ -49,7 +50,7 @@ export function createNativeWordIndex(report,revision){
  });
 }
 
-export function createCorrespondenceEngine({unified,originalElements,metadata,projectionData,baseGraph,archived,nativeIndex,glemmIndex}){
+export function createCorrespondenceEngine({unified,originalElements,metadata,projectionData,baseGraph,archived,nativeIndex,glemmIndex,wiktextractIndex,recoveredBridge}){
  const canonical=id=>unified.elementAliases[id]??id;
  const catalog=new Map(),familyMap=new Map(),byWord=new Map(),reviewedKeys=new Map();
  const originalIds=new Map(),expandedIds=new Map();
@@ -111,7 +112,9 @@ export function createCorrespondenceEngine({unified,originalElements,metadata,pr
   if(result.status!=="unsupported")return result;
   // Archive lookup is restricted to the exact previously checked source scope.
   const prior=archived?.lookup({...q,elementId:canonical(q.elementId)});
-  return prior&&prior.status!=="unsupported"?prior:result;
+  if(prior&&prior.status!=="unsupported")return prior;
+  const recovered=recoveredBridge?.lookup({...q,elementId:canonical(q.elementId)});
+  return recovered&&recovered.status!=="unsupported"?recovered:result;
  }
  function discover(q){
   validateRequest(q);
@@ -137,6 +140,7 @@ export function createCorrespondenceEngine({unified,originalElements,metadata,pr
   const native=nativeIndex&&familyId?nativeIndex({familyId,language:q.language,lemma:q.lemma}):
    {status:nativeIndex?"not_indexed":"not_supplied",exhaustive:false,candidates:[]};
   const glemm=glemmIndex?glemmIndex.lookup({language:q.language,lemma:q.lemma}):{status:"not_supplied",exhaustiveForProjection:false,exhaustiveForCorrespondence:false,candidates:[]};
+  const wiktextract=wiktextractIndex?wiktextractIndex.lookup({language:q.language,lemma:q.lemma}):{status:"not_supplied",exhaustiveForProjection:false,exhaustiveForCorrespondence:false,candidates:[]};
   const proposedForms=new Set(byWord.get(wordKey(id,q.language,q.lemma))??[]);
   if(text(q.nationalForm))proposedForms.add(q.nationalForm);
   const reviewed=[];
@@ -145,24 +149,25 @@ export function createCorrespondenceEngine({unified,originalElements,metadata,pr
    if(decision.status!=="unsupported"||nationalForm===q.nationalForm)reviewed.push({nationalForm,decision});
   }
   return {elementId:id,familyId:familyId??null,language:q.language,lemma:q.lemma,
-    candidates:unique(candidates),historical:historic,native,glemm,reviewed,
+    candidates:unique(candidates),historical:historic,native,glemm,wiktextract,reviewed,
     identityProvided:!!q.lexemeId,establishesMembership:false,productionChanged:false};
  }
  return {evaluate,discover,catalog:()=>structuredClone([...catalog.values()])};
 }
 
-export function replayEngine(nativeReport,glemmIndex){
+export function replayEngine(nativeReport,glemmIndex,wiktextractIndex){
  const {unified,report}=completeRegistry();
  const original=json("review-data.json"),metadata=json("documentary-annotations.json").familyMetadata;
  const engine=createCorrespondenceEngine({unified,originalElements:original.elements,metadata,
   projectionData:json("search-projections.json"),baseGraph:json("../historical-analysis-stage-4.3/reviewed-graph.json"),
-  archived:archivedBridge(),glemmIndex,...(nativeReport?{nativeIndex:createNativeWordIndex(nativeReport,
+  archived:archivedBridge(),glemmIndex,wiktextractIndex,recoveredBridge:createRecoveredReadingBridge(unified,report,
+    json("../../audit/associative-index-stage-4.4/wiktextract-ru-recovery-receipt.json"),json("../../audit/associative-index-stage-4.2/manual-cross-source-receipt.json"),json("wiktextract-ru-reading-review.json")),...(nativeReport?{nativeIndex:createNativeWordIndex(nativeReport,
     json("../lexical-identity-stage-4.2/corpus-lock.json").etymdb.revision)}:{})});
  return {engine,report};
 }
 
-export function auditEngine(nativeReport,glemmIndex){
- const {engine,report}=replayEngine(nativeReport,glemmIndex);
+export function auditEngine(nativeReport,glemmIndex,wiktextractIndex){
+ const {engine,report}=replayEngine(nativeReport,glemmIndex,wiktextractIndex);
  const records=Object.values(report.registry).flat().map(g=>{
   const q={elementId:g.elementId,language:g.language,lemma:g.lemma,lexemeId:g.lexemeId,senseId:g.senseId,nationalForm:g.nationalForm};
   const verified=engine.evaluate(q);
@@ -174,18 +179,20 @@ export function auditEngine(nativeReport,glemmIndex){
   assert.ok(discovered.candidates.every(x=>!x.establishesCorrespondence&&!x.establishesMembership));
   assert.ok(discovered.native.candidates.every(x=>!x.establishesCorrespondence&&!x.establishesMembership));
   assert.ok(discovered.glemm.candidates.every(x=>!x.establishesCorrespondence&&!x.establishesMembership));
+  assert.ok(discovered.wiktextract.candidates.every(x=>!x.establishesCorrespondence&&!x.establishesMembership));
   return {elementId:g.elementId,language:g.language,lemma:g.lemma,lexemeId:g.lexemeId,senseId:g.senseId,nationalForm:g.nationalForm,
    status:g.status,formalOrProjected:discovered.candidates.length,historicalCandidates:discovered.historical.reduce((n,h)=>n+h.candidates.length,0),
-   nativeCandidates:discovered.native.candidates.length,glemmCandidates:discovered.glemm.candidates.length,glemmStatus:discovered.glemm.status,identitylessDecisions:0};
+   nativeCandidates:discovered.native.candidates.length,glemmCandidates:discovered.glemm.candidates.length,glemmStatus:discovered.glemm.status,wiktextractCandidates:discovered.wiktextract.candidates.length,wiktextractStatus:discovered.wiktextract.status,identitylessDecisions:0};
  });
  return {schema:"interal-stage44-integrated-engine-audit/1",scope:"all exact reviewed development scopes; interface consistency, not independent evaluation",
   counts:report.counts,records:records.length,matching:records.length,identitylessDecisions:0,
-  nativeInput:!!nativeReport,glemmInput:glemmIndex?.summary??null,recordsDetail:records,productionChanged:false,independentTestUsed:false};
+  nativeInput:!!nativeReport,glemmInput:glemmIndex?.summary??null,wiktextractInput:wiktextractIndex?.summary??null,recordsDetail:records,productionChanged:false,independentTestUsed:false};
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  const native=process.argv[3]&&process.argv[3]!=="-"?JSON.parse(readFileSync(process.argv[3],"utf8")):undefined;
- const glemm=process.argv[4]?createGlemmLocatorIndex(json("../../audit/associative-index-stage-4.4/glemm-archive-recovery-receipt.json"),readFileSync(new URL("glemm-archive-queries.json",import.meta.url)),readFileSync(process.argv[4])):undefined;
- const report=auditEngine(native,glemm),content=JSON.stringify(report,null,2)+"\n";
+ const glemm=process.argv[4]&&process.argv[4]!=="-"?createGlemmLocatorIndex(json("../../audit/associative-index-stage-4.4/glemm-archive-recovery-receipt.json"),readFileSync(new URL("glemm-archive-queries.json",import.meta.url)),readFileSync(process.argv[4])):undefined;
+ const wiktextract=process.argv[5]&&process.argv[5]!=="-"?createWiktextractSourceIndex(json("../../audit/associative-index-stage-4.4/wiktextract-ru-recovery-receipt.json"),readFileSync(new URL("wiktextract-ru-queries.json",import.meta.url)),readFileSync(process.argv[5]),json("../../audit/associative-index-stage-4.2/manual-cross-source-receipt.json"),json("wiktextract-ru-reading-review.json")):undefined;
+ const report=auditEngine(native,glemm,wiktextract),content=JSON.stringify(report,null,2)+"\n";
  if(process.argv[2])writeFileSync(process.argv[2],content,{flag:"wx"});
  const {recordsDetail,...summary}=report;
  console.log("integrated engine "+JSON.stringify({...summary,reportSHA256:createHash("sha256").update(content).digest("hex")}));
