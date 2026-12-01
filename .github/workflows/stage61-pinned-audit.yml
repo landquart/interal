@@ -5,6 +5,7 @@ on:
       - audit/associative-index-stage-6.1-20261201
     paths:
       - 'associativvordes/scaling-stage-6.1/verify_native_artifacts.py'
+      - 'associativvordes/scaling-stage-6.1/verify_prefixes.py'
       - 'associativvordes/scaling-stage-6.1/experiment-gate.json'
       - '.github/workflows/stage61-pinned-audit.yml'
   workflow_dispatch:
@@ -42,7 +43,20 @@ jobs:
           assert j['scienceAccepted'] is False and j['stage61Complete'] is False
           PY
           python verify_native_artifacts.py "$RUNNER_TEMP/archives" | tee "$RUNNER_TEMP/verified-receipt.json"
+          python verify_prefixes.py "$RUNNER_TEMP/archives" experiment-gate.json | tee "$RUNNER_TEMP/prefix-receipt.json"
+          python - <<'PY'
+          import json,os,subprocess,tempfile
+          from pathlib import Path
+          j=json.loads(Path("experiment-gate.json").read_text())
+          j["proposals"]["prefixes"]["5"]["sha256"]="0"*64
+          with tempfile.TemporaryDirectory() as t:
+              p=Path(t)/"tampered.json";p.write_text(json.dumps(j))
+              r=subprocess.run(["python","verify_prefixes.py",os.environ["RUNNER_TEMP"]+"/archives",str(p)],capture_output=True)
+              assert r.returncode != 0
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: stage61-pinned-audit-${{ github.sha }}
-          path: ${{ runner.temp }}/verified-receipt.json
+          path: |
+            ${{ runner.temp }}/verified-receipt.json
+            ${{ runner.temp }}/prefix-receipt.json

@@ -1,0 +1,87 @@
+{
+  "schema": "stage61-independent-artifact-recheck/1",
+  "date": "2026-12-01",
+  "baselineSHA": "6ae411a55d12058f4247ea365bb1074914b56d81",
+  "verifiedArchives": 9,
+  "registrySHA256": "5ee25321c63f078effe948b4fb991586ef7c46b41d27240d1869d4d6bdef835b",
+  "prefixesVerified": [
+    1,
+    5,
+    25,
+    100
+  ],
+  "anchorSourceLanguagesFull": 926,
+  "anchorSourceLanguagesSample": 174,
+  "candidateCountPerAnchor": {
+    "min": 1,
+    "median": 2,
+    "max": 1064,
+    "zero": 0
+  },
+  "candidateOccurrencesByLanguage": {
+    "de": 1112,
+    "en": 3960,
+    "es": 1182,
+    "fr": 1831,
+    "it": 974,
+    "ru": 383
+  },
+  "evidenceByType": {
+    "bor": 1452,
+    "cmpd+bor": 1472,
+    "cog": 3759,
+    "der": 886,
+    "der(p)": 6,
+    "der(s)": 2640,
+    "inh": 4826
+  },
+  "frequencyProfilesWithSourceRows": {
+    "en": 2531,
+    "de": 1064,
+    "fr": 1743,
+    "es": 1125,
+    "it": 785,
+    "ru": 0,
+    "ruProjection": 301
+  },
+  "frequencyProfilesRechecked": 9825,
+  "frequencyObservations": 38742,
+  "proposalPairsRechecked": 2680490,
+  "oracleWordsRecorded": 5126,
+  "frequencySources": 23,
+  "frequencySourceRowsRecorded": 8250110,
+  "independentArithmeticRecheckSeconds": 7.897,
+  "integrityChecks": "pass",
+  "tamperedPrefixRejectedLocally": true,
+  "prefixVerifierLocalGitBlob": "8198950fea49654d3c4b4e5b7bf3908223cfda85",
+  "baselineCI": [
+    {
+      "run": 46635156376,
+      "conclusion": "success"
+    },
+    {
+      "run": 46635156183,
+      "conclusion": "success"
+    }
+  ],
+  "rawSourceRecovery": {
+    "glemm": "Library metadata matched expected size, authorized raw-byte materialization denied",
+    "wiktextractRu": "Library metadata matched expected size, authorized raw-byte materialization denied for both copies",
+    "wiktextractDe": "Library metadata matched expected size, authorized raw-byte materialization denied",
+    "kaikki": "exact historical archive not recovered",
+    "driveSearch": "no matching files"
+  },
+  "normativeRepresentativeness": null,
+  "confirmedMemberships": 0,
+  "scientificAcceptance": false,
+  "stage61Complete": false,
+  "nextStage62Ready": false,
+  "productionChanged": false,
+  "limitations": [
+    "Only pinned artifacts were replayed, not the full raw source pipeline.",
+    "Source-native anchors do not establish normative element counts or typed coverage.",
+    "Observed max/median workload ratio is 532; linear extrapolation of full pipeline is unjustified.",
+    "No new independent sense-scoped membership or model decisions.",
+    "Stage 5.5 manual owner review closed; frozen scientific acceptance remains blocked."
+  ]
+}
