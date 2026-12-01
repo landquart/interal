@@ -1,0 +1,44 @@
+name: Stage 6.1 consolidated receipt audit
+on:
+  push:
+    branches:
+      - audit/associative-index-stage-6.1-20261201
+    paths:
+      - 'associativvordes/scaling-stage-6.1/assemble.py'
+      - 'associativvordes/scaling-stage-6.1/verify_store.py'
+      - 'associativvordes/scaling-stage-6.1/consolidated-source-receipt.json'
+      - 'associativvordes/scaling-stage-6.1/normative-input-scope-audit.json'
+      - '.github/workflows/stage61-consolidated-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: associativvordes/scaling-stage-6.1
+      - run: |
+          cd associativvordes/scaling-stage-6.1
+          python -m py_compile assemble.py verify_store.py
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          from assemble import EXPECTED
+          r=json.loads(Path('consolidated-source-receipt.json').read_text())
+          f=json.loads(Path('normative-input-scope-audit.json').read_text())
+          for key,name in [('assemble','assemble.py'),('verify','verify_store.py')]:
+              assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==r['code'][key]['sha256']
+          assert r['database']['counts']==EXPECTED
+          assert r['database']['completedBatches']==13
+          assert sum(v[0] for v in r['queueByLanguage'].values())==9442
+          assert sum(v[1] for v in r['queueByLanguage'].values())==7302
+          assert r['tests']['frequencyProfilesRecomputed']==9825
+          assert r['tests']['frequencyObservationsVerified']==38742
+          assert r['tests']['capturePairsVerified']==2680490
+          assert r['tests']['foreignKeyErrors']==0
+          assert r['tests']['cleanAndResumedBytesEqual']
+          assert f['exhaustiveNormativeDenominator'] is None and r['scope']['globalNormativeDenominator'] is None
+          assert not r['stage61Complete'] and not r['nextStage62Ready'] and not r['productionChanged']
+          print('Pinned local source-store scripts and receipt assertions passed; full data replay was local.')
+          PY

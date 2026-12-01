@@ -1,0 +1,767 @@
+{
+  "schema": "stage61-normative-input-scope-audit/1",
+  "baseline": "d0c23c671c54e6c8562d5b3d7e0fe066baf0d0de",
+  "sourcePins": {
+    "associativvordes/root-selection-stage-4.1/catalogue.json": "c0412772b5bf3097da1fe6031febc84be9280693",
+    "affixes/interal_affixes_database_v1.json": "548b5649a075d61036689d0368e6e6decf5e00e8",
+    "cards/registry.json": "90ac17954cbaa4dc2fdbd54ab89165115bc539f9",
+    "associativvordes/national-correspondence-stage-4.4/documentary-annotations.json": "2b5abc22edbe94c0efa64ca05527c6e49b01b649",
+    "associativvordes/national-correspondence-stage-4.4/review-data.json": "92776098ad9f0cd00a312aa455eff310c237fe74",
+    "associativvordes/semantic-stage-4.6/development.mjs": "730f2ea957b3d521226437c11fa50c58d1bad496",
+    "associativvordes/family-index-v5/manifest.json": "b9fe834aae2eb69e676bffbae78c12e385d25f53"
+  },
+  "unit": "whole normative element with kind, target meaning, stable canonical ID, full six-language source access",
+  "exhaustiveNormativeDenominator": null,
+  "reason": "The available versioned sources are partial and overlap. EtymDB anchors, spellings, legacy routes and affix candidates cannot be promoted or merged into a normative universe.",
+  "knownDevelopment": {
+    "compiledPlans": 24,
+    "metadataRows": [
+      {
+        "familyId": "et11:family:ag",
+        "elementId": "et11:element:ag",
+        "form": "ag",
+        "meaning": "действовать",
+        "reportedKind": "root"
+      },
+      {
+        "familyId": "et11:family:anim",
+        "elementId": "et11:element:anim",
+        "form": "anim",
+        "meaning": "душа",
+        "reportedKind": "root"
+      },
+      {
+        "familyId": "et11:family:aud",
+        "elementId": "et11:element:aud",
+        "form": "aud",
+        "meaning": "слушать",
+        "reportedKind": "root"
+      },
+      {
+        "familyId": "et11:family:civ",
+        "elementId": "et11:element:civ",
+        "form": "civ",
+        "meaning": "гражданин",
+        "reportedKind": "root"
+      },
+      {
+        "familyId": "et11:family:dent",
+        "elementId": "et11:element:dent",
+        "form": "dent",
+        "meaning": "зуб",
+        "reportedKind": "root"
+      },
+      {
+        "familyId": "et11:family:ferr",
+        "elementId": "et11:element:ferr",
+        "form": "ferr",
+        "meaning": "железо",
+        "reportedKind": "root"
+      },
+      {
+        "familyId": "et11:family:flu",
+        "elementId": "et11:element:flu",
+        "form": "flu",
+        "meaning": "течь",
+        "reportedKind": "root"
+      },
+      {
+        "familyId": "et11:family:form",
+        "elementId": "et11:element:form",
+        "form": "form",
+        "meaning": "форма, формировать",
+        "reportedKind": "root"
+      },
+      {
+        "familyId": "et11:family:liber",
+        "elementId": "et11:element:liber",
+        "form": "liber",
+        "meaning": "свободный",
+        "reportedKind": "root"
+      },
+      {
+        "familyId": "et11:family:manu",
+        "elementId": "et11:element:manu",
+        "form": "manu",
+        "meaning": "рука",
+        "reportedKind": "root"
+      },
+      {
+        "familyId": "et11:family:mor",
+        "elementId": "et11:element:mor",
+        "form": "mor",
+        "meaning": "умирать",
+        "reportedKind": "root"
+      },
+      {
+        "familyId": "et11:family:pan",
+        "elementId": "et11:element:pan",
+        "form": "pan",
+        "meaning": "хлеб",
+        "reportedKind": "root"
+      },
+      {
+        "familyId": "et11:family:ped",
+        "elementId": "et11:element:ped",
+        "form": "ped",
+        "meaning": "стопа, нога",
+        "reportedKind": "root"
+      },
+      {
+        "familyId": "et11:family:regul",
+        "elementId": "et11:element:regul",
+        "form": "regul",
+        "meaning": "правило",
+        "reportedKind": "root"
+      },
+      {
+        "familyId": "et11:family:sal",
+        "elementId": "et11:element:sal",
+        "form": "sal",
+        "meaning": "соль",
+        "reportedKind": "root"
+      },
+      {
+        "familyId": "et11:family:son",
+        "elementId": "et11:element:son",
+        "form": "son",
+        "meaning": "звук",
+        "reportedKind": "root"
+      },
+      {
+        "familyId": "et11:family:tag",
+        "elementId": "et11:element:tag",
+        "form": "tag",
+        "meaning": "касаться",
+        "reportedKind": "root"
+      },
+      {
+        "familyId": "et11:family:voc",
+        "elementId": "et11:element:voc",
+        "form": "voc",
+        "meaning": "звать, голос",
+        "reportedKind": "root"
+      }
+    ],
+    "additionalOriginalElementIds": [
+      {
+        "id": "root:interal:scriber:write",
+        "kind": "root",
+        "form": "scrib"
+      },
+      {
+        "id": "root:interal:regular:regulate",
+        "kind": "root",
+        "form": "regul"
+      },
+      {
+        "id": "root:interal:ager:act",
+        "kind": "root",
+        "form": "ag"
+      },
+      {
+        "id": "root:interal:poner:put",
+        "kind": "root",
+        "form": "posit"
+      },
+      {
+        "id": "stage44:element:solu",
+        "kind": "root",
+        "form": "solu"
+      },
+      {
+        "id": "stage44:element:ped",
+        "kind": "root",
+        "form": "ped"
+      },
+      {
+        "id": "stage44:element:dent",
+        "kind": "root",
+        "form": "dent"
+      },
+      {
+        "id": "stage44:element:inter",
+        "kind": "preposition",
+        "form": "inter",
+        "function": "between_objects"
+      },
+      {
+        "id": "stage44:element:-ment",
+        "kind": "affix",
+        "form": "ment",
+        "function": "action_result_noun"
+      },
+      {
+        "id": "root:interal:struct:grammar",
+        "form": "struct",
+        "kind": "root"
+      }
+    ],
+    "aliasesAndMeanings": "use compileDevelopment in semantic-stage-4.6/development.mjs; preserve its canonical ID decisions; do not union raw counts"
+  },
+  "rootCatalogue": {
+    "entries": 20,
+    "standalone": 19,
+    "explicitNonAssociativeInternationalRulings": 4,
+    "declarations": 1,
+    "ids": [
+      {
+        "sourceId": "word:interal:migrar:migrate",
+        "rootId": "root:interal:migrar:migrate",
+        "senseId": "sense:interal:migrar:migrate",
+        "word": "migrar",
+        "meaning": "мигрировать",
+        "partOfSpeech": "verb",
+        "standalone": true,
+        "normativeStatus": "confirmed",
+        "ruling": {
+          "type": "internationalism",
+          "authority": "project_owner",
+          "evidence": [
+            "directive"
+          ]
+        }
+      },
+      {
+        "sourceId": "word:interal:mutar:mutate",
+        "rootId": "root:interal:mutar:mutate",
+        "senseId": "sense:interal:mutar:mutate",
+        "word": "mutar",
+        "meaning": "мутировать",
+        "partOfSpeech": "verb",
+        "standalone": true,
+        "normativeStatus": "confirmed",
+        "ruling": {
+          "type": "internationalism",
+          "authority": "project_owner",
+          "evidence": [
+            "directive"
+          ]
+        }
+      },
+      {
+        "sourceId": "word:interal:operar:operate",
+        "rootId": "root:interal:operar:operate",
+        "senseId": "sense:interal:operar:operate",
+        "word": "operar",
+        "meaning": "оперировать",
+        "partOfSpeech": "verb",
+        "standalone": true,
+        "normativeStatus": "confirmed",
+        "ruling": {
+          "type": "internationalism",
+          "authority": "project_owner",
+          "evidence": [
+            "directive"
+          ]
+        }
+      },
+      {
+        "sourceId": "word:interal:adaptar:adapt",
+        "rootId": "root:interal:adaptar:adapt",
+        "senseId": "sense:interal:adaptar:adapt",
+        "word": "adaptar",
+        "meaning": "приспосабливать",
+        "partOfSpeech": "verb",
+        "standalone": true,
+        "normativeStatus": "confirmed",
+        "ruling": {
+          "type": "internationalism",
+          "authority": "project_owner",
+          "evidence": [
+            "directive"
+          ]
+        }
+      },
+      {
+        "sourceId": "word:interal:audir:hear",
+        "rootId": "root:interal:audir:hear",
+        "senseId": "sense:interal:audir:hear",
+        "word": "audir",
+        "meaning": "слышать",
+        "partOfSpeech": "verb",
+        "standalone": true,
+        "normativeStatus": "confirmed",
+        "ruling": null
+      },
+      {
+        "sourceId": "word:interal:scriber:write",
+        "rootId": "root:interal:scriber:write",
+        "senseId": "sense:interal:scriber:write",
+        "word": "scriber",
+        "meaning": "писать",
+        "partOfSpeech": "verb",
+        "standalone": true,
+        "normativeStatus": "confirmed",
+        "ruling": null
+      },
+      {
+        "sourceId": "word:interal:ager:act",
+        "rootId": "root:interal:ager:act",
+        "senseId": "sense:interal:ager:act",
+        "word": "ager",
+        "meaning": "действовать",
+        "partOfSpeech": "verb",
+        "standalone": true,
+        "normativeStatus": "confirmed",
+        "ruling": null
+      },
+      {
+        "sourceId": "word:interal:finir:finish",
+        "rootId": "root:interal:finir:finish",
+        "senseId": "sense:interal:finir:finish",
+        "word": "finir",
+        "meaning": "заканчивать",
+        "partOfSpeech": "verb",
+        "standalone": true,
+        "normativeStatus": "confirmed",
+        "ruling": null
+      },
+      {
+        "sourceId": "word:interal:regular:regulate",
+        "rootId": "root:interal:regular:regulate",
+        "senseId": "sense:interal:regular:regulate",
+        "word": "regular",
+        "meaning": "регулировать",
+        "partOfSpeech": "verb",
+        "standalone": true,
+        "normativeStatus": "confirmed",
+        "ruling": null
+      },
+      {
+        "sourceId": "word:interal:dar:give",
+        "rootId": "root:interal:dar:give",
+        "senseId": "sense:interal:dar:give",
+        "word": "dar",
+        "meaning": "давать",
+        "partOfSpeech": "verb",
+        "standalone": true,
+        "normativeStatus": "confirmed",
+        "ruling": null
+      },
+      {
+        "sourceId": "word:interal:ir:go",
+        "rootId": "root:interal:ir:go",
+        "senseId": "sense:interal:ir:go",
+        "word": "ir",
+        "meaning": "идти",
+        "partOfSpeech": "verb",
+        "standalone": true,
+        "normativeStatus": "confirmed",
+        "ruling": null
+      },
+      {
+        "sourceId": "word:interal:poner:put",
+        "rootId": "root:interal:poner:put",
+        "senseId": "sense:interal:poner:put",
+        "word": "poner",
+        "meaning": "класть",
+        "partOfSpeech": "verb",
+        "standalone": true,
+        "normativeStatus": "confirmed",
+        "ruling": null
+      },
+      {
+        "sourceId": "word:interal:constructer:build",
+        "rootId": "root:interal:constructer:build",
+        "senseId": "sense:interal:constructer:build",
+        "word": "constructer",
+        "meaning": "строить",
+        "partOfSpeech": "verb",
+        "standalone": true,
+        "normativeStatus": "confirmed",
+        "ruling": null
+      },
+      {
+        "sourceId": "word:interal:facer:make",
+        "rootId": "root:interal:facer:make",
+        "senseId": "sense:interal:facer:make",
+        "word": "facer",
+        "meaning": "делать",
+        "partOfSpeech": "verb",
+        "standalone": true,
+        "normativeStatus": "confirmed",
+        "ruling": null
+      },
+      {
+        "sourceId": "word:interal:reger:rule",
+        "rootId": "root:interal:reger:rule",
+        "senseId": "sense:interal:reger:rule",
+        "word": "reger",
+        "meaning": "править",
+        "partOfSpeech": "verb",
+        "standalone": true,
+        "normativeStatus": "confirmed",
+        "ruling": null
+      },
+      {
+        "sourceId": "word:interal:tender:stretch",
+        "rootId": "root:interal:tender:stretch",
+        "senseId": "sense:interal:tender:stretch",
+        "word": "tender",
+        "meaning": "натягивать",
+        "partOfSpeech": "verb",
+        "standalone": true,
+        "normativeStatus": "confirmed",
+        "ruling": null
+      },
+      {
+        "sourceId": "word:interal:-ceder:bound",
+        "rootId": "root:interal:-ceder:bound",
+        "senseId": "sense:interal:-ceder:bound",
+        "word": "-ceder",
+        "meaning": "корневой элемент без самостоятельного перевода",
+        "partOfSpeech": "verb",
+        "standalone": false,
+        "normativeStatus": "confirmed",
+        "ruling": null
+      },
+      {
+        "sourceId": "word:interal:ocule:eye",
+        "rootId": "root:interal:ocule:eye",
+        "senseId": "sense:interal:ocule:eye",
+        "word": "ocule",
+        "meaning": "глаз",
+        "partOfSpeech": "noun",
+        "standalone": true,
+        "normativeStatus": "confirmed",
+        "ruling": null
+      },
+      {
+        "sourceId": "word:interal:radio:broadcasting",
+        "rootId": "root:interal:radio:broadcasting",
+        "senseId": "sense:interal:radio:broadcasting",
+        "word": "radio",
+        "meaning": "радиовещание",
+        "partOfSpeech": "noun",
+        "standalone": true,
+        "normativeStatus": "confirmed",
+        "ruling": null
+      },
+      {
+        "sourceId": "word:interal:manu:hand",
+        "rootId": "root:interal:manu:hand",
+        "senseId": "sense:interal:manu:hand",
+        "word": "manu",
+        "meaning": "рука",
+        "partOfSpeech": "noun",
+        "standalone": true,
+        "normativeStatus": "confirmed",
+        "ruling": null
+      }
+    ],
+    "scope": "finite reviewed catalogue, not a complete lexicon"
+  },
+  "affixCatalogue": {
+    "status": "methodological_candidate_database",
+    "entries": 27,
+    "byType": {
+      "prefix": 12,
+      "suffix": 9,
+      "combining_form": 3,
+      "interfix": 2,
+      "postfix": 1
+    },
+    "ids": [
+      {
+        "id": "prefix-anti-opposition",
+        "type": "prefix",
+        "form": "anti-",
+        "meaning": {
+          "ru": "противопоставление, противодействие",
+          "en": "opposition, counteraction"
+        }
+      },
+      {
+        "id": "prefix-pre-before",
+        "type": "prefix",
+        "form": "pre-",
+        "meaning": {
+          "ru": "предшествование, положение до чего-либо",
+          "en": "before, prior to"
+        }
+      },
+      {
+        "id": "prefix-post-after",
+        "type": "prefix",
+        "form": "post-",
+        "meaning": {
+          "ru": "последование, положение после чего-либо",
+          "en": "after, later than"
+        }
+      },
+      {
+        "id": "prefix-inter-between",
+        "type": "prefix",
+        "form": "inter-",
+        "meaning": {
+          "ru": "между, среди; международная связь",
+          "en": "between, among; international relation"
+        }
+      },
+      {
+        "id": "prefix-trans-across",
+        "type": "prefix",
+        "form": "trans-",
+        "meaning": {
+          "ru": "через, за пределы, по ту сторону",
+          "en": "across, beyond, on the other side"
+        }
+      },
+      {
+        "id": "prefix-super-supra-above",
+        "type": "prefix",
+        "form": "super-/supra-",
+        "meaning": {
+          "ru": "над, выше, сверх",
+          "en": "above, higher, over"
+        }
+      },
+      {
+        "id": "prefix-sub-under",
+        "type": "prefix",
+        "form": "sub-",
+        "meaning": {
+          "ru": "под, ниже, вторичный уровень",
+          "en": "under, lower, subordinate level"
+        }
+      },
+      {
+        "id": "prefix-re-repetition-return",
+        "type": "prefix",
+        "form": "re-",
+        "meaning": {
+          "ru": "повторность или возвращение",
+          "en": "repetition or return"
+        }
+      },
+      {
+        "id": "prefix-de-reversal-removal",
+        "type": "prefix",
+        "form": "de-",
+        "meaning": {
+          "ru": "обратное действие, удаление или снижение",
+          "en": "reversal, removal, or downward movement"
+        }
+      },
+      {
+        "id": "prefix-in-negative",
+        "type": "prefix",
+        "form": "in-/im-/il-/ir-",
+        "meaning": {
+          "ru": "отрицание или отсутствие",
+          "en": "negation or absence"
+        }
+      },
+      {
+        "id": "prefix-in-direction",
+        "type": "prefix",
+        "form": "in-",
+        "meaning": {
+          "ru": "движение внутрь или положение внутри",
+          "en": "movement into or position inside"
+        }
+      },
+      {
+        "id": "prefix-a-an-negative",
+        "type": "prefix",
+        "form": "a-/an-",
+        "meaning": {
+          "ru": "отрицание или отсутствие в греко-латинских словах",
+          "en": "negation or absence in Greek-Latin words"
+        }
+      },
+      {
+        "id": "suffix-tion-action-result",
+        "type": "suffix",
+        "form": "-tion",
+        "meaning": {
+          "ru": "существительное действия, процесса или результата",
+          "en": "action, process, or result noun"
+        }
+      },
+      {
+        "id": "suffix-ity-abstract",
+        "type": "suffix",
+        "form": "-ity",
+        "meaning": {
+          "ru": "абстрактное качество или состояние",
+          "en": "abstract quality or state"
+        }
+      },
+      {
+        "id": "suffix-er-or-agent",
+        "type": "suffix",
+        "form": "-or",
+        "meaning": {
+          "ru": "лицо, деятель, носитель признака или сторонник",
+          "en": "person, agent, bearer of a feature, or adherent"
+        }
+      },
+      {
+        "id": "suffix-ist-person",
+        "type": "suffix",
+        "form": "-ist",
+        "meaning": {
+          "ru": "сторонник, специалист или лицо, связанное с практикой",
+          "en": "adherent, specialist, or person associated with a practice"
+        }
+      },
+      {
+        "id": "suffix-ism-doctrine",
+        "type": "suffix",
+        "form": "-ism",
+        "meaning": {
+          "ru": "учение, система, направление или практика",
+          "en": "doctrine, system, movement, or practice"
+        }
+      },
+      {
+        "id": "suffix-al-relational-adjective",
+        "type": "suffix",
+        "form": "-al",
+        "meaning": {
+          "ru": "прилагательное отношения",
+          "en": "adjective of relation"
+        }
+      },
+      {
+        "id": "suffix-ic-adjective",
+        "type": "suffix",
+        "form": "-ic",
+        "meaning": {
+          "ru": "относительное или качественное прилагательное",
+          "en": "relational or qualitative adjective"
+        }
+      },
+      {
+        "id": "suffix-ive-adjective",
+        "type": "suffix",
+        "form": "-ive",
+        "meaning": {
+          "ru": "прилагательное способности, склонности или активного отношения",
+          "en": "adjective of capacity, tendency, or active relation"
+        }
+      },
+      {
+        "id": "suffix-able-ible-adjective",
+        "type": "suffix",
+        "form": "-able",
+        "meaning": {
+          "ru": "способность, пригодность или возможность пассивного действия",
+          "en": "capability, suitability, or passive possibility"
+        }
+      },
+      {
+        "id": "combining-form-cracy",
+        "type": "combining_form",
+        "form": "-cratia",
+        "meaning": {
+          "ru": "власть, форма правления, система управления",
+          "en": "rule, power, form of government"
+        }
+      },
+      {
+        "id": "combining-form-logy",
+        "type": "combining_form",
+        "form": "-logia",
+        "meaning": {
+          "ru": "область знания или учение",
+          "en": "field of study or discourse"
+        }
+      },
+      {
+        "id": "combining-form-scopy",
+        "type": "combining_form",
+        "form": "-scopia",
+        "meaning": {
+          "ru": "наблюдение или инструментальное исследование",
+          "en": "visual examination or instrumental inspection"
+        }
+      },
+      {
+        "id": "interfix-o-greco-latin",
+        "type": "interfix",
+        "form": "-o-",
+        "meaning": {
+          "ru": "соединительный элемент между основами в греко-латинских сложениях",
+          "en": "linking element between stems in Greek-Latin compounds"
+        }
+      },
+      {
+        "id": "interfix-i-latin-romance",
+        "type": "interfix",
+        "form": "-i-",
+        "meaning": {
+          "ru": "ограниченный соединительный элемент в отдельных латинских и романских структурах",
+          "en": "limited linking element in some Latin and Romance structures"
+        }
+      },
+      {
+        "id": "non-candidate-postfix-reflexive",
+        "type": "postfix",
+        "form": null,
+        "meaning": {
+          "ru": "возвратный показатель; описывается как предупреждение, не как международный кандидат Interal",
+          "en": "reflexive marker; documented as a warning, not as an international Interal candidate"
+        }
+      }
+    ],
+    "scope": "candidate morphology database; do not reinterpret its scoring as associative-element methodology"
+  },
+  "publicAcceptedCards": {
+    "count": 3,
+    "ids": [
+      {
+        "id": "al_PJGrBLWQYMqT",
+        "type": "alter vordes",
+        "word": "pesar",
+        "translation": "весить",
+        "partOfSpeech": "verb",
+        "status": "accepted"
+      },
+      {
+        "id": "iv_1KjajlU3SH8Z",
+        "type": "indoeuropan vordes",
+        "word": "dre",
+        "translation": "tree",
+        "partOfSpeech": "noun",
+        "status": "accepted"
+      },
+      {
+        "id": "iv_3e1e5e67755f4b9aabe2758a1fe414e2",
+        "type": "indoeuropan vordes",
+        "word": "mater",
+        "translation": "mother",
+        "partOfSpeech": "noun",
+        "status": "accepted"
+      }
+    ],
+    "scope": "accepted lexical cards, not exhaustive associative catalogue"
+  },
+  "workingRegister": {
+    "sha256": "5ee25321c63f078effe948b4fb991586ef7c46b41d27240d1869d4d6bdef835b",
+    "embeddedRegistrySHA256": "3a9bbad2d473b9d7a05c28710cddeabec7da2e3d89e24bb957d45a0ed8fb774c",
+    "familyHeadings": 180,
+    "rows": 12890,
+    "reportedStatuses": {
+      "confirmed": 12854,
+      "outside_confirmed": 35,
+      "excluded": 1
+    },
+    "scope": "archival register census only; not independent labels, not globally canonical memberships; not imported into proposal store"
+  },
+  "etalonFamilies": 140,
+  "legacyV5": {
+    "reportedFamilies": 2456543,
+    "reportedSurfaceSingletons": 2435769,
+    "reportedLemmaRecords": 4924980,
+    "reportedMembershipOccurrences": 10078319,
+    "scope": "legacy route records, not confirmed normative universe"
+  },
+  "nativeProposalDenominator": 219619,
+  "globalCanonicalLexemes": null,
+  "globalCanonicalSenses": null,
+  "globalLexicalHeads": null,
+  "scientificAcceptance": false
+}

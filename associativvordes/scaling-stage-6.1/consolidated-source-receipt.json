@@ -1,0 +1,158 @@
+{
+  "schema": "stage61-consolidated-source-store/1",
+  "date": "2026-12-01",
+  "baseline": "d0c23c671c54e6c8562d5b3d7e0fe066baf0d0de",
+  "algorithmBaseline": "1a9d213a1dc1593e72a3f4901a0eb22bbfef79bd",
+  "code": {
+    "assemble": {
+      "gitBlob": "23d96ecbce9398ffa4d8cd0e3c796b1b3c366a63",
+      "sha256": "41c30dcab5e4ff19b8a72cd7c1ad8a008054cd4b16783cbae98b36416d78bced"
+    },
+    "verify": {
+      "gitBlob": "226821071c1d70255d0ad46f815f89fb4e161b77",
+      "sha256": "d0f7c553967d104479dafad7d473bed678ff66d8b461f1b7d171aa7aff965484"
+    }
+  },
+  "database": {
+    "filename": "source-store.sqlite",
+    "sha256": "8ae0486ff1b17ea8c4b28fbc258e5e88789b5f4ff6f5298f4186f1503ed9ac7e",
+    "bytes": 439525376,
+    "tables": 30,
+    "completedBatches": 13,
+    "counts": {
+      "native_anchor": 219619,
+      "native_completed": 2197,
+      "native_candidate": 9442,
+      "native_evidence": 15041,
+      "graph_candidate": 201656,
+      "graph_evidence": 41072,
+      "glemm_observation": 105244,
+      "glemm_link": 134931,
+      "wiki_record": 725193,
+      "wiki_matched_raw": 4571,
+      "wiki_link": 5239,
+      "search_edge": 77251,
+      "search_proposal": 125836,
+      "frequency_source": 23,
+      "frequency_profile": 9825,
+      "frequency_observation": 38742,
+      "frequency_capture": 2680490,
+      "review_queue": 9442
+    }
+  },
+  "bundle": {
+    "filename": "Interal_stage61_consolidated.zip",
+    "sha256": "29a998194756ac2ac58f8c7906f8751adc3edc0a917c9088ee82d3df82c59687",
+    "bytes": 155348888,
+    "entries": 12,
+    "storage": "local downloadable package; not a remote Git blob"
+  },
+  "performance": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "cpuQuota": 4,
+    "memoryLimitBytes": 4294967296,
+    "cleanSeconds": 24.329627283000036,
+    "cleanPeakRSSKiB": 169360,
+    "resumeSeconds": 23.3302987699999,
+    "resumePeakRSSKiB": 139364,
+    "repeatSecondsIncludingProcessStartup": 4.858145753000144,
+    "portableAuditSeconds": 14.2689527670002,
+    "cleanPhaseSeconds": {
+      "native": 2.785861771999862,
+      "graph": 0.881210603999989,
+      "glemm": 0.776042114999882,
+      "wiki": 2.688076581000132,
+      "search": 0.46518928000000415,
+      "freq_de": 4.179759801999808,
+      "freq_en": 2.696593311000015,
+      "freq_es": 2.5365454339998905,
+      "freq_fr": 1.6933273540000755,
+      "freq_it": 1.6288111960000151,
+      "freq_ru": 0.36859123099998214,
+      "freq_ru_projection": 0.030108812999969814,
+      "queue": 0.14727584100000968
+    }
+  },
+  "queueByLanguage": {
+    "de": [
+      1112,
+      836
+    ],
+    "en": [
+      3960,
+      2807
+    ],
+    "es": [
+      1182,
+      916
+    ],
+    "fr": [
+      1831,
+      1691
+    ],
+    "it": [
+      974,
+      738
+    ],
+    "ru": [
+      383,
+      314
+    ]
+  },
+  "queueColumns": [
+    "sourceNativeCandidateOccurrences",
+    "withAtLeastOneGlemmWikiOrVasmerProposal"
+  ],
+  "tests": {
+    "cleanAndResumedBytesEqual": true,
+    "controlledInterruptionExit75AfterFourPhases": true,
+    "revalidatedPhases": [
+      "glemm",
+      "graph",
+      "native",
+      "wiki"
+    ],
+    "tamperedReceiptRejected": true,
+    "missingArchiveRejected": true,
+    "beforeDatabaseRenameRecovery": true,
+    "afterDatabaseRenameRecovery": true,
+    "corruptIntermediateRejected": true,
+    "foreignKeyErrors": 0,
+    "noDuplicateQueueKeys": true,
+    "allNativeSourceTablesComparedBidirectionally": true,
+    "frequencyProfilesRecomputed": 9825,
+    "frequencyObservationsVerified": 38742,
+    "capturePairsVerified": 2680490,
+    "workingReferenceDiagnosticExcluded": true
+  },
+  "priorCI": [
+    {
+      "run": 46658001480,
+      "conclusion": "success"
+    },
+    {
+      "run": 46658001960,
+      "conclusion": "success"
+    }
+  ],
+  "scope": {
+    "sourceNativeDenominator": 219619,
+    "selected": 2197,
+    "globalNormativeDenominator": null,
+    "confirmedMemberships": 0,
+    "independentMetrics": null,
+    "accepted": false
+  },
+  "limitations": [
+    "The store is a consolidation of previously measured real source proposals, not a normative membership compiler or a new linguistic quality claim.",
+    "Source-native IDs and typed normative identities remain separate; queue fields for unknown scope, sense, head, model, A and P are null.",
+    "German Wiktextract exact archive and historical Kaikki full snapshot are unavailable; no substitution.",
+    "Stage 5.5 independent acceptance and complete typed normative inventory remain blocked; owner decisions are not reopened.",
+    "Durable remote storage for large local databases and raw sources remains unresolved.",
+    "CI verifies source hashes and receipt consistency; the full DB and raw-source tests ran locally."
+  ],
+  "stage61Complete": false,
+  "nextStage62Ready": false,
+  "productionChanged": false
+}
