@@ -1,0 +1,39 @@
+name: Stage 6.1 reading-scope receipt audit
+on:
+  push:
+    branches:
+      - audit/associative-index-stage-6.1-20261201
+    paths:
+      - 'associativvordes/scaling-stage-6.1/compile_readings.py'
+      - 'associativvordes/scaling-stage-6.1/verify_readings.py'
+      - 'associativvordes/scaling-stage-6.1/owner-readings.json'
+      - 'associativvordes/scaling-stage-6.1/reading-compiler-receipt.json'
+      - '.github/workflows/stage61-reading-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: associativvordes/scaling-stage-6.1
+      - run: |
+          cd associativvordes/scaling-stage-6.1
+          python -m py_compile compile_readings.py verify_readings.py
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          r=json.loads(Path('reading-compiler-receipt.json').read_text())
+          for file,key in [('compile_readings.py','codeSHA256'),('verify_readings.py','verificationCodeSHA256'),('owner-readings.json','ownerSHA256')]:
+              assert hashlib.sha256(Path(file).read_bytes()).hexdigest()==r[key]
+          rows=json.loads(Path('owner-readings.json').read_text())['rows']
+          handoff=json.loads(Path('owner-decisions.json').read_text())['decisions']
+          assert {x[0]:(x[1],x[3],x[4],x[5],x[6]) for x in rows}=={x['id']:(x['family'],x['language'],x['lemma'],x['decision'],x['sourceLocator']) for x in handoff}
+          assert sum(v[0] for v in r['byLanguage'].values())==r['counts']['article']==4579
+          assert sum(v[1] for v in r['byLanguage'].values())==r['counts']['reading']==9244
+          assert sum(r['ownerStatuses'].values())==16 and r['exactBound']=={'exclude':4,'include':3}
+          assert r['tests']['scopeSpilloverNegativeControls']==65 and r['tests']['foreignKeyErrors']==0
+          assert not r['scientificAcceptance'] and not r['stage61Complete']
+          print('Pinned local code and reading-scope receipt checked; raw replay was local.')
+          PY

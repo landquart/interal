@@ -1,0 +1,89 @@
+{
+  "schema": "stage61-reading-compiler-receipt/1",
+  "baseline": "ce58790e59362b43060f1ca9ef0cd9dc9be10c1c",
+  "algorithmBaseline": "1a9d213a1dc1593e72a3f4901a0eb22bbfef79bd",
+  "codeSHA256": "d24e4f45566a4e11b96b57201d5b2fc58f42514edba6f1052e5b5b62a8b5e964",
+  "verificationCodeSHA256": "a3db19e23ae429444a3b50aec496ea33a67bf7bb5a5258c0da89d8f1846e2b49",
+  "ownerSHA256": "44ebaa8a022e165b58ada9d1d75e589754e90fb22053d68c2374888d05ce754d",
+  "databaseSHA256": "c5811b50c1b026ee339aecd125b397deef5a625dff1617b20931a4d6407672c8",
+  "databaseBytes": 22437888,
+  "counts": {
+    "article": 4579,
+    "candidate_reading": 10814,
+    "evidence": 57827,
+    "frozen_plan": 24,
+    "heading": 180,
+    "owner_reading": 13,
+    "owner_register": 5,
+    "owner_task": 16,
+    "reading": 9244,
+    "zero_senses": 0
+  },
+  "byLanguage": {
+    "de": [
+      787,
+      1428
+    ],
+    "en": [
+      1699,
+      4021
+    ],
+    "es": [
+      423,
+      696
+    ],
+    "fr": [
+      939,
+      1566
+    ],
+    "it": [
+      343,
+      539
+    ],
+    "ru": [
+      388,
+      994
+    ]
+  },
+  "byLanguageColumns": [
+    "articles",
+    "sourceSenseSlots"
+  ],
+  "sampleCandidatesWithReadingProposals": 4413,
+  "exactHeadingFormMeaningTypedMatches": 14,
+  "ownerStatuses": {
+    "bound_native_reading": 7,
+    "scope_unaligned": 8,
+    "source_unavailable": 1
+  },
+  "exactBound": {
+    "exclude": 4,
+    "include": 3
+  },
+  "tests": {
+    "allReadingSlotsVerified": 9244,
+    "alternativeReadingsNotAdjudicated": 6,
+    "scopeSpilloverNegativeControls": 65,
+    "foreignKeyErrors": 0,
+    "cleanByteEquality": true,
+    "candidateLinkLoss": 0
+  },
+  "firstRunSeconds": 6.823307403999934,
+  "peakRSSKiB": 281376,
+  "repeatSeconds": 0.541139338999983,
+  "stage61Complete": false,
+  "nextStage62Ready": false,
+  "scientificAcceptance": false,
+  "independentMetrics": null,
+  "normativeDenominator": null,
+  "productionChanged": false,
+  "limitations": [
+    "No global canonical lexical identity inferred from source-native sense slots.",
+    "The 16 decisions are owner decisions, not independent evaluation data; all preserved, seven exact pinned sense bindings; one requires DE source, eight still lack exact scope binding. No request for renewed owner review.",
+    "Fourteen of 180 headings matched frozen plans by form and meaning only; nonmatches are unaligned, not declared invalid.",
+    "This is a source-to-reading compiler, not a general semantic or morphological proof compiler. No new automatic memberships or representatives.",
+    "Unpublished interrupted builds require a fresh directory; completed DB and receipt publication is atomic.",
+    "Original workbook text was accessible via file index but original bytes could not be rematerialized; historical workbook SHA is recorded, not newly verified.",
+    "Full normative universe, missing locked archives and independent evaluation remain blockers."
+  ]
+}
