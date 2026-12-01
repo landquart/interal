@@ -1,0 +1,97 @@
+{
+  "schema": "stage61-wiki-derived-search/1",
+  "scope": "Working registry diagnostic, 75 previously frozen queries; no independent labels used, no new membership.",
+  "codeSHA256": "d923fb457dcab1c34b386de69f8c61f2013f9402434a8a4bc10777158c3671ee",
+  "archiveSHA256": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+  "wikiIndexSHA256": "cc4f4370ecf384296c8af49800f184cba7fd0eb01eb601245847e3248894188b",
+  "graphSHA256": "5bf9a0a39f672f9fb4e6c2dc6b17671d11bc4787dbfa6288246ee52dbb861629",
+  "registrySHA256": "5ee25321c63f078effe948b4fb991586ef7c46b41d27240d1869d4d6bdef835b",
+  "nativeDerivedSlots": 77251,
+  "nonwordOrCrossLanguageSlots": 0,
+  "columns": [
+    "reference",
+    "frequency",
+    "frequencyEtymDB",
+    "withWikiLiteral",
+    "withWikiDerived",
+    "wikiProposalPairs",
+    "derivedPairs"
+  ],
+  "byLanguage": {
+    "de": [
+      832,
+      653,
+      670,
+      672,
+      672,
+      16567,
+      1237
+    ],
+    "en": [
+      1215,
+      1071,
+      1088,
+      1088,
+      1088,
+      13276,
+      1890
+    ],
+    "es": [
+      1035,
+      726,
+      775,
+      776,
+      776,
+      4072,
+      458
+    ],
+    "fr": [
+      1046,
+      811,
+      865,
+      865,
+      865,
+      8825,
+      826
+    ],
+    "it": [
+      1030,
+      728,
+      773,
+      773,
+      773,
+      4556,
+      323
+    ],
+    "ru": [
+      834,
+      435,
+      460,
+      470,
+      470,
+      96958,
+      26618
+    ],
+    "total": [
+      5992,
+      4424,
+      4631,
+      4644,
+      4644,
+      144254,
+      31352
+    ]
+  },
+  "discoverySeconds": 16.181947954000066,
+  "wallSeconds": 22.982992791000015,
+  "peakRSSKiB": 414008,
+  "databaseBytes": 17805312,
+  "databaseSHA256": "4e2445f61aaebe55b6fac7f4e2a1cfe4e88d4be37d8afa4a88b1f606de8aca80",
+  "repeatSeconds": 0.32303242599994064,
+  "integrityCheck": true,
+  "proposalRows": 125836,
+  "diagnosticRows": 5992,
+  "membershipClaims": 0,
+  "independentQuality": null,
+  "decision": "Retain as separate experimental retrieval/evidence channel. No improvement from direct derived links over frequency+EtymDB+dictionary literal coverage on this working diagnostic. Do not remove supported candidates or tune using this result."
+}

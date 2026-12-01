@@ -6,6 +6,12 @@ on:
     paths:
       - 'associativvordes/scaling-stage-6.1/verify_native_artifacts.py'
       - 'associativvordes/scaling-stage-6.1/verify_prefixes.py'
+      - 'associativvordes/scaling-stage-6.1/wiktextract_index.py'
+      - 'associativvordes/scaling-stage-6.1/glemm_join.py'
+      - 'associativvordes/scaling-stage-6.1/wiki_derived_search.py'
+      - 'associativvordes/scaling-stage-6.1/restored-source-receipt.json'
+      - 'associativvordes/scaling-stage-6.1/wiki-search-receipt.json'
+      - 'associativvordes/scaling-stage-6.1/verify_restored_receipts.py'
       - 'associativvordes/scaling-stage-6.1/experiment-gate.json'
       - '.github/workflows/stage61-pinned-audit.yml'
   workflow_dispatch:
@@ -33,7 +39,8 @@ jobs:
         run: |
           set -euo pipefail
           cd associativvordes/scaling-stage-6.1
-          python -m py_compile evidence_join_projected.py component_search.py stem_search.py integrate_experiment.py verify_native_artifacts.py
+          python -m py_compile evidence_join_projected.py component_search.py stem_search.py integrate_experiment.py verify_native_artifacts.py wiktextract_index.py glemm_join.py wiki_derived_search.py verify_restored_receipts.py
+          python verify_restored_receipts.py
           python - <<'PY'
           import json,subprocess
           from pathlib import Path
