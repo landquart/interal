@@ -64,7 +64,9 @@ const graphRegistry=await run('registry54_graph_only',()=>buildModelRegistry({de
 const registry1=await run('registry54_hybrid',()=>buildModelRegistry({decisions:optimized.decisions,classifier,bindings,sources:lock.sources,discoveries:ms1.summary,previous:registry53}));
 const registryPlain=buildModelRegistry({decisions:optimized.decisions,classifier:plain.classifier,bindings:plain.bindings,sources:lock.sources,discoveries:ms1.summary,previous:registry53});
 assert.deepEqual(registry1,registryPlain);
-const registry=protectOpenFrontier(registry1,optimized.decisions,{inventoryComplete:d2.discovery.inventory.openVocabularyExhausted});
+const frontierOptions={inventoryComplete:d2.discovery.inventory.openVocabularyExhausted};
+const registry=await run('frontier54_indexed',()=>protectOpenFrontier(registry1,optimized.decisions,frontierOptions));
+assert.deepEqual(registry,await run('frontier54_exhaustive',()=>protectOpenFrontier(registry1,optimized.decisions,{...frontierOptions,mode:'exhaustive'})));
 assert.deepEqual(registry0.preservedWorking,registry.preservedWorking);
 const auditOf=(input,frequency,discovery,modelRegistry,name)=>{
  const index=partitionIndex({plans:input.plans,frequency,discovery,modelRegistry,sourceFingerprint:digest([config,lock,frequency.linguisticSHA256,modelRegistry.graph,name])});

@@ -25,6 +25,7 @@ export function possibleTop(rows,k=5,mode='indexed'){
 export function rankBounded(models,{limit=5,completeInventory=false,mode='bounded',affix=false}={}){
  // Inputs must include ALL verified working members of each known model. All
  // F-possible representatives, including exact ties, are fixed first.
+ assert.ok(Number.isInteger(limit)&&limit>0&&['bounded','exhaustive'].includes(mode));
  assert.ok(new Set(models.map(m=>m.id)).size===models.length);
  const screened=models.filter(m=>m.members.length).map(m=>{
   assert.ok(m.members.every(r=>valid(r.frequency?.interval)));
@@ -32,21 +33,22 @@ export function rankBounded(models,{limit=5,completeInventory=false,mode='bounde
   const pool=m.members.filter(r=>F(r)[1]>=floor);
   return {id:m.id,pool,upperF:pool.reduce((a,r)=>Math.max(a,F(r)[1]),0)};
  }).sort((a,b)=>b.upperF-a.upperF||cmp(a.id,b.id));
- const evaluated=[];let evaluatedMembers=0,stopped=false,skipped=[],stopProof=null;
+ const evaluated=[],lower=[];let evaluatedMembers=0,stopped=false,skipped=[],stopProof=null;
  for(let i=0;i<screened.length;i++){
-   const lower=evaluated.map(r=>r.score[0]).sort((a,b)=>b-a);
    // Lower bounds of models whose representative set is already screened;
    // equality and missing inventory are never sufficient.
    if(mode==='bounded'&&completeInventory&&lower.length>=limit&&screened[i].upperF<lower[limit-1]){
      stopped=true;skipped=screened.slice(i).map(r=>({id:r.id,upperF:r.upperF}));stopProof={remaining_complete:true,remaining_upper_F:skipped.map(r=>r.upperF),retained_lower_P:lower.slice(0,limit)};break;
    }
    const m=screened[i];evaluatedMembers+=m.pool.length;
-   evaluated.push({id:m.id,score:hull(m.pool.map(r=>score(r,affix))),representatives:m.pool.map(key).sort()});
+   const row={id:m.id,score:hull(m.pool.map(r=>score(r,affix))),representatives:m.pool.map(key).sort()};
+   evaluated.push(row);lower.push(row.score[0]);lower.sort((a,b)=>b-a);if(lower.length>limit)lower.pop();
  }
  const possible=possibleTop(evaluated,limit,mode==='exhaustive'?'exhaustive':'indexed').sort();
  return {possible,evaluated,stopped,skipped,stopProof,evaluatedMembers,totalModels:screened.length,totalPossibleRepresentatives:screened.reduce((n,r)=>n+r.pool.length,0)};
 }
 export function protectOpenFrontier(registry,decisions,{inventoryComplete=false,mode='indexed'}={}){
+ assert.ok(['indexed','exhaustive'].includes(mode));
  const byScope=new Map(decisions.map(r=>[key(r),r])),reviews=new Map(registry.reviews.map(r=>[r.scope,r]));
  const assigned=new Map(registry.models.flatMap(m=>m.readings.map(r=>[r.scope,m.id])));
  const groups=new Map();
@@ -79,10 +81,10 @@ export function protectOpenFrontier(registry,decisions,{inventoryComplete=false,
   const local=models.filter(m=>groupKey(m)===groupKey(s)),g=groups.get(groupKey(s))??[];
   const frontier=g.filter(r=>!assigned.has(key(r))&&F(r)[1]>0);
   const guaranteed=local.filter(m=>m.guaranteedPresent);
-  const possible=local.filter(m=>m.working.length||m.openCompetitors.length||m.readings.some(r=>F(byScope.get(r.scope))[1]>0))
-    .filter(m=>guaranteed.filter(n=>n.id!==m.id&&n.possibleScore[0]>m.possibleScore[1]).length<5);
   const lowers=guaranteed.map(m=>m.possibleScore[0]).sort((a,b)=>b-a);
   const cutoff=lowers.length>=5?lowers[4]:null;
+  const possible=local.filter(m=>m.working.length||m.openCompetitors.length||m.readings.some(r=>F(byScope.get(r.scope))[1]>0))
+    .filter(m=>mode==='exhaustive'?guaranteed.filter(n=>n.id!==m.id&&n.possibleScore[0]>m.possibleScore[1]).length<5:cutoff===null||m.possibleScore[1]>=cutoff);
   const relevantFrontier=frontier.filter(r=>cutoff===null||F(r)[1]>=cutoff);
   const relevantCompetitors=possible.flatMap(m=>m.openCompetitors);
   const pending=relevantCompetitors.length>0||relevantFrontier.length>0;
