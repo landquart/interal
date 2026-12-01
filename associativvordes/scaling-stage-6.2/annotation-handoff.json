@@ -1,0 +1,56 @@
+{
+  "schema": "stage62-annotation-handoff/1",
+  "base_commit": "08433dc6186e1508b246e5938e71f7d49ce2fd79",
+  "owner": {
+    "file": "Interal_6.2_Разметка.xlsx",
+    "sha256": "7ede7a783c3c300e768afde3de7ddcbb3bcc366f493a76093fb2b86fbc4e152a",
+    "reading_tasks": 92,
+    "form_only": 6,
+    "no_source_reading": 36,
+    "target_hypotheses": 3,
+    "proposed_quality_gates": 22,
+    "already_decided_reading_pairs_omitted": 13,
+    "reading_scope_sha256": "26006b1b783cc76e9f5712c2dd2022cfb2cbccf28dcddb52ece33eb2bbfef4c2",
+    "source_reading_db_sha256": "e6ab0d0d2a5c500b03643522a121e900e1ca8664d1184aa0462a0977e329a865"
+  },
+  "external": {
+    "file": "Interal_6.2_Независимая_разметка.xlsx",
+    "sha256": "10d265d18f8c3e2241c130150486e0d4f223595cfb6755c25edaf1ce06d62f4e",
+    "existing_candidate_tasks": 2569,
+    "existing_families": 28,
+    "existing_groups": 21,
+    "new_source_candidate_tasks": 66,
+    "new_source_reading_pairs": 111,
+    "new_aligned_target_hypotheses": 3,
+    "language_counts": {
+      "es": 465,
+      "en": 593,
+      "fr": 553,
+      "ru": 257,
+      "de": 288,
+      "it": 413
+    },
+    "prior_frame_sha256": "93480fd4e3a6370ec438302b1ea739492839197f1b05f84d7e75744fc6905e7e",
+    "source_reading_scope_sha256": "637215d1b987ef65338524760dc4d839a8ff078af5d3767ed829f234308a7f0a",
+    "prior_frame_docx_sha256": "9b6c45c8a44c174a7182d50e087d4d5903ce1e6534ebe1eca7ca29df44b442fd",
+    "answer_cells_verified_blank": true,
+    "independent_review_required": true,
+    "closed_test": false
+  },
+  "checks": {
+    "both_zip_crc_ok": true,
+    "original_candidate_ids_exact": true,
+    "owner_reading_ids_exact": true,
+    "no_exported_old_answers": true,
+    "all_original_2569_tasks_retained": true
+  },
+  "stage62_complete": false,
+  "scientific_acceptance": false,
+  "production_changed": false,
+  "remaining": [
+    "All source hypotheses require canonical normative screening, not mass owner classification of raw anchors.",
+    "Independent reviewers and separate sealed test custodian required.",
+    "Exact old Kaikki archive missing; version transition requires explicit owner authorization.",
+    "The 22 numerical quality gates are proposals until owner approval."
+  ]
+}
