@@ -1,0 +1,42 @@
+{
+  "schema": "stage61-glemm-receipt/1",
+  "archiveSHA256": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40",
+  "sourceRevision": "395020177a96a81177582fb59664509ff015f934",
+  "sourceFiles": 12,
+  "rawRows": 2802615,
+  "byLanguage": {
+    "de": 178686,
+    "en": 1050666,
+    "es": 90079,
+    "fr": 357869,
+    "it": 130969,
+    "ru": 994346
+  },
+  "distinctSpellingPOSCarriersByLanguage": {
+    "de": 63275,
+    "en": 335917,
+    "es": 43270,
+    "fr": 123861,
+    "it": 71260,
+    "ru": 298231
+  },
+  "malformedRows": 0,
+  "firstBuild": {
+    "wallSeconds": 22.986308988,
+    "indexSeconds": 3.947569892,
+    "peakRSSKiB": 184832,
+    "scope": "original ingestion and count audit; before full byte replay verification was added"
+  },
+  "repeat": {
+    "wallSeconds": 16.085504449,
+    "rawAuditSeconds": 15.668808058,
+    "skippedFiles": 12,
+    "peakRSSKiB": 168328,
+    "allRawAndNormalizedLookupFieldsReplayed": true
+  },
+  "outputBytes": 798863360,
+  "outputSHA256": "608e2113ddff022916ebe06aa07b153a836b96b47f931bdfd28b37405cc698ff",
+  "localCodeGitBlob": "047cb28af31c466302743a55759e69ebb91530f8",
+  "membershipPromotions": 0,
+  "notes": "GLeMM pairs/defs overlap and upstream sources may be dependent. Source rows are not unique directed derivations or confirmed lexical identities. The Wiktextract archives were located but authorized raw-byte materialization was denied; no replacement was used."
+}
