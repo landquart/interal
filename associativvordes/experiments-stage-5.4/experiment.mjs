@@ -89,13 +89,18 @@ const beforeBuckets=bucketKeys(d0),afterBuckets=bucketKeys(d2.discovery);
 const retrievalDelta={new:[...afterBuckets].filter(x=>!beforeBuckets.has(x)),lost:[...beforeBuckets].filter(x=>!afterBuckets.has(x))};
 assert.equal(retrievalDelta.lost.length,0,'candidate regression');
 const byScope=new Map(optimized.decisions.map(r=>[scopeKey(r.scope),r]));
+const modelReviewsByScope=new Map(registry.reviews.map(r=>[r.scope,r]));
 const coverageQueue=optimized.decisions.filter(r=>r.status!==STATUS.negative).map(r=>{
  const id=scopeKey(r.scope),m=newAssign.get(id),gaps=[];
  if(r.linguisticStatus!==STATUS.admissible)gaps.push('linguistic_evidence');
  if(!r.scope.familyId)gaps.push('unregistered_family');
  if(r.linguisticStatus===STATUS.admissible&&!r.lexicalHead)gaps.push('lexical_head');
  if(r.linguisticStatus===STATUS.admissible&&r.frequency?.status!=='confirmed')gaps.push('frequency_allocation');
- if(r.linguisticStatus===STATUS.admissible&&!m)gaps.push('model_chain_or_exact_binding');
+ if(r.linguisticStatus===STATUS.admissible&&!m){
+  const review=modelReviewsByScope.get(id);
+  gaps.push(!review?'exact_model_scope_binding_missing':review.status==='ambiguous'?'ambiguous_derivational_model':
+    review.alternatives?.every(p=>p.reason==='base_without_derivation')?'base_without_derivation':'incomplete_derivational_chain');
+ }
  if(r.workingMembership&&!m)gaps.push('working_model_unknown');
  return {scope:r.scope,model:m??null,gaps,status:r.status,frequency:r.frequency?.status??null,sourceRows:r.sourceRows??[],reasons:r.reasons??[]};
 }).filter(r=>r.gaps.length);
@@ -121,9 +126,23 @@ const cases=enhanced.review.cases.map(item=>{
   linguisticSense:row.identity?.senseVerified===true&&row.identity?.gloss===item.sense,frequency:row.frequency?.status,reasons:row.reasons,componentPredictions:item.predictions};
 });
 const sourceQuality=optimized.receipts.map(r=>({...r}));
+const frequencyDiagnostics=optimized.decisions.flatMap(r=>(r.frequency?.observations??[]).map(o=>({
+ scope:scopeKey(r.scope),language:r.scope.language,sourceId:o.sourceId,status:o.status,
+ literalExactPositive:o.matches?.some(m=>m.match==='exact'&&m.ipm>0)??false,
+ literalFoldedPositive:o.matches?.some(m=>m.ipm>0)??false,reviewedPositive:o.ipm[0]>0,
+ caseOrDiacriticOnly:o.matches?.some(m=>m.ipm>0)===true&&!o.matches?.some(m=>m.match==='exact'&&m.ipm>0),
+ duplicateExactRows:(o.matches??[]).filter(m=>m.match==='exact').length>1
+})));
+const summariseFrequency=rows=>({observations:rows.length,exactPositive:rows.filter(r=>r.literalExactPositive).length,
+ foldedPositive:rows.filter(r=>r.literalFoldedPositive).length,verifiedPositive:rows.filter(r=>r.reviewedPositive).length,
+ unsupportedExact:rows.filter(r=>r.literalExactPositive&&!r.reviewedPositive).length,
+ unsupportedFolded:rows.filter(r=>r.literalFoldedPositive&&!r.reviewedPositive).length,
+ caseOrDiacriticOnly:rows.filter(r=>r.caseOrDiacriticOnly).length,duplicateExactRows:rows.filter(r=>r.duplicateExactRows).length,statuses:count(rows,r=>r.status)});
+const freqSummary={overall:summariseFrequency(frequencyDiagnostics),byLanguage:Object.fromEntries(['en','de','fr','es','it','ru'].map(l=>[l,summariseFrequency(frequencyDiagnostics.filter(r=>r.language===l))])),
+ bySource:Object.fromEntries(lock.sources.map(s=>[s.id,summariseFrequency(frequencyDiagnostics.filter(r=>r.sourceId===s.id))]))};
 const report={schema:'stage54-integrated-experiment/1',base:config.base,config,baseline:metric(registry0,old,d0),stage53:metric(registry53,stage53,d0),
  graphOnly:metric(graphRegistry,optimized,d2.discovery),hybrid:metric(registry1,optimized,d2.discovery),selected:metric(registry,optimized,d2.discovery),
- auditBefore:baseline.audit,auditAfter:candidate.audit,modelControls:comparisons,sourceQuality,frequencyEquivalence:true,modelPathEquivalence:true,
+ auditBefore:baseline.audit,auditAfter:candidate.audit,modelControls:comparisons,sourceQuality,freqSummary,frequencyEquivalence:true,modelPathEquivalence:true,
  candidateEquivalence:true,oldModelAssignmentsPreserved:oldAssign.size,additionalModelAssignments:[...newAssign].filter(([id])=>!oldAssign.has(id)),
  newReviewBindings:added,searchStats:d2.searchStats,lookupStats,cacheStats:cache.stats,classifierStats:stats,retrievalDelta,
  rankChecks,coverageQueue,queueByGap:count(coverageQueue.flatMap(r=>r.gaps),x=>x),independentTestUsed:false,validationTuning:false,productionChanged:false};
@@ -132,6 +151,8 @@ atomic(join(dir,'index.json'),candidate.index);
 atomic(join(dir,'baseline-index.json'),baseline.index);
 atomic(join(dir,'frequency.json'),{decisions:optimized.decisions,receipts:optimized.receipts,lock:lock.sources});
 atomic(join(dir,'discovery.json'),d2.discovery);
+atomic(join(dir,'model-search.json'),ms1);
+atomic(join(dir,'frequency-diagnostics.json'),frequencyDiagnostics);
 atomic(join(dir,'controls.json'),oracleTrace());
 atomic(join(dir,'evaluation-input.json'),{production:json('../../audit/associative-index-stage-4.9/summary.json').baseline,scope:'stage54 documentary development replay',rows:cases,correspondenceControls:enhanced.review.controls,models:comparisons,
  discovery:{...d2.discovery.inventory,candidateBuckets:report.selected.candidateBuckets,modelSearch:ms1.summary}});
