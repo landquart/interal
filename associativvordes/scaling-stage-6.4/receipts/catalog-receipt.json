@@ -1,0 +1,217 @@
+{
+  "schema": "stage64-source-catalog/1",
+  "counts": {
+    "unit": 233933,
+    "candidate": 923525,
+    "source_article": 118698,
+    "source_reading": 220113,
+    "article_link": 830113,
+    "evidence_state": 923525,
+    "alignment": 3,
+    "decision": 219,
+    "decision_candidate": 72,
+    "decision_reading": 60
+  },
+  "roles": {
+    "affix_source": 11631,
+    "historical_anchor": 219619,
+    "postposition_source": 411,
+    "preposition_source": 2248,
+    "root_source": 24
+  },
+  "reading_status": {
+    "alternative_recorded": 36,
+    "gloss_missing": 6842,
+    "inflection_recorded": 6923,
+    "unmarked_reading": 206312
+  },
+  "candidate_task_status": {
+    "scoped_decision_available": 53,
+    "unassessed": 923472
+  },
+  "decision_statuses": [
+    [
+      "archived_documentary",
+      "eligible",
+      95,
+      3
+    ],
+    [
+      "archived_documentary",
+      "excluded",
+      48,
+      0
+    ],
+    [
+      "archived_documentary",
+      "unresolved",
+      8,
+      0
+    ],
+    [
+      "assistant_documentary_diagnostic",
+      "eligible",
+      8,
+      0
+    ],
+    [
+      "assistant_documentary_diagnostic",
+      "excluded",
+      5,
+      0
+    ],
+    [
+      "assistant_documentary_diagnostic",
+      "unresolved",
+      3,
+      0
+    ],
+    [
+      "developer_methodology",
+      "excluded",
+      16,
+      0
+    ],
+    [
+      "developer_model_scope",
+      "unresolved",
+      1,
+      0
+    ],
+    [
+      "documentary_reassessment",
+      "eligible",
+      8,
+      0
+    ],
+    [
+      "documentary_reassessment",
+      "unresolved",
+      2,
+      0
+    ],
+    [
+      "owner_explicit",
+      "eligible",
+      4,
+      0
+    ],
+    [
+      "owner_explicit",
+      "excluded",
+      7,
+      0
+    ],
+    [
+      "previous_documentary_review",
+      "eligible",
+      12,
+      0
+    ],
+    [
+      "previous_documentary_review",
+      "unresolved",
+      2,
+      0
+    ]
+  ],
+  "prior_151_replay": {
+    "frequencyPending|eligible|False": 73,
+    "excluded|excluded|False": 48,
+    "deferred|eligible|False": 19,
+    "deferred|unresolved|False": 8,
+    "working|eligible|True": 3
+  },
+  "prior_models": 42,
+  "model_pool_states": {
+    "open": 42
+  },
+  "coverage_columns": [
+    "language",
+    "candidates",
+    "distinct_spelling",
+    "ru",
+    "de",
+    "glemm",
+    "vasmer",
+    "any_support"
+  ],
+  "by_language": [
+    [
+      "de",
+      127443,
+      19205,
+      89585,
+      105348,
+      25913,
+      0,
+      112536
+    ],
+    [
+      "en",
+      415991,
+      70870,
+      147708,
+      66605,
+      292992,
+      0,
+      313404
+    ],
+    [
+      "es",
+      96098,
+      19476,
+      38116,
+      10900,
+      61718,
+      0,
+      71764
+    ],
+    [
+      "fr",
+      141799,
+      25724,
+      83263,
+      35248,
+      119651,
+      0,
+      129209
+    ],
+    [
+      "it",
+      89786,
+      22491,
+      30968,
+      26526,
+      60904,
+      0,
+      68964
+    ],
+    [
+      "ru",
+      52408,
+      14466,
+      43230,
+      3788,
+      34578,
+      5580,
+      43390
+    ]
+  ],
+  "source_article_identity_not_canonical_lexeme": true,
+  "new_canonical_memberships": 0,
+  "new_canonical_models": 0,
+  "policy_controls": 16,
+  "scientific_acceptance": false,
+  "production_changed": false,
+  "seconds": 49.284967155999766,
+  "peak_rss_kib": 214188,
+  "database_sha256": "9cf3cfdf0f8b1d9b9d6a471b905a765c87dd18d6efb684a49fdef142baa5c390",
+  "database_bytes": 354414592,
+  "shards_bytes": 2786742272,
+  "diagnostic": {
+    "eligible": 8,
+    "excluded": 5,
+    "unresolved": 3
+  }
+}

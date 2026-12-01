@@ -1,0 +1,149 @@
+{
+  "schema": "stage64-final-audit/1",
+  "all_shard_pins_verified": 12,
+  "catalog_integrity_and_foreign_keys": true,
+  "candidate_occurrences": 923525,
+  "source_units": 233933,
+  "source_units_normative_not_assessed": 233933,
+  "candidate_statuses": {
+    "scoped_decision_available": 53,
+    "unassessed": 923472
+  },
+  "scoped_decisions": {
+    "eligible": {
+      "count": 127,
+      "working": 3
+    },
+    "excluded": {
+      "count": 78,
+      "working": 0
+    },
+    "unresolved": {
+      "count": 14,
+      "working": 0
+    }
+  },
+  "by_language_columns": [
+    "language",
+    "candidate_occurrences",
+    "positive_exact_spelling_ipm",
+    "any_source_support"
+  ],
+  "by_language": [
+    [
+      "de",
+      127443,
+      38209,
+      112536
+    ],
+    [
+      "en",
+      415991,
+      238012,
+      313404
+    ],
+    [
+      "es",
+      96098,
+      87562,
+      71764
+    ],
+    [
+      "fr",
+      141799,
+      131294,
+      129209
+    ],
+    [
+      "it",
+      89786,
+      67103,
+      68964
+    ],
+    [
+      "ru",
+      52408,
+      2994,
+      43390
+    ]
+  ],
+  "catalog_sha256": "328e40fe01297e9b4341af3edf465f5848352aea990884edd384b6dfbee6ccef",
+  "shards": [
+    {
+      "name": "candidates",
+      "path": "support100/candidates.sqlite",
+      "sha256": "f6ed44dafc18f51de39dfa4fa67960131541ed1ef7dd971586caea722be74acf",
+      "bytes": 87945216
+    },
+    {
+      "name": "de",
+      "path": "support100/wiki-de.sqlite",
+      "sha256": "e6cc10f5b91b8048d85851ae8010c8df3e8efaa4366302164bd4cfbc3621ad57",
+      "bytes": 435576832
+    },
+    {
+      "name": "formation",
+      "path": "formation/formation-frontier.sqlite",
+      "sha256": "8ec511ea91d8c6660e05dd49a6a75e274ad4a3ecb198a14ff07d4cacadb81ed0",
+      "bytes": 122331136
+    },
+    {
+      "name": "frame",
+      "path": "frame.sqlite",
+      "sha256": "27cf824d73284a6894c915393559e48e2cecd06259fec2e6d9a423d815d5cf3a",
+      "bytes": 85188608
+    },
+    {
+      "name": "frequency",
+      "path": "freq100/frequency.sqlite",
+      "sha256": "3e6424c20bcad9732e3edbcbece1a89662b7d84bbf4b5e9fa61190224581c5a7",
+      "bytes": 318099456
+    },
+    {
+      "name": "glemm",
+      "path": "support100/glemm.sqlite",
+      "sha256": "8b6a0a1d0a4f6cb30f1262142edf6266513d8687d0ab9436aa7271fc9bb9a54f",
+      "bytes": 995893248
+    },
+    {
+      "name": "native",
+      "path": "native100/native.sqlite",
+      "sha256": "31303fb0b826a99280bb87fcf12953d732baae551ce0bea653e02ce8de8ed840",
+      "bytes": 131850240
+    },
+    {
+      "name": "prior",
+      "path": "prior-decisions.sqlite",
+      "sha256": "611951a169f7bd5903356ddf81e808e752e5380baec90149f40ddf037f8a1d19",
+      "bytes": 4898816
+    },
+    {
+      "name": "relation",
+      "path": "relation/relation-context.sqlite",
+      "sha256": "7c786c6d5e5c082dc5805860af608aca15189700a0dc9cdf411599c73e149206",
+      "bytes": 293871616
+    },
+    {
+      "name": "ru",
+      "path": "support100/wiki-ru.sqlite",
+      "sha256": "5748a65ca398abd3f09c2c0dd84767b17e9288c44b26b58e5a32aaa41fc80645",
+      "bytes": 259817472
+    },
+    {
+      "name": "typed",
+      "path": "typed100/typed.sqlite",
+      "sha256": "477537abea3d5e2071c59cb883dfef96ee68e8a07ea54e1f3f91cdc1d326cc04",
+      "bytes": 49434624
+    },
+    {
+      "name": "vasmer",
+      "path": "support100/vasmer.sqlite",
+      "sha256": "dfce03b88a8cd9ed5f12eb29a150fa486251c851032c15c34d0d7285fa7955ee",
+      "bytes": 1835008
+    }
+  ],
+  "audit_seconds": 19.425139134000347,
+  "peak_rss_kib": 105744,
+  "independent_quality_metrics": null,
+  "production_changed": false
+}

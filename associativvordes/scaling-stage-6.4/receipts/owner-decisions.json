@@ -1,0 +1,143 @@
+{
+  "schema": "stage64-owner-review/1",
+  "policy": "owner-2026-12-02-index",
+  "owner_review_complete": true,
+  "owner_tasks_remaining": 0,
+  "catalog_sha256_before": "9cf3cfdf0f8b1d9b9d6a471b905a765c87dd18d6efb684a49fdef142baa5c390",
+  "catalog_sha256_after": "328e40fe01297e9b4341af3edf465f5848352aea990884edd384b6dfbee6ccef",
+  "decisions": [
+    {
+      "authority": "owner_explicit",
+      "candidate": "E:26501:826251",
+      "canonical_id": null,
+      "correspondence": "сос-",
+      "decision": "excluded",
+      "family": "sal",
+      "language": "ru",
+      "lemma": "сосиска",
+      "locators": [
+        {
+          "edition": "ru",
+          "etymology": [
+            "Происходит от франц. saucisse «сосиска», из лат. salsicia — то же, из лат. salsus «солёный», далее от sal «соль» (восходит к праиндоевр. *sal- «соль»)."
+          ],
+          "glosses": [
+            "мясное блюдо в виде небольшой колбаски из фарша, употребляемой в пищу в варёном или жареном виде"
+          ],
+          "line": 153410,
+          "raw_sha256": "4602cabd20e3a3e3f99449304bec1cbb6dfcf8d9f47e88f4ae075032e53aae9c",
+          "slot": 0
+        }
+      ],
+      "meaning_ru": "небольшая варёная или жареная колбаска",
+      "policy": "owner-2026-12-02-index",
+      "rationale": "RU source explicitly gives saucisse < salsicia < salsus < sal. Need adjudication of sal → сос- as non-deformed; do not assess semantic closeness.",
+      "sources": [],
+      "target": "соль",
+      "working_membership": false,
+      "owner_instruction": "оба исключить",
+      "reason": "owner_exclusion_of_correspondence",
+      "previous_diagnostic": {
+        "authority": "assistant_documentary_diagnostic",
+        "candidate": "E:26501:826251",
+        "canonical_id": null,
+        "correspondence": "сос-",
+        "decision": "unresolved",
+        "family": "sal",
+        "language": "ru",
+        "lemma": "сосиска",
+        "locators": [
+          {
+            "edition": "ru",
+            "etymology": [
+              "Происходит от франц. saucisse «сосиска», из лат. salsicia — то же, из лат. salsus «солёный», далее от sal «соль» (восходит к праиндоевр. *sal- «соль»)."
+            ],
+            "glosses": [
+              "мясное блюдо в виде небольшой колбаски из фарша, употребляемой в пищу в варёном или жареном виде"
+            ],
+            "line": 153410,
+            "raw_sha256": "4602cabd20e3a3e3f99449304bec1cbb6dfcf8d9f47e88f4ae075032e53aae9c",
+            "slot": 0
+          }
+        ],
+        "meaning_ru": "небольшая варёная или жареная колбаска",
+        "policy": "owner-2026-12-02-index",
+        "rationale": "RU source explicitly gives saucisse < salsicia < salsus < sal. Need adjudication of sal → сос- as non-deformed; do not assess semantic closeness.",
+        "sources": [],
+        "target": "соль",
+        "working_membership": false
+      }
+    },
+    {
+      "authority": "owner_explicit",
+      "candidate": "E:2405:83044",
+      "canonical_id": null,
+      "correspondence": "fet-",
+      "decision": "excluded",
+      "family": "fac",
+      "language": "en",
+      "lemma": "fetish",
+      "locators": [
+        {
+          "edition": "ru",
+          "etymology": [
+            "Из франц. fétiche «фетиш, идол; талисман», далее из порт. feitiço из лат. facticius «искусственный, искусственно приготовленный, неестественный», от лат. factus «делание, изготовление» лат. facere «делать, производить, совершать», восходит к праиндоевр. *dhē-. Использованы материалы Online Etymology Dictionary Дугласа Харпера. См. Список литературы."
+          ],
+          "glosses": [
+            "фетиш"
+          ],
+          "line": 2188534,
+          "raw_sha256": "6508a1da8f526f64fa07669f584d65e0e597760c1aa11adb1ce1ea6f63144e76",
+          "slot": 0
+        }
+      ],
+      "meaning_ru": "фетиш",
+      "policy": "owner-2026-12-02-index",
+      "rationale": "RU article documents fétiche < feitiço < facticius < facere. Need adjudication of fac → fet-; no semantic gate.",
+      "sources": [],
+      "target": "делать",
+      "working_membership": false,
+      "owner_instruction": "оба исключить",
+      "reason": "owner_exclusion_of_correspondence",
+      "previous_diagnostic": {
+        "authority": "assistant_documentary_diagnostic",
+        "candidate": "E:2405:83044",
+        "canonical_id": null,
+        "correspondence": "fet-",
+        "decision": "unresolved",
+        "family": "fac",
+        "language": "en",
+        "lemma": "fetish",
+        "locators": [
+          {
+            "edition": "ru",
+            "etymology": [
+              "Из франц. fétiche «фетиш, идол; талисман», далее из порт. feitiço из лат. facticius «искусственный, искусственно приготовленный, неестественный», от лат. factus «делание, изготовление» лат. facere «делать, производить, совершать», восходит к праиндоевр. *dhē-. Использованы материалы Online Etymology Dictionary Дугласа Харпера. См. Список литературы."
+            ],
+            "glosses": [
+              "фетиш"
+            ],
+            "line": 2188534,
+            "raw_sha256": "6508a1da8f526f64fa07669f584d65e0e597760c1aa11adb1ce1ea6f63144e76",
+            "slot": 0
+          }
+        ],
+        "meaning_ru": "фетиш",
+        "policy": "owner-2026-12-02-index",
+        "rationale": "RU article documents fétiche < feitiço < facticius < facere. Need adjudication of fac → fet-; no semantic gate.",
+        "sources": [],
+        "target": "делать",
+        "working_membership": false
+      }
+    }
+  ],
+  "scoped_decision_counts": {
+    "eligible": 127,
+    "excluded": 78,
+    "unresolved": 14
+  },
+  "history_preserved": true,
+  "production_changed": false,
+  "stage64_complete": false,
+  "remaining": "Normative element classification, proof of remaining memberships, full model and representative evaluation, and quality acceptance are incomplete."
+}

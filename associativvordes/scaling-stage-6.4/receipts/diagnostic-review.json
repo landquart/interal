@@ -1,0 +1,531 @@
+{
+  "scope": "16 purposively selected newly processed candidate occurrences, not representative or independent test",
+  "counts": {
+    "eligible": 8,
+    "excluded": 5,
+    "unresolved": 3
+  },
+  "all_locators_verified": true,
+  "records": [
+    {
+      "candidate": "E:105271:796324",
+      "family": "audi",
+      "target": "слушать",
+      "language": "de",
+      "lemma": "Audienz",
+      "meaning_ru": "аудиенция",
+      "decision": "eligible",
+      "correspondence": "audi-",
+      "rationale": "DE article explicitly documents audientia from audire; base retained.",
+      "locators": [
+        {
+          "edition": "de",
+          "line": 105793,
+          "slot": 0,
+          "raw_sha256": "52b3b032ef8b65e508209735fc73f20c86245485b37043b0e49a355c358fb507",
+          "glosses": [
+            "formeller Empfang bei einer hochgestellten Person, offizieller Empfang bei einer Berühmtheit"
+          ],
+          "etymology": [
+            "[1] im 15. Jahrhundert von lateinisch audientia ^(→ la) „Gehör, Aufmerksamkeit“ entlehnt, einem Substantiv zu audīre ^(→ la) „hören, zuhören“"
+          ]
+        }
+      ],
+      "sources": [],
+      "authority": "assistant_documentary_diagnostic",
+      "canonical_id": null,
+      "working_membership": false,
+      "policy": "owner-2026-12-02-index"
+    },
+    {
+      "candidate": "E:68199:1535400",
+      "family": "scrib",
+      "target": "писать",
+      "language": "de",
+      "lemma": "Postskriptum",
+      "meaning_ru": "постскриптум",
+      "decision": "eligible",
+      "correspondence": "skript-",
+      "rationale": "DE article documents postscriptum from postscribere; scrib/script is the established supine alternation and sk is German spelling.",
+      "locators": [
+        {
+          "edition": "de",
+          "line": 962492,
+          "slot": 0,
+          "raw_sha256": "ff443ff5a6d3f5b1e306222d607ce33a132acb43e0e8d9b401b4942ce09219d7",
+          "glosses": [
+            "angefügte Ergänzung bei einem Text als Ergänzung"
+          ],
+          "etymology": [
+            "von gleichbedeutend lateinisch postscriptum ^(→ la) entlehnt, dem Partizip II des Verbs postscribere ^(→ la) „nachträglich dazuschreiben“, das sich aus post ^(→ la) „nach“ und scribere ^(→ la) zusammensetzt"
+          ]
+        }
+      ],
+      "sources": [],
+      "authority": "assistant_documentary_diagnostic",
+      "canonical_id": null,
+      "working_membership": false,
+      "policy": "owner-2026-12-02-index"
+    },
+    {
+      "candidate": "E:23271:180682",
+      "family": "ocul",
+      "target": "глаз",
+      "language": "en",
+      "lemma": "morrow",
+      "meaning_ru": "завтрашний день",
+      "decision": "excluded",
+      "correspondence": null,
+      "rationale": "Etymology from Old English morgen; no documented non-deformed ocul correspondence. Comparison graph cannot establish it.",
+      "locators": [
+        {
+          "edition": "ru",
+          "line": 2183423,
+          "slot": 0,
+          "raw_sha256": "0a37656f1d7ce519bdeb9f26d0f13fc2d5ccbb77493aa9529934b3162679214b",
+          "glosses": [
+            "поэт. завтра, завтрашний день"
+          ],
+          "etymology": [
+            "Из ??"
+          ]
+        }
+      ],
+      "sources": [
+        "https://www.etymonline.com/word/morrow"
+      ],
+      "authority": "assistant_documentary_diagnostic",
+      "canonical_id": null,
+      "working_membership": false,
+      "policy": "owner-2026-12-02-index"
+    },
+    {
+      "candidate": "E:6157:76696",
+      "family": "manu",
+      "target": "рука",
+      "language": "en",
+      "lemma": "mango",
+      "meaning_ru": "манго (плод/дерево)",
+      "decision": "excluded",
+      "correspondence": null,
+      "rationale": "Fruit etymology Portuguese manga from Tamil/Malay, unrelated to Latin manus. Do not exclude unrelated senses globally.",
+      "locators": [
+        {
+          "edition": "de",
+          "line": 99135,
+          "slot": 0,
+          "raw_sha256": "be37b41192f57513e312d445deba9784c8b9416c89349083d52404a3354082e4",
+          "glosses": [
+            "Mango"
+          ],
+          "etymology": [
+            "seit dem späten 16. Jahrhundert bezeugte Entlehnung aus dem portugiesischen manga ^(→ pt)"
+          ]
+        },
+        {
+          "edition": "de",
+          "line": 99135,
+          "slot": 1,
+          "raw_sha256": "be37b41192f57513e312d445deba9784c8b9416c89349083d52404a3354082e4",
+          "glosses": [
+            "Mango, Mangobaum (Mangifera indica)"
+          ],
+          "etymology": [
+            "seit dem späten 16. Jahrhundert bezeugte Entlehnung aus dem portugiesischen manga ^(→ pt)"
+          ]
+        },
+        {
+          "edition": "ru",
+          "line": 99301,
+          "slot": 0,
+          "raw_sha256": "3ab0f0c79fa18a0b4d9dc3bead3ce157c53d064a08a6ff190f9b2d68c977c497",
+          "glosses": [
+            "ботан. манго (Mangifera)"
+          ],
+          "etymology": [
+            "От ??"
+          ]
+        }
+      ],
+      "sources": [
+        "https://www.etymonline.com/word/mango"
+      ],
+      "authority": "assistant_documentary_diagnostic",
+      "canonical_id": null,
+      "working_membership": false,
+      "policy": "owner-2026-12-02-index"
+    },
+    {
+      "candidate": "E:6157:76709",
+      "family": "manu",
+      "target": "рука",
+      "language": "es",
+      "lemma": "mango",
+      "meaning_ru": "манго (плод/дерево)",
+      "decision": "excluded",
+      "correspondence": null,
+      "rationale": "RAE distinguishes fruit from handle, mango¹ < manus; current local fruit article is unrelated. Handle remains a separate admissible sense.",
+      "locators": [
+        {
+          "edition": "ru",
+          "line": 99308,
+          "slot": 0,
+          "raw_sha256": "d8a94be5008b5826cc2719c6d9bf3ad8d13df4366ff56710912e5d2cda310be9",
+          "glosses": [
+            "ботан. манго (Mangifera)"
+          ],
+          "etymology": [
+            "От ??"
+          ]
+        }
+      ],
+      "sources": [
+        "https://dle.rae.es/mango"
+      ],
+      "authority": "assistant_documentary_diagnostic",
+      "canonical_id": null,
+      "working_membership": false,
+      "policy": "owner-2026-12-02-index"
+    },
+    {
+      "candidate": "E:6157:76707",
+      "family": "manu",
+      "target": "рука",
+      "language": "it",
+      "lemma": "mango",
+      "meaning_ru": "манго (плод/дерево)",
+      "decision": "excluded",
+      "correspondence": null,
+      "rationale": "Treccani fruit/tree: English mango < Portuguese manga < Tamil. Not the manus branch.",
+      "locators": [
+        {
+          "edition": "ru",
+          "line": 99309,
+          "slot": 0,
+          "raw_sha256": "08fb6556205665cfe38e0cc77dff06bd53f1f31f43dcccfe99046cfb250444a1",
+          "glosses": [
+            "ботан. манго (Mangifera)"
+          ],
+          "etymology": [
+            "От ??"
+          ]
+        }
+      ],
+      "sources": [
+        "https://www.treccani.it/vocabolario/mango/"
+      ],
+      "authority": "assistant_documentary_diagnostic",
+      "canonical_id": null,
+      "working_membership": false,
+      "policy": "owner-2026-12-02-index"
+    },
+    {
+      "candidate": "E:26501:367458",
+      "family": "sal",
+      "target": "соль",
+      "language": "fr",
+      "lemma": "causerie",
+      "meaning_ru": "беседа, болтовня",
+      "decision": "excluded",
+      "correspondence": null,
+      "rationale": "TLFi documents causer + -erie; no salt component in this lexeme. Shared suffix is not the investigated root.",
+      "locators": [
+        {
+          "edition": "ru",
+          "line": 36902,
+          "slot": 0,
+          "raw_sha256": "5d765a14f58b3a5abc2703c6ab4c2f079589ce06cd78c0324ca2d8fa62e7ed94",
+          "glosses": [
+            "болтовня, демагогия"
+          ],
+          "etymology": []
+        }
+      ],
+      "sources": [
+        "https://www.cnrtl.fr/etymologie/causerie"
+      ],
+      "authority": "assistant_documentary_diagnostic",
+      "canonical_id": null,
+      "working_membership": false,
+      "policy": "owner-2026-12-02-index"
+    },
+    {
+      "candidate": "E:26501:826251",
+      "family": "sal",
+      "target": "соль",
+      "language": "ru",
+      "lemma": "сосиска",
+      "meaning_ru": "небольшая варёная или жареная колбаска",
+      "decision": "unresolved",
+      "correspondence": "сос-",
+      "rationale": "RU source explicitly gives saucisse < salsicia < salsus < sal. Need adjudication of sal → сос- as non-deformed; do not assess semantic closeness.",
+      "locators": [
+        {
+          "edition": "ru",
+          "line": 153410,
+          "slot": 0,
+          "raw_sha256": "4602cabd20e3a3e3f99449304bec1cbb6dfcf8d9f47e88f4ae075032e53aae9c",
+          "glosses": [
+            "мясное блюдо в виде небольшой колбаски из фарша, употребляемой в пищу в варёном или жареном виде"
+          ],
+          "etymology": [
+            "Происходит от франц. saucisse «сосиска», из лат. salsicia — то же, из лат. salsus «солёный», далее от sal «соль» (восходит к праиндоевр. *sal- «соль»)."
+          ]
+        }
+      ],
+      "sources": [],
+      "authority": "assistant_documentary_diagnostic",
+      "canonical_id": null,
+      "working_membership": false,
+      "policy": "owner-2026-12-02-index"
+    },
+    {
+      "candidate": "E:59411:1430452",
+      "family": "pan",
+      "target": "хлеб",
+      "language": "de",
+      "lemma": "Paniermehl",
+      "meaning_ru": "панировочные сухари",
+      "decision": "eligible",
+      "correspondence": "pan-",
+      "rationale": "DE article: panieren + Mehl; Duden documents panieren < French paner < Latin panis. First model belongs to panieren, not an independent -mehl model.",
+      "locators": [
+        {
+          "edition": "de",
+          "line": 62244,
+          "slot": 0,
+          "raw_sha256": "364f8331eeb9c7c89fb4e65ca1897eb125cb5ac46ac7ba843f3bafb4f04212d3",
+          "glosses": [
+            "zerriebenes getrocknetes Brot oder Brötchen"
+          ],
+          "etymology": [
+            "Determinativkompositum aus dem Stamm des Verbs panieren und dem Substantiv Mehl"
+          ]
+        }
+      ],
+      "sources": [
+        "https://www.duden.de/rechtschreibung/panieren"
+      ],
+      "authority": "assistant_documentary_diagnostic",
+      "canonical_id": null,
+      "working_membership": false,
+      "policy": "owner-2026-12-02-index"
+    },
+    {
+      "candidate": "E:99290:750278",
+      "family": "dent",
+      "target": "зуб",
+      "language": "fr",
+      "lemma": "dentelle",
+      "meaning_ru": "кружево",
+      "decision": "eligible",
+      "correspondence": "dent-",
+      "rationale": "RU article documents dent. Base dent is retained. Changed target meaning is irrelevant to eligibility.",
+      "locators": [
+        {
+          "edition": "ru",
+          "line": 73846,
+          "slot": 0,
+          "raw_sha256": "372e3f268ae2d910dea1a9cb8bb7bec137dcd5bf6375caec68df4bad21a5eadc",
+          "glosses": [
+            "кружево"
+          ],
+          "etymology": [
+            "dent"
+          ]
+        }
+      ],
+      "sources": [],
+      "authority": "assistant_documentary_diagnostic",
+      "canonical_id": null,
+      "working_membership": false,
+      "policy": "owner-2026-12-02-index"
+    },
+    {
+      "candidate": "E:3276:26142",
+      "family": "son",
+      "target": "звук",
+      "language": "en",
+      "lemma": "swan",
+      "meaning_ru": "лебедь",
+      "decision": "unresolved",
+      "correspondence": null,
+      "rationale": "Only comparative reachability and no documented correspondence in local article. Do not accept or exclude solely from a proposed distant etymon.",
+      "locators": [
+        {
+          "edition": "ru",
+          "line": 56996,
+          "slot": 0,
+          "raw_sha256": "4767ab26234848ce772d444ac767fe740dc46102560cabef1ed7f7d32be4dcee",
+          "glosses": [
+            "лебедь"
+          ],
+          "etymology": [
+            "От ??"
+          ]
+        }
+      ],
+      "sources": [
+        "https://www.etymonline.com/word/swan"
+      ],
+      "authority": "assistant_documentary_diagnostic",
+      "canonical_id": null,
+      "working_membership": false,
+      "policy": "owner-2026-12-02-index"
+    },
+    {
+      "candidate": "E:195725:294111",
+      "family": "port",
+      "target": "нести",
+      "language": "fr",
+      "lemma": "comporter",
+      "meaning_ru": "включать в себя, содержать",
+      "decision": "eligible",
+      "correspondence": "port-",
+      "rationale": "RU article documents comporto from portare; port retained.",
+      "locators": [
+        {
+          "edition": "ru",
+          "line": 1117866,
+          "slot": 1,
+          "raw_sha256": "aba4a7ff16efd280116a032849e3270d438569376f46cb46070f957c4de1cc72",
+          "glosses": [
+            "включать (в себя), состоять из...; иметь в своём составе"
+          ],
+          "etymology": [
+            "Происходит от лат. comporto < лат. portare «носить, передвигать», далее из праиндоевр. *prtu-."
+          ]
+        }
+      ],
+      "sources": [],
+      "authority": "assistant_documentary_diagnostic",
+      "canonical_id": null,
+      "working_membership": false,
+      "policy": "owner-2026-12-02-index"
+    },
+    {
+      "candidate": "E:64690:683675",
+      "family": "nomin",
+      "target": "имя",
+      "language": "it",
+      "lemma": "ignominioso",
+      "meaning_ru": "позорный, постыдный",
+      "decision": "eligible",
+      "correspondence": "nomin-",
+      "rationale": "Treccani: ignominiosus; ignominia from in- and -gnomen, compositional form of nomen. Nomin- preserved.",
+      "locators": [
+        {
+          "edition": "ru",
+          "line": 2387393,
+          "slot": 0,
+          "raw_sha256": "150211781fd4518f2f8c4d13613f8757d63211b9fb2106bf4f45a0443352a0ba",
+          "glosses": [
+            "позорный, постыдный"
+          ],
+          "etymology": [
+            "От ??"
+          ]
+        }
+      ],
+      "sources": [
+        "https://www.treccani.it/vocabolario/ignominioso/",
+        "https://www.treccani.it/vocabolario/ignominia/"
+      ],
+      "authority": "assistant_documentary_diagnostic",
+      "canonical_id": null,
+      "working_membership": false,
+      "policy": "owner-2026-12-02-index"
+    },
+    {
+      "candidate": "E:2405:83044",
+      "family": "fac",
+      "target": "делать",
+      "language": "en",
+      "lemma": "fetish",
+      "meaning_ru": "фетиш",
+      "decision": "unresolved",
+      "correspondence": "fet-",
+      "rationale": "RU article documents fétiche < feitiço < facticius < facere. Need adjudication of fac → fet-; no semantic gate.",
+      "locators": [
+        {
+          "edition": "ru",
+          "line": 2188534,
+          "slot": 0,
+          "raw_sha256": "6508a1da8f526f64fa07669f584d65e0e597760c1aa11adb1ce1ea6f63144e76",
+          "glosses": [
+            "фетиш"
+          ],
+          "etymology": [
+            "Из франц. fétiche «фетиш, идол; талисман», далее из порт. feitiço из лат. facticius «искусственный, искусственно приготовленный, неестественный», от лат. factus «делание, изготовление» лат. facere «делать, производить, совершать», восходит к праиндоевр. *dhē-. Использованы материалы Online Etymology Dictionary Дугласа Харпера. См. Список литературы."
+          ]
+        }
+      ],
+      "sources": [],
+      "authority": "assistant_documentary_diagnostic",
+      "canonical_id": null,
+      "working_membership": false,
+      "policy": "owner-2026-12-02-index"
+    },
+    {
+      "candidate": "E:121488:323745",
+      "family": "spir",
+      "target": "дышать",
+      "language": "en",
+      "lemma": "spiracle",
+      "meaning_ru": "дыхало (у китообразных)",
+      "decision": "eligible",
+      "correspondence": "spir-",
+      "rationale": "RU source: spiraculum from spirare; spir retained.",
+      "locators": [
+        {
+          "edition": "ru",
+          "line": 55791,
+          "slot": 1,
+          "raw_sha256": "67f13a5fd1bb37fbc9966d547eb3a8bd348811f43d97adcc9e70f092eba09381",
+          "glosses": [
+            "анат. дыхало (у животных семейства китовых)"
+          ],
+          "etymology": [
+            "Происходит от лат. spiraculum «отдушина», от spirare «дуть, дышать», из праиндоевр. *(s)peis- «дуть». Использованы материалы Online Etymology Dictionary Дугласа Харпера. См. Список литературы."
+          ]
+        }
+      ],
+      "sources": [],
+      "authority": "assistant_documentary_diagnostic",
+      "canonical_id": null,
+      "working_membership": false,
+      "policy": "owner-2026-12-02-index"
+    },
+    {
+      "candidate": "E:679389:527370",
+      "family": "senti",
+      "target": "чувствовать",
+      "language": "de",
+      "lemma": "Konsens",
+      "meaning_ru": "согласие, единодушие",
+      "decision": "eligible",
+      "correspondence": "sens-",
+      "rationale": "DE source: consensus ← consentire ← con + sentire; documented Latin participial stem sens-.",
+      "locators": [
+        {
+          "edition": "de",
+          "line": 6207,
+          "slot": 0,
+          "raw_sha256": "4711a3ff152877534675762559c232ed4dc2bba42dc521fc41c5d9813c244c2a",
+          "glosses": [
+            "eine Übereinstimmung der Meinungen oder Standpunkte; Einigkeit, Einmütigkeit"
+          ],
+          "etymology": [
+            "von gleichbedeutend lateinisch: consensus ^(→ la), im 15. Jahrhundert entlehnt; zu dem Verb consentire = übereinstimmen; aus dem Präfix con- = mit, zusammen und dem Verb sentire = empfinden, fühlen, wahrnehmen"
+          ]
+        }
+      ],
+      "sources": [],
+      "authority": "assistant_documentary_diagnostic",
+      "canonical_id": null,
+      "working_membership": false,
+      "policy": "owner-2026-12-02-index"
+    }
+  ],
+  "note": "Known family hypotheses only. These are source-scoped documentary decisions; no canonical membership/head/model fabricated. Uncertain correspondence and evidence cases remain unresolved."
+}

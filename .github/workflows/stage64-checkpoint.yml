@@ -1,0 +1,43 @@
+name: Stage 6.4 checkpoint verification
+on:
+  push:
+    branches: [audit/associative-index-stage-6.4-20261202]
+    paths:
+      - 'associativvordes/scaling-stage-6.4/**'
+      - '.github/workflows/stage64-checkpoint.yml'
+permissions:
+  contents: read
+jobs:
+  checkpoint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify experimental scripts and exact source projection
+        run: |
+          cd associativvordes/scaling-stage-6.4
+          python -m py_compile *.py
+          mkdir -p code
+          cp -a ../scaling-stage-6.{1,2,3} code/
+          python - <<'PY'
+          import json,build_catalog
+          from pathlib import Path
+          c=json.loads(Path('../root-selection-stage-4.1/catalogue.json').read_text())
+          p=json.loads(Path('root-origin-input.json').read_text())
+          assert p['records']==[[x['rootId'],x['form'],x['origin']['language'],x['origin']['form'],x['standalone'],(x.get('ruling') or {}).get('type')] for x in c['entries']]
+          assert build_catalog.run_tests()==16
+          r=json.loads(Path('closure-receipt.json').read_text())
+          assert r['source_frame_processed_fraction']==1 and not r['stage64_complete'] and not r['production_changed']
+          assert r['scoped_decisions']['eligible']['count']==127
+          assert r['scoped_decisions']['excluded']['count']==78
+          assert r['source_carrier_audit']['records']==13240
+          assert not r['owner_review_pending']
+          print('Recorded local experiment invariants and origin projection verified. Local database checks are separate from CI.')
+          PY
+      - run: npm ci
+      - run: npm test

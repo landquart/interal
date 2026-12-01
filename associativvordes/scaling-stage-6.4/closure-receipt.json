@@ -1,0 +1,160 @@
+{
+  "all_known_model_readings_audited": {
+    "first_component_paths_replayed": 47,
+    "open_pool": 42,
+    "readings": 47,
+    "working_readings": 3
+  },
+  "archive_metrics_old_policy_development_only": {
+    "F1": 1.0,
+    "FN": 0,
+    "FP": 0,
+    "TN": 34,
+    "TP": 54,
+    "abstentions_known": 0,
+    "explicit_reject_TN": 34,
+    "known_labels": 88,
+    "precision": 1.0,
+    "recall": 1.0,
+    "rows": 93
+  },
+  "candidate_statuses": {
+    "scoped_decision_available": 53,
+    "unassessed": 923472
+  },
+  "dictionary_articles_full": 1862157,
+  "dictionary_readings_full": 4275456,
+  "etymdb_control_rows": 1050278,
+  "gates": {
+    "all_locked_stage63_sources": "passed",
+    "all_memberships_two_criteria": "not_met",
+    "all_models_representatives": "not_met",
+    "all_nine_update_scenarios": "fixture_only",
+    "documented_incremental_native_typed_frequency_and_prior_source_projection": "passed",
+    "finite_source_frame_233933": "passed",
+    "four_scale_source_frame": "passed",
+    "frequency_arithmetic_and_source_replay": "passed",
+    "full_carrier_inventory": "passed",
+    "full_lexeme_sense_head_identity": "not_met",
+    "full_normative_element_universe": "not_met",
+    "full_production_invalidation": "not_met",
+    "native_no_arbitrary_candidate_cap": "passed",
+    "native_recovery": "passed",
+    "new_commit_CI": "pending_check",
+    "npm_test_previous_sha_490c572": "passed",
+    "original_evidence_preserved": "passed",
+    "production_configuration": "provisional_not_accepted",
+    "revised_policy_independent_quality_acceptance": "not_met",
+    "sense_specific_positive_ipm": "not_met",
+    "six_languages_source_processing": "passed",
+    "source_archive_and_shard_pins": "passed"
+  },
+  "independent_new_policy_metrics": null,
+  "owner_review_pending": false,
+  "production_changed": false,
+  "reference_140_families_archive_preserved": true,
+  "reference_membership_rows": 13240,
+  "registered_origin_routes": {
+    "anchor_route": 36,
+    "candidate_route": 481,
+    "register": 20
+  },
+  "remaining_blockers": [
+    "No complete approved normative lexical element universe; most historical anchors are not normative roots.",
+    "923472 candidate occurrences lack scoped decisions; 233930 unit tasks lack verified normative alignment.",
+    "No complete proof of etymology and non-deformation for unreviewed exact readings, or canonical lexical head alignment.",
+    "All 42 recorded model pools are open; no certified frequency representative under completeness.",
+    "Prior stage 3 acceptance still does not establish independent validation or revised-policy quality thresholds.",
+    "Additional full source carrier inventory restores spelling availability only; it has not been integrated into an exhaustive family-specific proof engine."
+  ],
+  "schema": "stage64-complete-source-checkpoint/2",
+  "scoped_decisions": {
+    "eligible": {
+      "count": 127,
+      "working": 3
+    },
+    "excluded": {
+      "count": 78,
+      "working": 0
+    },
+    "unresolved": {
+      "count": 14,
+      "working": 0
+    }
+  },
+  "source_archives": [
+    {
+      "bytes": 28540334,
+      "file": "stage64-etymdb-vasmer.zip",
+      "github_artifact_id": 15508780363,
+      "sha256": "fcda8ff632489b1554e75500287b534b478d050f4aab27c5d77c06869afdf518"
+    },
+    {
+      "bytes": 283053248,
+      "file": "stage64-ru.zip",
+      "github_artifact_id": 15538892596,
+      "sha256": "40d3760fca829ffbb94367a24372c89646295fa12fcc48263ac9e798052eb705"
+    },
+    {
+      "bytes": 312173273,
+      "file": "stage64-de.zip",
+      "github_artifact_id": 15495619991,
+      "sha256": "1cd22c632dbbb96742fa1e93370eb5717bb6c04acf0c63bde93693e5fba805b6"
+    },
+    {
+      "bytes": 65761357,
+      "file": "stage64-frequency.zip",
+      "github_artifact_id": 15508681456,
+      "sha256": "082bc3623b70346bee11bd53ecc290814ee5d8c66a79046819c58463fd826f78"
+    },
+    {
+      "bytes": 32323184,
+      "file": "GLeMM-2.0-39502017(2).zip",
+      "sha256": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40"
+    },
+    {
+      "bytes": 6073637,
+      "file": "stage64-eval-a.zip",
+      "github_artifact_id": 15333557870,
+      "sha256": "f9ba4d811de592d016eaf5824f4f74bc65b73131efe39a9ca38e3afaffb383ee"
+    },
+    {
+      "bytes": 23444696,
+      "file": "stage64-eval-b.zip",
+      "github_artifact_id": 15334035661,
+      "sha256": "8bac5bd17fe1ad3e8d7fd7fc6c0b63c99605c871ca771651a1280d2b2f00e5b1"
+    },
+    {
+      "bytes": 3294560,
+      "file": "stage64-eval-c.zip",
+      "github_artifact_id": 15336788985,
+      "sha256": "5cf93dbb93188165d43ef6541096b63fbf0849858ccb8590df01493e1a321b6a"
+    },
+    {
+      "bytes": 255009285,
+      "file": "Interal_stage63_final_25percent.zip",
+      "sha256": "6999bce0122534000f1ce927dce421a429c737675bd5b6904746bbbd7f4bc1f0"
+    },
+    {
+      "bytes": 314966,
+      "file": "stage64-code.zip",
+      "github_artifact_id": 15543481017,
+      "sha256": "cb25e65072c34d83b2b11d631c395ffc17ff0263e532534e4e1be696a6382f6a"
+    }
+  ],
+  "source_carrier_audit": {
+    "new_exact_dictionary": 9909,
+    "new_exact_etymdb": 8298,
+    "new_exact_unmarked_reading": 9575,
+    "new_folded_source_union": 11799,
+    "old_candidate_spelling_present": 6470,
+    "old_dictionary_spelling_present": 5348,
+    "records": 13240,
+    "recovered_missing_carrier": 5329,
+    "still_no_source_carrier": 1441
+  },
+  "source_catalog_sha256": "328e40fe01297e9b4341af3edf465f5848352aea990884edd384b6dfbee6ccef",
+  "source_frame_processed_fraction": 1.0,
+  "source_units": 233933,
+  "stage64_complete": false
+}

@@ -1,0 +1,188 @@
+{
+  "schema": "stage64-update-controls/1",
+  "isolated_fixture": true,
+  "full_production_invalidation_proven": false,
+  "scenarios": [
+    {
+      "scenario": "add_frequency_source",
+      "equivalent": true,
+      "unchanged_family_reused": true,
+      "rollback_equal": true,
+      "recomputed": [
+        "a/a1/frequency",
+        "a/representatives"
+      ],
+      "result": {
+        "a": {
+          "m1": "a1"
+        },
+        "b": {
+          "m1": "b1"
+        }
+      }
+    },
+    {
+      "scenario": "add_etymological_source",
+      "equivalent": true,
+      "unchanged_family_reused": true,
+      "rollback_equal": true,
+      "recomputed": [
+        "a/a3/etymology",
+        "a/a3/eligibility",
+        "a/representatives"
+      ],
+      "result": {
+        "a": {
+          "m2": "a3",
+          "m1": "a1"
+        },
+        "b": {
+          "m1": "b1"
+        }
+      }
+    },
+    {
+      "scenario": "add_morphological_source",
+      "equivalent": true,
+      "unchanged_family_reused": true,
+      "rollback_equal": true,
+      "recomputed": [
+        "a/a2/morphology",
+        "a/a2/eligibility",
+        "a/representatives"
+      ],
+      "result": {
+        "a": {
+          "m2": "a2",
+          "m1": "a1"
+        },
+        "b": {
+          "m1": "b1"
+        }
+      }
+    },
+    {
+      "scenario": "new_admissible_correspondence",
+      "equivalent": true,
+      "unchanged_family_reused": true,
+      "rollback_equal": true,
+      "recomputed": [
+        "a/a3/etymology",
+        "a/a3/eligibility",
+        "a/representatives"
+      ],
+      "result": {
+        "a": {
+          "m2": "a3",
+          "m1": "a1"
+        },
+        "b": {
+          "m1": "b1"
+        }
+      }
+    },
+    {
+      "scenario": "new_derivative",
+      "equivalent": true,
+      "unchanged_family_reused": true,
+      "rollback_equal": true,
+      "recomputed": [
+        "a/a4/identity",
+        "a/a4/etymology",
+        "a/a4/morphology",
+        "a/a4/eligibility",
+        "a/a4/frequency",
+        "a/representatives"
+      ],
+      "result": {
+        "a": {
+          "m1": "a4"
+        },
+        "b": {
+          "m1": "b1"
+        }
+      }
+    },
+    {
+      "scenario": "correct_sense",
+      "equivalent": true,
+      "unchanged_family_reused": true,
+      "rollback_equal": true,
+      "recomputed": [
+        "a/a1/identity",
+        "a/a1/etymology",
+        "a/a1/morphology",
+        "a/a1/eligibility",
+        "a/a1/frequency",
+        "a/representatives"
+      ],
+      "result": {
+        "a": {
+          "m1": "a1"
+        },
+        "b": {
+          "m1": "b1"
+        }
+      }
+    },
+    {
+      "scenario": "correct_wrong_etymology",
+      "equivalent": true,
+      "unchanged_family_reused": true,
+      "rollback_equal": true,
+      "recomputed": [
+        "a/a1/etymology",
+        "a/a1/eligibility",
+        "a/representatives"
+      ],
+      "result": {
+        "a": {
+          "m1": "a2"
+        },
+        "b": {
+          "m1": "b1"
+        }
+      }
+    },
+    {
+      "scenario": "change_representative",
+      "equivalent": true,
+      "unchanged_family_reused": true,
+      "rollback_equal": true,
+      "recomputed": [
+        "a/a2/frequency",
+        "a/representatives"
+      ],
+      "result": {
+        "a": {
+          "m1": "a2"
+        },
+        "b": {
+          "m1": "b1"
+        }
+      }
+    },
+    {
+      "scenario": "restore_excluded",
+      "equivalent": true,
+      "unchanged_family_reused": true,
+      "rollback_equal": true,
+      "recomputed": [
+        "a/a3/etymology",
+        "a/a3/eligibility",
+        "a/representatives"
+      ],
+      "result": {
+        "a": {
+          "m2": "a3",
+          "m1": "a1"
+        },
+        "b": {
+          "m1": "b1"
+        }
+      }
+    }
+  ],
+  "transaction_failure_rollback": true,
+  "seconds": 0.006959241000004113
+}

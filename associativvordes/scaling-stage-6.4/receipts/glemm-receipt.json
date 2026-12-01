@@ -1,0 +1,164 @@
+{
+  "schema": "stage64-glemm-replay/1",
+  "source_archive_sha256": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40",
+  "candidate_sha256": "f6ed44dafc18f51de39dfa4fa67960131541ed1ef7dd971586caea722be74acf",
+  "database_sha256": "8b6a0a1d0a4f6cb30f1262142edf6266513d8687d0ab9436aa7271fc9bb9a54f",
+  "counts": {
+    "source": 12,
+    "observation": 1203704,
+    "link": 12273992
+  },
+  "source_rows": 2802615,
+  "prior_25pct": {
+    "units": 58496,
+    "candidates": 223448,
+    "links": 2987950,
+    "observations": 774450
+  },
+  "by_language": [
+    [
+      "de",
+      455071,
+      25913
+    ],
+    [
+      "en",
+      8389136,
+      292992
+    ],
+    [
+      "es",
+      459110,
+      61718
+    ],
+    [
+      "fr",
+      1757241,
+      119651
+    ],
+    [
+      "it",
+      447949,
+      60904
+    ],
+    [
+      "ru",
+      765485,
+      34578
+    ]
+  ],
+  "all_links_endpoint_checked": true,
+  "sources": [
+    {
+      "source": "GLeMM:deu:defs.tsv.bz2",
+      "language": "de",
+      "rows": 42438,
+      "observations": 8172,
+      "links": 88522,
+      "sha256": "c22cb69cfdf677d78e25d806079f0768b65382e5d34ce9cce26e41811fc92f54",
+      "decoded_sha256": "2bddd6d839cdb07c51e1edf1ab7246361baf37aaac94bc0338a09018d2aa45ba"
+    },
+    {
+      "source": "GLeMM:deu:pairs.tsv.bz2",
+      "language": "de",
+      "rows": 136248,
+      "observations": 34900,
+      "links": 366549,
+      "sha256": "2463ba12123fabb48542327ea241ca4bdb26a5acb1d6c864cac4e828eb7d8d40",
+      "decoded_sha256": "46b1df49772fe0a01fe13e712747b59ff4c0b8a10992ea1ecaadcd34d90ac086"
+    },
+    {
+      "source": "GLeMM:eng:defs.tsv.bz2",
+      "language": "en",
+      "rows": 271496,
+      "observations": 181378,
+      "links": 2315188,
+      "sha256": "8dc73d48dfe8f687c3686230371d0e3218719852f9e3f924cbe9bb6f8ba6a09e",
+      "decoded_sha256": "96dfab76c6fa51d24d775da1ed2c0a67a4f98e479ad2e3d39090747d5cfe01ff"
+    },
+    {
+      "source": "GLeMM:eng:pairs.tsv.bz2",
+      "language": "en",
+      "rows": 779170,
+      "observations": 486478,
+      "links": 6073948,
+      "sha256": "67073ab267768413b9e407080743d4e4e2aa36fed932600fc18fcd80f35b15db",
+      "decoded_sha256": "edc0a6eac92fee84ac36e210c74cc34efaba2e77d4eb059a69a044332f42d424"
+    },
+    {
+      "source": "GLeMM:esp:defs.tsv.bz2",
+      "language": "es",
+      "rows": 19548,
+      "observations": 13727,
+      "links": 110524,
+      "sha256": "388e44640608d0b7ca31bf08f6f1ec30fa5517864182e75efabdeabfc5d18266",
+      "decoded_sha256": "1f385abe2b8f0adc92be094d262aee9edc629846c7cf19c467402745bd06fb7e"
+    },
+    {
+      "source": "GLeMM:esp:pairs.tsv.bz2",
+      "language": "es",
+      "rows": 70531,
+      "observations": 46472,
+      "links": 348586,
+      "sha256": "033a3e8679e49d0788f39c10e7e1bc641250290a6fbae8877df0653f10b81754",
+      "decoded_sha256": "74e495586d9a32e79c7c158b6847153450dad17d345ca5de295914f193f6c70a"
+    },
+    {
+      "source": "GLeMM:fra:defs.tsv.bz2",
+      "language": "fr",
+      "rows": 86526,
+      "observations": 59366,
+      "links": 481249,
+      "sha256": "d18c771f78332d03c8e2717a7a140ed541462f57de3d1262e616e7c69d00a6b4",
+      "decoded_sha256": "2a21fc62ba8e19ece0905dfcbec0045ab60b7452066dc5c4a85218c718493331"
+    },
+    {
+      "source": "GLeMM:fra:pairs.tsv.bz2",
+      "language": "fr",
+      "rows": 271343,
+      "observations": 164376,
+      "links": 1275992,
+      "sha256": "d88e7d532994f6b03f09e6dc2913c7a2ae92b91749e476c54b75074a69dfc8b2",
+      "decoded_sha256": "b5ced384157725f257f25e039a04ddec88fcb87549c22bba3e96988547ced1c1"
+    },
+    {
+      "source": "GLeMM:ita:defs.tsv.bz2",
+      "language": "it",
+      "rows": 9569,
+      "observations": 6773,
+      "links": 45813,
+      "sha256": "be2fac7b7be3147ce004be6cf5f8a26524983c6744e669f293b36f6007e85491",
+      "decoded_sha256": "0db54f687b516c4ba6b1d281c7276bc282b3f966e85e65a04a6609657e7b027d"
+    },
+    {
+      "source": "GLeMM:ita:pairs.tsv.bz2",
+      "language": "it",
+      "rows": 121400,
+      "observations": 70008,
+      "links": 402136,
+      "sha256": "d536c3d310f95d367ac7446f5e7fb6a16c9e49c5d14f95bbc4094cdc8abf38cc",
+      "decoded_sha256": "1b71cd8312f31c1c692b6c5e0cffd07757520b81106b8ca43f628183e2dc4c41"
+    },
+    {
+      "source": "GLeMM:rus:defs.tsv.bz2",
+      "language": "ru",
+      "rows": 261713,
+      "observations": 32311,
+      "links": 189812,
+      "sha256": "45faa636451ec9021e96e3c281aafdb24eb0e03cf4d7051fbe69dc9b04da58e4",
+      "decoded_sha256": "8a26f5a97c7cd0b8289b6ac45313d7902544ac8070eb47638a2e2686d2284526"
+    },
+    {
+      "source": "GLeMM:rus:pairs.tsv.bz2",
+      "language": "ru",
+      "rows": 732633,
+      "observations": 99743,
+      "links": 575673,
+      "sha256": "ceb1e57f137c808ba677dbe70115b36570a15109e8ba8e19b2b6e7a034f69f92",
+      "decoded_sha256": "3e09619f7234b39e9085bb6a63cb7fe94467305af05ba68994ccf0a150aef36a"
+    }
+  ],
+  "bytes": 995893248,
+  "wall_seconds": 155.10509227999955,
+  "peak_rss_kib": 301044
+}
