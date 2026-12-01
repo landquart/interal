@@ -1,0 +1,67 @@
+{
+  "schema": "stage62-owner-annotation-checkpoint-receipt/1",
+  "tested_commit": "d404d67ac18a5a3002fde289c93cc65513065710",
+  "source_reading_scope_sha256": "26006b1b783cc76e9f5712c2dd2022cfb2cbccf28dcddb52ece33eb2bbfef4c2",
+  "local_checkpoint": {
+    "file": "Interal_stage62_owner_checkpoint.json",
+    "sha256": "30603d8b4185747bab6922330b5d4250b2798d181e3a8348f928bf2ce26b8e27",
+    "all_original_tasks_preserved": 134,
+    "scope": {
+      "reading": 92,
+      "form_only": 6,
+      "no_source": 36
+    },
+    "owner_questions_remaining_in_this_handoff": 0,
+    "independent_gold": false,
+    "disposition_counts": {
+      "developer_excluded_deformed_correspondence": 16,
+      "developer_source_recheck_required": 2,
+      "hold_same_model_path": 1,
+      "not_additional_derivative_reading_retained": 3,
+      "not_independent_derivative_phrase": 2,
+      "owner_excluded": 6,
+      "preliminary_admissible": 57,
+      "preliminary_admissible_external_evidence_recheck": 2,
+      "preliminary_excluded": 36,
+      "preliminary_form_or_reference": 9
+    }
+  },
+  "tests": {
+    "exact_workbook_scope_and_all_task_ids": "passed",
+    "owner_overlay_synthetic": {
+      "records": 23,
+      "negative_scope_controls": 92,
+      "invalid_input_controls": 2,
+      "status": "passed"
+    },
+    "native_source": {
+      "candidate_identities_verified": 9,
+      "german_reading_slots_verified": 3,
+      "run": 46739316315,
+      "artifact": 15536737360,
+      "artifact_sha256": "966e421513cd9a6c95f21cd5aa7e439fbbae0081585540240ecacf55af6b9d70",
+      "status": "passed"
+    },
+    "engineering_run": 46739316187,
+    "source_reading_run": 46739316365,
+    "linguistic_context_run": 46739316222,
+    "all_four_CI_runs": "success"
+  },
+  "resolved_regression": {
+    "prior_failed_run": 46739100995,
+    "cause": "EtymDB source spelling and reviewed Cyrillic spelling conflated for exact Russian source ID",
+    "fix": "Store exact native spelling separately; no global transliteration rule; replay passed."
+  },
+  "remaining": [
+    "Full overlay replay against locked reading-evidence.sqlite; Library lists prior exact archive but raw-byte materialization denied in current turn. RU reading pairs not reopened in new CI.",
+    "Preliminary workbook decisions are not independent gold; source-only proposals and canonical senses/models require documentary validation.",
+    "Canonical normative universe and full target/type screening are not established.",
+    "Historical full Kaikki archive missing; version transition requires explicit authorization.",
+    "Independent validation and separately controlled sealed test missing; quantitative gates not approved."
+  ],
+  "existing_source_evidence_preserved": true,
+  "canonical_memberships_created": 0,
+  "scientific_acceptance": false,
+  "stage62_complete": false,
+  "production_changed": false
+}
