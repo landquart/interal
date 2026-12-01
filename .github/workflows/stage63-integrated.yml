@@ -3,7 +3,9 @@ on:
   push:
     branches: [audit/associative-index-stage-6.3-20261201]
     paths:
-      - 'associativvordes/scaling-stage-6.3/**'
+      - 'associativvordes/scaling-stage-6.3/pipeline.py'
+      - 'associativvordes/scaling-stage-6.3/relation_general.py'
+      - 'associativvordes/scaling-stage-6.3/formation_general.py'
       - '.github/workflows/stage63-integrated.yml'
 permissions:
   contents: read

@@ -3,7 +3,7 @@ on:
   push:
     branches: [audit/associative-index-stage-6.3-20261201]
     paths:
-      - 'associativvordes/scaling-stage-6.3/**'
+      - 'associativvordes/scaling-stage-6.3/resource_native.py'
       - '.github/workflows/stage63-experiment.yml'
 permissions:
   contents: read
