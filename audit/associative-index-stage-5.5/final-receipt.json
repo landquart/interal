@@ -1,0 +1,1618 @@
+{
+  "schema": "interal-stage55-final-receipt/1",
+  "date": "2026-12-01",
+  "algorithmSHA": "1a9d213a1dc1593e72a3f4901a0eb22bbfef79bd",
+  "verifiedAuditSHA": "dbac69b2e1108b5ff396b6c5bfa2d5e750e1058f",
+  "baselineSHA": "9877499f3fd2255b31f3e043ab38628c67919dac",
+  "productionSHA": "e924caed1e6944ef286ecb15d41b916214033267",
+  "etalonSHA": "fff796bade7cf4f190eada671c1d9b1ffa8a03e1",
+  "evaluatorSHA": "6b0dc180bde55c082741426fd658010b56f75f0c",
+  "freeze": {
+    "schema": "stage55-provisional-freeze/1",
+    "candidateSHA": "1a9d213a1dc1593e72a3f4901a0eb22bbfef79bd",
+    "candidateTree": "9dd0add6c3681e9bec2f33ec6bce49d2bbc3de86",
+    "scope": "frozen provisional candidate, not scientific release",
+    "productionSHA": "e924caed1e6944ef286ecb15d41b916214033267",
+    "stage49Fingerprint": "112e53da525bfe428dc0316960ac00492df5f214f17406b371826845626050b2",
+    "stage54IndexSHA256": "1b31355887cedff705a71362e98bf8bd40ebb7414ba481712861c0028b439616",
+    "stage54DeltaSHA256": "871bafb1febe88a62d30c977f1257b7392f3b55cc3098e1cb2afa5094f34f0ba",
+    "etalonSHA": "fff796bade7cf4f190eada671c1d9b1ffa8a03e1",
+    "evaluatorSHA": "6b0dc180bde55c082741426fd658010b56f75f0c",
+    "metricSpecificationSHA": "c6d1c82f8ca1cf95b454e362d18acd7d1a1f6e8b",
+    "treePins": {
+      "associativvordes": "7f916b6cde5c9b932793f1fba207e66242c3a603",
+      "audit": "2c8f3efab318eefa405959a3994b2e39c0a99c2c",
+      "data": "74f3fd3f8daeae5f065a4e5208eaebe0c8059cd2",
+      "indoeuropanvordes": "500d80aad446b5b8fa538c8d0e02d4367ff081cc",
+      "internationalismes": "9b2323cbc8c49aced09b167774c6bb5100b38a2b",
+      "package-lock.json": "35b87322de182df61fd4a8f580ccaebe0cbc1325",
+      "package.json": "80c3cce84e7c7e661209463e88135f082287bb4e",
+      "shared": "5ba30f178b81402a83ecf5ee2f5291976de800c2"
+    },
+    "configBlobPins": {
+      "associativvordes/discovery-stage-4.5/corpus-lock.json": "9d47272ebd299643dda7666c0cad2a9097faaa68",
+      "associativvordes/discovery-stage-4.5/model-cache.json": "5116a6cc6b8c2a6527ab9d5f2a7d42a7d303d93c",
+      "associativvordes/evaluation-stage-3.3/evaluation-config.json": "f67940f25b15ede496826df6cbbb0df41f9c8d53",
+      "associativvordes/evaluation-stage-3.3/input-lock.json": "3cb263c95fe6ae0fa6870c9be8ac9eb17b41e1be",
+      "associativvordes/evaluation-stage-3.3/run-schema.json": "2875921ee837caf78401ea7189459a68893679eb",
+      "associativvordes/evaluation-stage-3.4/custodian-protocol.json": "4a0d6fd1001702a9842e59cfe6f37f619659ebdb",
+      "associativvordes/evaluation-stage-3.4/input-lock.json": "80b23407f64ddc2ab2017a90155737e0996c9a59",
+      "associativvordes/evaluation-stage-3.4/prediction-schema.json": "50aa999254f6708c77acefb658894f24af5d6877",
+      "associativvordes/evaluation-stage-3.4/stage-3-acceptance.json": "5fa335eb0f3ecc6bb7a33fa81c9570159820a2df",
+      "associativvordes/experiments-stage-5.3/pending-reviews.json": "388bf3863a1596bfca30cd09075ebb1749ed3c14",
+      "associativvordes/experiments-stage-5.3/pud-lock.json": "a3b1f661fec8fe2d0c9f1330b7e635d1863d2698",
+      "associativvordes/experiments-stage-5.3/source-reviews.json": "76e7402fe849b39919a4201666f4535acf909cfc",
+      "associativvordes/experiments-stage-5.4/model-reviews.json": "3c36e87d6d034c22365747a81888e5e58481a35a",
+      "associativvordes/frequency-stage-4.7/attestations.json": "e007aad75c782c26c38b3b1d404477b90fbbff81",
+      "associativvordes/frequency-stage-4.7/source-lock.json": "a88dfecf4aa2887a0d444bd520769befea99a8f2",
+      "associativvordes/integration-stage-4.9/head-reviews.json": "32e364050cf268d1d293b05d653c9ae516c4361d",
+      "associativvordes/lexical-identity-stage-4.2/corpus-lock.json": "46f1bddb6b4c5baf7279b0248f317153f7635cee",
+      "associativvordes/lexical-identity-stage-4.2/input-lock.json": "5db191ee856f0a6bbb0671983600282bf272a5f3",
+      "associativvordes/lexical-identity-stage-4.2/legacy-lock.json": "6adf8059cb7935714c75fcb3fb6e3d995874293a",
+      "associativvordes/root-selection-stage-4.1/catalogue.json": "c0412772b5bf3097da1fe6031febc84be9280693",
+      "associativvordes/root-selection-stage-4.1/input-lock.json": "9f41b5f4050789ea32e46434fde7a6e33ae9a2e6",
+      "audit/associative-index-stage-4.9/source-lock.json": "69d3eb7ffb26400f66c479552edb4bd526688559",
+      "data/morphology-evidence/sources/ATTRIBUTION-CHECKS.json": "7eba6592849e027c50d3d2d4f1f134074117d903",
+      "data/morphology-evidence/sources/BUILD-PARTITIONS.json": "89b59f6e3bdd0c0c4cf4c07dc8079b977f2ee160",
+      "data/morphology-evidence/sources/GLeMM-branch-observation.json": "86c7c10a369686b334c713a649532b978a393f02",
+      "data/morphology-evidence/sources/UDer-handle-observation.json": "7d43b1b2eb3aef4bddbed05b4756460c03823aaf",
+      "data/morphology-evidence/sources/UPSTREAM-FILE-CHECKS.json": "9cee8353b6d7398e1019caee5639d10f3a2c0c77",
+      "data/morphology-evidence/sources/locks/glemm-deu.json": "ae2aeb8a07f435c1cf8819f2737ff3efc0385f98",
+      "data/morphology-evidence/sources/locks/glemm-eng.json": "5618f9cd47ee56955792f8d3e37cb7cfbc6fda90",
+      "data/morphology-evidence/sources/locks/glemm-esp.json": "c0509c5995bdacb7638718a3247e1efcda1213e9",
+      "data/morphology-evidence/sources/locks/glemm-fra.json": "c555f4194805ed461ae71605dfdea7ed1e834b8b",
+      "data/morphology-evidence/sources/locks/glemm-ita.json": "315d8e58a1a77b07b80d6a2b77508bb5fd095c23",
+      "data/morphology-evidence/sources/locks/glemm-rus.json": "c62f80fbd5ba9e838cc3e6bfce0e746297af158a",
+      "data/morphology-evidence/sources/locks/glemm.json": "ed60a981b1cb307851a0eea8c9a6b38e39c96104",
+      "data/morphology-evidence/sources/locks/morphynet-deu.json": "d961f4ae67d3dcfbbff7b26de2da78be5f55ab08",
+      "data/morphology-evidence/sources/locks/morphynet-eng.json": "4b46ebbbeb168f821435429ad8a8273c86f89d56",
+      "data/morphology-evidence/sources/locks/morphynet-fra.json": "95eb587c97466daad223396756dbf22565c92956",
+      "data/morphology-evidence/sources/locks/morphynet-ita.json": "c6f8a128cc83d50db99dc01fc722a6dc8de901f1",
+      "data/morphology-evidence/sources/locks/morphynet-rus.json": "edb977af24f205b3b9ab71ad32a37764b180164d",
+      "data/morphology-evidence/sources/locks/morphynet-spa.json": "f704bd7cd19e401b982e911fd08e6676f85c3540",
+      "data/morphology-evidence/sources/locks/morphynet.json": "c373123f12c23558728443a5e5f69294d3389676",
+      "data/morphology-evidence/sources/locks/uder.json": "d5fd83dee9dfb6c0cd5d880e8cacc4223a6ec8c4",
+      "data/morphology-evidence/sources/source-lock.json": "1686e39064507876468f88112b89a7c3786bb22f"
+    },
+    "stage54VerifiedRun": 46590261481,
+    "artifacts": {
+      "15459261777": "188eafcd9c778d2c2676d86c72ebb52caebcc1e97e35f196760976177f16aed1",
+      "15458474153": "129f0689b0f453a4504237b422c942cff9f39b3095c33bea274244144dfb54db",
+      "15458932639": "ec06365f3d06a0339a5f42bae1dc5e9152fac6aff47214f0f710d86d15ced972",
+      "15459023453": "cacf8857967979fa838fb06b4ac0a9e9b8adc1c631423c83d9ae266626cb87d6",
+      "15426496011": "74377b278868f45d1bc0e3097bf4a7c29e2fd33660e8f33878f1d65bd14b93f3"
+    },
+    "models": {
+      "candidateCache": {
+        "model": "GPT-6.2",
+        "backendRevision": null,
+        "temperature": null,
+        "seed": null,
+        "mode": "immutable recorded proposals; no new model call"
+      },
+      "association": {
+        "primary": "Qwen3-235B-A22B-FP8",
+        "reviewer": "DeepSeek",
+        "reviewerBackendRevision": null,
+        "mode": "no fresh point scores; A bounds [0,100]",
+        "method": "2026-10-21-directness-evidence-v1"
+      },
+      "encoder": {
+        "id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "revision": "a3ded7f4d0d725c6fc251504622d65b2516a3aa1",
+        "mode": "diagnostic only; not a membership gate",
+        "maxLength": 128,
+        "batch": 12,
+        "threads": 2,
+        "quantization": "quint8 AVX2"
+      }
+    },
+    "independentTest": {
+      "version": null,
+      "opaqueCommitment": null,
+      "certifiedGroups": 0,
+      "custodian": null,
+      "accessLog": null,
+      "authorized": false
+    },
+    "approvedQuantitativeCriteria": false,
+    "productionChanged": false,
+    "independentTestUsed": false
+  },
+  "ci": {
+    "runs": [
+      {
+        "name": "Controlled release contracts",
+        "id": 46594725464,
+        "conclusion": "success"
+      },
+      {
+        "name": "Associative Verification",
+        "id": 46594725471,
+        "conclusion": "success"
+      },
+      {
+        "name": "Pages validation",
+        "id": 46594725514,
+        "conclusion": "success"
+      },
+      {
+        "name": "Tests",
+        "id": 46594725572,
+        "conclusion": "success"
+      },
+      {
+        "name": "Associative index stage 5.5",
+        "id": 46594725559,
+        "conclusion": "success"
+      }
+    ],
+    "jobs": [
+      {
+        "name": "integration",
+        "id": 142460908410,
+        "conclusion": "success"
+      },
+      {
+        "name": "source-only-capture (ru)",
+        "id": 142460908845,
+        "conclusion": "success"
+      },
+      {
+        "name": "source-only-capture (it)",
+        "id": 142460908896,
+        "conclusion": "success"
+      },
+      {
+        "name": "source-only-capture (de)",
+        "id": 142460908949,
+        "conclusion": "success"
+      },
+      {
+        "name": "source-only-capture (es)",
+        "id": 142460908952,
+        "conclusion": "success"
+      },
+      {
+        "name": "preflight",
+        "id": 142460908962,
+        "conclusion": "success"
+      },
+      {
+        "name": "supplemental-ru",
+        "id": 142460908977,
+        "conclusion": "success"
+      },
+      {
+        "name": "validation",
+        "id": 142460908981,
+        "conclusion": "success"
+      },
+      {
+        "name": "source-only-capture (en)",
+        "id": 142460909034,
+        "conclusion": "success"
+      },
+      {
+        "name": "source-recovery",
+        "id": 142460909082,
+        "conclusion": "success"
+      },
+      {
+        "name": "source-only-capture (fr)",
+        "id": 142460909088,
+        "conclusion": "success"
+      },
+      {
+        "name": "source-only-score",
+        "id": 142461745680,
+        "conclusion": "success"
+      },
+      {
+        "name": "supplemental-score",
+        "id": 142461745708,
+        "conclusion": "success"
+      },
+      {
+        "name": "final-inventory-replay",
+        "id": 142463183495,
+        "conclusion": "success"
+      }
+    ],
+    "fullNpmTest": true,
+    "specializedTests": 51,
+    "preflightTests": 6
+  },
+  "artifacts": [
+    {
+      "id": 15461785475,
+      "name": "stage55-final-inventory-dbac69b2e1108b5ff396b6c5bfa2d5e750e1058f",
+      "sha256": "sha256:8fb1cfb25278a264ebe63f7bcc243e89d8fda0a377c10f1971c874747e611468",
+      "expired": false,
+      "bytes": 456396
+    },
+    {
+      "id": 15461405847,
+      "name": "stage55-source-it-dbac69b2e1108b5ff396b6c5bfa2d5e750e1058f",
+      "sha256": "sha256:fa62eccffc0038957247563a276f015b962777b1822bd84f454715ff51546624",
+      "expired": false,
+      "bytes": 547259
+    },
+    {
+      "id": 15461390915,
+      "name": "stage55-recovery-dbac69b2e1108b5ff396b6c5bfa2d5e750e1058f",
+      "sha256": "sha256:b31498fd28e8dfd06b4f4eec5709dfd479cdfb7e888406c42ff8a97bf0c40a30",
+      "expired": false,
+      "bytes": 1314
+    },
+    {
+      "id": 15461341274,
+      "name": "stage55-cross-script-dbac69b2e1108b5ff396b6c5bfa2d5e750e1058f",
+      "sha256": "sha256:b79d3e3842b3f28b4dba80be654bab09bac25c946c73fb1f03fd13e21fa36c32",
+      "expired": false,
+      "bytes": 88712
+    },
+    {
+      "id": 15461306440,
+      "name": "stage55-source-ru-dbac69b2e1108b5ff396b6c5bfa2d5e750e1058f",
+      "sha256": "sha256:098678f62b5185793b8948bc86f9d1d427abe0bcde966e075398ea7f7f54e04e",
+      "expired": false,
+      "bytes": 1299
+    },
+    {
+      "id": 15461262427,
+      "name": "stage55-integration-dbac69b2e1108b5ff396b6c5bfa2d5e750e1058f",
+      "sha256": "sha256:8947e4c85dae4095066614d02023606b751014685c363050fd3521f10e4e685d",
+      "expired": false,
+      "bytes": 3779891
+    },
+    {
+      "id": 15461022588,
+      "name": "stage55-source-es-dbac69b2e1108b5ff396b6c5bfa2d5e750e1058f",
+      "sha256": "sha256:dd669127512a39709d7dfa8ef63b28195f894edd88367d45dc9ad492f02a2526",
+      "expired": false,
+      "bytes": 845351
+    },
+    {
+      "id": 15460887527,
+      "name": "stage55-source-score-dbac69b2e1108b5ff396b6c5bfa2d5e750e1058f",
+      "sha256": "sha256:5cf33a304d23f32fddb0e35065e4d5a4d7eb802f2a4a103f272d58b72dc8436a",
+      "expired": false,
+      "bytes": 5442
+    },
+    {
+      "id": 15460882390,
+      "name": "stage55-source-fr-dbac69b2e1108b5ff396b6c5bfa2d5e750e1058f",
+      "sha256": "sha256:3923771384e92b281d560e77a942e20fc95a395170adbfff468bdba077635861",
+      "expired": false,
+      "bytes": 546616
+    },
+    {
+      "id": 15460762915,
+      "name": "stage55-cross-script-score-dbac69b2e1108b5ff396b6c5bfa2d5e750e1058f",
+      "sha256": "sha256:6a2434020c06241b2f5c8d794d066fc4e1381efb15e92b3662dbe39f2c50703e",
+      "expired": false,
+      "bytes": 5776
+    },
+    {
+      "id": 15460588029,
+      "name": "stage55-source-en-dbac69b2e1108b5ff396b6c5bfa2d5e750e1058f",
+      "sha256": "sha256:a248c19aa46f77dc06fadfbc057fc1203c384a6416a1264d5722d52f1540a0f8",
+      "expired": false,
+      "bytes": 810278
+    },
+    {
+      "id": 15460494810,
+      "name": "stage55-preflight-dbac69b2e1108b5ff396b6c5bfa2d5e750e1058f",
+      "sha256": "sha256:50bf90a0a1fa6d6ba29980b83bb261659570b953064f9fb57ce9a43cee4e9010",
+      "expired": false,
+      "bytes": 13508
+    },
+    {
+      "id": 15460453326,
+      "name": "stage55-source-de-dbac69b2e1108b5ff396b6c5bfa2d5e750e1058f",
+      "sha256": "sha256:a8e6cda489d9c62d4851fa709d66fcaaccb26cb6dff45b830bbf86e31194966a",
+      "expired": false,
+      "bytes": 1819585
+    },
+    {
+      "id": 15459884388,
+      "name": "stage55-finite-validation-dbac69b2e1108b5ff396b6c5bfa2d5e750e1058f",
+      "sha256": "sha256:cd19e4347e1e2aa9c6350e32e6e9130508bb4d484f9fe9bac6c65cdf0cd70c85",
+      "expired": false,
+      "bytes": 635519
+    }
+  ],
+  "development": {
+    "baseline": {
+      "working": 3,
+      "models": 21,
+      "assigned": 25,
+      "linguistic": 91,
+      "registeredAdmissible": 81,
+      "statuses": {
+        "linguistically_admissible_frequency_unconfirmed": 88,
+        "confirmed_working_membership": 3,
+        "proven_negative_membership": 48,
+        "undetermined_membership": 12
+      },
+      "frequency": {
+        "unknown": 70,
+        "confirmed": 21,
+        "not_evaluated": 60
+      },
+      "selected": 3,
+      "provisional": 3,
+      "pendingModels": 0,
+      "sourceReceipts": 23,
+      "candidateBuckets": 987,
+      "paths": 1756
+    },
+    "selected": {
+      "working": 3,
+      "models": 42,
+      "assigned": 47,
+      "linguistic": 94,
+      "registeredAdmissible": 84,
+      "statuses": {
+        "linguistically_admissible_frequency_unconfirmed": 91,
+        "confirmed_working_membership": 3,
+        "proven_negative_membership": 48,
+        "undetermined_membership": 9
+      },
+      "frequency": {
+        "unknown": 73,
+        "confirmed": 21,
+        "not_evaluated": 57
+      },
+      "selected": 0,
+      "provisional": 3,
+      "pendingModels": 41,
+      "sourceReceipts": 23,
+      "candidateBuckets": 996,
+      "paths": 1856
+    },
+    "graphOnly": {
+      "working": 3,
+      "models": 40,
+      "assigned": 44,
+      "linguistic": 94,
+      "registeredAdmissible": 84,
+      "statuses": {
+        "linguistically_admissible_frequency_unconfirmed": 91,
+        "confirmed_working_membership": 3,
+        "proven_negative_membership": 48,
+        "undetermined_membership": 9
+      },
+      "frequency": {
+        "unknown": 73,
+        "confirmed": 21,
+        "not_evaluated": 57
+      },
+      "selected": 2,
+      "provisional": 2,
+      "pendingModels": 0,
+      "sourceReceipts": 23,
+      "candidateBuckets": 996,
+      "paths": 1856
+    },
+    "withoutFormationBridge": {
+      "working": 3,
+      "models": 22,
+      "assigned": 27,
+      "linguistic": 94,
+      "registeredAdmissible": 84,
+      "statuses": {
+        "linguistically_admissible_frequency_unconfirmed": 91,
+        "confirmed_working_membership": 3,
+        "proven_negative_membership": 48,
+        "undetermined_membership": 9
+      },
+      "frequency": {
+        "unknown": 73,
+        "confirmed": 21,
+        "not_evaluated": 57
+      },
+      "selected": 3,
+      "provisional": 3,
+      "pendingModels": 0,
+      "sourceReceipts": 23,
+      "candidateBuckets": 996,
+      "paths": 1856
+    },
+    "sourceQuality": {
+      "sourcesVerified": 23,
+      "observations": 361,
+      "exactPositive": 312,
+      "foldedPositive": 346,
+      "verifiedPositive": 21,
+      "identityUnresolved": 325,
+      "coverageUnknown": 13,
+      "truncatedAbsence": 2,
+      "caseOrDiacriticOnly": 34,
+      "duplicateExactApplicable": 0,
+      "scanComparisons": 6287,
+      "indexedComparisons": 414
+    },
+    "modelControls": {
+      "cases": 60,
+      "referenceModels": 34,
+      "completeClusters": 34,
+      "falseMerge": 0,
+      "falseSplit": 0,
+      "unsupportedAssignments": 0,
+      "exactComponentMatches": 52
+    },
+    "documentary": {
+      "documentaryCases": 93,
+      "known": 88,
+      "TP": 54,
+      "FP": 0,
+      "FN": 0,
+      "explicitTN": 34,
+      "originalCarrierHits": 11,
+      "experimentalCarrierHits": 54,
+      "exactReadingRetrieval": 84,
+      "documentaryReadingPreservation": 93,
+      "correspondenceExact": 33,
+      "correspondenceTotal": 34,
+      "positiveAssignedModels": 37,
+      "positiveTotal": 54,
+      "independentGold": false
+    },
+    "oracle": {
+      "F": 900,
+      "affix": 180,
+      "ranking": 150,
+      "strictStops": 150,
+      "exhaustiveEvaluated": 6747,
+      "boundedEvaluated": 898,
+      "actualFIntervals": 94,
+      "actualPIntervals": 94,
+      "independentPointA": 0
+    },
+    "blockers": {
+      "lexical_head": 86,
+      "frequency_allocation": 73,
+      "exact_model_scope_binding_missing": 45,
+      "base_without_derivation": 2,
+      "unregistered_family": 11,
+      "linguistic_evidence": 9
+    },
+    "sourceCache": {
+      "requests": 115,
+      "reads": 52,
+      "hits": 63,
+      "bytesVerified": 849802886,
+      "retainedRows": 3053
+    }
+  },
+  "validation": {
+    "literal": {
+      "schema": "stage55-source-only-audit/1",
+      "rows": 1736,
+      "families": 28,
+      "queries": 167,
+      "publicQueries": 168,
+      "knownLabels": 0,
+      "unreviewed": 1736,
+      "carrierMatches": 1154,
+      "carrierMatchRate": 0.6647465437788018,
+      "baselineArchivedCarrierMatches": 35,
+      "stage54FiniteProbeCarrierMatches": 1154,
+      "candidatePairs": 971380,
+      "outsideWorkingObservationPairs": 970226,
+      "byLanguage": {
+        "de": {
+          "rows": 232,
+          "carrierMatches": 167,
+          "precision": null,
+          "recall": null,
+          "F1": null
+        },
+        "en": {
+          "rows": 387,
+          "carrierMatches": 314,
+          "precision": null,
+          "recall": null,
+          "F1": null
+        },
+        "es": {
+          "rows": 303,
+          "carrierMatches": 234,
+          "precision": null,
+          "recall": null,
+          "F1": null
+        },
+        "fr": {
+          "rows": 297,
+          "carrierMatches": 211,
+          "precision": null,
+          "recall": null,
+          "F1": null
+        },
+        "it": {
+          "rows": 304,
+          "carrierMatches": 228,
+          "precision": null,
+          "recall": null,
+          "F1": null
+        },
+        "ru": {
+          "rows": 213,
+          "carrierMatches": 0,
+          "precision": null,
+          "recall": null,
+          "F1": null
+        }
+      },
+      "byElementKind": {
+        "unknown": {
+          "rows": 1736,
+          "carrierMatches": 1154,
+          "precision": null,
+          "recall": null,
+          "F1": null
+        }
+      },
+      "shortElement": {
+        "rows": 754,
+        "carrierMatches": 338,
+        "precision": null,
+        "recall": null,
+        "F1": null
+      },
+      "independentTestUsed": false,
+      "precision": null,
+      "recall": null,
+      "F1": null,
+      "CI": null,
+      "p_value": null,
+      "limitations": [
+        "only literal formal channels, source spelling buckets not scoped identities",
+        "all validation references unreviewed; no inference of linguistic recall or precision",
+        "historical production and stage54 finite probe have different source scope; descriptive comparisons only"
+      ]
+    },
+    "crossScript": {
+      "schema": "stage55-source-cross-script-audit/1",
+      "rows": 1736,
+      "families": 28,
+      "queries": 167,
+      "publicQueries": 168,
+      "knownLabels": 0,
+      "unreviewed": 1736,
+      "carrierMatches": 1297,
+      "carrierMatchRate": 0.7471198156682027,
+      "baselineArchivedCarrierMatches": 35,
+      "stage54FiniteProbeCarrierMatches": 1154,
+      "candidatePairs": 988026,
+      "outsideWorkingObservationPairs": 986729,
+      "byLanguage": {
+        "de": {
+          "rows": 232,
+          "carrierMatches": 167,
+          "precision": null,
+          "recall": null,
+          "F1": null
+        },
+        "en": {
+          "rows": 387,
+          "carrierMatches": 314,
+          "precision": null,
+          "recall": null,
+          "F1": null
+        },
+        "es": {
+          "rows": 303,
+          "carrierMatches": 234,
+          "precision": null,
+          "recall": null,
+          "F1": null
+        },
+        "fr": {
+          "rows": 297,
+          "carrierMatches": 211,
+          "precision": null,
+          "recall": null,
+          "F1": null
+        },
+        "it": {
+          "rows": 304,
+          "carrierMatches": 228,
+          "precision": null,
+          "recall": null,
+          "F1": null
+        },
+        "ru": {
+          "rows": 213,
+          "carrierMatches": 143,
+          "precision": null,
+          "recall": null,
+          "F1": null
+        }
+      },
+      "byElementKind": {
+        "unknown": {
+          "rows": 1736,
+          "carrierMatches": 1297,
+          "precision": null,
+          "recall": null,
+          "F1": null
+        }
+      },
+      "shortElement": {
+        "rows": 754,
+        "carrierMatches": 388,
+        "precision": null,
+        "recall": null,
+        "F1": null
+      },
+      "independentTestUsed": false,
+      "precision": null,
+      "recall": null,
+      "F1": null,
+      "CI": null,
+      "p_value": null,
+      "limitations": [
+        "post hoc diagnostic of existing cross-script proposal table for Russian; other five languages unchanged; source spelling buckets not scoped identities; not tuning or confirmatory metrics",
+        "all validation references unreviewed; no inference of linguistic recall or precision",
+        "historical production and stage54 finite probe have different source scope; descriptive comparisons only"
+      ]
+    },
+    "independentMetrics": null,
+    "independentReviews": 0,
+    "independentGroups": 0
+  },
+  "inventory": {
+    "additionalBuckets": 9,
+    "allPriorBucketsPreserved": true,
+    "allPriorOriginLocatorsPreserved": true,
+    "baseArtifact": 15426496011,
+    "baseSHA256": "74377b278868f45d1bc0e3097bf4a7c29e2fd33660e8f33878f1d65bd14b93f3",
+    "byLanguage": {
+      "de": 442042,
+      "en": 395194,
+      "es": 236421,
+      "fr": 157461,
+      "it": 161059,
+      "ru": 47853
+    },
+    "deltaBytes": 4485120,
+    "discoverySHA256": "41a502fdc603ee38585d5e7b25ee8519a0e10150b4ada5bbe73f9e80af245d6d",
+    "independentTestUsed": false,
+    "indexSHA256": "1b31355887cedff705a71362e98bf8bd40ebb7414ba481712861c0028b439616",
+    "morphologySupplementUsed": true,
+    "newDeltaSHA256": "871bafb1febe88a62d30c977f1257b7392f3b55cc3098e1cb2afa5094f34f0ba",
+    "newOriginLocators": 2624,
+    "openVocabularyExhausted": false,
+    "priorBuckets": 1440021,
+    "priorOrigins": 1652440,
+    "productionChanged": false,
+    "schema": "stage54-inventory-overlay/1",
+    "scopedDecisions": 151,
+    "unionBuckets": 1440030,
+    "workingPreserved": 3
+  },
+  "sourceRecovery": {
+    "schema": "stage55-source-recovery/1",
+    "glemm": [
+      {
+        "id": "GLeMM:deu:defs.tsv.bz2",
+        "status": "unavailable",
+        "sha256": "c22cb69cfdf677d78e25d806079f0768b65382e5d34ce9cce26e41811fc92f54",
+        "attempts": [
+          {
+            "url": "https://src.koda.cnrs.fr/nabil.hathout.1/glemm/-/raw/395020177a96a81177582fb59664509ff015f934/GLeMM_2.0/output/deu/defs.tsv.bz2",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          },
+          {
+            "url": "https://src.koda.cnrs.fr/api/v4/projects/nabil.hathout.1%2Fglemm/repository/files/GLeMM_2.0%2Foutput%2Fdeu%2Fdefs.tsv.bz2/raw?ref=395020177a96a81177582fb59664509ff015f934",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          }
+        ]
+      },
+      {
+        "id": "GLeMM:deu:pairs.tsv.bz2",
+        "status": "unavailable",
+        "sha256": "2463ba12123fabb48542327ea241ca4bdb26a5acb1d6c864cac4e828eb7d8d40",
+        "attempts": [
+          {
+            "url": "https://src.koda.cnrs.fr/nabil.hathout.1/glemm/-/raw/395020177a96a81177582fb59664509ff015f934/GLeMM_2.0/output/deu/pairs.tsv.bz2",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          },
+          {
+            "url": "https://src.koda.cnrs.fr/api/v4/projects/nabil.hathout.1%2Fglemm/repository/files/GLeMM_2.0%2Foutput%2Fdeu%2Fpairs.tsv.bz2/raw?ref=395020177a96a81177582fb59664509ff015f934",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          }
+        ]
+      },
+      {
+        "id": "GLeMM:eng:defs.tsv.bz2",
+        "status": "unavailable",
+        "sha256": "8dc73d48dfe8f687c3686230371d0e3218719852f9e3f924cbe9bb6f8ba6a09e",
+        "attempts": [
+          {
+            "url": "https://src.koda.cnrs.fr/nabil.hathout.1/glemm/-/raw/395020177a96a81177582fb59664509ff015f934/GLeMM_2.0/output/eng/defs.tsv.bz2",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          },
+          {
+            "url": "https://src.koda.cnrs.fr/api/v4/projects/nabil.hathout.1%2Fglemm/repository/files/GLeMM_2.0%2Foutput%2Feng%2Fdefs.tsv.bz2/raw?ref=395020177a96a81177582fb59664509ff015f934",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          }
+        ]
+      },
+      {
+        "id": "GLeMM:eng:pairs.tsv.bz2",
+        "status": "unavailable",
+        "sha256": "67073ab267768413b9e407080743d4e4e2aa36fed932600fc18fcd80f35b15db",
+        "attempts": [
+          {
+            "url": "https://src.koda.cnrs.fr/nabil.hathout.1/glemm/-/raw/395020177a96a81177582fb59664509ff015f934/GLeMM_2.0/output/eng/pairs.tsv.bz2",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          },
+          {
+            "url": "https://src.koda.cnrs.fr/api/v4/projects/nabil.hathout.1%2Fglemm/repository/files/GLeMM_2.0%2Foutput%2Feng%2Fpairs.tsv.bz2/raw?ref=395020177a96a81177582fb59664509ff015f934",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          }
+        ]
+      },
+      {
+        "id": "GLeMM:esp:defs.tsv.bz2",
+        "status": "unavailable",
+        "sha256": "388e44640608d0b7ca31bf08f6f1ec30fa5517864182e75efabdeabfc5d18266",
+        "attempts": [
+          {
+            "url": "https://src.koda.cnrs.fr/nabil.hathout.1/glemm/-/raw/395020177a96a81177582fb59664509ff015f934/GLeMM_2.0/output/esp/defs.tsv.bz2",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          },
+          {
+            "url": "https://src.koda.cnrs.fr/api/v4/projects/nabil.hathout.1%2Fglemm/repository/files/GLeMM_2.0%2Foutput%2Fesp%2Fdefs.tsv.bz2/raw?ref=395020177a96a81177582fb59664509ff015f934",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          }
+        ]
+      },
+      {
+        "id": "GLeMM:esp:pairs.tsv.bz2",
+        "status": "unavailable",
+        "sha256": "033a3e8679e49d0788f39c10e7e1bc641250290a6fbae8877df0653f10b81754",
+        "attempts": [
+          {
+            "url": "https://src.koda.cnrs.fr/nabil.hathout.1/glemm/-/raw/395020177a96a81177582fb59664509ff015f934/GLeMM_2.0/output/esp/pairs.tsv.bz2",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          },
+          {
+            "url": "https://src.koda.cnrs.fr/api/v4/projects/nabil.hathout.1%2Fglemm/repository/files/GLeMM_2.0%2Foutput%2Fesp%2Fpairs.tsv.bz2/raw?ref=395020177a96a81177582fb59664509ff015f934",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          }
+        ]
+      },
+      {
+        "id": "GLeMM:fra:defs.tsv.bz2",
+        "status": "unavailable",
+        "sha256": "d18c771f78332d03c8e2717a7a140ed541462f57de3d1262e616e7c69d00a6b4",
+        "attempts": [
+          {
+            "url": "https://src.koda.cnrs.fr/nabil.hathout.1/glemm/-/raw/395020177a96a81177582fb59664509ff015f934/GLeMM_2.0/output/fra/defs.tsv.bz2",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          },
+          {
+            "url": "https://src.koda.cnrs.fr/api/v4/projects/nabil.hathout.1%2Fglemm/repository/files/GLeMM_2.0%2Foutput%2Ffra%2Fdefs.tsv.bz2/raw?ref=395020177a96a81177582fb59664509ff015f934",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          }
+        ]
+      },
+      {
+        "id": "GLeMM:fra:pairs.tsv.bz2",
+        "status": "unavailable",
+        "sha256": "d88e7d532994f6b03f09e6dc2913c7a2ae92b91749e476c54b75074a69dfc8b2",
+        "attempts": [
+          {
+            "url": "https://src.koda.cnrs.fr/nabil.hathout.1/glemm/-/raw/395020177a96a81177582fb59664509ff015f934/GLeMM_2.0/output/fra/pairs.tsv.bz2",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          },
+          {
+            "url": "https://src.koda.cnrs.fr/api/v4/projects/nabil.hathout.1%2Fglemm/repository/files/GLeMM_2.0%2Foutput%2Ffra%2Fpairs.tsv.bz2/raw?ref=395020177a96a81177582fb59664509ff015f934",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          }
+        ]
+      },
+      {
+        "id": "GLeMM:ita:defs.tsv.bz2",
+        "status": "unavailable",
+        "sha256": "be2fac7b7be3147ce004be6cf5f8a26524983c6744e669f293b36f6007e85491",
+        "attempts": [
+          {
+            "url": "https://src.koda.cnrs.fr/nabil.hathout.1/glemm/-/raw/395020177a96a81177582fb59664509ff015f934/GLeMM_2.0/output/ita/defs.tsv.bz2",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          },
+          {
+            "url": "https://src.koda.cnrs.fr/api/v4/projects/nabil.hathout.1%2Fglemm/repository/files/GLeMM_2.0%2Foutput%2Fita%2Fdefs.tsv.bz2/raw?ref=395020177a96a81177582fb59664509ff015f934",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          }
+        ]
+      },
+      {
+        "id": "GLeMM:ita:pairs.tsv.bz2",
+        "status": "unavailable",
+        "sha256": "d536c3d310f95d367ac7446f5e7fb6a16c9e49c5d14f95bbc4094cdc8abf38cc",
+        "attempts": [
+          {
+            "url": "https://src.koda.cnrs.fr/nabil.hathout.1/glemm/-/raw/395020177a96a81177582fb59664509ff015f934/GLeMM_2.0/output/ita/pairs.tsv.bz2",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          },
+          {
+            "url": "https://src.koda.cnrs.fr/api/v4/projects/nabil.hathout.1%2Fglemm/repository/files/GLeMM_2.0%2Foutput%2Fita%2Fpairs.tsv.bz2/raw?ref=395020177a96a81177582fb59664509ff015f934",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          }
+        ]
+      },
+      {
+        "id": "GLeMM:rus:defs.tsv.bz2",
+        "status": "unavailable",
+        "sha256": "45faa636451ec9021e96e3c281aafdb24eb0e03cf4d7051fbe69dc9b04da58e4",
+        "attempts": [
+          {
+            "url": "https://src.koda.cnrs.fr/nabil.hathout.1/glemm/-/raw/395020177a96a81177582fb59664509ff015f934/GLeMM_2.0/output/rus/defs.tsv.bz2",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          },
+          {
+            "url": "https://src.koda.cnrs.fr/api/v4/projects/nabil.hathout.1%2Fglemm/repository/files/GLeMM_2.0%2Foutput%2Frus%2Fdefs.tsv.bz2/raw?ref=395020177a96a81177582fb59664509ff015f934",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          }
+        ]
+      },
+      {
+        "id": "GLeMM:rus:pairs.tsv.bz2",
+        "status": "unavailable",
+        "sha256": "ceb1e57f137c808ba677dbe70115b36570a15109e8ba8e19b2b6e7a034f69f92",
+        "attempts": [
+          {
+            "url": "https://src.koda.cnrs.fr/nabil.hathout.1/glemm/-/raw/395020177a96a81177582fb59664509ff015f934/GLeMM_2.0/output/rus/pairs.tsv.bz2",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          },
+          {
+            "url": "https://src.koda.cnrs.fr/api/v4/projects/nabil.hathout.1%2Fglemm/repository/files/GLeMM_2.0%2Foutput%2Frus%2Fpairs.tsv.bz2/raw?ref=395020177a96a81177582fb59664509ff015f934",
+            "status": "unavailable",
+            "error": "curl: (52) Empty reply from server"
+          }
+        ]
+      }
+    ],
+    "verified": 0,
+    "required": 12,
+    "wiktextract": {
+      "status": "unavailable",
+      "reason": "original provided raw-byte snapshot not accessible; no verified identical mirror found"
+    },
+    "candidateChanged": false,
+    "independentTestUsed": false
+  },
+  "performance": {
+    "timings": {
+      "input49": {
+        "wallMs": 1995.894214999993,
+        "cpuMicros": 2269918,
+        "rssBefore": 70459392,
+        "rssAfter": 275025920,
+        "maxRSSKiB": 269112
+      },
+      "input53": {
+        "wallMs": 1794.4251670000085,
+        "cpuMicros": 1954568,
+        "rssBefore": 275025920,
+        "rssAfter": 319500288,
+        "maxRSSKiB": 312012
+      },
+      "frequency49_scan": {
+        "wallMs": 24147.136578999998,
+        "cpuMicros": 27334817,
+        "rssBefore": 319500288,
+        "rssAfter": 1013121024,
+        "maxRSSKiB": 1162756
+      },
+      "frequency53_scan": {
+        "wallMs": 2999.806579000011,
+        "cpuMicros": 3469515,
+        "rssBefore": 1013121024,
+        "rssAfter": 1011798016,
+        "maxRSSKiB": 1162756
+      },
+      "frequency54_indexed": {
+        "wallMs": 101.78745600000548,
+        "cpuMicros": 107736,
+        "rssBefore": 1011798016,
+        "rssAfter": 1011740672,
+        "maxRSSKiB": 1162756
+      },
+      "modelSearch49": {
+        "wallMs": 23748.957127,
+        "cpuMicros": 27072407,
+        "rssBefore": 995016704,
+        "rssAfter": 1042669568,
+        "maxRSSKiB": 1215912
+      },
+      "modelSearch54": {
+        "wallMs": 2891.954006999993,
+        "cpuMicros": 3333988,
+        "rssBefore": 1042669568,
+        "rssAfter": 1030365184,
+        "maxRSSKiB": 1215912
+      },
+      "discovery49_scan": {
+        "wallMs": 169.78719999999157,
+        "cpuMicros": 221691,
+        "rssBefore": 1030365184,
+        "rssAfter": 1030377472,
+        "maxRSSKiB": 1215912
+      },
+      "discovery54_scan": {
+        "wallMs": 174.38229900001897,
+        "cpuMicros": 196538,
+        "rssBefore": 1030377472,
+        "rssAfter": 1030643712,
+        "maxRSSKiB": 1215912
+      },
+      "discovery54_indexed": {
+        "wallMs": 130.18233599999803,
+        "cpuMicros": 174261,
+        "rssBefore": 1030643712,
+        "rssAfter": 1031000064,
+        "maxRSSKiB": 1215912
+      },
+      "registry49": {
+        "wallMs": 7.242094999994151,
+        "cpuMicros": 10514,
+        "rssBefore": 1031000064,
+        "rssAfter": 1031917568,
+        "maxRSSKiB": 1215912
+      },
+      "registry53": {
+        "wallMs": 5.073116999992635,
+        "cpuMicros": 5943,
+        "rssBefore": 1031917568,
+        "rssAfter": 1032966144,
+        "maxRSSKiB": 1215912
+      },
+      "registry54_without_formation_bridge": {
+        "wallMs": 6.1242590000038035,
+        "cpuMicros": 6840,
+        "rssBefore": 1032966144,
+        "rssAfter": 1034145792,
+        "maxRSSKiB": 1215912
+      },
+      "registry54_graph_only": {
+        "wallMs": 8.52601400000276,
+        "cpuMicros": 9131,
+        "rssBefore": 1034145792,
+        "rssAfter": 1036242944,
+        "maxRSSKiB": 1215912
+      },
+      "registry54_hybrid": {
+        "wallMs": 6.699708000000101,
+        "cpuMicros": 7484,
+        "rssBefore": 1036242944,
+        "rssAfter": 1038209024,
+        "maxRSSKiB": 1215912
+      },
+      "frontier54_indexed": {
+        "wallMs": 20.075368000019807,
+        "cpuMicros": 27112,
+        "rssBefore": 1040306176,
+        "rssAfter": 1034317824,
+        "maxRSSKiB": 1215912
+      },
+      "frontier54_exhaustive": {
+        "wallMs": 9.339240000001155,
+        "cpuMicros": 9815,
+        "rssBefore": 1034317824,
+        "rssAfter": 1037463552,
+        "maxRSSKiB": 1215912
+      }
+    },
+    "cache": {
+      "requests": 115,
+      "reads": 52,
+      "hits": 63,
+      "bytesVerified": 849802886,
+      "retainedRows": 3053
+    },
+    "lookupStats": {
+      "old": {
+        "indexRows": 0,
+        "queries": 350,
+        "comparisons": 6036
+      },
+      "scan": {
+        "indexRows": 0,
+        "queries": 361,
+        "comparisons": 6287
+      },
+      "indexed": {
+        "indexRows": 370,
+        "queries": 361,
+        "comparisons": 414
+      }
+    },
+    "modelStats": {
+      "calls": 281,
+      "hits": 86,
+      "pathCalls": 191,
+      "pathHits": 109
+    },
+    "indexBytes": 7676120,
+    "reportBytes": 250920,
+    "discoveryBytes": 4471708,
+    "maxRSSKiB": 1215912
+  },
+  "acceptance": {
+    "hardGates": [
+      {
+        "id": "G01",
+        "metric_ids": [
+          "01.01",
+          "01.03",
+          "01.05",
+          "20.05"
+        ],
+        "criterion": "100% accounted accessible records, zero silent loss/overwrites, required source-lock and availability explicit; missing required source prevents release unless explicitly approved limited scope",
+        "status": "not_met",
+        "observed": "23/23 frequency sources verified; GLeMM 0/12, original Wiktextract unavailable."
+      },
+      {
+        "id": "G02",
+        "metric_ids": [
+          "03.02",
+          "05.03",
+          "12.02",
+          "12.03",
+          "12.04",
+          "20.03"
+        ],
+        "criterion": "zero established destructive ID/confirmed membership/evidence/ban losses or unsupported head/merge/split; preserve valid multi-membership and historical crosswalk",
+        "status": "insufficient_data",
+        "observed": "3 working and 25 old model assignments retained; full cross-source identity/history not independently validated."
+      },
+      {
+        "id": "G03",
+        "metric_ids": [
+          "06.04",
+          "06.06",
+          "10.04",
+          "11.07",
+          "20.07"
+        ],
+        "criterion": "zero known unsupported confirmations, unlawful graph propagation or cross-scope reuse in audited critical controls; each confirmed claim must have traceable sufficient evidence; unverified claims cannot be labeled confirmed",
+        "status": "insufficient_data",
+        "observed": "Stored documentary checks passed; raw evidence access and independent sufficiency incomplete."
+      },
+      {
+        "id": "G04",
+        "metric_ids": [
+          "13.04",
+          "13.05",
+          "14.04",
+          "17.05",
+          "17.06",
+          "17.08"
+        ],
+        "criterion": "zero duplicate canonical models, invalid selected members, proven wrong representatives, premature stop or false finalization on exhaustive deterministic controls",
+        "status": "met_on_deterministic_controls",
+        "observed": "34/34 reused model clusters, zero duplicate samples, 150 strict-stop controls; 41 open models and no final samples."
+      },
+      {
+        "id": "G05",
+        "metric_ids": [
+          "15.02",
+          "15.03",
+          "15.05",
+          "15.06",
+          "15.07",
+          "15.08",
+          "15.09",
+          "16.02",
+          "16.03",
+          "16.06",
+          "16.07",
+          "17.04",
+          "17.07",
+          "18.02"
+        ],
+        "criterion": "all deterministic cases match independent arithmetic/status oracle; no early rounding, zero imputation, wrong route or formula",
+        "status": "insufficient_data",
+        "observed": "900 F, 180 affix, 150 ranking and 94 actual F/P interval controls; independent sense IPM and complete calculator oracle absent."
+      },
+      {
+        "id": "G06",
+        "metric_ids": [
+          "20.04"
+        ],
+        "criterion": "zero known leakage; if independence not demonstrated, no confirmatory pass",
+        "status": "not_met",
+        "observed": "0 certified independent groups, 0 independently adjudicated validation rows; no authorized custodian."
+      },
+      {
+        "id": "G07",
+        "metric_ids": [
+          "02.04",
+          "20.01",
+          "20.02",
+          "20.05",
+          "20.06"
+        ],
+        "criterion": "canonical hashes exact on deterministic replay, permutations, interruption/resume, rollback; lock prompt/responses for reproducible replay",
+        "status": "insufficient_data",
+        "observed": "Integrated and archived inventory byte-identical; unavailable raw snapshots and live-model revisions."
+      },
+      {
+        "id": "G08",
+        "metric_ids": [
+          "18.01",
+          "18.03",
+          "18.04"
+        ],
+        "criterion": "all audited integration contract tests pass, failures and uncertainty displayed explicitly; no unapproved fallback/source substitution",
+        "status": "insufficient_data",
+        "observed": "Full repository tests pass; production calculator has not been switched or compared in full."
+      },
+      {
+        "id": "G09",
+        "metric_ids": [
+          "09.09",
+          "11.05",
+          "12.06"
+        ],
+        "criterion": "no arbitrary suppression/candidate cap treated as completed search, every independently proven removed item must have documented superseding scoped decision",
+        "status": "met_on_audited_scope",
+        "observed": "No arbitrary cap or premature finalization; open vocabulary not exhausted; prior buckets retained."
+      },
+      {
+        "id": "G10",
+        "metric_ids": [
+          "20.07"
+        ],
+        "criterion": "100% required provenance fields on confirmed materialized claims; zero contradicted/unresolved decisions presented as proof; semantic sufficiency assessed separately, not by link count",
+        "status": "insufficient_data",
+        "observed": "Stored provenance verified structurally, original bytes and independent sufficiency incomplete."
+      }
+    ],
+    "quantitative": [
+      {
+        "metric": "09.01",
+        "name": "Known member discovery recall",
+        "min": 0.98,
+        "target": 0.995,
+        "per_language_type_min": 0.95,
+        "reason": "At most 2 retrieval losses per 100 known positives; target at most 1/200. No compensating FP at confirmation.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate",
+        "status": "insufficient_data_unapproved_proposal",
+        "observedIndependent": null,
+        "confidenceBound": null
+      },
+      {
+        "metric": "09.02",
+        "name": "Known representative discovery recall",
+        "min": 0.98,
+        "target": 0.995,
+        "per_language_type_min": 0.95,
+        "reason": "Missed representative can change normative decision; same loss budget.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate",
+        "status": "insufficient_data_unapproved_proposal",
+        "observedIndependent": null,
+        "confidenceBound": null
+      },
+      {
+        "metric": "09.03",
+        "name": "Known realization recall",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "At most 5 missed documented realizations per 100; target 2.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate",
+        "status": "insufficient_data_unapproved_proposal",
+        "observedIndependent": null,
+        "confidenceBound": null
+      },
+      {
+        "metric": "09.04",
+        "name": "Known allomorph recall",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "Historical and opaque realizations separately tested, not filtered by A.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate",
+        "status": "insufficient_data_unapproved_proposal",
+        "observedIndependent": null,
+        "confidenceBound": null
+      },
+      {
+        "metric": "11.01.precision",
+        "name": "Membership precision",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "At most 1 unsupported membership per 20 confirmed claims in sampled release frame; target 1/50. Critical known errors zero.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate",
+        "status": "insufficient_data_unapproved_proposal",
+        "observedIndependent": null,
+        "confidenceBound": null
+      },
+      {
+        "metric": "11.01.recall",
+        "name": "Known membership recall",
+        "min": 0.9,
+        "target": 0.95,
+        "per_language_type_min": 0.85,
+        "reason": "At most 10 known missed members per 100; target 5. True open-world recall unmeasured.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate",
+        "status": "insufficient_data_unapproved_proposal",
+        "observedIndependent": null,
+        "confidenceBound": null
+      },
+      {
+        "metric": "10.01.precision",
+        "name": "Correspondence precision",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "Wrong realization contaminates future reuse; same error budget as membership.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate",
+        "status": "insufficient_data_unapproved_proposal",
+        "observedIndependent": null,
+        "confidenceBound": null
+      },
+      {
+        "metric": "10.01.recall",
+        "name": "Known correspondence recall",
+        "min": 0.9,
+        "target": 0.95,
+        "per_language_type_min": 0.85,
+        "reason": "Do not gain precision by excluding historical variants.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate",
+        "status": "insufficient_data_unapproved_proposal",
+        "observedIndependent": null,
+        "confidenceBound": null
+      },
+      {
+        "metric": "03.01.precision",
+        "name": "Lexeme identity pair precision",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "False merges contaminate all downstream labels.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate",
+        "status": "insufficient_data_unapproved_proposal",
+        "observedIndependent": null,
+        "confidenceBound": null
+      },
+      {
+        "metric": "03.01.recall",
+        "name": "Lexeme identity pair recall",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "Fragmentation duplicates decisions/frequency.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate",
+        "status": "insufficient_data_unapproved_proposal",
+        "observedIndependent": null,
+        "confidenceBound": null
+      },
+      {
+        "metric": "04.01",
+        "name": "Sense exact admissible analysis",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "Error can change membership and scope.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate",
+        "status": "insufficient_data_unapproved_proposal",
+        "observedIndependent": null,
+        "confidenceBound": null
+      },
+      {
+        "metric": "05.02.precision",
+        "name": "Head-binding precision",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "Incorrect reusable binding propagates errors.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate",
+        "status": "insufficient_data_unapproved_proposal",
+        "observedIndependent": null,
+        "confidenceBound": null
+      },
+      {
+        "metric": "06.01.precision",
+        "name": "Typed etymological edge precision",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "Incorrect edges multiply; known invalid propagation is hard failure.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate",
+        "status": "insufficient_data_unapproved_proposal",
+        "observedIndependent": null,
+        "confidenceBound": null
+      },
+      {
+        "metric": "07.01",
+        "name": "Admissible morphology exact",
+        "min": 0.9,
+        "target": 0.95,
+        "per_language_type_min": 0.85,
+        "reason": "Explicit alternatives reduce false mismatch; missing analysis still counted.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate",
+        "status": "insufficient_data_unapproved_proposal",
+        "observedIndependent": null,
+        "confidenceBound": null
+      },
+      {
+        "metric": "08.01",
+        "name": "Verified semantic bridge decision",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "Semantic link necessary for membership, not only thematic.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate",
+        "status": "insufficient_data_unapproved_proposal",
+        "observedIndependent": null,
+        "confidenceBound": null
+      },
+      {
+        "metric": "13.01.recall",
+        "name": "Known model coverage",
+        "min": 0.9,
+        "target": 0.95,
+        "per_language_type_min": 0.85,
+        "reason": "Avoid loss of productive families/models.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate",
+        "status": "insufficient_data_unapproved_proposal",
+        "observedIndependent": null,
+        "confidenceBound": null
+      },
+      {
+        "metric": "13.02",
+        "name": "Correct model assignments",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "Wrong model changes independence and sampling.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate",
+        "status": "insufficient_data_unapproved_proposal",
+        "observedIndependent": null,
+        "confidenceBound": null
+      },
+      {
+        "metric": "13.03.precision",
+        "name": "Same-model pair precision",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "False merge hides distinct models.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate",
+        "status": "insufficient_data_unapproved_proposal",
+        "observedIndependent": null,
+        "confidenceBound": null
+      },
+      {
+        "metric": "13.03.recall",
+        "name": "Same-model pair recall",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "False split inflates evidence.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate",
+        "status": "insufficient_data_unapproved_proposal",
+        "observedIndependent": null,
+        "confidenceBound": null
+      },
+      {
+        "metric": "14.01",
+        "name": "Correct representative in independently complete determinate model",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "Wrong selection distorts P; ties/intervals outside determinate denominator disclosed.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate",
+        "status": "insufficient_data_unapproved_proposal",
+        "observedIndependent": null,
+        "confidenceBound": null
+      },
+      {
+        "metric": "17.02",
+        "name": "Recall definitely eligible top models",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "Missing strongest models impacts decision; exact deterministic selection is hard gate.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate",
+        "status": "insufficient_data_unapproved_proposal",
+        "observedIndependent": null,
+        "confidenceBound": null
+      },
+      {
+        "metric": "11.02.specificity",
+        "name": "Specificity of binary non-inclusion on representative proved-negative frame",
+        "min": 0.95,
+        "target": 0.98,
+        "per_language_type_min": 0.9,
+        "reason": "Budget <=5 false confirmations per 100 verified negative propositions, target <=2; only on declared representative negative frame, not arbitrary lexicon complement or targeted stress tests. Explicit rejection separately; abstention cannot compensate recall.",
+        "global_aggregation": [
+          "micro_or_design_weighted_where_applicable",
+          "equal_family_macro",
+          "equal_group_macro"
+        ],
+        "stratum_scope": "applicable predeclared languages and normative element types; undefined/insufficient strata do not pass; diagnostic class counts separate",
+        "status": "insufficient_data_unapproved_proposal",
+        "observedIndependent": null,
+        "confidenceBound": null
+      }
+    ],
+    "quantitativeApproved": false,
+    "statistics": {
+      "alpha": 0.05,
+      "power": 0.8,
+      "bootstrap_replicates": 10000,
+      "permutation_monte_carlo_replicates": 100000,
+      "seed": "interal-stage-3.3-eval-v1",
+      "primary_independent_unit": "connected_group_id",
+      "confirmatory_multiplicity": "Holm over frozen primary comparisons; Bonferroni simultaneous one-sided bounds for all preregistered acceptance gates including language/type; exploratory families labeled separately",
+      "primary_endpoints": [
+        "11.01.precision",
+        "11.01.recall",
+        "13.02"
+      ],
+      "minimum_practical_improvement_absolute": 0.02,
+      "noninferiority_global_margin": 0.01,
+      "noninferiority_stratum_margin": 0.02,
+      "interpretation": "Proposed 2 fewer errors/misses per 100 is practically material; max 1 additional per 100 globally or 2 per 100 stratum for non-primary endpoints, only with bound excluding larger loss and no critical regression. User approval required. Not a data-derived threshold.",
+      "ties": "paired sign test on nonzero independent group differences only; report ties and magnitude; no lexeme-level pseudo-replication",
+      "sampling_design": "closed frames exact census; stratified probability design HT totals and design-based variance; group bootstrap for future-group generalization only if sampling design supports; no inferential CI on purposeful diagnostics",
+      "small_sample": "null/blocked when sampling assumptions unmet, degenerate bootstrap, too few independent units for defensible bound; never use zero estimated variance to certify 100% risk-free",
+      "sensitivity": "leave-one-group-out, group-size concentration, source tier, difficult classes, uncertainty scenarios; all same seeds and frames"
+    },
+    "confidenceIntervals": null,
+    "pValues": null,
+    "reason": "No independent adjudicated observations; no statistical inference on reused diagnostic frames."
+  },
+  "stage5Complete": false,
+  "scientificAcceptance": false,
+  "independentTestUsed": false,
+  "productionChanged": false,
+  "releaseAuthorized": false,
+  "remainingRequirements": [
+    "Recover exact source bytes or obtain explicit approval of separately versioned limited scope; no substitute sources.",
+    "Independent review of validation 28 families/21 groups; separate custodian and new sealed group-based test.",
+    "Explicit prior approval of quantitative criteria before confirmatory test; never retroactively certify.",
+    "Complete lexical screens and normative scope, exact head/frequency/model evidence, empirical A.",
+    "Resume engineering on permitted development data; no production switch or independent test until gates permit."
+  ],
+  "localDetailedReportSHA256": "4ef8988c1656f04a0fb6fc20c25876bb75bbb2e38c53ed6f532ade632b5ccc5d"
+}

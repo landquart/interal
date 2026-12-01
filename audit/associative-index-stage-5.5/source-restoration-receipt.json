@@ -1,0 +1,93 @@
+{
+  "schema": "interal-stage55-source-restoration/1",
+  "date": "2026-12-01",
+  "frozenCandidateSHA": "1a9d213a1dc1593e72a3f4901a0eb22bbfef79bd",
+  "verifiedAuditSHA": "3096c4ef6aca796299d18edbafb76ccd44f0239d",
+  "scope": "Local original-byte replay from the three owner-supplied archives. Source discovery and native locator verification only; no new membership, model, or independent-test label.",
+  "inputs": {
+    "glemm": {
+      "sha256": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40",
+      "bytes": 32323184,
+      "revision": "395020177a96a81177582fb59664509ff015f934",
+      "verifiedFiles": 12,
+      "physicalRows": 2802615,
+      "archivedQuerySHA256": "ee6b307b2b9142cb79654d788654f3eb06def2605260d862977464df11a6294e",
+      "cases": 106,
+      "casesWithCandidates": 96,
+      "selectedRecords": 3606,
+      "sourceObservations": 7212,
+      "locatorDigest": "58f2ace8772a6856fcff493418b611ac9e858cada1d9f2a5c42e45031b7d4b88",
+      "fullLocatorFileSHA256": "040084e7c79dee947e301e130cb8be4cc87717a1b1303db891ec6b04fc236a5e",
+      "priorLocatorHashesMatch": true,
+      "reportSHA256": "e802e9cb3593e719d11b25750a3b49b49b0fb5d88bbcbb4f4b3384ba73e59d3a"
+    },
+    "wiktextractRu": {
+      "sha256": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+      "bytes": 285783049,
+      "physicalRows": 2737018,
+      "counts": {
+        "de": 95123,
+        "en": 72487,
+        "es": 16677,
+        "fr": 33244,
+        "it": 17569,
+        "ru": 490093
+      },
+      "redirectsOrOther": 2011825,
+      "priorCountsMatch": true,
+      "developmentDistinctSpellings": 141,
+      "developmentSpellingsWithSource": 116,
+      "developmentMatchedArticles": 145,
+      "refs": 39,
+      "hashMatches": 39,
+      "exactLemmaLanguage": 39,
+      "senseSlotsExist": 39,
+      "uniqueNativeRows": 16,
+      "reportSHA256": "a0c67b5dcba85c5ac2e81acfc5015867c4a222d22d62e3e929a14e3b664478fc"
+    },
+    "wiktextractDe": {
+      "sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+      "bytes": 312173123,
+      "physicalRows": 1344153,
+      "counts": {
+        "de": 1023951,
+        "en": 70914,
+        "es": 6958,
+        "fr": 13452,
+        "it": 17914,
+        "ru": 3775
+      },
+      "otherOrRedirect": 207189,
+      "uncompressedSHA256": "3dfbaec631e5eee6e70587c02587474949920a3dbf10f1545c86f026d93f7af0",
+      "cases": 106,
+      "casesWithCandidates": 58,
+      "selectedRecords": 70,
+      "selectedSenses": 166,
+      "reportSHA256": "379dcb23d24550dae3e7b25735f78d26fe086807019cb9c9119f1f8926715475",
+      "priorReportByteEqual": true,
+      "refs": 8,
+      "hashMatches": 8,
+      "exactLemmaLanguage": 8,
+      "senseSlotsExist": 8
+    }
+  },
+  "frozenDecisionEvidence": {
+    "artifactId": 15461262427,
+    "sha256": "8947e4c85dae4095066614d02023606b751014685c363050fd3521f10e4e685d",
+    "decisionCount": 151,
+    "nativeRawReferences": 47,
+    "rawReferencesMatched": 47,
+    "interpretation": "Exact raw records, language/lemma and sense slots verified. Does not independently validate semantic/historical interpretation or supply missing IPM/head/model."
+  },
+  "localReplayCodeSHA256": {
+    "replay_sources_py": "c8b686615a3f7b0091e9504eb894d318497c2718834a13715a8e2e7af8fad274",
+    "replay_german_py": "d6e3a2802fac91849b973b32a2bf2630c6fbdbeacb6a1c57daa7f3631df53bf1"
+  },
+  "correction": "The second Wiktextract snapshot is not a substitute: it is the separately pinned German edition used by stage 4.4 and eight raw references in the frozen index. Both editions verified.",
+  "sourceAvailability": "These three exact archives available locally and verified; not persisted in GitHub or injected into hosted CI. Historical larger Kaikki and original methodology bytes not recovered here; no claim complete G01 or full integrated rebuild.",
+  "automaticallyPromoted": 0,
+  "independentTestUsed": false,
+  "scienceAccepted": false,
+  "stage5Complete": false,
+  "productionChanged": false
+}
