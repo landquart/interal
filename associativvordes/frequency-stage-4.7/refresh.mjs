@@ -5,7 +5,7 @@ import { affixAcceptance, affixSupport, rankRootModels, selectRepresentatives } 
 import { prepareFrequency } from './engine.mjs';
 import { sha256 } from './sources.mjs';
 
-export async function refreshFrequency({ linguistic, lock, attestations = [], directory, previous, modelAssignments = previous?.modelAssignments ?? [] }) {
+export async function refreshFrequency({ linguistic, lock, attestations = [], directory, matchMode = 'scan', lookupStats, sourceLoader, previous, modelAssignments = previous?.modelAssignments ?? [] }) {
   const identity = sha256(stable(linguistic));
   if (previous && (previous.schema !== 'interal-frequency-refresh/1' || previous.linguisticSHA256 !== identity)) {
     throw new Error('Refresh requires the same verified linguistic decisions');
@@ -18,7 +18,7 @@ export async function refreshFrequency({ linguistic, lock, attestations = [], di
     !['root', 'preposition', 'affix'].includes(row.kind))) throw new Error('Invalid scoped model assignments');
   const { receipts, lookup } = await prepareFrequency({
     lock, queries: eligible.map(row => ({ ...row.scope, ...(row.identity?.pos ? { pos: row.identity.pos } : {}) })),
-    attestations, directory
+    attestations, directory, matchMode, lookupStats, sourceLoader
   });
   const decisions = linguistic.map(row => {
     const frequency = lookup(row.scope);

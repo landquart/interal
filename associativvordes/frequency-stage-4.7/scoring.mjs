@@ -14,12 +14,14 @@ const nominal = ([lo, hi]) => lo === hi ? lo : null;
 export function scoreSources(sources, observations) {
   const groups = new Map();
   const bySource = new Map(observations.map(row => [row.sourceId, row]));
-  if (bySource.size !== observations.length || bySource.size !== sources.length ||
+  if (new Set(sources.map(source=>source.id)).size!==sources.length || sources.some(source=>!Object.hasOwn(BASE_CATEGORY_WEIGHTS,source.category)) ||
+    bySource.size !== observations.length || bySource.size !== sources.length ||
     sources.some(source => !bySource.has(source.id)) || new Set(sources.map(source => source.language)).size > 1) {
     throw new Error('Exactly one observation per approved source in one language is required');
   }
   for (const { id, category } of sources) {
     const row = bySource.get(id);
+    if(!Array.isArray(row.ipm)||row.ipm.length!==2)throw Error('IPM interval must have two endpoints');
     const [lo, hi] = row.ipm;
     if (!validIpm(lo) || (hi !== null && (!validIpm(hi) || hi < lo))) throw new Error('Invalid IPM bounds');
     const group = groups.get(category) ?? [];

@@ -9,13 +9,14 @@ const roles = new Set(['prefix', 'suffix', 'component', 'verbalization']);
 const order = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 const unique = values => [...new Set(values)].sort(order);
 
-export function compileModelClassifier({ historical, supplement, components, marks }) {
+export function compileModelClassifier({ historical, supplement, components, marks, pathResolver }) {
   const graph = compileGraph({
     nodes: [...historical.nodes, ...(supplement.nodes ?? [])],
     edges: [...historical.edges, ...(supplement.edges ?? [])],
     evidence: [...historical.evidence, ...(supplement.evidence ?? [])],
     analyses: [...(historical.analyses ?? []), ...(supplement.analyses ?? [])]
   });
+  const findPaths=pathResolver?pathResolver(graph):q=>graph.paths(q);
   const nodes = new Map(graph.snapshot().nodes.map(row => [row.id, row]));
   const relations = new Map(graph.relations().map(row => [row.id, row]));
   const firstComponents = new Map();
@@ -42,12 +43,13 @@ export function compileModelClassifier({ historical, supplement, components, mar
   function inferDocumentedAffix(edge, request) {
     // Surface affixes supplied by the reviewed 4.3 edge are the only
     // automatic alias lookup. A substring in the target supplies no evidence.
-    const options = Object.entries(edge.surfaceAffixes ?? {}).flatMap(([kind, forms]) =>
+    const options = Object.entries(edge.surfaceAffixes ?? {}).filter(([kind])=>['prefixes','suffixes'].includes(kind)).flatMap(([kind, forms]) =>
       forms.flatMap(form => [...firstComponents.values()].filter(component =>
         component.language === request.language && component.role === (kind === 'prefixes' ? 'prefix' : 'suffix') &&
         component.elements?.includes(request.element) && [component.form, ...(component.aliases ?? [])].includes(form))));
-    if (options.length !== 1) return null;
-    const [component] = options;
+    const distinct=new Map(options.map(component=>[component.id,component]));
+    if (distinct.size !== 1) return null;
+    const [component] = distinct.values();
     return { component: component.id, evidence: edge.evidence,
       independentPrefix: component.role === 'prefix' && edge.formation === 'prefixal' };
   }
@@ -92,7 +94,7 @@ export function compileModelClassifier({ historical, supplement, components, mar
         alternatives.push({ anchor, target, component: null, complete: false, chain: [], evidence: [], reason: 'base_without_derivation' });
         continue;
       }
-      const paths = graph.paths({ from: anchor, to: target });
+      const paths = findPaths({ from: anchor, to: target });
       for (const path of paths.paths) alternatives.push({ anchor, target, ...analyzePath(path, request, approach) });
       const relevant = new Set([anchor, target, ...alternatives.filter(row => row.anchor === anchor && row.target === target)
         .flatMap(row => row.chain.flatMap(step => [step.from, step.to]))]);
@@ -141,7 +143,7 @@ export function compileModelClassifier({ historical, supplement, components, mar
     // Multiple anchor/target combinations retain all documented paths.
     // Disconnected combinations do not assert alternative historical analyses.
     const routes = start.flatMap(anchor => end.filter(target => nodes.get(target).form === lemma &&
-      (target === anchor || graph.paths({ from: anchor, to: target }).paths.length)).map(target => ({ anchor, target })));
+      (target === anchor || findPaths({ from: anchor, to: target }).paths.length)).map(target => ({ anchor, target })));
     return routes.length ? { familyId, elementId, element: element.form, kind: element.elementKind,
       language, lemma, nationalForm, routes } : null;
   }
