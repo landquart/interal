@@ -1,0 +1,63 @@
+name: Stage 6.1 German recovery receipt audit
+on:
+  push:
+    branches:
+      - audit/associative-index-stage-6.1-20261201
+    paths:
+      - 'associativvordes/scaling-stage-6.1/extend_de.py'
+      - 'associativvordes/scaling-stage-6.1/wiki_derived_search_de.py'
+      - 'associativvordes/scaling-stage-6.1/german-recovery-receipt.json'
+      - '.github/workflows/stage61-german-audit.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: associativvordes/scaling-stage-6.1
+      - run: |
+          cd associativvordes/scaling-stage-6.1
+          python -m py_compile extend_de.py wiki_derived_search_de.py
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          r=json.loads(Path('german-recovery-receipt.json').read_text())
+          assert hashlib.sha256(Path('extend_de.py').read_bytes()).hexdigest()==r['dual']['codeSHA256']
+          assert hashlib.sha256(Path('wiki_derived_search_de.py').read_bytes()).hexdigest()==r['search']['codeSHA256']
+          g=r['germanIndex']; assert sum(v[0] for v in g['byLanguage'].values())==g['controlLanguageRecords']
+          assert sum(v[1] for v in g['byLanguage'].values())==g['controlLanguageSenseSlots']
+          assert sum(v[2] for v in g['byLanguage'].values())==r['search']['derivedSlots']==232084
+          assert g['controlLanguageRecords']+g['otherOrRedirect']==g['sourceRows']==1344153
+          for key in ('dual','search'):
+              vals=r[key]['coverage' if key=='dual' else 'byLanguage']
+              assert [sum(v[i] for l,v in vals.items() if l!='total') for i in range(len(vals['total']))]==vals['total']
+          assert r['dual']['coverage']['total']==[9442,4413,2463,4831,6190,58,7488]
+          assert r['search']['byLanguage']['total']==[5992,4631,4644,4666,4677]
+          assert r['dual']['tests']['scopeSpilloverNegativeControls']==120
+          assert r['dual']['ownerDecisionsBound']=={'exclude':5,'include':3}
+          assert not r['scientificAcceptance'] and not r['stage61Complete']
+          PY
+      - name: Replay exact German source status and verify archived index
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15495973883/zip" > status.zip
+          echo 'b7676d87453f88af89f0880bf73e15f48352ef4559d2825aa046941c11a33136  status.zip' | sha256sum -c
+          unzip -p status.zip | grep -Fx 'status=exact_pin_recovered'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15495953939/zip" > index.zip
+          echo 'ee405322b049a9e07e0ff440090c768c7288e06fe0c7eb390bd19717927f2a4d  index.zip' | sha256sum -c
+          unzip -q index.zip -d wiki-de
+          echo 'fdccc66b57f9c5b043ec0e1c44fca11028b11fed46b841403bc016466a197443  wiki-de/wiktextract.sqlite' | sha256sum -c
+          python - <<'PY'
+          import sqlite3
+          with sqlite3.connect('wiki-de/wiktextract.sqlite') as d:
+              assert d.execute('pragma integrity_check').fetchall()==[('ok',)]
+              assert d.execute('select count(*) from record').fetchone()[0]==1136964
+              assert d.execute('select sum(sense_slots) from record').fetchone()[0]==3376795
+              assert d.execute('select count(*) from link').fetchone()[0]==2884
+          PY

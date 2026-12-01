@@ -1,0 +1,287 @@
+{
+  "schema": "stage61-german-recovery-and-dual-reading-receipt/1",
+  "baseline": "843b07329034a818e8d9bc5bec877ea2e73e6c3a",
+  "sourceRecovery": {
+    "url": "https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz",
+    "run": 46665649748,
+    "archiveSHA256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+    "archiveBytes": 312173123,
+    "originalArtifact": {
+      "id": 15495619991,
+      "sha256": "1cd22c632dbbb96742fa1e93370eb5717bb6c04acf0c63bde93693e5fba805b6"
+    },
+    "indexArtifact": {
+      "id": 15495953939,
+      "sha256": "ee405322b049a9e07e0ff440090c768c7288e06fe0c7eb390bd19717927f2a4d"
+    },
+    "statusArtifact": {
+      "id": 15495973883,
+      "sha256": "b7676d87453f88af89f0880bf73e15f48352ef4559d2825aa046941c11a33136"
+    },
+    "hostedJob": "success",
+    "rawAndIndexPinsVerifiedLocally": true,
+    "kaikkiHistorical": {
+      "status": "exact_historical_cache_unavailable",
+      "statusArtifact": 15495019555,
+      "statusArtifactSHA256": "56d6031a9fa47c4eda2c01b9949a1ca6a5dae7fedde555f715700f7fedeef0ac",
+      "noSubstitute": true
+    }
+  },
+  "germanIndex": {
+    "databaseSHA256": "fdccc66b57f9c5b043ec0e1c44fca11028b11fed46b841403bc016466a197443",
+    "bytes": 181297152,
+    "sourceRows": 1344153,
+    "otherOrRedirect": 207189,
+    "controlLanguageRecords": 1136964,
+    "controlLanguageSenseSlots": 3376795,
+    "matchedRaw": 2529,
+    "candidateLinks": 2884,
+    "coveredCandidateOccurrences": 2463,
+    "byLanguageColumns": [
+      "records",
+      "senseSlots",
+      "derivedSlots",
+      "spellingPOSCarriers",
+      "matchedCandidates"
+    ],
+    "byLanguage": {
+      "de": [
+        1023951,
+        3236841,
+        212295,
+        996602,
+        932
+      ],
+      "en": [
+        70914,
+        80109,
+        11279,
+        57804,
+        661
+      ],
+      "es": [
+        6958,
+        9458,
+        1232,
+        6890,
+        126
+      ],
+      "fr": [
+        13452,
+        16928,
+        1967,
+        13152,
+        407
+      ],
+      "it": [
+        17914,
+        28469,
+        1682,
+        17653,
+        310
+      ],
+      "ru": [
+        3775,
+        4990,
+        3629,
+        3740,
+        27
+      ]
+    },
+    "wallSeconds": 41.543800712,
+    "peakRSSKiB": 120660
+  },
+  "dual": {
+    "codeSHA256": "f813296f2bb081bce1efc1b32a71f9bfb64b744bf59008bd48ff6629413c36c7",
+    "databaseSHA256": "15cc7e662b8125ca14619ecb7b497269f7e4ceea7ddc3dce1ce195c7eb7181db",
+    "bytes": 62873600,
+    "counts": {
+      "all_candidate_reading": 16943,
+      "all_owner_reading": 24,
+      "all_reading": 14571,
+      "de_article": 2534,
+      "de_candidate_reading": 6129,
+      "de_evidence": 93570,
+      "de_owner_reading": 11,
+      "de_reading": 5327,
+      "de_zero_senses": 0
+    },
+    "coverageColumns": [
+      "candidates",
+      "ru_wiki",
+      "de_wiki",
+      "either_wiki",
+      "glemm",
+      "vasmer",
+      "any_source"
+    ],
+    "coverage": {
+      "de": [
+        1112,
+        793,
+        932,
+        951,
+        250,
+        0,
+        981
+      ],
+      "en": [
+        3960,
+        1473,
+        661,
+        1560,
+        2609,
+        0,
+        2819
+      ],
+      "es": [
+        1182,
+        469,
+        126,
+        500,
+        805,
+        0,
+        923
+      ],
+      "fr": [
+        1831,
+        996,
+        407,
+        1062,
+        1590,
+        0,
+        1703
+      ],
+      "it": [
+        974,
+        369,
+        310,
+        445,
+        676,
+        0,
+        748
+      ],
+      "ru": [
+        383,
+        313,
+        27,
+        313,
+        260,
+        58,
+        314
+      ],
+      "total": [
+        9442,
+        4413,
+        2463,
+        4831,
+        6190,
+        58,
+        7488
+      ]
+    },
+    "ownerStatuses": {
+      "bound_native_reading": 8,
+      "scope_unaligned": 8
+    },
+    "ownerDecisionsBound": {
+      "exclude": 5,
+      "include": 3
+    },
+    "tests": {
+      "ruTablesBidirectionallyIdentical": true,
+      "allDeCandidateLinksPreserved": true,
+      "scopeSpilloverNegativeControls": 120,
+      "alternativeReadingsNotAdjudicated": 16,
+      "foreignKeyErrors": 0,
+      "cleanByteEquality": true
+    },
+    "wallSeconds": 2.500743760000205,
+    "peakRSSKiB": 167932,
+    "repeatSeconds": 0.6982282409999243,
+    "initialFailure": "elapsed-time variable shadowed by target meaning; fixed before successful measurements, failed checkpoint retained"
+  },
+  "search": {
+    "codeSHA256": "23a4aaf83ceb58ce7bab23821ab6120c19615ad801243f650224b1fa1a80ca33",
+    "databaseSHA256": "06c629a25c0a69bc60f16ab5e1077235fa3340130cb1638adc04fb28ccaa1c56",
+    "bytes": 30879744,
+    "derivedSlots": 232084,
+    "derivedPairs": 75926,
+    "proposalPairs": 278757,
+    "nonwordOrCrossLanguageSlots": 0,
+    "wallSeconds": 29.09202097799971,
+    "peakRSSKiB": 450188,
+    "scope": "same frozen 75 working-register headings; diagnostic spelling retrieval only, no member labels used for proposal generation",
+    "columns": [
+      "reference",
+      "frequency_plus_etymdb",
+      "with_RU_wiki",
+      "with_DE_wiki",
+      "with_both"
+    ],
+    "byLanguage": {
+      "en": [
+        1215,
+        1088,
+        1088,
+        1093,
+        1093
+      ],
+      "de": [
+        832,
+        670,
+        672,
+        695,
+        695
+      ],
+      "fr": [
+        1046,
+        865,
+        865,
+        867,
+        867
+      ],
+      "es": [
+        1035,
+        775,
+        776,
+        777,
+        778
+      ],
+      "it": [
+        1030,
+        773,
+        773,
+        773,
+        773
+      ],
+      "ru": [
+        834,
+        460,
+        470,
+        461,
+        471
+      ],
+      "total": [
+        5992,
+        4631,
+        4644,
+        4666,
+        4677
+      ]
+    },
+    "otherChannelsNotCombined": "Earlier GLeMM closure diagnostics use different baseline; do not claim new overall 5032+33 without exact per-carrier union."
+  },
+  "stage61Complete": false,
+  "nextStage62Ready": false,
+  "scientificAcceptance": false,
+  "independentMetrics": null,
+  "normativeDenominator": null,
+  "productionChanged": false,
+  "limitations": [
+    "All three owner-supplied archives recovered exactly (GLeMM, RU and DE Wiktextract). Historical full Kaikki snapshot is still missing, confirmed cache miss. Hosted original retained as Actions artifact, which expires.",
+    "The two-edition source sense slots are not canonical cross-edition sense identities. Eight owner decisions are bound, eight remain preserved but lack exact native reading scope; no owner re-review.",
+    "The additional source search does not certify membership, models or frequency at sense level.",
+    "Missing complete potential normative scope and independent scientific evaluation prevent stage 6.1 acceptance."
+  ]
+}
