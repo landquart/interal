@@ -1,0 +1,48 @@
+name: Stage 6.1 pinned artifact audit
+on:
+  push:
+    branches:
+      - audit/associative-index-stage-6.1-20261201
+    paths:
+      - 'associativvordes/scaling-stage-6.1/verify_native_artifacts.py'
+      - 'associativvordes/scaling-stage-6.1/experiment-gate.json'
+      - '.github/workflows/stage61-pinned-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: associativvordes/scaling-stage-6.1
+      - name: Fetch exact real-data archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/archives"
+          for id in 15479381145 15477339867 15479277879 15479231929 15479096854 15478532943 15478272781 15477338731 15479775084; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/archives/github-actions-artifact-$id.zip"
+          done
+      - name: Verify published code and run the real-data audit
+        run: |
+          set -euo pipefail
+          cd associativvordes/scaling-stage-6.1
+          python -m py_compile evidence_join_projected.py component_search.py stem_search.py integrate_experiment.py verify_native_artifacts.py
+          python - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          j=json.loads(Path('experiment-gate.json').read_text())
+          for name,expected in j['verifiedLocalCodeGitBlobs'].items():
+              assert subprocess.check_output(['git','hash-object',name],text=True).strip()==expected,name
+          assert j['scienceAccepted'] is False and j['stage61Complete'] is False
+          PY
+          python verify_native_artifacts.py "$RUNNER_TEMP/archives" | tee "$RUNNER_TEMP/verified-receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage61-pinned-audit-${{ github.sha }}
+          path: ${{ runner.temp }}/verified-receipt.json

@@ -1,0 +1,449 @@
+{
+  "schema": "stage61-measured-experiment-gate/1",
+  "date": "2026-12-01",
+  "algorithmBaseline": "1a9d213a1dc1593e72a3f4901a0eb22bbfef79bd",
+  "manualStage55ReviewComplete": true,
+  "stage61Complete": false,
+  "scienceAccepted": false,
+  "productionChanged": false,
+  "decision": "blocked: source-native proposal experiment executed, full normative-space experiment not accepted",
+  "verifiedLocalCodeGitBlobs": {
+    "evidence_join_projected.py": "1c48e9073023e1ff1c3858b194c395d2bd4a85fc",
+    "component_search.py": "0cccd8360e16cf14186007b73ab2a2fe07842b82",
+    "stem_search.py": "b512487402e7eee0a7d64d50fd7b51040aeb20b9",
+    "integrate_experiment.py": "8d151009bb6a97a1da5f4d57287e51ff5c550dd1",
+    "verify_native_artifacts.py": "0b6e6b967ec27b934963bad4a4a720acffbce920"
+  },
+  "priorCI": [
+    {
+      "sha": "7c6b29cca646802c1ee90ad6b57c9041117b30b7",
+      "run": 46625904211,
+      "conclusion": "success"
+    },
+    {
+      "sha": "cf2bd7eedebdcf12710d921f2fbf4dea9a52066e",
+      "run": 46629352491,
+      "conclusion": "success"
+    },
+    {
+      "sha": "ac4f92cdce661a192a808e6312e68ad3a9d39bc9",
+      "run": 46630035558,
+      "conclusion": "success"
+    },
+    {
+      "sha": "8f789d6b5f0602db872f2668222377ef6c3d897d",
+      "run": 46631373134,
+      "conclusion": "success"
+    },
+    {
+      "sha": "8f789d6b5f0602db872f2668222377ef6c3d897d",
+      "run": 46631373109,
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15479381145,
+      "sha256": "08dca8141470d76f45c09aa6e9bc94a20d31e242aa6bcfc8bcabfc7a88e08a03",
+      "scope": "native anchors"
+    },
+    {
+      "id": 15477339867,
+      "sha256": "69f7dbc1173ecbcdd2024bd314b0697d9b3205b910852a9b3989fb30bbf91649",
+      "scope": "source graph and Vasmer"
+    },
+    {
+      "id": 15479277879,
+      "sha256": "0d2d54f7183454ca15d070b436c998d66bb658728b5ba16c21db8fca8574af79",
+      "scope": "de"
+    },
+    {
+      "id": 15479231929,
+      "sha256": "cf31c8fd28500ffc4a6e632871996817222b1dea0661ea11eaf3b843247e2655",
+      "scope": "es"
+    },
+    {
+      "id": 15479096854,
+      "sha256": "daf691d15fc11a6026e60e28f057a8a8f32de9ba592b9fea11cd0f32703619a3",
+      "scope": "it"
+    },
+    {
+      "id": 15478532943,
+      "sha256": "2a9c1e9310bc1a95d4096eb9f680d459d62bde2bb84c05279169fc2f2ed71ffd",
+      "scope": "fr"
+    },
+    {
+      "id": 15478272781,
+      "sha256": "29de5239eb34704a2293360b780bd4bf50d99d3a8291f8f96bf38921adfe10e1",
+      "scope": "en"
+    },
+    {
+      "id": 15477338731,
+      "sha256": "27dc173a1381d72139cc05a124035e7d321f81e918869b498fb7859fed95ede6",
+      "scope": "ru"
+    },
+    {
+      "id": 15479775084,
+      "sha256": "a054a5a725111b0fb9d7f69e1966da68298a964c793c3e67adbca52248589b60",
+      "scope": "ru source projection"
+    }
+  ],
+  "sourceCensus": {
+    "etymdb": {
+      "verifiedNativeValues": 1885106,
+      "groups": 79711,
+      "nativeRelations": 724906,
+      "relationTypes": {
+        "der": 64581,
+        "inh": 327533,
+        "cog": 155933,
+        "bor": 96144,
+        "der(s)": 39658,
+        "cmpd+bor": 40743,
+        "der(p)": 314
+      },
+      "controlSourceValues": {
+        "en": 911086,
+        "de": 27009,
+        "fr": 34488,
+        "es": 22213,
+        "it": 31295,
+        "ru": 24187
+      },
+      "unresolvedEndpoints": 0
+    },
+    "glemm": {
+      "verifiedRows": 2802615,
+      "files": 12,
+      "distinctSpellingPOSCarriers": 935814,
+      "byLanguage": {
+        "en": 335917,
+        "de": 63275,
+        "fr": 123861,
+        "es": 43270,
+        "it": 71260,
+        "ru": 298231
+      },
+      "carriersAreNotCanonicalLexemes": true
+    },
+    "vasmer": {
+      "verifiedArticles": 18279,
+      "retainedArticles": 63,
+      "links": 66
+    },
+    "frequency": {
+      "verifiedSources": 23,
+      "rows": 8250110,
+      "bytes": 375014198
+    },
+    "wiktextract": {
+      "status": "historical census only: exact raw-byte access unavailable",
+      "ru": {
+        "sha256": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+        "bytes": 285783049,
+        "physicalRows": 2737018,
+        "controlSenseSlots": {
+          "de": 119834,
+          "en": 104902,
+          "es": 21464,
+          "fr": 43592,
+          "it": 21578,
+          "ru": 587291
+        }
+      },
+      "de": {
+        "sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+        "bytes": 312173123,
+        "physicalRows": 1344153,
+        "controlSenseSlots": {
+          "de": 3236841,
+          "en": 80109,
+          "es": 9458,
+          "fr": 16928,
+          "it": 28469,
+          "ru": 4990
+        }
+      }
+    },
+    "globalUniqueLexemes": null,
+    "globalUniqueSenses": null,
+    "globalLexicalHeads": null,
+    "globalNormativeElementDenominator": null
+  },
+  "proposals": {
+    "unit": "source-native EtymDB parent anchor reaching a control-language value",
+    "denominator": 219619,
+    "seed": "interal-61-native-v1",
+    "selected": 2197,
+    "fraction": 0.010003688205483132,
+    "prefixes": {
+      "1": {
+        "units": 2197,
+        "sha256": "2a237ef5206e90e96e0b8be6124261a6c7db4914a90fd8d5c1b27c5f9965e6c0"
+      },
+      "5": {
+        "units": 10981,
+        "sha256": "8f7f626837894fc9ddc2546f22ceac8b2f4c618376998bf02dc5934f2ad5ac0e"
+      },
+      "25": {
+        "units": 54905,
+        "sha256": "5095e1ee54276f173dda1b4132b17b11ab395ec349bd8fb823a74cf4a9d8b9de"
+      },
+      "100": {
+        "units": 219619,
+        "sha256": "c3b4095452183a79deff2f88230f3593728764fa0b455f340a38e0dd6d5e23d5"
+      }
+    },
+    "prefixesAreNotNormativeStage62Approval": true,
+    "counts": {
+      "anchor": 219619,
+      "completed": 2197,
+      "candidate": 9442,
+      "evidence": 15041,
+      "glemm_observation": 105244,
+      "glemm_link": 134931,
+      "vasmer_article": 63,
+      "vasmer_link": 66,
+      "profile": 9825,
+      "source_catalog": 23,
+      "source_observation": 38742,
+      "pipeline_state": 9442
+    },
+    "distinctNativeCandidateIds": 8327,
+    "nonemptyGlossOccurrences": 4769,
+    "confirmedMemberships": 0,
+    "conditionalFProfilesRechecked": 9825,
+    "sourceDatabasePins": {
+      "native": "f1b58c4d74561eadf8128a7f86b9a4dbf09ff110ab334724c16bb633e0b0b104",
+      "cross": "1f94ca35ed23c164304298cd3f6a594d0d7869de9e97f21a12e7722db716628e",
+      "graph": "5bf9a0a39f672f9fb4e6c2dc6b17671d11bc4787dbfa6288246ee52dbb861629"
+    },
+    "integratedDatabase": {
+      "bytes": 114720768,
+      "sha256": "b51e401962a18b6b6823ed2018a1e37d51f995e146b1d47cde22bce530181568",
+      "storage": "local verified SQLite; regenerate from exact pinned sources and artifacts; binary not committed to git",
+      "seconds": 3.34942288,
+      "peakRSSKiB": 189444
+    },
+    "russianSourceProjection": {
+      "candidates": 383,
+      "withFrequencyRows": 301,
+      "sourceObservations": 817,
+      "withGlemmEvidence": 260,
+      "withVasmerEvidence": 58
+    }
+  },
+  "diagnostic": {
+    "reference": "Interal_180_etap02_reestr_review13.docx, working registry not independent gold; 75 differing headings, 105 overlapping headings against etalon",
+    "registerSHA256": "5ee25321c63f078effe948b4fb991586ef7c46b41d27240d1869d4d6bdef835b",
+    "referenceTSVSHA256": "3a9bbad2d473b9d7a05c28710cddeabec7da2e3d89e24bb957d45a0ed8fb774c",
+    "referenceCarriers": 5992,
+    "baselineRetrieved": 4498,
+    "withEtymDB": 4689,
+    "withStem": 4888,
+    "withDefinitionPair": 4788,
+    "withUnrestrictedComponents": 5032,
+    "unretrieved": 960,
+    "frequencyCandidatePairs": 2680490,
+    "componentProposalPairs": 21941606,
+    "stemProposalPairs": 1025021,
+    "definitionProposalPairs": 227046,
+    "components": 97490,
+    "largestEnglishComponent": 160639,
+    "largestRussianComponent": 145325,
+    "oracleWords": 5126,
+    "oracleEquivalent": true,
+    "sourceGraphCandidateRows": 201656,
+    "sourceGraphEvidenceRows": 41072,
+    "byLanguage": [
+      {
+        "language": "en",
+        "nativeCandidates": 3960,
+        "reference": 1215,
+        "baseline": 1087,
+        "withEtymDB": 1100,
+        "withStem": 1122,
+        "withDefinitionPair": 1116,
+        "withUnrestrictedComponents": 1149,
+        "componentPairs": 10949289,
+        "stemPairs": 521688,
+        "frequencyTotalSeconds": 23.669542692,
+        "frequencySearchSeconds": 19.743209212,
+        "frequencyPeakRSSKiB": 1141520,
+        "glemmRows": 1050666,
+        "componentSeconds": 12.401876819,
+        "stemSeconds": 9.765299921
+      },
+      {
+        "language": "de",
+        "nativeCandidates": 1112,
+        "reference": 832,
+        "baseline": 658,
+        "withEtymDB": 675,
+        "withStem": 678,
+        "withDefinitionPair": 676,
+        "withUnrestrictedComponents": 700,
+        "componentPairs": 2253996,
+        "stemPairs": 96743,
+        "frequencyTotalSeconds": 74.032446009,
+        "frequencySearchSeconds": 69.217566515,
+        "frequencyPeakRSSKiB": 863872,
+        "glemmRows": 178686,
+        "componentSeconds": 3.483538381,
+        "stemSeconds": 1.707091466
+      },
+      {
+        "language": "fr",
+        "nativeCandidates": 1831,
+        "reference": 1046,
+        "baseline": 832,
+        "withEtymDB": 882,
+        "withStem": 926,
+        "withDefinitionPair": 904,
+        "withUnrestrictedComponents": 957,
+        "componentPairs": 808831,
+        "stemPairs": 111029,
+        "frequencyTotalSeconds": 21.018943722,
+        "frequencySearchSeconds": 18.705148359,
+        "frequencyPeakRSSKiB": 587240,
+        "glemmRows": 357869,
+        "componentSeconds": 4.366908355,
+        "stemSeconds": 3.451379986
+      },
+      {
+        "language": "es",
+        "nativeCandidates": 1182,
+        "reference": 1035,
+        "baseline": 752,
+        "withEtymDB": 794,
+        "withStem": 818,
+        "withDefinitionPair": 811,
+        "withUnrestrictedComponents": 824,
+        "componentPairs": 28547,
+        "stemPairs": 19592,
+        "frequencyTotalSeconds": 23.879651006,
+        "frequencySearchSeconds": 19.849498849,
+        "frequencyPeakRSSKiB": 1062844,
+        "glemmRows": 90079,
+        "componentSeconds": 2.054098095,
+        "stemSeconds": 0.701427475
+      },
+      {
+        "language": "it",
+        "nativeCandidates": 974,
+        "reference": 1030,
+        "baseline": 734,
+        "withEtymDB": 778,
+        "withStem": 812,
+        "withDefinitionPair": 792,
+        "withUnrestrictedComponents": 826,
+        "componentPairs": 89065,
+        "stemPairs": 42913,
+        "frequencyTotalSeconds": 23.208453616,
+        "frequencySearchSeconds": 19.90729766,
+        "frequencyPeakRSSKiB": 684176,
+        "glemmRows": 130969,
+        "componentSeconds": 2.172562751,
+        "stemSeconds": 1.006055161
+      },
+      {
+        "language": "ru",
+        "nativeCandidates": 383,
+        "reference": 834,
+        "baseline": 435,
+        "withEtymDB": 460,
+        "withStem": 532,
+        "withDefinitionPair": 489,
+        "withUnrestrictedComponents": 576,
+        "componentPairs": 7811878,
+        "stemPairs": 233056,
+        "frequencyTotalSeconds": 11.904253603,
+        "frequencySearchSeconds": 10.078646677,
+        "frequencyPeakRSSKiB": 541244,
+        "glemmRows": 994346,
+        "componentSeconds": 7.081844496,
+        "stemSeconds": 9.529511159
+      }
+    ],
+    "decision": "retain source/stem/definition and compressed unrestricted component proposals separately; no transitive membership or automatic pruning. Unrestricted closure is rejected as a confirmation mechanism."
+  },
+  "performance": {
+    "local": {
+      "python": "3.13.5",
+      "sqlite": "3.46.1",
+      "cpu": "AMD EPYC 9V74",
+      "visibleCPU": 5,
+      "quotaCPU": 4,
+      "memoryLimitBytes": 4294967296,
+      "freeDiskBytesObserved": 29176307712
+    },
+    "nativeHostedFirst": {
+      "totalSeconds": 7.969138607,
+      "loadSeconds": 7.060816146,
+      "peakRSSKiB": 1097396
+    },
+    "nativeHostedRepeat": {
+      "totalSeconds": 6.958873089,
+      "loadSeconds": 6.610069601,
+      "peakRSSKiB": 1097468
+    },
+    "glemmRawBuildSeconds": 22.986308988,
+    "glemmRawBuildIndexSeconds": 3.947569892,
+    "glemmRawBuildPeakRSSKiB": 184832,
+    "glemmRawDBBytes": 798863360,
+    "crossSourceJoinSeconds": 27.250506706,
+    "sourceGraphSeconds": 13.28383598,
+    "sourceGraphPeakRSSKiB": 1110048,
+    "componentSumLanguageSeconds": 31.560828897,
+    "componentDBBytes": 115593216,
+    "componentDBSHA256": "b4a0aa8a831ffbde1d07c4b62c2b0a18703a9b6d89692e4ceb4ee758a3af162e",
+    "stemSumLanguageSeconds": 26.160765168,
+    "stemDBBytes": 76754944,
+    "stemDBSHA256": "78da0a2cf5fabbce90b9dacf4f272f8c628b7aa283aab2a6b0574014cdaa3816",
+    "stemPeakRSSKiB": 255232,
+    "componentLastProcessRSSKiB": 352580,
+    "componentGlobalPeakRSSKiB": null,
+    "cacheHitRate": null,
+    "meanMemory": null,
+    "linguisticReviewTime": null,
+    "modelInferenceCost": null,
+    "forecast": {
+      "scope": "source-native EtymDB graph retrieval ONLY; fixed load from first measured run, equal mean work per anchor assumed, skew unknown",
+      "fixedSeconds": 7.060816146,
+      "variableSecondsAt1Percent": 0.908322461,
+      "secondsAt5Percent": 11.600774700502047,
+      "secondsAt25Percent": 29.760608918510243,
+      "secondsAt100Percent": 97.85957379841648
+    }
+  },
+  "tests": {
+    "localPinnedArtifactAudit": true,
+    "localAuditSeconds": 9.776805638,
+    "archiveReplayPriorCI": true,
+    "wholeSourceGlemmByteReplay": true,
+    "arithmeticProfilesRechecked": 9825,
+    "foreignKeyErrors": 0,
+    "repeat": true,
+    "interruptionBeforeDatabaseRename": true,
+    "interruptionAfterDatabaseRename": true,
+    "modifiedCheckpointRejected": true,
+    "finalDatabaseRetainedAllCandidates": true,
+    "finalIndependentLinguisticEvaluation": false
+  },
+  "quality": {
+    "independentMembershipPrecision": null,
+    "independentMembershipRecall": null,
+    "independentMembershipF1": null,
+    "modelAccuracy": null,
+    "representativeAccuracy": null,
+    "reason": "No confirmed new scoped normative/sense identities or independent labels. Working spelling retrieval coverage is diagnostic only."
+  },
+  "blockers": [
+    "Exact two Wiktextract archives and historical Kaikki full snapshot are unavailable for byte-level replay; no substitutes admitted.",
+    "No exhaustive typed normative-element inventory with target meanings; source-native anchors are not normative roots, prepositions, or affixes.",
+    "The frozen engine requires reviewed scoped identity/correspondence/semantic proof; graph and frequency proposals cannot satisfy this interface for arbitrary unseen families.",
+    "No independent unseen-family acceptance metrics, A, or model/representative certifications; 960 working spelling carriers not retrieved even with unrestricted closure.",
+    "Integrated binary is retained locally, with pinned reproducibility manifest; hosted storage for exact GLeMM and local SQLite must be provided for durable replay after artifact expiration."
+  ],
+  "nextStage62Ready": false
+}
