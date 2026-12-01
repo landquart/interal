@@ -1,0 +1,30 @@
+name: Stage 6.4 baseline verification and immutable code export
+on:
+  push:
+    branches: [audit/associative-index-stage-6.4-20261202]
+    paths:
+      - '.github/workflows/stage64-baseline.yml'
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Save pinned source code
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/code"
+          cp -a associativvordes/scaling-stage-6.{1,2,3} "$RUNNER_TEMP/code/"
+          git rev-parse HEAD > "$RUNNER_TEMP/code/SHA"
+          find "$RUNNER_TEMP/code" -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/code/code-lock.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage64-code
+          path: ${{ runner.temp }}/code
+          retention-days: 90
+      - name: Full repository tests
+        run: npm test
