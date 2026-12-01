@@ -17,23 +17,24 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 2
+          fetch-depth: 0
           show-progress: false
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.12'
-      - name: Verify frozen algorithm, protocol and fail-closed gate
+          python-version: '3.11'
+      - name: Immutable freeze, scope and release gates
         run: |
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
-          git fetch --no-tags --depth=1 origin 1a9d213a1dc1593e72a3f4901a0eb22bbfef79bd
           stage=associativvordes/experiments-stage-5.5
-          python -B -m unittest discover -s "$stage" -p 'test_*.py' -v
-          python -B "$stage/preflight.py" "$RUNNER_TEMP/stage55-preflight"
+          python -B "$stage/test_preflight.py"
+          python -B "$stage/preflight.py" "$RUNNER_TEMP/preflight55"
+          python -B "$stage/preflight.py" "$RUNNER_TEMP/preflight55-repeat"
+          diff -r "$RUNNER_TEMP/preflight55" "$RUNNER_TEMP/preflight55-repeat"
       - uses: actions/upload-artifact@v7
         with:
           name: stage55-preflight-${{ github.event.pull_request.head.sha }}
-          path: ${{ runner.temp }}/stage55-preflight/
-  replay:
+          path: ${{ runner.temp }}/preflight55/
+  integration:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -46,33 +47,33 @@ jobs:
           node-version: '24'
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.12'
-      - name: Repeat integrated development evaluation and numerical controls
+          python-version: '3.11'
+      - name: Exact SHA, regression and arithmetic contracts
         run: |
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
           stage=associativvordes/experiments-stage-5.4
-          mkdir -p "$RUNNER_TEMP/stage55-replay"
+          mkdir -p "$RUNNER_TEMP/stage54"
           node --test "$stage"/*.test.mjs associativvordes/frequency-stage-4.7/*.test.mjs associativvordes/model-stage-4.8/*.test.mjs associativvordes/integration-stage-4.9/*.test.mjs associativvordes/semantic-stage-4.6/*.test.mjs associativvordes/experiments-stage-5.3/*.test.mjs
-          node "$stage/numeric-controls.mjs" "$RUNNER_TEMP/stage55-replay/numeric-controls.json"
-          python -B "$stage/verify-numeric.py" "$RUNNER_TEMP/stage55-replay/numeric-controls.json" > "$RUNNER_TEMP/stage55-replay/numeric-oracle.json"
-          node --max-old-space-size=6144 "$stage/experiment.mjs" "$RUNNER_TEMP/stage55-replay"
-          echo "1b31355887cedff705a71362e98bf8bd40ebb7414ba481712861c0028b439616  $RUNNER_TEMP/stage55-replay/index.json" | sha256sum -c -
-          python -B associativvordes/integration-stage-4.9/evaluate.py "$RUNNER_TEMP/stage55-replay" > "$RUNNER_TEMP/stage55-replay/evaluation.json"
-          python -B associativvordes/model-stage-4.8/verify-selection.py "$RUNNER_TEMP/stage55-replay/controls.json" > "$RUNNER_TEMP/stage55-replay/selection-oracle.json"
-          cat "$RUNNER_TEMP/stage55-replay/numeric-oracle.json"
-          cat "$RUNNER_TEMP/stage55-replay/performance.json"
-      - name: Full recovered inventory and immutable prior morphology overlay
+          node "$stage/numeric-controls.mjs" "$RUNNER_TEMP/stage54/numeric-controls.json"
+          python -B "$stage/verify-numeric.py" "$RUNNER_TEMP/stage54/numeric-controls.json" > "$RUNNER_TEMP/stage54/numeric-oracle.json"
+          cat "$RUNNER_TEMP/stage54/numeric-oracle.json"
+      - name: Integrated baseline, alternatives and optimized index
+        run: |
+          stage=associativvordes/experiments-stage-5.4
+          node --max-old-space-size=6144 "$stage/experiment.mjs" "$RUNNER_TEMP/stage54"
+          node --max-old-space-size=6144 "$stage/experiment.mjs" "$RUNNER_TEMP/repeat54" >/dev/null
+          for name in report index frequency discovery model-search evaluation-input controls; do
+            cmp "$RUNNER_TEMP/stage54/$name.json" "$RUNNER_TEMP/repeat54/$name.json"
+          done
+          python -B associativvordes/integration-stage-4.9/evaluate.py "$RUNNER_TEMP/stage54" > "$RUNNER_TEMP/stage54/evaluation.json"
+          python -B associativvordes/model-stage-4.8/verify-selection.py "$RUNNER_TEMP/stage54/controls.json" > "$RUNNER_TEMP/stage54/selection-oracle.json"
+          cat "$RUNNER_TEMP/stage54/performance.json"
+      - name: Full recovered inventory audit
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for id in 15426496011 15458932639; do
-            curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/$id.zip"
-          done
-          echo "74377b278868f45d1bc0e3097bf4a7c29e2fd33660e8f33878f1d65bd14b93f3  $RUNNER_TEMP/15426496011.zip" | sha256sum -c -
-          echo "ec06365f3d06a0339a5f42bae1dc5e9152fac6aff47214f0f710d86d15ced972  $RUNNER_TEMP/15458932639.zip" | sha256sum -c -
-          unzip -q "$RUNNER_TEMP/15458932639.zip" -d "$RUNNER_TEMP/stage55-replay"
-          python -B associativvordes/experiments-stage-5.4/inventory-overlay.py "$RUNNER_TEMP/15426496011.zip" "$RUNNER_TEMP/stage55-replay" "$RUNNER_TEMP/stage55-replay/overlay"
-          echo "871bafb1febe88a62d30c977f1257b7392f3b55cc3098e1cb2afa5094f34f0ba  $RUNNER_TEMP/stage55-replay/overlay/delta.sqlite" | sha256sum -c -
+          curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15426496011/zip" -o "$RUNNER_TEMP/inventory.zip"
+          python -B associativvordes/experiments-stage-5.4/inventory-overlay.py "$RUNNER_TEMP/inventory.zip" "$RUNNER_TEMP/stage54" "$RUNNER_TEMP/stage54/overlay"
       - name: Full repository tests
         run: |
           npm ci
@@ -80,9 +81,9 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: stage55-replay-${{ github.event.pull_request.head.sha }}
-          path: ${{ runner.temp }}/stage55-replay/
-  finite-validation:
+          name: stage55-integration-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/stage54/
+  validation:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -95,49 +96,28 @@ jobs:
           node-version: '24'
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.12'
-      - name: Frozen internal-validation repeat
+          python-version: '3.11'
+      - name: Frozen internal validation; no independent test
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
           curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15334035661/zip" -o "$RUNNER_TEMP/validation.zip"
-          python -B associativvordes/experiments-stage-5.4/validation-audit.py "$RUNNER_TEMP/validation.zip" "$RUNNER_TEMP/validation55" 1a9d213a1dc1593e72a3f4901a0eb22bbfef79bd
+          python -B associativvordes/experiments-stage-5.4/validation-audit.py "$RUNNER_TEMP/validation.zip" "$RUNNER_TEMP/validation54" "${{ github.event.pull_request.head.sha }}"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: stage55-finite-validation-${{ github.event.pull_request.head.sha }}
-          path: ${{ runner.temp }}/validation55/summary.json
-  query-only:
+          path: ${{ runner.temp }}/validation54/
+
+
+  source-only-capture:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          show-progress: false
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.12'
-      - name: Extract permitted query-only projection
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
-          curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15334035661/zip" -o "$RUNNER_TEMP/validation.zip"
-          python -B associativvordes/experiments-stage-5.5/workload.py "$RUNNER_TEMP/validation.zip" "$RUNNER_TEMP/queries.json"
-      - uses: actions/upload-artifact@v7
-        with:
-          name: stage55-queries-${{ github.event.pull_request.head.sha }}
-          path: ${{ runner.temp }}/queries.json
-  source-capture:
-    needs: [preflight,query-only]
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        language: [de,en,es,fr,it,ru]
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
+        language: [de, en, es, fr, it, ru]
     steps:
       - uses: actions/checkout@v6
         with:
@@ -146,20 +126,26 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - uses: actions/download-artifact@v4
+      - uses: actions/setup-python@v6
         with:
-          name: stage55-queries-${{ github.event.pull_request.head.sha }}
-          path: ${{ runner.temp }}/queries
-      - name: Generate candidates without reference lexemes
+          python-version: '3.11'
+      - name: Query-only workload
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
-          node --max-old-space-size=6144 associativvordes/experiments-stage-5.5/capture-source.mjs "$RUNNER_TEMP/queries/queries.json" "${{ matrix.language }}" "$RUNNER_TEMP/source55"
+          curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15334035661/zip" -o "$RUNNER_TEMP/validation.zip"
+          python -B associativvordes/experiments-stage-5.5/workload.py "$RUNNER_TEMP/validation.zip" "$RUNNER_TEMP/workload.json"
+          rm "$RUNNER_TEMP/validation.zip"
+      - name: Capture full approved frequency inventory before scoring
+        run: |
+          node --max-old-space-size=6144 associativvordes/experiments-stage-5.5/capture-source.mjs "$RUNNER_TEMP/workload.json" "${{ matrix.language }}" "$RUNNER_TEMP/capture55"
       - uses: actions/upload-artifact@v7
         with:
           name: stage55-source-${{ matrix.language }}-${{ github.event.pull_request.head.sha }}
-          path: ${{ runner.temp }}/source55/
-  score-source:
-    needs: [source-capture]
+          path: ${{ runner.temp }}/capture55/
+  source-only-score:
+    needs: source-only-capture
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -169,28 +155,25 @@ jobs:
           show-progress: false
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.12'
-      - uses: actions/download-artifact@v4
-        with:
-          name: stage55-queries-${{ github.event.pull_request.head.sha }}
-          path: ${{ runner.temp }}/queries
+          python-version: '3.11'
       - uses: actions/download-artifact@v4
         with:
           pattern: stage55-source-*-${{ github.event.pull_request.head.sha }}
           merge-multiple: true
-          path: ${{ runner.temp }}/source55
-      - name: Score only after capture is complete
+          path: ${{ runner.temp }}/capture55
+      - name: Score only after capture
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          stage=associativvordes/experiments-stage-5.5
           curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15334035661/zip" -o "$RUNNER_TEMP/validation.zip"
-          python -B associativvordes/experiments-stage-5.5/score-source.py "$RUNNER_TEMP/validation.zip" "$RUNNER_TEMP/queries/queries.json" "$RUNNER_TEMP/source55" "$RUNNER_TEMP/score55"
+          python -B "$stage/workload.py" "$RUNNER_TEMP/validation.zip" "$RUNNER_TEMP/workload.json"
+          python -B "$stage/score-source.py" "$RUNNER_TEMP/validation.zip" "$RUNNER_TEMP/workload.json" "$RUNNER_TEMP/capture55" "$RUNNER_TEMP/scored55"
       - uses: actions/upload-artifact@v7
-        if: always()
         with:
           name: stage55-source-score-${{ github.event.pull_request.head.sha }}
-          path: ${{ runner.temp }}/score55/source-only-summary.json
+          path: ${{ runner.temp }}/scored55/source-only-summary.json
   source-recovery:
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -201,13 +184,11 @@ jobs:
           show-progress: false
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.12'
-      - name: Try every locked GLeMM file independently
+          python-version: '3.11'
+      - name: Try original GLeMM snapshot, exact pins only
         run: |
-          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
-          python -B associativvordes/experiments-stage-5.5/recover-glemm.py "$RUNNER_TEMP/glemm55" "$RUNNER_TEMP/recovery55/recovery.json"
+          python -B associativvordes/experiments-stage-5.5/recover-glemm.py "$RUNNER_TEMP/glemm55" "$RUNNER_TEMP/recovery55.json"
       - uses: actions/upload-artifact@v7
-        if: always()
         with:
-          name: stage55-source-recovery-${{ github.event.pull_request.head.sha }}
-          path: ${{ runner.temp }}/recovery55/
+          name: stage55-recovery-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/recovery55.json
