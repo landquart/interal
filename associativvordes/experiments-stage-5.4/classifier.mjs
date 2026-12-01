@@ -6,8 +6,9 @@ import {prunedPaths} from '../experiments-stage-5.2/search.mjs';
 import {stable} from '../lexical-identity-stage-4.2/identity.mjs';
 import {digest} from '../historical-analysis-stage-4.3/graph.mjs';
 import {scopeKey,STATUS} from '../semantic-stage-4.6/engine.mjs';
+import {hydrateReviewedFormations} from './reviewed-formations.mjs';
 const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url)));
-export function modelClassifier(inputs,{mode='hybrid',optimized=false,extend=false}={}){
+export function modelClassifier(inputs,{mode='hybrid',optimized=false,extend=false,formationBridge=true}={}){
  const historical=read('../historical-analysis-stage-4.3/reviewed-graph.json');
  const supplement=documentaryGraph(historical),parts=structuredClone(components),bindings=structuredClone(inputs.bindings);
  const evidenceReviews=read('../experiments-stage-5.3/pending-reviews.json').reviews;
@@ -38,6 +39,7 @@ export function modelClassifier(inputs,{mode='hybrid',optimized=false,extend=fal
     language:q.language,lemma:q.lemma,nationalForm:q.nationalForm,routes:[{anchor,target}]};
   assert.ok(!bindings.some(b=>b.scope===binding.scope));bindings.push(binding);added.push(binding.scope);
  }
+ const bridgeAdded=extend&&formationBridge?hydrateReviewedFormations({inputs,claims:read('./reviewed-formations.json').claims,supplement,components:parts,bindings}):[];
  let stats={calls:0,hits:0,pathCalls:0,pathHits:0};const cache=new Map();
  const pathResolver=optimized?graph=>{
    const run=prunedPaths(graph),memo=new Map();
@@ -50,5 +52,5 @@ export function modelClassifier(inputs,{mode='hybrid',optimized=false,extend=fal
    const k=stable([request,approach]);if(cache.has(k)){stats.hits++;return structuredClone(cache.get(k))}
    const answer=base.classify(request,approach);cache.set(k,answer);return structuredClone(answer);
  }};
- return {classifier,bindings,added,stats};
+ return {classifier,bindings,added,bridgeAdded,stats};
 }

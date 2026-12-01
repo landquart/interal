@@ -38,7 +38,7 @@ const stage53=await run('frequency53_scan',()=>refreshFrequency({linguistic:enha
 const optimized=await run('frequency54_indexed',()=>refreshFrequency({linguistic:enhanced.linguistic,lock,attestations,sourceLoader,matchMode:'indexed',lookupStats:lookupStats.indexed={}}));
 assert.deepEqual(optimized,stage53,'indexed frequency must preserve every proof, status, interval and receipt');
 assert.equal(lock.sources.length,23);assert.ok(optimized.receipts.every(r=>r.availability==='verified'),'some approved source unavailable');
-const {classifier,bindings,added,stats}=modelClassifier(enhanced,{optimized:true,extend:true});
+const {classifier,bindings,added,bridgeAdded,stats}=modelClassifier(enhanced,{optimized:true,extend:true});
 const plain=modelClassifier(enhanced,{optimized:false,extend:true});
 for(const b of bindings){
  assert.deepEqual(classifier.classify(b),plain.classifier.classify(b),'optimized path proof mismatch');
@@ -46,6 +46,7 @@ for(const b of bindings){
 const comparisons=evaluateControls(controls,classifier);assert.ok(comparisons.cases.every(r=>r.models.hybrid===r.reference));
 assert.deepEqual(comparisons,evaluateControls(controls,plain.classifier));
 const modelAblation=modelClassifier(enhanced,{mode:'graph',optimized:true,extend:true});
+const initial54=modelClassifier(enhanced,{optimized:true,extend:true,formationBridge:false});
 const ms0=await run('modelSearch49',()=>discoverModels({classifier:base.classifier,bindings:base.bindings,proposals,sourceLock:lock,sourceLoader}));
 const documentaryProposals=json('./model-reviews.json').additionalBranchProposals.map(r=>{
  const p=enhanced.plans.find(p=>p.form===r.element&&p.kind==='root');assert.ok(p);
@@ -60,6 +61,7 @@ const d2=await run('discovery54_indexed',()=>discoverOptimizedFamilies(docNew));
 assert.deepEqual(d1,d2.discovery,'indexed discovery lost candidate or proof path');
 const registry0=await run('registry49',()=>buildModelRegistry({decisions:old.decisions,classifier:base.classifier,bindings:base.bindings,sources:lock.sources,discoveries:ms0.summary}));
 const registry53=await run('registry53',()=>buildModelRegistry({decisions:stage53.decisions,classifier:native.classifier,bindings:native.bindings,sources:lock.sources,discoveries:ms0.summary}));
+const registryInitial54=await run('registry54_without_formation_bridge',()=>buildModelRegistry({decisions:optimized.decisions,classifier:initial54.classifier,bindings:initial54.bindings,sources:lock.sources,discoveries:ms1.summary}));
 const graphRegistry=await run('registry54_graph_only',()=>buildModelRegistry({decisions:optimized.decisions,classifier:modelAblation.classifier,bindings:modelAblation.bindings,sources:lock.sources,discoveries:ms1.summary}));
 const registry1=await run('registry54_hybrid',()=>buildModelRegistry({decisions:optimized.decisions,classifier,bindings,sources:lock.sources,discoveries:ms1.summary,previous:registry53}));
 const registryPlain=buildModelRegistry({decisions:optimized.decisions,classifier:plain.classifier,bindings:plain.bindings,sources:lock.sources,discoveries:ms1.summary,previous:registry53});
@@ -143,10 +145,10 @@ const summariseFrequency=rows=>({observations:rows.length,exactPositive:rows.fil
 const freqSummary={overall:summariseFrequency(frequencyDiagnostics),byLanguage:Object.fromEntries(['en','de','fr','es','it','ru'].map(l=>[l,summariseFrequency(frequencyDiagnostics.filter(r=>r.language===l))])),
  bySource:Object.fromEntries(lock.sources.map(s=>[s.id,summariseFrequency(frequencyDiagnostics.filter(r=>r.sourceId===s.id))]))};
 const report={schema:'stage54-integrated-experiment/1',base:config.base,config,baseline:metric(registry0,old,d0),stage53:metric(registry53,stage53,d0),
- graphOnly:metric(graphRegistry,optimized,d2.discovery),hybrid:metric(registry1,optimized,d2.discovery),selected:metric(registry,optimized,d2.discovery),
+ withoutFormationBridge:metric(registryInitial54,optimized,d2.discovery),graphOnly:metric(graphRegistry,optimized,d2.discovery),hybrid:metric(registry1,optimized,d2.discovery),selected:metric(registry,optimized,d2.discovery),
  auditBefore:baseline.audit,auditAfter:candidate.audit,modelControls:comparisons,sourceQuality,freqSummary,frequencyEquivalence:true,modelPathEquivalence:true,
  candidateEquivalence:true,oldModelAssignmentsPreserved:oldAssign.size,additionalModelAssignments:[...newAssign].filter(([id])=>!oldAssign.has(id)),
- newReviewBindings:added,searchStats:d2.searchStats,lookupStats,cacheStats:cache.stats,classifierStats:stats,retrievalDelta,
+ newReviewBindings:added,documentaryFormationBridge:bridgeAdded,searchStats:d2.searchStats,lookupStats,cacheStats:cache.stats,classifierStats:stats,retrievalDelta,
  rankChecks,coverageQueue,queueByGap:count(coverageQueue.flatMap(r=>r.gaps),x=>x),independentTestUsed:false,validationTuning:false,productionChanged:false};
 atomic(join(dir,'report.json'),report);
 atomic(join(dir,'index.json'),candidate.index);

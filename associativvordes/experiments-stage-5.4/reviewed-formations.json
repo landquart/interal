@@ -1,0 +1,1064 @@
+{
+  "schema": "interal-stage54-reviewed-formations/1",
+  "scope": "explicit documentary claims compiled from already reviewed exact reading histories; not independent labels; no head or membership promotion",
+  "claims": [
+    {
+      "reference": "et32:case:004",
+      "language": "en",
+      "lemma": "liberty",
+      "nationalForm": "liber",
+      "element": "liber",
+      "gloss": "condition of being free",
+      "factSHA256": "afa9831230721380741bf2c3038791eb80e98b0b443651541576c5a2bdb352d4",
+      "component": {
+        "id": "en-liber-tas",
+        "language": "en",
+        "role": "suffix",
+        "form": "tas",
+        "function": "abstract state of being free",
+        "aliases": [
+          "ty"
+        ],
+        "elements": []
+      },
+      "routes": [
+        {
+          "base": [
+            "la",
+            "liber"
+          ],
+          "steps": [
+            {
+              "language": "la",
+              "form": "libertas",
+              "type": "derivation",
+              "formation": "suffixal",
+              "first": true
+            },
+            {
+              "language": "fro",
+              "form": "liberté",
+              "type": "attested_ancestry"
+            },
+            {
+              "language": "en",
+              "form": "liberty",
+              "type": "borrowing"
+            }
+          ]
+        }
+      ],
+      "rationale": "The archived morphological analysis explicitly identifies liber + -tas. Subsequent transmission preserves that abstract-noun formation.",
+      "extra": [
+        {
+          "source": "Etymonline",
+          "version": "online dictionary consulted 2026-12-01; exact edition revision not disclosed",
+          "locator": "liberty, origin and history",
+          "url": "https://www.etymonline.com/word/liberty",
+          "note": "English liberty follows Old French liberte, Latin libertatem (nominative libertas), from liber free."
+        }
+      ]
+    },
+    {
+      "reference": "et32:case:006",
+      "language": "en",
+      "lemma": "contact",
+      "nationalForm": "tact",
+      "element": "tag",
+      "gloss": "act of touching",
+      "factSHA256": "711173be14769b5d774d3b4cedc2875e0e2db8526f2dfb6610045e1d72b2c348",
+      "component": {
+        "id": "en-tag-con",
+        "language": "en",
+        "role": "prefix",
+        "form": "con",
+        "function": "joint or together in the touching formation",
+        "aliases": [
+          "com"
+        ],
+        "elements": []
+      },
+      "routes": [
+        {
+          "base": [
+            "la",
+            "tangere"
+          ],
+          "steps": [
+            {
+              "language": "la",
+              "form": "contingere",
+              "type": "derivation",
+              "formation": "prefixal",
+              "first": true
+            },
+            {
+              "language": "la",
+              "form": "contactus",
+              "type": "derivation",
+              "formation": "secondary",
+              "secondary": true
+            },
+            {
+              "language": "en",
+              "form": "contact",
+              "type": "borrowing"
+            }
+          ]
+        }
+      ],
+      "rationale": "The independent com-/con- formation precedes the participial base. The participial development is not another first formation.",
+      "extra": [
+        {
+          "source": "Etymonline",
+          "version": "online dictionary consulted 2026-12-01; exact edition revision not disclosed",
+          "locator": "contact, noun, origin",
+          "url": "https://www.etymonline.com/word/contact",
+          "note": "Latin contactus is based on the past participle of contingere, from assimilated com- plus tangere; the English noun denotes touching."
+        }
+      ]
+    },
+    {
+      "reference": "et32:case:009",
+      "language": "en",
+      "lemma": "formal",
+      "nationalForm": "form",
+      "element": "form",
+      "gloss": "relating to form or arrangement",
+      "factSHA256": "47b9ede5964a906baedeb8a0d7c624a979d3d657affcbd02283bf7bf483ffae0",
+      "component": {
+        "id": "en-form-al",
+        "language": "en",
+        "role": "suffix",
+        "form": "al",
+        "function": "adjective relating to form",
+        "aliases": [
+          "alis"
+        ],
+        "elements": []
+      },
+      "routes": [
+        {
+          "base": [
+            "la",
+            "forma"
+          ],
+          "steps": [
+            {
+              "language": "la",
+              "form": "formalis",
+              "type": "derivation",
+              "formation": "suffixal",
+              "first": true
+            },
+            {
+              "language": "fro",
+              "form": "formal",
+              "type": "borrowing"
+            },
+            {
+              "language": "en",
+              "form": "formal",
+              "type": "borrowing"
+            }
+          ]
+        },
+        {
+          "base": [
+            "la",
+            "forma"
+          ],
+          "steps": [
+            {
+              "language": "la",
+              "form": "formalis",
+              "type": "derivation",
+              "formation": "suffixal",
+              "first": true
+            },
+            {
+              "language": "en",
+              "form": "formal",
+              "type": "borrowing"
+            }
+          ]
+        }
+      ],
+      "rationale": "Both documented transmission routes retain the Latin adjective formation.",
+      "extra": [
+        {
+          "source": "Etymonline",
+          "version": "online dictionary consulted 2026-12-01; exact edition revision not disclosed",
+          "locator": "formal, origin and history",
+          "url": "https://www.etymonline.com/word/formal",
+          "note": "The English adjective continues Old French formal/formel and Latin formalis, derived from forma. Both French and direct Latin transmission are documented."
+        }
+      ]
+    },
+    {
+      "reference": "et32:case:016",
+      "language": "en",
+      "lemma": "animal",
+      "nationalForm": "anim",
+      "element": "anim",
+      "gloss": "living creature",
+      "factSHA256": "95688914cf1973b18e29bd56453df0b8609a204b62f35d424ea72db8b42a1d53",
+      "component": {
+        "id": "en-anim-al",
+        "language": "en",
+        "role": "suffix",
+        "form": "al",
+        "function": "living or breathing, related to anima",
+        "aliases": [
+          "alis"
+        ],
+        "elements": []
+      },
+      "routes": [
+        {
+          "base": [
+            "la",
+            "anima"
+          ],
+          "steps": [
+            {
+              "language": "la",
+              "form": "animalis",
+              "type": "derivation",
+              "formation": "suffixal",
+              "first": true
+            },
+            {
+              "language": "la",
+              "form": "animale",
+              "type": "derivation",
+              "formation": "secondary",
+              "secondary": true
+            },
+            {
+              "language": "en",
+              "form": "animal",
+              "type": "borrowing"
+            }
+          ]
+        }
+      ],
+      "rationale": "Nominal use of the neuter follows the adjective in the attested chain; neither neuter inflection nor subsequent nominalization replaces the first formative.",
+      "extra": [
+        {
+          "source": "Etymonline",
+          "version": "online dictionary consulted 2026-12-01; exact edition revision not disclosed",
+          "locator": "animal, noun, origin",
+          "url": "https://www.etymonline.com/word/animal",
+          "note": "Latin animale is the noun use of the neuter of animalis, derived from anima; the English living-creature meaning follows this noun."
+        }
+      ]
+    },
+    {
+      "reference": "et32:case:044",
+      "language": "es",
+      "lemma": "libertad",
+      "nationalForm": "liber",
+      "element": "liber",
+      "gloss": "state of being free",
+      "factSHA256": "ddee90415c8701cb950d88bc73e3e98bd048a06470169acd50b0e1e4d922f87c",
+      "component": {
+        "id": "es-liber-tas",
+        "language": "es",
+        "role": "suffix",
+        "form": "tas",
+        "function": "abstract state of being free",
+        "aliases": [
+          "tad"
+        ],
+        "elements": []
+      },
+      "routes": [
+        {
+          "base": [
+            "la",
+            "liber"
+          ],
+          "steps": [
+            {
+              "language": "la",
+              "form": "libertas",
+              "type": "derivation",
+              "formation": "suffixal",
+              "first": true
+            },
+            {
+              "language": "es",
+              "form": "libertad",
+              "type": "attested_ancestry"
+            }
+          ]
+        }
+      ],
+      "rationale": "The archived analysis records liber + -tas and the Latin source of libertad. No particular unrecorded intermediate donor is assumed.",
+      "extra": []
+    },
+    {
+      "reference": "et32:case:046",
+      "language": "es",
+      "lemma": "panadero",
+      "nationalForm": "pan",
+      "element": "pan",
+      "gloss": "baker",
+      "factSHA256": "db858db2485ece269923907c15fc0b20d46804f6c721f9b8c17fb87411056536",
+      "component": {
+        "id": "es-pan-adero",
+        "language": "es",
+        "role": "suffix",
+        "form": "adero",
+        "function": "occupation related to bread",
+        "aliases": [],
+        "elements": []
+      },
+      "routes": [
+        {
+          "base": [
+            "es",
+            "pan"
+          ],
+          "steps": [
+            {
+              "language": "es",
+              "form": "panadero",
+              "type": "derivation",
+              "formation": "suffixal",
+              "first": true
+            }
+          ]
+        }
+      ],
+      "rationale": "The source-reviewed formation is explicitly pan + -adero; occupation is the derivational function.",
+      "extra": []
+    },
+    {
+      "reference": "et32:case:048",
+      "language": "es",
+      "lemma": "formal",
+      "nationalForm": "form",
+      "element": "form",
+      "gloss": "relating to form",
+      "factSHA256": "acfa77852a2b8c64ae27b4a357e35c93f00b1afa60490b14ce38813bebb2c366",
+      "component": {
+        "id": "es-form-al",
+        "language": "es",
+        "role": "suffix",
+        "form": "al",
+        "function": "adjective relating to form",
+        "aliases": [
+          "alis"
+        ],
+        "elements": []
+      },
+      "routes": [
+        {
+          "base": [
+            "la",
+            "forma"
+          ],
+          "steps": [
+            {
+              "language": "la",
+              "form": "formalis",
+              "type": "derivation",
+              "formation": "suffixal",
+              "first": true
+            },
+            {
+              "language": "es",
+              "form": "formal",
+              "type": "attested_ancestry"
+            }
+          ]
+        }
+      ],
+      "rationale": "The reviewed Spanish entry and documented Latin formation identify the historical adjective; intermediary transmission is not inferred.",
+      "extra": []
+    },
+    {
+      "reference": "et32:case:056",
+      "language": "it",
+      "lemma": "panare",
+      "nationalForm": "pan",
+      "element": "pan",
+      "gloss": "coat in breadcrumbs",
+      "factSHA256": "505ad4978b4614b14ec8dcbb9235578a1cf637b8e7a55825d2e5b3894d6e8d28",
+      "component": {
+        "id": "it-pan-panare",
+        "language": "it",
+        "role": "verbalization",
+        "form": "panare",
+        "function": "denominal verb meaning coat with bread",
+        "aliases": [],
+        "elements": []
+      },
+      "routes": [
+        {
+          "base": [
+            "it",
+            "pane"
+          ],
+          "steps": [
+            {
+              "language": "it",
+              "form": "panare",
+              "type": "derivation",
+              "formation": "conversion",
+              "first": true
+            }
+          ]
+        }
+      ],
+      "rationale": "Treccani identifies pane as the producing noun and a distinct lexical verb. The infinitive ending is not itself a model.",
+      "extra": [
+        {
+          "source": "Treccani",
+          "version": "online dictionary consulted 2026-12-01; exact edition revision not disclosed",
+          "locator": "panare, etimologia e definizione",
+          "url": "https://www.treccani.it/vocabolario/panare/",
+          "note": "The verb is explicitly derived from pane and means to coat a food in breadcrumbs."
+        }
+      ]
+    },
+    {
+      "reference": "et32:case:058",
+      "language": "it",
+      "lemma": "libertà",
+      "nationalForm": "liber",
+      "element": "liber",
+      "gloss": "freedom",
+      "factSHA256": "a9d3ede658cad0704c4c6a0d65dbcf9c130da27c4c6e4866cc1b2d2cfa1dc42c",
+      "component": {
+        "id": "it-liber-tas",
+        "language": "it",
+        "role": "suffix",
+        "form": "tas",
+        "function": "abstract state of being free",
+        "aliases": [
+          "tà"
+        ],
+        "elements": []
+      },
+      "routes": [
+        {
+          "base": [
+            "la",
+            "liber"
+          ],
+          "steps": [
+            {
+              "language": "la",
+              "form": "libertas",
+              "type": "derivation",
+              "formation": "suffixal",
+              "first": true
+            },
+            {
+              "language": "it",
+              "form": "libertà",
+              "type": "attested_ancestry"
+            }
+          ]
+        }
+      ],
+      "rationale": "The Italian source and archived Latin formation establish the abstract noun; no particular transmission route is assumed.",
+      "extra": []
+    },
+    {
+      "reference": "et32:case:067",
+      "language": "de",
+      "lemma": "formal",
+      "nationalForm": "form",
+      "element": "form",
+      "gloss": "pertaining to form",
+      "factSHA256": "c3868bb045ce57cc8e3c1bc42f441e4de536c05fdd571bad136c9b576337c602",
+      "component": {
+        "id": "de-form-al",
+        "language": "de",
+        "role": "suffix",
+        "form": "al",
+        "function": "adjective relating to form",
+        "aliases": [
+          "alis"
+        ],
+        "elements": []
+      },
+      "routes": [
+        {
+          "base": [
+            "la",
+            "forma"
+          ],
+          "steps": [
+            {
+              "language": "la",
+              "form": "formalis",
+              "type": "derivation",
+              "formation": "suffixal",
+              "first": true
+            },
+            {
+              "language": "de",
+              "form": "formal",
+              "type": "attested_ancestry"
+            }
+          ]
+        }
+      ],
+      "rationale": "The reviewed German entry identifies Latin formalis. The independently documented Latin formation is shared historical evidence, not a transfer of an English lexical reading.",
+      "extra": [
+        {
+          "source": "Etymonline",
+          "version": "online dictionary consulted 2026-12-01; exact edition revision not disclosed",
+          "locator": "formal, origin and history",
+          "url": "https://www.etymonline.com/word/formal",
+          "note": "The English adjective continues Old French formal/formel and Latin formalis, derived from forma. Both French and direct Latin transmission are documented."
+        }
+      ]
+    },
+    {
+      "reference": "et32:case:069",
+      "language": "de",
+      "lemma": "Maniküre",
+      "nationalForm": "mani",
+      "element": "manu",
+      "gloss": "hand and nail care",
+      "factSHA256": "9366692ea7340d4f6c9203fe6f7ab58ddb81634b595124655f632bf0a87fbff1",
+      "component": {
+        "id": "de-manu-cura",
+        "language": "de",
+        "role": "component",
+        "form": "cura",
+        "function": "care of the hand",
+        "aliases": [
+          "kür",
+          "cure"
+        ],
+        "elements": []
+      },
+      "routes": [
+        {
+          "base": [
+            "la",
+            "manus"
+          ],
+          "steps": [
+            {
+              "language": "fr",
+              "form": "manicure",
+              "type": "composition",
+              "first": true
+            },
+            {
+              "language": "de",
+              "form": "Maniküre",
+              "type": "borrowing"
+            }
+          ]
+        }
+      ],
+      "rationale": "French manicure is a learned composition using Latin manus and cura; no unattested Latin compound is invented.",
+      "extra": [
+        {
+          "source": "Duden",
+          "version": "online dictionary consulted 2026-12-01; exact edition revision not disclosed",
+          "locator": "Maniküre, Herkunft",
+          "url": "https://www.duden.de/rechtschreibung/Manikuere",
+          "note": "German Maniküre follows French manicure, based on Latin manus hand and cura care."
+        }
+      ]
+    },
+    {
+      "reference": "et32:case:078",
+      "language": "en",
+      "lemma": "mortal",
+      "nationalForm": "mort",
+      "element": "mor",
+      "gloss": "subject to death",
+      "factSHA256": "85324b6e35d953e1754e00b67ed4768bd92fcd8d4d31b257e5ae4bd45b238117",
+      "component": {
+        "id": "en-mor-al",
+        "language": "en",
+        "role": "suffix",
+        "form": "al",
+        "function": "adjective subject to death",
+        "aliases": [
+          "alis"
+        ],
+        "elements": []
+      },
+      "routes": [
+        {
+          "base": [
+            "la",
+            "mors"
+          ],
+          "steps": [
+            {
+              "language": "la",
+              "form": "mortalis",
+              "type": "derivation",
+              "formation": "suffixal",
+              "first": true
+            },
+            {
+              "language": "en",
+              "form": "mortal",
+              "type": "attested_ancestry"
+            }
+          ]
+        }
+      ],
+      "rationale": "The reviewed Latin base is mors/mortis, with the oblique mort- stem; the stem alternation does not introduce a model. Historical adjective formation is retained.",
+      "extra": []
+    },
+    {
+      "reference": "et32:case:080",
+      "language": "de",
+      "lemma": "Pedal",
+      "nationalForm": "ped",
+      "element": "ped",
+      "gloss": "foot-operated mechanism",
+      "factSHA256": "d1d4ecad6f634052fd9e848cbc4b48c713b244767f835cdd837cbba3ea974c4c",
+      "component": {
+        "id": "de-ped-al",
+        "language": "de",
+        "role": "suffix",
+        "form": "al",
+        "function": "adjective or noun related to the foot",
+        "aliases": [
+          "alis"
+        ],
+        "elements": []
+      },
+      "routes": [
+        {
+          "base": [
+            "la",
+            "pes"
+          ],
+          "steps": [
+            {
+              "language": "la",
+              "form": "pedalis",
+              "type": "derivation",
+              "formation": "suffixal",
+              "first": true
+            },
+            {
+              "language": "de",
+              "form": "Pedal",
+              "type": "attested_ancestry"
+            }
+          ]
+        }
+      ],
+      "rationale": "The reviewed source identifies pes/pedis and pedalis, whose first adjectival formation remains the basis of the instrument noun. Unspecified transmission steps remain unspecified.",
+      "extra": []
+    },
+    {
+      "reference": "et32:case:086",
+      "language": "it",
+      "lemma": "civile",
+      "nationalForm": "civ",
+      "element": "civ",
+      "gloss": "pertaining to citizens",
+      "factSHA256": "815d926238bec4bd949adf1f684666c504815ea5de6fc36609897209018218ac",
+      "component": {
+        "id": "it-civ-il",
+        "language": "it",
+        "role": "suffix",
+        "form": "il",
+        "function": "adjective pertaining to citizens",
+        "aliases": [
+          "ilis"
+        ],
+        "elements": []
+      },
+      "routes": [
+        {
+          "base": [
+            "la",
+            "civis"
+          ],
+          "steps": [
+            {
+              "language": "la",
+              "form": "civilis",
+              "type": "derivation",
+              "formation": "suffixal",
+              "first": true
+            },
+            {
+              "language": "it",
+              "form": "civile",
+              "type": "attested_ancestry"
+            }
+          ]
+        }
+      ],
+      "rationale": "The source explicitly derives Latin civilis from civis; the adjective formation is retained in the Italian reading.",
+      "extra": [
+        {
+          "source": "Treccani",
+          "version": "online dictionary consulted 2026-12-01; exact edition revision not disclosed",
+          "locator": "civile, etimologia e senso 1",
+          "url": "https://www.treccani.it/vocabolario/civile/",
+          "note": "Italian civile is from Latin civilis, derived from civis citizen; sense 1 concerns citizens."
+        }
+      ]
+    },
+    {
+      "reference": "et32:case:088",
+      "language": "ru",
+      "lemma": "вокальный",
+      "nationalForm": "вок",
+      "element": "voc",
+      "gloss": "related to singing",
+      "factSHA256": "730523f16fc7356fb93b9fc7137af07b92d84432ad90420591b6a65ff987ac4c",
+      "component": {
+        "id": "ru-voc-al",
+        "language": "ru",
+        "role": "suffix",
+        "form": "al",
+        "function": "adjective relating to voice",
+        "aliases": [
+          "alis",
+          "ал"
+        ],
+        "elements": []
+      },
+      "routes": [
+        {
+          "base": [
+            "la",
+            "vox"
+          ],
+          "steps": [
+            {
+              "language": "la",
+              "form": "vocalis",
+              "type": "derivation",
+              "formation": "suffixal",
+              "first": true
+            },
+            {
+              "language": "fr",
+              "form": "vocal",
+              "type": "attested_ancestry"
+            },
+            {
+              "language": "ru",
+              "form": "вокальный",
+              "type": "attested_ancestry"
+            }
+          ]
+        }
+      ],
+      "rationale": "The source-reviewed history identifies the Latin adjective and French intermediary. The Russian adjectival extension follows the inherited voice-related first formation.",
+      "extra": []
+    },
+    {
+      "reference": "fresh:fr-regulier",
+      "language": "fr",
+      "lemma": "régulier",
+      "nationalForm": "régul",
+      "element": "regul",
+      "gloss": "Conforming to a rule",
+      "factSHA256": "846f38c7a287a9d436e507fcb481261e21632d9fc4b88825e92f0e6171d37bc9",
+      "component": {
+        "id": "fr-regul-aris",
+        "language": "fr",
+        "role": "suffix",
+        "form": "aris",
+        "function": "adjective conforming to a rule",
+        "aliases": [
+          "ier"
+        ],
+        "elements": []
+      },
+      "routes": [
+        {
+          "base": [
+            "la",
+            "regula"
+          ],
+          "steps": [
+            {
+              "language": "la",
+              "form": "regularis",
+              "type": "derivation",
+              "formation": "suffixal",
+              "first": true
+            },
+            {
+              "language": "fro",
+              "form": "reguler",
+              "type": "borrowing"
+            },
+            {
+              "language": "fr",
+              "form": "régulier",
+              "type": "morphological_alternation"
+            }
+          ]
+        }
+      ],
+      "rationale": "TLFi explicitly identifies the Latin formation and subsequent French suffix substitution. The latter is not an independent first formation.",
+      "extra": [
+        {
+          "source": "TLFi / CNRTL",
+          "version": "online dictionary consulted 2026-12-01; exact edition revision not disclosed",
+          "locator": "régulier, étymologie et histoire",
+          "url": "https://www.cnrtl.fr/definition/r%C3%A9guli%C3%A8re",
+          "note": "French reguler was borrowed from Latin regularis, derived from regula; régulier arose by substitution of -ier."
+        }
+      ]
+    },
+    {
+      "reference": "fresh:ru-regularnyi",
+      "language": "ru",
+      "lemma": "регулярный",
+      "nationalForm": "регул",
+      "element": "regul",
+      "gloss": "Regular, conforming to a rule",
+      "factSHA256": "c2f52656567e7ec2919b0a6aa7265d6d1b8e133b5f68e692061a3a30bef1c924",
+      "component": {
+        "id": "ru-regul-aris",
+        "language": "ru",
+        "role": "suffix",
+        "form": "aris",
+        "function": "adjective conforming to a rule",
+        "aliases": [
+          "ар"
+        ],
+        "elements": []
+      },
+      "routes": [
+        {
+          "base": [
+            "la",
+            "regula"
+          ],
+          "steps": [
+            {
+              "language": "la",
+              "form": "regularis",
+              "type": "derivation",
+              "formation": "suffixal",
+              "first": true
+            },
+            {
+              "language": "pl",
+              "form": "regularny",
+              "type": "attested_ancestry"
+            },
+            {
+              "language": "ru",
+              "form": "регулярный",
+              "type": "borrowing"
+            }
+          ]
+        }
+      ],
+      "rationale": "The source records Latin regula/regularis and Polish regularny; the subsequent national adjective retains the first formation.",
+      "extra": []
+    },
+    {
+      "reference": "native46:new:07",
+      "language": "de",
+      "lemma": "Kumpan",
+      "nationalForm": "pan",
+      "element": "pan",
+      "gloss": "ein Freund oder ein Mitglied der Kompanie, der man selbst angehört",
+      "factSHA256": "3da9d30888e0fb9696b92957c88c686ba8870881da4093a65a25a8492010abb6",
+      "component": {
+        "id": "de-pan-com",
+        "language": "de",
+        "role": "prefix",
+        "form": "com",
+        "function": "joint bread companion",
+        "aliases": [
+          "con",
+          "kom",
+          "kum"
+        ],
+        "elements": []
+      },
+      "routes": [
+        {
+          "base": [
+            "la",
+            "panis"
+          ],
+          "steps": [
+            {
+              "language": "la",
+              "form": "companio",
+              "type": "composition",
+              "first": true
+            },
+            {
+              "language": "fro",
+              "form": "compain",
+              "type": "attested_ancestry"
+            },
+            {
+              "language": "gmh",
+              "form": "kumpān",
+              "type": "borrowing"
+            },
+            {
+              "language": "de",
+              "form": "Kumpan",
+              "type": "inheritance"
+            }
+          ]
+        },
+        {
+          "base": [
+            "la",
+            "panis"
+          ],
+          "steps": [
+            {
+              "language": "la",
+              "form": "companio",
+              "type": "composition",
+              "first": true
+            },
+            {
+              "language": "fro",
+              "form": "compain",
+              "type": "attested_ancestry"
+            },
+            {
+              "language": "gmh",
+              "form": "kompān",
+              "type": "borrowing"
+            },
+            {
+              "language": "de",
+              "form": "Kumpan",
+              "type": "inheritance"
+            }
+          ]
+        }
+      ],
+      "rationale": "The compound is explicitly based on com-/con- with panis; com- is the independent meaning-bearing prefix relative to pan. Documented Middle High German variants are retained.",
+      "extra": [
+        {
+          "source": "Duden",
+          "version": "online dictionary consulted 2026-12-01; exact edition revision not disclosed",
+          "locator": "Kumpan, Herkunft",
+          "url": "https://www.duden.de/rechtschreibung/Kumpan",
+          "note": "Duden traces Middle High German kompān to Old French compain and Late Latin companio, ultimately con- with panis."
+        }
+      ]
+    },
+    {
+      "reference": "native46:new:19",
+      "language": "ru",
+      "lemma": "компания",
+      "nationalForm": "пан",
+      "element": "pan",
+      "gloss": "группа лиц, проводящих время совместно",
+      "factSHA256": "09ff2920df9055101c1ed013521a9ca3aee57d957f17674a7deef32862f7818f",
+      "component": {
+        "id": "ru-pan-com",
+        "language": "ru",
+        "role": "prefix",
+        "form": "com",
+        "function": "joint bread companion or community",
+        "aliases": [
+          "ком"
+        ],
+        "elements": []
+      },
+      "routes": [
+        {
+          "base": [
+            "la",
+            "panis"
+          ],
+          "steps": [
+            {
+              "language": "la",
+              "form": "compania",
+              "type": "composition",
+              "first": true
+            },
+            {
+              "language": "ru",
+              "form": "компания",
+              "type": "attested_ancestry"
+            }
+          ]
+        }
+      ],
+      "rationale": "The archived exact group reading has documentary com-/panis formation. Polish and Italian donor alternatives are retained in the original evidence; no unverified direct donor is specified.",
+      "extra": []
+    },
+    {
+      "reference": "native46:new:21",
+      "language": "ru",
+      "lemma": "диссонанс",
+      "nationalForm": "сон",
+      "element": "son",
+      "gloss": "муз. нарушение гармонии, благозвучия, одновременное звучание двух или более несозвучных тонов",
+      "factSHA256": "5340f4524f3d21a911320d3316b3e8389848afc4c8299124112f7076a0da8c75",
+      "component": {
+        "id": "ru-son-dis",
+        "language": "ru",
+        "role": "prefix",
+        "form": "dis",
+        "function": "discordant or separated sounding",
+        "aliases": [
+          "дис"
+        ],
+        "elements": []
+      },
+      "routes": [
+        {
+          "base": [
+            "la",
+            "sonare"
+          ],
+          "steps": [
+            {
+              "language": "la",
+              "form": "dissonare",
+              "type": "derivation",
+              "formation": "prefixal",
+              "first": true
+            },
+            {
+              "language": "la",
+              "form": "dissonantia",
+              "type": "derivation",
+              "formation": "secondary",
+              "secondary": true
+            },
+            {
+              "language": "fr",
+              "form": "dissonance",
+              "type": "attested_ancestry"
+            },
+            {
+              "language": "ru",
+              "form": "диссонанс",
+              "type": "attested_ancestry"
+            }
+          ]
+        }
+      ],
+      "rationale": "The archived exact musical reading explicitly identifies the independent dis- prefix before later nominal formation. No model is transferred to the figurative reading without separate review.",
+      "extra": []
+    }
+  ],
+  "independentTestUsed": false
+}

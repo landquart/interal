@@ -40,6 +40,20 @@ export function compileModelClassifier({ historical, supplement, components, mar
     byEdge.set(key, mark);
   }
 
+  // A scoped, reviewed ancestry link may preserve an already proven first
+  // formation without asserting whether transmission was inheritance or loan.
+  // Such links cannot establish the first formation or supply an unknown prefix.
+  const continuations = new Map();
+  for (const mark of supplement.continuations ?? []) {
+    const relation=relations.get(mark.edge),key=stable([mark.edge,mark.element,mark.language]);
+    if(!relation || relation.type!=='attested_ancestry' || relation.status!=='proven' ||
+       !mark.preservesFormation || !mark.noAdditionalIndependentPrefix || !mark.rationale ||
+       !mark.evidence?.length || graph.evidence(mark.evidence).some(row=>row?.authority!=='documentary') ||
+       !mark.evidence.some(id=>relation.evidence.includes(id)) || continuations.has(key))
+      throw Error('Invalid reviewed formation continuation');
+    continuations.set(key,mark);
+  }
+
   function inferDocumentedAffix(edge, request) {
     // Surface affixes supplied by the reviewed 4.3 edge are the only
     // automatic alias lookup. A substring in the target supplies no evidence.
@@ -64,14 +78,16 @@ export function compileModelClassifier({ historical, supplement, components, mar
       const mark = byEdge.get(stable([id, request.element, request.language])) ??
         (approach === 'hybrid' && formation.has(edge.type) ? inferDocumentedAffix(edge, request) : null);
       const component = firstComponents.get(mark?.component);
-      const unresolved = formation.has(edge.type) ? !mark : !transparent.has(edge.type);
+      const continuation = first ? continuations.get(stable([id,request.element,request.language])) : null;
+      const unresolved = formation.has(edge.type) ? !mark : !transparent.has(edge.type) && !continuation;
       if (unresolved && !first) complete = false;
       if (request.kind === 'root' && unresolved && !prefix &&
-        (!edge.formation || edge.formation === 'prefixal') && !transparent.has(edge.type)) complete = false;
+        (!edge.formation || edge.formation === 'prefixal') && !transparent.has(edge.type) && !continuation) complete = false;
       if (component && !first) first = component;
       if (component?.role === 'prefix' && mark.independentPrefix && !prefix) prefix = component;
       steps.push({ id, from: edge.from, to: edge.to, relation: edge.type, component: component?.id ?? null,
-        evidence: unique([...edge.evidence, ...(mark?.evidence ?? [])]), unresolved });
+        evidence: unique([...edge.evidence, ...(mark?.evidence ?? []), ...(continuation?.evidence ?? [])]), unresolved,
+        ...(continuation?{reviewedContinuation:true}: {}) });
     }
     const candidate = request.kind === 'root' && prefix ? prefix : first;
     const applicable = request.kind === 'root' || candidate?.role === 'component';
@@ -148,5 +164,5 @@ export function compileModelClassifier({ historical, supplement, components, mar
       language, lemma, nationalForm, routes } : null;
   }
 
-  return { classify, bindExactScope, fingerprint: digest({ graph: graph.fingerprint, components, marks }), graph };
+  return { classify, bindExactScope, fingerprint: digest({ graph: graph.fingerprint, components, marks, ...(supplement.continuations?.length?{continuations:supplement.continuations}:{}) }), graph };
 }
