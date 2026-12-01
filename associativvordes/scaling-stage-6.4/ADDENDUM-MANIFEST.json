@@ -1,0 +1,63 @@
+{
+  "schema": "stage64-addendum-package/1",
+  "original_manifest": "Interal_6.4_MANIFEST.json",
+  "original_manifest_sha256": "d9419db80cd9bb61395c391dceaf13e00bbca0f61c96c0d64ff1e443c31e8441",
+  "original_archives_verified": true,
+  "archive": "Interal_6.4_evidence_addendum.zip",
+  "bytes": 32904559,
+  "sha256": "aa73d5a79248caff8ae910c0e155b73abb325ad18ffb87318d7b68ca99e85c4d",
+  "entries": [
+    {
+      "path": "reopen_archive_evidence.py",
+      "bytes": 11327,
+      "sha256": "748b900529c6eda6cc35b07e3e4c345902fe33a6cbe2493801330a6524dfe720"
+    },
+    {
+      "path": "transparent_paths.py",
+      "bytes": 10443,
+      "sha256": "2b4e6e24251bcccf4fd21080c854e40dd83c1d632b965b51ca6d37dbef2a1187"
+    },
+    {
+      "path": "audit_addendum.py",
+      "bytes": 3343,
+      "sha256": "b2a9bcbe067969463dded98e9be0d9f6a6a401644e18b6961410001af30e861f"
+    },
+    {
+      "path": "REPORT-addendum.md",
+      "bytes": 7105,
+      "sha256": "15985fb68295a3ce72b565fe3e0291f463dcbb36d010efd4845d1c1d42a1e3a1"
+    },
+    {
+      "path": "result/reopened-reference-evidence.sqlite",
+      "bytes": 172429312,
+      "sha256": "40f8981bd2fa4bb862963ee0b18475feb39404eaea6272f1a3f5ccea5ee12d80"
+    },
+    {
+      "path": "result/reopened-reference-evidence-receipt.json",
+      "bytes": 1582,
+      "sha256": "9108935656c4d8b1f4f68a529136774359c40d131259ca91f0ddeebd8465692f"
+    },
+    {
+      "path": "result/transparent-source-paths.sqlite",
+      "bytes": 10719232,
+      "sha256": "6445fcfc5300051f1d96e8d58229eb9a92a828f5b55f17d5c97f95ce5dd8b2a6"
+    },
+    {
+      "path": "result/transparent-source-paths-receipt.json",
+      "bytes": 1951,
+      "sha256": "74a76f1eb275abc8841ba153447cc44d863ab371476fd5f40d3e0199e306651e"
+    },
+    {
+      "path": "result/addendum-audit.json",
+      "bytes": 529,
+      "sha256": "af40e6f18bfaf1095654eb463809e52f1d0c31fbe3191703820a9b348c984bdd"
+    }
+  ],
+  "stage64_complete": false,
+  "production_changed": false,
+  "CI_checkpoint": {
+    "sha": "dbd163044c592c1bef69fe1868061efa68c8aec2",
+    "run": 46763609748,
+    "result": "success"
+  }
+}
