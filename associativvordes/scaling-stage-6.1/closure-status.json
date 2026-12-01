@@ -1,0 +1,79 @@
+{
+  "schema": "stage61-closure-status/1",
+  "date": "2026-12-01",
+  "base_commit": "efcf6dcd93a8e3fb93888b3e60b11a6336094a6e",
+  "frozen_algorithm": "1a9d213a1dc1593e72a3f4901a0eb22bbfef79bd",
+  "code_blobs_verified": {
+    "bind_owner_scopes.py": "25fc5d18de8f6ebc8b0d559c53855e66027a7007",
+    "typed_source_census.py": "598294d6c1e4f642e2a2eb13ed76965c745a01e0",
+    "documentary-owner-scopes.json": "d8d8b3940059ba01cdca10f073a34052734c2e2c"
+  },
+  "owner": {
+    "decisions": 16,
+    "include": 9,
+    "exclude": 7,
+    "exact_native": 8,
+    "documentary_reviewed": 8,
+    "scope_negative_controls": 336,
+    "repeated_output_equal": true,
+    "ledger_sha256": "98a893ee57a8b79e0689274214665a472faa32d4e6c154f58c512b7b1a6bd682",
+    "independent_gold": false,
+    "canonical_identity_not_established": true
+  },
+  "source_census": {
+    "physical_rows": 4081171,
+    "control_articles": 1862157,
+    "sense_slots": 4275456,
+    "inflection_marked_slots": 3070989,
+    "sample_articles": 18759,
+    "sample_senses": 43111,
+    "sampling_unit": "whole source article; deterministic 1% stratification by edition, language and source POS, ceil per stratum",
+    "ru": {
+      "articles": 725193,
+      "slots": 898661,
+      "sample_articles": 7320,
+      "sample_slots": 9109,
+      "seconds": 29.96170881999933,
+      "peak_rss_kib": 130396,
+      "database_sha256": "8747cd1848fa0b0b5aa7b7b8c301549d96c867dc3d3c2421b5116eb24747491d",
+      "selection_sha256": "81a156911a09d3ff4cfbd6c507671042b1863cd7fd07192c52988a124d5b163b"
+    },
+    "de": {
+      "articles": 1136964,
+      "slots": 3376795,
+      "sample_articles": 11439,
+      "sample_slots": 34002,
+      "seconds": 48.2347361559996,
+      "peak_rss_kib": 144780,
+      "database_sha256": "f03ce0be97e33a1809b4d48f7e28d99c8f4cc7bf28ef38eb2e3892e70cb3ab8e",
+      "selection_sha256": "eb4ae0d19efe706dcd805b81e6bb59b4be6da892dc643b8097033e2fe80f9175"
+    },
+    "all_control_record_hashes_verified": true,
+    "reversed_order_equal": true,
+    "sqlite_checks_passed": true,
+    "all_sample_readings_preserved": true
+  },
+  "local_archive": {
+    "filename": "Interal_stage61_scope_and_census.zip",
+    "bytes": 8507720,
+    "sha256": "721e678c79853b4f1905a7c42f5b9082019efb4f97b92e62ad8b1bc40ece8508",
+    "receipt_sha256": "33be13690660f246e53e3227e8fd41c7c1227cefd814e8e2622a78476e1fcff5",
+    "hosted_in_repository": false
+  },
+  "source_status": {
+    "owner_archives_recovered": 3,
+    "historical_kaikki_recovered": false
+  },
+  "blockers": [
+    "No exhaustive typed normative element denominator; all 140 archived etalon profiles have normative_kind=null. Source POS is not normative classification.",
+    "No independent unseen-family labels/acceptance; owner decisions are not independent gold; no empirical A, model or representative quality metrics.",
+    "Historical full Kaikki snapshot missing; new current snapshot must not silently replace locked source.",
+    "Documentary source receipts have no raw source hashes; possessivamente only translation and headword evidence."
+  ],
+  "normative_denominator": null,
+  "independent_metrics": null,
+  "science_accepted": false,
+  "stage61_complete": false,
+  "next_stage_ready": false,
+  "production_changed": false
+}
