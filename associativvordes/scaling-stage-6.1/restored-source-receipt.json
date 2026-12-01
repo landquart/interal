@@ -1,0 +1,206 @@
+{
+  "schema": "stage61-restored-source-overlay/1",
+  "baselineSHA": "862efb08ed8925c2256885844bb5892da4c5cedc",
+  "wiki": {
+    "edition": "ru",
+    "archiveSHA256": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+    "codeSHA256": "81a888b6147296a12d57114a3bdee35d645b74dea3be49b3cdac90e86b22b1e9",
+    "sourceBytes": 285783049,
+    "physicalRows": 2737018,
+    "otherOrRedirect": 2011825,
+    "controlSourceRecords": 725193,
+    "sourceSenseSlots": 898661,
+    "matchedRawRecords": 4571,
+    "candidateLinks": 5239,
+    "coveredCandidateOccurrences": 4413,
+    "databaseBytes": 118681600,
+    "databaseSHA256": "cc4f4370ecf384296c8af49800f184cba7fd0eb01eb601245847e3248894188b",
+    "wallSeconds": 33.493546286000026,
+    "scanSecondsIncludingHash": 31.056222725999987,
+    "peakRSSKiB": 182316,
+    "byLanguage": {
+      "de": [
+        95123,
+        119834,
+        92166,
+        37976,
+        2380,
+        51025
+      ],
+      "en": [
+        72487,
+        104902,
+        71425,
+        70895,
+        4709,
+        19022
+      ],
+      "es": [
+        16677,
+        21464,
+        16626,
+        24171,
+        790,
+        7425
+      ],
+      "fr": [
+        33244,
+        43592,
+        33036,
+        35482,
+        1831,
+        30020
+      ],
+      "it": [
+        17569,
+        21578,
+        17523,
+        17636,
+        639,
+        5365
+      ],
+      "ru": [
+        490093,
+        587291,
+        479047,
+        1126438,
+        66902,
+        4405786
+      ]
+    },
+    "byLanguageColumns": [
+      "sourceRecords",
+      "senseSlots",
+      "distinctSpellingPOSCarriers",
+      "etymologyLinkSlots",
+      "derivedSlots",
+      "formSlots"
+    ]
+  },
+  "glemm": {
+    "archiveSHA256": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40",
+    "codeSHA256": "79b8990791af88af5688821ac3182117d7ebea40fde1d0a4366557cb1d5bf74f",
+    "rawRows": 2802615,
+    "sourceFiles": 12,
+    "matchedObservations": 105244,
+    "candidateLinks": 134931,
+    "coveredCandidateOccurrences": 6190,
+    "databaseSHA256": "f7637892f4c778c63c067a1ee0f4fb1acee588b1716a4133d41d74d435d141af",
+    "databaseBytes": 24612864,
+    "wallSeconds": 15.52381317000004,
+    "peakRSSKiB": 139844
+  },
+  "coverageColumns": [
+    "candidates",
+    "wiktextract",
+    "glemm",
+    "both",
+    "either",
+    "vasmer",
+    "anyOfThree"
+  ],
+  "coverage": {
+    "de": [
+      1112,
+      793,
+      250,
+      207,
+      836,
+      0,
+      836
+    ],
+    "en": [
+      3960,
+      1473,
+      2609,
+      1275,
+      2807,
+      0,
+      2807
+    ],
+    "es": [
+      1182,
+      469,
+      805,
+      358,
+      916,
+      0,
+      916
+    ],
+    "fr": [
+      1831,
+      996,
+      1590,
+      895,
+      1691,
+      0,
+      1691
+    ],
+    "it": [
+      974,
+      369,
+      676,
+      307,
+      738,
+      0,
+      738
+    ],
+    "ru": [
+      383,
+      313,
+      260,
+      260,
+      313,
+      58,
+      314
+    ],
+    "total": [
+      9442,
+      4413,
+      6190,
+      3302,
+      7301,
+      58,
+      7302
+    ]
+  },
+  "tests": {
+    "wiki": {
+      "forcedInterruption": true,
+      "allTableSetsEqual": true,
+      "physicalBytesEqual": true,
+      "corruptReceiptRejected": true,
+      "repeatSeconds": 0.37184321600000203,
+      "finalResumeSeconds": 7.5054363720000765
+    },
+    "glemm": {
+      "forcedInterruption": true,
+      "allTableSetsEqual": true,
+      "physicalBytesEqual": true,
+      "corruptReceiptRejected": true,
+      "repeatSeconds": 0.0683137999999417
+    }
+  },
+  "previousCI": [
+    {
+      "run": 46637550433,
+      "conclusion": "success"
+    },
+    {
+      "run": 46637550431,
+      "conclusion": "success"
+    }
+  ],
+  "missing": [
+    "exact German Wiktextract edition",
+    "exact historical Kaikki snapshot",
+    "canonical normative universe",
+    "independent linguistic acceptance"
+  ],
+  "normativeDenominator": null,
+  "confirmedMemberships": 0,
+  "independentMetrics": null,
+  "stage61Complete": false,
+  "nextStage62Ready": false,
+  "productionChanged": false
+}
