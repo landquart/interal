@@ -1,0 +1,35 @@
+name: Stage 6 retrieval optimization V5 source routes
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - 'associativvordes/retrieval-optimization/**'
+      - '.github/workflows/retrieval-opt.yml'
+permissions:
+  contents: read
+jobs:
+  legacy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/family-index-v5
+            associativvordes/retrieval-optimization
+            associativvordes/js
+            shared
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify unchanged historical V5 tree
+        run: |
+          test "$(git rev-parse HEAD:associativvordes/family-index-v5)" = c7f59a4d41919e65838f8f2ecce4fe08a6d7786f
+          echo 'd259400f98939bfa518e688b3bf5c8218404aaffa3091c6ecb0fa96ed1bf9c5c  associativvordes/family-index-v5/manifest.json' | sha256sum -c
+      - name: Extract complete alias routes, preserving original members
+        run: node associativvordes/retrieval-optimization/legacy-routes.mjs associativvordes/family-index-v5 "$RUNNER_TEMP/legacy" associativvordes/retrieval-optimization/query-seeds.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retrieval-opt-v5-routes
+          path: ${{ runner.temp }}/legacy
+          retention-days: 90
