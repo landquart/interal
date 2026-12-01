@@ -1,0 +1,50 @@
+name: Stage 6.1 all-language candidate and frequency diagnostics
+on:
+  push:
+    branches: [audit/associative-index-stage-6.1-20261201]
+    paths:
+      - 'associativvordes/scaling-stage-6.1/register-search.mjs'
+      - '.github/workflows/stage61-register.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  scan:
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [en, de, fr, es, it, ru]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes
+            shared
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Fetch exact 1-percent source-native candidates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/actions/artifacts/15479381145/zip > "$RUNNER_TEMP/native.zip"
+          echo "08dca8141470d76f45c09aa6e9bc94a20d31e242aa6bcfc8bcabfc7a88e08a03  $RUNNER_TEMP/native.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/native.zip" -d "$RUNNER_TEMP/native"
+          python - "$RUNNER_TEMP/native/anchors.sqlite" "$RUNNER_TEMP/candidates.jsonl" <<'PY'
+          import sqlite3,sys,json
+          d=sqlite3.connect(sys.argv[1]);d.row_factory=sqlite3.Row
+          assert d.execute("PRAGMA integrity_check").fetchone()[0]=="ok"
+          with open(sys.argv[2],"w") as f:
+              for r in d.execute("SELECT * FROM candidate ORDER BY anchor,native_id"):f.write(json.dumps(dict(r),ensure_ascii=False)+"\n")
+          PY
+      - name: Scan all approved frequency sources and run frozen retrieval oracle
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: node associativvordes/scaling-stage-6.1/register-search.mjs ${{ matrix.language }} "$RUNNER_TEMP/register" "$RUNNER_TEMP/candidates.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage61-register-${{ matrix.language }}
+          path: ${{ runner.temp }}/register/
