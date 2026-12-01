@@ -1,0 +1,35 @@
+{
+  "status": "proposed_not_executed",
+  "units": 233933,
+  "resources": {
+    "cpus": 4,
+    "ram_gib": 16,
+    "free_disk_gib": 32,
+    "native_workers": 4,
+    "dictionary_workers": 2,
+    "frequency_workers": 2,
+    "native_batch_initial": 128,
+    "native_batch_max": 256,
+    "native_pending_max": 8,
+    "sqlite_cache_kib": 32768,
+    "writers_per_shard": 1,
+    "dictionary_checkpoint_rows": 50000,
+    "glemm_checkpoint": "one source file per transaction"
+  },
+  "projection": {
+    "engineering_seconds_scenario": [
+      600,
+      1800
+    ],
+    "output_gib_scenario": [
+      3,
+      7
+    ],
+    "workspace_gib_scenario": [
+      16,
+      32
+    ],
+    "basis": "25% output 1.187 GB; 4x point 4.748 GB. Measured integrated run 293.52 s excluding GLeMM. Planning sensitivities, not confidence intervals. Excludes source transfers and linguistic adjudication."
+  },
+  "policy": "Verify immutable sources; native graph, typed frame, dictionary and morphology shards, frequency, relation and formation, catalog, prior decisions, independent audit, linguistic review. Pause on pressure or pin mismatch, preserve checkpoints, never skip tasks or infer negative membership. No production switch."
+}

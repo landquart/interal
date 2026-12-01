@@ -1,0 +1,91 @@
+{
+  "schema": "stage63-final-local-source-receipt/1",
+  "scope": {
+    "units": 58496,
+    "denominator": 233933,
+    "candidates": 223448,
+    "native_candidates": 219922,
+    "native_links": 357218,
+    "wiktextract_articles": 67109,
+    "wiktextract_readings": 131591,
+    "frequency_profiles": 89783,
+    "frequency_sources": 23,
+    "frequency_oracle_max_error": 4.263256414560601e-14
+  },
+  "glemm": {
+    "source_sha256": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40",
+    "database_sha256": "659049a9f40d661ff41d9c4e7cea3618b4bd7d657d2ddc22a7defbac4e9ad415",
+    "files": 12,
+    "raw_rows": 2802615,
+    "observations": 774450,
+    "links": 2987950,
+    "prior_links": 575933,
+    "delta_links": 2412017,
+    "prior_observations": 334151,
+    "exact_raw_and_link_replay": true,
+    "audit_seconds": 26.406446649999452,
+    "audit_peak_rss_kib": 183056,
+    "execution": "local container, not previous remote CI"
+  },
+  "catalog": {
+    "sha256": "af8e28417f4db47b2d26959fafbd416a6cbba4aa5b1a6695c61d10a3baf078f4",
+    "candidate_source_coverage": 178714,
+    "glemm_candidate_coverage": 143526,
+    "catalog_and_shards_bytes": 1186914304,
+    "verified_shards": 11
+  },
+  "retained": {
+    "scoped_decisions": 151,
+    "models": 42,
+    "plans": 24,
+    "documentary_readings": 14,
+    "owner_developer_overlay_rows": 23
+  },
+  "diagnostic": {
+    "total": 48,
+    "self_not_derivative": 12,
+    "unsupported": 13,
+    "partial_relation": 8,
+    "unresolved": 11,
+    "documentary_relation": 4,
+    "owner_review_rows": 4,
+    "not_normative_gold": true
+  },
+  "performance": {
+    "integrated_without_glemm_seconds": 293.5222694009999,
+    "qa_seconds": 99.982124139,
+    "native_clean_seconds": 22.63,
+    "native_recovery_seconds": 10.18,
+    "child_peak_rss_kib": 594964,
+    "parent_peak_rss_kib": 386056,
+    "frequency_5pct_same_CI_seconds": 23.776737191000052,
+    "frequency_25pct_seconds": 31.26747238500002
+  },
+  "previous_CI": [
+    {
+      "sha": "6652cb5cc0b5b08711e822a1ca7b7178eff7d666",
+      "run": 46742536567,
+      "result": "success"
+    },
+    {
+      "sha": "f84d6dfed7a6745aeef41b2b87fe07bb8d419fe2",
+      "run": 46744316188,
+      "result": "success"
+    }
+  ],
+  "downloadable_bundle": {
+    "filename": "Interal_stage63_final_25percent.zip",
+    "bytes": 255009285,
+    "sha256": "6999bce0122534000f1ce927dce421a429c737675bd5b6904746bbbd7f4bc1f0",
+    "manifest_sha256": "264a01c2458fc0ce084a92acdc8645a12ab4d46c45daf6d8b5ed9e37331d05e6",
+    "location": "user conversation artifact; not a git blob or Actions artifact",
+    "entries_verified_by_zip_test": true
+  },
+  "engineering_source_processing_complete": true,
+  "owner_review_pending": true,
+  "new_canonical_memberships": 0,
+  "new_canonical_models": 0,
+  "independent_new_membership_precision_recall_f1": null,
+  "stage63_complete": false,
+  "production_changed": false
+}
