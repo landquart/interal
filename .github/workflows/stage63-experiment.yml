@@ -1,0 +1,89 @@
+name: Stage 6.3 exact source workload 25 percent
+on:
+  push:
+    branches: [audit/associative-index-stage-6.3-20261201]
+    paths:
+      - 'associativvordes/scaling-stage-6.3/**'
+      - '.github/workflows/stage63-experiment.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/scaling-stage-6.3
+            associativvordes/scaling-stage-6.2
+            associativvordes/scaling-stage-6.1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover pinned graph and previous five percent archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15508780363/zip" > sources.zip
+          echo 'fcda8ff632489b1554e75500287b534b478d050f4aab27c5d77c06869afdf518  sources.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15508740463/zip" > prior.zip
+          echo 'b9c7332313316f2a577b89b4de1f34c11eca79277fa2ffcd7b5743e53e6cdfaa  prior.zip' | sha256sum -c
+          unzip -q sources.zip -d sources
+          unzip -q prior.zip -d prior
+      - name: Actual bounded 25 percent build, failure, resume and comparison
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          cd "$RUNNER_TEMP"
+          /usr/bin/time -v python "$GITHUB_WORKSPACE/associativvordes/scaling-stage-6.3/resource_native.py" sources prior/five/anchors.sqlite native 2>&1 | tee native-run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage63-native-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/native/native-receipt.json
+            ${{ runner.temp }}/native/clean25/
+            ${{ runner.temp }}/native/resume25/report.json
+            ${{ runner.temp }}/native/resume25/progress.jsonl
+            ${{ runner.temp }}/native/frame.sqlite
+            ${{ runner.temp }}/native-run.log
+          retention-days: 90
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/importers
+            data/morphology-evidence/sources
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Attempt exact RU Wiktextract recovery, never substitute a new snapshot
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/recovery"
+          cd "$RUNNER_TEMP/recovery"
+          if curl --fail --location --silent --show-error --retry 1 --connect-timeout 10 --max-time 100 'https://kaikki.org/ruwiktionary/raw-wiktextract-data.jsonl.gz' -o ru.download; then
+            sha256sum ru.download | tee ru-observed.sha256
+            if echo '98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da  ru.download' | sha256sum -c; then mv ru.download ru-original.gz; echo verified > ru-status.txt; else rm ru.download; echo pin_mismatch > ru-status.txt; fi
+          else rm -f ru.download; echo unavailable > ru-status.txt; fi
+          cat ru-status.txt
+      - name: Attempt exact GLeMM archive recovery via upstream pinned directory ZIP
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/recovery"
+          if curl --fail --location --silent --show-error --retry 1 --connect-timeout 10 --max-time 90 'https://src.koda.cnrs.fr/nabil.hathout.1/glemm/-/archive/395020177a96a81177582fb59664509ff015f934/glemm-395020177a96a81177582fb59664509ff015f934.zip?path=GLeMM_2.0/output' -o upstream.zip && python "$GITHUB_WORKSPACE/associativvordes/importers/glemm_cache.py" import-upstream --raw-root "$RUNNER_TEMP/glemm-raw" --archive "$PWD/upstream.zip" && python "$GITHUB_WORKSPACE/associativvordes/importers/glemm_cache.py" pack --raw-root "$RUNNER_TEMP/glemm-raw" --archive "$PWD/glemm.zip" && echo '192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40  glemm.zip' | sha256sum -c; then echo verified > glemm-status.txt; else rm -f glemm.zip; echo unavailable_or_pin_mismatch > glemm-status.txt; fi
+          rm -f upstream.zip
+          cat glemm-status.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage63-recovery-${{ github.sha }}
+          path: ${{ runner.temp }}/recovery/
+          retention-days: 90
