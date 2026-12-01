@@ -1,0 +1,105 @@
+name: Stage 6.3 integrated 25 percent source experiment
+on:
+  push:
+    branches: [audit/associative-index-stage-6.3-20261201]
+    paths:
+      - 'associativvordes/scaling-stage-6.3/**'
+      - '.github/workflows/stage63-integrated.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  glemm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/importers
+            associativvordes/experiments-stage-5.5
+            data/morphology-evidence/sources
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retry original twelve pinned GLeMM files, individually
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/glemm-result"
+          python associativvordes/experiments-stage-5.5/recover-glemm.py "$RUNNER_TEMP/glemm-raw" "$RUNNER_TEMP/glemm-result/recovery.json" || true
+          if python associativvordes/importers/glemm_cache.py pack --raw-root "$RUNNER_TEMP/glemm-raw" --archive "$RUNNER_TEMP/glemm-result/glemm.zip" && echo "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40  $RUNNER_TEMP/glemm-result/glemm.zip" | sha256sum -c; then echo verified > "$RUNNER_TEMP/glemm-result/status.txt"; else rm -f "$RUNNER_TEMP/glemm-result/glemm.zip"; echo unavailable > "$RUNNER_TEMP/glemm-result/status.txt"; fi
+          cat "$RUNNER_TEMP/glemm-result/status.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage63-glemm-${{ github.sha }}
+          path: ${{ runner.temp }}/glemm-result/
+          retention-days: 90
+  integrated:
+    needs: glemm
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/scaling-stage-6.1
+            associativvordes/scaling-stage-6.2
+            associativvordes/scaling-stage-6.3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: stage63-glemm-${{ github.sha }}
+          path: ${{ runner.temp }}/glemm
+      - name: Acquire and verify all available exact previous sources and native result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          fetch() { gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > "$2.zip"; echo "$3  $2.zip" | sha256sum -c; unzip -q "$2.zip" -d "$2"; }
+          fetch 15508780363 sources fcda8ff632489b1554e75500287b534b478d050f4aab27c5d77c06869afdf518
+          fetch 15537923742 native 5ea1842ae8a76cf1ad5c8ea2a57913f0d714d22a74f1163a74659681772b9f1d
+          fetch 15538892596 ru 40d3760fca829ffbb94367a24372c89646295fa12fcc48263ac9e798052eb705
+          fetch 15495619991 de 1cd22c632dbbb96742fa1e93370eb5717bb6c04acf0c63bde93693e5fba805b6
+          fetch 15508681456 frequency 082bc3623b70346bee11bd53ecc290814ee5d8c66a79046819c58463fd826f78
+          find native -maxdepth 3 -type f -print
+      - name: Integrated 25 percent source-processing run
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          cd "$RUNNER_TEMP"
+          native=$(find native -name native.sqlite -print -quit)
+          frame=$(find native -name frame.sqlite -print -quit)
+          test -n "$native" && test -n "$frame"
+          options=()
+          if test -f glemm/glemm.zip; then options+=(--glemm "$PWD/glemm/glemm.zip"); fi
+          /usr/bin/time -v python "$GITHUB_WORKSPACE/associativvordes/scaling-stage-6.3/pipeline.py" "$PWD/sources" "$PWD/$native" "$PWD/$frame" "$PWD/ru/ru-original.gz" "$PWD/de/german-original.gz" "$PWD/frequency" "$PWD/result" "${options[@]}" 2>&1 | tee pipeline.log
+      - name: Print deterministic diagnostic source sample (not membership labels)
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/result/diagnostic-sample.json"; then
+            python - "$RUNNER_TEMP/result/diagnostic-sample.json" <<'PY'
+          import json,sys
+          for r in json.load(open(sys.argv[1])):
+              print('DIAGNOSTIC '+json.dumps(r,ensure_ascii=False,separators=(',',':')))
+          PY
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage63-integrated-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/result/*.json
+            ${{ runner.temp }}/result/frame.sqlite
+            ${{ runner.temp }}/result/experimental-index.sqlite
+            ${{ runner.temp }}/result/typed25/
+            ${{ runner.temp }}/result/support25/
+            ${{ runner.temp }}/result/freq25/frequency.sqlite
+            ${{ runner.temp }}/result/freq25/report.json
+            ${{ runner.temp }}/result/relation/
+            ${{ runner.temp }}/result/formation/
+            ${{ runner.temp }}/pipeline.log
+          retention-days: 90
