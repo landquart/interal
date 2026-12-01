@@ -1,0 +1,33 @@
+{
+  "schema": "stage62-closure-gates/1",
+  "base_commit": "24ee470f162b1ebb6130535600ee8b71a868da90",
+  "source_experiment": {
+    "units": 11711,
+    "denominator": 233933,
+    "fraction": 0.05006134235016009,
+    "scope": "finite source proposal frame"
+  },
+  "criteria": {
+    "5_percent_source_frame": "passed",
+    "canonical_normative_frame": "not_met",
+    "source_lock": "partial_missing_historical_Kaikki",
+    "source_reading_evidence": "passed_on_available_source_frame",
+    "canonical_membership_and_models": "not_met",
+    "independent_quality": "not_met",
+    "approved_quantitative_gates": "not_met",
+    "technical_incremental_parallel_reproducibility": "passed_on_audited_source_frame",
+    "scientific_acceptance": "not_met"
+  },
+  "existing_owner_decisions_preserved": true,
+  "production_changed": false,
+  "stage62_complete": false,
+  "next_required_inputs": [
+    "Exact historical full Kaikki archive (2863667287 bytes; SHA256 42e0bfe1669513cb89bd0a12f2e85d1a8f4ebedc70c65ec88c9509d0f5d392f9) or explicit source version transition with new lock and replay.",
+    "A full target-meaning/element-type enumeration compliant with methodology; not a count of etymological carriers.",
+    "Independently annotated complete family groups, sealed evaluation under separate custodian, and explicitly approved quantitative criteria."
+  ],
+  "remaining_implementation": [
+    "General target classification and correspondence/semantic proofs for unresolved source units and candidate readings.",
+    "Canonical lexeme and sense/head alignment, complete model pools, frequency scope, A/P and independent quality measurements."
+  ]
+}

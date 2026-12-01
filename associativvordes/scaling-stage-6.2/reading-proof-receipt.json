@@ -1,0 +1,126 @@
+{
+  "aligned_unit_coverage": [
+    [
+      "E:10383",
+      "stage44:element:inter",
+      54,
+      90,
+      8,
+      32,
+      6
+    ],
+    [
+      "E:181147",
+      "et11:element:liber",
+      2,
+      5,
+      1,
+      0,
+      1
+    ],
+    [
+      "E:6067",
+      "et11:element:son",
+      10,
+      16,
+      5,
+      4,
+      4
+    ]
+  ],
+  "counts": {
+    "alignment": 3,
+    "article": 25785,
+    "article_link": 40245,
+    "candidate": 43026,
+    "candidate_reading": 81760,
+    "documentary_decision": 14,
+    "reading": 51981
+  },
+  "database_bytes": 194240512,
+  "database_sha256": "e6ab0d0d2a5c500b03643522a121e900e1ca8664d1184aa0462a0977e329a865",
+  "documentary_decisions": {
+    "admissible_documentary_reading": 12,
+    "deferred_conflicting_evidence": 1,
+    "excluded_documentary_reading": 1
+  },
+  "language_counts": [
+    [
+      "de",
+      5941,
+      21741,
+      5051
+    ],
+    [
+      "en",
+      17866,
+      31709,
+      6670
+    ],
+    [
+      "es",
+      5053,
+      4849,
+      2073
+    ],
+    [
+      "fr",
+      7520,
+      11228,
+      3530
+    ],
+    [
+      "it",
+      4294,
+      6205,
+      1881
+    ],
+    [
+      "ru",
+      2352,
+      6028,
+      1902
+    ]
+  ],
+  "new_canonical_memberships": 0,
+  "pins": {
+    "index": "ac8d5471abca6c639a27e03ea9fe4724ae713c90cb13782a2dff28a8e2b10964",
+    "proof": "ab5c1095413a3f87730a583cad86df425ceef188f2f37e2f08a71e47ae64a791"
+  },
+  "reading_status": {
+    "alternative_recorded": 3,
+    "gloss_missing": 1472,
+    "inflection_recorded": 1416,
+    "unmarked_reading": 49090
+  },
+  "review_sha256": "8dfb28f546d3c0d61641cf81b0ca4659a552f0fa52eb5d8e5193a7af69d5e2a2",
+  "schema": "stage62-reading-evidence/1",
+  "scientific_acceptance": false,
+  "scope_controls": 119,
+  "seconds": 5.835513676000005,
+  "repeat_byte_identical": true,
+  "fault_tests": {
+    "slot": {
+      "rejected": true,
+      "unpublished_partial_retained": true
+    },
+    "target": {
+      "rejected": true,
+      "unpublished_partial_retained": true
+    },
+    "hash": {
+      "rejected": true,
+      "unpublished_partial_retained": true
+    }
+  },
+  "code_sha256": "ac2b681a8151735c3eadddc28747dc8bd0e2384613da78f975642025d25a5dbf",
+  "reviewed_plans_are_not_accepted_normative_elements": true,
+  "stage62_complete": false,
+  "production_changed": false,
+  "canonical_models_new": 0,
+  "limitations": [
+    "Only 3 explicit target alignments out of 11711 source hypotheses; 66 candidate occurrences, 111 source reading pairs, 14 reviewed; not a new independent test.",
+    "All 24 existing plans and prior proof cache remain unchanged. Other target and reading hypotheses are not silently promoted.",
+    "Full normative denominator unknown; historical Kaikki full snapshot unavailable; independent custodian, labels and approved quantitative gates absent."
+  ]
+}

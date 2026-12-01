@@ -1,0 +1,70 @@
+name: Stage 6.2 source-reading evidence audit
+on:
+  push:
+    branches: [audit/associative-index-stage-6.2-20261201]
+    paths:
+      - 'associativvordes/scaling-stage-6.2/**'
+      - '.github/workflows/stage62-reading-evidence.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: associativvordes/scaling-stage-6.2
+      - name: Validate exact tested code, review scopes and receipt
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          cd associativvordes/scaling-stage-6.2
+          python -m py_compile *.py
+          python - <<'PY'
+          import json,hashlib,collections
+          from pathlib import Path
+          r=json.loads(Path('reading-proof-receipt.json').read_text())
+          p=json.loads(Path('documentary-reading-review.json').read_text())
+          g=json.loads(Path('closure-gates.json').read_text())
+          assert hashlib.sha256(Path('reading_evidence.py').read_bytes()).hexdigest()==r['code_sha256']
+          assert hashlib.sha256(Path('documentary-reading-review.json').read_bytes()).hexdigest()==r['review_sha256']
+          assert len(p['alignments'])==3 and len(p['reviews'])==14
+          assert len({(x['unit'],x['element_id'],x['candidate'],x['edition'],x['line'],x['slot']) for x in p['reviews']})==14
+          assert collections.Counter(x['decision'] for x in p['reviews'])==r['documentary_decisions']
+          assert all(x['canonical_lexeme_id'] is None and x['canonical_sense_id'] is None and x['canonical_model_id'] is None for x in p['reviews'])
+          assert r['counts']=={'alignment':3,'article':25785,'article_link':40245,'candidate':43026,'candidate_reading':81760,'documentary_decision':14,'reading':51981}
+          assert r['repeat_byte_identical'] and r['scope_controls']==119
+          assert all(x['rejected'] and x['unpublished_partial_retained'] for x in r['fault_tests'].values())
+          assert not r['scientific_acceptance'] and not g['stage62_complete'] and not g['production_changed']
+          print('Pinned local full reading-layer replay receipt and exact review scopes audited. Independent linguistic acceptance not claimed.')
+          PY
+      - name: Independently reopen German source records from exact locked archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15495619991/zip" > "$RUNNER_TEMP/german.zip"
+          echo "1cd22c632dbbb96742fa1e93370eb5717bb6c04acf0c63bde93693e5fba805b6  $RUNNER_TEMP/german.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/german.zip" -d "$RUNNER_TEMP/german"
+          python - "$RUNNER_TEMP/german/german-original.gz" <<'PY'
+          import json,hashlib,gzip,sys
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          with p.open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()=='3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe'
+          spec=json.loads(Path('associativvordes/scaling-stage-6.2/documentary-reading-review.json').read_text())
+          q={x['line']:x for x in spec['reviews'] if x['edition']=='de'}
+          assert len(q)==2
+          with gzip.open(p,'rb') as f:
+              for n,b in enumerate(f,1):
+                  if n not in q: continue
+                  r=q.pop(n);j=json.loads(b)
+                  assert hashlib.sha256(b).hexdigest()==r['raw_sha256']
+                  assert (j['lang_code'],j['word'],j['pos'])==(r['language'],r['lemma'],r['pos'])
+                  assert j['senses'][r['slot']]['glosses']==r['glosses']
+                  assert r['etymology_text'] in j['etymology_texts']
+                  if not q:break
+          assert not q
+          print('Both German documentary readings verified against locked original archive.')
+          PY

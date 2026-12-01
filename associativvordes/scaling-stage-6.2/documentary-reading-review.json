@@ -1,0 +1,500 @@
+{
+  "schema": "stage62-explicit-source-reading-reviews/1",
+  "alignments": [
+    {
+      "unit": "E:10383",
+      "element_id": "stage44:element:inter",
+      "native": [
+        "la",
+        "inter",
+        "between"
+      ],
+      "plan": [
+        "inter",
+        "между",
+        "preposition"
+      ],
+      "rationale": "Exact Latin preposition and target relation are independently documented in source readings, including entre and interval. This aligns a source unit with an existing proposed plan; it does not declare normative acceptance.",
+      "sources": [
+        "RU Wiktextract 558104, 558107, 713893",
+        "https://www.etymonline.com/word/interval"
+      ]
+    },
+    {
+      "unit": "E:181147",
+      "element_id": "et11:element:liber",
+      "native": [
+        "la",
+        "liber",
+        "free"
+      ],
+      "plan": [
+        "liber",
+        "свободный",
+        "root"
+      ],
+      "rationale": "Latin adjective free, confirmed by Duden derivation of liberalis from liber. Existing plan is still type-pending; no normative acceptance.",
+      "sources": [
+        "DE Wiktextract 13522",
+        "https://www.duden.de/rechtschreibung/liberal"
+      ]
+    },
+    {
+      "unit": "E:6067",
+      "element_id": "et11:element:son",
+      "native": [
+        "la",
+        "sonus",
+        ""
+      ],
+      "plan": [
+        "son",
+        "звук",
+        "root"
+      ],
+      "rationale": "EtymDB source gloss missing; target hypothesis alignment is supported by explicit Latin sonus sound in RU articles 573125, 689489, 198549 and Duden Sonett. Not a source-sense identity assertion. The earlier confirmed family plan already contains sonus ancestry.",
+      "sources": [
+        "RU Wiktextract exact articles 573125, 689489, 198549",
+        "https://www.duden.de/rechtschreibung/Sonett",
+        "https://www.treccani.it/vocabolario/suono/"
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "unit": "E:10383",
+      "element_id": "stage44:element:inter",
+      "candidate": "E:10383:88336",
+      "edition": "ru",
+      "line": 713893,
+      "slot": 0,
+      "language": "en",
+      "lemma": "interval",
+      "pos": "noun",
+      "raw_sha256": "4468379275db65b80a7742631d2ad3422d0c25ff70f81d179ce9a8555fe547ca",
+      "glosses": [
+        "интервал, промежуток, расстояние"
+      ],
+      "etymology_text": "Происходит от поздн. лат. intervallum «промежуток (между кольями)», из inter- «между» (из праиндоевр. *enter «между», сравн. степень от *en- «в») + vallus «кол, жердь; частокол». Англ. interval — с начала XIV века, заимств. через ст.-франц. Использованы материалы Online Etymology Dictionary Дугласа Харпера. См. Список литературы..",
+      "decision": "admissible_documentary_reading",
+      "formal_rationale": "inter- preserved in interval, via Latin intervallum, historically inter + vallum/vallus.",
+      "semantic_rationale": "Пространственный промежуток между предметами или точками.",
+      "sources": [
+        "RU Wiktextract exact article",
+        "https://www.etymonline.com/word/interval"
+      ],
+      "model_hypothesis": {
+        "kind": "component",
+        "form": "vallum/vallus",
+        "status": "documented historical formation; canonical model pending"
+      },
+      "canonical_lexeme_id": null,
+      "canonical_sense_id": null,
+      "canonical_model_id": null,
+      "authority": "documentary review, assistant; not independent gold"
+    },
+    {
+      "unit": "E:10383",
+      "element_id": "stage44:element:inter",
+      "candidate": "E:10383:88336",
+      "edition": "ru",
+      "line": 713893,
+      "slot": 2,
+      "language": "en",
+      "lemma": "interval",
+      "pos": "noun",
+      "raw_sha256": "4468379275db65b80a7742631d2ad3422d0c25ff70f81d179ce9a8555fe547ca",
+      "glosses": [
+        "пауза, перерыв, перемена; антракт"
+      ],
+      "etymology_text": "Происходит от поздн. лат. intervallum «промежуток (между кольями)», из inter- «между» (из праиндоевр. *enter «между», сравн. степень от *en- «в») + vallus «кол, жердь; частокол». Англ. interval — с начала XIV века, заимств. через ст.-франц. Использованы материалы Online Etymology Dictionary Дугласа Харпера. См. Список литературы..",
+      "decision": "admissible_documentary_reading",
+      "formal_rationale": "inter- preserved in interval, via Latin intervallum, historically inter + vallum/vallus.",
+      "semantic_rationale": "Временной промежуток между действиями, фазами или событиями.",
+      "sources": [
+        "RU Wiktextract exact article",
+        "https://www.etymonline.com/word/interval"
+      ],
+      "model_hypothesis": {
+        "kind": "component",
+        "form": "vallum/vallus",
+        "status": "documented historical formation; canonical model pending"
+      },
+      "canonical_lexeme_id": null,
+      "canonical_sense_id": null,
+      "canonical_model_id": null,
+      "authority": "documentary review, assistant; not independent gold"
+    },
+    {
+      "unit": "E:10383",
+      "element_id": "stage44:element:inter",
+      "candidate": "E:10383:549213",
+      "edition": "ru",
+      "line": 432167,
+      "slot": 0,
+      "language": "en",
+      "lemma": "interstitium",
+      "pos": "noun",
+      "raw_sha256": "0d79173503734a40f53ad8791e547abc75c080e8c9742433b4c9da0c26090818",
+      "glosses": [
+        "биол. интерстиций"
+      ],
+      "etymology_text": "Из лат. interstitium «расстояние, промежуток», далее из intersistere «останавливаться (посреди), делать паузу», далее из inter- «между» (из праиндоевр. *enter «между», сравн. степень от *en- «в») + sistere «ставить, помещать; возводить», далее из stāre «стоять», далее из праиндоевр. *sta- «стоять». Использованы материалы Online Etymology Dictionary Дугласа Харпера. См. Список литературы.",
+      "decision": "admissible_documentary_reading",
+      "formal_rationale": "Latin inter- + sistere, through intersistere and interstitium; explicit source chain.",
+      "semantic_rationale": "Биологический интерстиций — пространство между тканевыми структурами; сохраняется пространственное отношение.",
+      "sources": [
+        "RU Wiktextract exact article",
+        "https://doi.org/10.1146/annurev-cellbio-111524-023144",
+        "https://www.gesundheit.gv.at/lexikon/I/interstitium.html"
+      ],
+      "model_hypothesis": {
+        "kind": "component",
+        "form": "sistere",
+        "status": "historical component; canonical model pending"
+      },
+      "canonical_lexeme_id": null,
+      "canonical_sense_id": null,
+      "canonical_model_id": null,
+      "authority": "documentary review, assistant; not independent gold"
+    },
+    {
+      "unit": "E:10383",
+      "element_id": "stage44:element:inter",
+      "candidate": "E:10383:195315",
+      "edition": "ru",
+      "line": 558104,
+      "slot": 0,
+      "language": "es",
+      "lemma": "entre",
+      "pos": "prep",
+      "raw_sha256": "d65ba249e8c658a48c95d117c60027e86dea57ff05aab4c81283d0c0b93b232a",
+      "glosses": [
+        "между"
+      ],
+      "etymology_text": "Происходит от лат. inter «между, среди».",
+      "decision": "admissible_documentary_reading",
+      "formal_rationale": "Explicit descent of Spanish entre from Latin inter in native article.",
+      "semantic_rationale": "Пространственное отношение между объектами.",
+      "sources": [
+        "RU Wiktextract exact article"
+      ],
+      "model_hypothesis": {
+        "kind": "standalone_preposition",
+        "status": "not a derivative model"
+      },
+      "canonical_lexeme_id": null,
+      "canonical_sense_id": null,
+      "canonical_model_id": null,
+      "authority": "documentary review, assistant; not independent gold"
+    },
+    {
+      "unit": "E:10383",
+      "element_id": "stage44:element:inter",
+      "candidate": "E:10383:195315",
+      "edition": "ru",
+      "line": 558104,
+      "slot": 1,
+      "language": "es",
+      "lemma": "entre",
+      "pos": "prep",
+      "raw_sha256": "d65ba249e8c658a48c95d117c60027e86dea57ff05aab4c81283d0c0b93b232a",
+      "glosses": [
+        "среди, в числе"
+      ],
+      "etymology_text": "Происходит от лат. inter «между, среди».",
+      "decision": "admissible_documentary_reading",
+      "formal_rationale": "Explicit descent of Spanish entre from Latin inter in native article.",
+      "semantic_rationale": "Отношение нахождения среди множества объектов.",
+      "sources": [
+        "RU Wiktextract exact article"
+      ],
+      "model_hypothesis": {
+        "kind": "standalone_preposition",
+        "status": "not a derivative model"
+      },
+      "canonical_lexeme_id": null,
+      "canonical_sense_id": null,
+      "canonical_model_id": null,
+      "authority": "documentary review, assistant; not independent gold"
+    },
+    {
+      "unit": "E:10383",
+      "element_id": "stage44:element:inter",
+      "candidate": "E:10383:195302",
+      "edition": "ru",
+      "line": 558107,
+      "slot": 0,
+      "language": "fr",
+      "lemma": "entre",
+      "pos": "prep",
+      "raw_sha256": "c69786319266ff476020df01f94fd53465db475331cae36442c9050085356cca",
+      "glosses": [
+        "между"
+      ],
+      "etymology_text": "Происходит от лат. inter «между, среди».",
+      "decision": "admissible_documentary_reading",
+      "formal_rationale": "Explicit descent of French entre from Latin inter; native DE article 116262 independently locates the inherited form.",
+      "semantic_rationale": "Пространственное отношение между объектами.",
+      "sources": [
+        "RU Wiktextract exact article",
+        "DE Wiktextract 116262 (supporting edition; not independent source family)"
+      ],
+      "model_hypothesis": {
+        "kind": "standalone_preposition",
+        "status": "not a derivative model"
+      },
+      "canonical_lexeme_id": null,
+      "canonical_sense_id": null,
+      "canonical_model_id": null,
+      "authority": "documentary review, assistant; not independent gold"
+    },
+    {
+      "unit": "E:181147",
+      "element_id": "et11:element:liber",
+      "candidate": "E:181147:28215",
+      "edition": "de",
+      "line": 13522,
+      "slot": 0,
+      "language": "de",
+      "lemma": "liberal",
+      "pos": "adj",
+      "raw_sha256": "2d080442a2ea234441a2d19ad773caaa781684446a9650256ada140300c611e7",
+      "glosses": [
+        "den Liberalismus betreffend; freiheitsliebend"
+      ],
+      "etymology_text": "Entlehnt aus lateinisch līberālis ^(→ la) „zur Freiheit gehörig, freiheitlich“",
+      "decision": "admissible_documentary_reading",
+      "formal_rationale": "Latin liber → liberalis; Duden documents French mediation, German Wiktionary gives Latin etymon. Preserve transmission discrepancy.",
+      "semantic_rationale": "Значение, связанное с приверженностью свободе и либерализму; документированный исторический переход.",
+      "sources": [
+        "DE Wiktextract exact article",
+        "https://www.duden.de/rechtschreibung/liberal"
+      ],
+      "model_hypothesis": {
+        "kind": "suffix",
+        "form": "-alis",
+        "status": "historical formation hypothesis; canonical model pending"
+      },
+      "canonical_lexeme_id": null,
+      "canonical_sense_id": null,
+      "canonical_model_id": null,
+      "authority": "documentary review, assistant; not independent gold"
+    },
+    {
+      "unit": "E:10383",
+      "element_id": "stage44:element:inter",
+      "candidate": "E:10383:181594",
+      "edition": "ru",
+      "line": 621417,
+      "slot": 0,
+      "language": "fr",
+      "lemma": "prendre",
+      "pos": "verb",
+      "raw_sha256": "44b270f5a4129cc8f4f7139a01a7a77cdf42fea0303a07f21198663e07de9158",
+      "glosses": [
+        "брать, взять (в руки)"
+      ],
+      "etymology_text": "Происходит от лат. prehendere (prendere) «брать», из præ- «пра-, до-» + *hendere, родственно лат. hedera «плющ», др.-греч. χανδάνω «хватать, удерживать, обнимать». Восходит к праиндоевр. *ghend- «забирать» , ср.: ст.-слав. гадати и русск. гадать, прагерм. *getan, англ. get, guess, beget, др.-англ. begietan, др.-сканд. geta, др.-швед. gissa, лит. godėtis, кимр. gannu.",
+      "decision": "excluded_documentary_reading",
+      "formal_rationale": "Native etymology derives prendre from Latin prehendere, not inter.",
+      "semantic_rationale": "Значение «брать» не устанавливает отношение между; данный путь не подтверждает соответствие.",
+      "sources": [
+        "RU Wiktextract exact article"
+      ],
+      "model_hypothesis": null,
+      "canonical_lexeme_id": null,
+      "canonical_sense_id": null,
+      "canonical_model_id": null,
+      "authority": "documentary review, assistant; not independent gold"
+    },
+    {
+      "unit": "E:6067",
+      "element_id": "et11:element:son",
+      "candidate": "E:6067:577576",
+      "edition": "de",
+      "line": 142605,
+      "slot": 0,
+      "language": "de",
+      "lemma": "Sonett",
+      "pos": "noun",
+      "raw_sha256": "0bdf7e1a1141d473dfef0b175e78875ebf91ce0795ee75ba32e427f6b92c1f69",
+      "glosses": [
+        "eine Gedichtform bestehend aus 14 Verszeilen"
+      ],
+      "etymology_text": "im 16. Jahrhundert von italienisch sonetto ^(→ it) „Liedchen“ entlehnt, einem Diminutiv zu sono ^(→ it) „Klang, Ton“",
+      "decision": "admissible_documentary_reading",
+      "formal_rationale": "Documented historical formation sonet/sonetto from son sound; preserve divergent descriptions of the transmission route in Duden and Treccani. Prior reviewed scope for the poem is preserved, no new canonical membership.",
+      "semantic_rationale": "Историческое название небольшой песни/мелодии перешло на поэтическую форму; низкая современная прозрачность не исключает документированной связи.",
+      "sources": [
+        "DE Wiktextract exact article",
+        "https://www.duden.de/rechtschreibung/Sonett",
+        "https://www.treccani.it/enciclopedia/sonetto_(Enciclopedia-Italiana)/"
+      ],
+      "model_hypothesis": {
+        "kind": "historical_diminutive",
+        "status": "preserve prior model, no automatic new model"
+      },
+      "canonical_lexeme_id": null,
+      "canonical_sense_id": null,
+      "canonical_model_id": null,
+      "authority": "documentary review, assistant; not independent gold"
+    },
+    {
+      "unit": "E:6067",
+      "element_id": "et11:element:son",
+      "candidate": "E:6067:577974",
+      "edition": "ru",
+      "line": 573125,
+      "slot": 0,
+      "language": "es",
+      "lemma": "soneto",
+      "pos": "noun",
+      "raw_sha256": "2f242c9bb0ff99b1093f975845a96362bebc1d3d66815ffb118b58ffc221e1aa",
+      "glosses": [
+        "филол. сонет"
+      ],
+      "etymology_text": "Происходит от итал. sonetto «сонет», из ст.-прованс. sonet, далее от son «звук», из лат. sonus «звук; голос», далее от лат. sonāre «звучать; говорить», далее из праиндоевр. *swen- «звучать»..",
+      "decision": "admissible_documentary_reading",
+      "formal_rationale": "Documented historical formation sonet/sonetto from son sound; preserve divergent descriptions of the transmission route in Duden and Treccani. Prior reviewed scope for the poem is preserved, no new canonical membership.",
+      "semantic_rationale": "Историческое название небольшой песни/мелодии перешло на поэтическую форму; низкая современная прозрачность не исключает документированной связи.",
+      "sources": [
+        "RU Wiktextract exact article",
+        "https://dle.rae.es/soneto",
+        "https://www.treccani.it/enciclopedia/sonetto_(Enciclopedia-Italiana)/"
+      ],
+      "model_hypothesis": {
+        "kind": "historical_diminutive",
+        "status": "preserve prior model, no automatic new model"
+      },
+      "canonical_lexeme_id": null,
+      "canonical_sense_id": null,
+      "canonical_model_id": null,
+      "authority": "documentary review, assistant; not independent gold"
+    },
+    {
+      "unit": "E:6067",
+      "element_id": "et11:element:son",
+      "candidate": "E:6067:577578",
+      "edition": "ru",
+      "line": 198549,
+      "slot": 0,
+      "language": "ru",
+      "lemma": "сонет",
+      "pos": "noun",
+      "raw_sha256": "39304e0c9dcb1cc6cacda28b7dfbeca24c6b8c95bf9456b9b642bb6d92924de3",
+      "glosses": [
+        "филол. твёрдая поэтическая форма, четырнадцатистишье, состоящее из двух катренов и двух терцетов или из трех четверостиший и одного двустишья"
+      ],
+      "etymology_text": "Происходит от итал. sonetto «сонет», из ст.-прованс. sonet, далее от son «звук», из лат. sonus «звук; голос», далее от лат. sonāre «звучать; говорить», далее из праиндоевр. *swen- «звучать»..",
+      "decision": "admissible_documentary_reading",
+      "formal_rationale": "Documented historical formation sonet/sonetto from son sound; preserve divergent descriptions of the transmission route in Duden and Treccani. Prior reviewed scope for the poem is preserved, no new canonical membership.",
+      "semantic_rationale": "Историческое название небольшой песни/мелодии перешло на поэтическую форму; низкая современная прозрачность не исключает документированной связи.",
+      "sources": [
+        "RU Wiktextract exact article",
+        "https://www.treccani.it/vocabolario/sonetto/",
+        "https://www.treccani.it/enciclopedia/sonetto_(Enciclopedia-Italiana)/"
+      ],
+      "model_hypothesis": {
+        "kind": "historical_diminutive",
+        "status": "preserve prior model, no automatic new model"
+      },
+      "canonical_lexeme_id": null,
+      "canonical_sense_id": null,
+      "canonical_model_id": null,
+      "authority": "documentary review, assistant; not independent gold"
+    },
+    {
+      "unit": "E:6067",
+      "element_id": "et11:element:son",
+      "candidate": "E:6067:22880",
+      "edition": "ru",
+      "line": 689489,
+      "slot": 0,
+      "language": "it",
+      "lemma": "suono",
+      "pos": "noun",
+      "raw_sha256": "c0d2d2a1aff9c9fa5de0979d4c1c4b80982708b8f1d8c1e88251afdff3ebf98c",
+      "glosses": [
+        "звук"
+      ],
+      "etymology_text": "От лат. sonus «звук; голос», далее от лат. sonāre «звучать; говорить», далее из праиндоевр. *swen- «звучать».",
+      "decision": "admissible_documentary_reading",
+      "formal_rationale": "Treccani explicitly derives suono from Latin sonus; the national form suo(n) belongs to this documented historical branch, not an arbitrary replacement.",
+      "semantic_rationale": "Звук, акустическое явление.",
+      "sources": [
+        "RU Wiktextract exact article",
+        "https://www.treccani.it/vocabolario/suono/"
+      ],
+      "model_hypothesis": {
+        "kind": "inherited_base",
+        "status": "no independent derivational model assigned"
+      },
+      "canonical_lexeme_id": null,
+      "canonical_sense_id": null,
+      "canonical_model_id": null,
+      "authority": "documentary review, assistant; not independent gold"
+    },
+    {
+      "unit": "E:6067",
+      "element_id": "et11:element:son",
+      "candidate": "E:6067:22880",
+      "edition": "ru",
+      "line": 689489,
+      "slot": 1,
+      "language": "it",
+      "lemma": "suono",
+      "pos": "noun",
+      "raw_sha256": "c0d2d2a1aff9c9fa5de0979d4c1c4b80982708b8f1d8c1e88251afdff3ebf98c",
+      "glosses": [
+        "звон"
+      ],
+      "etymology_text": "От лат. sonus «звук; голос», далее от лат. sonāre «звучать; говорить», далее из праиндоевр. *swen- «звучать».",
+      "decision": "admissible_documentary_reading",
+      "formal_rationale": "Treccani explicitly derives suono from Latin sonus; the national form suo(n) belongs to this documented historical branch, not an arbitrary replacement.",
+      "semantic_rationale": "Звон, вид звучания.",
+      "sources": [
+        "RU Wiktextract exact article",
+        "https://www.treccani.it/vocabolario/suono/"
+      ],
+      "model_hypothesis": {
+        "kind": "inherited_base",
+        "status": "no independent derivational model assigned"
+      },
+      "canonical_lexeme_id": null,
+      "canonical_sense_id": null,
+      "canonical_model_id": null,
+      "authority": "documentary review, assistant; not independent gold"
+    },
+    {
+      "unit": "E:10383",
+      "element_id": "stage44:element:inter",
+      "candidate": "E:10383:154722",
+      "edition": "ru",
+      "line": 43234,
+      "slot": 2,
+      "language": "fr",
+      "lemma": "intelligence",
+      "pos": "noun",
+      "raw_sha256": "be720e856b5a02588af5829e67f55de613df9402ccc877f4582415fcd13fef97",
+      "glosses": [
+        "понимание"
+      ],
+      "etymology_text": "Происходит от лат. intelligentia «понимание», от intellegere (intelligere) «воспринимать, познавать; мыслить», далее из inter- «между» (из праиндоевр. *enter «между», сравн. степень от *en- «в») + legere «собирать, читать» (восходит к праиндоевр. *leg- «собирать, подбирать».).",
+      "decision": "deferred_conflicting_evidence",
+      "formal_rationale": "RU source and Etymonline propose assimilated inter + legere; scholarly literature discusses competing interpretations of intellegere. Do not equate root ancestry and proven prepositional function.",
+      "semantic_rationale": "Для чтения «понимание» предложен исторический переход от различения/выбора; исходная функция inter требует дополнительного доказательства.",
+      "sources": [
+        "RU Wiktextract exact article",
+        "https://www.cnrtl.fr/etymologie/intelligence/nom",
+        "https://www.etymonline.com/word/intelligence",
+        "https://pureportal.spbu.ru/files/42608348/Philologia_Classica_1_2019_.pdf#page=86"
+      ],
+      "model_hypothesis": null,
+      "canonical_lexeme_id": null,
+      "canonical_sense_id": null,
+      "canonical_model_id": null,
+      "authority": "documentary review, assistant; not independent gold"
+    }
+  ]
+}
