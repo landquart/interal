@@ -1,0 +1,59 @@
+name: Stage 6.2 linguistic source-context replay
+on:
+  push:
+    branches: [audit/associative-index-stage-6.2-20261201]
+    paths:
+      - 'associativvordes/scaling-stage-6.2/**'
+      - '.github/workflows/stage62-linguistic-context.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: associativvordes/scaling-stage-6.2
+      - name: Validate code and measured receipts
+        run: |
+          cd associativvordes/scaling-stage-6.2
+          python -m py_compile *.py
+          python - <<'PY'
+          import hashlib,json,subprocess
+          from pathlib import Path
+          r=json.loads(Path('linguistic-overlay-receipt.json').read_text())
+          for name,p in r['code'].items():
+              assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==p['sha256']
+              assert subprocess.check_output(['git','hash-object',name],text=True).strip()==p['git_blob']
+          assert all(x['byte_identical'] for x in r['repeat_tests'].values()) and len(r['repeat_tests'])==5
+          assert r['relation']['counts']['anchor_relation']==69333
+          assert r['formation']['candidate_count']==42412 and r['formation']['anchors_compared']==10981
+          assert r['formation']['independent_algorithm_equivalence']
+          assert r['proof_cache']['counts']['reviewed_scope']==151
+          assert r['proof_cache']['counts']['model']==42
+          assert r['proof_cache']['negative_scope_controls']==1057
+          assert r['validation']['frame_counts']['typedIndependentLabels']==0
+          assert not r['scientific_acceptance'] and not r['stage62_complete'] and not r['production_changed']
+          PY
+      - name: Full source-native relation and formation replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15508780363/zip" > sources.zip
+          echo 'fcda8ff632489b1554e75500287b534b478d050f4aab27c5d77c06869afdf518  sources.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15508740463/zip" > prior.zip
+          echo 'b9c7332313316f2a577b89b4de1f34c11eca79277fa2ffcd7b5743e53e6cdfaa  prior.zip' | sha256sum -c
+          unzip -q sources.zip -d sources
+          unzip -q prior.zip -d prior
+          python "$GITHUB_WORKSPACE/associativvordes/scaling-stage-6.2/replay_linguistic.py" prior/five/anchors.sqlite sources "$RUNNER_TEMP/linguistic"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage62-linguistic-context-replay-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/linguistic/replay-receipt.json
+            ${{ runner.temp }}/linguistic/relation/
+            ${{ runner.temp }}/linguistic/formation/
