@@ -1,0 +1,64 @@
+name: Stage 6.3 independent storage and replay verification
+on:
+  push:
+    branches: ['audit/associative-index-stage-6.3-20261201']
+    paths:
+      - '.github/workflows/stage63-qa.yml'
+      - 'associativvordes/scaling-stage-6.3/verify_integrated.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/scaling-stage-6.1
+            associativvordes/scaling-stage-6.2
+            associativvordes/scaling-stage-6.3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch immutable inputs and replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/qa63"
+          cd "$RUNNER_TEMP/qa63"
+          fetch() { gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > "$2.zip"; echo "$3  $2.zip" | sha256sum -c; }
+          fetch 15539925111 integrated 3a8482ca0ba72a2e2a7b5005d68b68a5a6524790709d4399a18eccae1573042f
+          fetch 15537923742 native 5ea1842ae8a76cf1ad5c8ea2a57913f0d714d22a74f1163a74659681772b9f1d
+          fetch 15538892596 ru 40d3760fca829ffbb94367a24372c89646295fa12fcc48263ac9e798052eb705
+          fetch 15495619991 de 1cd22c632dbbb96742fa1e93370eb5717bb6c04acf0c63bde93693e5fba805b6
+          fetch 15508780363 source fcda8ff632489b1554e75500287b534b478d050f4aab27c5d77c06869afdf518
+          fetch 15461262427 frozen 8947e4c85dae4095066614d02023606b751014685c363050fd3521f10e4e685d
+          for n in integrated native ru de source; do unzip -q "$n.zip" -d "$n"; done
+          find . -maxdepth 4 -type f | head -100
+          catalog=$(find integrated -name experimental-index.sqlite -print -quit)
+          native=$(find native -path '*/clean25/native.sqlite' -print -quit)
+          rub=$(find ru -name '*.gz' -print -quit)
+          deb=$(find de -name '*.gz' -print -quit)
+          source=$(dirname "$(find source -name articles.csv -print -quit)")
+          root=$(dirname "$catalog")
+          python "$GITHUB_WORKSPACE/associativvordes/scaling-stage-6.3/verify_integrated.py" "$root" "$native" "$rub" "$deb" "$source" frozen.zip qa
+          cp -a qa/*.json qa/prior-decisions.sqlite "$root/"
+          mkdir portable
+          cp -a "$root"/. portable/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage63-qa-receipt
+          path: |
+            ${{ runner.temp }}/qa63/qa/*.json
+            ${{ runner.temp }}/qa63/qa/prior-decisions.sqlite
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage63-portable-audited-index
+          path: ${{ runner.temp }}/qa63/portable/
+          retention-days: 90
