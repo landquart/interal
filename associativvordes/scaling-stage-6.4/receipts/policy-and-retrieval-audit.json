@@ -1,0 +1,228 @@
+{
+  "schema": "stage64-policy-and-retrieval-audit/1",
+  "tested_algorithm_sha": "5948cb37780ef96daa6584be8b6f672bee818f96",
+  "verified_ci_runs": [
+    46769786617,
+    46769786522
+  ],
+  "policy_replay": {
+    "schema": "stage64-policy-replay/1",
+    "policy": "owner-2026-12-02-index",
+    "records": 151,
+    "transitions": {
+      "eligible -> eligible": 94,
+      "excluded -> excluded": 48,
+      "unresolved -> unresolved": 8,
+      "unresolved -> eligible": 1
+    },
+    "changes": [
+      {
+        "id": "[\"et11:family:civ\",null,\"et11:element:civ\",\"fr\",\"stage42:lexeme:%5B%22Wiktextract%22%2C%2298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%22%2C%22provided%20snapshot%2C%20date%20unknown%22%2C%22fr%22%2C%2273296%22%2C%22article%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522fr%2522%252C%252273296%2522%252C%2522article%2522%255D%22%2C%22sense%3A0%22%5D\",\"civ\"]",
+        "bucket": "deferred",
+        "lemma": "civilisation",
+        "element": "et11:element:civ",
+        "language": "fr",
+        "previous": "unresolved",
+        "current": "eligible",
+        "archivedStatus": "undetermined_membership",
+        "priorReplayStatus": "undetermined_membership",
+        "newReplayStatus": "linguistically_admissible_frequency_unconfirmed",
+        "previousReasons": [
+          "unverified_semantic"
+        ],
+        "newReasons": [
+          "linguistic_gates_satisfied",
+          "frequency_stage4_7_not_evaluated",
+          "lexical_head_unresolved"
+        ],
+        "semantic": "unresolved",
+        "changed": true
+      }
+    ],
+    "archivedVsLegacyStatusDifferences": 0,
+    "newCanonicalMemberships": 0,
+    "productionChanged": false,
+    "independentMetrics": false,
+    "scope": "replay of archived documented inputs; no reassignment of owner decisions, heads or frequencies"
+  },
+  "all_151_catalogue_decisions_match_replay": true,
+  "owner_decisions_preserved": [
+    [
+      "overlay62:15",
+      "stage44:element:inter",
+      "es",
+      "entretener",
+      "wiki:ru:98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da:865678:s0",
+      "excluded"
+    ],
+    [
+      "overlay62:16",
+      "stage44:element:inter",
+      "fr",
+      "entretenir",
+      "wiki:ru:98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da:2428178:s0",
+      "excluded"
+    ],
+    [
+      "overlay62:17",
+      "stage44:element:inter",
+      "fr",
+      "entretenir",
+      "wiki:ru:98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da:2428178:s1",
+      "excluded"
+    ],
+    [
+      "overlay62:18",
+      "stage44:element:inter",
+      "fr",
+      "entretenir",
+      "wiki:ru:98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da:2428178:s2",
+      "excluded"
+    ],
+    [
+      "overlay62:19",
+      "stage44:element:inter",
+      "fr",
+      "entretenir",
+      "wiki:ru:98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da:2428178:s3",
+      "excluded"
+    ],
+    [
+      "overlay62:22",
+      "stage44:element:inter",
+      "es",
+      "entredecir",
+      null,
+      "excluded"
+    ],
+    [
+      "owner63:63-01:es",
+      "act",
+      "es",
+      "auto",
+      "Судебное определение, постановление",
+      "excluded"
+    ],
+    [
+      "owner63:63-02:es",
+      "pan",
+      "es",
+      "panela",
+      "Нерафинированный тростниковый сахар в форме бруска или усечённого конуса",
+      "eligible"
+    ],
+    [
+      "owner63:63-03:en",
+      "luc",
+      "en",
+      "lucerne",
+      "Люцерна (растение)",
+      "eligible"
+    ],
+    [
+      "owner63:63-04:de",
+      "luc",
+      "de",
+      "Luzerne",
+      "Люцерна (растение)",
+      "eligible"
+    ],
+    [
+      "owner63:63-04:fr",
+      "luc",
+      "fr",
+      "luzerne",
+      "Люцерна (растение)",
+      "eligible"
+    ],
+    [
+      "stage64-diagnostic:E:2405:83044",
+      "fac",
+      "en",
+      "fetish",
+      "фетиш",
+      "excluded"
+    ],
+    [
+      "stage64-diagnostic:E:26501:826251",
+      "sal",
+      "ru",
+      "сосиска",
+      "небольшая варёная или жареная колбаска",
+      "excluded"
+    ]
+  ],
+  "catalogue_sha256": "328e40fe01297e9b4341af3edf465f5848352aea990884edd384b6dfbee6ccef",
+  "scoped_decisions": {
+    "eligible": 127,
+    "excluded": 78,
+    "unresolved": 14
+  },
+  "working_memberships": 3,
+  "route_counts": {
+    "query": 189,
+    "seed": 260,
+    "unit_route": 723,
+    "candidate_route": 9697,
+    "article": 3758,
+    "dictionary_route": 4264
+  },
+  "morphology_counts": {
+    "source": 12,
+    "observation": 14480,
+    "route": 20017
+  },
+  "morphology_raw_routes_checked": 20017,
+  "family_scoped_reference_exact_spelling": [
+    [
+      "archive_quarantine",
+      "unregistered_scope",
+      3757
+    ],
+    [
+      "development",
+      "new_glemm",
+      715
+    ],
+    [
+      "development",
+      "not_found",
+      6183
+    ],
+    [
+      "development",
+      "prior",
+      210
+    ],
+    [
+      "development",
+      "unregistered_scope",
+      543
+    ],
+    [
+      "internal_validation",
+      "new_glemm",
+      184
+    ],
+    [
+      "internal_validation",
+      "not_found",
+      1549
+    ],
+    [
+      "internal_validation",
+      "prior",
+      3
+    ],
+    [
+      "internal_validation",
+      "unregistered_scope",
+      96
+    ]
+  ],
+  "structural_audit_passed": true,
+  "normative_universe_complete": false,
+  "stage64_complete": false,
+  "production_changed": false,
+  "seconds": 3.183025734999319
+}

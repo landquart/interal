@@ -1,0 +1,39 @@
+{
+  "baseline_commit": "18130cc610b421c33476dfce6f4716e53ac91a86",
+  "dictionary_checkpoint_rows": 50000,
+  "dictionary_workers": 2,
+  "frequency_workers": 2,
+  "glemm_checkpoint": "per_source_file",
+  "minimum_free_workspace_gib_recommended": 16,
+  "native_batch_max": 256,
+  "native_queue_max": 8,
+  "native_workers": 4,
+  "one_writer_per_shard": true,
+  "policy": "owner-2026-12-02-index",
+  "previous_owner_commit": "b88c6f94bc08ac41abb097e664e686898d181dcd",
+  "production_authorized": false,
+  "ram_gib_recommended": 8,
+  "recommendations_not_measured_minimums": true,
+  "rollback": "Immutable checkpoints and exact manifest; retain previous version; do not replace production.",
+  "source_frame_processed": 233933,
+  "source_frame_units": 233933,
+  "sqlite_cache_kib": 32768,
+  "status": "experimental_checkpoint_not_production_ready",
+  "tested_membership_engine_sha": "5948cb37780ef96daa6584be8b6f672bee818f96",
+  "membership_engine_parameter": {
+    "membershipPolicy": "owner-2026-12-02-index"
+  },
+  "selected_retrieval_experiment": "family-routes64-v2",
+  "selected_morphology_experiment": "family-morphology64-v2",
+  "experimental_retrieval_accepted": false,
+  "stage64_complete": false,
+  "family_scoped_archive_spelling_coverage": {
+    "found": 1118,
+    "registered_scope_rows": 8844,
+    "is_membership_recall": false
+  },
+  "verified_ci_runs": [
+    46769786617,
+    46769786522
+  ]
+}

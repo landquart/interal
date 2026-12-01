@@ -1,0 +1,84 @@
+{
+  "schema": "stage64-policy-retrieval-bundle/1",
+  "tested_algorithm_sha": "5948cb37780ef96daa6584be8b6f672bee818f96",
+  "stage64_complete": false,
+  "production_changed": false,
+  "files": {
+    "REPORT-policy-retrieval.md": {
+      "bytes": 8347,
+      "sha256": "99bfb8169e98f43d7fc483082047e1fc4ce8f822bc622e19b430071be09d5fcf"
+    },
+    "config-policy-retrieval.json": {
+      "bytes": 1405,
+      "sha256": "0c65d524c65d9334e8c42c7a517541801b8d134509975f8a91683324d3193daf"
+    },
+    "stage64-policy-replay.zip": {
+      "bytes": 7943,
+      "sha256": "5cca47a9aebd7b4a67e0f67afeaaf43147131e1a098918271e060a529ef5b116"
+    },
+    "family_routes64.py": {
+      "bytes": 11649,
+      "sha256": "a01b9889ef786c054bd60253dce25a8bd67402ce92ab36d94e2f59e9a3b5398b"
+    },
+    "family_routes64_v2.py": {
+      "bytes": 12264,
+      "sha256": "a4cddc60981ed7ceaafcce5c012c73e5c86b750eb3e617667063946669e33376"
+    },
+    "family_morphology64.py": {
+      "bytes": 6497,
+      "sha256": "b50095ac10bdf7553dd566ff6645c6ae2d9ba1585e305296105efff829cbbb56"
+    },
+    "family_morphology64_v2.py": {
+      "bytes": 6509,
+      "sha256": "41bd848275edd4a123a3018003be2c4697d3c2731c9d78fc32053b010f356326"
+    },
+    "audit_family_routes64.py": {
+      "bytes": 5218,
+      "sha256": "e907ae94b824aaf5efc8ff8403921ca787d8c50e1723f9b0aa43ff1072d63e11"
+    },
+    "audit_family_routes64_v2.py": {
+      "bytes": 5747,
+      "sha256": "3f854b0fb869f8ea8b861a653a7b422e10b39789233105514cdf327549753f31"
+    },
+    "result/family-routes64.sqlite": {
+      "bytes": 2002944,
+      "sha256": "8b6ddb2c7305a30c3e43c56ae66fb5c93d8f016c9cbe972ffe6ad7bc00aa99ba"
+    },
+    "result/family-routes64-receipt.json": {
+      "bytes": 3182,
+      "sha256": "73be4f9ebef0f111211f5273837528dc55a93457c5ca6883c468e23f2bd431b4"
+    },
+    "result/family-routes64-v2.sqlite": {
+      "bytes": 2101248,
+      "sha256": "dad466e34c233168d143558782bd8702c07c3aa34c5fddc70104dac2c26aaf91"
+    },
+    "result/family-routes64-v2-receipt.json": {
+      "bytes": 3258,
+      "sha256": "e6df0527cc05b509520a3b234d83b2e7f6914602aa3cc147861fc869bf1f9926"
+    },
+    "result/family-morphology64.sqlite": {
+      "bytes": 3977216,
+      "sha256": "45ad1430bee55516cfb3ab08df4e5ba93904536cd667f7de4b17d434e0d256e2"
+    },
+    "result/family-morphology64-receipt.json": {
+      "bytes": 2406,
+      "sha256": "e2dcf7bd18176585549b43ed4825b4f44cd97be5d9d5365f4de0835c6b040c9c"
+    },
+    "result/family-morphology64-v2.sqlite": {
+      "bytes": 4526080,
+      "sha256": "07c73c4848d2cc73b5d1b46637e7d0bcf137d7a3c3590498872a3418f4212d17"
+    },
+    "result/family-morphology64-v2-receipt.json": {
+      "bytes": 2406,
+      "sha256": "f1479c435f54df27c318ceedbede6ca63bbc5ab5a0329e928f37c0d5ba3a5eb9"
+    },
+    "result/policy-and-retrieval-audit.json": {
+      "bytes": 5802,
+      "sha256": "65369c35da24e7c1f51141833f506c4c3a1c8ccf13d225cae2632fc05a99fdd8"
+    },
+    "result/policy-and-retrieval-audit-v2.json": {
+      "bytes": 6040,
+      "sha256": "1dcd2681f53614e9315f432a9072720163e93823449ef6893a8a2be9325ea8a8"
+    }
+  }
+}
