@@ -7,6 +7,7 @@ on:
       - '.github/workflows/stage62-owner-overlay.yml'
 permissions:
   contents: read
+  actions: read
 jobs:
   scope-test:
     runs-on: ubuntu-latest
@@ -35,3 +36,82 @@ jobs:
           assert all(x['authority']=='owner_explicit' for x in o.OWNER)
           print('Prior receipt preserved. Owner decisions are not independent gold. A real pinned DB replay is still required.')
           PY
+      - name: Validate all nine proposal identities against the original 5 percent native archive and locked EtymDB values
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15508780363/zip" > sources.zip
+          echo 'fcda8ff632489b1554e75500287b534b478d050f4aab27c5d77c06869afdf518  sources.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15508740463/zip" > prior.zip
+          echo 'b9c7332313316f2a577b89b4de1f34c11eca79277fa2ffcd7b5743e53e6cdfaa  prior.zip' | sha256sum -c
+          unzip -q sources.zip -d sources
+          unzip -q prior.zip -d prior
+          PYTHONPATH="$GITHUB_WORKSPACE/associativvordes/scaling-stage-6.2" python - <<'PY'
+          import csv, sqlite3, hashlib, unicodedata, json
+          from pathlib import Path
+          import owner_decision_overlay as o
+          path=Path('sources/etymdb_values.csv')
+          assert o.sha(path)=='cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54'
+          records=(*o.OWNER,*o.DEVELOPER,o.MODEL_HOLD)
+          nfc=lambda s:unicodedata.normalize('NFC',s)
+          wanted={x['candidate'].split(':')[-1]:x for x in records}
+          raw={}
+          with path.open(encoding='utf-8',newline='') as f:
+              for line,row in enumerate(csv.reader(f,delimiter='\t',quoting=csv.QUOTE_NONE),1):
+                  if row[0] in wanted:
+                      raw[row[0]]=(row[1],row[3],line)
+          assert set(raw)==set(wanted)
+          evidence=[]
+          with sqlite3.connect('file:prior/five/anchors.sqlite?mode=ro',uri=True) as db:
+              assert db.execute('select language,form,gloss from anchor where id=?',('10383',)).fetchone()==('la','inter','between')
+              for k,r in sorted(wanted.items()):
+                  lang,word,line=raw[k]
+                  assert (lang,nfc(word))==(r['language'],nfc(r['lemma'])),(k,lang,word,r['lemma'])
+                  assert db.execute('select language,form,source_line from candidate where anchor=? and native_id=?',('10383',k)).fetchone()==(lang,word,line)
+                  if r.get('etymdb_row') is not None:
+                      assert r['etymdb_row']==line,(k,r['etymdb_row'],line)
+                  evidence.append({'candidate':r['candidate'],'source_line':line,'language':lang,'identity_verified':True})
+          result={'verified_native_proposals':len(evidence),'scope':'real locked EtymDB native retrieval only; not full reading DB or independent gold','source_hash':o.sha(path),'rows':evidence}
+          Path('owner-native-check.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\n')
+          print('All nine candidate identities verified in original native 5% archive and exact source rows.')
+          PY
+      - name: Reopen the three German dictionary reading slots from locked original archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15495619991/zip" > german.zip
+          echo '1cd22c632dbbb96742fa1e93370eb5717bb6c04acf0c63bde93693e5fba805b6  german.zip' | sha256sum -c
+          unzip -q german.zip -d german
+          PYTHONPATH="$GITHUB_WORKSPACE/associativvordes/scaling-stage-6.2" python - <<'PY'
+          import gzip, json, hashlib, unicodedata
+          from pathlib import Path
+          import owner_decision_overlay as o
+          from reading_evidence import classify
+          p=Path('german/german-original.gz')
+          assert o.sha(p)==o.ED['de']
+          record=next(x for x in o.DEVELOPER if x['lemma']=='Intelligenz')
+          slots={int(s.rsplit(':s',1)[1]) for s in record['reading_ids'] if s.startswith('wiki:de:')}
+          assert slots=={0,1,2}
+          found=False
+          with gzip.open(p,'rb') as f:
+              for n,b in enumerate(f,1):
+                  if n!=1556:continue
+                  j=json.loads(b)
+                  assert (j['lang_code'],unicodedata.normalize('NFC',j['word']))==('de','Intelligenz')
+                  assert all(classify(j,j['senses'][s])=='unmarked_reading' for s in slots)
+                  found=True
+                  Path('owner-german-check.json').write_text(json.dumps({'archive_sha256':o.ED['de'],'line':n,'raw_sha256':hashlib.sha256(b).hexdigest(),'slots':sorted(slots),'verified_source_readings':len(slots)},indent=2)+'\n')
+                  break
+          assert found
+          print('Three German reading slots verified. RU archive and full DB replay still required.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage62-owner-native-check-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/owner-native-check.json
+            ${{ runner.temp }}/owner-german-check.json
