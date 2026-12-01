@@ -1,0 +1,172 @@
+name: Associative index stage 5.4
+on:
+  pull_request:
+    branches:
+      - audit/associative-index-stage-5.3-20261201
+    paths:
+      - 'associativvordes/experiments-stage-5.4/**'
+      - 'associativvordes/frequency-stage-4.7/**'
+      - 'associativvordes/model-stage-4.8/**'
+      - 'associativvordes/integration-stage-4.9/**'
+      - 'associativvordes/experiments-stage-5.2/**'
+      - 'audit/associative-index-stage-5.4/**'
+      - '.github/workflows/associative-index-stage-54.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          show-progress: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Exact SHA, regression and arithmetic contracts
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          stage=associativvordes/experiments-stage-5.4
+          mkdir -p "$RUNNER_TEMP/stage54"
+          node --test "$stage"/*.test.mjs associativvordes/frequency-stage-4.7/*.test.mjs associativvordes/model-stage-4.8/*.test.mjs associativvordes/integration-stage-4.9/*.test.mjs associativvordes/semantic-stage-4.6/*.test.mjs associativvordes/experiments-stage-5.3/*.test.mjs
+          node "$stage/numeric-controls.mjs" "$RUNNER_TEMP/stage54/numeric-controls.json"
+          python -B "$stage/verify-numeric.py" "$RUNNER_TEMP/stage54/numeric-controls.json" > "$RUNNER_TEMP/stage54/numeric-oracle.json"
+          cat "$RUNNER_TEMP/stage54/numeric-oracle.json"
+      - name: Integrated baseline, alternatives and optimized index
+        run: |
+          stage=associativvordes/experiments-stage-5.4
+          node --max-old-space-size=6144 "$stage/experiment.mjs" "$RUNNER_TEMP/stage54"
+          node --max-old-space-size=6144 "$stage/experiment.mjs" "$RUNNER_TEMP/repeat54" >/dev/null
+          for name in report index frequency discovery model-search evaluation-input controls; do
+            cmp "$RUNNER_TEMP/stage54/$name.json" "$RUNNER_TEMP/repeat54/$name.json"
+          done
+          python -B associativvordes/integration-stage-4.9/evaluate.py "$RUNNER_TEMP/stage54" > "$RUNNER_TEMP/stage54/evaluation.json"
+          python -B associativvordes/model-stage-4.8/verify-selection.py "$RUNNER_TEMP/stage54/controls.json" > "$RUNNER_TEMP/stage54/selection-oracle.json"
+          cat "$RUNNER_TEMP/stage54/performance.json"
+      - name: Full recovered inventory audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15426496011/zip" -o "$RUNNER_TEMP/inventory.zip"
+          python -B associativvordes/experiments-stage-5.4/inventory-overlay.py "$RUNNER_TEMP/inventory.zip" "$RUNNER_TEMP/stage54" "$RUNNER_TEMP/stage54/overlay"
+      - name: Full repository tests
+        run: |
+          npm ci
+          npm test
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: stage54-integration-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/stage54/
+  validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          show-progress: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Frozen internal validation; no independent test
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15334035661/zip" -o "$RUNNER_TEMP/validation.zip"
+          python -B associativvordes/experiments-stage-5.4/validation-audit.py "$RUNNER_TEMP/validation.zip" "$RUNNER_TEMP/validation54" "${{ github.event.pull_request.head.sha }}"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: stage54-validation-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/validation54/
+
+  morphology:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          show-progress: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Restore locked morphology inventory and prior evidence paths
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          mkdir -p "$RUNNER_TEMP/stage54morph" "$RUNNER_TEMP/prior52" "$RUNNER_TEMP/prior45"
+          for partition in uder morphynet-deu morphynet-eng morphynet-fra morphynet-ita morphynet-rus morphynet-spa; do
+            python3 associativvordes/importers/fetch_sources.py --lock "data/morphology-evidence/sources/locks/$partition.json" --raw-root "$RUNNER_TEMP/morph-raw"
+          done
+          for id in 15426740213 15406214989; do
+            curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/$id.zip"
+          done
+          echo "10e80daf53825ba6e30a22d8bea90befe14f3ed009742cd32d8c492acc56f4fc  $RUNNER_TEMP/15426740213.zip" | sha256sum -c -
+          echo "cbc887b2ba97ce2fad3b6f860b329ef169f732c795b69b526450bd3c43160afe  $RUNNER_TEMP/15406214989.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/15426740213.zip" -d "$RUNNER_TEMP/prior52"
+          unzip -q "$RUNNER_TEMP/15406214989.zip" -d "$RUNNER_TEMP/prior45"
+          python3 associativvordes/discovery-stage-4.5/morphology_inventory.py "$RUNNER_TEMP/morph-raw" "$RUNNER_TEMP/morph.sqlite"
+      - name: Repeat branch retrieval on newly confirmed scope and documentary bases
+        run: |
+          stage=associativvordes/experiments-stage-5.4
+          for suffix in '' '-repeat'; do
+            node "$stage/morph-expansion.mjs" "$RUNNER_TEMP/morph.sqlite" "$RUNNER_TEMP/prior52/morph-expansion.json" "$RUNNER_TEMP/prior45/morph-candidates.sqlite" "$RUNNER_TEMP/stage54morph/morph-expansion$suffix.json"
+          done
+          cmp "$RUNNER_TEMP/stage54morph/morph-expansion.json" "$RUNNER_TEMP/stage54morph/morph-expansion-repeat.json"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: stage54-morphology-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/stage54morph/
+  merged-inventory:
+    needs: [integration,morphology]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          show-progress: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: stage54-integration-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/merged54
+      - uses: actions/download-artifact@v4
+        with:
+          name: stage54-morphology-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/merged54
+      - name: Audit final lossless overlay including morphology expansion
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15426496011/zip" -o "$RUNNER_TEMP/inventory.zip"
+          for suffix in '' '-repeat'; do
+            python -B associativvordes/experiments-stage-5.4/inventory-overlay.py "$RUNNER_TEMP/inventory.zip" "$RUNNER_TEMP/merged54" "$RUNNER_TEMP/final54$suffix"
+          done
+          cmp "$RUNNER_TEMP/final54/inventory-audit.json" "$RUNNER_TEMP/final54-repeat/inventory-audit.json"
+          cmp "$RUNNER_TEMP/final54/delta.sqlite" "$RUNNER_TEMP/final54-repeat/delta.sqlite"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: stage54-final-overlay-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/final54/

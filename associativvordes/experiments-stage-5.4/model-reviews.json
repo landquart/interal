@@ -1,0 +1,88 @@
+{
+  "schema": "stage54-model-review/1",
+  "scope": "two exact admissible readings restored at stage 5.3; no lexical head or membership promotion",
+  "reviews": [
+    {
+      "reference": "fr-reglement-payment",
+      "base": "régler",
+      "terminalSuffix": "ment",
+      "component": {
+        "id": "fr-reg-ment",
+        "language": "fr",
+        "role": "suffix",
+        "form": "ment",
+        "function": "action, result or rule produced by setting",
+        "aliases": [],
+        "elements": []
+      },
+      "rationale": "The documented payment action noun derives from régler with -ment, the same nominal formation as the rule reading. The separate reading has its own graph endpoint; the component ID denotes the formation, not identity of the senses."
+    },
+    {
+      "reference": "it-regol-unreviewed",
+      "base": "regolare",
+      "terminalSuffix": "tore",
+      "component": {
+        "id": "it-reg-tore",
+        "language": "it",
+        "role": "suffix",
+        "form": "tore",
+        "function": "agent or instrument performing the action of regulating",
+        "aliases": [
+          "atore"
+        ],
+        "elements": [
+          "regul"
+        ]
+      },
+      "rationale": "Treccani derives the instrument noun from regolare², distinct from the homographic adjective. The producing verb is the base relative to regul; the thematic vowel is not an independent model. The instrument-forming suffix supplies the first meaningful formation."
+    }
+  ],
+  "additionalBranchProposals": [
+    {
+      "language": "it",
+      "element": "regul",
+      "base": "regolare²",
+      "lemma": "regolaggio",
+      "source": "https://www.treccani.it/vocabolario/regolaggio/",
+      "locator": "derivation and technical action meaning",
+      "status": "proposal_only"
+    },
+    {
+      "language": "it",
+      "element": "regul",
+      "base": "regolare²",
+      "lemma": "regolazione",
+      "source": "https://www.treccani.it/vocabolario/regolazione/",
+      "locator": "etymology and sense 1a",
+      "status": "proposal_only"
+    },
+    {
+      "language": "it",
+      "element": "regul",
+      "base": "regolare²",
+      "lemma": "regolativo",
+      "source": "https://www.treccani.it/vocabolario/regolativo/",
+      "locator": "etymology and sense 1",
+      "status": "proposal_only"
+    },
+    {
+      "language": "it",
+      "element": "regul",
+      "base": "regolare²",
+      "lemma": "regolabile",
+      "source": "https://www.treccani.it/vocabolario/regolabile/",
+      "locator": "etymology and meaning",
+      "status": "proposal_only"
+    },
+    {
+      "language": "it",
+      "element": "regul",
+      "base": "regolare²",
+      "lemma": "regolamento",
+      "source": "https://www.treccani.it/vocabolario/regolamento/",
+      "locator": "etymology and sense 1",
+      "status": "proposal_only"
+    }
+  ],
+  "independentTestUsed": false
+}

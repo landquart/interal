@@ -1,7 +1,7 @@
 import { stable } from '../lexical-identity-stage-4.2/identity.mjs';
 import { loadSource } from '../frequency-stage-4.7/sources.mjs';
 
-export async function discoverModels({ classifier, bindings, proposals, sourceLock, directory }) {
+export async function discoverModels({ classifier, bindings, proposals, sourceLock, directory, sourceLoader = loadSource, documentaryProposals = [] }) {
   const dedup = new Map();
   const add = (elementId, language, lemma) => {
     const key = stable([elementId, language, lemma]);
@@ -13,6 +13,13 @@ export async function discoverModels({ classifier, bindings, proposals, sourceLo
       const row = add(elementId, language, word.normalize('NFC'));
       if (!row.channels.includes('stage4.5_proposal')) row.channels.push('stage4.5_proposal');
     }
+  }
+
+  for(const proposal of documentaryProposals){
+    if(!proposal.elementId||!proposal.language||!proposal.lemma||!proposal.source||!proposal.locator||proposal.status!=='proposal_only')throw Error('Invalid documentary discovery proposal');
+    const row=add(proposal.elementId,proposal.language,proposal.lemma.normalize('NFC'));
+    if(!row.channels.includes('documentary_branch_proposal'))row.channels.push('documentary_branch_proposal');
+    (row.documentaryProposals??=[]).push(proposal);
   }
 
   const graphNodes = new Map(classifier.graph.snapshot().nodes.map(row => [row.id, row]));
@@ -50,7 +57,7 @@ export async function discoverModels({ classifier, bindings, proposals, sourceLo
   const receipts = [];
   for (const source of sourceLock.sources) {
     const local = rows.filter(row => row.language === source.language);
-    const loaded = await loadSource(source, local.map(row => row.lemma), directory);
+    const loaded = await sourceLoader(source, local.map(row => row.lemma), directory);
     receipts.push(loaded.receipt);
     const exact = new Map();
     for (const hit of loaded.rows) {

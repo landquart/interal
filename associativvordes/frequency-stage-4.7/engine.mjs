@@ -1,6 +1,6 @@
 import { scopeKey } from '../semantic-stage-4.6/engine.mjs';
 import { stable } from '../lexical-identity-stage-4.2/identity.mjs';
-import { findRows, loadSource, nfc, sha256 } from './sources.mjs';
+import { makeRowLookup, loadSource, nfc, sha256 } from './sources.mjs';
 import { scoreSources, validIpm } from './scoring.mjs';
 
 const keyFor = (sourceId, lexemeId) => JSON.stringify([sourceId, lexemeId]);
@@ -29,7 +29,7 @@ function indexAttestations(attestations, lock) {
   return index;
 }
 
-function observe(source, loaded, query, attestations) {
+function observe(source, loaded, query, attestations, find) {
   const base = { sourceId: source.id, sourceSHA256: source.sha256, category: source.category,
     coverage: source.coverage, cutoffIpm: source.cutoffIpm };
   if (loaded.receipt.availability !== 'verified') {
@@ -39,7 +39,7 @@ function observe(source, loaded, query, attestations) {
     (row.senseId === null || row.senseId === query.senseId) &&
     (!query.pos || query.pos === row.pos) &&
     (row.relation !== 'canonical' || nfc(row.spelling) === nfc(query.lemma)));
-  const matches = findRows(loaded.rows, [query.lemma, ...reviews.map(row => row.spelling)]);
+  const matches = find([query.lemma, ...reviews.map(row => row.spelling)]);
   const evidence = reviews.map(review => {
     const row = matches.find(item => item.rank === review.rank && item.spelling === review.spelling);
     if (!row || row.ipm < review.ipm[1]) throw new Error('Attestation does not fit pinned corpus row');
@@ -64,7 +64,7 @@ function observe(source, loaded, query, attestations) {
     ipm: [0, source.cutoffIpm], matches, evidence };
 }
 
-export async function prepareFrequency({ lock, queries, attestations = [], directory }) {
+export async function prepareFrequency({ lock, queries, attestations = [], directory, matchMode = 'scan', lookupStats = {}, sourceLoader = loadSource }) {
   const indexed = indexAttestations(attestations, lock);
   const receipts = [];
   const profiles = new Map();
@@ -74,10 +74,11 @@ export async function prepareFrequency({ lock, queries, attestations = [], direc
     const local = queries.filter(query => query.language === source.language);
     const reviews = query => indexed.get(keyFor(source.id, query.lexemeId)) ?? [];
     const forms = local.flatMap(query => [query.lemma, ...reviews(query).map(row => row.spelling)]);
-    const loaded = await loadSource(source, forms, directory);
+    const loaded = await sourceLoader(source, forms, directory);
+    const find = makeRowLookup(loaded.rows,{mode:matchMode,stats:lookupStats});
     receipts.push(loaded.receipt);
     for (const query of local) {
-      observations.get(scopeKey(query)).push(observe(source, loaded, query, reviews(query)));
+      observations.get(scopeKey(query)).push(observe(source, loaded, query, reviews(query), find));
     }
   }
   for (const query of queries) {

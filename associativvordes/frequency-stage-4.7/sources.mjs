@@ -83,3 +83,26 @@ export function findRows(rows, forms) {
     ...row, match: exact.has(nfc(row.spelling)) ? 'exact' : 'case_or_diacritic_variant'
   }));
 }
+
+// Index only the already verified, requested source rows. Folding is a
+// retrieval operation, never an identity or IPM allocation decision.
+export function makeRowLookup(rows,{mode='scan',stats={}}={}) {
+  if(!['scan','indexed'].includes(mode)) throw Error('Unknown frequency lookup mode');
+  const index=new Map();
+  if(mode==='indexed')for(const [i,row] of rows.entries()){
+    const k=folded(row.spelling),list=index.get(k)??[];
+    list.push([i,row]);index.set(k,list);
+  }
+  stats.indexRows=(stats.indexRows??0)+(mode==='indexed'?rows.length:0);
+  return forms=>{
+    stats.queries=(stats.queries??0)+1;
+    if(mode==='scan'){
+      stats.comparisons=(stats.comparisons??0)+rows.length;
+      return findRows(rows,forms);
+    }
+    const exact=new Set(forms.map(nfc)),loose=new Set(forms.map(folded));
+    const hits=[...loose].flatMap(k=>index.get(k)??[]).sort((a,b)=>a[0]-b[0]);
+    stats.comparisons=(stats.comparisons??0)+hits.length;
+    return hits.map(([,row])=>({...row,match:exact.has(nfc(row.spelling))?'exact':'case_or_diacritic_variant'}));
+  };
+}

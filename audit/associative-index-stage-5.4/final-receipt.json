@@ -1,0 +1,182 @@
+{
+  "schema": "stage54-final-receipt/1",
+  "implementationSHA": "0f8ca624c1de91c01d2ebb10f5dcfe421545c67c",
+  "baseSHA": "0918136edc2c223e7ad81b7dfefb72bf822da648",
+  "runId": 46549665252,
+  "workflowRuns": [
+    46549665513,
+    46549665343,
+    46549665236,
+    46549665387,
+    46549665252
+  ],
+  "allPassed": true,
+  "fullNpmTest": true,
+  "specializedTests": 51,
+  "scopedDecisions": 151,
+  "baseline": {
+    "admissible": 91,
+    "modelIds": 21,
+    "assignments": 25,
+    "working": 3,
+    "negative": 48,
+    "unknown": 12
+  },
+  "stage53": {
+    "admissible": 94,
+    "modelIds": 21,
+    "assignments": 25,
+    "working": 3,
+    "negative": 48,
+    "unknown": 9
+  },
+  "variants": {
+    "withoutFormationBridge": {
+      "models": 22,
+      "assignments": 27
+    },
+    "graphOnly": {
+      "models": 40,
+      "assignments": 44
+    },
+    "hybrid": {
+      "models": 42,
+      "assignments": 47
+    }
+  },
+  "selected": {
+    "admissible": 94,
+    "modelIds": 42,
+    "assignments": 47,
+    "working": 3,
+    "negative": 48,
+    "unknown": 9,
+    "provisionalSelection": 3,
+    "certifiedSelection": 0,
+    "repeatedModels": 0,
+    "previousAssignmentsPreserved": 25,
+    "registeredAdmissible": 84
+  },
+  "development": {
+    "documentaryCases": 93,
+    "known": 88,
+    "TP": 54,
+    "FP": 0,
+    "FN": 0,
+    "explicitTN": 34,
+    "originalCarrierHits": 11,
+    "experimentalCarrierHits": 54,
+    "exactReadingRetrieval": 84,
+    "documentaryReadingPreservation": 93,
+    "correspondenceExact": 33,
+    "correspondenceTotal": 34,
+    "positiveAssignedModels": 37,
+    "positiveTotal": 54,
+    "independentGold": false
+  },
+  "modelControls": {
+    "cases": 60,
+    "referenceModels": 34,
+    "completeClusters": 34,
+    "falseMerge": 0,
+    "falseSplit": 0,
+    "unsupportedAssignments": 0,
+    "exactComponentMatches": 52
+  },
+  "frequency": {
+    "sourcesVerified": 23,
+    "observations": 361,
+    "exactPositive": 312,
+    "foldedPositive": 346,
+    "verifiedPositive": 21,
+    "identityUnresolved": 325,
+    "coverageUnknown": 13,
+    "truncatedAbsence": 2,
+    "caseOrDiacriticOnly": 34,
+    "duplicateExactApplicable": 0,
+    "scanComparisons": 6287,
+    "indexedComparisons": 414
+  },
+  "oracle": {
+    "F": 900,
+    "affix": 180,
+    "ranking": 150,
+    "strictStops": 150,
+    "exhaustiveEvaluated": 6747,
+    "boundedEvaluated": 898,
+    "actualFIntervals": 94,
+    "actualPIntervals": 94,
+    "independentPointA": 0
+  },
+  "inventory": {
+    "priorBuckets": 1440021,
+    "unionBuckets": 1440030,
+    "priorOriginLocators": 1652440,
+    "newOriginLocators": 2624,
+    "allPriorBucketsPreserved": true,
+    "allPriorOriginLocatorsPreserved": true,
+    "openVocabularyExhausted": false
+  },
+  "validation": {
+    "families": 28,
+    "rows": 1736,
+    "unreviewed": 1736,
+    "carrierMatches": 1154,
+    "sourceGraphCovered": 0,
+    "searchScanChecks": 79976,
+    "searchIndexedChecks": 4359,
+    "matchedPairs": 2336,
+    "frequencyScanComparisons": 2115371,
+    "frequencyIndexedComparisons": 6951,
+    "identicalIntervals": 1736,
+    "precision": null,
+    "recall": null,
+    "F1": null
+  },
+  "performance": {
+    "warmFrequencyScanMs": 2152.570126,
+    "indexedMs": 74.447184,
+    "discoveryScanMs": 106.642895,
+    "discoveryIndexedMs": 94.46598,
+    "frontierIndexedMs": 14.028474,
+    "frontierExhaustiveMs": 6.128276,
+    "maxRSSKiB": 1211800,
+    "indexBytes": 7676120,
+    "overlayBytes": 4485120,
+    "cacheRequests": 115,
+    "cacheReads": 52,
+    "cacheHits": 63
+  },
+  "blockers": {
+    "lexicalHead": 86,
+    "frequencyAllocation": 73,
+    "exactModelScopeBindingMissing": 45,
+    "baseWithoutDerivation": 2,
+    "unregisteredFamily": 11,
+    "linguisticEvidence": 9,
+    "modelsPending": 41,
+    "rawLockedWiktextractGLeMM": "unavailable",
+    "scientificValidation": "not independently reviewed"
+  },
+  "artifacts": [
+    {
+      "id": 15440082753,
+      "sha256": "60102ee7a75ccc6114db194658a9a24c00f4bf87a657a041eb68e1976cedcd35"
+    },
+    {
+      "id": 15439523922,
+      "sha256": "e657daf68337927a2f582fa3846da766acff6d378fb883124f6e50e2e4b3726f"
+    },
+    {
+      "id": 15440901942,
+      "sha256": "156ba3719dd59cf5a418badbde992740c2197b3808c3dc570c090bb6ed241a33"
+    },
+    {
+      "id": 15440991481,
+      "sha256": "149618684713e7d82d337ab6dfb9bf9ea0f0f581d07a353fafb83027a1ad0c09"
+    }
+  ],
+  "independentTestUsed": false,
+  "productionChanged": false,
+  "scientificAcceptance": false
+}
