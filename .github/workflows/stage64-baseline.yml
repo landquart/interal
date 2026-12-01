@@ -26,5 +26,7 @@ jobs:
           name: stage64-code
           path: ${{ runner.temp }}/code
           retention-days: 90
+      - name: Install locked repository dependencies
+        run: npm ci
       - name: Full repository tests
         run: npm test
