@@ -1,0 +1,92 @@
+name: Stage 6.2 engineering evidence audit
+on:
+  push:
+    branches: [audit/associative-index-stage-6.2-20261201]
+    paths:
+      - 'associativvordes/scaling-stage-6.2/**'
+      - '.github/workflows/stage62-engineering-audit.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/scaling-stage-6.1
+            associativvordes/scaling-stage-6.2
+            associativvordes/frequency-stage-4.7
+            associativvordes/discovery-stage-4.5
+      - name: Verify tested code pins and detailed engineering receipt
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          cd associativvordes/scaling-stage-6.2
+          python -m py_compile *.py
+          python - <<'PY'
+          import hashlib,json,subprocess
+          from pathlib import Path
+          r=json.loads(Path('experiment-receipt.json').read_text())
+          p=r['reports']; f=p['final-index/report.json']; a=p['final-index/provenance.json']; m=json.loads(Path('bundle-manifest.json').read_text())
+          for name,entry in r['code'].items():
+              b=Path(name).read_bytes()
+              assert hashlib.sha256(b).hexdigest()==entry['sha256']
+              assert subprocess.check_output(['git','hash-object',name],text=True).strip()==entry['gitBlob']
+              assert m['files']['stage62/'+name]['sha256']==entry['sha256']
+          assert f['unitDenominator']==233933 and f['selectedUnits']==11711
+          assert f['actualFraction']==11711/233933 and f['counts']['scope_candidate']==43026
+          assert f['counts']['native_candidate']==42412 and f['counts']['native_evidence']==69333
+          assert a['databaseSHA256']==f['databaseSHA256']==m['files']['stage62/final-index/experimental-proposal-index.sqlite']['sha256']
+          assert a['tableCountsVerified']==len(f['counts'])==32
+          assert a['dictionaryReadingSlotsVerified']==51981 and sum(a['retrievalLinksByChannel'].values())==615868
+          assert sum(v[1] for v in a['coverageByLanguage'].values())==34302
+          assert f['numericOracle']['profiles']==31676 and f['numericOracle']['sourceObservations']==123863 and f['numericOracle']['maximumFAbsoluteError']<1e-10
+          assert len({p['compact-five-'+str(i)+'/report.json']['sha256'] for i in [1,2,4]})==1
+          assert p['compact-twentyfive/report.json']['counts']=={'candidate':219922,'completed':54905,'evidence':357218}
+          assert p['support-inc/report.json']['completeEqualsIncremental'] and f['completeEqualsIncremental'] and f['serialEqualsParallel']
+          assert all(x['rejected'] for x in p['fault-tests/report.json'].values())
+          assert not r['scientificAcceptance'] and not r['stage62Complete'] and not r['productionChanged']
+          assert f['independentMetrics'] is None and f['normativeDenominator'] is None
+          lock=json.loads(Path('../frequency-stage-4.7/source-lock.json').read_text())['sources']
+          assert len(lock)==23 and sum(x['records'] for x in lock)==8250110
+          assert {x['id']:x['sha256'] for x in lock}=={x['sourceId']:x['identity']['source'] for x in p['freq-five/report.json']['sources']}
+          cache=json.loads(Path('../discovery-stage-4.5/model-cache.json').read_text())
+          assert len(cache)==144 and sum(len(x['proposals']) for x in cache)==728
+          print('Pinned local code, receipts, proposal index manifest and source lock audited; not independent linguistic acceptance.')
+          PY
+      - name: Replay real native retrieval on exact locked source files at 1 and 5 percent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15508780363/zip" > sources.zip
+          echo 'fcda8ff632489b1554e75500287b534b478d050f4aab27c5d77c06869afdf518  sources.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15508740463/zip" > prior.zip
+          echo 'b9c7332313316f2a577b89b4de1f34c11eca79277fa2ffcd7b5743e53e6cdfaa  prior.zip' | sha256sum -c
+          unzip -q sources.zip -d sources
+          unzip -q prior.zip -d prior
+          for p in 1 5; do
+            python "$GITHUB_WORKSPACE/associativvordes/scaling-stage-6.1/native_anchors.py" sources "run-$p" --percent "$p"
+          done
+          python - <<'PY'
+          import sqlite3,json
+          for n,p,c,e in [(1,'one',9442,15041),(5,'five',42412,69333)]:
+              with sqlite3.connect(f'run-{n}/anchors.sqlite') as d:
+                  d.execute('attach database ? as old',(f'prior/{p}/anchors.sqlite',))
+                  for t in ('anchor','candidate','evidence','completed'):
+                      assert not d.execute(f'select * from main.{t} except select * from old.{t}').fetchone(),t
+                      assert not d.execute(f'select * from old.{t} except select * from main.{t}').fetchone(),t
+                  assert d.execute('select count(*) from candidate').fetchone()[0]==c
+                  assert d.execute('select count(*) from evidence').fetchone()[0]==e
+          print('Full native-source replay and archived results exactly equal at both scales.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage62-engineering-ci-replay-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/run-1/report.json
+            ${{ runner.temp }}/run-5/report.json

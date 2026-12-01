@@ -1,0 +1,3127 @@
+{
+  "baselineAlgorithmSHA": "1a9d213a1dc1593e72a3f4901a0eb22bbfef79bd",
+  "binaryLocation": "Verified downloadable bundle; not stored as a Git blob.",
+  "cachedModelAudit": {
+    "cacheGitBlob": "5116a6cc6b8c2a6527ab9d5f2a7d42a7d303d93c",
+    "historicalTokenLatencyCostAvailable": false,
+    "independentQuality": null,
+    "inputBytes": 108062,
+    "modelChannelRetained": true,
+    "newExternalModelCallsInScripts": 0,
+    "outputBytes": 7940,
+    "requests": 144,
+    "scopedProposals": 728,
+    "uniqueRequests": 144,
+    "uniqueScopedProposals": 728
+  },
+  "code": {
+    "final_audit.py": {
+      "gitBlob": "217bd8fdd192b0919d121757442a44430981ddc7",
+      "sha256": "3cc662f72a15cfb9ef1162d3e3d67b9d486de168fb371d2824facad7800e10b9"
+    },
+    "forecast.py": {
+      "gitBlob": "7a1cbd9d0c203a6fde57189231a4ad27f52970db",
+      "sha256": "b2ce4732925724f5c43175fbb3475d8c04fdce60c36ed54d8d694103e3f61371"
+    },
+    "frequency_mass.py": {
+      "gitBlob": "720670a869e66bec0e97ca962c199819228adecc",
+      "sha256": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9"
+    },
+    "native_compact.py": {
+      "gitBlob": "95042e5685b28eb90d1ae1f2bf8ec0a0b887a658",
+      "sha256": "43c3ab3a57c807e87302269785366a829453084baed87f9200e7e142fbc7bf7f"
+    },
+    "support_incremental.py": {
+      "gitBlob": "7054ca1531df1a2a849f1f0534ae7004479addda",
+      "sha256": "7f976e609e71648819cf3acfb26f717cb829db83cff1813612fcaf889d78f0f2"
+    },
+    "support_join.py": {
+      "gitBlob": "f0d76babb261fea403810eb0e41efc4514249272",
+      "sha256": "4b8f2932bb3f2dbf51c7614e00375eca1796b083cf8b6721436823de0a8d1675"
+    },
+    "typed_cache.py": {
+      "gitBlob": "8106373a55e461206cb434462e403fcfb2290d95",
+      "sha256": "07d973ab915dd256e502fbe96e415a56c1c8cff897ba814777a5dca3bf9f844c"
+    },
+    "verify_published.py": {
+      "gitBlob": "35c2f3d8473a1cc5ee8350ecf61b2192b572f3d5",
+      "sha256": "77be32089ed3e48b3befe864dfdd322b7b8fef53a64d37b825eee662414c740d"
+    }
+  },
+  "date": "2026-12-01",
+  "engineeringChecks": {
+    "compactNativeEqualsUnmodified": true,
+    "completeFiniteSourceProposalExperiment": true,
+    "fullEqualsIncremental": true,
+    "nestedPrefix": true,
+    "noOOMEventsObserved": true,
+    "serialEqualsParallel": true,
+    "sourceEvidenceAndFrequencyOracle": true,
+    "typedDirectEqualsCache": true
+  },
+  "environment": {
+    "cpuQuota": 4,
+    "memoryLimitBytes": 4294967296,
+    "observedCgroupLifetimeMemoryPeakBytes": 4166373376,
+    "oom": 0,
+    "oomKill": 0,
+    "python": "3.13.5",
+    "sqlite": "3.46.1"
+  },
+  "experimentBranch": "audit/associative-index-stage-6.2-20261201",
+  "productionChanged": false,
+  "publishedBaselineRuns": [
+    {
+      "artifacts": [
+        15508780363,
+        15508740463
+      ],
+      "headSHA": "72a22beb297e549099df306310cb9255a48bfb6d",
+      "result": "success",
+      "run": 46684481904
+    },
+    {
+      "artifacts": [
+        15508681456
+      ],
+      "headSHA": "6364ba5d228bd0d2895ea4e64c2f3f8370d59305",
+      "result": "success",
+      "run": 46685800560
+    }
+  ],
+  "reports": {
+    "bundle-receipt.json": {
+      "allEntriesVerified": true,
+      "bytes": 129887227,
+      "entries": 62,
+      "filename": "Interal_stage62_experiment_5percent.zip",
+      "manifestSHA256": "9b64f2829df07e566ecea61d645d860281c35e626822c45ee3b84bccf690675b",
+      "sha256": "36c0cfa3677cc83a0e161b9cf6934220dfe6f55ce8db2cc5359b26ff3cc30edd"
+    },
+    "compact-cache/receipt.json": {
+      "anchors": 219619,
+      "arrays": {
+        "child": {
+          "bytes": 1207264,
+          "sha256": "aa31cf2821eb8018945aced7878826162b2195018b7db0829b9710a35acc33c5",
+          "type": "I"
+        },
+        "control": {
+          "bytes": 2056683,
+          "sha256": "499cb4b692a5cc8fc856ff11a28589b08fc82ae1ebe3e8bf1b7394fb907c645e",
+          "type": "B"
+        },
+        "kind": {
+          "bytes": 301816,
+          "sha256": "fe224789068b8dc5bd665b524b1e79bb219b1f530504ece211368eadc5a937e2",
+          "type": "B"
+        },
+        "lines": {
+          "bytes": 8226732,
+          "sha256": "2724ea4e0d28304dd52e90fbc1e37b71f8ad5f978bf7c5036aebbd49a96010b9",
+          "type": "I"
+        },
+        "offsets": {
+          "bytes": 16453464,
+          "sha256": "78f532985364bbfbf4923a9ede9f777ea20b2aa0778e2e96ab71c7598139a7f5",
+          "type": "Q"
+        },
+        "ptr": {
+          "bytes": 8226736,
+          "sha256": "dfd74ae01eafbe367a501ae09cff79ebfdf5de84f0c43ab267b80ccc663ae62e",
+          "type": "I"
+        },
+        "rawpar": {
+          "bytes": 1207264,
+          "sha256": "cce0d2d8171a9a9ca046d924f03c748148f08946c022863f1c2bb21a29c650e6",
+          "type": "i"
+        },
+        "rel": {
+          "bytes": 1207264,
+          "sha256": "790eaa837b2ff5164929c42258bd652438c97f77d68ca2f168d018718eaee453",
+          "type": "I"
+        }
+      },
+      "cacheBytes": 38887223,
+      "expandedEdges": 811533,
+      "identity": {
+        "byteorder": "little",
+        "code": "43c3ab3a57c807e87302269785366a829453084baed87f9200e7e142fbc7bf7f",
+        "frame": "e7c5cad0cc927d94e363a3e03d9fa31776c97f1043b1cc3c23d836320f864342",
+        "pins": {
+          "articles.csv": "1ed5e4c0232d2370597a793cd6f763acd50846d132aecc3058349ba460f127e7",
+          "etymdb_links_index.csv": "eb8276477487a4134911aa65fff1742544d14659db84d5c0e664098d3f442f3d",
+          "etymdb_links_info.csv": "d7c91df0e4fdc549ad26208ea99a7c881603dcd9cbc6b80d6200b0fed9363c10",
+          "etymdb_values.csv": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54"
+        }
+      },
+      "maxId": 2056682,
+      "nativeValues": 1885106,
+      "peakRSSKiB": 455948,
+      "relevantEdges": 301816,
+      "seconds": 7.074413227999685
+    },
+    "compact-fault/report.json": {
+      "byLanguage": {
+        "de": 5735,
+        "en": 17794,
+        "es": 5036,
+        "fr": 7481,
+        "it": 4279,
+        "ru": 2087
+      },
+      "cacheBuildSeconds": 7.074413227999685,
+      "cacheBytes": 38887223,
+      "cacheHit": true,
+      "counts": {
+        "candidate": 42412,
+        "completed": 10981,
+        "evidence": 69333
+      },
+      "databaseBytes": 6246400,
+      "loadSeconds": 0.16170809799950803,
+      "newUnits": 10725,
+      "pct": 5,
+      "peakChildRSSKiB": 0,
+      "peakParentRSSKiB": 207976,
+      "priorUnits": 256,
+      "processSeconds": 0.8529071609991661,
+      "seconds": 1.4272901780004759,
+      "sha256": "f23693ba268864e045e3fbb2e9a4e900401900d7fae20a5fd95509f603202fda",
+      "workers": 1
+    },
+    "compact-five-1/report.json": {
+      "byLanguage": {
+        "de": 5735,
+        "en": 17794,
+        "es": 5036,
+        "fr": 7481,
+        "it": 4279,
+        "ru": 2087
+      },
+      "cacheBuildSeconds": 7.074413227999685,
+      "cacheBytes": 38887223,
+      "cacheHit": true,
+      "counts": {
+        "candidate": 42412,
+        "completed": 10981,
+        "evidence": 69333
+      },
+      "databaseBytes": 6246400,
+      "loadSeconds": 0.2784312809999392,
+      "newUnits": 10981,
+      "pct": 5,
+      "peakChildRSSKiB": 0,
+      "peakParentRSSKiB": 208000,
+      "priorUnits": 0,
+      "processSeconds": 1.0212706880010956,
+      "seconds": 1.7027840720002132,
+      "sha256": "f23693ba268864e045e3fbb2e9a4e900401900d7fae20a5fd95509f603202fda",
+      "workers": 1
+    },
+    "compact-five-2/report.json": {
+      "byLanguage": {
+        "de": 5735,
+        "en": 17794,
+        "es": 5036,
+        "fr": 7481,
+        "it": 4279,
+        "ru": 2087
+      },
+      "cacheBuildSeconds": 7.074413227999685,
+      "cacheBytes": 38887223,
+      "cacheHit": true,
+      "counts": {
+        "candidate": 42412,
+        "completed": 10981,
+        "evidence": 69333
+      },
+      "databaseBytes": 6246400,
+      "loadSeconds": 0.1626489219997893,
+      "newUnits": 10981,
+      "pct": 5,
+      "peakChildRSSKiB": 184048,
+      "peakParentRSSKiB": 183148,
+      "priorUnits": 0,
+      "processSeconds": 1.0220263009996415,
+      "seconds": 1.5537679760000174,
+      "sha256": "f23693ba268864e045e3fbb2e9a4e900401900d7fae20a5fd95509f603202fda",
+      "workers": 2
+    },
+    "compact-five-4/report.json": {
+      "byLanguage": {
+        "de": 5735,
+        "en": 17794,
+        "es": 5036,
+        "fr": 7481,
+        "it": 4279,
+        "ru": 2087
+      },
+      "cacheBuildSeconds": 7.074413227999685,
+      "cacheBytes": 38887223,
+      "cacheHit": true,
+      "counts": {
+        "candidate": 42412,
+        "completed": 10981,
+        "evidence": 69333
+      },
+      "databaseBytes": 6246400,
+      "loadSeconds": 0.15412791299968376,
+      "newUnits": 10981,
+      "pct": 5,
+      "peakChildRSSKiB": 183856,
+      "peakParentRSSKiB": 182496,
+      "priorUnits": 0,
+      "processSeconds": 0.7782607829994959,
+      "seconds": 1.295507421998991,
+      "sha256": "f23693ba268864e045e3fbb2e9a4e900401900d7fae20a5fd95509f603202fda",
+      "workers": 4
+    },
+    "compact-inc/report.json": {
+      "byLanguage": {
+        "de": 5735,
+        "en": 17794,
+        "es": 5036,
+        "fr": 7481,
+        "it": 4279,
+        "ru": 2087
+      },
+      "cacheBuildSeconds": 7.074413227999685,
+      "cacheBytes": 38887223,
+      "cacheHit": true,
+      "counts": {
+        "candidate": 42412,
+        "completed": 10981,
+        "evidence": 69333
+      },
+      "databaseBytes": 6176768,
+      "loadSeconds": 0.21469049799998174,
+      "newUnits": 0,
+      "pct": 5,
+      "peakChildRSSKiB": 0,
+      "peakParentRSSKiB": 151708,
+      "priorUnits": 10981,
+      "processSeconds": 6.959999154787511e-06,
+      "seconds": 0.8348190410015377,
+      "sha256": "8a12bdadbe8637ae99d873e41d1cd8ae22eaf06974c3c36575a7fa7d5968e1c6",
+      "workers": 1
+    },
+    "compact-one-warm/report.json": {
+      "byLanguage": {
+        "de": 1112,
+        "en": 3960,
+        "es": 1182,
+        "fr": 1831,
+        "it": 974,
+        "ru": 383
+      },
+      "cacheBuildSeconds": 7.074413227999685,
+      "cacheBytes": 38887223,
+      "cacheHit": true,
+      "counts": {
+        "candidate": 9442,
+        "completed": 2197,
+        "evidence": 15041
+      },
+      "databaseBytes": 1351680,
+      "loadSeconds": 0.4779635100003361,
+      "newUnits": 2197,
+      "pct": 1,
+      "peakChildRSSKiB": 0,
+      "peakParentRSSKiB": 201020,
+      "priorUnits": 0,
+      "processSeconds": 0.15399237200108473,
+      "seconds": 0.7375628850004432,
+      "sha256": "d7b0934203313f6517900bc967355952222d33a964a3b6dea89fd32cde9be78f",
+      "workers": 1
+    },
+    "compact-one/report.json": {
+      "byLanguage": {
+        "de": 1112,
+        "en": 3960,
+        "es": 1182,
+        "fr": 1831,
+        "it": 974,
+        "ru": 383
+      },
+      "cacheBuildSeconds": 7.074413227999685,
+      "cacheBytes": 38887223,
+      "cacheHit": false,
+      "counts": {
+        "candidate": 9442,
+        "completed": 2197,
+        "evidence": 15041
+      },
+      "databaseBytes": 1351680,
+      "loadSeconds": 7.118288786999983,
+      "newUnits": 2197,
+      "pct": 1,
+      "peakChildRSSKiB": 0,
+      "peakParentRSSKiB": 455948,
+      "priorUnits": 0,
+      "processSeconds": 0.16141501299898664,
+      "seconds": 7.387815441999919,
+      "sha256": "d7b0934203313f6517900bc967355952222d33a964a3b6dea89fd32cde9be78f",
+      "workers": 1
+    },
+    "compact-twentyfive/report.json": {
+      "byLanguage": {
+        "de": 29735,
+        "en": 96008,
+        "es": 24416,
+        "fr": 36939,
+        "it": 21826,
+        "ru": 10998
+      },
+      "cacheBuildSeconds": 7.074413227999685,
+      "cacheBytes": 38887223,
+      "cacheHit": true,
+      "counts": {
+        "candidate": 219922,
+        "completed": 54905,
+        "evidence": 357218
+      },
+      "databaseBytes": 31969280,
+      "loadSeconds": 0.4469047139991744,
+      "newUnits": 54905,
+      "pct": 25,
+      "peakChildRSSKiB": 188348,
+      "peakParentRSSKiB": 348168,
+      "priorUnits": 0,
+      "processSeconds": 7.9202611740001885,
+      "seconds": 10.273690555999565,
+      "sha256": "8bafb4c36edded3ad27bcedd10df9948ef26dfd5278ecd2257ae749c22b82f8f",
+      "workers": 4
+    },
+    "fault-tests/report.json": {
+      "corrupt-unit": {
+        "error": "ValueError: corrupt unit 1000225",
+        "rejected": true
+      },
+      "damaged-cache": {
+        "error": "ValueError: cache bytes child",
+        "rejected": true
+      },
+      "missing-source": {
+        "error": "FileNotFoundError: [Errno 2] No such file or directory: 'fault-tests/missing/etymdb_values.csv'",
+        "rejected": true
+      },
+      "unsafe-shrink": {
+        "error": "ValueError: unsafe shrink",
+        "rejected": true
+      }
+    },
+    "final-index/provenance.json": {
+      "conditionalFUpperRanges": {
+        "(0,15)": 4880,
+        "100": 12551,
+        "[15,35)": 5050,
+        "[35,75)": 7862,
+        "[75,100)": 1333
+      },
+      "coverageByLanguage": {
+        "de": [
+          5941,
+          5270
+        ],
+        "en": [
+          17866,
+          13151
+        ],
+        "es": [
+          5053,
+          3812
+        ],
+        "fr": [
+          7520,
+          6894
+        ],
+        "it": [
+          4294,
+          3257
+        ],
+        "ru": [
+          2352,
+          1918
+        ]
+      },
+      "coverageBySourceRole": {
+        "affix_source": [
+          587,
+          328,
+          328
+        ],
+        "historical_anchor": [
+          10981,
+          42412,
+          33688
+        ],
+        "postposition_source": [
+          21,
+          2,
+          2
+        ],
+        "preposition_source": [
+          119,
+          281,
+          281
+        ],
+        "root_source": [
+          3,
+          3,
+          3
+        ]
+      },
+      "databaseSHA256": "ac8d5471abca6c639a27e03ea9fe4724ae713c90cb13782a2dff28a8e2b10964",
+      "dictionaryReadingSlotsVerified": 51981,
+      "independentLinguisticPrecisionRecallF1": null,
+      "newMemberships": 0,
+      "rawDictionaryArticlesVerified": 25785,
+      "rawNativeCandidateOccurrencesVerified": 42412,
+      "rawNativeRelationOccurrencesVerified": 69333,
+      "retrievalLinksByChannel": {
+        "de:etymdb_source_transliteration": 162,
+        "de:exact": 14313,
+        "glemm:etymdb_source_transliteration": 33216,
+        "glemm:exact": 542717,
+        "ru:etymdb_source_transliteration": 2139,
+        "ru:exact": 23006,
+        "vasmer:etymdb_source_transliteration": 312,
+        "vasmer:exact": 3
+      },
+      "schema": "stage62-portable-provenance-audit/1",
+      "scientificAcceptance": false,
+      "tableCountsVerified": 32,
+      "typedLinkClasses": {
+        "same_spelling_identity_unresolved": 133,
+        "self_article": 153,
+        "source_link_semantics_unassessed": 339
+      },
+      "typedLinkClassesByRole": {
+        "affix_source": {
+          "same_spelling_identity_unresolved": 44,
+          "self_article": 111,
+          "source_link_semantics_unassessed": 173
+        },
+        "postposition_source": {
+          "same_spelling_identity_unresolved": 1,
+          "self_article": 1
+        },
+        "preposition_source": {
+          "same_spelling_identity_unresolved": 87,
+          "self_article": 39,
+          "source_link_semantics_unassessed": 166
+        },
+        "root_source": {
+          "same_spelling_identity_unresolved": 1,
+          "self_article": 2
+        }
+      },
+      "unitSizeDistribution": {
+        "max": 1064,
+        "median": 2,
+        "p95": 10,
+        "p99": 33,
+        "zero": 560
+      },
+      "wallSeconds": 5.879957587001627
+    },
+    "final-index/report.json": {
+      "actualFraction": 0.05006134235016009,
+      "completeEqualsIncremental": true,
+      "counts": {
+        "de_article": 9242,
+        "de_link": 14475,
+        "de_reading": 18919,
+        "frequency_candidate_profile": 45113,
+        "frequency_hit": 88033,
+        "frequency_meta": 3,
+        "frequency_observation": 123863,
+        "frequency_profile": 31676,
+        "frequency_raw": 87251,
+        "frequency_source": 23,
+        "glemm_link": 575933,
+        "glemm_observation": 334151,
+        "glemm_source": 12,
+        "native_candidate": 42412,
+        "native_completed": 10981,
+        "native_evidence": 69333,
+        "native_meta": 1,
+        "receipt": 5,
+        "review_queue": 43026,
+        "ru_article": 16543,
+        "ru_link": 25145,
+        "ru_reading": 33062,
+        "scope_candidate": 43026,
+        "scope_meta": 2,
+        "seed_article": 730,
+        "seed_reading": 1024,
+        "typed_article": 605,
+        "typed_link": 625,
+        "typed_seed": 730,
+        "unit": 11711,
+        "vasmer_article": 232,
+        "vasmer_link": 315
+      },
+      "databaseBytes": 307376128,
+      "databaseSHA256": "ac8d5471abca6c639a27e03ea9fe4724ae713c90cb13782a2dff28a8e2b10964",
+      "independentMetrics": null,
+      "inputPins": {
+        "de": "7b41b3005ded9826bec5f657ab1165f7ce651a4e1b2873b14b5fa4f6ae874468",
+        "frequency": "55ba50813a2d240558c6d3992b6fb2d84bc9dcc08a0aa4ed596227f219820b33",
+        "glemm": "20199fff0f06d3f72df5dfab62c5e9ba928cca305b96d413f5f1fa5d351f10af",
+        "native": "f23693ba268864e045e3fbb2e9a4e900401900d7fae20a5fd95509f603202fda",
+        "ru": "a66f1c9cf5371080fafe1bc080d62f41942b66911b0cc2d2f774f67058ad3428",
+        "scope": "ac27ff864371ecb44bd2e2968bbc2f29e68b8f2b333d13bb57391b02d45dc827",
+        "typed": "c59cdf4a542552c98e70d01089ab6b0f2e823d26d0f660f03d2b63a4e63607d8",
+        "vasmer": "33b5037055f822937e8edc74b746f4010080b4153796358ab99ea88a67ec8336"
+      },
+      "modelReplay": {
+        "admissibleScopedSpellingBuckets": 27,
+        "cacheReplaySeconds": 0.08897824299856438,
+        "cachedScopedProposals": 728,
+        "developmentCases": 93,
+        "developmentMetrics": {
+          "F1": 1.0,
+          "FN": 0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 34,
+          "TP": 54,
+          "balanced_accuracy": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 1.0
+        },
+        "excludedScopedSpellingBuckets": 1,
+        "frozenIndexSHA256": "1b31355887cedff705a71362e98bf8bd40ebb7414ba481712861c0028b439616",
+        "frozenPartitions": {
+          "deferred": 27,
+          "excluded": 48,
+          "frequencyPending": 73,
+          "unreviewed": 865,
+          "working": 3
+        },
+        "independentTestUsed": false,
+        "liveExternalModelCalls": 0,
+        "liveLatencyTokenCostUnavailable": true,
+        "noScopedDecision": 690,
+        "onlyModelChannelInGraphSearch": 711,
+        "verificationCounts": {
+          "attested_in_dictionary_and_corpus_inventory": 31,
+          "matched": 728,
+          "scoped": 38,
+          "verification_incomplete": 697
+        }
+      },
+      "newConfirmedMemberships": 0,
+      "normativeDenominator": null,
+      "numericOracle": {
+        "maximumFAbsoluteError": 4.263256414560601e-14,
+        "profiles": 31676,
+        "rawRowsRecheckedAgainstOriginalFiles": 87251,
+        "seconds": 14.608135353999387,
+        "sourceObservations": 123863,
+        "unknownUpperIPM": 55360
+      },
+      "peakRSSKiB": 622268,
+      "priorChecks": {
+        "maximumFOrIPMAbsoluteError": 3.552713678800501e-15,
+        "priorFrequencyObservations": 38742,
+        "priorFrequencyProfiles": 9825,
+        "priorSourceLinks": {
+          "glemm": 134931,
+          "vasmer": 66,
+          "wiki-de": 2884,
+          "wiki-ru": 5239
+        }
+      },
+      "productionChanged": false,
+      "schema": "stage62-finite-proposal-index/1",
+      "seconds": 33.811570019999635,
+      "selectedUnits": 11711,
+      "serialEqualsParallel": true,
+      "sourceLevelOnly": true,
+      "sourceRoles": {
+        "affix_source": 587,
+        "historical_anchor": 10981,
+        "postposition_source": 21,
+        "preposition_source": 119,
+        "root_source": 3
+      },
+      "stage62Complete": false,
+      "supportCoverageByLanguage": {
+        "de": [
+          5941,
+          4157,
+          4987,
+          1258,
+          0,
+          5270
+        ],
+        "en": [
+          17866,
+          6763,
+          3292,
+          12120,
+          0,
+          13151
+        ],
+        "es": [
+          5053,
+          2019,
+          559,
+          3296,
+          0,
+          3812
+        ],
+        "fr": [
+          7520,
+          4384,
+          1816,
+          6395,
+          0,
+          6894
+        ],
+        "it": [
+          4294,
+          1586,
+          1312,
+          2869,
+          0,
+          3257
+        ],
+        "ru": [
+          2352,
+          1911,
+          166,
+          1506,
+          246,
+          1918
+        ]
+      },
+      "supportCoverageColumns": [
+        "candidates",
+        "ru_wiktextract",
+        "de_wiktextract",
+        "glemm",
+        "vasmer",
+        "any_support"
+      ],
+      "unitDenominator": 233933
+    },
+    "forecast.json": {
+      "assumptions": [
+        "Frozen finite source frame and unchanged sources. No normative or independent linguistic claims.",
+        "Affine source-support and frequency curves fit the measured 1 and 5 percent runs, same worker counts; native 100 extrapolated from 5 and 25 percent four-worker runs.",
+        "Consolidation lower scenario uses unchanged measured 5% time and upper scenario scales proportional to units. Both are sensitivities, not statistical bounds.",
+        "Output database linear projection uses measured 5% bytes; 0.6x to 1.5x sensitivity is an explicitly chosen scenario for reuse and heavy-tail variability, not measured confidence. Workspace 3x–5x output excludes original archives.",
+        "No reliable peak memory forecast for 100%; frequency maps, graph result queues, joins and page cache may be nonlinear. Use bounded batches, monitor memory and run 25% verification before full expansion.",
+        "The 25% pilot only processed the EtymDB graph; all other 25% and all 100% values are projections. Live model inference and semantic adjudication cost are excluded."
+      ],
+      "denominator": 233933,
+      "measuredNative25": {
+        "byLanguage": {
+          "de": 29735,
+          "en": 96008,
+          "es": 24416,
+          "fr": 36939,
+          "it": 21826,
+          "ru": 10998
+        },
+        "cacheBuildSeconds": 7.074413227999685,
+        "cacheBytes": 38887223,
+        "cacheHit": true,
+        "counts": {
+          "candidate": 219922,
+          "completed": 54905,
+          "evidence": 357218
+        },
+        "databaseBytes": 31969280,
+        "loadSeconds": 0.4469047139991744,
+        "newUnits": 54905,
+        "pct": 25,
+        "peakChildRSSKiB": 188348,
+        "peakParentRSSKiB": 348168,
+        "priorUnits": 0,
+        "processSeconds": 7.9202611740001885,
+        "seconds": 10.273690555999565,
+        "sha256": "8bafb4c36edded3ad27bcedd10df9948ef26dfd5278ecd2257ae749c22b82f8f",
+        "workers": 4
+      },
+      "nestedCounts": {
+        "1": {
+          "historical": 2197,
+          "total": 2361,
+          "typed": 164
+        },
+        "100": {
+          "historical": 219619,
+          "total": 233933,
+          "typed": 14314
+        },
+        "25": {
+          "historical": 54905,
+          "total": 58496,
+          "typed": 3591
+        },
+        "5": {
+          "historical": 10981,
+          "total": 11711,
+          "typed": 730
+        }
+      },
+      "observedFrequency1Seconds": 11.439729996000096,
+      "observedFrequency5Seconds": 13.206909861000895,
+      "observedSerialSupportParallelRatioAt5": 0.5392118135662082,
+      "observedSourceSupport1Seconds": 30.20096043800004,
+      "observedSourceSupport5SerialSeconds": 37.967569976999584,
+      "scenarios": {
+        "100": {
+          "coldAddSecondsObserved": 42.56808919099967,
+          "consolidationSecondsScenario": [
+            33.811570019999635,
+            675.4027845178529
+          ],
+          "frequencyThreeWorkerPointSeconds": 55.207577664231636,
+          "nativeMeasured": false,
+          "nativeWarmSeconds": [
+            33.668033450495265,
+            89.78142253465404
+          ],
+          "outputDBBytesLinearPoint": 6139989732,
+          "outputDBBytesSensitivity": [
+            3683993839,
+            9209984598
+          ],
+          "portableAuditProportionalSeconds": 117.4550523610325,
+          "sourceSupportParallelScenarioSeconds": 120.00538286856178,
+          "sourceSupportSerialPointSeconds": 222.55703574978645,
+          "units": 233933,
+          "warmTotalSecondsScenario": [
+            360.1476163643208,
+            1160.4038728275575
+          ],
+          "workspaceBytesAtLinearPointScenario": [
+            18419969196,
+            30699948660
+          ]
+        },
+        "25": {
+          "coldAddSecondsObserved": 42.56808919099967,
+          "consolidationSecondsScenario": [
+            33.811570019999635,
+            168.88750746220637
+          ],
+          "frequencyThreeWorkerPointSeconds": 22.049424297799007,
+          "nativeMeasured": true,
+          "nativeWarmSeconds": [
+            10.273690555999565,
+            10.273690555999565
+          ],
+          "outputDBBytesLinearPoint": 1535332080,
+          "outputDBBytesSensitivity": [
+            921199248,
+            2302998119
+          ],
+          "portableAuditProportionalSeconds": 29.370164717722414,
+          "sourceSupportParallelScenarioSeconds": 41.42747677284431,
+          "sourceSupportSerialPointSeconds": 76.82969054192941,
+          "units": 58496,
+          "warmTotalSecondsScenario": [
+            136.93232636436494,
+            307.4104775756567
+          ],
+          "workspaceBytesAtLinearPointScenario": [
+            4605996239,
+            7676660398
+          ]
+        }
+      },
+      "schema": "stage62-scaling-scenarios/1",
+      "scientificAcceptance": false
+    },
+    "freq-five/report.json": {
+      "childPeakRSSKiB": 583072,
+      "counts": {
+        "candidate_profile": 45113,
+        "hit": 88033,
+        "observation": 123863,
+        "profile": 31676,
+        "raw": 87251,
+        "source": 23
+      },
+      "databaseBytes": 51068928,
+      "databaseSHA256": "55ba50813a2d240558c6d3992b6fb2d84bc9dcc08a0aa4ed596227f219820b33",
+      "materializeSeconds": 1.9755174519996217,
+      "newQueries": 31676,
+      "oldProfiles": 0,
+      "parentPeakRSSKiB": 164560,
+      "queryReuse": 13437,
+      "scanSeconds": 11.050179592000859,
+      "schema": "stage62-mass-frequency/1",
+      "senseIPMCertified": false,
+      "sourceRecords": 8250110,
+      "sources": [
+        {
+          "bytes": 962560,
+          "counts": {
+            "hit": 7451,
+            "obs": 12312,
+            "raw": 7401
+          },
+          "file": "e4ec470ca52ea24018d3a257.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "34a8c87a603f01765d130a4715e740b86eae33cbaa6160fc05eddfea7a9075ba",
+            "source": "e196731638caafd1dc26c1cdfc14b7042204ba7b9bbf075a99c9b1c05679b89d"
+          },
+          "loadSeconds": 1.2066937740000867,
+          "peakRSSKiB": 538176,
+          "records": 868446,
+          "seconds": 2.993035310999403,
+          "sha256": "7cd5999bede190befd0971abbd3f1440254b51db1ee4a1a1edc240fe3c55eed6",
+          "sourceId": "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 978944,
+          "counts": {
+            "hit": 7634,
+            "obs": 12312,
+            "raw": 7583
+          },
+          "file": "830ae4f1b90b3b9b61d1ea0d.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "34a8c87a603f01765d130a4715e740b86eae33cbaa6160fc05eddfea7a9075ba",
+            "source": "f2457a009c364a82bc6e43b30d591e5fd99f43ef8a763ed7fdba5a9eab7abc50"
+          },
+          "loadSeconds": 1.3877660959988134,
+          "peakRSSKiB": 583072,
+          "records": 990949,
+          "seconds": 3.4708685069999774,
+          "sha256": "0a775fe3378abb89d5296a1fa235d321fa48fdad5e6c560318cc6ebec4eace83",
+          "sourceId": "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 778240,
+          "counts": {
+            "hit": 5415,
+            "obs": 12312,
+            "raw": 5370
+          },
+          "file": "6f35cb9be24343fe92d5daa0.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "34a8c87a603f01765d130a4715e740b86eae33cbaa6160fc05eddfea7a9075ba",
+            "source": "2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f"
+          },
+          "loadSeconds": 0.05631903599896759,
+          "peakRSSKiB": 137468,
+          "records": 79804,
+          "seconds": 0.30241312099860806,
+          "sha256": "7bd652950a26b45eff236d57392977c1aa2c460c2ce4873c85691482f407c288",
+          "sourceId": "en/bnc-clean2.lemmatized_spacy_ipm6.json"
+        },
+        {
+          "bytes": 819200,
+          "counts": {
+            "hit": 5809,
+            "obs": 12312,
+            "raw": 5762
+          },
+          "file": "f675a37e718e82525f34b1ad.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "34a8c87a603f01765d130a4715e740b86eae33cbaa6160fc05eddfea7a9075ba",
+            "source": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b"
+          },
+          "loadSeconds": 0.1042103350009711,
+          "peakRSSKiB": 164376,
+          "records": 133124,
+          "seconds": 0.41105587300080515,
+          "sha256": "ffddd1ae2acf6e90c5846a3648384e994997e762efb05f32f4ed6448f49dd5d8",
+          "sourceId": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+        },
+        {
+          "bytes": 458752,
+          "counts": {
+            "hit": 3543,
+            "obs": 3761,
+            "raw": 3504
+          },
+          "file": "ba3d0a70be110e1a62b7d932.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "0b88fe6a58c83835a79a025edb2644d74ffd238ee6ee80c015e798beaf799930",
+            "source": "9a316d6dbba603f5765ff05f088a553aad4a15bd68a9fb70191290ff6e3278d2"
+          },
+          "loadSeconds": 1.3156267289996322,
+          "peakRSSKiB": 522132,
+          "records": 817871,
+          "seconds": 3.3159768949990394,
+          "sha256": "87bf9ab9974f387ab2075c9b6524ba216b8f0543e098fd0ea6f8889f898aec44",
+          "sourceId": "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 372736,
+          "counts": {
+            "hit": 2720,
+            "obs": 3761,
+            "raw": 2686
+          },
+          "file": "8e8379f701afdc0960470bb6.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "0b88fe6a58c83835a79a025edb2644d74ffd238ee6ee80c015e798beaf799930",
+            "source": "ff4cc4c96a64f4b66496b028c723527b6d54f749be30c46b8370af3425f7632a"
+          },
+          "loadSeconds": 0.4894380129990168,
+          "peakRSSKiB": 538176,
+          "records": 356443,
+          "seconds": 1.4738432289996126,
+          "sha256": "04a1a42c5d0d2b665c0ad350c7ad868811239f78344250b419426b03bf12eaa2",
+          "sourceId": "de/deu_lemma_rank_word_ipm_corrected.json"
+        },
+        {
+          "bytes": 421888,
+          "counts": {
+            "hit": 3259,
+            "obs": 3761,
+            "raw": 3223
+          },
+          "file": "7587f0fc668fabeb1e871477.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "0b88fe6a58c83835a79a025edb2644d74ffd238ee6ee80c015e798beaf799930",
+            "source": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4"
+          },
+          "loadSeconds": 0.30332657500002824,
+          "peakRSSKiB": 583072,
+          "records": 276672,
+          "seconds": 1.0534270699990884,
+          "sha256": "e1a739e68233dd530659fd3d0e29818b8433ebca006332d67e0c530dddbddcdb",
+          "sourceId": "de/dlexdb.lemma.cleaned_ipm6.json"
+        },
+        {
+          "bytes": 413696,
+          "counts": {
+            "hit": 3128,
+            "obs": 3761,
+            "raw": 3093
+          },
+          "file": "bdfeb49b924f2fe9182354ff.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "0b88fe6a58c83835a79a025edb2644d74ffd238ee6ee80c015e798beaf799930",
+            "source": "3f2ff24991667137c9b7b656d1572c435e236b15e900b9bd3aefbf36265bd289"
+          },
+          "loadSeconds": 0.23392378500102495,
+          "peakRSSKiB": 522132,
+          "records": 208732,
+          "seconds": 0.6805170730003738,
+          "sha256": "90b05a7f6e6636cad1bdaf03953d1d9f1468c7f6814199da9fd45f0847e81360",
+          "sourceId": "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+        },
+        {
+          "bytes": 524288,
+          "counts": {
+            "hit": 4506,
+            "obs": 3695,
+            "raw": 4452
+          },
+          "file": "45d003323506a441f13a447a.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "18f6e7405d6df26ff8af444ff8159c18f3876a38e896a5a20e4780e4fdbf480c",
+            "source": "b017fcceac5f7eaac6f58ddb765414cbf31ab75e42f2501f8ceb4d8b24a2832d"
+          },
+          "loadSeconds": 1.1882784179997543,
+          "peakRSSKiB": 538176,
+          "records": 777613,
+          "seconds": 2.9482587090005836,
+          "sha256": "30663ba20f3cc9aa366279d35da6ba024e014cbbf0a7b17f08ad91ba303a46e1",
+          "sourceId": "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 528384,
+          "counts": {
+            "hit": 4587,
+            "obs": 3695,
+            "raw": 4529
+          },
+          "file": "c70497556f8d8126fc88ec9d.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "18f6e7405d6df26ff8af444ff8159c18f3876a38e896a5a20e4780e4fdbf480c",
+            "source": "81cce70f6e084a18e5501ccfd49f558e1320932964e528c66843d62e198b0fca"
+          },
+          "loadSeconds": 1.2279650480013515,
+          "peakRSSKiB": 583072,
+          "records": 849305,
+          "seconds": 2.99265702699995,
+          "sha256": "8d1c1c98dde5d096f82c9997f3facceec5c1dbf1b8c3647cc077f1c0f96c8520",
+          "sourceId": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 389120,
+          "counts": {
+            "hit": 3227,
+            "obs": 3695,
+            "raw": 3195
+          },
+          "file": "52b75eea2b3eca69bb943240.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "18f6e7405d6df26ff8af444ff8159c18f3876a38e896a5a20e4780e4fdbf480c",
+            "source": "75b69c18208199fb3a390abb448c06482311c06ce7b360d036af8dae6b464d34"
+          },
+          "loadSeconds": 0.08611686099902727,
+          "peakRSSKiB": 522132,
+          "records": 101459,
+          "seconds": 0.3614461189990834,
+          "sha256": "3f1fc474a19ca519bb87ed89c09033f0788ffddee33c6bae70eb3b19a9149e58",
+          "sourceId": "es/corpes_xxi.lemma.cleaned_ipm6.json"
+        },
+        {
+          "bytes": 307200,
+          "counts": {
+            "hit": 2332,
+            "obs": 3695,
+            "raw": 2300
+          },
+          "file": "82d49f6e3c549e63b17f9f06.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "18f6e7405d6df26ff8af444ff8159c18f3876a38e896a5a20e4780e4fdbf480c",
+            "source": "dadd74f3d1f788a594ba92d304445f1ee0ddec1b04f0cdd882f4cdda7afa95e2"
+          },
+          "loadSeconds": 0.04496035200099868,
+          "peakRSSKiB": 522132,
+          "records": 64322,
+          "seconds": 0.22263659199961694,
+          "sha256": "04986a22a33be47067252223bfdca21a6c94273a1380e696cd07500205ba4eed",
+          "sourceId": "es/es_wordlist.lemmatized_stanza_ipm6.json"
+        },
+        {
+          "bytes": 380928,
+          "counts": {
+            "hit": 3203,
+            "obs": 3695,
+            "raw": 3172
+          },
+          "file": "f336e4f21d11627812bb29b6.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "18f6e7405d6df26ff8af444ff8159c18f3876a38e896a5a20e4780e4fdbf480c",
+            "source": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01"
+          },
+          "loadSeconds": 0.06418456999927002,
+          "peakRSSKiB": 522132,
+          "records": 73069,
+          "seconds": 0.28549141899929964,
+          "sha256": "b39689feb95d53e39951d6b9e6ad7f94bb2c31d6fb30efd3445a3b1a38d1c768",
+          "sourceId": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json"
+        },
+        {
+          "bytes": 729088,
+          "counts": {
+            "hit": 6217,
+            "obs": 5372,
+            "raw": 6165
+          },
+          "file": "2980e74098bbda83621b8512.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "49c548520235660959294c0c6981806f9ac15115d08c7f1a3733b8ff005d6bf4",
+            "source": "d93b12033496e2db2f89e67277722ecd9d9f3fca90c83e3fa845142a40ddc9b8"
+          },
+          "loadSeconds": 0.7621166270000685,
+          "peakRSSKiB": 522132,
+          "records": 516386,
+          "seconds": 1.8039992840003833,
+          "sha256": "0f8ac8e4d6669a4bdce7bcd16dc6e7cced5d1e745a1d5749b8bb431d27e149df",
+          "sourceId": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 512000,
+          "counts": {
+            "hit": 4097,
+            "obs": 5372,
+            "raw": 4070
+          },
+          "file": "c75cdb2f32397ef97f919541.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "49c548520235660959294c0c6981806f9ac15115d08c7f1a3733b8ff005d6bf4",
+            "source": "c8fde28c6ba2d1c77b85ef58d0a84f0914616e13fea706c080d8a16685464671"
+          },
+          "loadSeconds": 0.018041851000816678,
+          "peakRSSKiB": 522132,
+          "records": 39845,
+          "seconds": 0.1519471160008834,
+          "sha256": "9b2738dc951e8515920e68d1811a10f9613dd56c27b7810dbc2446a72e8aeb77",
+          "sourceId": "fr/lexique383.livres.lemma.cleaned_ipm6.json"
+        },
+        {
+          "bytes": 602112,
+          "counts": {
+            "hit": 4959,
+            "obs": 5372,
+            "raw": 4922
+          },
+          "file": "fe3a4c40869d51d1b94cb5f7.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "49c548520235660959294c0c6981806f9ac15115d08c7f1a3733b8ff005d6bf4",
+            "source": "09de70450141e70237837a9bf4df91b18b4e3e22322c61e96bcdab31e5064f2c"
+          },
+          "loadSeconds": 0.16818267700000433,
+          "peakRSSKiB": 538176,
+          "records": 119708,
+          "seconds": 0.4750446739999461,
+          "sha256": "c9623ce0fd0e41b0da7b06c6ed853a5e290e919da1b8c68b5b0f24844e1799e8",
+          "sourceId": "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+        },
+        {
+          "bytes": 593920,
+          "counts": {
+            "hit": 4996,
+            "obs": 5372,
+            "raw": 4960
+          },
+          "file": "16227dddd32199eff0870f8a.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "49c548520235660959294c0c6981806f9ac15115d08c7f1a3733b8ff005d6bf4",
+            "source": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f"
+          },
+          "loadSeconds": 0.1420657119997486,
+          "peakRSSKiB": 583072,
+          "records": 133902,
+          "seconds": 0.47843517800174595,
+          "sha256": "35e5fafdaab23a1c28ff25f511adeb41ee64c742e30513a2ab0e4a0e0bfe7e78",
+          "sourceId": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json"
+        },
+        {
+          "bytes": 327680,
+          "counts": {
+            "hit": 2588,
+            "obs": 3164,
+            "raw": 2560
+          },
+          "file": "0d5030a9928ced9a98e6cd37.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "10b0e9ec3c29b607052bfc091773ccbfc3b9dc316ab5d86c61584776b48dc73f",
+            "source": "17f53a140d7a59ba3352122437d64e0cef6d009c6ea59d6c246340a957c193f1"
+          },
+          "loadSeconds": 0.5274762560002273,
+          "peakRSSKiB": 522132,
+          "records": 475849,
+          "seconds": 1.561149598999691,
+          "sha256": "9892b3fabeceb619f36e13257b87ff1c5592a325b4b8bc139264e6d9d4bf1dae",
+          "sourceId": "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 331776,
+          "counts": {
+            "hit": 2637,
+            "obs": 3164,
+            "raw": 2609
+          },
+          "file": "b48407d13d2974e20c1dc096.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "10b0e9ec3c29b607052bfc091773ccbfc3b9dc316ab5d86c61584776b48dc73f",
+            "source": "0f651600bb46ec9a86fea54cdbc5bd661d1077bb6b75197f70990db059557418"
+          },
+          "loadSeconds": 0.7688002590002725,
+          "peakRSSKiB": 538176,
+          "records": 538755,
+          "seconds": 1.7814952919998177,
+          "sha256": "239a5a98175e9b8b69b17938600534099e29117d0c7c587cabaf6795a6aa796b",
+          "sourceId": "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 307200,
+          "counts": {
+            "hit": 2287,
+            "obs": 3164,
+            "raw": 2261
+          },
+          "file": "cd01921b40b2ddbfe1aa96d3.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "10b0e9ec3c29b607052bfc091773ccbfc3b9dc316ab5d86c61584776b48dc73f",
+            "source": "aa1dc78b2bcf1eb34c47c34a47c315933b2ea914e4059281321efdfb531493a1"
+          },
+          "loadSeconds": 0.09358676400006516,
+          "peakRSSKiB": 583072,
+          "records": 116014,
+          "seconds": 0.44004495900117035,
+          "sha256": "d42641c789da7b912356b28109943327176b0fa654b81cbdb2de945c2406792c",
+          "sourceId": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+        },
+        {
+          "bytes": 249856,
+          "counts": {
+            "hit": 1226,
+            "obs": 3372,
+            "raw": 1225
+          },
+          "file": "fe03cb2639fba41407cad7d9.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "418ebe27a2a979c636adbce757b0c67d5695634f7652b0881706e8668d7751d9",
+            "source": "2a63796590a682ec3effa86f8e56b811253fa1a907a4e01fa3796337ebd67733"
+          },
+          "loadSeconds": 0.6153626239993173,
+          "peakRSSKiB": 583072,
+          "records": 496976,
+          "seconds": 2.5655704839991813,
+          "sha256": "3d2cf76bd068434dd2d8f0e47c3bc120017c0a83842813b0203893c867e821d0",
+          "sourceId": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"
+        },
+        {
+          "bytes": 229376,
+          "counts": {
+            "hit": 1012,
+            "obs": 3372,
+            "raw": 1011
+          },
+          "file": "7b68a361417f2e25b1caab34.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "418ebe27a2a979c636adbce757b0c67d5695634f7652b0881706e8668d7751d9",
+            "source": "c832651af893bba8ec251af4c18991c2da609850590d66bf8025d077b48911c2"
+          },
+          "loadSeconds": 0.05341870900156209,
+          "peakRSSKiB": 522132,
+          "records": 52379,
+          "seconds": 0.310036463999495,
+          "sha256": "44eda20d34f092ffcfb2c87612104c5846cebf4761f7cedaae8d765df4c86b47",
+          "sourceId": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json"
+        },
+        {
+          "bytes": 249856,
+          "counts": {
+            "hit": 1200,
+            "obs": 3372,
+            "raw": 1198
+          },
+          "file": "6968a1750569513aec835058.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "418ebe27a2a979c636adbce757b0c67d5695634f7652b0881706e8668d7751d9",
+            "source": "3ef3d1d8240c41dd970bc0bbbad4783cfcc29d3ac37ca223223d7418ce988369"
+          },
+          "loadSeconds": 0.1559341480005969,
+          "peakRSSKiB": 522132,
+          "records": 162487,
+          "seconds": 0.7720123330000206,
+          "sha256": "27b2243db6b6af503725b776be6bee4ff4acfde2d129fd5857a3f7c033b3e232",
+          "sourceId": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+        }
+      ],
+      "uniqueQueries": 31676,
+      "wallSeconds": 13.206909861000895,
+      "workers": 3
+    },
+    "freq-inc/report.json": {
+      "childPeakRSSKiB": 586180,
+      "counts": {
+        "candidate_profile": 45113,
+        "hit": 88033,
+        "observation": 123863,
+        "profile": 31676,
+        "raw": 87251,
+        "source": 23
+      },
+      "databaseBytes": 51912704,
+      "databaseSHA256": "83a22057e01a1a2e1c1c9f66f14cd7476eee5fcc9a77a146adef4f0d7e676a04",
+      "materializeSeconds": 2.076742273000491,
+      "newQueries": 22922,
+      "oldProfiles": 8754,
+      "parentPeakRSSKiB": 172240,
+      "queryReuse": 13437,
+      "scanSeconds": 10.44549970799926,
+      "schema": "stage62-mass-frequency/1",
+      "senseIPMCertified": false,
+      "sourceRecords": 8250110,
+      "sources": [
+        {
+          "bytes": 700416,
+          "counts": {
+            "hit": 5395,
+            "obs": 8915,
+            "raw": 5358
+          },
+          "file": "e4ec470ca52ea24018d3a257.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "b50929994c983a717c15c035a3af69196f25f190fe611e605f70f699bed0a8c1",
+            "source": "e196731638caafd1dc26c1cdfc14b7042204ba7b9bbf075a99c9b1c05679b89d"
+          },
+          "loadSeconds": 1.839657286000147,
+          "peakRSSKiB": 541408,
+          "records": 868446,
+          "seconds": 3.3558671200007666,
+          "sha256": "d1120a5ef7dabca21a57047c3c02b776c91d54d0c0e2ffb5c8a9692845e7bced",
+          "sourceId": "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 708608,
+          "counts": {
+            "hit": 5515,
+            "obs": 8915,
+            "raw": 5478
+          },
+          "file": "830ae4f1b90b3b9b61d1ea0d.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "b50929994c983a717c15c035a3af69196f25f190fe611e605f70f699bed0a8c1",
+            "source": "f2457a009c364a82bc6e43b30d591e5fd99f43ef8a763ed7fdba5a9eab7abc50"
+          },
+          "loadSeconds": 2.0251301569987845,
+          "peakRSSKiB": 586180,
+          "records": 990949,
+          "seconds": 3.7343408329998056,
+          "sha256": "04a8b2e9c22d0c21b5077048547a7aa89b347eeca3bb65723140d31e9aed8f69",
+          "sourceId": "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 569344,
+          "counts": {
+            "hit": 3907,
+            "obs": 8915,
+            "raw": 3873
+          },
+          "file": "6f35cb9be24343fe92d5daa0.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "b50929994c983a717c15c035a3af69196f25f190fe611e605f70f699bed0a8c1",
+            "source": "2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f"
+          },
+          "loadSeconds": 0.13808154400066996,
+          "peakRSSKiB": 140568,
+          "records": 79804,
+          "seconds": 0.36119159200097783,
+          "sha256": "31fcb790f841a5fdaac44f2951ddf5e290f63af92cdd665cbfdb252c17146c3b",
+          "sourceId": "en/bnc-clean2.lemmatized_spacy_ipm6.json"
+        },
+        {
+          "bytes": 598016,
+          "counts": {
+            "hit": 4203,
+            "obs": 8915,
+            "raw": 4168
+          },
+          "file": "f675a37e718e82525f34b1ad.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "b50929994c983a717c15c035a3af69196f25f190fe611e605f70f699bed0a8c1",
+            "source": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b"
+          },
+          "loadSeconds": 0.2389067169988266,
+          "peakRSSKiB": 167804,
+          "records": 133124,
+          "seconds": 0.598742296000637,
+          "sha256": "510d4685bbd901bafb519c41045d69d774d40f9e7dd919b285060e6d9271717d",
+          "sourceId": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+        },
+        {
+          "bytes": 339968,
+          "counts": {
+            "hit": 2542,
+            "obs": 2732,
+            "raw": 2513
+          },
+          "file": "ba3d0a70be110e1a62b7d932.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "8a014f8441c66894a0259805569a02acebf59534e7bbc838010aba9e11ee0f08",
+            "source": "9a316d6dbba603f5765ff05f088a553aad4a15bd68a9fb70191290ff6e3278d2"
+          },
+          "loadSeconds": 1.2275078439997742,
+          "peakRSSKiB": 526144,
+          "records": 817871,
+          "seconds": 2.8649101270002575,
+          "sha256": "036c7efb7ccdf6a44bf840668ee2cc845922124d0beda95c4e3f981d5927c92d",
+          "sourceId": "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 282624,
+          "counts": {
+            "hit": 1959,
+            "obs": 2732,
+            "raw": 1933
+          },
+          "file": "8e8379f701afdc0960470bb6.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "8a014f8441c66894a0259805569a02acebf59534e7bbc838010aba9e11ee0f08",
+            "source": "ff4cc4c96a64f4b66496b028c723527b6d54f749be30c46b8370af3425f7632a"
+          },
+          "loadSeconds": 0.4588722080006846,
+          "peakRSSKiB": 541408,
+          "records": 356443,
+          "seconds": 1.279421942999761,
+          "sha256": "397dc36fa8712c28fe2f1617770c000796507885fe1f721f7fe3c0737648a208",
+          "sourceId": "de/deu_lemma_rank_word_ipm_corrected.json"
+        },
+        {
+          "bytes": 311296,
+          "counts": {
+            "hit": 2339,
+            "obs": 2732,
+            "raw": 2313
+          },
+          "file": "7587f0fc668fabeb1e871477.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "8a014f8441c66894a0259805569a02acebf59534e7bbc838010aba9e11ee0f08",
+            "source": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4"
+          },
+          "loadSeconds": 0.26804039899980125,
+          "peakRSSKiB": 586180,
+          "records": 276672,
+          "seconds": 0.9429121329994814,
+          "sha256": "9cc903fee2309a2eda53c247c272b790f7cc081018ed10fc5d9b88a39090ce57",
+          "sourceId": "de/dlexdb.lemma.cleaned_ipm6.json"
+        },
+        {
+          "bytes": 311296,
+          "counts": {
+            "hit": 2272,
+            "obs": 2732,
+            "raw": 2246
+          },
+          "file": "bdfeb49b924f2fe9182354ff.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "8a014f8441c66894a0259805569a02acebf59534e7bbc838010aba9e11ee0f08",
+            "source": "3f2ff24991667137c9b7b656d1572c435e236b15e900b9bd3aefbf36265bd289"
+          },
+          "loadSeconds": 0.19644161499854818,
+          "peakRSSKiB": 526144,
+          "records": 208732,
+          "seconds": 0.695815904000483,
+          "sha256": "e2b3497202eb9bc9bf4926a8e86cef1ce4b5c31a3bf9ece7419375e4a0c2800c",
+          "sourceId": "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+        },
+        {
+          "bytes": 380928,
+          "counts": {
+            "hit": 3226,
+            "obs": 2692,
+            "raw": 3195
+          },
+          "file": "45d003323506a441f13a447a.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "b55371a002435255abc9af1b6c6d4a544092115cda4437e1fc27d1ccbc9af48e",
+            "source": "b017fcceac5f7eaac6f58ddb765414cbf31ab75e42f2501f8ceb4d8b24a2832d"
+          },
+          "loadSeconds": 1.3493737170010718,
+          "peakRSSKiB": 526144,
+          "records": 777613,
+          "seconds": 2.7135332510006265,
+          "sha256": "bdc57b75c6954212008e713b03addf807bafb9316a2e8846b04850ad5f9bb057",
+          "sourceId": "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 385024,
+          "counts": {
+            "hit": 3288,
+            "obs": 2692,
+            "raw": 3254
+          },
+          "file": "c70497556f8d8126fc88ec9d.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "b55371a002435255abc9af1b6c6d4a544092115cda4437e1fc27d1ccbc9af48e",
+            "source": "81cce70f6e084a18e5501ccfd49f558e1320932964e528c66843d62e198b0fca"
+          },
+          "loadSeconds": 1.4608532750007726,
+          "peakRSSKiB": 541408,
+          "records": 849305,
+          "seconds": 2.967764051998529,
+          "sha256": "aa0241c691743e27439076cc39f4d6fe2f39eec7902bf0fca10e6542d7bde15c",
+          "sourceId": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 290816,
+          "counts": {
+            "hit": 2331,
+            "obs": 2692,
+            "raw": 2313
+          },
+          "file": "52b75eea2b3eca69bb943240.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "b55371a002435255abc9af1b6c6d4a544092115cda4437e1fc27d1ccbc9af48e",
+            "source": "75b69c18208199fb3a390abb448c06482311c06ce7b360d036af8dae6b464d34"
+          },
+          "loadSeconds": 0.09842600000047241,
+          "peakRSSKiB": 586180,
+          "records": 101459,
+          "seconds": 0.41880841800048074,
+          "sha256": "eb706dfcb3c289ce68ceba48fdffbd8719f9b773a6eda00552aa913cba794ede",
+          "sourceId": "es/corpes_xxi.lemma.cleaned_ipm6.json"
+        },
+        {
+          "bytes": 233472,
+          "counts": {
+            "hit": 1692,
+            "obs": 2692,
+            "raw": 1674
+          },
+          "file": "82d49f6e3c549e63b17f9f06.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "b55371a002435255abc9af1b6c6d4a544092115cda4437e1fc27d1ccbc9af48e",
+            "source": "dadd74f3d1f788a594ba92d304445f1ee0ddec1b04f0cdd882f4cdda7afa95e2"
+          },
+          "loadSeconds": 0.03534773999854224,
+          "peakRSSKiB": 586180,
+          "records": 64322,
+          "seconds": 0.17417279800065444,
+          "sha256": "6e622f2d239c589f2737b721def47784250dafdb4d1a5cfa8bbd9a8a5d3c3f55",
+          "sourceId": "es/es_wordlist.lemmatized_stanza_ipm6.json"
+        },
+        {
+          "bytes": 282624,
+          "counts": {
+            "hit": 2306,
+            "obs": 2692,
+            "raw": 2288
+          },
+          "file": "f336e4f21d11627812bb29b6.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "b55371a002435255abc9af1b6c6d4a544092115cda4437e1fc27d1ccbc9af48e",
+            "source": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01"
+          },
+          "loadSeconds": 0.057206993998988764,
+          "peakRSSKiB": 586180,
+          "records": 73069,
+          "seconds": 0.22281882300012512,
+          "sha256": "9989357df309bdb09a2babe2d10c471256d443aff43ec465b13d37825a420eff",
+          "sourceId": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json"
+        },
+        {
+          "bytes": 503808,
+          "counts": {
+            "hit": 4238,
+            "obs": 3702,
+            "raw": 4206
+          },
+          "file": "2980e74098bbda83621b8512.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "613581c458bbc8efcbacacaa503d0d223516c68523462ec7bd076a892cb55d56",
+            "source": "d93b12033496e2db2f89e67277722ecd9d9f3fca90c83e3fa845142a40ddc9b8"
+          },
+          "loadSeconds": 0.7303930140005832,
+          "peakRSSKiB": 586180,
+          "records": 516386,
+          "seconds": 1.6125951249996433,
+          "sha256": "8b5dad7b5da06c75720df5197a07814aa5978db2bd7efe2c673c26ccb14bdeed",
+          "sourceId": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 364544,
+          "counts": {
+            "hit": 2770,
+            "obs": 3702,
+            "raw": 2750
+          },
+          "file": "c75cdb2f32397ef97f919541.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "613581c458bbc8efcbacacaa503d0d223516c68523462ec7bd076a892cb55d56",
+            "source": "c8fde28c6ba2d1c77b85ef58d0a84f0914616e13fea706c080d8a16685464671"
+          },
+          "loadSeconds": 0.017358123999656527,
+          "peakRSSKiB": 586180,
+          "records": 39845,
+          "seconds": 0.12875568900017242,
+          "sha256": "be91a14c5d5e06d68163e49f293bec55510bb769285e80d64bdddb6d669cf9d4",
+          "sourceId": "fr/lexique383.livres.lemma.cleaned_ipm6.json"
+        },
+        {
+          "bytes": 417792,
+          "counts": {
+            "hit": 3407,
+            "obs": 3702,
+            "raw": 3382
+          },
+          "file": "fe3a4c40869d51d1b94cb5f7.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "613581c458bbc8efcbacacaa503d0d223516c68523462ec7bd076a892cb55d56",
+            "source": "09de70450141e70237837a9bf4df91b18b4e3e22322c61e96bcdab31e5064f2c"
+          },
+          "loadSeconds": 0.12492400600058318,
+          "peakRSSKiB": 526144,
+          "records": 119708,
+          "seconds": 0.38446353600011207,
+          "sha256": "9fcd691e0f4b6f90cf078869dd1b0ff224e9a3c3758558522c3f1a7d79f204bc",
+          "sourceId": "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+        },
+        {
+          "bytes": 421888,
+          "counts": {
+            "hit": 3422,
+            "obs": 3702,
+            "raw": 3397
+          },
+          "file": "16227dddd32199eff0870f8a.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "613581c458bbc8efcbacacaa503d0d223516c68523462ec7bd076a892cb55d56",
+            "source": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f"
+          },
+          "loadSeconds": 0.10932679500001541,
+          "peakRSSKiB": 586180,
+          "records": 133902,
+          "seconds": 0.41365224000037415,
+          "sha256": "199c4a21853c0d3c13fd8444dff8d03b078a8306b86422946c58a8b1d9d6f114",
+          "sourceId": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json"
+        },
+        {
+          "bytes": 241664,
+          "counts": {
+            "hit": 1869,
+            "obs": 2285,
+            "raw": 1850
+          },
+          "file": "0d5030a9928ced9a98e6cd37.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "4b4f0288ab43d5a7f2126b938e077e351178a7c450ffce1da9b13c1daff6950e",
+            "source": "17f53a140d7a59ba3352122437d64e0cef6d009c6ea59d6c246340a957c193f1"
+          },
+          "loadSeconds": 0.5229227509989869,
+          "peakRSSKiB": 541408,
+          "records": 475849,
+          "seconds": 1.3875840229993628,
+          "sha256": "124c6f4ffe547e7e9dcc23f825f1942f1e8f33f600f7d8fcd8f5720c0658ea85",
+          "sourceId": "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 245760,
+          "counts": {
+            "hit": 1909,
+            "obs": 2285,
+            "raw": 1890
+          },
+          "file": "b48407d13d2974e20c1dc096.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "4b4f0288ab43d5a7f2126b938e077e351178a7c450ffce1da9b13c1daff6950e",
+            "source": "0f651600bb46ec9a86fea54cdbc5bd661d1077bb6b75197f70990db059557418"
+          },
+          "loadSeconds": 0.6343704290011374,
+          "peakRSSKiB": 526144,
+          "records": 538755,
+          "seconds": 1.599331921999692,
+          "sha256": "33d2654e1ee87c0d3c149801c21849f03bf3287a9b7094cc4a40fa1e72d2bed4",
+          "sourceId": "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 217088,
+          "counts": {
+            "hit": 1644,
+            "obs": 2285,
+            "raw": 1625
+          },
+          "file": "cd01921b40b2ddbfe1aa96d3.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "4b4f0288ab43d5a7f2126b938e077e351178a7c450ffce1da9b13c1daff6950e",
+            "source": "aa1dc78b2bcf1eb34c47c34a47c315933b2ea914e4059281321efdfb531493a1"
+          },
+          "loadSeconds": 0.0788519620000443,
+          "peakRSSKiB": 586180,
+          "records": 116014,
+          "seconds": 0.31989014300052077,
+          "sha256": "0ce346e192003aba0e61f6641314b8ccb03feabdf22837a0ce97f2e1162910c1",
+          "sourceId": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+        },
+        {
+          "bytes": 200704,
+          "counts": {
+            "hit": 929,
+            "obs": 2596,
+            "raw": 928
+          },
+          "file": "fe03cb2639fba41407cad7d9.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "01ee22f059d6940d89b2de9b7768292d77e34027b66a322e2ee579cda58cf468",
+            "source": "2a63796590a682ec3effa86f8e56b811253fa1a907a4e01fa3796337ebd67733"
+          },
+          "loadSeconds": 0.5729672559991741,
+          "peakRSSKiB": 586180,
+          "records": 496976,
+          "seconds": 2.4292912969995086,
+          "sha256": "13b6311ed0d9dc7e05ee8e532231b7d4d2c6d6ca46ff0537f81017ac7d59826e",
+          "sourceId": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"
+        },
+        {
+          "bytes": 184320,
+          "counts": {
+            "hit": 766,
+            "obs": 2596,
+            "raw": 765
+          },
+          "file": "7b68a361417f2e25b1caab34.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "01ee22f059d6940d89b2de9b7768292d77e34027b66a322e2ee579cda58cf468",
+            "source": "c832651af893bba8ec251af4c18991c2da609850590d66bf8025d077b48911c2"
+          },
+          "loadSeconds": 0.03228701199986972,
+          "peakRSSKiB": 541408,
+          "records": 52379,
+          "seconds": 0.30429627200101095,
+          "sha256": "29d40bae30878f908614a2371f85363fb8e10b4e96e2c6f3e96add790e03cacb",
+          "sourceId": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json"
+        },
+        {
+          "bytes": 196608,
+          "counts": {
+            "hit": 904,
+            "obs": 2596,
+            "raw": 902
+          },
+          "file": "6968a1750569513aec835058.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "01ee22f059d6940d89b2de9b7768292d77e34027b66a322e2ee579cda58cf468",
+            "source": "3ef3d1d8240c41dd970bc0bbbad4783cfcc29d3ac37ca223223d7418ce988369"
+          },
+          "loadSeconds": 0.1276375920006103,
+          "peakRSSKiB": 526144,
+          "records": 162487,
+          "seconds": 0.7671581569993577,
+          "sha256": "39dff88603840073dc0f866ed28106abdced6bc0562196edb587ea318fb89257",
+          "sourceId": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+        }
+      ],
+      "uniqueQueries": 31676,
+      "wallSeconds": 12.798902944001384,
+      "workers": 3
+    },
+    "freq-one/report.json": {
+      "childPeakRSSKiB": 568328,
+      "counts": {
+        "candidate_profile": 9978,
+        "hit": 25200,
+        "observation": 34364,
+        "profile": 8754,
+        "raw": 25026,
+        "source": 23
+      },
+      "databaseBytes": 14282752,
+      "databaseSHA256": "e2228fc7b8faf8b22b619d1130b15352972ee7da0ecc143cf943217813224ac6",
+      "materializeSeconds": 0.534181011000328,
+      "newQueries": 8754,
+      "oldProfiles": 0,
+      "parentPeakRSSKiB": 120584,
+      "queryReuse": 1224,
+      "scanSeconds": 10.798591572000078,
+      "schema": "stage62-mass-frequency/1",
+      "senseIPMCertified": false,
+      "sourceRecords": 8250110,
+      "sources": [
+        {
+          "bytes": 278528,
+          "counts": {
+            "hit": 2056,
+            "obs": 3397,
+            "raw": 2049
+          },
+          "file": "e4ec470ca52ea24018d3a257.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "6102cd2c9663efd447d5d76bf2a362295103b359b8200e08281acfd8cfe66e03",
+            "source": "e196731638caafd1dc26c1cdfc14b7042204ba7b9bbf075a99c9b1c05679b89d"
+          },
+          "loadSeconds": 1.3967827029991895,
+          "peakRSSKiB": 523556,
+          "records": 868446,
+          "seconds": 2.825418880000143,
+          "sha256": "bd6ec84eddfcccd01c5bb5fe7b3846b8e08e54b13d0dd5739d0450e212503299",
+          "sourceId": "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 286720,
+          "counts": {
+            "hit": 2119,
+            "obs": 3397,
+            "raw": 2111
+          },
+          "file": "830ae4f1b90b3b9b61d1ea0d.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "6102cd2c9663efd447d5d76bf2a362295103b359b8200e08281acfd8cfe66e03",
+            "source": "f2457a009c364a82bc6e43b30d591e5fd99f43ef8a763ed7fdba5a9eab7abc50"
+          },
+          "loadSeconds": 1.5112497079990135,
+          "peakRSSKiB": 568328,
+          "records": 990949,
+          "seconds": 3.1046024990009755,
+          "sha256": "70e9d5c02776c2b44769afd2309d61f9b820eadf25b6863d36a1de01113e42bb",
+          "sourceId": "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 233472,
+          "counts": {
+            "hit": 1508,
+            "obs": 3397,
+            "raw": 1503
+          },
+          "file": "6f35cb9be24343fe92d5daa0.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "6102cd2c9663efd447d5d76bf2a362295103b359b8200e08281acfd8cfe66e03",
+            "source": "2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f"
+          },
+          "loadSeconds": 0.15337916300086363,
+          "peakRSSKiB": 122672,
+          "records": 79804,
+          "seconds": 0.36765938400094456,
+          "sha256": "a07a21590d44e27d3dd8bc4a96d145c226e7dc6b22b0e8008e81e23d0a0c755f",
+          "sourceId": "en/bnc-clean2.lemmatized_spacy_ipm6.json"
+        },
+        {
+          "bytes": 241664,
+          "counts": {
+            "hit": 1606,
+            "obs": 3397,
+            "raw": 1600
+          },
+          "file": "f675a37e718e82525f34b1ad.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "6102cd2c9663efd447d5d76bf2a362295103b359b8200e08281acfd8cfe66e03",
+            "source": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b"
+          },
+          "loadSeconds": 0.11950108899873157,
+          "peakRSSKiB": 149968,
+          "records": 133124,
+          "seconds": 0.36240026999985275,
+          "sha256": "5b6a5654c68ea1d0c0381605a838adce0979d80c9b291b21a68941ac79d5d3c1",
+          "sourceId": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+        },
+        {
+          "bytes": 147456,
+          "counts": {
+            "hit": 1001,
+            "obs": 1029,
+            "raw": 994
+          },
+          "file": "ba3d0a70be110e1a62b7d932.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "46861c4f0b348d6a3eb86dde83316e2d15f0be0514ba43fe8b828a56a26846c1",
+            "source": "9a316d6dbba603f5765ff05f088a553aad4a15bd68a9fb70191290ff6e3278d2"
+          },
+          "loadSeconds": 1.2035012720007217,
+          "peakRSSKiB": 512056,
+          "records": 817871,
+          "seconds": 2.8516577369991865,
+          "sha256": "071fce3cc7aa4f3459844c77624471c6d6870a3489c9dcdfcfdfbb52466501b5",
+          "sourceId": "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 122880,
+          "counts": {
+            "hit": 761,
+            "obs": 1029,
+            "raw": 756
+          },
+          "file": "8e8379f701afdc0960470bb6.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "46861c4f0b348d6a3eb86dde83316e2d15f0be0514ba43fe8b828a56a26846c1",
+            "source": "ff4cc4c96a64f4b66496b028c723527b6d54f749be30c46b8370af3425f7632a"
+          },
+          "loadSeconds": 0.6007941349998873,
+          "peakRSSKiB": 523556,
+          "records": 356443,
+          "seconds": 1.428112591000172,
+          "sha256": "d6795c030f5b1111ac1eb8a2e805af9ccea110dbe42f36784971b917f6f7fed7",
+          "sourceId": "de/deu_lemma_rank_word_ipm_corrected.json"
+        },
+        {
+          "bytes": 135168,
+          "counts": {
+            "hit": 920,
+            "obs": 1029,
+            "raw": 914
+          },
+          "file": "7587f0fc668fabeb1e871477.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "46861c4f0b348d6a3eb86dde83316e2d15f0be0514ba43fe8b828a56a26846c1",
+            "source": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4"
+          },
+          "loadSeconds": 0.38790720100041653,
+          "peakRSSKiB": 568328,
+          "records": 276672,
+          "seconds": 0.974894791999759,
+          "sha256": "e1fcbf70b2134633ac9bd3fb749169ab4dd43a00a3203050076c9ad6077be79e",
+          "sourceId": "de/dlexdb.lemma.cleaned_ipm6.json"
+        },
+        {
+          "bytes": 131072,
+          "counts": {
+            "hit": 856,
+            "obs": 1029,
+            "raw": 850
+          },
+          "file": "bdfeb49b924f2fe9182354ff.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "46861c4f0b348d6a3eb86dde83316e2d15f0be0514ba43fe8b828a56a26846c1",
+            "source": "3f2ff24991667137c9b7b656d1572c435e236b15e900b9bd3aefbf36265bd289"
+          },
+          "loadSeconds": 0.16105767199951515,
+          "peakRSSKiB": 512056,
+          "records": 208732,
+          "seconds": 0.6217126730007294,
+          "sha256": "f1bdb676344f85e3ff42e14ff889cb53aaa2b583d99de51e7d16fa1cbf5de55c",
+          "sourceId": "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+        },
+        {
+          "bytes": 167936,
+          "counts": {
+            "hit": 1280,
+            "obs": 1003,
+            "raw": 1264
+          },
+          "file": "45d003323506a441f13a447a.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "a96afde522d17d3518a7f526ad69924b4338d017d1c3343cc553c7da44a65129",
+            "source": "b017fcceac5f7eaac6f58ddb765414cbf31ab75e42f2501f8ceb4d8b24a2832d"
+          },
+          "loadSeconds": 1.19575745200018,
+          "peakRSSKiB": 568328,
+          "records": 777613,
+          "seconds": 2.5424703040007444,
+          "sha256": "28a93373a682c13013cfb72beab7b0c8ea1eed04d8410f65f689de5a4c55f2cc",
+          "sourceId": "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 172032,
+          "counts": {
+            "hit": 1299,
+            "obs": 1003,
+            "raw": 1283
+          },
+          "file": "c70497556f8d8126fc88ec9d.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "a96afde522d17d3518a7f526ad69924b4338d017d1c3343cc553c7da44a65129",
+            "source": "81cce70f6e084a18e5501ccfd49f558e1320932964e528c66843d62e198b0fca"
+          },
+          "loadSeconds": 1.289780133000022,
+          "peakRSSKiB": 518696,
+          "records": 849305,
+          "seconds": 2.8631230340015463,
+          "sha256": "e5aa45fa38bfde7b53228db3f9774a247cc39e7efb1082123055ad4358969b23",
+          "sourceId": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 126976,
+          "counts": {
+            "hit": 896,
+            "obs": 1003,
+            "raw": 889
+          },
+          "file": "52b75eea2b3eca69bb943240.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "a96afde522d17d3518a7f526ad69924b4338d017d1c3343cc553c7da44a65129",
+            "source": "75b69c18208199fb3a390abb448c06482311c06ce7b360d036af8dae6b464d34"
+          },
+          "loadSeconds": 0.08517752800071321,
+          "peakRSSKiB": 523556,
+          "records": 101459,
+          "seconds": 0.33220611500109953,
+          "sha256": "27d86d205950e903bfd86e11b8b4104b92fbdf0852d2cacb1b8620995a7c42a0",
+          "sourceId": "es/corpes_xxi.lemma.cleaned_ipm6.json"
+        },
+        {
+          "bytes": 102400,
+          "counts": {
+            "hit": 640,
+            "obs": 1003,
+            "raw": 632
+          },
+          "file": "82d49f6e3c549e63b17f9f06.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "a96afde522d17d3518a7f526ad69924b4338d017d1c3343cc553c7da44a65129",
+            "source": "dadd74f3d1f788a594ba92d304445f1ee0ddec1b04f0cdd882f4cdda7afa95e2"
+          },
+          "loadSeconds": 0.04703425099978631,
+          "peakRSSKiB": 523556,
+          "records": 64322,
+          "seconds": 0.16773742000077618,
+          "sha256": "6094d3a3e755ec5720a74cefba0d87be750decd18f6796f9524e64724420900b",
+          "sourceId": "es/es_wordlist.lemmatized_stanza_ipm6.json"
+        },
+        {
+          "bytes": 126976,
+          "counts": {
+            "hit": 897,
+            "obs": 1003,
+            "raw": 890
+          },
+          "file": "f336e4f21d11627812bb29b6.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "a96afde522d17d3518a7f526ad69924b4338d017d1c3343cc553c7da44a65129",
+            "source": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01"
+          },
+          "loadSeconds": 0.04425744199943438,
+          "peakRSSKiB": 523556,
+          "records": 73069,
+          "seconds": 0.2411595439989469,
+          "sha256": "310b9925f7969547981bc66eec1840d952eea618645a4f6d23e13f71887188d1",
+          "sourceId": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json"
+        },
+        {
+          "bytes": 241664,
+          "counts": {
+            "hit": 1979,
+            "obs": 1670,
+            "raw": 1959
+          },
+          "file": "2980e74098bbda83621b8512.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "ed3b84c25dade0ae43d381a81172cc1cf383b8b970c68ac8b1b409fbf2f7325e",
+            "source": "d93b12033496e2db2f89e67277722ecd9d9f3fca90c83e3fa845142a40ddc9b8"
+          },
+          "loadSeconds": 0.8076286470004561,
+          "peakRSSKiB": 523556,
+          "records": 516386,
+          "seconds": 1.7693045760006498,
+          "sha256": "b61beceb977aec809be5159ab1e16c6a933577d841f6cc73ac060848c4428238",
+          "sourceId": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 184320,
+          "counts": {
+            "hit": 1327,
+            "obs": 1670,
+            "raw": 1320
+          },
+          "file": "c75cdb2f32397ef97f919541.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "ed3b84c25dade0ae43d381a81172cc1cf383b8b970c68ac8b1b409fbf2f7325e",
+            "source": "c8fde28c6ba2d1c77b85ef58d0a84f0914616e13fea706c080d8a16685464671"
+          },
+          "loadSeconds": 0.018041612000160967,
+          "peakRSSKiB": 568328,
+          "records": 39845,
+          "seconds": 0.11156365299939353,
+          "sha256": "22b468ed496117a05e2014fd5418546cf8c464130cd65227d83e78d75d79dad8",
+          "sourceId": "fr/lexique383.livres.lemma.cleaned_ipm6.json"
+        },
+        {
+          "bytes": 204800,
+          "counts": {
+            "hit": 1552,
+            "obs": 1670,
+            "raw": 1540
+          },
+          "file": "fe3a4c40869d51d1b94cb5f7.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "ed3b84c25dade0ae43d381a81172cc1cf383b8b970c68ac8b1b409fbf2f7325e",
+            "source": "09de70450141e70237837a9bf4df91b18b4e3e22322c61e96bcdab31e5064f2c"
+          },
+          "loadSeconds": 0.11185102600029495,
+          "peakRSSKiB": 568328,
+          "records": 119708,
+          "seconds": 0.34554901199953747,
+          "sha256": "f688cd662d466a15c5602f231233a08792d0a3961db0fd924a9e3183375ad138",
+          "sourceId": "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+        },
+        {
+          "bytes": 200704,
+          "counts": {
+            "hit": 1574,
+            "obs": 1670,
+            "raw": 1563
+          },
+          "file": "16227dddd32199eff0870f8a.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "ed3b84c25dade0ae43d381a81172cc1cf383b8b970c68ac8b1b409fbf2f7325e",
+            "source": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f"
+          },
+          "loadSeconds": 0.10554252099973382,
+          "peakRSSKiB": 523556,
+          "records": 133902,
+          "seconds": 0.436575432000609,
+          "sha256": "9f45ffe2fa4ec6455b5326345990c187baf272b4b8d885d62ae78eddc5844b93",
+          "sourceId": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json"
+        },
+        {
+          "bytes": 114688,
+          "counts": {
+            "hit": 719,
+            "obs": 879,
+            "raw": 712
+          },
+          "file": "0d5030a9928ced9a98e6cd37.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "1c1abb9823af6ea0c40c9832857d7dc28b277f1a211f5c9420120f983b18adee",
+            "source": "17f53a140d7a59ba3352122437d64e0cef6d009c6ea59d6c246340a957c193f1"
+          },
+          "loadSeconds": 0.7632984280007804,
+          "peakRSSKiB": 518696,
+          "records": 475849,
+          "seconds": 1.846142927000983,
+          "sha256": "aa42c49b77e2005aecb584263fbdb8af3ed62552271569d70d5a562133f63ce0",
+          "sourceId": "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 114688,
+          "counts": {
+            "hit": 728,
+            "obs": 879,
+            "raw": 721
+          },
+          "file": "b48407d13d2974e20c1dc096.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "1c1abb9823af6ea0c40c9832857d7dc28b277f1a211f5c9420120f983b18adee",
+            "source": "0f651600bb46ec9a86fea54cdbc5bd661d1077bb6b75197f70990db059557418"
+          },
+          "loadSeconds": 0.9790647140016517,
+          "peakRSSKiB": 568328,
+          "records": 538755,
+          "seconds": 2.13330764300008,
+          "sha256": "281b234083b4c9f3c92d624a4caff533b81ceff91f2ceec2bfc24aa9bd0f8939",
+          "sourceId": "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "bytes": 102400,
+          "counts": {
+            "hit": 643,
+            "obs": 879,
+            "raw": 637
+          },
+          "file": "cd01921b40b2ddbfe1aa96d3.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "1c1abb9823af6ea0c40c9832857d7dc28b277f1a211f5c9420120f983b18adee",
+            "source": "aa1dc78b2bcf1eb34c47c34a47c315933b2ea914e4059281321efdfb531493a1"
+          },
+          "loadSeconds": 0.08295461800116755,
+          "peakRSSKiB": 523556,
+          "records": 116014,
+          "seconds": 0.39034105200153135,
+          "sha256": "7a6a6441e4aae2b14fca1f5f8c62d0fb2308fcad628489a9e526f908640c0d3a",
+          "sourceId": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+        },
+        {
+          "bytes": 73728,
+          "counts": {
+            "hit": 297,
+            "obs": 776,
+            "raw": 297
+          },
+          "file": "fe03cb2639fba41407cad7d9.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "a0e44b51e82b38270aa594bf8428e03f7c121a0db73831e620f1ebf45819b4bc",
+            "source": "2a63796590a682ec3effa86f8e56b811253fa1a907a4e01fa3796337ebd67733"
+          },
+          "loadSeconds": 0.8867912610003259,
+          "peakRSSKiB": 523556,
+          "records": 496976,
+          "seconds": 3.167366106999907,
+          "sha256": "6eaf3a2f261f8e458760badc7758d1c1c5388747d7ecfa9015699df3e809eda1",
+          "sourceId": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"
+        },
+        {
+          "bytes": 65536,
+          "counts": {
+            "hit": 246,
+            "obs": 776,
+            "raw": 246
+          },
+          "file": "7b68a361417f2e25b1caab34.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "a0e44b51e82b38270aa594bf8428e03f7c121a0db73831e620f1ebf45819b4bc",
+            "source": "c832651af893bba8ec251af4c18991c2da609850590d66bf8025d077b48911c2"
+          },
+          "loadSeconds": 0.03246342199963692,
+          "peakRSSKiB": 518696,
+          "records": 52379,
+          "seconds": 0.339610511000501,
+          "sha256": "6e3bc82aff765853356c43d4723167c0cb610abcd91c7385ceb760b9982624ec",
+          "sourceId": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json"
+        },
+        {
+          "bytes": 73728,
+          "counts": {
+            "hit": 296,
+            "obs": 776,
+            "raw": 296
+          },
+          "file": "6968a1750569513aec835058.sqlite",
+          "identity": {
+            "codeSHA": "a52fb4b4923229c93743488e9e412620ed34265540127bf10bd2d8d37b2da9f9",
+            "querySHA": "a0e44b51e82b38270aa594bf8428e03f7c121a0db73831e620f1ebf45819b4bc",
+            "source": "3ef3d1d8240c41dd970bc0bbbad4783cfcc29d3ac37ca223223d7418ce988369"
+          },
+          "loadSeconds": 0.17340018499999132,
+          "peakRSSKiB": 568328,
+          "records": 162487,
+          "seconds": 0.902352830999007,
+          "sha256": "dfb2f029858a9befb4e0a45492fe1696eabfee64e1d64b9a8a04d536fd9893ff",
+          "sourceId": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+        }
+      ],
+      "uniqueQueries": 8754,
+      "wallSeconds": 11.439729996000096,
+      "workers": 3
+    },
+    "native/five/report.json": {
+      "anchor_denominator": 219619,
+      "candidate_languages": {
+        "de": 5735,
+        "en": 17794,
+        "es": 5036,
+        "fr": 7481,
+        "it": 4279,
+        "ru": 2087
+      },
+      "candidate_rows": 42412,
+      "completed": 10981,
+      "confirmed_memberships": 0,
+      "database_bytes": 31707136,
+      "evidence_rows": 69333,
+      "fraction": 0.05000022766700513,
+      "independent_labels_used": false,
+      "load_seconds": 5.296322802999995,
+      "maxrss_kib": 1097460,
+      "native_relations": 724906,
+      "native_values": 1885106,
+      "normative_acceptance": "not_assessed",
+      "parent_groups": 79711,
+      "quality_metrics": null,
+      "relation_types": {
+        "bor": 96144,
+        "cmpd+bor": 40743,
+        "cog": 155933,
+        "der": 64581,
+        "der(p)": 314,
+        "der(s)": 39658,
+        "inh": 327533
+      },
+      "scope": "EtymDB source-native anchor proposal space; not global normative family space",
+      "seconds": 6.626825836999991,
+      "seed": "interal-61-native-v1",
+      "selected_anchor_sha256": "8f7f626837894fc9ddc2546f22ceac8b2f4c618376998bf02dc5934f2ad5ac0e",
+      "selected_anchors": 10981,
+      "source_control_values": {
+        "de": 27009,
+        "en": 911086,
+        "es": 22213,
+        "fr": 34488,
+        "it": 31295,
+        "ru": 24187
+      },
+      "source_pins": {
+        "articles.csv": "1ed5e4c0232d2370597a793cd6f763acd50846d132aecc3058349ba460f127e7",
+        "etymdb_links_index.csv": "eb8276477487a4134911aa65fff1742544d14659db84d5c0e664098d3f442f3d",
+        "etymdb_links_info.csv": "d7c91df0e4fdc549ad26208ea99a7c881603dcd9cbc6b80d6200b0fed9363c10",
+        "etymdb_values.csv": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54"
+      },
+      "unresolved": {},
+      "vasmer_articles_counted_not_indexed": 18279
+    },
+    "native/one/report.json": {
+      "anchor_denominator": 219619,
+      "candidate_languages": {
+        "de": 1112,
+        "en": 3960,
+        "es": 1182,
+        "fr": 1831,
+        "it": 974,
+        "ru": 383
+      },
+      "candidate_rows": 9442,
+      "completed": 2197,
+      "confirmed_memberships": 0,
+      "database_bytes": 27426816,
+      "evidence_rows": 15041,
+      "fraction": 0.010003688205483132,
+      "independent_labels_used": false,
+      "load_seconds": 5.316346420000002,
+      "maxrss_kib": 1097320,
+      "native_relations": 724906,
+      "native_values": 1885106,
+      "normative_acceptance": "not_assessed",
+      "parent_groups": 79711,
+      "quality_metrics": null,
+      "relation_types": {
+        "bor": 96144,
+        "cmpd+bor": 40743,
+        "cog": 155933,
+        "der": 64581,
+        "der(p)": 314,
+        "der(s)": 39658,
+        "inh": 327533
+      },
+      "scope": "EtymDB source-native anchor proposal space; not global normative family space",
+      "seconds": 5.790652987999998,
+      "seed": "interal-61-native-v1",
+      "selected_anchor_sha256": "2a237ef5206e90e96e0b8be6124261a6c7db4914a90fd8d5c1b27c5f9965e6c0",
+      "selected_anchors": 2197,
+      "source_control_values": {
+        "de": 27009,
+        "en": 911086,
+        "es": 22213,
+        "fr": 34488,
+        "it": 31295,
+        "ru": 24187
+      },
+      "source_pins": {
+        "articles.csv": "1ed5e4c0232d2370597a793cd6f763acd50846d132aecc3058349ba460f127e7",
+        "etymdb_links_index.csv": "eb8276477487a4134911aa65fff1742544d14659db84d5c0e664098d3f442f3d",
+        "etymdb_links_info.csv": "d7c91df0e4fdc549ad26208ea99a7c881603dcd9cbc6b80d6200b0fed9363c10",
+        "etymdb_values.csv": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54"
+      },
+      "unresolved": {},
+      "vasmer_articles_counted_not_indexed": 18279
+    },
+    "support-five-serial/report.json": {
+      "candidateSHA256": "ac27ff864371ecb44bd2e2968bbc2f29e68b8f2b333d13bb57391b02d45dc827",
+      "schema": "stage62-source-support/1",
+      "seconds": 37.967569976999584,
+      "sources": [
+        {
+          "bytes": 53145600,
+          "counts": {
+            "article": 16543,
+            "link": 25145,
+            "reading": 33062
+          },
+          "identity": {
+            "archive": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+            "candidateSHA256": "ac27ff864371ecb44bd2e2968bbc2f29e68b8f2b333d13bb57391b02d45dc827",
+            "codeSHA256": "4b8f2932bb3f2dbf51c7614e00375eca1796b083cf8b6721436823de0a8d1675",
+            "edition": "ru",
+            "index": "cc4f4370ecf384296c8af49800f184cba7fd0eb01eb601245847e3248894188b"
+          },
+          "indexedSeconds": 2.1731375039998966,
+          "oracleEqual": true,
+          "peakRSSKiB": 170892,
+          "rawReadSeconds": 5.540558406000855,
+          "scanOracleSeconds": 1.594630228000824,
+          "seconds": 10.220880027000021,
+          "sha256": "a66f1c9cf5371080fafe1bc080d62f41942b66911b0cc2d2f774f67058ad3428"
+        },
+        {
+          "bytes": 98095104,
+          "counts": {
+            "article": 9242,
+            "link": 14475,
+            "reading": 18919
+          },
+          "identity": {
+            "archive": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+            "candidateSHA256": "ac27ff864371ecb44bd2e2968bbc2f29e68b8f2b333d13bb57391b02d45dc827",
+            "codeSHA256": "4b8f2932bb3f2dbf51c7614e00375eca1796b083cf8b6721436823de0a8d1675",
+            "edition": "de",
+            "index": "fdccc66b57f9c5b043ec0e1c44fca11028b11fed46b841403bc016466a197443"
+          },
+          "indexedSeconds": 0.21288775299944973,
+          "oracleEqual": true,
+          "peakRSSKiB": 170892,
+          "rawReadSeconds": 6.054127532999701,
+          "scanOracleSeconds": 0.9152383299988287,
+          "seconds": 7.915697444999751,
+          "sha256": "7b41b3005ded9826bec5f657ab1165f7ce651a4e1b2873b14b5fa4f6ae874468"
+        },
+        {
+          "bytes": 89227264,
+          "counts": {
+            "link": 575933,
+            "observation": 334151,
+            "source": 12
+          },
+          "identity": {
+            "archive": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40",
+            "candidateSHA256": "ac27ff864371ecb44bd2e2968bbc2f29e68b8f2b333d13bb57391b02d45dc827",
+            "codeSHA256": "4b8f2932bb3f2dbf51c7614e00375eca1796b083cf8b6721436823de0a8d1675"
+          },
+          "peakRSSKiB": 170892,
+          "seconds": 19.06058259100064,
+          "sha256": "20199fff0f06d3f72df5dfab62c5e9ba928cca305b96d413f5f1fa5d351f10af",
+          "sourceRows": 2802615
+        },
+        {
+          "bytes": 299008,
+          "counts": {
+            "article": 232,
+            "link": 315
+          },
+          "identity": {
+            "archive": "1ed5e4c0232d2370597a793cd6f763acd50846d132aecc3058349ba460f127e7",
+            "candidateSHA256": "ac27ff864371ecb44bd2e2968bbc2f29e68b8f2b333d13bb57391b02d45dc827",
+            "codeSHA256": "4b8f2932bb3f2dbf51c7614e00375eca1796b083cf8b6721436823de0a8d1675"
+          },
+          "peakRSSKiB": 170892,
+          "seconds": 0.20983450799940329,
+          "sha256": "33b5037055f822937e8edc74b746f4010080b4153796358ab99ea88a67ec8336",
+          "sourceRows": 18279
+        }
+      ],
+      "workers": 1
+    },
+    "support-five/report.json": {
+      "candidateSHA256": "ac27ff864371ecb44bd2e2968bbc2f29e68b8f2b333d13bb57391b02d45dc827",
+      "schema": "stage62-source-support/1",
+      "seconds": 20.472562263999862,
+      "sources": [
+        {
+          "bytes": 53145600,
+          "counts": {
+            "article": 16543,
+            "link": 25145,
+            "reading": 33062
+          },
+          "identity": {
+            "archive": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+            "candidateSHA256": "ac27ff864371ecb44bd2e2968bbc2f29e68b8f2b333d13bb57391b02d45dc827",
+            "codeSHA256": "4b8f2932bb3f2dbf51c7614e00375eca1796b083cf8b6721436823de0a8d1675",
+            "edition": "ru",
+            "index": "cc4f4370ecf384296c8af49800f184cba7fd0eb01eb601245847e3248894188b"
+          },
+          "indexedSeconds": 2.4422575659991708,
+          "oracleEqual": true,
+          "peakRSSKiB": 155108,
+          "rawReadSeconds": 5.629083706999154,
+          "scanOracleSeconds": 1.5823087289991236,
+          "seconds": 10.404688791000808,
+          "sha256": "a66f1c9cf5371080fafe1bc080d62f41942b66911b0cc2d2f774f67058ad3428"
+        },
+        {
+          "bytes": 98095104,
+          "counts": {
+            "article": 9242,
+            "link": 14475,
+            "reading": 18919
+          },
+          "identity": {
+            "archive": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+            "candidateSHA256": "ac27ff864371ecb44bd2e2968bbc2f29e68b8f2b333d13bb57391b02d45dc827",
+            "codeSHA256": "4b8f2932bb3f2dbf51c7614e00375eca1796b083cf8b6721436823de0a8d1675",
+            "edition": "de",
+            "index": "fdccc66b57f9c5b043ec0e1c44fca11028b11fed46b841403bc016466a197443"
+          },
+          "indexedSeconds": 0.34146267299911415,
+          "oracleEqual": true,
+          "peakRSSKiB": 147116,
+          "rawReadSeconds": 6.371942157000376,
+          "scanOracleSeconds": 1.3091742169999634,
+          "seconds": 8.762735469999825,
+          "sha256": "7b41b3005ded9826bec5f657ab1165f7ce651a4e1b2873b14b5fa4f6ae874468"
+        },
+        {
+          "bytes": 89227264,
+          "counts": {
+            "link": 575933,
+            "observation": 334151,
+            "source": 12
+          },
+          "identity": {
+            "archive": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40",
+            "candidateSHA256": "ac27ff864371ecb44bd2e2968bbc2f29e68b8f2b333d13bb57391b02d45dc827",
+            "codeSHA256": "4b8f2932bb3f2dbf51c7614e00375eca1796b083cf8b6721436823de0a8d1675"
+          },
+          "peakRSSKiB": 142868,
+          "seconds": 20.135934621999695,
+          "sha256": "20199fff0f06d3f72df5dfab62c5e9ba928cca305b96d413f5f1fa5d351f10af",
+          "sourceRows": 2802615
+        },
+        {
+          "bytes": 299008,
+          "counts": {
+            "article": 232,
+            "link": 315
+          },
+          "identity": {
+            "archive": "1ed5e4c0232d2370597a793cd6f763acd50846d132aecc3058349ba460f127e7",
+            "candidateSHA256": "ac27ff864371ecb44bd2e2968bbc2f29e68b8f2b333d13bb57391b02d45dc827",
+            "codeSHA256": "4b8f2932bb3f2dbf51c7614e00375eca1796b083cf8b6721436823de0a8d1675"
+          },
+          "peakRSSKiB": 147244,
+          "seconds": 0.22207718899881002,
+          "sha256": "33b5037055f822937e8edc74b746f4010080b4153796358ab99ea88a67ec8336",
+          "sourceRows": 18279
+        }
+      ],
+      "workers": 3
+    },
+    "support-inc/report.json": {
+      "completeEqualsIncremental": true,
+      "deltaCandidates": 33431,
+      "deltaCapture": [
+        {
+          "bytes": 44687360,
+          "counts": {
+            "article": 13942,
+            "link": 19724,
+            "reading": 28068
+          },
+          "identity": {
+            "archive": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+            "candidateSHA256": "32a1d123ad2978e5997c97addffe76dfc7b4f80449d5474bb6a0be2a04cce114",
+            "codeSHA256": "4b8f2932bb3f2dbf51c7614e00375eca1796b083cf8b6721436823de0a8d1675",
+            "edition": "ru",
+            "index": "cc4f4370ecf384296c8af49800f184cba7fd0eb01eb601245847e3248894188b"
+          },
+          "indexedSeconds": 2.5613901519991487,
+          "oracleEqual": true,
+          "peakRSSKiB": 154568,
+          "rawReadSeconds": 6.014125638999758,
+          "scanOracleSeconds": 2.2844478840015654,
+          "seconds": 11.75430002199937,
+          "sha256": "99122755bf8d8f3bc0c127a6a845f4b6227c8bcfac38e2903c35150809d327a7"
+        },
+        {
+          "bytes": 82501632,
+          "counts": {
+            "article": 7768,
+            "link": 11454,
+            "reading": 15767
+          },
+          "identity": {
+            "archive": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+            "candidateSHA256": "32a1d123ad2978e5997c97addffe76dfc7b4f80449d5474bb6a0be2a04cce114",
+            "codeSHA256": "4b8f2932bb3f2dbf51c7614e00375eca1796b083cf8b6721436823de0a8d1675",
+            "edition": "de",
+            "index": "fdccc66b57f9c5b043ec0e1c44fca11028b11fed46b841403bc016466a197443"
+          },
+          "indexedSeconds": 0.2666507770009048,
+          "oracleEqual": true,
+          "peakRSSKiB": 147416,
+          "rawReadSeconds": 7.351993136999226,
+          "scanOracleSeconds": 1.211179825999352,
+          "seconds": 9.795429191999574,
+          "sha256": "d48887709f5b8a266703b8cce1f4c3228b2544295b72913824dce6edddabfcad"
+        },
+        {
+          "bytes": 72429568,
+          "counts": {
+            "link": 440070,
+            "observation": 283216,
+            "source": 12
+          },
+          "identity": {
+            "archive": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40",
+            "candidateSHA256": "32a1d123ad2978e5997c97addffe76dfc7b4f80449d5474bb6a0be2a04cce114",
+            "codeSHA256": "4b8f2932bb3f2dbf51c7614e00375eca1796b083cf8b6721436823de0a8d1675"
+          },
+          "peakRSSKiB": 145296,
+          "seconds": 21.66439957199873,
+          "sha256": "7cc7f8f4902fcb73bc3a42954fa588673265a4c34cf8bff86c674f2e8717d1c5",
+          "sourceRows": 2802615
+        },
+        {
+          "bytes": 245760,
+          "counts": {
+            "article": 190,
+            "link": 246
+          },
+          "identity": {
+            "archive": "1ed5e4c0232d2370597a793cd6f763acd50846d132aecc3058349ba460f127e7",
+            "candidateSHA256": "32a1d123ad2978e5997c97addffe76dfc7b4f80449d5474bb6a0be2a04cce114",
+            "codeSHA256": "4b8f2932bb3f2dbf51c7614e00375eca1796b083cf8b6721436823de0a8d1675"
+          },
+          "peakRSSKiB": 147416,
+          "seconds": 0.19124946400006593,
+          "sha256": "74625c24a442d554e8e93fc8aeeb95a91ac83d049e25736f09435f038c45ec5b",
+          "sourceRows": 18279
+        }
+      ],
+      "deltaScanSeconds": 21.74531920499976,
+      "mergeSeconds": 7.158437247999245,
+      "peakRSSKiB": 115484,
+      "results": {
+        "glemm": {
+          "bytes": 87715840,
+          "counts": {
+            "link": 575933,
+            "observation": 334151,
+            "source": 12
+          },
+          "sha256": "9b3a828cf85d66085a8e1615876d876d2eedf33d42492a23a1ec4e20f90d1456"
+        },
+        "vasmer": {
+          "bytes": 299008,
+          "counts": {
+            "article": 232,
+            "link": 315
+          },
+          "sha256": "253afc4a2d9813996a8acfc65b25e4d085fad2b598bdc0573ce5e2918b790589"
+        },
+        "wiki-de": {
+          "bytes": 98107392,
+          "counts": {
+            "article": 9242,
+            "link": 14475,
+            "reading": 18919
+          },
+          "sha256": "2f0a66626024d20adfe3cda9db77bfb383b460a84f2eab20f8f445afc8317e6d"
+        },
+        "wiki-ru": {
+          "bytes": 53178368,
+          "counts": {
+            "article": 16543,
+            "link": 25145,
+            "reading": 33062
+          },
+          "sha256": "5faf313d21109c04b8ac1d6d3b0faee1cc41a2baa1dcb4ee72f3c11cd2328c18"
+        }
+      },
+      "schema": "stage62-source-incremental-replay/1",
+      "wallSeconds": 28.964521768999475
+    },
+    "support-one/coverage.json": {
+      "byLanguage": {
+        "de": [
+          1150,
+          819,
+          968,
+          257,
+          0,
+          1019
+        ],
+        "en": [
+          3975,
+          1487,
+          672,
+          2614,
+          0,
+          2834
+        ],
+        "es": [
+          1191,
+          477,
+          133,
+          811,
+          0,
+          932
+        ],
+        "fr": [
+          1850,
+          1008,
+          425,
+          1602,
+          0,
+          1722
+        ],
+        "it": [
+          984,
+          379,
+          319,
+          682,
+          0,
+          758
+        ],
+        "ru": [
+          445,
+          375,
+          34,
+          299,
+          61,
+          376
+        ]
+      },
+      "columns": [
+        "candidates",
+        "ru_wiktextract",
+        "de_wiktextract",
+        "glemm",
+        "vasmer",
+        "any_support"
+      ]
+    },
+    "support-one/report.json": {
+      "candidateSHA256": "ee5399e8e419eeeaa2d4815ccc63368a49083eb4d4c613f1e2748c5ee82741a0",
+      "schema": "stage62-source-support/1",
+      "seconds": 30.20096043800004,
+      "sources": [
+        {
+          "bytes": 14925824,
+          "counts": {
+            "article": 4672,
+            "link": 5421,
+            "reading": 9399
+          },
+          "identity": {
+            "archive": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+            "candidateSHA256": "ee5399e8e419eeeaa2d4815ccc63368a49083eb4d4c613f1e2748c5ee82741a0",
+            "codeSHA256": "4b8f2932bb3f2dbf51c7614e00375eca1796b083cf8b6721436823de0a8d1675",
+            "edition": "ru",
+            "index": "cc4f4370ecf384296c8af49800f184cba7fd0eb01eb601245847e3248894188b"
+          },
+          "indexedSeconds": 1.8764390910000657,
+          "oracleEqual": true,
+          "peakRSSKiB": 125336,
+          "rawReadSeconds": 4.469954836000397,
+          "scanOracleSeconds": 1.5294856639993668,
+          "seconds": 8.405846034000206,
+          "sha256": "b9f7be81df048251abee4a994ba0dac21455c2dc91bf43ddc203cd8bbeb20571"
+        },
+        {
+          "bytes": 27811840,
+          "counts": {
+            "article": 2590,
+            "link": 3021,
+            "reading": 5475
+          },
+          "identity": {
+            "archive": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+            "candidateSHA256": "ee5399e8e419eeeaa2d4815ccc63368a49083eb4d4c613f1e2748c5ee82741a0",
+            "codeSHA256": "4b8f2932bb3f2dbf51c7614e00375eca1796b083cf8b6721436823de0a8d1675",
+            "edition": "de",
+            "index": "fdccc66b57f9c5b043ec0e1c44fca11028b11fed46b841403bc016466a197443"
+          },
+          "indexedSeconds": 0.06550309100020968,
+          "oracleEqual": true,
+          "peakRSSKiB": 138944,
+          "rawReadSeconds": 5.003507443001581,
+          "scanOracleSeconds": 0.7641363769998861,
+          "seconds": 6.501105494000512,
+          "sha256": "79e77c3a70bf15f6afdee68f882585c2364c40cce1cc2ec6dc5ad8f737ac642c"
+        },
+        {
+          "bytes": 25112576,
+          "counts": {
+            "link": 135863,
+            "observation": 105805,
+            "source": 12
+          },
+          "identity": {
+            "archive": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40",
+            "candidateSHA256": "ee5399e8e419eeeaa2d4815ccc63368a49083eb4d4c613f1e2748c5ee82741a0",
+            "codeSHA256": "4b8f2932bb3f2dbf51c7614e00375eca1796b083cf8b6721436823de0a8d1675"
+          },
+          "peakRSSKiB": 154768,
+          "seconds": 14.993042448999404,
+          "sha256": "ef3863f6e1ca3fedf18531cc6de65d81bc10d609a873a7368fe94b15ea3fb272",
+          "sourceRows": 2802615
+        },
+        {
+          "bytes": 86016,
+          "counts": {
+            "article": 65,
+            "link": 69
+          },
+          "identity": {
+            "archive": "1ed5e4c0232d2370597a793cd6f763acd50846d132aecc3058349ba460f127e7",
+            "candidateSHA256": "ee5399e8e419eeeaa2d4815ccc63368a49083eb4d4c613f1e2748c5ee82741a0",
+            "codeSHA256": "4b8f2932bb3f2dbf51c7614e00375eca1796b083cf8b6721436823de0a8d1675"
+          },
+          "peakRSSKiB": 154768,
+          "seconds": 0.15533532200061018,
+          "sha256": "2bf62fe7f1105077721b4b52025a24cbad547c8cab56de34c7856b3a9e618de1",
+          "sourceRows": 18279
+        }
+      ],
+      "workers": 1
+    },
+    "typed-cache/de.json": {
+      "bytes": 17342464,
+      "counts": {
+        "control": 1136964,
+        "links": 4464,
+        "matched": 2823
+      },
+      "identity": {
+        "archive": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+        "code": "07d973ab915dd256e502fbe96e415a56c1c8cff897ba814777a5dca3bf9f844c",
+        "edition": "de",
+        "frame": "e7c5cad0cc927d94e363a3e03d9fa31776c97f1043b1cc3c23d836320f864342",
+        "percent": 100
+      },
+      "peakRSSKiB": 115292,
+      "rows": 1344153,
+      "seconds": 35.45928760199968,
+      "sha256": "b3e97d189fb0a9c00f5d9a349886b882539b19eb50a2e1f6fdb5cb6259d7f008"
+    },
+    "typed-cache/ru.json": {
+      "bytes": 21946368,
+      "counts": {
+        "control": 725193,
+        "links": 8938,
+        "matched": 4756
+      },
+      "identity": {
+        "archive": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+        "code": "07d973ab915dd256e502fbe96e415a56c1c8cff897ba814777a5dca3bf9f844c",
+        "edition": "ru",
+        "frame": "e7c5cad0cc927d94e363a3e03d9fa31776c97f1043b1cc3c23d836320f864342",
+        "percent": 100
+      },
+      "peakRSSKiB": 117848,
+      "rows": 2737018,
+      "seconds": 32.61971310000081,
+      "sha256": "2206cdebbe94636b5dd8ff0533396329465667617fe6bda480ef9b32614f9c45"
+    },
+    "typed-direct-five/de.json": {
+      "bytes": 1404928,
+      "counts": {
+        "control": 1136964,
+        "links": 208,
+        "matched": 208
+      },
+      "identity": {
+        "archive": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+        "code": "07d973ab915dd256e502fbe96e415a56c1c8cff897ba814777a5dca3bf9f844c",
+        "edition": "de",
+        "frame": "e7c5cad0cc927d94e363a3e03d9fa31776c97f1043b1cc3c23d836320f864342",
+        "percent": 5
+      },
+      "peakRSSKiB": 94184,
+      "rows": 1344153,
+      "seconds": 31.144497810000757,
+      "sha256": "abea36a93a348e4ad38e85bf8cbfe24fdc42a8a2ec8b8c739e0898a19500d7ad"
+    },
+    "typed-direct-five/ru.json": {
+      "bytes": 1921024,
+      "counts": {
+        "control": 725193,
+        "links": 417,
+        "matched": 397
+      },
+      "identity": {
+        "archive": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+        "code": "07d973ab915dd256e502fbe96e415a56c1c8cff897ba814777a5dca3bf9f844c",
+        "edition": "ru",
+        "frame": "e7c5cad0cc927d94e363a3e03d9fa31776c97f1043b1cc3c23d836320f864342",
+        "percent": 5
+      },
+      "peakRSSKiB": 90680,
+      "rows": 2737018,
+      "seconds": 28.919585036999706,
+      "sha256": "121dace468e3fad793bec7c2a7bc446e69d3322705baa542246ec6804cc6b2a7"
+    },
+    "typed-materialization.json": {
+      "five": {
+        "bytes": 4132864,
+        "channels": {
+          "explicit_language_qualified_etymology_link": 339,
+          "same_language_exact_spelling": 286
+        },
+        "counts": {
+          "article": 605,
+          "link": 625,
+          "seed": 730
+        },
+        "incremental": false,
+        "pct": 5,
+        "seconds": 0.12291794099837716,
+        "sha256": "c59cdf4a542552c98e70d01089ab6b0f2e823d26d0f660f03d2b63a4e63607d8"
+      },
+      "fullEqualsIncremental": true,
+      "incremental": {
+        "bytes": 4120576,
+        "channels": {
+          "explicit_language_qualified_etymology_link": 339,
+          "same_language_exact_spelling": 286
+        },
+        "counts": {
+          "article": 605,
+          "link": 625,
+          "seed": 730
+        },
+        "incremental": true,
+        "pct": 5,
+        "seconds": 0.12174151799990796,
+        "sha256": "56d61bab887ebf45e70db8fb98f53c9038c450893a59e739f9b2731d811b1edc"
+      },
+      "oldOneExact": true,
+      "one": {
+        "bytes": 1150976,
+        "channels": {
+          "explicit_language_qualified_etymology_link": 69,
+          "same_language_exact_spelling": 84
+        },
+        "counts": {
+          "article": 153,
+          "link": 153,
+          "seed": 164
+        },
+        "incremental": false,
+        "pct": 1,
+        "seconds": 0.16568133200053126,
+        "sha256": "e94ce7d5b0844f0aeb45844407f29d2cdb4bc492759047ab23e72ef20c1c756e"
+      }
+    }
+  },
+  "schema": "stage62-engineering-experiment-receipt/1",
+  "scientificAcceptance": false,
+  "scientificBlockers": [
+    "Full normative denominator unknown; source frame is not equivalent to normative element space.",
+    "General cross-source canonical sense/lexical-head identity and proof of correspondence, semantics and derivational models for unseen families not established.",
+    "No separately controlled independent labels/custodian or approved quantitative acceptance values under SA01-SA03.",
+    "Historical full Kaikki snapshot missing; no silent substitution.",
+    "No reliable complete semantic/model performance, live LLM cost, or full production-equivalent normative assessment."
+  ],
+  "sourceAvailability": {
+    "EtymDB": true,
+    "GLeMM": true,
+    "Vasmer": true,
+    "all23FrequencySources": true,
+    "exactRUandDEWiktextract": true,
+    "historicalFullKaikki": false
+  },
+  "stage61FiniteFrame": {
+    "candidateRelations": 9595,
+    "diagnosticByLanguage": {
+      "de": {
+        "all": 732,
+        "baseline": 658,
+        "missed": 100,
+        "reference": 832,
+        "without_closure": 722
+      },
+      "en": {
+        "all": 1157,
+        "baseline": 1087,
+        "missed": 58,
+        "reference": 1215,
+        "without_closure": 1134
+      },
+      "es": {
+        "all": 840,
+        "baseline": 752,
+        "missed": 195,
+        "reference": 1035,
+        "without_closure": 834
+      },
+      "fr": {
+        "all": 966,
+        "baseline": 832,
+        "missed": 80,
+        "reference": 1046,
+        "without_closure": 937
+      },
+      "it": {
+        "all": 835,
+        "baseline": 734,
+        "missed": 195,
+        "reference": 1030,
+        "without_closure": 821
+      },
+      "ru": {
+        "all": 656,
+        "baseline": 435,
+        "missed": 178,
+        "reference": 834,
+        "without_closure": 630
+      }
+    },
+    "diagnosticTotal": {
+      "all": 5186,
+      "baseline": 4498,
+      "missed": 806,
+      "reference": 5992,
+      "without_closure": 5078
+    },
+    "independentQuality": null,
+    "nativeCoverage": {
+      "any_source": 7488,
+      "glemm": 6190,
+      "reading_links": 16943,
+      "vasmer": 58,
+      "wiki": 4831
+    },
+    "nativeFrequency": {
+      "observations": 38742,
+      "profiles": 9825
+    },
+    "noNewMemberships": true,
+    "normativeDenominator": null,
+    "ownerModelTests": {
+      "acceptedModelRows": 5,
+      "changedMemberships": 0,
+      "exactRows": 12,
+      "scopeNegativeControls": 193,
+      "unresolvedModelRows": 7
+    },
+    "pins": {
+      "dual": "15cc7e662b8125ca14619ecb7b497269f7e4ceea7ddc3dce1ce195c7eb7181db",
+      "frame": "e7c5cad0cc927d94e363a3e03d9fa31776c97f1043b1cc3c23d836320f864342",
+      "models": "eea6b8a0799090b8225c4dd13756d18ab1db06a8e534a80f6bf8db45a2e0426f",
+      "review": "9808cce8b85898b536a5d922ea882f202a45e22ed0609ad70422c124a18f274c",
+      "store": "8ae0486ff1b17ea8c4b28fbc258e5e88789b5f4ff6f5298f4186f1503ed9ac7e",
+      "union": "63967592fd23f945cf287fcbec60df515af08dc412786e450167668e4b344b00"
+    },
+    "prefixes": {
+      "1": {
+        "historical": 2197,
+        "sha256": "c5aebc6a5a42dab19b09ceda5defced79cf9f3c1d442c5010f2138dc3cdf139c",
+        "total": 2361,
+        "typed": 164
+      },
+      "100": {
+        "historical": 219619,
+        "sha256": "4bd9c7ebe2ca10ec5a018689b4c35675e20568f72c887c4d133e52d3659f5b18",
+        "total": 233933,
+        "typed": 14314
+      },
+      "25": {
+        "historical": 54905,
+        "sha256": "47a8b80ce16ca05b6caccfb57d0268c1e228dff9f931bc0adf96746bda09d6d2",
+        "total": 58496,
+        "typed": 3591
+      },
+      "5": {
+        "historical": 10981,
+        "sha256": "dadfdc1f9de414c09cf8edc11efef54a4514e16af61193b1f74a4f018ef47299",
+        "total": 11711,
+        "typed": 730
+      }
+    },
+    "productionChanged": false,
+    "schema": "stage61-finite-source-workload-audit/1",
+    "scientificAcceptance": false,
+    "typedLinkStatuses": {
+      "cognate_mention": 5,
+      "gloss_mention": 1,
+      "homonym": 2,
+      "same_spelling_unaligned": 39,
+      "self_article": 45,
+      "source_morphological_or_historical_claim": 61
+    },
+    "units": 2361,
+    "workloadBytes": 11623217,
+    "workloadSHA256": "8a7794f76b5761bea61b10ab06b08f01b15e1e8a8a8f9eee0d71714357b276c5"
+  },
+  "stage61SHA": "8603a140978fed20377ce9e4b39b494e1d8f1451",
+  "stage62Complete": false
+}
