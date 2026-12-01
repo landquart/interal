@@ -1,0 +1,150 @@
+{
+  "schema": "interal-stage61-owner-model-adjudication/1",
+  "date": "2026-12-01",
+  "source": {
+    "workbook": "Interal_6.1_Что_проверить.xlsx",
+    "sheet": "Проверить",
+    "detailSheet": "12 записей",
+    "ownerResponse": "1 принять, 2 нет",
+    "access": "Exact workbook content read from indexed conversation attachment; original workbook bytes not rehashed."
+  },
+  "decisions": [
+    {
+      "id": "M61-01",
+      "family": "son",
+      "targetMeaning": "звук",
+      "ownerDecision": "accept_proposed_distinct_model",
+      "ownerResponse": "1 принять",
+      "membershipChange": false,
+      "model": {
+        "kind": "analogical_formation",
+        "formation": "sound + analogy with radar",
+        "status": "owner_accepted",
+        "separateFrom": [
+          "ordinary_suffix_-ar",
+          "es:sonar:издавать звук"
+        ],
+        "canonicalModelId": null
+      },
+      "records": [
+        {
+          "registerId": "10897",
+          "language": "en",
+          "lemma": "sonar",
+          "sense": "акустическая подводная локация"
+        },
+        {
+          "registerId": "10909",
+          "language": "de",
+          "lemma": "Sonar",
+          "sense": "акустическая локация под водой"
+        },
+        {
+          "registerId": "10921",
+          "language": "fr",
+          "lemma": "sonar",
+          "sense": "акустический подводный локатор"
+        },
+        {
+          "registerId": "10947",
+          "language": "it",
+          "lemma": "sonar",
+          "sense": "акустический поисковый локатор"
+        },
+        {
+          "registerId": "10957",
+          "language": "ru",
+          "lemma": "сонар",
+          "sense": "гидролокатор"
+        }
+      ],
+      "sources": [
+        "https://doi.org/10.1007/s00016-024-00306-9",
+        "https://www.etymonline.com/word/sound",
+        "https://www.dictionnaire-academie.fr/article/A9S2105"
+      ],
+      "calculationRepresentative": null
+    },
+    {
+      "id": "M61-02",
+      "family": "strig",
+      "targetMeaning": "стягивать, сжимать",
+      "ownerDecision": "reject_proposal_to_retain_both_model_alternatives",
+      "ownerResponse": "2 нет",
+      "membershipChange": false,
+      "model": {
+        "status": "single_model_not_yet_established",
+        "approvedAlternativeModels": [],
+        "canonicalModelId": null,
+        "reason": "Owner rejected the proposed model treatment; did not specify which historical route to choose. Preserve documentary evidence as history, do not adopt two models or invent a unique one."
+      },
+      "records": [
+        {
+          "registerId": "11234",
+          "language": "en",
+          "lemma": "stress",
+          "sense": "физ. механическое напряжение, внутреннее распределение силы на единицу площади"
+        },
+        {
+          "registerId": "11241",
+          "language": "de",
+          "lemma": "Stress",
+          "sense": "anhaltende geistige, seelische oder körperliche Anspannung durch Überbeanspruchung oder schädliche Reize; seelischer Druck"
+        },
+        {
+          "registerId": "11250",
+          "language": "fr",
+          "lemma": "stress",
+          "sense": "Tension exercée sur un matériau."
+        },
+        {
+          "registerId": "11258",
+          "language": "es",
+          "lemma": "estrés",
+          "sense": "Tensión o presión emocional que, experimentada de forma reiterada e intensa, puede producir patologías diversas, a veces graves."
+        },
+        {
+          "registerId": "11265",
+          "language": "it",
+          "lemma": "stress",
+          "sense": "физ. механическое напряжение внутри упругого тела"
+        },
+        {
+          "registerId": "11270",
+          "language": "ru",
+          "lemma": "стресс",
+          "sense": "физиол. реакция организма на сильное физическое или психологическое воздействие, а также напряжённое состояние нервной системы организма в результате такой реакции"
+        },
+        {
+          "registerId": "11271",
+          "language": "ru",
+          "lemma": "стрессовый",
+          "sense": "связанный, соотносящийся по значению с существительным стресс",
+          "derivation": "стресс + -ов-ый",
+          "newPrimaryModel": false
+        }
+      ],
+      "sources": [
+        "https://anglo-norman.net/entry/estrecce",
+        "https://www.anglo-norman.net/entry/distr%C3%A9s",
+        "https://www.ahdictionary.com/word/search.html?q=stress",
+        "https://www.etymonline.com/word/stress",
+        "https://www.etymonline.com/word/distress",
+        "https://www.treccani.it/vocabolario/stress/",
+        "https://www.duden.de/rechtschreibung/Stress",
+        "https://www.cnrtl.fr/etymologie/stress",
+        "https://www.cnrtl.fr/definition/stress",
+        "https://dle.rae.es/estr%C3%A9s"
+      ],
+      "calculationRepresentative": null
+    }
+  ],
+  "constraints": {
+    "doNotReopenOwnerMembershipReview": true,
+    "doNotMergeBySpelling": true,
+    "doNotAssignFrequencyWithoutVerifiedScope": true,
+    "independentGold": false,
+    "productionChanged": false,
+    "scientificAcceptance": false
+  }
+}
