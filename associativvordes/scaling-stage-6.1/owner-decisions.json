@@ -1,0 +1,162 @@
+{
+  "schema": "interal-owner-adjudication-handoff/1",
+  "date": "2026-12-01",
+  "manualReviewComplete": true,
+  "scope": "Explicit owner decisions, original task IDs retained. Do not equate spelling-level decisions with a globally adjudicated sense. Do not use for tuning closed test. Bind exact source and sense IDs before promotion.",
+  "sourceWorkbookSHA256": "d4f0169fd71303ad2dd65e80e7f66d92030638526006c4e7f5a75dc0a7584843",
+  "decisions": [
+    {
+      "id": "VAL-55b44f0825e16fb97d0d",
+      "family": "duc",
+      "language": "es",
+      "lemma": "ducha",
+      "decision": "exclude",
+      "sourceLocator": "DE:50774 noun s0"
+    },
+    {
+      "id": "VAL-ca51ec3bfd52e0ad3958",
+      "family": "duc",
+      "language": "es",
+      "lemma": "duchar",
+      "decision": "exclude",
+      "sourceLocator": null
+    },
+    {
+      "id": "VAL-b76c4711c9129b907e16",
+      "family": "duc",
+      "language": "it",
+      "lemma": "doccia",
+      "decision": "exclude",
+      "sourceLocator": "RU:2606127 noun s0"
+    },
+    {
+      "id": "VAL-0f634827edadaf9f77db",
+      "family": "leg",
+      "language": "en",
+      "lemma": "religion",
+      "decision": "exclude",
+      "sourceLocator": "RU:88607 noun s0"
+    },
+    {
+      "id": "VAL-1650fcdf0c0b4c312315",
+      "family": "leg",
+      "language": "en",
+      "lemma": "religionism",
+      "decision": "exclude",
+      "sourceLocator": "RU:2121078 noun s0"
+    },
+    {
+      "id": "VAL-130ef7028182f53d507b",
+      "family": "leg",
+      "language": "fr",
+      "lemma": "religion",
+      "decision": "exclude",
+      "sourceLocator": "RU:88613 noun s0"
+    },
+    {
+      "id": "VAL-39dbadb0cb23f94d67e8",
+      "family": "lud",
+      "language": "es",
+      "lemma": "ludir",
+      "decision": "exclude",
+      "sourceLocator": null
+    },
+    {
+      "id": "VAL-d80957eeb8265a99db40",
+      "family": "neur",
+      "language": "en",
+      "lemma": "aponeurosis",
+      "decision": "include",
+      "sourceLocator": null
+    },
+    {
+      "id": "VAL-edada4db8bf9cc678272",
+      "family": "radi",
+      "language": "en",
+      "lemma": "radiole",
+      "decision": "include",
+      "sourceLocator": null
+    },
+    {
+      "id": "VAL-ac3d5b001031883bf164",
+      "family": "sed",
+      "language": "es",
+      "lemma": "posesión",
+      "decision": "include",
+      "sourceLocator": null
+    },
+    {
+      "id": "VAL-bcd5df8d48c8713d960d",
+      "family": "sed",
+      "language": "fr",
+      "lemma": "posséder",
+      "decision": "include",
+      "sourceLocator": "RU:2650318 verb s0"
+    },
+    {
+      "id": "VAL-b597bf54e63fad51b091",
+      "family": "sed",
+      "language": "it",
+      "lemma": "possedere",
+      "decision": "include",
+      "sourceLocator": "RU:2657409 verb s0"
+    },
+    {
+      "id": "VAL-b8fe9206bd7b6d7337c2",
+      "family": "sed",
+      "language": "it",
+      "lemma": "possessione",
+      "decision": "include",
+      "sourceLocator": null
+    },
+    {
+      "id": "VAL-e56b691c3c694261bf55",
+      "family": "sed",
+      "language": "it",
+      "lemma": "possessivamente",
+      "decision": "include",
+      "sourceLocator": null
+    },
+    {
+      "id": "VAL-2582e2058820e0855726",
+      "family": "sed",
+      "language": "it",
+      "lemma": "possessivo",
+      "decision": "include",
+      "sourceLocator": null
+    },
+    {
+      "id": "VAL-bc03666ff354bc5a9136",
+      "family": "sed",
+      "language": "ru",
+      "lemma": "посессивный",
+      "decision": "include",
+      "sourceLocator": "RU:1239383 adj s0"
+    }
+  ],
+  "earlierOwnerDirectives": {
+    "acceptedSpellings": [
+      "Armatur",
+      "Perikard",
+      "cardiopulmonary",
+      "bradycardia",
+      "bradicardia",
+      "cardiopulmonar",
+      "miocardio",
+      "pericardio"
+    ],
+    "excludedSpellings": [
+      "all'arme!",
+      "RCH"
+    ],
+    "modelEquality": [
+      [
+        "armored",
+        "armor"
+      ]
+    ],
+    "deduplicate": "арматура; keep separate verified sense identities",
+    "possessBranch": "Include other verified members of possidere/possessus branch with admissible correspondence; scope to sed; no automatic spelling propagation."
+  },
+  "automaticPromotion": false
+}
