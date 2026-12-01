@@ -68,7 +68,7 @@ jobs:
               assert db.execute('select language,form,gloss from anchor where id=?',('10383',)).fetchone()==('la','inter','between')
               for k,r in sorted(wanted.items()):
                   lang,word,line=raw[k]
-                  assert (lang,nfc(word))==(r['language'],nfc(r['lemma'])),(k,lang,word,r['lemma'])
+                  assert (lang,nfc(word))==(r['language'],nfc(r.get('native_word',r['lemma']))),(k,lang,word,r.get('native_word',r['lemma']))
                   assert db.execute('select language,form,source_line from candidate where anchor=? and native_id=?',('10383',k)).fetchone()==(lang,word,line)
                   if r.get('etymdb_row') is not None:
                       assert r['etymdb_row']==line,(k,r['etymdb_row'],line)

@@ -25,11 +25,11 @@ ED = {
 def rid(ed, line, slot):
     return f"wiki:{ed}:{ED[ed]}:{line}:s{slot}"
 
-def entry(cid, lang, lemma, authority, reason, readings=(), source_row=None):
+def entry(cid, lang, lemma, authority, reason, readings=(), source_row=None, native_word=None):
     return {
         "unit": UNIT, "element_id": ELEMENT,
         "candidate": UNIT + ":" + str(cid),
-        "language": lang, "lemma": lemma,
+        "language": lang, "lemma": lemma, "native_word": native_word or lemma,
         "authority": authority, "reason": reason,
         "reading_ids": [rid(*x) for x in readings],
         "etymdb_row": source_row,
@@ -58,7 +58,7 @@ DEVELOPER = (
     entry(164882, "ru", "intelligéncija", "developer_methodology", "intel- branch; transliterated source proposal only; no new canonical lemma.",
           source_row=668112),
     entry(824604, "ru", "интеллигенция", "developer_methodology", "intel- is a deformed inter- correspondence in this historical branch.",
-          tuple(("ru", 226761, s) for s in range(2))),
+          tuple(("ru", 226761, s) for s in range(2)), native_word="intelligencija"),
 )
 # A secondary derivative cannot restore an excluded model merely by being
 # a new spelling. Keep this as a model-path hold, not an owner negative label.
@@ -86,7 +86,7 @@ def compile_overlay(db):
         # NFC comparison allows the exact EtymDB spelling to be stored normalized.
         import unicodedata
         nfc = lambda s: unicodedata.normalize("NFC", s)
-        require(c is not None and c[:2] == (UNIT, record["language"]) and nfc(c[2]) == nfc(record["lemma"]), "candidate identity mismatch: " + record["candidate"])
+        require(c is not None and c[:2] == (UNIT, record["language"]) and nfc(c[2]) == nfc(record.get("native_word", record["lemma"])), "candidate identity mismatch: " + record["candidate"])
         readings = record.get("reading_ids", [])
         actual = {r[0] for r in db.execute("select reading_id from candidate_reading where candidate=?", (record["candidate"],))}
         if readings:
@@ -120,7 +120,7 @@ def self_test():
     db.executescript("create table alignment(unit,element_id); create table candidate(id,unit,language,word); create table candidate_reading(candidate,reading_id); create table reading(id,reading_status);")
     db.execute("insert into alignment values (?,?)", (UNIT, ELEMENT))
     for r in (*OWNER, *DEVELOPER, MODEL_HOLD):
-        db.execute("insert into candidate values (?,?,?,?)", (r["candidate"], UNIT, r["language"], r["lemma"]))
+        db.execute("insert into candidate values (?,?,?,?)", (r["candidate"], UNIT, r["language"], r.get("native_word", r["lemma"])))
         for reading in r.get("reading_ids", []):
             db.execute("insert into candidate_reading values (?,?)", (r["candidate"], reading))
             db.execute("insert into reading values (?,?)", (reading, "unmarked_reading"))
