@@ -1,0 +1,71 @@
+{
+  "schema": "stage61-extended-experiment-pinned-code/1",
+  "previousCommit": "f48700de27db29c884b10e3e3dc70f7def0024b0",
+  "sourceFrame": {
+    "historicalAnchors": 219619,
+    "typedSourceArticles": 14314,
+    "combinedSourceUnits": 233933,
+    "selectedHistorical": 2197,
+    "selectedTyped": 164,
+    "combinedSampleUnits": 2361,
+    "fraction": 0.010092633360834085,
+    "typedReadingSlots": 19300,
+    "selectedTypedReadings": 245,
+    "typedCandidateLinks": 153,
+    "sourceFrameNotNormativeDenominator": true,
+    "frameSHA256": "e7c5cad0cc927d94e363a3e03d9fa31776c97f1043b1cc3c23d836320f864342"
+  },
+  "union": {
+    "databaseSHA256": "63967592fd23f945cf287fcbec60df515af08dc412786e450167668e4b344b00",
+    "referenceCarriers": 5992,
+    "baseline": 4498,
+    "priorComponent": 5032,
+    "newWithoutClosure": 5078,
+    "newWithClosure": 5186,
+    "missed": 806,
+    "sourceRows": 2802615,
+    "wallSeconds": 25.409345043999565,
+    "peakRSSKiB": 328876
+  },
+  "typedReview": {
+    "sha256": "9808cce8b85898b536a5d922ea882f202a45e22ed0609ad70422c124a18f274c",
+    "rows": 153,
+    "counts": {
+      "self_article": 45,
+      "same_spelling_unaligned": 39,
+      "source_morphological_or_historical_claim": 61,
+      "cognate_mention": 5,
+      "gloss_mention": 1,
+      "homonym": 2
+    }
+  },
+  "modelOverlay": {
+    "registryPin": "5ee25321c63f078effe948b4fb991586ef7c46b41d27240d1869d4d6bdef835b",
+    "appliedRows": 12,
+    "acceptedModelRows": 5,
+    "unresolvedModelRows": 7,
+    "changedMemberships": 0,
+    "negativeScopeControls": 193,
+    "archivedIPMObservations": 36,
+    "deterministicRepeat": true,
+    "stressRationale": "American Heritage, Treccani, Etymonline agree on involvement of both historical lines. No unique first component proven. The owner rejected adopting two models; preserve membership and source history without representative selection.",
+    "sources": [
+      "https://www.ahdictionary.com/word/search.html?q=STRESS",
+      "https://www.ahdictionary.com/word/search.html?q=distress",
+      "https://www.treccani.it/vocabolario/stress/",
+      "https://www.etymonline.com/word/stress",
+      "https://anglo-norman.net/entry/estrecce",
+      "https://anglo-norman.net/entry/destresser"
+    ]
+  },
+  "scientificAcceptance": false,
+  "stage61Complete": false,
+  "productionChanged": false,
+  "codeGitBlobs": {
+    "historical_links.py": "36252448de984e8be3d07f57b7249d07facd9fcf",
+    "union_retrieval.py": "ba7f01bf34b980a3720ec10a769a016290eb9dfc",
+    "element_frame.py": "d43cd57e26ad07a21e92877bb01ebd5ce5717534",
+    "audit_frame_links.py": "e5fea4b1ef359d16ca96c62b8cfbe318927ed318",
+    "apply_model_review.py": "336e387824bfa911051d6d437a032267cccef67f"
+  }
+}

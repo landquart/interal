@@ -1,0 +1,31 @@
+name: Stage 6.1 typed frequency replay
+on:
+  push:
+    branches:
+      - audit/associative-index-stage-6.1-20261201
+    paths:
+      - 'associativvordes/scaling-stage-6.1/typed-frequency*'
+      - '.github/workflows/stage61-typed-frequency.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check exact code and full locked corpus inventory
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          cd associativvordes/scaling-stage-6.1
+          python -m py_compile historical_links.py union_retrieval.py element_frame.py audit_frame_links.py apply_model_review.py
+          node --max-old-space-size=6144 typed-frequency.mjs "$RUNNER_TEMP/typed-frequency"
+          node --max-old-space-size=6144 typed-frequency.mjs "$RUNNER_TEMP/typed-frequency-repeat"
+          cmp "$RUNNER_TEMP/typed-frequency/profiles.json" "$RUNNER_TEMP/typed-frequency-repeat/profiles.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage61-typed-frequency-${{ github.sha }}
+          path: ${{ runner.temp }}/typed-frequency/
