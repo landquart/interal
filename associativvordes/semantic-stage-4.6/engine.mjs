@@ -61,7 +61,10 @@ export function compileSemanticGraph(document){
 }
 const lookupProof=g=>g?.decisions?.filter(d=>d.status==="confirmed"&&d.checks?.locality===true&&d.checks?.structuralPreservation===true&&d.checks?.morphology===true&&d.checks?.localizable===true&&(d.kind===undefined||d.kind==="root"||d.checks.functional===true))??[];
 const exact=(a,b)=>a&&b&&["elementId","language","lexemeId","senseId","nationalForm","lemma"].every(k=>a[k]===b[k]);
-export function createMembershipEngine({identityLookup,correspondenceLookup,semanticGraph,frequencyLookup}){
+export const INDEX_POLICY_20261202="owner-2026-12-02-index";
+export function createMembershipEngine({identityLookup,correspondenceLookup,semanticGraph,frequencyLookup,membershipPolicy="stage46-legacy"}){
+ assert.ok(["stage46-legacy",INDEX_POLICY_20261202].includes(membershipPolicy),"unknown membership policy");
+ const revised=membershipPolicy===INDEX_POLICY_20261202;
  assert.equal(typeof identityLookup,"function");assert.equal(typeof correspondenceLookup,"function");assert.ok(semanticGraph?.query);
  function evaluate(q){
   const base={schema:"interal-stage46-decision/1",scope:structuredClone(q),familyId:q.familyId??null,lexeme:q.lemma??null,lexemeId:q.lexemeId??null,senseId:q.senseId??null,lexicalHead:null,headAlternatives:[],nationalForm:q.nationalForm??null,frequency:{status:"not_evaluated",source:"stage4.7"},workingMembership:false,establishesMembership:false,productionChanged:false,reasons:[]};
@@ -76,15 +79,23 @@ export function createMembershipEngine({identityLookup,correspondenceLookup,sema
   base.etymologicalPaths=proof.map(d=>({id:d.id,path:d.historical?.route??d.route??null,note:d.historicalNote??null}));
   const provenExclusion=scoped&&rejectStates.has(g.status)&&g.decisions?.some(d=>rejectStates.has(d.status)&&(d.evidence?.length||d.contrastHistory?.evidence?.length));
   base.gates={existence:true,sense:true,correspondence:proof.length>0&&g.status==="confirmed",historicalMorphology:proof.some(d=>d.historical?.route?.paths?.length||d.route?.paths?.length),admissibleForm:proof.length>0&&g.status==="confirmed",nonDeformed:proof.length>0&&g.status==="confirmed",semantic:sem.status==="documented_path",consistent:!contradiction&&sem.status!=="contradictory"};
-  if(contradiction||sem.status==="contradictory")return finish(STATUS.conflict,["contradictory_scoped_evidence"]);
+  if(revised){
+   // Semantics describes association with the target, not the identity of the
+   // historical branch. Identity and correspondence evidence still gate eligibility.
+   base.membershipPolicy=membershipPolicy;
+   base.associationEvidenceStatus=sem.status;
+   base.gates.consistent=!contradiction;
+   delete base.gates.semantic;
+  }
+  if(contradiction||(!revised&&sem.status==="contradictory"))return finish(STATUS.conflict,["contradictory_scoped_evidence"]);
   if(provenExclusion)return finish(STATUS.negative,["documented_correspondence_exclusion",g.status]);
-  if(sem.status==="documented_contrast")return finish(STATUS.negative,["documented_semantic_contrast"]);
+  if(!revised&&sem.status==="documented_contrast")return finish(STATUS.negative,["documented_semantic_contrast"]);
   const missing=Object.entries(base.gates).filter(([,v])=>!v).map(([k])=>k);if(missing.length)return finish(STATUS.unknown,missing.map(k=>"unverified_"+k));
   return applyFrequencyReceipt(finish(STATUS.noFrequency, ["frequency_stage4_7_not_evaluated"], {
    linguisticStatus:STATUS.admissible,establishesLinguisticMembership:true
   }),frequencyLookup?.(q));
  }
- return {evaluate,semanticFingerprint:semanticGraph.fingerprint};
+ return {evaluate,semanticFingerprint:semanticGraph.fingerprint,membershipPolicy};
 }
 // A frequency refresh projects new observations onto an archived linguistic decision.
 export function applyFrequencyReceipt(decision, receipt) {

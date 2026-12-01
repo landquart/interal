@@ -1,0 +1,40 @@
+name: Stage 6.4 two criterion policy replay
+on:
+  push:
+    branches: [audit/associative-index-stage-6.4-20261202]
+    paths:
+      - 'associativvordes/semantic-stage-4.6/engine.mjs'
+      - 'associativvordes/semantic-stage-4.6/engine.test.mjs'
+      - 'associativvordes/scaling-stage-6.4/replay-policy.mjs'
+      - '.github/workflows/stage64-policy.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch immutable archived scoped decisions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15461262427/zip" > frozen.zip
+          echo '8947e4c85dae4095066614d02023606b751014685c363050fd3521f10e4e685d  frozen.zip' | sha256sum -c
+          unzip -p frozen.zip index.json > frozen-index.json
+      - name: Test and replay both membership policies
+        run: |
+          node --test associativvordes/semantic-stage-4.6/engine.test.mjs
+          node associativvordes/scaling-stage-6.4/replay-policy.mjs "$RUNNER_TEMP/frozen-index.json" "$RUNNER_TEMP/policy-replay.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage64-policy-replay
+          path: ${{ runner.temp }}/policy-replay.json
+          retention-days: 90
+      - run: npm ci
+      - run: npm test

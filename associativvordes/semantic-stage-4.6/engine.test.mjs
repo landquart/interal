@@ -65,3 +65,19 @@ test("current A=Di and P=F*A/100; missing second model preserves full interval",
  assert.equal(associationScore(req,{primary,reviewer:{...reviewer,primaryResponseProvided:true},frequency}).reviewComplete,false);
  assert.equal(associationScore(req,{primary:{...primary,requestSHA256:"wrong"},reviewer,frequency}).nominalA,null);
 });
+
+test("owner 2026-12-02 index policy: target semantic relation is not an eligibility gate",()=>{
+ const revised=(sem,c=corr,i=identity)=>createMembershipEngine({identityLookup:()=>i,correspondenceLookup:()=>c,semanticGraph:{query:()=>({status:sem,evidence:[]})},membershipPolicy:"owner-2026-12-02-index"}).evaluate(q);
+ for(const s of ["unresolved","documented_contrast","contradictory","documented_path"]){
+  const r=revised(s);assert.equal(r.linguisticStatus,STATUS.admissible);assert.equal(r.status,STATUS.noFrequency);assert.equal(r.associationEvidenceStatus,s);assert.equal(r.workingMembership,false);
+ }
+ for(const s of ["deformed","accidental","different_branch"]){
+  const bad={...corr,status:s,decisions:[{...proof,status:s}]};assert.equal(revised("documented_path",bad).status,STATUS.negative);
+ }
+ assert.equal(revised("documented_path",{...corr,decisions:[{...proof,route:null}]}).status,STATUS.unknown);
+ assert.equal(revised("documented_path",corr,{...identity,senseVerified:false}).status,STATUS.unknown);
+ assert.equal(revised("documented_path",{...corr,status:"unresolved",decisions:[proof,{...proof,status:"deformed"}]}).status,STATUS.conflict);
+ for(const k of ["locality","structuralPreservation","morphology","localizable"]){
+  assert.equal(revised("documented_path",{...corr,decisions:[{...proof,checks:{...proof.checks,[k]:false}}]}).status,STATUS.unknown);
+ }
+});
