@@ -11,7 +11,17 @@
       "E:86132:80253",
       "E:166516:80253"
     ],
-    "decision": null
+    "decision": "exclude",
+    "authority": "owner_explicit",
+    "policy": "owner-2026-12-02-index",
+    "scoped_decisions": [
+      {
+        "language": "es",
+        "lemma": "auto",
+        "sense": "Судебное определение, постановление",
+        "decision": "exclude"
+      }
+    ]
   },
   {
     "id": "63-02",
@@ -25,7 +35,17 @@
     "candidate_ids": [
       "E:446689:802575"
     ],
-    "decision": null
+    "decision": "include",
+    "authority": "owner_explicit",
+    "policy": "owner-2026-12-02-index",
+    "scoped_decisions": [
+      {
+        "language": "es",
+        "lemma": "panela",
+        "sense": "Нерафинированный тростниковый сахар в форме бруска или усечённого конуса",
+        "decision": "include"
+      }
+    ]
   },
   {
     "id": "63-03",
@@ -39,7 +59,17 @@
       "E:1146706:228417",
       "E:178813:228417"
     ],
-    "decision": null
+    "decision": "include",
+    "authority": "owner_explicit",
+    "policy": "owner-2026-12-02-index",
+    "scoped_decisions": [
+      {
+        "language": "en",
+        "lemma": "lucerne",
+        "sense": "Люцерна (растение)",
+        "decision": "include"
+      }
+    ]
   },
   {
     "id": "63-04",
@@ -64,6 +94,22 @@
       "E:1146706:487159",
       "E:178813:487159"
     ],
-    "decision": null
+    "decision": "include",
+    "authority": "owner_explicit",
+    "policy": "owner-2026-12-02-index",
+    "scoped_decisions": [
+      {
+        "language": "fr",
+        "lemma": "luzerne",
+        "sense": "Люцерна (растение)",
+        "decision": "include"
+      },
+      {
+        "language": "de",
+        "lemma": "Luzerne",
+        "sense": "Люцерна (растение)",
+        "decision": "include"
+      }
+    ]
   }
 ]

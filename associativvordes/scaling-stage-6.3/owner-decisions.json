@@ -1,0 +1,244 @@
+{
+  "schema": "stage63-owner-decisions/2",
+  "policy": {
+    "version": "owner-2026-12-02-index",
+    "criteria": [
+      "documented etymological connection to the element in the exact lexeme/sense",
+      "non-deformed correspondence"
+    ],
+    "semantic_relation_to_target_is_membership_gate": false,
+    "semantic_relation_evaluated_at_associativity": true,
+    "homonyms_and_unrelated_branches_remain_separate": true,
+    "frequency_model_and_acceptance_rules_unchanged": true,
+    "preserve_prior_explicit_decisions": true
+  },
+  "base_catalog_sha256": "af8e28417f4db47b2d26959fafbd416a6cbba4aa5b1a6695c61d10a3baf078f4",
+  "decisions": [
+    {
+      "task_id": "63-01",
+      "family": "act",
+      "language": "es",
+      "lemma": "auto",
+      "sense": "Судебное определение, постановление",
+      "decision": "exclude",
+      "correspondence": "aut-",
+      "authority": "owner_explicit",
+      "candidate_discovery_ids": [
+        "E:86132:80253",
+        "E:166516:80253"
+      ],
+      "exact_reading_locators": [
+        {
+          "edition": "ru",
+          "line": 31937,
+          "slot": 0,
+          "raw_sha256": "32c6abd4b293031460f5243f9743d3c25a18b08541eba61b683e9f7aa703213d"
+        }
+      ],
+      "documentary_source": "https://dle.rae.es/auto",
+      "canonical_sense_id": null,
+      "canonical_model_id": null,
+      "association_score": null,
+      "notes": "Exact reviewed reading only."
+    },
+    {
+      "task_id": "63-02",
+      "family": "pan",
+      "language": "es",
+      "lemma": "panela",
+      "sense": "Нерафинированный тростниковый сахар в форме бруска или усечённого конуса",
+      "decision": "include",
+      "correspondence": "pan-",
+      "authority": "owner_explicit",
+      "candidate_discovery_ids": [
+        "E:446689:802575"
+      ],
+      "exact_reading_locators": [],
+      "documentary_source": "https://dle.rae.es/panela",
+      "canonical_sense_id": null,
+      "canonical_model_id": null,
+      "association_score": null,
+      "notes": "External dictionary sense; no exact local reading locator."
+    },
+    {
+      "task_id": "63-03",
+      "family": "luc",
+      "language": "en",
+      "lemma": "lucerne",
+      "sense": "Люцерна (растение)",
+      "decision": "include",
+      "correspondence": "luc-",
+      "authority": "owner_explicit",
+      "candidate_discovery_ids": [
+        "E:1146706:228417",
+        "E:178813:228417"
+      ],
+      "exact_reading_locators": [
+        {
+          "edition": "ru",
+          "line": 2644483,
+          "slot": 0,
+          "raw_sha256": "917e109694e41b74e1f26fc9bb46e167dcc79eeafab94a72b788e3761d505a49"
+        }
+      ],
+      "documentary_source": "https://www.ahdictionary.com/word/search.html?q=Lucerne",
+      "canonical_sense_id": null,
+      "canonical_model_id": null,
+      "association_score": null,
+      "notes": "Exact reviewed reading only."
+    },
+    {
+      "task_id": "63-04",
+      "family": "luc",
+      "language": "fr",
+      "lemma": "luzerne",
+      "sense": "Люцерна (растение)",
+      "decision": "include",
+      "correspondence": "luz-",
+      "authority": "owner_explicit",
+      "candidate_discovery_ids": [
+        "E:1146706:228418",
+        "E:178813:228418"
+      ],
+      "exact_reading_locators": [],
+      "documentary_source": "https://www.cnrtl.fr/etymologie/luzerne",
+      "canonical_sense_id": null,
+      "canonical_model_id": null,
+      "association_score": null,
+      "notes": "Source EtymDB gloss is lamp; plant sense is accepted from the reviewed dictionary entry only; do not identify the two senses."
+    },
+    {
+      "task_id": "63-04",
+      "family": "luc",
+      "language": "de",
+      "lemma": "Luzerne",
+      "sense": "Люцерна (растение)",
+      "decision": "include",
+      "correspondence": "Luz-",
+      "authority": "owner_explicit",
+      "candidate_discovery_ids": [
+        "E:1146706:487159",
+        "E:178813:487159"
+      ],
+      "exact_reading_locators": [
+        {
+          "edition": "ru",
+          "line": 2644499,
+          "slot": 0,
+          "raw_sha256": "c3c659157a770682ae5ed221fdc8b377c041d39b3db18423dbfb3473fabc9aed"
+        },
+        {
+          "edition": "de",
+          "line": 105734,
+          "slot": 0,
+          "raw_sha256": "53f78d8881247da0ca5e212340d783cdf32ccc5f7757820267677d2437a69ebf"
+        }
+      ],
+      "documentary_source": "https://www.duden.de/rechtschreibung/Luzerne",
+      "canonical_sense_id": null,
+      "canonical_model_id": null,
+      "association_score": null,
+      "notes": "Exact reviewed reading only."
+    }
+  ],
+  "previous_preliminary_exclusions_recheck": [
+    {
+      "task_id": "R62-7400f3ca64e91782ea3d",
+      "candidate_id": "E:10383:428411",
+      "reading_id": "wiki:ru:98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da:2670388:s0",
+      "family": "inter — между",
+      "language": "en",
+      "lemma": "entrail",
+      "reason": "previous semantic exclusion; recheck etymology and non-deformation under new policy, do not automatically accept"
+    },
+    {
+      "task_id": "R62-26050e9e9f6e7d060e3d",
+      "candidate_id": "E:10383:428411",
+      "reading_id": "wiki:ru:98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da:2670388:s1",
+      "family": "inter — между",
+      "language": "en",
+      "lemma": "entrail",
+      "reason": "previous semantic exclusion; recheck etymology and non-deformation under new policy, do not automatically accept"
+    },
+    {
+      "task_id": "R62-2e2e94ec99e43d4b25fd",
+      "candidate_id": "E:10383:310532",
+      "reading_id": "wiki:ru:98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da:43256:s0",
+      "family": "inter — между",
+      "language": "en",
+      "lemma": "intern",
+      "reason": "previous semantic exclusion; recheck etymology and non-deformation under new policy, do not automatically accept"
+    },
+    {
+      "task_id": "U62-40d2d4c5ea90002325a9",
+      "candidate_id": "E:10383:330821",
+      "reading_id": null,
+      "family": "inter — между",
+      "language": "en",
+      "lemma": "internship",
+      "reason": "previous semantic exclusion; recheck etymology and non-deformation under new policy, do not automatically accept"
+    },
+    {
+      "task_id": "R62-2a8eb82eabe02c957fa4",
+      "candidate_id": "E:10383:802467",
+      "reading_id": "wiki:ru:98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da:80779:s0",
+      "family": "inter — между",
+      "language": "fr",
+      "lemma": "internat",
+      "reason": "previous semantic exclusion; recheck etymology and non-deformation under new policy, do not automatically accept"
+    },
+    {
+      "task_id": "R62-ecd7211648f7bef1f2f7",
+      "candidate_id": "E:10383:310540",
+      "reading_id": "wiki:de:3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe:46698:s0",
+      "family": "inter — между",
+      "language": "fr",
+      "lemma": "interne",
+      "reason": "previous semantic exclusion; recheck etymology and non-deformation under new policy, do not automatically accept"
+    },
+    {
+      "task_id": "U62-a6172ec0fe98433587d9",
+      "candidate_id": "E:10383:310533",
+      "reading_id": null,
+      "family": "inter — между",
+      "language": "fr",
+      "lemma": "interner",
+      "reason": "previous semantic exclusion; recheck etymology and non-deformation under new policy, do not automatically accept"
+    },
+    {
+      "task_id": "U62-97b2fc89d5cf71b391f8",
+      "candidate_id": "E:10383:745160",
+      "reading_id": null,
+      "family": "inter — между",
+      "language": "fr",
+      "lemma": "intrinsèque",
+      "reason": "previous semantic exclusion; recheck etymology and non-deformation under new policy, do not automatically accept"
+    },
+    {
+      "task_id": "U62-667fac5634d6dc7fc838",
+      "candidate_id": "E:10383:1180106",
+      "reading_id": null,
+      "family": "inter — между",
+      "language": "fr",
+      "lemma": "intrinsèquement",
+      "reason": "previous semantic exclusion; recheck etymology and non-deformation under new policy, do not automatically accept"
+    },
+    {
+      "task_id": "U62-0dba661117c66b7c8766",
+      "candidate_id": "E:10383:446429",
+      "reading_id": null,
+      "family": "inter — между",
+      "language": "es",
+      "lemma": "interno",
+      "reason": "previous semantic exclusion; recheck etymology and non-deformation under new policy, do not automatically accept"
+    }
+  ],
+  "review_tasks_remaining": 0,
+  "production_changed": false,
+  "scope_validation": {
+    "all_nine_candidate_ids_verified": true,
+    "exact_source_readings_verified": 4,
+    "canonical_id_creation": 0
+  },
+  "note": "Apply decisions to scoped reviewed lexical senses. Discovery IDs are not canonical sense or membership IDs. Prior assistant semantic-only exclusions require review; explicit owner decisions remain unchanged."
+}

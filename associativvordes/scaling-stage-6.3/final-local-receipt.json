@@ -82,10 +82,22 @@
     "entries_verified_by_zip_test": true
   },
   "engineering_source_processing_complete": true,
-  "owner_review_pending": true,
+  "owner_review_pending": false,
   "new_canonical_memberships": 0,
   "new_canonical_models": 0,
   "independent_new_membership_precision_recall_f1": null,
   "stage63_complete": false,
-  "production_changed": false
+  "production_changed": false,
+  "owner_review": {
+    "completed": true,
+    "tasks": 4,
+    "language_lexeme_decisions": 5,
+    "included": 4,
+    "excluded": 1,
+    "policy": "owner-2026-12-02-index",
+    "overlay": "owner-decisions.json",
+    "prior_preliminary_readings_to_recheck": 10,
+    "scope_validation": "Local: nine candidate IDs and four exact source reading locators verified; no canonical ID fabricated."
+  },
+  "remaining_linguistic_limitation": "New index eligibility rule requires replay of prior automatic semantic filters and evaluation under the revised definition. No full revised-policy membership/representative metrics asserted. Previous independent scientific acceptance is not a new requirement for source-processing scalability."
 }
