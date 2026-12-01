@@ -1,0 +1,52 @@
+name: Stage 6.2 locked native 1 and 5 percent replay
+on:
+  push:
+    branches: [audit/associative-index-stage-6.2-20261201]
+    paths: ['.github/workflows/stage62-native.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: associativvordes/scaling-stage-6.1
+      - name: Fetch pinned sources
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/sources"
+          for f in etymdb_values.csv etymdb_links_index.csv etymdb_links_info.csv; do
+            curl -fsSL --retry 2 "https://raw.githubusercontent.com/clefourrier/EtymDB/878e5a55627048c6ed414a7b23739fe2385bd723/data/split_etymdb/$f" -o "$RUNNER_TEMP/sources/$f"
+          done
+          curl -fsSL --retry 2 "https://raw.githubusercontent.com/tamila-krashtan/vasmer/e69d552f2f2cfac393a51fa4655e48a4191f7290/articles.csv" -o "$RUNNER_TEMP/sources/articles.csv"
+      - name: Unmodified native algorithm at both scales
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/native"
+          python associativvordes/scaling-stage-6.1/native_anchors.py "$RUNNER_TEMP/sources" "$RUNNER_TEMP/native/one" --percent 1
+          python associativvordes/scaling-stage-6.1/native_anchors.py "$RUNNER_TEMP/sources" "$RUNNER_TEMP/native/five" --percent 5
+          python - "$RUNNER_TEMP/native" <<'PY'
+          import sqlite3,sys,json
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          with sqlite3.connect(p/'five/anchors.sqlite') as d:
+              d.execute('attach database ? as prior',(str(p/'one/anchors.sqlite'),))
+              assert d.execute('select count(*) from completed').fetchone()[0]==10981
+              assert d.execute('select count(*) from prior.completed').fetchone()[0]==2197
+              for tab in ('candidate','evidence','completed'):
+                  assert not d.execute(f'select * from prior.{tab} except select * from main.{tab}').fetchone(),tab
+              for tab in ('candidate','evidence'):
+                  assert not d.execute(f'select * from main.{tab} where anchor in (select anchor from prior.completed) except select * from prior.{tab}').fetchone(),tab
+          print('Exact native prefix equality')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage62-native-replay-${{ github.sha }}
+          path: ${{ runner.temp }}/native/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage62-pinned-etymdb-${{ github.sha }}
+          path: ${{ runner.temp }}/sources/
