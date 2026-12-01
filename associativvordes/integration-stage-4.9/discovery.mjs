@@ -48,8 +48,9 @@ export function discoverDiagnosticFamilies({ plans, rows, classifier, bindings, 
     const graphSeeds = bindings.filter(row => row.elementId === plan.elementId).flatMap(row => row.routes.map(route =>
       ({ nodeId: route.anchor, origin: { channel: 'documented_graph', review: row.reference } })));
     const modelCache = proposals.filter(row => row.elementId === plan.elementId);
+    const nativeCandidates=modelSearch.rows.filter(row=>row.elementId===plan.elementId).flatMap(row=>(row.documentaryProposals??[]).map(proposal=>({language:row.language,lemma:row.lemma,origin:{channel:'documentary_branch_proposal',source:proposal.source,locator:proposal.locator,base:proposal.base,establishesMembership:false}})));
     const discovered = discoverFamily({
-      plan: { elementId: plan.elementId, familyId: plan.familyId, form: plan.form, meaning: plan.meaning, graphSeeds },
+      plan: { elementId: plan.elementId, familyId: plan.familyId, form: plan.form, meaning: plan.meaning, graphSeeds, ...(nativeCandidates.length?{nativeCandidates}:{}) },
       source, graph, modelCache, reviewedSeeds: known.map(row => ({ query: row.scope, form: row.scope.nationalForm })),
       reviewEvaluator: query => byScope.get(digest(query))?.correspondence
     });

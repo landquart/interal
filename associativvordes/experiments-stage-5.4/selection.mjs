@@ -30,7 +30,7 @@ export function rankBounded(models,{limit=5,completeInventory=false,mode='bounde
   assert.ok(m.members.every(r=>valid(r.frequency?.interval)));
   const floor=m.members.reduce((v,r)=>Math.max(v,F(r)[0]),0);
   const pool=m.members.filter(r=>F(r)[1]>=floor);
-  return {id:m.id,pool,upperF:Math.max(...pool.map(r=>F(r)[1]))};
+  return {id:m.id,pool,upperF:pool.reduce((a,r)=>Math.max(a,F(r)[1]),0)};
  }).sort((a,b)=>b.upperF-a.upperF||cmp(a.id,b.id));
  const evaluated=[];let evaluatedMembers=0,stopped=false,skipped=[];
  for(let i=0;i<screened.length;i++){
@@ -77,18 +77,23 @@ export function protectOpenFrontier(registry,decisions,{inventoryComplete=false,
  });
  const samples=registry.samples.map(s=>{
   const local=models.filter(m=>groupKey(m)===groupKey(s)),g=groups.get(groupKey(s))??[];
-  const frontier=g.filter(r=>!r.workingMembership&&!assigned.has(key(r))||r.workingMembership&&!assigned.has(key(r))).filter(r=>F(r)[1]>0);
+  const frontier=g.filter(r=>!assigned.has(key(r))&&F(r)[1]>0);
   const guaranteed=local.filter(m=>m.guaranteedPresent);
   const possible=local.filter(m=>m.working.length||m.openCompetitors.length||m.readings.some(r=>F(byScope.get(r.scope))[1]>0))
     .filter(m=>guaranteed.filter(n=>n.id!==m.id&&n.possibleScore[0]>m.possibleScore[1]).length<5);
-  const pending=local.some(m=>m.openCompetitors.length)||frontier.length>0;
+  const lowers=guaranteed.map(m=>m.possibleScore[0]).sort((a,b)=>b-a);
+  const cutoff=lowers.length>=5?lowers[4]:null;
+  const relevantFrontier=frontier.filter(r=>cutoff===null||F(r)[1]>=cutoff);
+  const relevantCompetitors=possible.flatMap(m=>m.openCompetitors);
+  const pending=relevantCompetitors.length>0||relevantFrontier.length>0;
   const complete=inventoryComplete&&!pending;
-  const resolved=complete&&s.status==='confirmed';
+  const resolved=complete&&s.status==='confirmed'&&s.selection.every(item=>possible.some(m=>m.id===item.modelId&&m.representative===item.scope))&&possible.length===s.selection.length;
   return {...s,observedSelection:s.selection,observedStatus:s.status,observedSupport:s.support,
     selection:resolved?s.selection:[],support:resolved?s.support:null,status:resolved?'confirmed':complete&&s.status==='empty'?'empty':'undetermined',
     orderResolved:resolved&&s.orderResolved,inventoryComplete,finalSelectionCertified:resolved,
     pending:[...new Set([...s.pending,...frontier.map(key),...local.flatMap(m=>m.openCompetitors)])].sort(),
-    possibleModelIds:possible.map(m=>m.id).sort(),possibleNewModelScopes:frontier.map(key).sort()};
+    possibleModelIds:possible.map(m=>m.id).sort(),possibleNewModelScopes:frontier.map(key).sort(),
+    calculationRelevantPending:[...new Set([...relevantCompetitors,...relevantFrontier.map(key)])].sort(),cutoffLowerP:cutoff};
  });
  const {fingerprint,history,...rest}=registry;
  const payload={...rest,models,samples,affixes:registry.affixes.map(a=>samples.some(s=>s.familyId===a.familyId&&!s.finalSelectionCertified)?{...a,observedAcceptance:a.acceptance,acceptance:{status:'undetermined'}}:a),
