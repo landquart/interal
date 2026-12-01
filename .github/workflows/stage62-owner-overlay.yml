@@ -1,0 +1,37 @@
+name: Stage 6.2 scoped owner overlay checks
+on:
+  push:
+    branches: [audit/associative-index-stage-6.2-20261201]
+    paths:
+      - 'associativvordes/scaling-stage-6.2/**'
+      - '.github/workflows/stage62-owner-overlay.yml'
+permissions:
+  contents: read
+jobs:
+  scope-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: associativvordes/scaling-stage-6.2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate decision overlay (synthetic controls only)
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          cd associativvordes/scaling-stage-6.2
+          python -m py_compile owner_decision_overlay.py
+          python owner_decision_overlay.py --self-test
+          python - <<'PY'
+          import json, owner_decision_overlay as o
+          from pathlib import Path
+          r=json.loads(Path('reading-proof-receipt.json').read_text())
+          g=json.loads(Path('closure-gates.json').read_text())
+          assert r['database_sha256']==o.DB_SHA
+          assert not g['stage62_complete'] and not g['production_changed']
+          assert {x['lemma'] for x in o.OWNER}=={'entretenir','entredecir','entretener'}
+          assert all(x['authority']=='owner_explicit' for x in o.OWNER)
+          print('Prior receipt preserved. Owner decisions are not independent gold. A real pinned DB replay is still required.')
+          PY
