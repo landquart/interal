@@ -1,0 +1,89 @@
+{
+  "affected_archival_model_pools": 68,
+  "candidate_pairs_unchanged": 5484693,
+  "database_bytes": 700342272,
+  "database_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+  "decisions": {
+    "eligible": 78,
+    "excluded": 9
+  },
+  "effective_decisions_after": {
+    "eligible": 215,
+    "excluded": 93,
+    "unresolved": 11
+  },
+  "effective_decisions_before": {
+    "eligible": 137,
+    "excluded": 84,
+    "unresolved": 11
+  },
+  "evidence_records": 1673,
+  "exact_reading_bindings": 88,
+  "experimental_memberships_after": 88,
+  "experimental_memberships_before": 10,
+  "frequency_profiles_reused": 87,
+  "groups": {
+    "no": 4,
+    "yes": 20
+  },
+  "integrity": true,
+  "limitations": [
+    "Owner adjudication applies to exact 87 reviewed scopes, never spelling-wide or across families.",
+    "Q08 accepts the historical branch in mer; branch spelling is not proof of a new root boundary.",
+    "No automatic propagation to other simul forms; lexical type is recorded.",
+    "Model pools and final representatives not validated; other review records remain.",
+    "No independently annotated sealed holdout."
+  ],
+  "model_pool_states": {
+    "empty_after_owner_exclusion": 4,
+    "old_representative_excluded_pool_open": 2,
+    "owner_adjudicated_pool_open": 62
+  },
+  "original_ledger_sha256": "abf278fa39637f4e1e1839c6baaadf9d239feac7ad2890b091d03e1b736d0588",
+  "original_model_history_preserved": 68,
+  "original_scope_history_preserved": 87,
+  "other_review_records": 567,
+  "owner_message": "да\n1\n2\n3\n5\n6\n7\n8\n9\n10\n11\n12\n13\n15\n16\n19\n20\n21\n22\n23\n24\n\nнет\n4\n14 (simular - интернационализм)\n17\n18",
+  "parent_commit": "a06179239f218b80a4ccaa5b4e44f84b9872e1a9",
+  "parent_database_sha256": "1e181dcbdbcc44c9ce93b30c4d254d35b47bdfc46d346dcf6905f009688ecf6a",
+  "production_changed": false,
+  "reference_changed": false,
+  "remaining_owner_questions": 0,
+  "review_state": {
+    "documentary_inclusion_proposal": 90,
+    "evidence_gap": 345,
+    "owner_base_preserved": 1,
+    "owner_eligible": 78,
+    "owner_excluded": 9,
+    "reading_bound_requires_chain": 2,
+    "reviewed_inclusion_hypothesis": 121,
+    "role_review_only": 8
+  },
+  "review_tsv_sha256": "18c06e951d95c1fa09394ce7712c1c14bf64cba423d183a9960cefdf50d9c8c8",
+  "schema": "stage64-owner-batch-application/1",
+  "scientific_acceptance": false,
+  "scope_evidence_sha256": "94464f1c0d23f7016173330abb6834b04004da89ec34e400a95ea6224e0aa6b9",
+  "selected_new_representatives": 0,
+  "sense_IPM_certified": false,
+  "stage64_complete": false,
+  "unchanged_original_tables": [
+    "catalog_decision",
+    "catalog_decision_candidate",
+    "catalog_decision_reading",
+    "catalog_owner_decision_history",
+    "closure_meta",
+    "development_provenance",
+    "meta",
+    "owner_family",
+    "owner_proposal",
+    "owner_supersedes",
+    "prior_decision",
+    "prior_model_audit",
+    "proposal",
+    "query",
+    "query_metadata",
+    "search_seed",
+    "source",
+    "spelling_frequency"
+  ]
+}
