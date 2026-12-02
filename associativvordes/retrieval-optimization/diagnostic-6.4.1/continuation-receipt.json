@@ -1,0 +1,210 @@
+{
+  "schema": "stage641-continuation-summary-v1",
+  "source_pins": {
+    "base.sqlite": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+    "chain.sqlite": "dfd6842ddac741f42910969fbb77e424d42fbf6e126afff22efa84c2dcdc2cce",
+    "glemm.sqlite": "f68be30b6a2e7b0cec18287702c124f020b57c7c6688d8b9d56cf3934971bc1f",
+    "frozen.jsonl.gz": "ead42bff3094f77529d55c0fab820ea92cd15b7cb5b248a99fbc00c2de19a3f6",
+    "target-records.jsonl.gz": "6e18dcf8ddb573dd2e96ce68f63a4b08bb09300958fec990759a1c8cb7d58ea1",
+    "worklist.jsonl": "37c4712a9854e097321bb824427fca6550fe28c60aad91abd31c4ee2fcd5413a"
+  },
+  "code_commit": "2498f6d6de3b24751dc100a7e5cf5a3058e723a2",
+  "development_total": 7651,
+  "registered": 7108,
+  "baseline_hits": 6308,
+  "misses": 800,
+  "integrity": {
+    "main": "ok",
+    "chain": "ok",
+    "glemm": "ok",
+    "foreign_key_errors": 0
+  },
+  "pair_counts": {
+    "proposal": 5466255,
+    "owner_proposal": 18438,
+    "chain.delta": 5698,
+    "glemm.delta": 8556
+  },
+  "pairs_disjoint": true,
+  "known_excluded_scopes": 14,
+  "known_excluded_misses": 13,
+  "baseline_excluded_hits": 1,
+  "baseline_by_language": {
+    "en": [
+      1519,
+      1595
+    ],
+    "it": [
+      1037,
+      1301
+    ],
+    "ru": [
+      723,
+      789
+    ],
+    "de": [
+      756,
+      875
+    ],
+    "fr": [
+      1180,
+      1249
+    ],
+    "es": [
+      1093,
+      1299
+    ]
+  },
+  "experiment_scope": "development-derived retained target capture",
+  "results": {
+    "historical_same_language": {
+      "pairs": 32,
+      "witnesses": 63,
+      "hits": 25,
+      "first_exact": 5,
+      "all_exact": 6,
+      "output_sha256": "352307b60e03386a2399f997b62f37b3204638986c8f09c7ccb463df90b348fa"
+    },
+    "one_edge_cross_language": {
+      "pairs": 0,
+      "witnesses": 0,
+      "hits": 0,
+      "output_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    "all_typed_bridges": {
+      "pairs": 32,
+      "witnesses": 63,
+      "hits": 25,
+      "first_exact": 5,
+      "all_exact": 6,
+      "output_sha256": "352307b60e03386a2399f997b62f37b3204638986c8f09c7ccb463df90b348fa"
+    }
+  },
+  "overlaps": [
+    {
+      "id": "et11:membership:10005",
+      "prior": "native"
+    },
+    {
+      "id": "et11:membership:10007",
+      "prior": "edition"
+    },
+    {
+      "id": "et11:membership:10438",
+      "prior": "owner"
+    },
+    {
+      "id": "et11:membership:10562",
+      "prior": "native"
+    },
+    {
+      "id": "et11:membership:10573",
+      "prior": "edition"
+    },
+    {
+      "id": "et11:membership:1100",
+      "prior": "known_exclusion"
+    },
+    {
+      "id": "et11:membership:11026",
+      "prior": "owner"
+    },
+    {
+      "id": "et11:membership:11035",
+      "prior": "edition"
+    },
+    {
+      "id": "et11:membership:11199",
+      "prior": "edition"
+    },
+    {
+      "id": "et11:membership:11918",
+      "prior": "owner"
+    },
+    {
+      "id": "et11:membership:11992",
+      "prior": "known_exclusion"
+    },
+    {
+      "id": "et11:membership:12189",
+      "prior": "native"
+    },
+    {
+      "id": "et11:membership:12206",
+      "prior": "native"
+    },
+    {
+      "id": "et11:membership:12207",
+      "prior": "owner"
+    },
+    {
+      "id": "et11:membership:1636",
+      "prior": "edition"
+    },
+    {
+      "id": "et11:membership:1637",
+      "prior": "edition"
+    },
+    {
+      "id": "et11:membership:3095",
+      "prior": "edition"
+    },
+    {
+      "id": "et11:membership:3198",
+      "prior": "owner"
+    },
+    {
+      "id": "et11:membership:3307",
+      "prior": "native"
+    },
+    {
+      "id": "et11:membership:4619",
+      "prior": "native"
+    },
+    {
+      "id": "et11:membership:4961",
+      "prior": "native"
+    },
+    {
+      "id": "et11:membership:4972",
+      "prior": "edition"
+    },
+    {
+      "id": "et11:membership:5002",
+      "prior": "edition"
+    },
+    {
+      "id": "et11:membership:5700",
+      "prior": "edition"
+    },
+    {
+      "id": "et11:membership:9576",
+      "prior": "edition"
+    }
+  ],
+  "additional_useful_spelling_hits": 0,
+  "additional_exact_reading": {
+    "id": "et11:membership:10005",
+    "language": "it",
+    "word": "eretto",
+    "pos": "adj",
+    "gloss": "erect, upright",
+    "source": {
+      "url": "https://kaikki.org/dictionary/Italian/meaning/e/er/eretto.jsonl",
+      "line": 2,
+      "sha256": "55abd82f962286a817490186c1ed26b6aba3d690455cfc958dc515161b07ef32",
+      "sense_slot": 0,
+      "template_slot": 0
+    }
+  },
+  "full_audit_seconds": 11.68213759699995,
+  "experiment_seconds": 1.353316206000045,
+  "peak_rss_kib": 139280,
+  "targeted_tests_passed": 3,
+  "new_memberships": 0,
+  "production_changed": false,
+  "independent_test_used": false,
+  "scientific_completion": false,
+  "full_ci_observed": false,
+  "late_audit_567_recovered": false
+}
