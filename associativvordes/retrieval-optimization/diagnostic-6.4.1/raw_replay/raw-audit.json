@@ -1,0 +1,116 @@
+{
+  "schema": "interal/6.4.1/raw-source-audit/1",
+  "total_raw_lines": 8237771,
+  "stable_outputs": {
+    "development-800.jsonl": "5c9f18f1bbbf5b67d62be1cfa6c58b53118006a221128a6c9fd4b051be8b64ab",
+    "route-candidates.jsonl": "2caae5ec40e2f658537803b365d535b87ccc6e7c6dce144ada08e67cac3f71f1"
+  },
+  "distinct_candidate_spellings": 6006,
+  "by_language": {
+    "de": {
+      "gaps_original": 119,
+      "with_exact_title": 69,
+      "archive_exact_title": 48,
+      "with_candidate_route": 5,
+      "additional": 0,
+      "additional_typed_ancestry": 0,
+      "still_without_candidate_route": 98
+    },
+    "en": {
+      "gaps_original": 76,
+      "with_exact_title": 76,
+      "archive_exact_title": 3,
+      "with_candidate_route": 3,
+      "additional": 0,
+      "additional_typed_ancestry": 0,
+      "still_without_candidate_route": 45
+    },
+    "es": {
+      "gaps_original": 206,
+      "with_exact_title": 195,
+      "archive_exact_title": 2,
+      "with_candidate_route": 26,
+      "additional": 0,
+      "additional_typed_ancestry": 0,
+      "still_without_candidate_route": 138
+    },
+    "fr": {
+      "gaps_original": 69,
+      "with_exact_title": 64,
+      "archive_exact_title": 1,
+      "with_candidate_route": 2,
+      "additional": 0,
+      "additional_typed_ancestry": 0,
+      "still_without_candidate_route": 45
+    },
+    "it": {
+      "gaps_original": 264,
+      "with_exact_title": 257,
+      "archive_exact_title": 4,
+      "with_candidate_route": 6,
+      "additional": 0,
+      "additional_typed_ancestry": 0,
+      "still_without_candidate_route": 162
+    },
+    "ru": {
+      "gaps_original": 66,
+      "with_exact_title": 47,
+      "archive_exact_title": 34,
+      "with_candidate_route": 0,
+      "additional": 0,
+      "additional_typed_ancestry": 0,
+      "still_without_candidate_route": 55
+    }
+  },
+  "remaining_by_disposition": {
+    "stage02_archived_confirmation": 486,
+    "stage11_provisional_evidence": 43,
+    "later_exclusion": 13,
+    "frequency_only_hold": 1
+  },
+  "known_exclusions_found_as_candidates": [
+    {
+      "id": "et11:membership:3212",
+      "language": "de",
+      "word": "Croissant",
+      "methods": [
+        "typed_component"
+      ]
+    },
+    {
+      "id": "et11:membership:1100",
+      "language": "en",
+      "word": "counterfeit",
+      "methods": [
+        "typed_ancestry"
+      ]
+    },
+    {
+      "id": "et11:membership:10730",
+      "language": "fr",
+      "word": "simulation",
+      "methods": [
+        "typed_component"
+      ]
+    },
+    {
+      "id": "et11:membership:10729",
+      "language": "fr",
+      "word": "simuler",
+      "methods": [
+        "typed_component"
+      ]
+    },
+    {
+      "id": "et11:membership:11992",
+      "language": "en",
+      "word": "tissue",
+      "methods": [
+        "typed_ancestry"
+      ]
+    }
+  ],
+  "canonical_memberships_added": 0,
+  "independent_membership_quality": "not_measured",
+  "production_changed": false
+}
