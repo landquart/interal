@@ -1,3 +1,4 @@
+import csv
 import gzip
 import json
 from pathlib import Path
@@ -25,13 +26,15 @@ class LookupTests(unittest.TestCase):
                  "lexeme_id": "lexeme", "sense_id": "sense"}
         candidate = {"query": "other", "language": "en", "word": "word",
                      "status": "candidate_only"}
-        lookup = FamilyLookup(db, [scope], [candidate])
+        path = {"query": "other", "language": "en", "word": "word", "edges": []}
+        lookup = FamilyLookup(db, [scope], [candidate], {("other", "en", "word"): path})
         exact = lookup.lookup("query", "family", "en", "word")
         self.assertTrue(exact["legacy_spelling_candidate"])
         self.assertEqual(exact["existing_confirmed_scopes"], [scope])
         other = lookup.lookup("other", "different", "en", "word")
         self.assertEqual(other["existing_confirmed_scopes"], [])
         self.assertEqual(other["additional_spelling_candidate"], candidate)
+        self.assertEqual(other["dictionary_edition_spelling_candidate"], path)
         self.assertEqual(lookup.lookup("query", "family", "en", "Word")["existing_confirmed_scopes"], [])
         db.close()
 
@@ -90,6 +93,60 @@ class DiagnosticArtifacts(unittest.TestCase):
             captured = list(map(json.loads, stream))
         self.assertEqual(len(captured), sum(receipt["supplementary_dictionary"]["source_records"]["new"].values()))
         self.assertEqual(len(captured), len({(x["edition"], x["language"], x["word"]) for x in captured}))
+
+
+class CompleteEditionTests(unittest.TestCase):
+    def test_typed_templates_keep_written_operand_and_skip_ambiguity(self):
+        from typed_paths import operands
+
+        self.assertEqual(list(operands(
+            {"name": "ety", "args": {"1": "it", "2": ":bor", "3": "la:āctus"}}, "it", False
+        )), [("ety:bor", "la", "āctus")])
+        self.assertEqual(list(operands(
+            {"name": "suffix", "args": {"1": "it", "2": "attuale", "3": "mente"}}, "it", True
+        )), [("suffix", "it", "attuale")])
+        self.assertFalse(list(operands(
+            {"name": "ety", "args": {"1": "it", "2": ":cog", "3": "la:āctus"}}, "it", True
+        )))
+
+    def test_published_edition_paths_and_scopes_preserve_authority(self):
+        from reconcile_edition import key, read_rows
+        from retrieval import digest
+        from collections import Counter
+
+        root = Path(__file__).parent
+        receipt = json.loads((root / "edition-ledger" / "receipt.json").read_text())
+        states = Counter()
+        novel_scope_ids = set()
+        for language, metrics in receipt["languages"].items():
+            ledger = root / "edition-ledger" / f"{language}.jsonl.gz"
+            paths = root / "edition-candidates" / f"{language}.jsonl.gz"
+            self.assertEqual(digest(ledger), metrics["ledger_sha256"])
+            self.assertEqual(digest(paths), metrics["candidates_sha256"])
+            pairs = {key(row): row for row in read_rows(paths)}
+            self.assertEqual(len(pairs), metrics["new_pairs"])
+            for scope in read_rows(ledger):
+                self.assertEqual(scope["language"], language)
+                states[scope["previous_state"]] += 1
+                path = scope["typed_path"]
+                if not path:
+                    continue
+                self.assertEqual(path, pairs[key(scope)])
+                terminal = path["edges"][-1]
+                self.assertEqual(terminal["target"], [scope["language"], scope["word"]])
+                self.assertIn(terminal["sha256"], {a["sha256"] for a in scope["article_locators"]})
+                if scope["previous_state"] == "owner_excluded":
+                    self.assertEqual(scope["diagnostic"], "archived_exclusion")
+                if scope["previous_state"] == "unresolved":
+                    novel_scope_ids.add(scope["id"])
+        self.assertEqual(sum(states.values()), receipt["total_scopes"])
+        self.assertEqual(len(novel_scope_ids), 26)
+        with (root / "full-edition-review.tsv").open(encoding="utf-8") as file:
+            reviewed = {f"et11:membership:{r['scope']}" for r in csv.DictReader(file, delimiter="\t")}
+        self.assertEqual(reviewed, novel_scope_ids)
+        selected = list(read_rows(root / "reviewed-scope-evidence.jsonl"))
+        self.assertEqual(len({r["id"] for r in selected}), states["candidate_only"])
+        self.assertTrue(all(r["source"]["sense_slots"] for r in selected))
 
 
 if __name__ == "__main__":
