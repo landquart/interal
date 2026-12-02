@@ -1,0 +1,34 @@
+name: Stage 6.4 unresolved evidence and Russian projection
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - 'associativvordes/retrieval-optimization/unresolved-evidence.py'
+      - '.github/workflows/retrieval-unresolved.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/retrieval-optimization
+            associativvordes/scaling-stage-6.1
+      - name: Recover immutable checkpoints and exact dictionary editions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for p in integrated:15555309658 reference:15334035661 native:15554718659 source:15508780363 de:15495619991 ru:15538892596; do
+            gh api "/repos/${{ github.repository }}/actions/artifacts/${p#*:}/zip" > "$RUNNER_TEMP/${p%:*}.zip"
+          done
+      - name: Retrieve all unresolved development evidence and test existing Russian projection
+        run: python associativvordes/retrieval-optimization/unresolved-evidence.py "$RUNNER_TEMP" "$RUNNER_TEMP/unresolved" associativvordes/retrieval-optimization/query-seeds.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retrieval-opt-unresolved-evidence
+          path: ${{ runner.temp }}/unresolved
+          retention-days: 90
