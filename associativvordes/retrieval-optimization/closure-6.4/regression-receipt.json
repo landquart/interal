@@ -1,0 +1,55 @@
+{
+  "added_pairs": 18438,
+  "all_candidate_pairs_enumerated": 5484693,
+  "all_queries": 192,
+  "all_query_language_slots": 1152,
+  "corrupt_checkpoint_rejected": true,
+  "corrupt_source_rejected": true,
+  "frequency_max_abs_error": 0,
+  "frequency_profile_regression": {
+    "compared": 8596
+  },
+  "fresh_replay_seconds": 0.8868596410002283,
+  "full_replay": {
+    "events": 42646,
+    "logical_sha256": "6ba10dc3bf4eeaf136a91d411568269e4d6ecedb04623f8f1b3b43daf7fb7250",
+    "pairs": 18438,
+    "resumed": false,
+    "state": "complete"
+  },
+  "independent_test_available": false,
+  "latency_local_ms": {
+    "p50": 0.2777899999273359,
+    "p95": 5.943491999914841,
+    "p99": 42.14471099976436
+  },
+  "missing_source_rejected": true,
+  "original_frozen_coverage": {
+    "development": {
+      "hits": 6292,
+      "rows": 7108
+    },
+    "internal_validation": {
+      "hits": 1552,
+      "rows": 1736
+    }
+  },
+  "original_pairs": 5466255,
+  "original_rows_exact_preserved": true,
+  "owner_scope_integrity": true,
+  "peak_rss_kib": 127120,
+  "production_changed": false,
+  "recovery_seconds": 0.7863519269999415,
+  "reference_changed": false,
+  "resumed_replay": {
+    "events": 42646,
+    "logical_sha256": "6ba10dc3bf4eeaf136a91d411568269e4d6ecedb04623f8f1b3b43daf7fb7250",
+    "pairs": 18438,
+    "resumed": true,
+    "state": "complete"
+  },
+  "reverse_duplicate_equivalent": true,
+  "schema": "stage64-effective-regression/1",
+  "seconds": 32.60923934600032,
+  "source_event_count": 42646
+}

@@ -1,0 +1,1043 @@
+{
+  "base_variants": [
+    {
+      "archival_role": "base",
+      "authority": "owner_role_correction",
+      "derivative_review_eligible": false,
+      "external_evidence": [
+        {
+          "accessed": "2026-12-02",
+          "summary": "Treccani gives Latin movere and the variant movere; no separate derivational event in this transition.",
+          "url": "https://www.treccani.it/vocabolario/muovere/"
+        }
+      ],
+      "family_id": "et11:family:mov",
+      "gloss": "двигать",
+      "id": "et11:membership:796",
+      "language": "it",
+      "lexeme_id": "et11:lexeme:796",
+      "membership_decision": "unchanged",
+      "model_id": null,
+      "sense_id": "et11:sense:796",
+      "source": {
+        "edition": "ru",
+        "etymology_texts": [
+          "Происходит от лат. movēre «двигать», из праиндоевр. *meue-."
+        ],
+        "line": 1152574,
+        "raw_sha256": "359fb44f580e82de15b02f827e2a7aade531d4d50aa321b7ffdc59aef4f92143"
+      },
+      "word": "muovere"
+    },
+    {
+      "archival_role": "base",
+      "authority": "owner_role_correction",
+      "derivative_review_eligible": false,
+      "external_evidence": [],
+      "family_id": "et11:family:aper",
+      "gloss": "aufmachen, eröffnen, öffnen, Buch aufschlagen",
+      "id": "et11:membership:972",
+      "language": "es",
+      "lexeme_id": "et11:lexeme:972",
+      "membership_decision": "unchanged",
+      "model_id": null,
+      "sense_id": "et11:sense:972",
+      "source": {
+        "edition": "de",
+        "etymology_texts": [
+          "von lateinisch aperire „öffnen“"
+        ],
+        "line": 9638,
+        "raw_sha256": "5ba14845beb6fb662b5d24815311d20c7b9a6a9e6e0520fe8bee4f2dc87c2577"
+      },
+      "word": "abrir"
+    },
+    {
+      "archival_role": "base",
+      "authority": "owner_role_correction",
+      "derivative_review_eligible": false,
+      "external_evidence": [],
+      "family_id": "et11:family:pac",
+      "gloss": "мир",
+      "id": "et11:membership:8545",
+      "language": "en",
+      "lexeme_id": "et11:lexeme:8545",
+      "membership_decision": "unchanged",
+      "model_id": null,
+      "sense_id": "et11:sense:8545",
+      "source": {
+        "edition": "ru",
+        "etymology_texts": [
+          "От лат. pax «мир, покой» (восходит к праиндоевр. *pak- «укреплять»)Использованы материалы Online Etymology Dictionary Дугласа Харпера. См. Список литературы."
+        ],
+        "line": 4149,
+        "raw_sha256": "4f4ff99e5401ae5432c33f9e01dca97bb50394fde750a6ea1f2d78e6de65cec6"
+      },
+      "word": "peace"
+    }
+  ],
+  "date": "2026-12-02",
+  "entries": [
+    {
+      "archival_model_id": "et11:model:b5dd552f2c3e3b1060d36f8c197072b839ca6acd196547351d90ff2dba4314ba",
+      "archival_role": "representative",
+      "archive_membership_id": "et11:membership:5740",
+      "authority": "owner_explicit",
+      "decisions": [
+        {
+          "canonical_membership_id": null,
+          "correspondence": "just",
+          "family_id": "et11:family:jur",
+          "id": "stage64:owner-decision:35e892333e3a705fa599d93b39f08676d9d3dafea0fd3bc05bf8640ac125ce4f",
+          "model_id": null,
+          "model_validated": false,
+          "scientific_gold": false,
+          "status": "excluded"
+        },
+        {
+          "canonical_membership_id": null,
+          "correspondence": "just",
+          "family_id": "stage64:owner-family:just",
+          "id": "stage64:owner-decision:e3a7cb71e42536ff59166acb4069a839ae15bcdc41450de742c3fd9f8460add9",
+          "model_id": null,
+          "model_validated": false,
+          "scientific_gold": false,
+          "status": "eligible"
+        }
+      ],
+      "external_evidence": [
+        {
+          "accessed": "2026-12-02",
+          "summary": "iustitia is derived from iustus (Georges and Lewis dictionaries).",
+          "url": "https://logeion.org/iustitia"
+        }
+      ],
+      "from_family": "et11:family:jur",
+      "gloss": "rechtsprechende Gewalt",
+      "identity_aliases": [],
+      "language": "de",
+      "lexeme_id": "et11:lexeme:5740",
+      "model_state": "pending_independent_model_verification",
+      "normative_thresholds_not_applied": true,
+      "reading": {
+        "edition": "de",
+        "etymology_links": [
+          [
+            "lateinisch",
+            "lateinisch"
+          ],
+          [
+            "iūstitia",
+            "iustitia#iustitia (Latein)"
+          ],
+          [
+            "Gerechtigkeit",
+            "Gerechtigkeit"
+          ]
+        ],
+        "etymology_texts": [
+          "Das Wort ist entlehnt von lateinisch iūstitia ^(→ la) = ‚Gerechtigkeit‘, belegt seit dem 16. Jahrhundert"
+        ],
+        "gloss": "rechtsprechende Gewalt",
+        "language": "de",
+        "line": 4524,
+        "line_without_eol_sha256": "b75beb0b8e707377ab3629d699a23523a8350ee6926fc556613e08f4dac4cb97",
+        "pos": "noun",
+        "raw_sha256": "4bd97a4683cd3cf01301533089a925384c9e6525d8be645b76a3d5b78f7279d8",
+        "slot": 0,
+        "word": "Justiz"
+      },
+      "sense_id": "et11:sense:5740",
+      "split": "development",
+      "to_family": "stage64:owner-family:just",
+      "word": "Justiz"
+    },
+    {
+      "archival_model_id": "et11:model:47fa12c04a05661c51a7802a4fb4db216d77f82a504f1a3e753f163374e0520c",
+      "archival_role": "representative",
+      "archive_membership_id": "et11:membership:5772",
+      "authority": "owner_explicit",
+      "decisions": [
+        {
+          "canonical_membership_id": null,
+          "correspondence": "just",
+          "family_id": "et11:family:jur",
+          "id": "stage64:owner-decision:d84017ffb57961aabab65ed5b4fac4333b2ecee474380e0545bdd06c8067de9a",
+          "model_id": null,
+          "model_validated": false,
+          "scientific_gold": false,
+          "status": "excluded"
+        },
+        {
+          "canonical_membership_id": null,
+          "correspondence": "just",
+          "family_id": "stage64:owner-family:just",
+          "id": "stage64:owner-decision:a8058040dd0b0f3e8d754ebc4b9cffd9353e21b24a39e22818baec71140e3d46",
+          "model_id": null,
+          "model_validated": false,
+          "scientific_gold": false,
+          "status": "eligible"
+        }
+      ],
+      "external_evidence": [
+        {
+          "accessed": "2026-12-02",
+          "summary": "iustitia is derived from iustus.",
+          "url": "https://logeion.org/iustitia"
+        }
+      ],
+      "from_family": "et11:family:jur",
+      "gloss": "юстиция, правосудие",
+      "identity_aliases": [],
+      "language": "es",
+      "lexeme_id": "et11:lexeme:5772",
+      "model_state": "pending_independent_model_verification",
+      "normative_thresholds_not_applied": true,
+      "reading": {
+        "edition": "ru",
+        "etymology_links": [
+          [
+            "justitia",
+            "justitia"
+          ],
+          [
+            "лат.",
+            "латинский язык"
+          ],
+          [
+            "justus",
+            "justus#Латинский"
+          ],
+          [
+            "справедливый",
+            "справедливый"
+          ],
+          [
+            "добросовестный",
+            "добросовестный"
+          ],
+          [
+            "iūs",
+            "ius#Латинский"
+          ],
+          [
+            "право",
+            "право"
+          ],
+          [
+            "справедливость",
+            "справедливость"
+          ],
+          [
+            "праиндоевр.",
+            "праиндоевропейский язык"
+          ],
+          [
+            "закон",
+            "закон"
+          ]
+        ],
+        "etymology_texts": [
+          "От лат. justitia \"справедливость, правосудие\" < лат. justus «справедливый, добросовестный», далее из iūs (jūs) «право; справедливость» (восходит к праиндоевр. *yewes- «закон»)."
+        ],
+        "gloss": "юстиция, правосудие",
+        "language": "es",
+        "line": 99052,
+        "line_without_eol_sha256": "3f247af635b597a2da5c0c8a36565ce3759d343e1acc817c61cecc6342802ffb",
+        "pos": "noun",
+        "raw_sha256": "542b111f9013202df17fd04ace6dffcd2b734107455b04562fbe1453e25bc3ca",
+        "slot": 0,
+        "word": "justicia"
+      },
+      "sense_id": "et11:sense:5772",
+      "split": "development",
+      "to_family": "stage64:owner-family:just",
+      "word": "justicia"
+    },
+    {
+      "archival_model_id": null,
+      "archival_role": null,
+      "archive_membership_id": "et11:membership:2701",
+      "authority": "owner_explicit",
+      "decisions": [
+        {
+          "canonical_membership_id": null,
+          "correspondence": "ciu",
+          "family_id": "et11:family:civ",
+          "id": "stage64:owner-decision:69cdd3cd0e10ee1cac591946b2adf88063bfb9e932983ac6e493a2d43b4678f9",
+          "model_id": null,
+          "model_validated": false,
+          "scientific_gold": false,
+          "status": "eligible"
+        }
+      ],
+      "external_evidence": [],
+      "from_family": "et11:family:civ",
+      "gloss": "гражданин",
+      "identity_aliases": [
+        {
+          "lexeme_id": "stage42:lexeme:%5B%22Wiktextract%22%2C%2298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%22%2C%22provided%20snapshot%2C%20date%20unknown%22%2C%22es%22%2C%2299081%22%2C%22article%22%5D",
+          "prior_decision_id": "prior:[\"et11:family:civ\",null,\"et11:element:civ\",\"es\",\"stage42:lexeme:%5B%22Wiktextract%22%2C%2298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%22%2C%22provided%20snapshot%2C%20date%20unknown%22%2C%22es%22%2C%2299081%22%2C%22article%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522es%2522%252C%252299081%2522%252C%2522article%2522%255D%22%2C%22sense%3A0%22%5D\",\"civ\"]",
+          "scope": "same pinned dictionary article and reading; not general lexical identity merge",
+          "sense_id": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522es%2522%252C%252299081%2522%252C%2522article%2522%255D%22%2C%22sense%3A0%22%5D"
+        }
+      ],
+      "language": "es",
+      "lexeme_id": "et11:lexeme:2701",
+      "model_state": "pending_independent_model_verification",
+      "normative_thresholds_not_applied": true,
+      "reading": {
+        "edition": "ru",
+        "etymology_links": [
+          [
+            "ciudad",
+            "ciudad"
+          ],
+          [
+            "лат.",
+            "латинский язык"
+          ],
+          [
+            "civitas",
+            "civitas#Латинский"
+          ],
+          [
+            "гражданство",
+            "гражданство"
+          ],
+          [
+            "сообщество",
+            "сообщество"
+          ],
+          [
+            "город",
+            "город"
+          ],
+          [
+            "civis",
+            "civis"
+          ],
+          [
+            "гражданин",
+            "гражданин"
+          ],
+          [
+            "праиндоевр.",
+            "праиндоевропейский язык"
+          ],
+          [
+            "лежать",
+            "лежать"
+          ]
+        ],
+        "etymology_texts": [
+          "Происходит от ciudad < лат. civitas «гражданство; сообщество; город», далее из civis «гражданин» (восходит к праиндоевр. *kei- «лежать»)."
+        ],
+        "gloss": "гражданин",
+        "language": "es",
+        "line": 99081,
+        "line_without_eol_sha256": "38e270d06b4ac68caaa863410c29d80ffa663c9e3a245938974e1aac637bc9d5",
+        "pos": "noun",
+        "raw_sha256": "4d4a0f966790203aebcfbbfe4519711753006c637163194634f5a1e71657292a",
+        "slot": 0,
+        "word": "ciudadano"
+      },
+      "sense_id": "et11:sense:2701",
+      "split": "development",
+      "to_family": "et11:family:civ",
+      "word": "ciudadano"
+    },
+    {
+      "archival_model_id": null,
+      "archival_role": null,
+      "archive_membership_id": "et11:membership:2690",
+      "authority": "owner_explicit",
+      "decisions": [
+        {
+          "canonical_membership_id": null,
+          "correspondence": "cit",
+          "family_id": "et11:family:civ",
+          "id": "stage64:owner-decision:8fa3f0689c94cceb2599db69fa1ae9f78ee4b06ad1af2b572d3e2edeb8ecb673",
+          "model_id": null,
+          "model_validated": false,
+          "scientific_gold": false,
+          "status": "excluded"
+        },
+        {
+          "canonical_membership_id": null,
+          "correspondence": "cit",
+          "family_id": "stage64:owner-family:cit",
+          "id": "stage64:owner-decision:7b69d27be98d25573e66cb5b81dcd8aeb2d17b73ef75e81c8887a9a9b2316eaa",
+          "model_id": null,
+          "model_validated": false,
+          "scientific_gold": false,
+          "status": "eligible"
+        }
+      ],
+      "external_evidence": [
+        {
+          "accessed": "2026-12-02",
+          "summary": "TLFi traces citoyen to cité, with -ain later merged with -ien.",
+          "url": "https://www.cnrtl.fr/etymologie/citoyen"
+        },
+        {
+          "accessed": "2026-12-02",
+          "summary": "TLFi attests ciutat, ciptet, cité and the Latin origin civitas.",
+          "url": "https://www.cnrtl.fr/etymologie/cit%C3%A9"
+        }
+      ],
+      "from_family": "et11:family:civ",
+      "gloss": "гражданин",
+      "identity_aliases": [
+        {
+          "lexeme_id": "stage42:lexeme:%5B%22Wiktextract%22%2C%2298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%22%2C%22provided%20snapshot%2C%20date%20unknown%22%2C%22fr%22%2C%2273261%22%2C%22article%22%5D",
+          "prior_decision_id": "prior:[\"et11:family:civ\",null,\"et11:element:civ\",\"fr\",\"stage42:lexeme:%5B%22Wiktextract%22%2C%2298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%22%2C%22provided%20snapshot%2C%20date%20unknown%22%2C%22fr%22%2C%2273261%22%2C%22article%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522fr%2522%252C%252273261%2522%252C%2522article%2522%255D%22%2C%22sense%3A0%22%5D\",\"civ\"]",
+          "scope": "same pinned dictionary article and reading; not general lexical identity merge",
+          "sense_id": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%252298bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da%2522%252C%2522provided%2520snapshot%252C%2520date%2520unknown%2522%252C%2522fr%2522%252C%252273261%2522%252C%2522article%2522%255D%22%2C%22sense%3A0%22%5D"
+        }
+      ],
+      "language": "fr",
+      "lexeme_id": "et11:lexeme:2690",
+      "model_state": "pending_independent_model_verification",
+      "normative_thresholds_not_applied": true,
+      "reading": {
+        "edition": "ru",
+        "etymology_links": [
+          [
+            "cité",
+            "cité"
+          ],
+          [
+            "лат.",
+            "латинский язык"
+          ],
+          [
+            "civitas",
+            "civitas#Латинский"
+          ],
+          [
+            "гражданство",
+            "гражданство"
+          ],
+          [
+            "сообщество",
+            "сообщество"
+          ],
+          [
+            "город",
+            "город"
+          ],
+          [
+            "civis",
+            "civis"
+          ],
+          [
+            "гражданин",
+            "гражданин"
+          ],
+          [
+            "праиндоевр.",
+            "праиндоевропейский язык"
+          ],
+          [
+            "лежать",
+            "лежать"
+          ]
+        ],
+        "etymology_texts": [
+          "Происходит от cité \"город\" < лат. civitas «гражданство; сообщество; город», далее из civis «гражданин» (восходит к праиндоевр. *kei- «лежать»). Франц. cité — впервые около 1100 г., форма ciutat — с середины X века."
+        ],
+        "gloss": "гражданин",
+        "language": "fr",
+        "line": 73261,
+        "line_without_eol_sha256": "1310ce17c0ad47d73acf4f96bb000efbfbdadfce1d6b3893856763e3b26d0569",
+        "pos": "noun",
+        "raw_sha256": "d22b48ccaaab0728a6ce1b25db6f089ea20ce62a7b7ea6a5887b0135c19e4f20",
+        "slot": 0,
+        "word": "citoyen"
+      },
+      "sense_id": "et11:sense:2690",
+      "split": "development",
+      "to_family": "stage64:owner-family:cit",
+      "word": "citoyen"
+    },
+    {
+      "archival_model_id": null,
+      "archival_role": null,
+      "archive_membership_id": null,
+      "authority": "owner_explicit",
+      "decisions": [
+        {
+          "canonical_membership_id": null,
+          "correspondence": "dan",
+          "family_id": "et11:family:dent",
+          "id": "stage64:owner-decision:e7a552828c6c3fa7a02fc1ed1785aedcbbff17c36eb633a15e82c152e4a2e7c4",
+          "model_id": null,
+          "model_validated": false,
+          "scientific_gold": false,
+          "status": "eligible"
+        }
+      ],
+      "external_evidence": [],
+      "from_family": "et11:family:dent",
+      "gloss": "der Löwenzahn",
+      "identity_aliases": [
+        {
+          "lexeme_id": "stage42:lexeme:%5B%22Wiktextract%22%2C%223405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe%22%2C%22German%20extraction%3B%20dump%20date%20unknown%22%2C%22en%22%2C%22243256%22%2C%22article%22%5D",
+          "prior_decision_id": "prior:[\"et11:family:dent\",null,\"et11:element:dent\",\"en\",\"stage42:lexeme:%5B%22Wiktextract%22%2C%223405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe%22%2C%22German%20extraction%3B%20dump%20date%20unknown%22%2C%22en%22%2C%22243256%22%2C%22article%22%5D\",\"stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%25223405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe%2522%252C%2522German%2520extraction%253B%2520dump%2520date%2520unknown%2522%252C%2522en%2522%252C%2522243256%2522%252C%2522article%2522%255D%22%2C%22sense%3A0%22%5D\",\"dent\"]",
+          "scope": "same pinned dictionary article and reading; not general lexical identity merge",
+          "sense_id": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%25223405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe%2522%252C%2522German%2520extraction%253B%2520dump%2520date%2520unknown%2522%252C%2522en%2522%252C%2522243256%2522%252C%2522article%2522%255D%22%2C%22sense%3A0%22%5D"
+        }
+      ],
+      "language": "en",
+      "lexeme_id": "stage42:lexeme:%5B%22Wiktextract%22%2C%223405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe%22%2C%22German%20extraction%3B%20dump%20date%20unknown%22%2C%22en%22%2C%22243256%22%2C%22article%22%5D",
+      "model_state": "pending_independent_model_verification",
+      "normative_thresholds_not_applied": true,
+      "reading": {
+        "edition": "de",
+        "etymology_links": [
+          [
+            "dēns leōnis",
+            "dens leonis#dens leonis (Latein)"
+          ],
+          [
+            "diente de león",
+            "diente de león#diente de león (Spanisch)"
+          ],
+          [
+            "dente di leone",
+            "dente di leone#dente di leone (Italienisch)"
+          ],
+          [
+            "dente-de-leão",
+            "dente-de-leão#dente-de-leão (Portugiesisch)"
+          ],
+          [
+            "Löwenzahn",
+            "Löwenzahn"
+          ]
+        ],
+        "etymology_texts": [
+          "belegt seit dem frühen 15. Jahrhundert, von mittelfranzösisch dent de lion, wörtlich „Zahn des Löwen“, dies übersetzt von dem mittellateinischen dēns leōnis ^(→ la), wörtlich „Zahn des Löwen“, nach der gezackten Form der Blätter.",
+          "vergleiche spanisch diente de león ^(→ es), italienisch dente di leone ^(→ it), portugiesisch dente-de-leão ^(→ pt) und deutsch Löwenzahn"
+        ],
+        "gloss": "der Löwenzahn",
+        "language": "en",
+        "line": 243256,
+        "line_without_eol_sha256": "967f9ab44e8f4ef20ef6e375412af28d42ae6e525887528e5edf4db466dfe0d0",
+        "pos": "noun",
+        "raw_sha256": "4ac62dcae0851ff8d5fa0a46779078cfb69babd82a2b5628e5a37228e3dee3ae",
+        "slot": 0,
+        "word": "dandelion"
+      },
+      "sense_id": "stage42:sense:%5B%22stage42%3Alexeme%3A%255B%2522Wiktextract%2522%252C%25223405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe%2522%252C%2522German%2520extraction%253B%2520dump%2520date%2520unknown%2522%252C%2522en%2522%252C%2522243256%2522%252C%2522article%2522%255D%22%2C%22sense%3A0%22%5D",
+      "split": "prior_development_review",
+      "to_family": "et11:family:dent",
+      "word": "dandelion"
+    },
+    {
+      "archival_model_id": "et11:model:f6d05d6c49392299dba89481778b0969d432882c7c38d4d0937fbc5862b33e5f",
+      "archival_role": "representative",
+      "archive_membership_id": "et11:membership:10119",
+      "authority": "owner_explicit",
+      "decisions": [
+        {
+          "canonical_membership_id": null,
+          "correspondence": "рот",
+          "family_id": "et11:family:rup",
+          "id": "stage64:owner-decision:0763dd0e8d2e01ac29d8a1bc5cb1f50cbe9f1a4fbceb46d53caa2587774ca0ae",
+          "model_id": "et11:model:f6d05d6c49392299dba89481778b0969d432882c7c38d4d0937fbc5862b33e5f",
+          "model_validated": false,
+          "scientific_gold": false,
+          "status": "eligible"
+        }
+      ],
+      "external_evidence": [
+        {
+          "accessed": "2026-12-02",
+          "summary": "Treccani derives bancarotta from banca rotta.",
+          "url": "https://www.treccani.it/vocabolario/bancarotta/"
+        },
+        {
+          "accessed": "2026-12-02",
+          "summary": "Treccani identifies rotto as a participle of rompere and Latin ruptus, participle of rumpere.",
+          "url": "https://www.treccani.it/vocabolario/rotto/"
+        }
+      ],
+      "from_family": "et11:family:rup",
+      "gloss": "юр., экон. неплатёжеспособность физического или юридического лица",
+      "identity_aliases": [],
+      "language": "ru",
+      "lexeme_id": "et11:lexeme:10119",
+      "model_state": "pending_independent_model_verification",
+      "normative_thresholds_not_applied": true,
+      "reading": {
+        "edition": "ru",
+        "etymology_links": [
+          [
+            "банкрот",
+            "банкрот"
+          ],
+          [
+            "итал.",
+            "итальянский язык"
+          ],
+          [
+            "banca rotta",
+            "banca rotta#Итальянский"
+          ]
+        ],
+        "etymology_texts": [
+          "Происходит от сущ. банкрот, далее от итал. banca rotta (bancarotta) «банкротство» (букв. «сломанная скамья»). Русск. банкрот заимств. через нем. Bankrott. Использованы данные Толкового словаря русского языка с включением сведений о происхождении слов (2007). См. Список литературы."
+        ],
+        "gloss": "юр., экон. неплатёжеспособность физического или юридического лица",
+        "language": "ru",
+        "line": 268734,
+        "line_without_eol_sha256": "12d76fe253dd6ceaae746f704a193e167647e77f87c6d478fa486f6dbf603b7a",
+        "pos": "noun",
+        "raw_sha256": "d7e73e6dcaa85f6b38a4f9ba2bf00448ce3694d157d35011a2f91963f34abff8",
+        "slot": 0,
+        "word": "банкротство"
+      },
+      "sense_id": "et11:sense:10119",
+      "split": "development",
+      "to_family": "et11:family:rup",
+      "word": "банкротство"
+    },
+    {
+      "archival_model_id": "et11:model:c8d5f5e381e563bcf07c40181fbe88d4ffa53da65f432eaf380e082294c4ae41",
+      "archival_role": "representative",
+      "archive_membership_id": "et11:membership:3212",
+      "authority": "owner_explicit",
+      "decisions": [
+        {
+          "canonical_membership_id": null,
+          "correspondence": "croiss",
+          "family_id": "et11:family:cresc",
+          "id": "stage64:owner-decision:bf47afffd2f85a98b388f3c774b6109ff524741c6965a6763c6f5893138b93c6",
+          "model_id": null,
+          "model_validated": false,
+          "scientific_gold": false,
+          "status": "excluded"
+        }
+      ],
+      "external_evidence": [
+        {
+          "accessed": "2026-12-02",
+          "summary": "TLFi identifies croissant as a substantivized present participle of croître.",
+          "url": "https://www.cnrtl.fr/etymologie/croissant/nom"
+        },
+        {
+          "accessed": "2026-12-02",
+          "summary": "TLFi derives croître from Latin crescere.",
+          "url": "https://www.cnrtl.fr/etymologie/cro%C3%AEtre"
+        }
+      ],
+      "from_family": "et11:family:cresc",
+      "gloss": "ein süßes oder herzhaftes Gebäck aus Blätterteig in Form eines Horns",
+      "identity_aliases": [],
+      "language": "de",
+      "lexeme_id": "et11:lexeme:3212",
+      "model_state": "excluded",
+      "normative_thresholds_not_applied": true,
+      "reading": {
+        "edition": "de",
+        "etymology_links": [
+          [
+            "französisch",
+            "französisch"
+          ],
+          [
+            "croissant",
+            "croissant#croissant (Französisch)"
+          ]
+        ],
+        "etymology_texts": [
+          "von gleichbedeutend französisch croissant ^(→ fr) entlehnt"
+        ],
+        "gloss": "ein süßes oder herzhaftes Gebäck aus Blätterteig in Form eines Horns",
+        "language": "de",
+        "line": 153072,
+        "line_without_eol_sha256": "a85478ab65f529b2e3ae7858b5f9a274c358b51383d4e19eacc5dbcbef56deb5",
+        "pos": "noun",
+        "raw_sha256": "c917a8ff5529a91df7a9374e420d824869eb913693e149768d137755584a202f",
+        "slot": 0,
+        "word": "Croissant"
+      },
+      "sense_id": "et11:sense:3212",
+      "split": "development",
+      "to_family": null,
+      "word": "Croissant"
+    },
+    {
+      "archival_model_id": "et11:model:f93c50b5b39f1574cbf8f6b76ee3749a3691a4c393db921e56a4c938beced186",
+      "archival_role": "representative",
+      "archive_membership_id": "et11:membership:6008",
+      "authority": "owner_explicit",
+      "decisions": [
+        {
+          "canonical_membership_id": null,
+          "correspondence": "liver",
+          "family_id": "et11:family:liber",
+          "id": "stage64:owner-decision:afb5ab85e744685d8ffea578da340999c86c74fa2065995f6a638be4a596a323",
+          "model_id": "et11:model:f93c50b5b39f1574cbf8f6b76ee3749a3691a4c393db921e56a4c938beced186",
+          "model_validated": false,
+          "scientific_gold": false,
+          "status": "eligible"
+        }
+      ],
+      "external_evidence": [],
+      "from_family": "et11:family:liber",
+      "gloss": "вручать, передавать, отдавать",
+      "identity_aliases": [],
+      "language": "en",
+      "lexeme_id": "et11:lexeme:6008",
+      "model_state": "pending_independent_model_verification",
+      "normative_thresholds_not_applied": true,
+      "reading": {
+        "edition": "ru",
+        "etymology_links": [],
+        "etymology_texts": [
+          "Около 1200 г., deliveren «спасать, выручать, освобождать, вызволять», из старофранцузского delivrer — «освобождать; удалять; спасать, сохранять; передавать (товары)», также использовавшегося в отношении родов; из позднелатинского deliberare, от de- «прочь, от» + латинского liberare «освобождать», от liber «свободный, неограниченный, беспрепятственный». Значение «принимать роды (у женщины)» появилось в английском языке около 1300 г. Значение «передавать, отдавать, уступать, вручать» зафиксировано в английском языке примерно с 1300 г., что противоречит его первоначальному этимологическому смыслу. Значение «направлять, наносить (удар), бросать, метать» появляется около 1400 г.\nИспользованы данные Online Etymology Dictionary."
+        ],
+        "gloss": "вручать, передавать, отдавать",
+        "language": "en",
+        "line": 691242,
+        "line_without_eol_sha256": "a438be8731972eab1b36e83874e4669e1ae50e2c23aacf128305803e33cedc11",
+        "pos": "verb",
+        "raw_sha256": "d706061272c14e04c95960db88261e6aeedafd6cc90872c7afa8fb773f0cafa0",
+        "slot": 1,
+        "word": "deliver"
+      },
+      "sense_id": "et11:sense:6008",
+      "split": "development",
+      "to_family": "et11:family:liber",
+      "word": "deliver"
+    },
+    {
+      "archival_model_id": "et11:model:f6ea74bc0842f59334b1bbec58955f2fc6427e342a76d2862589ff003df085fa",
+      "archival_role": "member",
+      "archive_membership_id": "et11:membership:1734",
+      "authority": "owner_explicit",
+      "decisions": [
+        {
+          "canonical_membership_id": null,
+          "correspondence": "altru",
+          "family_id": "et11:family:alter",
+          "id": "stage64:owner-decision:054e4e222c0e1c72190b16c0074a7cab8957adc83e06b09c5ea6a71e4e48ed0e",
+          "model_id": "et11:model:f6ea74bc0842f59334b1bbec58955f2fc6427e342a76d2862589ff003df085fa",
+          "model_validated": false,
+          "scientific_gold": false,
+          "status": "eligible"
+        }
+      ],
+      "external_evidence": [
+        {
+          "accessed": "2026-12-02",
+          "summary": "TLFi explains the formation of altruisme via autrui with the Latin etymon alter.",
+          "url": "https://www.cnrtl.fr/etymologie/altruisme"
+        },
+        {
+          "accessed": "2026-12-02",
+          "summary": "TLFi derives altruiste from altruisme using -iste.",
+          "url": "https://www.cnrtl.fr/definition/altruiste?referer=www.cuteslator.com"
+        }
+      ],
+      "from_family": "et11:family:alter",
+      "gloss": "gehoben: auf dem Altruismus beruhend",
+      "identity_aliases": [],
+      "language": "de",
+      "lexeme_id": "et11:lexeme:1734",
+      "model_state": "pending_independent_model_verification",
+      "normative_thresholds_not_applied": true,
+      "reading": {
+        "edition": "de",
+        "etymology_links": [
+          [
+            "altruiste",
+            "altruiste#altruiste (Französisch)"
+          ],
+          [
+            "Lateinisch",
+            "Lateinisch"
+          ],
+          [
+            "Ableitung",
+            "Ableitung"
+          ],
+          [
+            "Altruist",
+            "Altruist"
+          ],
+          [
+            "Derivatem",
+            "Derivatem"
+          ],
+          [
+            "Ableitungsmorphem",
+            "Ableitungsmorphem"
+          ],
+          [
+            "-isch",
+            "-isch"
+          ]
+        ],
+        "etymology_texts": [
+          "im 19. Jahrhundert über das französische altruiste ^(→ fr) aus dem Lateinischen entlehnt; Ableitung zu Altruist mit dem Derivatem (Ableitungsmorphem) -isch"
+        ],
+        "gloss": "gehoben: auf dem Altruismus beruhend",
+        "language": "de",
+        "line": 5812,
+        "line_without_eol_sha256": "a1440fd085fa98249e7d34a1f47b9311464999a73eb2cf3dd1bbf90ff087e711",
+        "pos": "adj",
+        "raw_sha256": "9163529fdfca429e08d019be6ebb31028f6f5d12d2caa453afaaa6aed0e0887d",
+        "slot": 0,
+        "word": "altruistisch"
+      },
+      "sense_id": "et11:sense:1734",
+      "split": "development",
+      "to_family": "et11:family:alter",
+      "word": "altruistisch"
+    },
+    {
+      "archival_model_id": "et11:model:4e0a60e542be0552982b9d8a921f390e2be4cd3df8439f1f51cf640be497d4d2",
+      "archival_role": "representative",
+      "archive_membership_id": "et11:membership:3416",
+      "authority": "owner_explicit",
+      "decisions": [
+        {
+          "canonical_membership_id": null,
+          "correspondence": "don",
+          "family_id": "et11:family:da",
+          "id": "stage64:owner-decision:f0fe13fa63ff7d2c111108e5f22f79c8d7ec2e0b6f4fcb8e3c6fe1f5e1e2cdc5",
+          "model_id": null,
+          "model_validated": false,
+          "scientific_gold": false,
+          "status": "excluded"
+        },
+        {
+          "canonical_membership_id": null,
+          "correspondence": "don",
+          "family_id": "stage64:owner-family:don",
+          "id": "stage64:owner-decision:2137e41e7bd98f6795c5222e5a9bd2ea2be978f55afbf555b6d75c2f4cb03362",
+          "model_id": null,
+          "model_validated": false,
+          "scientific_gold": false,
+          "status": "eligible"
+        }
+      ],
+      "external_evidence": [
+        {
+          "accessed": "2026-12-02",
+          "summary": "Latin donator, donor.",
+          "url": "https://logeion.org/donator"
+        },
+        {
+          "accessed": "2026-12-02",
+          "summary": "Lewis and Short documents dōno, related to donum.",
+          "url": "https://cld.bbaw.de/lemma/lat/dono"
+        }
+      ],
+      "from_family": "et11:family:da",
+      "gloss": "Person/Organisation, die Mittel zur Unterstützung für jemand/etwas zur Verfügung stellt",
+      "identity_aliases": [],
+      "language": "de",
+      "lexeme_id": "et11:lexeme:3416",
+      "model_state": "pending_independent_model_verification",
+      "normative_thresholds_not_applied": true,
+      "reading": {
+        "edition": "de",
+        "etymology_links": [
+          [
+            "donātor",
+            "donator#donator (Latein)"
+          ]
+        ],
+        "etymology_texts": [
+          "von lateinisch donātor ^(→ la) „Geber“ entlehnt"
+        ],
+        "gloss": "Person/Organisation, die Mittel zur Unterstützung für jemand/etwas zur Verfügung stellt",
+        "language": "de",
+        "line": 1062476,
+        "line_without_eol_sha256": "fdd06d6f0bd625661db12e81b842957d9ebc5349b28824b0c39097120ce9f6b8",
+        "pos": "noun",
+        "raw_sha256": "f65346c4fa4f2c52e916234c84eadcfc2a4a04271774d6ba6d7452703d8060cd",
+        "slot": 0,
+        "word": "Donator"
+      },
+      "sense_id": "et11:sense:3416",
+      "split": "development",
+      "to_family": "stage64:owner-family:don",
+      "word": "Donator"
+    },
+    {
+      "archival_model_id": "et11:model:dffa2404cf096350d5805734abf64997f5c02bd3c1171c690c86f35184934c1e",
+      "archival_role": "member",
+      "archive_membership_id": "et11:membership:3424",
+      "authority": "owner_explicit",
+      "decisions": [
+        {
+          "canonical_membership_id": null,
+          "correspondence": "don",
+          "family_id": "et11:family:da",
+          "id": "stage64:owner-decision:38b6663cfa2f034d69949522fd9063f44af46cbeb729ebc1a00135de6a78b320",
+          "model_id": null,
+          "model_validated": false,
+          "scientific_gold": false,
+          "status": "excluded"
+        },
+        {
+          "canonical_membership_id": null,
+          "correspondence": "don",
+          "family_id": "stage64:owner-family:don",
+          "id": "stage64:owner-decision:31914beada44cf1896708c6d8f6603a0bae3447ed2f11c8c853a278df1194911",
+          "model_id": null,
+          "model_validated": false,
+          "scientific_gold": false,
+          "status": "eligible"
+        }
+      ],
+      "external_evidence": [
+        {
+          "accessed": "2026-12-02",
+          "summary": "TLFi derives French donation from Latin donatio.",
+          "url": "https://www.cnrtl.fr/etymologie/donation"
+        },
+        {
+          "accessed": "2026-12-02",
+          "summary": "Lewis and Short derives donatio from dono.",
+          "url": "https://alatius.com/ls/index.php?l=donatio"
+        }
+      ],
+      "from_family": "et11:family:da",
+      "gloss": "дар, подарок, подношение, дарение; пожертвование",
+      "identity_aliases": [],
+      "language": "fr",
+      "lexeme_id": "et11:lexeme:3424",
+      "model_state": "pending_independent_model_verification",
+      "normative_thresholds_not_applied": true,
+      "reading": {
+        "edition": "ru",
+        "etymology_links": [
+          [
+            "лат.",
+            "латинский язык"
+          ],
+          [
+            "donātio",
+            "donatio#Латинский"
+          ],
+          [
+            "дарение",
+            "дарение"
+          ],
+          [
+            "приношение",
+            "приношение"
+          ],
+          [
+            "дар",
+            "дар"
+          ],
+          [
+            "dōnāre",
+            "dono#Латинский"
+          ],
+          [
+            "дарить",
+            "дарить"
+          ],
+          [
+            "dōnum",
+            "donum#Латинский"
+          ],
+          [
+            "дар",
+            "дар"
+          ],
+          [
+            "подарок",
+            "подарок"
+          ],
+          [
+            "жертвоприношение",
+            "жертвоприношение"
+          ],
+          [
+            "праиндоевр.",
+            "праиндоевропейский язык"
+          ],
+          [
+            "дар",
+            "дар"
+          ]
+        ],
+        "etymology_texts": [
+          "Происходит от лат. donātio «дарение, приношение в дар», далее из dōnāre «дарить», из dōnum «дар, подарок; жертвоприношение», восходит к праиндоевр. *donum «дар»."
+        ],
+        "gloss": "дар, подарок, подношение, дарение; пожертвование",
+        "language": "fr",
+        "line": 39440,
+        "line_without_eol_sha256": "96d5fb0d1eb64b9f2771fcbd73fc4b0c9393839c5345eb337302e0fbaa27c871",
+        "pos": "noun",
+        "raw_sha256": "fc1a67b0f2ef0bad65c5e492f5724537620e2a314729d57f21fef4d05baf8d69",
+        "slot": 0,
+        "word": "donation"
+      },
+      "sense_id": "et11:sense:3424",
+      "split": "development",
+      "to_family": "stage64:owner-family:don",
+      "word": "donation"
+    }
+  ],
+  "families": [
+    {
+      "element_id": "stage64:owner-element:just",
+      "form": "just",
+      "historical_anchor": "la:iustus",
+      "id": "stage64:owner-family:just",
+      "linked_family": "jur",
+      "linked_family_id": "et11:family:jur",
+      "meaning_hint": "справедливый",
+      "normative_acceptance": "not_assessed",
+      "not_a_new_gold_family": true,
+      "status": "owner_authorized_family_scope"
+    },
+    {
+      "element_id": "stage64:owner-element:cit",
+      "form": "cit",
+      "historical_anchor": "fr:cité",
+      "id": "stage64:owner-family:cit",
+      "linked_family": "civ",
+      "linked_family_id": "et11:family:civ",
+      "meaning_hint": null,
+      "normative_acceptance": "not_assessed",
+      "not_a_new_gold_family": true,
+      "status": "owner_authorized_family_scope"
+    },
+    {
+      "element_id": "stage64:owner-element:don",
+      "form": "don",
+      "historical_anchor": "la:donare",
+      "id": "stage64:owner-family:don",
+      "linked_family": "da",
+      "linked_family_id": "et11:family:da",
+      "meaning_hint": "дарить",
+      "normative_acceptance": "not_assessed",
+      "not_a_new_gold_family": true,
+      "status": "owner_authorized_family_scope"
+    }
+  ],
+  "input_pins": {
+    "catalog": "328e40fe01297e9b4341af3edf465f5848352aea990884edd384b6dfbee6ccef",
+    "reference": "8bac5bd17fe1ad3e8d7fd7fc6c0b63c99605c871ca771651a1280d2b2f00e5b1",
+    "retrieval_archive": "b0217e417edad87ef61268b5738abd44dce10c10eefb077bb79335b4e34fdc54"
+  },
+  "policy": "etymological relation plus nondeformation; semantic association separate; variants of base lexical word do not form derivative models",
+  "previous_freeze_unchanged": true,
+  "prior_locator_hash_mismatches": [],
+  "production_changed": false,
+  "reference_changed": false,
+  "schema": "stage64-owner-final-overlay/1",
+  "scientific_acceptance": false
+}

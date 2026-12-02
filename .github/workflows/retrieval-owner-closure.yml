@@ -1,0 +1,35 @@
+name: Stage 6.4 owner-scope closure audit
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - 'associativvordes/retrieval-optimization/closure-6.4/**'
+      - '.github/workflows/retrieval-owner-closure.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile experimental scripts and verify receipts and cache fixture
+        working-directory: associativvordes/retrieval-optimization/closure-6.4
+        run: |
+          python -m compileall -q .
+          python -m unittest -v test_owner_scope test_closure_receipts
+      - name: Clarify audit scope
+        run: echo 'Receipt and cache fixture audit; full locked-source data validation local. No independent linguistic acceptance claimed.'
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm test

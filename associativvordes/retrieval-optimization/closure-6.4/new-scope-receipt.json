@@ -1,0 +1,127 @@
+{
+  "schema": "stage64-owner-scope-search/1",
+  "source_pins": {
+    "Interal_locked_etymdb_vasmer.zip": "fcda8ff632489b1554e75500287b534b478d050f4aab27c5d77c06869afdf518",
+    "Interal_locked_de.zip": "1cd22c632dbbb96742fa1e93370eb5717bb6c04acf0c63bde93693e5fba805b6",
+    "Interal_locked_ru.zip": "40d3760fca829ffbb94367a24372c89646295fa12fcc48263ac9e798052eb705",
+    "GLeMM-2.0-39502017(4).zip": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40"
+  },
+  "queries": {
+    "just": "stage64:owner-family:just",
+    "cit": "stage64:owner-family:cit",
+    "don": "stage64:owner-family:don"
+  },
+  "source_rows": {
+    "de": 1344153,
+    "ru": 2737018,
+    "glemm": 2802615,
+    "native": 1885106
+  },
+  "pairs": 18438,
+  "by_query_language": [
+    [
+      "stage64:owner-family:cit",
+      "de",
+      487
+    ],
+    [
+      "stage64:owner-family:cit",
+      "en",
+      3294
+    ],
+    [
+      "stage64:owner-family:cit",
+      "es",
+      191
+    ],
+    [
+      "stage64:owner-family:cit",
+      "fr",
+      527
+    ],
+    [
+      "stage64:owner-family:cit",
+      "it",
+      477
+    ],
+    [
+      "stage64:owner-family:cit",
+      "ru",
+      1835
+    ],
+    [
+      "stage64:owner-family:don",
+      "de",
+      1939
+    ],
+    [
+      "stage64:owner-family:don",
+      "en",
+      3006
+    ],
+    [
+      "stage64:owner-family:don",
+      "es",
+      256
+    ],
+    [
+      "stage64:owner-family:don",
+      "fr",
+      570
+    ],
+    [
+      "stage64:owner-family:don",
+      "it",
+      326
+    ],
+    [
+      "stage64:owner-family:don",
+      "ru",
+      2964
+    ],
+    [
+      "stage64:owner-family:just",
+      "de",
+      414
+    ],
+    [
+      "stage64:owner-family:just",
+      "en",
+      709
+    ],
+    [
+      "stage64:owner-family:just",
+      "es",
+      89
+    ],
+    [
+      "stage64:owner-family:just",
+      "fr",
+      129
+    ],
+    [
+      "stage64:owner-family:just",
+      "it",
+      137
+    ],
+    [
+      "stage64:owner-family:just",
+      "ru",
+      1088
+    ]
+  ],
+  "evidence_events": {
+    "owner_exact": 5,
+    "formal": 12501,
+    "native_graph": 105,
+    "dictionary_etymology": 2261,
+    "dictionary_derived": 4174,
+    "glemm": 23600
+  },
+  "database_sha256": "c7d76d2ebd6ac514841cea682b5633e832b3a4e0113c868aa576dba493687602",
+  "evidence_sha256": "61bc92e744badce4a2995b1f1c1354a57b840c7fd3400f306c5899c6643ec485",
+  "path_sha256": "7282d8089bbddff68e05a00c3b80e2d58da52ea67589b240d129f02849655e1a",
+  "canonical_memberships_added": 0,
+  "production_changed": false,
+  "control_reused": false
+}

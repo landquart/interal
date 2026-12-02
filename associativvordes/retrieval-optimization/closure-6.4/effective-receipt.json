@@ -1,0 +1,53 @@
+{
+  "archival_model_states": {
+    "archival_model_unvalidated": 4358,
+    "archival_pool_empty_after_owner_scope": 3,
+    "prior_representative_removed_requires_reselection": 1
+  },
+  "archival_models": 4362,
+  "archival_rows": 13240,
+  "archive_role_states": {
+    "base_classification_only": 492,
+    "derivative_working_only": 8229,
+    "owner_scope_excluded_or_transferred": 6,
+    "owner_scope_retained": 4,
+    "role_unresolved": 4509
+  },
+  "base_forms": 492,
+  "blockers": [
+    "Unresolved documentary membership evidence; no complete normative register.",
+    "Archival model assignments and frequency leaders are not independently validated; all pools remain open.",
+    "No independent sealed labeled test and no validated negative frame; cannot compute membership precision/recall/F1."
+  ],
+  "database_bytes": 690176000,
+  "database_sha256": "1e181dcbdbcc44c9ce93b30c4d254d35b47bdfc46d346dcf6905f009688ecf6a",
+  "effective_decisions": {
+    "eligible": 137,
+    "excluded": 84,
+    "unresolved": 11
+  },
+  "effective_pairs": 5484693,
+  "frequency_formula_max_abs_error": 4.263256414560601e-14,
+  "frequency_profiles": 12230,
+  "frequency_sense_certified": false,
+  "frequency_source_rows": 8250110,
+  "frequency_sources": 23,
+  "independent_test_available": false,
+  "new_scope_pairs": 18438,
+  "old_verified_component_open_pools": 42,
+  "original_pairs": 5466255,
+  "owner_confirmed_memberships": 10,
+  "owner_exclusions": 6,
+  "owner_model_proposal_counts": {
+    "documentary_proposal": 8,
+    "unresolved": 2
+  },
+  "prior_decisions_preserved": 219,
+  "production_changed": false,
+  "queries": 192,
+  "reference_changed": false,
+  "schema": "stage64-effective-owner-audit/1",
+  "sqlite_integrity": true,
+  "stage64_complete": false,
+  "superseded": 3
+}
