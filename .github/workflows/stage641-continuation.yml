@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: '3.12'
       - working-directory: associativvordes/retrieval-optimization/diagnostic-6.4.1/
-        run: python -m unittest -v test_diagnostic test_retained_bridge raw_replay.test_replay test_exact_archive_replay test_owner_correspondence test_provisional_review
+        run: python -m unittest -v test_diagnostic test_retained_bridge raw_replay.test_replay test_exact_archive_replay test_owner_correspondence test_provisional_review test_native_source_extensions
       - working-directory: associativvordes/retrieval-optimization/diagnostic-6.4.1/redo567
         run: |
           echo 'b5dab0b34de2816515d6519df1955889d21707c9f2fda8b3e03ae0510e20befc  verified.zip' | sha256sum -c

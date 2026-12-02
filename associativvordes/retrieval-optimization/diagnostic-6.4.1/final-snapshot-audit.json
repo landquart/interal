@@ -1,0 +1,137 @@
+{
+  "pins": {
+    "base.sqlite": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+    "chain.sqlite": "dfd6842ddac741f42910969fbb77e424d42fbf6e126afff22efa84c2dcdc2cce",
+    "glemm.sqlite": "f68be30b6a2e7b0cec18287702c124f020b57c7c6688d8b9d56cf3934971bc1f",
+    "frozen.jsonl.gz": "ead42bff3094f77529d55c0fab820ea92cd15b7cb5b248a99fbc00c2de19a3f6"
+  },
+  "integrity": {
+    "main": {
+      "integrity": [
+        "ok"
+      ],
+      "foreign_key_errors": 0
+    },
+    "chain": {
+      "integrity": [
+        "ok"
+      ],
+      "foreign_key_errors": 0
+    },
+    "glemm": {
+      "integrity": [
+        "ok"
+      ],
+      "foreign_key_errors": 0
+    }
+  },
+  "pair_counts": {
+    "proposal": 5466255,
+    "owner_proposal": 18438,
+    "chain.delta": 5698,
+    "glemm.delta": 8556
+  },
+  "pairs_disjoint": true,
+  "development_total": 7651,
+  "registered": 7108,
+  "by_language": {
+    "en": {
+      "total": 1595,
+      "hit": 1519,
+      "miss": 76,
+      "excluded_miss": 4
+    },
+    "it": {
+      "total": 1301,
+      "miss": 264,
+      "hit": 1037,
+      "excluded_miss": 2
+    },
+    "ru": {
+      "total": 789,
+      "hit": 723,
+      "miss": 66
+    },
+    "de": {
+      "total": 875,
+      "hit": 756,
+      "miss": 119,
+      "excluded_miss": 3
+    },
+    "fr": {
+      "total": 1249,
+      "hit": 1180,
+      "miss": 69,
+      "excluded_miss": 3,
+      "excluded_hit": 1
+    },
+    "es": {
+      "total": 1299,
+      "hit": 1093,
+      "miss": 206,
+      "excluded_miss": 1
+    }
+  },
+  "misses": 800,
+  "excluded": [
+    {
+      "id": "et11:membership:10708",
+      "hit": false
+    },
+    {
+      "id": "et11:membership:10709",
+      "hit": false
+    },
+    {
+      "id": "et11:membership:10729",
+      "hit": false
+    },
+    {
+      "id": "et11:membership:10730",
+      "hit": false
+    },
+    {
+      "id": "et11:membership:1100",
+      "hit": false
+    },
+    {
+      "id": "et11:membership:11992",
+      "hit": false
+    },
+    {
+      "id": "et11:membership:12014",
+      "hit": false
+    },
+    {
+      "id": "et11:membership:12029",
+      "hit": false
+    },
+    {
+      "id": "et11:membership:12033",
+      "hit": false
+    },
+    {
+      "id": "et11:membership:3212",
+      "hit": false
+    },
+    {
+      "id": "et11:membership:3416",
+      "hit": false
+    },
+    {
+      "id": "et11:membership:3424",
+      "hit": true
+    },
+    {
+      "id": "et11:membership:5740",
+      "hit": false
+    },
+    {
+      "id": "et11:membership:5772",
+      "hit": false
+    }
+  ],
+  "seconds": 14.434125317999985,
+  "independent_test_used": false,
+  "production_changed": false
+}

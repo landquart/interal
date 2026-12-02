@@ -1,0 +1,184 @@
+{
+  "candidate_pairs_by_method": {
+    "es/affix": 727,
+    "es/historical": 71,
+    "fr/compound": 1566,
+    "fr/derivative": 1635,
+    "fr/historical": 100,
+    "it/compound": 5,
+    "it/derivative": 146,
+    "it/historical": 49
+  },
+  "canonical_memberships_added": 0,
+  "editions": {
+    "es": {
+      "candidate_pairs": 798,
+      "newly_attested_exact_head_and_pos": [
+        "et11:membership:12788",
+        "et11:membership:305",
+        "et11:membership:4133"
+      ],
+      "outside_four_base_layers": 169,
+      "seconds": 36.381,
+      "source_lines": 1019825
+    },
+    "fr": {
+      "candidate_pairs": 3301,
+      "newly_attested_exact_head_and_pos": [
+        "et11:membership:10424",
+        "et11:membership:13120",
+        "et11:membership:1934"
+      ],
+      "outside_four_base_layers": 1808,
+      "seconds": 127.271,
+      "source_lines": 7497189
+    },
+    "it": {
+      "candidate_pairs": 200,
+      "newly_attested_exact_head_and_pos": [
+        "et11:membership:10947",
+        "et11:membership:5278"
+      ],
+      "outside_four_base_layers": 20,
+      "seconds": 17.913,
+      "source_lines": 805088
+    }
+  },
+  "excluded_spelling_overlaps_by_method": {},
+  "hits": {
+    "et11:membership:11808": [
+      {
+        "construction": "De contener",
+        "key": [
+          "es",
+          "contener"
+        ],
+        "language": "es",
+        "line": 71397,
+        "link": [
+          "contener",
+          "contener#Español"
+        ],
+        "link_slot": 0,
+        "method": "affix",
+        "pin": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+        "pos": "noun",
+        "query": "et11:element:ten",
+        "raw_sha256": "6adffb75a2e7d08f4e9653f43002e746aad924d57b25e5f7598ab62490a384d5",
+        "status": "candidate_only",
+        "word": "contenedor"
+      }
+    ],
+    "et11:membership:12790": [
+      {
+        "construction": "De voluntario",
+        "key": [
+          "es",
+          "voluntario"
+        ],
+        "language": "es",
+        "line": 994180,
+        "link": [
+          "voluntario",
+          "voluntario#Español"
+        ],
+        "link_slot": 0,
+        "method": "affix",
+        "pin": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+        "pos": "noun",
+        "query": "et11:element:vol",
+        "raw_sha256": "c9fa3e42b855681c74f4d1e80c691452c248dbd765ed3c13d58c84def3bc00d5",
+        "status": "candidate_only",
+        "word": "voluntarismo"
+      }
+    ],
+    "et11:membership:1340": [
+      {
+        "construction": "De purificar",
+        "key": [
+          "es",
+          "purificar"
+        ],
+        "language": "es",
+        "line": 998338,
+        "link": [
+          "purificar",
+          "purificar#Español"
+        ],
+        "link_slot": 0,
+        "method": "affix",
+        "pin": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+        "pos": "noun",
+        "query": "et11:element:fac",
+        "raw_sha256": "0461457a1c5f4e71200668dcf59280761dd9f8b4ee6b23056ed4391944983437",
+        "status": "candidate_only",
+        "word": "purificador"
+      }
+    ],
+    "et11:membership:6167": [
+      {
+        "construction": "Del latín locus",
+        "key": [
+          "la",
+          "locus"
+        ],
+        "language": "es",
+        "line": 21282,
+        "link": [
+          "locus",
+          "locus#Latín"
+        ],
+        "link_slot": 0,
+        "method": "historical",
+        "pin": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+        "pos": "noun",
+        "query": "et11:element:loc",
+        "raw_sha256": "d31d8415148750e6db2194c7a49754b3863fb8701fcd147ee5937ce4608505c1",
+        "status": "candidate_only",
+        "word": "locativo"
+      }
+    ],
+    "et11:membership:9679": [
+      {
+        "construction": "De purificar",
+        "key": [
+          "es",
+          "purificar"
+        ],
+        "language": "es",
+        "line": 998338,
+        "link": [
+          "purificar",
+          "purificar#Español"
+        ],
+        "link_slot": 0,
+        "method": "affix",
+        "pin": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+        "pos": "noun",
+        "query": "et11:element:pur",
+        "raw_sha256": "0461457a1c5f4e71200668dcf59280761dd9f8b4ee6b23056ed4391944983437",
+        "status": "candidate_only",
+        "word": "purificador"
+      }
+    ]
+  },
+  "independent_test_used": false,
+  "production_changed": false,
+  "remaining_matches_with_pos": 5,
+  "seed_table_sha256": "a2288ff624249cf6183fee61506c84816dc6bf0d619cf452f104920caaca8db4",
+  "sources": {
+    "es": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+    "fr": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+    "it": "075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80"
+  },
+  "status": "diagnostic_only",
+  "uncompressed_sha256": {
+    "es": "e579e0bc98e48e3cf969643ec4a724eaaac779355d4c1dcf6767b24eb5a026df",
+    "fr": "6bc8f0dd446a758de79b835165973652353642a4797a8d70703f266d5e5c7993",
+    "it": "d1c5e9e48e0ee0f77fd2843f6d4365bcf24034babbe593e7567841062b30cb4b"
+  },
+  "wrong_pos_remaining_overlaps_by_method": {
+    "es/affix": 3,
+    "es/historical": 1
+  }
+}

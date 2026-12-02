@@ -17,6 +17,7 @@ from owner_correspondence import bind_owner_pagn, load_owner_pagn
 from provisional_review import load_review
 from owner_exact_reading import load_owner_exact_readings
 from explicit_prose_overlay import attach_explicit_prose, load_explicit_prose
+from romance_native_overlay import attach_romance, load_romance
 
 
 def owner_scope_decisions(db):
@@ -33,7 +34,7 @@ def owner_scope_decisions(db):
 
 
 class FamilyLookup:
-    def __init__(self, snapshot, confirmed, candidates, edition=None, archived=None, decisions=(), article_local=None, supplementary=None, guarded=None, raw_replay=None, anchored=None, owner_correspondences=None, documentary_review=None, owner_exact_readings=None, explicit_prose=None):
+    def __init__(self, snapshot, confirmed, candidates, edition=None, archived=None, decisions=(), article_local=None, supplementary=None, guarded=None, raw_replay=None, anchored=None, owner_correspondences=None, documentary_review=None, owner_exact_readings=None, explicit_prose=None, romance_native=None):
         self.snapshot = snapshot
         self.article_local = article_local
         self.supplementary = supplementary
@@ -44,6 +45,7 @@ class FamilyLookup:
         self.documentary_review = documentary_review
         self.owner_exact_readings = owner_exact_readings
         self.explicit_prose = explicit_prose
+        self.romance_native = romance_native
         self.confirmed = defaultdict(list)
         for row in confirmed:
             key = row["family"], row["language"], row["word"]
@@ -133,7 +135,8 @@ class FamilyLookup:
         result = attach_guard(result, self.guarded, query, language, word)
         result = append_candidates(result, self.raw_replay, query, language, word)
         result = attach_anchored(result, self.anchored, query, language, word)
-        return attach_explicit_prose(result, self.explicit_prose, query, language, word)
+        result = attach_explicit_prose(result, self.explicit_prose, query, language, word)
+        return attach_romance(result, self.romance_native, query, language, word)
 
 
 if __name__ == "__main__":
@@ -149,6 +152,7 @@ if __name__ == "__main__":
     parser.add_argument("--raw-replay", type=Path, help="Expose full-source candidates from a verified replay output directory")
     parser.add_argument("--anchored-derivatives", type=Path, help="Expose full prior-scope candidate experiments")
     parser.add_argument("--explicit-prose", type=Path, help="Expose explicit native prose spelling candidates")
+    parser.add_argument("--romance-native", type=Path, help="Expose guarded native ES/IT/FR edition candidates")
     parser.add_argument("--lexeme-id")
     parser.add_argument("--sense-id")
     parser.add_argument("query")
@@ -175,6 +179,7 @@ if __name__ == "__main__":
     raw_replay = load_raw_replay(args.raw_replay) if args.raw_replay else None
     anchored = open_anchored(args.anchored_derivatives) if args.anchored_derivatives else None
     explicit = load_explicit_prose(args.explicit_prose) if args.explicit_prose else None
+    romance = load_romance(args.romance_native) if args.romance_native else None
     with open_snapshot(args.inputs) as db, confirmed.open(encoding="utf-8") as authority, \
          gzip.open(candidates, "rt", encoding="utf-8") as experimental:
         if args.reconciled_archives and args.without_archive:
@@ -184,6 +189,6 @@ if __name__ == "__main__":
         review = None if args.without_archive else load_review(Path(__file__).parent / "provisional-documentary-review.json", db)
         exact_readings = None if review is None else load_owner_exact_readings(
             Path(__file__).parent / "owner-exact-reading-decisions.json", review)
-        index = FamilyLookup(db, map(json.loads, authority), map(json.loads, experimental), edition, archived, owner_scope_decisions(db), article_local, supplementary, guarded, raw_replay, anchored, owner_index, review, exact_readings, explicit)
+        index = FamilyLookup(db, map(json.loads, authority), map(json.loads, experimental), edition, archived, owner_scope_decisions(db), article_local, supplementary, guarded, raw_replay, anchored, owner_index, review, exact_readings, explicit, romance)
         print(json.dumps(index.lookup(args.query, args.family, args.language, args.word, args.lexeme_id, args.sense_id),
                          ensure_ascii=False, indent=2))
