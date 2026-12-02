@@ -1,0 +1,33 @@
+name: Stage 6 retrieval optimization structural evidence
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - 'associativvordes/retrieval-optimization/structural-evidence.py'
+      - '.github/workflows/retrieval-structural.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/retrieval-optimization
+            associativvordes/scaling-stage-6.4
+      - name: Recover immutable source and native routes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api /repos/${{ github.repository }}/actions/artifacts/15508780363/zip > "$RUNNER_TEMP/source.zip"
+          gh api /repos/${{ github.repository }}/actions/artifacts/15554718659/zip > "$RUNNER_TEMP/native.zip"
+      - name: Replay structural evidence and preserve source witnesses
+        run: python associativvordes/retrieval-optimization/structural-evidence.py "$RUNNER_TEMP/source.zip" "$RUNNER_TEMP/native.zip" associativvordes/retrieval-optimization/query-seeds.json "$RUNNER_TEMP/structural"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retrieval-opt-structural-evidence
+          path: ${{ runner.temp }}/structural
+          retention-days: 90
