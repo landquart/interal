@@ -1,0 +1,314 @@
+{
+  "schema": "stage64-scoped-evidence-review/1",
+  "records": 1008,
+  "states": {
+    "unresolved|automated_triage_only": 982,
+    "eligible_proposal|assistant_scoped_documentary_review": 23,
+    "unresolved|assistant_scoped_documentary_review": 3
+  },
+  "remaining": {
+    "unresolved": 806,
+    "eligible_proposal": 10
+  },
+  "remaining_source_states": {
+    "morphology_only": 126,
+    "native_typed_ancestry": 83,
+    "etymology_scope_unresolved": 252,
+    "no_exact_carrier_in_pinned_sources": 247,
+    "carrier_no_path": 8,
+    "exact_reading_and_etymology": 99,
+    "casefold_only": 1
+  },
+  "individual_reviews": 26,
+  "examples": [
+    {
+      "id": "et11:membership:10115",
+      "family": "et11:family:rup",
+      "language": "ru",
+      "word": "коррумпированный",
+      "gloss": "проникнутый, пронизанный коррупцией; подкупленный, продажный (о должностных лицах, политических деятелях и т. п.)",
+      "status": "eligible_proposal",
+      "form": "rump",
+      "reason": "Derivative of коррумпировать; source repeats corrumpere ← cum + rumpere. Cyrillic румп retained.",
+      "retrieved_frozen": false
+    },
+    {
+      "id": "et11:membership:10118",
+      "family": "et11:family:rup",
+      "language": "ru",
+      "word": "коррумпировать",
+      "gloss": "книжн. подвергать (подвергнуть) коррупции; подкупать (подкупить) деньгами или иными материальными благами",
+      "status": "eligible_proposal",
+      "form": "rump",
+      "reason": "corrumpere ← cum + rumpere. rumpo paradigm explicitly contains rumpere and rupi. Cyrillic румп retains the documented stem.",
+      "retrieved_frozen": false
+    },
+    {
+      "id": "et11:membership:10835",
+      "family": "et11:family:solu",
+      "language": "de",
+      "word": "solvent",
+      "gloss": "zahlungsfähig",
+      "status": "eligible_proposal",
+      "form": "solv",
+      "reason": "Italian solvente ← solvens ← solvere; solvo paradigm gives solvere and solutum. Solv- is the verb stem.",
+      "retrieved_frozen": true
+    },
+    {
+      "id": "et11:membership:11443",
+      "family": "et11:family:tag",
+      "language": "de",
+      "word": "Tangente",
+      "gloss": "Gerade, die eine Kurve in einem Punkt berührt",
+      "status": "eligible_proposal",
+      "form": "tang",
+      "reason": "Tangente ← tangens ← tangere; tango article connects the verb to *tag-, tang- documented.",
+      "retrieved_frozen": true
+    },
+    {
+      "id": "et11:membership:11444",
+      "family": "et11:family:tag",
+      "language": "de",
+      "word": "tangential",
+      "gloss": "(als Gerade) eine Kurve in einem Punkt berührend",
+      "status": "eligible_proposal",
+      "form": "tang",
+      "reason": "Tangente + -ial explicitly documented; Tangente ← tangens ← tangere; tango article connects it to *tag-.",
+      "retrieved_frozen": true
+    },
+    {
+      "id": "et11:membership:11447",
+      "family": "et11:family:tag",
+      "language": "de",
+      "word": "taktil",
+      "gloss": "das Tasten, den Tastsinn betreffend",
+      "status": "eligible_proposal",
+      "form": "takt",
+      "reason": "tactilis ← tactum of tangere; tango connects to *tag- and documents the alternant; German k for c.",
+      "retrieved_frozen": true
+    },
+    {
+      "id": "et11:membership:11457",
+      "family": "et11:family:tag",
+      "language": "fr",
+      "word": "tact",
+      "gloss": "осязание",
+      "status": "eligible_proposal",
+      "form": "tact",
+      "reason": "tactus ← tangere ← *tag- explicitly documented; tact retained.",
+      "retrieved_frozen": true
+    },
+    {
+      "id": "et11:membership:11474",
+      "family": "et11:family:tag",
+      "language": "it",
+      "word": "tangente",
+      "gloss": "касающийся",
+      "status": "eligible_proposal",
+      "form": "tang",
+      "reason": "Adjective tangente ← present participle tangens ← tangere ← *tag-; tang retained.",
+      "retrieved_frozen": true
+    },
+    {
+      "id": "et11:membership:11488",
+      "family": "et11:family:tag",
+      "language": "ru",
+      "word": "тангенциальный",
+      "gloss": "геометр. направленный по касательной в выбранной точке к какой-либо выбранной кривой (плоскости), что-либо описывающей",
+      "status": "eligible_proposal",
+      "form": "tang",
+      "reason": "tangentialis ← tangens ← tangere ← *tag-; Cyrillic танг retains the documented stem.",
+      "retrieved_frozen": true
+    },
+    {
+      "id": "et11:membership:11490",
+      "family": "et11:family:tag",
+      "language": "ru",
+      "word": "тактильный",
+      "gloss": "физиол. связанный с ощущением прикосновения, механического воздействия на кожный покров",
+      "status": "eligible_proposal",
+      "form": "takt",
+      "reason": "tactilis ← tactus ← tangere ← *tag-; Cyrillic такт retains the documented stem.",
+      "retrieved_frozen": true
+    },
+    {
+      "id": "et11:membership:11491",
+      "family": "et11:family:tag",
+      "language": "ru",
+      "word": "такт",
+      "gloss": "муз. и отрезок музыкального или стихотворного произведения, начинающийся на сильную долю и заканчивающийся перед следующей сильной долей; элемент, единица метра",
+      "status": "eligible_proposal",
+      "form": "takt",
+      "reason": "Source explicitly traces musical такт via German Takt or French tact to tactus ← tangere ← *tag-; form retained. Vasmer attribution is not independent confirmation.",
+      "retrieved_frozen": true
+    },
+    {
+      "id": "et11:membership:11494",
+      "family": "et11:family:tag",
+      "language": "ru",
+      "word": "тактильность",
+      "gloss": "свойство по значению прилагательного тактильный; всё, что связано с ощущением прикосновения, механического воздействия на кожный покров",
+      "status": "eligible_proposal",
+      "form": "takt",
+      "reason": "Suffixal derivative of тактильный; source gives the whole tactilis ← tactus ← tangere ← *tag- chain.",
+      "retrieved_frozen": true
+    },
+    {
+      "id": "et11:membership:11742",
+      "family": "et11:family:tempor",
+      "language": "ru",
+      "word": "темп",
+      "gloss": "муз. абсолютная скорость исполнения музыкального произведения — частота следования счётных единиц метра",
+      "status": "eligible_proposal",
+      "form": "temp",
+      "reason": "Italian tempo ← tempus; tempus and temporis are forms of one lexeme; Cyrillic темп preserves temp.",
+      "retrieved_frozen": false
+    },
+    {
+      "id": "et11:membership:1215",
+      "family": "et11:family:fac",
+      "language": "de",
+      "word": "Manufaktur",
+      "gloss": "eine (historische) Produktionsstätte, in der gewerbliche Waren handwerklich in der Serie hergestellt werden, die Vorstufe zur Fabrik",
+      "status": "eligible_proposal",
+      "form": "fakt",
+      "reason": "manufactura ← manus + factura; factura explicitly from the supine stem fact- of facio. German fakt preserves fact via c/k spelling.",
+      "retrieved_frozen": true
+    },
+    {
+      "id": "et11:membership:3210",
+      "family": "et11:family:cresc",
+      "language": "de",
+      "word": "konkret",
+      "gloss": "sinnlich erfahrbar, anschaulich; wirklich; gegenständlich",
+      "status": "eligible_proposal",
+      "form": "kret",
+      "reason": "concretus ← concrescere ← cum + crescere. cresco and concresco paradigms document cretum and concretum; German kret retains cret with k.",
+      "retrieved_frozen": false
+    },
+    {
+      "id": "et11:membership:3213",
+      "family": "et11:family:cresc",
+      "language": "de",
+      "word": "konkretisieren",
+      "gloss": "in eine konkrete (oder konkretere) Form bringen; weniger abstrakt machen",
+      "status": "eligible_proposal",
+      "form": "kret",
+      "reason": "konkret + -isier explicitly stated; konkret ← concretus ← concrescere ← cum + crescere; cretum and concretum documented.",
+      "retrieved_frozen": false
+    },
+    {
+      "id": "et11:membership:4296",
+      "family": "et11:family:flex",
+      "language": "de",
+      "word": "reflektieren",
+      "gloss": "zurückwerfen, spiegeln",
+      "status": "eligible_proposal",
+      "form": "flekt",
+      "reason": "reflectere ← re- + flectere; flecto paradigm documents flexum. German flekt preserves flect with k.",
+      "retrieved_frozen": true
+    },
+    {
+      "id": "et11:membership:4297",
+      "family": "et11:family:flex",
+      "language": "de",
+      "word": "Reflektor",
+      "gloss": "Gerät / Material, das Strahlen zurückwirft oder bündelt",
+      "status": "unresolved",
+      "form": "flekt",
+      "reason": "Derivative of reflektieren explicitly stated; reflectere ← re- + flectere; flexum documented in the flecto paradigm. Exact gloss is not unique in reopened article; no positive proposal.",
+      "retrieved_frozen": false
+    },
+    {
+      "id": "et11:membership:4502",
+      "family": "et11:family:frag",
+      "language": "de",
+      "word": "Fraktion",
+      "gloss": "ein freiwilliger Zusammenschluss von Abgeordneten zur Durchsetzung ihrer politischen Interessen und Ziele in einem Parlament",
+      "status": "eligible_proposal",
+      "form": "frakt",
+      "reason": "French fraction ← fractio ← frangere, fractum explicitly stated. Fragmentum is also documented from frangere; German frakt preserves fract with k.",
+      "retrieved_frozen": false
+    },
+    {
+      "id": "et11:membership:495",
+      "family": "et11:family:scrib",
+      "language": "de",
+      "word": "Manuskript",
+      "gloss": "handschriftlich verfasstes Werk",
+      "status": "eligible_proposal",
+      "form": "skript",
+      "reason": "manuscriptum ← manū scrīptus; scribo has scriptum in its paradigm. German skript preserves script with k.",
+      "retrieved_frozen": false
+    },
+    {
+      "id": "et11:membership:5740",
+      "family": "et11:family:jur",
+      "language": "de",
+      "word": "Justiz",
+      "gloss": "rechtsprechende Gewalt",
+      "status": "unresolved",
+      "form": "just",
+      "reason": "iustitia ← iustus ← ius, with iuris documented. Exact boundary of just-/jus- in the national correspondence requires adjudication.",
+      "retrieved_frozen": false
+    },
+    {
+      "id": "et11:membership:5772",
+      "family": "et11:family:jur",
+      "language": "es",
+      "word": "justicia",
+      "gloss": "юстиция, правосудие",
+      "status": "unresolved",
+      "form": "just",
+      "reason": "Source confirms justitia ← justus ← ius, iuris in the paradigm. Exact boundary of just-/jus- requires adjudication.",
+      "retrieved_frozen": false
+    },
+    {
+      "id": "et11:membership:6141",
+      "family": "et11:family:loc",
+      "language": "de",
+      "word": "Allokation",
+      "gloss": "Zuweisung oder Verteilung finanzieller oder anderer Mittel",
+      "status": "eligible_proposal",
+      "form": "lok",
+      "reason": "allocatio ← ad + locare, loco explicitly derived from locus. German lok retains loc with k.",
+      "retrieved_frozen": false
+    },
+    {
+      "id": "et11:membership:6758",
+      "family": "et11:family:lumin",
+      "language": "ru",
+      "word": "люмен",
+      "gloss": "физ. единица измерения светового потока в СИ",
+      "status": "eligible_proposal",
+      "form": "liumen",
+      "reason": "lumen explicitly given, nominative lumen and genitive luminis in the same paradigm. Cyrillic люмен retains the nominative variant.",
+      "retrieved_frozen": false
+    },
+    {
+      "id": "et11:membership:6759",
+      "family": "et11:family:lumin",
+      "language": "ru",
+      "word": "люминофор",
+      "gloss": "физ. вещество, способное преобразовывать поглощаемую им энергию в световое излучение (люминесцировать)",
+      "status": "eligible_proposal",
+      "form": "liumin",
+      "reason": "The article gives lumen + phoreo; luminis documents lumin-. Cyrillic люмин retains the oblique stem.",
+      "retrieved_frozen": false
+    },
+    {
+      "id": "et11:membership:9967",
+      "family": "et11:family:reg",
+      "language": "de",
+      "word": "korrektiv",
+      "gloss": "bessernd, verbessernd",
+      "status": "eligible_proposal",
+      "form": "rekt",
+      "reason": "correctus ← corrigere ← cum + regere; correctum is documented; German rekt retains rect with k.",
+      "retrieved_frozen": true
+    }
+  ],
+  "new_canonical_memberships": 0,
+  "reference_changed": false,
+  "control_used_for_tuning": false
+}

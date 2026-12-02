@@ -1,0 +1,26 @@
+name: Stage 6.4 frozen retrieval audit
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - 'associativvordes/retrieval-optimization/final-6.4/**'
+      - '.github/workflows/retrieval-final-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile experimental scripts and verify receipts
+        working-directory: associativvordes/retrieval-optimization/final-6.4
+        run: |
+          python -m compileall -q .
+          python -m unittest -v test_final_receipts
+      - name: Clarify audit scope
+        run: echo 'Receipt and code audit only. Full locked sources and SQLite tested locally; independent linguistic acceptance not claimed.'

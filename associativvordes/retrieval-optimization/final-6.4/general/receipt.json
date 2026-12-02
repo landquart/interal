@@ -1,0 +1,79 @@
+{
+  "bytes": 118513664,
+  "candidate_pairs": 2518081,
+  "channel_pairs": {
+    "derived": 220875,
+    "dictionary_form": 961379,
+    "dictionary_seed": 9908,
+    "donor_form": 36677,
+    "glemm_exact": 5964,
+    "glemm_native": 89794,
+    "glemm_normalized": 7501,
+    "glemm_shared": 217733,
+    "legacy_v2": 15833,
+    "native_ancestor": 22774,
+    "native_edit1": 86617,
+    "native_graph": 6675,
+    "native_literal": 497835,
+    "paradigm_link": 14825,
+    "paradigm_native": 8091,
+    "paradigm_stem": 275049,
+    "ru_projection": 208386,
+    "typed_link": 7585,
+    "untyped_link": 436669,
+    "v5": 132364
+  },
+  "channels": {
+    "derived": 1024,
+    "dictionary_form": 64,
+    "dictionary_seed": 128,
+    "donor_form": 512,
+    "glemm_exact": 8192,
+    "glemm_native": 16384,
+    "glemm_normalized": 32768,
+    "glemm_shared": 65536,
+    "legacy_v2": 1,
+    "native_ancestor": 16,
+    "native_edit1": 32,
+    "native_graph": 8,
+    "native_literal": 4,
+    "paradigm_link": 262144,
+    "paradigm_native": 131072,
+    "paradigm_stem": 524288,
+    "ru_projection": 2048,
+    "typed_link": 256,
+    "untyped_link": 4096,
+    "v5": 2
+  },
+  "db_sha256": "2a094802fb580e2d30fa744840ce0727be5eaf0aa8ca67a03001348127d5951b",
+  "glemm_rows": 2802615,
+  "limitations": [
+    "V5 ancestor reanchor is not rerun here; retained separately in development v3, excluded from symmetric evaluation.",
+    "Source-native links and formal candidates are not membership proof."
+  ],
+  "paradigm_receipt_sha256": "195a229cc0fc7a22bc164b56f5ecb37171f638804253e1ff9ea4ef5829575e50",
+  "production_changed": false,
+  "query_count": 189,
+  "schema": "stage64-general-source-retrieval/1",
+  "scientific_acceptance": false,
+  "seconds": 187.3882548079996,
+  "source_counts": {
+    "de": {
+      "article_routes": 608550
+    },
+    "ru": {
+      "article_routes": 300722
+    }
+  },
+  "source_labels_opened": false,
+  "source_pins": {
+    "64_resume/paradigm/de.gz": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+    "64_resume/paradigm/ru.gz": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+    "64_resume/result/experimental-index.sqlite": "328e40fe01297e9b4341af3edf465f5848352aea990884edd384b6dfbee6ccef",
+    "64_resume/result/family-morphology64-v2.sqlite": "07c73c4848d2cc73b5d1b46637e7d0bcf137d7a3c3590498872a3418f4212d17",
+    "64_resume/result/family-routes64-v2.sqlite": "dad466e34c233168d143558782bd8702c07c3aa34c5fddc70104dac2c26aaf91",
+    "GLeMM-2.0-39502017(4).zip": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40",
+    "Interal_locked_etymdb_vasmer.zip": "fcda8ff632489b1554e75500287b534b478d050f4aab27c5d77c06869afdf518",
+    "Interal_v5_source_routes.zip": "0a69b6f6fb2e42d68cade5ec363f6b1eb2779084db8f7ca17435b437aa0793de"
+  }
+}

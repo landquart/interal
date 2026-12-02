@@ -1,0 +1,1060 @@
+{
+  "benchmark": {
+    "enumerated_pairs": 5258114,
+    "p50_ms": 0.4343,
+    "p95_ms": 10.6885,
+    "p99_ms": 71.8525,
+    "priority_counts": {
+      "1": 56803,
+      "2": 1029888,
+      "3": 4171423
+    },
+    "scope": "local full result enumeration, cached filesystem, no network",
+    "slots": 1134
+  },
+  "freeze_sha256": "10e39a98ad2a98d1bc659abced05a8f68b649348a835cea157849cacdc98a628",
+  "frequency": {
+    "distinct_spelling_profiles": 8596,
+    "max_formula_error": 2.842170943040401e-14,
+    "p50_ms": 0.0675,
+    "p95_ms": 0.1125,
+    "p99_ms": 0.182,
+    "sense_ipm_certified": false,
+    "unknown_source_coverage": {
+      "truncated": 1037,
+      "unknown": 3726
+    }
+  },
+  "independent_gold": false,
+  "old_decisions": {
+    "eligible": 127,
+    "excluded": 78,
+    "unresolved": 14
+  },
+  "owner_history": 2,
+  "production_changed": false,
+  "reference_sha256": "8bac5bd17fe1ad3e8d7fd7fc6c0b63c99605c871ca771651a1280d2b2f00e5b1",
+  "schema": "stage64-frozen-evaluation/1",
+  "seconds": 8.786857504999716,
+  "splits": {
+    "archive_quarantine": {
+      "all_memberships": 3757,
+      "archive_model_count": 0,
+      "archive_model_status": {},
+      "archived_representative_retrieval": {
+        "baseline": 0,
+        "retrieved": 0,
+        "symmetric": 0,
+        "total": 0
+      },
+      "by_family": {},
+      "by_language": {},
+      "counts": {
+        "baseline": 0,
+        "retrieved": 0,
+        "symmetric": 0,
+        "total": 0
+      },
+      "families": 0,
+      "independent_status": {
+        "not_reviewed": 3757
+      },
+      "models_with_at_least_one_retrieved_record": 0,
+      "models_with_registered_records": 0,
+      "normative_status": {},
+      "not_membership_precision_recall": true,
+      "scientific_labels": {
+        "None": 3757
+      },
+      "unregistered": 3757
+    },
+    "development": {
+      "all_memberships": 7651,
+      "archive_model_count": 3512,
+      "archive_model_status": {
+        "source_assignment_pending_linguistic_validation": 3512
+      },
+      "archived_representative_retrieval": {
+        "baseline": 517,
+        "retrieved": 3122,
+        "symmetric": 3120,
+        "total": 3512
+      },
+      "by_family": {
+        "et11:family:ag": {
+          "baseline": 2,
+          "retrieved": 117,
+          "symmetric": 117,
+          "total": 134
+        },
+        "et11:family:alter": {
+          "baseline": 28,
+          "retrieved": 58,
+          "symmetric": 58,
+          "total": 59
+        },
+        "et11:family:anim": {
+          "baseline": 30,
+          "retrieved": 68,
+          "symmetric": 68,
+          "total": 71
+        },
+        "et11:family:aper": {
+          "baseline": 0,
+          "retrieved": 21,
+          "symmetric": 21,
+          "total": 21
+        },
+        "et11:family:archa": {
+          "baseline": 3,
+          "retrieved": 21,
+          "symmetric": 21,
+          "total": 44
+        },
+        "et11:family:aud": {
+          "baseline": 4,
+          "retrieved": 60,
+          "symmetric": 60,
+          "total": 66
+        },
+        "et11:family:carn": {
+          "baseline": 11,
+          "retrieved": 71,
+          "symmetric": 71,
+          "total": 80
+        },
+        "et11:family:ced": {
+          "baseline": 2,
+          "retrieved": 83,
+          "symmetric": 83,
+          "total": 91
+        },
+        "et11:family:cert": {
+          "baseline": 10,
+          "retrieved": 39,
+          "symmetric": 39,
+          "total": 42
+        },
+        "et11:family:civ": {
+          "baseline": 4,
+          "retrieved": 36,
+          "symmetric": 36,
+          "total": 39
+        },
+        "et11:family:clam": {
+          "baseline": 7,
+          "retrieved": 63,
+          "symmetric": 63,
+          "total": 64
+        },
+        "et11:family:cogn": {
+          "baseline": 2,
+          "retrieved": 32,
+          "symmetric": 32,
+          "total": 42
+        },
+        "et11:family:corp": {
+          "baseline": 2,
+          "retrieved": 50,
+          "symmetric": 50,
+          "total": 52
+        },
+        "et11:family:cre": {
+          "baseline": 17,
+          "retrieved": 58,
+          "symmetric": 58,
+          "total": 59
+        },
+        "et11:family:cred": {
+          "baseline": 6,
+          "retrieved": 51,
+          "symmetric": 51,
+          "total": 51
+        },
+        "et11:family:cresc": {
+          "baseline": 2,
+          "retrieved": 38,
+          "symmetric": 38,
+          "total": 50
+        },
+        "et11:family:cur": {
+          "baseline": 16,
+          "retrieved": 67,
+          "symmetric": 67,
+          "total": 71
+        },
+        "et11:family:curr": {
+          "baseline": 0,
+          "retrieved": 69,
+          "symmetric": 69,
+          "total": 75
+        },
+        "et11:family:da": {
+          "baseline": 5,
+          "retrieved": 46,
+          "symmetric": 46,
+          "total": 68
+        },
+        "et11:family:dent": {
+          "baseline": 20,
+          "retrieved": 41,
+          "symmetric": 41,
+          "total": 46
+        },
+        "et11:family:dic": {
+          "baseline": 0,
+          "retrieved": 89,
+          "symmetric": 89,
+          "total": 100
+        },
+        "et11:family:dign": {
+          "baseline": 14,
+          "retrieved": 34,
+          "symmetric": 34,
+          "total": 35
+        },
+        "et11:family:dorm": {
+          "baseline": 5,
+          "retrieved": 21,
+          "symmetric": 21,
+          "total": 23
+        },
+        "et11:family:err": {
+          "baseline": 12,
+          "retrieved": 38,
+          "symmetric": 38,
+          "total": 40
+        },
+        "et11:family:exist": {
+          "baseline": 10,
+          "retrieved": 31,
+          "symmetric": 31,
+          "total": 40
+        },
+        "et11:family:fac": {
+          "baseline": 10,
+          "retrieved": 208,
+          "symmetric": 208,
+          "total": 232
+        },
+        "et11:family:ferr": {
+          "baseline": 14,
+          "retrieved": 31,
+          "symmetric": 31,
+          "total": 37
+        },
+        "et11:family:fin": {
+          "baseline": 16,
+          "retrieved": 72,
+          "symmetric": 72,
+          "total": 72
+        },
+        "et11:family:flex": {
+          "baseline": 10,
+          "retrieved": 46,
+          "symmetric": 46,
+          "total": 57
+        },
+        "et11:family:flu": {
+          "baseline": 12,
+          "retrieved": 55,
+          "symmetric": 55,
+          "total": 63
+        },
+        "et11:family:form": {
+          "baseline": 42,
+          "retrieved": 89,
+          "symmetric": 89,
+          "total": 89
+        },
+        "et11:family:frag": {
+          "baseline": 1,
+          "retrieved": 28,
+          "symmetric": 28,
+          "total": 56
+        },
+        "et11:family:fund": {
+          "baseline": 5,
+          "retrieved": 42,
+          "symmetric": 42,
+          "total": 48
+        },
+        "et11:family:grad": {
+          "baseline": 20,
+          "retrieved": 64,
+          "symmetric": 62,
+          "total": 79
+        },
+        "et11:family:grat": {
+          "baseline": 5,
+          "retrieved": 51,
+          "symmetric": 51,
+          "total": 53
+        },
+        "et11:family:habit": {
+          "baseline": 20,
+          "retrieved": 39,
+          "symmetric": 39,
+          "total": 46
+        },
+        "et11:family:hered": {
+          "baseline": 4,
+          "retrieved": 9,
+          "symmetric": 9,
+          "total": 24
+        },
+        "et11:family:hetero": {
+          "baseline": 4,
+          "retrieved": 36,
+          "symmetric": 36,
+          "total": 48
+        },
+        "et11:family:homo": {
+          "baseline": 6,
+          "retrieved": 47,
+          "symmetric": 47,
+          "total": 66
+        },
+        "et11:family:inter": {
+          "baseline": 11,
+          "retrieved": 120,
+          "symmetric": 120,
+          "total": 129
+        },
+        "et11:family:jac": {
+          "baseline": 0,
+          "retrieved": 53,
+          "symmetric": 53,
+          "total": 85
+        },
+        "et11:family:judic": {
+          "baseline": 0,
+          "retrieved": 26,
+          "symmetric": 26,
+          "total": 31
+        },
+        "et11:family:jur": {
+          "baseline": 3,
+          "retrieved": 52,
+          "symmetric": 52,
+          "total": 56
+        },
+        "et11:family:labor": {
+          "baseline": 12,
+          "retrieved": 46,
+          "symmetric": 46,
+          "total": 47
+        },
+        "et11:family:liber": {
+          "baseline": 32,
+          "retrieved": 65,
+          "symmetric": 65,
+          "total": 68
+        },
+        "et11:family:loc": {
+          "baseline": 11,
+          "retrieved": 53,
+          "symmetric": 53,
+          "total": 60
+        },
+        "et11:family:lumin": {
+          "baseline": 6,
+          "retrieved": 45,
+          "symmetric": 45,
+          "total": 52
+        },
+        "et11:family:manu": {
+          "baseline": 15,
+          "retrieved": 81,
+          "symmetric": 81,
+          "total": 115
+        },
+        "et11:family:memor": {
+          "baseline": 19,
+          "retrieved": 41,
+          "symmetric": 41,
+          "total": 42
+        },
+        "et11:family:ment": {
+          "baseline": 4,
+          "retrieved": 40,
+          "symmetric": 40,
+          "total": 42
+        },
+        "et11:family:mer": {
+          "baseline": 0,
+          "retrieved": 3,
+          "symmetric": 3,
+          "total": 32
+        },
+        "et11:family:merc": {
+          "baseline": 3,
+          "retrieved": 52,
+          "symmetric": 52,
+          "total": 55
+        },
+        "et11:family:mir": {
+          "baseline": 0,
+          "retrieved": 35,
+          "symmetric": 35,
+          "total": 36
+        },
+        "et11:family:mod": {
+          "baseline": 22,
+          "retrieved": 81,
+          "symmetric": 81,
+          "total": 83
+        },
+        "et11:family:mon": {
+          "baseline": 1,
+          "retrieved": 47,
+          "symmetric": 47,
+          "total": 47
+        },
+        "et11:family:mor": {
+          "baseline": 5,
+          "retrieved": 53,
+          "symmetric": 53,
+          "total": 53
+        },
+        "et11:family:mov": {
+          "baseline": 5,
+          "retrieved": 81,
+          "symmetric": 81,
+          "total": 85
+        },
+        "et11:family:nasc": {
+          "baseline": 1,
+          "retrieved": 100,
+          "symmetric": 100,
+          "total": 109
+        },
+        "et11:family:nav": {
+          "baseline": 6,
+          "retrieved": 40,
+          "symmetric": 40,
+          "total": 41
+        },
+        "et11:family:neg": {
+          "baseline": 10,
+          "retrieved": 37,
+          "symmetric": 37,
+          "total": 40
+        },
+        "et11:family:numer": {
+          "baseline": 12,
+          "retrieved": 49,
+          "symmetric": 49,
+          "total": 50
+        },
+        "et11:family:nutr": {
+          "baseline": 4,
+          "retrieved": 36,
+          "symmetric": 36,
+          "total": 36
+        },
+        "et11:family:ocul": {
+          "baseline": 2,
+          "retrieved": 43,
+          "symmetric": 43,
+          "total": 48
+        },
+        "et11:family:ordin": {
+          "baseline": 9,
+          "retrieved": 62,
+          "symmetric": 61,
+          "total": 64
+        },
+        "et11:family:pac": {
+          "baseline": 7,
+          "retrieved": 32,
+          "symmetric": 32,
+          "total": 35
+        },
+        "et11:family:pan": {
+          "baseline": 26,
+          "retrieved": 85,
+          "symmetric": 85,
+          "total": 102
+        },
+        "et11:family:pat": {
+          "baseline": 0,
+          "retrieved": 35,
+          "symmetric": 35,
+          "total": 50
+        },
+        "et11:family:ped": {
+          "baseline": 3,
+          "retrieved": 65,
+          "symmetric": 65,
+          "total": 68
+        },
+        "et11:family:pend": {
+          "baseline": 8,
+          "retrieved": 72,
+          "symmetric": 72,
+          "total": 73
+        },
+        "et11:family:pon": {
+          "baseline": 2,
+          "retrieved": 93,
+          "symmetric": 93,
+          "total": 98
+        },
+        "et11:family:port": {
+          "baseline": 21,
+          "retrieved": 91,
+          "symmetric": 91,
+          "total": 91
+        },
+        "et11:family:pugn": {
+          "baseline": 1,
+          "retrieved": 20,
+          "symmetric": 20,
+          "total": 22
+        },
+        "et11:family:pur": {
+          "baseline": 29,
+          "retrieved": 66,
+          "symmetric": 66,
+          "total": 68
+        },
+        "et11:family:quis": {
+          "baseline": 0,
+          "retrieved": 32,
+          "symmetric": 32,
+          "total": 57
+        },
+        "et11:family:reg": {
+          "baseline": 5,
+          "retrieved": 111,
+          "symmetric": 111,
+          "total": 125
+        },
+        "et11:family:regul": {
+          "baseline": 6,
+          "retrieved": 61,
+          "symmetric": 61,
+          "total": 70
+        },
+        "et11:family:ren": {
+          "baseline": 11,
+          "retrieved": 39,
+          "symmetric": 39,
+          "total": 50
+        },
+        "et11:family:rid": {
+          "baseline": 1,
+          "retrieved": 29,
+          "symmetric": 29,
+          "total": 30
+        },
+        "et11:family:rup": {
+          "baseline": 0,
+          "retrieved": 43,
+          "symmetric": 43,
+          "total": 59
+        },
+        "et11:family:sal": {
+          "baseline": 31,
+          "retrieved": 52,
+          "symmetric": 52,
+          "total": 54
+        },
+        "et11:family:salv": {
+          "baseline": 12,
+          "retrieved": 16,
+          "symmetric": 16,
+          "total": 18
+        },
+        "et11:family:san": {
+          "baseline": 12,
+          "retrieved": 38,
+          "symmetric": 38,
+          "total": 40
+        },
+        "et11:family:scrib": {
+          "baseline": 2,
+          "retrieved": 64,
+          "symmetric": 64,
+          "total": 78
+        },
+        "et11:family:sec": {
+          "baseline": 5,
+          "retrieved": 56,
+          "symmetric": 56,
+          "total": 68
+        },
+        "et11:family:sent": {
+          "baseline": 2,
+          "retrieved": 78,
+          "symmetric": 78,
+          "total": 80
+        },
+        "et11:family:sequ": {
+          "baseline": 2,
+          "retrieved": 38,
+          "symmetric": 38,
+          "total": 51
+        },
+        "et11:family:sign": {
+          "baseline": 20,
+          "retrieved": 66,
+          "symmetric": 66,
+          "total": 74
+        },
+        "et11:family:simil": {
+          "baseline": 6,
+          "retrieved": 46,
+          "symmetric": 46,
+          "total": 54
+        },
+        "et11:family:sol": {
+          "baseline": 13,
+          "retrieved": 48,
+          "symmetric": 48,
+          "total": 51
+        },
+        "et11:family:solu": {
+          "baseline": 11,
+          "retrieved": 62,
+          "symmetric": 62,
+          "total": 64
+        },
+        "et11:family:son": {
+          "baseline": 17,
+          "retrieved": 63,
+          "symmetric": 63,
+          "total": 72
+        },
+        "et11:family:spec": {
+          "baseline": 2,
+          "retrieved": 72,
+          "symmetric": 72,
+          "total": 87
+        },
+        "et11:family:st": {
+          "baseline": 10,
+          "retrieved": 84,
+          "symmetric": 84,
+          "total": 85
+        },
+        "et11:family:strig": {
+          "baseline": 0,
+          "retrieved": 0,
+          "symmetric": 0,
+          "total": 32
+        },
+        "et11:family:struct": {
+          "baseline": 1,
+          "retrieved": 90,
+          "symmetric": 90,
+          "total": 91
+        },
+        "et11:family:tag": {
+          "baseline": 3,
+          "retrieved": 57,
+          "symmetric": 57,
+          "total": 66
+        },
+        "et11:family:tempor": {
+          "baseline": 8,
+          "retrieved": 39,
+          "symmetric": 39,
+          "total": 44
+        },
+        "et11:family:ten": {
+          "baseline": 6,
+          "retrieved": 84,
+          "symmetric": 84,
+          "total": 89
+        },
+        "et11:family:tend": {
+          "baseline": 15,
+          "retrieved": 92,
+          "symmetric": 92,
+          "total": 97
+        },
+        "et11:family:tex": {
+          "baseline": 3,
+          "retrieved": 52,
+          "symmetric": 52,
+          "total": 61
+        },
+        "et11:family:trah": {
+          "baseline": 0,
+          "retrieved": 59,
+          "symmetric": 59,
+          "total": 82
+        },
+        "et11:family:tribu": {
+          "baseline": 0,
+          "retrieved": 63,
+          "symmetric": 63,
+          "total": 66
+        },
+        "et11:family:vac": {
+          "baseline": 4,
+          "retrieved": 41,
+          "symmetric": 41,
+          "total": 43
+        },
+        "et11:family:val": {
+          "baseline": 11,
+          "retrieved": 72,
+          "symmetric": 72,
+          "total": 74
+        },
+        "et11:family:ven": {
+          "baseline": 3,
+          "retrieved": 98,
+          "symmetric": 98,
+          "total": 98
+        },
+        "et11:family:ver": {
+          "baseline": 7,
+          "retrieved": 46,
+          "symmetric": 46,
+          "total": 49
+        },
+        "et11:family:vert": {
+          "baseline": 3,
+          "retrieved": 89,
+          "symmetric": 89,
+          "total": 90
+        },
+        "et11:family:vest": {
+          "baseline": 10,
+          "retrieved": 53,
+          "symmetric": 53,
+          "total": 60
+        },
+        "et11:family:viv": {
+          "baseline": 11,
+          "retrieved": 53,
+          "symmetric": 53,
+          "total": 55
+        },
+        "et11:family:voc": {
+          "baseline": 6,
+          "retrieved": 87,
+          "symmetric": 87,
+          "total": 92
+        },
+        "et11:family:vol": {
+          "baseline": 0,
+          "retrieved": 41,
+          "symmetric": 41,
+          "total": 43
+        },
+        "et11:family:volu": {
+          "baseline": 1,
+          "retrieved": 59,
+          "symmetric": 59,
+          "total": 63
+        }
+      },
+      "by_language": {
+        "de": {
+          "baseline": 34,
+          "retrieved": 744,
+          "symmetric": 744,
+          "total": 875
+        },
+        "en": {
+          "baseline": 309,
+          "retrieved": 1518,
+          "symmetric": 1518,
+          "total": 1595
+        },
+        "es": {
+          "baseline": 163,
+          "retrieved": 1093,
+          "symmetric": 1092,
+          "total": 1299
+        },
+        "fr": {
+          "baseline": 217,
+          "retrieved": 1180,
+          "symmetric": 1179,
+          "total": 1249
+        },
+        "it": {
+          "baseline": 175,
+          "retrieved": 1036,
+          "symmetric": 1036,
+          "total": 1301
+        },
+        "ru": {
+          "baseline": 33,
+          "retrieved": 721,
+          "symmetric": 720,
+          "total": 789
+        }
+      },
+      "counts": {
+        "baseline": 931,
+        "retrieved": 6292,
+        "symmetric": 6289,
+        "total": 7108
+      },
+      "families": 112,
+      "independent_status": {
+        "confirmed": 2,
+        "not_reviewed": 7649
+      },
+      "models_with_at_least_one_retrieved_record": 3173,
+      "models_with_registered_records": 3512,
+      "normative_status": {
+        "not_assessed": 112
+      },
+      "not_membership_precision_recall": true,
+      "scientific_labels": {
+        "None": 7649,
+        "confirmed": 2
+      },
+      "unregistered": 543
+    },
+    "internal_validation": {
+      "all_memberships": 1832,
+      "archive_model_count": 850,
+      "archive_model_status": {
+        "source_assignment_pending_linguistic_validation": 850
+      },
+      "archived_representative_retrieval": {
+        "baseline": 101,
+        "retrieved": 761,
+        "symmetric": 761,
+        "total": 850
+      },
+      "by_family": {
+        "et11:family:arm": {
+          "baseline": 22,
+          "retrieved": 50,
+          "symmetric": 50,
+          "total": 50
+        },
+        "et11:family:cardi": {
+          "baseline": 8,
+          "retrieved": 59,
+          "symmetric": 59,
+          "total": 71
+        },
+        "et11:family:clud": {
+          "baseline": 0,
+          "retrieved": 36,
+          "symmetric": 36,
+          "total": 58
+        },
+        "et11:family:deb": {
+          "baseline": 0,
+          "retrieved": 27,
+          "symmetric": 27,
+          "total": 32
+        },
+        "et11:family:decid": {
+          "baseline": 5,
+          "retrieved": 25,
+          "symmetric": 25,
+          "total": 29
+        },
+        "et11:family:derm": {
+          "baseline": 6,
+          "retrieved": 57,
+          "symmetric": 57,
+          "total": 64
+        },
+        "et11:family:doc": {
+          "baseline": 5,
+          "retrieved": 58,
+          "symmetric": 58,
+          "total": 62
+        },
+        "et11:family:duc": {
+          "baseline": 3,
+          "retrieved": 83,
+          "symmetric": 83,
+          "total": 89
+        },
+        "et11:family:leg": {
+          "baseline": 1,
+          "retrieved": 81,
+          "symmetric": 81,
+          "total": 95
+        },
+        "et11:family:lig": {
+          "baseline": 6,
+          "retrieved": 38,
+          "symmetric": 38,
+          "total": 39
+        },
+        "et11:family:lud": {
+          "baseline": 4,
+          "retrieved": 45,
+          "symmetric": 45,
+          "total": 47
+        },
+        "et11:family:med": {
+          "baseline": 4,
+          "retrieved": 56,
+          "symmetric": 56,
+          "total": 58
+        },
+        "et11:family:micr": {
+          "baseline": 6,
+          "retrieved": 66,
+          "symmetric": 66,
+          "total": 78
+        },
+        "et11:family:neur": {
+          "baseline": 15,
+          "retrieved": 61,
+          "symmetric": 61,
+          "total": 77
+        },
+        "et11:family:nomin": {
+          "baseline": 12,
+          "retrieved": 52,
+          "symmetric": 52,
+          "total": 57
+        },
+        "et11:family:plic": {
+          "baseline": 1,
+          "retrieved": 85,
+          "symmetric": 85,
+          "total": 89
+        },
+        "et11:family:prem": {
+          "baseline": 1,
+          "retrieved": 78,
+          "symmetric": 78,
+          "total": 88
+        },
+        "et11:family:prob": {
+          "baseline": 12,
+          "retrieved": 47,
+          "symmetric": 47,
+          "total": 48
+        },
+        "et11:family:pulmon": {
+          "baseline": 3,
+          "retrieved": 15,
+          "symmetric": 15,
+          "total": 29
+        },
+        "et11:family:radi": {
+          "baseline": 28,
+          "retrieved": 67,
+          "symmetric": 67,
+          "total": 70
+        },
+        "et11:family:radic": {
+          "baseline": 8,
+          "retrieved": 41,
+          "symmetric": 41,
+          "total": 48
+        },
+        "et11:family:rat": {
+          "baseline": 5,
+          "retrieved": 50,
+          "symmetric": 50,
+          "total": 59
+        },
+        "et11:family:sed": {
+          "baseline": 0,
+          "retrieved": 57,
+          "symmetric": 57,
+          "total": 65
+        },
+        "et11:family:serv": {
+          "baseline": 17,
+          "retrieved": 42,
+          "symmetric": 42,
+          "total": 43
+        },
+        "et11:family:spir": {
+          "baseline": 4,
+          "retrieved": 82,
+          "symmetric": 82,
+          "total": 85
+        },
+        "et11:family:sum": {
+          "baseline": 1,
+          "retrieved": 47,
+          "symmetric": 47,
+          "total": 56
+        },
+        "et11:family:terr": {
+          "baseline": 9,
+          "retrieved": 47,
+          "symmetric": 47,
+          "total": 48
+        },
+        "et11:family:vid": {
+          "baseline": 1,
+          "retrieved": 100,
+          "symmetric": 100,
+          "total": 102
+        }
+      },
+      "by_language": {
+        "de": {
+          "baseline": 2,
+          "retrieved": 185,
+          "symmetric": 185,
+          "total": 232
+        },
+        "en": {
+          "baseline": 79,
+          "retrieved": 380,
+          "symmetric": 380,
+          "total": 387
+        },
+        "es": {
+          "baseline": 24,
+          "retrieved": 243,
+          "symmetric": 243,
+          "total": 303
+        },
+        "fr": {
+          "baseline": 55,
+          "retrieved": 281,
+          "symmetric": 281,
+          "total": 297
+        },
+        "it": {
+          "baseline": 27,
+          "retrieved": 264,
+          "symmetric": 264,
+          "total": 304
+        },
+        "ru": {
+          "baseline": 0,
+          "retrieved": 199,
+          "symmetric": 199,
+          "total": 213
+        }
+      },
+      "counts": {
+        "baseline": 187,
+        "retrieved": 1552,
+        "symmetric": 1552,
+        "total": 1736
+      },
+      "families": 28,
+      "independent_status": {
+        "not_reviewed": 1832
+      },
+      "models_with_at_least_one_retrieved_record": 777,
+      "models_with_registered_records": 850,
+      "normative_status": {
+        "not_assessed": 28
+      },
+      "not_membership_precision_recall": true,
+      "scientific_labels": {
+        "None": 1832
+      },
+      "unregistered": 96
+    }
+  }
+}
