@@ -146,6 +146,23 @@ class Receipts(unittest.TestCase):
                 self.assertIn("treccani.it",x["second_source"]["url"])
                 self.assertIn("nativo del luogo",x["documentary_alignment"])
 
+    def test_pending_native_readings_adjudicated_by_exact_source_only(self):
+        r=json.loads((HERE/"remaining-native-batch-decisions-receipt.json").read_text())
+        raw=gzip.decompress((HERE/"remaining-native-batch-decisions-240.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),r["output_uncompressed_sha256"])
+        rows=list(map(json.loads,raw.splitlines()))
+        self.assertEqual(len(rows),240)
+        self.assertEqual(r["counts"],{"confirmed_documentary_current_correspondence":105,"insufficient_evidence":135})
+        for x in rows:
+            self.assertTrue(x["reason"])
+            self.assertFalse(x["published_membership_changed"])
+            self.assertFalse(x["stable_registry_id_assigned"])
+        status={(x["word"],x["source"]["pos"],x["source"]["slot"]):x["disposition"] for x in rows}
+        self.assertEqual(status["conocedor","noun",0],"insufficient_evidence")
+        self.assertEqual(status["conocedor","adj",0],"confirmed_documentary_current_correspondence")
+        self.assertEqual(status["harropea","noun",0],"insufficient_evidence")
+        self.assertEqual(status["herropea","noun",0],"confirmed_documentary_current_correspondence")
+
     @unittest.skipUnless(os.environ.get("INTERAL_EVIDENCE_SQLITE"),"full locked data verified with explicit artifact")
     def test_actual_scope_controls(self):
         with sqlite3.connect(Path(os.environ["INTERAL_EVIDENCE_SQLITE"]).resolve().as_uri()+"?mode=ro&immutable=1",uri=True) as db:

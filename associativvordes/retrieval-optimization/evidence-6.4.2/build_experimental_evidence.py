@@ -132,6 +132,18 @@ def build(work, diag, inputs, lib, out):
                              (r["status"],canonical(r),*key,r["word"]))
             if cursor.rowcount!=1:raise ValueError("exact excluded article scope missing")
 
+    native_remaining=work/"remaining-native-batch-decisions-240.jsonl.gz"
+    if native_remaining.exists():
+        pin=json.loads((work/"remaining-native-batch-decisions-receipt.json").read_text())
+        for r in pinned_rows(native_remaining,pin,"output_uncompressed_sha256"):
+            loc=r["source"]
+            if r["published_membership_changed"] or r["stable_registry_id_assigned"]:
+                raise ValueError("native documentary evidence cannot grant normative scope")
+            cursor=d.execute("""UPDATE source_article_slot SET status=?,source_json=? WHERE exact_family=? AND language=?
+                                AND word=? AND archive_sha=? AND line=? AND slot=? AND status='requires_review'""",
+                             (r["disposition"],canonical(r),r["family"],r["language"],r["word"],loc["archive_sha256"],loc["line"],loc["slot"]))
+            if cursor.rowcount!=1:raise ValueError("native review transferred away from former exact pending slot")
+
     english=work/"english-affix-reading-decisions.jsonl.gz"
     if english.exists():
         for r in pinned_rows(english,json.loads((work/"english-affix-reading-decisions-receipt.json").read_text()),"uncompressed_sha256"):
