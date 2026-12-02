@@ -45,7 +45,34 @@ jobs:
           done < "$RUNNER_TEMP/glemm-ids"
           if ! test -s "$archive"; then
             # Recover only the 12 exact files, checked by original source lock.
-            timeout 90s python associativvordes/importers/fetch_glemm_git.py --raw-root "$RUNNER_TEMP/raw" --receipt "$RUNNER_TEMP/glemm-acquisition.json"
+            # Try official raw-file transport first, preserving the original per-file checksums.
+            if ! python - "$RUNNER_TEMP/raw" <<'PY'
+          import concurrent.futures,hashlib,json,pathlib,subprocess,sys
+          root=pathlib.Path(sys.argv[1])
+          lock=json.loads(pathlib.Path('data/morphology-evidence/sources/locks/glemm.json').read_text())
+          def fetch(a):
+              p=root/a['path'];p.parent.mkdir(parents=True,exist_ok=True)
+              tmp=p.with_suffix('.partial')
+              try:
+                  subprocess.run(['curl','-fLsS','--connect-timeout','8','--max-time','35','-o',str(tmp),a['url']],check=True)
+                  b=tmp.read_bytes()
+                  if len(b)!=a['bytes'] or hashlib.sha256(b).hexdigest()!=a['sha256']:
+                      raise ValueError('checksum/size mismatch')
+                  tmp.replace(p)
+                  return a['id'],True
+              except Exception as e:
+                  tmp.unlink(missing_ok=True)
+                  print(a['id'],str(e),flush=True)
+                  return a['id'],False
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              result=list(pool.map(fetch,lock['artifacts']))
+          print(result,flush=True)
+          sys.exit(0 if all(v for _,v in result) else 1)
+          PY
+            then
+              echo "Official raw-file transport unavailable; try exact Git revision"
+              timeout 90s python associativvordes/importers/fetch_glemm_git.py --raw-root "$RUNNER_TEMP/raw" --receipt "$RUNNER_TEMP/glemm-acquisition.json"
+            fi
             python associativvordes/importers/glemm_cache.py pack --raw-root "$RUNNER_TEMP/raw" --archive "$archive"
           fi
           echo "$pin  $archive" | sha256sum -c
