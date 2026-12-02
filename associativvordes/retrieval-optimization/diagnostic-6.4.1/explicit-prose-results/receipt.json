@@ -1,0 +1,200 @@
+{
+  "by_language": {
+    "de": 5
+  },
+  "candidate_pairs": {
+    "historical_direct": 46,
+    "native_compound": 366,
+    "native_derivation": 152,
+    "native_derivation_2hop": 6
+  },
+  "canonical_memberships_added": 0,
+  "hits": [
+    {
+      "id": "et11:membership:1573",
+      "witnesses": [
+        {
+          "anchor": [
+            "de",
+            "aktiv"
+          ],
+          "cited_base_pos": null,
+          "construction": "Ableitung von aktiv mit dem Ableitungsmorphem",
+          "language": "de",
+          "line": 247522,
+          "link": [
+            "aktiv",
+            "aktiv"
+          ],
+          "link_slot": 1,
+          "method": "native_derivation",
+          "pos": "noun",
+          "query": "et11:element:ag",
+          "raw_sha256": "bf28e8a3a6a2e866d393a1a7f107b4d032e85a318ab6bb0e1f9a5736b7d4c10f",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+          "status": "candidate_only",
+          "word": "Aktivist"
+        }
+      ]
+    },
+    {
+      "id": "et11:membership:1578",
+      "witnesses": [
+        {
+          "anchor": [
+            "de",
+            "aktiv"
+          ],
+          "cited_base_pos": null,
+          "construction": "Ableitung von aktiv mit dem Präfix",
+          "language": "de",
+          "line": 18930,
+          "link": [
+            "aktiv",
+            "aktiv"
+          ],
+          "link_slot": 1,
+          "method": "native_derivation",
+          "pos": "adj",
+          "query": "et11:element:ag",
+          "raw_sha256": "53cfc16d39f5f8284630840a35c404da43ece213068ab49718383c9a4e4a44e3",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+          "status": "candidate_only",
+          "word": "interaktiv"
+        }
+      ]
+    },
+    {
+      "id": "et11:membership:1580",
+      "witnesses": [
+        {
+          "anchor": [
+            "de",
+            "interaktiv"
+          ],
+          "cited_base_pos": "adj",
+          "construction": "Ableitung (Suffigierung) vom Adjektiv interaktiv mit dem Derivatem",
+          "language": "de",
+          "line": 700350,
+          "link": [
+            "interaktiv",
+            "interaktiv"
+          ],
+          "link_slot": 3,
+          "method": "native_derivation_2hop",
+          "pos": "noun",
+          "query": "et11:element:ag",
+          "raw_sha256": "dd9e0dc7c2d457688f8b431c131d03a1c5f9423a233fe42783161aec6bd12ef2",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+          "status": "candidate_only",
+          "via": {
+            "anchor": [
+              "de",
+              "aktiv"
+            ],
+            "cited_base_pos": null,
+            "construction": "Ableitung von aktiv mit dem Präfix",
+            "language": "de",
+            "line": 18930,
+            "link": [
+              "aktiv",
+              "aktiv"
+            ],
+            "link_slot": 1,
+            "method": "native_derivation",
+            "pos": "adj",
+            "query": "et11:element:ag",
+            "raw_sha256": "53cfc16d39f5f8284630840a35c404da43ece213068ab49718383c9a4e4a44e3",
+            "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+            "status": "candidate_only",
+            "word": "interaktiv"
+          },
+          "word": "Interaktivität"
+        }
+      ]
+    },
+    {
+      "id": "et11:membership:2683",
+      "witnesses": [
+        {
+          "anchor": [
+            "de",
+            "zivil"
+          ],
+          "cited_base_pos": null,
+          "construction": "Determinativkompositum aus dem Adjektiv zivil",
+          "language": "de",
+          "line": 263764,
+          "link": [
+            "zivil",
+            "zivil"
+          ],
+          "link_slot": 2,
+          "method": "native_compound",
+          "pos": "noun",
+          "query": "et11:element:civ",
+          "raw_sha256": "dbb64411c890bf225e98e2a470a812f509db6c985bf802336aa8c144866167c5",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+          "status": "candidate_only",
+          "word": "Zivilbevölkerung"
+        }
+      ]
+    },
+    {
+      "id": "et11:membership:4297",
+      "witnesses": [
+        {
+          "anchor": [
+            "de",
+            "reflektieren"
+          ],
+          "cited_base_pos": null,
+          "construction": "Ableitung von reflektieren mit dem Ableitungsmorphem",
+          "language": "de",
+          "line": 786108,
+          "link": [
+            "reflektieren",
+            "reflektieren"
+          ],
+          "link_slot": 1,
+          "method": "native_derivation",
+          "pos": "noun",
+          "query": "et11:element:flex",
+          "raw_sha256": "a86660e7850d71ae65adadcba8dc97c6cd51d39ef4ad841e503a285f5e914cba",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+          "status": "candidate_only",
+          "word": "Reflektor"
+        }
+      ]
+    }
+  ],
+  "independent_test_used": false,
+  "known_excluded_spelling_overlaps": {
+    "historical_direct": 0,
+    "native_compound": 0,
+    "native_derivation": 0,
+    "native_derivation_2hop": 0
+  },
+  "production_changed": false,
+  "remaining_matches_with_pos": 5,
+  "seconds": {
+    "de": 31.435,
+    "ru": 27.199
+  },
+  "seed_table_sha256": "a2288ff624249cf6183fee61506c84816dc6bf0d619cf452f104920caaca8db4",
+  "source_lines": {
+    "de": 1344153,
+    "ru": 2737018
+  },
+  "source_outputs": {
+    "de": "9f1306fbdec09ccd450b7c93b1d55f6dc5f166f33b6e476a11a718d81906dc9a",
+    "ru": "85f694e79afb24fd99ea70e2e01219a5e3ba9911b03cd2ed60dd3a8be2e30c29"
+  },
+  "status": "diagnostic_only",
+  "wrong_pos_remaining_overlaps": {
+    "historical_direct": 0,
+    "native_compound": 0,
+    "native_derivation": 0,
+    "native_derivation_2hop": 0
+  }
+}

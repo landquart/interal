@@ -77,3 +77,28 @@ class ProvisionalReviewTest(unittest.TestCase):
         review[k] = {**review[k], "id": "et11:membership:not-the-same"}
         with self.assertRaises(ValueError):
             load_owner_exact_readings(self.file.with_name("owner-exact-reading-decisions.json"), review)
+
+    def test_explicit_prose_paths_are_guarded_and_spelling_only(self):
+        from explicit_prose_overlay import load_explicit_prose
+        from explicit_prose_routes import links
+        self.assertEqual(list(links("de","Aktivist","Ableitung von aktiv mit dem Ableitungsmorphem",[
+            ["aktiv","aktiv"]]))[0][1], ("de","aktiv"))
+        self.assertEqual(list(links("ru","археологический","От сущ. археология, далее от другого",[
+            ["археология","археология"]]))[0][2]["cited_base_pos"],"noun")
+        self.assertFalse(list(links("de","Wort","Ableitung von aktiv mit dem Suffix",[
+            ["aktiv","aktiv#Französisch"]])))
+        self.assertFalse(list(links("ru","стриктура","Происходит от лат. strictura «сжатие».",[
+            ["сжатие","сжатие"]])))
+        routes=load_explicit_prose(self.file.parent/"explicit-prose-results")
+        f=FamilyLookup(self.db,[],[],explicit_prose=routes)
+        base=FamilyLookup(self.db,[],[])
+        key=("et11:element:ag","et11:family:ag","de","Interaktivität","x","y")
+        result=f.lookup(*key)
+        paths=result.pop("explicit_prose_spelling_candidates")
+        self.assertEqual(result,base.lookup(*key))
+        self.assertEqual(len(paths),1)
+        self.assertEqual(paths[0]["method"],"native_derivation_2hop")
+        self.assertEqual(paths[0]["via"]["word"],"interaktiv")
+        self.assertEqual(paths[0]["via"]["anchor"],["de","aktiv"])
+        self.assertFalse(f.lookup(*key[:3],"interaktivität")["explicit_prose_spelling_candidates"])
+        self.assertFalse(any(r["method"]=="historical_direct" for hits in routes.values() for r in hits))
