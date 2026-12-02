@@ -1,0 +1,32 @@
+name: Stage 6 retrieval optimization native methods
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - 'associativvordes/retrieval-optimization/experiment-native.py'
+      - '.github/workflows/retrieval-native.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: associativvordes/retrieval-optimization
+      - name: Recover immutable source and previous diagnostics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api /repos/${{ github.repository }}/actions/artifacts/15508780363/zip > "$RUNNER_TEMP/native.zip"
+          gh api /repos/${{ github.repository }}/actions/artifacts/15334035661/zip > "$RUNNER_TEMP/reference.zip"
+          gh api /repos/${{ github.repository }}/actions/artifacts/15554431615/zip > "$RUNNER_TEMP/diagnostics.zip"
+      - name: Compare native methods on development
+        run: python associativvordes/retrieval-optimization/experiment-native.py "$RUNNER_TEMP/native.zip" "$RUNNER_TEMP/reference.zip" "$RUNNER_TEMP/diagnostics.zip" associativvordes/retrieval-optimization/query-seeds.json "$RUNNER_TEMP/experiment"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retrieval-opt-development-native
+          path: ${{ runner.temp }}/experiment
+          retention-days: 90

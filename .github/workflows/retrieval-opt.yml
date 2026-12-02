@@ -3,7 +3,8 @@ on:
   push:
     branches: [audit/associative-index-retrieval-optimization-20261202]
     paths:
-      - 'associativvordes/retrieval-optimization/**'
+      - 'associativvordes/retrieval-optimization/legacy-routes.mjs'
+      - 'associativvordes/retrieval-optimization/query-seeds.json'
       - '.github/workflows/retrieval-opt.yml'
 permissions:
   contents: read
