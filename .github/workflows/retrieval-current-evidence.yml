@@ -1,0 +1,29 @@
+name: Stage 6.4 targeted current dictionary evidence
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - 'associativvordes/retrieval-optimization/linguistic-6.4/recover_current_sources.py'
+      - 'associativvordes/retrieval-optimization/linguistic-6.4/source-targets.tsv'
+      - '.github/workflows/retrieval-current-evidence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reopen exact headwords from new editions
+        working-directory: associativvordes/retrieval-optimization/linguistic-6.4
+        run: python recover_current_sources.py source-targets.tsv current-source
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage64-current-source-evidence
+          path: associativvordes/retrieval-optimization/linguistic-6.4/current-source
+          if-no-files-found: error
