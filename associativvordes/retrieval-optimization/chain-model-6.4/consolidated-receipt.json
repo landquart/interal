@@ -1,0 +1,279 @@
+{
+  "schema": "stage64-additional-chain-and-model-audit/1",
+  "base_commit": "5f0e72b571ffe5c2a085fec460d1fb9ba33ef1f5",
+  "source_bundle_sha256": "5007ff57929c8dcb401600f5eea9975017bb124f1c9644b3fec4060325e7fe3f",
+  "code_sha256": {
+    "chain_search.py": "a4f15b1714a66550bbcdfa72537a1dc150e02c85a49d1f3b023a76850f0d0b08",
+    "glemm_chain.py": "a532280fb573509e7f483a0fa2b7e2258cc1143dec2dceaff275a0f210fed4b5",
+    "model_frequency_audit.py": "a6da9e281e32429b13175701840c92d4d2560c3777a6ba5a67c5398401e6ceda",
+    "verify_delta.py": "b6b37596ed82dc061a796f6e8180150cf8b95aa7f6fe960fce0548eed82e39f0",
+    "test_chain.py": "d686c22eb4a20c98031838f4c06f841a4fa93ce2e3c87b5feca952e49ebef004",
+    "test_model_frequency.py": "700c45864733a28235a91fef838537efedfef3ffff44bfe93e339bcde5d3c25a"
+  },
+  "directed_chain": {
+    "schema": "stage64-directed-chain-overlay/1",
+    "pins": {
+      "db": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+      "historical": "867cbfb5dd10ef0e70753183d0499dfbc9d534a8b954f2e7c1f84520a80114d0",
+      "prov1": "d62c9a3de53628816a902e3228a3e885379b954cd528238d536b52e3766da3b2",
+      "prov2": "07edce4ff86193ed1933ef7a8abfbc7ae34efa9848f9bf62dec6321569e2ba04"
+    },
+    "counts": {
+      "historical_articles": 84296,
+      "historical_descendants": 634,
+      "historical_typed_origin": 7082,
+      "historical_derived": 8989,
+      "retained_general_articles": 909272,
+      "modern_derived": 309250,
+      "retained_typed_link": 38623,
+      "retained_compound_articles": 1301370,
+      "retained_historical_link": 1344
+    },
+    "nodes": 361866,
+    "edges": 365922,
+    "seed_queries": 152,
+    "witnesses": 31557,
+    "new_candidate_pairs": 5698,
+    "max_depth": 7,
+    "delta_languages": {
+      "de": 5247,
+      "en": 107,
+      "es": 20,
+      "fr": 66,
+      "it": 33,
+      "ru": 225
+    },
+    "new_memberships": 0,
+    "production_changed": false,
+    "integrity": true,
+    "seconds": 19.850519270000063,
+    "peak_rss_kib": 354192,
+    "overlay_sha256": "dfd6842ddac741f42910969fbb77e424d42fbf6e126afff22efa84c2dcdc2cce"
+  },
+  "glemm": {
+    "schema": "stage64-glemm-chain-overlay/2",
+    "pins": {
+      "db": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+      "chain": "dfd6842ddac741f42910969fbb77e424d42fbf6e126afff22efa84c2dcdc2cce",
+      "prov1": "d62c9a3de53628816a902e3228a3e885379b954cd528238d536b52e3766da3b2",
+      "prov2": "07edce4ff86193ed1933ef7a8abfbc7ae34efa9848f9bf62dec6321569e2ba04"
+    },
+    "checkpoints": [
+      [
+        "expand",
+        "64_resume/bridge/de-routes.jsonl.gz",
+        93766,
+        8215
+      ],
+      [
+        "expand",
+        "64_resume/bridge/en-routes.jsonl.gz",
+        617628,
+        63495
+      ],
+      [
+        "expand",
+        "64_resume/bridge/es-routes.jsonl.gz",
+        50526,
+        5647
+      ],
+      [
+        "expand",
+        "64_resume/bridge/fr-routes.jsonl.gz",
+        223757,
+        23198
+      ],
+      [
+        "expand",
+        "64_resume/bridge/it-routes.jsonl.gz",
+        77167,
+        4424
+      ],
+      [
+        "expand",
+        "64_resume/bridge/ru-routes.jsonl.gz",
+        467717,
+        57380
+      ],
+      [
+        "expand",
+        "64_resume/compound/glemm-routes.jsonl.gz",
+        2088949,
+        142216
+      ],
+      [
+        "expand",
+        "64_resume/general/glemm-routes.jsonl.gz",
+        327556,
+        51925
+      ],
+      [
+        "seed",
+        "64_resume/bridge/de-routes.jsonl.gz",
+        93766,
+        804
+      ],
+      [
+        "seed",
+        "64_resume/bridge/en-routes.jsonl.gz",
+        617628,
+        2382
+      ],
+      [
+        "seed",
+        "64_resume/bridge/es-routes.jsonl.gz",
+        50526,
+        733
+      ],
+      [
+        "seed",
+        "64_resume/bridge/fr-routes.jsonl.gz",
+        223757,
+        1467
+      ],
+      [
+        "seed",
+        "64_resume/bridge/it-routes.jsonl.gz",
+        77167,
+        603
+      ],
+      [
+        "seed",
+        "64_resume/bridge/ru-routes.jsonl.gz",
+        467717,
+        3223
+      ],
+      [
+        "seed",
+        "64_resume/compound/glemm-routes.jsonl.gz",
+        2088949,
+        8822
+      ],
+      [
+        "seed",
+        "64_resume/general/glemm-routes.jsonl.gz",
+        327556,
+        1862
+      ]
+    ],
+    "stem_query_pairs": 9424,
+    "new_candidate_pairs": 8556,
+    "delta_languages": {
+      "de": 2124,
+      "en": 3393,
+      "es": 120,
+      "fr": 421,
+      "it": 104,
+      "ru": 2394
+    },
+    "new_memberships": 0,
+    "production_changed": false,
+    "integrity": true,
+    "seconds": 2.5661452839999583,
+    "peak_rss_kib": 103584,
+    "overlay_sha256": "f68be30b6a2e7b0cec18287702c124f020b57c7c6688d8b9d56cf3934971bc1f"
+  },
+  "model_frequency": {
+    "schema": "stage64-model-frequency-and-confirmed-lookup-audit/1",
+    "source_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+    "counts": {
+      "model_pools": 4362,
+      "sense_certified_slots": 0,
+      "missing_frequency_profile_slots": 0,
+      "empty_pools": 7,
+      "single_slot_pools": 2182,
+      "multi_slot_strict_spelling_F_leader": 0,
+      "multi_slot_ambiguous": 2173,
+      "old_representative_present": 4362,
+      "old_representative_still_possible": 2172,
+      "old_representative_unique_in_archive_by_spelling_F": 2180,
+      "old_representative_not_active": 10
+    },
+    "active_archival_slots": 8224,
+    "existing_confirmed_lookup_scopes": 91,
+    "new_memberships": 0,
+    "final_representatives_selected": 0,
+    "model_assignments_validated_by_this_audit": 0,
+    "production_changed": false,
+    "seconds": 2.0271570840000095,
+    "files": {
+      "model-frequency-audit.jsonl": "40f2d155e787b229e53f284cc1ba2519e4ec6c7fa368e17ed12a964babfd1221",
+      "confirmed-lookup.jsonl": "df1a807ecad80d6303f4f41b67ee549eab69dacdbd75f4a0c4e89f85a7dced3e"
+    }
+  },
+  "combined_audit": {
+    "schema": "stage64-delta-audit/1",
+    "counts": {
+      "rows": 7108,
+      "old_hits": 6292,
+      "remaining": 800,
+      "chain": 15,
+      "glemm": 1
+    },
+    "by_language": {
+      "en": {
+        "rows": 1595,
+        "old_hits": 1518,
+        "remaining": 76,
+        "chain": 1
+      },
+      "it": {
+        "rows": 1301,
+        "remaining": 264,
+        "old_hits": 1036,
+        "chain": 1
+      },
+      "ru": {
+        "rows": 789,
+        "old_hits": 721,
+        "remaining": 66,
+        "chain": 1,
+        "glemm": 1
+      },
+      "de": {
+        "rows": 875,
+        "old_hits": 744,
+        "remaining": 119,
+        "chain": 12
+      },
+      "fr": {
+        "rows": 1249,
+        "old_hits": 1180,
+        "remaining": 69
+      },
+      "es": {
+        "rows": 1299,
+        "old_hits": 1093,
+        "remaining": 206
+      }
+    },
+    "base_candidate_pairs": 5484693,
+    "new_chain_pairs": 5698,
+    "new_glemm_pairs": 8556,
+    "union_candidate_pairs": 5498947,
+    "development_coverage": 0.887450759707372,
+    "base_unchanged": true,
+    "integrity": true,
+    "disjoint_overlays": true,
+    "validation_reopened": false,
+    "independent_test": false,
+    "stage64_complete": false,
+    "production_changed": false
+  },
+  "fresh_replays_byte_identical": true,
+  "checkpoint_replay_byte_identical": true,
+  "glemm_seed_timing": "elapsed=14.97\nmaxrss_kib=122932\nexit=0\n",
+  "glemm_expand_timing": "elapsed=14.97\nmaxrss_kib=159020\nexit=0\n",
+  "local_unit_tests_passed": 10,
+  "stage64_complete": false,
+  "production_changed": false,
+  "remaining_blockers": [
+    "800 archived development spelling misses; not verified members by default",
+    "full raw source archives could not be materialized in this session; retained route logs only",
+    "later 567-scope audit described by owner not present in the recovered snapshot",
+    "independent closed adjudicated test and prior approved quantitative acceptance thresholds absent",
+    "all 4362 model pools remain open in recovered snapshot; no final representatives",
+    "sense IPM not independently certified",
+    "normative universe and production build readiness unproved"
+  ]
+}

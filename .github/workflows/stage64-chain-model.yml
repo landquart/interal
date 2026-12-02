@@ -1,0 +1,33 @@
+name: Stage 6.4 directed chain and model-bound checks
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - 'associativvordes/retrieval-optimization/chain-model-6.4/**'
+      - '.github/workflows/stage64-chain-model.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - working-directory: associativvordes/retrieval-optimization/chain-model-6.4
+        run: |
+          python -m compileall -q .
+          python -m unittest -v test_chain test_model_frequency
+          python -c "import json,hashlib,pathlib; r=json.load(open('consolidated-receipt.json')); assert all(hashlib.sha256(pathlib.Path(k).read_bytes()).hexdigest()==v for k,v in r['code_sha256'].items()); assert not r['stage64_complete'] and not r['production_changed']; assert r['combined_audit']['union_candidate_pairs']==5498947; assert r['model_frequency']['counts']['model_pools']==4362"
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm test
