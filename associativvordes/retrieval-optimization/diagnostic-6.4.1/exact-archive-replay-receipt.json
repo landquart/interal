@@ -1,0 +1,40 @@
+{
+  "schema": "interal/6.4.1/exact-authority-replay/1",
+  "scope_counts": {
+    "stage02_archived_confirmation": 660,
+    "owner_eligible": 81,
+    "owner_excluded": 13,
+    "frequency_only_hold": 1,
+    "stage11_provisional_evidence": 45
+  },
+  "archival_positive_with_no_preexisting_spelling_route": 486,
+  "by_language": {
+    "en": 41,
+    "de": 89,
+    "fr": 33,
+    "es": 122,
+    "it": 150,
+    "ru": 51
+  },
+  "provisional_without_spelling_route": {
+    "documented_candidate": 29,
+    "language_identity_unresolved": 1,
+    "form_or_alias_not_independent_model": 3,
+    "documented_historical_correspondence_boundary_review": 8,
+    "person_only_in_checked_dictionary": 1,
+    "zoological_plural_attested_singular_scope_open": 1
+  },
+  "spelling_discovery_coverage": {
+    "hits": 6565,
+    "total": 7108
+  },
+  "previous_decisions_preserved": true,
+  "wrong_sense_checks": 800,
+  "canonical_memberships_added": 0,
+  "independent_test_used": false,
+  "production_changed": false,
+  "outputs": {
+    "exact-archive-800.jsonl": "e8c6e4c1b71d5fb90bd19c7e48103032456789d339b2e985c2b7855694a84e73",
+    "provisional-45-evidence.jsonl": "2f961d24656f3f09773e1e3cd1648ffcfe91ceb3c3aa017e1e631acde2166e01"
+  }
+}

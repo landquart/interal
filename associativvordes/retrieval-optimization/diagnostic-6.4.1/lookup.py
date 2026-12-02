@@ -11,6 +11,8 @@ from redo567.candidate_overlay import attach_candidate, load_candidate_overlay
 from closure641.overlay import attach_overlay, load_overlay
 from closure641.guard_overlay import attach_guard, load_guard
 from raw_replay.overlay import append_candidates, load_overlay as load_raw_replay
+from exact_archive import exact_route, existing_archive_paths, read_archive
+from anchored_overlay import attach_anchored, open_anchored
 
 
 def owner_scope_decisions(db):
@@ -27,12 +29,13 @@ def owner_scope_decisions(db):
 
 
 class FamilyLookup:
-    def __init__(self, snapshot, confirmed, candidates, edition=None, archived=None, decisions=(), article_local=None, supplementary=None, guarded=None, raw_replay=None):
+    def __init__(self, snapshot, confirmed, candidates, edition=None, archived=None, decisions=(), article_local=None, supplementary=None, guarded=None, raw_replay=None, anchored=None):
         self.snapshot = snapshot
         self.article_local = article_local
         self.supplementary = supplementary
         self.guarded = guarded
         self.raw_replay = raw_replay
+        self.anchored = anchored
         self.confirmed = defaultdict(list)
         for row in confirmed:
             key = row["family"], row["language"], row["word"]
@@ -71,6 +74,12 @@ class FamilyLookup:
             result["dictionary_edition_spelling_candidate"] = self.edition.get(spelling)
         if self.archived is not None:
             result["reconciled_archival_scopes"] = self.archived.get((query, family, language, word), [])
+            blocked = {(r["lexeme_id"], r["sense_id"]) for r in self.decisions.get((family, language, word), [])
+                       if r["status"] == "excluded"}
+            result["previously_confirmed_archive_options"] = existing_archive_paths(
+                r for r in result["reconciled_archival_scopes"]
+                if r.get("status") != "stage02_archived_confirmation" or
+                (r.get("lexeme_id"), r.get("sense_id")) not in blocked)
         result["owner_scope_decisions"] = self.decisions.get((family, language, word), [])
         if lexeme_id is not None:
             def exact(rows):
@@ -96,11 +105,13 @@ class FamilyLookup:
                 "lexeme_id": lexeme_id, "sense_id": sense_id, "status": status,
                 "owner_decisions": decisions, "confirmed_scopes": confirmed,
                 "archival_scopes": archived,
+                "previously_confirmed_archive_route": exact_route(status, archived),
             }
         result = attach_candidate(result, self.article_local, query, language, word)
         result = attach_overlay(result, self.supplementary, query, language, word)
         result = attach_guard(result, self.guarded, query, language, word)
-        return append_candidates(result, self.raw_replay, query, language, word)
+        result = append_candidates(result, self.raw_replay, query, language, word)
+        return attach_anchored(result, self.anchored, query, language, word)
 
 
 if __name__ == "__main__":
@@ -108,11 +119,13 @@ if __name__ == "__main__":
     parser.add_argument("--inputs", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=Path(__file__).parent)
     parser.add_argument("--full-edition", action="store_true")
-    parser.add_argument("--reconciled-archives", action="store_true")
+    parser.add_argument("--reconciled-archives", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--without-archive", action="store_true", help="Run without exact previously confirmed archive routes for diagnostic comparisons")
     parser.add_argument("--article-local", action="store_true", help="Expose pinned candidate-only article-local routes")
     parser.add_argument("--supplementary", action="store_true", help="Expose pinned candidate-only supplemental replay routes")
     parser.add_argument("--root-guarded", action="store_true", help="Expose root-guarded candidate-only routes")
     parser.add_argument("--raw-replay", type=Path, help="Expose full-source candidates from a verified replay output directory")
+    parser.add_argument("--anchored-derivatives", type=Path, help="Expose full prior-scope candidate experiments")
     parser.add_argument("--lexeme-id")
     parser.add_argument("--sense-id")
     parser.add_argument("query")
@@ -133,20 +146,16 @@ if __name__ == "__main__":
         check_pin(source, metadata["candidates_sha256"])
         with gzip.open(source, "rt", encoding="utf-8") as file:
             edition = {(r["query"], r["language"], r["word"]): r for r in map(json.loads, file)}
-    archived = None
-    if args.reconciled_archives:
-        archive_dir = args.output / "archive-ledger"
-        archive_metadata = json.loads((archive_dir / "receipt.json").read_text())
-        archive_routes = archive_dir / "routes.jsonl.gz"
-        check_pin(archive_routes, archive_metadata["route_pin"])
-        with gzip.open(archive_routes, "rt", encoding="utf-8") as file:
-            archived = list(map(json.loads, file))
     article_local = load_candidate_overlay(args.output / "redo567" / "verified.zip") if args.article_local else None
     supplementary = load_overlay(args.output / "closure641" / "closure641.zip") if args.supplementary else None
     guarded = load_guard(args.output / "closure641" / "guard641.zip") if args.root_guarded else None
     raw_replay = load_raw_replay(args.raw_replay) if args.raw_replay else None
+    anchored = open_anchored(args.anchored_derivatives) if args.anchored_derivatives else None
     with open_snapshot(args.inputs) as db, confirmed.open(encoding="utf-8") as authority, \
          gzip.open(candidates, "rt", encoding="utf-8") as experimental:
-        index = FamilyLookup(db, map(json.loads, authority), map(json.loads, experimental), edition, archived, owner_scope_decisions(db), article_local, supplementary, guarded, raw_replay)
+        if args.reconciled_archives and args.without_archive:
+            parser.error("--reconciled-archives and --without-archive are mutually exclusive")
+        archived = None if args.without_archive else read_archive(args.output / "archive-ledger", db)
+        index = FamilyLookup(db, map(json.loads, authority), map(json.loads, experimental), edition, archived, owner_scope_decisions(db), article_local, supplementary, guarded, raw_replay, anchored)
         print(json.dumps(index.lookup(args.query, args.family, args.language, args.word, args.lexeme_id, args.sense_id),
                          ensure_ascii=False, indent=2))
