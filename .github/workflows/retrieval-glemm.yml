@@ -1,0 +1,58 @@
+name: Stage 6 retrieval optimization morphology methods
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - 'associativvordes/retrieval-optimization/experiment-glemm.py'
+      - '.github/workflows/retrieval-glemm.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/retrieval-optimization
+            associativvordes/importers
+            data/morphology-evidence/sources
+      - name: Recover immutable native experiment and development metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api /repos/${{ github.repository }}/actions/artifacts/15554718659/zip > "$RUNNER_TEMP/native.zip"
+          gh api /repos/${{ github.repository }}/actions/artifacts/15334035661/zip > "$RUNNER_TEMP/reference.zip"
+      - name: Recover original GLeMM source by pinned bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/GLeMM.zip"
+          pin=192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40
+          # Reuse an existing verified cache if it still exists; do not substitute a different edition.
+          gh api '/repos/${{ github.repository }}/actions/artifacts?name=glemm-pinned-offline-cache&per_page=100' --jq '.artifacts[] | select(.expired==false) | .id' > "$RUNNER_TEMP/glemm-ids" || true
+          while read -r id; do
+            test -n "$id" || continue
+            if gh api "/repos/${{ github.repository }}/actions/artifacts/$id/zip" > "$RUNNER_TEMP/cache.zip"; then
+              unzip -p "$RUNNER_TEMP/cache.zip" GLeMM-2.0-39502017.zip > "$archive" || true
+              if echo "$pin  $archive" | sha256sum -c; then break; fi
+              rm -f "$archive"
+            fi
+          done < "$RUNNER_TEMP/glemm-ids"
+          if ! test -s "$archive"; then
+            # Recover only the 12 exact files, checked by original source lock.
+            timeout 90s python associativvordes/importers/fetch_glemm_git.py --raw-root "$RUNNER_TEMP/raw" --receipt "$RUNNER_TEMP/glemm-acquisition.json"
+            python associativvordes/importers/glemm_cache.py pack --raw-root "$RUNNER_TEMP/raw" --archive "$archive"
+          fi
+          echo "$pin  $archive" | sha256sum -c
+      - name: Compare structural morphology routes on development
+        run: python associativvordes/retrieval-optimization/experiment-glemm.py "$RUNNER_TEMP/GLeMM.zip" "$RUNNER_TEMP/native.zip" "$RUNNER_TEMP/reference.zip" associativvordes/retrieval-optimization/query-seeds.json "$RUNNER_TEMP/glemm"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retrieval-opt-development-glemm
+          path: ${{ runner.temp }}/glemm
+          retention-days: 90
