@@ -9,13 +9,32 @@ from pathlib import Path
 from retrieval import check_pin, open_snapshot, proposal_present
 
 
+def owner_scope_decisions(db):
+    """Return exact scoped decisions, including exclusions outside the miss ledger."""
+    fields = ("decision_id", "family", "language", "word", "lexeme_id", "sense_id", "status")
+    for values in db.execute("""
+        SELECT d.id, d.family_id, e.language, e.word, e.lexeme_id, e.sense_id, d.status
+        FROM owner_decision d JOIN owner_entry e ON e.id = d.entry_id
+        WHERE d.status IN ('eligible', 'excluded') ORDER BY d.id
+    """):
+        if not all(values):
+            raise ValueError("Incomplete owner decision identity")
+        yield dict(zip(fields, values))
+
+
 class FamilyLookup:
-    def __init__(self, snapshot, confirmed, candidates, edition=None, archived=None):
+    def __init__(self, snapshot, confirmed, candidates, edition=None, archived=None, decisions=()):
         self.snapshot = snapshot
         self.confirmed = defaultdict(list)
         for row in confirmed:
             key = row["family"], row["language"], row["word"]
             self.confirmed[key].append(row)
+        self.decisions = defaultdict(list)
+        for row in decisions:
+            key = row["family"], row["language"], row["word"]
+            if not row["lexeme_id"] or not row["sense_id"] or row["status"] not in ("eligible", "excluded"):
+                raise ValueError("Incomplete scoped decision")
+            self.decisions[key].append(row)
         self.candidates = {}
         self.edition = edition
         self.archived = None
@@ -29,7 +48,11 @@ class FamilyLookup:
                 raise ValueError(f"Unexpected candidate identity: {key}")
             self.candidates[key] = row
 
-    def lookup(self, query, family, language, word):
+    def lookup(self, query, family, language, word, lexeme_id=None, sense_id=None):
+        if (lexeme_id is None) != (sense_id is None) or lexeme_id == "" or sense_id == "":
+            raise ValueError("Both lexical identity and sense identity are required")
+        if family.startswith("et11:family:") and query != family.replace("et11:family:", "et11:element:", 1):
+            raise ValueError("Query and family identity disagree")
         spelling = (query, language, word)
         result = {
             "legacy_spelling_candidate": proposal_present(self.snapshot, spelling),
@@ -40,6 +63,32 @@ class FamilyLookup:
             result["dictionary_edition_spelling_candidate"] = self.edition.get(spelling)
         if self.archived is not None:
             result["reconciled_archival_scopes"] = self.archived.get((query, family, language, word), [])
+        result["owner_scope_decisions"] = self.decisions.get((family, language, word), [])
+        if lexeme_id is not None:
+            def exact(rows):
+                return [r for r in rows if (r.get("lexeme_id"), r.get("sense_id")) == (lexeme_id, sense_id)]
+            decisions = exact(result["owner_scope_decisions"])
+            confirmed = exact(result["existing_confirmed_scopes"])
+            archived = exact(result.get("reconciled_archival_scopes", []))
+            statuses = {r["status"] for r in decisions}
+            if len(statuses) > 1 or ("excluded" in statuses and confirmed):
+                raise ValueError("Conflicting current authority for scoped identity")
+            archive_status = {r["status"] for r in archived}
+            if "excluded" in statuses or "later_exclusion" in archive_status:
+                status = "owner_excluded"
+            elif "eligible" in statuses or confirmed:
+                status = "owner_eligible"
+            elif len(archive_status) > 1:
+                raise ValueError("Conflicting archival scope states")
+            elif archive_status:
+                status = next(iter(archive_status))
+            else:
+                status = "unresolved"
+            result["scope_resolution"] = {
+                "lexeme_id": lexeme_id, "sense_id": sense_id, "status": status,
+                "owner_decisions": decisions, "confirmed_scopes": confirmed,
+                "archival_scopes": archived,
+            }
         return result
 
 
@@ -49,6 +98,8 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=Path(__file__).parent)
     parser.add_argument("--full-edition", action="store_true")
     parser.add_argument("--reconciled-archives", action="store_true")
+    parser.add_argument("--lexeme-id")
+    parser.add_argument("--sense-id")
     parser.add_argument("query")
     parser.add_argument("family")
     parser.add_argument("language")
@@ -77,6 +128,6 @@ if __name__ == "__main__":
             archived = list(map(json.loads, file))
     with open_snapshot(args.inputs) as db, confirmed.open(encoding="utf-8") as authority, \
          gzip.open(candidates, "rt", encoding="utf-8") as experimental:
-        index = FamilyLookup(db, map(json.loads, authority), map(json.loads, experimental), edition, archived)
-        print(json.dumps(index.lookup(args.query, args.family, args.language, args.word),
+        index = FamilyLookup(db, map(json.loads, authority), map(json.loads, experimental), edition, archived, owner_scope_decisions(db))
+        print(json.dumps(index.lookup(args.query, args.family, args.language, args.word, args.lexeme_id, args.sense_id),
                          ensure_ascii=False, indent=2))
