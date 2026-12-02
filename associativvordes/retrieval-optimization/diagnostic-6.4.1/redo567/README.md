@@ -1,0 +1,6 @@
+# Stage 6.4.1 — repeated 567-scope audit and article-local retrieval
+Base revision: af2b0958c0d0fb000ecf3243659edf660d76aee6.
+
+Reproduction: extract Interal_6.4_batch_review.zip into DATA so DATA/ling64 exists. Extract base.sqlite (effective-index.sqlite from owner_batch_applied), chain.sqlite and glemm.sqlite (chain checkpoint), frozen.jsonl.gz (final retrieval), worklist.jsonl (batch review) to INPUTS with exactly those names. The seven source inputs and four database pins are in results/receipt.json. Run python redo_audit.py DATA/ling64 INPUTS fresh_results; python finalize_audit.py DATA/ling64 INPUTS fresh_results fresh_final; python scope_review.py INPUTS fresh_results fresh_final fresh_scope. For the shipped results run python -m unittest -v test_redo567. The repeated three-step run reproduced every output JSONL SHA-256 exactly.
+
+The prior frozen independent test was not opened. These are development-derived retained source caches, not a full raw dictionary replay; only candidate retrieval is measured. All 800 original gaps and 567 repeated review scopes are recorded. No production, memberships, frequencies, models or thresholds changed. Do not infer recall/precision of accepted family memberships or count candidate pairs as memberships.

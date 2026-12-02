@@ -1,0 +1,51 @@
+{
+  "schema": "stage641-scope-review/1",
+  "archive_ledger_sha256": "5a17f31b5ec924aa42f8396b123789c1fbd6fa620ec2639e044e17de6dc482b7",
+  "archive_ledger_commit": "af2b0958c0d0fb000ecf3243659edf660d76aee6",
+  "counts": {
+    "stage02_archived_confirmation": 660,
+    "existing_owner_route": 81,
+    "stage11_provisional_evidence": 45,
+    "later_exclusion": 13,
+    "frequency_only_hold": 1
+  },
+  "reasons": {
+    "archived_confirmation_available_search_route_present": 115,
+    "archived_confirmation_available_source_search_still_open": 545,
+    "restored_owner_route": 81,
+    "documented_candidate": 32,
+    "reading_unresolved": 1,
+    "authoritative_scoped_exclusion": 13,
+    "archive_membership_frequency_only_hold": 1,
+    "wordform_or_alias": 3,
+    "root_boundary_open": 8,
+    "language_identity_unresolved": 1
+  },
+  "source_search_reasons": {
+    "exact_reading_and_etymology": 41,
+    "family_path_not_established": 228,
+    "morphology_only": 47,
+    "native_typed_ancestry": 40,
+    "etymology_scope_unresolved": 85,
+    "exact_reading_requires_linguistic_alignment": 120,
+    "no_exact_title_in_retained_articles": 83,
+    "no_exact_carrier_in_pinned_sources": 32,
+    "national_boundary_and_path_scope_require_review": 112,
+    "lexical_role_requires_review": 8,
+    "prior_base_classification_preserved": 1,
+    "no_exact_pos_in_retained_articles": 3
+  },
+  "new_routes_reviewed": 74,
+  "new_routes_pos_match": 73,
+  "new_routes_literal_gloss_match": 35,
+  "new_routes_unique_literal_gloss_witness": 35,
+  "archived_form_literal_substring": 70,
+  "independent_test_used": false,
+  "new_memberships": 0,
+  "scientific_completion": false,
+  "production_changed": false,
+  "output_pins": {
+    "diagnostic-800.jsonl": "c0a384e506e4f00171f2717504ec85699458471f9461e3a1707fcd5d77d65f3d",
+    "new-route-scope-review.jsonl": "f7721e27eff18ab6cd43516846438e4d10337baf94f8f7465d11322195d7b0fb"
+  }
+}

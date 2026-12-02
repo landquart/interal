@@ -6,6 +6,7 @@ on:
     paths:
       - 'associativvordes/retrieval-optimization/diagnostic-6.4.1/**'
       - '.github/workflows/stage641-continuation.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -18,6 +19,12 @@ jobs:
           python-version: '3.12'
       - working-directory: associativvordes/retrieval-optimization/diagnostic-6.4.1/
         run: python -m unittest -v test_diagnostic test_retained_bridge
+      - working-directory: associativvordes/retrieval-optimization/diagnostic-6.4.1/redo567
+        run: |
+          echo 'b5dab0b34de2816515d6519df1955889d21707c9f2fda8b3e03ae0510e20befc  verified.zip' | sha256sum -c
+          mkdir -p "$RUNNER_TEMP/stage641-verified"
+          unzip -q verified.zip -d "$RUNNER_TEMP/stage641-verified"
+          INTERAL_STAGE641_RESULT="$RUNNER_TEMP/stage641-verified" INTERAL_STAGE641_ARCHIVE="$PWD/verified.zip" python -m unittest -v test_redo567 test_candidate_overlay
   npm:
     runs-on: ubuntu-latest
     steps:
