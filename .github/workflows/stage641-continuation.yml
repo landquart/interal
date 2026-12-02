@@ -25,6 +25,11 @@ jobs:
           mkdir -p "$RUNNER_TEMP/stage641-verified"
           unzip -q verified.zip -d "$RUNNER_TEMP/stage641-verified"
           INTERAL_STAGE641_RESULT="$RUNNER_TEMP/stage641-verified" INTERAL_STAGE641_ARCHIVE="$PWD/verified.zip" python -m unittest -v test_redo567 test_candidate_overlay
+      - working-directory: associativvordes/retrieval-optimization/diagnostic-6.4.1/closure641
+        run: |
+          echo '4cd4e1229eb0505b101418b72ac34342fbfb840ea15b5db00a12e960cb51b567  closure641.zip' | sha256sum -c
+          echo '1bcf5b02b997f2b202a53c059212c8b35b169ccf37b1a92785ee3f4d3d2f1d17  guard641.zip' | sha256sum -c
+          python -m unittest -v test_closure test_guard
   npm:
     runs-on: ubuntu-latest
     steps:

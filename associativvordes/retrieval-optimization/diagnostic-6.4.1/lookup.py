@@ -8,6 +8,8 @@ from pathlib import Path
 
 from retrieval import check_pin, open_snapshot, proposal_present
 from redo567.candidate_overlay import attach_candidate, load_candidate_overlay
+from closure641.overlay import attach_overlay, load_overlay
+from closure641.guard_overlay import attach_guard, load_guard
 
 
 def owner_scope_decisions(db):
@@ -24,9 +26,11 @@ def owner_scope_decisions(db):
 
 
 class FamilyLookup:
-    def __init__(self, snapshot, confirmed, candidates, edition=None, archived=None, decisions=(), article_local=None):
+    def __init__(self, snapshot, confirmed, candidates, edition=None, archived=None, decisions=(), article_local=None, supplementary=None, guarded=None):
         self.snapshot = snapshot
         self.article_local = article_local
+        self.supplementary = supplementary
+        self.guarded = guarded
         self.confirmed = defaultdict(list)
         for row in confirmed:
             key = row["family"], row["language"], row["word"]
@@ -91,7 +95,9 @@ class FamilyLookup:
                 "owner_decisions": decisions, "confirmed_scopes": confirmed,
                 "archival_scopes": archived,
             }
-        return attach_candidate(result, self.article_local, query, language, word)
+        result = attach_candidate(result, self.article_local, query, language, word)
+        result = attach_overlay(result, self.supplementary, query, language, word)
+        return attach_guard(result, self.guarded, query, language, word)
 
 
 if __name__ == "__main__":
@@ -101,6 +107,8 @@ if __name__ == "__main__":
     parser.add_argument("--full-edition", action="store_true")
     parser.add_argument("--reconciled-archives", action="store_true")
     parser.add_argument("--article-local", action="store_true", help="Expose pinned candidate-only article-local routes")
+    parser.add_argument("--supplementary", action="store_true", help="Expose pinned candidate-only supplemental replay routes")
+    parser.add_argument("--root-guarded", action="store_true", help="Expose root-guarded candidate-only routes")
     parser.add_argument("--lexeme-id")
     parser.add_argument("--sense-id")
     parser.add_argument("query")
@@ -130,8 +138,10 @@ if __name__ == "__main__":
         with gzip.open(archive_routes, "rt", encoding="utf-8") as file:
             archived = list(map(json.loads, file))
     article_local = load_candidate_overlay(args.output / "redo567" / "verified.zip") if args.article_local else None
+    supplementary = load_overlay(args.output / "closure641" / "closure641.zip") if args.supplementary else None
+    guarded = load_guard(args.output / "closure641" / "guard641.zip") if args.root_guarded else None
     with open_snapshot(args.inputs) as db, confirmed.open(encoding="utf-8") as authority, \
          gzip.open(candidates, "rt", encoding="utf-8") as experimental:
-        index = FamilyLookup(db, map(json.loads, authority), map(json.loads, experimental), edition, archived, owner_scope_decisions(db), article_local)
+        index = FamilyLookup(db, map(json.loads, authority), map(json.loads, experimental), edition, archived, owner_scope_decisions(db), article_local, supplementary, guarded)
         print(json.dumps(index.lookup(args.query, args.family, args.language, args.word, args.lexeme_id, args.sense_id),
                          ensure_ascii=False, indent=2))
