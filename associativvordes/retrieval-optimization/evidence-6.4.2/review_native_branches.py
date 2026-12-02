@@ -77,7 +77,7 @@ def read_ls(path):
     if set(rows)!=wanted:raise ValueError("historical source locator missing")
     return rows
 
-def run(root,diag,accepted,ls):
+def run(root,diag,accepted,ls,output="native-confirmed-branch"):
     sys.path.insert(0,str(diag))
     from reconcile_archives import stage02_records
     authority,table=stage02_records(accepted)
@@ -119,11 +119,11 @@ def run(root,diag,accepted,ls):
                     "retained_national_carrier":carrier,"evidence_analysis":note,
                     "evidence_status":"confirmed_documentary","stable_registry_id_assigned":False,
                     "frequency_status":"not_changed_or_assigned","published_membership_changed":False})
-    digest=dump(root/"native-confirmed-branch-readings.jsonl.gz",result)
+    digest=dump(root/(output+"-readings.jsonl.gz"),result)
     receipt={"status":"finite_branch_pass_stage_open","branches":len(TARGETS),"word_family_pairs_with_reviewed_positive_senses":len(taken),
              "reviewed_positive_senses":len(result),"by_language":dict(Counter(r["language"] for r in result)),
              "all_pairs_in_original_native_cohort":len(by),"output_uncompressed_sha256":digest,"production_changed":False}
-    (root/"native-confirmed-branch-receipt.json").write_text(json.dumps(receipt,sort_keys=True,indent=2)+"\n")
+    (root/(output+"-receipt.json")).write_text(json.dumps(receipt,sort_keys=True,indent=2)+"\n")
     print(receipt)
 
 if __name__=="__main__":

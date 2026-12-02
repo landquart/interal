@@ -1,0 +1,113 @@
+{
+  "archive_approved_table_sha256": "a2288ff624249cf6183fee61506c84816dc6bf0d619cf452f104920caaca8db4",
+  "candidate_pair_counts": [
+    [
+      "de",
+      "additional_to_four_baseline_layers",
+      3378
+    ],
+    [
+      "de",
+      "reuses_baseline_pair",
+      1075
+    ],
+    [
+      "en",
+      "additional_to_four_baseline_layers",
+      8576
+    ],
+    [
+      "en",
+      "reuses_baseline_pair",
+      14026
+    ],
+    [
+      "es",
+      "additional_to_four_baseline_layers",
+      942
+    ],
+    [
+      "es",
+      "reuses_baseline_pair",
+      2169
+    ],
+    [
+      "fr",
+      "additional_to_four_baseline_layers",
+      1778
+    ],
+    [
+      "fr",
+      "reuses_baseline_pair",
+      4004
+    ],
+    [
+      "it",
+      "additional_to_four_baseline_layers",
+      2089
+    ],
+    [
+      "it",
+      "reuses_baseline_pair",
+      1918
+    ],
+    [
+      "ru",
+      "additional_to_four_baseline_layers",
+      208
+    ],
+    [
+      "ru",
+      "reuses_baseline_pair",
+      3452
+    ]
+  ],
+  "closed_test_used": false,
+  "distinct_additional_layer_pairs": 43615,
+  "languages": [
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it",
+    "ru"
+  ],
+  "notes": "Extra pairs and witnesses are search records, not newly approved memberships. Original four large tables stay immutable and are at the paths used to build this overlay.",
+  "production_changed": false,
+  "published_memberships_changed": 0,
+  "source_archive_counts": {
+    "archive": {
+      "confirmed": 12876,
+      "excluded": 14
+    },
+    "archive_crosswalk": {
+      "exact_archival_scope": 7199,
+      "exact_archival_scope_with_editorial_note": 23,
+      "source_bound_live_family_unassigned": 108
+    },
+    "english_affix_slots": {
+      "confirmed_documentary": 9,
+      "insufficient_evidence": 6
+    },
+    "owner": {
+      "eligible": 88,
+      "excluded": 15
+    },
+    "reading_slots": {
+      "evidence_confirmed": 61,
+      "requires_review": 242
+    }
+  },
+  "source_layers": {
+    "all_native_source_replay": 7422,
+    "anchored_glemm_definitions": 23764,
+    "anchored_wiktionary": 9728,
+    "full_english_edition": 8010,
+    "native_graph": 4855,
+    "native_prose_proposals": 1392,
+    "redo567_article_local": 144,
+    "root_guarded": 10,
+    "supplementary_routes": 2727
+  },
+  "status": "experimental_evidence_integrated_stage_open"
+}
