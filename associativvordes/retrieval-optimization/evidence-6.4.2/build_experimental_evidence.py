@@ -57,6 +57,8 @@ CREATE TABLE extended_article_reading(exact_family TEXT,language TEXT,word TEXT,
  PRIMARY KEY(exact_family,language,word,archive_sha,line,slot)) WITHOUT ROWID;
 CREATE TABLE archived_boundary_evidence(id TEXT PRIMARY KEY, target_family TEXT, language TEXT, word TEXT,
  lexeme TEXT NOT NULL, sense TEXT NOT NULL, status TEXT, source_json TEXT NOT NULL);
+CREATE TABLE archive_boundary_addendum(id TEXT PRIMARY KEY REFERENCES archived_boundary_evidence(id),
+ status TEXT NOT NULL,source_json TEXT NOT NULL);
 CREATE TABLE input_source(name TEXT PRIMARY KEY,value TEXT NOT NULL);
 CREATE TABLE development_archive_crosswalk(archive_id TEXT REFERENCES archive_evidence(id), development_id TEXT PRIMARY KEY,
  family TEXT,language TEXT,word TEXT,lexeme TEXT,sense TEXT, linkage TEXT, note TEXT);
@@ -171,6 +173,16 @@ def build(work, diag, inputs, lib, out):
             for slot in loc["lexical_slots"]:
                 d.execute("INSERT INTO extended_article_reading VALUES (?,?,?,?,?,?,?,?,?)",
                           (f,r["language"],r["word"],loc["archive_sha256"],loc["line"],slot,r["status"],"not_evaluated",canonical(r)))
+    glemm_finite=work/"finite-glemm-reading-decisions-19.jsonl.gz"
+    if glemm_finite.exists():
+        p_glemm=json.loads((work/"finite-glemm-reading-decisions-receipt.json").read_text())
+        for r in pinned_rows(glemm_finite,p_glemm,"sha256"):
+            loc=r["source_reading"]
+            if r["official_scope_id_assigned"] or r["published_membership_changed"]:
+                raise ValueError("morphologic research cannot grant authority")
+            d.execute("INSERT INTO extended_article_reading VALUES (?,?,?,?,?,?,?,?,?)",
+                      (r["family"],r["language"],r["word"],loc["archive_sha256"],loc["line"],loc["slot"],
+                       r["evidence_status"],"not_evaluated",canonical(r)))
     d.executemany("INSERT INTO scoped_batch_outcome VALUES (?,?,?,?,?,?,?,?,?)",
        ((r["id"],r["family"],r["language"],r["word"],r["lexeme_id"],r["sense_id"],r["evidence_status"],r["frequency_state"],canonical(r)) for r in first))
     d.executemany("INSERT INTO imported_case_654 VALUES (?,?,?)",((r["id"],r["priority"],canonical(r)) for r in batch))
@@ -262,6 +274,16 @@ def build(work, diag, inputs, lib, out):
         counts=Counter()
         for q,l,w in d.execute("SELECT query,language,word FROM added_search_pair ORDER BY query,language,word"):
             counts[l,"reuses_baseline_pair" if proposal_present(src,(q,l,w)) else "additional_to_four_baseline_layers"]+=1
+    addendum=work/"archive-boundary-addendum-9.jsonl.gz"
+    if addendum.exists():
+        p_archive=json.loads((work/"archive-boundary-addendum-receipt.json").read_text())
+        for r in pinned_rows(addendum,p_archive,"sha256"):
+            got=d.execute("SELECT language,word,lexeme,sense,status FROM archived_boundary_evidence WHERE id=?",(r["archive_member"],)).fetchone()
+            if got!=(r["language"],r["word"],r["lexeme_id"],r["sense_id"],"insufficient_exact_non_deformation_evidence"):
+                raise ValueError("addendum must cite existing exact archived boundary research")
+            if r["authoritative_resolution_changed"] or r["effective_membership_changed"]:
+                raise ValueError("addendum cannot grant a normative decision")
+            d.execute("INSERT INTO archive_boundary_addendum VALUES (?,?,?)",(r["archive_member"],r["documentary_result"],canonical(r)))
     d.executemany("INSERT INTO input_source VALUES (?,?)",sorted(dataset.items()))
     logic_counts={"archive":dict(d.execute("SELECT archive_status,count(*) FROM archive_evidence GROUP BY archive_status")),
             "archive_crosswalk":dict(d.execute("SELECT linkage,count(*) FROM development_archive_crosswalk GROUP BY linkage")),
@@ -269,6 +291,7 @@ def build(work, diag, inputs, lib, out):
             "reading_slots":dict(d.execute("SELECT status,count(*) FROM source_article_slot GROUP BY status")),
             "english_affix_slots":dict(d.execute("SELECT status,count(*) FROM english_affix_reading GROUP BY status")),
             "extended_article_reading":dict(d.execute("SELECT status,count(*) FROM extended_article_reading GROUP BY status")),
+            "archival_addendum":dict(d.execute("SELECT status,count(*) FROM archive_boundary_addendum GROUP BY status")),
             "archival_boundary":dict(d.execute("SELECT status,count(*) FROM archived_boundary_evidence GROUP BY status"))}
     if d.execute("pragma integrity_check").fetchone()!=("ok",) or d.execute("pragma foreign_key_check").fetchone() is not None:
         raise ValueError("integrity failure")

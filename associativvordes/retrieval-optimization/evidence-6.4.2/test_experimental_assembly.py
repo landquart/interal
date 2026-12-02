@@ -163,6 +163,25 @@ class Receipts(unittest.TestCase):
         self.assertEqual(status["harropea","noun",0],"insufficient_evidence")
         self.assertEqual(status["herropea","noun",0],"confirmed_documentary_current_correspondence")
 
+    def test_morphology_orientation_and_independently_reviewed_readings(self):
+        g=json.loads((HERE/"glemm-definition-route-receipt.json").read_text())
+        self.assertEqual(g["pairs"],3039)
+        self.assertEqual(g["exact_glemm_rows"],2037)
+        self.assertEqual(sum(n for _,k,n in g["counts"] if k=="reverse_definition_not_derivational_proof"),14)
+        a=json.loads((HERE/"glemm-independent-article-receipt.json").read_text())
+        self.assertEqual(a["claims_reopened"],2939)
+        self.assertEqual(a["unique_queries_ready"],19)
+        for f,p,states in (
+          ("finite-glemm-reading-decisions-19.jsonl.gz","finite-glemm-reading-decisions-receipt.json",
+           {"confirmed_documentary_current_correspondence":14,"insufficient_evidence":5}),
+          ("archive-boundary-addendum-9.jsonl.gz","archive-boundary-addendum-receipt.json",
+           {"documentary_non_deformation_supported":2,"non_deformation_refuted_proposed":1,"unresolved_national_boundary":6})):
+            doc=gzip.decompress((HERE/f).read_bytes())
+            rec=json.loads((HERE/p).read_text())
+            self.assertEqual(sha256(doc).hexdigest(),rec["sha256"])
+            self.assertEqual(rec.get("states",rec.get("result_counts")),states)
+            self.assertEqual(len(doc.splitlines()),sum(states.values()))
+
     @unittest.skipUnless(os.environ.get("INTERAL_EVIDENCE_SQLITE"),"full locked data verified with explicit artifact")
     def test_actual_scope_controls(self):
         with sqlite3.connect(Path(os.environ["INTERAL_EVIDENCE_SQLITE"]).resolve().as_uri()+"?mode=ro&immutable=1",uri=True) as db:

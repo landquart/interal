@@ -48,7 +48,16 @@ def audit(d):
             raise ValueError("extended evidence transferred to another vocabulary item")
         stats["extended_article_scope_controls"]+=1
         stats["extended_outside_slot_controls"]+=1
-    if stats["extended_article_scope_controls"]!=63:raise ValueError("missing extended exact controls")
+    if stats["extended_article_scope_controls"]!=82:raise ValueError("missing extended exact controls")
+    for f,l,w,u,s,state in d.execute("""SELECT a.target_family,a.language,a.word,a.lexeme,a.sense,b.status
+        FROM archive_boundary_addendum b JOIN archived_boundary_evidence a ON a.id=b.id"""):
+        q=lookup(d,f,l,w,u,s)["exact_resolution"]
+        if len(q["archive_boundary_addendum"])!=1 or q["archive_boundary_addendum"][0]["status"]!=state:
+            raise ValueError("addendum lost exact archive scope")
+        if lookup(d,f,l,w,u,"audit:wrong-sense")["exact_resolution"]["archive_boundary_addendum"]:
+            raise ValueError("addendum transferred to another sense")
+        stats["archive_addendum_controls"]+=1
+    if stats["archive_addendum_controls"]!=9:raise ValueError("missing archived boundary addendum")
     if tuple(stats[k] for k in ("original_owner_authority","dictionary_article_slot_controls","english_affix_scope_controls","archived_boundary_controls"))!=(103,303,15,76):
         raise ValueError("scope census changed")
     if d.execute("PRAGMA integrity_check").fetchone()!=("ok",) or d.execute("PRAGMA foreign_key_check").fetchone():
