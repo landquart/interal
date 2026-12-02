@@ -79,6 +79,52 @@ class Receipts(unittest.TestCase):
         rows=list(map(json.loads,other.splitlines()))
         self.assertEqual([(r["word"],r["locator"]["slot"]) for r in rows],[("reja",0),("reja",1)])
         self.assertTrue(all(r["locator"]["line"]==886592 for r in rows))
+    def test_classical_source_readings_do_not_admit_members(self):
+        from bind_classical_review import decode_key, normalized
+        self.assertEqual(decode_key("lo/gos2"), normalized("λόγος"))
+        self.assertEqual(decode_key("*a)qh=na"), normalized("Ἀθῆνα"))
+        self.assertIsNone(decode_key("lo/gos pref"))
+        r=json.loads((HERE/"classical-reading-review-receipt.json").read_text())
+        self.assertEqual(len(r["verified_greek_shards"]),27)
+        self.assertEqual(r["greek_unique_donors"],44)
+        self.assertFalse(r["effective_membership_changed"])
+        for f,key,n in (
+          ("greek-exact-classical-heads-144.jsonl.gz","greek_scope_sha256",144),
+          ("documented-full-loans-4.jsonl.gz","full_loan_scope_sha256",4)):
+            data=gzip.decompress((HERE/f).read_bytes())
+            self.assertEqual(sha256(data).hexdigest(),r[key])
+            rows=list(map(json.loads,data.splitlines()))
+            self.assertEqual(len(rows),n)
+            self.assertTrue(all(not row["published_membership_changed"] for row in rows))
+            if n==144:
+                self.assertEqual(sum(bool(x["lsj_entries"]) for x in rows),137)
+                self.assertTrue(all(x["membership_status"]=="insufficient" for x in rows))
+            else:
+                status={x["word"]:x["status"] for x in rows}
+                self.assertTrue(status["muséum"].startswith("excluded"))
+                self.assertEqual(status["astrología"],"insufficient_exact_family_correspondence")
+                self.assertTrue(status["materia"].endswith("outside_associative_scope"))
+
+    def test_graph_source_replay_never_promotes_membership(self):
+        carrier=json.loads((HERE/"full-carrier-reopening-receipt.json").read_text())
+        self.assertEqual(carrier["worklist"],4488)
+        self.assertEqual(sum(carrier["total_by_lane"].values()),4488)
+        one=json.loads((HERE/"one-hop-historical-donor-review-receipt.json").read_text())
+        self.assertEqual(sum(one["total_by_lane"].values()),1034)
+        self.assertFalse(one["production_changed"])
+        multi=json.loads((HERE/"multihop-reopened-articles-receipt.json").read_text())
+        totals={}
+        for _,k,n in multi["depth_by_lane"]:
+            totals[k]=totals.get(k,0)+n
+        self.assertEqual(totals,{"article_chain_unique_heads_current_boundary_pending":646,
+             "intermediate_article_has_no_independent_lexical_reading":65,
+             "intermediate_lexeme_or_sense_binding_still_needed":5330,
+             "terminal_lexeme_or_sense_binding_still_needed":64})
+        self.assertEqual(sum(multi["raw_source_requests"].values()),6793)
+        self.assertEqual(multi["paths"],multi["pairs"])
+        self.assertEqual(sum(totals.values()),6105)
+        self.assertFalse(multi["effective_membership_changed"])
+
     @unittest.skipUnless(os.environ.get("INTERAL_EVIDENCE_SQLITE"),"full locked data verified with explicit artifact")
     def test_actual_scope_controls(self):
         with sqlite3.connect(Path(os.environ["INTERAL_EVIDENCE_SQLITE"]).resolve().as_uri()+"?mode=ro&immutable=1",uri=True) as db:
