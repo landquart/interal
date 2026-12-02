@@ -1,0 +1,46 @@
+name: Stage 6 retrieval optimization dictionary methods
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - 'associativvordes/retrieval-optimization/experiment-dictionary.py'
+      - '.github/workflows/retrieval-dictionary.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/retrieval-optimization
+            associativvordes/scaling-stage-6.1
+      - name: Recover pinned dictionary snapshots and native experiment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api /repos/${{ github.repository }}/actions/artifacts/15538892596/zip > "$RUNNER_TEMP/ru.zip"
+          gh api /repos/${{ github.repository }}/actions/artifacts/15495619991/zip > "$RUNNER_TEMP/de.zip"
+          gh api /repos/${{ github.repository }}/actions/artifacts/15554718659/zip > "$RUNNER_TEMP/native.zip"
+          gh api /repos/${{ github.repository }}/actions/artifacts/15334035661/zip > "$RUNNER_TEMP/reference.zip"
+          echo "8bac5bd17fe1ad3e8d7fd7fc6c0b63c99605c871ca771651a1280d2b2f00e5b1  $RUNNER_TEMP/reference.zip" | sha256sum -c
+          python - <<'PY'
+          import hashlib,json,os,pathlib,zipfile
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])
+          with zipfile.ZipFile(root/'reference.zip') as z:
+              p='projections/development/'
+              b=z.read(p+'families.jsonl')
+              assert hashlib.sha256(b).hexdigest()==json.loads(z.read(p+'SHA256SUMS.json'))['families.jsonl']
+              d={x['id']:x['element_id'] for x in map(json.loads,b.splitlines())}
+          (root/'family-query-map.json').write_text(json.dumps(d,sort_keys=True))
+          PY
+      - name: Compare new dictionary channels on development
+        run: python associativvordes/retrieval-optimization/experiment-dictionary.py "$RUNNER_TEMP/ru.zip" "$RUNNER_TEMP/de.zip" "$RUNNER_TEMP/native.zip" associativvordes/retrieval-optimization/query-seeds.json "$RUNNER_TEMP/dictionary"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retrieval-opt-development-dictionary
+          path: ${{ runner.temp }}/dictionary
+          retention-days: 90
