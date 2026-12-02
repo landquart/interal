@@ -1,0 +1,50 @@
+{
+  "schema": "stage64-retrieval-delta/1",
+  "candidate_pairs": 1730829,
+  "old_candidate_pairs": 1534294,
+  "development": {
+    "found": 5041,
+    "records": 7108
+  },
+  "coverage": 0.7092009003939224,
+  "by_language": {
+    "de": {
+      "found": 685,
+      "records": 875
+    },
+    "en": {
+      "found": 1298,
+      "records": 1595
+    },
+    "es": {
+      "found": 792,
+      "records": 1299
+    },
+    "fr": {
+      "found": 892,
+      "records": 1249
+    },
+    "it": {
+      "found": 717,
+      "records": 1301
+    },
+    "ru": {
+      "found": 657,
+      "records": 789
+    }
+  },
+  "old_rows_and_masks_preserved": true,
+  "sqlite_integrity_passed": true,
+  "sha256": "1b1123802de980b407bc0353d34710596eea50a70b61104f935873eac5f4613a",
+  "bytes": 78995456,
+  "source_artifacts": {
+    "integrated": 15555309658,
+    "unresolved": 15554414976,
+    "untyped": 15556632494,
+    "reference": 15334035661
+  },
+  "control_opened": false,
+  "new_canonical_memberships": 0,
+  "production_changed": false,
+  "stage64_complete": false
+}

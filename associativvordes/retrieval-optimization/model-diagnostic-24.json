@@ -1,0 +1,617 @@
+{
+  "schema": "stage64-model-diagnostic/1",
+  "scope": "24 purposively inspected unresolved development records; no independent quality claim",
+  "source_artifact": 15556632494,
+  "source_archive_sha256": "91d2b313d720bdb3fc8c1abaa969881094576e459a55d2507c3d5907a2674fa1",
+  "policy": "owner-2026-12-02-index",
+  "counts": {
+    "eligible_proposal": 8,
+    "unresolved": 16
+  },
+  "records": [
+    {
+      "id": "stage64-model:et11:membership:1544",
+      "archive_membership": "et11:membership:1544",
+      "query": "et11:element:ag",
+      "language": "en",
+      "word": "activation",
+      "pos": "noun",
+      "gloss": "активация",
+      "source": {
+        "edition": "ru",
+        "line": 31592,
+        "raw_sha256": "153d50a7ea3a024896da3c96db5d898448aea0068ec42ce34e19a9b21e534907",
+        "slots": [
+          0
+        ]
+      },
+      "proposal": "eligible_proposal",
+      "proposed_correspondence": "act-",
+      "rationale_ru": "Дословная цепочка источника: activation ← французское activation ← actif ← activus ← actus ← agere. Латинский словарь фиксирует actum и производное actus; act- сохраняется в рассматриваемой лексеме.",
+      "external_morphology_sources": [
+        "https://cld.bbaw.de/lemma/lat/ago",
+        "https://cld.bbaw.de/lemma/lat/actus"
+      ],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    },
+    {
+      "id": "stage64-model:et11:membership:8545",
+      "archive_membership": "et11:membership:8545",
+      "query": "et11:element:pac",
+      "language": "en",
+      "word": "peace",
+      "pos": "noun",
+      "gloss": "мир",
+      "source": {
+        "edition": "ru",
+        "line": 4149,
+        "raw_sha256": "4f4ff99e5401ae5432c33f9e01dca97bb50394fde750a6ea1f2d78e6de65cec6",
+        "slots": [
+          0
+        ]
+      },
+      "proposal": "unresolved",
+      "proposed_correspondence": "peac-",
+      "rationale_ru": "Источник подтверждает связь с pax; словарь фиксирует pacis, но соответствие pac → peac в английской форме ещё требует отдельной проверки.",
+      "external_morphology_sources": [
+        "https://www.alatius.com/ls/index.php?l=pace"
+      ],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    },
+    {
+      "id": "stage64-model:et11:membership:823",
+      "archive_membership": "et11:membership:823",
+      "query": "et11:element:sent",
+      "language": "en",
+      "word": "sensation",
+      "pos": "noun",
+      "gloss": "ощущение; восприятие, впечатление; чувство",
+      "source": {
+        "edition": "ru",
+        "line": 87757,
+        "raw_sha256": "11214c86814678c944ded3408f3b9fcc3f7a02f482793b6c640db071498eef28",
+        "slots": [
+          0
+        ]
+      },
+      "proposal": "eligible_proposal",
+      "proposed_correspondence": "sens-",
+      "rationale_ru": "Источник фиксирует sensatio ← sensus ← sentire. Lewis–Short документирует основу sens- в парадигме sentio; в sensation она сохранена.",
+      "external_morphology_sources": [
+        "https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Alat.ls.perseus-eng2-n43681/"
+      ],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    },
+    {
+      "id": "stage64-model:et11:membership:10817",
+      "archive_membership": "et11:membership:10817",
+      "query": "et11:element:solu",
+      "language": "en",
+      "word": "solve",
+      "pos": "verb",
+      "gloss": "растворять",
+      "source": {
+        "edition": "ru",
+        "line": 552887,
+        "raw_sha256": "8f3e08af0039c5affd483eccf9f3f47a5c8fad44411e8678139f7401728b258d",
+        "slots": [
+          2
+        ]
+      },
+      "proposal": "eligible_proposal",
+      "proposed_correspondence": "solv-",
+      "rationale_ru": "Источник прямо связывает solve с solvere. Lewis–Short фиксирует solvo и solutum как формы одного глагола; solv- сохраняет глагольную основу соответствующего латинского элемента.",
+      "external_morphology_sources": [
+        "https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Alat.ls.perseus-eng2-n44698/"
+      ],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    },
+    {
+      "id": "stage64-model:et11:membership:1566",
+      "archive_membership": "et11:membership:1566",
+      "query": "et11:element:ag",
+      "language": "de",
+      "word": "Reaktion",
+      "pos": "noun",
+      "gloss": "(Gegen-)Handlung beziehungsweise Wirkung, die aus einer vorhergehenden Handlung oder einem Reiz folgt",
+      "source": {
+        "edition": "de",
+        "line": 12098,
+        "raw_sha256": "b9e62ea80a79a53a8e2ea8fc704e883d95e922b4de8e7b5701598b09c04b40ef",
+        "slots": [
+          0
+        ]
+      },
+      "proposal": "unresolved",
+      "proposed_correspondence": "akt-",
+      "rationale_ru": "Подтверждена деривация от reagieren. Переход от него к латинской основе agere/actum и конкретному соответствию Reaktion не полностью раскрыт в этой статье.",
+      "external_morphology_sources": [],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    },
+    {
+      "id": "stage64-model:et11:membership:1734",
+      "archive_membership": "et11:membership:1734",
+      "query": "et11:element:alter",
+      "language": "de",
+      "word": "altruistisch",
+      "pos": "adj",
+      "gloss": "gehoben: auf dem Altruismus beruhend",
+      "source": {
+        "edition": "de",
+        "line": 5812,
+        "raw_sha256": "9163529fdfca429e08d019be6ebb31028f6f5d12d2caa453afaaa6aed0e0887d",
+        "slots": [
+          0
+        ]
+      },
+      "proposal": "unresolved",
+      "proposed_correspondence": "altr-",
+      "rationale_ru": "Altruist + -isch и французский донор зафиксированы; путь к конкретной латинской форме alter и допустимость утраты e не установлены в этой статье.",
+      "external_morphology_sources": [],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    },
+    {
+      "id": "stage64-model:et11:membership:2471",
+      "archive_membership": "et11:membership:2471",
+      "query": "et11:element:ced",
+      "language": "de",
+      "word": "Prozession",
+      "pos": "noun",
+      "gloss": "nach bestimmten Regeln geordneter feierlicher Umzug, meist zu Fuß; oft handelt es sich um ein religiöses Ritual",
+      "source": {
+        "edition": "de",
+        "line": 92432,
+        "raw_sha256": "35c451cbc21f173eaa97b3be426d3ebc2d4be987bbdb6defd607736c85b36e12",
+        "slots": [
+          0
+        ]
+      },
+      "proposal": "unresolved",
+      "proposed_correspondence": "zess-",
+      "rationale_ru": "Подтверждено заимствование prōcessio; для ced необходимо документировать связь с procedere и сохранение cess- в немецкой форме.",
+      "external_morphology_sources": [],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    },
+    {
+      "id": "stage64-model:et11:membership:2683",
+      "archive_membership": "et11:membership:2683",
+      "query": "et11:element:civ",
+      "language": "de",
+      "word": "Zivilbevölkerung",
+      "pos": "noun",
+      "gloss": "derjenige Teil der Bevölkerung, der nicht den regulären oder irregulären Streitkräften der in einem bewaffneten Konflikt beteiligten Konfliktparteien angehört und der keines der Erkennungszeichen dieser Streitkräfte benutzt",
+      "source": {
+        "edition": "de",
+        "line": 263764,
+        "raw_sha256": "dbb64411c890bf225e98e2a470a812f509db6c985bf802336aa8c144866167c5",
+        "slots": [
+          0
+        ]
+      },
+      "proposal": "unresolved",
+      "proposed_correspondence": "ziv-",
+      "rationale_ru": "Словарь доказывает состав zivil + Bevölkerung, но этимология самого zivil и соответствие civ требуют отдельного источника.",
+      "external_morphology_sources": [],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    },
+    {
+      "id": "stage64-model:et11:membership:1588",
+      "archive_membership": "et11:membership:1588",
+      "query": "et11:element:ag",
+      "language": "fr",
+      "word": "activité",
+      "pos": "noun",
+      "gloss": "деятельность, активность; действия; дела",
+      "source": {
+        "edition": "ru",
+        "line": 623522,
+        "raw_sha256": "6c2296acde5f895dc3f128cc0cb3f1b9a99892842a0488c3025c9c2ecf8026da",
+        "slots": [
+          0
+        ]
+      },
+      "proposal": "eligible_proposal",
+      "proposed_correspondence": "act-",
+      "rationale_ru": "Источник фиксирует activitas ← activus ← actus ← agere; латинские словарные формы подтверждают основу act-. В activité сохранён act-.",
+      "external_morphology_sources": [
+        "https://cld.bbaw.de/lemma/lat/ago",
+        "https://cld.bbaw.de/lemma/lat/actus"
+      ],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    },
+    {
+      "id": "stage64-model:et11:membership:3424",
+      "archive_membership": "et11:membership:3424",
+      "query": "et11:element:da",
+      "language": "fr",
+      "word": "donation",
+      "pos": "noun",
+      "gloss": "дар, подарок, подношение, дарение; пожертвование",
+      "source": {
+        "edition": "ru",
+        "line": 39440,
+        "raw_sha256": "fc1a67b0f2ef0bad65c5e492f5724537620e2a314729d57f21fef4d05baf8d69",
+        "slots": [
+          0
+        ]
+      },
+      "proposal": "unresolved",
+      "proposed_correspondence": "don-",
+      "rationale_ru": "Источник даёт donatio ← donare ← donum. Связь с нормативным da и допустимость именно don- не подтверждены этим путём.",
+      "external_morphology_sources": [],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    },
+    {
+      "id": "stage64-model:et11:membership:4623",
+      "archive_membership": "et11:membership:4623",
+      "query": "et11:element:fund",
+      "language": "fr",
+      "word": "fondamentalisme",
+      "pos": "noun",
+      "gloss": "Fundamentalismus",
+      "source": {
+        "edition": "de",
+        "line": 393909,
+        "raw_sha256": "6aa7025678e09ed8e583a7f3526ddd6221845f6007f91b63c53e9b22834a51c9",
+        "slots": [
+          0,
+          1
+        ]
+      },
+      "proposal": "unresolved",
+      "proposed_correspondence": "fond-",
+      "rationale_ru": "Установлено fondamental → fondamentalisme; две исходные статьи-смысла совпадают по глоссе. Нужны точное чтение и более полный путь к fund.",
+      "external_morphology_sources": [],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    },
+    {
+      "id": "stage64-model:et11:membership:4972",
+      "archive_membership": "et11:membership:4972",
+      "query": "et11:element:grad",
+      "language": "fr",
+      "word": "agression",
+      "pos": "noun",
+      "gloss": "агрессия",
+      "source": {
+        "edition": "ru",
+        "line": 69490,
+        "raw_sha256": "98907a96e72325c3f83bab1b83e076a30bc678744a6c0cf5f49ec68f91a6b3bc",
+        "slots": [
+          0
+        ]
+      },
+      "proposal": "unresolved",
+      "proposed_correspondence": "gress-",
+      "rationale_ru": "Источник фиксирует aggressio, но не полный путь от gradior и доказательство конкретной основы gress-.",
+      "external_morphology_sources": [],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    },
+    {
+      "id": "stage64-model:et11:membership:1611",
+      "archive_membership": "et11:membership:1611",
+      "query": "et11:element:ag",
+      "language": "es",
+      "word": "activación",
+      "pos": "noun",
+      "gloss": "активация",
+      "source": {
+        "edition": "ru",
+        "line": 718333,
+        "raw_sha256": "86ded0405db54484adae37ccd3536a535a9ff5dbe3561886a1bc11045ceef5b2",
+        "slots": [
+          0
+        ]
+      },
+      "proposal": "eligible_proposal",
+      "proposed_correspondence": "act-",
+      "rationale_ru": "Источник связывает activación с французским activation, далее actif ← activus ← actus ← agere. Латинские формы actum/actus подтверждают основу act-.",
+      "external_morphology_sources": [
+        "https://cld.bbaw.de/lemma/lat/ago",
+        "https://cld.bbaw.de/lemma/lat/actus"
+      ],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    },
+    {
+      "id": "stage64-model:et11:membership:972",
+      "archive_membership": "et11:membership:972",
+      "query": "et11:element:aper",
+      "language": "es",
+      "word": "abrir",
+      "pos": "verb",
+      "gloss": "aufmachen, eröffnen, öffnen, Buch aufschlagen",
+      "source": {
+        "edition": "de",
+        "line": 9638,
+        "raw_sha256": "5ba14845beb6fb662b5d24815311d20c7b9a6a9e6e0520fe8bee4f2dc87c2577",
+        "slots": [
+          0
+        ]
+      },
+      "proposal": "unresolved",
+      "proposed_correspondence": "abr-",
+      "rationale_ru": "Прямой источник aperire установлен; допустимость конкретного преобразования aper → abr по методологии ещё не доказана.",
+      "external_morphology_sources": [],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    },
+    {
+      "id": "stage64-model:et11:membership:5772",
+      "archive_membership": "et11:membership:5772",
+      "query": "et11:element:jur",
+      "language": "es",
+      "word": "justicia",
+      "pos": "noun",
+      "gloss": "юстиция, правосудие",
+      "source": {
+        "edition": "ru",
+        "line": 99052,
+        "raw_sha256": "542b111f9013202df17fd04ace6dffcd2b734107455b04562fbe1453e25bc3ca",
+        "slots": [
+          0
+        ]
+      },
+      "proposal": "unresolved",
+      "proposed_correspondence": "jus-",
+      "rationale_ru": "Источник фиксирует justitia ← justus ← ius/jus. Для элемента jur необходимо подтвердить именно это соответствие на основе латинской морфологии и критерий недеформированности.",
+      "external_morphology_sources": [],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    },
+    {
+      "id": "stage64-model:et11:membership:781",
+      "archive_membership": "et11:membership:781",
+      "query": "et11:element:mov",
+      "language": "es",
+      "word": "motor",
+      "pos": "noun",
+      "gloss": "мотор, двигатель",
+      "source": {
+        "edition": "ru",
+        "line": 849649,
+        "raw_sha256": "47117b0af642752bddde5568067b0dc9b33a1edd1715208a4793e2cd59cda25a",
+        "slots": [
+          0
+        ]
+      },
+      "proposal": "eligible_proposal",
+      "proposed_correspondence": "mot-",
+      "rationale_ru": "Источник фиксирует motor ← movēre. Латинский словарь документирует motum и motus от moveo. В motor сохранена mot-.",
+      "external_morphology_sources": [
+        "https://www.alatius.com/ls/index.php?l=movendis",
+        "https://cld.bbaw.de/lemma/lat/motus"
+      ],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    },
+    {
+      "id": "stage64-model:et11:membership:4001",
+      "archive_membership": "et11:membership:4001",
+      "query": "et11:element:exist",
+      "language": "it",
+      "word": "esistere",
+      "pos": "verb",
+      "gloss": "быть, существовать; иметься, быть в наличии",
+      "source": {
+        "edition": "ru",
+        "line": 491994,
+        "raw_sha256": "4d2cc477cc11fdd8b96d5e8f850929ac5e05f9bc29a2c60fc5ce8b5248af7b3d",
+        "slots": [
+          0
+        ]
+      },
+      "proposal": "unresolved",
+      "proposed_correspondence": "esist-",
+      "rationale_ru": "Связь с exsistere документирована; допустимость конкретной итальянской адаптации exist → esist требует проверки.",
+      "external_morphology_sources": [],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    },
+    {
+      "id": "stage64-model:et11:membership:5423",
+      "archive_membership": "et11:membership:5423",
+      "query": "et11:element:homo",
+      "language": "it",
+      "word": "omofono",
+      "pos": "noun",
+      "gloss": "лингв. омофон",
+      "source": {
+        "edition": "ru",
+        "line": 2523788,
+        "raw_sha256": "896ee0890db68dfb8866f74820a36451bf8d3053ecdbcc619b32e02450d0adbb",
+        "slots": [
+          0
+        ]
+      },
+      "proposal": "unresolved",
+      "proposed_correspondence": "omo-",
+      "rationale_ru": "Источник документирует древнегреческое сложение от ὁμός и φωνή. Допустимость итальянской формы omo для homo должна быть отдельно подтверждена.",
+      "external_morphology_sources": [],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    },
+    {
+      "id": "stage64-model:et11:membership:796",
+      "archive_membership": "et11:membership:796",
+      "query": "et11:element:mov",
+      "language": "it",
+      "word": "muovere",
+      "pos": "verb",
+      "gloss": "двигать",
+      "source": {
+        "edition": "ru",
+        "line": 1152574,
+        "raw_sha256": "359fb44f580e82de15b02f827e2a7aade531d4d50aa321b7ffdc59aef4f92143",
+        "slots": [
+          0
+        ]
+      },
+      "proposal": "unresolved",
+      "proposed_correspondence": "muov-",
+      "rationale_ru": "Источник прямо фиксирует movēre; допустимость изменения mov → muov не установлена для этого соответствия.",
+      "external_morphology_sources": [],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    },
+    {
+      "id": "stage64-model:et11:membership:10871",
+      "archive_membership": "et11:membership:10871",
+      "query": "et11:element:solu",
+      "language": "it",
+      "word": "dissolvere",
+      "pos": "verb",
+      "gloss": "auflösen",
+      "source": {
+        "edition": "de",
+        "line": 38972,
+        "raw_sha256": "44a04653e1acbc44918616f74fa28f4e455145085065ebcdacd1a89f010b6152",
+        "slots": [
+          0
+        ]
+      },
+      "proposal": "eligible_proposal",
+      "proposed_correspondence": "solv-",
+      "rationale_ru": "Итальянская статья подтверждает заимствование латинского dissolvere. Lewis–Short фиксирует dis-solvo с solutum, что документирует принадлежность solv-/solu- к одному глагольному ряду.",
+      "external_morphology_sources": [
+        "https://www.alatius.com/ls/index.php?l=dissolvitur",
+        "https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Alat.ls.perseus-eng2-n44698/"
+      ],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    },
+    {
+      "id": "stage64-model:et11:membership:1650",
+      "archive_membership": "et11:membership:1650",
+      "query": "et11:element:ag",
+      "language": "ru",
+      "word": "акт",
+      "pos": "noun",
+      "gloss": "офиц. некое единичное действие, деяние, а также поступок, проявление действий",
+      "source": {
+        "edition": "ru",
+        "line": 9178,
+        "raw_sha256": "e7f47c4b3ef25503223b636c8154a0098b43ec65847bf3af23db508b32d27206",
+        "slots": [
+          0
+        ]
+      },
+      "proposal": "eligible_proposal",
+      "proposed_correspondence": "акт-",
+      "rationale_ru": "Источник прямо фиксирует акт ← actus ← agere; латинская парадигма подтверждает actum. Русская форма акт- сохраняет эту основу в кириллице.",
+      "external_morphology_sources": [
+        "https://cld.bbaw.de/lemma/lat/ago",
+        "https://cld.bbaw.de/lemma/lat/actus"
+      ],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    },
+    {
+      "id": "stage64-model:et11:membership:1951",
+      "archive_membership": "et11:membership:1951",
+      "query": "et11:element:archa",
+      "language": "ru",
+      "word": "археология",
+      "pos": "noun",
+      "gloss": "гуманитарная наука, изучающая историю развития человечества путём нахождения, документации и исследования исторических артефактов",
+      "source": {
+        "edition": "ru",
+        "line": 9252,
+        "raw_sha256": "32a2e16d4000ca4cd6dcc25a22764db415c50476ae5523a3b9516ae836a54d94",
+        "slots": [
+          0
+        ]
+      },
+      "proposal": "unresolved",
+      "proposed_correspondence": "архе-",
+      "rationale_ru": "Древнегреческая этимологическая цепочка документирована. Нужна проверка конкретной адаптации archa → архе и соответствующего греческого написания.",
+      "external_morphology_sources": [],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    },
+    {
+      "id": "stage64-model:et11:membership:2533",
+      "archive_membership": "et11:membership:2533",
+      "query": "et11:element:ced",
+      "language": "ru",
+      "word": "концессия",
+      "pos": "noun",
+      "gloss": "экон. договор государства с иностранной фирмой или частным предпринимателем, дающий право эксплуатировать на определённых условиях предприятия, полезные ископаемые, земельные угодья и т. д.",
+      "source": {
+        "edition": "ru",
+        "line": 227760,
+        "raw_sha256": "2f4cdd120271be08fd392ee456044607220a53fe4519482495574cd0b3ec2360",
+        "slots": [
+          0
+        ]
+      },
+      "proposal": "unresolved",
+      "proposed_correspondence": "цесс-",
+      "rationale_ru": "Источник сам содержит незаполненный дальнейший путь после concessio. Нужна документальная связь concessio с concedere и обоснование формы цесс-.",
+      "external_morphology_sources": [],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    },
+    {
+      "id": "stage64-model:et11:membership:2579",
+      "archive_membership": "et11:membership:2579",
+      "query": "et11:element:cert",
+      "language": "ru",
+      "word": "сертифицировать",
+      "pos": "verb",
+      "gloss": "производить (произвести) сертификацию",
+      "source": {
+        "edition": "ru",
+        "line": 176086,
+        "raw_sha256": "9666c641b4418f5f45e5d2870496cddb8cb9edc8cb6ffb4fd7bc8c0176e40c4c",
+        "slots": [
+          0
+        ]
+      },
+      "proposal": "unresolved",
+      "proposed_correspondence": "серт-",
+      "rationale_ru": "Документирован немецкий донор zertifizieren, но дальнейший источник оставлен незаполненным. Связь с cert и границы соответствия требуют отдельного доказательства.",
+      "external_morphology_sources": [],
+      "authority": "assistant_source_bound_diagnostic",
+      "canonical_membership": false,
+      "production_changed": false
+    }
+  ],
+  "unreviewed_original_worklist": 2169,
+  "canonical_memberships_added": 0,
+  "control_opened": false
+}
