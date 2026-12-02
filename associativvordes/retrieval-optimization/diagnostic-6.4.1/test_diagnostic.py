@@ -149,5 +149,65 @@ class CompleteEditionTests(unittest.TestCase):
         self.assertTrue(all(r["source"]["sense_slots"] for r in selected))
 
 
+class ArchiveReconciliationTests(unittest.TestCase):
+    def test_exact_identity_requires_documented_family_alias(self):
+        from reconcile_archives import match_fields
+
+        scope = {"family": "et11:family:reg", "language": "it", "word": "rettore",
+                 "pos": "noun", "gloss": "chi dirige"}
+        record = {"id": "10007", "family": "rect", "language": "it", "word": "rettore",
+                  "pos": "noun", "sense": "chi dirige", "formal_chain": "rector → rettore",
+                  "sources": "documented article", "current_status": "confirmed"}
+        self.assertEqual(match_fields(scope, record, "10007", ["rect"]), ([], False))
+        self.assertEqual(match_fields(scope, record, "10007", [])[0], ["family"])
+        self.assertEqual(match_fields(scope, dict(record, sense="another sense"), "10007",
+                                      ["rect"])[0], ["gloss"])
+
+    def test_complete_reconciliation_preserves_scope_and_priority(self):
+        from collections import Counter
+        from reconcile_edition import read_rows
+
+        directory = ROOT / "archive-ledger"
+        receipt = json.loads((directory / "receipt.json").read_text())
+        data = directory / "routes.jsonl.gz"
+        self.assertEqual(digest(data), receipt["route_pin"])
+        restored = {row["id"]: row for row in read_rows(data)}
+        old = {row["id"]: row for p in (ROOT / "registry").glob("*.jsonl.gz") for row in read_rows(p)}
+        self.assertEqual(restored.keys(), old.keys())
+        self.assertEqual(len(restored), 800)
+        fields = ("family", "language", "word", "lexeme_id", "sense_id", "query")
+        for key, row in restored.items():
+            self.assertEqual([row[k] for k in fields], [old[key][k] for k in fields])
+            if old[key]["state"] == "owner_excluded":
+                self.assertEqual(row["status"], "later_exclusion")
+            if old[key]["state"] == "routed_existing_scope":
+                self.assertEqual(row["status"], "existing_owner_route")
+            if row["status"] == "later_exclusion":
+                self.assertTrue(row["decision_ids"])
+        self.assertEqual(dict(Counter(x["status"] for x in restored.values())), receipt["counts"])
+        self.assertEqual(restored["et11:membership:1245"]["status"], "frequency_only_hold")
+        self.assertEqual(restored["et11:membership:3212"]["status"], "later_exclusion")
+        self.assertEqual(restored["et11:membership:13054"]["status"], "stage11_provisional_evidence")
+        self.assertEqual(restored["et11:membership:10007"]["status"], "stage02_archived_confirmation")
+        self.assertTrue(receipt["reconciliation_complete"])
+        self.assertEqual(receipt["new_scientific_labels"], 0)
+
+    def test_archive_lookup_does_not_infer_membership(self):
+        db = sqlite3.connect(":memory:")
+        db.execute("ATTACH ':memory:' AS chain")
+        db.execute("ATTACH ':memory:' AS glemm")
+        for table in ("proposal", "owner_proposal", "chain.delta", "glemm.delta"):
+            db.execute(f"CREATE TABLE {table}(query, language, word)")
+        scoped = {"query": "q", "family": "f", "language": "en", "word": "word",
+                  "sense_id": "rejected-sense", "status": "later_exclusion"}
+        index = FamilyLookup(db, [], [], archived=[scoped])
+        exact = index.lookup("q", "f", "en", "word")
+        self.assertEqual(exact["reconciled_archival_scopes"], [scoped])
+        self.assertEqual(exact["existing_confirmed_scopes"], [])
+        self.assertFalse(exact["legacy_spelling_candidate"])
+        self.assertEqual(index.lookup("another", "f", "en", "word")["reconciled_archival_scopes"], [])
+        db.close()
+
+
 if __name__ == "__main__":
     unittest.main()

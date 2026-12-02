@@ -1,0 +1,68 @@
+{
+  "source_pins": {
+    "stage02": "2592c8ebe8a20c49756bf07d0c823baf67458dad8de406f0304be1ca6177e7da",
+    "stage11": "1d6a5c2e73fcf956889428cb0e6e2d5dd1dba59837b3b5a2d172e70d098f5c72",
+    "registry_final.tsv": "a2288ff624249cf6183fee61506c84816dc6bf0d619cf452f104920caaca8db4",
+    "source_rows.jsonl": "f625f330fa740c088f0c894cfeff4a124d5c5f1ed6be82dcdd74cec4c7e8d4d7",
+    "decisions.jsonl": "27ade1bc7e7d90ea2c54b21e053cf634a6627d28a574971285ce25b929a8e9dc"
+  },
+  "route_pin": "5a17f31b5ec924aa42f8396b123789c1fbd6fa620ec2639e044e17de6dc482b7",
+  "previous_commit": "3dec2e3c8529f7511b47f3ce4dff3e1042bf4c5b",
+  "counts": {
+    "stage02_archived_confirmation": 660,
+    "existing_owner_route": 81,
+    "later_exclusion": 13,
+    "frequency_only_hold": 1,
+    "stage11_provisional_evidence": 45
+  },
+  "reconciliation_complete": true,
+  "diagnostic_coverage": {
+    "development_rows": 7108,
+    "baseline_spelling_hits": 6308,
+    "available_through_baseline_or_previously_confirmed_scope": 7049,
+    "available_including_provisional_archive_routes": 7094
+  },
+  "new_scientific_labels": 0,
+  "production_changed": false,
+  "by_language": {
+    "de": {
+      "stage02_archived_confirmation": 108,
+      "frequency_only_hold": 1,
+      "existing_owner_route": 2,
+      "later_exclusion": 3,
+      "stage11_provisional_evidence": 5
+    },
+    "en": {
+      "stage02_archived_confirmation": 55,
+      "later_exclusion": 4,
+      "existing_owner_route": 17
+    },
+    "es": {
+      "stage02_archived_confirmation": 183,
+      "existing_owner_route": 7,
+      "later_exclusion": 1,
+      "stage11_provisional_evidence": 15
+    },
+    "fr": {
+      "stage02_archived_confirmation": 48,
+      "existing_owner_route": 9,
+      "later_exclusion": 3,
+      "stage11_provisional_evidence": 9
+    },
+    "it": {
+      "stage02_archived_confirmation": 205,
+      "existing_owner_route": 45,
+      "later_exclusion": 2,
+      "stage11_provisional_evidence": 12
+    },
+    "ru": {
+      "stage02_archived_confirmation": 61,
+      "existing_owner_route": 1,
+      "stage11_provisional_evidence": 4
+    }
+  },
+  "former_family_labels": 290,
+  "new_archived_confirmation_routes_beyond_candidates": 619,
+  "new_provisional_routes_beyond_candidates": 43,
+  "older_confirmations_overridden_by_exclusion": 13
+}
