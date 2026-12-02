@@ -192,6 +192,16 @@ def build(work, diag, inputs, lib, out):
             d.execute("INSERT INTO extended_article_reading VALUES (?,?,?,?,?,?,?,?,?)",
                       (r["family"],r["language"],r["word"],loc["archive_sha256"],loc["line"],loc["slot"],
                        r["evidence_status"],"not_evaluated",canonical(r)))
+    source_gaps=work/"finite-source-gap-decisions-34.jsonl.gz"
+    if source_gaps.exists():
+        p_gap=json.loads((work/"finite-source-gap-decisions-receipt.json").read_text())
+        for r in pinned_rows(source_gaps,p_gap,"sha256"):
+            if r["canonical_membership_changed"]:raise ValueError("gap research cannot grant authority")
+            for loc in r["exact_verified_slots"]:
+                if r["status"]!="documented_exact_reading_do_not_generalize":raise ValueError("unresolved gap assigned an admitted slot")
+                d.execute("INSERT INTO extended_article_reading VALUES (?,?,?,?,?,?,?,?,?)",
+                          (r["family"],r["language"],r["word"],loc["archive_sha256"],loc["line"],loc["slot"],
+                           "confirmed_documentary_current_correspondence","not_evaluated",canonical(r)))
     d.executemany("INSERT INTO scoped_batch_outcome VALUES (?,?,?,?,?,?,?,?,?)",
        ((r["id"],r["family"],r["language"],r["word"],r["lexeme_id"],r["sense_id"],r["evidence_status"],r["frequency_state"],canonical(r)) for r in first))
     d.executemany("INSERT INTO imported_case_654 VALUES (?,?,?)",((r["id"],r["priority"],canonical(r)) for r in batch))

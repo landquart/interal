@@ -200,6 +200,32 @@ class Receipts(unittest.TestCase):
         self.assertEqual(a["hazaña"]["evidence_status"],"insufficient_evidence")
         self.assertEqual(a["reja"]["evidence_status"],"documented_deformation_exact_agricultural_reading")
 
+    def test_reopened_source_gap_and_six_language_worklist(self):
+        p=json.loads((HERE/"finite-source-gap-decisions-receipt.json").read_text())
+        raw=gzip.decompress((HERE/"finite-source-gap-decisions-34.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),p["sha256"])
+        rows=list(map(json.loads,raw.splitlines()))
+        self.assertEqual(len(rows),34)
+        self.assertEqual(p["exact_verified_readings"],8)
+        self.assertTrue(all(not x["canonical_membership_changed"] for x in rows))
+        by_title={(x["query"],x["word"]):x for x in rows}
+        self.assertEqual(by_title["et11:element:anim","Alma"]["exact_verified_slots"],[])
+        self.assertEqual(by_title["root:interal:dar:give","Donation"]["exact_verified_slots"],[])
+        h=json.loads((HERE/"supplementary-historical-native-receipt.json").read_text())
+        self.assertEqual(h["historical_witnesses"],231)
+        self.assertEqual(h["at_least_one_native_raw_article_verified"],215)
+        c=json.loads((HERE/"added-pair-evidence-census-receipt.json").read_text())
+        self.assertEqual(c["pairs"],16971)
+        self.assertEqual(set(l for l,_,_ in c["by_language_and_pair_disposition"]),{"de","en","es","fr","it","ru"})
+        self.assertEqual(sum(n for _,_,n in c["by_language_and_pair_disposition"]),16971)
+        for l,d in c["published_scope_projection"].items():
+            raw=gzip.decompress((HERE/d["file"]).read_bytes())
+            self.assertEqual(sha256(raw).hexdigest(),d["sha256"])
+            self.assertEqual(len(raw.splitlines()),d["rows"])
+        self.assertEqual(sum(d["rows"] for d in c["published_scope_projection"].values()),16971)
+        self.assertEqual(c["published_membership_changes"],0)
+        self.assertFalse(c["completed_independent_linguistic_validation"])
+
     @unittest.skipUnless(os.environ.get("INTERAL_EVIDENCE_SQLITE"),"full locked data verified with explicit artifact")
     def test_actual_scope_controls(self):
         with sqlite3.connect(Path(os.environ["INTERAL_EVIDENCE_SQLITE"]).resolve().as_uri()+"?mode=ro&immutable=1",uri=True) as db:
