@@ -59,6 +59,8 @@ CREATE TABLE archived_boundary_evidence(id TEXT PRIMARY KEY, target_family TEXT,
  lexeme TEXT NOT NULL, sense TEXT NOT NULL, status TEXT, source_json TEXT NOT NULL);
 CREATE TABLE archive_boundary_addendum(id TEXT PRIMARY KEY REFERENCES archived_boundary_evidence(id),
  status TEXT NOT NULL,source_json TEXT NOT NULL);
+CREATE TABLE owner_boundary_resolution(id TEXT PRIMARY KEY REFERENCES archived_boundary_evidence(id),
+ verdict TEXT NOT NULL, reason_code TEXT, reply_sha256 TEXT NOT NULL, source_json TEXT NOT NULL);
 CREATE TABLE input_source(name TEXT PRIMARY KEY,value TEXT NOT NULL);
 CREATE TABLE development_archive_crosswalk(archive_id TEXT REFERENCES archive_evidence(id), development_id TEXT PRIMARY KEY,
  family TEXT,language TEXT,word TEXT,lexeme TEXT,sense TEXT, linkage TEXT, note TEXT);
@@ -303,6 +305,20 @@ def build(work, diag, inputs, lib, out):
             if r["authoritative_resolution_changed"] or r["effective_membership_changed"]:
                 raise ValueError("addendum cannot grant a normative decision")
             d.execute("INSERT INTO archive_boundary_addendum VALUES (?,?,?)",(r["archive_member"],r["documentary_result"],canonical(r)))
+    owner_boundary=work/"owner-boundary-response-642.jsonl.gz"
+    owner_resolution_receipt=None
+    if owner_boundary.exists():
+        owner_resolution_receipt=json.loads((work/"owner-boundary-response-642-receipt.json").read_text())
+        for r in pinned_rows(owner_boundary,owner_resolution_receipt,"uncompressed_sha256"):
+            k=(r["archive_member_id"],r["family"],r["language"],r["word"],r["lexeme_id"],r["sense_id"])
+            source=d.execute("""SELECT a.status FROM archive_boundary_addendum a JOIN archived_boundary_evidence b ON a.id=b.id
+                           WHERE a.id=? AND b.target_family=? AND b.language=? AND b.word=? AND b.lexeme=? AND b.sense=?""",k).fetchall()
+            if source!=[("unresolved_national_boundary",)] or r["production_release_allowed"] or r["published_membership_changed"]:
+                raise ValueError("owner decision must not alter the earlier scope")
+            if d.execute("""SELECT 1 FROM original_owner_decision WHERE exact_family=? AND language=? AND word=? AND lexeme=? AND sense=?""",k[1:]).fetchone():
+                raise ValueError("new authority would conflict with an earlier exact decision")
+            d.execute("INSERT INTO owner_boundary_resolution VALUES (?,?,?,?,?)",
+                (k[0],r["experimental_membership_research_status"],r["owner_reason_code"],r["provenance_sha256"],canonical(r)))
     d.executemany("INSERT INTO input_source VALUES (?,?)",sorted(dataset.items()))
     logic_counts={"archive":dict(d.execute("SELECT archive_status,count(*) FROM archive_evidence GROUP BY archive_status")),
             "archive_crosswalk":dict(d.execute("SELECT linkage,count(*) FROM development_archive_crosswalk GROUP BY linkage")),
@@ -310,12 +326,13 @@ def build(work, diag, inputs, lib, out):
             "reading_slots":dict(d.execute("SELECT status,count(*) FROM source_article_slot GROUP BY status")),
             "english_affix_slots":dict(d.execute("SELECT status,count(*) FROM english_affix_reading GROUP BY status")),
             "extended_article_reading":dict(d.execute("SELECT status,count(*) FROM extended_article_reading GROUP BY status")),
+            "owner_boundary_resolution":dict(d.execute("SELECT verdict,count(*) FROM owner_boundary_resolution GROUP BY verdict")),
             "archival_addendum":dict(d.execute("SELECT status,count(*) FROM archive_boundary_addendum GROUP BY status")),
             "archival_boundary":dict(d.execute("SELECT status,count(*) FROM archived_boundary_evidence GROUP BY status"))}
     if d.execute("pragma integrity_check").fetchone()!=("ok",) or d.execute("pragma foreign_key_check").fetchone() is not None:
         raise ValueError("integrity failure")
     d.commit();d.close();p.replace(out)
-    receipt={"status":"experimental_evidence_integrated_stage_open","archive_approved_table_sha256":source_tsv,
+    receipt={"status":"experimental_owner_boundary_review_recorded" if owner_resolution_receipt and not owner_resolution_receipt["remaining_exact_readings"] else "experimental_evidence_integrated_stage_open","archive_approved_table_sha256":source_tsv,
        "languages":LANGS,"source_layers":dict(lane_totals),"source_archive_counts":logic_counts,
        "distinct_additional_layer_pairs":sum(counts.values()),"candidate_pair_counts":[[l,k,n] for (l,k),n in sorted(counts.items())],
        "published_memberships_changed":0,"closed_test_used":False,"production_changed":False,

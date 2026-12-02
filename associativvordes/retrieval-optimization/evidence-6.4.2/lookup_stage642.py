@@ -28,12 +28,17 @@ def lookup(d,family,lang,word,lexeme=None,sense=None,source=None):
         boundary=objects(d,"SELECT id,status FROM archived_boundary_evidence WHERE target_family=? AND language=? AND word=? AND lexeme=? AND sense=?",k)
         addendum=objects(d,"""SELECT a.id,a.status FROM archive_boundary_addendum a JOIN archived_boundary_evidence b ON a.id=b.id
             WHERE b.target_family=? AND b.language=? AND b.word=? AND b.lexeme=? AND b.sense=?""",k)
+        boundary_owner=objects(d,"""SELECT a.id,a.verdict,a.reason_code FROM owner_boundary_resolution a
+              JOIN archived_boundary_evidence b ON a.id=b.id
+              WHERE b.target_family=? AND b.language=? AND b.word=? AND b.lexeme=? AND b.sense=?""",k)
         if any(x["disposition"]=="owner_rejected" for x in new) or any(x["status"]=="excluded" for x in decisions):
             verdict="exact_owner_exclusion"
         elif any(x["status"]=="eligible" for x in decisions):
             verdict="exact_owner_inclusion"
         elif any(x["disposition"]=="owner_accepted_not_independently_verified" for x in new):
             verdict="exact_owner_inclusion_documentary_hold"
+        elif boundary_owner:
+            verdict=boundary_owner[0]["verdict"]
         elif any(x["archive_status"]=="confirmed" for x in archival):
             verdict="prior_archive_exact_confirmation"
         elif any(x["archive_status"]=="excluded" for x in archival):
@@ -43,7 +48,7 @@ def lookup(d,family,lang,word,lexeme=None,sense=None,source=None):
         else:
             verdict="insufficient_exact_evidence"
         result["exact_resolution"]={"verdict":verdict,"lexeme_id":lexeme,"sense_id":sense,
-                  "owner_decisions":decisions,"archive":archival,"scoped_evidence":review,"annotations":new,"archived_boundary_research":boundary,"archive_boundary_addendum":addendum}
+                  "owner_decisions":decisions,"archive":archival,"scoped_evidence":review,"annotations":new,"archived_boundary_research":boundary,"archive_boundary_addendum":addendum,"exact_owner_boundary":boundary_owner}
     elif source is not None:
         k+=tuple(source)
         native=objects(d,"SELECT status FROM source_article_slot WHERE exact_family=? AND language=? AND word=? AND archive_sha=? AND line=? AND slot=?",k)

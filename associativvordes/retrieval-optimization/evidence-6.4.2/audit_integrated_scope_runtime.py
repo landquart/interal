@@ -58,6 +58,16 @@ def audit(d):
             raise ValueError("addendum transferred to another sense")
         stats["archive_addendum_controls"]+=1
     if stats["archive_addendum_controls"]!=9:raise ValueError("missing archived boundary addendum")
+    for f,l,w,u,s,v,reason in d.execute("""SELECT a.target_family,a.language,a.word,a.lexeme,a.sense,b.verdict,b.reason_code
+        FROM owner_boundary_resolution b JOIN archived_boundary_evidence a ON a.id=b.id"""):
+        got=lookup(d,f,l,w,u,s)["exact_resolution"]
+        if got["verdict"]!=v or got["exact_owner_boundary"][0]["reason_code"]!=reason:
+            raise ValueError("owner boundary lost exact current scope or reason")
+        if lookup(d,f,l,w,u,"audit:different-sense")["exact_resolution"]["exact_owner_boundary"]:
+            raise ValueError("owner boundary reached a different sense")
+        if lookup(d,f,l,w)["exact_resolution"] is not None:raise ValueError("unscoped owner boundary output")
+        stats["owner_boundary_resolution_controls"]+=1
+    if stats["owner_boundary_resolution_controls"]!=6:raise ValueError("owner boundary review incomplete")
     if tuple(stats[k] for k in ("original_owner_authority","dictionary_article_slot_controls","english_affix_scope_controls","archived_boundary_controls"))!=(103,303,15,76):
         raise ValueError("scope census changed")
     if d.execute("PRAGMA integrity_check").fetchone()!=("ok",) or d.execute("PRAGMA foreign_key_check").fetchone():

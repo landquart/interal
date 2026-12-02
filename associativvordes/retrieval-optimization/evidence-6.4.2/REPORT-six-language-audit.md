@@ -58,3 +58,22 @@ interpretation. The latest archive addendum resolves two cases documentarily,
 proposes one scoped negative, and separates six unresolved readings into
 three boundary questions. Do not start stage 6.4.3 until the inherited boundary
 questions are resolved and the exact updated result is verified.
+
+## Owner boundary resolution
+
+The owner decided all six exact scopes. French **restreindre** in its limiting
+sense is supported as a national `strig-` correspondence. English
+**strain**, **constrain**, **constraint** in the three explicitly scoped
+readings and English **murrain** in the animal-disease reading are excluded.
+French **naître** is excluded because the owner specified it is **not a
+derivative**. This last reason is not reinterpreted as a verdict about the
+phonetic shape, applied to other French words, or used as a new broad rule.
+
+The owner decisions are stored in a separate working-only exact-scope overlay
+with the original article, lexeme, sense, archived result and receipt
+preserved. The earlier provisional report above is retained as historical
+provenance, not as an open review queue. No release is authorized. Remaining
+candidate pairs with insufficient documentary evidence are not promoted or
+silently treated as negative. This finishes the independent boundary review;
+stages following 6.4.2 use the experimental working evidence, not a new
+production register.

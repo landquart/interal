@@ -231,6 +231,19 @@ class Receipts(unittest.TestCase):
         self.assertEqual(c["published_membership_changes"],0)
         self.assertFalse(c["completed_independent_linguistic_validation"])
 
+    def test_owner_exact_boundary_response_keeps_distinct_lexical_type_reason(self):
+        h=json.loads((HERE/"owner-boundary-response-642-receipt.json").read_text())
+        raw=gzip.decompress((HERE/"owner-boundary-response-642.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),h["uncompressed_sha256"])
+        rows={r["word"]:r for r in map(json.loads,raw.splitlines())}
+        self.assertEqual(h["remaining_exact_readings"],[])
+        self.assertEqual([r["word"] for r in rows.values() if r["accept_current_boundary"]],["restreindre"])
+        self.assertEqual(h["excluded"],5)
+        self.assertTrue(all(not x["production_release_allowed"] and not x["published_membership_changed"] for x in rows.values()))
+        self.assertEqual(rows["naître"]["owner_reason_code"],"not_a_derivative")
+        self.assertEqual(rows["naître"]["experimental_membership_research_status"],"owner_excluded_not_a_derivative")
+        self.assertTrue(all(x["owner_reason_code"] is None for w,x in rows.items() if w!="naître"))
+
     @unittest.skipUnless(os.environ.get("INTERAL_EVIDENCE_SQLITE"),"full locked data verified with explicit artifact")
     def test_actual_scope_controls(self):
         with sqlite3.connect(Path(os.environ["INTERAL_EVIDENCE_SQLITE"]).resolve().as_uri()+"?mode=ro&immutable=1",uri=True) as db:
@@ -238,6 +251,9 @@ class Receipts(unittest.TestCase):
             self.assertIsNone(db.execute("pragma foreign_key_check").fetchone())
             self.assertEqual(lookup(db,"et11:family:vest","fr","transvestite","et11:lexeme:12948","et11:sense:12948")["exact_resolution"]["verdict"],"exact_owner_exclusion")
             self.assertEqual(lookup(db,"et11:family:carn","ru","карнивор","et11:lexeme:13161","et11:sense:13161")["exact_resolution"]["verdict"],"exact_owner_inclusion_documentary_hold")
+            owner_scope=lookup(db,"et11:family:nasc","fr","naître","et11:lexeme:7943","et11:sense:7943")["exact_resolution"]
+            self.assertEqual(owner_scope["verdict"],"owner_excluded_not_a_derivative")
+            self.assertEqual(lookup(db,"et11:family:nasc","fr","naître","et11:lexeme:7943","different")["exact_resolution"]["exact_owner_boundary"],[])
             loc=db.execute("SELECT archive_sha,line,slot FROM extended_article_reading WHERE word=?",("Entzündungsaktivität",)).fetchone()
             r=lookup(db,"et11:family:ag","de","Entzündungsaktivität",source=loc)["exact_resolution"]
             self.assertEqual(r["verdict"],"confirmed_documentary_current_correspondence")
