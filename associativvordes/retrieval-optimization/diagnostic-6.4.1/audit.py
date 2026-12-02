@@ -16,6 +16,8 @@ from retrieval import (
     digest, glemm_experiments, open_snapshot, proposal_present,
 )
 
+from targeted import BASE_PIN, dictionary_records, locate_articles, relevant_articles
+
 SOURCE_CLASSES = {
     "no_exact_carrier_in_pinned_sources": ("source_coverage", "no_exact_headword_in_pinned_sources"),
     "casefold_only": ("linguistic_review", "case_variant_requires_identity_check"),
@@ -83,7 +85,7 @@ def exclusions(db):
     }
 
 
-def diagnose(row, sources, forms, accepted, excluded, native_hit, batch):
+def diagnose(row, sources, forms, current, accepted, excluded, native_hit, batch):
     category, cause = SOURCE_CLASSES[sources["state"]]
     state = "unresolved"
     decision = None
@@ -97,6 +99,15 @@ def diagnose(row, sources, forms, accepted, excluded, native_hit, batch):
         category, cause, state = "algorithm", "historical_headword_not_joined_to_native_graph", "candidate_only"
     elif batch and batch["status"] in {"documentary_inclusion_proposal", "reading_bound_requires_chain"}:
         category, cause = "linguistic_review", "prior_documentary_proposal_unresolved"
+    elif any(x["historical_anchor_matches"] for x in current):
+        category, cause = "linguistic_review", "typed_dictionary_template_requires_scope_binding"
+    elif any(x["exact_reading"] and x["has_etymology"] for x in current) and sources["state"] in {
+        "no_exact_carrier_in_pinned_sources", "etymology_scope_unresolved",
+        "carrier_no_path", "morphology_only", "native_typed_ancestry",
+    }:
+        category, cause = "linguistic_review", "supplementary_reading_found_family_path_unproved"
+    elif category == "source_coverage" and current:
+        category, cause = "linguistic_review", "headword_only_in_supplementary_dictionary_editions"
     elif category == "source_coverage" and forms:
         category, cause = "linguistic_review", "dictionary_form_or_case_variant_requires_identity_check"
 
@@ -111,6 +122,7 @@ def diagnose(row, sources, forms, accepted, excluded, native_hit, batch):
         "evidence": {
             "dictionary": old_dictionary,
             "forms": forms,
+            "supplementary_dictionary": current,
             "native_nodes": [x["node"] for x in sources["native_nodes"]],
             "glemm_locator_count": len(sources["glemm_locators"]),
             "archive_ids": [x["id"] for x in sources["archive_evidence"]],
@@ -147,6 +159,13 @@ def run(args):
             for witness in scan(dictionary, edition, wanted, args.cache):
                 forms[record_key(witness["language"], witness["spelling"])].append(witness)
 
+        previous_records = dictionary_records(args.inputs / "target-records.jsonl.gz", BASE_PIN)
+        newest_records = dictionary_records(args.supplement, args.supplement_sha256) if args.supplement else []
+        record_counts = {
+            "previous": dict(Counter(x["status"] for x in previous_records)),
+            "new": dict(Counter(x["status"] for x in newest_records)),
+        }
+        current_articles = locate_articles(db, [*previous_records, *newest_records])
         included = {identity(route): route for route in routing}
         excluded = exclusions(db)
         batch = {}
@@ -185,7 +204,9 @@ def run(args):
                 if (x["kind"] == "form" and not set(x.get("tags", ())) & {"abbreviation", "romanization"})
                 or (x["kind"] == "headword" and x["spelling"] != row["word"])
             ]
-            record = diagnose(row, source, comparable_forms, owner_yes, owner_no,
+            current = list(relevant_articles(row, current_articles.get((row["language"], row["word"]), ()),
+                                             source["pos"], source["gloss"]))
+            record = diagnose(row, source, comparable_forms, current, owner_yes, owner_no,
                               key(row) in experiments[HISTORICAL_ROUTE], batch.get(scope))
             record["element_type"] = types[row["query"]]
             stats[row["language"]][record["state"]] += 1
@@ -225,7 +246,8 @@ def run(args):
     result = {
         "schema": "interal/6.4.1-development-diagnostic/1",
         "inputs": {**INPUT_PINS, "GLeMM": GLEMM_PIN,
-                   "Wiktextract": DICTIONARY_PINS, "EtymDB_tables": NATIVE_PINS},
+                   "Wiktextract": DICTIONARY_PINS, "EtymDB_tables": NATIVE_PINS,
+                   "target-records.jsonl.gz": BASE_PIN, "new_dictionary": args.supplement_sha256},
         "development": len(frame),
         "baseline_hits": len(frame) - len(missing),
         "baseline_misses": len(missing),
@@ -235,6 +257,21 @@ def run(args):
         "by_language": stats,
         "by_element_type": by_type,
         "experiments": experiment_metrics,
+        "supplementary_dictionary": {
+            "source_records": record_counts,
+            "registry_scopes_with_headword": sum(bool(r["evidence"]["supplementary_dictionary"]) for r in ledger),
+            "formerly_without_carrier_with_supplementary_headword": sum(
+                r["source_state"] == "no_exact_carrier_in_pinned_sources"
+                and bool(r["evidence"]["supplementary_dictionary"]) for r in ledger
+            ),
+            "archive_readings_matched_exactly": sum(
+                any(a["exact_reading"] for a in r["evidence"]["supplementary_dictionary"]) for r in ledger
+            ),
+            "typed_templates_matched_to_family": sum(
+                any(a["historical_anchor_matches"] for a in r["evidence"]["supplementary_dictionary"])
+                for r in ledger
+            ),
+        },
         "glemm_source_rows": glemm_census,
         "owner_routes": len(routing),
         "candidate_archive_sha256": digest(candidate_output),
@@ -257,4 +294,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("inputs", "etymdb", "glemm", "wiktextract-de", "wiktextract-ru", "cache", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
-    run(parser.parse_args())
+    parser.add_argument("--supplement", type=Path)
+    parser.add_argument("--supplement-sha256")
+    args = parser.parse_args()
+    if bool(args.supplement) != bool(args.supplement_sha256):
+        parser.error("--supplement and --supplement-sha256 must be used together")
+    run(args)

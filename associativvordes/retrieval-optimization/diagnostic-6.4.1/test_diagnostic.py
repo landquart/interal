@@ -7,6 +7,7 @@ import unittest
 from audit import identity
 from lookup import FamilyLookup
 from retrieval import digest
+from targeted import relevant_articles
 
 
 ROOT = Path(__file__).parent
@@ -33,6 +34,21 @@ class LookupTests(unittest.TestCase):
         self.assertEqual(other["additional_spelling_candidate"], candidate)
         self.assertEqual(lookup.lookup("query", "family", "en", "Word")["existing_confirmed_scopes"], [])
         db.close()
+
+
+class DictionaryEvidence(unittest.TestCase):
+    def test_article_gloss_and_typed_family_are_independent_constraints(self):
+        article = {
+            "pos": "noun", "glosses": ["Exact  Reading"], "line": 23,
+            "templates": [("other", 16, 1, "bor", "la", "lemma")],
+        }
+        example = {"query": "family"}
+        evidence, = relevant_articles(example, [article], "noun", "exact reading")
+        self.assertTrue(evidence["exact_reading"])
+        self.assertEqual(evidence["historical_anchor_matches"], [])
+        other, = relevant_articles({"query": "other"}, [article], "adj", "Exact reading")
+        self.assertFalse(other["exact_reading"])
+        self.assertEqual(other["historical_anchor_matches"], [[16, 1, "bor", "la", "lemma"]])
 
 
 class DiagnosticArtifacts(unittest.TestCase):
@@ -68,6 +84,12 @@ class DiagnosticArtifacts(unittest.TestCase):
         self.assertFalse(receipt["independent_test_used"])
         self.assertFalse(receipt["production_changed"])
         self.assertEqual(receipt["new_memberships"], 0)
+        capture = ROOT / "supplementary-dictionary-capture.jsonl.gz"
+        self.assertEqual(digest(capture), receipt["inputs"]["new_dictionary"])
+        with gzip.open(capture, "rt", encoding="utf-8") as stream:
+            captured = list(map(json.loads, stream))
+        self.assertEqual(len(captured), sum(receipt["supplementary_dictionary"]["source_records"]["new"].values()))
+        self.assertEqual(len(captured), len({(x["edition"], x["language"], x["word"]) for x in captured}))
 
 
 if __name__ == "__main__":
