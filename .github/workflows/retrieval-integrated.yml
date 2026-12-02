@@ -1,0 +1,37 @@
+name: Stage 6 retrieval optimization integrated audit
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - 'associativvordes/retrieval-optimization/integrate-development.py'
+      - '.github/workflows/retrieval-integrated.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: associativvordes/retrieval-optimization
+      - name: Syntax-check new isolated experimental modules
+        run: |
+          python -m compileall -q associativvordes/retrieval-optimization
+          node --check associativvordes/retrieval-optimization/legacy-routes.mjs
+      - name: Recover published immutable experiment artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for pair in v5:15554190057 native:15554718659 dictionary:15555770254 reanchor:15554868412 structural:15554393702 policy:15551742976 reference:15334035661; do
+            name="${pair%:*}"; id="${pair#*:}"
+            gh api "/repos/${{ github.repository }}/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+          done
+      - name: Integrate once and validate exact development union
+        run: python associativvordes/retrieval-optimization/integrate-development.py "$RUNNER_TEMP" "$RUNNER_TEMP/integrated"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retrieval-opt-development-integrated
+          path: ${{ runner.temp }}/integrated
+          retention-days: 90
