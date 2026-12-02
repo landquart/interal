@@ -183,6 +183,15 @@ def build(work, diag, inputs, lib, out):
             d.execute("INSERT INTO extended_article_reading VALUES (?,?,?,?,?,?,?,?,?)",
                       (r["family"],r["language"],r["word"],loc["archive_sha256"],loc["line"],loc["slot"],
                        r["evidence_status"],"not_evaluated",canonical(r)))
+    nested=work/"nested-terminal-boundary-results.jsonl.gz"
+    if nested.exists():
+        p_nested=json.loads((work/"nested-terminal-boundary-receipt.json").read_text())
+        for r in pinned_rows(nested,p_nested,"sha256"):
+            loc=r["source_reading"]
+            if r["published_membership_changed"]:raise ValueError("nested etymology cannot grant authority")
+            d.execute("INSERT INTO extended_article_reading VALUES (?,?,?,?,?,?,?,?,?)",
+                      (r["family"],r["language"],r["word"],loc["archive_sha256"],loc["line"],loc["slot"],
+                       r["evidence_status"],"not_evaluated",canonical(r)))
     d.executemany("INSERT INTO scoped_batch_outcome VALUES (?,?,?,?,?,?,?,?,?)",
        ((r["id"],r["family"],r["language"],r["word"],r["lexeme_id"],r["sense_id"],r["evidence_status"],r["frequency_state"],canonical(r)) for r in first))
     d.executemany("INSERT INTO imported_case_654 VALUES (?,?,?)",((r["id"],r["priority"],canonical(r)) for r in batch))

@@ -48,7 +48,7 @@ def audit(d):
             raise ValueError("extended evidence transferred to another vocabulary item")
         stats["extended_article_scope_controls"]+=1
         stats["extended_outside_slot_controls"]+=1
-    if stats["extended_article_scope_controls"]!=82:raise ValueError("missing extended exact controls")
+    if stats["extended_article_scope_controls"]!=177:raise ValueError("missing extended exact controls")
     for f,l,w,u,s,state in d.execute("""SELECT a.target_family,a.language,a.word,a.lexeme,a.sense,b.status
         FROM archive_boundary_addendum b JOIN archived_boundary_evidence a ON a.id=b.id"""):
         q=lookup(d,f,l,w,u,s)["exact_resolution"]

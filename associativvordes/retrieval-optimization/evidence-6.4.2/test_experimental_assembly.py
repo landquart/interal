@@ -182,6 +182,24 @@ class Receipts(unittest.TestCase):
             self.assertEqual(rec.get("states",rec.get("result_counts")),states)
             self.assertEqual(len(doc.splitlines()),sum(states.values()))
 
+    def test_nested_routes_only_use_exact_modern_components(self):
+        p=json.loads((HERE/"nested-article-route-receipt.json").read_text())
+        self.assertEqual(p["pairs"],759)
+        self.assertEqual(p["unique_raw_articles"],659)
+        self.assertEqual(sum(p["route_states"].values()),692)
+        result=json.loads((HERE/"nested-terminal-boundary-receipt.json").read_text())
+        raw=gzip.decompress((HERE/"nested-terminal-boundary-results.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),result["sha256"])
+        rows=list(map(json.loads,raw.splitlines()))
+        self.assertEqual(sum(len(x["route_witness_sha256"]) for x in rows),103)
+        self.assertEqual(result["statuses"],{"insufficient_evidence":74,"confirmed_documentary_current_correspondence":20,
+                          "documented_deformation_exact_agricultural_reading":1})
+        self.assertTrue(all(not r["published_membership_changed"] for r in rows))
+        a={r["word"]:r for r in rows}
+        self.assertIsNotNone(a["Fremdkörper"]["source_reading"]["current_component_template_slot"])
+        self.assertEqual(a["hazaña"]["evidence_status"],"insufficient_evidence")
+        self.assertEqual(a["reja"]["evidence_status"],"documented_deformation_exact_agricultural_reading")
+
     @unittest.skipUnless(os.environ.get("INTERAL_EVIDENCE_SQLITE"),"full locked data verified with explicit artifact")
     def test_actual_scope_controls(self):
         with sqlite3.connect(Path(os.environ["INTERAL_EVIDENCE_SQLITE"]).resolve().as_uri()+"?mode=ro&immutable=1",uri=True) as db:
