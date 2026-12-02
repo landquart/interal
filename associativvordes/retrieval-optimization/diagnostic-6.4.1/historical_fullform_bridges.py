@@ -10,10 +10,11 @@ import time
 from explicit_prose_routes import NATIVE_PINS, links, POS_MAP, load_frame, encode
 from raw_replay.replay import hk, load, groups, walk, STRONG
 from retrieval import check_pin, digest, open_snapshot, proposal_present
+from etymdb_fullform import historical_bridges
 
 
-def compare(sources, historical, parser):
-    roots=defaultdict(list); first=[];counts=Counter()
+def compare(sources, historical, parser, external=None):
+    roots=defaultdict(list, external or {}); first=[];counts=Counter()
     for edition,path in sources:
         pin,n=NATIVE_PINS[edition]; check_pin(path,pin)
         with gzip.open(path,"rb") as f:
@@ -22,7 +23,7 @@ def compare(sources, historical, parser):
                 lang,word=row.get("lang_code"),row.get("word")
                 if not word:continue
                 head=hk(lang,word)
-                if head:
+                if head and external is None:
                     for j,t in enumerate(row.get("etymology_templates",())):
                         for how,g in groups(t,lang,parser):
                             if how!="explicit":continue
@@ -57,9 +58,15 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for n in ("de","ru","inputs","out"):
         p.add_argument("--"+n,type=Path,required=True)
+    p.add_argument("--etymdb",type=Path)
     a=p.parse_args()
     began=time.monotonic();parser,anchors,_=load()
-    pairs,roots,counts,n=compare([("de",a.de),("ru",a.ru)],anchors,parser)
+    etym_rows=None
+    external=None
+    if a.etymdb:
+        external,etym_rows=historical_bridges(a.etymdb,anchors)
+        print(f"EtymDB historical IDs: {etym_rows}; guarded historical heads: {len(external)}",flush=True)
+    pairs,roots,counts,n=compare([("de",a.de),("ru",a.ru)],anchors,parser,external)
     frame=load_frame(Path(__file__).parent/"reconciled-800.jsonl.gz")
     previous=json.loads((Path(__file__).parent/"explicit-prose-results"/"receipt.json").read_text())
     covered={h["id"] for h in previous["hits"]}
@@ -82,7 +89,8 @@ def main():
     a.out.mkdir(parents=True,exist_ok=True)
     out=a.out/"candidate-routes.jsonl"
     out.write_text("".join(encode(r)+"\n" for _,r in sorted(pairs.items())),encoding="utf-8")
-    receipt={"source_lines":dict(counts),"native_explicit_donor_occurrences":n,"typed_historical_heads_to_anchor":len(roots),
+    receipt={"historical_source":"EtymDB" if a.etymdb else "native_wiktionary",
+             "etymdb_historical_ids":etym_rows,"source_lines":dict(counts),"native_explicit_donor_occurrences":n,"typed_historical_heads_to_anchor":len(roots),
              "candidate_pairs":len(b),"pairs_outside_four_fixed_layers":new,"known_excluded_spelling_overlaps":len(known_excluded),
              "wrong_pos_remaining_overlaps":len(wrong),"new_development_hits":len(hits),"hits":hits,
              "candidate_sha256":digest(out),"runtime_seconds":round(time.monotonic()-began,3),
