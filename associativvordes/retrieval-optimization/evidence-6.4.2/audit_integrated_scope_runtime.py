@@ -38,6 +38,17 @@ def audit(d):
         if q["verdict"]=="experimental_documentary_support" and not q["scoped_evidence"]:
             raise ValueError("boundary research silently promoted")
         stats["archived_boundary_controls"]+=1
+    for f,l,w,s,line,slot,state,freq in d.execute("SELECT exact_family,language,word,archive_sha,line,slot,status,frequency_state FROM extended_article_reading"):
+        got=lookup(d,f,l,w,source=(s,line,slot))["exact_resolution"]
+        if got["additional_research"]!=[{"status":state,"frequency_state":freq}] or got["stable_registry_id_assigned"]:
+            raise ValueError("extended documentary evidence not bound to its exact article slot")
+        if lookup(d,f,l,w,source=(s,line,999999))["exact_resolution"]["additional_research"]:
+            raise ValueError("extended evidence transferred to another slot")
+        if lookup(d,f,l,w+" (a different lexical title)",source=(s,line,slot))["exact_resolution"]["additional_research"]:
+            raise ValueError("extended evidence transferred to another vocabulary item")
+        stats["extended_article_scope_controls"]+=1
+        stats["extended_outside_slot_controls"]+=1
+    if stats["extended_article_scope_controls"]!=63:raise ValueError("missing extended exact controls")
     if tuple(stats[k] for k in ("original_owner_authority","dictionary_article_slot_controls","english_affix_scope_controls","archived_boundary_controls"))!=(103,303,15,76):
         raise ValueError("scope census changed")
     if d.execute("PRAGMA integrity_check").fetchone()!=("ok",) or d.execute("PRAGMA foreign_key_check").fetchone():

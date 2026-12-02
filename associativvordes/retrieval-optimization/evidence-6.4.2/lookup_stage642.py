@@ -46,8 +46,10 @@ def lookup(d,family,lang,word,lexeme=None,sense=None,source=None):
         k+=tuple(source)
         native=objects(d,"SELECT status FROM source_article_slot WHERE exact_family=? AND language=? AND word=? AND archive_sha=? AND line=? AND slot=?",k)
         english=objects(d,"SELECT status FROM english_affix_reading WHERE exact_family=? AND language=? AND word=? AND archive_sha=? AND line=? AND slot=?",k)
-        result["exact_resolution"]={"verdict":(native or english or [{"status":"insufficient_exact_evidence"}])[0]["status"],
-                            "exact_article_locator":source,"stable_registry_id_assigned":False}
+        extended=objects(d,"SELECT status,frequency_state FROM extended_article_reading WHERE exact_family=? AND language=? AND word=? AND archive_sha=? AND line=? AND slot=?",k)
+        result["exact_resolution"]={"verdict":(native or english or extended or [{"status":"insufficient_exact_evidence"}])[0]["status"],
+                            "exact_article_locator":source,"stable_registry_id_assigned":False,
+                            "additional_research":extended}
     return result
 
 if __name__=="__main__":

@@ -52,6 +52,9 @@ CREATE TABLE search_evidence(query TEXT,language TEXT,word TEXT,layer TEXT, sour
  FOREIGN KEY(query,language,word) REFERENCES added_search_pair(query,language,word)) WITHOUT ROWID;
 CREATE TABLE english_affix_reading(exact_family TEXT,language TEXT,word TEXT,archive_sha TEXT,line INTEGER,slot INTEGER,
  status TEXT NOT NULL,source_json TEXT NOT NULL,PRIMARY KEY(exact_family,language,archive_sha,line,slot)) WITHOUT ROWID;
+CREATE TABLE extended_article_reading(exact_family TEXT,language TEXT,word TEXT,archive_sha TEXT,line INTEGER,slot INTEGER,
+ status TEXT NOT NULL,frequency_state TEXT NOT NULL,source_json TEXT NOT NULL,
+ PRIMARY KEY(exact_family,language,word,archive_sha,line,slot)) WITHOUT ROWID;
 CREATE TABLE archived_boundary_evidence(id TEXT PRIMARY KEY, target_family TEXT, language TEXT, word TEXT,
  lexeme TEXT NOT NULL, sense TEXT NOT NULL, status TEXT, source_json TEXT NOT NULL);
 CREATE TABLE input_source(name TEXT PRIMARY KEY,value TEXT NOT NULL);
@@ -136,6 +139,26 @@ def build(work, diag, inputs, lib, out):
             f=r["query"].replace(":element:",":family:",1)
             if r["language"]!="en" or r["published_membership_changed"] or r["stable_registry_id_assigned"]:raise ValueError("Invalid English overlay")
             d.execute("INSERT INTO english_affix_reading VALUES (?,?,?,?,?,?,?,?)",(f,"en",r["word"],loc["archive_sha256"],loc["line"],loc["slot"],r["evidence_status"],canonical(r)))
+    current=work/"reviewed-current-forms-59.jsonl.gz"
+    if current.exists():
+        p_current=json.loads((work/"reviewed-current-forms-receipt.json").read_text())
+        for r in pinned_rows(current,p_current,"output_uncompressed_sha256"):
+            loc=r["source_reading"]
+            if r["official_scope_id_assigned"] or r["published_membership_changed"] or r["model_assigned"]:
+                raise ValueError("experimental compound review cannot grant authority")
+            d.execute("INSERT INTO extended_article_reading VALUES (?,?,?,?,?,?,?,?,?)",
+                      (r["family"],r["language"],r["word"],loc["archive_sha256"],loc["line"],loc["slot"],
+                       r["evidence_status"],r["frequency_state"],canonical(r)))
+    full_loans=work/"documented-full-loans-4.jsonl.gz"
+    if full_loans.exists():
+        p_loans=json.loads((work/"classical-reading-review-receipt.json").read_text())
+        for r in pinned_rows(full_loans,p_loans,"full_loan_scope_sha256"):
+            loc=r["modern_source_scope"]
+            if r["published_membership_changed"]:raise ValueError("loan attestation cannot grant authority")
+            f=r["query"].replace(":element:",":family:",1) if r["query"].startswith("et11:element:") else r["query"]
+            for slot in loc["lexical_slots"]:
+                d.execute("INSERT INTO extended_article_reading VALUES (?,?,?,?,?,?,?,?,?)",
+                          (f,r["language"],r["word"],loc["archive_sha256"],loc["line"],slot,r["status"],"not_evaluated",canonical(r)))
     d.executemany("INSERT INTO scoped_batch_outcome VALUES (?,?,?,?,?,?,?,?,?)",
        ((r["id"],r["family"],r["language"],r["word"],r["lexeme_id"],r["sense_id"],r["evidence_status"],r["frequency_state"],canonical(r)) for r in first))
     d.executemany("INSERT INTO imported_case_654 VALUES (?,?,?)",((r["id"],r["priority"],canonical(r)) for r in batch))
@@ -233,6 +256,7 @@ def build(work, diag, inputs, lib, out):
             "owner":dict(d.execute("SELECT status,count(*) FROM original_owner_decision GROUP BY status")),
             "reading_slots":dict(d.execute("SELECT status,count(*) FROM source_article_slot GROUP BY status")),
             "english_affix_slots":dict(d.execute("SELECT status,count(*) FROM english_affix_reading GROUP BY status")),
+            "extended_article_reading":dict(d.execute("SELECT status,count(*) FROM extended_article_reading GROUP BY status")),
             "archival_boundary":dict(d.execute("SELECT status,count(*) FROM archived_boundary_evidence GROUP BY status"))}
     if d.execute("pragma integrity_check").fetchone()!=("ok",) or d.execute("pragma foreign_key_check").fetchone() is not None:
         raise ValueError("integrity failure")

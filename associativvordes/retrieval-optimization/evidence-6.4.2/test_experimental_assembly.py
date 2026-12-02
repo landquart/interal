@@ -125,6 +125,27 @@ class Receipts(unittest.TestCase):
         self.assertEqual(sum(totals.values()),6105)
         self.assertFalse(multi["effective_membership_changed"])
 
+    def test_living_family_boundaries_documented_without_authorizing(self):
+        r=json.loads((HERE/"reviewed-current-forms-receipt.json").read_text())
+        data=gzip.decompress((HERE/"reviewed-current-forms-59.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(data).hexdigest(),r["output_uncompressed_sha256"])
+        rows=list(map(json.loads,data.splitlines()))
+        self.assertEqual(len(rows),59)
+        self.assertEqual(r["evidence_status"],{"confirmed_documentary_current_correspondence":56,
+                         "documentary_term_support_lexicalization_not_granted":3})
+        self.assertEqual(len(r["frequency_sources_sha256"]),11)
+        for x in rows:
+            self.assertFalse(x["official_scope_id_assigned"])
+            self.assertFalse(x["model_assigned"])
+            self.assertFalse(x["published_membership_changed"])
+            self.assertEqual(x["source_reading"]["slot"],0)
+            self.assertTrue(all(h["spelling"]==x["word"] and h["source_ipm"]>0 for h in x["spelling_observations"]))
+            self.assertEqual(x["frequency_state"],"spelling_ipm_only_no_sense_ipm" if x["spelling_observations"] else "frequency_hold")
+        for x in rows:
+            if x["word"]=="luogonatività":
+                self.assertIn("treccani.it",x["second_source"]["url"])
+                self.assertIn("nativo del luogo",x["documentary_alignment"])
+
     @unittest.skipUnless(os.environ.get("INTERAL_EVIDENCE_SQLITE"),"full locked data verified with explicit artifact")
     def test_actual_scope_controls(self):
         with sqlite3.connect(Path(os.environ["INTERAL_EVIDENCE_SQLITE"]).resolve().as_uri()+"?mode=ro&immutable=1",uri=True) as db:
@@ -132,6 +153,11 @@ class Receipts(unittest.TestCase):
             self.assertIsNone(db.execute("pragma foreign_key_check").fetchone())
             self.assertEqual(lookup(db,"et11:family:vest","fr","transvestite","et11:lexeme:12948","et11:sense:12948")["exact_resolution"]["verdict"],"exact_owner_exclusion")
             self.assertEqual(lookup(db,"et11:family:carn","ru","карнивор","et11:lexeme:13161","et11:sense:13161")["exact_resolution"]["verdict"],"exact_owner_inclusion_documentary_hold")
+            loc=db.execute("SELECT archive_sha,line,slot FROM extended_article_reading WHERE word=?",("Entzündungsaktivität",)).fetchone()
+            r=lookup(db,"et11:family:ag","de","Entzündungsaktivität",source=loc)["exact_resolution"]
+            self.assertEqual(r["verdict"],"confirmed_documentary_current_correspondence")
+            self.assertFalse(r["stable_registry_id_assigned"])
+            self.assertEqual(lookup(db,"et11:family:ag","de","not the lemma",source=loc)["exact_resolution"]["additional_research"],[])
             a=lookup(db,"et11:family:fac","de","purifizieren","et11:lexeme:1245","et11:sense:1245")["exact_resolution"]
             self.assertEqual(a["scoped_evidence"][0]["frequency_state"],"frequency_hold")
 if __name__=="__main__":
