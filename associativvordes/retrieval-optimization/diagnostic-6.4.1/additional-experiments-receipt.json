@@ -1,0 +1,150 @@
+{
+  "input_sha": "02cab0f07ed4ebc6233e12d8022521c4fdfdfce6",
+  "development": {
+    "registered": 7108,
+    "baseline_hits": 6308,
+    "misses": 800,
+    "explicit_exclusions": 14,
+    "excluded_baseline_hits": 1,
+    "excluded_baseline_misses": 13,
+    "nonexcluded_rows": 7094,
+    "nonexcluded_baseline_hits": 6307,
+    "excluded_baseline_hit_id": "et11:membership:3424",
+    "excluded_miss_ids": [
+      "et11:membership:10708",
+      "et11:membership:10709",
+      "et11:membership:10729",
+      "et11:membership:10730",
+      "et11:membership:1100",
+      "et11:membership:11992",
+      "et11:membership:12014",
+      "et11:membership:12029",
+      "et11:membership:12033",
+      "et11:membership:3212",
+      "et11:membership:3416",
+      "et11:membership:5740",
+      "et11:membership:5772"
+    ],
+    "by_language": {
+      "en": [
+        1595,
+        1519,
+        4,
+        0
+      ],
+      "de": [
+        875,
+        756,
+        3,
+        0
+      ],
+      "fr": [
+        1249,
+        1180,
+        4,
+        1
+      ],
+      "es": [
+        1299,
+        1093,
+        1,
+        0
+      ],
+      "it": [
+        1301,
+        1037,
+        2,
+        0
+      ],
+      "ru": [
+        789,
+        723,
+        0,
+        0
+      ]
+    }
+  },
+  "owner_anchor": {
+    "seeds": 88,
+    "graph_seeds": 15,
+    "missing_seeds": 73,
+    "seconds": 2.701572,
+    "peak_rss_kib": 405108,
+    "variants": {
+      "exact_article_direct": {
+        "novel_pairs": 0,
+        "development_hits": 0
+      },
+      "exact_article_transitive": {
+        "novel_pairs": 0,
+        "development_hits": 0
+      },
+      "headword_direct": {
+        "novel_pairs": 9,
+        "by_language": {
+          "de": 1,
+          "it": 1,
+          "en": 7
+        },
+        "development_hits": 0
+      },
+      "headword_transitive": {
+        "novel_pairs": 10,
+        "by_language": {
+          "de": 1,
+          "it": 1,
+          "en": 8
+        },
+        "development_hits": 0
+      }
+    },
+    "accepted": false
+  },
+  "historical_alias": {
+    "historical_pin": "867cbfb5dd10ef0e70753183d0499dfbc9d534a8b954f2e7c1f84520a80114d0",
+    "paradigm_pin": "cd39740d488d95c34ade8f3feaeb4fb45eb1d2154d395ca18bc75d73ee47e49f",
+    "historical_articles": 84296,
+    "unambiguous_aliases": 31,
+    "ambiguous_aliases_skipped": [
+      "cur"
+    ],
+    "seconds": 4.611459184999944,
+    "variants": {
+      "exact_title": {
+        "seeds": 2,
+        "novel_pairs": 0,
+        "development_hits": 0
+      },
+      "explicit_root": {
+        "seeds": 0,
+        "novel_pairs": 0,
+        "development_hits": 0
+      },
+      "paradigm": {
+        "seeds": 8,
+        "novel_pairs": 0,
+        "development_hits": 0
+      }
+    },
+    "accepted": false
+  },
+  "new_memberships": 0,
+  "known_excluded_spelling_overlap": 0,
+  "linguistic_false_positives": null,
+  "independent_test_used": false,
+  "production_changed": false,
+  "source_recovery": {
+    "six_input_pins_match": true,
+    "late_567_audit_restored": false,
+    "raw_project_file_access": "materialization denied for original stage02/1.1 and raw dictionary dumps; cached historical/archival provenance remains available"
+  },
+  "archive_reconciliation": {
+    "rows": 800,
+    "stage02_archived_confirmation": 660,
+    "existing_owner_route": 81,
+    "later_exclusion": 13,
+    "frequency_only_hold": 1,
+    "stage11_provisional_evidence": 45
+  },
+  "scientific_stage_complete": false
+}
