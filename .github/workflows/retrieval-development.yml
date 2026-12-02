@@ -1,0 +1,33 @@
+name: Stage 6 retrieval optimization development audit
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - 'associativvordes/retrieval-optimization/audit-development.py'
+      - '.github/workflows/retrieval-development.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  development:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: associativvordes/retrieval-optimization
+      - name: Recover pinned reference and V5 routes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api /repos/${{ github.repository }}/actions/artifacts/15334035661/zip > "$RUNNER_TEMP/reference.zip"
+          gh api /repos/${{ github.repository }}/actions/artifacts/15554190057/zip > "$RUNNER_TEMP/legacy.zip"
+          echo "8bac5bd17fe1ad3e8d7fd7fc6c0b63c99605c871ca771651a1280d2b2f00e5b1  $RUNNER_TEMP/reference.zip" | sha256sum -c
+          echo "0a69b6f6fb2e42d68cade5ec363f6b1eb2779084db8f7ca17435b437aa0793de  $RUNNER_TEMP/legacy.zip" | sha256sum -c
+      - name: Audit development only
+        run: python associativvordes/retrieval-optimization/audit-development.py "$RUNNER_TEMP/reference.zip" "$RUNNER_TEMP/legacy.zip" "$RUNNER_TEMP/audit"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retrieval-opt-development-audit
+          path: ${{ runner.temp }}/audit
+          retention-days: 90
