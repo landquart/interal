@@ -1,0 +1,1675 @@
+{
+  "schema": "interal/6.4.1/provisional-documentary-review/1",
+  "counts": {
+    "documentary_supported_frequency_hold": 3,
+    "exact_reading_open": 3,
+    "documentary_supported_exact_spelling_ipm": 36,
+    "variant_or_form_no_separate_model": 3
+  },
+  "source_sha256": "2f961d24656f3f09773e1e3cd1648ffcfe91ceb3c3aa017e1e631acde2166e01",
+  "judgments_sha256": "0e8a27f735151573b7b3e509273da105ecc927d0238dc121387e58ddac70eb1d",
+  "production_changed": false,
+  "entries": [
+    {
+      "id": "et11:membership:12936",
+      "query": "et11:element:vest",
+      "family": "et11:family:vest",
+      "language": "de",
+      "word": "Transvestismus",
+      "lexeme_id": "et11:lexeme:12936",
+      "sense_id": "et11:sense:12936",
+      "part_of_speech": "noun",
+      "gloss": "практика переодевания",
+      "classification": "documentary_supported_frequency_hold",
+      "supported_correspondence": "vest",
+      "finding": "Duden treats the exact noun as Transvestitismus; that article traces trans + Latin vestis. This is not a new independent model.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://www.duden.de/rechtschreibung/Transvestitismus"
+      ],
+      "positive_exact_spelling_ipm": [],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:12948",
+      "query": "et11:element:vest",
+      "family": "et11:family:vest",
+      "language": "fr",
+      "word": "transvestite",
+      "lexeme_id": "et11:lexeme:12948",
+      "sense_id": "et11:sense:12948",
+      "part_of_speech": "noun",
+      "gloss": "человек, практикующий переодевание",
+      "classification": "exact_reading_open",
+      "supported_correspondence": null,
+      "finding": "French entry not established: Termium and Larousse put transvestite in English and travesti in French. Retain the old ID; no substitution.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://www.btb.termiumplus.gc.ca/publications/diversite-diversity-fra.html?wbdisable=false"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.010344,
+          "rank": "208797"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:12951",
+      "query": "et11:element:pur",
+      "family": "et11:family:pur",
+      "language": "es",
+      "word": "puritano",
+      "lexeme_id": "et11:lexeme:12951",
+      "sense_id": "et11:sense:12951",
+      "part_of_speech": "noun",
+      "gloss": "пуританин",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "pur",
+      "finding": "RAE attests the religious adherent and derives the term from English Puritan; the English branch is tied to pure, with pur preserved.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://www.etymonline.com/word/Puritan"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 1.8437,
+          "rank": "13452"
+        },
+        {
+          "source": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 1.813637,
+          "rank": "13562"
+        },
+        {
+          "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+          "ipm": 1.124339,
+          "rank": "16529"
+        },
+        {
+          "source": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+          "ipm": 0.655825,
+          "rank": "18653"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:12955",
+      "query": "et11:element:reg",
+      "family": "et11:family:reg",
+      "language": "es",
+      "word": "regalía",
+      "lexeme_id": "et11:lexeme:12955",
+      "sense_id": "et11:sense:12955",
+      "part_of_speech": "noun",
+      "gloss": "королевская привилегия, регалия",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "reg",
+      "finding": "RAE gives Latin regalis and the royal-privilege sense; reg- is the stem of Latin rex, regis.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://dle.rae.es/regal%C3%ADa"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.667885,
+          "rank": "24154"
+        },
+        {
+          "source": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.694635,
+          "rank": "23522"
+        },
+        {
+          "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+          "ipm": 5.105695,
+          "rank": "7990"
+        },
+        {
+          "source": "es/es_wordlist.lemmatized_stanza_ipm6.json",
+          "ipm": 4.610615,
+          "rank": "9303"
+        },
+        {
+          "source": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+          "ipm": 1.960828,
+          "rank": "11863"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:12962",
+      "query": "et11:element:vest",
+      "family": "et11:family:vest",
+      "language": "es",
+      "word": "transvestido",
+      "lexeme_id": "et11:lexeme:12962",
+      "sense_id": "et11:sense:12962",
+      "part_of_speech": "adj",
+      "gloss": "переодетый",
+      "classification": "variant_or_form_no_separate_model",
+      "supported_correspondence": null,
+      "finding": "Preserve the recorded spelling and exact adjectival scope as a variant or participle; do not make a separate lexeme or model from it.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://dle.rae.es/travestir"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.028062,
+          "rank": "144870"
+        },
+        {
+          "source": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.03082,
+          "rank": "136118"
+        },
+        {
+          "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+          "ipm": 0.005432,
+          "rank": "100380"
+        },
+        {
+          "source": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+          "ipm": 0.004431,
+          "rank": "65093"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:12963",
+      "query": "et11:element:vest",
+      "family": "et11:family:vest",
+      "language": "es",
+      "word": "transvestismo",
+      "lexeme_id": "et11:lexeme:12963",
+      "sense_id": "et11:sense:12963",
+      "part_of_speech": "noun",
+      "gloss": "практика переодевания",
+      "classification": "variant_or_form_no_separate_model",
+      "supported_correspondence": null,
+      "finding": "Preserve the exact surface variant separately from the independently attested headword travestismo. Evidence does not establish a distinct derivation.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://dle.rae.es/travestismo"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.002806,
+          "rank": "747326"
+        },
+        {
+          "source": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.004742,
+          "rank": "437804"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:12965",
+      "query": "et11:element:vest",
+      "family": "et11:family:vest",
+      "language": "es",
+      "word": "travestismo",
+      "lexeme_id": "et11:lexeme:12965",
+      "sense_id": "et11:sense:12965",
+      "part_of_speech": "noun",
+      "gloss": "практика переодевания",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "vest",
+      "finding": "RAE describes the practice and segments travesti + ismo. TLFi and Treccani document the chain from Italian travestire and vestire, with vest intact.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://www.cnrtl.fr/definition/travestir"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.182406,
+          "rank": "49392"
+        },
+        {
+          "source": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.177808,
+          "rank": "49791"
+        },
+        {
+          "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+          "ipm": 0.37478,
+          "rank": "25225"
+        },
+        {
+          "source": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+          "ipm": 0.458634,
+          "rank": "21124"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:12979",
+      "query": "et11:element:vest",
+      "family": "et11:family:vest",
+      "language": "it",
+      "word": "travestitismo",
+      "lexeme_id": "et11:lexeme:12979",
+      "sense_id": "et11:sense:12979",
+      "part_of_speech": "noun",
+      "gloss": "практика переодевания",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "vest",
+      "finding": "Treccani gives travestito as the base and travestire as its verb, with vestire as the identified lexical component.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://www.treccani.it/vocabolario/travestire/"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.096699,
+          "rank": "73164"
+        },
+        {
+          "source": "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.115969,
+          "rank": "65697"
+        },
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "ipm": 0.137246,
+          "rank": "75473"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:12998",
+      "query": "et11:element:pan",
+      "family": "et11:family:pan",
+      "language": "de",
+      "word": "Panini",
+      "lexeme_id": "et11:lexeme:12998",
+      "sense_id": "et11:sense:12998",
+      "part_of_speech": "noun",
+      "gloss": "итальянский бутерброд",
+      "classification": "documentary_supported_frequency_hold",
+      "supported_correspondence": "pan",
+      "finding": "The German bakery uses ein Panini for a sandwich, corroborating German singular use rather than an Italian plural alone; Treccani documents Italian panino from pane.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://www.baecker-dietz.de/catering/",
+        "https://www.treccani.it/vocabolario/panino/"
+      ],
+      "positive_exact_spelling_ipm": [],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13005",
+      "query": "et11:element:pan",
+      "family": "et11:family:pan",
+      "language": "fr",
+      "word": "accompagner",
+      "lexeme_id": "et11:lexeme:13005",
+      "sense_id": "et11:sense:13005",
+      "part_of_speech": "verb",
+      "gloss": "сопровождать",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "pagn",
+      "finding": "The documented companio branch is etymologically related; owner confirmed pagn for this exact reading.",
+      "provenance": "stage641:owner-correspondence:13005",
+      "sources": [
+        "https://www.cnrtl.fr/etymologie/accompagner",
+        "https://www.cnrtl.fr/definition/compagnon/nom"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 64.958768,
+          "rank": "1159"
+        },
+        {
+          "source": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+          "ipm": 124.46,
+          "rank": "680"
+        },
+        {
+          "source": "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "ipm": 175.999459,
+          "rank": "618"
+        },
+        {
+          "source": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "ipm": 138.542,
+          "rank": "660"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13006",
+      "query": "et11:element:pan",
+      "family": "et11:family:pan",
+      "language": "fr",
+      "word": "accompagnement",
+      "lexeme_id": "et11:lexeme:13006",
+      "sense_id": "et11:sense:13006",
+      "part_of_speech": "noun",
+      "gloss": "сопровождение",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "pagn",
+      "finding": "The documented companio branch is etymologically related; owner confirmed pagn for this exact reading.",
+      "provenance": "stage641:owner-correspondence:13006",
+      "sources": [
+        "https://www.cnrtl.fr/etymologie/accompagner",
+        "https://www.cnrtl.fr/definition/compagnon/nom"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 1.082646,
+          "rank": "17366"
+        },
+        {
+          "source": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+          "ipm": 2.57,
+          "rank": "11763"
+        },
+        {
+          "source": "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "ipm": 77.419951,
+          "rank": "1440"
+        },
+        {
+          "source": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "ipm": 11.865,
+          "rank": "4473"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13007",
+      "query": "et11:element:pan",
+      "family": "et11:family:pan",
+      "language": "fr",
+      "word": "accompagnateur",
+      "lexeme_id": "et11:lexeme:13007",
+      "sense_id": "et11:sense:13007",
+      "part_of_speech": "noun",
+      "gloss": "сопровождающий",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "pagn",
+      "finding": "The documented companio branch is etymologically related; owner confirmed pagn for this exact reading.",
+      "provenance": "stage641:owner-correspondence:13007",
+      "sources": [
+        "https://www.cnrtl.fr/etymologie/accompagner",
+        "https://www.cnrtl.fr/definition/compagnon/nom"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.699927,
+          "rank": "21718"
+        },
+        {
+          "source": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+          "ipm": 1.01,
+          "rank": "17793"
+        },
+        {
+          "source": "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "ipm": 8.02513,
+          "rank": "7177"
+        },
+        {
+          "source": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "ipm": 1.866,
+          "rank": "11677"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13008",
+      "query": "et11:element:pan",
+      "family": "et11:family:pan",
+      "language": "fr",
+      "word": "accompagnant",
+      "lexeme_id": "et11:lexeme:13008",
+      "sense_id": "et11:sense:13008",
+      "part_of_speech": "noun",
+      "gloss": "сопровождающее лицо",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "pagn",
+      "finding": "The documented companio branch is etymologically related; owner confirmed pagn for this exact reading.",
+      "provenance": "stage641:owner-correspondence:13008",
+      "sources": [
+        "https://www.cnrtl.fr/etymologie/accompagner",
+        "https://www.cnrtl.fr/definition/compagnon/nom"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.362031,
+          "rank": "30167"
+        },
+        {
+          "source": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+          "ipm": 0.27,
+          "rank": "25878"
+        },
+        {
+          "source": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "ipm": 0.208,
+          "rank": "29226"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13037",
+      "query": "et11:element:pan",
+      "family": "et11:family:pan",
+      "language": "es",
+      "word": "panificador",
+      "lexeme_id": "et11:lexeme:13037",
+      "sense_id": "et11:sense:13037",
+      "part_of_speech": "noun",
+      "gloss": "пекарь, устройство для хлебопечения",
+      "classification": "exact_reading_open",
+      "supported_correspondence": null,
+      "finding": "The derivative is established. DLE supports the person in the archived composite gloss, not the machine noun. Do not mark the entire existing sense ID as resolved by the one reading.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://dle.rae.es/panificador"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+          "ipm": 0.602906,
+          "rank": "21117"
+        },
+        {
+          "source": "es/es_wordlist.lemmatized_stanza_ipm6.json",
+          "ipm": 0.114083,
+          "rank": "60741"
+        },
+        {
+          "source": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+          "ipm": 0.859663,
+          "rank": "16896"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13038",
+      "query": "et11:element:pan",
+      "family": "et11:family:pan",
+      "language": "es",
+      "word": "panificadora",
+      "lexeme_id": "et11:lexeme:13038",
+      "sense_id": "et11:sense:13038",
+      "part_of_speech": "noun",
+      "gloss": "хлебопекарное предприятие",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "pan",
+      "finding": "DLE gives the separate feminine noun for a bread-making establishment under panificador, from panificar. This is distinct from the unsupported device reading.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://dle.rae.es/panificador",
+        "https://dle.rae.es/panificar"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.103831,
+          "rank": "67499"
+        },
+        {
+          "source": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.111426,
+          "rank": "64330"
+        },
+        {
+          "source": "es/es_wordlist.lemmatized_stanza_ipm6.json",
+          "ipm": 0.193222,
+          "rank": "46797"
+        },
+        {
+          "source": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+          "ipm": 0.301325,
+          "rank": "24102"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13042",
+      "query": "et11:element:pan",
+      "family": "et11:family:pan",
+      "language": "es",
+      "word": "empanizar",
+      "lexeme_id": "et11:lexeme:13042",
+      "sense_id": "et11:sense:13042",
+      "part_of_speech": "verb",
+      "gloss": "панировать",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "pan",
+      "finding": "DLE gives the culinary sense by cross-reference to empanar; the en-/em- surroundings do not replace the bread root.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://dle.rae.es/empanar"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.002806,
+          "rank": "518755"
+        },
+        {
+          "source": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.002371,
+          "rank": "566165"
+        },
+        {
+          "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+          "ipm": 0.2064,
+          "rank": "30731"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13043",
+      "query": "et11:element:pan",
+      "family": "et11:family:pan",
+      "language": "es",
+      "word": "empanizado",
+      "lexeme_id": "et11:lexeme:13043",
+      "sense_id": "et11:sense:13043",
+      "part_of_speech": "adj",
+      "gloss": "панированный",
+      "classification": "variant_or_form_no_separate_model",
+      "supported_correspondence": null,
+      "finding": "The breaded adjective is the participial form of empanizar. The DLE noun for a sweet is not evidence for a new independent model for the archived adjective.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://dle.rae.es/empanizado"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.036481,
+          "rank": "121034"
+        },
+        {
+          "source": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.033191,
+          "rank": "127154"
+        },
+        {
+          "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+          "ipm": 0.179242,
+          "rank": "32190"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13045",
+      "query": "et11:element:pan",
+      "family": "et11:family:pan",
+      "language": "es",
+      "word": "panettone",
+      "lexeme_id": "et11:lexeme:13045",
+      "sense_id": "et11:sense:13045",
+      "part_of_speech": "noun",
+      "gloss": "итальянский сдобный хлеб",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "pan",
+      "finding": "DHLE records the exact Spanish loan and traces Italian panettone to panetto, diminutive of pane. Do not apply evidence from the exact loan to separate spelling variants implicitly.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://temporalraeweb.rae.es/dhle/panettone"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.028062,
+          "rank": "142904"
+        },
+        {
+          "source": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.042674,
+          "rank": "111600"
+        },
+        {
+          "source": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+          "ipm": 0.028803,
+          "rank": "43949"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13050",
+      "query": "et11:element:pan",
+      "family": "et11:family:pan",
+      "language": "it",
+      "word": "accompagnare",
+      "lexeme_id": "et11:lexeme:13050",
+      "sense_id": "et11:sense:13050",
+      "part_of_speech": "verb",
+      "gloss": "сопровождать",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "pagn",
+      "finding": "The documented companio branch is etymologically related; owner confirmed pagn for this exact reading.",
+      "provenance": "stage641:owner-correspondence:13050",
+      "sources": [
+        "https://www.treccani.it/vocabolario/accompagnare/",
+        "https://www.treccani.it/vocabolario/compagno2/"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 68.715095,
+          "rank": "1117"
+        },
+        {
+          "source": "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 68.388497,
+          "rank": "1123"
+        },
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "ipm": 113.332122,
+          "rank": "1087"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13051",
+      "query": "et11:element:pan",
+      "family": "et11:family:pan",
+      "language": "it",
+      "word": "accompagnamento",
+      "lexeme_id": "et11:lexeme:13051",
+      "sense_id": "et11:sense:13051",
+      "part_of_speech": "noun",
+      "gloss": "сопровождение",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "pagn",
+      "finding": "The documented companio branch is etymologically related; owner confirmed pagn for this exact reading.",
+      "provenance": "stage641:owner-correspondence:13051",
+      "sources": [
+        "https://www.treccani.it/vocabolario/accompagnare/",
+        "https://www.treccani.it/vocabolario/compagno2/"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.95087,
+          "rank": "21679"
+        },
+        {
+          "source": "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.873908,
+          "rank": "22656"
+        },
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "ipm": 19.22015,
+          "rank": "4256"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13052",
+      "query": "et11:element:pan",
+      "family": "et11:family:pan",
+      "language": "it",
+      "word": "accompagnatore",
+      "lexeme_id": "et11:lexeme:13052",
+      "sense_id": "et11:sense:13052",
+      "part_of_speech": "noun",
+      "gloss": "сопровождающий",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "pagn",
+      "finding": "The documented companio branch is etymologically related; owner confirmed pagn for this exact reading.",
+      "provenance": "stage641:owner-correspondence:13052",
+      "sources": [
+        "https://www.treccani.it/vocabolario/accompagnare/",
+        "https://www.treccani.it/vocabolario/compagno2/"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 6.500294,
+          "rank": "6656"
+        },
+        {
+          "source": "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 6.353437,
+          "rank": "6768"
+        },
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "ipm": 6.971305,
+          "rank": "8142"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13053",
+      "query": "et11:element:pan",
+      "family": "et11:family:pan",
+      "language": "it",
+      "word": "accompagnatrice",
+      "lexeme_id": "et11:lexeme:13053",
+      "sense_id": "et11:sense:13053",
+      "part_of_speech": "noun",
+      "gloss": "сопровождающая",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "pagn",
+      "finding": "The documented companio branch is etymologically related; owner confirmed pagn for this exact reading.",
+      "provenance": "stage641:owner-correspondence:13053",
+      "sources": [
+        "https://www.treccani.it/vocabolario/accompagnare/",
+        "https://www.treccani.it/vocabolario/compagno2/"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 2.890214,
+          "rank": "11269"
+        },
+        {
+          "source": "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 2.82467,
+          "rank": "11425"
+        },
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "ipm": 0.436749,
+          "rank": "40874"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13054",
+      "query": "et11:element:pan",
+      "family": "et11:family:pan",
+      "language": "it",
+      "word": "panare",
+      "lexeme_id": "et11:lexeme:13054",
+      "sense_id": "et11:sense:13054",
+      "part_of_speech": "verb",
+      "gloss": "панировать",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "pan",
+      "finding": "Treccani attests the breading verb and explicitly derives it from pane; preserves pan before the verbal ending.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://www.treccani.it/vocabolario/panare/"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 20.553823,
+          "rank": "2967"
+        },
+        {
+          "source": "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 20.443654,
+          "rank": "2982"
+        },
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "ipm": 1.872055,
+          "rank": "18340"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13067",
+      "query": "et11:element:pan",
+      "family": "et11:family:pan",
+      "language": "it",
+      "word": "panificatore",
+      "lexeme_id": "et11:lexeme:13067",
+      "sense_id": "et11:sense:13067",
+      "part_of_speech": "noun",
+      "gloss": "пекарь",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "pan",
+      "finding": "Treccani attests the bread-maker noun from panificare; the latter is historically panis plus -ficare.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://www.treccani.it/vocabolario/panificare/"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.004142,
+          "rank": "446093"
+        },
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "ipm": 0.309123,
+          "rank": "49163"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13069",
+      "query": "et11:element:pan",
+      "family": "et11:family:pan",
+      "language": "it",
+      "word": "panforte",
+      "lexeme_id": "et11:lexeme:13069",
+      "sense_id": "et11:sense:13069",
+      "part_of_speech": "noun",
+      "gloss": "итальянский пряный сладкий хлеб",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "pan",
+      "finding": "Treccani gives the exact confection and explicit pane + forte composition; pan is the retained stem.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://www.treccani.it/vocabolario/panforte/"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.085954,
+          "rank": "77109"
+        },
+        {
+          "source": "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.082835,
+          "rank": "77808"
+        },
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "ipm": 0.125702,
+          "rank": "79213"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13100",
+      "query": "et11:element:carn",
+      "family": "et11:family:carn",
+      "language": "de",
+      "word": "inkarnieren",
+      "lexeme_id": "et11:lexeme:13100",
+      "sense_id": "et11:sense:13100",
+      "part_of_speech": "verb",
+      "gloss": "воплощать",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "karn",
+      "finding": "Duden attests the verb embody and traces Church Latin incarnare to caro. German karn is the assimilated spelling of carn, not a new root.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://www.duden.de/rechtschreibung/inkarnieren"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.006437,
+          "rank": "561595"
+        },
+        {
+          "source": "de/deu_lemma_rank_word_ipm_corrected.json",
+          "ipm": 0.46622,
+          "rank": "66240"
+        },
+        {
+          "source": "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "ipm": 0.667359,
+          "rank": "52306"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13102",
+      "query": "et11:element:carn",
+      "family": "et11:family:carn",
+      "language": "de",
+      "word": "reinkarnieren",
+      "lexeme_id": "et11:lexeme:13102",
+      "sense_id": "et11:sense:13102",
+      "part_of_speech": "verb",
+      "gloss": "перевоплощаться",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "karn",
+      "finding": "Duden lists reinkarnieren with reflexive reincarnation use; re- leaves intact the karn branch attested for inkarnieren.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://www.duden.de/rechtschreibung/reinkarnieren",
+        "https://www.duden.de/rechtschreibung/inkarnieren"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.077245,
+          "rank": "111371"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13103",
+      "query": "et11:element:carn",
+      "family": "et11:family:carn",
+      "language": "de",
+      "word": "Karnivore",
+      "lexeme_id": "et11:lexeme:13103",
+      "sense_id": "et11:sense:13103",
+      "part_of_speech": "noun",
+      "gloss": "плотоядное животное",
+      "classification": "documentary_supported_frequency_hold",
+      "supported_correspondence": "karn",
+      "finding": "Duden documents the masculine animal noun Karnivore; the separate adjectival entry does not provide noun frequency. Historical carnivorus preserves carn.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://www.duden.de/rechtschreibung/Karnivore_Tier",
+        "https://www.duden.de/rechtschreibung/karnivor"
+      ],
+      "positive_exact_spelling_ipm": [],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13107",
+      "query": "et11:element:carn",
+      "family": "et11:family:carn",
+      "language": "fr",
+      "word": "charnellement",
+      "lexeme_id": "et11:lexeme:13107",
+      "sense_id": "et11:sense:13107",
+      "part_of_speech": "adv",
+      "gloss": "плотски",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "charn",
+      "finding": "The Académie attests the adverb derived from charnel; TLFi traces charnel to Latin carnalis. French ch is part of the documented historical reflex; no arbitrary stem replacement.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://www.cnrtl.fr/definition/academie8/charnellement",
+        "https://www.cnrtl.fr/definition/charnel/adjectif"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.068958,
+          "rank": "69712"
+        },
+        {
+          "source": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+          "ipm": 0.61,
+          "rank": "21157"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13120",
+      "query": "et11:element:carn",
+      "family": "et11:family:carn",
+      "language": "fr",
+      "word": "carnitine",
+      "lexeme_id": "et11:lexeme:13120",
+      "sense_id": "et11:sense:13120",
+      "part_of_speech": "noun",
+      "gloss": "карнитин",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "carn",
+      "finding": "Académie de médecine attests the chemical noun and explicitly connects it to Latin caro, carnis.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://academie-medecine.fr/le-dictionnaire/index.php?q=carnitine"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.013792,
+          "rank": "159120"
+        },
+        {
+          "source": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "ipm": 0.085,
+          "rank": "40479"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13135",
+      "query": "et11:element:carn",
+      "family": "et11:family:carn",
+      "language": "es",
+      "word": "carnitina",
+      "lexeme_id": "et11:lexeme:13135",
+      "sense_id": "et11:sense:13135",
+      "part_of_speech": "noun",
+      "gloss": "карнитин",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "carn",
+      "finding": "The University of Salamanca historical medical dictionary lists carnitina under the Latin meat root and gives the exact technical identity.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://dicciomed.usal.es/lexema/carne_1403"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.004742,
+          "rank": "348905"
+        },
+        {
+          "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+          "ipm": 0.211832,
+          "rank": "30414"
+        },
+        {
+          "source": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+          "ipm": 0.086409,
+          "rank": "33811"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13153",
+      "query": "et11:element:carn",
+      "family": "et11:family:carn",
+      "language": "it",
+      "word": "carnitina",
+      "lexeme_id": "et11:lexeme:13153",
+      "sense_id": "et11:sense:13153",
+      "part_of_speech": "noun",
+      "gloss": "карнитин",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "carn",
+      "finding": "Treccani identifies the exact noun and derives it from carne, whose Latin source preserves carn.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://www.treccani.it/vocabolario/carnitina/",
+        "https://www.treccani.it/vocabolario/carne/"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.004142,
+          "rank": "328826"
+        },
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "ipm": 0.095559,
+          "rank": "92296"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13159",
+      "query": "et11:element:carn",
+      "family": "et11:family:carn",
+      "language": "ru",
+      "word": "инкарнировать",
+      "lexeme_id": "et11:lexeme:13159",
+      "sense_id": "et11:sense:13159",
+      "part_of_speech": "verb",
+      "gloss": "воплощать",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "карн",
+      "finding": "The published commentary to Bakhtin gives a transitive Russian use and glosses it as embody in note 260; note 55 separately traces incarnare to caro, carnis. This is not merely the reflexive sense.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://readania.com/tom-1-filosofskaya-estetika-1920-h-godov-mihail-bahtin-id351223/read/notes/"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json",
+          "ipm": 0.006538,
+          "rank": "329527"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13161",
+      "query": "et11:element:carn",
+      "family": "et11:family:carn",
+      "language": "ru",
+      "word": "карнивор",
+      "lexeme_id": "et11:lexeme:13161",
+      "sense_id": "et11:sense:13161",
+      "part_of_speech": "noun",
+      "gloss": "плотоядное животное",
+      "classification": "exact_reading_open",
+      "supported_correspondence": null,
+      "finding": "Historical adjective or human use and zoological plural are attested, but searched sources do not establish this exact singular zoological reading. No exclusion inferred.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://djvu.online/file/2CKcSE6GljcFN",
+        "https://gufo.me/dict/gallicisms/карнивор"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json",
+          "ipm": 0.006538,
+          "rank": "336398"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13209",
+      "query": "et11:element:ren",
+      "family": "et11:family:ren",
+      "language": "fr",
+      "word": "adrénergique",
+      "lexeme_id": "et11:lexeme:13209",
+      "sense_id": "et11:sense:13209",
+      "part_of_speech": "adj",
+      "gloss": "адренергический",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "ren",
+      "finding": "French Académie de médecine gives exact adjective and adrèn + ergon. Latin ad + ren in the medical base explains the retained ren.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://www.treccani.it/vocabolario/adreno/"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.003448,
+          "rank": "282923"
+        },
+        {
+          "source": "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "ipm": 0.186018,
+          "rank": "70168"
+        },
+        {
+          "source": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "ipm": 0.196,
+          "rank": "29823"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13210",
+      "query": "et11:element:ren",
+      "family": "et11:family:ren",
+      "language": "fr",
+      "word": "adrénalectomie",
+      "lexeme_id": "et11:lexeme:13210",
+      "sense_id": "et11:sense:13210",
+      "part_of_speech": "noun",
+      "gloss": "удаление надпочечника",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "ren",
+      "finding": "Masson medical dictionary, 6th ed., printed p. 20, gives the exact noun for removal of a suprarenal gland; the adjacent adrén-/adréno- entry identifies the Latin ren base.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://beziers-formation.com/wp-content/uploads/2021/03/5-Dictionnaire-medical.pdf#page=31",
+        "https://archivet.envt.fr/oatao.univ-toulouse.fr/1585/1/bunellecoz_1585.pdf#page=36"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.003448,
+          "rank": "282920"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13218",
+      "query": "et11:element:ren",
+      "family": "et11:family:ren",
+      "language": "es",
+      "word": "adrenérgico",
+      "lexeme_id": "et11:lexeme:13218",
+      "sense_id": "et11:sense:13218",
+      "part_of_speech": "adj",
+      "gloss": "адренергический",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "ren",
+      "finding": "CUN backs the exact adjective and identifies ad + ren in adrenal and the separate Greek suffix.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://www.cun.es/diccionario-medico/terminos/adrenergico"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.004742,
+          "rank": "333663"
+        },
+        {
+          "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+          "ipm": 0.287874,
+          "rank": "27501"
+        },
+        {
+          "source": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+          "ipm": 0.188328,
+          "rank": "27590"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13219",
+      "query": "et11:element:ren",
+      "family": "et11:family:ren",
+      "language": "es",
+      "word": "adrenocortical",
+      "lexeme_id": "et11:lexeme:13219",
+      "sense_id": "et11:sense:13219",
+      "part_of_speech": "adj",
+      "gloss": "относящийся к коре надпочечников",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "ren",
+      "finding": "NCI backs the exact Spanish sense. Dicciomed documents ad + ren in adrenal; the cortico- element is separate.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://www.cancer.gov/espanol/publicaciones/diccionarios/diccionario-cancer/def/adrenocortical",
+        "https://dicciomed.usal.es/palabra/adrenal"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.002806,
+          "rank": "415332"
+        },
+        {
+          "source": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.004742,
+          "rank": "333658"
+        },
+        {
+          "source": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+          "ipm": 0.002216,
+          "rank": "65555"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13220",
+      "query": "et11:element:ren",
+      "family": "et11:family:ren",
+      "language": "es",
+      "word": "suprarrenal",
+      "lexeme_id": "et11:lexeme:13220",
+      "sense_id": "et11:sense:13220",
+      "part_of_speech": "adj",
+      "gloss": "надпочечный",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "rren",
+      "finding": "RAE identifies supra- + renal, with renal from ren/renis. Orthographic rr marks the rhotic after the prefix; it does not introduce another lexical root.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://dle.rae.es/suprarrenal",
+        "https://dle.rae.es/renal"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.401292,
+          "rank": "31896"
+        },
+        {
+          "source": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.355615,
+          "rank": "33945"
+        },
+        {
+          "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+          "ipm": 0.82017,
+          "rank": "18806"
+        },
+        {
+          "source": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+          "ipm": 0.285816,
+          "rank": "24503"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13221",
+      "query": "et11:element:ren",
+      "family": "et11:family:ren",
+      "language": "es",
+      "word": "extrarrenal",
+      "lexeme_id": "et11:lexeme:13221",
+      "sense_id": "et11:sense:13221",
+      "part_of_speech": "adj",
+      "gloss": "внепочечный",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "rren",
+      "finding": "DLE attests the exact outside-the-kidney adjective, with extra- + renal; rr is the same positional spelling and the renal source is explicit.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://dle.rae.es/extrarrenal",
+        "https://dle.rae.es/renal"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.002371,
+          "rank": "584920"
+        },
+        {
+          "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+          "ipm": 0.016295,
+          "rank": "64114"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13227",
+      "query": "et11:element:ren",
+      "family": "et11:family:ren",
+      "language": "it",
+      "word": "adrenergico",
+      "lexeme_id": "et11:lexeme:13227",
+      "sense_id": "et11:sense:13227",
+      "part_of_speech": "adj",
+      "gloss": "адренергический",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "ren",
+      "finding": "Treccani gives adren(alina) + the separate -ergico component. Its adreno- entry explicitly traces ad + ren, renis.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://www.treccani.it/vocabolario/adrenergico/",
+        "https://www.treccani.it/vocabolario/adreno/"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "ipm": 0.265512,
+          "rank": "53150"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13228",
+      "query": "et11:element:ren",
+      "family": "et11:family:ren",
+      "language": "it",
+      "word": "adrenocorticale",
+      "lexeme_id": "et11:lexeme:13228",
+      "sense_id": "et11:sense:13228",
+      "part_of_speech": "adj",
+      "gloss": "относящийся к коре надпочечников",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "ren",
+      "finding": "Sapere records the exact adjective and explicit adreno- + corticale; Treccani supplies the separate Latin ren analysis.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://www.sapere.it/enciclopedia/adrenocorticale/",
+        "https://www.treccani.it/vocabolario/adreno/"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.005372,
+          "rank": "263424"
+        },
+        {
+          "source": "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.004142,
+          "rank": "297899"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13232",
+      "query": "et11:element:ren",
+      "family": "et11:family:ren",
+      "language": "it",
+      "word": "prerenale",
+      "lexeme_id": "et11:lexeme:13232",
+      "sense_id": "et11:sense:13232",
+      "part_of_speech": "adj",
+      "gloss": "предпочечный",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "ren",
+      "finding": "Treccani medical encyclopedia attests exact prerenale; the correct base is renale, not adrenale. Treccani derives renale from late Latin renalis, ren/renis.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://www.treccani.it/enciclopedia/oliguria/",
+        "https://www.treccani.it/vocabolario/renale/"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.005372,
+          "rank": "405643"
+        },
+        {
+          "source": "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "ipm": 0.004142,
+          "rank": "459251"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13237",
+      "query": "et11:element:ren",
+      "family": "et11:family:ren",
+      "language": "ru",
+      "word": "адренальный",
+      "lexeme_id": "et11:lexeme:13237",
+      "sense_id": "et11:sense:13237",
+      "part_of_speech": "adj",
+      "gloss": "надпочечный",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "рен",
+      "finding": "Nechai medical dictionary supplies the exact Russian adjective and Latin adrenalis; Dicciomed explicates Latin ad + ren.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://ru.djvu.online/file/bJuLCQSoK70i0",
+        "https://dicciomed.usal.es/palabra/adrenal"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json",
+          "ipm": 0.006538,
+          "rank": "260347"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    },
+    {
+      "id": "et11:membership:13239",
+      "query": "et11:element:ren",
+      "family": "et11:family:ren",
+      "language": "ru",
+      "word": "адреналэктомия",
+      "lexeme_id": "et11:lexeme:13239",
+      "sense_id": "et11:sense:13239",
+      "part_of_speech": "noun",
+      "gloss": "удаление надпочечника",
+      "classification": "documentary_supported_exact_spelling_ipm",
+      "supported_correspondence": "рен",
+      "finding": "Nechai has the exact Russian noun and Latin adrenalectomia; the ad + ren branch is documented separately, with the surgical suffix outside it.",
+      "provenance": "documentary_review",
+      "sources": [
+        "https://ru.djvu.online/file/bJuLCQSoK70i0",
+        "https://dicciomed.usal.es/palabra/adrenal"
+      ],
+      "positive_exact_spelling_ipm": [
+        {
+          "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json",
+          "ipm": 0.006538,
+          "rank": "260348"
+        }
+      ],
+      "sense_specific_ipm": null,
+      "independent_gold": false,
+      "canonical_membership_changed": false,
+      "model_or_representative_changed": false
+    }
+  ]
+}
