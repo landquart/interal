@@ -1,0 +1,54 @@
+{
+  "schema": "interal/6.4.1/owner-exact-reading-decisions/1",
+  "date": "2026-12-02",
+  "documentary_baseline": "f0ad63016bbc827bb5eed1b6ba5f22e59aec3fa8",
+  "documentary_review_changed": false,
+  "independent_gold": false,
+  "canonical_membership_changed": false,
+  "production_changed": false,
+  "entries": [
+    {
+      "id": "et11:membership:12948",
+      "query": "et11:element:vest",
+      "family": "et11:family:vest",
+      "language": "fr",
+      "lexeme_id": "et11:lexeme:12948",
+      "sense_id": "et11:sense:12948",
+      "word": "transvestite",
+      "scope": "французское существительное в написании transvestite",
+      "owner_decision": "reject",
+      "outcome": "owner_rejected",
+      "note": "Не переносить решение на французское travesti."
+    },
+    {
+      "id": "et11:membership:13037",
+      "query": "et11:element:pan",
+      "family": "et11:family:pan",
+      "language": "es",
+      "lexeme_id": "et11:lexeme:13037",
+      "sense_id": "et11:sense:13037",
+      "word": "panificador",
+      "scope": "испанское существительное мужского рода: устройство для выпечки хлеба",
+      "owner_decision": "accept_only_if_dictionary_attests_exact_reading",
+      "outcome": "not_accepted_condition_not_verified",
+      "note": "DLE фиксирует применение к человеку и отдельно существительное женского рода panificadora «предприятие по изготовлению хлеба». В испанском Викисловаре значение машины приведено под отдельной формой panificadora; на panificador его не переносить. Значение «пекарь» не затронуто.",
+      "dictionary_sources": [
+        "https://dle.rae.es/panificador",
+        "https://es.wiktionary.org/wiki/panificadora"
+      ]
+    },
+    {
+      "id": "et11:membership:13161",
+      "query": "et11:element:carn",
+      "family": "et11:family:carn",
+      "language": "ru",
+      "lexeme_id": "et11:lexeme:13161",
+      "sense_id": "et11:sense:13161",
+      "word": "карнивор",
+      "scope": "русское существительное, единственное число: плотоядное животное",
+      "owner_decision": "accept",
+      "outcome": "owner_accepted_not_independently_verified",
+      "note": "Решение владельца; не считать новым словарным доказательством."
+    }
+  ]
+}
