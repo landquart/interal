@@ -1,0 +1,30 @@
+name: Stage 6.4.3 model and frequency checks
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - 'associativvordes/retrieval-optimization/models-6.4.3/**'
+      - '.github/workflows/stage643-model-frequency.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  model-proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - working-directory: associativvordes/retrieval-optimization/models-6.4.3
+        run: python -m unittest -v test_model_frequency_643
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm test
