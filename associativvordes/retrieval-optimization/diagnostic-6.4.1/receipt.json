@@ -1,0 +1,852 @@
+{
+  "schema": "interal/6.4.1-development-diagnostic/1",
+  "inputs": {
+    "base.sqlite": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+    "chain.sqlite": "dfd6842ddac741f42910969fbb77e424d42fbf6e126afff22efa84c2dcdc2cce",
+    "glemm.sqlite": "f68be30b6a2e7b0cec18287702c124f020b57c7c6688d8b9d56cf3934971bc1f",
+    "frozen.jsonl.gz": "ead42bff3094f77529d55c0fab820ea92cd15b7cb5b248a99fbc00c2de19a3f6",
+    "worklist.jsonl": "37c4712a9854e097321bb824427fca6550fe28c60aad91abd31c4ee2fcd5413a",
+    "GLeMM": "192fc1cb8b9521f68c57b6b80d4afad50e94fe0847c3da11bab2a7fc1c3ecd40",
+    "Wiktextract": {
+      "de": [
+        "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+        1344153
+      ],
+      "ru": [
+        "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+        2737018
+      ]
+    },
+    "EtymDB_tables": {
+      "etymdb_values.csv": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+      "etymdb_links_index.csv": "eb8276477487a4134911aa65fff1742544d14659db84d5c0e664098d3f442f3d",
+      "etymdb_links_info.csv": "d7c91df0e4fdc549ad26208ea99a7c881603dcd9cbc6b80d6200b0fed9363c10"
+    }
+  },
+  "development": 7108,
+  "baseline_hits": 6308,
+  "baseline_misses": 800,
+  "missing_unique_spelling_pairs": 800,
+  "states": {
+    "unresolved": 693,
+    "routed_existing_scope": 81,
+    "candidate_only": 17,
+    "owner_excluded": 9
+  },
+  "causes": {
+    "reading_available_family_path_unproved": 82,
+    "accepted_scope_missing_from_lookup": 81,
+    "no_exact_headword_in_pinned_sources": 223,
+    "dictionary_etymology_reading_unbound": 159,
+    "headword_without_family_path": 8,
+    "morphology_only_family_path_unproved": 90,
+    "prior_documentary_proposal_unresolved": 89,
+    "historical_headword_not_joined_to_native_graph": 17,
+    "case_variant_requires_identity_check": 1,
+    "native_ancestry_family_path_unproved": 40,
+    "archived_positive_rejected_for_this_sense": 9,
+    "dictionary_form_or_case_variant_requires_identity_check": 1
+  },
+  "by_language": {
+    "en": {
+      "rows": 1595,
+      "baseline_hit": 1519,
+      "baseline_miss": 76,
+      "unresolved": 55,
+      "routed_existing_scope": 17,
+      "owner_excluded": 4
+    },
+    "it": {
+      "rows": 1301,
+      "baseline_miss": 264,
+      "baseline_hit": 1037,
+      "unresolved": 212,
+      "routed_existing_scope": 45,
+      "candidate_only": 5,
+      "owner_excluded": 2
+    },
+    "ru": {
+      "rows": 789,
+      "baseline_hit": 723,
+      "baseline_miss": 66,
+      "unresolved": 65,
+      "routed_existing_scope": 1
+    },
+    "de": {
+      "rows": 875,
+      "baseline_hit": 756,
+      "baseline_miss": 119,
+      "unresolved": 114,
+      "routed_existing_scope": 2,
+      "candidate_only": 3
+    },
+    "fr": {
+      "rows": 1249,
+      "baseline_hit": 1180,
+      "baseline_miss": 69,
+      "unresolved": 55,
+      "candidate_only": 2,
+      "routed_existing_scope": 9,
+      "owner_excluded": 3
+    },
+    "es": {
+      "rows": 1299,
+      "baseline_hit": 1093,
+      "baseline_miss": 206,
+      "unresolved": 192,
+      "candidate_only": 7,
+      "routed_existing_scope": 7
+    }
+  },
+  "by_element_type": {
+    "root": {
+      "rows": 7108,
+      "baseline_hit": 6308,
+      "baseline_miss": 800,
+      "unresolved": 693,
+      "routed_existing_scope": 81,
+      "candidate_only": 17,
+      "owner_excluded": 9
+    }
+  },
+  "experiments": {
+    "native_direct_historical_anchors": {
+      "new_spelling_pairs": 1120,
+      "archived_spelling_hits": 2,
+      "prior_decision_overlap": 0,
+      "scoped_owner_exclusion_overlap": 0,
+      "by_language": {
+        "it": 2
+      },
+      "new_pairs_by_language": {
+        "en": 250,
+        "it": 51,
+        "es": 32,
+        "fr": 748,
+        "de": 17,
+        "ru": 22
+      },
+      "spelling_conflicts_with_existing_exclusions": 0,
+      "linguistic_false_positive_count": null,
+      "by_element_type": {
+        "root": 2
+      },
+      "by_source_state": {
+        "etymology_scope_unresolved": 1,
+        "native_typed_ancestry": 1
+      },
+      "hits": [
+        {
+          "id": "et11:membership:11479",
+          "key": [
+            "et11:element:tag",
+            "it",
+            "tattile"
+          ],
+          "witness": {
+            "chain_anchor_node": 633,
+            "native_anchor": 174046,
+            "native_anchor_value_line": 765226,
+            "native_value_line": 1624271,
+            "native_edges": [
+              [
+                174046,
+                739653,
+                604184,
+                "inh"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "et11:membership:11480",
+          "key": [
+            "et11:element:tag",
+            "it",
+            "tatto"
+          ],
+          "witness": {
+            "chain_anchor_node": 556,
+            "native_anchor": 149671,
+            "native_anchor_value_line": 510738,
+            "native_value_line": 1447045,
+            "native_edges": [
+              [
+                149671,
+                564418,
+                216727,
+                "inh"
+              ]
+            ]
+          }
+        }
+      ],
+      "original_candidates_removed": 0
+    },
+    "native_linked_historical_anchors": {
+      "new_spelling_pairs": 4855,
+      "archived_spelling_hits": 20,
+      "prior_decision_overlap": 3,
+      "scoped_owner_exclusion_overlap": 0,
+      "by_language": {
+        "de": 3,
+        "es": 7,
+        "fr": 2,
+        "it": 8
+      },
+      "new_pairs_by_language": {
+        "en": 3165,
+        "it": 283,
+        "fr": 966,
+        "es": 260,
+        "de": 98,
+        "ru": 83
+      },
+      "spelling_conflicts_with_existing_exclusions": 0,
+      "linguistic_false_positive_count": null,
+      "by_element_type": {
+        "root": 20
+      },
+      "by_source_state": {
+        "native_typed_ancestry": 11,
+        "etymology_scope_unresolved": 6,
+        "exact_reading_and_etymology": 3
+      },
+      "hits": [
+        {
+          "id": "et11:membership:10005",
+          "key": [
+            "et11:element:reg",
+            "it",
+            "eretto"
+          ],
+          "witness": {
+            "chain_anchor_node": 6386,
+            "native_anchor": 196937,
+            "native_anchor_value_line": 1004581,
+            "native_value_line": 1404786,
+            "native_edges": [
+              [
+                196937,
+                522244,
+                712214,
+                "bor"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "et11:membership:10562",
+          "key": [
+            "et11:element:sequ",
+            "es",
+            "consecuente"
+          ],
+          "witness": {
+            "chain_anchor_node": 9489,
+            "native_anchor": 305403,
+            "native_anchor_value_line": 1191189,
+            "native_value_line": 1474760,
+            "native_edges": [
+              [
+                305403,
+                591934,
+                169305,
+                "bor"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "et11:membership:10568",
+          "key": [
+            "et11:element:sequ",
+            "es",
+            "consecuentemente"
+          ],
+          "witness": {
+            "chain_anchor_node": 9489,
+            "native_anchor": 305403,
+            "native_anchor_value_line": 1191189,
+            "native_value_line": 1474759,
+            "native_edges": [
+              [
+                305403,
+                591934,
+                169305,
+                "bor"
+              ],
+              [
+                591934,
+                591933,
+                464779,
+                "der(s)"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "et11:membership:11026",
+          "key": [
+            "et11:element:spec",
+            "it",
+            "ispezione"
+          ],
+          "witness": {
+            "chain_anchor_node": 14747,
+            "native_anchor": 453620,
+            "native_anchor_value_line": 1336901,
+            "native_value_line": 1336899,
+            "native_edges": [
+              [
+                453620,
+                453619,
+                642197,
+                "inh"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "et11:membership:11479",
+          "key": [
+            "et11:element:tag",
+            "it",
+            "tattile"
+          ],
+          "witness": {
+            "chain_anchor_node": 633,
+            "native_anchor": 174046,
+            "native_anchor_value_line": 765226,
+            "native_value_line": 1624271,
+            "native_edges": [
+              [
+                174046,
+                739653,
+                604184,
+                "inh"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "et11:membership:11480",
+          "key": [
+            "et11:element:tag",
+            "it",
+            "tatto"
+          ],
+          "witness": {
+            "chain_anchor_node": 556,
+            "native_anchor": 149671,
+            "native_anchor_value_line": 510738,
+            "native_value_line": 1447045,
+            "native_edges": [
+              [
+                149671,
+                564418,
+                216727,
+                "inh"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "et11:membership:11918",
+          "key": [
+            "et11:element:tend",
+            "it",
+            "intenzione"
+          ],
+          "witness": {
+            "chain_anchor_node": 524,
+            "native_anchor": 180726,
+            "native_anchor_value_line": 836182,
+            "native_value_line": 1268954,
+            "native_edges": [
+              [
+                180726,
+                385685,
+                709014,
+                "bor"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "et11:membership:12189",
+          "key": [
+            "et11:element:trah",
+            "es",
+            "contrato"
+          ],
+          "witness": {
+            "chain_anchor_node": 9403,
+            "native_anchor": 1352212,
+            "native_anchor_value_line": 360665,
+            "native_value_line": 1280328,
+            "native_edges": [
+              [
+                1352212,
+                397226,
+                282733,
+                "bor"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "et11:membership:12190",
+          "key": [
+            "et11:element:trah",
+            "es",
+            "contracción"
+          ],
+          "witness": {
+            "chain_anchor_node": 9401,
+            "native_anchor": 32195,
+            "native_anchor_value_line": 1207437,
+            "native_value_line": 1577775,
+            "native_edges": [
+              [
+                32195,
+                694342,
+                237877,
+                "bor"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "et11:membership:12206",
+          "key": [
+            "et11:element:trah",
+            "it",
+            "contratto"
+          ],
+          "witness": {
+            "chain_anchor_node": 9403,
+            "native_anchor": 1352212,
+            "native_anchor_value_line": 360665,
+            "native_value_line": 1343371,
+            "native_edges": [
+              [
+                1352212,
+                460144,
+                110036,
+                "inh"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "et11:membership:12207",
+          "key": [
+            "et11:element:trah",
+            "it",
+            "contrazione"
+          ],
+          "witness": {
+            "chain_anchor_node": 9401,
+            "native_anchor": 32197,
+            "native_anchor_value_line": 1207459,
+            "native_value_line": 1421843,
+            "native_edges": [
+              [
+                32197,
+                539235,
+                502076,
+                "bor"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "et11:membership:2511",
+          "key": [
+            "et11:element:ced",
+            "es",
+            "suceso"
+          ],
+          "witness": {
+            "chain_anchor_node": 2209,
+            "native_anchor": 1294307,
+            "native_anchor_value_line": 301330,
+            "native_value_line": 1396551,
+            "native_edges": [
+              [
+                1294307,
+                296512,
+                265773,
+                "der"
+              ],
+              [
+                296512,
+                513993,
+                565846,
+                "inh"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "et11:membership:3307",
+          "key": [
+            "et11:element:curr",
+            "it",
+            "concorso"
+          ],
+          "witness": {
+            "chain_anchor_node": 16476,
+            "native_anchor": 1555305,
+            "native_anchor_value_line": 571254,
+            "native_value_line": 1396181,
+            "native_edges": [
+              [
+                1555305,
+                513628,
+                418191,
+                "inh"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "et11:membership:4619",
+          "key": [
+            "et11:element:fund",
+            "fr",
+            "fondamental"
+          ],
+          "witness": {
+            "chain_anchor_node": 7791,
+            "native_anchor": 144729,
+            "native_anchor_value_line": 459407,
+            "native_value_line": 459480,
+            "native_edges": [
+              [
+                144729,
+                144736,
+                10050,
+                "inh"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "et11:membership:4961",
+          "key": [
+            "et11:element:grad",
+            "de",
+            "Kongress"
+          ],
+          "witness": {
+            "chain_anchor_node": 8054,
+            "native_anchor": 269848,
+            "native_anchor_value_line": 1156747,
+            "native_value_line": 1423997,
+            "native_edges": [
+              [
+                269848,
+                541413,
+                197361,
+                "inh"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "et11:membership:4974",
+          "key": [
+            "et11:element:grad",
+            "fr",
+            "congrès"
+          ],
+          "witness": {
+            "chain_anchor_node": 8054,
+            "native_anchor": 269848,
+            "native_anchor_value_line": 1156747,
+            "native_value_line": 75509,
+            "native_edges": [
+              [
+                269848,
+                1074001,
+                457627,
+                "inh"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "et11:membership:4988",
+          "key": [
+            "et11:element:grad",
+            "es",
+            "congreso"
+          ],
+          "witness": {
+            "chain_anchor_node": 8054,
+            "native_anchor": 269848,
+            "native_anchor_value_line": 1156747,
+            "native_value_line": 1156746,
+            "native_edges": [
+              [
+                269848,
+                269847,
+                554565,
+                "inh"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "et11:membership:5597",
+          "key": [
+            "et11:element:jac",
+            "de",
+            "Projektion"
+          ],
+          "witness": {
+            "chain_anchor_node": 14780,
+            "native_anchor": 2033429,
+            "native_anchor_value_line": 1071623,
+            "native_value_line": 1011397,
+            "native_edges": [
+              [
+                2033429,
+                197587,
+                300450,
+                "inh"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "et11:membership:5631",
+          "key": [
+            "et11:element:jac",
+            "es",
+            "sujeto"
+          ],
+          "witness": {
+            "chain_anchor_node": 14485,
+            "native_anchor": 16492,
+            "native_anchor_value_line": 668523,
+            "native_value_line": 1298578,
+            "native_edges": [
+              [
+                16492,
+                415085,
+                199042,
+                "inh"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "et11:membership:9964",
+          "key": [
+            "et11:element:reg",
+            "de",
+            "Erektion"
+          ],
+          "witness": {
+            "chain_anchor_node": 6386,
+            "native_anchor": 1005030,
+            "native_anchor_value_line": 5087,
+            "native_value_line": 1440837,
+            "native_edges": [
+              [
+                1005030,
+                558068,
+                72840,
+                "der"
+              ],
+              [
+                558068,
+                558067,
+                187758,
+                "inh"
+              ]
+            ]
+          }
+        }
+      ],
+      "original_candidates_removed": 0
+    },
+    "dictionary_historical_anchor": {
+      "new_spelling_pairs": 5897,
+      "archived_spelling_hits": 2,
+      "prior_decision_overlap": 0,
+      "scoped_owner_exclusion_overlap": 0,
+      "by_language": {
+        "de": 2
+      },
+      "new_pairs_by_language": {
+        "en": 163,
+        "de": 2889,
+        "fr": 33,
+        "es": 62,
+        "ru": 2724,
+        "it": 26
+      },
+      "spelling_conflicts_with_existing_exclusions": 0,
+      "linguistic_false_positive_count": null,
+      "by_element_type": {
+        "root": 2
+      },
+      "by_source_state": {
+        "exact_reading_and_etymology": 1,
+        "etymology_scope_unresolved": 1
+      },
+      "hits": [
+        {
+          "id": "et11:membership:4297",
+          "key": [
+            "et11:element:flex",
+            "de",
+            "Reflektor"
+          ],
+          "witness": {
+            "edges": [
+              150112
+            ]
+          }
+        },
+        {
+          "id": "et11:membership:9957",
+          "key": [
+            "et11:element:reg",
+            "de",
+            "rektifizieren"
+          ],
+          "witness": {
+            "edges": [
+              177473
+            ]
+          }
+        }
+      ],
+      "original_candidates_removed": 0
+    },
+    "dictionary_multiple_anchors": {
+      "new_spelling_pairs": 33015,
+      "archived_spelling_hits": 3,
+      "prior_decision_overlap": 0,
+      "scoped_owner_exclusion_overlap": 0,
+      "by_language": {
+        "de": 3
+      },
+      "new_pairs_by_language": {
+        "de": 26241,
+        "en": 747,
+        "ru": 5740,
+        "fr": 134,
+        "es": 98,
+        "it": 55
+      },
+      "spelling_conflicts_with_existing_exclusions": 0,
+      "linguistic_false_positive_count": null,
+      "by_element_type": {
+        "root": 3
+      },
+      "by_source_state": {
+        "exact_reading_and_etymology": 1,
+        "etymology_scope_unresolved": 2
+      },
+      "hits": [
+        {
+          "id": "et11:membership:4297",
+          "key": [
+            "et11:element:flex",
+            "de",
+            "Reflektor"
+          ],
+          "witness": {
+            "edges": [
+              150112
+            ]
+          }
+        },
+        {
+          "id": "et11:membership:4957",
+          "key": [
+            "et11:element:grad",
+            "de",
+            "Progression"
+          ],
+          "witness": {
+            "edges": [
+              38499
+            ]
+          }
+        },
+        {
+          "id": "et11:membership:9957",
+          "key": [
+            "et11:element:reg",
+            "de",
+            "rektifizieren"
+          ],
+          "witness": {
+            "edges": [
+              177473
+            ]
+          }
+        }
+      ],
+      "original_candidates_removed": 0
+    },
+    "glemm_corroborated_pairs": {
+      "new_spelling_pairs": 0,
+      "archived_spelling_hits": 0,
+      "prior_decision_overlap": 0,
+      "scoped_owner_exclusion_overlap": 0,
+      "by_language": {},
+      "new_pairs_by_language": {},
+      "spelling_conflicts_with_existing_exclusions": 0,
+      "linguistic_false_positive_count": null,
+      "by_element_type": {},
+      "by_source_state": {},
+      "hits": [],
+      "original_candidates_removed": 0
+    },
+    "glemm_corroborated_definitions": {
+      "new_spelling_pairs": 0,
+      "archived_spelling_hits": 0,
+      "prior_decision_overlap": 0,
+      "scoped_owner_exclusion_overlap": 0,
+      "by_language": {},
+      "new_pairs_by_language": {},
+      "spelling_conflicts_with_existing_exclusions": 0,
+      "linguistic_false_positive_count": null,
+      "by_element_type": {},
+      "by_source_state": {},
+      "hits": [],
+      "original_candidates_removed": 0
+    }
+  },
+  "glemm_source_rows": 2802615,
+  "owner_routes": 88,
+  "candidate_archive_sha256": "505290aceadc7a25d76b866cf871f1d04aac7657704e1c93f724077326fde2c3",
+  "output_pins": {
+    "confirmed-routes.jsonl": "9d8c80e7e8cbe2ed1f61cf36a0ce53a7968fe93c1f625c7131063bd45fa14c09",
+    "registry/de.jsonl.gz": "44c216749eea9ea5709346a7a40231c8c5b45f135c2a705c9ab3bff6fd7de88d",
+    "registry/en.jsonl.gz": "2613fa55a75788d9797edbad4d8b62fd6af8632bad300cb4251f6ff9b681307b",
+    "registry/es.jsonl.gz": "aa59d3d6f17bc2440e4b4aa3dd1dabfc846e68027fb91ae4b36277a7920f4f58",
+    "registry/fr.jsonl.gz": "83ec42d4a2ab9ca10f449c697f66bd7b8cd087834ad3e04176b6bf74159bde61",
+    "registry/it.jsonl.gz": "46505c014a64ba5dfc0134e724b3a3bfbb26b74142ceaee8f93bd4a5edf1fb04",
+    "registry/ru.jsonl.gz": "dcf92d1ecc4cf09dc1d64788b949487303386f957d77180b33cd9732fb677dca"
+  },
+  "seconds": 20.322429738000096,
+  "peak_rss_kib": 473080,
+  "experiment_seconds": {
+    "native_variants_joint": 7.115564574000018,
+    "dictionary_historical_anchor": 0.921388276000016,
+    "dictionary_multiple_anchors": 0.9007578020000437,
+    "glemm_variants_joint": 9.267931081999905
+  },
+  "new_memberships": 0,
+  "production_changed": false,
+  "independent_test_used": false
+}
