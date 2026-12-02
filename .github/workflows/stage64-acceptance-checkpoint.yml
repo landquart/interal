@@ -1,0 +1,34 @@
+name: Stage 6.4 acceptance checkpoint and full engine tests
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - 'associativvordes/retrieval-optimization/acceptance-6.4/**'
+      - '.github/workflows/stage64-acceptance-checkpoint.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - working-directory: associativvordes/retrieval-optimization/acceptance-6.4
+        run: |
+          python -m compileall -q .
+          python -m unittest -v test_acceptance_receipt
+      - working-directory: associativvordes/retrieval-optimization/linguistic-6.4/owner-batch
+        run: python -m unittest -v test_owner_batch
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm test

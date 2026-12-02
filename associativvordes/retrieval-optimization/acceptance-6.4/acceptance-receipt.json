@@ -1,0 +1,120 @@
+{
+  "schema": "stage64-acceptance-audit/1",
+  "database_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+  "source_receipt_sha256": "9b0d4deef31b3377a0a7c89b1836e8188df61650f5a4b3cc6ad8b5e122262d16",
+  "frozen_rows_sha256": "ead42bff3094f77529d55c0fab820ea92cd15b7cb5b248a99fbc00c2de19a3f6",
+  "evidence_sha256": "9cb7c9f6d1749a848d14473986f6136582f3979f62f61107a084ea51232aa2da",
+  "integrity": true,
+  "foreign_keys": true,
+  "read_only": true,
+  "queries": 192,
+  "candidate_pairs": 5484693,
+  "decision_counts": {
+    "eligible": 215,
+    "excluded": 93,
+    "unresolved": 11
+  },
+  "experimental_memberships": 88,
+  "review_counts": {
+    "documentary_inclusion_proposal": 90,
+    "evidence_gap": 345,
+    "owner_eligible": 78,
+    "reviewed_inclusion_hypothesis": 121,
+    "owner_excluded": 9,
+    "role_review_only": 8,
+    "reading_bound_requires_chain": 2,
+    "owner_base_preserved": 1
+  },
+  "remaining_scopes": 567,
+  "existing_reading_bindings_in_remaining_scopes": {
+    "documentary_inclusion_proposal": 90,
+    "evidence_gap": 130,
+    "reviewed_inclusion_hypothesis": 121,
+    "role_review_only": 8,
+    "reading_bound_requires_chain": 2,
+    "owner_base_preserved": 1
+  },
+  "unresolved_evidence_references": [],
+  "archival_rows": 13240,
+  "archival_models": 4362,
+  "model_states": {
+    "archival_model_unvalidated": 4290,
+    "owner_adjudicated_pool_open": 62,
+    "empty_after_owner_exclusion": 4,
+    "archival_pool_empty_after_owner_scope": 3,
+    "prior_representative_removed_requires_reselection": 1,
+    "old_representative_excluded_pool_open": 2
+  },
+  "closed_models": 0,
+  "selected_representatives": 0,
+  "frequency_profiles": 12230,
+  "frequency_sense_certified_counts": {
+    "False": 12230
+  },
+  "retrieval_by_split": {
+    "development": [
+      6292,
+      7108
+    ],
+    "internal_validation": [
+      1552,
+      1736
+    ]
+  },
+  "retrieval_by_language": {
+    "en": [
+      1898,
+      1982
+    ],
+    "it": [
+      1300,
+      1605
+    ],
+    "ru": [
+      920,
+      1002
+    ],
+    "de": [
+      929,
+      1107
+    ],
+    "fr": [
+      1461,
+      1546
+    ],
+    "es": [
+      1336,
+      1602
+    ]
+  },
+  "symmetric_retrieval_by_split": {
+    "development": [
+      6289,
+      7108
+    ],
+    "internal_validation": [
+      1552,
+      1736
+    ]
+  },
+  "retrieval_misses": 1000,
+  "archival_scientific_labels": {
+    "None": 8842,
+    "confirmed": 2
+  },
+  "independent_test_available": false,
+  "membership_precision": null,
+  "membership_recall": null,
+  "membership_f1": null,
+  "blockers": [
+    "no independent sealed labeled membership test",
+    "normative registry completeness unproved",
+    "model pools and representatives not validated",
+    "sense-specific frequency not certified",
+    "post-batch additional audit described by owner absent from recovered snapshot"
+  ],
+  "stage64_complete": false,
+  "production_changed": false,
+  "seconds": 8.080401623,
+  "peak_rss_kib": 214940
+}
