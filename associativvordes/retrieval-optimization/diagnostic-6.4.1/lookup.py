@@ -15,6 +15,7 @@ from exact_archive import exact_route, existing_archive_paths, read_archive
 from anchored_overlay import attach_anchored, open_anchored
 from owner_correspondence import bind_owner_pagn, load_owner_pagn
 from provisional_review import load_review
+from owner_exact_reading import load_owner_exact_readings
 
 
 def owner_scope_decisions(db):
@@ -31,7 +32,7 @@ def owner_scope_decisions(db):
 
 
 class FamilyLookup:
-    def __init__(self, snapshot, confirmed, candidates, edition=None, archived=None, decisions=(), article_local=None, supplementary=None, guarded=None, raw_replay=None, anchored=None, owner_correspondences=None, documentary_review=None):
+    def __init__(self, snapshot, confirmed, candidates, edition=None, archived=None, decisions=(), article_local=None, supplementary=None, guarded=None, raw_replay=None, anchored=None, owner_correspondences=None, documentary_review=None, owner_exact_readings=None):
         self.snapshot = snapshot
         self.article_local = article_local
         self.supplementary = supplementary
@@ -40,6 +41,7 @@ class FamilyLookup:
         self.anchored = anchored
         self.owner_correspondences = owner_correspondences
         self.documentary_review = documentary_review
+        self.owner_exact_readings = owner_exact_readings
         self.confirmed = defaultdict(list)
         for row in confirmed:
             key = row["family"], row["language"], row["word"]
@@ -120,6 +122,10 @@ class FamilyLookup:
                 result["scope_resolution"]["documentary_review"] = (
                     None if status=="owner_excluded" else self.documentary_review.get(exact_key)
                 )
+            if self.owner_exact_readings is not None:
+                result["scope_resolution"]["owner_exact_reading"] = (
+                    None if status == "owner_excluded" else self.owner_exact_readings.get(exact_key)
+                )
         result = attach_candidate(result, self.article_local, query, language, word)
         result = attach_overlay(result, self.supplementary, query, language, word)
         result = attach_guard(result, self.guarded, query, language, word)
@@ -171,6 +177,8 @@ if __name__ == "__main__":
         archived = None if args.without_archive else read_archive(args.output / "archive-ledger", db)
         owner_index = bind_owner_pagn(db, load_owner_pagn(Path(__file__).parent / "owner-pagn-decisions.json"))
         review = None if args.without_archive else load_review(Path(__file__).parent / "provisional-documentary-review.json", db)
-        index = FamilyLookup(db, map(json.loads, authority), map(json.loads, experimental), edition, archived, owner_scope_decisions(db), article_local, supplementary, guarded, raw_replay, anchored, owner_index, review)
+        exact_readings = None if review is None else load_owner_exact_readings(
+            Path(__file__).parent / "owner-exact-reading-decisions.json", review)
+        index = FamilyLookup(db, map(json.loads, authority), map(json.loads, experimental), edition, archived, owner_scope_decisions(db), article_local, supplementary, guarded, raw_replay, anchored, owner_index, review, exact_readings)
         print(json.dumps(index.lookup(args.query, args.family, args.language, args.word, args.lexeme_id, args.sense_id),
                          ensure_ascii=False, indent=2))

@@ -42,3 +42,38 @@ class ProvisionalReviewTest(unittest.TestCase):
             ex={**r,"decision_id":"new","status":"excluded"}
             rejected=FamilyLookup(self.db,[],[],decisions=[ex],documentary_review={k:r})
             self.assertIsNone(rejected.lookup(*k)["scope_resolution"]["documentary_review"])
+
+    def test_owner_dispositions_only_for_exact_open_readings(self):
+        from owner_exact_reading import load_owner_exact_readings
+        review = {scope(r): r for r in self.data}
+        decisions = load_owner_exact_readings(self.file.with_name("owner-exact-reading-decisions.json"), review)
+        base = FamilyLookup(self.db, [], [], documentary_review=review)
+        layered = FamilyLookup(self.db, [], [], documentary_review=review, owner_exact_readings=decisions)
+        self.assertEqual({r["outcome"] for r in decisions.values()}, {
+            "owner_rejected", "not_accepted_condition_not_verified", "owner_accepted_not_independently_verified"
+        })
+        for k in review:
+            q, f, l, w, x, s = k
+            for key in (k, (q,f,l,w,x,s+"-other"), (q,f,l,w,x+"-other",s),
+                        (q,f,l,w.upper(),x,s), (q,f,"other",w,x,s),
+                        ("et11:element:other","et11:family:other",l,w,x,s)):
+                original = base.lookup(*key)
+                updated = layered.lookup(*key)
+                value = updated["scope_resolution"].pop("owner_exact_reading")
+                self.assertEqual(value, decisions.get(key))
+                self.assertEqual(original, updated)
+            self.assertEqual(base.lookup(*k[:4]), layered.lookup(*k[:4]))
+        k, row = next(iter(decisions.items()))
+        ex = {**row, "decision_id":"new", "status":"excluded"}
+        rejected = FamilyLookup(self.db, [], [], decisions=[ex], owner_exact_readings=decisions)
+        result = rejected.lookup(*k)["scope_resolution"]
+        self.assertEqual(result["status"], "owner_excluded")
+        self.assertIsNone(result["owner_exact_reading"])
+
+    def test_owner_ledger_cannot_bind_to_wrong_archive(self):
+        from owner_exact_reading import load_owner_exact_readings
+        review = {scope(r): r for r in self.data}
+        k = next(k for k, r in review.items() if r["classification"] == "exact_reading_open")
+        review[k] = {**review[k], "id": "et11:membership:not-the-same"}
+        with self.assertRaises(ValueError):
+            load_owner_exact_readings(self.file.with_name("owner-exact-reading-decisions.json"), review)
