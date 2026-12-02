@@ -126,7 +126,7 @@ with (out/'development-updated-audit.jsonl').open('w',encoding='utf8') as f,(out
             ec=[a for a in exact if a['etymology_texts']]
             tc='exact_reading_and_text' if ec else 'text_reading_unresolved' if et else 'links_only' if any(a['etymology_links'] for a in ar) else 'no_text_or_link'
             textcounts[tc]+=1
-            g.write(js(dict(**s,retrieval_state=state,evidence_state=tc,text_article_locators=[{k:a[k] for k in ('edition','line','raw_sha256','pos')} for a in et],exact_text_reading_locators=[{k:a[k] for k in ('edition','line','raw_sha256','pos')} for a in ec],decision='unresolved'))+'\n')
+            g.write(js(dict(s,retrieval_state=state,evidence_state=tc,text_article_locators=[{k:a[k] for k in ('edition','line','raw_sha256','pos')} for a in et],exact_text_reading_locators=[{k:a[k] for k in ('edition','line','raw_sha256','pos')} for a in ec],decision='unresolved'))+'\n')
 # Use full exact text for the prior sample, preserve duplicates and exact gloss slots.
 for s in sample:
     i=s['id'];x=s['source'];matches=[a for a in articles[i] if (a['edition'],a['line'],a['raw_sha256'])==(x['edition'],x['line'],x['raw_sha256'])]
