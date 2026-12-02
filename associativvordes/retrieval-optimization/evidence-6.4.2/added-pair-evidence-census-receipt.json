@@ -114,10 +114,11 @@
   "base_input_sha256": "0ae259206b33aae9a134c7be72973355a000f355774eb1fe06beeb82e8cdf231",
   "by_disposition": {
     "article_evidence_replayed_boundary_or_reading_not_yet_unique": 497,
+    "cited_typed_component_or_registered_route_is_outside_query_scope": 29,
     "directed_chain_replayed_no_certified_boundary": 6046,
     "exact_article_scope_has_separate_status_do_not_generalize": 410,
     "exact_formation_screen_did_not_yield_a_certified_reading": 779,
-    "exact_title_or_etymdb_id_not_an_exact_reading": 4488,
+    "exact_title_or_etymdb_id_not_an_exact_reading": 4459,
     "finite_exact_source_gap_reviewed_no_new_scope": 26,
     "historical_head_replayed_no_certified_boundary": 1030,
     "morphology_and_dictionary_replayed_without_exact_positive_scope": 2865,
@@ -130,6 +131,11 @@
       "de",
       "article_evidence_replayed_boundary_or_reading_not_yet_unique",
       99
+    ],
+    [
+      "de",
+      "cited_typed_component_or_registered_route_is_outside_query_scope",
+      1
     ],
     [
       "de",
@@ -149,7 +155,7 @@
     [
       "de",
       "exact_title_or_etymdb_id_not_an_exact_reading",
-      74
+      73
     ],
     [
       "de",
@@ -188,6 +194,11 @@
     ],
     [
       "en",
+      "cited_typed_component_or_registered_route_is_outside_query_scope",
+      16
+    ],
+    [
+      "en",
       "directed_chain_replayed_no_certified_boundary",
       3575
     ],
@@ -204,7 +215,7 @@
     [
       "en",
       "exact_title_or_etymdb_id_not_an_exact_reading",
-      3078
+      3062
     ],
     [
       "en",
@@ -243,6 +254,11 @@
     ],
     [
       "es",
+      "cited_typed_component_or_registered_route_is_outside_query_scope",
+      2
+    ],
+    [
+      "es",
       "directed_chain_replayed_no_certified_boundary",
       31
     ],
@@ -259,7 +275,7 @@
     [
       "es",
       "exact_title_or_etymdb_id_not_an_exact_reading",
-      184
+      182
     ],
     [
       "es",
@@ -298,6 +314,11 @@
     ],
     [
       "fr",
+      "cited_typed_component_or_registered_route_is_outside_query_scope",
+      7
+    ],
+    [
+      "fr",
       "directed_chain_replayed_no_certified_boundary",
       453
     ],
@@ -314,7 +335,7 @@
     [
       "fr",
       "exact_title_or_etymdb_id_not_an_exact_reading",
-      904
+      897
     ],
     [
       "fr",
@@ -348,6 +369,11 @@
     ],
     [
       "it",
+      "cited_typed_component_or_registered_route_is_outside_query_scope",
+      3
+    ],
+    [
+      "it",
       "directed_chain_replayed_no_certified_boundary",
       1247
     ],
@@ -364,7 +390,7 @@
     [
       "it",
       "exact_title_or_etymdb_id_not_an_exact_reading",
-      165
+      162
     ],
     [
       "it",
@@ -438,34 +464,34 @@
     ]
   ],
   "completed_independent_linguistic_validation": false,
-  "output_sha256": "117d9960001297556e8945770a052fa76184e2cf087d96aabdccb7a3eec77f55",
+  "output_sha256": "3529130b327b6b67d9beb6f9146d294770ee77e7594277c9d9cd671b103b1c92",
   "pairs": 16971,
   "published_membership_changes": 0,
   "published_scope_projection": {
     "de": {
       "file": "added-pair-scope-de.jsonl.gz",
       "rows": 3378,
-      "sha256": "00c0751032c3c4b7a569ebfbde12a93a86a117f6923bad47f7cc642282c81c47"
+      "sha256": "ee28bc5d2910740001af781b8c2a65167ef26b946e7ae1da518a3ad56970afec"
     },
     "en": {
       "file": "added-pair-scope-en.jsonl.gz",
       "rows": 8576,
-      "sha256": "d8e2c3b90aeae9c10acf98647059400608fb7c7ab959d35759ec73782814a64b"
+      "sha256": "64a05154296cfbeb2773198713d0a8dc8187a1874d6aed3f98d35310168accd0"
     },
     "es": {
       "file": "added-pair-scope-es.jsonl.gz",
       "rows": 942,
-      "sha256": "8c2826ef0ac8b16fcd03f55e7a4c86b363705918e3fce9bf0b219f72201a5ad7"
+      "sha256": "71f39b75b18913dfb748486d867046a8467d0e19cc9b536f9d88590547bca058"
     },
     "fr": {
       "file": "added-pair-scope-fr.jsonl.gz",
       "rows": 1778,
-      "sha256": "a6d4b571310a8d9f8059ed95f91c093a25404187dfd93a3191e8187ac962faff"
+      "sha256": "3812b791456de1383543fd97371cd955b5ddd40698dd5ee5ceb07ce0048f0a06"
     },
     "it": {
       "file": "added-pair-scope-it.jsonl.gz",
       "rows": 2089,
-      "sha256": "2cf966fa090f33526899c9a95b35d9547da7015d803e0647952b4ab68bad48e4"
+      "sha256": "53f01141c94f54c616c99e8130b608fff3e97267a536ca4e80c95bb9d0490fac"
     },
     "ru": {
       "file": "added-pair-scope-ru.jsonl.gz",
@@ -486,6 +512,7 @@
     "historical_note": "dcd06fbbb1ddc74595c807611b8481d3e2362ca7f25f8f68ddf6317a5a1d058f",
     "multihop": "4b2c02144f09b36cfe573b0f623bdb94364e62fdf83c197b9ee91336d32e0ce4",
     "nested": "74560e12ce9480884b6a0c01516f4a82f4ecc082b402ca11a57f610d86c81821",
-    "singlehop": "2708549f39cf43a557df9e82e5896e79f9a73bee70e6f8f7d636deec751fe41f"
+    "singlehop": "2708549f39cf43a557df9e82e5896e79f9a73bee70e6f8f7d636deec751fe41f",
+    "typed_carrier_review": "b90e2e3d1b050665ac5c507e8b610256dd8062e9ae414381a174286bcc2f1c6d"
   }
 }

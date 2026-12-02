@@ -12,6 +12,7 @@ TARGETS={
  "finite_gap":("finite-source-gap-decisions-34.jsonl.gz","finite-source-gap-decisions-receipt.json","sha256"),
  "affix":("exact-affix-tested-794.jsonl.gz","exact-affix-gate-receipt.json","all_cases_output_sha256"),
  "graph":("rebound-graph-evidence-12059.jsonl.gz","rebound-graph-evidence-receipt.json","output_uncompressed_sha256"),
+ "typed_carrier_review":("exact-carrier-family-edges-29.jsonl.gz","exact-carrier-family-edges-receipt.json","sha256"),
  "carrier":("full-carrier-reopening-4488.jsonl.gz","full-carrier-reopening-receipt.json","output_uncompressed_sha256"),
  "multihop":("multihop-reopened-articles.jsonl.gz","multihop-reopened-articles-receipt.json","uncompressed_sha256"),
  "singlehop":("one-hop-historical-donor-review-1034.jsonl.gz","one-hop-historical-donor-review-receipt.json","uncompressed_sha256"),
@@ -43,6 +44,7 @@ def classify(r,details,actual):
     if "nested" in details:return "article_evidence_replayed_boundary_or_reading_not_yet_unique"
     if "multihop" in details:return "directed_chain_replayed_no_certified_boundary"
     if "singlehop" in details:return "historical_head_replayed_no_certified_boundary"
+    if "typed_carrier_review" in details:return "cited_typed_component_or_registered_route_is_outside_query_scope"
     if "carrier" in details:return "exact_title_or_etymdb_id_not_an_exact_reading"
     if "graph" in details:return "no_independent_terminal_lexical_sense"
     if "affix" in details:return "exact_formation_screen_did_not_yield_a_certified_reading"
@@ -61,7 +63,7 @@ def run(work):
             if k not in index:continue
             status=(x.get("second_source_status") or x.get("route_status") or x.get("lane") or x.get("status")
                        or x.get("disposition") or x.get("boundary_lane") or x.get("forward_lane")
-                       or x.get("state") or x.get("witness_outcomes") or x.get("nested_source_statuses"))
+                       or x.get("state") or x.get("carrier_audit_status") or x.get("witness_outcomes") or x.get("nested_source_statuses"))
             details[k][name].append([i,status])
     actual=defaultdict(list)
     with sqlite3.connect((work/"experimental-evidence.sqlite").resolve().as_uri()+"?mode=ro&immutable=1",uri=True) as d:

@@ -214,6 +214,11 @@ class Receipts(unittest.TestCase):
         h=json.loads((HERE/"supplementary-historical-native-receipt.json").read_text())
         self.assertEqual(h["historical_witnesses"],231)
         self.assertEqual(h["at_least_one_native_raw_article_verified"],215)
+        edge=json.loads((HERE/"exact-carrier-family-edges-receipt.json").read_text())
+        e=gzip.decompress((HERE/"exact-carrier-family-edges-29.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(e).hexdigest(),edge["sha256"])
+        self.assertEqual(edge["statuses"],{"cited_component_does_not_establish_this_family":27,
+                         "independent_existing_root_route_do_not_transfer":2})
         c=json.loads((HERE/"added-pair-evidence-census-receipt.json").read_text())
         self.assertEqual(c["pairs"],16971)
         self.assertEqual(set(l for l,_,_ in c["by_language_and_pair_disposition"]),{"de","en","es","fr","it","ru"})
