@@ -209,5 +209,51 @@ class ArchiveReconciliationTests(unittest.TestCase):
         db.close()
 
 
+class ScopedDecisionTests(unittest.TestCase):
+    def test_baseline_hit_cannot_override_owner_exclusion_or_transfer_it(self):
+        from lookup import owner_scope_decisions
+        db = sqlite3.connect(":memory:")
+        db.execute("ATTACH ':memory:' AS chain")
+        db.execute("ATTACH ':memory:' AS glemm")
+        for table in ("proposal", "owner_proposal", "chain.delta", "glemm.delta"):
+            db.execute(f"CREATE TABLE {table}(query, language, word)")
+        db.execute("INSERT INTO proposal VALUES ('et11:element:da', 'fr', 'donation')")
+        db.execute("CREATE TABLE owner_entry(id, language, word, lexeme_id, sense_id)")
+        db.execute("CREATE TABLE owner_decision(id, entry_id, family_id, status)")
+        db.execute("INSERT INTO owner_entry VALUES ('e', 'fr', 'donation', 'l', 's')")
+        db.execute("INSERT INTO owner_decision VALUES ('d', 'e', 'et11:family:da', 'excluded')")
+        db.execute("INSERT INTO owner_decision VALUES ('d2', 'e', 'et11:family:don', 'eligible')")
+        archived = dict(query="et11:element:da", family="et11:family:da", language="fr",
+                        word="donation", lexeme_id="l", sense_id="s",
+                        status="stage02_archived_confirmation")
+        lookup = FamilyLookup(db, [], [], archived=[archived], decisions=owner_scope_decisions(db))
+        exact = lookup.lookup("et11:element:da", "et11:family:da", "fr", "donation", "l", "s")
+        self.assertTrue(exact["legacy_spelling_candidate"])
+        self.assertEqual(exact["scope_resolution"]["status"], "owner_excluded")
+        other = lookup.lookup("et11:element:da", "et11:family:da", "fr", "donation", "l", "other")
+        self.assertEqual(other["scope_resolution"]["status"], "unresolved")
+        transferred = lookup.lookup("et11:element:don", "et11:family:don", "fr", "donation", "l", "s")
+        self.assertEqual(transferred["scope_resolution"]["status"], "owner_eligible")
+        with self.assertRaises(ValueError):
+            lookup.lookup("et11:element:da", "et11:family:don", "fr", "donation", "l", "s")
+        with self.assertRaises(ValueError):
+            lookup.lookup("et11:element:da", "et11:family:da", "fr", "donation", "l")
+        db.close()
+
+    def test_archive_status_is_not_promoted_to_current_owner_authority(self):
+        db = sqlite3.connect(":memory:")
+        db.execute("ATTACH ':memory:' AS chain")
+        db.execute("ATTACH ':memory:' AS glemm")
+        for table in ("proposal", "owner_proposal", "chain.delta", "glemm.delta"):
+            db.execute(f"CREATE TABLE {table}(query, language, word)")
+        for status in ("stage02_archived_confirmation", "stage11_provisional_evidence", "frequency_only_hold"):
+            row = dict(query="q", family="f", language="it", word="word",
+                       lexeme_id="l", sense_id="s", status=status)
+            result = FamilyLookup(db, [], [], archived=[row]).lookup("q", "f", "it", "word", "l", "s")
+            self.assertEqual(result["scope_resolution"]["status"], status)
+            self.assertEqual(result["existing_confirmed_scopes"], [])
+        db.close()
+
+
 if __name__ == "__main__":
     unittest.main()
