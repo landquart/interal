@@ -1,0 +1,55 @@
+name: Stage 6 retrieval optimization V5 historical reanchor
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - 'associativvordes/retrieval-optimization/reanchor-v5.py'
+      - '.github/workflows/retrieval-reanchor.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/family-index-v5
+            associativvordes/retrieval-optimization
+            associativvordes/js
+            shared
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover immutable source and existing experimental results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD:associativvordes/family-index-v5)" = c7f59a4d41919e65838f8f2ecce4fe08a6d7786f
+          gh api /repos/${{ github.repository }}/actions/artifacts/15508780363/zip > "$RUNNER_TEMP/source.zip"
+          gh api /repos/${{ github.repository }}/actions/artifacts/15554718659/zip > "$RUNNER_TEMP/native.zip"
+          gh api /repos/${{ github.repository }}/actions/artifacts/15555770254/zip > "$RUNNER_TEMP/dictionary.zip"
+          gh api /repos/${{ github.repository }}/actions/artifacts/15334035661/zip > "$RUNNER_TEMP/reference.zip"
+          echo "8bac5bd17fe1ad3e8d7fd7fc6c0b63c99605c871ca771651a1280d2b2f00e5b1  $RUNNER_TEMP/reference.zip" | sha256sum -c
+          python - <<'PY'
+          import hashlib,json,os,pathlib,zipfile
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])
+          with zipfile.ZipFile(root/'reference.zip') as z:
+              p='projections/development/'
+              b=z.read(p+'families.jsonl')
+              assert hashlib.sha256(b).hexdigest()==json.loads(z.read(p+'SHA256SUMS.json'))['families.jsonl']
+              d={x['id']:x['element_id'] for x in map(json.loads,b.splitlines())}
+          (root/'family-query-map.json').write_text(json.dumps(d,sort_keys=True))
+          PY
+      - name: Reanchor V5 only with new source-native ancestral aliases
+        run: |
+          python associativvordes/retrieval-optimization/reanchor-v5.py seeds "$RUNNER_TEMP/source.zip" "$RUNNER_TEMP/native.zip" "$RUNNER_TEMP/dictionary.zip" associativvordes/retrieval-optimization/query-seeds.json "$RUNNER_TEMP/reanchor"
+          node associativvordes/retrieval-optimization/legacy-routes.mjs associativvordes/family-index-v5 "$RUNNER_TEMP/reanchor/legacy" "$RUNNER_TEMP/reanchor/reanchor-seeds.json"
+          python associativvordes/retrieval-optimization/reanchor-v5.py audit "$RUNNER_TEMP/source.zip" "$RUNNER_TEMP/native.zip" "$RUNNER_TEMP/dictionary.zip" associativvordes/retrieval-optimization/query-seeds.json "$RUNNER_TEMP/reanchor"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retrieval-opt-development-reanchor
+          path: ${{ runner.temp }}/reanchor
+          retention-days: 90
