@@ -52,6 +52,8 @@ CREATE TABLE search_evidence(query TEXT,language TEXT,word TEXT,layer TEXT, sour
  FOREIGN KEY(query,language,word) REFERENCES added_search_pair(query,language,word)) WITHOUT ROWID;
 CREATE TABLE english_affix_reading(exact_family TEXT,language TEXT,word TEXT,archive_sha TEXT,line INTEGER,slot INTEGER,
  status TEXT NOT NULL,source_json TEXT NOT NULL,PRIMARY KEY(exact_family,language,archive_sha,line,slot)) WITHOUT ROWID;
+CREATE TABLE archived_boundary_evidence(id TEXT PRIMARY KEY, target_family TEXT, language TEXT, word TEXT,
+ lexeme TEXT NOT NULL, sense TEXT NOT NULL, status TEXT, source_json TEXT NOT NULL);
 CREATE TABLE input_source(name TEXT PRIMARY KEY,value TEXT NOT NULL);
 CREATE TABLE development_archive_crosswalk(archive_id TEXT REFERENCES archive_evidence(id), development_id TEXT PRIMARY KEY,
  family TEXT,language TEXT,word TEXT,lexeme TEXT,sense TEXT, linkage TEXT, note TEXT);
@@ -114,6 +116,19 @@ def build(work, diag, inputs, lib, out):
                           (*k[:2],r["word"],*k[2:],"evidence_confirmed" if k in approved_slots else "requires_review",
                            canonical({"pos":a["pos"],"raw_sha256":a["raw_sha256"],**slot})))
     if not approved_slots<=corekeys:raise ValueError("unscoped new evidence")
+    boundary_receipt=work/"finite-archive-boundary-decisions-receipt.json"
+    if boundary_receipt.exists():
+        boundary=json.loads(boundary_receipt.read_text())
+        controls=pinned_rows(work/"exact-methodology-exclusion-controls.jsonl.gz",boundary,"exact_methodology_controls_sha256")
+        for r in controls:
+            loc=r["locator"]
+            key=(r["family"],r["language"],loc["archive_sha256"],loc["line"],loc["slot"])
+            if key not in corekeys or key in approved_slots:raise ValueError("methodology exclusion lost scope or conflicts")
+            cursor=d.execute("""UPDATE source_article_slot SET status=?,source_json=?
+                               WHERE exact_family=? AND language=? AND archive_sha=? AND line=? AND slot=? AND word=?""",
+                             (r["status"],canonical(r),*key,r["word"]))
+            if cursor.rowcount!=1:raise ValueError("exact excluded article scope missing")
+
     english=work/"english-affix-reading-decisions.jsonl.gz"
     if english.exists():
         for r in pinned_rows(english,json.loads((work/"english-affix-reading-decisions-receipt.json").read_text()),"uncompressed_sha256"):
@@ -175,6 +190,16 @@ def build(work, diag, inputs, lib, out):
         ingest("native_prose_proposals",((x,f"productive-native:{x['language']}:{x['line']}") for x in r["candidate_routes"]))
     with open_snapshot(inputs) as src:
         aliases={q:(json.loads(a) if a else []) for q,a in src.execute("SELECT id,json_extract(payload,'$.previous_labels') FROM query_metadata")}
+        if boundary_receipt.exists():
+            names={}
+            for q,labels in aliases.items():
+                for label in labels:
+                    names.setdefault(label,set()).add(q)
+            for r in pinned_rows(work/"finite-archive-boundary-decisions.jsonl.gz",boundary,"output_uncompressed_sha256"):
+                (q,)=names[r["archive_label"]]
+                if r["reattached_to_working_register"] or r["production_changed"]:raise ValueError("Unexpected boundary authority")
+                d.execute("INSERT INTO archived_boundary_evidence VALUES (?,?,?,?,?,?,?,?)",(r["id"],q.replace(":element:",":family:",1),r["language"],r["word"],
+                 r["lexeme_id"],r["sense_id"],r["documentary_result"],canonical(r)))
         for i,f,l,w,u,s,payload in src.execute("""SELECT id,family,language,word,lexeme_id,sense_id,payload FROM archival_diagnostic
               WHERE split='development' ORDER BY id"""):
             x=json.loads(payload); locator=x.get("locator") or {}; aid=locator.get("source_record_id")
@@ -207,7 +232,8 @@ def build(work, diag, inputs, lib, out):
             "archive_crosswalk":dict(d.execute("SELECT linkage,count(*) FROM development_archive_crosswalk GROUP BY linkage")),
             "owner":dict(d.execute("SELECT status,count(*) FROM original_owner_decision GROUP BY status")),
             "reading_slots":dict(d.execute("SELECT status,count(*) FROM source_article_slot GROUP BY status")),
-            "english_affix_slots":dict(d.execute("SELECT status,count(*) FROM english_affix_reading GROUP BY status"))}
+            "english_affix_slots":dict(d.execute("SELECT status,count(*) FROM english_affix_reading GROUP BY status")),
+            "archival_boundary":dict(d.execute("SELECT status,count(*) FROM archived_boundary_evidence GROUP BY status"))}
     if d.execute("pragma integrity_check").fetchone()!=("ok",) or d.execute("pragma foreign_key_check").fetchone() is not None:
         raise ValueError("integrity failure")
     d.commit();d.close();p.replace(out)

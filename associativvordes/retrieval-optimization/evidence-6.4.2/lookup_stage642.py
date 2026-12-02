@@ -25,6 +25,7 @@ def lookup(d,family,lang,word,lexeme=None,sense=None,source=None):
         archival=objects(d,"""SELECT x.development_id,a.id AS archive_id,a.archive_status FROM development_archive_crosswalk x
               JOIN archive_evidence a ON a.id=x.archive_id WHERE x.family=? AND x.language=? AND x.word=? AND x.lexeme=? AND x.sense=?
               AND x.linkage IN ('exact_archival_scope','exact_archival_scope_with_editorial_note')""",k)
+        boundary=objects(d,"SELECT id,status FROM archived_boundary_evidence WHERE target_family=? AND language=? AND word=? AND lexeme=? AND sense=?",k)
         if any(x["disposition"]=="owner_rejected" for x in new) or any(x["status"]=="excluded" for x in decisions):
             verdict="exact_owner_exclusion"
         elif any(x["status"]=="eligible" for x in decisions):
@@ -40,7 +41,7 @@ def lookup(d,family,lang,word,lexeme=None,sense=None,source=None):
         else:
             verdict="insufficient_exact_evidence"
         result["exact_resolution"]={"verdict":verdict,"lexeme_id":lexeme,"sense_id":sense,
-                  "owner_decisions":decisions,"archive":archival,"scoped_evidence":review,"annotations":new}
+                  "owner_decisions":decisions,"archive":archival,"scoped_evidence":review,"annotations":new,"archived_boundary_research":boundary}
     elif source is not None:
         k+=tuple(source)
         native=objects(d,"SELECT status FROM source_article_slot WHERE exact_family=? AND language=? AND word=? AND archive_sha=? AND line=? AND slot=?",k)

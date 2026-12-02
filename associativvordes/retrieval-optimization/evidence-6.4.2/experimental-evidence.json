@@ -76,6 +76,11 @@
   "production_changed": false,
   "published_memberships_changed": 0,
   "source_archive_counts": {
+    "archival_boundary": {
+      "documentary_non_deformation_supported": 22,
+      "insufficient_exact_non_deformation_evidence": 9,
+      "non_deformation_refuted_proposed": 45
+    },
     "archive": {
       "confirmed": 12876,
       "excluded": 14
@@ -95,7 +100,8 @@
     },
     "reading_slots": {
       "evidence_confirmed": 61,
-      "requires_review": 242
+      "exact_methodology_exclusion_by_article_slot": 2,
+      "requires_review": 240
     }
   },
   "source_layers": {

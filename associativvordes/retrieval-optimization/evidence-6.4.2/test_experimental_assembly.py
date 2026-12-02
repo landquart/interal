@@ -63,6 +63,22 @@ class Receipts(unittest.TestCase):
             self.assertEqual(sha256(contents).hexdigest(),proof[k]);self.assertEqual(len(contents.splitlines()),n)
         r=json.loads((HERE/"archive-removal-reasons-receipt.json").read_text())
         self.assertEqual(r["classes"],{"frequency_only":30,"provisional_form_screen":76,"author_scope_or_archived":2})
+    def test_exact_archive_boundary_new_policy_scope(self):
+        def read(name):
+            return gzip.decompress((HERE/name).read_bytes())
+        rec=json.loads((HERE/"finite-archive-boundary-decisions-receipt.json").read_text())
+        data=read("finite-archive-boundary-decisions.jsonl.gz")
+        self.assertEqual(sha256(data).hexdigest(),rec["output_uncompressed_sha256"])
+        x={r["id"]:r for r in map(json.loads,data.splitlines())}
+        self.assertEqual(len(x),76)
+        self.assertEqual(rec["outcomes"],{"documentary_non_deformation_supported":22,"non_deformation_refuted_proposed":45,"insufficient_exact_non_deformation_evidence":9})
+        self.assertEqual(x["et11:membership:10847"]["current_paradigm_form_when_needed"],"résolvons")
+        self.assertTrue(all(not r["reattached_to_working_register"] for r in x.values()))
+        other=read("exact-methodology-exclusion-controls.jsonl.gz")
+        self.assertEqual(sha256(other).hexdigest(),rec["exact_methodology_controls_sha256"])
+        rows=list(map(json.loads,other.splitlines()))
+        self.assertEqual([(r["word"],r["locator"]["slot"]) for r in rows],[("reja",0),("reja",1)])
+        self.assertTrue(all(r["locator"]["line"]==886592 for r in rows))
     @unittest.skipUnless(os.environ.get("INTERAL_EVIDENCE_SQLITE"),"full locked data verified with explicit artifact")
     def test_actual_scope_controls(self):
         with sqlite3.connect(Path(os.environ["INTERAL_EVIDENCE_SQLITE"]).resolve().as_uri()+"?mode=ro&immutable=1",uri=True) as db:
