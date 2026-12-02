@@ -60,5 +60,39 @@ class ModelProof(unittest.TestCase):
         self.assertIsNone(x["scribble"]["first_documented_component"])
         self.assertTrue(all(not a["pool_closed"] and not a["representative_selected"] for a in x.values()))
 
+    def test_dlex_v2_atomic_source_reconciliation(self):
+        p=json.loads((HERE/"dlex-v2/dlex-tagged-lemma-pos-receipt.json").read_text())
+        self.assertEqual(p["release_version"],2)
+        self.assertEqual(p["archive_scope_rows"],882)
+        self.assertEqual(p["by_reconciliation"]["verified_exact_case_lemma_all_counts_in_requested_pos"],776)
+        self.assertEqual(p["by_reconciliation"]["verified_exact_case_with_narrower_requested_pos"],32)
+        self.assertEqual(p["total_typed_rows"],2732349)
+        f=json.loads((HERE/"german-exact-case-model-receipt.json").read_text())
+        self.assertEqual(f["exact_lexical_allocations"],5)
+        self.assertTrue(all(x["final_representative"] is None for x in f["model_pool_observations"].values()))
+    def test_interval_dominance_in_exact_french_re_model(self):
+        r=json.loads((HERE/"fr-strig-re-prefix-model-receipt.json").read_text())
+        stream=gzip.decompress((HERE/"fr-strig-re-prefix-model-profiles.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(stream).hexdigest(),r["output_scope_sha256"])
+        f={x["word"]:x["F"] for x in map(json.loads,stream.splitlines())}
+        self.assertGreater(f["restriction"][0],f["restrictif"][1])
+        self.assertLess(f["restriction"][0],f["restreindre"][1])
+        self.assertEqual(r["exact_remaining_contenders"],["restreindre","restriction"])
+        self.assertIsNone(r["final_representative"])
+        z=json.loads((HERE/"fr-regul-ment-model-receipt.json").read_text())
+        self.assertFalse(z["frontier_is_complete"])
+        self.assertIsNone(z["final_global_representative"])
+    def test_later_derivation_audit_does_not_propagate_without_evidence(self):
+        common=json.loads((HERE/"reviewed-corroborated-formations-receipt.json").read_text())
+        self.assertEqual(common["states"],{"documented_first_component_on_exact_archival_scope":12,
+                         "historical_step_or_lexical_scope_open":6})
+        r=json.loads((HERE/"documented-later-model-derivations-receipt.json").read_text())
+        self.assertEqual(sum(r["direct_edge_audit"].values()),8224)
+        self.assertEqual(r["direct_edge_audit"]["surface_equivalence_does_not_establish_derivational_order"],106)
+        self.assertEqual(r["verified_seed_scope_count"],29)
+        p=json.loads((HERE/"lexique-book-pos-receipt.json").read_text())
+        self.assertEqual(p["archive_scopes"],1279)
+        self.assertEqual(p["state_counts"]["narrower_book_pos_stratum"],150)
+
 if __name__=="__main__":
     unittest.main()

@@ -51,3 +51,38 @@ This is a working checkpoint, not a claim of stage completion. Unknown source
 coverage and unclosed model pools preclude choosing a final representative
 simply because an archived list contains one spelling. Production, prior
 membership, frequency formula and source locks are unchanged.
+
+## Typed original corpora and exact first-model frontiers
+
+The official dlexDB v1 archive member `lem.tsv` and the v2 member are
+byte-identical to the pinned original lemma source. V1's annotated type member
+contains only 972,348 rows and fails to reproduce most target lemma totals.
+The v2 member contains 2,732,348 data rows plus its header. Exact capitalization
+and the POS table reconcile to original lemma counts for 1,782 targeted
+spellings; 808 of 882 reviewed German archived POS scopes have a positive
+observation in the exact-case requested stratum (776 the entire raw lemma
+count, 32 narrower). This is not a blanket lexeme identity grant. Five
+separately reviewed German forms have new lexical bound evidence, including the
+`-iv` chain `aktiv → aktivieren → Aktivierung` and `Körper → Körperschaft`.
+An infinitive in `-en` alone did not validate a model for `regeln`.
+
+The raw Lexique383 book table reconciles 1,152 of 1,279 French POS scopes with
+a positive stratum, of which 150 narrow the spelling total. We compared four
+additional independently bound French lexemes to publication figures and
+retained uncertainty where reading identity was not established.
+
+For French `strig-/re-`, the verified `restriction` lower F bound (24.75)
+exceeds the upper bound for `restrictif` (16.82), which therefore cannot be
+the representative. The remaining `restriction` and `restreindre`
+intervals overlap. For `regul/-ment`, the source proves the later chain
+`règlement → réglementer → réglementation`, but interval/orthographic
+uncertainty precludes selecting a unique strongest reading even in the
+verified finite subpool. These reductions do not drop any accepted member.
+
+A two-source formation audit after the first pass verifies another 12 exact
+documentary first-component cases and leaves six historical/sense questions
+untransferred. The broader suffix-or-compound traversal screened all 8,224
+archived entries: 106 modern-equivalence notations were not accepted as
+historical ordering, and the 34 exact later links did not intersect the
+29 narrowly bound first-formation seeds. This negative result is retained:
+lowering lexeme or gloss requirements to produce more links is not validation.
