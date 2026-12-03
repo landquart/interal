@@ -12,7 +12,7 @@ ARCHIVE_PIN="b137343dc095e038ebfaef7c743185e85ec35f5322a1b8629b600e6e898c7024"
 MORPH_PIN="705da3220c8b7dafa0731f057303da0c474efe248abe6d7ae331d1e470fd55fa"
 MODERN_PIN="edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63"
 NATIVE_PIN="075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80"
-HEADS={"audizione":"audizione","curiosità":"curiosita","finalità":"finalita","mortalità":"mortalita",
+HEADS={"astensione":"astensione","audizione":"audizione","curiosità":"curiosita","finalità":"finalita","mortalità":"mortalita",
        "negazione":"negazione","validità":"validita"}
 CONTROLS={"uditorio","negazionismo","vocale","mortale","finale"}
 def scan(path,pin,lines,terms):

@@ -654,3 +654,38 @@ are not inferred from the shared spelling. They remain open outside
 candidates for the French model while the two already quantified
 comparisons stay closed. No complete worldwide inventory, confirmed
 new membership or production change is asserted.
+
+### Terminal clitics are not lexical suffixes
+
+Crossed all 98 outside saved-proposal leads with the approved corpus set.
+Thirty had both an explicit-looking formation edge and a positive recorded
+spelling. Eleven of them were Italian wordforms bearing an enclitic, not
+new lexical derivatives. For instance *darmi* and *dargli* continue *dare*
+and *morirne* is a form of *morire*. The exact [Morph-it](https://docs.sslmit.unibo.it/doku.php?id=resources:morph-it)
+verb/terminal-pronoun interpretation is checked against each exact
+documentary route before allowing model discovery. None of those
+form-only rows is discarded from raw frequency evidence or mistaken for an
+independent model. The exact homographic adjective
+[*referenziale*](https://www.treccani.it/vocabolario/referenziale/) is not
+removed merely because another morphological reading is pronominal.
+
+The existing archival scopes [*astenersi*](https://www.treccani.it/vocabolario/astenere/)
+and [*astensione*](https://www.treccani.it/vocabolario/astensione/) remain
+derivatives: their first historically independent formation in this
+family is Latin *abs-*, and Italian pronominal *si* is transparent for
+that model. The noun *astensione* additionally has an exact lexical itWaC
+count of 21.186481 IPM. The archive now has 156 documented first-component
+scopes, 108 working model keys, 87 lexical frequency scopes and 90
+independently recomputed observation lanes.
+
+After the form gate 19 positive direct candidates were left for
+documentary review; ten independently verify a directional derivation.
+Two outside adverbs additionally have exact scoped frequencies:
+[*strictement*](https://www.dictionnaire-academie.fr/article/A9S3022)
+[F 24.152, 40.227] and
+[*strettamente*](https://www.treccani.it/vocabolario/strettamente_%28Sinonimi-e-Contrari%29/)
+[F 31.032, 45.327]. They were saved as **separate experimental working
+hypotheses** with exact approved family base, resolved grammatical
+category, and independent Decimal check; they are not part of the
+archival 87-scope count or the normative index. No candidate inventory
+is asserted complete and no release configuration is changed.

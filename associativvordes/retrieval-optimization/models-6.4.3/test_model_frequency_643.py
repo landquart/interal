@@ -196,7 +196,7 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(h["documented_first_component_scopes"],13)
         self.assertEqual(h["final_representatives"],0)
         t=json.loads((HERE/"independent-actual-frequency-receipt.json").read_text())
-        self.assertEqual(t["scopes"],86)
+        self.assertEqual(t["scopes"],87)
         self.assertEqual(t["mismatches"],0)
         m=json.loads((HERE/"exact-legacy-model-topology-receipt.json").read_text())
         self.assertEqual(m["observed_conflicts"],8)
@@ -216,9 +216,9 @@ class ModelProof(unittest.TestCase):
         r=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
-        self.assertEqual(r["documentary_model_keys_examined"],107)
-        self.assertEqual(r["positive_floor_groups"],60)
-        self.assertEqual(r["bounded_out_scope_model_pairs"],147)
+        self.assertEqual(r["documentary_model_keys_examined"],108)
+        self.assertEqual(r["positive_floor_groups"],61)
+        self.assertEqual(r["bounded_out_scope_model_pairs"],151)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
 
     def test_original_dictionary_and_serial_derivation_non_regression(self):
@@ -262,14 +262,14 @@ class ModelProof(unittest.TestCase):
         raw=gzip.decompress((HERE/"reviewed-typed-exact-lexeme-frequency-profiles.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
         rows=list(map(json.loads,raw.splitlines()))
-        self.assertEqual(len(rows),68)
-        self.assertEqual(r["corpus_scope_by_language"],{"fr":33,"es":16,"de":6,"en":7,"it":6})
+        self.assertEqual(len(rows),69)
+        self.assertEqual(r["corpus_scope_by_language"],{"fr":33,"es":16,"de":6,"en":7,"it":7})
         self.assertEqual(r["partially_reconciled_singular_source_floors"],9)
         valor=next(x for x in rows if x["word"]=="valor")
         self.assertGreater(valor["F"][0],56.7)
         self.assertEqual(len(valor["partial_lexical_floor_source_loci"]),1)
         self.assertTrue(all(x["F"][0]>0 and x["scope_score_is_not_sense_frequency"] and x["representative"] is None for x in rows))
-        self.assertEqual(sum(r["individual_source_attestations"].values()),112)
+        self.assertEqual(sum(r["individual_source_attestations"].values()),113)
         self.assertEqual(next(x for x in rows if x["word"]=="vocal" and x["language"]=="es")["language"],"es")
 
     def test_bounded_index_subtitle_and_sanitas_candidate_audits(self):
@@ -419,7 +419,7 @@ class ModelProof(unittest.TestCase):
         b=gzip.decompress((HERE/"itwac-unique-lemma-scope-replay.jsonl.gz").read_bytes())
         self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
         self.assertEqual(a["morphit_048_lines"],505074)
-        self.assertEqual(a["unique_lexical_scope_count"],6)
+        self.assertEqual(a["unique_lexical_scope_count"],7)
         rows={x["word"]:x for x in map(json.loads,b.splitlines())}
         self.assertEqual(rows["finalità"]["positive_IPM"],"88.795951")
         self.assertIsNone(rows["uditorio"]["positive_IPM"])
@@ -455,7 +455,7 @@ class ModelProof(unittest.TestCase):
         a=json.loads((HERE/"cross-source-model-frontier-ranking-receipt.json").read_text())
         b=gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes())
         self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
-        self.assertEqual(a["models_screened"],107)
+        self.assertEqual(a["models_screened"],108)
         self.assertEqual(a["state_counts"]["archive_unique_external_competitor_open"],2)
         self.assertEqual(a["state_counts"]["archive_unique_finite_outside_clear_global_inventory_open"],2)
         p={x["model"]:x for x in map(json.loads,b.splitlines())}
@@ -549,6 +549,37 @@ class ModelProof(unittest.TestCase):
         self.assertTrue(all(x["kept_unverified_book_frequency_null"] and not x["complete_model_inventory"] for x in q.values()))
         self.assertIn([2823499,"sanitarisée",1],q["sanitariser"]["original_native_lemma_upper_envelope"])
         self.assertIn("sanitarisation",a["other_original_wordforms_needing_independent_history"])
+
+    def test_form_gate_retains_98_candidates_without_treating_clitics_as_derivations(self):
+        h=json.loads((HERE/"new-base-routes-after-terminal-form-screen-receipt.json").read_text())
+        b=gzip.decompress((HERE/"new-base-routes-after-terminal-form-screen.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),h["output_sha256"])
+        self.assertEqual(h["all_candidates_recovered"],98)
+        self.assertEqual(h["considered_status_counts_after_form_gate"]["positive_approved_spelling_on_explicit_derivational_edge"],19)
+        self.assertEqual(h["considered_status_counts_after_form_gate"]["proven_terminal_clitic_of_archive_base_not_lexical_derivative"],11)
+        words={r["word"]:r for r in map(json.loads,b.splitlines())}
+        self.assertTrue(words["darmi"]["proven_form_only"] and words["darmi"]["original_approved_counts_preserved"])
+        self.assertFalse(words["strictement"]["proven_form_only"])
+
+    def test_pronominal_form_uses_earlier_prefix_without_removing_membership(self):
+        h=json.loads((HERE/"reviewed-italian-pronominal-models-receipt.json").read_text())
+        b=gzip.decompress((HERE/"reviewed-italian-pronominal-models.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),h["output_sha256"])
+        a=list(map(json.loads,b.splitlines()))
+        self.assertEqual({r["word"] for r in a},{"astenersi","astensione"})
+        self.assertEqual({r["first_component"] for r in a},{"abs-"})
+        self.assertTrue(all(not r["removed_member"] for r in a))
+        self.assertEqual(h["unbound_homograph_preserved"]["word"],"referenziale")
+
+    def test_two_new_outside_adverbs_get_proof_not_production_memberships(self):
+        h=json.loads((HERE/"bound-outside-adverbs-working-hypotheses-receipt.json").read_text())
+        b=gzip.decompress((HERE/"bound-outside-adverbs-working-hypotheses.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),h["output_sha256"])
+        self.assertEqual(h["independently_recomputed"],2)
+        rows={a["word"]:a for a in map(json.loads,b.splitlines())}
+        self.assertGreater(rows["strictement"]["lexeme_F"][0],24)
+        self.assertGreater(rows["strettamente"]["lexeme_F"][0],31)
+        self.assertTrue(all(a["working_admissibility_supported"] and not a["normative_membership_added"] and a["final_representative"] is None for a in rows.values()))
 
 if __name__=="__main__":
     unittest.main()

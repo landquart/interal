@@ -78,6 +78,7 @@ EN={
  "11708":("temporarily","ADV","The ordinary manner adverb, without importing adjacent adjectives."),
 }
 IT={
+ "11825":("astensione","The single ordinary noun formed on the abstention branch, not one of its distinct usage settings."),
  "710":("audizione","One feminine noun; its audition, court and hearing senses are not individually counted."),
  "3385":("curiosità","One invariant feminine noun with related mental and object senses."),
  "4265":("finalità","One feminine noun for intended end or purpose and its philosophical extension."),
