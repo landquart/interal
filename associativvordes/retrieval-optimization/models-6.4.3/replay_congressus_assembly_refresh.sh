@@ -3,6 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 ROOT=$PWD
+# In-place receipt files must not be interleaved by two refreshes.
+exec 9>.stage643-replay.lock
+flock -n 9 || { echo "Stage 6.4.3 refresh already owns this workspace" >&2; exit 75; }
 P=../interal641/repo/associativvordes
 B=../interal641/snapshot/base.sqlite
 M=../interal642/experimental-evidence.sqlite
