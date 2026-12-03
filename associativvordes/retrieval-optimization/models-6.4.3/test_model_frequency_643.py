@@ -2434,6 +2434,22 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(t["newly_finalized_representatives"],0)
         self.assertEqual(t["after"]["scopes_with_exact_lexical_frequency"],t["before"]["scopes_with_exact_lexical_frequency"])
 
+    def test_injury_injustice_is_not_the_literal_harm_slot(self):
+        n="shared-injuria-and-clamor-exact-english-readings"
+        b=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())
+        q=json.loads((HERE/(n+"-receipt.json")).read_text())
+        self.assertEqual(sha256(b).hexdigest(),q["output_sha256"])
+        data={r["word"]:r for r in map(json.loads,b.splitlines())}
+        self.assertEqual(set(data),{"injure","injury","injurious","clamor"})
+        self.assertEqual(data["injury"]["reference"][1][2],3)
+        self.assertEqual({data[w]["stable_model"] for w in ("injury","injure","injurious")},{"stage643:model:jur:en:prefix:negative:in"})
+        self.assertEqual(data["clamor"]["stable_model"],"stage643:model:clam:en:latin-pivot:clamor")
+        self.assertTrue(all(r["no_membership_or_frequency_transferred"] for r in data.values()))
+        t=json.loads((HERE/"stage643-shared-injuria-clamor-working-transition.json").read_text())
+        self.assertEqual(t["new_exact_formations"],4)
+        self.assertEqual(t["newly_finalized_representatives"],0)
+        self.assertEqual(t["after"]["scopes_with_exact_lexical_frequency"],t["before"]["scopes_with_exact_lexical_frequency"])
+
     def test_stage11_registry_extension_preserves_authority_boundaries(self):
         name="stage643-development-registry-extension-rebind-queue"
         b=gzip.decompress((HERE/(name+".jsonl.gz")).read_bytes())

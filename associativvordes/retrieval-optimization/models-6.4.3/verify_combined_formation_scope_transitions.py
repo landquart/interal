@@ -33,7 +33,7 @@ def run(before,after,lanes,out):
         if not rows: raise ValueError("empty evidence cohort")
         for q in rows:
             i=q["archive_id"]
-            if lane in {"priority-located-formation-paths","direct-priority-same-reading-cohort"}:
+            if lane in {"priority-located-formation-paths","direct-priority-same-reading-cohort","shared-injuria-and-clamor-exact-english-readings"}:
                 m=pending_group[i]
                 permitted=(q["no_membership_or_frequency_transferred"] and
                            r["new_memberships"]==r["frequencies_transferred"]==0)
