@@ -43,6 +43,7 @@ FR={
  "9573":("pugnacité","NOUN","NOM","The whole ordinary noun, not only its physical-combat or figurative reading."),
 }
 ES={
+ "12387":("valioso","AJ","Use the ordinary adjective only, with historical nominal pivot valía separately documented."),
  "700":("auditorio","N","The ordinary noun under auditorio 1. RAE has a distinct adjective homograph, not aggregated into the nominal count."),
  "12395":("evaluar","V","The ordinary infinitive of the lexical verb, with its earlier donor route separately verified."),
  "12396":("evaluación","N","The ordinary event noun from evaluar; frequency covers the lexical entry, not one test context."),

@@ -10,6 +10,11 @@ NOTES={
  "700":("auditorio","et11:family:aud","-tor","stage643:model:aud:es:latin-pivot:auditor",
       ["https://dle.rae.es/auditorio",LS_URL],
       "RAE noun 1 borrows Latin auditorium, documented as a substantivization of auditorius; Lewis and Short gives auditor as the parent adjective base and audio as the agent noun base. Do not conflate the Spanish adjective homograph or the -tio process branch."),
+ "12387":("valioso","et11:family:val","valía_nominalization","stage643:model:val:es:native-pivot:valia",
+      ["https://bibliamedieval.es/bibliateca.es/corominas/DATA/HTML/valer.html",
+       "https://dle.rae.es/val%C3%ADa",
+       "https://temporalweb.asale.org/gram%C3%A1tica/morfolog%C3%ADa/sufijos-caracter%C3%ADsticos-de-los-adjetivos-calificativos-i-el-sufijo-oso-osa"],
+      "Corominas groups valioso under valía, and the Academy grammar classifies the adjective as noun-based. RAE identifies valer as the source of the independent noun valía. Use the earlier lexicalized noun pivot, not a free suffix inferred from visual endings or the separate valor branch."),
  "12395":("evaluar","et11:family:val","e-","stage643:model:val:es:prefix:historical-evaluation:e",
       ["https://dle.rae.es/evaluar","https://www.cnrtl.fr/etymologie/%C3%A9valuer"],
       "RAE identifies the French donor; the TLFi identifies a distinct independent é- step on Old French value. This does not descend from the Spanish noun valor."),
@@ -36,9 +41,7 @@ def run(work,member,lewis):
             chosen.append(dict(archive_id="et11:membership:"+i,word=w,language=l,family=f,lexeme=x,sense=s,
                  first_component=c,stable_model=model,reference=refs,decision_reason=reason,
                  classical_edition_witnesses=ancestry if i=="700" else {},production_changed=False))
-    hold=[dict(word="valioso",source="https://dle.rae.es/valioso",reason=
-          "The entry verifies the adjective but does not establish whether the relevant first formation continues valor or another valer stem; keep broader ranking uncertainty."),
-          dict(word="auditorio",source="https://dle.rae.es/auditorio",reason=
+    hold=[dict(word="auditorio",source="https://dle.rae.es/auditorio",reason=
           "Do not include the separate archaic adjective under the noun's CORPES allocation.")]
     r=dict(model_scopes=len(chosen),held_separate_visible_cases=hold,
            output_sha256=dump(work/"spanish-competitive-historical-models.jsonl.gz",chosen),production_changed=False)

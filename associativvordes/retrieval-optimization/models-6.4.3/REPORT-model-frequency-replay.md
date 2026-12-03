@@ -383,3 +383,29 @@ research model keys, 67 scoped lexical F intervals and 68 independently
 recomputed observation lanes. There are 104 strict archive ceiling
 comparisons and one additional exclusion from the POS-narrowed ceiling;
 the global candidate acceptance gate remains open.
+
+### Out-of-archive model competition and English control
+
+The older *valor* group conflated another independent nominal pivot.
+[Corominas](https://bibliamedieval.es/bibliateca.es/corominas/DATA/HTML/valer.html)
+documents *valioso* under *valía*, and [RAE](https://dle.rae.es/val%C3%ADa)
+traces *valía* directly to *valer*. The corrected archival subpool leaves
+only *valor* able to win among those archived entries. A further pass over
+1,019,825 original Spanish dictionary rows focused on two competitive
+models and checked 64 scopes. It found a genuine non-archived challenger,
+[valorar](https://dle.rae.es/valorar), explicitly derived from *valor*.
+Its verb rows are measured at 62.968423 IPM in CORPES and 49.060586 IPM in
+LIFCACH. The other three source lanes remain bounded; F is [39.337, 64.494],
+overlapping the archived incumbent [56.051, 100]. This does not confer
+normative membership or certify a representative.
+
+The [full Oxford BNC XML edition](https://hdl.handle.net/20.500.14106/2554)
+was scanned across 4,049 texts. In a 45-head control only eight matched
+both frozen original count comparisons. The alternative POS-tagged
+representation is therefore useful as a diagnostic, but is not
+interchangeable with the approved frequency source and does not overwrite
+its evidence. The positive archival proof totals are 154 first-formation
+scopes, 97 research model keys, 68 scoped F intervals and 69 independently
+recomputed actual observation lanes. Of 108 strict spelling-based upper
+bound comparisons plus one additional POS-upper-bound exclusion, none
+closes the global candidate inventory.

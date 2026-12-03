@@ -196,7 +196,7 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(h["documented_first_component_scopes"],13)
         self.assertEqual(h["final_representatives"],0)
         t=json.loads((HERE/"independent-actual-frequency-receipt.json").read_text())
-        self.assertEqual(t["scopes"],67)
+        self.assertEqual(t["scopes"],68)
         self.assertEqual(t["mismatches"],0)
         m=json.loads((HERE/"exact-legacy-model-topology-receipt.json").read_text())
         self.assertEqual(m["observed_conflicts"],8)
@@ -216,9 +216,9 @@ class ModelProof(unittest.TestCase):
         r=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
-        self.assertEqual(r["documentary_model_keys_examined"],96)
-        self.assertEqual(r["positive_floor_groups"],39)
-        self.assertEqual(r["bounded_out_scope_model_pairs"],104)
+        self.assertEqual(r["documentary_model_keys_examined"],97)
+        self.assertEqual(r["positive_floor_groups"],40)
+        self.assertEqual(r["bounded_out_scope_model_pairs"],108)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
 
     def test_original_dictionary_and_serial_derivation_non_regression(self):
@@ -262,10 +262,10 @@ class ModelProof(unittest.TestCase):
         raw=gzip.decompress((HERE/"reviewed-typed-exact-lexeme-frequency-profiles.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
         rows=list(map(json.loads,raw.splitlines()))
-        self.assertEqual(len(rows),47)
-        self.assertEqual(r["corpus_scope_by_language"],{"fr":26,"es":15,"de":6})
+        self.assertEqual(len(rows),48)
+        self.assertEqual(r["corpus_scope_by_language"],{"fr":26,"es":16,"de":6})
         self.assertTrue(all(x["F"][0]>0 and x["scope_score_is_not_sense_frequency"] and x["representative"] is None for x in rows))
-        self.assertEqual(sum(r["individual_source_attestations"].values()),84)
+        self.assertEqual(sum(r["individual_source_attestations"].values()),86)
         self.assertEqual(next(x for x in rows if x["word"]=="vocal" and x["language"]=="es")["language"],"es")
 
     def test_bounded_index_subtitle_and_sanitas_candidate_audits(self):
@@ -329,7 +329,7 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(w["8375"]["positive_lemma_POS_ipm"],"0.266148")
         self.assertEqual(w["700"]["grammatical_code"],"N")
         r=json.loads((HERE/"spanish-competitive-historical-models-receipt.json").read_text())
-        self.assertEqual(r["model_scopes"],3)
+        self.assertEqual(r["model_scopes"],4)
         q=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
         self.assertEqual(q["additional_POS_bounded_out_pairs"],1)
         f=gzip.decompress((HERE/"integrated-documented-formation-groups.jsonl.gz").read_bytes())
@@ -337,6 +337,28 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(a["stage643:model:aud:es:latin-pivot:auditor"]["possible_lexemes"],
                          ["et11:lexeme:700","et11:lexeme:704"])
         self.assertIsNone(a["stage643:model:aud:es:latin-pivot:auditor"]["representative_lexeme"])
+
+    def test_expanded_spanish_horizon_does_not_promote_outsider(self):
+        h=json.loads((HERE/"es-documented-competitive-horizons-receipt.json").read_text())
+        raw=gzip.decompress((HERE/"es-documented-competitive-horizons.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),h["output_sha256"])
+        self.assertEqual(h["focused_candidate_count"],64)
+        self.assertEqual(h["complete_global_model_inventories"],0)
+        v=json.loads((HERE/"es-valorar-new-competitor-proof.json").read_text())
+        self.assertEqual(v["word"],"valorar")
+        self.assertLess(v["lexeme_F"][0],v["archive_incumbent_valor_F"][0])
+        self.assertGreater(v["lexeme_F"][1],v["archive_incumbent_valor_F"][0])
+        self.assertFalse(v["new_normative_membership_awarded"])
+        self.assertFalse(v["observing_complete_indices"])
+
+    def test_full_bnc_tagged_comparison_does_not_replace_approved_data(self):
+        r=json.loads((HERE/"bnc-complete-tagged-lexical-diagnostics-receipt.json").read_text())
+        raw=gzip.decompress((HERE/"bnc-complete-tagged-lexical-diagnostics.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),r["original_tagged_record_loci_sha256"])
+        self.assertEqual(r["full_BNC_documents"],4049)
+        self.assertEqual(r["selected_heads"],45)
+        self.assertEqual(sum(x[2] for x in r["numerical_comparisons"]),45)
+        self.assertFalse(r["production_changed"])
 
 if __name__=="__main__":
     unittest.main()
