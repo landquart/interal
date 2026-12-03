@@ -565,8 +565,8 @@ class ModelProof(unittest.TestCase):
 
     def test_validation_admissibility_partition_counts_do_not_relax_acceptance(self):
         r=json.loads((HERE/"stage643-partition-admissibility-audit.json").read_text())
-        self.assertEqual(r["groups_by_partition_policy"],{"held_internal_validation_not_development_work":850,"development_evidence_to_reopen":130})
-        self.assertEqual(r["scopes_by_partition_policy"],{"held_internal_validation_not_development_work":1615,"development_evidence_to_reopen":291})
+        self.assertEqual(r["groups_by_partition_policy"],{"held_internal_validation_not_development_work":850,"development_evidence_to_reopen":128})
+        self.assertEqual(r["scopes_by_partition_policy"],{"held_internal_validation_not_development_work":1615,"development_evidence_to_reopen":289})
         self.assertEqual(sum(r["groups_by_partition_policy"].values()),r["archived_admissibility_blocker_groups"])
         self.assertTrue(r["aggregate_partition_counts_only"] and r["no_labels_or_comparisons_exported"])
         self.assertTrue(r["independent_acceptance_unchanged"])
@@ -1318,7 +1318,7 @@ class ModelProof(unittest.TestCase):
         q=json.loads((HERE/"stage643-exclusive-outstanding-evidence-receipt.json").read_text())
         r=q["mutually_exclusive_first_blocker_counts"]
         self.assertEqual(sum(r.values()),4362)
-        self.assertEqual((r["earliest_model_documentation_needed"],r["original_lexeme_frequency_unresolved"]),(2869,172))
+        self.assertEqual((r["earliest_model_documentation_needed"],r["original_lexeme_frequency_unresolved"]),(2869,174))
         self.assertTrue(q["counts_descriptive_not_independent_quality_or_final_closure"])
     def test_shared_old_branch_never_treats_comparison_as_the_first_ancestor(self):
         v=json.loads((HERE/"verified-shared-classical-model-paths-receipt.json").read_text())
@@ -1548,7 +1548,7 @@ class ModelProof(unittest.TestCase):
         r=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
-        self.assertEqual(r["documentary_model_keys_examined"],968)
+        self.assertEqual(r["documentary_model_keys_examined"],970)
         self.assertEqual(r["positive_floor_groups"],758)
         self.assertGreaterEqual(r["bounded_out_scope_model_pairs"],151)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
@@ -1791,7 +1791,7 @@ class ModelProof(unittest.TestCase):
         a=json.loads((HERE/"cross-source-model-frontier-ranking-receipt.json").read_text())
         b=gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes())
         self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
-        self.assertEqual(a["models_screened"],968)
+        self.assertEqual(a["models_screened"],970)
         self.assertEqual(a["state_counts"]["archive_unique_external_competitor_open"],3)
         self.assertEqual(a["state_counts"]["archive_unique_finite_outside_clear_global_inventory_open"],11)
         p={x["model"]:x for x in map(json.loads,b.splitlines())}
@@ -2254,6 +2254,22 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(v["specific_senses_assigned_frequency"],0)
         self.assertEqual(v["before"]["scopes_with_documented_first_component"],v["after"]["scopes_with_documented_first_component"])
         self.assertEqual(v["before"]["bound_research_model_groups"],v["after"]["bound_research_model_groups"])
+
+    def test_old_italian_registry_extension_distinguishes_native_compounds(self):
+        name="italian-registry-extension-treccani-working-bridges"
+        rows=gzip.decompress((HERE/(name+".jsonl.gz")).read_bytes())
+        rec=json.loads((HERE/(name+"-receipt.json")).read_text())
+        self.assertEqual(sha256(rows).hexdigest(),rec["output_sha256"])
+        data={r["word"]:r for r in map(json.loads,rows.splitlines())}
+        self.assertEqual(set(data),{"pangrattato","pancarrè"})
+        self.assertEqual(data["pancarrè"]["first_component"],"carré:lexical_compound")
+        self.assertEqual(data["pangrattato"]["first_component"],"grattato:lexical_compound")
+        self.assertNotEqual(data["pancarrè"]["stable_model"],data["pangrattato"]["stable_model"])
+        self.assertTrue(all(r["membership_unchanged"] and not r["frequency_transferred"] for r in data.values()))
+        t=json.loads((HERE/"stage643-italian-registry-extension-working-transition.json").read_text())
+        self.assertEqual(t["archive_development_groups_relinked"],2)
+        self.assertEqual(t["normative_memberships_created"],0)
+        self.assertEqual(t["after"]["scopes_with_exact_lexical_frequency"],t["before"]["scopes_with_exact_lexical_frequency"])
 
     def test_stage11_registry_extension_preserves_authority_boundaries(self):
         name="stage643-development-registry-extension-rebind-queue"

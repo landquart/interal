@@ -187,40 +187,53 @@ def run(work,base,member):
 
     forms=defaultdict(list);lexical=defaultdict(list);pos_evidence=defaultdict(list)
     old=read_rows(work,"archival-model-scopes-4362.jsonl.gz")
-    name="pan-reopened-exact-archival-development-bridges"
-    proof_bytes=gzip.decompress((work/(name+".jsonl.gz")).read_bytes())
-    proof_receipt=json.loads((work/(name+"-receipt.json")).read_text())
-    if sha256(proof_bytes).hexdigest()!=proof_receipt["output_sha256"] or not proof_receipt["validated_old_archive_links_only"]:
-        raise ValueError("archive companion bridge evidence changed")
     development_slots={r["id"] for g in old for r in g["archive_scope_rows"] if r["input_partition"]=="development"}
     seen_links=set()
-    with sql(base) as archive_db,sql(member) as source_db:
-        for q in map(json.loads,proof_bytes.splitlines()):
-            i=q["archive_id"];a=archive[i]
-            exact=(q["family"],q["language"],q["word"],q["lexeme"],q["sense"])
-            if (i not in development_slots or i in owner or i in seen_links or exact in confirmed or
-                not same_scope(a,*exact,a["family"]) or a["old_model"]!=q["old_model"] or a["gloss"]!=q["archive_gloss"] or
-                a["role"]=="base" or not q["old_archive_working_membership_recovered"] or not q["membership_unchanged"] or
-                q["frequency_transferred"] or q["production_changed"] or q["partition"]!="development"):
-                raise ValueError("bridge does not recover an exact existing development scope")
-            txt,=archive_db.execute("SELECT payload FROM archival_diagnostic WHERE id=? AND split='development'",(i,)).fetchone()
-            payload=json.loads(txt)
-            if (payload["source_status"],payload["status"],payload["scientific_label"])!=("confirmed","working_included",None):
-                raise ValueError("archive bridge would create a new division or membership")
-            tr,source=q["reference"]
-            pin,line,slot,raw_hash=source
-            source_rows=source_db.execute("""SELECT source_json FROM extended_article_reading WHERE exact_family=? AND language=? AND word=?
-                 AND archive_sha=? AND line=? AND slot=? AND status='confirmed_documentary_current_correspondence'""",(*exact[:3],pin,line,slot)).fetchall()
-            if len(source_rows)!=1:raise ValueError("missing equally scoped confirmed dictionary article")
-            source_doc=json.loads(source_rows[0][0])
-            desc=dict(archive_sha256=pin,line=line,pos=q["exact_archive_POS"],raw_sha256=raw_hash,slot=slot)
-            if source_doc["exact_verified_slots"]!=[desc] or source_doc["independent_reference"]!=tr[0] or source_doc["canonical_membership_changed"]:
-                raise ValueError("the linkage would replace evidence with a name-only guess")
-            seen_links.add(i);confirmed.add(exact)
-            forms[i].append(dict(lane=name+".jsonl.gz",component=q["first_component"],stable_model=q["stable_model"],
-                                 source=q["reference"],explanation="Restored exact archived link from an independently verified reopened source article."))
-    if len(seen_links)!=proof_receipt["exact_previous_development_links_restored"]:
-        raise ValueError("archive companion linkage count drift")
+    for name in ("pan-reopened-exact-archival-development-bridges","italian-registry-extension-treccani-working-bridges"):
+        proof_bytes=gzip.decompress((work/(name+".jsonl.gz")).read_bytes())
+        proof_receipt=json.loads((work/(name+"-receipt.json")).read_text())
+        if sha256(proof_bytes).hexdigest()!=proof_receipt["output_sha256"] or not proof_receipt["validated_old_archive_links_only"]:
+            raise ValueError("archive companion bridge evidence changed")
+        checked_before=len(seen_links)
+        with sql(base) as archive_db,sql(member) as source_db:
+            for q in map(json.loads,proof_bytes.splitlines()):
+                i=q["archive_id"];a=archive[i]
+                exact=(q["family"],q["language"],q["word"],q["lexeme"],q["sense"])
+                if (i not in development_slots or i in owner or i in seen_links or exact in confirmed or
+                    not same_scope(a,*exact,a["family"]) or a["old_model"]!=q["old_model"] or a["gloss"]!=q["archive_gloss"] or
+                    a["role"]=="base" or not q["old_archive_working_membership_recovered"] or not q["membership_unchanged"] or
+                    q["frequency_transferred"] or q["production_changed"] or q["partition"]!="development"):
+                    raise ValueError("bridge does not recover an exact existing development scope")
+                txt,=archive_db.execute("SELECT payload FROM archival_diagnostic WHERE id=? AND split='development'",(i,)).fetchone()
+                payload=json.loads(txt)
+                if (payload["source_status"],payload["status"],payload["scientific_label"])!=("confirmed","working_included",None):
+                    raise ValueError("archive bridge would create a new division or membership")
+                tr,source=q["reference"]
+                pin,line,slot,raw_hash=source
+                if name=="pan-reopened-exact-archival-development-bridges":
+                    source_rows=source_db.execute("""SELECT source_json FROM extended_article_reading WHERE exact_family=? AND language=? AND word=?
+                         AND archive_sha=? AND line=? AND slot=? AND status='confirmed_documentary_current_correspondence'""",(*exact[:3],pin,line,slot)).fetchall()
+                    if len(source_rows)!=1:raise ValueError("missing equally scoped confirmed dictionary article")
+                    source_doc=json.loads(source_rows[0][0])
+                    desc=dict(archive_sha256=pin,line=line,pos=q["exact_archive_POS"],raw_sha256=raw_hash,slot=slot)
+                    if source_doc["exact_verified_slots"]!=[desc] or source_doc["independent_reference"]!=tr[0] or source_doc["canonical_membership_changed"]:
+                        raise ValueError("the linkage would replace evidence with a name-only guess")
+                else:
+                    registry=q["original_registry_row"]
+                    receipt_source="1d6a5c2e73fcf956889428cb0e6e2d5dd1dba59837b3b5a2d172e70d098f5c72"
+                    if (proof_receipt.get("registry_sha256")!=receipt_source or not q["independent_publisher_exact_sense_and_native_chain"]
+                        or registry[0]!="f625f330fa740c088f0c894cfeff4a124d5c5f1ed6be82dcdd74cec4c7e8d4d7"
+                        or not isinstance(registry[1],int) or len(registry[2])!=64
+                        or not tr[0].startswith("https://www.treccani.it/vocabolario/") or len(tr[1])!=64
+                        or not isinstance(line,int) or slot!=0 or len(raw_hash)!=64 or len(pin)!=64
+                        or q["exact_archive_POS"]!="noun" or a["language"]!="it"
+                        or source_db.execute("SELECT COUNT(*) FROM archive_evidence WHERE CAST(id AS INTEGER)>=?",(int(i.rsplit(":",1)[1]),)).fetchone()[0]):
+                        raise ValueError("the linkage lacks an exact publisher/article proof in the signed registry extension")
+                seen_links.add(i);confirmed.add(exact)
+                forms[i].append(dict(lane=name+".jsonl.gz",component=q["first_component"],stable_model=q["stable_model"],
+                                     source=q["reference"],explanation="Restored exact archived link from an independently verified reopened source article."))
+        if len(seen_links)-checked_before!=proof_receipt["exact_previous_development_links_restored"]:
+            raise ValueError("archive companion linkage count drift")
     for settings in BOUND_LANES:
         name,scope,lid,sid,first=settings
         if name in {"bnc-original-document-lexical-floors.jsonl.gz","spanish-dicca-corpus-lexeme-frequencies.jsonl.gz",
