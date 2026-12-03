@@ -88,6 +88,16 @@ IT={
  "12402":("validità","The single feminine noun includes physical and legal senses."),
 }
 DE={
+ "504":("schriftlich","schriftlich","adj","Common adjective for written forms, with no separate context-specific sense frequency."),
+ "4290":("flexibel","flexibel","adj","Ordinary adjective; physical flexibility and figurative senses are counted only at lexical head."),
+ "4219":("final","final","adj","The exact ordinary adjective, not the independently borrowed nominal final."),
+ "6137":("lokal","lokal","adj","Exact adjective; separately capitalized Lokal denotes a different noun."),
+ "2677":("zivil","zivil","adj","Ordinary civilian adjective, not the separately licensed lexical nouns."),
+ "754":("mobil","mobil","adj","Ordinary movable/mobile adjective with meanings left inside the entry."),
+ "6016":("liberal","liberal","adj","Ordinary adjective with political and more general meanings unseparated."),
+ "1728":("alternativ","alternativ","adj","The exact adjective, not the related uppercase noun."),
+ "1729":("Alternative","Alternative","noun","An option within the common German noun; separately tagged adjectival uses are not allowed in the noun bin."),
+ "7925":("national","national","adj","The common adjective of a nation, not the different inter-prefixed international head."),
  "3210":("konkret","konkret","adj","The common literal/conceptual adjective, not the substantivized type."),
  "1217":("perfekt","perfekt","adj","The exact German adjective for perfection; the unrelated grammatical noun is a separate uppercase reading."),
  "12164":("attraktiv","attraktiv","adj","The exact adjective; no article frequency assigned to the homonymous grammatical noun Attraktion."),

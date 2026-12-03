@@ -855,3 +855,12 @@ case-sensitive dlexDB data reconciled separately. For example,
 *attraktiv* and *Attraktion* both retain the *ad-* branch via *attrahere*,
 but the separate grammatical reading of *Attraktion* still prevents
 transferring the whole noun bin. No word was removed from the index.
+
+
+The subsequent suffix pass fixed ten more archival readings across nine
+German model keys. *Schriftlich* retains the earlier noun's old *-t*
+formation; *-lich* is not the first meaningful component. The adjective
+*alternativ* and the noun *Alternative* go back to the same earlier
+Latin *alternus* formation, despite separate current corpus bins.
+*Nation*'s historical nominal formation is not merged with the
+*nativus* branch merely because *national* has the familiar spelling.
