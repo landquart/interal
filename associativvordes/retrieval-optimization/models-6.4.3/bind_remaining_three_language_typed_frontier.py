@@ -7,6 +7,7 @@ from lxml import html
 from decimal import Decimal
 import gzip,json,re
 from inventory_model_frequency_scopes import BASE_LOCK,digest,dump,sql
+from verified_frequency_packet import verify
 from verify_english_gcide_first_models import load
 from bind_tlfi_full_French_original_lexeme_counts import TAG,BOOK,WEB,rows
 from bind_dicca_corpus_lexeme_frequency import SID as ES,URL as ES_URL
@@ -40,20 +41,21 @@ def original_duden(name,latin_form,definition,cache):
         return None
     return [DU+name,sha256(x[0].encode()).hexdigest(),sha256(y[0].encode()).hexdigest()]
 
-def run(w,base,repo,ed,cache,prefix=False,concedere=False,multilingual_numbered=False,contact_history=False,scrib_history=False,cross_pivots=False,natio_inter=False,struct_history=False):
+def run(w,base,repo,ed,cache,prefix=False,concedere=False,multilingual_numbered=False,contact_history=False,scrib_history=False,cross_pivots=False,natio_inter=False,struct_history=False,documentary_packet=None):
     if digest(base)!=BASE_LOCK:raise ValueError("unchanged archive required")
     sc={q["scope"].split(":")[-1]:q for q in load(w,"integrated-model-scope-evidence","scope_sha256")}
     specs=CONCEDERE_SPECS if concedere else (DIRECT_SPECS if prefix else SPECS)
-    if multilingual_numbered or contact_history or scrib_history or cross_pivots or natio_inter or struct_history:
+    if multilingual_numbered or contact_history or scrib_history or cross_pivots or natio_inter or struct_history or documentary_packet:
         specs=defaultdict(dict)
         recent="cross-recipient-pinned-latent-classical-pivots" if cross_pivots else ("scrib-explicit-prefix-recipient-histories" if scrib_history else ("contactus-contagio-shared-first-history" if contact_history else "multilingual-shared-numbered-ancestor-histories"))
         if natio_inter:recent="natio-and-inter-exact-scope-models"
         if struct_history:recent="structura-independent-historical-branch-scopes"
+        if documentary_packet:recent=verify(w,documentary_packet)
         for a in load(w,recent,"output_sha256"):
             if a["language"] in {"es","de"}:specs[a["language"]][a["archive_id"].split(":")[-1]]=a["exact_archive_POS"]
 
-    if prefix or concedere or multilingual_numbered or contact_history or scrib_history or cross_pivots or natio_inter or struct_history:
-        lane=recent if (multilingual_numbered or contact_history or scrib_history or cross_pivots or natio_inter or struct_history) else ("verified-concedere-classical-prefix-roles" if concedere else "known-classical-prefix-direct-archived-scopes")
+    if prefix or concedere or multilingual_numbered or contact_history or scrib_history or cross_pivots or natio_inter or struct_history or documentary_packet:
+        lane=recent if (multilingual_numbered or contact_history or scrib_history or cross_pivots or natio_inter or struct_history or documentary_packet) else ("verified-concedere-classical-prefix-roles" if concedere else "known-classical-prefix-direct-archived-scopes")
         for a in load(w,lane,"output_sha256"):
             i=a["archive_id"].split(":")[-1]
             if i not in specs.get(a["language"],{}):continue
@@ -159,6 +161,7 @@ def run(w,base,repo,ed,cache,prefix=False,concedere=False,multilingual_numbered=
     if cross_pivots:output="spanish-german-cross-recipient-pivots-original-frequencies"
     if natio_inter:output="spanish-german-natio-inter-original-frequencies"
     if struct_history:output="spanish-german-struct-branch-original-frequencies"
+    if documentary_packet:output="spanish-german-"+recent+"-original-frequencies"
     p=dict(exact_independent_source_PoS_lanes=len(out),per_language=[[l,k,n] for (l,k),n in sorted(metrics.items())],
        production_changed=False,no_lexeme_or_sense_frequency_inferred_from_absence=True,
        output_sha256=dump(w/(output+".jsonl.gz"),out))
@@ -175,4 +178,5 @@ if __name__=="__main__":
     p.add_argument("--cross-pivots",action="store_true")
     p.add_argument("--natio-inter",action="store_true")
     p.add_argument("--struct-history",action="store_true")
-    x=p.parse_args();run(x.work,x.base,x.repo,x.ed,x.cache,x.prefix,x.concedere,x.multilingual_numbered,x.contact_history,x.scrib_history,x.cross_pivots,x.natio_inter,x.struct_history)
+    p.add_argument("--documentary-packet")
+    x=p.parse_args();run(x.work,x.base,x.repo,x.ed,x.cache,x.prefix,x.concedere,x.multilingual_numbered,x.contact_history,x.scrib_history,x.cross_pivots,x.natio_inter,x.struct_history,x.documentary_packet)

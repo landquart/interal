@@ -9,6 +9,7 @@ from zipfile import ZipFile
 import gzip,json,lzma,re
 
 from inventory_model_frequency_scopes import BASE_LOCK,digest,dump,sql
+from verified_frequency_packet import verify
 from verify_english_gcide_first_models import load
 from audit_original_bnc_transformation import DEN,SID,PIN as RAW_PIN
 from read_public_bnc_xml_tagged_profiles import PIN as XML_PIN,ATTR
@@ -17,7 +18,7 @@ from bind_additional_BNC_named_lexical_document_floors import GRM,NATIVE_PIN,nor
 from replay_bnc_spacy_lookups import round_ipm
 from review_frequency_model_frontier import recalc
 
-def run(w,base,repo,raw,old,xml,wheel,native,participle=False,strict_prefix=False,serial_source=False,member=None,unresolved_frontier=False,supplement_disjoint=False,numbered_source=False,multilingual_numbered=False,contact_history=False,scrib_history=False,cross_pivots=False,natio_inter=False,struct_history=False):
+def run(w,base,repo,raw,old,xml,wheel,native,participle=False,strict_prefix=False,serial_source=False,member=None,unresolved_frontier=False,supplement_disjoint=False,numbered_source=False,multilingual_numbered=False,contact_history=False,scrib_history=False,cross_pivots=False,natio_inter=False,struct_history=False,documentary_packet=None):
     if (digest(base),digest(raw),digest(old),digest(xml),digest(native))!=(BASE_LOCK,RAW_PIN,DOC_PIN,XML_PIN,NATIVE_PIN):
         raise ValueError("exact original count source or independent publisher changed")
     expected={}
@@ -88,11 +89,12 @@ def run(w,base,repo,raw,old,xml,wheel,native,participle=False,strict_prefix=Fals
         if {i for cases in by_head.values() for a in cases for i in [a["archive_id"]]}!=needed:
             raise ValueError("missing part of the targeted English replay baseline")
         expected={k:v[0] for k,v in by_head.items() if len(v)==1}
-    if numbered_source or multilingual_numbered or contact_history or scrib_history or cross_pivots or natio_inter or struct_history:
+    if numbered_source or multilingual_numbered or contact_history or scrib_history or cross_pivots or natio_inter or struct_history or documentary_packet:
         expected={}
         label="cross-recipient-pinned-latent-classical-pivots" if cross_pivots else ("scrib-explicit-prefix-recipient-histories" if scrib_history else ("contactus-contagio-shared-first-history" if contact_history else ("multilingual-shared-numbered-ancestor-histories" if multilingual_numbered else "classical-numbered-ancestor-roles")))
         if natio_inter:label="natio-and-inter-exact-scope-models"
         if struct_history:label="structura-independent-historical-branch-scopes"
+        if documentary_packet:label=verify(w,documentary_packet)
         with sql(base) as d:
             for a in load(w,label,"output_sha256"):
                 if a["language"]!="en":continue
@@ -208,6 +210,7 @@ def run(w,base,repo,raw,old,xml,wheel,native,participle=False,strict_prefix=Fals
     if cross_pivots:name="bnc-document-cross-recipient-pivots-lexical-floors"
     if natio_inter:name="bnc-document-natio-inter-lexical-floors"
     if struct_history:name="bnc-document-struct-branch-lexical-floors"
+    if documentary_packet:name="bnc-document-"+documentary_packet+"-lexical-floors"
     if supplement_disjoint:
         name += "-plus-disjoint-witnesses"
     p=dict(anchored_documents_with_all_independent_controls_equal=originally_full_control_count,
@@ -236,6 +239,7 @@ if __name__=="__main__":
     spec.add_argument("--cross-pivots",action="store_true")
     spec.add_argument("--natio-inter",action="store_true")
     spec.add_argument("--struct-history",action="store_true")
+    spec.add_argument("--documentary-packet")
     p.add_argument("--member",type=Path)
     p.add_argument("--supplement-disjoint",action="store_true")
-    a=p.parse_args();run(a.work,a.base,a.repo,a.raw,a.old,a.xml,a.wheel,a.native,a.participle,a.strict_prefix,a.serial_source,a.member,a.unresolved_frontier,a.supplement_disjoint,a.numbered_source,a.multilingual_numbered,a.contact_history,a.scrib_history,a.cross_pivots,a.natio_inter,a.struct_history)
+    a=p.parse_args();run(a.work,a.base,a.repo,a.raw,a.old,a.xml,a.wheel,a.native,a.participle,a.strict_prefix,a.serial_source,a.member,a.unresolved_frontier,a.supplement_disjoint,a.numbered_source,a.multilingual_numbered,a.contact_history,a.scrib_history,a.cross_pivots,a.natio_inter,a.struct_history,a.documentary_packet)

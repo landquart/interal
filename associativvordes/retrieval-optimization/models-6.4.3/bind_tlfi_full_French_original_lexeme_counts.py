@@ -6,6 +6,7 @@ from hashlib import sha256
 from pathlib import Path
 import gzip,json
 from inventory_model_frequency_scopes import BASE_LOCK,digest,dump,sql
+from verified_frequency_packet import verify,canonical_pos
 from verify_english_gcide_first_models import load
 from review_frequency_model_frontier import recalc
 
@@ -19,7 +20,7 @@ def rows(w,n,key):
     if sha256(raw).hexdigest()!=json.loads((w/(expected+"-receipt.json")).read_text())[key]:
         raise ValueError("original publisher POS digest changed")
     return list(map(json.loads,raw.splitlines()))
-def go(w,base,repo,native,shared=False,serial=False,bridges=False,reconciled=False,historic_frontier=False,three_prefix_scope=False,multilingual_numbered=False,contact_history=False,scrib_history=False,cross_pivots=False,natio_inter=False,struct_history=False):
+def go(w,base,repo,native,shared=False,serial=False,bridges=False,reconciled=False,historic_frontier=False,three_prefix_scope=False,multilingual_numbered=False,contact_history=False,scrib_history=False,cross_pivots=False,natio_inter=False,struct_history=False,documentary_packet=None):
     if (digest(base),digest(native))!=(BASE_LOCK,PIN):raise ValueError("fixed current lexical corpus drift")
     label="verified-shared-classical-model-paths" if shared else "french-tlfi-full-classical-formation-paths"
     output="french-shared-classical-original-lexical-frequencies" if shared else "french-tlfi-full-original-lexeme-frequencies"
@@ -56,6 +57,9 @@ def go(w,base,repo,native,shared=False,serial=False,bridges=False,reconciled=Fal
     if struct_history:
         label="structura-independent-historical-branch-scopes"
         output="french-struct-branch-original-frequencies"
+    if documentary_packet:
+        label=verify(w,documentary_packet)
+        output="french-"+label+"-original-frequencies"
     records=[x for x in load(w,label,"output_sha256") if x["language"]=="fr"
             and not x.get("scope_aggregate_will_not_be_reassigned_until_proven",False)]
     if three_prefix_scope:
@@ -66,9 +70,8 @@ def go(w,base,repo,native,shared=False,serial=False,bridges=False,reconciled=Fal
     cfg={r["id"]:r for r in json.loads((repo/"frequency-stage-4.7/source-lock.json").read_text())["sources"]}
     if any(digest(repo/"frequency lists"/s)!=cfg[s]["sha256"] for s in (BOOK,WEB)):
         raise ValueError("approved spelling inputs no longer equal the locked versions")
-    if struct_history:
-        tags={"noun":"nom","verb":"verbe","adj":"adjectif","adv":"adverbe"}
-        records=[r|{"exact_archive_POS":tags[r["exact_archive_POS"]]} for r in records]
+    if struct_history or documentary_packet:
+        records=[r|{"exact_archive_POS":canonical_pos(r["exact_archive_POS"],"fr")} for r in records]
     want={(a["word"],TAG[a["exact_archive_POS"]][0]) for a in records}; current=defaultdict(list)
     with gzip.open(native,"rb") as a:
       for n,b in enumerate(a,1):
@@ -135,4 +138,5 @@ if __name__=="__main__":
     g.add_argument("--cross-pivots",action="store_true")
     g.add_argument("--natio-inter",action="store_true")
     g.add_argument("--struct-history",action="store_true")
-    a=p.parse_args();go(a.work,a.base,a.repo,a.native,a.shared,a.serial,a.bridges,a.reconciled,a.historic_frontier,a.three_prefix_scope,a.multilingual_numbered,a.contact_history,a.scrib_history,a.cross_pivots,a.natio_inter,a.struct_history)
+    g.add_argument("--documentary-packet")
+    a=p.parse_args();go(a.work,a.base,a.repo,a.native,a.shared,a.serial,a.bridges,a.reconciled,a.historic_frontier,a.three_prefix_scope,a.multilingual_numbered,a.contact_history,a.scrib_history,a.cross_pivots,a.natio_inter,a.struct_history,a.documentary_packet)
