@@ -1,0 +1,91 @@
+{
+  "changed_approved_frequencies": false,
+  "observations_by_source_and_status": [
+    [
+      "rnc",
+      "all_reconciled_frequency_at_requested_tag",
+      420
+    ],
+    [
+      "rnc",
+      "merged_adjective_adverb_bin_only",
+      116
+    ],
+    [
+      "rnc",
+      "narrower_tag_observation",
+      1
+    ],
+    [
+      "rnc",
+      "no_approved_literal_spelling",
+      289
+    ],
+    [
+      "rnc",
+      "requested_tag_unobserved_in_literal_rows",
+      2
+    ],
+    [
+      "ruwac",
+      "all_reconciled_frequency_at_requested_tag",
+      681
+    ],
+    [
+      "ruwac",
+      "narrower_tag_observation",
+      10
+    ],
+    [
+      "ruwac",
+      "no_approved_literal_spelling",
+      128
+    ],
+    [
+      "ruwac",
+      "requested_tag_unobserved_in_literal_rows",
+      5
+    ],
+    [
+      "ruwac",
+      "unreconciled_approved_aggregate",
+      4
+    ]
+  ],
+  "production_changed": false,
+  "ruwac_tag_definition": "https://ssharoff.github.io/publications/2011-dialog-sharoff-nivre.pdf#page=6",
+  "scopes": 1656,
+  "sha256_decompressed_jsonl": "0d4172f47b3be01547b7484b0dfc498ded1a50f5018e6bf3df1a416c1b126218",
+  "sources": {
+    "rnc": {
+      "aggregate_reconciliations": {
+        "all_literal_positive_rows": 52379
+      },
+      "approved_entries": 52379,
+      "approved_sha256": "c832651af893bba8ec251af4c18991c2da609850590d66bf8025d077b48911c2",
+      "catalog": "https://ssharoff.github.io/frqc/#russian",
+      "denominator_reconstructed_from_approved_weights": 64241339,
+      "original_asset": "https://ssharoff.github.io/frqc/ru/rnc-orig.out.lpos-clean2-biwt.tsv.xz",
+      "original_rows": 55425,
+      "original_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827",
+      "unit": "first numeric column, raw occurrence count"
+    },
+    "ruwac": {
+      "aggregate_reconciliations": {
+        "all_literal_positive_rows": 158437,
+        "documented_ruwac_tag_rows": 3530,
+        "no_literal_original_row": 45,
+        "unreconciled_approved_aggregate": 475
+      },
+      "approved_entries": 162487,
+      "approved_sha256": "3ef3d1d8240c41dd970bc0bbbad4783cfcc29d3ac37ca223223d7418ce988369",
+      "catalog": "https://ssharoff.github.io/frqc/#russian",
+      "denominator_reconstructed_from_approved_weights": 1464816263,
+      "original_asset": "https://ssharoff.github.io/frqc/ru/ruwac.out.gz.lpos-clean2-biwt.tsv.xz",
+      "original_rows": 493246,
+      "original_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6",
+      "unit": "first numeric column, raw occurrence count"
+    }
+  },
+  "tag_count_is_lexeme_allocation": false
+}

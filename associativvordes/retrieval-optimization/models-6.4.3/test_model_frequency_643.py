@@ -5,6 +5,9 @@ from pathlib import Path
 import unittest
 from inventory_model_frequency_scopes import rank_bounds
 from model_frequency_proof_gate import current_template_status,select
+from recover_sharoff_ru_pos_strata import SOURCES,allocate,rounded_ipm
+from decimal import Decimal
+from assemble_exact_model_evidence import frequency_hull
 from review_frequency_model_frontier import recalc
 
 HERE=Path(__file__).parent
@@ -93,6 +96,51 @@ class ModelProof(unittest.TestCase):
         p=json.loads((HERE/"lexique-book-pos-receipt.json").read_text())
         self.assertEqual(p["archive_scopes"],1279)
         self.assertEqual(p["state_counts"]["narrower_book_pos_stratum"],150)
+
+    def test_russian_tag_reconciliation_keeps_merged_or_unobserved_counts_separate(self):
+        s=SOURCES["rnc"]
+        rows=[(1,"v",36),(2,"s",72)]
+        full=rounded_ipm(108,s["denominator"])
+        x=allocate("rnc",s,rows,full,"verb")
+        self.assertEqual(x["measured_tag_count"],36)
+        self.assertEqual(x["source_status"],"narrower_tag_observation")
+        self.assertFalse(x["sense_ipm_certified"])
+        x=allocate("rnc",s,rows,full,"adv")
+        self.assertIsNone(x["measured_tag_ipm"])
+        self.assertEqual(x["source_status"],"requested_tag_unobserved_in_literal_rows")
+        x=allocate("rnc",s,[(1,"a",108)],full,"adv")
+        self.assertEqual(x["source_status"],"merged_adjective_adverb_bin_only")
+        self.assertFalse(x["standalone_lexeme_ipm_certified"])
+        self.assertIsNone(allocate("rnc",s,rows,Decimal(111),"verb")["measured_tag_ipm"])
+
+    def test_actual_russian_original_receipts(self):
+        r=json.loads((HERE/"sharoff-ru-pos-receipt.json").read_text())
+        raw=gzip.decompress((HERE/"sharoff-ru-pos-scope-observations.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),r["sha256_decompressed_jsonl"])
+        self.assertEqual(len(raw.splitlines()),1656)
+        self.assertEqual(r["sources"]["rnc"]["aggregate_reconciliations"]["all_literal_positive_rows"],52379)
+        self.assertEqual(r["sources"]["ruwac"]["aggregate_reconciliations"]["unreconciled_approved_aggregate"],475)
+        rows=list(map(json.loads,raw.splitlines()))
+        self.assertTrue(all(not x["sense_ipm_certified"] and not x["standalone_lexeme_ipm_certified"] for x in rows))
+        self.assertEqual(sum(x["source_status"]=="narrower_tag_observation" and x["word"]=="соло" for x in rows),2)
+
+    def test_integrated_scope_authority_and_documentary_controls(self):
+        r=json.loads((HERE/"integrated-model-scope-evidence-receipt.json").read_text())
+        raw=gzip.decompress((HERE/"integrated-reviewed-bindings.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),r["reviewed_bindings_sha256"])
+        self.assertEqual(r["archives"],13240)
+        self.assertEqual(r["archived_model_pools"],4362)
+        rows={x["word"]:x for x in map(json.loads,raw.splitlines()) if x["language"]=="en"}
+        self.assertNotEqual(rows["animation"]["documented_model"],rows["animator"]["documented_model"])
+        self.assertEqual(rows["flexible"]["documented_model"],rows["flexibility"]["documented_model"])
+        self.assertIsNone(rows["flexible"]["frequency_F"])
+        owners=[x for x in map(json.loads,raw.splitlines()) if x["owner"]]
+        self.assertEqual(len(owners),6)
+        self.assertEqual(sum(x["authority"]=="owner_accepted" for x in owners),1)
+        self.assertTrue(all(x["final_representative"] is None for x in owners))
+        self.assertEqual(frequency_hull([{"F":[1,20]},{"F":[7,15]}]),[7,15])
+        with self.assertRaises(ValueError):
+            frequency_hull([{"F":[1,2]},{"F":[7,15]}])
 
 if __name__=="__main__":
     unittest.main()

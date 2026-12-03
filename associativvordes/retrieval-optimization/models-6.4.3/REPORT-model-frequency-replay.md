@@ -86,3 +86,40 @@ archived entries: 106 modern-equivalence notations were not accepted as
 historical ordering, and the 34 exact later links did not intersect the
 29 narrowly bound first-formation seeds. This negative result is retained:
 lowering lexeme or gloss requirements to produce more links is not validation.
+
+### Russian original count reconstruction
+
+The [original Sharoff frequency exports](https://ssharoff.github.io/frqc/#russian)
+reproduce every one of the 52,379 approved RNC spelling values. For ruWaC,
+158,437 spelling values reconcile across all literal rows and another 3,530
+when restricting to the [documented POS tags](https://ssharoff.github.io/publications/2011-dialog-sharoff-nivre.pdf#page=6).
+The other 520 spelling values remain explicitly unreconciled (475 plausible
+raw headings with different sums, 45 missing literal headings). Exactly 828
+confirmed archived Russian scopes were reviewed against each source. Across
+the two sources, 1,101 observations put all reconciled frequency in the
+requested POS, eleven narrow the aggregate, 116 are in the RNC's combined
+adjective/adverb bin, and 428 lack a safe positive scoped observation.
+For `соло`, for instance, noun observations differ from its combined
+spelling total in both corpora. This does not make the base noun a derivative
+or make a POS count into the frequency of one sense. No site calculation,
+source weights, approved IPM, or sense allocation was changed.
+
+### Cross-check of model, membership and corpus identity
+
+The reproducible scope-level overlay keeps the original history of all 13,240
+archival entries and 4,362 model pools. It joins a documentary chain or a corpus
+bound only to the matching family, language, spelling, lexeme and sense,
+without using the spelling to authorize membership. Its compact review export
+contains the six exact latest owner decisions (unchanged) and new proofs.
+On the joined inputs, 35 explicit scopes have documentary first-component
+evidence; 16 have a separately validated lexical frequency interval. A
+dictionary finding is not necessarily an assignment to a unique model key.
+The original six-language corpus, all old membership decisions and original
+labels are retained. The scope proof distinguishes action `animation` from
+agent `animator`, but relates `flexible` and `flexibility` to one first
+formation. Sources: [Oxford animation](https://www.oxfordlearnersdictionaries.com/definition/english/animation),
+[Merriam-Webster animator](https://www.merriam-webster.com/dictionary/animator),
+[Merriam-Webster flexible](https://www.merriam-webster.com/dictionary/flexible)
+and [Merriam-Webster flexibility](https://www.merriam-webster.com/dictionary/flexibility).
+The overlay intentionally does not certify a global representative based on a
+local model or the nominal size of an archived pool.

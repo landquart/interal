@@ -1,0 +1,184 @@
+"""Join 6.4.3 evidence to immutable family/language/lexeme/sense scopes.
+
+Historical labels, component attestations and exact lexical corpus bounds are
+separate. Frequency cannot make a candidate admissible or close an inventory.
+"""
+from argparse import ArgumentParser
+from collections import Counter,defaultdict
+import gzip
+from hashlib import sha256
+import json
+from pathlib import Path
+from inventory_model_frequency_scopes import BASE_LOCK,MEMBER_LOCK,digest,dump,sql
+from model_frequency_proof_gate import bounds,select
+
+BOUND_LANES=(
+ ("exact-model-corpus-profiles-2.jsonl.gz","archived_membership","exact_lexeme","exact_sense","documentary_model_component"),
+ ("fr-exact-lexeme-model-frequency.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("german-exact-case-model-profiles-5.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("fr-strig-re-prefix-model-profiles.jsonl.gz","scope",None,"sense","first_independent_prefix"),
+ ("fr-regul-ment-model-profiles.jsonl.gz","scope","lexeme","sense","first_component"),
+)
+
+# Language-specific documentary controls, not suffix extraction rules.
+EN_CONTROLS={
+ "1780":("anim","animation","-ation:process","https://www.oxfordlearnersdictionaries.com/definition/english/animation",
+   "Latin animatio is the process noun from animare; the verbal theme is not a different meaningful model."),
+ "1784":("anim","animator","-ator:agent","https://www.merriam-webster.com/dictionary/animator",
+   "The specific cartoon creator is the agent of animate, not the name of the resulting action."),
+ "4277":("flex","flexible","-ibil(is)","https://www.merriam-webster.com/dictionary/flexible",
+   "Latin flexibilis supplies the first adjective formation from flectere/flexus."),
+ "4278":("flex","flexibility","-ibil(is)","https://www.merriam-webster.com/dictionary/flexibility",
+   "Flexibilitas continues flexibilis; the abstract noun ending is a later step."),
+}
+
+def read_rows(work,name):
+    return [json.loads(s) for s in gzip.decompress((work/name).read_bytes()).splitlines()]
+
+def same_scope(original, family,language,word,lexeme,sense,authorized_family):
+    return (authorized_family,original["language"],original["word"],original["lexeme"],original["sense"])==(
+        family,language,word,lexeme,sense)
+
+def frequency_hull(rows):
+    # Intersection is safe for repeated observations of the very same scoped
+    # lexeme, with the same locked source configuration; raise on incompatibility.
+    intervals=[bounds(r["F"]) for r in rows]
+    if not intervals:return None
+    interval=[max(lo for lo,_ in intervals),min(hi for _,hi in intervals)]
+    if interval[0]>interval[1]+1e-12:raise ValueError("exact lexical frequency proofs disagree")
+    return interval
+
+def run(work,base,member):
+    if (digest(base),digest(member))!=(BASE_LOCK,MEMBER_LOCK):raise ValueError("input archive changed")
+    archive={}; prior_work=set()
+    with sql(base) as d,sql(member) as m:
+        for i,f,l,w,x,s,role,key,state,doc in d.execute("""SELECT id,family,language,word,lexeme_id,sense_id,
+             role,model_id,status,payload FROM archival_diagnostic"""):
+            archive[i]=dict(family=f,language=l,word=w,lexeme=x,sense=s,role=role,old_model=key,
+                            old_status=state,gloss=json.loads(doc).get("gloss"))
+        prior_work.update(d.execute("SELECT family_id,language,word,lexeme_id,sense_id FROM owner_confirmed_membership"))
+        confirmed=set()
+        for f,l,w,x,s in m.execute("""SELECT x.family,x.language,x.word,x.lexeme,x.sense
+          FROM development_archive_crosswalk x JOIN archive_evidence a ON a.id=x.archive_id
+          WHERE x.linkage IN ('exact_archival_scope','exact_archival_scope_with_editorial_note')
+          AND a.archive_status='confirmed'"""):
+            confirmed.add((f,l,w,x,s))
+        owner={}
+        for i,f,l,w,x,s,v,reason in m.execute("""SELECT a.id,a.target_family,a.language,a.word,a.lexeme,a.sense,o.verdict,o.reason_code
+          FROM owner_boundary_resolution o JOIN archived_boundary_evidence a ON a.id=o.id"""):
+            if not same_scope(archive[i],f,l,w,x,s,f):raise ValueError("owner identity mismatch")
+            owner[i]=dict(family=f,decision=v,reason=reason)
+
+    forms=defaultdict(list);lexical=defaultdict(list);pos_evidence=defaultdict(list)
+    old=read_rows(work,"archival-model-scopes-4362.jsonl.gz")
+    for settings in BOUND_LANES:
+        name,scope,lid,sid,first=settings
+        for x in read_rows(work,name):
+            i=x[scope]; a=archive[i]
+            if x["F"] is None:continue
+            lex=x[lid] if lid else a["lexeme"]
+            if not same_scope(a,x["family"],x.get("language","fr" if name in {"fr-strig-re-prefix-model-profiles.jsonl.gz","fr-regul-ment-model-profiles.jsonl.gz"} else None),x["word"],lex,x[sid],
+                               owner[i]["family"] if i in owner else a["family"]):
+                raise ValueError(f"lexical frequency evidence joined to another reading: {name} {i}")
+            fields=[k for k in ("lexeme_ipm_by_source","ipm_by_source","all_approved_source_bounds",
+                                "sources_ipm","lexeme_frequency_observations") if k in x]
+            if len(fields)!=1:raise ValueError("corpus observation field missing")
+            lexical[i].append(dict(lane=name,F=x["F"],source_intervals=x[fields[0]],model=x.get("model")))
+            forms[i].append(dict(lane=name,component=x[first],stable_model=x.get("model"),
+                                 source=x.get("source",x.get("reference",x.get("dictionary",x.get("dictionary_refs"))))))
+    for name,fld,state_field,source_field in (
+        ("reviewed-first-model-formations-13.jsonl.gz","first_documented_component","review_status","additional_named_source"),
+        ("reviewed-corroborated-formations-18.jsonl.gz","first_component","model_status","dictionary_reference"),
+    ):
+        for x in read_rows(work,name):
+            i=x["archive_id"];a=archive[i]
+            if not same_scope(a,x["family"],x["language"],x["word"],x["lexeme"],x["sense"],a["family"]):
+                raise ValueError(f"formation joined to another reading: {name} {i}")
+            if x[fld]:
+                forms[i].append(dict(lane=name,component=x[fld],stable_model=None,source=x.get(source_field)))
+    for nm,(f,w,c,reference,explanation) in EN_CONTROLS.items():
+        i="et11:membership:"+nm; a=archive[i]
+        if (a["family"],a["language"],a["word"])!=("et11:family:"+f,"en",w):raise ValueError("documentary control drift")
+        forms[i].append(dict(lane="control.first_substantive_event",component=c,
+             stable_model=f"stage643:model:{f}:en:{c}",source=reference,explanation=explanation))
+
+    for x in read_rows(work,"sharoff-ru-pos-scope-observations.jsonl.gz"):
+        i="et11:membership:"+x["archive_id"]
+        if i not in archive:raise ValueError("unbound original corpus observation")
+        a=archive[i]
+        if not same_scope(a,x["family"],x["language"],x["word"],x["lexeme_id"],x["sense_id"],a["family"]):
+            raise ValueError("pos-only evidence must not cross reading")
+        if x["standalone_lexeme_ipm_certified"] or x["sense_ipm_certified"]:
+            raise ValueError("pos-only evidence cannot be exact")
+        pos_evidence[i].append([x["approved_source_id"],x["source_status"],x["measured_tag_ipm"]])
+
+    out=[]; pool_results=[]; catalogue={}; model_groups=defaultdict(list); authority=Counter()
+    for i,a in sorted(archive.items()):
+        f=owner[i]["family"] if i in owner else a["family"]
+        exact=(f,a["language"],a["word"],a["lexeme"],a["sense"])
+        if i in owner:
+            state="owner_accepted" if owner[i]["decision"].startswith("owner_accepted") else "owner_excluded"
+        elif exact in prior_work or a["old_status"]=="owner_scope_retained":state="prior_owner_working_scope"
+        elif a["old_status"]=="owner_scope_excluded_or_transferred":state="prior_owner_excluded_or_transferred"
+        elif exact in confirmed:state="exact_confirmed_archive_scope"
+        else:state="no_working_admissibility_claim"
+        authority[state]+=1
+        components=sorted({x["component"] for x in forms[i]})
+        ids=sorted({x["stable_model"] for x in forms[i] if x["stable_model"]})
+        exactF=frequency_hull(lexical[i])
+        blockers=[]
+        if f is None:blockers.append("no_current_exact_family")
+        if state in {"owner_excluded","prior_owner_excluded_or_transferred"}:blockers.append("excluded_or_transferred")
+        elif state=="no_working_admissibility_claim":blockers.append("no_confirmed_exact_membership")
+        if a["role"]=="base":blockers.append("base_is_not_a_derivative")
+        elif not components:blockers.append("first_significant_component_unresolved")
+        if len(components)>1 or len(ids)>1:blockers.append("discordant_documentary_interpretations")
+        if exactF is None:blockers.append("no_verified_lexeme_frequency_interval")
+        if a["role"]!="base" and len(components)==1 and len(ids)==1:
+            model_groups[ids[0]].append(i)
+        r=dict(a,scope=i,family=f,authority=state,owner=owner.get(i),documented_first_component=components[0] if len(components)==1 else None,
+               documented_model=ids[0] if len(ids)==1 and len(components)==1 else None,frequency_F=exactF,
+               frequency_is_sense_specific=False,evidence_locators=forms[i],lexical_frequency_lanes=lexical[i],
+               pos_observations_without_lexeme_allocation=pos_evidence[i],blockers=blockers,final_representative=None)
+        catalogue[i]=r;out.append(r)
+    for g in old:
+        data=[catalogue[r["id"]] for r in g["archive_scope_rows"]]
+        if any(x["old_model"]!=g["model_id"] for x in data):raise ValueError("lost or reassigned archived scope")
+        blockers=set(t for x in data for t in x["blockers"])|{"global_candidate_inventory_not_certified"}
+        if not data:blockers.add("no_active_archived_member")
+        pool_results.append(dict(old_model=g["model_id"],family=g["family"],language=g["language"],
+          all_archived_scopes_retained=[x["scope"] for x in data],
+          proven_components=sorted({x["documented_first_component"] for x in data if x["documented_first_component"]}),
+          exact_frequency_scopes=[x["scope"] for x in data if x["frequency_F"] is not None],
+          blockers=sorted(blockers),model_pool_closed=False,final_representative=None))
+
+    documented_groups=[]
+    for id,scopes in sorted(model_groups.items()):
+        records=[catalogue[k] for k in scopes]
+        if len({(x["family"],x["language"]) for x in records})!=1:raise ValueError("stable model crosses language/family")
+        r=select(id,[dict(scope=q["scope"],lexeme=q["lexeme"],F=q["frequency_F"] or [0,100],model=id,
+                       confirmed_membership=q["authority"] in {"owner_accepted","prior_owner_working_scope","exact_confirmed_archive_scope"},
+                       first_component_proven=True,excluded=q["authority"] in {"owner_excluded","prior_owner_excluded_or_transferred"},
+                       exact_lexeme_frequency=q["frequency_F"] is not None) for q in records],False)
+        documented_groups.append(dict(r,model=id,archived_pool_ids=sorted({q["old_model"] for q in records if q["old_model"]})))
+    a,b,c,d=(catalogue["et11:membership:"+i] for i in ("1780","1784","4277","4278"))
+    if a["documented_model"]==b["documented_model"] or c["documented_model"]!=d["documented_model"]:
+        raise ValueError("agent/process or serial suffix regression")
+    receipt=dict(archives=len(out),archived_model_pools=len(pool_results),
+                scopes_with_documented_first_component=sum(bool(x["documented_first_component"]) for x in out),
+                scopes_with_exact_lexical_frequency=sum(x["frequency_F"] is not None for x in out),
+                scopes_with_conflicting_components=sum("discordant_documentary_interpretations" in x["blockers"] for x in out),
+                scope_authority_counts=dict(authority),bound_research_model_groups=len(documented_groups),
+                final_representatives=0,production_changed=False,
+                reviewed_bindings_sha256=dump(work/"integrated-reviewed-bindings.jsonl.gz",
+                    [x for x in out if x["evidence_locators"] or x["owner"]]),
+                scope_sha256=dump(work/"integrated-model-scope-evidence.jsonl.gz",out),
+                pool_sha256=dump(work/"integrated-archived-model-frontiers.jsonl.gz",pool_results),
+                research_sha256=dump(work/"integrated-documented-formation-groups.jsonl.gz",documented_groups))
+    (work/"integrated-model-scope-evidence-receipt.json").write_text(json.dumps(receipt,indent=2,sort_keys=True)+"\n")
+    print(receipt,flush=True)
+
+if __name__=="__main__":
+    p=ArgumentParser(description=__doc__)
+    for x in ("work","base","member"):p.add_argument("--"+x,type=Path,required=True)
+    a=p.parse_args();run(a.work,a.base,a.member)
