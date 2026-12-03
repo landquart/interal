@@ -479,6 +479,7 @@ def run(work,base,member):
           ("reused-exact-pivot-recipient-cohort.jsonl.gz","reused-exact-pivot-recipient-cohort-receipt.json"),
           ("parallel-sign-ag-assign-activar-readings.jsonl.gz","parallel-sign-ag-assign-activar-readings-receipt.json"),
           ("parallel-sal-curr-exact-readings.jsonl.gz","parallel-sal-curr-exact-readings-receipt.json"),
+          ("parallel-curr-fac-discursus-perfectus.jsonl.gz","parallel-curr-fac-discursus-perfectus-receipt.json"),
           ("anglo-norman-falconry-exact-branches.jsonl.gz","anglo-norman-falconry-exact-branches-receipt.json"),
           ("anglo-norman-vesture-exact-neutral-branches.jsonl.gz","anglo-norman-vesture-exact-neutral-branches-receipt.json"),
           ("gaffiot1934-exact-recipient-branches.jsonl.gz","gaffiot1934-exact-recipient-branches-receipt.json"),
