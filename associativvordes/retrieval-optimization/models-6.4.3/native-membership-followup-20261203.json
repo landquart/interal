@@ -1,0 +1,330 @@
+{
+  "parent_sha": "e7fb56bdbdee2b94c80a15c19a9c0b7f8bb9143e",
+  "scope": "recovered open native slots only",
+  "reviewed": 9,
+  "new_documentary_support": 2,
+  "new_documentary_exclusion": 1,
+  "technical_pending": 5,
+  "owner_decision_requested": 1,
+  "canonical_bindings_applied": 0,
+  "production_changed": false,
+  "independent_test_used": false,
+  "prior_links_unchanged": true,
+  "exact_scope_partition_validated": true,
+  "records": [
+    {
+      "query": "et11:element:anim",
+      "language": "es",
+      "word": "Alma",
+      "archive_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+      "line": 132796,
+      "raw_sha256": "424f0156365b086cab7dc41a1a659a27834526ca650918cdeb823a71fb2a75e8",
+      "slot": 0,
+      "sources": [
+        {
+          "line": 9,
+          "row_sha256": "9ad3493750545bb5f2e136d1e99820c1e0ee7fe78ebcb2451102ad97e9ca36cb",
+          "source": "remaining-native-batch-decisions-240",
+          "status": "insufficient_evidence",
+          "verdict": null
+        }
+      ],
+      "remaining_evidence": "Royal Galician Academy documents several competing naming origins (Latin almus, Crimean river, influence of common alma < anima). No exact Spanish name branch or admitted anim carrier proved.",
+      "review_status": "insufficient_evidence",
+      "documentary_membership_supported": null,
+      "supplementary_sources": [
+        "https://academia.gal/nomes/-/nome/Alma"
+      ],
+      "previous_status": "insufficient_evidence",
+      "status": "exclude",
+      "reading": "Female given name",
+      "reason": "The Royal Galician Academy documents competing origins: Latin almus, Crimean river name, and influence of common alma < anima. Even the anima route yields alm-, not an established undeformed anim- carrier. No admissible branch evidenced; scope limited to this name.",
+      "urls": [
+        "https://academia.gal/nomes/-/nome/Alma",
+        "https://dle.rae.es/alma"
+      ],
+      "source_revision": "e7fb56bdbdee2b94c80a15c19a9c0b7f8bb9143e",
+      "canonical_binding_applied": false
+    },
+    {
+      "query": "et11:element:ced",
+      "language": "es",
+      "word": "accesoria",
+      "archive_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+      "line": 97039,
+      "raw_sha256": "e8c8319554c57729875b42987213f135820298a5e33feb7ed5b1b0093092aa40",
+      "slot": 2,
+      "sources": [
+        {
+          "line": 13,
+          "row_sha256": "ffd52a57295a277aa60ebf502140c6cc27d2415e403a758e854f20819ee3c0b5",
+          "source": "remaining-native-batch-decisions-240",
+          "status": "insufficient_evidence",
+          "verdict": null
+        }
+      ],
+      "remaining_evidence": "Existing acceso anchor 2506 and spelling preserved, but exact independent feminine noun in device sense not verified; do not silently substitute masculine accesorio.",
+      "review_status": "insufficient_evidence",
+      "documentary_membership_supported": null,
+      "supplementary_sources": [
+        "https://dle.rae.es/accesorio"
+      ],
+      "previous_status": "insufficient_evidence",
+      "status": "technical_pending",
+      "reading": "Auxiliary tool/device",
+      "reason": "DLE accesorio 1b and DEM confirm masculine technical noun, from acceso (DLE). Existing feminine source entry cannot be independently corroborated for this sense. Propose gender/head correction to accesorio; preserve original row; do not assert independently attested feminine noun or assign a new ID.",
+      "urls": [
+        "https://dle.rae.es/accesorio",
+        "https://dem.colmex.mx/ver/accesorio"
+      ],
+      "source_revision": "e7fb56bdbdee2b94c80a15c19a9c0b7f8bb9143e",
+      "canonical_binding_applied": false
+    },
+    {
+      "query": "et11:element:pend",
+      "language": "es",
+      "word": "pindonga",
+      "archive_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+      "line": 54051,
+      "raw_sha256": "24f855335c4cc17065ef55337889e1f88eac17b958d5acc9e009f2ea2a61a2f9",
+      "slot": 0,
+      "sources": [
+        {
+          "line": 149,
+          "row_sha256": "296fad368c25bb40fe108c121d597541e376856e0cad8037d4e36c813cbb8733",
+          "source": "remaining-native-batch-decisions-240",
+          "status": "insufficient_evidence",
+          "verdict": null
+        }
+      ],
+      "remaining_evidence": "Argentine reporting independently confirms second-tier brand usage in 2019; no exact etymological link from this sense to pender is established. Do not transfer the separate woman's reading.",
+      "review_status": "insufficient_evidence",
+      "documentary_membership_supported": null,
+      "supplementary_sources": [
+        "https://www.losandes.com.ar/pindonga-y-cuchuflito-en-el-mercado-de-lacteos-las-segundas-marcas-juegan-en-primera"
+      ],
+      "previous_status": "insufficient_evidence",
+      "status": "owner_decision_requested",
+      "reading": "Second-tier brand, Argentine slang adjective",
+      "reason": "Oscar Conde, quoted in Anuario de Glotopolítica (2019), connects the brand usage to the vulgar penile sense; DLE's historical derivation pender with influence of pingo is explicitly for the woman reading. Do not propagate its exclusion; exact etymological branch for adjective remains unproved. Recommend withholding/excluding from eligible set; if the same pend route is accepted, pind- has the same deformation concern.",
+      "urls": [
+        "https://glotopolitica.com/2019/08/06/pindonga-cuchuflito-y-cadorna-cuando-la-lengua-informal-se-mete-en-la-campana/",
+        "https://dle.rae.es/pindonga",
+        "https://www.asale.org/damer/pindonga"
+      ],
+      "source_revision": "e7fb56bdbdee2b94c80a15c19a9c0b7f8bb9143e",
+      "canonical_binding_applied": false
+    },
+    {
+      "query": "et11:element:regul",
+      "language": "es",
+      "word": "reglaje",
+      "archive_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+      "line": 995796,
+      "raw_sha256": "d81c50b161a330194377b2824602a927b8ad06fc02a105b2f25ed36cea30e56c",
+      "slot": 3,
+      "sources": [
+        {
+          "line": 168,
+          "row_sha256": "f29b50e62ad224e83d9064035ab1b2cb9f54169e98f62ab104daec0b8ffb126c",
+          "source": "remaining-native-batch-decisions-240",
+          "status": "insufficient_evidence",
+          "verdict": null
+        }
+      ],
+      "remaining_evidence": "ASALE confirms criminal surveillance, but gives no etymology; the historical reglar/réglage sources concern ruling paper. Exact Costa Rican branch still unverified.",
+      "review_status": "insufficient_evidence",
+      "documentary_membership_supported": null,
+      "supplementary_sources": [
+        "https://www.asale.org/damer/reglaje",
+        "https://lalengua.es/palabra/reglaje"
+      ],
+      "previous_status": "insufficient_evidence",
+      "status": "support",
+      "reading": "Surveillance of a site before an attack",
+      "reason": "Pinned native article explicitly gives regla + -aje under a single etymology and cites DLE 2001 for the Costa Rican sense; current ASALE confirms the surveillance use in Peru and its verbal counterpart reglar. Regla is the admitted regl- carrier. Geographic disagreement retained; no independent etymological split established. Documentary support, not a canonical binding.",
+      "urls": [
+        "https://es.wiktionary.org/wiki/reglaje",
+        "https://www.asale.org/damer/reglaje",
+        "https://www.asale.org/damer/reglar",
+        "https://dle.rae.es/reglar"
+      ],
+      "source_revision": "e7fb56bdbdee2b94c80a15c19a9c0b7f8bb9143e",
+      "canonical_binding_applied": false
+    },
+    {
+      "query": "et11:element:rid",
+      "language": "es",
+      "word": "ridiculísimo",
+      "archive_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+      "line": 158747,
+      "raw_sha256": "fe7a51ce70e351480259cb9473c904bed2de2330b10bc1abacbfeb65771ccde6",
+      "slot": 0,
+      "sources": [
+        {
+          "line": 169,
+          "row_sha256": "853abd756dc903a9cadf3a0d24ee2e47d5c8a3de56f790d395ca6a372cd2294e",
+          "source": "remaining-native-batch-decisions-240",
+          "status": "insufficient_evidence",
+          "verdict": null
+        }
+      ],
+      "remaining_evidence": "DLE ridículo² (from Latin ridiculus) confirms adjective and excludes unrelated ridículo¹ < reticulus. Regular superlative preserves rid-. Archive ID 10042 is noun and cannot be used as adjective; documentary membership supported, correct adjective lexical ID still needed.",
+      "review_status": "technical_pending",
+      "documentary_membership_supported": true,
+      "supplementary_sources": [
+        "https://dle.rae.es/rid%C3%ADculo"
+      ],
+      "previous_status": "technical_pending",
+      "status": "technical_pending",
+      "reading": "Absolute superlative of ridículo",
+      "reason": "DLE ridículo² adjective < Latin ridiculus. Regular superlative is a grammatical form. Preserve the established noun ID 10042; link to adjective head only after identity resolution.",
+      "urls": [
+        "https://dle.rae.es/rid%C3%ADculo"
+      ],
+      "source_revision": "e7fb56bdbdee2b94c80a15c19a9c0b7f8bb9143e",
+      "canonical_binding_applied": false
+    },
+    {
+      "query": "et11:element:scrib",
+      "language": "es",
+      "word": "escriturario",
+      "archive_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+      "line": 81548,
+      "raw_sha256": "da230da94f39f3e2b515f22e511d920af0f5919229540ceb43c0d7585d2a896a",
+      "slot": 2,
+      "sources": [
+        {
+          "line": 180,
+          "row_sha256": "0f4de6598720e023560670a7b87d4f8438ddf96fbe8b013ff792be522c05fecd",
+          "source": "remaining-native-batch-decisions-240",
+          "status": "insufficient_evidence",
+          "verdict": null
+        }
+      ],
+      "remaining_evidence": "DLE escriturario 1b refers to escriturista; DLE escriturista 1 covers knowledge of Scripture. Calandrelli vol. 8 p. 2349 links the noun with escritura + -ario. Admitted escrit- preserved. Correct frozen adj to noun only in derived binding; exact noun ID not available.",
+      "review_status": "technical_pending",
+      "documentary_membership_supported": true,
+      "supplementary_sources": [
+        "https://dle.rae.es/escriturario",
+        "https://dle.rae.es/escriturista",
+        "https://lalengua.es/d/calandrelli/escriturario"
+      ],
+      "previous_status": "technical_pending",
+      "status": "technical_pending",
+      "reading": "Person versed in Scripture",
+      "reason": "DLE escriturario 1b is a noun referring to escriturista; its definition encompasses the relevant person. Preserve original slot and correct noun POS in derived binding. No canonical ID invented.",
+      "urls": [
+        "https://dle.rae.es/escriturario",
+        "https://dle.rae.es/escriturista"
+      ],
+      "source_revision": "e7fb56bdbdee2b94c80a15c19a9c0b7f8bb9143e",
+      "canonical_binding_applied": false
+    },
+    {
+      "query": "et11:element:scrib",
+      "language": "es",
+      "word": "escriturario",
+      "archive_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+      "line": 81548,
+      "raw_sha256": "da230da94f39f3e2b515f22e511d920af0f5919229540ceb43c0d7585d2a896a",
+      "slot": 3,
+      "sources": [
+        {
+          "line": 181,
+          "row_sha256": "5b35735f0de4084a9b9fc2c659643d32940fc660fa2c0cb9dd0ad9fe2342e5f3",
+          "source": "remaining-native-batch-decisions-240",
+          "status": "insufficient_evidence",
+          "verdict": null
+        }
+      ],
+      "remaining_evidence": "DLE escriturario 1b and escriturista 1 corroborate teaching Scripture; Calandrelli vol. 8 p. 2349 explicitly gives the teaching profession and escritura + -ario. Same admitted escrit- carrier. Correct frozen adj to noun only in derived binding; exact noun ID not available.",
+      "review_status": "technical_pending",
+      "documentary_membership_supported": true,
+      "supplementary_sources": [
+        "https://dle.rae.es/escriturario",
+        "https://dle.rae.es/escriturista",
+        "https://lalengua.es/d/calandrelli/escriturario"
+      ],
+      "previous_status": "technical_pending",
+      "status": "technical_pending",
+      "reading": "Person teaching Scripture",
+      "reason": "DLE escriturario 1b refers to escriturista, whose single definition includes knowledge or professing the teachings of Scripture. Preserve both archived slots; do not invent independent canonical senses. Noun binding pending.",
+      "urls": [
+        "https://dle.rae.es/escriturario",
+        "https://dle.rae.es/escriturista"
+      ],
+      "source_revision": "e7fb56bdbdee2b94c80a15c19a9c0b7f8bb9143e",
+      "canonical_binding_applied": false
+    },
+    {
+      "query": "et11:element:val",
+      "language": "es",
+      "word": "valisosísimo",
+      "archive_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+      "line": 528992,
+      "raw_sha256": "3b1f3396686c883b4a37fc81b268afe6047f34a2a7703657a794e454461c6c30",
+      "slot": 0,
+      "sources": [
+        {
+          "line": 229,
+          "row_sha256": "4fcadf81175da45ebcb4d87455c87ec27eb7061207247ddd5c521645bf5b7b61",
+          "source": "remaining-native-batch-decisions-240",
+          "status": "insufficient_evidence",
+          "verdict": null
+        }
+      ],
+      "remaining_evidence": "Search finds derivative mirrors of Wikcionario only. No independent witness for extra syllable; cannot normalize as valiosísimo or assign a new lexical ID.",
+      "review_status": "insufficient_evidence",
+      "documentary_membership_supported": null,
+      "supplementary_sources": [
+        "https://en.wikwik.org/valisosisimo"
+      ],
+      "previous_status": "insufficient_evidence",
+      "status": "technical_pending",
+      "reading": "Superlative of valioso",
+      "reason": "Likely duplicated syllable in the source spelling; normative productive form valiosísimo independently supported by grammatical formation and the feminine valiosísima entry. Propose correction of the derived record only, retaining the original spelling, raw locator and uncertainty; do not add a separate lexical entry or model.",
+      "urls": [
+        "https://dle.rae.es/valioso",
+        "https://es.wiktionary.org/wiki/valios%C3%ADsima"
+      ],
+      "source_revision": "e7fb56bdbdee2b94c80a15c19a9c0b7f8bb9143e",
+      "canonical_binding_applied": false
+    },
+    {
+      "query": "et11:element:ven",
+      "language": "es",
+      "word": "eventificar",
+      "archive_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+      "line": 1011335,
+      "raw_sha256": "87f8a20ba61d4894cc060dda6fdd9c6fbc20ffce811b04fe5d127c018105b622",
+      "slot": 0,
+      "sources": [
+        {
+          "line": 230,
+          "row_sha256": "4fa9b4386c80f3c2f459f1731620056028f1bf6a5327313f374a35ba0d046a68",
+          "source": "remaining-native-batch-decisions-240",
+          "status": "insufficient_evidence",
+          "verdict": null
+        }
+      ],
+      "remaining_evidence": "Pinned and live Wikcionario document evento + -ificar; no independent attestation of this exact novel lexical use found. Same-source live revision is not independent.",
+      "review_status": "insufficient_evidence",
+      "documentary_membership_supported": null,
+      "supplementary_sources": [
+        "https://es.wiktionary.org/wiki/eventificar"
+      ],
+      "previous_status": "insufficient_evidence",
+      "status": "support",
+      "reading": "Organizing excessive cultural events in residential areas",
+      "reason": "Pinned Spanish Wikcionario explicitly derives eventificar from evento + -ificar; DLE evento < Latin eventus; established vent- carrier preserved. FRAVM independently documents eventificación with the same urban concept, corroborating the derivational family but not independent use of the exact verb. Documentary support on the two membership criteria; exact verb remains a single-source attestation, no frequency assertion.",
+      "urls": [
+        "https://es.wiktionary.org/wiki/eventificar",
+        "https://dle.rae.es/evento",
+        "https://fravm.org/eventificacion-y-derecho-a-la-ciudad/"
+      ],
+      "source_revision": "e7fb56bdbdee2b94c80a15c19a9c0b7f8bb9143e",
+      "canonical_binding_applied": false
+    }
+  ]
+}
