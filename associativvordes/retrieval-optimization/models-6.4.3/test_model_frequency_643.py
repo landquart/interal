@@ -2955,8 +2955,11 @@ class DirectedFormationAndHeadFrequencyTest(unittest.TestCase):
     def test_scoped_derivations_and_single_head_frequency(self):
         from apply_stage643_directed_formation_delta import derive
         stats,models,groups=derive(HERE)
-        self.assertEqual(stats["total_bound_models"],1070)
-        self.assertEqual(stats["documented_scope_count"],1503)
+        self.assertEqual(stats["total_bound_models"],1131)
+        self.assertEqual(stats["recovered_new_bound_models"],61)
+        self.assertEqual(stats["documented_scope_count"],1603)
+        self.assertEqual(stats["recovered_formation_certificates"],100)
+        self.assertEqual(stats["recovered_native_frequency_certificates"],73)
         self.assertEqual(stats["directed_formation_certificates"],16)
         self.assertEqual(stats["single_head_frequency_certificates"],33)
         self.assertEqual(stats["archived_native_head_frequency_certificates"],27)

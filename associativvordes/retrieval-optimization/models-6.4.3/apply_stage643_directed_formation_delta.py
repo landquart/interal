@@ -18,17 +18,19 @@ from model_frequency_proof_gate import select, bounds
 PACKET="stage643-directed-formation-and-head-frequency-20261204.json"
 
 HEAD_PACKET="stage643-archived-native-head-frequency-20261204.json"
+RECOVERED_PACKET="stage643-recovered-formation-cohort-20261204.json"
+RECOVERED_FREQ="stage643-recovered-native-head-frequency-20261204.json"
 
 def archived_head_frequencies(w, reviewed, pending, used, base_packet, archived, db=None,
-                              frequency_zip=None, dictionary_zip=None):
+                              frequency_zip=None, dictionary_zip=None, packet_name=HEAD_PACKET):
     """Apply raw, native lemma observations only to a reviewed lexical head.
 
     Separate reading identity, one-head dictionary evidence, and corpus
     observations; other sources retain their previous unknown bounds.
     Works for all admitted model members, not just singleton nominees.
     """
-    p=obj(w,HEAD_PACKET)
-    if (p["schema"]!="stage643-archived-native-head-frequency/1"
+    p=obj(w,packet_name)
+    if (p["schema"] not in ("stage643-archived-native-head-frequency/1","stage643-archived-native-head-frequency/2")
         or p["base_sha256"]!=base_packet["base_sha256"]
         or p["archive_sha256"]!=base_packet["source_locks"]["Interal_locked_frequency.zip"]
         or p["dictionary_archive_sha256"]!=base_packet["source_locks"][p["dictionary_archive"]]
@@ -36,11 +38,12 @@ def archived_head_frequencies(w, reviewed, pending, used, base_packet, archived,
         or p["global_representative_certified"]):
         raise ValueError("archived head proof source lock drift")
     cfg=p["source_config"]
-    native={"native lemma unigrams","Lexique lemma field","dictionary of lexical frequencies","cleaned corpus lemma list"}
+    native={"native lemma unigrams","Lexique lemma field","dictionary of lexical frequencies","cleaned corpus lemma list","lem.tsv","native lemma list","LeXiK lemma field"}
     # These are the approved category weights, after renormalizing only
     # languages lacking categories. No word-level renormalization.
     expected={"en": {"web":(1/3,1)}, "es":{"normative":(3/7,1),"mixed":(1/7,2)},
-              "fr":{"normative":(1/3,1)}, "it":{"web":(1/2,1)}}
+              "fr":{"normative":(1/3,1),"web":(1/3,2)}, "it":{"web":(1/2,1)},
+              "de":{"normative":(1/3,2),"web":(1/3,1)},"ru":{"normative":(1/3,1),"web":(1/3,1)}}
     for s,c in cfg.items():
         wt,n=expected[s.split("/")[0]][c["category"]]
         if (len(c["sha256"])!=64 or c["lemmatization"] not in native
@@ -73,6 +76,8 @@ def archived_head_frequencies(w, reviewed, pending, used, base_packet, archived,
             or x["authority"] not in ALLOWED or x.get("owner_derivative_rank_exclusion")
             or x.get("role")=="base" or not x["documented_model"] or x.get("frequency_F") is not None):
             raise ValueError("frequency record is not a pending exact lexical head: "+i)
+        pos=r.get("POS","noun")
+        if pos not in ("noun","verb","adj","adv") or x.get("POS",pos)!=pos:raise ValueError("lexical POS mismatch")
         heads=r["head_evidence"]
         if (not heads or len({h["edition"] for h in heads})!=len(heads)
             or not any(h["exact_slots"] for h in heads)
@@ -83,7 +88,7 @@ def archived_head_frequencies(w, reviewed, pending, used, base_packet, archived,
             actual=[]
             for no,h,q in captures[lang,word]:
                 aa=q["articles"]
-                if len(aa)!=1 or aa[0]["article"]["pos"]!="noun":
+                if len(aa)!=1 or aa[0]["article"]["pos"]!=pos:
                     raise ValueError("multiple or non-noun head")
                 senses=aa[0]["article"].get("senses",[])
                 if any("form-of" in s.get("tags",[]) or s.get("form_of") or s.get("alt_of") for s in senses):
@@ -115,7 +120,73 @@ def archived_head_frequencies(w, reviewed, pending, used, base_packet, archived,
         result[i]=r["F"]
     return result
 
-def derive(w,base=None,frequency_zip=None,dictionary_zip=None):
+def recovered_formation_records(w, reviewed, triage, pending, base_packet, archived,
+                                db=None, dictionary_zip=None, historical_zip=None):
+    """Replay separately reviewed exact readings, never a spelling-to-model guess."""
+    from bind_direct_archive_formations import normal
+    p=obj(w,RECOVERED_PACKET)
+    if (p["schema"]!="stage643-recovered-formation-cohort/1" or p["base_sha256"]!=base_packet["base_sha256"]
+        or p["source_digests"]!=base_packet["source_digests"] or p["automatic_membership_changes"]
+        or p["production_changed"] or p["global_inventory_certified"]):raise ValueError("recovered cohort lock drift")
+    paths={"Interal_6.4_batch_review.zip":dictionary_zip,"Interal_6.4_final_provenance_2.zip":historical_zip}
+    if p["source_locks"]["Interal_6.4_batch_review.zip"]!=base_packet["source_locks"]["Interal_6.4_batch_review.zip"]:raise ValueError("dictionary lock drift")
+    wanted=defaultdict(set)
+    for q in p["records"]:
+        c=q["source_capture"];wanted[c["archive"],c["entry"]].add(c["line"])
+        for h in q["historical_sources"]:wanted[h["archive"],h["entry"]].add(h["record_line"])
+    actual={}
+    for name,path in paths.items():
+        if path is None:continue
+        if digest(path)!=p["source_locks"][name]:raise ValueError("recovered archive changed")
+        with zipfile.ZipFile(path) as z:
+            for (a,e),lines in wanted.items():
+                if a!=name:continue
+                with gzip.GzipFile(fileobj=z.open(e)) as f:
+                    for no,line in enumerate(f,1):
+                        if no in lines:actual[a,e,no]=(sha256(line.rstrip(b"\n")).hexdigest(),json.loads(line))
+    def source(c,no):
+        if (c["archive_sha256"]!=p["source_locks"][c["archive"]] or no<=0 or c["original_line"]<=0
+            or len(c["record_sha256"])!=64 or len(c["raw_sha256"])!=64 or not c["etymology"]):raise ValueError("invalid recovered locator")
+        if paths[c["archive"]] is None:return None
+        h,d=actual[c["archive"],c["entry"],no]
+        if h!=c["record_sha256"] or d["edition"]!=c["edition"]:raise ValueError("recovered record changed")
+        return d
+    def prose(a):
+        v=a.get("etymology_text",a.get("etymology_texts",[]));return " ".join(v) if isinstance(v,list) else v
+    added={}
+    for q in p["records"]:
+        i=q["scope"];g,t=triage[i];c=q["source_capture"]
+        if (i in reviewed or i not in pending or (g["family"],g["language"],t["word"],g["archival_group"])!=(q["family"],q["language"],q["word"],q["old_model"])
+            or pending[i]["old_model"]!=q["old_model"] or q["base_status"] not in ("derivative_working_only","owner_scope_retained")
+            or q["source_status"]!="confirmed" or q["authority"]!=("prior_owner_working_scope" if q["base_status"]=="owner_scope_retained" else "exact_confirmed_archive_scope")
+            or q["role"]=="base" or q["membership_changed"] or q["frequency_transferred"] or not q["development_only"] or q["frequency_F"] is not None
+            or not q["decision_reason"] or not q["documented_first_component"]):raise ValueError("recovered scope not admitted: "+i)
+        prefix="stage643:model:"+q["family"].split(":")[-1]+":"+q["language"]+":"
+        if not q["documented_model"].startswith(prefix):raise ValueError("wrong model namespace")
+        if q["donor_scope"] is not None:
+            d=reviewed[q["donor_scope"]]
+            if (d["family"]!=q["family"] or d["authority"] not in ALLOWED or d.get("role")=="base" or d.get("owner_derivative_rank_exclusion")
+                or d["documented_model"].split(":",4)[-1]!=q["documented_model"].split(":",4)[-1] or d["documented_first_component"]!=q["documented_first_component"]):raise ValueError("historical donor mismatch")
+        if c["POS"]!=q["POS"] or normal(q["gloss"]) not in {normal(s) for s in c["glosses"]}:raise ValueError("recovered gloss drift")
+        d=source(c,c["line"])
+        if d is not None:
+            if (d["language"],d["word"])!=(q["language"],q["word"]):raise ValueError("recovered native identity drift")
+            aa=[dict(article=d["raw_article"],raw_sha256=d["raw_sha256"],line=d["line"])] if "raw_article" in d else d["articles"]
+            aa=[x["article"] for x in aa if x["raw_sha256"]==c["raw_sha256"] and x["line"]==c["original_line"]]
+            if len(aa)!=1:raise ValueError("recovered article locator ambiguous")
+            a=aa[0];sense=a["senses"][c["slot"]]
+            if (a["pos"]!=q["POS"] or sense.get("glosses",[])!=c["glosses"] or sense.get("form_of") or sense.get("alt_of") or prose(a)!=c["etymology"]):raise ValueError("recovered native reading changed")
+        for h in q["historical_sources"]:
+            d=source(h,h["record_line"])
+            if d is not None:
+                a=d["article"]
+                if (d["raw_sha256"]!=h["raw_sha256"] or d["line"]!=h["original_line"] or a["word"]!=h["word"] or a["pos"]!=h["pos"] or prose(a)!=h["etymology"] or [s.get("glosses",[]) for s in a.get("senses",[])]!=h["glosses"]):raise ValueError("historical article drift")
+        bounds([0,q["spelling_upper_F"]])
+        if db is not None and not math.isclose(cap_from_base(archived(db,q,q["old_model"])),q["spelling_upper_F"],abs_tol=1e-9,rel_tol=1e-12):raise ValueError("recovered cap drift")
+        x={**q,"evidence_lane":"recovered_exact_native_formation_cohort"};reviewed[i]=added[i]=x
+    return added
+
+def derive(w,base=None,frequency_zip=None,dictionary_zip=None,historical_zip=None):
     stats,models,groups=previous(w,base)
     p=obj(w,PACKET);ledger=obj(w,LEDGER);pins=ledger["source_digests"]
     if p["base_sha256"]!=ledger["base_sha256"] or p["source_digests"]!=pins or p["production_changed"] or p["global_representative_certified"]:raise ValueError("input lock drift")
@@ -175,6 +246,9 @@ def derive(w,base=None,frequency_zip=None,dictionary_zip=None):
                 if hi<exact-1e-10 or hi>exact+1e-8:raise ValueError("spelling cap drift")
             x={**q,"documented_model":d["documented_model"],"documented_first_component":d["documented_first_component"],"authority":"prior_owner_working_scope" if q["base_status"]=="owner_scope_retained" else "exact_confirmed_archive_scope","frequency_F":None,"evidence_lane":"directed_formation_and_head_frequency_delta"}
             reviewed[i]=new[i]=x;affected.add(x["documented_model"])
+        directed_count=len(new)
+        recovered=recovered_formation_records(w,reviewed,triage,pending,p,archived,db,dictionary_zip,historical_zip)
+        new.update(recovered);affected.update(x["documented_model"] for x in recovered.values())
         for n in p["frequency_records"]:
             k=n["model"];i=n["scope"];r=bymodel[k];q=r.get("conditional_representative");x=reviewed[i]
             if not q or r["working_representative"] or i in fq or i not in freqpending or q["F"] is not None or any(n[z]!=q[z] for z in ("scope","lexeme","sense","word","first_component")):raise ValueError("not a current unresolved singleton")
@@ -193,6 +267,8 @@ def derive(w,base=None,frequency_zip=None,dictionary_zip=None):
                          p,archived,db,frequency_zip,dictionary_zip)
         fq.update(archived_fq)
         affected.update(reviewed[i]["documented_model"] for i in archived_fq)
+        recovered_fq=archived_head_frequencies(w,reviewed,freqpending|new.keys(),basefreq.keys()|fq.keys(),p,archived,db,frequency_zip,dictionary_zip,RECOVERED_FREQ)
+        fq.update(recovered_fq);affected.update(reviewed[i]["documented_model"] for i in recovered_fq)
     finally:
         if db is not None:db.close()
     basefreq.update(fq)
@@ -200,6 +276,10 @@ def derive(w,base=None,frequency_zip=None,dictionary_zip=None):
     for x in reviewed.values():
         k=x.get("documented_model")
         if k in affected and x["authority"] in ALLOWED and not x.get("owner_derivative_rank_exclusion") and x.get("role")!="base":rows[k].append(x)
+    new_models=sorted(affected-bymodel.keys());models=list(models)
+    for k in new_models:
+        x=rows[k][0]
+        models.append(dict(model=k,family=x["family"],language=x["language"],archived_pool_ids=[],archived_scopes_retained=[],new_documented_scopes=[],working_representative=None,conditional_representative=None,status="unresolved_documented_frequency_or_membership",global_representative_certified=False))
     out=[];changed=[];removed=0;added=0
     for r in models:
         k=r["model"]
@@ -240,7 +320,7 @@ def derive(w,base=None,frequency_zip=None,dictionary_zip=None):
             g={**g,"scopes_awaiting_current_formative_proof":forms,"scopes_awaiting_typed_frequency_proof":freq,"counts":{**g["counts"],"without_first_model":len(forms),"with_first_model_no_exact_F":len(freq)},"model_keys":sorted(set(g["model_keys"])|{new[i]["documented_model"] for i in add}),"first_actual_blocker":status,"priority_bounds_and_outside_counts_are_frozen_baseline":True}
         outgroups.append(g)
     if seen!=new.keys() or applied!=fq.keys() or len(out)!=len(models) or len(outgroups)!=4362 or sum(g["counts"]["total_retained"] for g in outgroups)!=8224:raise ValueError("scope loss")
-    result={**stats,"documented_scope_count":stats["documented_scope_count"]+len(new),"directed_formation_certificates":len(new),"single_head_frequency_certificates":singleton_count,"archived_native_head_frequency_certificates":len(archived_fq),"newly_selected_working_representatives":added,"withdrawn_working_representatives":removed,"working_representatives":sum(bool(r.get("working_representative")) for r in out),"conditional_representatives":sum(bool(r.get("conditional_representative")) for r in out),"unselected":sum(not r.get("working_representative") for r in out),"without_even_conditional_candidate":sum(not r.get("working_representative") and not r.get("conditional_representative") for r in out),"first_blocker_counts":dict(Counter(g["first_actual_blocker"] for g in outgroups)),"global_representatives_certified":0,"production_changed":False}
+    result={**stats,"documented_scope_count":stats["documented_scope_count"]+len(new),"directed_formation_certificates":directed_count,"recovered_formation_certificates":len(recovered),"recovered_native_frequency_certificates":len(recovered_fq),"recovered_new_bound_models":len(new_models),"total_bound_models":len(models),"new_bound_models":len(models)-stats["existing_bound_models"],"single_head_frequency_certificates":singleton_count,"archived_native_head_frequency_certificates":len(archived_fq),"newly_selected_working_representatives":added,"withdrawn_working_representatives":removed,"working_representatives":sum(bool(r.get("working_representative")) for r in out),"conditional_representatives":sum(bool(r.get("conditional_representative")) for r in out),"unselected":sum(not r.get("working_representative") for r in out),"without_even_conditional_candidate":sum(not r.get("working_representative") and not r.get("conditional_representative") for r in out),"first_blocker_counts":dict(Counter(g["first_actual_blocker"] for g in outgroups)),"global_representatives_certified":0,"production_changed":False}
     rawcaps=development_caps(w,base)
     rankcaps={**rawcaps,**{i:min(rawcaps.get(i,100),v) for i,v in priorcaps.items()}}
     out,extra_rank,incompatible=refine_documented_rank(w,out,reviewed,basefreq,rankcaps)
@@ -430,8 +510,8 @@ def current_competition_report(w,models,reviewed,frequencies,caps,base=None):
     if len(records)!=len(models) or len({x["model"] for x in records})!=len(models):raise ValueError("current frontier census mismatch")
     return records
 
-def materialize(w,out,base=None,frequency_zip=None,dictionary_zip=None):
-    stats,models,groups=derive(w,base,frequency_zip,dictionary_zip);out.mkdir(parents=True,exist_ok=True)
+def materialize(w,out,base=None,frequency_zip=None,dictionary_zip=None,historical_zip=None):
+    stats,models,groups=derive(w,base,frequency_zip,dictionary_zip,historical_zip);out.mkdir(parents=True,exist_ok=True)
     for name,rows in (("working-model-registry",models),("archived-group-blockers",groups)):
         data="".join(json.dumps(q,ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\n" for q in rows).encode()
         target=out/(name+".jsonl.gz");tmp=target.with_suffix(".partial");tmp.write_bytes(gzip.compress(data,mtime=0));tmp.replace(target)
@@ -440,6 +520,6 @@ def materialize(w,out,base=None,frequency_zip=None,dictionary_zip=None):
     return stats
 if __name__=="__main__":
     import argparse
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--base",type=Path);parser.add_argument("--frequency-zip",type=Path);parser.add_argument("--dictionary-zip",type=Path);parser.add_argument("--out",type=Path)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--base",type=Path);parser.add_argument("--frequency-zip",type=Path);parser.add_argument("--dictionary-zip",type=Path);parser.add_argument("--historical-zip",type=Path);parser.add_argument("--out",type=Path)
     a=parser.parse_args();w=Path(__file__).parent
-    print(json.dumps(materialize(w,a.out,a.base,a.frequency_zip,a.dictionary_zip) if a.out else derive(w,a.base,a.frequency_zip,a.dictionary_zip)[0],sort_keys=True))
+    print(json.dumps(materialize(w,a.out,a.base,a.frequency_zip,a.dictionary_zip,a.historical_zip) if a.out else derive(w,a.base,a.frequency_zip,a.dictionary_zip,a.historical_zip)[0],sort_keys=True))
