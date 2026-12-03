@@ -453,6 +453,7 @@ def run(work,base,member):
           ("mlw-agenda-exact-lexical-noun-branches.jsonl.gz","mlw-agenda-exact-lexical-noun-branches-receipt.json"),
           ("mlw-exact-medieval-recipient-branches.jsonl.gz","mlw-exact-medieval-recipient-branches-receipt.json"),
           ("georges1913-exact-recipient-branches.jsonl.gz","georges1913-exact-recipient-branches-receipt.json"),
+          ("priority-located-formation-paths.jsonl.gz","priority-located-formation-paths-receipt.json"),
           ("anglo-norman-falconry-exact-branches.jsonl.gz","anglo-norman-falconry-exact-branches-receipt.json"),
           ("anglo-norman-vesture-exact-neutral-branches.jsonl.gz","anglo-norman-vesture-exact-neutral-branches-receipt.json"),
           ("gaffiot1934-exact-recipient-branches.jsonl.gz","gaffiot1934-exact-recipient-branches-receipt.json"),

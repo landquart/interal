@@ -107,7 +107,7 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(interval_state(None,3),"unbounded_or_no_positive_incumbent")
         self.assertEqual(interval_state(2.999,3),"strictly_below_a_verified_leader_floor")
         p=json.loads((HERE/"stage643-interval-first-competitive-worklist-receipt.json").read_text())
-        self.assertEqual(p["archival_model_scope_pairs_without_point_frequency_already_strictly_lower"],1607)
+        self.assertEqual(p["archival_model_scope_pairs_without_point_frequency_already_strictly_lower"],1606)
         self.assertTrue(p["no_global_model_pool_attestation"])
         q=json.loads((HERE/"stage643-blank-independent-annotator-packet-receipt.json").read_text())
         self.assertFalse(q["score_or_official_evaluation_permission_granted"])
@@ -975,8 +975,8 @@ class ModelProof(unittest.TestCase):
         b=json.loads((HERE/"expanded-documentary-model-search-receipt.json").read_text())
         c=json.loads((HERE/"expanded-outside-model-neighbor-spelling-bounds-receipt.json").read_text())
         self.assertEqual((a["fixed_language_editions"],a["candidates"]),(6,1799))
-        self.assertEqual(b["discovery_by_gate"]["only_in_recursive_or_classical_alias_scan"],730)
-        self.assertEqual((b["all_explicit_discovery_routes"],c["outside_archival_candidate_rows"]),(1961,1623))
+        self.assertEqual(b["discovery_by_gate"]["only_in_recursive_or_classical_alias_scan"],726)
+        self.assertEqual((b["all_explicit_discovery_routes"],c["outside_archival_candidate_rows"]),(1963,1624))
         self.assertEqual(c["frequency_sources_reconciled"],23)
         self.assertTrue(a["unannotated_routes_still_open"])
         self.assertEqual((b["model_pools_closed"],c["final_representatives"]),(0,0))
@@ -1318,7 +1318,7 @@ class ModelProof(unittest.TestCase):
         q=json.loads((HERE/"stage643-exclusive-outstanding-evidence-receipt.json").read_text())
         r=q["mutually_exclusive_first_blocker_counts"]
         self.assertEqual(sum(r.values()),4362)
-        self.assertEqual((r["earliest_model_documentation_needed"],r["original_lexeme_frequency_unresolved"]),(2869,179))
+        self.assertEqual((r["earliest_model_documentation_needed"],r["original_lexeme_frequency_unresolved"]),(2866,182))
         self.assertTrue(q["counts_descriptive_not_independent_quality_or_final_closure"])
     def test_shared_old_branch_never_treats_comparison_as_the_first_ancestor(self):
         v=json.loads((HERE/"verified-shared-classical-model-paths-receipt.json").read_text())
@@ -1548,7 +1548,7 @@ class ModelProof(unittest.TestCase):
         r=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
-        self.assertEqual(r["documentary_model_keys_examined"],975)
+        self.assertEqual(r["documentary_model_keys_examined"],977)
         self.assertEqual(r["positive_floor_groups"],758)
         self.assertGreaterEqual(r["bounded_out_scope_model_pairs"],151)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
@@ -1791,7 +1791,7 @@ class ModelProof(unittest.TestCase):
         a=json.loads((HERE/"cross-source-model-frontier-ranking-receipt.json").read_text())
         b=gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes())
         self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
-        self.assertEqual(a["models_screened"],975)
+        self.assertEqual(a["models_screened"],977)
         self.assertEqual(a["state_counts"]["archive_unique_external_competitor_open"],3)
         self.assertEqual(a["state_counts"]["archive_unique_finite_outside_clear_global_inventory_open"],11)
         p={x["model"]:x for x in map(json.loads,b.splitlines())}
@@ -2349,6 +2349,30 @@ class ModelProof(unittest.TestCase):
         t=json.loads((HERE/"stage643-panarium-registry-extension-working-transition.json").read_text())
         self.assertEqual(t["archive_development_groups_relinked"],2)
         self.assertEqual(t["normative_memberships_created"],0)
+
+    def test_earliest_blockers_include_exact_triage_not_manual_acceptance(self):
+        n="stage643-earliest-formation-blocker-source-triage"
+        b=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())
+        q=json.loads((HERE/(n+"-receipt.json")).read_text())
+        self.assertEqual(sha256(b).hexdigest(),q["output_sha256"])
+        data=list(map(json.loads,b.splitlines()))
+        self.assertEqual(sum(q["group_counts_by_most_difficult_required_check"].values()),q["first_formation_groups_total"])
+        self.assertEqual(sum(len(g["pending_development_readings"]) for g in data),q["development_scopes_triaged"])
+        self.assertTrue(all(g["hypotheses_only"] for g in data))
+        self.assertFalse(q["protected_validation_labels_accessed"] or q["closure_claims"] or q["normative_changes"])
+
+    def test_priority_formation_paths_end_no_frequencies_or_representatives(self):
+        n="priority-located-formation-paths"
+        b=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())
+        q=json.loads((HERE/(n+"-receipt.json")).read_text())
+        self.assertEqual(sha256(b).hexdigest(),q["output_sha256"])
+        data=list(map(json.loads,b.splitlines()))
+        self.assertEqual({(g["language"],g["first_component"]) for g in data},
+            {("de","pro-"),("en","pro-"),("it","pro-"),("fr","-iv")})
+        self.assertTrue(q["shared_clam_early_source_pairs_checked_once"])
+        t=json.loads((HERE/"stage643-priority-located-formation-paths-transition.json").read_text())
+        self.assertEqual((t["new_exact_formations"],t["from_first_formation_blocker_to_frequency_only"],t["newly_finalized_representatives"]),(4,3,0))
+        self.assertEqual(t["after"]["scopes_with_exact_lexical_frequency"],t["before"]["scopes_with_exact_lexical_frequency"])
 
     def test_stage11_registry_extension_preserves_authority_boundaries(self):
         name="stage643-development-registry-extension-rebind-queue"

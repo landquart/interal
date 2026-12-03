@@ -23,6 +23,7 @@ def run(before,after,lanes,out):
     if len(set(lanes))!=len(lanes) or not lanes:
         raise ValueError("a nonempty set of distinct cohorts is required")
     planned={};sources={}
+    pending_group={i:k for k,g in old.items() for i in g["scopes_awaiting_current_formative_proof"]}
     for lane in lanes:
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]+",lane):raise ValueError("invalid cohort name")
         rec=lane+"-receipt.json"
@@ -31,8 +32,15 @@ def run(before,after,lanes,out):
         sources[lane]=r["output_sha256"]
         if not rows: raise ValueError("empty evidence cohort")
         for q in rows:
-            i,m=q["archive_id"],q["previous_single_formative_blocker_group"]
-            if i in planned or not q["membership_unchanged"] or q["frequency_transferred"] or q["production_changed"]:
+            i=q["archive_id"]
+            if lane=="priority-located-formation-paths":
+                m=pending_group[i]
+                permitted=(q["no_membership_or_frequency_transferred"] and
+                           r["new_memberships"]==r["frequencies_transferred"]==0)
+            else:
+                m=q["previous_single_formative_blocker_group"]
+                permitted=q["membership_unchanged"] and not q["frequency_transferred"]
+            if i in planned or not permitted or q["production_changed"]:
                 raise ValueError(("overlapping or unauthorized formation-only proof",i))
             planned[i]=(m,q["stable_model"])
     n="integrated-model-scope-evidence"
