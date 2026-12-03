@@ -41,6 +41,9 @@ def run(w,repo):
     it_sub=q("italian-subtitle-exact-plural-noun-frequency-receipt.json")
     fr_full=q("fr-tlfi-audited-exact-formation-cues.full-receipt.json")
     it_context=q("italian-2018-validated-context-frequency-lanes-receipt.json")
+    gb=q("bnc-original-document-lexical-floors-receipt.json")
+    gx=q("expanded-documentary-model-search-receipt.json")
+    gx_f=q("expanded-outside-model-neighbor-spelling-bounds-receipt.json")
     h=q("hermit-lookup-final-filter-provenance-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
@@ -100,6 +103,12 @@ def run(w,repo):
      "fr_fully_screened_exact_public_history_slots":fr_full["full_current_head_cue_scan"],
      "italian_2018_full_title_context_frequency_floors":it_context["scoped_Italian_lexeme_frequency_floors"],
      "new_spanish_historical_nutritivo_scope":es_hist["proven_scopes"],
+     "bnc_English_exact_document_lexical_frequency_floors":gb["english_lexeme_lower_bounds"],
+     "bnc_exact_original_lexical_bags":gb["exact_document_lexical_bags"],
+     "all_direct_and_recursive_documentary_word_routes":gx["all_explicit_discovery_routes"],
+     "native_or_classical_graph_only_routes":gx["discovery_by_gate"]["only_in_recursive_or_classical_alias_scan"],
+     "all_observed_outside_candidate_routes_with_spelling_bound":gx_f["outside_archival_candidate_rows"],
+     "outside_routes_proven_noncompetitive_for_current_model_floor":gx_f["strict_noncompetitive_leads"],
      "production_changed":False,"globally_certified_representatives":audit["globally_certified_representatives"],
      "formal_acceptance":{
        "archive_retention":audit["scope_retention_audit"],

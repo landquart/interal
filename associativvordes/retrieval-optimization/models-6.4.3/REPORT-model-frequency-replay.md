@@ -1067,3 +1067,28 @@ share their respective earlier lexical pivots. *Saline* was not
 attached to the distinct Latin noun *salinae* just because that noun
 appears in a source with related words. *Auditory* remains reserved
 for an explicit determination of its first formation.
+
+### Recursive dictionary search and BNC document-level lower bounds
+
+Reverse lookup now follows transitive explicit dictionary routes in all
+six byte-pinned editions, through all reachable annotated nodes. A
+Latin orthographic comparison alias admits leads (never normative
+memberships), but exact donor tokens and source line digests are kept.
+Direct and transitive output unite in 597 model/word/POS routes, 146
+not observed in the one-step search. All 23 approved frequency
+sources bound the 524 nonarchival candidate routes. Routes without a
+readable source or with incomplete etymological annotations prevent
+asserting general completeness beyond this finite explicit graph.
+
+In the deposited BNC, pair matches require independent control
+fingerprints rather than similar document length. 3,270 of 4,049 had
+unique control fingerprints; 674 agreed for every present control.
+None had an identical unprocessed word multiset. A documented four-word
+legacy metadata quarantine (amp, apos, doc, quot; none a target) then
+gave 42 document pairs matching every remaining lexical word count.
+Only these aligned documents and exact approved preimage spellings
+supply positive noun/adjective lower bounds for six specified English
+lexemes. Some floors are very small. The remaining corpus and individual
+senses are unallocated. The 196 archival lexical-F intervals were
+verified against the independent Decimal implementation, with no
+numeric discrepancies.

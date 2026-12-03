@@ -50,6 +50,31 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(v["scoped_results"]["published_total_only_without_identical_contributor_counts"],15)
         self.assertEqual(v["new_lexical_allocations"],0)
         self.assertTrue(all(not q["per_literal_original_form_match"] and not q["xml_lexical_frequency_transferred"] for q in map(json.loads,raw.splitlines())))
+    def test_BNC_exact_document_evidence_is_a_floor_not_the_aggregate(self):
+        c=json.loads((HERE/"bnc-exact-independent-document-control-links-receipt.json").read_text())
+        d=json.loads((HERE/"bnc-all-word-identical-document-controls-receipt.json").read_text())
+        r=json.loads((HERE/"bnc-all-lexical-word-identical-document-controls-receipt.json").read_text())
+        self.assertEqual((c["checked_Oxford_XML_documents"],c["unique_candidate_document_fingerprints"]),(4049,3270))
+        self.assertEqual((d["complete_multiset_matches"],r["complete_multiset_matches"]),(0,42))
+        self.assertEqual(r["quarantined_literal_words"],["amp","apos","doc","quot"])
+        x=gzip.decompress((HERE/"bnc-original-document-lexical-floors.jsonl.gz").read_bytes())
+        q=json.loads((HERE/"bnc-original-document-lexical-floors-receipt.json").read_text())
+        self.assertEqual(sha256(x).hexdigest(),q["output_sha256"])
+        rows={a["word"]:a for a in map(json.loads,x.splitlines())}
+        self.assertEqual(len(rows),6)
+        self.assertEqual(rows["extension"]["bnc_independent_grammar_lower_typed_count"],4)
+        self.assertTrue(all(0<a["F"][0]<a["F"][1] for a in rows.values()))
+        self.assertTrue(all(not a["sense_frequency_assigned"] and not a["full_source_frequency_assigned"] for a in rows.values()))
+    def test_recursive_frontier_is_complete_only_for_annotated_edges(self):
+        a=json.loads((HERE/"transitive-documented-model-neighbors-receipt.json").read_text())
+        b=json.loads((HERE/"expanded-documentary-model-search-receipt.json").read_text())
+        c=json.loads((HERE/"expanded-outside-model-neighbor-spelling-bounds-receipt.json").read_text())
+        self.assertEqual((a["fixed_language_editions"],a["candidates"]),(6,569))
+        self.assertEqual(b["discovery_by_gate"]["only_in_recursive_or_classical_alias_scan"],146)
+        self.assertEqual((b["all_explicit_discovery_routes"],c["outside_archival_candidate_rows"]),(597,524))
+        self.assertEqual(c["frequency_sources_reconciled"],23)
+        self.assertTrue(a["unannotated_routes_still_open"])
+        self.assertEqual((b["model_pools_closed"],c["final_representatives"]),(0,0))
     def test_late_equivalence_not_first_model(self):
         self.assertEqual(current_template_status("From Late Latin flexibilitas. Equivalent to flex + -ibility.",True,False),
                          "modern_reanalysis_needs_historical_branch")
@@ -229,7 +254,7 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(h["documented_first_component_scopes"],13)
         self.assertEqual(h["final_representatives"],0)
         t=json.loads((HERE/"independent-actual-frequency-receipt.json").read_text())
-        self.assertEqual(t["scopes"],190)
+        self.assertEqual(t["scopes"],196)
         self.assertEqual(t["mismatches"],0)
         m=json.loads((HERE/"exact-legacy-model-topology-receipt.json").read_text())
         self.assertEqual(m["observed_conflicts"],8)
@@ -250,7 +275,7 @@ class ModelProof(unittest.TestCase):
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
         self.assertEqual(r["documentary_model_keys_examined"],229)
-        self.assertEqual(r["positive_floor_groups"],154)
+        self.assertEqual(r["positive_floor_groups"],159)
         self.assertGreaterEqual(r["bounded_out_scope_model_pairs"],151)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
 
@@ -944,7 +969,7 @@ class ModelProof(unittest.TestCase):
     def test_current_readiness_separates_archival_replay_from_formal_acceptance(self):
         r=json.loads((HERE/"stage643-current-acceptance-readiness.json").read_text())
         self.assertEqual(r["available_archive_groups_reviewed"],4362)
-        self.assertEqual(r["actual_archival_lexical_F_scopes"],190)
+        self.assertEqual(r["actual_archival_lexical_F_scopes"],196)
         self.assertEqual(r["experimentally_scoped_outside_adverbs_separate"],2)
         self.assertEqual(r["experimentally_scoped_outside_lexical_entries_total"],8)
         self.assertEqual(r["globally_certified_representatives"],0)

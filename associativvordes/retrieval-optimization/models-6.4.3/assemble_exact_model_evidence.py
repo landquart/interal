@@ -25,6 +25,7 @@ BOUND_LANES=(
  ("it-treccani-priority-typed-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("italian-subtitle-exact-plural-noun-frequency.jsonl.gz","scope","lexeme","sense","first_component"),
  ("italian-2018-validated-context-frequency-lanes.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("bnc-original-document-lexical-floors.jsonl.gz","scope","lexeme","sense","first_component"),
 )
 
 # Language-specific documentary controls, not suffix extraction rules.
@@ -80,6 +81,11 @@ def run(work,base,member):
     old=read_rows(work,"archival-model-scopes-4362.jsonl.gz")
     for settings in BOUND_LANES:
         name,scope,lid,sid,first=settings
+        if name=="bnc-original-document-lexical-floors.jsonl.gz":
+            bnc_check=json.loads((work/"bnc-original-document-lexical-floors-receipt.json").read_text())
+            bnc_raw=gzip.decompress((work/name).read_bytes())
+            if sha256(bnc_raw).hexdigest()!=bnc_check["output_sha256"]:
+                raise ValueError("document-level BNC evidence changed")
         for x in read_rows(work,name):
             i=x[scope]; a=archive[i]
             if x["F"] is None:continue

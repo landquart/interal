@@ -18,8 +18,10 @@ def get(work,name):
 def run(work):
     r=get(work,"model-frequency-frontier-priorities-receipt.json")
     a=read(work,"model-frequency-frontier-priorities.jsonl.gz",r["output_sha256"])
-    outside_r=get(work,"outside-model-neighbor-spelling-bounds-receipt.json")
-    b=read(work,"outside-model-neighbor-spelling-bounds.jsonl.gz",outside_r["output_sha256"])
+    outside_label="expanded-outside-model-neighbor-spelling-bounds"
+    if not (work/(outside_label+"-receipt.json")).exists():outside_label="outside-model-neighbor-spelling-bounds"
+    outside_r=get(work,outside_label+"-receipt.json")
+    b=read(work,outside_label+".jsonl.gz",outside_r["output_sha256"])
     sh=get(work,"es-documented-competitive-horizons-receipt.json")
     extra=read(work,"es-documented-competitive-horizons.jsonl.gz",sh["output_sha256"])
     literal=get(work,"es-valorar-new-competitor-proof.json")
