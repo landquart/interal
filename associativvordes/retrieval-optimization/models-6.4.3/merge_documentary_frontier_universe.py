@@ -1,6 +1,6 @@
 """Union direct and transitive exact-source routes before comparing observed competitors."""
 from argparse import ArgumentParser
-from collections import Counter,defaultdict
+from collections import Counter
 from pathlib import Path
 from hashlib import sha256
 import gzip,json
@@ -18,15 +18,12 @@ def run(w,base,member,direct):
     ts,tp=locked(w,"transitive-documented-model-neighbors")
     bound=list(map(json.loads,gzip.decompress((w/"integrated-reviewed-bindings.jsonl.gz").read_bytes()).splitlines()))
     families={x["documented_model"]:x["family"] for x in bound if x["documented_model"]}
-    routes=defaultdict(set)
-    with sql(base) as db,sql(member) as over:
-        for f,l,wrd in db.execute("SELECT family,language,word FROM archival_diagnostic"):
-            routes[f,l,norm(wrd)].add("archive")
-        for f,l,wrd in db.execute("SELECT query,language,word FROM proposal"):
-            routes[f.replace(":element:",":family:"),l,norm(wrd)].add("previous_proposal")
-        for f,l,wrd in over.execute("SELECT query,language,word FROM added_search_pair"):
-            routes[f.replace(":element:",":family:"),l,norm(wrd)].add("new_proposal")
+    from saved_documentary_route_lookup import collect_saved_routes
     idx={(x["model"],x["word"],x["pos"]):x for x in ds}
+    needed={(families[x["model"]],x["language"],norm(x["word"])) for x in ts
+            if (x["model"],x["word"],x["pos"]) not in idx}
+    with sql(base) as db,sql(member) as over:
+        routes=collect_saved_routes(db,over,needed,global_tag=True)
     states=Counter()
     for r in ts:
         k=r["model"],r["word"],r["pos"]; f=families[r["model"]]; l=r["language"]

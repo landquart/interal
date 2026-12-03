@@ -3,6 +3,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import unittest
+from test_saved_documentary_route_lookup import RouteLookupProof
 from inventory_model_frequency_scopes import rank_bounds
 from model_frequency_proof_gate import current_template_status,select
 from recover_sharoff_ru_pos_strata import SOURCES,allocate,rounded_ipm
@@ -477,6 +478,35 @@ class ModelProof(unittest.TestCase):
         t=json.loads((HERE/"stage643-vivarium-whole-group-transition.json").read_text())
         self.assertEqual((t["from_first_formation_blocker_to_frequency_only"],t["newly_finalized_representatives"]),(5,0))
         self.assertEqual(t["before"]["scopes_with_exact_lexical_frequency"],t["after"]["scopes_with_exact_lexical_frequency"])
+
+    def test_classical_batch_queue_reports_potential_not_proof(self):
+        co="stage643-classical-donor-review-batches"
+        b=gzip.decompress((HERE/(co+".jsonl.gz")).read_bytes())
+        rec=json.loads((HERE/(co+"-receipt.json")).read_text())
+        self.assertEqual(sha256(b).hexdigest(),rec["output_sha256"])
+        x=list(map(json.loads,b.splitlines()))
+        self.assertEqual(len(x),rec["available_candidate_clusters"])
+        self.assertEqual(len({r["scope"] for q in x for r in q["scopes"]}),rec["distinct_candidate_scopes"])
+        self.assertGreater(rec["clusters_covering_multiple_pending_group_blockers"],0)
+        self.assertTrue(all(q["direct_publisher_reading_still_required"] and not any(q[k] for k in (
+            "approved_membership_changes","established_formations","established_frequencies")) for q in x))
+        blocker="stage643-exclusive-outstanding-evidence"
+        rec2=json.loads((HERE/(blocker+"-receipt.json")).read_text())
+        self.assertEqual(rec["source_blocker_file"],rec2["output_sha256"])
+        pool={g["old_model"]:set(g["scopes_awaiting_current_formative_proof"])
+              for g in map(json.loads,gzip.decompress((HERE/(blocker+".jsonl.gz")).read_bytes()).splitlines())}
+        for q in x:
+            for k in q["groups_with_all_missing_slots_in_this_batch"]:
+                self.assertEqual({r["scope"] for r in q["scopes"] if r["old_model"]==k},pool[k])
+
+    def test_warm_indexed_route_replay_is_a_paired_performance_receipt(self):
+        r=json.loads((HERE/"stage643-indexed-documentary-route-replay-parity.json").read_text())
+        self.assertEqual(r["full_saved_proposal_rows"],5466255)
+        self.assertEqual(r["previous_full_saved_proposal_passes_per_replay"],2)
+        self.assertEqual(r["regenerated_outputs_byte_identical"],len(r["regenerated_outputs_sha256"]))
+        self.assertGreaterEqual(r["regenerated_outputs_byte_identical"],29)
+        self.assertEqual((r["frequency_values_changed"],r["archival_scope_ids_changed"]),(0,0))
+        self.assertFalse(r["production_changed"] or r["global_ranking_attested"])
 
     def test_vivifico_life_branch_remains_distinct_from_mortifico(self):
         co="vivifico-life-compound-recipient-branches"

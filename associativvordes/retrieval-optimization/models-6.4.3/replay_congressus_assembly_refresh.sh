@@ -27,7 +27,7 @@ for f in integrated-reviewed-bindings.jsonl.gz integrated-model-scope-evidence-r
     ln -s "$ROOT/$f" "$U/"
 done
 ln -s "$ROOT/integrated-reviewed-bindings.jsonl.gz" "$D/"
-python scan_all_documented_model_neighbors.py --work "$D" --base "$B" --overlay "$M" --editions "$ED" --adjacency-cache "$A"
+python scan_all_documented_model_neighbors_indexed.py --work "$D" --base "$B" --overlay "$M" --editions "$ED" --adjacency-cache "$A"
 python merge_documentary_frontier_universe.py --work "$U" --base "$B" --member "$M" --direct "$D"
 python bound_reverse_documentary_neighbors.py --work "$U" --repo "$P" --spelling-cache "$C"
 for s in .jsonl.gz -receipt.json; do
@@ -43,3 +43,5 @@ python compile_strict_rank_evidence_worklist.py --work .
 python inventory_stage643_exact_remaining_work.py --work .
 python audit_model_index_acceptance_status.py --work . --base "$B" --member "$M" --repo "$(dirname "$P")"
 python compile_stage643_acceptance_readiness.py --work . --repo "$(dirname "$P")"
+# Prioritize batches whose exact scopes can share one source review. Hints never assign a model.
+python compile_classical_donor_review_batches.py --work . --member "$M"
