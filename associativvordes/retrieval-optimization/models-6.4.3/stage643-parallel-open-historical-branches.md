@@ -31,3 +31,7 @@ The owner offered to annotate a separate set while work proceeds in parallel. Th
 ### Owner ruling: four merc hired-fighter nouns retained
 
 The owner selected inclusion for all four exact noun readings: English mercenary 7071, French mercenaire 7089, Spanish mercenario 7099 and Italian mercenario 7109. All four were already admitted as exact archival scopes. Do not convert this ruling into a confirmed path between mercēs and merx, choose a first model, assign frequency, or admit any additional readings (e.g. the adjective 'mercenary'/'self-interested').
+
+## Division of review for sal, tempor and nav
+
+The owner asked for several independent families at once. In chat, handed the open formal alternatives for English and Spanish salami, French temporiser and English temporize, and English navy. No change to already confirmed membership. While the owner reviews these, work on the separate tend and pon cases.
