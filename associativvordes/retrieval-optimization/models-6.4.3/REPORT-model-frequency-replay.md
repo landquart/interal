@@ -1242,3 +1242,31 @@ within each source before scoring. Existing root/affix point
 fixtures, a source-wise affix sum and strict safe early-pruning
 controls all match. These are arithmetic and conformance tests,
 not an independently adjudicated linguistic release evaluation.
+
+### Spanish expansion and protection of the earlier comparison partition
+
+The exact DiCCA/CORPES join now documents 68 Spanish chains and 67
+original lexical frequencies. 26 historical scopes and 25 positive
+typed profiles were added since the preceding tranche; one current
+same-POS lexical identity was not uniquely resolved. The full working
+snapshot comprises 669 attested first formations, 537 working model
+keys and 500 verified exact lexical-frequency intervals. The broader
+candidate graph has 1,253 explicit routes and 1,047 outside spelling
+bounds. It remains an evidence graph, not a membership release.
+
+The 180-family prior Word registry is a source for recovery, not
+independent scoring labels. At 374 same-family, same-language,
+uniquely matching displayed words with documented present models, no
+two old displayed words collapsed into the same proven current key.
+This says nothing about as-yet-undocumented words or independent
+scientific quality.
+
+The scope census now distinguishes missing evidence from records
+that possess older cited reading evidence but were not included in
+the current working intake. 1,437 older derivative entries with
+cited exact head/POS/gloss belong to the frozen internal-validation
+partition; they were not copied into development and neither the
+prior membership status nor any scientific test was changed. Only
+aggregate receipt counts are published, not rows of the held
+comparison set. The independent scientific review is still not
+available and the wider model candidate inventories are not closed.

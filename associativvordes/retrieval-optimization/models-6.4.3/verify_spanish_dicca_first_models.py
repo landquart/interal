@@ -49,7 +49,33 @@ CASES="""9197|pon|suponer|V|sub-|prefix:under:sub|supponere|suppono|n46980:sup-p
 12194|trah|distracción|N|dis-|prefix:apart:dis|distractionem|distractio distraho|n14485:dis-traho
 10859|solu|disolución|N|dis-|prefix:separation:dis|dissolutionem|dissolutio dissoluo|n14429:dis-soluo
 2754|clam|exclamar|V|ex-|prefix:out:ex|exclamare|exclamo|n16694:ex-clamo
-7480|mir|admirable|ADJ|ad-|prefix:direction:ad|admirabilem|admirabilis admiror|n889:ad-miror"""
+7480|mir|admirable|ADJ|ad-|prefix:direction:ad|admirabilem|admirabilis admiror|n889:ad-miror
+1614|ag|agente|N|agens:lexicalized_agent|latin-pivot:agens|agentem|agens|
+3108|cre|creación|N|-tio|latin-pivot:creatio|creationem|creatio|
+3300|curr|recurrir|V|re-|prefix:back:re|recurrere|recurro|n40675:re-curro
+1305|fac|eficaz|ADJ|ex-|prefix:out:ex|efficacem|efficax efficio|n15232:ef-ficio
+10092|rup|interrumpir|V|inter-|prefix:between:inter|interrumpere|interrumpo|n24446:inter-rumpo
+12326|vac|evacuar|V|ex-|prefix:out:ex|evacuare|euacuo|n16424:e-uacuo
+12268|tribu|contribución|N|con-|prefix:together:con|contributionem|contributio contribuo|n10901:con-tribuo
+8850|pend|compensación|N|con-|prefix:together:con|compensatione|compensatio compenso|n9569:com-penso
+10928|son|sonoro|ADJ|-or|latin-pivot:sonor|sonorum|sonorus sonor sono|
+6970|memor|conmemorar|V|con-|prefix:together:con|commemorare|commemoro|n9325:com-memoro
+11252|strig|restringir|V|re-|prefix:back:re|restringere|restringo|n41432:restringo
+6741|lumin|iluminación|N|in-|prefix:direction:in|illuminationem|illuminatio illumino|n21574:inl-
+10738|simil|similitud|N|-tudo|latin-pivot:similitudo|similitudo|similitudo similis|
+8333|numer|enumerar|V|ex-|prefix:out:ex|enumerare|enumero|n15855:e-numero
+3793|dign|indignar|V|in-|prefix:negative:in|indignari|indignor|n22823:in-dignor
+12723|voc|evocación|N|ex-|prefix:out:ex|evocationem|euocatio euoco|n16506:e-uoco
+5223|grat|ingrato|ADJ|in-|prefix:negative:in|ingratum|ingratus|n23387:in-gratus
+2513|ced|interceder|V|inter-|prefix:between:inter|intercedere|intercedo|n24182:inter-cedo
+3114|cre|procrear|V|pro-|prefix:forward:pro|procreare|procreo|n38498:pro-creo
+2755|clam|exclamación|N|ex-|prefix:out:ex|exclamationem|exclamatio exclamo|n16694:ex-clamo
+10865|solu|insoluble|ADJ|in-|prefix:negative:in|insolubilem|insolubilis|n23893:in-solubilis
+2508|ced|accesión|N|ad-|prefix:direction:ad|accessionem|accessio accedo|n318:ac-cedo
+11255|strig|constricción|N|con-|prefix:together:con|constrictionem|constrictio constringo|n10651:con-stringo
+11796|ten|tenaz|ADJ|-ax|latin-pivot:tenax|tenacem|tenax|
+11797|ten|tenacidad|N|-ax|latin-pivot:tenax|tenacitatem|tenacitas tenax|
+7979|nasc|natividad|N|-ivus|latin-pivot:natiuus|nativitatem|natiuitas natiuus nascor|"""
 NATIVE={
  "2563":("cert","certeza","N","cierto","-eza","quality"),
  "2567":("cert","incierto","ADJ","cierto","in-","negative"),
