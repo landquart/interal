@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: '3.12'
       - working-directory: associativvordes/retrieval-optimization/models-6.4.3
-        run: python -m unittest -v test_model_frequency_643
+        run: python -m unittest -v test_model_frequency_643 test_screen_new_membership_packet
   npm:
     runs-on: ubuntu-latest
     steps:

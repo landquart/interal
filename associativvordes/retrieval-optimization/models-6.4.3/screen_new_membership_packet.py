@@ -8,6 +8,23 @@ import sqlite3
 import unicodedata
 
 
+# A documentary outcome holds the spelling for owner intake only. The source
+# row remains the authority for the family and reading to which it applies.
+DOCUMENTARY_REVIEWS = (
+    ("first-batch-evidence-45.jsonl.gz", "evidence_status", {"confirmed"}),
+    ("native-confirmed-branch-readings.jsonl.gz", "evidence_status", {"confirmed_documentary"}),
+    ("native-extra-es-readings.jsonl.gz", "evidence_status", {"confirmed_documentary"}),
+    ("english-affix-reading-decisions.jsonl.gz", "evidence_status", {"confirmed_documentary"}),
+    ("exact-methodology-exclusion-controls.jsonl.gz", "status", {"exact_methodology_exclusion_by_article_slot"}),
+    ("remaining-native-batch-decisions-240.jsonl.gz", "disposition", {"confirmed_documentary_current_correspondence"}),
+    ("reviewed-current-forms-59.jsonl.gz", "evidence_status", {"confirmed_documentary_current_correspondence"}),
+    ("finite-glemm-reading-decisions-19.jsonl.gz", "evidence_status", {"confirmed_documentary_current_correspondence"}),
+    ("nested-terminal-boundary-results.jsonl.gz", "evidence_status",
+     {"confirmed_documentary_current_correspondence", "documented_deformation_exact_agricultural_reading"}),
+    ("documented-full-loans-4.jsonl.gz", "status", {"excluded_by_nondeformation_in_exact_family"}),
+)
+
+
 def key(lang, word):
     if not isinstance(lang, str) or not lang.strip() or not isinstance(word, str) or not word.strip():
         raise ValueError("review row lacks its language or lemma")
@@ -42,6 +59,10 @@ def scan(base, catalog, stage642, intake, stage643, proposals):
         for r in read_rows(stage642 / file):
             if r["documentary_result"] in {"non_deformation_refuted_proposed", "documentary_non_deformation_supported"}:
                 mark(r["language"], r["word"], "prior_documentary_boundary")
+    for file, field, outcomes in DOCUMENTARY_REVIEWS:
+        for r in read_rows(stage642 / file):
+            if r[field] in outcomes:
+                mark(r["language"], r["word"], "prior_documentary_review")
     for file in ("owner-exact-model-decisions-20261203-exclusions.jsonl.gz",
                  "owner-exact-model-decisions-20261203-derivative-rank-exclusions.jsonl.gz"):
         for r in read_rows(stage643 / file):
@@ -50,6 +71,10 @@ def scan(base, catalog, stage642, intake, stage643, proposals):
     for r in decisions:
         for word in r["words"]:
             mark(r["language"], word, "recent_in_chat_decision")
+    for r in json.loads((stage643 / "membership-documentary-links-20261203.json").read_text()):
+        mark(r["language"], r["word"], "prior_documentary_review")
+    for r in read_rows(stage643 / "stage643-development-registry-extension-rebind-queue.jsonl.gz"):
+        mark(r["language"], r["word"], "confirmed_archive_pending_linkage")
     ready, held = [], []
     for r in read_rows(proposals):
         reasons = set(stopped[key(r["language"], r["word"])])
