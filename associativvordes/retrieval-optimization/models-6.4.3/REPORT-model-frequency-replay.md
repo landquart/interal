@@ -409,3 +409,43 @@ scopes, 97 research model keys, 68 scoped F intervals and 69 independently
 recomputed actual observation lanes. Of 108 strict spelling-based upper
 bound comparisons plus one additional POS-upper-bound exclusion, none
 closes the global candidate inventory.
+
+### Reconciled English lexical lanes and systematic reverse search
+
+The [spaCy English lookup table](https://github.com/explosion/spacy-lookups-data)
+improves exact frozen spelling reconciliation from 57,919 to 65,509
+word rows; the remaining global divergence is recorded. For eight of the
+45 BNC control headwords every contributing raw spelling count separately
+matches the tagged XML breakdown, the entire approved IPM reconciles, and
+only one part of speech occurs in the XML. For seven of those heads,
+a current [independent dictionary article](https://www.merriam-webster.com/dictionary/animator)
+and exact archived membership justify binding the aggregate to one
+lexical entry. This includes *animator* (23 singular + 17 plural tokens,
+0.417553 IPM) without treating the artist sense alone as 0.417553.
+*Credibility* lacked the required same archived documentary model scope
+and no new membership was granted. The independently verified totals are
+75 exact lexical F intervals, 76 actual observation lanes, 47 positive
+model floors and 115 strict archive spelling comparisons plus one
+POS-narrowed comparison.
+
+In all six finite source exports the generalized reverse lookup screened
+96 documented working models. It found 124 word/POS/model leads, including
+97 outside the old archives and ten missing even from saved proposal
+routes. Documentary templates, not letter sequences, identify the leads.
+For example [Treccani](https://www.treccani.it/vocabolario/vocale1/)
+confirms *vocalmente* under the adjective *vocale*. Replayed reviewed
+spelling ranks for the 97 outside archive leads use 20 approved sources;
+for ten leads the strict upper bound could not overtake the known model
+floor even if later membership is verified. The rest are not assumed
+uncompetitive. No lead was automatically admitted and no finite dictionary
+scan claims a globally complete model.
+
+A second reverse scan independently widened the input seeds beyond the
+already documented models: 387 exact eligible archived base scopes in
+88 families across six editions yielded 742 ordinary word/POS/family
+leads. Of those, 678 were outside the archive and 98 were also outside
+both saved proposal layers. These are independent counts for that scan
+and must not be added to the preceding scan without deduplicating scope.
+No derivation is accepted merely because an etymology template mentions
+a word that shares the selected spelling; the earliest formation and
+specific archival lexeme still must match.

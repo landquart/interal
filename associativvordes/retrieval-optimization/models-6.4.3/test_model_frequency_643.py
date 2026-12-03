@@ -196,7 +196,7 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(h["documented_first_component_scopes"],13)
         self.assertEqual(h["final_representatives"],0)
         t=json.loads((HERE/"independent-actual-frequency-receipt.json").read_text())
-        self.assertEqual(t["scopes"],68)
+        self.assertEqual(t["scopes"],75)
         self.assertEqual(t["mismatches"],0)
         m=json.loads((HERE/"exact-legacy-model-topology-receipt.json").read_text())
         self.assertEqual(m["observed_conflicts"],8)
@@ -217,8 +217,8 @@ class ModelProof(unittest.TestCase):
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
         self.assertEqual(r["documentary_model_keys_examined"],97)
-        self.assertEqual(r["positive_floor_groups"],40)
-        self.assertEqual(r["bounded_out_scope_model_pairs"],108)
+        self.assertEqual(r["positive_floor_groups"],47)
+        self.assertEqual(r["bounded_out_scope_model_pairs"],115)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
 
     def test_original_dictionary_and_serial_derivation_non_regression(self):
@@ -262,10 +262,10 @@ class ModelProof(unittest.TestCase):
         raw=gzip.decompress((HERE/"reviewed-typed-exact-lexeme-frequency-profiles.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
         rows=list(map(json.loads,raw.splitlines()))
-        self.assertEqual(len(rows),48)
-        self.assertEqual(r["corpus_scope_by_language"],{"fr":26,"es":16,"de":6})
+        self.assertEqual(len(rows),55)
+        self.assertEqual(r["corpus_scope_by_language"],{"fr":26,"es":16,"de":6,"en":7})
         self.assertTrue(all(x["F"][0]>0 and x["scope_score_is_not_sense_frequency"] and x["representative"] is None for x in rows))
-        self.assertEqual(sum(r["individual_source_attestations"].values()),86)
+        self.assertEqual(sum(r["individual_source_attestations"].values()),93)
         self.assertEqual(next(x for x in rows if x["word"]=="vocal" and x["language"]=="es")["language"],"es")
 
     def test_bounded_index_subtitle_and_sanitas_candidate_audits(self):
@@ -359,6 +359,56 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(r["selected_heads"],45)
         self.assertEqual(sum(x[2] for x in r["numerical_comparisons"]),45)
         self.assertFalse(r["production_changed"])
+
+    def test_BNC_all_forms_and_independent_POS_in_exact_lexical_bridge(self):
+        r=json.loads((HERE/"bnc-original-spacy-contributor-replay-receipt.json").read_text())
+        raw=gzip.decompress((HERE/"bnc-original-spacy-contributor-replay.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
+        self.assertEqual(r["scoped_results"]["all_forms_reconcile_to_tagged_and_frozen"],8)
+        self.assertEqual(r["experiments"]["lookup_case_sensitive/0/raw"]["reconciled"],65509)
+        a={x["word"]:x for x in map(json.loads,raw.splitlines())}
+        self.assertEqual(a["animator"]["binned_xml_forms"],[["animator",23],["animators",17]])
+        profiles=gzip.decompress((HERE/"reviewed-typed-exact-lexeme-frequency-profiles.jsonl.gz").read_bytes())
+        profiles={x["word"]:x for x in map(json.loads,profiles.splitlines()) if x["language"]=="en"}
+        self.assertEqual(len(profiles),7)
+        self.assertEqual(profiles["animator"]["positive_source_rebased"],{"en/bnc-clean2.lemmatized_spacy_ipm6.json":0.417553})
+        self.assertNotIn("credibility",profiles)
+        self.assertTrue(all(x["representative"] is None for x in profiles.values()))
+
+    def test_finite_reverse_model_census_still_requires_membership_and_horizon(self):
+        a=json.loads((HERE/"all-documented-model-reverse-neighbors-receipt.json").read_text())
+        b=gzip.decompress((HERE/"all-documented-model-reverse-neighbors.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
+        self.assertEqual(a["documented_models_screened"],96)
+        self.assertEqual(a["finite_dictionary_editions"],6)
+        self.assertEqual(a["candidate_rows"],124)
+        self.assertEqual(a["model_pools_closed"],0)
+        rows=list(map(json.loads,b.splitlines()))
+        self.assertTrue(all(x["representative"] is None and not x["accepted_membership"] for x in rows))
+        v=next(x for x in rows if x["word"]=="vocalmente")
+        self.assertEqual(v["exact_dictionary_loci"][0][-1][0][2:],[ "vocale","suffix","-mente"])
+        self.assertFalse(v["saved_routes"])
+
+    def test_outside_original_approved_frequency_bounds_do_not_confirm_candidates(self):
+        r=json.loads((HERE/"outside-model-neighbor-spelling-bounds-receipt.json").read_text())
+        b=gzip.decompress((HERE/"outside-model-neighbor-spelling-bounds.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),r["output_sha256"])
+        self.assertEqual(r["outside_archival_candidate_rows"],97)
+        self.assertEqual(r["frequency_sources_reconciled"],20)
+        self.assertEqual(r["strict_noncompetitive_leads"],10)
+        self.assertTrue(all(x["bounded_F"][1]<x["model_floor"] for x in map(json.loads,b.splitlines()) if x["cannot_win_this_model_by_bound"]))
+        self.assertTrue(all(not x["positive_membership_awarded"] and not x["positive_lexical_frequency_proven"] for x in map(json.loads,b.splitlines())))
+
+    def test_all_working_exact_bases_reopened_without_promoting_documentary_leads(self):
+        r=json.loads((HERE/"all-accepted-base-dictionary-routes-receipt.json").read_text())
+        b=gzip.decompress((HERE/"all-accepted-base-dictionary-routes.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),r["output_sha256"])
+        self.assertEqual(r["eligible_base_scopes"],387)
+        self.assertEqual(r["distinct_family_ids_with_bound_archive_base"],88)
+        rows=list(map(json.loads,b.splitlines()))
+        self.assertEqual(len(rows),742)
+        self.assertEqual(sum(not x["saved_routes"] for x in rows),98)
+        self.assertTrue(all(x["archive_base_scopes"] and not x["accepted_new_membership"] for x in rows))
 
 if __name__=="__main__":
     unittest.main()

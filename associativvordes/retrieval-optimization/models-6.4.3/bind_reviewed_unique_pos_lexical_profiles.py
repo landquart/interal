@@ -60,6 +60,15 @@ ES={
  "12714":("vocalizar","V","The ordinary verb linked to the vowel/voice family."),
  "12391":("valorizar","V","The ordinary verb with variants of financial and figurative usage."),
 }
+EN={
+ "134":("intraocular","ADJ","The ordinary adjective meaning within the eye."),
+ "1784":("animator","SUBST","One ordinary agent noun, not a separate frequency count for the artist reading."),
+ "4289":("inflexible","ADJ","One adjective including both literal and figurative uses."),
+ "9564":("pugnacity","SUBST","One ordinary noun for readiness to fight or contend."),
+ "10212":("sanitation","SUBST","The ordinary noun for making sanitary and removal of waste, including attributive noun use."),
+ "10707":("similitude","SUBST","The ordinary noun including resemblance and formal technical senses."),
+ "11708":("temporarily","ADV","The ordinary manner adverb, without importing adjacent adjectives."),
+}
 DE={
  "7934":("natürlich","natuerlich","adj","The checked adjectival token stratum. Do not equate the tagged adjective bounds with the entire discourse-adverb frequency."),
  "10224":("Sanität","Sanitaet","noun","Common noun in its separately tagged spelling."),
@@ -82,8 +91,13 @@ def run(work,base,repo):
     books={r["archive_id"]:r for r in dat(work,"lexique-book-pos-scope-observations.jsonl.gz")}
     german={r["archive_id"]:r for r in dat(work,"dlex-v2/dlex-tagged-lemma-pos-scopes.jsonl.gz")}
     corpes={r["archive_id"]:r for r in dat(work,"corpes-original-lemma-pos-scopes.jsonl.gz")}
+    bncpath=work/"bnc-original-spacy-contributor-replay.jsonl.gz"
+    bncraw=gzip.decompress(bncpath.read_bytes())
+    bncreceipt=json.loads((work/"bnc-original-spacy-contributor-replay-receipt.json").read_text())
+    if sha256(bncraw).hexdigest()!=bncreceipt["output_sha256"]:raise ValueError("changed BNC contributor ledger")
+    bnc={x["word"]:x for x in map(json.loads,bncraw.splitlines())}
     out=[];methods=Counter()
-    for l,rows in (("fr",FR),("es",ES),("de",DE)):
+    for l,rows in (("fr",FR),("es",ES),("de",DE),("en",EN)):
         for i,v in sorted(rows.items()):
             r=pro[i];w=v[0]
             if (r["word"],r["language"],r["authority"])!=(w,l,"exact_confirmed_archive_scope") or not r["documented_model"]:
@@ -115,6 +129,13 @@ def run(work,base,repo):
                         expected={"AJ":"A","N":"N","V":"V","ADV":"R"}[p]
                         if cp["grammatical_code"]!=expected:raise ValueError("CORPES adjective/noun crossed")
                         exact[cp["approved_source_id"]]=(float(cp["positive_lemma_POS_ipm"]),cp["exact_POS_loci"],True)
+            elif l=="en":
+                q=bnc[w]
+                if q["status"]!="all_forms_reconcile_to_tagged_and_frozen" or q["pos"]!=v[1]:
+                    raise ValueError("BNC original POS or contributors unresolved for "+w)
+                here=bncreceipt["approved_source"]
+                exact={here:(float(q["printed_IPM"]),q["original_raw_contributors"],True)}
+                primary="https://www.merriam-webster.com/dictionary/"+quote(w)
             else:
                 q=german[i]
                 if q["requested_pos"]!=v[2] or q["condition"] not in {"verified_exact_case_lemma_all_counts_in_requested_pos","verified_exact_case_with_narrower_requested_pos"}:
