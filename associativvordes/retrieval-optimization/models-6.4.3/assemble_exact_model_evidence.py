@@ -96,17 +96,19 @@ def run(work,base,member):
                 raise ValueError(f"formation joined to another reading: {name} {i}")
             if x[fld]:
                 forms[i].append(dict(lane=name,component=x[fld],stable_model=None,source=x.get(source_field)))
-    historic_name="certified-classical-first-formations.jsonl.gz"
-    historic_raw=gzip.decompress((work/historic_name).read_bytes())
-    historic_receipt=json.loads((work/"certified-classical-first-formations-receipt.json").read_text())
-    if sha256(historic_raw).hexdigest()!=historic_receipt["output_sha256"]:
-        raise ValueError("classical model attestations differ from their source lock")
-    for x in map(json.loads,historic_raw.splitlines()):
-        i=x["archive_id"];a=archive[i]
-        if not same_scope(a,x["family"],x["language"],x["word"],x["lexeme"],x["sense"],a["family"]):
-            raise ValueError("classical chain must not cross native reading")
-        forms[i].append(dict(lane=historic_name,component=x["first_component"],
-             stable_model=x["stable_model"],source=x["reference"],explanation=x["historical_pivot"]["explanation"]))
+    for historic_name,historic_receipt_name in (
+          ("certified-classical-first-formations.jsonl.gz","certified-classical-first-formations-receipt.json"),
+          ("localized-classical-first-formations.jsonl.gz","localized-classical-first-formations-receipt.json")):
+        historic_raw=gzip.decompress((work/historic_name).read_bytes())
+        historic_receipt=json.loads((work/historic_receipt_name).read_text())
+        if sha256(historic_raw).hexdigest()!=historic_receipt["output_sha256"]:
+            raise ValueError("classical model attestations differ from their source lock")
+        for x in map(json.loads,historic_raw.splitlines()):
+            i=x["archive_id"];a=archive[i]
+            if not same_scope(a,x["family"],x["language"],x["word"],x["lexeme"],x["sense"],a["family"]):
+                raise ValueError("classical chain must not cross its exact native or localized reading")
+            forms[i].append(dict(lane=historic_name,component=x["first_component"],
+                 stable_model=x["stable_model"],source=x["reference"],explanation=x["historical_pivot"]["explanation"]))
     for nm,(f,w,c,reference,explanation) in EN_CONTROLS.items():
         i="et11:membership:"+nm; a=archive[i]
         if (a["family"],a["language"],a["word"])!=("et11:family:"+f,"en",w):raise ValueError("documentary control drift")

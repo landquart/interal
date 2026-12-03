@@ -186,5 +186,24 @@ class ModelProof(unittest.TestCase):
         self.assertFalse(x["finalista"]["accepted_membership"])
         self.assertEqual(f["closed_model_pools"],0)
 
+    def test_localized_proofs_and_actual_f_decimal_oracle(self):
+        l=json.loads((HERE/"localized-model-reading-audit-receipt.json").read_text())
+        self.assertEqual(l["exact_original_localized_scope_anchors"],704)
+        raw=gzip.decompress((HERE/"exact-localized-source-locators.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),l["compact_source_slot_sha256"])
+        self.assertTrue(all(x["cited_source_slots"] for x in map(json.loads,raw.splitlines())))
+        h=json.loads((HERE/"localized-classical-first-formations-receipt.json").read_text())
+        self.assertEqual(h["documented_first_component_scopes"],13)
+        self.assertEqual(h["final_representatives"],0)
+        t=json.loads((HERE/"independent-actual-frequency-receipt.json").read_text())
+        self.assertEqual(t["scopes"],16)
+        self.assertEqual(t["mismatches"],0)
+        m=json.loads((HERE/"exact-legacy-model-topology-receipt.json").read_text())
+        self.assertEqual(m["observed_conflicts"],1)
+        legacy=map(json.loads,gzip.decompress((HERE/"exact-legacy-model-topology-checks.jsonl.gz").read_bytes()).splitlines())
+        case,=legacy
+        self.assertEqual({x["word"] for x in case["exact_scopes"]},{"animation","animator"})
+        self.assertTrue(case["already_separated_in_frozen_snapshot"])
+
 if __name__=="__main__":
     unittest.main()

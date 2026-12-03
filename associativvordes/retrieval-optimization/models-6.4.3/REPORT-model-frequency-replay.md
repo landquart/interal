@@ -164,3 +164,23 @@ checks. In English, `sanitation` and `sanitize` have documented later routes
 from `sanitary` and `sanity`; a modern variant or inflection is not silently
 made an extra candidate. These findings do not justify closing any of those
 five pools.
+
+### Reopening original localized lexical evidence
+
+An exact title and POS were queried together but never accepted as the lexical
+identity alone. Reopened all 8,224 archival records against the pinned German
+and Russian editions, recovering 704 exact original source slots previously
+unbound in the newer English-language descriptions. The crosswalk preserves
+the original raw checksums, line and sense-slot positions. Extending only
+independently attested Latin pivots from those slots proved 13 additional
+first formations (89 total exact scope proofs, 56 explicit research models).
+The old `animation`/`animator` conflation is present in the source labels;
+the frozen archive already separates them, and the documentary evidence
+independently confirms that separation.
+
+The frozen Stage 3.3 Decimal oracle independently reproduced every one of
+the 17 actual source-bound F observation lanes across 16 exact lexemes with
+no discrepancies. The established synthetic arithmetic suite separately
+passed 900 F cases, 180 affix-support cases, and 150 P-ranking comparisons.
+These arithmetic checks do not substitute for an independent linguistic
+acceptance test or certify any globally complete model pool.
