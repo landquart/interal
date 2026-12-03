@@ -2900,12 +2900,21 @@ class WorkingRegistryTest(unittest.TestCase):
         from register_stage643_working_representatives import verify,apply_to_working_groups
         counts=verify(HERE)
         self.assertEqual(counts["models"],1035)
-        self.assertEqual(counts["working_representatives"],538)
+        self.assertEqual(counts["working_representatives"],550)
         self.assertEqual(counts["observed_frontier_selected"],11)
         self.assertEqual(counts["new_documented_competitor_holds"],4)
-        self.assertEqual(counts["unselected"],497)
+        self.assertEqual(counts["unselected"],485)
         groups=apply_to_working_groups(HERE)
         self.assertEqual(len(groups),1035)
-        self.assertEqual(sum(q["working_representative"] is not None for q in groups),538)
+        self.assertEqual(sum(q["working_representative"] is not None for q in groups),550)
         self.assertTrue(all(not q["global_representative_certified"] for q in groups))
         self.assertTrue(all(q["working_representative"] is None for q in groups if q["new_competitor_holds"]))
+
+    def test_exact_low_spelling_caps_do_not_delete_members(self):
+        from register_stage643_working_representatives import NAME,apply_to_working_groups
+        p=json.loads((HERE/NAME).read_text());groups={g["model"]:g for g in apply_to_working_groups(HERE)}
+        self.assertEqual(len({c["model"] for c in p["additional_spelling_caps"]}),12)
+        for c in p["additional_spelling_caps"]:
+            g=groups[c["model"]]
+            self.assertIn(c["scope"],g["archived_scopes_retained"])
+            self.assertLess(c["F_spelling_upper"],g["working_representative"]["F"][0])

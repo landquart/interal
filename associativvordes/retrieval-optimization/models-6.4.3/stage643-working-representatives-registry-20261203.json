@@ -1,6 +1,6 @@
 {
   "schema": "stage643-working-model-registry/1",
-  "parent_sha": "d6da3e8209b3f48d9aba3dda9c1aca95d55c222e",
+  "parent_sha": "91faa028709ad8545823df15fe51a017db455bbb",
   "base_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
   "source_digests": {
     "rank": "e40aedb0bf5a93065ce16ac7902d84f0312c0a2be08245be6a3192d5f947425e",
@@ -9,13 +9,13 @@
     "groups": "4c89e3969e513021e9fda9f6a9ca05f3d7c42d5fe12950c61cf50e51e1d6d88f"
   },
   "models": 1035,
-  "working_representatives": 538,
+  "working_representatives": 550,
   "observed_frontier_selected": 11,
-  "documented_subpool_only_selected": 527,
-  "unselected": 497,
+  "documented_subpool_only_selected": 539,
+  "unselected": 485,
   "new_documented_competitor_holds": 4,
-  "selected_development_scope_checks": 538,
-  "checked_development_scope_incumbents": 542,
+  "selected_development_scope_checks": 550,
+  "checked_development_scope_incumbents": 554,
   "global_representatives_certified": 0,
   "production_changed": false,
   "scope": "Experimental working selection. All bound models represented; selection among current confirmed documented model members only. Only 11 have no remaining competitive observed frontier. Other selected models must be revisited on new model, membership or frequency evidence. No global closure, A/P calculation permission, or production switch.",
@@ -1128,8 +1128,18 @@
       "model": "stage643:model:ced:it:prefix:direction:ad",
       "family": "et11:family:ced",
       "language": "it",
-      "working_representative": null,
-      "status": "unresolved_documented_frequency_or_membership",
+      "working_representative": {
+        "scope": "et11:membership:2524",
+        "lexeme": "et11:lexeme:2524",
+        "sense": "et11:sense:2524",
+        "word": "accesso",
+        "first_component": "ad-",
+        "F": [
+          46.19242346736441,
+          81.18954426678243
+        ]
+      },
+      "status": "selected_documented_subpool_pending_full_frontier",
       "new_competitor_holds": [],
       "global_representative_certified": false
     },
@@ -1549,8 +1559,18 @@
       "model": "stage643:model:clam:it:prefix:forward:pro",
       "family": "et11:family:clam",
       "language": "it",
-      "working_representative": null,
-      "status": "unresolved_documented_frequency_or_membership",
+      "working_representative": {
+        "scope": "et11:membership:2769",
+        "lexeme": "et11:lexeme:2769",
+        "sense": "et11:sense:2769",
+        "word": "proclamare",
+        "first_component": "pro-",
+        "F": [
+          28.07882306566074,
+          41.98058710550357
+        ]
+      },
+      "status": "selected_documented_subpool_pending_full_frontier",
       "new_competitor_holds": [],
       "global_representative_certified": false
     },
@@ -1871,8 +1891,18 @@
       "model": "stage643:model:cre:es:latin-pivot:creatio",
       "family": "et11:family:cre",
       "language": "es",
-      "working_representative": null,
-      "status": "unresolved_documented_frequency_or_membership",
+      "working_representative": {
+        "scope": "et11:membership:3108",
+        "lexeme": "et11:lexeme:3108",
+        "sense": "et11:sense:3108",
+        "word": "creación",
+        "first_component": "-tio",
+        "F": [
+          37.9129669011173,
+          92.45808246982898
+        ]
+      },
+      "status": "selected_documented_subpool_pending_full_frontier",
       "new_competitor_holds": [],
       "global_representative_certified": false
     },
@@ -2199,8 +2229,18 @@
       "model": "stage643:model:cresc:en:prefix:direction:in",
       "family": "et11:family:cresc",
       "language": "en",
-      "working_representative": null,
-      "status": "unresolved_documented_frequency_or_membership",
+      "working_representative": {
+        "scope": "et11:membership:3197",
+        "lexeme": "et11:lexeme:3197",
+        "sense": "et11:sense:3197",
+        "word": "increase",
+        "first_component": "in-",
+        "F": [
+          28.665557970970287,
+          87.12854249878693
+        ]
+      },
+      "status": "selected_documented_subpool_pending_full_frontier",
       "new_competitor_holds": [],
       "global_representative_certified": false
     },
@@ -2951,8 +2991,18 @@
       "model": "stage643:model:dic:en:latin-pivot:dicto",
       "family": "et11:family:dic",
       "language": "en",
-      "working_representative": null,
-      "status": "unresolved_documented_frequency_or_membership",
+      "working_representative": {
+        "scope": "et11:membership:3648",
+        "lexeme": "et11:lexeme:3648",
+        "sense": "et11:sense:3648",
+        "word": "dictate",
+        "first_component": "-t-:frequentative",
+        "F": [
+          13.484100892544184,
+          41.54286901323081
+        ]
+      },
+      "status": "selected_documented_subpool_pending_full_frontier",
       "new_competitor_holds": [],
       "global_representative_certified": false
     },
@@ -3924,8 +3974,18 @@
       "model": "stage643:model:flex:en:prefix:direction:in",
       "family": "et11:family:flex",
       "language": "en",
-      "working_representative": null,
-      "status": "unresolved_documented_frequency_or_membership",
+      "working_representative": {
+        "scope": "et11:membership:4282",
+        "lexeme": "et11:lexeme:4282",
+        "sense": "et11:sense:4282",
+        "word": "inflection",
+        "first_component": "in-",
+        "F": [
+          3.6447153106105192,
+          9.998040178681679
+        ]
+      },
+      "status": "selected_documented_subpool_pending_full_frontier",
       "new_competitor_holds": [],
       "global_representative_certified": false
     },
@@ -6539,8 +6599,18 @@
       "model": "stage643:model:nasc:it:prefix:between:inter",
       "family": "et11:family:nasc",
       "language": "it",
-      "working_representative": null,
-      "status": "unresolved_documented_frequency_or_membership",
+      "working_representative": {
+        "scope": "et11:membership:8000",
+        "lexeme": "et11:lexeme:8000",
+        "sense": "et11:sense:8000",
+        "word": "internazionale",
+        "first_component": "inter-",
+        "F": [
+          50,
+          77.18857267431042
+        ]
+      },
+      "status": "selected_documented_subpool_pending_full_frontier",
       "new_competitor_holds": [],
       "global_representative_certified": false
     },
@@ -10908,8 +10978,18 @@
       "model": "stage643:model:st:it:latin-pivot:statio",
       "family": "et11:family:st",
       "language": "it",
-      "working_representative": null,
-      "status": "unresolved_documented_frequency_or_membership",
+      "working_representative": {
+        "scope": "et11:membership:11200",
+        "lexeme": "et11:lexeme:11200",
+        "sense": "et11:sense:11200",
+        "word": "stazione",
+        "first_component": "-tio",
+        "F": [
+          38.135630571904834,
+          74.59825156333162
+        ]
+      },
+      "status": "selected_documented_subpool_pending_full_frontier",
       "new_competitor_holds": [],
       "global_representative_certified": false
     },
@@ -11617,8 +11697,18 @@
       "model": "stage643:model:tag:it:latin-pivot:tangibilis",
       "family": "et11:family:tag",
       "language": "it",
-      "working_representative": null,
-      "status": "unresolved_documented_frequency_or_membership",
+      "working_representative": {
+        "scope": "et11:membership:11476",
+        "lexeme": "et11:lexeme:11476",
+        "sense": "et11:sense:11476",
+        "word": "tangibile",
+        "first_component": "-bilis",
+        "F": [
+          16.97113265618812,
+          25.88625758630834
+        ]
+      },
+      "status": "selected_documented_subpool_pending_full_frontier",
       "new_competitor_holds": [],
       "global_representative_certified": false
     },
@@ -13508,8 +13598,18 @@
       "model": "stage643:model:ven:it:prefix:direction:in",
       "family": "et11:family:ven",
       "language": "it",
-      "working_representative": null,
-      "status": "unresolved_documented_frequency_or_membership",
+      "working_representative": {
+        "scope": "et11:membership:1073",
+        "lexeme": "et11:lexeme:1073",
+        "sense": "et11:sense:1073",
+        "word": "inventare",
+        "first_component": "in-",
+        "F": [
+          31.067533476255676,
+          65.42988861689298
+        ]
+      },
+      "status": "selected_documented_subpool_pending_full_frontier",
       "new_competitor_holds": [],
       "global_representative_certified": false
     },
@@ -14096,8 +14196,18 @@
       "model": "stage643:model:voc:en:prefix:out:ex",
       "family": "et11:family:voc",
       "language": "en",
-      "working_representative": null,
-      "status": "unresolved_documented_frequency_or_membership",
+      "working_representative": {
+        "scope": "et11:membership:12675",
+        "lexeme": "et11:lexeme:12675",
+        "sense": "et11:sense:12675",
+        "word": "evoke",
+        "first_component": "ex-",
+        "F": [
+          12.445579027621305,
+          30.909461938356227
+        ]
+      },
+      "status": "selected_documented_subpool_pending_full_frontier",
       "new_competitor_holds": [],
       "global_representative_certified": false
     },
@@ -14199,8 +14309,18 @@
       "model": "stage643:model:voc:fr:latin-pivot:uocalis",
       "family": "et11:family:voc",
       "language": "fr",
-      "working_representative": null,
-      "status": "unresolved_documented_frequency_or_membership",
+      "working_representative": {
+        "scope": "et11:membership:12696",
+        "lexeme": "et11:lexeme:12696",
+        "sense": "et11:sense:12696",
+        "word": "vocal",
+        "first_component": "-alis",
+        "F": [
+          21.080862546949128,
+          38.76679292045743
+        ]
+      },
+      "status": "selected_documented_subpool_pending_full_frontier",
       "new_competitor_holds": [],
       "global_representative_certified": false
     },
@@ -14723,5 +14843,139 @@
       "new_competitor_holds": [],
       "global_representative_certified": false
     }
-  ]
+  ],
+  "additional_spelling_caps": [
+    {
+      "model": "stage643:model:ced:it:prefix:direction:ad",
+      "scope": "et11:membership:2525",
+      "language": "it",
+      "word": "accessibile",
+      "F_spelling_upper": 41.10621297033364,
+      "source": "locked effective-index.sqlite:spelling_frequency exact",
+      "no_frequency_allocated": true
+    },
+    {
+      "model": "stage643:model:ced:it:prefix:direction:ad",
+      "scope": "et11:membership:2526",
+      "language": "it",
+      "word": "accessione",
+      "F_spelling_upper": 5.045146448730074,
+      "source": "locked effective-index.sqlite:spelling_frequency exact",
+      "no_frequency_allocated": true
+    },
+    {
+      "model": "stage643:model:clam:it:prefix:forward:pro",
+      "scope": "et11:membership:2770",
+      "language": "it",
+      "word": "proclamazione",
+      "F_spelling_upper": 19.87206619656503,
+      "source": "locked effective-index.sqlite:spelling_frequency exact",
+      "no_frequency_allocated": true
+    },
+    {
+      "model": "stage643:model:cre:es:latin-pivot:creatio",
+      "scope": "et11:membership:3116",
+      "language": "es",
+      "word": "creacionismo",
+      "F_spelling_upper": 4.054553317116164,
+      "source": "locked effective-index.sqlite:spelling_frequency exact",
+      "no_frequency_allocated": true
+    },
+    {
+      "model": "stage643:model:cresc:en:prefix:direction:in",
+      "scope": "et11:membership:3201",
+      "language": "en",
+      "word": "increment",
+      "F_spelling_upper": 17.945123195778997,
+      "source": "locked effective-index.sqlite:spelling_frequency exact",
+      "no_frequency_allocated": true
+    },
+    {
+      "model": "stage643:model:cresc:en:prefix:direction:in",
+      "scope": "et11:membership:3204",
+      "language": "en",
+      "word": "incremental",
+      "F_spelling_upper": 17.639643582488084,
+      "source": "locked effective-index.sqlite:spelling_frequency exact",
+      "no_frequency_allocated": true
+    },
+    {
+      "model": "stage643:model:dic:en:latin-pivot:dicto",
+      "scope": "et11:membership:3657",
+      "language": "en",
+      "word": "dictation",
+      "F_spelling_upper": 13.332843354772596,
+      "source": "locked effective-index.sqlite:spelling_frequency exact",
+      "no_frequency_allocated": true
+    },
+    {
+      "model": "stage643:model:flex:en:prefix:direction:in",
+      "scope": "et11:membership:4283",
+      "language": "en",
+      "word": "inflexion",
+      "F_spelling_upper": 2.59883310970854,
+      "source": "locked effective-index.sqlite:spelling_frequency exact",
+      "no_frequency_allocated": true
+    },
+    {
+      "model": "stage643:model:nasc:it:prefix:between:inter",
+      "scope": "et11:membership:8001",
+      "language": "it",
+      "word": "internazionalismo",
+      "F_spelling_upper": 5.002068386607086,
+      "source": "locked effective-index.sqlite:spelling_frequency exact",
+      "no_frequency_allocated": true
+    },
+    {
+      "model": "stage643:model:st:it:latin-pivot:statio",
+      "scope": "et11:membership:11208",
+      "language": "it",
+      "word": "stazionario",
+      "F_spelling_upper": 13.925531267170522,
+      "source": "locked effective-index.sqlite:spelling_frequency exact",
+      "no_frequency_allocated": true
+    },
+    {
+      "model": "stage643:model:tag:it:latin-pivot:tangibilis",
+      "scope": "et11:membership:11484",
+      "language": "it",
+      "word": "tangibilità",
+      "F_spelling_upper": 0.6754720606794179,
+      "source": "locked effective-index.sqlite:spelling_frequency exact",
+      "no_frequency_allocated": true
+    },
+    {
+      "model": "stage643:model:ven:it:prefix:direction:in",
+      "scope": "et11:membership:1074",
+      "language": "it",
+      "word": "inventario",
+      "F_spelling_upper": 20.391768409087618,
+      "source": "locked effective-index.sqlite:spelling_frequency exact",
+      "no_frequency_allocated": true
+    },
+    {
+      "model": "stage643:model:voc:en:prefix:out:ex",
+      "scope": "et11:membership:12676",
+      "language": "en",
+      "word": "evocation",
+      "F_spelling_upper": 9.36031840236801,
+      "source": "locked effective-index.sqlite:spelling_frequency exact",
+      "no_frequency_allocated": true
+    },
+    {
+      "model": "stage643:model:voc:fr:latin-pivot:uocalis",
+      "scope": "et11:membership:12697",
+      "language": "fr",
+      "word": "vocaliser",
+      "F_spelling_upper": 3.334297943406232,
+      "source": "locked effective-index.sqlite:spelling_frequency exact",
+      "no_frequency_allocated": true
+    }
+  ],
+  "additional_bound_resolved_models": 12,
+  "remaining_unselected": {
+    "no_positive_verified_floor": 275,
+    "unresolved_positive_floor_competition": 206,
+    "new_documented_competitor_holds": 4
+  }
 }

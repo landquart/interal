@@ -24,18 +24,34 @@ def derive(w):
     if len(groups)!=len(ranks) or len(groups)!=len(pri) or {q["model"] for q in groups}!=ranks.keys() or ranks.keys()!=pri.keys():raise ValueError("model census drift")
     delta=obj(w,"stage643-independent-editorial-formation-delta-20261203.json")["records"]
     owner=obj(w,"membership-manual-decisions-20261203.json")
+    caps={}
+    for c in packet["additional_spelling_caps"]:
+        k=c["model"];q=reviewed[c["scope"]]
+        if (q["documented_model"],q["language"],q["word"])!=(k,c["language"],c["word"]) or not c["no_frequency_allocated"]:raise ValueError("spelling cap crossed scope")
+        hi=bounds([0,c["F_spelling_upper"]])[1]
+        if hi>=ranks[k]["verified_floor"] or c["scope"] in caps:raise ValueError("cap not strictly lower")
+        reasons=pri[k]["frontier_candidates_by_reason"]
+        if [c["scope"],c["word"]] not in reasons.get("ceiling_strictly_below_verified_frequency_floor",[]) and [c["scope"],c["word"]] not in reasons.get("reconciled_POS_ceiling_strictly_below_verified_frequency_floor",[]):raise ValueError("cap not supported by frozen frontier")
+        caps[c["scope"]]=hi
+    def bounded_row(q,k):
+        f=q["frequency_F"] or [0,100]
+        if q["scope"] in caps:
+            hi=min(f[1],caps[q["scope"]])
+            if f[0]>hi:raise ValueError("spelling bound contradicts lexical floor")
+            f=[f[0],hi]
+        return dict(scope=q["scope"],lexeme=q["lexeme"],F=f,model=k,confirmed_membership=q["authority"] in ALLOWED,first_component_proven=True,exact_lexeme_frequency=q["frequency_F"] is not None,excluded=q["authority"] in {"owner_excluded","prior_owner_excluded_or_transferred"} or bool(q.get("owner_derivative_rank_exclusion")))
     out=[];checked=[]
     for g in sorted(groups,key=lambda a:a["model"]):
         k=g["model"];m=ranks[k];floor=m["verified_floor"]
         rep=None;pending=[];status="unresolved_documented_frequency_or_membership"
-        if len(g["possible_lexemes"])==1 and not g["open_competitors"] and floor>0:
+        baseline_unique=len(g["possible_lexemes"])==1 and not g["open_competitors"] and floor>0
+        cap_candidate=any(i in caps for i in g["archived_scopes_retained"])
+        if baseline_unique or cap_candidate:
             candidates=[reviewed[i] for i in g["archived_scopes_retained"]]
             if any(q["documented_model"]!=k or q["role"]=="base" for q in candidates):
                 raise ValueError("bound subpool identity changed")
-            proof=select(k,[dict(scope=q["scope"],lexeme=q["lexeme"],F=q["frequency_F"] or [0,100],model=k,
-                     confirmed_membership=q["authority"] in ALLOWED,first_component_proven=True,
-                     exact_lexeme_frequency=q["frequency_F"] is not None,excluded=q["authority"] in {"owner_excluded","prior_owner_excluded_or_transferred"} or bool(q.get("owner_derivative_rank_exclusion"))) for q in candidates],True)
-            if proof["representative_lexeme"]!=g["possible_lexemes"][0] or proof["representative_scope"] is None:raise ValueError("strict subpool proof differs")
+            proof=select(k,[bounded_row(q,k) for q in candidates],True)
+            if (baseline_unique and proof["representative_lexeme"]!=g["possible_lexemes"][0]) or proof["representative_scope"] is None:raise ValueError("strict subpool proof differs")
             q=reviewed[proof["representative_scope"]]
             if q["authority"] not in ALLOWED or bounds(q["frequency_F"])[0]!=floor:raise ValueError("incumbent frequency changed")
             checked.append(q["scope"])
@@ -64,6 +80,10 @@ def verify(w,base=None):
     if base is not None:
         if digest(base)!=packet["base_sha256"]:raise ValueError("frozen base mismatch")
         with sqlite3.connect(base.resolve().as_uri()+"?mode=ro",uri=True) as db:
+            for c in packet["additional_spelling_caps"]:
+                rows=db.execute("select payload from spelling_frequency where language=? and word=? and mode='exact'",(c["language"],c["word"])).fetchall()
+                if len(rows)!=1 or json.loads(rows[0][0])["F"][1]!=c["F_spelling_upper"]:raise ValueError("raw spelling cap replay changed")
+                if db.execute("select split from archival_diagnostic where id=?",(c["scope"],)).fetchall()!=[("development",)]:raise ValueError("protected competitor")
             for i in checked:
                 result=db.execute("select split from archival_diagnostic where id=?",(i,)).fetchall()
                 if result!=[("development",)]:raise ValueError("protected or missing scope")
