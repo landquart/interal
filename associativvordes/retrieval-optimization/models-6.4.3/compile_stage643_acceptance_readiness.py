@@ -123,6 +123,13 @@ def run(w,repo):
     p68=q("scrib-explicit-prefix-recipient-histories-receipt.json")
     ca68=q("stage643-pinned-adjacency-cache-parity-receipt.json")
     cd68=q("stage643-direct-adjacency-cache-parity-receipt.json")
+    name77="verified-independent-segmented-ancient-formations"
+    s77=q(name77+"-receipt.json")
+    f77=q("french-"+name77+"-original-frequencies-receipt.json")
+    i77=q("italian-"+name77+"-original-frequencies-receipt.json")
+    g77=q("spanish-german-"+name77+"-original-frequencies-receipt.json")
+    r77=q("russian-"+name77+"-original-frequencies-receipt.json")
+    b77=q("bnc-document-"+name77+"-lexical-floors-plus-disjoint-witnesses-receipt.json")
     norm76="verified-exact-printed-latin-head-recoveries"
     p76=q(norm76+"-receipt.json")
     p76f=q("french-"+norm76+"-original-frequencies-receipt.json")
@@ -278,6 +285,10 @@ def run(w,repo):
      "original_German_lexical_F_for_Pfeifer_exact_earlier_roles":deg76["exact_independent_source_PoS_lanes"],
      "numbered_or_ASCII_publisher_slug_exact_historical_recoveries":it76["new_word_histories"],
      "original_Italian_lexical_F_after_numbered_or_ASCII_publisher_slug_recovery":itf76["exact_positive_lexical_lanes"],
+     "exact_independent_classically_segmented_prefix_histories":s77["exact_new_word_histories"],
+     "original_lexical_F_for_independent_classically_segmented_prefix_histories":sum((
+          f77["verified_original_French_scopes"],i77["exact_positive_lexical_lanes"],g77["exact_independent_source_PoS_lanes"],
+          r77["positive_exact_lexical_F_scopes"],b77["joint_original_positive_POS_lower_bounds"])),
      "earlier_committed_exact_lexical_F_intervals_preserved_or_refined":nr69["independently_classified_accounting"]["prior_F_preserved_or_tightened"],
      "touch_lineage_scoped_original_corpus_F":sum((f67["verified_original_French_scopes"],i67["exact_positive_lexical_lanes"],
         d67["exact_independent_source_PoS_lanes"],r67["positive_exact_lexical_F_scopes"],b67["joint_original_positive_POS_lower_bounds"])),

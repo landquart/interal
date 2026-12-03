@@ -1,7 +1,7 @@
 {
   "archived_model_pools": 4362,
   "archives": 13240,
-  "bound_research_model_groups": 822,
+  "bound_research_model_groups": 849,
   "documentary_models_across_multiple_previous_archive_pools": {
     "stage643:model:aud:es:latin-pivot:auditor": [
       "et11:model:8d3c750bf895dcb58a4cf9cb5aba8c1d0e95a48861b9fc286d83de67926eb342",
@@ -95,6 +95,10 @@
       "stage643:model:pat:en:latin-pivot:patientia",
       "stage643:model:pat:en:prefix:negative:in"
     ],
+    "et11:model:59274b9e1e64da6581f2996454ea5d73ca314c5c6483117959aa424e6973c082": [
+      "stage643:model:flex:it:prefix:direction:in",
+      "stage643:model:flex:it:prefix:negative:in"
+    ],
     "et11:model:5eff718856ddf9a140a2b979d90eb14f401443026a84107e495268bbab0fd654": [
       "stage643:model:nasc:fr:latin-pivot:natio",
       "stage643:model:nasc:fr:prefix:between:inter"
@@ -155,15 +159,19 @@
       "stage643:model:struct:en:prefix:again:re",
       "stage643:model:struct:en:prefix:together:con"
     ],
+    "et11:model:ef03b648946c54c8a95b35f5fc47bc5bbc00a9012951eafa2e7ed4b37c40db30": [
+      "stage643:model:ordin:ru:latin-pivot:ordinarius",
+      "stage643:model:ordin:ru:prefix:outside:extra"
+    ],
     "et11:model:fa4c3baf1e1e818a27348a8a52281796b9d921215dd3e8e8820334b15255c22a": [
       "stage643:model:nasc:de:latin-pivot:natio",
       "stage643:model:nasc:de:prefix:between:inter"
     ]
   },
-  "pool_sha256": "c2b8b2497984aad2efef0d18114d85ee3a6f17244576b8e879a56f4309de8542",
+  "pool_sha256": "07eaf59f3c5a70a7c62c08d2c43466f1e889ecd1bfde31920dc97876e98d0ab3",
   "production_changed": false,
-  "research_sha256": "c17cde2d9e30252f425b75c3b6c24fff2d2f6915bae4498234674a2e0a3e42d6",
-  "reviewed_bindings_sha256": "f7facfd6ddc0f4479b03edb2c16ac154d147a8f938083350631be711894d623a",
+  "research_sha256": "b1f7b4878c4a157bea1ca5ed1839cde1c20925bd01749f1c57c5c7eb162dd294",
+  "reviewed_bindings_sha256": "213ecf657976f85370f161e8f6d93b7591e1f68ec68e50c0c611bfa0c0895dd1",
   "scope_authority_counts": {
     "exact_confirmed_archive_scope": 7117,
     "no_working_admissibility_claim": 6020,
@@ -172,8 +180,8 @@
     "prior_owner_excluded_or_transferred": 15,
     "prior_owner_working_scope": 82
   },
-  "scope_sha256": "ba7e2503276e65e1c7ecb3fde1f45bc0a31242028bf14e9914c3065d736366e3",
+  "scope_sha256": "562134d1f0176b7565f08096f28efe075a6121ddfbbf3323dcac1a1829e532fb",
   "scopes_with_conflicting_components": 0,
-  "scopes_with_documented_first_component": 1171,
-  "scopes_with_exact_lexical_frequency": 941
+  "scopes_with_documented_first_component": 1199,
+  "scopes_with_exact_lexical_frequency": 963
 }
