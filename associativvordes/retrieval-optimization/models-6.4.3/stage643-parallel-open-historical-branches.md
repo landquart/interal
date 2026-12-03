@@ -35,3 +35,7 @@ The owner selected inclusion for all four exact noun readings: English mercenary
 ## Division of review for sal, tempor and nav
 
 The owner asked for several independent families at once. In chat, handed the open formal alternatives for English and Spanish salami, French temporiser and English temporize, and English navy. No change to already confirmed membership. While the owner reviews these, work on the separate tend and pon cases.
+
+### Owner ruling: assess membership, not inconsequential intermediates
+
+Follow the two inclusion criteria in docs/index-membership-policy-20261202.md: a demonstrated etymological link to the particular root, and an undeformed realization of that correspondence. Do not spend annotation time choosing between intermediates when they leave the same decision. Do not use semantic proximity as a third membership criterion. Keep EN/ES salami in sal and EN temporize / FR temporiser in tempor (already exact archived readings). For EN navy, the owner emphasized that nav and navig are distinct roots; they did not choose an intermediary or authorize reassignment. Preserve the existing exact archival scope, and never collapse the roots. These rulings do not assign frequency or authorize inventing an exact experimental first formation.
