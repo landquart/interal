@@ -308,3 +308,29 @@ diagnostics, not a substitute lemmatizer or a lexical-sense count.
 A no-write dry-run of the stable candidate builder also passed 12 small
 samples (1,000 and 5,000 items for each of six languages). This is a bounded
 technical audit only, not a full-scale experimental or production build.
+
+### Exact Russian scope and complete archive retention audit
+
+Rebound the original RNC and ruWaC noun counts for `окуляр`, `финал`,
+`аудитор`, and `курьёз`. The latter has an explicitly checked corpus-only
+`курьез` spelling, [documented under the lexical head with ё](https://lexicography.online/etymology/%D0%BA/%D0%BA%D1%83%D1%80%D1%8C%D1%91%D0%B7),
+without a generic е/ё merge of unrelated readings. There are now 58 exact
+lexical F scope bounds, including 59 independently recomputed observation
+lanes; 72 strict known weaker pairings and 33 models with a positive F floor.
+
+The original [frWaC](https://wacky.sslmit.unibo.it/doku.php?id=frequency_lists)
+table contains ten exact lowercase `sanité` lemma counts and one unaccented
+case variant; the [subtitle original](https://github.com/hermitdave/FrequencyWords/tree/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/fr)
+has four exact literal occurrences. These data do not set the absent
+approved book/web contributions to zero. The exact spelling `sanitariser`
+was not found in the three original feeds checked here, still without
+inferring the absence of the underlying lemmatized corpus reading.
+
+The archive acceptance audit counts 4,362 model pools and all 8,224 old
+active model scope references, retaining the identity of all 13,240 source
+entries, all six latest exact boundary decisions and the separate 88 prior
+owner-confirmed catalogue entries. Coverage is broken down by language
+and archived type. Comparison with former model labels is not independent
+quality evaluation. The older external test freeze has no authorized
+certified sample, and it was not opened. The whole stage is not accepted:
+no globally complete candidate pool or representative was proved.

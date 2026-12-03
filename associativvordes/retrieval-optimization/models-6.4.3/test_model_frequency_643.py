@@ -196,7 +196,7 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(h["documented_first_component_scopes"],13)
         self.assertEqual(h["final_representatives"],0)
         t=json.loads((HERE/"independent-actual-frequency-receipt.json").read_text())
-        self.assertEqual(t["scopes"],54)
+        self.assertEqual(t["scopes"],58)
         self.assertEqual(t["mismatches"],0)
         m=json.loads((HERE/"exact-legacy-model-topology-receipt.json").read_text())
         self.assertEqual(m["observed_conflicts"],6)
@@ -217,8 +217,8 @@ class ModelProof(unittest.TestCase):
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
         self.assertEqual(r["documentary_model_keys_examined"],89)
-        self.assertEqual(r["positive_floor_groups"],29)
-        self.assertEqual(r["bounded_out_scope_model_pairs"],64)
+        self.assertEqual(r["positive_floor_groups"],33)
+        self.assertEqual(r["bounded_out_scope_model_pairs"],72)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
 
     def test_original_dictionary_and_serial_derivation_non_regression(self):
@@ -282,6 +282,28 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(t["archive_scope_leader_in_observed_subset"],"santé")
         self.assertIsNone(t["global_representative"])
         self.assertTrue(t["actual_horizon_incomplete"])
+
+    def test_exact_russian_variants_do_not_and_model_acceptance_stays_open(self):
+        d=json.loads((HERE/"exact-russian-lexeme-frequency-receipt.json").read_text())
+        raw=gzip.decompress((HERE/"exact-russian-lexeme-frequency-profiles.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),d["output_sha256"])
+        a={x["word"]:x for x in map(json.loads,raw.splitlines())}
+        self.assertEqual(len(a),4)
+        self.assertTrue(all(q["published_lemma"]=="курьез" for q in a["курьёз"]["attested_loci"].values()))
+        self.assertTrue(all(x["not_counted_for_one_sense"] for x in a.values()))
+        f=json.loads((HERE/"sanitas-original-corpus-title-occurrences-receipt.json").read_text())
+        raw=gzip.decompress((HERE/"sanitas-original-corpus-title-occurrences.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),f["output_sha256"])
+        t={x["word"]:x for x in map(json.loads,raw.splitlines())}
+        self.assertEqual(sum(x[2] for x in t["sanité"]["raw_wac_lemma_spelling_rows"]),11)
+        self.assertEqual(t["sanitariser"]["raw_book_lemma_pos_rows"],[])
+        self.assertTrue(t["sanitariser"]["raw_wordform_absence_not_assigned_lexical_zero"])
+        q=json.loads((HERE/"experimental-model-index-acceptance-audit.json").read_text())
+        self.assertEqual(q["old_active_model_scopes"],8224)
+        self.assertEqual(q["scope_retention_audit"]["owner_overlays_preserved"],6)
+        self.assertEqual(q["scope_retention_audit"]["separate_prior_owner_catalogue_preserved"],88)
+        self.assertEqual(q["globally_certified_representatives"],0)
+        self.assertFalse(q["independent_scientific_test_used"])
 
 if __name__=="__main__":
     unittest.main()
