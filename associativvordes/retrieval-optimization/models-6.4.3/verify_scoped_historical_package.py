@@ -3,6 +3,8 @@ from argparse import ArgumentParser
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
+from itertools import islice
+import gzip
 import json
 from inventory_stage643_exact_remaining_work import locked
 from bind_direct_archive_formations import normal,readings
@@ -28,6 +30,9 @@ class Case:
     reason: str
     authority: str="exact_confirmed_archive_scope"
     exact_native_article_sha256: str | None=None
+    # Explicit human-reviewed equivalence only: (article gloss, local filename,
+    # edition digest, line, row digest, sense slot, local exact gloss).
+    local_gloss_bridge: tuple | None=None
 
 def args():
     p=ArgumentParser()
@@ -56,19 +61,39 @@ def run_package(w,native,source,ed,label,cases,historical):
                      if q["archive_id"] in needs_articles} if needs_articles else {}
     out=[]
     seen_lexical_sources={}
+    seen_edition_hashes={}
 
     for i,c in cases.items():
         k="et11:membership:"+i; r=arc[k]
         if (r["family"],r["language"],r["word"],r["gloss"],r["authority"])!=(
               "et11:family:"+c.family,c.language,c.word,c.gloss,c.authority) or r["role"]=="base" or r.get("owner"):
             raise ValueError(f"exact archived recipient changed: {k}")
+        local=[]
         if c.native_prefix is None:
             a = native_articles[k]
             if not c.exact_native_article_sha256 or (a["language"],a["word"],a["lexeme"],a["sense"])!=(
                     c.language,c.word,r["lexeme"],r["sense"]):
                 raise ValueError(f"unverified independently bound native article: {k}")
+            frozen_gloss=c.gloss
+            if c.local_gloss_bridge is not None:
+                frozen_gloss,filename,edition,line,body_digest,slot,gloss=c.local_gloss_bridge
+                if filename!=c.language+"-native.gz" or line<1 or slot<0:
+                    raise ValueError("unapproved local language edition or slot")
+                path=source.parent/filename
+                if path not in seen_edition_hashes:
+                    seen_edition_hashes[path]=digest(path)
+                if seen_edition_hashes[path]!=edition:
+                    raise ValueError("local article edition changed")
+                with gzip.open(path,"rb") as stream:
+                    raw=next(islice(stream,line-1,line))
+                article=json.loads(raw)
+                if sha256(raw).hexdigest()!=body_digest or (
+                    article.get("lang_code"),article.get("word"),article.get("pos"),article["senses"][slot].get("glosses")
+                )!=(c.language,c.word,c.pos,[gloss]):
+                    raise ValueError("exact local native-language witness changed")
+                local.append(["local_native_dictionary_lexical_witness",filename,edition,line,body_digest,slot])
             choices = [(ar,slot) for ar in a["article_options"] if ar["pos"]==c.pos for slot in readings(ar)
-                       if normal(c.gloss) in {normal(g) for g in slot["glosses"]}]
+                       if normal(frozen_gloss) in {normal(g) for g in slot["glosses"]}]
             if len(choices)!=1:
                 raise ValueError("the independently reviewed source is not scoped to one native reading")
             ar,slot=choices[0]
@@ -95,7 +120,7 @@ def run_package(w,native,source,ed,label,cases,historical):
                 seen_lexical_sources[pub]=editorial(*pub,ed)
         out.append(dict(archive_id=k,language=c.language,word=c.word,family=r["family"],lexeme=r["lexeme"],sense=r["sense"],
            first_component=c.first_component,stable_model=mod,
-           reference=[*[seen_lexical_sources[p] for p in c.articles],native_locus,[LS_URL,[[p,sha256(nodes[p]).hexdigest()] for p in c.full_classical_chain]]],
+           reference=[*[seen_lexical_sources[p] for p in c.articles],native_locus,*local,[LS_URL,[[p,sha256(nodes[p]).hexdigest()] for p in c.full_classical_chain]]],
            decision_reason=c.reason,no_membership_or_frequency_transferred=True,production_changed=False))
     rc=dict(working_scope_count=len(out),new_memberships=0,frequencies_transferred=0,
         editorial_source_checks=len(seen_lexical_sources),historical_nodes_checked_once=len(nodes),
