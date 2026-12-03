@@ -113,6 +113,18 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(q["scored_items"],0)
         self.assertEqual(q["blank_form_bytes_sha256"],sha256((HERE/"independent-annotator-blank-form.json").read_bytes()).hexdigest())
 
+    def test_one_more_literal_source_is_not_treated_as_decisive_or_as_corpus_evidence(self):
+        n="stage643-french-securus-multi-source-counterfactual"
+        b=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())
+        p=json.loads((HERE/(n+"-receipt.json")).read_text())
+        self.assertEqual(sha256(b).hexdigest(),p["output_sha256"])
+        self.assertEqual(p["candidate_can_win_by_one_new_full_literal_source_alone"],[])
+        self.assertTrue(p["conditional_only"] and p["no_missing_value_imputed"])
+        q=json.loads((HERE/"stage643-fr-opus2018-partial-context-inspection-receipt.json").read_text())
+        self.assertEqual((q["range_count_verified"],q["all_ranges"],q["crc_checked_title_members"]),(18,188,7131))
+        self.assertFalse(q["full_original_release_control_parity_verified"])
+        self.assertTrue(q["no_lexical_frequency_granted_until_source_parity"] and q["source_text_not_shared"])
+
     def test_french_external_positive_lower_bound_is_not_a_competitor_win(self):
         n="stage643-french-securus-outside-exact-book-wiki-positive-guards"
         b=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())
