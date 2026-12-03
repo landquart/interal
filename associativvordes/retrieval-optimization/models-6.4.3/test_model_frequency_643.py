@@ -601,5 +601,41 @@ class ModelProof(unittest.TestCase):
         self.assertFalse(p["complete_archive"])
         self.assertFalse(p["trusted_lexical_IPM_assigned"])
 
+    def test_same_lexeme_bounds_intersect_without_imposing_one_sense(self):
+        rows=[self.row("a1","a",[10,40]),self.row("a2","a",[25,30]),self.row("b","b",[15,24])]
+        r=select("root:test",rows,True)
+        self.assertEqual(r["representative_lexeme"],"a")
+        self.assertIsNone(r["representative_scope"])
+        self.assertEqual(r["archived_scopes_retained"],["a1","a2","b"])
+
+    def test_same_lexeme_incompatible_bounds_fail_closed_without_dropping_archive_rows(self):
+        rows=[self.row("a1","a",[10,20]),self.row("a2","a",[21,30]),self.row("b","b",[15,22])]
+        r=select("root:test",rows,True)
+        self.assertIsNone(r["representative_lexeme"])
+        self.assertEqual(r["reason"],"incompatible_same_lexeme_frequency_intervals")
+        self.assertEqual(r["incompatible_lexeme_intervals"],["a"])
+        self.assertEqual(r["archived_scopes_retained"],["a1","a2","b"])
+
+    def test_original_title_deduplicated_replay_does_not_impute_a_near_match(self):
+        r=json.loads((HERE/"opus2016-es-title-exact-replay-receipt.json").read_text())
+        self.assertTrue(r["complete_archive"])
+        self.assertEqual(r["selected_film_title_directories"],76142)
+        self.assertEqual(r["approved_raw_wordform_control_counts"]["valor"],[22884,22915])
+        self.assertEqual(r["candidate_noun_context_counts"]["el"],6033)
+        self.assertFalse(r["trusted_lexical_IPM_assigned"])
+        x=json.loads((HERE/"valor-original-subtitle-noun-floor-receipt.json").read_text())
+        self.assertEqual(x["minimum_confirming_noun_contexts_needed_for_strict_F_order"],1296)
+        self.assertFalse(x["actual_comparative_frequency_change_allowed"])
+
+    def test_approved_morphological_search_does_not_merge_gloss_or_analogy(self):
+        r=json.loads((HERE/"auditio-approved-morphology-horizon-receipt.json").read_text())
+        b=gzip.decompress((HERE/"auditio-approved-morphology-horizon.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),r["output_sha256"])
+        self.assertEqual(r["new_wordforms_not_previously_seen"],2)
+        q={x["word"]:x for x in map(json.loads,b.splitlines())}
+        self.assertEqual(set(q),{"auditivamente","radioauditore"})
+        self.assertEqual({x["research_assessment"] for x in q.values()},{"different_first_model_not_current_action_branch"})
+        self.assertTrue(all(not x["new_membership_approved"] for x in q.values()))
+
 if __name__=="__main__":
     unittest.main()

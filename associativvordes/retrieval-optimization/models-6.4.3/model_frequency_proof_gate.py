@@ -41,8 +41,15 @@ def select(model,rows,complete_inventory):
             uncertain.append((x["scope"],hi))
             continue
         scope.setdefault(x["lexeme"],[]).append((lo,hi,x["scope"]))
-    # Separate readings stay preserved; no sum of one lexeme's frequency.
-    group={key:(min(x[0] for x in items),max(x[1] for x in items)) for key,items in scope.items()}
+    # The approved score is one value for the exact same lexical identity.
+    # Independently supported bounds all constrain it; never average or sum
+    # readings, and do not hide disjoint proofs behind a widened union.
+    group={key:(max(x[0] for x in items),min(x[1] for x in items)) for key,items in scope.items()}
+    incompatible=sorted(key for key,(lo,hi) in group.items() if lo>hi)
+    if incompatible:
+        return {"representative_lexeme":None,"representative_scope":None,"possible_lexemes":sorted(group),
+                "open_competitors":sorted(x[0] for x in uncertain),"archived_scopes_retained":kept,
+                "incompatible_lexeme_intervals":incompatible,"reason":"incompatible_same_lexeme_frequency_intervals"}
     floor=max((k[0] for k in group.values()),default=0)
     leaders=sorted(k for k,v in group.items() if v[1]>=floor)
     open_competitors=sorted(k for k,hi in uncertain if hi>=floor)

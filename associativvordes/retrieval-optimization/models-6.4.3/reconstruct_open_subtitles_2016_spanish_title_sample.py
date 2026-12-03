@@ -50,15 +50,17 @@ def decide(entries,lo,hi):
     return dict(documents=selected,xml_word_tags=xml_heads,source_selected_counts={k.decode():v for k,v in words.items()},
                 lowercase_counts=dict(case),reviewed_common_noun_contexts=dict(contexts),named_record_locators=examples)
 
-def run(work,index,surface,limited,resume):
+def run(work,index,surface,limited,resume,single_only):
     if index.stat().st_size!=TOT:raise ValueError("wrong original ZIP index length")
-    first={}
+    first={}; alternatives=Counter()
     with ZipFile(index) as z:
         records=z.infolist()
         if len(records)!=268303:raise ValueError("different frozen central directory")
         for q in records:
             if q.filename.startswith("OpenSubtitles/xml/es/") and q.filename.endswith(".xml"):
-                first.setdefault(q.filename.rsplit("/",1)[0].lower(),q)
+                key=q.filename.rsplit("/",1)[0].lower()
+                first.setdefault(key,q)
+                alternatives[key]+=1
     order=sorted(first.values(),key=lambda x:x.header_offset)
     if len(order)!=76142:raise ValueError("archive inventory disagrees with first-title census")
     batches=[]
@@ -68,7 +70,10 @@ def run(work,index,surface,limited,resume):
             batches[-1]=(batches[-1][0],max(batches[-1][1],b),batches[-1][2]+[q])
         else:batches.append((a,b,[q]))
     if limited:batches=batches[:limited]
-    checkpoint=work/("opus2016-es-title-prefix-replay-checkpoint.json" if limited else "opus2016-es-title-exact-replay-checkpoint.json")
+    if single_only:
+        batches=[(a,b,[q for q in data if alternatives[q.filename.rsplit("/",1)[0].lower()]==1]) for a,b,data in batches]
+    nametag="single-title" if single_only else ("prefix" if limited else "exact")
+    checkpoint=work/f"opus2016-es-title-{nametag}-replay-checkpoint.json"
     received=[]
     if resume and checkpoint.exists():
         received=json.loads(checkpoint.read_text())
@@ -91,15 +96,17 @@ def run(work,index,surface,limited,resume):
         cases.update(a["lowercase_counts"]);contexts.update(a["reviewed_common_noun_contexts"])
     baseline={w:int(v) for line in surface.open(encoding="utf8") if (pair:=line.rstrip().rsplit(" ",1)) and (w:=pair[0]).encode() in CONTROL for v in [pair[1]]}
     compare={k:[counts[k],v] for k,v in baseline.items()}
-    out=dict(original_download=URL,ETag=PIN,batches=len(batches),complete_archive=not limited,
+    out=dict(original_download=URL,ETag=PIN,batches=len(batches),complete_archive=not limited and not single_only,
+       unique_film_title_has_one_available_XML_total=sum(n==1 for n in alternatives.values()),
+       counting_only_title_directories_with_single_subtitle_file=single_only,
        selected_film_title_directories=docs,total_original_available_first_titles=len(order),xml_word_tags=tags,
        approved_raw_wordform_control_counts=compare,
        control_rows_matching_original=sum(x==y for x,y in compare.values()),
-       matched_threshold_source_version=not limited and all(x==y for x,y in compare.values()),
+       matched_threshold_source_version=not limited and not single_only and all(x==y for x,y in compare.values()),
        complete_archive_source_counts_reproduced=False,
        case_preserved_valor_counts=dict(cases),candidate_noun_context_counts=dict(contexts),
        trusted_lexical_IPM_assigned=False,production_changed=False)
-    name="opus2016-es-title-prefix-replay-receipt.json" if limited else "opus2016-es-title-exact-replay-receipt.json"
+    name=f"opus2016-es-title-{nametag}-replay-receipt.json"
     (work/name).write_text(json.dumps(out,ensure_ascii=False,indent=2,sort_keys=True)+"\n")
     print(out,flush=True)
 if __name__=="__main__":
@@ -107,4 +114,5 @@ if __name__=="__main__":
     for s in ("work","index","surface"):p.add_argument("--"+s,type=Path,required=True)
     p.add_argument("--limit-batches",type=int,default=0)
     p.add_argument("--resume",action="store_true")
-    a=p.parse_args();run(a.work,a.index,a.surface,a.limit_batches,a.resume)
+    p.add_argument("--single-title-only",action="store_true")
+    a=p.parse_args();run(a.work,a.index,a.surface,a.limit_batches,a.resume,a.single_title_only)

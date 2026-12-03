@@ -711,3 +711,40 @@ The samples do not establish the whole archived corpus identity or an
 IPM adjustment. Exact full replay of the original title-deduplicated
 archive is separately tracked; neither a later monolingual export nor an
 individual sample is silently substituted for a frequency source.
+
+### Same-lexeme interval guard
+
+When two independently verified readings identify the same exact lexeme,
+their frequencies are not two values to add or average. The scope gate
+now intersects their two valid bounds. If the intervals are incompatible,
+it preserves every archived scope and explicitly blocks representative
+selection rather than concealing the inconsistency inside a wider union.
+Different lexemes and genuinely unbound identities continue to compete
+separately. Targeted controls exercise both overlap and contradictory
+inputs; replay of the current 108 archival working models retains all
+members and introduces no incompatible claims.
+
+### Full XML replay and morphological near-neighbor disambiguation
+
+Read all 76,142 first-film XML selections from the exact public 2016
+Spanish subtitle archive with ZIP member checksum validation. The
+original FrequencyWords recipe lowercases and deduplicates by film
+directory. Replaying the first-file order in the presently available
+archive yields 22,884 values for *valor*, against the canonical 22,915.
+Twelve of thirteen independent wordform control counts also differ;
+this is an original text/order diagnostic, not exact equivalence.
+The text does make 6,033 lower-case *el valor* contexts observable.
+The frequency proof would require only 1,296 scoped tokens to order
+*valor* above *valorar*, but the archive-to-approved discrepancy
+prevents transferring even a provisional new source lower bound
+without proving the selected scope. A separate single-file-title
+control removes the variable file-order decision and is pending.
+
+A focused pass checked both required language packs of GLeMM and
+approved MorphyNet rows near the two *auditiō* action models. The
+new Spanish *auditivamente* route enters through
+[*auditivo*](https://dle.rae.es/auditivo), not the action noun; the
+separate Italian [*radioauditore*](https://www.treccani.it/vocabolario/radioauditore/)
+contains *auditore*. Using *radioaudizione* as a morphological analogy
+does not make it the lexical donor. These are first-model
+disambiguations, not exclusions from validated families.
