@@ -565,8 +565,8 @@ class ModelProof(unittest.TestCase):
 
     def test_validation_admissibility_partition_counts_do_not_relax_acceptance(self):
         r=json.loads((HERE/"stage643-partition-admissibility-audit.json").read_text())
-        self.assertEqual(r["groups_by_partition_policy"],{"held_internal_validation_not_development_work":850,"development_evidence_to_reopen":125})
-        self.assertEqual(r["scopes_by_partition_policy"],{"held_internal_validation_not_development_work":1615,"development_evidence_to_reopen":284})
+        self.assertEqual(r["groups_by_partition_policy"],{"held_internal_validation_not_development_work":850,"development_evidence_to_reopen":123})
+        self.assertEqual(r["scopes_by_partition_policy"],{"held_internal_validation_not_development_work":1615,"development_evidence_to_reopen":281})
         self.assertEqual(sum(r["groups_by_partition_policy"].values()),r["archived_admissibility_blocker_groups"])
         self.assertTrue(r["aggregate_partition_counts_only"] and r["no_labels_or_comparisons_exported"])
         self.assertTrue(r["independent_acceptance_unchanged"])
@@ -974,9 +974,9 @@ class ModelProof(unittest.TestCase):
         a=json.loads((HERE/"transitive-documented-model-neighbors-receipt.json").read_text())
         b=json.loads((HERE/"expanded-documentary-model-search-receipt.json").read_text())
         c=json.loads((HERE/"expanded-outside-model-neighbor-spelling-bounds-receipt.json").read_text())
-        self.assertEqual((a["fixed_language_editions"],a["candidates"]),(6,1796))
-        self.assertEqual(b["discovery_by_gate"]["only_in_recursive_or_classical_alias_scan"],729)
-        self.assertEqual((b["all_explicit_discovery_routes"],c["outside_archival_candidate_rows"]),(1958,1621))
+        self.assertEqual((a["fixed_language_editions"],a["candidates"]),(6,1799))
+        self.assertEqual(b["discovery_by_gate"]["only_in_recursive_or_classical_alias_scan"],730)
+        self.assertEqual((b["all_explicit_discovery_routes"],c["outside_archival_candidate_rows"]),(1961,1623))
         self.assertEqual(c["frequency_sources_reconciled"],23)
         self.assertTrue(a["unannotated_routes_still_open"])
         self.assertEqual((b["model_pools_closed"],c["final_representatives"]),(0,0))
@@ -1318,7 +1318,7 @@ class ModelProof(unittest.TestCase):
         q=json.loads((HERE/"stage643-exclusive-outstanding-evidence-receipt.json").read_text())
         r=q["mutually_exclusive_first_blocker_counts"]
         self.assertEqual(sum(r.values()),4362)
-        self.assertEqual((r["earliest_model_documentation_needed"],r["original_lexeme_frequency_unresolved"]),(2869,177))
+        self.assertEqual((r["earliest_model_documentation_needed"],r["original_lexeme_frequency_unresolved"]),(2869,179))
         self.assertTrue(q["counts_descriptive_not_independent_quality_or_final_closure"])
     def test_shared_old_branch_never_treats_comparison_as_the_first_ancestor(self):
         v=json.loads((HERE/"verified-shared-classical-model-paths-receipt.json").read_text())
@@ -1548,7 +1548,7 @@ class ModelProof(unittest.TestCase):
         r=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
-        self.assertEqual(r["documentary_model_keys_examined"],973)
+        self.assertEqual(r["documentary_model_keys_examined"],975)
         self.assertEqual(r["positive_floor_groups"],758)
         self.assertGreaterEqual(r["bounded_out_scope_model_pairs"],151)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
@@ -1791,7 +1791,7 @@ class ModelProof(unittest.TestCase):
         a=json.loads((HERE/"cross-source-model-frontier-ranking-receipt.json").read_text())
         b=gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes())
         self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
-        self.assertEqual(a["models_screened"],973)
+        self.assertEqual(a["models_screened"],975)
         self.assertEqual(a["state_counts"]["archive_unique_external_competitor_open"],3)
         self.assertEqual(a["state_counts"]["archive_unique_finite_outside_clear_global_inventory_open"],11)
         p={x["model"]:x for x in map(json.loads,b.splitlines())}
@@ -2305,6 +2305,50 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(t["archive_development_groups_relinked"],3)
         self.assertEqual(t["normative_memberships_created"],0)
         self.assertEqual(t["after"]["scopes_with_exact_lexical_frequency"],t["before"]["scopes_with_exact_lexical_frequency"])
+
+    def test_cold_concurrent_adjacency_consumers_build_once(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+        from tempfile import TemporaryDirectory
+        from time import sleep
+        from transitive_adjacency_cache import collect
+        try:
+            import fcntl
+        except ImportError:
+            self.skipTest("POSIX locking")
+        with TemporaryDirectory() as d:
+            root=Path(d)
+            source=root/"source.gz"
+            source.write_bytes(b"fixture")
+            called=[]
+            gate=Barrier(2)
+            result=({("la","x"):[(("en","y"),"y","noun",1,"a"*64,(0,),("la","x"),0,"bor","")]},
+                    {"original_lines":1,"explicit_edges":1,"distinct_explicit_ancestor_forms":1})
+            def extract(*args):
+                called.append(args[0])
+                sleep(.04)
+                return result
+            def cold():
+                gate.wait(timeout=5)
+                return collect("en",source,sha256(b"fixture").hexdigest(),1,root/"cache",extract,"test_revision")
+            with ThreadPoolExecutor(2) as pool:
+                tasks=[pool.submit(cold) for _ in range(2)]
+                self.assertEqual([x.result(timeout=5) for x in tasks],[result,result])
+            self.assertEqual(called,["en"])
+
+    def test_panarium_batch_preserves_proper_basket_senses_only(self):
+        n="registry-extension-panarium-exact-recipient-readings"
+        b=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())
+        rec=json.loads((HERE/(n+"-receipt.json")).read_text())
+        self.assertEqual(sha256(b).hexdigest(),rec["output_sha256"])
+        data={r["word"]:r for r in map(json.loads,b.splitlines())}
+        self.assertEqual(set(data),{"panier","pannier"})
+        self.assertEqual({q["exact_archive_POS"] for q in data.values()},{"noun"})
+        self.assertTrue(all(r["reference"][1][2]==0 and r["shared_classical_reference"][1]=="n33588" and not r["frequency_transferred"] for r in data.values()))
+        self.assertTrue(rec["not_generalized_to_Spanish_recipient_readings"])
+        t=json.loads((HERE/"stage643-panarium-registry-extension-working-transition.json").read_text())
+        self.assertEqual(t["archive_development_groups_relinked"],2)
+        self.assertEqual(t["normative_memberships_created"],0)
 
     def test_stage11_registry_extension_preserves_authority_boundaries(self):
         name="stage643-development-registry-extension-rebind-queue"

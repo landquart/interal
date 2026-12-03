@@ -56,17 +56,32 @@ def collect(l,archive,pin,expected,cache,extract,revision):
     identity=dict(language=l,source_sha256=pin,expected_lines=expected,source_revision=revision)
     cache_key=sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
     path=Path(cache)/(l+"-"+cache_key+".jsonl.gz")
-    if path.is_file():
-        # Validate original pinned edition even if its cached derivative exists.
+    def verified_hit():
+        if not path.is_file():return None
+        # The pinned original edition remains authoritative.
         if digest(archive)!=pin:raise ValueError("digital source lock changed: "+l)
         try:
             g,r=read_cache(path,identity)
             if r["original_lines"]!=expected:raise ValueError("wrong cached dictionary extent")
             return g,r
         except (OSError,ValueError,TypeError,KeyError,EOFError):
-            # A malformed cache is expendable, not evidence. The original will
-            # be read directly and then atomically reinstalled.
-            pass
-    g,r=extract(l,archive,pin,expected)
-    write_cache(path,identity,g,r)
-    return g,r
+            return None
+
+    def rebuild():
+        g,r=extract(l,archive,pin,expected)
+        write_cache(path,identity,g,r)
+        return g,r
+
+    if (got:=verified_hit()) is not None:return got
+    try:
+        from fcntl import flock, LOCK_EX
+    except ImportError:
+        # Atomic cache replacement remains available on non-POSIX systems.
+        return rebuild()
+    path.parent.mkdir(parents=True,exist_ok=True)
+    # Do not lock warm readers or rename/delete this stable lock inode.
+    # A worker arriving during a cold build waits, then verifies its output,
+    # instead of decompressing the same full dictionary a second time.
+    with path.with_suffix(".build.lock").open("a+b") as lock:
+        flock(lock,LOCK_EX)
+        return got if (got:=verified_hit()) is not None else rebuild()

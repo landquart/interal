@@ -189,8 +189,20 @@ def run(work,base,member):
     old=read_rows(work,"archival-model-scopes-4362.jsonl.gz")
     development_slots={r["id"] for g in old for r in g["archive_scope_rows"] if r["input_partition"]=="development"}
     seen_links=set()
-    for name in ("pan-reopened-exact-archival-development-bridges","italian-registry-extension-treccani-working-bridges",
-                 "registry-extension-carnivorus-exact-recipient-readings"):
+    signed_extensions={
+        "italian-registry-extension-treccani-working-bridges":(
+            {"it":("noun","https://www.treccani.it/vocabolario/")},None),
+        "registry-extension-carnivorus-exact-recipient-readings":(
+            {"en":("noun","https://www.ahdictionary.com/word/search.html?q="),
+             "fr":("adj","https://www.dictionnaire-academie.fr/article/"),
+             "it":("adj","https://www.treccani.it/vocabolario/")},
+            ["n6841","3608fe92a92f7d62d845761aceba0999510bc6b2a4412d009bdac2593b03ac4e"]),
+        "registry-extension-panarium-exact-recipient-readings":(
+            {"en":("noun","https://www.ahdictionary.com/word/search.html?q="),
+             "fr":("noun","https://www.cnrtl.fr/etymologie/")},
+            ["n33588","cd10126235925cafa28d3e2b2d641ed7d852ff04217b0015ddd777b8315867a5"]),
+    }
+    for name in ("pan-reopened-exact-archival-development-bridges",*signed_extensions):
         proof_bytes=gzip.decompress((work/(name+".jsonl.gz")).read_bytes())
         proof_receipt=json.loads((work/(name+"-receipt.json")).read_text())
         if sha256(proof_bytes).hexdigest()!=proof_receipt["output_sha256"] or not proof_receipt["validated_old_archive_links_only"]:
@@ -222,15 +234,9 @@ def run(work,base,member):
                 else:
                     registry=q["original_registry_row"]
                     receipt_source="1d6a5c2e73fcf956889428cb0e6e2d5dd1dba59837b3b5a2d172e70d098f5c72"
-                    approved_publishers = (
-                        {"it":("noun","https://www.treccani.it/vocabolario/")} if name=="italian-registry-extension-treccani-working-bridges"
-                        else {"en":("noun","https://www.ahdictionary.com/word/search.html?q="),
-                              "fr":("adj","https://www.dictionnaire-academie.fr/article/"),
-                              "it":("adj","https://www.treccani.it/vocabolario/")})
+                    approved_publishers,locus=signed_extensions[name]
                     required_pos,url_prefix=approved_publishers.get(a["language"],(None,None))
-                    if name=="registry-extension-carnivorus-exact-recipient-readings" and (
-                        q["shared_classical_reference"][1:]!=["n6841","3608fe92a92f7d62d845761aceba0999510bc6b2a4412d009bdac2593b03ac4e"]
-                        or proof_receipt["shared_historical_checks_performed"]!=1):
+                    if locus and (q["shared_classical_reference"][1:]!=locus or proof_receipt["shared_historical_checks_performed"]!=1):
                         raise ValueError("classical recipient bridge does not carry its exact historical source")
                     if (proof_receipt.get("registry_sha256")!=receipt_source or not q["independent_publisher_exact_sense_and_native_chain"]
                         or registry[0]!="f625f330fa740c088f0c894cfeff4a124d5c5f1ed6be82dcdd74cec4c7e8d4d7"
