@@ -24,6 +24,44 @@ RULES={
  "11354":("struct","конструкция","con-","prefix:together:con",6059,"constrūctiō","n10654","The object/arrangement noun shares the older constructive prefix of construere; subsequent Latin action noun ending is not an earlier root model."),
  "8004":("nasc","нация","-tio","latin-pivot:natio",8748,"nātiō","n30462","The ordinary nation noun comes via Polish from the separate first substantive Latin derivation natio.")
 }
+RULES.update({
+    '1651': ('ag', 'акция', '-tio', 'latin-pivot:actio', 146, 'actio', 'n613', 'Western borrowing alternatives converge on the same action noun actio from agere.'),
+    '1077': ('ven', 'инвентарь', 'in-', 'prefix:direction:in', 4620, 'inventārium', 'n24717', 'The separate in- plus venire formation predates inventory and invention nominal forms.'),
+    '1084': ('ven', 'инвенция', 'in-', 'prefix:direction:in', 4621, 'inventiō', 'n24717', 'The named Latin noun continues the in- branch of venire rather than the later ending.'),
+    '9758': ('quis', 'инквизитор', 'in-', 'prefix:direction:in', 4648, 'inquīsītor', 'n23697', 'Latin inquisitor is later than the verbal prefixed root of inquirere.'),
+    '9756': ('quis', 'инквизиция', 'in-', 'prefix:direction:in', 4649, 'inquīsītiō', 'n23697', 'The inquisitio action noun uses the earlier independent in- from inquirere.'),
+    '11046': ('spec', 'инспектор', 'in-', 'prefix:direction:in', 4659, 'inspector', 'n23931', 'The inspector agent noun presupposes the separate inspect verb from in- plus the root of specere.'),
+    '11218': ('st', 'инстанция', 'in-', 'prefix:direction:in', 4660, 'instantia', 'n23989', 'Latin instantia is from instans on the prefixed verb in-stare.'),
+    '11356': ('struct', 'инструкция', 'in-', 'prefix:direction:in', 4663, 'instrūctiō', 'n24009', 'Latin instructio follows in-struere, distinct from the con- model of конструкция.'),
+    '9223': ('pon', 'композиция', 'con-', 'prefix:together:con', 6003, 'compositiō', 'n9647', 'Latin compositio continues com-ponere with the independent aggregation prefix.'),
+    '1080': ('ven', 'конвенция', 'con-', 'prefix:together:con', 6018, 'conventiō', 'n10977', 'The agreement noun belongs to con-venire, regardless of the Polish borrowing route.'),
+    '5013': ('grad', 'конгресс', 'con-', 'prefix:together:con', 6023, 'congressus', 'n10284', 'The assembly noun continues the separate con-gredi model, not the root base noun alone.'),
+    '3319': ('curr', 'конкуренция', 'con-', 'prefix:together:con', 6045, 'concurrentia', 'n9956', 'Latin concurrentia preserves the first con-currere formation.'),
+    '12221': ('trah', 'контракт', 'con-', 'prefix:together:con', 6065, 'contractus', 'n10877', 'The agreement noun has the earlier con-trahere formation.'),
+    '12291': ('tribu', 'контрибуция', 'con-', 'prefix:together:con', 6068, 'contribūtiō', 'n10901', 'The named Latin noun is later than the con-tribuere root formation.'),
+    '3190': ('cred', 'кредитор', '-tor', 'latin-pivot:creditor', 6411, 'crēditor', 'n11522', 'The precise lender noun comes from Latin creditor, a directly attested agent formation on credere.'),
+    '6982': ('memor', 'мемориал', '-ia', 'latin-pivot:memoria', 8008, 'memoriālis', 'n28613', 'Late Latin memorialis preserves the earlier independently lexical memoria from memor.'),
+    '8006': ('nasc', 'натура', '-tura', 'latin-pivot:natura', 8731, 'nātūra', 'n30475', 'Earlier Latin natura is the distinct first derivative from nascor.'),
+    '8007': ('nasc', 'натуральный', '-tura', 'latin-pivot:natura', 8732, 'nātūrālis', 'n30475', 'Latin naturalis preserves the earlier lexical derivative natura.'),
+    '8535': ('ordin', 'ординарный', '-arius', 'latin-pivot:ordinarius', 9372, 'ordinārius', 'n32936', 'All cited supply paths retain the Latin relational adjective on ordo.'),
+    '321': ('ped', 'педаль', '-alis', 'latin-pivot:pedalis', 9891, 'pedālis', 'n34318', 'The current lexical noun ultimately continues Latin foot adjective pedalis before its technical substantivization.'),
+    '12753': ('voc', 'провокация', 'pro-', 'prefix:forward:pro', 10912, 'prōvocātiō', 'n39228', 'Latin provocatio follows the separately prefixed pro-vocare.'),
+    '5009': ('grad', 'прогресс', 'pro-', 'prefix:forward:pro', 10917, 'progressus', 'n38676', 'The noun progressus derives from the earlier pro-gredi.'),
+    '2780': ('clam', 'прокламация', 'pro-', 'prefix:forward:pro', 10932, 'prōclāmātiō', 'n38472', "The proclamation's Latin action noun follows pro-clamare."),
+    '9227': ('pon', 'пропозиция', 'pro-', 'prefix:forward:pro', 10953, 'prōpositiō', 'n38930', 'Latin propositio follows pro-ponere, not the base action noun positio.'),
+    '2535': ('ced', 'процессия', 'pro-', 'prefix:forward:pro', 11023, 'prōcēssiō', 'n38435', 'The procession noun continues the same lexical pro-cedere model as процесс.'),
+    '12552': ('vert', 'реверс', 're-', 'prefix:back:re', 11512, 'reversus', 'n41583', 'Both documented borrowing paths preserve the Latin backward re-vertere formation.'),
+    '12861': ('volu', 'револьвер', 're-', 'prefix:back:re', 11520, 'revolvō', 'n41619', 'All historic donor routes given here converge on Latin re-volvere.'),
+    '12860': ('volu', 'революция', 're-', 'prefix:back:re', 11521, 'revolūtiō', 'n41619', 'The nominal term follows the earlier re-volvere model, not a new ending model.'),
+    '3133': ('cre', 'рекреация', 're-', 'prefix:back:re', 11597, 'recreātiō', 'n40652', 'Latin recreatio follows the separately prefixed re-creare.'),
+    '10013': ('reg', 'ректор', '-tor', 'latin-pivot:rector', 11600, 'rēctor', 'n40664', 'Latin rector is the first agent noun derived from regere.'),
+    '4330': ('flex', 'рефлекс', 're-', 'prefix:back:re', 11682, 'reflexus', 'n40810', 'The borrowed noun follows re-flectere through its reflexus formation.'),
+    '4331': ('flex', 'рефлексия', 're-', 'prefix:back:re', 11683, 'reflexiō', 'n40810', 'Latin reflexio inherits the re-flectere root branch.'),
+    '4475': ('form', 'формальный', '-alis', 'latin-pivot:formalis', 15443, 'formālis', 'n18570', 'All reported historical routes continue Latin formalis from forma.'),
+    '4484': ('form', 'формула', '-ula', 'latin-pivot:formula', 15447, 'formula', 'n18602', 'The first lexical diminutive of forma is directly corroborated by the Latin and historical entries.'),
+    '1393': ('fac', 'эффект', 'ex-', 'prefix:out:ex', 17985, 'effectus', 'n15232', 'The Latin noun or lexical outcome from efficere preserves the first ex- plus facio model.'),
+})
+
 def run(w,base,src,lewis):
     if (digest(base),digest(src),digest(lewis))!=(BASE_LOCK,PIN,LS_PIN):raise ValueError("wrong original evidence")
     receipt=json.loads((w/"russian-vasmer-exact-head-formation-routes-receipt.json").read_text())

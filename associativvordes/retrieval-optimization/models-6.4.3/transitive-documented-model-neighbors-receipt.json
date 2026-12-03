@@ -1,10 +1,10 @@
 {
   "Latin_graph_included": true,
-  "candidates": 897,
+  "candidates": 938,
   "complete_within_predicate_explicit_parent_graph": true,
   "final_representatives": 0,
   "fixed_language_editions": 6,
-  "output_sha256": "49cf59d7feb97658ec7b833b00fd54b03fb1953a065d9ae655b9b4874ab40f38",
+  "output_sha256": "0f045ce607796f73fe1599a6c2348475225d8fff93b525f2fc1fab4f9888182b",
   "per_language": {
     "de": {
       "added_strict_classical_descent_anchors": 23,
@@ -49,30 +49,29 @@
       "shortest_hop_3": 5
     },
     "it": {
-      "added_strict_classical_descent_anchors": 69,
-      "candidate_reading_rows": 189,
+      "added_strict_classical_descent_anchors": 97,
+      "candidate_reading_rows": 223,
       "distinct_explicit_ancestor_forms": 29194,
       "explicit_edges": 40572,
-      "observed_input_models": 76,
+      "observed_input_models": 105,
       "original_lines": 624122,
-      "shortest_hop_1": 139,
-      "shortest_hop_2": 42,
-      "shortest_hop_3": 6,
-      "shortest_hop_4": 2
+      "shortest_hop_1": 168,
+      "shortest_hop_2": 48,
+      "shortest_hop_3": 7
     },
     "ru": {
-      "added_strict_classical_descent_anchors": 8,
-      "candidate_reading_rows": 6,
+      "added_strict_classical_descent_anchors": 57,
+      "candidate_reading_rows": 13,
       "distinct_explicit_ancestor_forms": 28295,
       "explicit_edges": 41465,
-      "observed_input_models": 13,
+      "observed_input_models": 42,
       "original_lines": 443260,
-      "shortest_hop_1": 6
+      "shortest_hop_1": 13
     }
   },
   "production_changed": false,
-  "scanned_models": 377,
-  "scope_seed_sha256": "9a6491a066f3699a6101f71894d69ede8c448e660874416abdadb83c4739d6d2",
+  "scanned_models": 435,
+  "scope_seed_sha256": "75c9cf9a8504252b87d930178f5b853ea9bf93bac071b37faa59bb3ba5761468",
   "source_linked_historical_prefix_anchors": [
     [
       "et11:membership:11851",
@@ -670,11 +669,39 @@
       "25063b547f95effd734eff563cc115ce03bad74a05b3737104a5f65c95fd04c9"
     ],
     [
+      "et11:membership:10002",
+      "stage643:model:reg:it:prefix:intensive:con",
+      "corrigo",
+      "n11292",
+      "9922f9429b5e70569cd44dbcc91e7376b4bad3ca3d99af90ceef941fea3eb021"
+    ],
+    [
+      "et11:membership:10106",
+      "stage643:model:rup:it:prefix:intensive:con",
+      "corrumpo",
+      "n11310",
+      "b8606661259e450abe892090c1d8b4dab6a413f0c72e30a119278256fa40af49"
+    ],
+    [
       "et11:membership:10572",
       "stage643:model:sequ:it:prefix:continuous_following:con",
       "consequor",
       "n10479",
       "d82cff1be38d262685dc31a2aea6e609a8b4ad6b4446342666fd24b6c240aaac"
+    ],
+    [
+      "et11:membership:10577",
+      "stage643:model:sequ:it:prefix:completion:per",
+      "persequor",
+      "n35491",
+      "231f6d8543999db96c5036ab8e053446398b668f2925cf8451937277aca496c9"
+    ],
+    [
+      "et11:membership:1062",
+      "stage643:model:ven:it:prefix:together:con",
+      "conuenio",
+      "n10977",
+      "dcf772970efa49c91f6c62da9e45ef5ceecb64459330806f7d3217058ac58af7"
     ],
     [
       "et11:membership:1064",
@@ -689,6 +716,13 @@
       "prouenio",
       "n39196",
       "9b053295b152a3400477cc023a2dda45dd26125f8b662a1df9ed4aa7c0dcaa4d"
+    ],
+    [
+      "et11:membership:1070",
+      "stage643:model:ven:it:prefix:before:prae",
+      "praeuenio",
+      "n38166",
+      "50703f25447a9be81a42b2d45b5afbeee11b64fdbc873ddaf3689ff31782c3b8"
     ],
     [
       "et11:membership:1075",
@@ -710,6 +744,13 @@
       "resoluo",
       "n41359",
       "63424546c982f8925c0e3cc94ecfab5e6a31da938631bb3d7daac62a84f5b902"
+    ],
+    [
+      "et11:membership:10875",
+      "stage643:model:solu:it:prefix:separation:ab",
+      "absoluo",
+      "n223",
+      "2016358f9e8991daf542ee6881b8e96078e1542fefe6b6472b3b95e187289a55"
     ],
     [
       "et11:membership:11204",
@@ -747,7 +788,28 @@
       "15ec27ef4c8db766793375d36ba93cd2410e9ab57049dd304abb786bba043cdf"
     ],
     [
+      "et11:membership:11821",
+      "stage643:model:ten:it:prefix:away:de",
+      "detineo",
+      "n13533",
+      "f5c579902723fde0e663f044a0cfbfebe676c9bc4950984ba1becc5551bbc898"
+    ],
+    [
+      "et11:membership:11822",
+      "stage643:model:ten:it:prefix:away:de",
+      "detineo",
+      "n13533",
+      "f5c579902723fde0e663f044a0cfbfebe676c9bc4950984ba1becc5551bbc898"
+    ],
+    [
       "et11:membership:11914",
+      "stage643:model:tend:it:prefix:outward:ex",
+      "extendo",
+      "n17323",
+      "da563d5fd04ee341bfad1775a4499f4ec14617e3b4ec665b200e7dcad440cbc1"
+    ],
+    [
+      "et11:membership:11915",
       "stage643:model:tend:it:prefix:outward:ex",
       "extendo",
       "n17323",
@@ -775,6 +837,13 @@
       "cdb1c7ff340c3f61c71971e7ee20405a6e9cf36d160acfd3779a7a474ca959c0"
     ],
     [
+      "et11:membership:12280",
+      "stage643:model:tribu:it:prefix:together:con",
+      "contribuo",
+      "n10901",
+      "cdb1c7ff340c3f61c71971e7ee20405a6e9cf36d160acfd3779a7a474ca959c0"
+    ],
+    [
       "et11:membership:12281",
       "stage643:model:tribu:it:prefix:separation:dis",
       "distribuo",
@@ -789,11 +858,39 @@
       "94955261f479878960607a5d38265dd18cbbf28dc9d4adbaf5e1034a331f57d8"
     ],
     [
+      "et11:membership:12540",
+      "stage643:model:vert:it:prefix:together:con",
+      "conuerto",
+      "n11004",
+      "d941b365499b028b267b07282c2d543fee3aa61702f468a0e0e7f531cf7789c0"
+    ],
+    [
+      "et11:membership:12736",
+      "stage643:model:voc:it:prefix:direction:in",
+      "inuoco",
+      "n24808",
+      "3163690247b2cd1ed183c06118b2bb7d59b972caae11834972a0f690df6c3c1c"
+    ],
+    [
       "et11:membership:12738",
       "stage643:model:voc:it:prefix:forward:pro",
       "prouoco",
       "n39228",
       "bdc9f8e3c1d758913ee0a3d446cbf32708a4a079c042b0212747deab5147569b"
+    ],
+    [
+      "et11:membership:12740",
+      "stage643:model:voc:it:prefix:out:ex",
+      "euoco",
+      "n16506",
+      "280c2d858dff07350092b868b5d4b45a4776853affa597c8f00dbcbd90ef98b1"
+    ],
+    [
+      "et11:membership:12742",
+      "stage643:model:voc:it:prefix:back:re",
+      "reuoco",
+      "n41613",
+      "1e11525287406afffc259cba06a8d8b3135c1fd43f24aadfe4265aff596ba325"
     ],
     [
       "et11:membership:12850",
@@ -808,6 +905,20 @@
       "perficio",
       "n34910",
       "56197b0e2a442e4bae8e57ed50ecbc73d9070abc7a5bbeac38316fb091874248"
+    ],
+    [
+      "et11:membership:1646",
+      "stage643:model:ag:it:prefix:across:trans",
+      "transigo",
+      "n48811",
+      "aeb9a96b07f6180fe419f5196062bc650ba12689ab41e30aff68e5fa3f050167"
+    ],
+    [
+      "et11:membership:2515",
+      "stage643:model:ced:it:prefix:together:con",
+      "concedo",
+      "n9766",
+      "6422a9382e2d96db3d94a2f5581706058ec88a229c834fb9d85d2a3389adc9c8"
     ],
     [
       "et11:membership:2517",
@@ -831,6 +942,20 @@
       "66154f43b98d3cbb72db586c8e846f13394b0561986c279b3bcbea0aeb5cbfff"
     ],
     [
+      "et11:membership:2525",
+      "stage643:model:ced:it:prefix:direction:ad",
+      "accedo",
+      "n318",
+      "66154f43b98d3cbb72db586c8e846f13394b0561986c279b3bcbea0aeb5cbfff"
+    ],
+    [
+      "et11:membership:2769",
+      "stage643:model:clam:it:prefix:forward:pro",
+      "proclamo",
+      "n38472",
+      "2c1e87c4cddd2d384a0cc74ef07e0b7f7fa949db5d10ee7b805d2b4cd8adf646"
+    ],
+    [
       "et11:membership:2893",
       "stage643:model:cogn:it:prefix:back:re",
       "recognosco",
@@ -850,6 +975,20 @@
       "recurro",
       "n40675",
       "f9db036cf994309b5964ccd45178003c288458aea38cf10529f49d61e8ced4a6"
+    ],
+    [
+      "et11:membership:3315",
+      "stage643:model:curr:it:prefix:out:ex",
+      "excurro",
+      "n16750",
+      "3ddacea9352ed79bea48b7c4b56eb8c12d47c98a3351c52a64d64955015dbef9"
+    ],
+    [
+      "et11:membership:3382",
+      "stage643:model:cur:it:prefix:forward:pro",
+      "procuro",
+      "n38523",
+      "6e891d79231ca09b2f431afe7c59d773a797072e0bd8ec2fd20caf78e4ffe4b1"
     ],
     [
       "et11:membership:3383",
@@ -880,6 +1019,13 @@
       "09b3b33a3951910265e8089e0a28e7178749795ae16df847c0b3d525442ebdc4"
     ],
     [
+      "et11:membership:4463",
+      "stage643:model:form:it:prefix:agreement:con",
+      "conformis",
+      "n10190",
+      "1cc484d41f3992c7616ea9cc44e98ec3b4844b11e38ac15ffe015f7e8b1bb518"
+    ],
+    [
       "et11:membership:4466",
       "stage643:model:form:it:prefix:across:trans",
       "transformo",
@@ -899,6 +1045,20 @@
       "transformo",
       "n48788",
       "1259682a39b58cb217551d0416c34f6d90cefb16e7ad2ed9e045a9b2f7036ca1"
+    ],
+    [
+      "et11:membership:4997",
+      "stage643:model:grad:it:prefix:forward:pro",
+      "progredior",
+      "n38676",
+      "23116b81f87f54c97bd63be08bd11b382b070a5c254def00016fa745a1127f43"
+    ],
+    [
+      "et11:membership:5000",
+      "stage643:model:grad:it:prefix:direction:ad",
+      "aggredior",
+      "n1556",
+      "c016c7ec07bff2b58fa20ca90702916d9a67215b4ea65f3a96b01afe048d5ff8"
     ],
     [
       "et11:membership:531",
@@ -922,11 +1082,46 @@
       "e71d9f6e3b4559dafce2ea3394d3c3deb43474e0c32c13e69d7a137431d93e47"
     ],
     [
+      "et11:membership:6750",
+      "stage643:model:lumin:it:prefix:direction:in",
+      "illumino",
+      "n21574",
+      "1b84a55a50e9fc922aba9f67510e258d364ffc5e2275dd0cb685c5d132065808"
+    ],
+    [
+      "et11:membership:6751",
+      "stage643:model:lumin:it:prefix:direction:in",
+      "illumino",
+      "n21574",
+      "1b84a55a50e9fc922aba9f67510e258d364ffc5e2275dd0cb685c5d132065808"
+    ],
+    [
+      "et11:membership:7487",
+      "stage643:model:mir:it:prefix:direction:ad",
+      "admiror",
+      "n889",
+      "25063b547f95effd734eff563cc115ce03bad74a05b3737104a5f65c95fd04c9"
+    ],
+    [
       "et11:membership:8860",
       "stage643:model:pend:it:prefix:away:de",
       "dependeo",
       "n13168",
       "20e1774c74eb872af923457c9f40974e78521f01a7fdf97be07a7190f3e0f77c"
+    ],
+    [
+      "et11:membership:8861",
+      "stage643:model:pend:it:prefix:away:de",
+      "dependeo",
+      "n13168",
+      "20e1774c74eb872af923457c9f40974e78521f01a7fdf97be07a7190f3e0f77c"
+    ],
+    [
+      "et11:membership:8864",
+      "stage643:model:pend:it:prefix:together:con",
+      "compenso",
+      "n9569",
+      "21fe2b630d074a5cc72f01c723b75b7472ad92ed740274c8cfcb384c6a13fbce"
     ],
     [
       "et11:membership:889",
@@ -955,6 +1150,20 @@
       "suppono",
       "n46980",
       "34c75bfc9cea938cc0e9805ba5867a79fe1ebb8f6c182d0fafe765ff42b07362"
+    ],
+    [
+      "et11:membership:9299",
+      "stage643:model:port:it:prefix:across:trans",
+      "transporto",
+      "n48870",
+      "d02bf4cb0c3712ef3b7522aa125e5a2853f256e9dd5e0006379249ba0dbd56a6"
+    ],
+    [
+      "et11:membership:9300",
+      "stage643:model:port:it:prefix:across:trans",
+      "transporto",
+      "n48870",
+      "d02bf4cb0c3712ef3b7522aa125e5a2853f256e9dd5e0006379249ba0dbd56a6"
     ],
     [
       "et11:membership:9303",
@@ -997,6 +1206,216 @@
       "restringo",
       "n41432",
       "6abc8eb7a3a8394c1cb604411de3df1e822c7b7ab03ce90331200f85909aa0fe"
+    ],
+    [
+      "et11:membership:1077",
+      "stage643:model:ven:ru:prefix:direction:in",
+      "inuenio",
+      "n24717",
+      "34ad9725dc44c17ae5efeee30768cf4041e8b2a5953c1f1b7ccc0b31541e4f9f"
+    ],
+    [
+      "et11:membership:1080",
+      "stage643:model:ven:ru:prefix:together:con",
+      "conuenio",
+      "n10977",
+      "dcf772970efa49c91f6c62da9e45ef5ceecb64459330806f7d3217058ac58af7"
+    ],
+    [
+      "et11:membership:1084",
+      "stage643:model:ven:ru:prefix:direction:in",
+      "inuenio",
+      "n24717",
+      "34ad9725dc44c17ae5efeee30768cf4041e8b2a5953c1f1b7ccc0b31541e4f9f"
+    ],
+    [
+      "et11:membership:11046",
+      "stage643:model:spec:ru:prefix:direction:in",
+      "inspicio",
+      "n23931",
+      "770e38e2f88f06281a754b048edc0a2fd3c239937e51b6668687181c187cb259"
+    ],
+    [
+      "et11:membership:11218",
+      "stage643:model:st:ru:prefix:direction:in",
+      "insto",
+      "n23989",
+      "9d67bb76d478868a13778de192c211788b2875f27bf6c6d08110d2d5f299c1b6"
+    ],
+    [
+      "et11:membership:11354",
+      "stage643:model:struct:ru:prefix:together:con",
+      "construo",
+      "n10654",
+      "a96cee0331eb56f68487720b30b94e6df57d4c14e53eceb8e147632d9fd2536f"
+    ],
+    [
+      "et11:membership:11356",
+      "stage643:model:struct:ru:prefix:direction:in",
+      "instruo",
+      "n24009",
+      "666c054850fa2d955a6f6093ec891ab77a0b2c59f8e84d3acc97c269d7535bdc"
+    ],
+    [
+      "et11:membership:12221",
+      "stage643:model:trah:ru:prefix:together:con",
+      "contraho",
+      "n10877",
+      "2d3a5efa9ba3d8bb8bc4bc017ae91a1f4fc5d0ec9b8c207be9b797fcaa565e02"
+    ],
+    [
+      "et11:membership:12291",
+      "stage643:model:tribu:ru:prefix:together:con",
+      "contribuo",
+      "n10901",
+      "cdb1c7ff340c3f61c71971e7ee20405a6e9cf36d160acfd3779a7a474ca959c0"
+    ],
+    [
+      "et11:membership:12552",
+      "stage643:model:vert:ru:prefix:back:re",
+      "reuerto",
+      "n41583",
+      "c03710acb99c34f9973f5fad3053e5df8e238d2b31d45022668fb59350ffc047"
+    ],
+    [
+      "et11:membership:12751",
+      "stage643:model:voc:ru:prefix:direction:ad",
+      "aduoco",
+      "n1105",
+      "51a84d46578b6846647b03a8181cccec3e6340e5ececb0596df82bf78221eb5d"
+    ],
+    [
+      "et11:membership:12753",
+      "stage643:model:voc:ru:prefix:forward:pro",
+      "prouoco",
+      "n39228",
+      "bdc9f8e3c1d758913ee0a3d446cbf32708a4a079c042b0212747deab5147569b"
+    ],
+    [
+      "et11:membership:12860",
+      "stage643:model:volu:ru:prefix:back:re",
+      "reuoluo",
+      "n41619",
+      "cd33a1f36d413cabf268b7a5d7b0e1af84b9766982de8347e611f6b90c74475a"
+    ],
+    [
+      "et11:membership:12861",
+      "stage643:model:volu:ru:prefix:back:re",
+      "reuoluo",
+      "n41619",
+      "cd33a1f36d413cabf268b7a5d7b0e1af84b9766982de8347e611f6b90c74475a"
+    ],
+    [
+      "et11:membership:1393",
+      "stage643:model:fac:ru:prefix:out:ex",
+      "efficio",
+      "n15232",
+      "387f84c4900228abccb9cc38cdb9f7bd8e0112e75cc40ecd3e7ad7908b940493"
+    ],
+    [
+      "et11:membership:2534",
+      "stage643:model:ced:ru:prefix:forward:pro",
+      "procedo",
+      "n38435",
+      "67b93428a4e2b3661bf576f3d2ab6dc8c6c5ed9167b7b112e8855e1398b35850"
+    ],
+    [
+      "et11:membership:2535",
+      "stage643:model:ced:ru:prefix:forward:pro",
+      "procedo",
+      "n38435",
+      "67b93428a4e2b3661bf576f3d2ab6dc8c6c5ed9167b7b112e8855e1398b35850"
+    ],
+    [
+      "et11:membership:2780",
+      "stage643:model:clam:ru:prefix:forward:pro",
+      "proclamo",
+      "n38472",
+      "2c1e87c4cddd2d384a0cc74ef07e0b7f7fa949db5d10ee7b805d2b4cd8adf646"
+    ],
+    [
+      "et11:membership:3133",
+      "stage643:model:cre:ru:prefix:back:re",
+      "recreo",
+      "n40652",
+      "233bde920c10fd0376be860ea31892fc3dbe277e05362f40728ed17c8e4711e1"
+    ],
+    [
+      "et11:membership:3319",
+      "stage643:model:curr:ru:prefix:together:con",
+      "concurro",
+      "n9956",
+      "80e0a576738e60ed3e7918f3fc15b70777927aec91e092a5849a894e29450715"
+    ],
+    [
+      "et11:membership:4330",
+      "stage643:model:flex:ru:prefix:back:re",
+      "reflecto",
+      "n40810",
+      "09b3b33a3951910265e8089e0a28e7178749795ae16df847c0b3d525442ebdc4"
+    ],
+    [
+      "et11:membership:4331",
+      "stage643:model:flex:ru:prefix:back:re",
+      "reflecto",
+      "n40810",
+      "09b3b33a3951910265e8089e0a28e7178749795ae16df847c0b3d525442ebdc4"
+    ],
+    [
+      "et11:membership:4483",
+      "stage643:model:form:ru:prefix:direction:in",
+      "informo",
+      "n23273",
+      "aa56c948009d2cd2344147a6c746d63ea86adb1786258ebc0e65abe2fe5a2f69"
+    ],
+    [
+      "et11:membership:5009",
+      "stage643:model:grad:ru:prefix:forward:pro",
+      "progredior",
+      "n38676",
+      "23116b81f87f54c97bd63be08bd11b382b070a5c254def00016fa745a1127f43"
+    ],
+    [
+      "et11:membership:5013",
+      "stage643:model:grad:ru:prefix:together:con",
+      "congredior",
+      "n10284",
+      "9ffe8298948bd0f9a4e04ecd1ec118fa53a81e47a9e96956b2edfb6619830345"
+    ],
+    [
+      "et11:membership:5658",
+      "stage643:model:jac:ru:prefix:forward:pro",
+      "proicio",
+      "n38690",
+      "4fd3c5ddf3cb0531d94b35bee060f84d86c62cf099c8296bf54757019c92a176"
+    ],
+    [
+      "et11:membership:9223",
+      "stage643:model:pon:ru:prefix:together:con",
+      "compono",
+      "n9647",
+      "4aa0658fbe9a607243e0a24a6c1863c91a0ad1c77f5f348b21ce664ed8351b94"
+    ],
+    [
+      "et11:membership:9227",
+      "stage643:model:pon:ru:prefix:forward:pro",
+      "propono",
+      "n38930",
+      "f7e06fd5cf96b8be926fcc5f06cfc71022503cbf55bcbd8c78e101ad89b9ad96"
+    ],
+    [
+      "et11:membership:9756",
+      "stage643:model:quis:ru:prefix:direction:in",
+      "inquiro",
+      "n23697",
+      "8027b7bd3c0275ed01936d9ed89036018a7d1afc325ca770d21e0668c914e8b9"
+    ],
+    [
+      "et11:membership:9758",
+      "stage643:model:quis:ru:prefix:direction:in",
+      "inquiro",
+      "n23697",
+      "8027b7bd3c0275ed01936d9ed89036018a7d1afc325ca770d21e0668c914e8b9"
     ]
   ],
   "unannotated_routes_still_open": true

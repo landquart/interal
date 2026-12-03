@@ -69,7 +69,8 @@ def historical_extra_seeds(w,lewis,scope_rows):
       ("english-gcide-attested-first-models","historical_prefix_locus"),
       ("spanish-dicca-attested-first-models","classical_independent_entry_refs"),
       ("italian-treccani-classical-and-local-exact-models","Latin_anchors"),
-      ("italian-strig-exact-existing-model-scopes","exact_classical_anchors")
+      ("italian-strig-exact-existing-model-scopes","exact_classical_anchors"),
+      ("russian-vasmer-classical-formation-chains","classical_locus")
     )
     seeds=defaultdict(lambda:defaultdict(set)); evidence=[]
     for label,kind in labels:
@@ -84,7 +85,7 @@ def historical_extra_seeds(w,lewis,scope_rows):
                 continue
             a=q[kind]
             if not a:continue
-            if kind=="historical_prefix_locus":i,d=a
+            if kind in {"historical_prefix_locus","classical_locus"}:i,d=a
             elif kind=="exact_classical_anchors":
                 i="n10651" if q["first_component"]=="con-" else next(k for k in a if k not in {"n10651","n10646"})
                 d=a[i]

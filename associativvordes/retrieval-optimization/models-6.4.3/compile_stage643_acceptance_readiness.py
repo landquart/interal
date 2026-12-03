@@ -53,6 +53,8 @@ def run(w,repo):
     iff=q("italian-treccani-expanded-typed-frequencies-receipt.json")
     ip=q("italian-strig-exact-existing-model-scopes-receipt.json")
     local=q("italian-costrittivo-bounded-competitor-receipt.json")
+    bq=q("bnc-new-English-lexical-doc-lower-frequencies-receipt.json")
+    ipub=q("it-treccani-exact-priority-articles.full-receipt.json")
     h=q("hermit-lookup-final-filter-provenance-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
@@ -121,7 +123,9 @@ def run(w,repo):
      "expanded_Italian_exact_original_lexical_frequency_scopes":iff["exact_positive_lexical_lanes"],
      "Italian_old_constriction_and_restriction_scopes_with_verified_models":ip["model_scopes"],
      "costrittivo_named_F_ceiling":local["F"][1],
-     "bnc_English_exact_document_lexical_frequency_floors":gb["english_lexeme_lower_bounds"],
+     "complete_attempted_live_Treccani_archive_heads":ipub["priority_heads_attempted"],
+     "complete_live_Treccani_exact_current_head_history_lookups":ipub["outcomes"]["exact_current_publisher_article"],
+     "bnc_English_exact_document_lexical_frequency_floors":gb["english_lexeme_lower_bounds"]+bq["later_English_lexeme_positive_doc_floors"],
      "bnc_exact_original_lexical_bags":gb["exact_document_lexical_bags"],
      "all_direct_and_recursive_documentary_word_routes":gx["all_explicit_discovery_routes"],
      "native_or_classical_graph_only_routes":gx["discovery_by_gate"]["only_in_recursive_or_classical_alias_scan"],

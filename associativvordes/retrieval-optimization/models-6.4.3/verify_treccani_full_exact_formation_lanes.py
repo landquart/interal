@@ -60,14 +60,52 @@ CASES="""3383|cur|sicuro|adj|se-|prefix:apart:se|securus|securus|n43283:se-curus
 5851|labor|elaborazione|noun|ex-|prefix:out:ex|elaboratio|elaboratio elaboro|n15374:e-laboro
 537|scrib|scrittore|noun|-tor|latin-pivot:scriptor|scriptor|scriptor scribo|
 9207|pon|composizione|noun|con-|prefix:together:con|compositio|compositio compono|n9647:com-pono
-9747|quis|acquisizione|noun|ad-|prefix:addition:ad|acquisitio|acquisitio acquiro|n554:ac-quiro"""
+9747|quis|acquisizione|noun|ad-|prefix:addition:ad|acquisitio|acquisitio acquiro|n554:ac-quiro
+2515|ced|concedere|verb|con-|prefix:together:con|concedere|concedo|n9766:con-cedo
+10577|sequ|perseguire|verb|per-|prefix:completion:per|persequi|persequor|n35491:per-sequor
+3123|cre|creatura|noun|-tura|latin-pivot:creatura|creatura|creatura creo|
+4997|grad|progresso|noun|pro-|prefix:forward:pro|progressus|progressus progredior|n38676:pro-gredior
+12742|voc|revocare|verb|re-|prefix:back:re|reuocare|reuoco|n41613:re-uoco
+1062|ven|convenire|verb|con-|prefix:together:con|conuenire|conuenio|n10977:con-uenio
+11915|tend|estensione|noun|ex-|prefix:outward:ex|extensio|extensio extendo|n17323:ex-tendo
+2704|civ|civico|adj|-icus|latin-pivot:ciuicus|ciuicus|ciuicus ciuis|
+10940|son|sonoro|adj|-or|latin-pivot:sonor|sonorus|sonorus sonor sono|
+9300|port|trasportare|verb|trans-|prefix:across:trans|transportare|transporto|n48870:trans-porto
+4463|form|conforme|adj|con-|prefix:agreement:con|conformis|conformis|n10190:conformis
+12540|vert|convertire|verb|con-|prefix:together:con|conuertere|conuerto|n11004:con-uerto
+3382|cur|procurare|verb|pro-|prefix:forward:pro|procurare|procuro|n38523:pro-curo
+8624|pat|pazienza|noun|-entia|latin-pivot:patientia|patientia|patientia patior|
+2525|ced|accessibile|adj|ad-|prefix:direction:ad|accessibilis|accessibilis accedo|n318:ac-cedo
+1070|ven|prevenire|verb|prae-|prefix:before:prae|praeuenire|praeuenio|n38166:prae-uenio
+11821|ten|detenere|verb|de-|prefix:away:de|detinere|detineo|n13533:de-tineo
+5000|grad|aggressione|noun|ad-|prefix:direction:ad|aggressio|aggressio aggredior|n1556:ag-gredior
+7487|mir|ammirare|verb|ad-|prefix:direction:ad|admirari|admiror|n889:ad-miror
+2769|clam|proclamare|verb|pro-|prefix:forward:pro|proclamare|proclamo|n38472:pro-clamo
+12736|voc|invocare|verb|in-|prefix:direction:in|inuocare|inuoco|n24808:in-uoco
+10007|reg|rettore|noun|-tor|latin-pivot:rector|rector|rector rego|
+10875|solu|assolvere|verb|ab-|prefix:separation:ab|absoluere|absoluo|n223:ab-soluo
+10802|sol|solitudine|noun|-tudo|latin-pivot:solitudo|solitudo|solitudo solus|
+6751|lumin|illuminazione|noun|in-|prefix:direction:in|illuminatio|illuminatio illumino|n21574:inl-
+6750|lumin|illuminare|verb|in-|prefix:direction:in|illuminare|illumino|n21574:inl-
+10002|reg|correzione|noun|con-|prefix:intensive:con|correctio|correctio corrigo|n11292:cor-rigo
+10106|rup|corrompere|verb|con-|prefix:intensive:con|corrumpere|corrumpo|n11310:cor-rumpo
+11822|ten|detenzione|noun|de-|prefix:away:de|detentio|detentio detineo|n13533:de-tineo
+3315|curr|escursione|noun|ex-|prefix:out:ex|excursio|excursio excurro|n16750:ex-curro
+8864|pend|compensare|verb|con-|prefix:together:con|compensare|compenso|n9569:com-penso
+12280|tribu|contribuzione|noun|con-|prefix:together:con|contributio|contributio contribuo|n10901:con-tribuo
+12740|voc|evocare|verb|ex-|prefix:out:ex|euocare|euoco|n16506:e-uoco
+3179|cred|credibile|adj|-bilis|latin-pivot:credibilis|credibilis|credibilis credo|
+1646|ag|transazione|noun|trans-|prefix:across:trans|transactio|transactio transigo|n48811:trans-igo"""
 # A transparent, later documented Italian derivative requires its exact base's
 # already verified earliest formation, not just shared spelling or ending.
 LATER={
  "3386":("3383","sicurezza","noun","sicuro"),
  "2894":("2893","riconoscimento","noun","riconoscere"),
- "9299":("unused_proxy_transport","trasporto","noun","trasportare"),
+ "9299":("9300","trasporto","noun","trasportare"),
  "1632":("1631","attivare","verb","attivo"),
+ "1635":("1632","attivazione","noun","attivare"),
+ "8861":("8860","dipendenza","noun","dipendere"),
+ "7995":("7988","nazionalista","adj","nazionale"),
 }
 def run(w,base,lewis):
     if (digest(base),digest(lewis))!=(BASE_LOCK,LS_PIN):raise ValueError("old scope or reference edition")
@@ -91,6 +129,11 @@ def run(w,base,lewis):
         source=[]
         if is_later:
             parent=report.get(LATER[k][0])
+            if not parent and k=="7995":
+                prior,=[z for z in load(w,"it-treccani-priority-early-formations","output_sha256")
+                        if z["archive_id"]=="et11:membership:7988" and z["word"]=="nazionale"]
+                if prior["stable_model"]!="stage643:model:nasc:it:latin-pivot:natio":raise ValueError("certified earlier model was changed")
+                parent={**prior,"Latin_anchors":[prior["classical_etymological_locus"]]}
             if not parent or parent["word"]!=donor or parent["family"]!=family:
                 diagnostics["later_local_base_lacks_proven_first_scope"]+=1;continue
             key=parent["stable_model"];component=parent["first_component"];source=parent["Latin_anchors"]

@@ -29,6 +29,7 @@ BOUND_LANES=(
  ("spanish-dicca-corpus-lexeme-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("german-pfeifer-serial-dlex-scoped-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("italian-treccani-expanded-typed-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("bnc-new-English-lexical-doc-lower-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
 )
 
 # Language-specific documentary controls, not suffix extraction rules.
@@ -85,7 +86,7 @@ def run(work,base,member):
     for settings in BOUND_LANES:
         name,scope,lid,sid,first=settings
         if name in {"bnc-original-document-lexical-floors.jsonl.gz","spanish-dicca-corpus-lexeme-frequencies.jsonl.gz",
-                    "german-pfeifer-serial-dlex-scoped-frequencies.jsonl.gz","italian-treccani-expanded-typed-frequencies.jsonl.gz"}:
+                    "german-pfeifer-serial-dlex-scoped-frequencies.jsonl.gz","italian-treccani-expanded-typed-frequencies.jsonl.gz","bnc-new-English-lexical-doc-lower-frequencies.jsonl.gz"}:
             receipt=name.removesuffix(".jsonl.gz")+"-receipt.json"
             bnc_check=json.loads((work/receipt).read_text())
             bnc_raw=gzip.decompress((work/name).read_bytes())

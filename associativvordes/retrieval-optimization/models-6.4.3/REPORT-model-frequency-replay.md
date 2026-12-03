@@ -1150,3 +1150,35 @@ Current assembled evidence: 466 exact first historical formation
 scopes, 378 working model keys and 300 independently verified
 lexical frequency intervals. Seven models have a strictly ordered
 observed frontier, but the complete candidate set remains unproven.
+
+### Full Italian route attempt, additional Vasmer families and BNC scopes
+
+Treccani was queried for all 984 distinct unresolved current Italian
+archive headings in the fixed intake order. 818 return an exact
+publisher head, 28 return an unsuitable/ambiguous head and 138 were
+not retrieved; no absence is treated as lexical disproof. Across
+old and new cached matched heads, 807 exact etymological introductions
+are documented. The independently reviewed expanded set now includes
+94 Italian chains (39 more than the prior tranche, including serial
+*nazionale → nazionalista*) and 76 exact original itWaC lexical POS
+profiles. Eighteen remain held at the morphological/reading gate.
+
+Thirty-five additional accepted Russian archival scopes were bound to
+explicit Vasmer history and independently verified classical loci.
+34 additional Russian lexemes got positive original scoped RNC/RuWaC
+observations (44 total using this specific route, 80 individual raw
+source lanes). Nine spelling/POS/source observations were held,
+including *рекреация* with no unique independently confirmed current
+head in the pinned lexical source. *Процесс/процессия* share *pro-*;
+*конструкция/инструкция* preserve distinct earlier independent
+prefixes. The original 42 fully aligned BNC documents also establish
+18 further English lexical frequency floors on the expanded
+historical scopes. No frequency is assigned to an independent sense.
+
+The 540 exact first formations map to 436 working keys. The frozen
+Decimal implementation confirmed all 384 lexical intervals without
+disagreement. The recursive documentary graph supplies 986 candidate
+routes and 829 nonarchival spelling envelopes; 160 of the latter
+are strictly noncompetitive in their observed working scope.
+No covered source or independent evaluation is redefined as proof
+of complete global candidate inventory.
