@@ -456,8 +456,8 @@ class ModelProof(unittest.TestCase):
         b=gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes())
         self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
         self.assertEqual(a["models_screened"],108)
-        self.assertEqual(a["state_counts"]["archive_unique_external_competitor_open"],2)
-        self.assertEqual(a["state_counts"]["archive_unique_finite_outside_clear_global_inventory_open"],2)
+        self.assertEqual(a["state_counts"]["archive_unique_external_competitor_open"],1)
+        self.assertEqual(a["state_counts"]["archive_unique_finite_outside_clear_global_inventory_open"],3)
         p={x["model"]:x for x in map(json.loads,b.splitlines())}
         def cand(k):
             return {x["key"] for x in p[k]["observed_outside_candidates"] if x["can_overtake_current_floor"]}
@@ -467,7 +467,9 @@ class ModelProof(unittest.TestCase):
             q=next(x for x in p[k]["observed_outside_candidates"] if x["key"]==w)
             self.assertLess(q["exact_source_consolidated_F"][1],p[k]["verified_floor"])
         fr_key="stage643:model:san:fr:latin-pivot:sanitas"
-        self.assertEqual(cand(fr_key),{"sanitarisation","sanitariste"})
+        self.assertEqual(cand(fr_key),set())
+        self.assertEqual({x["key"] for x in p[fr_key]["observed_outside_candidates"] if x["exact_source_consolidated_F"]}, 
+                         {"sanité","sanitariser","sanitarisation","sanitariste"})
         self.assertIn("sanité",{x["key"] for x in p[fr_key]["observed_outside_candidates"]})
         self.assertIn("valorar",cand("stage643:model:val:es:latin-pivot:ualor"))
         self.assertTrue(all(not x["global_candidate_inventory_closed"] and x["final_representative"] is None for x in p.values()))
@@ -580,6 +582,24 @@ class ModelProof(unittest.TestCase):
         self.assertGreater(rows["strictement"]["lexeme_F"][0],24)
         self.assertGreater(rows["strettamente"]["lexeme_F"][0],31)
         self.assertTrue(all(a["working_admissibility_supported"] and not a["normative_membership_added"] and a["final_representative"] is None for a in rows.values()))
+
+    def test_two_novel_French_challengers_bounded_without_deciding_etymology(self):
+        h=json.loads((HERE/"verified-french-sanitas-novel-outside-bounds-receipt.json").read_text())
+        b=gzip.decompress((HERE/"verified-french-sanitas-novel-outside-bounds.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),h["output_sha256"])
+        self.assertEqual(h["original_subtitle_rows"],834768)
+        self.assertEqual(h["original_native_web_rows"],5182078)
+        rows={r["word"]:r for r in map(json.loads,b.splitlines())}
+        self.assertEqual(set(rows),{"sanitarisation","sanitariste"})
+        self.assertTrue(all(r["F"][1]<r["incumbent_floor"] and r["donor_unverified"] and not r["complete_model_inventory"] for r in rows.values()))
+
+    def test_public_opus_prefix_pilot_does_not_assert_full_corpus_identity(self):
+        p=json.loads((HERE/"opus2016-es-title-prefix-replay-receipt.json").read_text())
+        self.assertEqual(p["selected_film_title_directories"],1173)
+        self.assertEqual(p["total_original_available_first_titles"],76142)
+        self.assertEqual(p["case_preserved_valor_counts"]["canonical_lowercase"],309)
+        self.assertFalse(p["complete_archive"])
+        self.assertFalse(p["trusted_lexical_IPM_assigned"])
 
 if __name__=="__main__":
     unittest.main()

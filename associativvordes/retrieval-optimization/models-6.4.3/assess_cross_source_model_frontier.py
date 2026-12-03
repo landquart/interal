@@ -84,6 +84,12 @@ def run(work):
         if w not in french["other_original_wordforms_needing_independent_history"]:raise ValueError("unobserved continuation")
         outside[fr_key][norm(w)].append(dict(lane="fr_native_surface_plus_primary_publication",word=w,POS=None,
             bound=[0,100],recorded=source,proof_scope=state))
+    novel=get(work,"verified-french-sanitas-novel-outside-bounds-receipt.json")
+    for x in read(work,"verified-french-sanitas-novel-outside-bounds.jsonl.gz",novel["output_sha256"]):
+        key=x["model"],norm(x["word"])
+        if key in ceilings or x["complete_model_inventory"] or not x["donor_unverified"]:
+            raise ValueError("invalid novel bound or illicit donor adjudication")
+        ceilings[key]=x
     output=[];n=Counter()
     for row in a:
         k=row["model"];floor=row["verified_positive_F_floor"]; known=row["frontier_candidates_by_reason"]

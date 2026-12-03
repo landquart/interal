@@ -689,3 +689,25 @@ hypotheses** with exact approved family base, resolved grammatical
 category, and independent Decimal check; they are not part of the
 archival 87-scope count or the normative index. No candidate inventory
 is asserted complete and no release configuration is changed.
+
+### Scope-safe comparison of the two later French leads
+
+The named *sanitarisation* and *sanitariste* candidates are retained as
+lexical attestations but their origin need not be settled to make the
+observed frequency comparison. Overinclusive original *sanitari[sz]-*
+envelopes across the pinned subtitle, native frWaC and LeXiK releases
+remain strictly below *santé* even with the books category still unknown.
+Three of the four observational archive-only leaders now have all
+**currently identified** outside challengers below their verified floor.
+The *valor* versus *valorar* competition still overlaps, and none of
+the four inventories has a complete-candidate certificate.
+
+A separate OpenSubtitles 2016 diagnostic recovers the archived Spanish
+ZIP64 directory (268,303 entries) and mirrors the original public
+FrequencyWords first-document-per-directory rule (76,142 selected film
+directories). A bounded verified read of 1,173 XML documents retains the
+original case and finds 319 literal *valor* tokens, 309 lowercase.
+The samples do not establish the whole archived corpus identity or an
+IPM adjustment. Exact full replay of the original title-deduplicated
+archive is separately tracked; neither a later monolingual export nor an
+individual sample is silently substituted for a frequency source.
