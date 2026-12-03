@@ -123,6 +123,10 @@ def run(w,repo):
     p68=q("scrib-explicit-prefix-recipient-histories-receipt.json")
     ca68=q("stage643-pinned-adjacency-cache-parity-receipt.json")
     cd68=q("stage643-direct-adjacency-cache-parity-receipt.json")
+    v79=q("stage643-blank-independent-annotator-packet-receipt.json")
+    p79=q("french-observed-independent-prefix-excludes-wrong-model-receipt.json")
+    cache79=q("stage643-pinned-frequency-source-cache-parity-receipt.json")
+    strict79=q("stage643-interval-first-competitive-worklist-receipt.json")
     name78="medieval-independent-grouped-branch-recoveries"
     m78=q(name78+"-receipt.json")
     fr78=q("french-"+name78+"-original-frequencies-receipt.json")
@@ -304,6 +308,14 @@ def run(w,repo):
           ru78["positive_exact_lexical_F_scopes"],bn78["joint_original_positive_POS_lower_bounds"])),
      "retrospectively_measured_fixed_snapshot_advanced_formation_blockers":speed["first_blocker_advanced"]["earliest_model_documentation_needed"],
      "retrospective_fixed_snapshot_comparison_seconds_not_end_date":speed["measured_window_seconds"],
+     "verified_frequency_source_warm_cache_matches_frozen_rows_byte_for_byte":cache79["verified_exact_parity"],
+     "observed_candidates_with_proved_frequency_bound_below_known_incumbent":strict79["outside_model_spelling_pairs_with_strictly_lower_proven_upper"],
+     "archival_candidate_model_comparisons_need_no_point_F_to_refute_current_competitor":strict79["archival_model_scope_pairs_without_point_frequency_already_strictly_lower"],
+     "scoped_archival_lexemes_already_below_one_candidate_model_ceiling_comparison":strict79["distinct_archival_lexical_scopes_in_that_pair_count"],
+     "exact_outside_prefix_runs_that_do_not_compete_in_another_proven_model":f["exact_outside_prefix_roles_excluded_from_wrong_working_model"],
+     "separately_checked_original_native_outside_prefix_role_count":p79["known_documentary_candidates_narrowly_classified"],
+     "blank_independent_reviewer_instructions_and_empty_form_ready":v79["only_blank_reviewer_materials_prepared"],
+     "blank_reviewer_packet_provides_no_approval_for_independent_scoring":not v79["score_or_official_evaluation_permission_granted"],
      "earlier_committed_exact_lexical_F_intervals_preserved_or_refined":nr69["independently_classified_accounting"]["prior_F_preserved_or_tightened"],
      "touch_lineage_scoped_original_corpus_F":sum((f67["verified_original_French_scopes"],i67["exact_positive_lexical_lanes"],
         d67["exact_independent_source_PoS_lanes"],r67["positive_exact_lexical_F_scopes"],b67["joint_original_positive_POS_lower_bounds"])),

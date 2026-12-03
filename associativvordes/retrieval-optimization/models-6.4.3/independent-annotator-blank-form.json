@@ -1,0 +1,120 @@
+{
+  "protocol_version": "0.1-draft",
+  "authorization_gate": false,
+  "packet_id": null,
+  "family_id": null,
+  "normative_element": null,
+  "target_gloss_for_identification_only": null,
+  "methodology_version": null,
+  "source_manifest_id": null,
+  "reviewer_id": null,
+  "pass_kind": null,
+  "submitted_at_utc": null,
+  "blindness_incident_or_obstacle": null,
+  "search_coverage": [
+    {
+      "language": null,
+      "source_ids_and_versions": [],
+      "queries_or_scan_methods": [],
+      "scope_and_cutoff": null,
+      "status": null,
+      "limitation_or_completion_basis": null,
+      "evidence_ids": []
+    }
+  ],
+  "lexeme_assessments": [
+    {
+      "lexeme_id": null,
+      "language": null,
+      "lemma": null,
+      "pos": null,
+      "dictionary_entry_and_sense_id": null,
+      "sense_gloss": null,
+      "membership": null,
+      "membership_rationale": null,
+      "membership_evidence_ids": [],
+      "derivative_status": null,
+      "lexical_relation": null,
+      "derivative_rationale": null,
+      "derivative_evidence_ids": [],
+      "chain_validity": null,
+      "chain_evidence_ids": [],
+      "chain_rationale": null,
+      "chain_steps": [
+        {
+          "from": null,
+          "to": null,
+          "operation": null,
+          "formant": null,
+          "evidence_ids": []
+        }
+      ],
+      "first_significant_formant": null,
+      "model_id": null,
+      "model_type": null,
+      "frequency_observations": [
+        {
+          "source_id_and_version": null,
+          "source_record_key": null,
+          "original_value_and_unit": null,
+          "matched_lemma_pos_and_sense_or_aggregation": null,
+          "status": null,
+          "ipm_exact": null,
+          "ipm_lower": null,
+          "ipm_upper": null,
+          "bound_or_missing_reason": null,
+          "evidence_ids": []
+        }
+      ]
+    }
+  ],
+  "representative_assessments": [
+    {
+      "model_id": null,
+      "language": null,
+      "pool_status": null,
+      "scope_and_pool_rationale": null,
+      "confirmed_candidate_lexeme_ids": [],
+      "unresolved_candidate_lexeme_ids": [],
+      "comparable_scores": [
+        {
+          "lexeme_id": null,
+          "score_exact": null,
+          "score_lower": null,
+          "score_upper": null,
+          "score_unit": null,
+          "formula_and_weight_version": null,
+          "renormalization_and_bound_rationale": null,
+          "evidence_ids": []
+        }
+      ],
+      "representative_decision": null,
+      "representative_lexeme_id": null,
+      "decision_rationale": null,
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": null,
+      "source_title_and_identifier": null,
+      "version_or_date": null,
+      "entry_page_line_or_record_key": null,
+      "quotation_or_observation": null,
+      "supports_or_contradicts": null
+    }
+  ],
+  "adjudication": {
+    "prior_submission_ids": [],
+    "arbitrator_id": null,
+    "disagreements": [
+      {
+        "affected_record_id_and_field": null,
+        "independent_decisions_and_evidence": [],
+        "resolution_or_uncertainty": null,
+        "rationale": null,
+        "evidence_ids": []
+      }
+    ]
+  }
+}

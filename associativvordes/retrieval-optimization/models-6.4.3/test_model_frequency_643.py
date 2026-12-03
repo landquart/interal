@@ -65,6 +65,54 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(rows["extension"]["bnc_independent_grammar_lower_typed_count"],4)
         self.assertTrue(all(0<a["F"][0]<a["F"][1] for a in rows.values()))
         self.assertTrue(all(not a["sense_frequency_assigned"] and not a["full_source_frequency_assigned"] for a in rows.values()))
+    def test_cached_original_spelling_source_warm_matches_full_replay(self):
+        import tempfile
+        from frequency_source_spelling_cache import wanted_source_rows
+        from replay_raw_ipm_sources import broad
+        p=json.loads((HERE/"stage643-pinned-frequency-source-cache-parity-receipt.json").read_text())
+        self.assertEqual(len({r["exact_output_uncompressed_sha256"] for r in p["runs"]}),1)
+        self.assertEqual(p["runs"][-1]["cache_hits"],23)
+        self.assertTrue(p["byte_identical_to_full_pinned_source_replay"])
+        with tempfile.TemporaryDirectory() as path:
+            w=Path(path);source=w/"source.json";cache=w/"cache"
+            source.write_text(json.dumps({"0001":{"Résumé":2},"0030":{"resume":3.5}}))
+            locked={"id":"fr/frozen-fixture.json","sha256":sha256(source.read_bytes()).hexdigest(),"records":2}
+            q={broad("résumé"),broad("unknown")}
+            x,hit=wanted_source_rows(cache,source,locked,q)
+            self.assertFalse(hit)
+            self.assertEqual(x[broad("résumé")],[("0001","Résumé",2),("0030","resume",3.5)])
+            self.assertNotIn(broad("unknown"),x)
+            with next(cache.glob("*.sqlite")).open("ab") as f:f.write(b"changed bytes")
+            y,hit=wanted_source_rows(cache,source,locked,q)
+            self.assertFalse(hit)
+            self.assertEqual(x,y)
+
+    def test_independent_prefix_role_narrows_only_that_outside_candidate_comparison(self):
+        n="french-observed-independent-prefix-excludes-wrong-model"
+        p=json.loads((HERE/(n+"-receipt.json")).read_text())
+        b=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),p["output_sha256"])
+        candidates={a["word"]:a for a in map(json.loads,b.splitlines())}
+        self.assertEqual(len(candidates),25)
+        self.assertEqual(candidates["inintentionnellement"]["independently_named_outside_prefix"],"in- (negative)")
+        self.assertTrue(all(q["conserve_other_POS_or_homographs"] and q["no_membership_or_F_granted"] for q in candidates.values()))
+        r=json.loads((HERE/"cross-source-model-frontier-ranking-receipt.json").read_text())
+        self.assertEqual(r["exact_outside_prefix_roles_excluded_from_wrong_working_model"],25)
+
+    def test_strict_intervals_do_not_pick_ties_or_release_the_empty_independent_packet(self):
+        from compile_strict_rank_evidence_worklist import interval_state
+        from verify_blank_independent_annotator_packet import run
+        self.assertEqual(interval_state(3,3),"touching_bound_does_not_break_tie")
+        self.assertEqual(interval_state(None,3),"unbounded_or_no_positive_incumbent")
+        self.assertEqual(interval_state(2.999,3),"strictly_below_a_verified_leader_floor")
+        p=json.loads((HERE/"stage643-interval-first-competitive-worklist-receipt.json").read_text())
+        self.assertEqual(p["archival_model_scope_pairs_without_point_frequency_already_strictly_lower"],1567)
+        self.assertTrue(p["no_global_model_pool_attestation"])
+        q=json.loads((HERE/"stage643-blank-independent-annotator-packet-receipt.json").read_text())
+        self.assertFalse(q["score_or_official_evaluation_permission_granted"])
+        self.assertEqual(q["scored_items"],0)
+        self.assertEqual(q["blank_form_bytes_sha256"],sha256((HERE/"independent-annotator-blank-form.json").read_bytes()).hexdigest())
+
     def test_medieval_cohorts_reuse_historical_role_not_a_corpus_frequency(self):
         n="medieval-independent-grouped-branch-recoveries"
         r=json.loads((HERE/(n+"-receipt.json")).read_text())

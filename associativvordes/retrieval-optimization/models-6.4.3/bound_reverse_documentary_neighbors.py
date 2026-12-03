@@ -7,9 +7,10 @@ from pathlib import Path
 from replay_raw_ipm_sources import broad,norm
 from review_frequency_model_frontier import recalc
 from inventory_model_frequency_scopes import dump
+from frequency_source_spelling_cache import wanted_source_rows
 def raw(work,name):
     return gzip.decompress((work/name).read_bytes())
-def go(work,repo):
+def go(work,repo,spelling_cache=None):
     r=json.loads((work/"all-documented-model-reverse-neighbors-receipt.json").read_text())
     a=raw(work,"all-documented-model-reverse-neighbors.jsonl.gz")
     if sha256(a).hexdigest()!=r["output_sha256"]:raise ValueError("changed reverse search")
@@ -23,14 +24,18 @@ def go(work,repo):
         l,i=src["language"],src["id"]
         if not wants[l]:continue
         p=repo/"frequency lists"/i
-        fb=p.read_bytes()
-        if sha256(fb).hexdigest()!=src["sha256"]:raise ValueError("not approved frequency bytes")
-        records=json.loads(fb); del fb
-        if len(records)!=src["records"]:raise ValueError("wrong frequency counts")
-        d=defaultdict(list)
-        for rank,row in records.items():
-            (w,c),=row.items();k=broad(w)
-            if k in wants[l]:d[k].append((rank,w,c))
+        if spelling_cache is not None:
+            d,hit=wanted_source_rows(spelling_cache,p,src,wants[l])
+            print("pinned_spelling_cache_hit",i,hit,flush=True)
+        else:
+            fb=p.read_bytes()
+            if sha256(fb).hexdigest()!=src["sha256"]:raise ValueError("not approved frequency bytes")
+            records=json.loads(fb); del fb
+            if len(records)!=src["records"]:raise ValueError("wrong frequency counts")
+            d=defaultdict(list)
+            for rank,row in records.items():
+                (w,c),=row.items();k=broad(w)
+                if k in wants[l]:d[k].append((rank,w,c))
         data[i]=d;lookup[i]=src
         print(l,i,len(wants[l]),len(d),flush=True)
     bymodel={x["model"]:x for x in map(json.loads,b.splitlines())}
@@ -74,4 +79,5 @@ def go(work,repo):
 if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     for s in ("work","repo"):p.add_argument("--"+s,type=Path,required=True)
-    a=p.parse_args();go(a.work,a.repo)
+    p.add_argument("--spelling-cache",type=Path)
+    a=p.parse_args();go(a.work,a.repo,a.spelling_cache)

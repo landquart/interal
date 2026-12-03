@@ -197,6 +197,19 @@ def run(work):
                 or not r["inherited_etymological_connection_not_denied"] or r["excluded_other_word_classes"] or not r["historical_raw_frequency_evidence_retained"]):
                 raise ValueError("owner exclusion is not limited to the named exact model and lexical role")
             owner_exclusions[typed]=r
+    documented_outside_prefix={}
+    pf="french-observed-independent-prefix-excludes-wrong-model"
+    if (work/(pf+"-receipt.json")).exists():
+        original=get(work,pf+"-receipt.json")
+        if original["linked_outside_spelling_scope_sha256"]==outside_r["output_sha256"]:
+            for rp in read(work,pf+".jsonl.gz",original["output_sha256"]):
+                trip=(rp["competing_model"],rp["word"],rp["POS"])
+                if trip in documented_outside_prefix or not all(rp[k] for k in (
+                    "new_working_model_not_assigned","different_first_role_proven_for_this_documentary_exact_native_POS",
+                    "no_membership_or_F_granted","conserve_other_POS_or_homographs")):
+                    raise ValueError("source reviewer evidence not limited to exact observed spelling and POS")
+                documented_outside_prefix[trip]=rp
+    prefix_records_consumed=set()
     excluded_consumed=set()
     output=[];n=Counter()
     for row in a:
@@ -216,7 +229,13 @@ def run(work):
                 if o is not None:
                     q["no_normative_competition_in_this_exact_owner_excluded_lexical_role"]=True
                     excluded_consumed.add((k,q["word"],q["POS"]))
-            lexical_options=[q for q in options if "grammatical_only_as_this_exact_verbal_reading" not in q and "no_normative_competition_in_this_exact_owner_excluded_lexical_role" not in q]
+                h=documented_outside_prefix.get((k,q["word"],q["POS"]))
+                if h is not None:
+                    q["different_independent_prefix_model_in_this_exact_role"]=h["independently_named_outside_prefix"]
+                    prefix_records_consumed.add((k,q["word"],q["POS"]))
+            lexical_options=[q for q in options if not any(mark in q for mark in (
+                "grammatical_only_as_this_exact_verbal_reading","no_normative_competition_in_this_exact_owner_excluded_lexical_role",
+                "different_independent_prefix_model_in_this_exact_role"))]
             hi=max(q["bound"][1] for q in (lexical_options or options))
             checked=ceilings.get((k,w))
             if checked:
@@ -228,7 +247,10 @@ def run(work):
                               documented_separate_model=different,
                               exact_source_consolidated_F=checked["F"] if checked else None,
                               every_observed_reading_is_grammatical_only=all("grammatical_only_as_this_exact_verbal_reading" in q for q in options),
-                              every_observed_reading_is_grammatical_or_owner_excluded=not lexical_options,
+                              every_observed_reading_is_grammatical_or_owner_excluded=all(
+                                  "grammatical_only_as_this_exact_verbal_reading" in q or
+                                  "no_normative_competition_in_this_exact_owner_excluded_lexical_role" in q for q in options),
+                              every_observed_reading_is_excluded_from_this_model_only=not lexical_options,
                               can_overtake_current_floor=bool(lexical_options) and active>=floor and different is None))
         unseen=any(x["can_overtake_current_floor"] for x in other)
         state=("archive_unique_outside_spelling_leads_need_lexical_triage" if prior and ru_surface[k] else
@@ -244,6 +266,7 @@ def run(work):
     r=dict(models_screened=len(output),state_counts=dict(n),globally_picked_representatives=0,
         original_french_book_literal_caps_consumed=len(fr_book_caps),
         italian_external_verb_form_only_routes_consumed=len(form_only),
+        exact_outside_prefix_roles_excluded_from_wrong_working_model=len(prefix_records_consumed),
         exact_owner_exclusions_on_candidate_model_readings_consumed=len(excluded_consumed),
         original_french_book_newly_noncompetitive_spelling_scope_routes=sum(bool(x["strictly_clear_observed_scope"]) for x in fr_book_caps.values()),
         production_changed=False,audit_scope="known archival + captured reverse + explicitly adjudicated outside candidates only",

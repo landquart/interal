@@ -1,0 +1,36 @@
+{
+  "byte_identical_to_full_pinned_source_replay": true,
+  "expanded_source_union_sha256": "762f6d9daac3ca50040b4eaf737918a807bb0b59c4f903543bb17b6d803e4eec",
+  "exploration_local_cache_not_published": true,
+  "production_changed": false,
+  "runs": [
+    {
+      "cache_bytes": 0,
+      "cache_hits": 0,
+      "exact_output_uncompressed_sha256": "2d34bb8fbd5cf659cfe3e1c0bc351c035712c0ecf02b2a230af5b147711b71a2",
+      "locked_source_rows": 8250110,
+      "mode": "uncached",
+      "outside_records": 1534,
+      "wall_seconds": 28.627
+    },
+    {
+      "cache_bytes": 406093824,
+      "cache_hits": 0,
+      "exact_output_uncompressed_sha256": "2d34bb8fbd5cf659cfe3e1c0bc351c035712c0ecf02b2a230af5b147711b71a2",
+      "locked_source_rows": 8250110,
+      "mode": "build_cache_or_reuse",
+      "outside_records": 1534,
+      "wall_seconds": 56.554
+    },
+    {
+      "cache_bytes": 406093824,
+      "cache_hits": 23,
+      "exact_output_uncompressed_sha256": "2d34bb8fbd5cf659cfe3e1c0bc351c035712c0ecf02b2a230af5b147711b71a2",
+      "locked_source_rows": 8250110,
+      "mode": "warm",
+      "outside_records": 1534,
+      "wall_seconds": 0.982
+    }
+  ],
+  "verified_exact_parity": true
+}
