@@ -456,6 +456,7 @@ def run(work,base,member):
           ("priority-located-formation-paths.jsonl.gz","priority-located-formation-paths-receipt.json"),
           ("direct-priority-same-reading-cohort.jsonl.gz","direct-priority-same-reading-cohort-receipt.json"),
           ("shared-injuria-and-clamor-exact-english-readings.jsonl.gz","shared-injuria-and-clamor-exact-english-readings-receipt.json"),
+          ("italian-corpulenza-insignia-exact-readings.jsonl.gz","italian-corpulenza-insignia-exact-readings-receipt.json"),
           ("anglo-norman-falconry-exact-branches.jsonl.gz","anglo-norman-falconry-exact-branches-receipt.json"),
           ("anglo-norman-vesture-exact-neutral-branches.jsonl.gz","anglo-norman-vesture-exact-neutral-branches-receipt.json"),
           ("gaffiot1934-exact-recipient-branches.jsonl.gz","gaffiot1934-exact-recipient-branches-receipt.json"),
