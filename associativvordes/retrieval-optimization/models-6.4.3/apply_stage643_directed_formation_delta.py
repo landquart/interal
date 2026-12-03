@@ -241,7 +241,18 @@ def derive(w,base=None,frequency_zip=None,dictionary_zip=None):
         outgroups.append(g)
     if seen!=new.keys() or applied!=fq.keys() or len(out)!=len(models) or len(outgroups)!=4362 or sum(g["counts"]["total_retained"] for g in outgroups)!=8224:raise ValueError("scope loss")
     result={**stats,"documented_scope_count":stats["documented_scope_count"]+len(new),"directed_formation_certificates":len(new),"single_head_frequency_certificates":singleton_count,"archived_native_head_frequency_certificates":len(archived_fq),"newly_selected_working_representatives":added,"withdrawn_working_representatives":removed,"working_representatives":sum(bool(r.get("working_representative")) for r in out),"conditional_representatives":sum(bool(r.get("conditional_representative")) for r in out),"unselected":sum(not r.get("working_representative") for r in out),"without_even_conditional_candidate":sum(not r.get("working_representative") and not r.get("conditional_representative") for r in out),"first_blocker_counts":dict(Counter(g["first_actual_blocker"] for g in outgroups)),"global_representatives_certified":0,"production_changed":False}
-    frontier=current_competition_report(w,out,reviewed,basefreq,priorcaps,base)
+    rawcaps=development_caps(w,base)
+    rankcaps={**rawcaps,**{i:min(rawcaps.get(i,100),v) for i,v in priorcaps.items()}}
+    out,extra_rank,incompatible=refine_documented_rank(w,out,reviewed,basefreq,rankcaps)
+    result["additional_rank_proofs_from_development_caps"]=extra_rank
+    result["development_spelling_caps"]=len(rawcaps)
+    result["development_cap_conflicts"]=incompatible
+    result["newly_selected_working_representatives"]+=extra_rank
+    result["working_representatives"]=sum(bool(r.get("working_representative")) for r in out)
+    result["conditional_representatives"]=sum(bool(r.get("conditional_representative")) for r in out)
+    result["unselected"]=len(out)-result["working_representatives"]
+    result["without_even_conditional_candidate"]=sum(not r.get("working_representative") and not r.get("conditional_representative") for r in out)
+    frontier=current_competition_report(w,out,reviewed,basefreq,rankcaps,base)
     frontmap={x['model']:x for x in frontier}
     out=[{**m,'current_observed_frontier':frontmap[m['model']]} for m in out]
     result['current_frontier_status_counts']=dict(Counter(x['status'] for x in frontier))
@@ -251,6 +262,79 @@ def derive(w,base=None,frequency_zip=None,dictionary_zip=None):
     result['current_frontier_raw_catalog_replayed']=base is not None
     return result,out,outgroups
 
+
+
+CAP_PACKET="stage643-development-spelling-caps-20261204.json"
+
+def development_caps(w,base=None):
+    """Locked exact spelling ceilings, not allocated lexical frequencies."""
+    import base64,struct
+    p=obj(w,CAP_PACKET)
+    if (p["schema"]!="stage643-development-spelling-caps/1"
+        or p["base_sha256"]!=obj(w,PACKET)["base_sha256"]
+        or p["allocation"]!="spelling_upper_F_only"
+        or p["production_changed"] or p["global_representative_certified"]
+        or p["raw_sha256"]!="0739948f87084e1e8d402125f4eba303794ff8ef5b3f57f1d3bbf9f9148c1abb"):
+        raise ValueError("development cap packet lock")
+    raw=gzip.decompress(base64.b64decode("".join(p["gzip_base64_chunks"]),validate=True))
+    if sha256(raw).hexdigest()!=p["raw_sha256"] or len(raw)!=8*p["slots"] or p["slots"]!=13241:
+        raise ValueError("development cap bytes changed")
+    values=struct.unpack("<"+"d"*p["slots"],raw)
+    if values[0]!=-1 or not all(v==-1 or 0<=v<=100 for v in values):
+        raise ValueError("invalid ceiling")
+    result={f"et11:membership:{i}":v for i,v in enumerate(values) if v>=0}
+    if len(result)!=p["count"] or len(result)!=7651:raise ValueError("development scope loss")
+    if base is not None:
+        if digest(base)!=p["base_sha256"]:raise ValueError("base changed")
+        with sqlite3.connect(base.resolve().as_uri()+"?mode=ro",uri=True) as db:
+            actual={i:cap_from_base(json.loads(doc)) for i,doc in db.execute("""SELECT a.id,s.payload FROM archival_diagnostic a
+                    JOIN spelling_frequency s ON a.language=s.language AND a.word=s.word
+                    WHERE a.split='development' AND s.mode='exact'""")}
+        if actual.keys()!=result.keys() or any(not math.isclose(actual[i],v,abs_tol=1e-10,rel_tol=1e-12) for i,v in result.items()):
+            raise ValueError("original development caps differ")
+    return result
+
+def refine_documented_rank(w,models,reviewed,frequencies,caps):
+    """Prove additional incumbents using the existing interval gate.
+
+    Keep all old scopes. A spelling cap may eliminate a competitor but may
+    not supply its positive lower lexical frequency or promote membership.
+    """
+    by=defaultdict(list)
+    for i,q in reviewed.items():
+        if q.get("documented_model") and q["authority"] in ALLOWED and q.get("role")!="base" and not q.get("owner_derivative_rank_exclusion"):
+            by[q["documented_model"]].append((i,q))
+    owner=obj(w,"membership-manual-decisions-20261203.json")
+    out=[];added=0;incompatible=[]
+    for m in models:
+        k=m["model"]
+        if m.get("working_representative"):out.append(m);continue
+        candidates=by[k];ranks=[];lookup={};bad=False
+        for i,q in candidates:
+            F=frequencies.get(i,q.get("frequency_F"))
+            cap=min(caps.get(i,100),q.get("spelling_upper_F",100))
+            lo,hi=bounds(F) if F is not None else (0,100)
+            if lo>cap+1e-10:
+                incompatible.append(dict(model=k,scope=i,lower_F=lo,spelling_upper_F=cap))
+                bad=True;break
+            interval=[lo,max(lo,min(hi,cap))]
+            ranks.append(dict(scope=i,lexeme=q["lexeme"],F=interval,model=k,confirmed_membership=True,
+                              first_component_proven=True,exact_lexeme_frequency=F is not None,excluded=False))
+            lookup[i]=(q,interval)
+        holds=m.get("new_competitor_holds",[])
+        if bad or any(i not in lookup for i in holds):out.append(m);continue
+        proof=select(k,ranks,True)
+        i=proof["representative_scope"]
+        if i is None:out.append(m);continue
+        q,F=lookup[i];family=m["family"].split(":")[-1]
+        if any(x.get("family")==family and x["language"]==m["language"] and x.get("verdict")=="exclude" and q["word"] in x["words"] for x in owner):
+            out.append(m);continue
+        rep=dict(scope=i,lexeme=q["lexeme"],sense=q["sense"],word=q["word"],first_component=q["documented_first_component"],F=F)
+        out.append({**m,"working_representative":rep,"conditional_representative":None,
+                    "status":"selected_documented_subpool_pending_full_frontier",
+                    "new_competitor_holds":[],"additional_rank_proof":"strict_dominance_with_development_spelling_caps"})
+        added+=1
+    return out,added,incompatible
 
 def current_competition_report(w,models,reviewed,frequencies,caps,base=None):
     """Refresh all captured family/model comparisons using current proofs.
@@ -267,16 +351,7 @@ def current_competition_report(w,models,reviewed,frequencies,caps,base=None):
     family_priors=defaultdict(list);byfamily=defaultdict(list)
     for x in pri.values():family_priors[x["family"],x["language"]].append(x)
     for i,q in reviewed.items():byfamily[q["family"],q["language"]].append((i,q))
-    # The catalog is optional for CI. Only development lexical spelling
-    # profiles are inspected; do not read held-out answer labels.
-    rawcaps={}
-    if base is not None:
-        if digest(base)!=obj(w,PACKET)["base_sha256"]:raise ValueError("base changed")
-        with sqlite3.connect(base.resolve().as_uri()+"?mode=ro",uri=True) as db:
-            for i,doc in db.execute("""SELECT a.id,s.payload FROM archival_diagnostic a
-                    JOIN spelling_frequency s ON a.language=s.language AND a.word=s.word
-                    WHERE a.split='development' AND s.mode='exact'"""):
-                rawcaps[i]=cap_from_base(json.loads(doc))
+    rawcaps=development_caps(w,base)
     newer=obj(w,"stage643-parallel-recovery-checkpoint-20261203.json")["conditional_comparisons"]
     links=obj(w,"membership-documentary-links-20261203.json")
     binding=obj(w,"native-membership-binding-resolution-20261203.json")["records"]
