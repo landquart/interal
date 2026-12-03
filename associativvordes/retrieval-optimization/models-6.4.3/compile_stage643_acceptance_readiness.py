@@ -67,6 +67,8 @@ def run(w,repo):
     b51=q("bnc-original-frontier-additional-lexical-doc-floors-receipt.json")
     a51=q("stage643-development-family-alias-candidate-routes-receipt.json")
     p51=q("stage643-alias-source-bound-model-candidates-receipt.json")
+    s52=q("french-original-parent-and-serial-models-receipt.json")
+    f52=q("french-original-parent-and-serial-typed-frequencies-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
     old=json.loads((repo/"audit/associative-index-stage-5.5/final-receipt.json").read_text())
@@ -102,6 +104,8 @@ def run(w,repo):
      "subtitles_exact_historical_intermediate_sources":h["exact_intermediate_sources"]+g51["exact_historical_lookup_reproductions"],
      "development_routes_recovered_from_historical_family_labels":a51["scoped_development_old_label_routes"],
      "development_alias_routes_with_independent_historical_chain":p51["named_held_development_routes"],
+     "additional_French_primary_or_serial_formation_scopes":s52["verified_french_parent_and_serial_scopes"],
+     "additional_French_primary_or_serial_lexical_frequency_scopes":f52["verified_original_French_scopes"],
      "independent_numeric_mismatches":calc["mismatches"],
      "adjacent_spanish_subtitle_floor_strictly_orders_observed_challenger":valor["strictly_dominates_verified_external_scope"],
      "german_ag_exact_historical_routes":de["proven_exact_lexical_routes"],

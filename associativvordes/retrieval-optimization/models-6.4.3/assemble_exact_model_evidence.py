@@ -33,6 +33,7 @@ BOUND_LANES=(
  ("bnc-original-frontier-additional-lexical-doc-floors.jsonl.gz","scope","lexeme","sense","first_component"),
  ("french-tlfi-full-original-lexeme-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("french-shared-classical-original-lexical-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("french-original-parent-and-serial-typed-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("italian-shared-classical-original-lexical-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("german-shared-classical-original-lexical-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
 )
@@ -93,7 +94,7 @@ def run(work,base,member):
         if name in {"bnc-original-document-lexical-floors.jsonl.gz","spanish-dicca-corpus-lexeme-frequencies.jsonl.gz",
                     "german-pfeifer-serial-dlex-scoped-frequencies.jsonl.gz","italian-treccani-expanded-typed-frequencies.jsonl.gz","bnc-new-English-lexical-doc-lower-frequencies.jsonl.gz", "bnc-original-frontier-additional-lexical-doc-floors.jsonl.gz","french-tlfi-full-original-lexeme-frequencies.jsonl.gz",
                     "french-shared-classical-original-lexical-frequencies.jsonl.gz","italian-shared-classical-original-lexical-frequencies.jsonl.gz",
-                    "german-shared-classical-original-lexical-frequencies.jsonl.gz"}:
+                    "german-shared-classical-original-lexical-frequencies.jsonl.gz","french-original-parent-and-serial-typed-frequencies.jsonl.gz"}:
             receipt=name.removesuffix(".jsonl.gz")+"-receipt.json"
             bnc_check=json.loads((work/receipt).read_text())
             bnc_raw=gzip.decompress((work/name).read_bytes())
@@ -147,6 +148,7 @@ def run(work,base,member):
           ("italian-treccani-classical-and-local-exact-models.jsonl.gz","italian-treccani-classical-and-local-exact-models-receipt.json"),
           ("italian-strig-exact-existing-model-scopes.jsonl.gz","italian-strig-exact-existing-model-scopes-receipt.json"),
           ("french-tlfi-full-classical-formation-paths.jsonl.gz","french-tlfi-full-classical-formation-paths-receipt.json"),
+          ("french-original-parent-and-serial-models.jsonl.gz","french-original-parent-and-serial-models-receipt.json"),
           ("verified-shared-classical-model-paths.jsonl.gz","verified-shared-classical-model-paths-receipt.json")):
         historic_raw=gzip.decompress((work/historic_name).read_bytes())
         historic_receipt=json.loads((work/historic_receipt_name).read_text())

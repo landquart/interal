@@ -1301,3 +1301,32 @@ documented lexical F intervals and no independent arithmetic
 discrepancies. 56 archival pools first require frequency proof;
 150 have complete evidence for their currently documented archival
 members only. The global horizon and independent review remain open.
+
+### Explicit French parent histories and later suffixes
+
+Fourteen previously unbound French lexical parents now have exact
+TLFi historical routes and independent classical entry locators.
+Eighteen exact lexical derivatives retain their earliest parent's
+model instead of introducing a model for a later French suffix.
+For example, both *transporter* and *transporteur* retain trans-
+attested in *transportare*. The later -eur is preserved as a
+separate morphological operation only. *Séquentiel* and
+*conséquemment* do not merge: their distinct first operations are
+retained. This adds 32 working chains, bringing the total to 701
+across 550 model keys.
+
+Thirty exact originally approved lexical frequency profiles
+were bound from the Lexique books and French Wikipedia lists
+(28 and 30 source-specific observations, respectively); two
+unresolved or nonunique modern category heads remain held.
+There are 534 independently recomputed lexical F intervals.
+No normative entries, individual sense frequencies, source
+weights, or production files changed.
+
+The revised six-dictionary search has 1,324 explicit candidate
+routes and 1,095 outside spelling upper/lower envelopes. The
+earlier registry comparison now aligns 387 exact displayed
+readings, with no false equivalence implied by that diagnostic.
+First documented formation is still missing in 3,161 archival
+groups; 156 have evidence for their currently admitted archive
+members but no closed external inventory.
