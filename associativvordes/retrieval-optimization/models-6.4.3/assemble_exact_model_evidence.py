@@ -370,6 +370,7 @@ def run(work,base,member):
           ("factura-distinct-early-nominal-recipient-branches.jsonl.gz","factura-distinct-early-nominal-recipient-branches-receipt.json"),
           ("factor-classical-agent-noun-recipient-branches.jsonl.gz","factor-classical-agent-noun-recipient-branches-receipt.json"),
           ("factum-distinct-substantivized-recipient-nouns.jsonl.gz","factum-distinct-substantivized-recipient-nouns-receipt.json"),
+          ("mortifico-death-compound-recipient-branches.jsonl.gz","mortifico-death-compound-recipient-branches-receipt.json"),
           ("ngml-exact-manutenere-recipient-branches.jsonl.gz","ngml-exact-manutenere-recipient-branches-receipt.json"),
           ("mlw-agenda-exact-lexical-noun-branches.jsonl.gz","mlw-agenda-exact-lexical-noun-branches-receipt.json"),
           ("mlw-exact-medieval-recipient-branches.jsonl.gz","mlw-exact-medieval-recipient-branches-receipt.json"),

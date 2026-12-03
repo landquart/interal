@@ -1,0 +1,5 @@
+# Stage 6.4.3: three exact mortifico recipient scopes
+
+Latin *mortifico* and *mortificatio* share a death compound on *mors* and *facio*; the editors differ on whether to name the adjective *mortificus* as intermediary. The GCIDE original attests English act *mortification*; French TLFi documents the medical noun through Paré and medieval Latin; Treccani establishes Italian shame/reproach *mortificare*. Its archived comparison with *vivificare* is not a donor. Spanish archival anatomy remains unresolved: evidence for bodily penance is insufficient.
+
+Use exact predecessor 97ea2b8f156943b15ae19de662d7da36e2258def, fixed 6.4.2 overlay, verified Lewis & Short XML and GNU GCIDE 0.54, plus exact editor captures from the verifier URLs. Keep editorial captures private. Register the emitted provenance, run `replay_congressus_assembly_refresh.sh` and independently prove the three first-gate transitions with `verify_mortifico_whole_group_transition.py`. No original frequency changes or representative selection are inferred.

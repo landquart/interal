@@ -106,7 +106,7 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(interval_state(None,3),"unbounded_or_no_positive_incumbent")
         self.assertEqual(interval_state(2.999,3),"strictly_below_a_verified_leader_floor")
         p=json.loads((HERE/"stage643-interval-first-competitive-worklist-receipt.json").read_text())
-        self.assertEqual(p["archival_model_scope_pairs_without_point_frequency_already_strictly_lower"],1629)
+        self.assertEqual(p["archival_model_scope_pairs_without_point_frequency_already_strictly_lower"],1624)
         self.assertTrue(p["no_global_model_pool_attestation"])
         q=json.loads((HERE/"stage643-blank-independent-annotator-packet-receipt.json").read_text())
         self.assertFalse(q["score_or_official_evaluation_permission_granted"])
@@ -302,6 +302,30 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(len({q["previous_single_formative_blocker_group"] for q in data.values()}),2)
         t=json.loads((HERE/"stage643-factum-whole-group-transition.json").read_text())
         self.assertEqual((t["from_first_formation_blocker_to_frequency_only"],t["newly_finalized_representatives"]),(2,0))
+        self.assertEqual(t["before"]["scopes_with_exact_lexical_frequency"],t["after"]["scopes_with_exact_lexical_frequency"])
+
+    def test_mortifico_death_branch_ignores_the_appended_opposite_comparison(self):
+        co="mortifico-death-compound-recipient-branches"
+        b=gzip.decompress((HERE/(co+".jsonl.gz")).read_bytes())
+        rec=json.loads((HERE/(co+"-receipt.json")).read_text())
+        self.assertEqual(sha256(b).hexdigest(),rec["output_sha256"])
+        data={q["language"]:q for q in map(json.loads,b.splitlines())}
+        self.assertEqual(set(data),{"en","fr","it"})
+        self.assertIn("anatomical_loss_of_vitality",next(k for k in rec if k.startswith("not_adjudicated")))
+        self.assertIn("comparison is not a donor",data["it"]["decision_reason"])
+        bound={q["scope"]:q for q in map(json.loads,gzip.decompress((HERE/"integrated-reviewed-bindings.jsonl.gz").read_bytes()).splitlines())}
+        for l,q in data.items():
+            self.assertEqual(q["exact_archive_POS"],"verb" if l=="it" else "noun")
+            self.assertEqual(q["first_component"],"morti-:lexical_compound")
+            self.assertEqual(q["stable_model"],f"stage643:model:fac:{l}:latin-pivot:mortifico")
+            now=bound[q["archive_id"]]
+            self.assertEqual(now["documented_model"],q["stable_model"])
+            self.assertIsNone(now["frequency_F"])
+            self.assertTrue(q["membership_unchanged"] and not q["frequency_transferred"])
+        self.assertNotIn("et11:membership:1341",bound)
+        self.assertEqual(len({q["previous_single_formative_blocker_group"] for q in data.values()}),3)
+        t=json.loads((HERE/"stage643-mortifico-whole-group-transition.json").read_text())
+        self.assertEqual((t["from_first_formation_blocker_to_frequency_only"],t["newly_finalized_representatives"]),(3,0))
         self.assertEqual(t["before"]["scopes_with_exact_lexical_frequency"],t["after"]["scopes_with_exact_lexical_frequency"])
 
     def test_frequentative_dictare_excludes_the_noun_and_mixed_original_tags(self):
@@ -665,9 +689,9 @@ class ModelProof(unittest.TestCase):
         a=json.loads((HERE/"transitive-documented-model-neighbors-receipt.json").read_text())
         b=json.loads((HERE/"expanded-documentary-model-search-receipt.json").read_text())
         c=json.loads((HERE/"expanded-outside-model-neighbor-spelling-bounds-receipt.json").read_text())
-        self.assertEqual((a["fixed_language_editions"],a["candidates"]),(6,1777))
-        self.assertEqual(b["discovery_by_gate"]["only_in_recursive_or_classical_alias_scan"],724)
-        self.assertEqual((b["all_explicit_discovery_routes"],c["outside_archival_candidate_rows"]),(1924,1602))
+        self.assertEqual((a["fixed_language_editions"],a["candidates"]),(6,1779))
+        self.assertEqual(b["discovery_by_gate"]["only_in_recursive_or_classical_alias_scan"],725)
+        self.assertEqual((b["all_explicit_discovery_routes"],c["outside_archival_candidate_rows"]),(1926,1604))
         self.assertEqual(c["frequency_sources_reconciled"],23)
         self.assertTrue(a["unannotated_routes_still_open"])
         self.assertEqual((b["model_pools_closed"],c["final_representatives"]),(0,0))
@@ -1009,7 +1033,7 @@ class ModelProof(unittest.TestCase):
         q=json.loads((HERE/"stage643-exclusive-outstanding-evidence-receipt.json").read_text())
         r=q["mutually_exclusive_first_blocker_counts"]
         self.assertEqual(sum(r.values()),4362)
-        self.assertEqual((r["earliest_model_documentation_needed"],r["original_lexeme_frequency_unresolved"]),(2921,120))
+        self.assertEqual((r["earliest_model_documentation_needed"],r["original_lexeme_frequency_unresolved"]),(2918,123))
         self.assertTrue(q["counts_descriptive_not_independent_quality_or_final_closure"])
     def test_shared_old_branch_never_treats_comparison_as_the_first_ancestor(self):
         v=json.loads((HERE/"verified-shared-classical-model-paths-receipt.json").read_text())
@@ -1239,7 +1263,7 @@ class ModelProof(unittest.TestCase):
         r=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
-        self.assertEqual(r["documentary_model_keys_examined"],915)
+        self.assertEqual(r["documentary_model_keys_examined"],918)
         self.assertEqual(r["positive_floor_groups"],756)
         self.assertGreaterEqual(r["bounded_out_scope_model_pairs"],151)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
@@ -1482,7 +1506,7 @@ class ModelProof(unittest.TestCase):
         a=json.loads((HERE/"cross-source-model-frontier-ranking-receipt.json").read_text())
         b=gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes())
         self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
-        self.assertEqual(a["models_screened"],915)
+        self.assertEqual(a["models_screened"],918)
         self.assertEqual(a["state_counts"]["archive_unique_external_competitor_open"],3)
         self.assertEqual(a["state_counts"]["archive_unique_finite_outside_clear_global_inventory_open"],10)
         p={x["model"]:x for x in map(json.loads,b.splitlines())}
