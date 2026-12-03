@@ -65,6 +65,34 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(rows["extension"]["bnc_independent_grammar_lower_typed_count"],4)
         self.assertTrue(all(0<a["F"][0]<a["F"][1] for a in rows.values()))
         self.assertTrue(all(not a["sense_frequency_assigned"] and not a["full_source_frequency_assigned"] for a in rows.values()))
+    def test_struct_replay_preserves_exact_preceding_committed_files(self):
+        r=json.loads((HERE/"non-regression-from-c6a397f-receipt.json").read_text())
+        current=json.loads((HERE/"integrated-model-scope-evidence-receipt.json").read_text())
+        self.assertEqual(r["current_exact_archival_scope_sha256"],current["scope_sha256"])
+        self.assertEqual(r["independently_classified_accounting"]["prior_F_preserved_or_tightened"],811)
+        self.assertEqual(r["unsafe_regressions"],0)
+
+    def test_struct_paths_use_earliest_named_latin_branch_instead_of_spelling(self):
+        n="structura-independent-historical-branch-scopes"
+        q=json.loads((HERE/(n+"-receipt.json")).read_text())
+        b=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),q["output_sha256"])
+        rows=list(map(json.loads,b.splitlines()))
+        self.assertEqual(q["by_language"],{"en":13,"de":3,"fr":8,"es":14,"it":9,"ru":3})
+        en={r["word"]:r for r in rows if r["language"]=="en"}
+        self.assertEqual(tuple(en[k]["first_component"] for k in ("instruction","obstruction","destruction","reconstruction","infrastructure")),("in-","ob-","de-","re-","infra-"))
+        self.assertEqual(en["structuralism"]["stable_model"],en["structural"]["stable_model"])
+        self.assertTrue(all(r["membership_unchanged"] and not r["frequency_transferred"] for r in rows))
+        self.assertIn("11339",q["documented_holds"])
+        self.assertFalse(any(x["word"]=="costruttore" for x in rows))
+
+    def test_struct_independent_lexical_frequency_checks_do_not_change_formula(self):
+        r=json.loads((HERE/"stage643-current-acceptance-readiness.json").read_text())
+        self.assertEqual(r["exact_original_struct_lexical_frequency_intervals"],43)
+        self.assertEqual(r["exact_structura_and_independent_prefix_histories"],50)
+        self.assertEqual(r["independent_numeric_mismatches"],0)
+        self.assertEqual(r["globally_certified_representatives"],0)
+
     def test_natio_and_independent_inter_branch_do_not_merge(self):
         n="natio-and-inter-exact-scope-models"
         q=json.loads((HERE/(n+"-receipt.json")).read_text())
@@ -89,9 +117,9 @@ class ModelProof(unittest.TestCase):
         a=json.loads((HERE/"transitive-documented-model-neighbors-receipt.json").read_text())
         b=json.loads((HERE/"expanded-documentary-model-search-receipt.json").read_text())
         c=json.loads((HERE/"expanded-outside-model-neighbor-spelling-bounds-receipt.json").read_text())
-        self.assertEqual((a["fixed_language_editions"],a["candidates"]),(6,1593))
-        self.assertEqual(b["discovery_by_gate"]["only_in_recursive_or_classical_alias_scan"],707)
-        self.assertEqual((b["all_explicit_discovery_routes"],c["outside_archival_candidate_rows"]),(1713,1403))
+        self.assertEqual((a["fixed_language_editions"],a["candidates"]),(6,1608))
+        self.assertEqual(b["discovery_by_gate"]["only_in_recursive_or_classical_alias_scan"],706)
+        self.assertEqual((b["all_explicit_discovery_routes"],c["outside_archival_candidate_rows"]),(1732,1424))
         self.assertEqual(c["frequency_sources_reconciled"],23)
         self.assertTrue(a["unannotated_routes_still_open"])
         self.assertEqual((b["model_pools_closed"],c["final_representatives"]),(0,0))
@@ -433,7 +461,7 @@ class ModelProof(unittest.TestCase):
         q=json.loads((HERE/"stage643-exclusive-outstanding-evidence-receipt.json").read_text())
         r=q["mutually_exclusive_first_blocker_counts"]
         self.assertEqual(sum(r.values()),4362)
-        self.assertEqual((r["earliest_model_documentation_needed"],r["original_lexeme_frequency_unresolved"]),(3056,62))
+        self.assertEqual((r["earliest_model_documentation_needed"],r["original_lexeme_frequency_unresolved"]),(3038,69))
         self.assertTrue(q["counts_descriptive_not_independent_quality_or_final_closure"])
     def test_shared_old_branch_never_treats_comparison_as_the_first_ancestor(self):
         v=json.loads((HERE/"verified-shared-classical-model-paths-receipt.json").read_text())
@@ -460,7 +488,7 @@ class ModelProof(unittest.TestCase):
         self.assertFalse(d["scientific_independent_test_accessed"])
     def test_prior_display_alignment_is_diagnostic_not_independent_gold(self):
         d=json.loads((HERE/"owner-display-stage643-model-reconciliation-receipt.json").read_text())
-        self.assertEqual((d["earlier_numbered_family_headings"],d["exact_aligned_with_current_first_model"]),(180,496))
+        self.assertEqual((d["earlier_numbered_family_headings"],d["exact_aligned_with_current_first_model"]),(180,507))
         self.assertEqual(d["current_documentary_models_with_several_earlier_listed_words"],0)
         self.assertTrue(d["earlier_listed_representative_rows_not_independent_gold"])
     def test_late_equivalence_not_first_model(self):
@@ -643,7 +671,7 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(h["documented_first_component_scopes"],13)
         self.assertEqual(h["final_representatives"],0)
         t=json.loads((HERE/"independent-actual-frequency-receipt.json").read_text())
-        self.assertEqual(t["scopes"],811)
+        self.assertEqual(t["scopes"],854)
         self.assertEqual(t["mismatches"],0)
         m=json.loads((HERE/"exact-legacy-model-topology-receipt.json").read_text())
         self.assertEqual(m["observed_conflicts"],8)
@@ -663,8 +691,8 @@ class ModelProof(unittest.TestCase):
         r=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
-        self.assertEqual(r["documentary_model_keys_examined"],727)
-        self.assertEqual(r["positive_floor_groups"],616)
+        self.assertEqual(r["documentary_model_keys_examined"],745)
+        self.assertEqual(r["positive_floor_groups"],633)
         self.assertGreaterEqual(r["bounded_out_scope_model_pairs"],151)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
 
@@ -906,9 +934,9 @@ class ModelProof(unittest.TestCase):
         a=json.loads((HERE/"cross-source-model-frontier-ranking-receipt.json").read_text())
         b=gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes())
         self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
-        self.assertEqual(a["models_screened"],727)
+        self.assertEqual(a["models_screened"],745)
         self.assertEqual(a["state_counts"]["archive_unique_external_competitor_open"],2)
-        self.assertEqual(a["state_counts"]["archive_unique_finite_outside_clear_global_inventory_open"],8)
+        self.assertEqual(a["state_counts"]["archive_unique_finite_outside_clear_global_inventory_open"],10)
         p={x["model"]:x for x in map(json.loads,b.splitlines())}
         def cand(k):
             return {x["key"] for x in p[k]["observed_outside_candidates"] if x["can_overtake_current_floor"]}
@@ -1358,7 +1386,7 @@ class ModelProof(unittest.TestCase):
     def test_current_readiness_separates_archival_replay_from_formal_acceptance(self):
         r=json.loads((HERE/"stage643-current-acceptance-readiness.json").read_text())
         self.assertEqual(r["available_archive_groups_reviewed"],4362)
-        self.assertEqual(r["actual_archival_lexical_F_scopes"],811)
+        self.assertEqual(r["actual_archival_lexical_F_scopes"],854)
         self.assertEqual(r["experimentally_scoped_outside_adverbs_separate"],2)
         self.assertEqual(r["experimentally_scoped_outside_lexical_entries_total"],8)
         self.assertEqual(r["globally_certified_representatives"],0)
@@ -1465,12 +1493,12 @@ class ModelProof(unittest.TestCase):
         raw=gzip.decompress((HERE/(name+".jsonl.gz")).read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),rec["output_sha256"])
         self.assertEqual((rec["original_lines"],rec["minimum_nonzero_printed_book_lemma_IPM"]),(142694,"0.07"))
-        self.assertEqual((rec["counts"]["exact_original_book_cap"],rec["counts"]["additional_observed_challenger_strictly_noncompetitive"]),(49,22))
+        self.assertEqual((rec["counts"]["exact_original_book_cap"],rec["counts"]["additional_observed_challenger_strictly_noncompetitive"]),(51,23))
         a=next(q for q in map(json.loads,raw.splitlines()) if q["word"]=="émotionnellement")
         self.assertLess(a["upper_F_after_book_witness"],a["current_approved_model_floor"])
         self.assertTrue(a["no_fabricated_zero_for_omission"] and a["no_membership_granted"])
         rank=json.loads((HERE/"cross-source-model-frontier-ranking-receipt.json").read_text())
-        self.assertEqual(rank["original_french_book_literal_caps_consumed"],49)
+        self.assertEqual(rank["original_french_book_literal_caps_consumed"],51)
         self.assertEqual(rank["globally_picked_representatives"],0)
 
     def test_counterfactual_only_prioritizes_unresolved_source_collection(self):
@@ -1478,12 +1506,12 @@ class ModelProof(unittest.TestCase):
         q=json.loads((HERE/(name+"-receipt.json")).read_text())
         b=gzip.decompress((HERE/(name+".jsonl.gz")).read_bytes())
         self.assertEqual(sha256(b).hexdigest(),q["output_sha256"])
-        self.assertEqual(q["observed_open_challenger_questions"],921)
-        self.assertEqual(q["categories_of_unresolved_questions"]["working_observed_group_single_category_suffices"],151)
+        self.assertEqual(q["observed_open_challenger_questions"],938)
+        self.assertEqual(q["categories_of_unresolved_questions"]["working_observed_group_single_category_suffices"],155)
         self.assertTrue(all(r["unknown_ipm_not_imputed"] and not r["new_model_or_membership_assigned"]
                             for r in map(json.loads,b.splitlines())))
         p=json.loads((HERE/"wacky-outside-exact-original-spelling-census-receipt.json").read_text())
-        self.assertEqual(sum(x["numbers"]["positive_original_raw_lemma_record"] for x in p["covered_language_cases"].values()),190)
+        self.assertEqual(sum(x["numbers"]["positive_original_raw_lemma_record"] for x in p["covered_language_cases"].values()),193)
         self.assertTrue(p["exact_bucket_frequency_never_a_whole_lexical_assignment"])
 
     def test_clitic_verbal_form_not_a_model_and_other_POS_is_not_removed(self):
@@ -1509,8 +1537,8 @@ class ModelProof(unittest.TestCase):
         b=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())
         self.assertEqual(sha256(b).hexdigest(),q["output_sha256"])
         a=list(map(json.loads,b.splitlines()))
-        self.assertEqual(len(a),192)
-        self.assertEqual(sum(x["would_be_strictly_lower_if_preimage_complete"] for x in a),32)
+        self.assertEqual(len(a),196)
+        self.assertEqual(sum(x["would_be_strictly_lower_if_preimage_complete"] for x in a),33)
         self.assertTrue(all(x["candidate_or_representative_not_removed"] and x["unseen_orthographical_aliases_or_original_lemmatization_remain_open"] for x in a))
 
     def test_bound_French_shared_historical_branches_do_not_choose_open_competitor(self):

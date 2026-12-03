@@ -123,6 +123,12 @@ def run(w,repo):
     p68=q("scrib-explicit-prefix-recipient-histories-receipt.json")
     ca68=q("stage643-pinned-adjacency-cache-parity-receipt.json")
     cd68=q("stage643-direct-adjacency-cache-parity-receipt.json")
+    s71=q("structura-independent-historical-branch-scopes-receipt.json")
+    f71=q("french-struct-branch-original-frequencies-receipt.json")
+    i71=q("italian-struct-branch-original-frequencies-receipt.json")
+    ed71=q("spanish-german-struct-branch-original-frequencies-receipt.json")
+    r71=q("russian-struct-branch-original-frequencies-receipt.json")
+    e71=q("bnc-document-struct-branch-lexical-floors-plus-disjoint-witnesses-receipt.json")
     n70=q("natio-and-inter-exact-scope-models-receipt.json")
     f70=q("french-natio-inter-original-frequencies-receipt.json")
     i70=q("italian-natio-inter-original-frequencies-receipt.json")
@@ -216,6 +222,11 @@ def run(w,repo):
          f70["verified_original_French_scopes"],i70["exact_positive_lexical_lanes"],
          ed70["exact_independent_source_PoS_lanes"],r70["positive_exact_lexical_F_scopes"],
          e70["joint_original_positive_POS_lower_bounds"])),
+     "exact_structura_and_independent_prefix_histories":s71["approved_archive_histories"],
+     "exact_original_struct_lexical_frequency_intervals":sum((
+         f71["verified_original_French_scopes"],i71["exact_positive_lexical_lanes"],
+         ed71["exact_independent_source_PoS_lanes"],r71["positive_exact_lexical_F_scopes"],
+         e71["joint_original_positive_POS_lower_bounds"])),
      "earlier_committed_exact_lexical_F_intervals_preserved_or_refined":nr69["independently_classified_accounting"]["prior_F_preserved_or_tightened"],
      "touch_lineage_scoped_original_corpus_F":sum((f67["verified_original_French_scopes"],i67["exact_positive_lexical_lanes"],
         d67["exact_independent_source_PoS_lanes"],r67["positive_exact_lexical_F_scopes"],b67["joint_original_positive_POS_lower_bounds"])),

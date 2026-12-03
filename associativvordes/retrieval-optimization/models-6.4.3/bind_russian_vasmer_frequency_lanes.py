@@ -15,7 +15,7 @@ def load(w,p,r,field):
     if sha256(b).hexdigest()!=json.loads((w/r).read_text())[field]:raise ValueError("locked source evidence changed")
     return list(map(json.loads,b.splitlines()))
 CURRENT_RU_PIN="86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e"
-def run(w,base,repo,native=None,prefix=False,contact_history=False,scrib_history=False,cross_pivots=False,natio_inter=False):
+def run(w,base,repo,native=None,prefix=False,contact_history=False,scrib_history=False,cross_pivots=False,natio_inter=False,struct_history=False):
     if digest(base)!=BASE_LOCK:raise ValueError("changed lexical archive")
     key="known-classical-prefix-direct-archived-scopes" if prefix else "russian-vasmer-classical-formation-chains"
     output="russian-strict-prefix-original-frequency-profiles" if prefix else "russian-vasmer-classical-frequency-profiles"
@@ -35,6 +35,10 @@ def run(w,base,repo,native=None,prefix=False,contact_history=False,scrib_history
     if natio_inter:
         key="natio-and-inter-exact-scope-models"
         output="russian-natio-inter-original-frequencies"
+        receipt=output+"-receipt"
+    if struct_history:
+        key="structura-independent-historical-branch-scopes"
+        output="russian-struct-branch-original-frequencies"
         receipt=output+"-receipt"
     hist=[r for r in load(w,key+".jsonl.gz",key+"-receipt.json","output_sha256") if r["language"]=="ru"]
     raw=load(w,"sharoff-ru-pos-scope-observations.jsonl.gz","sharoff-ru-pos-receipt.json","sha256_decompressed_jsonl")
@@ -105,4 +109,5 @@ if __name__=="__main__":
     p.add_argument("--scrib-history",action="store_true")
     p.add_argument("--cross-pivots",action="store_true")
     p.add_argument("--natio-inter",action="store_true")
-    t=p.parse_args();run(t.work,t.base,t.repo,t.native,t.prefix,t.contact_history,t.scrib_history,t.cross_pivots,t.natio_inter)
+    p.add_argument("--struct-history",action="store_true")
+    t=p.parse_args();run(t.work,t.base,t.repo,t.native,t.prefix,t.contact_history,t.scrib_history,t.cross_pivots,t.natio_inter,t.struct_history)
