@@ -77,6 +77,8 @@ def run(w,repo):
     q54=q("stage643-frequency-evidence-target-plan-receipt.json")
     e55=q("english-shared-latin-verified-bridges-receipt.json")
     w55=q("wacky-open-attested-preimage-conditional-floors-receipt.json")
+    f56=q("french-extended-verified-latin-bridges-receipt.json")
+    b56=q("french-extended-verified-latin-bridge-typed-frequencies-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
     old=json.loads((repo/"audit/associative-index-stage-5.5/final-receipt.json").read_text())
@@ -116,6 +118,8 @@ def run(w,repo):
      "additional_French_primary_or_serial_lexical_frequency_scopes":f52["verified_original_French_scopes"],
      "independent_numeric_mismatches":calc["mismatches"],
      "adjacent_spanish_subtitle_floor_strictly_orders_observed_challenger":valor["strictly_dominates_verified_external_scope"],
+     "additional_French_original_donor_clause_models":f56["exact_first_branches_documented"],
+     "additional_French_original_Corpus_POS_lanes":b56["verified_original_French_scopes"],
      "additional_English_shared_first_models":e55["exact_manually_reconciled_scopes"],
      "outside_Italian_proven_form_only_verbal_roles":f["italian_external_verb_form_only_routes_consumed"],
      "outside_WaC_conditional_attested_spelling_lead_bounds":sum(n for l,a,n in w55["states"] if a=="conditional_strict_noncompetition"),

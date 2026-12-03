@@ -1,7 +1,7 @@
 {
   "archived_model_pools": 4362,
   "archives": 13240,
-  "bound_research_model_groups": 605,
+  "bound_research_model_groups": 643,
   "documentary_models_across_multiple_previous_archive_pools": {
     "stage643:model:aud:es:latin-pivot:auditor": [
       "et11:model:8d3c750bf895dcb58a4cf9cb5aba8c1d0e95a48861b9fc286d83de67926eb342",
@@ -27,9 +27,17 @@
       "stage643:model:val:es:native-pivot:valia",
       "stage643:model:val:es:prefix:historical-evaluation:e"
     ],
+    "et11:model:3894d5f5025148e223bf63b16e54187eca1563193be976e7f75f89dabe9bb2dd": [
+      "stage643:model:solu:fr:latin-pivot:solubilis",
+      "stage643:model:solu:fr:prefix:negative:in"
+    ],
     "et11:model:3995e0c7b68dca2272aa5cce70aa9039354fc663ebc04532e189c0bf3fb0fc66": [
       "stage643:model:mor:fr:latin-pivot:mortalis",
       "stage643:model:mor:fr:prefix:negative:im"
+    ],
+    "et11:model:3bbdb8c14cefbc11edc6982a8eb5596a3c8fefcc81cc11615a7a01875f54cd48": [
+      "stage643:model:pat:fr:latin-pivot:patientia",
+      "stage643:model:pat:fr:prefix:negative:in"
     ],
     "et11:model:3c9907b5808720eb7d629b64db7b7ec4f8d000f1f92dd90e54edc411a11752b6": [
       "stage643:model:pur:fr:native-suffix:practice_or_doctrine:-isme",
@@ -48,10 +56,10 @@
       "stage643:model:flex:en:prefix:negative:in"
     ]
   },
-  "pool_sha256": "665d5bf930b2ac25a3bc7f326e5618da77dc55db7e10c4a1c9a0e9b2d04d7f22",
+  "pool_sha256": "2391fe5e6948d5c8bc9893bc28f51786b66d291770d50c7b9aec8df69b131c29",
   "production_changed": false,
-  "research_sha256": "d5b2b85d17787ccf0c7fc3504a804bea9c31fc0222643be9a3e07a46c1a20796",
-  "reviewed_bindings_sha256": "ef6a18fb41fa2b009cde3cce6335fdc6c5abcf3cbc5b04ca30fd31460f42d68a",
+  "research_sha256": "90ea5144989132bed55936748b401f2f2d3d13e57d8c4085b26fe81c6c54df5e",
+  "reviewed_bindings_sha256": "577d9f8de662dd9bcddd6a4b19e273a072b056d00c376b43b21c32c3574baef2",
   "scope_authority_counts": {
     "exact_confirmed_archive_scope": 7117,
     "no_working_admissibility_claim": 6020,
@@ -60,8 +68,8 @@
     "prior_owner_excluded_or_transferred": 15,
     "prior_owner_working_scope": 82
   },
-  "scope_sha256": "df23bc36c700308bafe2ff28ef032aac6a0db4e5f26fb7ba83affad3682e361a",
+  "scope_sha256": "db0dc847de0618cff67e38701cc545a7bcd3e1e2da55277cd3d3bdf28552553d",
   "scopes_with_conflicting_components": 0,
-  "scopes_with_documented_first_component": 759,
-  "scopes_with_exact_lexical_frequency": 537
+  "scopes_with_documented_first_component": 806,
+  "scopes_with_exact_lexical_frequency": 583
 }

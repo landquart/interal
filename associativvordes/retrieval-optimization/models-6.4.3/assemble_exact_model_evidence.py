@@ -35,6 +35,7 @@ BOUND_LANES=(
  ("french-tlfi-full-original-lexeme-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("french-shared-classical-original-lexical-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("french-original-parent-and-serial-typed-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("french-extended-verified-latin-bridge-typed-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("italian-shared-classical-original-lexical-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("german-shared-classical-original-lexical-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
 )
@@ -96,6 +97,7 @@ def run(work,base,member):
                     "german-pfeifer-serial-dlex-scoped-frequencies.jsonl.gz","italian-treccani-expanded-typed-frequencies.jsonl.gz","bnc-new-English-lexical-doc-lower-frequencies.jsonl.gz", "bnc-original-frontier-additional-lexical-doc-floors.jsonl.gz","french-tlfi-full-original-lexeme-frequencies.jsonl.gz",
                     "french-shared-classical-original-lexical-frequencies.jsonl.gz","italian-shared-classical-original-lexical-frequencies.jsonl.gz",
                     "bnc-original-supplementary-gcide-floors.jsonl.gz",
+                    "french-extended-verified-latin-bridge-typed-frequencies.jsonl.gz",
                     "german-shared-classical-original-lexical-frequencies.jsonl.gz","french-original-parent-and-serial-typed-frequencies.jsonl.gz"}:
             receipt=name.removesuffix(".jsonl.gz")+"-receipt.json"
             bnc_check=json.loads((work/receipt).read_text())
@@ -153,6 +155,7 @@ def run(work,base,member):
           ("italian-strig-exact-existing-model-scopes.jsonl.gz","italian-strig-exact-existing-model-scopes-receipt.json"),
           ("french-tlfi-full-classical-formation-paths.jsonl.gz","french-tlfi-full-classical-formation-paths-receipt.json"),
           ("french-original-parent-and-serial-models.jsonl.gz","french-original-parent-and-serial-models-receipt.json"),
+          ("french-extended-verified-latin-bridges.jsonl.gz","french-extended-verified-latin-bridges-receipt.json"),
           ("verified-shared-classical-model-paths.jsonl.gz","verified-shared-classical-model-paths-receipt.json")):
         historic_raw=gzip.decompress((work/historic_name).read_bytes())
         historic_receipt=json.loads((work/historic_receipt_name).read_text())

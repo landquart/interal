@@ -1416,3 +1416,29 @@ example, *informarlo* and *informarle* are verbal forms of
 and established memberships are preserved. This removes those
 verbal readings from model competition only, not from the search
 ledger or the source corpora.
+
+### Expanded literal original French donor formulations
+
+The TLFi audit now distinguishes explicitly worded inherited,
+borrowed and Latin source cases including the previously missed
+lower/late/Christian Latin formulations. Of 48 newly identified
+candidate links to already independently established oldest
+family branches, 47 direct documentary histories were validated.
+One case remains explicitly open: for *intersection* the TLFi
+states *inter* plus *sectio*, while a classical chain gives
+*interseco* as the immediate origin. Merely finding a shared
+lexical ancestor is not used to resolve the first substantive
+operation.
+
+The approved original French sources provided 46 typed lemma
+intervals, with one competing or missing modern POS held open.
+Retained totals: 806 historical chains, 643 working models, 583
+frequency intervals, 1,528 explicit candidate routes and 1,244
+outside spelling envelopes. The strict outside spelling-route
+measure is now 272 (252 ordinary spelling envelopes and 20
+original book-literal refinements). The French *constriction*
+branch now has an explicit potentially competitive older
+*contraindre* route, so it is not treated as a closed candidate
+inventory. 3,124 old groups still first lack documentation of a
+formative element, and no independent linguistic release metrics
+have been certified.
