@@ -21,3 +21,7 @@ SHA-256 каталога `328e40fe01297e9b4341af3edf465f5848352aea990884edd384b6
 
 Обработка ограничена восстановленной словарной очередью. Рабочие документальные решения имеют область отдельного значения. Production, нормативные записи и независимая тестовая выборка не менялись.
 
+
+## Additional pass, 2026-12-03
+
+All 17 open slots from the recovery receipt were rechecked against their pinned journal lines and grouped supplementary sources. See `stage643-native-membership-final-pass-20261203.json` and `native-membership-final-pass-receipt-20261203.json`. Eight documentary outcomes added; three further membership findings supported but pending correct lexical IDs/POS; six evidence gaps retained. No previous exact decision modified. This is documentary resolution of the recovered queue, not proof of complete stage acceptance. Full catalog replay and CI validation remain required.

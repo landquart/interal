@@ -1,0 +1,32 @@
+{
+  "parent_sha": "3be93be5135d5b25dcc1f6a5239adbe447def616",
+  "baseline_receipt": "native-membership-recovery-receipt.json",
+  "source_journal": "../evidence-6.4.2/remaining-native-batch-decisions-240.jsonl.gz",
+  "source_journal_rows_read": 240,
+  "reviewed_slots": 17,
+  "review_counts": {
+    "insufficient_evidence": 6,
+    "link_existing": 1,
+    "support": 6,
+    "exclude": 1,
+    "technical_pending": 3
+  },
+  "prior_resolved_slots": 90,
+  "total_documentary_resolved_slots": 98,
+  "total_linguistically_supported_or_decided_slots": 101,
+  "remaining_slots": 9,
+  "remaining_pairs": 8,
+  "all_recovered_pending_slots_partitioned": true,
+  "duplicate_exact_scopes_added": 0,
+  "previous_documentary_entries_preserved": 99,
+  "source_hashes_and_locators_preserved": true,
+  "full_catalog_replay": false,
+  "full_tests_run": false,
+  "production_changed": false,
+  "independent_test_used": false,
+  "limitations": [
+    "SQLite source catalog and original archived dictionary dumps unavailable in current runtime; prior source journal decoded from GitHub. Technical bindings not applied.",
+    "No comparable wall-clock benchmark; external source lookups grouped by lemma/etymon, reuse count not instrumented.",
+    "All 17 known recovered open slots reviewed; no assertion of global queue completeness."
+  ]
+}
