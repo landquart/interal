@@ -989,3 +989,24 @@ original approved itWaC unigram. Four additional cases have retained
 proof of their model without taking an undifferentiated spelling
 count: *struttura*, *processo*, *modello* and *nazionale* have another
 word or part of speech in the literal-form inventory.
+
+
+### Expanded French TLFi historical dependencies and Italian recovery through forms
+
+The French 180-route pass returned 175 exact single history sections.
+Thirty-six contained explicit native or classical dependency cues.
+Nineteen exact readings were further checked with their documented
+earliest branches and separate original corpus observations. In
+particular, *véritable* keeps the earlier *vérité* formation before
+its own later *-able*; *position*, *proposition*, *disposition*,
+*exposition* and *opposition* do not share a model just because the
+modern nouns end alike.
+
+Both original uncleaned Italian subtitle editions were then replayed
+exactly for the held spelling cases. The archived noun *struttura*
+was independently recovered because the only contributory form,
+*strutture*, is exclusively the relevant plural noun in original
+Morph-it. The source counts are 891 and 1,149, yielding 4.786580
+and 4.758865 IPM. The directly observed web spelling continues as an
+upper bound only and was not reallocated. At this checkpoint *processo*,
+*modello* and *nazionale* remain held for the distinct forms/heads.

@@ -37,6 +37,8 @@ def run(w,repo):
     treccani=q("it-treccani-exact-priority-articles-receipt.json")
     it_routes=q("it-treccani-priority-early-formations-receipt.json")
     it_freq=q("it-treccani-priority-typed-frequencies-receipt.json")
+    fr_exp=q("fr-tlfi-expanded-early-models-receipt.json")
+    it_sub=q("italian-subtitle-exact-plural-noun-frequency-receipt.json")
     h=q("hermit-lookup-final-filter-provenance-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
@@ -91,6 +93,8 @@ def run(w,repo):
      "italian_exact_Treccani_head_articles":treccani["outcomes"]["exact_current_publisher_article"],
      "italian_Treccani_model_chains":it_routes["exact_archival_Italian_formations"],
      "italian_lexical_frequency_scopes_from_current_publisher_lanes":it_freq["exact_positive_lexical_lanes"],
+     "italian_independently_replayed_subtitle_noun_scopes":it_sub["confirmed_lexical_scopes"],
+     "fr_tlfi_expanded_early_formative_scopes":fr_exp["exact_historically_proven_scope_count"],
      "new_spanish_historical_nutritivo_scope":es_hist["proven_scopes"],
      "production_changed":False,"globally_certified_representatives":audit["globally_certified_representatives"],
      "formal_acceptance":{
