@@ -2498,6 +2498,21 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(t["newly_finalized_representatives"],0)
         self.assertEqual(t["after"]["scopes_with_exact_lexical_frequency"],t["before"]["scopes_with_exact_lexical_frequency"])
 
+    def test_distinct_historical_assessment_and_laugh_provoking_readings(self):
+        n="scots-assessment-and-spanish-laughable-readings"
+        b=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())
+        q=json.loads((HERE/(n+"-receipt.json")).read_text())
+        self.assertEqual(sha256(b).hexdigest(),q["output_sha256"])
+        data={r["word"]:r for r in map(json.loads,b.splitlines())}
+        self.assertEqual(set(data),{"modification","risible"})
+        self.assertEqual(data["risible"]["reference"][0][1],"DLE 24 sense 2")
+        self.assertEqual(data["modification"]["first_component"],"modi-:lexical_compound")
+        self.assertTrue(all(r["no_membership_or_frequency_transferred"] for r in data.values()))
+        t=json.loads((HERE/"stage643-scots-spanish-working-transition.json").read_text())
+        self.assertEqual(t["new_exact_formations"],2)
+        self.assertEqual(t["newly_finalized_representatives"],0)
+        self.assertEqual(t["after"]["scopes_with_exact_lexical_frequency"],t["before"]["scopes_with_exact_lexical_frequency"])
+
     def test_stage11_registry_extension_preserves_authority_boundaries(self):
         name="stage643-development-registry-extension-rebind-queue"
         b=gzip.decompress((HERE/(name+".jsonl.gz")).read_bytes())

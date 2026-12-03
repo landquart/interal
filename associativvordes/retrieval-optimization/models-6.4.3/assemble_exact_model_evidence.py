@@ -458,6 +458,7 @@ def run(work,base,member):
           ("shared-injuria-and-clamor-exact-english-readings.jsonl.gz","shared-injuria-and-clamor-exact-english-readings-receipt.json"),
           ("italian-corpulenza-insignia-exact-readings.jsonl.gz","italian-corpulenza-insignia-exact-readings-receipt.json"),
           ("latin-memory-measure-and-civic-exact-readings.jsonl.gz","latin-memory-measure-and-civic-exact-readings-receipt.json"),
+          ("scots-assessment-and-spanish-laughable-readings.jsonl.gz","scots-assessment-and-spanish-laughable-readings-receipt.json"),
           ("anglo-norman-falconry-exact-branches.jsonl.gz","anglo-norman-falconry-exact-branches-receipt.json"),
           ("anglo-norman-vesture-exact-neutral-branches.jsonl.gz","anglo-norman-vesture-exact-neutral-branches-receipt.json"),
           ("gaffiot1934-exact-recipient-branches.jsonl.gz","gaffiot1934-exact-recipient-branches-receipt.json"),
