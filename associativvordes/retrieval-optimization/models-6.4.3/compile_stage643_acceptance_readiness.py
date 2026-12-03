@@ -123,6 +123,14 @@ def run(w,repo):
     p68=q("scrib-explicit-prefix-recipient-histories-receipt.json")
     ca68=q("stage643-pinned-adjacency-cache-parity-receipt.json")
     cd68=q("stage643-direct-adjacency-cache-parity-receipt.json")
+    name78="medieval-independent-grouped-branch-recoveries"
+    m78=q(name78+"-receipt.json")
+    fr78=q("french-"+name78+"-original-frequencies-receipt.json")
+    it78=q("italian-"+name78+"-original-frequencies-receipt.json")
+    ge78=q("spanish-german-"+name78+"-original-frequencies-receipt.json")
+    ru78=q("russian-"+name78+"-original-frequencies-receipt.json")
+    bn78=q("bnc-document-"+name78+"-lexical-floors-plus-disjoint-witnesses-receipt.json")
+    speed=q("stage643-committed-first-blocker-throughput-checkpoint75-to-77.json")
     name77="verified-independent-segmented-ancient-formations"
     s77=q(name77+"-receipt.json")
     f77=q("french-"+name77+"-original-frequencies-receipt.json")
@@ -289,6 +297,13 @@ def run(w,repo):
      "original_lexical_F_for_independent_classically_segmented_prefix_histories":sum((
           f77["verified_original_French_scopes"],i77["exact_positive_lexical_lanes"],g77["exact_independent_source_PoS_lanes"],
           r77["positive_exact_lexical_F_scopes"],b77["joint_original_positive_POS_lower_bounds"])),
+     "verified_medieval_editorial_branch_histories_from_batched_sources":m78["verified_recipient_scope_count"],
+     "independent_medieval_historical_headword_cohorts_reused":m78["reviewed_independent_medieval_source_cohorts"],
+     "original_lexical_F_for_batched_medieval_source_histories":sum((
+          fr78["verified_original_French_scopes"],it78["exact_positive_lexical_lanes"],ge78["exact_independent_source_PoS_lanes"],
+          ru78["positive_exact_lexical_F_scopes"],bn78["joint_original_positive_POS_lower_bounds"])),
+     "retrospectively_measured_fixed_snapshot_advanced_formation_blockers":speed["first_blocker_advanced"]["earliest_model_documentation_needed"],
+     "retrospective_fixed_snapshot_comparison_seconds_not_end_date":speed["measured_window_seconds"],
      "earlier_committed_exact_lexical_F_intervals_preserved_or_refined":nr69["independently_classified_accounting"]["prior_F_preserved_or_tightened"],
      "touch_lineage_scoped_original_corpus_F":sum((f67["verified_original_French_scopes"],i67["exact_positive_lexical_lanes"],
         d67["exact_independent_source_PoS_lanes"],r67["positive_exact_lexical_F_scopes"],b67["joint_original_positive_POS_lower_bounds"])),
