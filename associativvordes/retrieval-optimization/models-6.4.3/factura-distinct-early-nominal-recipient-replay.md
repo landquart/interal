@@ -1,0 +1,5 @@
+# Stage 6.4.3: four factura recipient noun scopes
+
+The four archived records have an exact formative route to the Latin action noun *factura*, Lewis & Short n17534, not the independent *factor* or *factum*. French *facture* in the archive describes how an artwork or object is made; the commercial invoice is separately documented by the Académie under another head derived from commercial *facteur*. German historical invoice *Faktur* comes through Italian *fattura*. The Italian entry groups both pertinent uses under the one documented Latin origin, not under one sense-specific corpus count.
+
+Use predecessor af0103875e5390f7421ab94285f5fb5bf043e09f for the original group controls, the fixed 6.4.2 member SQLite, the pinned Lewis & Short XML and Spanish native source, and the original editorial captures referenced by `verify_factura_recipient_cohort.py`. Do not redistribute editorial capture files. Run `replay_congressus_assembly_refresh.sh` after adding the lane, and `verify_factura_whole_group_transition.py --before <predecessor> --after .` to validate the four exact transitions. No frequency or final representative follows from this checkpoint.
