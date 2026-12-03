@@ -117,12 +117,18 @@ def run(work,base,repo):
     itreceipt=json.loads((work/"itwac-unique-lemma-scope-replay-receipt.json").read_text())
     if sha256(itraw).hexdigest()!=itreceipt["output_sha256"]:raise ValueError("changed itWaC lexical ledger")
     ita={x["word"]:x for x in map(json.loads,itraw.splitlines())}
+    spans=work/"stanza-es-verified-singular-lexical-bounds.jsonl.gz"
+    spansraw=gzip.decompress(spans.read_bytes())
+    spansreceipt=json.loads((work/"stanza-es-verified-singular-lexical-bounds-receipt.json").read_text())
+    if sha256(spansraw).hexdigest()!=spansreceipt["output_sha256"]:raise ValueError("Spanish singular evidence drift")
+    span={x["archive_id"]:x for x in map(json.loads,spansraw.splitlines())}
     out=[];methods=Counter()
     for l,rows in (("fr",FR),("es",ES),("de",DE),("en",EN),("it",IT)):
         for i,v in sorted(rows.items()):
             r=pro[i];w=v[0]
             if (r["word"],r["language"],r["authority"])!=(w,l,"exact_confirmed_archive_scope") or not r["documented_model"]:
                 raise ValueError("new corpus frequency lookup without same exact lexical scope")
+            scoped_lower={}
             if l in {"fr","es"}:
                 p=v[1];q=shared[l,i]
                 marked=q["raw_pos_locators"];exact={}
@@ -145,6 +151,12 @@ def run(work,base,repo):
                     if i=="3157":primary="https://www.cnrtl.fr/definition/cr%C3%A9dible"
                 else:
                     primary="https://dle.rae.es/"+quote(w)
+                    if i in span:
+                        z=span[i]
+                        if z["word"]!=w or p!="N" or z["proof_status"]!="positive_singular_lexical_lower_proven":
+                            raise ValueError("Spanish singular evidence crosses exact noun scope")
+                        low,high=z["actual_lexical_source_IPM"]
+                        scoped_lower[z["source"]]=(low,high,z["confirmed_lowercase_singular_loci"])
                     cp=corpes[i]
                     if (cp["word"],cp["lexeme_id"],cp["sense_id"])!=(w,r["lexeme"],r["sense"]):
                         raise ValueError("CORPES tag belongs to a different lexical entry")
@@ -186,6 +198,13 @@ def run(work,base,repo):
                     hi=lo if complete and (not alternate or l=="de") else hi
                     if hi is not None and hi<lo:raise ValueError("calibrated interval excludes its relative evidence itself")
                     methods[source]+=1
+                if source in scoped_lower:
+                    low,high,loc=scoped_lower[source]
+                    paid=[z for z in y["hits"] if z["match"]=="exact" and z["spelling"]==w]
+                    if not paid or abs(sum(x["ipm"] for x in paid)-high)>1e-8 or not 0<low<=high:
+                        raise ValueError("lower-bound evidence disagrees with approved spelling ceiling")
+                    lo=low
+                    if not alternate:hi=high
                 obs.append(dict(source=source,ipm=[lo,hi]))
             score,IPM=recalc(obs,cfg)
             if score[0]<=0:raise ValueError("no verified positive corpus evidence")
@@ -193,10 +212,13 @@ def run(work,base,repo):
                first_component=r["documented_first_component"],model=r["documented_model"],
                dictionary=primary,lexical_scope_reason=v[-1],scope_score_is_not_sense_frequency=True,
                F=score,weighted_ipm=IPM,ipm_by_source=obs,positive_source_rebased={s:v[0] for s,v in exact.items()},
-               exact_typed_lexical_loci={s:v[1] for s,v in exact.items()},representative=None))
+               exact_typed_lexical_loci={s:v[1] for s,v in exact.items()},
+               partial_lexical_floor_source_loci={s:v[2] for s,v in scoped_lower.items()},
+               representative=None))
     r=dict(exact_corpus_lexical_profiles=len(out),individual_source_attestations=dict(methods),
       corpus_scope_by_language=dict(Counter(x["language"] for x in out)),
       output_sha256=dump(work/"reviewed-typed-exact-lexeme-frequency-profiles.jsonl.gz",out),
+      partially_reconciled_singular_source_floors=len(span),
       includes_single_sense_ipm=False,approved_aggregate_frequencies_changed=False,production_changed=False)
     (work/"reviewed-typed-exact-lexeme-frequency-receipt.json").write_text(json.dumps(r,ensure_ascii=False,indent=2,sort_keys=True)+"\n")
     print(r,flush=True)

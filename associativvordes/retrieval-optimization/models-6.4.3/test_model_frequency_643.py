@@ -264,6 +264,10 @@ class ModelProof(unittest.TestCase):
         rows=list(map(json.loads,raw.splitlines()))
         self.assertEqual(len(rows),68)
         self.assertEqual(r["corpus_scope_by_language"],{"fr":33,"es":16,"de":6,"en":7,"it":6})
+        self.assertEqual(r["partially_reconciled_singular_source_floors"],4)
+        valor=next(x for x in rows if x["word"]=="valor")
+        self.assertGreater(valor["F"][0],56.7)
+        self.assertEqual(len(valor["partial_lexical_floor_source_loci"]),1)
         self.assertTrue(all(x["F"][0]>0 and x["scope_score_is_not_sense_frequency"] and x["representative"] is None for x in rows))
         self.assertEqual(sum(r["individual_source_attestations"].values()),112)
         self.assertEqual(next(x for x in rows if x["word"]=="vocal" and x["language"]=="es")["language"],"es")
@@ -499,6 +503,15 @@ class ModelProof(unittest.TestCase):
         scopes={x["word"]:x for x in map(json.loads,r.splitlines())}
         self.assertEqual(scopes["valor"]["actual_lexical_source_IPM"],[118.467945,268.643893])
         self.assertTrue(all(not x["entire_lemma_allocated_to_single_sense"] for x in scopes.values()))
+
+    def test_French_named_candidate_raw_bound_remains_conditional(self):
+        a=json.loads((HERE/"fr-sanitas-raw-upper-sensitivity-receipt.json").read_text())
+        r=gzip.decompress((HERE/"fr-sanitas-raw-upper-sensitivity.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(r).hexdigest(),a["output_sha256"])
+        self.assertEqual(a["conditionally_strict"],1)
+        q={x["word"]:x for x in map(json.loads,r.splitlines())}
+        self.assertLess(q["sanité"]["original_spelling_conditioned_hypothetical_F"][1],q["sanité"]["initial_archive_incumbent_lower"])
+        self.assertTrue(all(not x["firm_candidate_exclusion"] and not x["actual_zero_imputed"] for x in q.values()))
 
 if __name__=="__main__":
     unittest.main()

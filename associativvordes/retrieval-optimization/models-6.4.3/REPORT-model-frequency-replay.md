@@ -572,3 +572,23 @@ source records identifies narrower positive lower bounds. The full
 approved lemma IPM remains an upper bound, not a POS prediction forced
 onto raw tokens. These four identified singular proofs have not yet
 changed the integrated ranking or its open global horizon.
+
+### Four conservative Spanish source floors enter the ranking
+
+The four exact singular noun intervals described above now enter the
+existing per-source score inputs and were rechecked using the independent
+Decimal oracle. This changes neither model membership nor the configured
+weights. For instance, *valor*'s lower F rises from 56.050865 to
+56.716085, still below *valorar*'s upper F 64.493622. The adjective and noun
+homographs continue to keep their existing more restrictive proofs. Global
+totals remain 86 lexical scopes and 89 independently recomputed observation
+lanes, because these strengthen four older lanes instead of introducing
+new scopes. The four archive-only leaders still have outside contenders.
+
+For French *sanité*, summing the original frWaC spellings *sanité* and
+*Sanite* yields a scoped candidate-input ceiling: if independently
+confirmed as the full original lemma preimage, F could be bounded by
+33.478753, below *santé*'s current lower F 47.240840. The method does not
+impute a neutral zero to *sanitariser*, whose spelling is absent from
+this exact observed ledger. This is a sensitivity estimate, not an
+accepted frequency transfer or a certified choice.
