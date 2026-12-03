@@ -29,6 +29,31 @@ def explicit_attachment(article,lang,base,affix):
     if re.search(direct,text or "",re.I):return ("explicit_native_direct_suffix_clause",None)
     return None
 
+
+def explicit_independent_prefix(article,lang,base,morph):
+    txt=article.get("etymology_text","")
+    text=" ".join(txt) if isinstance(txt,list) else txt
+    if MODERN_EQUIVALENCE.search(text or "") and HISTORICAL_WORDING.search(text or ""):
+        return None
+    if re.search(r"\b(?:probably|perhaps|peut-être|forse|vielleicht|possibly|возможно|quizá)\b",text or "",re.I):
+        return None
+    for j,t in enumerate(article.get("etymology_templates",[])):
+        if ("prefix",morph+"-") in set(derive(t,lang,base)):
+            return ("true_direct_prefix_template_not_compound",j)
+    to_prefix=rf"\b(?:from|derived from|dérivé de|deriva da|derivado de)\s+{re.escape(morph)}-\s*\+\s*{re.escape(base)}(?=\b|\W|$)"
+    # The canonical prefixoids mono-/bin- are not inferred from the prose
+    # alone. They still require an explicit prefix-type template.
+    if morph not in {"mono","bi","bin"} and re.search(to_prefix,text or "",re.I):
+        return ("explicit_documentary_prefix_decomposition",None)
+    return None
+
+# Semantic role of an independently composed piece; never infer from spelling.
+PREFIX_FUNCTION={
+ ("en","in"):"negative",("en","mono"):"one",("en","extra"):"outside",("en","intra"):"inside",("en","peri"):"around",
+ ("fr","im"):"negative",("fr","in"):"negative",("fr","mono"):"one",("fr","intra"):"inside",
+ ("it","im"):"negative",("it","mono"):"one",("it","bi"):"two",("it","intra"):"inside",
+}
+
 def run(work,member,optional_original):
     if digest(member)!=MEMBER_LOCK:raise ValueError("scope archive changed")
     p=json.loads((work/"morphynet-model-continuity-receipt.json").read_text())
@@ -65,12 +90,24 @@ def run(work,member,optional_original):
                 if gl and gl in {normal(x) for x in a["glosses"]}:
                     b.append({**q,"locus":["en",q["pin"],q["line"],a["slot"],q["raw_sha256"]]})
         if len(b)==1:old[i].extend(b)
-    collected=defaultdict(list); check=[]; t=Counter()
+    collected=defaultdict(list); prefix_records=defaultdict(list); check=[]; t=Counter()
     for e in edges:
         src,base,sp,key=e["a"];dest,word,dp,_=e["b"];k,aff=e["added_layer"]
         why="no_exact_source_link_with_documentary_direct_suffix"
         if k!="suffix":
-            status="prefix_scope_requires_separate_earliest_formation_analysis"
+            function=PREFIX_FUNCTION.get((e["language"],aff))
+            pdocs=[(a["locus"],q) for a in old[dest] if (q:=explicit_independent_prefix(a,e["language"],base,aff))]
+            if not function or not pdocs or src not in pivot or not pivot[src]["documented_first_component"]:
+                status="prefix_scope_requires_separate_earliest_formation_analysis"
+            else:
+                status="documentary_independent_prefix_root_model"
+                f=e["family"].split(":")[-1]; le=e["language"]
+                prefix_records[dest].append(dict(archive_id=dest,family=e["family"],language=le,word=word,
+                    base=base,source_scope=src,first_component=aff+"-",
+                    stable_model=f"stage643:model:{f}:{le}:prefix:{function}:{aff}",
+                    source_earliest_formation=pivot[src]["documented_first_component"],function=function,
+                    documentary_loci=pdocs,morphynet_row=e["loc"],current_membership_changed=False,
+                    only_within_root_model_scope=True,stage48_root_independent_prefix_precedence=True))
         elif dest=="et11:membership:664":
             status="known_historical_competing_claim_preserved"
         elif src not in pivot or not pivot[src]["documented_first_component"]:
@@ -89,7 +126,13 @@ def run(work,member,optional_original):
     for i,items in sorted(collected.items()):
         if len({(x["stable_model"],x["first_component"]) for x in items})==1:out.append(items[0])
         else:t["reconciled_article_different_model_pivots_open"]+=1
+    prefixes=[]
+    for scope,items in sorted(prefix_records.items()):
+        if len({(x["stable_model"],x["first_component"]) for x in items})==1:prefixes.append(items[0])
+        else:t["competing_independent_prefix_analyses_stay_open"]+=1
     r=dict(edges=len(edges),outcomes=dict(t),verified_later_scope_count=len(out),
+           verified_root_prefix_scope_count=len(prefixes),
+           prefix_sha256=dump(work/"documented-independent-native-prefixes.jsonl.gz",prefixes),
            output_sha256=dump(work/"documented-serial-morphynet-formations.jsonl.gz",out),
            audit_sha256=dump(work/"serial-morphynet-formation-decision-census.jsonl.gz",check),
            rooted_membership_changes=0,production_changed=False)

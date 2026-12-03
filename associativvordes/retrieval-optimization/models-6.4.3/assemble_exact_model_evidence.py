@@ -131,6 +131,23 @@ def run(work,base,member):
              stable_model=x["stable_model"],source=x["documentary_loci"],
              explanation="Documented later suffix is subordinate to the earlier historical model."))
 
+    for fname,receipt,digest_field in (
+         ("documented-independent-native-prefixes.jsonl.gz","documented-serial-morphynet-formations-receipt.json","prefix_sha256"),
+         ("documented-historical-negative-prefixes.jsonl.gz","documented-historical-negative-prefixes-receipt.json","sha256")):
+        prefix_raw=gzip.decompress((work/fname).read_bytes())
+        r=json.loads((work/receipt).read_text())
+        if sha256(prefix_raw).hexdigest()!=r[digest_field]:raise ValueError("scope-specific prefix evidence altered")
+        for x in map(json.loads,prefix_raw.splitlines()):
+            i=x["archive_id"]; ar=archive[i]
+            if (ar["family"],ar["language"],ar["word"])!=(x["family"],x["language"],x["word"]):
+                raise ValueError("prefix evidence crosses historical root or language")
+            if "lexeme" in x and (ar["lexeme"],ar["sense"])!=(x["lexeme"],x["sense"]):
+                raise ValueError("prefix evidence does not belong to that lexeme")
+            if not x["first_component"].endswith("-"):raise ValueError("non-prefix in independent prefix lane")
+            forms[i].append(dict(lane=fname,component=x["first_component"],
+                 stable_model=x["stable_model"],source=x.get("native_dictionary",x.get("documentary_loci")),
+                 explanation="For a root, a documented independent prefix has precedence in the Stage 4.8 classifier."))
+
     for x in read_rows(work,"sharoff-ru-pos-scope-observations.jsonl.gz"):
         i="et11:membership:"+x["archive_id"]
         if i not in archive:raise ValueError("unbound original corpus observation")

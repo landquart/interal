@@ -199,9 +199,9 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(t["scopes"],16)
         self.assertEqual(t["mismatches"],0)
         m=json.loads((HERE/"exact-legacy-model-topology-receipt.json").read_text())
-        self.assertEqual(m["observed_conflicts"],1)
+        self.assertEqual(m["observed_conflicts"],6)
         legacy=map(json.loads,gzip.decompress((HERE/"exact-legacy-model-topology-checks.jsonl.gz").read_bytes()).splitlines())
-        case,=legacy
+        case=next(x for x in legacy if {q["word"] for q in x["exact_scopes"]}=={"animation","animator"})
         self.assertEqual({x["word"] for x in case["exact_scopes"]},{"animation","animator"})
         self.assertTrue(case["already_separated_in_frozen_snapshot"])
 
@@ -216,7 +216,7 @@ class ModelProof(unittest.TestCase):
         r=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
-        self.assertEqual(r["documentary_model_keys_examined"],80)
+        self.assertEqual(r["documentary_model_keys_examined"],89)
         self.assertEqual(r["positive_floor_groups"],4)
         self.assertEqual(r["bounded_out_scope_model_pairs"],9)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
@@ -241,6 +241,21 @@ class ModelProof(unittest.TestCase):
         t=json.loads((HERE/"bnc-original-surface-receipt.json").read_text())
         self.assertEqual(t["approved_comparison_counts"]["one_literal_raw_row_replays_approved_spelling_amount"],57919)
         self.assertEqual(t["new_exact_lexeme_allocations"],0)
+
+    def test_independent_root_prefix_priority_and_positive_only_pos_bounds(self):
+        from verify_serial_morphological_chains import explicit_independent_prefix
+        self.assertIsNone(explicit_independent_prefix({"etymology_text":"Borrowed from Latin. Equivalent to in- + formal."},"en","formal","in"))
+        self.assertIsNotNone(explicit_independent_prefix({"etymology_text":"From in- + formal."},"en","formal","in"))
+        d=json.loads((HERE/"documented-historical-negative-prefixes-receipt.json").read_text())
+        self.assertEqual(d["exact_derived_scopes"],4)
+        p=json.loads((HERE/"documented-serial-morphynet-formations-receipt.json").read_text())
+        self.assertEqual(p["verified_root_prefix_scope_count"],6)
+        raw=gzip.decompress((HERE/"reconciled-positive-POS-scope-ceilings.jsonl.gz").read_bytes())
+        r=json.loads((HERE/"reconciled-positive-POS-scope-ceilings-receipt.json").read_text())
+        self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
+        self.assertEqual(r["strict_weighted_F_upper_reductions"],308)
+        self.assertEqual(r["independently_verified_POS_F_bounds"],338)
+        self.assertTrue(all(not x["standalone_lexeme_frequency_lower_proven"] and not x["sense_frequency_asserted"] for x in map(json.loads,raw.splitlines())))
 
 if __name__=="__main__":
     unittest.main()

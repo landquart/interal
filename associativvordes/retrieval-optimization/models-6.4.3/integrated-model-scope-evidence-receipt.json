@@ -1,14 +1,35 @@
 {
   "archived_model_pools": 4362,
   "archives": 13240,
-  "bound_research_model_groups": 80,
+  "bound_research_model_groups": 89,
   "documentary_models_across_multiple_previous_archive_pools": {},
   "final_representatives": 0,
-  "historical_archive_pools_with_distinct_proven_first_models": {},
-  "pool_sha256": "b388073a690fbf9438668aa71285b10f6e5da8cc40bbe0c4c86f9af08c3d06f3",
+  "historical_archive_pools_with_distinct_proven_first_models": {
+    "et11:model:136a3c32154788b56370871b79e47d2c13819ab25ea03c30302925d146e5b073": [
+      "stage643:model:mor:it:latin-pivot:mortalis",
+      "stage643:model:mor:it:prefix:negative:im"
+    ],
+    "et11:model:1572603321b3d80f52d64e26fbe86de5f93c5dfe3c4c02ce850ef106b3f67c16": [
+      "stage643:model:form:en:latin-pivot:formalis",
+      "stage643:model:form:en:prefix:negative:in"
+    ],
+    "et11:model:3995e0c7b68dca2272aa5cce70aa9039354fc663ebc04532e189c0bf3fb0fc66": [
+      "stage643:model:mor:fr:latin-pivot:mortalis",
+      "stage643:model:mor:fr:prefix:negative:im"
+    ],
+    "et11:model:43468327897f9655a40a98804ad2d77321c99f37a48da36495c29cf7dbcdc569": [
+      "stage643:model:ocul:it:latin-pivot:ocularis",
+      "stage643:model:ocul:it:prefix:inside:intra"
+    ],
+    "et11:model:b66665b8351e430c9aebadb19ea8a29c68c69aa9d77ffd67503ac48ab3a46d60": [
+      "stage643:model:flex:en:-ibil(is)",
+      "stage643:model:flex:en:prefix:negative:in"
+    ]
+  },
+  "pool_sha256": "4990ae4dcdb097d3c61c77cc3ad3b05eb29f1ca982b9622e7323662b0417d8e1",
   "production_changed": false,
-  "research_sha256": "5f6492180d36b97ba54ad99024422edb79e146e2f2ada7a03771108ac27fa3b2",
-  "reviewed_bindings_sha256": "087129fe24843f3e2bbd4cb44a39e5fcb91a0c3819287c8e552a52c5b70d516d",
+  "research_sha256": "093b927ba79f5cbae967fc12af89d427825a8f2cdff28b1a6447ffd8c2954468",
+  "reviewed_bindings_sha256": "ba23ca2400fe91900b40fe7caee3f51b269c06645f2ecf4681cb4a74f323e43b",
   "scope_authority_counts": {
     "exact_confirmed_archive_scope": 7117,
     "no_working_admissibility_claim": 6020,
@@ -17,8 +38,8 @@
     "prior_owner_excluded_or_transferred": 15,
     "prior_owner_working_scope": 82
   },
-  "scope_sha256": "93aef79ab23c34d88c7d34fba6c508e9cd41a21c546487f3cb59cd779763aad3",
+  "scope_sha256": "a896135773d6ab8955c0bbbcb65dd259e7b824a276da53bfe7a8ed51edbfb7c1",
   "scopes_with_conflicting_components": 0,
-  "scopes_with_documented_first_component": 134,
+  "scopes_with_documented_first_component": 144,
   "scopes_with_exact_lexical_frequency": 16
 }

@@ -14,13 +14,19 @@ def read(work,p,expected):
     if sha256(z).hexdigest()!=expected:raise ValueError("source trace mismatch")
     return list(map(json.loads,z.splitlines()))
 
-def classify(q,k,floor,intervals):
+def classify(q,k,floor,intervals,pos_limits=None):
     if q["authority"] in NEGATIVE:return "locked_negative_kept_out_of_rank"
     if q["role"]=="base":return "base_not_a_contender"
     if q["documented_model"] and q["documented_model"]!=k:return "proven_other_first_model"
     # This maximum is a ceiling for review prioritization, not an assertion
     # that every spelling-source row is a licensed reading.
     ceiling=q["frequency_F"][1] if q["frequency_F"] else intervals.get((q["language"],q["word"]),100)
+    pos_limits=pos_limits or {}
+    narrow=pos_limits.get(q["scope"])
+    if narrow is not None and q["frequency_F"] and narrow<q["frequency_F"][0]-1e-9:
+        raise ValueError("scoped corpus upper incompatible with attested lexical lower bound")
+    if narrow is not None and narrow<ceiling and narrow<floor<=ceiling:
+        return "reconciled_POS_ceiling_strictly_below_verified_frequency_floor"
     if ceiling<floor:return "ceiling_strictly_below_verified_frequency_floor"
     if q["documented_model"]!=k:return "unbound_first_model_could_affect_result"
     if q["authority"] not in ELIGIBLE:return "unbound_exact_membership_could_affect_result"
@@ -38,6 +44,8 @@ def run(work):
     if expected is None:raise ValueError("spelling profile digest field missing")
     if sha256(raw).hexdigest()!=expected:raise ValueError("unfrozen spelling profiles")
     words={(x["language"],x["word"]):x["F_spelling_bound"][1] for x in map(json.loads,raw.splitlines())}
+    pos_receipt=json.loads((work/"reconciled-positive-POS-scope-ceilings-receipt.json").read_text())
+    pos_limits={x["scope"]:x["POS_upper_F_bound"][1] for x in read(work,"reconciled-positive-POS-scope-ceilings.jsonl.gz",pos_receipt["output_sha256"])}
     inp=read(work,"integrated-model-scope-evidence.jsonl.gz",intake["scope_sha256"])
     by=defaultdict(list);known=defaultdict(list)
     for q in inp:
@@ -50,13 +58,14 @@ def run(work):
               q["authority"] in ELIGIBLE and q["frequency_F"] and q["role"]!="base"),default=0)
         frontier=defaultdict(list)
         for x in by[fl]:
-            frontier[classify(x,k,floor,words)].append([x["scope"],x["word"]])
+            frontier[classify(x,k,floor,words,pos_limits)].append([x["scope"],x["word"]])
         out.append(dict(model=k,family=fl[0],language=fl[1],verified_positive_F_floor=floor,
               archived_family_language_count=len(by[fl]),frontier_candidates_by_reason=frontier,
               horizon_certified_complete=False,final_representative=None))
     report=dict(documentary_model_keys_examined=len(out),positive_floor_groups=sum(x["verified_positive_F_floor"]>0 for x in out),
         within_family_scope_reasons_not_unique_counts=sum(len(v) for x in out for k,v in x["frontier_candidates_by_reason"].items()),
         bounded_out_scope_model_pairs=sum(len(x["frontier_candidates_by_reason"].get("ceiling_strictly_below_verified_frequency_floor",[])) for x in out),
+        additional_POS_bounded_out_pairs=sum(len(x["frontier_candidates_by_reason"].get("reconciled_POS_ceiling_strictly_below_verified_frequency_floor",[])) for x in out),
         uniquely_settled_global_representatives=0,output_sha256=dump(work/"model-frequency-frontier-priorities.jsonl.gz",out),
         production_changed=False)
     (work/"model-frequency-frontier-priorities-receipt.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")

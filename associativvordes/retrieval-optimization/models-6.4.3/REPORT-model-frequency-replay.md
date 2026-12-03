@@ -234,3 +234,25 @@ One literal raw count reproduces the locked aggregate for 57,919 of 79,804
 approved entries. The other cases are explicitly distinguished from actual
 missing frequency. The source carries no POS, and neither surface equality
 nor arithmetic equality can allocate its total to an exact lexeme.
+
+### Independent root prefixes and positive POS upper bounds
+
+Stage 4.8 gives a documented independent prefix precedence for a root model.
+This is not triggered by surface text or an inferred modern reanalysis.
+Six native formations and four historically documented borrowed forms were
+verified in their exact scope. For example, `formal` and `informal` no
+longer share the same documented first model; `immortel` and `immortalité`
+share the earlier negative Latin branch, not the unprefixed `mortel`
+branch. See [immortel](https://www.dictionnaire-academie.fr/article/A9I0276)
+and [immortalité](https://www.dictionnaire-academie.fr/article/A9I0275).
+The comparison against the frozen archive reveals five real over-merges;
+all scopes remain catalogued. The joined documentary count is 144 scopes
+and 89 explicit research keys.
+
+Positive POS counts from five reconciled source tables tighten the weighted
+F ceiling of 308 exact archival scopes. The calculations for all 338
+affected scopes were independently recomputed with the Decimal oracle.
+A narrower POS bin is only an upper bound, not a newly certified lower
+frequency or a frequency for one sense. The ranking screen checks these
+bounds but does not claim any further resolved comparison or a closed model
+pool on that basis; spelling variants and unreconciled cases are retained.
