@@ -971,3 +971,21 @@ separate history and corpus checks yield conservative category-blended
 F lower bounds of 81.794655 and 74.005440. These improve the outside
 comparison without allocating a particular semantic sense or claiming
 full equivalence for the twelve leftover source spellings.
+
+
+### Treccani primary Italian entries and exact corpus separation
+
+Sixty-five priority [Treccani vocabulary](https://www.treccani.it/vocabolario/)
+requests returned fifty exact current entries, three ambiguous headings,
+and twelve unavailable or nonmatching exact routes. Fourteen exact model
+histories were then independently verified. For instance, *ritenere*,
+*ottenere*, *contenere* and *sostenere* keep four documented historical
+prefixes on the holding root rather than being one group defined by
+their shared ending.
+
+Eight verb readings and two noun readings have separately reconciled
+frequency evidence from Morph-it, two native lexical editions and the
+original approved itWaC unigram. Four additional cases have retained
+proof of their model without taking an undifferentiated spelling
+count: *struttura*, *processo*, *modello* and *nazionale* have another
+word or part of speech in the literal-form inventory.

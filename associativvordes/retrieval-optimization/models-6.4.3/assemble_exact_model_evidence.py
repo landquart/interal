@@ -22,6 +22,7 @@ BOUND_LANES=(
  ("exact-russian-lexeme-frequency-profiles.jsonl.gz","scope","lexeme","sense","first_component"),
  ("russian-vasmer-classical-frequency-profiles.jsonl.gz","scope","lexeme","sense","first_component"),
  ("russian-subtitle-exact-scoped-frequency-floors.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("it-treccani-priority-typed-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
 )
 
 # Language-specific documentary controls, not suffix extraction rules.
@@ -116,7 +117,8 @@ def run(work,base,member):
           ("reconciled-documentary-model-keys.jsonl.gz","reconciled-documentary-model-keys-receipt.json"),
           ("fr-tlfi-priority-classical-chains.jsonl.gz","fr-tlfi-priority-classical-chains-receipt.json"),
           ("pfeifer-section-attested-serial-models.jsonl.gz","pfeifer-section-attested-serial-models-receipt.json"),
-          ("russian-vasmer-classical-formation-chains.jsonl.gz","russian-vasmer-classical-formation-chains-receipt.json")):
+          ("russian-vasmer-classical-formation-chains.jsonl.gz","russian-vasmer-classical-formation-chains-receipt.json"),
+          ("it-treccani-priority-early-formations.jsonl.gz","it-treccani-priority-early-formations-receipt.json")):
         historic_raw=gzip.decompress((work/historic_name).read_bytes())
         historic_receipt=json.loads((work/historic_receipt_name).read_text())
         if sha256(historic_raw).hexdigest()!=historic_receipt["output_sha256"]:

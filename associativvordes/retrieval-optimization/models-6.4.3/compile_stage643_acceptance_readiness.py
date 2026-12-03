@@ -34,6 +34,9 @@ def run(w,repo):
     ru_proof=q("russian-vasmer-classical-formation-chains-receipt.json")
     ru_freq=q("russian-vasmer-classical-frequency-receipt.json")
     ru_floors=q("russian-subtitle-exact-scoped-frequency-floors-receipt.json")
+    treccani=q("it-treccani-exact-priority-articles-receipt.json")
+    it_routes=q("it-treccani-priority-early-formations-receipt.json")
+    it_freq=q("it-treccani-priority-typed-frequencies-receipt.json")
     h=q("hermit-lookup-final-filter-provenance-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
@@ -85,6 +88,9 @@ def run(w,repo):
      "vasmer_exact_archival_model_scopes":ru_proof["exact_russian_documentary_model_scopes"],
      "vasmer_scopes_with_lower_frequency_evidence":ru_freq["positive_exact_lexical_F_scopes"],
      "russian_independently_replayed_subtitle_noun_floors":ru_floors["scopes"],
+     "italian_exact_Treccani_head_articles":treccani["outcomes"]["exact_current_publisher_article"],
+     "italian_Treccani_model_chains":it_routes["exact_archival_Italian_formations"],
+     "italian_lexical_frequency_scopes_from_current_publisher_lanes":it_freq["exact_positive_lexical_lanes"],
      "new_spanish_historical_nutritivo_scope":es_hist["proven_scopes"],
      "production_changed":False,"globally_certified_representatives":audit["globally_certified_representatives"],
      "formal_acceptance":{

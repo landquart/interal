@@ -196,7 +196,7 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(h["documented_first_component_scopes"],13)
         self.assertEqual(h["final_representatives"],0)
         t=json.loads((HERE/"independent-actual-frequency-receipt.json").read_text())
-        self.assertEqual(t["scopes"],154)
+        self.assertEqual(t["scopes"],164)
         self.assertEqual(t["mismatches"],0)
         m=json.loads((HERE/"exact-legacy-model-topology-receipt.json").read_text())
         self.assertEqual(m["observed_conflicts"],8)
@@ -216,8 +216,8 @@ class ModelProof(unittest.TestCase):
         r=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
-        self.assertEqual(r["documentary_model_keys_examined"],174)
-        self.assertEqual(r["positive_floor_groups"],122)
+        self.assertEqual(r["documentary_model_keys_examined"],188)
+        self.assertEqual(r["positive_floor_groups"],132)
         self.assertGreaterEqual(r["bounded_out_scope_model_pairs"],151)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
 
@@ -459,7 +459,7 @@ class ModelProof(unittest.TestCase):
         a=json.loads((HERE/"cross-source-model-frontier-ranking-receipt.json").read_text())
         b=gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes())
         self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
-        self.assertEqual(a["models_screened"],174)
+        self.assertEqual(a["models_screened"],188)
         self.assertNotIn("archive_unique_external_competitor_open",a["state_counts"])
         self.assertEqual(a["state_counts"]["archive_unique_finite_outside_clear_global_inventory_open"],6)
         p={x["model"]:x for x in map(json.loads,b.splitlines())}
@@ -827,6 +827,21 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(tri["competitive_unknown_surface_spellings"],78)
         self.assertFalse(tri["global_lexeme_exclusion_applied"])
 
+    def test_Italian_Treccani_formations_hold_homographic_frequency_rows(self):
+        r=json.loads((HERE/"it-treccani-exact-priority-articles-receipt.json").read_text())
+        self.assertEqual(r["priority_heads_attempted"],65)
+        self.assertEqual(r["outcomes"]["exact_current_publisher_article"],50)
+        f=json.loads((HERE/"it-treccani-priority-early-formations-receipt.json").read_text())
+        b=gzip.decompress((HERE/"it-treccani-priority-early-formations.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),f["output_sha256"])
+        self.assertEqual(f["exact_archival_Italian_formations"],14)
+        q={x["word"]:x for x in map(json.loads,b.splitlines())}
+        self.assertEqual({q[w]["first_component"] for w in ("ritenere","ottenere","contenere","sostenere")},{"re-","ob-","con-","sub-"})
+        self.assertTrue(all(r["no_normative_eligibility_change"] and not r["model_pool_closed"] for r in q.values()))
+        c=json.loads((HERE/"it-treccani-priority-typed-frequencies-receipt.json").read_text())
+        self.assertEqual(c["pos_breakdown"],{"verb":8,"noun":2})
+        self.assertEqual({r[0] for r in c["preserved_nonallocated_word_scopes"]},{"struttura","processo","modello","nazionale"})
+
     def test_approved_morphological_search_does_not_merge_gloss_or_analogy(self):
         r=json.loads((HERE/"auditio-approved-morphology-horizon-receipt.json").read_text())
         b=gzip.decompress((HERE/"auditio-approved-morphology-horizon.jsonl.gz").read_bytes())
@@ -849,7 +864,7 @@ class ModelProof(unittest.TestCase):
     def test_current_readiness_separates_archival_replay_from_formal_acceptance(self):
         r=json.loads((HERE/"stage643-current-acceptance-readiness.json").read_text())
         self.assertEqual(r["available_archive_groups_reviewed"],4362)
-        self.assertEqual(r["actual_archival_lexical_F_scopes"],154)
+        self.assertEqual(r["actual_archival_lexical_F_scopes"],164)
         self.assertEqual(r["experimentally_scoped_outside_adverbs_separate"],2)
         self.assertEqual(r["experimentally_scoped_outside_lexical_entries_total"],8)
         self.assertEqual(r["globally_certified_representatives"],0)
