@@ -19,7 +19,7 @@ def rows(w,n,key):
     if sha256(raw).hexdigest()!=json.loads((w/(expected+"-receipt.json")).read_text())[key]:
         raise ValueError("original publisher POS digest changed")
     return list(map(json.loads,raw.splitlines()))
-def go(w,base,repo,native,shared=False,serial=False,bridges=False):
+def go(w,base,repo,native,shared=False,serial=False,bridges=False,reconciled=False):
     if (digest(base),digest(native))!=(BASE_LOCK,PIN):raise ValueError("fixed current lexical corpus drift")
     label="verified-shared-classical-model-paths" if shared else "french-tlfi-full-classical-formation-paths"
     output="french-shared-classical-original-lexical-frequencies" if shared else "french-tlfi-full-original-lexeme-frequencies"
@@ -29,7 +29,11 @@ def go(w,base,repo,native,shared=False,serial=False,bridges=False):
     if bridges:
         label="french-extended-verified-latin-bridges"
         output="french-extended-verified-latin-bridge-typed-frequencies"
-    records=[x for x in load(w,label,"output_sha256") if x["language"]=="fr"]
+    if reconciled:
+        label="independently-reviewed-source-role-model-deltas"
+        output="french-source-role-reconciled-original-frequencies"
+    records=[x for x in load(w,label,"output_sha256") if x["language"]=="fr"
+            and not x.get("scope_aggregate_will_not_be_reassigned_until_proven",False)]
     web={r["archive_id"]:r for r in rows(w,"corpus-pos-observations","scope_pos_observations_sha") if r["language"]=="fr"}
     books={r["archive_id"]:r for r in rows(w,"lexique-book-pos-scope-observations","sha256")}
     cfg={r["id"]:r for r in json.loads((repo/"frequency-stage-4.7/source-lock.json").read_text())["sources"]}
@@ -92,4 +96,5 @@ if __name__=="__main__":
     g.add_argument("--shared",action="store_true")
     g.add_argument("--serial",action="store_true")
     g.add_argument("--bridges",action="store_true")
-    a=p.parse_args();go(a.work,a.base,a.repo,a.native,a.shared,a.serial,a.bridges)
+    g.add_argument("--reconciled",action="store_true")
+    a=p.parse_args();go(a.work,a.base,a.repo,a.native,a.shared,a.serial,a.bridges,a.reconciled)

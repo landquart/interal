@@ -17,7 +17,7 @@ from bind_additional_BNC_named_lexical_document_floors import GRM,NATIVE_PIN,nor
 from replay_bnc_spacy_lookups import round_ipm
 from review_frequency_model_frontier import recalc
 
-def run(w,base,repo,raw,old,xml,wheel,native,participle=False):
+def run(w,base,repo,raw,old,xml,wheel,native,participle=False,strict_prefix=False,serial_source=False,member=None):
     if (digest(base),digest(raw),digest(old),digest(xml),digest(native))!=(BASE_LOCK,RAW_PIN,DOC_PIN,XML_PIN,NATIVE_PIN):
         raise ValueError("exact original count source or independent publisher changed")
     expected={}
@@ -36,7 +36,7 @@ def run(w,base,repo,raw,old,xml,wheel,native,participle=False):
             z,=d.execute("SELECT payload FROM archival_diagnostic WHERE id=?",(q["scope"],)).fetchone()
             expected[q["word"]]=r|{"pos":{"noun":"N","verb":"V","adj":"ADJ","adv":"ADV"}[q["archival_POS"]],
                                   "exact_lexical_gloss":json.loads(z)["gloss"]}
-    if participle:
+    if participle or strict_prefix:
         expected={}
         qfile=w/"classical-exact-model-route-evidence.jsonl.gz"
         qraw=gzip.decompress(qfile.read_bytes())
@@ -44,12 +44,27 @@ def run(w,base,repo,raw,old,xml,wheel,native,participle=False):
             raise ValueError("exact lexical role source changed")
         archive={z["archive_id"]:z for z in map(json.loads,qraw.splitlines())}
         with sql(base) as d:
-            for a in load(w,"exact-classical-participle-parent-bridges","output_sha256"):
+            for a in load(w,"known-classical-prefix-direct-archived-scopes" if strict_prefix else "exact-classical-participle-parent-bridges","output_sha256"):
                 if a["language"]!="en":continue
                 i=a["archive_id"];r=archive[i]
                 row,=d.execute("SELECT payload FROM archival_diagnostic WHERE id=?",(i,)).fetchone()
                 if a["word"] in expected:raise ValueError("colliding lexical scope")
                 p={"noun":"N","verb":"V","adj":"ADJ","adv":"ADV"}[r["archived_pos"]]
+                expected[a["word"]]=a|{"pos":p,"exact_lexical_gloss":json.loads(row)["gloss"]}
+    if serial_source:
+        from inventory_model_frequency_scopes import MEMBER_LOCK
+        if member is None or digest(member)!=MEMBER_LOCK:raise ValueError("wrong archival lexical POS overlay")
+        expected={}
+        t=load(w,"independently-reviewed-source-role-model-deltas","output_sha256")
+        with sql(base) as d,sql(member) as m:
+            for a in t:
+                if a["language"]!="en":continue
+                i=a["archive_id"]
+                if a["word"] in expected:raise ValueError("ambiguous new same-word serial lexical sense")
+                pos,st=m.execute("SELECT pos,archive_status FROM archive_evidence WHERE id=?",(i.rsplit(":",1)[-1],)).fetchone()
+                if st!="confirmed":raise ValueError("archived lexical scope not confirmed")
+                row,=d.execute("SELECT payload FROM archival_diagnostic WHERE id=?",(i,)).fetchone()
+                p={"noun":"N","verb":"V","adj":"ADJ","adv":"ADV"}[pos]
                 expected[a["word"]]=a|{"pos":p,"exact_lexical_gloss":json.loads(row)["gloss"]}
     with ZipFile(wheel) as z:table=z.read("spacy_lookups_data/data/en_lemma_lookup.json.gz")
     if sha256(table).hexdigest()!="8b5c845960584fdf72291e4f70f0a5e4401568492f4e090c013eec00d67bda05":
@@ -134,7 +149,8 @@ def run(w,base,repo,raw,old,xml,wheel,native,participle=False):
                 number_of_labeled_words_safe_lower=total,matched_document_and_raw_wordform_loci=source_loci[k],
                 unique_current_lexical_PoS_and_archive_gloss=m[0],source_full_lexeme_or_sense_freq_not_asserted=True,
                 no_frequency_fixed_for_omissions=True,model_pool_closed=False,production_changed=False))
-    name="bnc-document-participial-supplement-lexical-floors" if participle else "bnc-document-wordform-reconciled-lexical-floors"
+    name="bnc-document-strict-prefix-supplement-lexical-floors" if strict_prefix else ("bnc-document-participial-supplement-lexical-floors" if participle else "bnc-document-wordform-reconciled-lexical-floors")
+    if serial_source:name="bnc-document-reconciled-serial-source-lexical-floors"
     p=dict(anchored_documents_with_all_independent_controls_equal=len(known),joint_original_positive_POS_lower_bounds=len(result),
            attempted_unique_normalized_lexical_heads=len(expected),held_or_unavailable=dict(state),
            exact_lemma_POS_counts_do_not_distribute_individual_sense_frequency=True,production_changed=False,
@@ -144,5 +160,9 @@ def run(w,base,repo,raw,old,xml,wheel,native,participle=False):
 if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     for n in ("work","base","repo","raw","old","xml","wheel","native"):p.add_argument("--"+n,type=Path,required=True)
-    p.add_argument("--participle",action="store_true")
-    a=p.parse_args();run(a.work,a.base,a.repo,a.raw,a.old,a.xml,a.wheel,a.native,a.participle)
+    spec=p.add_mutually_exclusive_group()
+    spec.add_argument("--participle",action="store_true")
+    spec.add_argument("--strict-prefix",action="store_true")
+    spec.add_argument("--serial-source",action="store_true")
+    p.add_argument("--member",type=Path)
+    a=p.parse_args();run(a.work,a.base,a.repo,a.raw,a.old,a.xml,a.wheel,a.native,a.participle,a.strict_prefix,a.serial_source,a.member)

@@ -16,6 +16,7 @@ from review_frequency_model_frontier import recalc
 SPECS={"fr":{"7001":"adj","7005":"noun","8034":"adj"},
        "es":{"696":"noun","8042":"adj","11727":"adj"},
        "de":{"12159":"noun","681":"noun","12690":"noun","11864":"noun","12249":"noun","4960":"noun","7942":"adj","9251":"adj"}}
+DIRECT_SPECS={"fr":{"12509":"noun","6730":"verb"},"es":{"1058":"verb","3716":"noun"},"de":{"12824":"noun"}}
 PINS={"fr":("224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",404127),
       "es":("b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",814137),
       "de":("e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520",371793)}
@@ -38,9 +39,19 @@ def original_duden(name,latin_form,definition,cache):
         return None
     return [DU+name,sha256(x[0].encode()).hexdigest(),sha256(y[0].encode()).hexdigest()]
 
-def run(w,base,repo,ed,cache):
+def run(w,base,repo,ed,cache,prefix=False):
     if digest(base)!=BASE_LOCK:raise ValueError("unchanged archive required")
     sc={q["scope"].split(":")[-1]:q for q in load(w,"integrated-model-scope-evidence","scope_sha256")}
+    specs=DIRECT_SPECS if prefix else SPECS
+    if prefix:
+        for a in load(w,"known-classical-prefix-direct-archived-scopes","output_sha256"):
+            i=a["archive_id"].split(":")[-1]
+            if i not in specs.get(a["language"],{}):continue
+            x=sc[i]
+            if (x["family"],x["word"],x["lexeme"],x["sense"])!=(a["family"],a["word"],a["lexeme"],a["sense"]) or x["documented_model"] not in (None,a["stable_model"]):
+                raise ValueError("new strict prefix links have different reading")
+            sc[i]=x|{"documented_model":a["stable_model"],"documented_first_component":a["first_component"]}
+
     cfg={r["id"]:r for r in json.loads((repo/"frequency-stage-4.7/source-lock.json").read_text())["sources"]}
     if any(digest(repo/"frequency lists"/s)!=cfg[s]["sha256"] for s in (BOOK,WEB,ES,DE)):raise ValueError("original approved source changed")
     de_raw=gzip.decompress((w/"dlex-v2/dlex-tagged-lemma-pos-scopes.jsonl.gz").read_bytes())
@@ -55,7 +66,7 @@ def run(w,base,repo,ed,cache):
     fbook={r["archive_id"]:r for r in rows(w,"lexique-book-pos-scope-observations","sha256")}
     out=[];metrics=Counter()
     with sql(base) as d:
-      for l,dd in SPECS.items():
+      for l,dd in specs.items():
         wp={(sc[i]["word"],p):i for i,p in dd.items()}
         f=ed/(l+".gz")
         if digest(f)!=PINS[l][0]:raise ValueError("current scoped dictionary changed")
@@ -88,12 +99,12 @@ def run(w,base,repo,ed,cache):
                 here[DE]=(float(x["raw_selected_pos_ipm"]),x["source_locators"],DOC_URL)
             elif l=="es":
                 x=corpuses[i]
-                if x["grammatical_code"]!={"noun":"N","adj":"A"}[p] or x["source_status"]!="reconciled_labeled_lemma_POS":
+                if x["grammatical_code"]!={"noun":"N","adj":"A","verb":"V"}[p] or x["source_status"]!="reconciled_labeled_lemma_POS":
                     metrics[l,"Spanish_exact_approved_POS_not_verified"]+=1;continue
                 here[ES]=(float(x["positive_lemma_POS_ipm"]),x["exact_POS_loci"],ES_URL)
             else:
                 x=fweb[i]
-                j={"noun":("NOUN","NOM"),"adj":("ADJ","ADJ")}[p]
+                j={"noun":("NOUN","NOM"),"adj":("ADJ","ADJ"),"verb":("VERB","VER")}[p]
                 if x["target_pos"]==j[0] and x["source_status"] in {"pos_rows_add_no_distinction_to_spelling_aggregate","narrower_pos_stratum_without_lexeme_identity"}:
                     here[WEB]=(float(x["measured_stratum_ipm"] or x["approved_aggregate_ipm"]),x["raw_pos_locators"],WURL)
                 b=fbook.get(i)
@@ -126,12 +137,14 @@ def run(w,base,repo,ed,cache):
                 positive_unique_current_PoS_lexical_loc=proof if proof else lx[i][0],no_specific_sense_frequency_allocated=True,
                 final_representative=None,production_changed=False))
             metrics[l,"processed"]+=1
+    output="three-language-strict-prefix-typed-evidence" if prefix else "three-language-old-frequency-frontier-typed-evidence"
     p=dict(exact_independent_source_PoS_lanes=len(out),per_language=[[l,k,n] for (l,k),n in sorted(metrics.items())],
        production_changed=False,no_lexeme_or_sense_frequency_inferred_from_absence=True,
-       output_sha256=dump(w/"three-language-old-frequency-frontier-typed-evidence.jsonl.gz",out))
-    (w/"three-language-old-frequency-frontier-typed-evidence-receipt.json").write_text(json.dumps(p,sort_keys=True,indent=2)+"\n")
+       output_sha256=dump(w/(output+".jsonl.gz"),out))
+    (w/(output+"-receipt.json")).write_text(json.dumps(p,sort_keys=True,indent=2)+"\n")
     print(p,flush=True)
 if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     for a in ("work","base","repo","ed","cache"):p.add_argument("--"+a,type=Path,required=True)
-    x=p.parse_args();run(x.work,x.base,x.repo,x.ed,x.cache)
+    p.add_argument("--prefix",action="store_true")
+    x=p.parse_args();run(x.work,x.base,x.repo,x.ed,x.cache,x.prefix)

@@ -1,14 +1,14 @@
 {
   "categories_of_unresolved_questions": {
-    "every_observed_source_already_bounded": 101,
-    "must_resolve_multiple_open_categories": 520,
-    "not_resolved_even_with_hypothetically_lowest_missing_caps": 21,
-    "working_observed_group_single_category_suffices": 137
+    "every_observed_source_already_bounded": 113,
+    "must_resolve_multiple_open_categories": 543,
+    "not_resolved_even_with_hypothetically_lowest_missing_caps": 27,
+    "working_observed_group_single_category_suffices": 140
   },
   "method": "monotonic counterfactual only, no source observation changed",
   "observed_incomplete_horizon_only": true,
-  "observed_open_challenger_questions": 779,
-  "output_sha256": "ceffdb5b5da9ef9f99d80d3dd36a387eca8b79cea71ee82fdc8e5ead45ecf53c",
+  "observed_open_challenger_questions": 823,
+  "output_sha256": "221444d63085474c316a04ec38d153414dc8a963894b804dabbc925fd3caabc4",
   "production_changed": false,
   "single_category_proof_collection_groups": [
     [
@@ -17,7 +17,7 @@
       [
         "fr/lexique383.livres.lemma.cleaned_ipm6.json"
       ],
-      58
+      60
     ],
     [
       "fr",
@@ -78,18 +78,18 @@
       3
     ],
     [
-      "de",
-      "subtitles",
-      [
-        "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
-      ],
-      2
-    ],
-    [
       "en",
       "normative",
       [
         "en/bnc-clean2.lemmatized_spacy_ipm6.json"
+      ],
+      3
+    ],
+    [
+      "de",
+      "subtitles",
+      [
+        "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
       ],
       2
     ],

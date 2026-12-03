@@ -89,6 +89,11 @@ def run(w,repo):
     b59=q("bnc-document-participial-supplement-lexical-floors-receipt.json")
     old59=q("spanish-audientia-historic-competitor-receipt.json")
     independent59=q("stage643-independent-validation-metadata-preflight.json")
+    p60=q("known-classical-prefix-direct-archived-scopes-receipt.json")
+    p61=q("independently-reviewed-source-role-model-deltas-receipt.json")
+    fr61=q("french-source-role-reconciled-original-frequencies-receipt.json")
+    en61=q("bnc-document-reconciled-serial-source-lexical-floors-receipt.json")
+    it61=q("italian-original-subtitle-frontier-predicate-frequencies-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
     old=json.loads((repo/"audit/associative-index-stage-5.5/final-receipt.json").read_text())
@@ -110,6 +115,10 @@ def run(w,repo):
         if len(acct)-before!=len(r["all_archived_scopes_retained"]):raise ValueError("duplicated archival group scope")
     if len(pools)!=audit["full_model_pools"] or len(records)!=audit["rows"] or len(acct)!=audit["old_active_model_scopes"]:
         raise ValueError("retained baseline census changed")
+    portable=[r for r in records if r["scope"]=="et11:membership:9265"]
+    portable_suspended=(len(portable)==1 and portable[0]["documented_model"]=="stage643:model:port:fr:native-suffix:capacity:-able" and portable[0]["frequency_F"] is None)
+    if not portable_suspended:
+        raise ValueError("French portable exact reading must not use mixed lexical frequency")
     result={
      "available_archive_groups_reviewed":len(pools),"working_first_formation_scopes":link["scopes_with_documented_first_component"],
      "experimental_working_models":f["models_screened"],"experimentally_scoped_outside_adverbs_separate":historic["new_experimental_proof_scopes"],
@@ -133,6 +142,13 @@ def run(w,repo):
      "lexical_first_models_with_original_classical_participial_ancestor":p59["newly_documented_exact_current_scopes"],
      "lexical_BNC_floors_for_classically_verified_participial_branches":b59["joint_original_positive_POS_lower_bounds"],
      "documented_historical_audientia_external_reading_candidates":old59["exact_named_historical_external_scope"],
+     "additional_archived_classical_prefix_histories":p60["exact_direct_historical_prefix_scopes"],
+     "additional_verified_serial_histories_after_source_roles":p61["accepted_scope_deltas"]-1,
+     "earlier_French_classical_source_roles_rechecked":p61["prior_French_classical_scopes_independently_screened"],
+     "scoped_French_portable_mixed_frequency_suspended":portable_suspended,
+     "additional_French_source_role_lexical_F_scopes":fr61["verified_original_French_scopes"],
+     "additional_BNC_document_serial_lexical_F_scopes":en61["joint_original_positive_POS_lower_bounds"],
+     "additional_Italian_original_predicate_lexical_F_scopes":it61["exact_scoped_Italian_original_predicate_lower_frequency_profiles"],
      "additional_French_Spanish_German_verified_original_PoS_scopes":q58["exact_independent_source_PoS_lanes"],
      "additional_Italian_nominal_subtitle_scope_profiles":it58["exact_scoped_Italian_original_noun_lower_frequency_profiles"],
      "BNC_verified_original_per_document_wordform_PoS_scopes":b57["joint_original_positive_POS_lower_bounds"],

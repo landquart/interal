@@ -15,9 +15,12 @@ def load(w,p,r,field):
     if sha256(b).hexdigest()!=json.loads((w/r).read_text())[field]:raise ValueError("locked source evidence changed")
     return list(map(json.loads,b.splitlines()))
 CURRENT_RU_PIN="86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e"
-def run(w,base,repo,native=None):
+def run(w,base,repo,native=None,prefix=False):
     if digest(base)!=BASE_LOCK:raise ValueError("changed lexical archive")
-    hist=load(w,"russian-vasmer-classical-formation-chains.jsonl.gz","russian-vasmer-classical-formation-chains-receipt.json","output_sha256")
+    key="known-classical-prefix-direct-archived-scopes" if prefix else "russian-vasmer-classical-formation-chains"
+    output="russian-strict-prefix-original-frequency-profiles" if prefix else "russian-vasmer-classical-frequency-profiles"
+    receipt="russian-strict-prefix-original-frequency-profiles-receipt" if prefix else "russian-vasmer-classical-frequency-receipt"
+    hist=[r for r in load(w,key+".jsonl.gz",key+"-receipt.json","output_sha256") if r["language"]=="ru"]
     raw=load(w,"sharoff-ru-pos-scope-observations.jsonl.gz","sharoff-ru-pos-receipt.json","sha256_decompressed_jsonl")
     pos={(r["archive_id"],r["approved_source_id"]):r for r in raw}
     archive_words={v["word"] for v in hist}
@@ -74,11 +77,12 @@ def run(w,base,repo,native=None):
                 **({"independent_current_head_locus":m[0]} if m else {}),
                 sense_frequency_estimated=False,original_approved_frequencies_changed=False,representative=None))
     r=dict(positive_exact_lexical_F_scopes=len(out),positive_typed_original_source_lanes=dict(t),
-       unbound_POS_or_source_rows=holds,output_sha256=dump(w/"russian-vasmer-classical-frequency-profiles.jsonl.gz",out),production_changed=False)
-    (w/"russian-vasmer-classical-frequency-receipt.json").write_text(json.dumps(r,indent=2,ensure_ascii=False,sort_keys=True)+"\n")
+       unbound_POS_or_source_rows=holds,output_sha256=dump(w/(output+".jsonl.gz"),out),production_changed=False)
+    (w/(receipt+".json")).write_text(json.dumps(r,indent=2,ensure_ascii=False,sort_keys=True)+"\n")
     print(r,flush=True)
 if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     for x in ("work","base","repo"):p.add_argument("--"+x,type=Path,required=True)
     p.add_argument("--native",type=Path)
-    t=p.parse_args();run(t.work,t.base,t.repo,t.native)
+    p.add_argument("--prefix",action="store_true")
+    t=p.parse_args();run(t.work,t.base,t.repo,t.native,t.prefix)

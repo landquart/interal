@@ -1549,3 +1549,11 @@ answer template. No candidate rows, answer forms, or evaluation
 labels were opened to perform this check. This package does not
 constitute a finished population estimate or independent closed
 test, and the frozen external gate is still not authorized.
+
+### Replayed historical prefixes and source roles (checkpoints 60–61)
+
+- Six languages: 16 exact archived uses returned to documented classical prefix paths. Original corpus evidence adds 13 lexical intervals: five FR/ES/DE, four IT, two RU, and two BNC. No added memberships.
+- Reviewed all 51 earlier French classical-source roles. In the archived carrying sense, *portable* is a French derivative of *porter* in *-able* (TLFi and Académie); the Latin influence does not establish the earlier Latin tolerance branch for that reading. The original spelling frequency is untouched; it cannot be allocated across the conflated lexical histories, so only this exact research interval is suspended. This is a first-component correction, not an exclusion.
+- Added 53 later derivatives whose inherited first component was independently established, including six French intermediate links corrected by the original publisher. Three donor/reading ambiguities remain withheld. Added 17 French typed lexical intervals, 12 BNC documented-PoS floors, and five original Italian subtitle predicate floors from 55,829 CRC-verified titles. No sense-specific IPM assigned.
+- Deterministic archival replay: 887 scoped first formations in 658 working model keys; 708 lexical intervals, independently recomputed with zero numeric mismatches; 1,559 documented routes and 1,270 externally observed spelling envelopes. Seven highest candidates in their finite observed horizons, two of nine archive-unique cases still have outside challengers, none certified globally.
+- Of 4,362 archival groups, 3,100 first require documentary formation evidence and 52 first require unresolved lexical frequency; these categories are disjoint and descriptive, not accuracy statistics. Formal independent acceptance remains open; frozen production and approved source numbers unchanged. The local and exact branch tests are evidence of reproducibility, not a substitute for independently ruled validation.

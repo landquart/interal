@@ -18,7 +18,6 @@ CASES="""1583|ag|action|-tio|latin-pivot:actio|actio ago|
 10785|sol|solitude|-tudo|latin-pivot:solitudo|solitudo solus|
 8370|nutr|nourriture|-tura|latin-pivot:nutritura|nutritura nutrio|
 11880|tend|intention|in-|prefix:direction:in|intentio intendo|n24136:in-tendo
-9265|port|portable|-bilis|latin-pivot:portabilis|portabilis porto|
 9180|pon|compositeur|con-|prefix:together:con|compositor compono|n9647:com-pono
 5835|labor|élaboration|ex-|prefix:out:ex|elaboratio elaboro|n15374:e-laboro
 10848|solu|résolution|re-|prefix:back:re|resolutio resoluo|n41359:re-soluo
@@ -85,6 +84,8 @@ def run(w,base,lewis):
         key=f"stage643:model:{f}:fr:{mid}"
         if q["documented_model"] not in (None,key):raise ValueError(("would overrule a known model",word))
         v=route.split(); evidence=[]
+        if i in {"6149","7041"}:
+            notes["exact_parent_established_in_separate_serial_lane"]+=1;continue
         if i in LATER:
             _,_,base_word,sfx,*_=LATER[i]
             pp=[r for r in proof if r["type"]=="explicit_native_base_and_suffix" and r["base"]==base_word and r["first_candidate_component"]==sfx and not r["local_alternative_hypothesis"]]
