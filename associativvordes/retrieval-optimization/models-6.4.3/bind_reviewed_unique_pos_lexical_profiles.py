@@ -98,6 +98,18 @@ IT={
  "12402":("validità","The single feminine noun includes physical and legal senses."),
 }
 DE={
+ "4220":("Finale","Finale","noun","Ordinary end or final noun, opposed to the separately scoped adjective final."),
+ "7924":("Nation","Nation","noun","The ordinary noun for a nation; other POS tokens are excluded from the covered bin."),
+ "10543":("Konsequenz","Konsequenz","noun","The ordinary consequence noun, with extensions remaining in the same lexical article."),
+ "1218":("Perfektion","Perfektion","noun","Current ordinary perfection noun with no separately allocated old legal sense."),
+ "4417":("formal","formal","adj","The exact adjective about form, not the independently compounded adjective konform."),
+ "10904":("sonor","sonor","adj","Ordinary resonant adjective, not the Latin noun that underlies it."),
+ "11289":("Struktur","Struktur","noun","Ordinary structure noun; lexicalized uses are not separately estimated."),
+ "11157":("Station","Station","noun","Current station noun with related site and institutional uses."),
+ "10131":("Saline","Saline","noun","The ordinary salt works noun, not a proper name."),
+ "10409":("Segment","Segment","noun","The ordinary segment noun with specialized geometrical senses retained together."),
+ "12307":("Vakuum","Vakuum","noun","The exact vacuum noun, technical and figurative uses counted only at head level."),
+ "4420":("konform","konform","adj","The ordinary conforming adjective, not the independent formal head."),
  "504":("schriftlich","schriftlich","adj","Common adjective for written forms, with no separate context-specific sense frequency."),
  "4290":("flexibel","flexibel","adj","Ordinary adjective; physical flexibility and figurative senses are counted only at lexical head."),
  "4219":("final","final","adj","The exact ordinary adjective, not the independently borrowed nominal final."),

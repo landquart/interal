@@ -112,7 +112,8 @@ def run(work,base,member):
           ("german-pfeifer-priority-prefix-proofs.jsonl.gz","german-pfeifer-priority-prefix-proofs-receipt.json"),
           ("german-pfeifer-priority-suffix-proofs.jsonl.gz","german-pfeifer-priority-suffix-proofs-receipt.json"),
           ("reconciled-documentary-model-keys.jsonl.gz","reconciled-documentary-model-keys-receipt.json"),
-          ("fr-tlfi-priority-classical-chains.jsonl.gz","fr-tlfi-priority-classical-chains-receipt.json")):
+          ("fr-tlfi-priority-classical-chains.jsonl.gz","fr-tlfi-priority-classical-chains-receipt.json"),
+          ("pfeifer-section-attested-serial-models.jsonl.gz","pfeifer-section-attested-serial-models-receipt.json")):
         historic_raw=gzip.decompress((work/historic_name).read_bytes())
         historic_receipt=json.loads((work/historic_receipt_name).read_text())
         if sha256(historic_raw).hexdigest()!=historic_receipt["output_sha256"]:

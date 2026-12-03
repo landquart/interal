@@ -898,3 +898,15 @@ A subsequent sweep of the remaining compact German article inventory
 read all 424 distinct locator routes. 421 returned explicitly named
 matching heads and three yielded broader or nonmatching pages. This is
 coverage of documentary lookup, not assignment of those 421 models.
+
+
+The complete German article pass was also split into exact editorial
+head paragraphs to avoid assigning a neighbouring head's origin to the
+requested lexeme. 420 unique paragraphs could be independently matched;
+65 Latin parent cues survive the strict classical lookup, before manual
+identity/formation validation. Twelve further scoped chains passed
+both checks and were separately matched to dlexDB typed evidence.
+Four of those are later forms of already documented models, including
+*perfekt/Perfektion* and *national/Nation*. *Segmentum* is explicitly
+recorded as later than *segmen*, so German *Segment* is not assigned
+a first model from its final spelling.
