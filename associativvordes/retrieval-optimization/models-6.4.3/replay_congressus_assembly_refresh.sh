@@ -50,3 +50,4 @@ python compile_classical_donor_review_batches.py --work . --member "$M"
 if [[ -n "${INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE:-}" ]]; then
     python attach_classical_batch_source_locators.py --work . --native "$INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE"
 fi
+python audit_archival_partition_admissibility_queue.py --work .

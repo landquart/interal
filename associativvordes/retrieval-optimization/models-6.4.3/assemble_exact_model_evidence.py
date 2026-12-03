@@ -380,6 +380,8 @@ def run(work,base,member):
           ("vocabulum-naming-and-vocabulary-recipient-nouns.jsonl.gz","vocabulum-naming-and-vocabulary-recipient-nouns-receipt.json"),
           ("vivarium-lexicalized-place-recipient-nouns.jsonl.gz","vivarium-lexicalized-place-recipient-nouns-receipt.json"),
           ("modestus-exact-measure-adjective-recipients.jsonl.gz","modestus-exact-measure-adjective-recipients-receipt.json"),
+          ("unanimus-one-mind-compound-recipients.jsonl.gz","unanimus-one-mind-compound-recipients-receipt.json"),
+          ("monoculus-optical-recipient-nouns.jsonl.gz","monoculus-optical-recipient-nouns-receipt.json"),
           ("ngml-exact-manutenere-recipient-branches.jsonl.gz","ngml-exact-manutenere-recipient-branches-receipt.json"),
           ("mlw-agenda-exact-lexical-noun-branches.jsonl.gz","mlw-agenda-exact-lexical-noun-branches-receipt.json"),
           ("mlw-exact-medieval-recipient-branches.jsonl.gz","mlw-exact-medieval-recipient-branches-receipt.json"),
