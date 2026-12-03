@@ -123,6 +123,12 @@ def run(w,repo):
     p68=q("scrib-explicit-prefix-recipient-histories-receipt.json")
     ca68=q("stage643-pinned-adjacency-cache-parity-receipt.json")
     cd68=q("stage643-direct-adjacency-cache-parity-receipt.json")
+    n70=q("natio-and-inter-exact-scope-models-receipt.json")
+    f70=q("french-natio-inter-original-frequencies-receipt.json")
+    i70=q("italian-natio-inter-original-frequencies-receipt.json")
+    ed70=q("spanish-german-natio-inter-original-frequencies-receipt.json")
+    r70=q("russian-natio-inter-original-frequencies-receipt.json")
+    e70=q("bnc-document-natio-inter-lexical-floors-plus-disjoint-witnesses-receipt.json")
     p69=q("cross-recipient-pinned-latent-classical-pivots-receipt.json")
     f69=q("french-cross-recipient-pivots-original-frequencies-receipt.json")
     d69=q("spanish-german-cross-recipient-pivots-original-frequencies-receipt.json")
@@ -205,6 +211,11 @@ def run(w,repo):
      "extra_exact_lexical_scopes_sharing_known_pinned_classical_pivots":p69["exact_current_cross_recipient_pivot_scopes"],
      "extra_original_lexical_F_intervals_for_cross_recipient_pivots":sum((f69["verified_original_French_scopes"],
         d69["exact_independent_source_PoS_lanes"],r69["positive_exact_lexical_F_scopes"],b69["joint_original_positive_POS_lower_bounds"])),
+     "natio_and_independent_inter_exact_current_histories":n70["scoped_unprefixed_natio_lineage"]+n70["scoped_independent_between_nations_lineage"],
+     "natio_and_independent_inter_new_original_frequency_intervals":sum((
+         f70["verified_original_French_scopes"],i70["exact_positive_lexical_lanes"],
+         ed70["exact_independent_source_PoS_lanes"],r70["positive_exact_lexical_F_scopes"],
+         e70["joint_original_positive_POS_lower_bounds"])),
      "earlier_committed_exact_lexical_F_intervals_preserved_or_refined":nr69["independently_classified_accounting"]["prior_F_preserved_or_tightened"],
      "touch_lineage_scoped_original_corpus_F":sum((f67["verified_original_French_scopes"],i67["exact_positive_lexical_lanes"],
         d67["exact_independent_source_PoS_lanes"],r67["positive_exact_lexical_F_scopes"],b67["joint_original_positive_POS_lower_bounds"])),
