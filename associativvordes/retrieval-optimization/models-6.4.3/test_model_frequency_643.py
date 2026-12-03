@@ -2876,3 +2876,21 @@ if __name__=="__main__":
 if __name__ == "test_model_frequency_643":
     from test_shared_formation_graph import SharedFormationGraphTests, TerminalLinksTests, WholeGroupBundlesTests
     from test_stage643_incremental_preview import Stage643IncrementalPreviewTests
+
+class ObservedWorkingRepresentativeTest(unittest.TestCase):
+    def test_selected_working_representatives_are_reproducible(self):
+        from select_stage643_observed_representatives import verify,apply_to_observed_groups
+        counts=verify(HERE)
+        self.assertEqual(counts["working_representatives_selected"],11)
+        self.assertEqual(counts["models_examined"],1035)
+        self.assertEqual(counts["documented_subpool_unique_positive_leaders"],542)
+        groups=apply_to_observed_groups(HERE)
+        self.assertEqual(len(groups),1035)
+        self.assertEqual(sum(q["working_representative"] is not None for q in groups),11)
+        self.assertTrue(all(not q["global_representative_certified"] for q in groups))
+    def test_observed_frontier_requires_strict_upper_bound(self):
+        from select_stage643_observed_representatives import outside_clear
+        q=dict(can_overtake_current_floor=False,documented_separate_model=None,every_observed_reading_is_excluded_from_this_model_only=False,every_observed_reading_is_grammatical_or_owner_excluded=False,exact_source_consolidated_F=None,highest_observed_ceiling=10)
+        self.assertFalse(outside_clear(q,"test",10))
+        self.assertTrue(outside_clear(q,"test",10.01))
+        self.assertFalse(outside_clear({**q,"can_overtake_current_floor":True},"test",10.01))

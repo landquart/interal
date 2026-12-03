@@ -1,0 +1,254 @@
+{
+  "schema": "stage643-observed-working-representatives/1",
+  "parent_sha": "b98c91cbd567173fb1da2c1c57575f698ee50a75",
+  "base_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+  "models_examined": 1035,
+  "documented_subpool_unique_positive_leaders": 542,
+  "working_representatives_selected": 11,
+  "models_without_observed_frontier_selection": 1024,
+  "global_representatives_certified": 0,
+  "production_changed": false,
+  "selection_scope": "Current published archive plus observed external frontier and newer known decisions; no assertion of an exhaustive global source horizon. Recompute on evidence changes.",
+  "source_digests": {
+    "rank": "e40aedb0bf5a93065ce16ac7902d84f0312c0a2be08245be6a3192d5f947425e",
+    "priorities": "508754e65da4de3747dd5faa22bc4f820bd404b485af03651f5dfee5b4c6790b",
+    "reviewed": "a16011a066f5888ec24409331ff28a76c371d106a2f3f4e06a247408d8280ff0",
+    "groups": "4c89e3969e513021e9fda9f6a9ca05f3d7c42d5fe12950c61cf50e51e1d6d88f"
+  },
+  "newer_scope_controls": [
+    {
+      "model": "stage643:model:val:es:latin-pivot:ualor",
+      "language": "es",
+      "word": "valido",
+      "readings": [
+        "Que goza de la confianza de un personaje con poder, quien le delega funciones importantes.",
+        "Generally esteemed or appreciated"
+      ],
+      "source": "https://dle.rae.es/valido",
+      "source_edition": "DLE 24, 2026-12-03",
+      "source_excerpt": "Del part. de (Del participio de) valer¹.",
+      "comparative_source": "https://dle.rae.es/valor",
+      "comparative_excerpt": "Del lat. tardío (latín tardío) valor, -ōris.",
+      "conclusion": "The two exact lexical readings continue the participle of valer, not the noun valor and its -or first formation. Exclusion is from this model ranking only; family membership is unchanged. Other readings of the spelling are not decided."
+    },
+    {
+      "model": "stage643:model:val:es:latin-pivot:ualor",
+      "language": "es",
+      "word": "valisosísimo",
+      "normalized_form": "valiosísimo",
+      "binding_head": "et11:membership:12387",
+      "conclusion": "Previously recorded typo and corrected superlative of valioso; no separate lexical candidate. Preserve the existing head and all source observations."
+    }
+  ],
+  "records": [
+    {
+      "model": "stage643:model:aud:es:latin-pivot:auditio",
+      "family": "et11:family:aud",
+      "language": "es",
+      "representative_scope": "et11:membership:695",
+      "representative_lexeme": "et11:lexeme:695",
+      "representative_sense": "et11:sense:695",
+      "word": "audición",
+      "first_component": "-tio",
+      "F": [
+        19.11716006676182,
+        62.24956425421124
+      ],
+      "archive_competitor_count": 10,
+      "outside_competitor_count": 1,
+      "status": "selected_in_observed_experimental_frontier",
+      "global_inventory_certified": false,
+      "production_changed": false
+    },
+    {
+      "model": "stage643:model:aud:it:latin-pivot:auditio",
+      "family": "et11:family:aud",
+      "language": "it",
+      "representative_scope": "et11:membership:710",
+      "representative_lexeme": "et11:lexeme:710",
+      "representative_sense": "et11:sense:710",
+      "word": "audizione",
+      "first_component": "-tio",
+      "F": [
+        30.72016257383991,
+        52.92517291267934
+      ],
+      "archive_competitor_count": 9,
+      "outside_competitor_count": 1,
+      "status": "selected_in_observed_experimental_frontier",
+      "global_inventory_certified": false,
+      "production_changed": false
+    },
+    {
+      "model": "stage643:model:dent:it:native-suffix:profession:-ista",
+      "family": "et11:family:dent",
+      "language": "it",
+      "representative_scope": "et11:membership:3573",
+      "representative_lexeme": "et11:lexeme:3573",
+      "representative_sense": "et11:sense:3573",
+      "word": "dentista",
+      "first_component": "-ista",
+      "F": [
+        11.419056846865846,
+        62.73370249677468
+      ],
+      "archive_competitor_count": 8,
+      "outside_competitor_count": 1,
+      "status": "selected_in_observed_experimental_frontier",
+      "global_inventory_certified": false,
+      "production_changed": false
+    },
+    {
+      "model": "stage643:model:form:ru:prefix:direction:in",
+      "family": "et11:family:form",
+      "language": "ru",
+      "representative_scope": "et11:membership:4483",
+      "representative_lexeme": "et11:lexeme:4483",
+      "representative_sense": "et11:sense:4483",
+      "word": "информация",
+      "first_component": "in-",
+      "F": [
+        81.79465458224814,
+        96.75086561457064
+      ],
+      "archive_competitor_count": 13,
+      "outside_competitor_count": 3,
+      "status": "selected_in_observed_experimental_frontier",
+      "global_inventory_certified": false,
+      "production_changed": false
+    },
+    {
+      "model": "stage643:model:mod:ru:latin-pivot:modulus",
+      "family": "et11:family:mod",
+      "language": "ru",
+      "representative_scope": "et11:membership:7687",
+      "representative_lexeme": "et11:lexeme:7687",
+      "representative_sense": "et11:sense:7687",
+      "word": "модель",
+      "first_component": "-ulus",
+      "F": [
+        74.00543962811265,
+        85.82696884089184
+      ],
+      "archive_competitor_count": 11,
+      "outside_competitor_count": 2,
+      "status": "selected_in_observed_experimental_frontier",
+      "global_inventory_certified": false,
+      "production_changed": false
+    },
+    {
+      "model": "stage643:model:nasc:fr:prefix:between:inter",
+      "family": "et11:family:nasc",
+      "language": "fr",
+      "representative_scope": "et11:membership:7959",
+      "representative_lexeme": "et11:lexeme:7959",
+      "representative_sense": "et11:sense:7959",
+      "word": "international",
+      "first_component": "inter-",
+      "F": [
+        49.74076517643216,
+        68.61687017018203
+      ],
+      "archive_competitor_count": 18,
+      "outside_competitor_count": 2,
+      "status": "selected_in_observed_experimental_frontier",
+      "global_inventory_certified": false,
+      "production_changed": false
+    },
+    {
+      "model": "stage643:model:san:fr:latin-pivot:sanitas",
+      "family": "et11:family:san",
+      "language": "fr",
+      "representative_scope": "et11:membership:10227",
+      "representative_lexeme": "et11:lexeme:10227",
+      "representative_sense": "et11:sense:10227",
+      "word": "santé",
+      "first_component": "-itas",
+      "F": [
+        47.24084035481639,
+        89.93245744768112
+      ],
+      "archive_competitor_count": 5,
+      "outside_competitor_count": 4,
+      "status": "selected_in_observed_experimental_frontier",
+      "global_inventory_certified": false,
+      "production_changed": false
+    },
+    {
+      "model": "stage643:model:strig:it:prefix:together:con",
+      "family": "et11:family:strig",
+      "language": "it",
+      "representative_scope": "et11:membership:11262",
+      "representative_lexeme": "et11:lexeme:11262",
+      "representative_sense": "et11:sense:11262",
+      "word": "costringere",
+      "first_component": "con-",
+      "F": [
+        40.65830461135386,
+        78.27508711718534
+      ],
+      "archive_competitor_count": 5,
+      "outside_competitor_count": 3,
+      "status": "selected_in_observed_experimental_frontier",
+      "global_inventory_certified": false,
+      "production_changed": false
+    },
+    {
+      "model": "stage643:model:struct:fr:prefix:direction:in",
+      "family": "et11:family:struct",
+      "language": "fr",
+      "representative_scope": "et11:membership:11308",
+      "representative_lexeme": "et11:lexeme:11308",
+      "representative_sense": "et11:sense:11308",
+      "word": "instruction",
+      "first_component": "in-",
+      "F": [
+        38.18634537596492,
+        61.21138804830633
+      ],
+      "archive_competitor_count": 14,
+      "outside_competitor_count": 1,
+      "status": "selected_in_observed_experimental_frontier",
+      "global_inventory_certified": false,
+      "production_changed": false
+    },
+    {
+      "model": "stage643:model:struct:it:prefix:direction:in",
+      "family": "et11:family:struct",
+      "language": "it",
+      "representative_scope": "et11:membership:11341",
+      "representative_lexeme": "et11:lexeme:11341",
+      "representative_sense": "et11:sense:11341",
+      "word": "istruzione",
+      "first_component": "in-",
+      "F": [
+        45.26331424481009,
+        75.1736272320216
+      ],
+      "archive_competitor_count": 16,
+      "outside_competitor_count": 1,
+      "status": "selected_in_observed_experimental_frontier",
+      "global_inventory_certified": false,
+      "production_changed": false
+    },
+    {
+      "model": "stage643:model:val:es:latin-pivot:ualor",
+      "family": "et11:family:val",
+      "language": "es",
+      "representative_scope": "et11:membership:12386",
+      "representative_lexeme": "et11:lexeme:12386",
+      "representative_sense": "et11:sense:12386",
+      "word": "valor",
+      "first_component": "-or",
+      "F": [
+        73.61668433962988,
+        100
+      ],
+      "archive_competitor_count": 13,
+      "outside_competitor_count": 1,
+      "status": "selected_in_observed_experimental_frontier",
+      "global_inventory_certified": false,
+      "production_changed": false
+    }
+  ]
+}
