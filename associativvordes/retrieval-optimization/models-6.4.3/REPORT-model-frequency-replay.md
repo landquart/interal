@@ -1270,3 +1270,34 @@ prior membership status nor any scientific test was changed. Only
 aggregate receipt counts are published, not rows of the held
 comparison set. The independent scientific review is still not
 available and the wider model candidate inventories are not closed.
+
+### Archive label recovery and English/German original token witnesses
+
+All 76 eligible development-only records with cited historical
+reading evidence and a renamed family now have an unambiguous
+current routing suggestion. Thirteen named Romance verbs were
+examined against exact publisher clauses and independently pinned
+Latin prefix loci; 10 have both documentary links. None were
+activated, ranked, or copied from the reserved evaluation strata.
+Restored family labels are not admissibility decisions.
+
+The historical lookup intermediates for English 2016, English 2018
+and German 2018 are byte-identical to their original published
+artifacts. Their respective denominators are 534,751,689;
+690,871,569; and 155,349,177. Three full audits were added to the
+five previously reproduced intermediates. These are counts tied
+to an exact original spelling transformation, not automatic
+lexical-head or individual sense counts.
+
+For 34 English scopes explicitly selected from the frozen prior
+frequency frontier, four positive BNC word/POS lower bounds
+were verified in the independently matched document subset:
+audition (1), finalize (1), formal (4), temporary (9). The exact
+archived gloss also matches a unique modern lexical head in
+that POS. Eight scopes lack agreement with locked whole spelling
+count and 22 lack positive in-scope tokens in the exact subset;
+none were filled with estimated counts. There are now 504
+documented lexical F intervals and no independent arithmetic
+discrepancies. 56 archival pools first require frequency proof;
+150 have complete evidence for their currently documented archival
+members only. The global horizon and independent review remain open.

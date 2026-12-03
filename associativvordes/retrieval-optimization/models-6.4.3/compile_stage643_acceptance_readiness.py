@@ -63,6 +63,10 @@ def run(w,repo):
     i49=q("italian-shared-classical-original-lexical-frequencies-receipt.json")
     d49=q("german-shared-classical-original-lexical-frequencies-receipt.json")
     h=q("hermit-lookup-final-filter-provenance-receipt.json")
+    g51=q("english-german-historical-subtitle-preimages-receipt.json")
+    b51=q("bnc-original-frontier-additional-lexical-doc-floors-receipt.json")
+    a51=q("stage643-development-family-alias-candidate-routes-receipt.json")
+    p51=q("stage643-alias-source-bound-model-candidates-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
     old=json.loads((repo/"audit/associative-index-stage-5.5/final-receipt.json").read_text())
@@ -95,7 +99,9 @@ def run(w,repo):
      "all_preserved_frequency_profiles_replayed":raw["profiles"],
      "approved_spelling_profiles_not_independent_semantic_labels":True,
      "exact_Stanza_official_mixed_source_reconstruction":st["byte_identical_to_locked_approved_file"],
-     "subtitles_exact_historical_intermediate_sources":h["exact_intermediate_sources"],
+     "subtitles_exact_historical_intermediate_sources":h["exact_intermediate_sources"]+g51["exact_historical_lookup_reproductions"],
+     "development_routes_recovered_from_historical_family_labels":a51["scoped_development_old_label_routes"],
+     "development_alias_routes_with_independent_historical_chain":p51["named_held_development_routes"],
      "independent_numeric_mismatches":calc["mismatches"],
      "adjacent_spanish_subtitle_floor_strictly_orders_observed_challenger":valor["strictly_dominates_verified_external_scope"],
      "german_ag_exact_historical_routes":de["proven_exact_lexical_routes"],
@@ -138,7 +144,7 @@ def run(w,repo):
      "expanded_French_original_lexical_approved_IPM_profiles":ff48["verified_original_French_scopes"],
      "complete_attempted_live_Treccani_archive_heads":ipub["priority_heads_attempted"],
      "complete_live_Treccani_exact_current_head_history_lookups":ipub["outcomes"]["exact_current_publisher_article"],
-     "bnc_English_exact_document_lexical_frequency_floors":gb["english_lexeme_lower_bounds"]+bq["later_English_lexeme_positive_doc_floors"],
+     "bnc_English_exact_document_lexical_frequency_floors":gb["english_lexeme_lower_bounds"]+bq["later_English_lexeme_positive_doc_floors"]+b51["later_English_lexeme_positive_doc_floors"],
      "bnc_exact_original_lexical_bags":gb["exact_document_lexical_bags"],
      "all_direct_and_recursive_documentary_word_routes":gx["all_explicit_discovery_routes"],
      "native_or_classical_graph_only_routes":gx["discovery_by_gate"]["only_in_recursive_or_classical_alias_scan"],

@@ -30,6 +30,7 @@ BOUND_LANES=(
  ("german-pfeifer-serial-dlex-scoped-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("italian-treccani-expanded-typed-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("bnc-new-English-lexical-doc-lower-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("bnc-original-frontier-additional-lexical-doc-floors.jsonl.gz","scope","lexeme","sense","first_component"),
  ("french-tlfi-full-original-lexeme-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("french-shared-classical-original-lexical-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("italian-shared-classical-original-lexical-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
@@ -90,7 +91,7 @@ def run(work,base,member):
     for settings in BOUND_LANES:
         name,scope,lid,sid,first=settings
         if name in {"bnc-original-document-lexical-floors.jsonl.gz","spanish-dicca-corpus-lexeme-frequencies.jsonl.gz",
-                    "german-pfeifer-serial-dlex-scoped-frequencies.jsonl.gz","italian-treccani-expanded-typed-frequencies.jsonl.gz","bnc-new-English-lexical-doc-lower-frequencies.jsonl.gz","french-tlfi-full-original-lexeme-frequencies.jsonl.gz",
+                    "german-pfeifer-serial-dlex-scoped-frequencies.jsonl.gz","italian-treccani-expanded-typed-frequencies.jsonl.gz","bnc-new-English-lexical-doc-lower-frequencies.jsonl.gz", "bnc-original-frontier-additional-lexical-doc-floors.jsonl.gz","french-tlfi-full-original-lexeme-frequencies.jsonl.gz",
                     "french-shared-classical-original-lexical-frequencies.jsonl.gz","italian-shared-classical-original-lexical-frequencies.jsonl.gz",
                     "german-shared-classical-original-lexical-frequencies.jsonl.gz"}:
             receipt=name.removesuffix(".jsonl.gz")+"-receipt.json"

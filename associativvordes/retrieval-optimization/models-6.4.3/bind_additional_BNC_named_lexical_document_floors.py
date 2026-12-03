@@ -17,7 +17,35 @@ from review_frequency_model_frontier import recalc
 NATIVE_PIN="4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99"
 GRM={"ADJ":("adj","ADJ"),"N":("noun","SUBST"),"V":("verb","VERB")}
 ALREADY={"distribution","extension","extensive","intention","mental","opposition"}
-def run(w,base,repo,raw,xml,wheel,native):
+FRONTIER_POS={
+ "final":"N","finalize":"V","finality":"N","audience":"N","tradition":"N","extraocular":"ADJ",
+ "civic":"ADJ","civically":"ADV","periocular":"ADJ","formal":"ADJ","informal":"ADJ","temporary":"ADJ",
+ "native":"ADJ","nativity":"N","transaction":"N","curiosity":"N","curious":"ADJ","flexible":"ADJ",
+ "flexibility":"N","audition":"N","scripture":"N","aggression":"N","auditor":"N","animation":"N",
+ "corporal":"ADJ","vivid":"ADJ","disposition":"N","regression":"N","curate":"N","negation":"N",
+ "ferrous":"ADJ","sonorous":"ADJ","sonority":"N","pugnacious":"ADJ"}
+GRM["ADV"]=("adv","ADV")
+def frontier(w):
+    prev=load(w,"stage643-exclusive-outstanding-evidence","output_sha256")
+    wanted={s for a in prev if a["first_actual_blocker"]=="original_lexeme_frequency_unresolved"
+            and a["language"]=="en" for s in a["scopes_awaiting_typed_frequency_proof"]}
+    r={}
+    for a in load(w,"integrated-model-scope-evidence","scope_sha256"):
+        if a["scope"] not in wanted:continue
+        if not a["documented_model"] or a["role"] not in {"member","representative"} or a["language"]!="en":
+            raise ValueError("frontier target is not a documentary model scope")
+        k=a["word"]
+        if k in r:raise ValueError("same-word English scope collision; unresolved")
+        r[k]=dict(archive_id=a["scope"],word=k,pos=FRONTIER_POS[k],family=a["family"],lexeme=a["lexeme"],sense=a["sense"],
+            first_component=a["documented_first_component"],stable_model=a["documented_model"],
+            reference=[a["evidence_locators"][0]["source"]],exact_lexical_gloss=a["gloss"])
+    if len(r)!=len(wanted):raise ValueError("missing frontier candidate scope")
+    return r
+
+def normalize_gloss(x):
+    return " ".join(re.findall(r"\w+",x.casefold()))
+
+def run(w,base,repo,raw,xml,wheel,native,use_frontier=False):
     if (digest(base),digest(raw),digest(xml),digest(native))!=(BASE_LOCK,RAW_PIN,XML_PIN,NATIVE_PIN):raise ValueError("approved or current source drift")
     qs=load(w,"english-gcide-attested-first-models","output_sha256")
     lock=load(w,"bnc-all-lexical-word-identical-document-controls","output_sha256")
@@ -29,7 +57,7 @@ def run(w,base,repo,raw,xml,wheel,native):
     with ZipFile(wheel) as q:
         table=q.read("spacy_lookups_data/data/en_lemma_lookup.json.gz")
     if sha256(table).hexdigest()!="8b5c845960584fdf72291e4f70f0a5e4401568492f4e090c013eec00d67bda05":raise ValueError("wrong lookup revision")
-    lem=json.loads(gzip.decompress(table)); W={a["word"]:a for a in qs if a["word"] not in ALREADY}
+    lem=json.loads(gzip.decompress(table)); W={a["word"]:a for a in load(w,"bnc-frozen-English-frequency-frontier-50","output_sha256")} if use_frontier else {a["word"]:a for a in qs if a["word"] not in ALREADY}
     numbers={w:Decimal(x) for rr in json.loads(sourcefile.read_text(),parse_float=Decimal).values() for w,x in rr.items() if w in W}
     contributor=defaultdict(Counter)
     for s in raw.open(encoding="utf8"):
@@ -54,7 +82,9 @@ def run(w,base,repo,raw,xml,wheel,native):
             a=json.loads(b);wrd=a.get("word")
             if wrd not in rt or a.get("lang_code")!="en" or a.get("pos")!=GRM[W[wrd]["pos"]][0]:continue
             v=[n for n,x in enumerate(a.get("senses",())) if x.get("glosses") and not x.get("form_of") and not x.get("alt_of")]
-            if v:doc_lexical[wrd].append([k,sha256(b).hexdigest(),v])
+            if v:
+                gloss={normalize_gloss(y) for i in v for y in list(a["senses"][i].get("glosses",()))+list(a["senses"][i].get("raw_glosses",()))}
+                doc_lexical[wrd].append(([k,sha256(b).hexdigest(),v],bool(use_frontier and normalize_gloss(W[wrd]["exact_lexical_gloss"]) in gloss)))
     if k!=1499161:raise ValueError("current lexical dictionary truncated")
     out=[];hold=Counter()
     with sql(base) as d:
@@ -65,6 +95,8 @@ def run(w,base,repo,raw,xml,wheel,native):
             modern=doc_lexical[h]
             if len(modern)!=1:
                 hold["other_or_missing_current_pos_homograph"]+=1;continue
+            if use_frontier and not modern[0][1]:
+                hold["exact_archived_gloss_not_seen_in_current_lexeme"]+=1;continue
             hits=cnt[h]
             if any(n>contributor[h][f] for f,n in hits.items()):raise ValueError("exact subset exceeds approved source form")
             lo=float((Decimal(sum(hits.values()))*1_000_000/DEN).quantize(Decimal(".000001"),rounding=ROUND_DOWN))
@@ -79,15 +111,17 @@ def run(w,base,repo,raw,xml,wheel,native):
             F,ipm=recalc(obs,cfg)
             out.append(dict(scope=a["archive_id"],language="en",family=a["family"],word=h,lexeme=a["lexeme"],sense=a["sense"],
                 first_component=a["first_component"],model=a["stable_model"],F=F,weighted_ipm=ipm,ipm_by_source=obs,
-                reference=["https://hdl.handle.net/20.500.14106/2554",a["reference"][0]],unique_current_lexical_POS_locus=modern[0],
+                reference=["https://hdl.handle.net/20.500.14106/2554",a["reference"][0]],unique_current_lexical_POS_locus=modern[0][0],
                 full_original_doc_word_inventory_required=True,lower_by_document=dict(doc_counts[h]),literal_typed_lower_count=sum(hits.values()),
                 no_full_lexeme_or_specific_sense_IPM_asserted=True,representative=None,production_changed=False))
+    output="bnc-original-frontier-additional-lexical-doc-floors" if use_frontier else "bnc-new-English-lexical-doc-lower-frequencies"
     r=dict(later_English_lexeme_positive_doc_floors=len(out),document_count=len(docs),held_historical_word_scopes=dict(hold),
            exact_locked_reading_sha256=sha256(json.dumps(docs).encode()).hexdigest(),production_changed=False,
-           output_sha256=dump(w/"bnc-new-English-lexical-doc-lower-frequencies.jsonl.gz",out))
-    (w/"bnc-new-English-lexical-doc-lower-frequencies-receipt.json").write_text(json.dumps(r,sort_keys=True,indent=2)+"\n")
+           output_sha256=dump(w/(output+".jsonl.gz"),out))
+    (w/(output+"-receipt.json")).write_text(json.dumps(r,sort_keys=True,indent=2)+"\n")
     print(r,flush=True)
 if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     for n in ("work","base","repo","raw","xml","wheel","native"):p.add_argument("--"+n,type=Path,required=True)
-    a=p.parse_args();run(a.work,a.base,a.repo,a.raw,a.xml,a.wheel,a.native)
+    p.add_argument("--frontier",action="store_true")
+    a=p.parse_args();run(a.work,a.base,a.repo,a.raw,a.xml,a.wheel,a.native,a.frontier)

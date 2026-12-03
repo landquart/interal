@@ -142,7 +142,7 @@ class ModelProof(unittest.TestCase):
         q=json.loads((HERE/"stage643-exclusive-outstanding-evidence-receipt.json").read_text())
         r=q["mutually_exclusive_first_blocker_counts"]
         self.assertEqual(sum(r.values()),4362)
-        self.assertEqual((r["earliest_model_documentation_needed"],r["original_lexeme_frequency_unresolved"]),(3167,58))
+        self.assertEqual((r["earliest_model_documentation_needed"],r["original_lexeme_frequency_unresolved"]),(3167,56))
         self.assertTrue(q["counts_descriptive_not_independent_quality_or_final_closure"])
     def test_shared_old_branch_never_treats_comparison_as_the_first_ancestor(self):
         v=json.loads((HERE/"verified-shared-classical-model-paths-receipt.json").read_text())
@@ -351,7 +351,7 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(h["documented_first_component_scopes"],13)
         self.assertEqual(h["final_representatives"],0)
         t=json.loads((HERE/"independent-actual-frequency-receipt.json").read_text())
-        self.assertEqual(t["scopes"],500)
+        self.assertEqual(t["scopes"],504)
         self.assertEqual(t["mismatches"],0)
         m=json.loads((HERE/"exact-legacy-model-topology-receipt.json").read_text())
         self.assertEqual(m["observed_conflicts"],8)
@@ -372,7 +372,7 @@ class ModelProof(unittest.TestCase):
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
         self.assertEqual(r["documentary_model_keys_examined"],537)
-        self.assertEqual(r["positive_floor_groups"],413)
+        self.assertEqual(r["positive_floor_groups"],416)
         self.assertGreaterEqual(r["bounded_out_scope_model_pairs"],151)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
 
@@ -1066,7 +1066,7 @@ class ModelProof(unittest.TestCase):
     def test_current_readiness_separates_archival_replay_from_formal_acceptance(self):
         r=json.loads((HERE/"stage643-current-acceptance-readiness.json").read_text())
         self.assertEqual(r["available_archive_groups_reviewed"],4362)
-        self.assertEqual(r["actual_archival_lexical_F_scopes"],500)
+        self.assertEqual(r["actual_archival_lexical_F_scopes"],504)
         self.assertEqual(r["experimentally_scoped_outside_adverbs_separate"],2)
         self.assertEqual(r["experimentally_scoped_outside_lexical_entries_total"],8)
         self.assertEqual(r["globally_certified_representatives"],0)
@@ -1084,6 +1084,48 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(sha256(b).hexdigest(),y["output_sha256"])
         self.assertEqual(y["independent_arithmetic_scopes"],6)
         self.assertTrue(all(not r["normative_membership_added"] and not r["complete_candidate_inventory"] for r in map(json.loads,b.splitlines())))
+
+    def test_alias_recovery_does_not_approve_held_memberships(self):
+        names=("stage643-development-family-alias-candidate-routes","stage643-alias-source-bound-model-candidates")
+        groups=[]
+        for n in names:
+            r=json.loads((HERE/(n+"-receipt.json")).read_text())
+            b=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())
+            self.assertEqual(sha256(b).hexdigest(),r["output_sha256"])
+            self.assertFalse(r["production_changed"])
+            groups.append(list(map(json.loads,b.splitlines())))
+        original={a["stable_archive_scope"]:a for a in groups[0]}
+        self.assertEqual(len(original),76)
+        self.assertEqual(len(groups[1]),10)
+        self.assertTrue(all(len(a["current_possible_family_ids"])==1 and not a["family_membership_assigned"]
+                            and not a["root_representation_assigned"] for a in original.values()))
+        self.assertTrue(all(a["current_family_routing_candidate"] in original[a["stable_archive_scope"]]["current_possible_family_ids"]
+                            and a["no_new_membership_or_rank_assignment"] for a in groups[1]))
+
+    def test_original_subtitle_byte_preimage_is_not_pos_allocation(self):
+        name="english-german-historical-subtitle-preimages"
+        r=json.loads((HERE/(name+"-receipt.json")).read_text())
+        b=gzip.decompress((HERE/(name+".jsonl.gz")).read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),r["output_sha256"])
+        q=list(map(json.loads,b.splitlines()))
+        self.assertEqual({(a["language"],a["edition"]):a["original_actual_denominator"] for a in q},
+                         {("en","2016"):534751689,("en","2018"):690871569,("de","2018"):155349177})
+        self.assertTrue(all(a["byte_identical_uncleaned"] and a["published_uncleaned_sha256"]==a["reconstructed_uncleaned_sha256"]
+                            for a in q))
+        self.assertFalse(r["direct_apportionment_to_lexemes_or_senses"])
+        self.assertTrue(all(not h["certified_named_lexeme_pos"] for a in q for h in a["heads"].values()))
+
+    def test_BNC_additional_four_original_sources_have_literal_POS_floors_only(self):
+        n="bnc-original-frontier-additional-lexical-doc-floors"
+        r=json.loads((HERE/(n+"-receipt.json")).read_text())
+        b=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),r["output_sha256"])
+        self.assertEqual(r["document_count"],42)
+        q={a["word"]:a for a in map(json.loads,b.splitlines())}
+        self.assertEqual({w:a["literal_typed_lower_count"] for w,a in q.items()},
+                         {"audition":1,"finalize":1,"formal":4,"temporary":9})
+        self.assertTrue(all(a["no_full_lexeme_or_specific_sense_IPM_asserted"] and a["F"][0]>0
+                            and a["representative"] is None for a in q.values()))
 
 if __name__=="__main__":
     unittest.main()
