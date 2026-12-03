@@ -14,11 +14,14 @@ def rows(w,name,rec,key):
     b=gzip.decompress((w/name).read_bytes())
     if sha256(b).hexdigest()!=json.loads((w/rec).read_text())[key]:raise ValueError("current independent reconstruction changed")
     return list(map(json.loads,b.splitlines()))
-def run(w,base,repo,morph,mod,native,expanded=False):
+def run(w,base,repo,morph,mod,native,expanded=False,shared=False):
     if (digest(base),digest(morph))!=(BASE_LOCK,ARCHIVE_PIN):raise ValueError("archive or Morph-it changed")
     formation="italian-treccani-classical-and-local-exact-models" if expanded else "it-treccani-priority-early-formations"
     frequency="italian-treccani-expanded-typed-frequencies" if expanded else "it-treccani-priority-typed-frequencies"
-    rs=rows(w,formation+".jsonl.gz",formation+"-receipt.json","output_sha256")
+    if shared:
+        formation="verified-shared-classical-model-paths"
+        frequency="italian-shared-classical-original-lexical-frequencies"
+    rs=[a for a in rows(w,formation+".jsonl.gz",formation+"-receipt.json","output_sha256") if a["language"]=="it"]
     wanted={x["word"] for x in rs}
     with tarfile.open(morph,"r:gz") as f:
         a=f.extractfile("current_version/morph-it_048.txt").read()
@@ -38,7 +41,7 @@ def run(w,base,repo,morph,mod,native,expanded=False):
     out=[];held=[]
     with sql(base) as d:
         for x in rs:
-            word=x["word"];pos=x["archive_POS"] if expanded else ("noun" if word in NOUNS else "adj" if word in ADJ else "verb")
+            word=x["word"];pos=x["archive_POS"] if (expanded or shared) else ("noun" if word in NOUNS else "adj" if word in ADJ else "verb")
             tag={"noun":"NOUN-","adj":"ADJ:","verb":"VER:"}[pos]
             lox=morph_loci[word]
             a,b=en.get(word,[]),it.get(word,[])
@@ -77,4 +80,5 @@ if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     for x in ("work","base","repo","morph","mod","native"):p.add_argument("--"+x,type=Path,required=True)
     p.add_argument("--expanded",action="store_true")
-    a=p.parse_args();run(a.work,a.base,a.repo,a.morph,a.mod,a.native,a.expanded)
+    p.add_argument("--shared",action="store_true")
+    a=p.parse_args();run(a.work,a.base,a.repo,a.morph,a.mod,a.native,a.expanded,a.shared)

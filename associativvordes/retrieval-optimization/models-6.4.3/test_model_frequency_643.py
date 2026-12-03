@@ -69,9 +69,9 @@ class ModelProof(unittest.TestCase):
         a=json.loads((HERE/"transitive-documented-model-neighbors-receipt.json").read_text())
         b=json.loads((HERE/"expanded-documentary-model-search-receipt.json").read_text())
         c=json.loads((HERE/"expanded-outside-model-neighbor-spelling-bounds-receipt.json").read_text())
-        self.assertEqual((a["fixed_language_editions"],a["candidates"]),(6,1081))
-        self.assertEqual(b["discovery_by_gate"]["only_in_recursive_or_classical_alias_scan"],455)
-        self.assertEqual((b["all_explicit_discovery_routes"],c["outside_archival_candidate_rows"]),(1137,954))
+        self.assertEqual((a["fixed_language_editions"],a["candidates"]),(6,1184))
+        self.assertEqual(b["discovery_by_gate"]["only_in_recursive_or_classical_alias_scan"],533)
+        self.assertEqual((b["all_explicit_discovery_routes"],c["outside_archival_candidate_rows"]),(1246,1043))
         self.assertEqual(c["frequency_sources_reconciled"],23)
         self.assertTrue(a["unannotated_routes_still_open"])
         self.assertEqual((b["model_pools_closed"],c["final_representatives"]),(0,0))
@@ -142,8 +142,25 @@ class ModelProof(unittest.TestCase):
         q=json.loads((HERE/"stage643-exclusive-outstanding-evidence-receipt.json").read_text())
         r=q["mutually_exclusive_first_blocker_counts"]
         self.assertEqual(sum(r.values()),4362)
-        self.assertEqual((r["earliest_model_documentation_needed"],r["original_lexeme_frequency_unresolved"]),(3193,55))
+        self.assertEqual((r["earliest_model_documentation_needed"],r["original_lexeme_frequency_unresolved"]),(3175,58))
         self.assertTrue(q["counts_descriptive_not_independent_quality_or_final_closure"])
+    def test_shared_old_branch_never_treats_comparison_as_the_first_ancestor(self):
+        v=json.loads((HERE/"verified-shared-classical-model-paths-receipt.json").read_text())
+        d=gzip.decompress((HERE/"verified-shared-classical-model-paths.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(d).hexdigest(),v["output_sha256"])
+        self.assertEqual(v["by_language"],{"fr":8,"it":38,"de":6})
+        r={p["word"]:p for p in map(json.loads,d.splitlines())}
+        self.assertEqual(r["émotion"]["stable_model"],"stage643:model:mov:fr:prefix:out:ex")
+        self.assertEqual(r["Modell"]["first_component"],"-ulus")
+        q={a["word"]:a for a in map(json.loads,gzip.decompress((HERE/"tlfi-historical-source-role-audit.jsonl.gz").read_bytes()).splitlines())}
+        self.assertEqual(q["émotion"]["nonredistributed_source_tokens"][0]["status"],"comparative_lexeme_historical_origin_not_direct_donor")
+        self.assertTrue(all(not z["normative_membership_changed"] for z in r.values()))
+    def test_original_FS_then_P_and_affix_arithmetic_on_clearly_separate_controls(self):
+        r=json.loads((HERE/"stage643-F-before-P-and-affix-control-receipt.json").read_text())
+        self.assertEqual(r["verifications"]["interval_control_scenarios"],256)
+        self.assertEqual(r["verifications"]["aggregate_affix_original_source_order_controls"],1)
+        self.assertTrue(r["true_open_stage643_models_not_assigned_A_or_P"])
+        self.assertTrue(r["synthetic_and_existing_fixture_only"])
     def test_late_equivalence_not_first_model(self):
         self.assertEqual(current_template_status("From Late Latin flexibilitas. Equivalent to flex + -ibility.",True,False),
                          "modern_reanalysis_needs_historical_branch")
@@ -323,7 +340,7 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(h["documented_first_component_scopes"],13)
         self.assertEqual(h["final_representatives"],0)
         t=json.loads((HERE/"independent-actual-frequency-receipt.json").read_text())
-        self.assertEqual(t["scopes"],435)
+        self.assertEqual(t["scopes"],475)
         self.assertEqual(t["mismatches"],0)
         m=json.loads((HERE/"exact-legacy-model-topology-receipt.json").read_text())
         self.assertEqual(m["observed_conflicts"],8)
@@ -343,8 +360,8 @@ class ModelProof(unittest.TestCase):
         r=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
-        self.assertEqual(r["documentary_model_keys_examined"],479)
-        self.assertEqual(r["positive_floor_groups"],364)
+        self.assertEqual(r["documentary_model_keys_examined"],516)
+        self.assertEqual(r["positive_floor_groups"],393)
         self.assertGreaterEqual(r["bounded_out_scope_model_pairs"],151)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
 
@@ -586,7 +603,7 @@ class ModelProof(unittest.TestCase):
         a=json.loads((HERE/"cross-source-model-frontier-ranking-receipt.json").read_text())
         b=gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes())
         self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
-        self.assertEqual(a["models_screened"],479)
+        self.assertEqual(a["models_screened"],516)
         self.assertNotIn("archive_unique_external_competitor_open",a["state_counts"])
         self.assertEqual(a["state_counts"]["archive_unique_finite_outside_clear_global_inventory_open"],7)
         p={x["model"]:x for x in map(json.loads,b.splitlines())}
@@ -1038,7 +1055,7 @@ class ModelProof(unittest.TestCase):
     def test_current_readiness_separates_archival_replay_from_formal_acceptance(self):
         r=json.loads((HERE/"stage643-current-acceptance-readiness.json").read_text())
         self.assertEqual(r["available_archive_groups_reviewed"],4362)
-        self.assertEqual(r["actual_archival_lexical_F_scopes"],435)
+        self.assertEqual(r["actual_archival_lexical_F_scopes"],475)
         self.assertEqual(r["experimentally_scoped_outside_adverbs_separate"],2)
         self.assertEqual(r["experimentally_scoped_outside_lexical_entries_total"],8)
         self.assertEqual(r["globally_certified_representatives"],0)

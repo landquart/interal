@@ -71,11 +71,13 @@ def historical_extra_seeds(w,lewis,scope_rows):
       ("italian-treccani-classical-and-local-exact-models","Latin_anchors"),
       ("italian-strig-exact-existing-model-scopes","exact_classical_anchors"),
       ("russian-vasmer-classical-formation-chains","classical_locus"),
-      ("french-tlfi-full-classical-formation-paths","first_formation_original_loci")
+      ("french-tlfi-full-classical-formation-paths","first_formation_original_loci"),
+      ("verified-shared-classical-model-paths","classical_prefix_anchor")
     )
     seeds=defaultdict(lambda:defaultdict(set)); evidence=[]
     for label,kind in labels:
         f=w/(label+".jsonl.gz")
+        if not f.exists() and label=="verified-shared-classical-model-paths":continue
         raw=gzip.decompress(f.read_bytes())
         rec=json.loads((w/(label+"-receipt.json")).read_text())
         if sha256(raw).hexdigest()!=rec["output_sha256"]:raise ValueError("altered original formative route")
@@ -84,9 +86,9 @@ def historical_extra_seeds(w,lewis,scope_rows):
             row=by_scope[q["archive_id"]]
             if row["documented_model"]!=q["stable_model"] or row["authority"] not in {"exact_confirmed_archive_scope","prior_owner_working_scope","owner_accepted"}:
                 continue
-            a=q[kind]
+            a=q.get(kind)
             if not a:continue
-            if kind in {"historical_prefix_locus","classical_locus"}:i,d=a
+            if kind in {"historical_prefix_locus","classical_locus","classical_prefix_anchor"}:i,d=a
             elif kind=="exact_classical_anchors":
                 i="n10651" if q["first_component"]=="con-" else next(k for k in a if k not in {"n10651","n10646"})
                 d=a[i]
@@ -97,6 +99,18 @@ def historical_extra_seeds(w,lewis,scope_rows):
             if not anchor.isascii() or not anchor.isalpha():raise ValueError("invalid earliest Latin anchor")
             seeds[row["language"]][row["documented_model"]].add(("la",anchor))
             evidence.append([row["scope"],row["documented_model"],anchor,i,d])
+    # Propagate a verified historical seed across language-specific model
+    # keys only within the same already documented family and prefix role.
+    # This changes discovery recall, not a scope or normative assignment.
+    cross=defaultdict(set)
+    for _,m,stem,_,_ in evidence:
+        x=m.split(":",4);cross[(x[2],x[4])].add(("la",stem))
+    for r in scope_rows:
+        m=r["documented_model"]
+        if not m or ":prefix:" not in m or r["authority"] not in {"exact_confirmed_archive_scope","prior_owner_working_scope","owner_accepted"}:
+            continue
+        x=m.split(":",4)
+        seeds[r["language"]][m].update(cross[x[2],x[4]])
     # Distinct article readings remain separate. Only an unambiguous strict
     # explicitly stated Latin child -> parent is added as a discovery route.
     latin_entries=read_classical(lewis); reverse=defaultdict(set)

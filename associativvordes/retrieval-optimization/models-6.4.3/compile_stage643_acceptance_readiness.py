@@ -57,6 +57,11 @@ def run(w,repo):
     ipub=q("it-treccani-exact-priority-articles.full-receipt.json")
     f48=q("french-tlfi-full-classical-formation-paths-receipt.json")
     ff48=q("french-tlfi-full-original-lexeme-frequencies-receipt.json")
+    p49=q("verified-shared-classical-model-paths-receipt.json")
+    c49=q("documentary-shared-classical-candidate-routes-receipt.json")
+    f49=q("french-shared-classical-original-lexical-frequencies-receipt.json")
+    i49=q("italian-shared-classical-original-lexical-frequencies-receipt.json")
+    d49=q("german-shared-classical-original-lexical-frequencies-receipt.json")
     h=q("hermit-lookup-final-filter-provenance-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
@@ -125,6 +130,10 @@ def run(w,repo):
      "expanded_Italian_exact_original_lexical_frequency_scopes":iff["exact_positive_lexical_lanes"],
      "Italian_old_constriction_and_restriction_scopes_with_verified_models":ip["model_scopes"],
      "costrittivo_named_F_ceiling":local["F"][1],
+     "shared_classical_initial_scope_proposals":c49["available_proposed_reconciliation_routes"],
+     "shared_classical_exact_native_formation_scopes":p49["model_scopes"],
+     "additional_shared_classical_POS_frequency_scopes_by_language":{
+        "de":d49["bounded_German_scopes"],"fr":f49["verified_original_French_scopes"],"it":i49["exact_positive_lexical_lanes"]},
      "expanded_French_TLFi_classical_first_formations":f48["exact_recognized_French_current_scopes"],
      "expanded_French_original_lexical_approved_IPM_profiles":ff48["verified_original_French_scopes"],
      "complete_attempted_live_Treccani_archive_heads":ipub["priority_heads_attempted"],

@@ -12,9 +12,11 @@ PIN="e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520"
 SOURCE="de/dlexdb.lemma.cleaned_ipm6.json"
 DOC_URL="https://zenodo.org/records/15264903"
 
-def go(w,base,repo,native):
+def go(w,base,repo,native,shared=False):
     if (digest(base),digest(native))!=(BASE_LOCK,PIN):raise ValueError("frozen archive or modern source drift")
-    cases=load(w,"pfeifer-section-attested-serial-models","output_sha256")
+    label="verified-shared-classical-model-paths" if shared else "pfeifer-section-attested-serial-models"
+    output="german-shared-classical-original-lexical-frequencies" if shared else "german-pfeifer-serial-dlex-scoped-frequencies"
+    cases=[x for x in load(w,label,"output_sha256") if x["language"]=="de"]
     q={r["archive_id"].split(":")[-1]:r for r in cases}
     tag_root=w/"dlex-v2"
     dlex=gzip.decompress((tag_root/"dlex-tagged-lemma-pos-scopes.jsonl.gz").read_bytes())
@@ -66,10 +68,11 @@ def go(w,base,repo,native):
         states["archival_word_class_frequency_join_confirmed"]+=1
     receipt=dict(bounded_German_scopes=len(out),original_case_and_POS_method=True,review_states=dict(states),
                  complete_current_dictionary_rows=n,source_weights_changed=False,explicit_held_counts_outside_locked_scope=held,
-                 output_sha256=dump(w/"german-pfeifer-serial-dlex-scoped-frequencies.jsonl.gz",out),production_changed=False)
-    (w/"german-pfeifer-serial-dlex-scoped-frequencies-receipt.json").write_text(json.dumps(receipt,sort_keys=True,indent=2)+"\n")
+                 output_sha256=dump(w/(output+".jsonl.gz"),out),production_changed=False)
+    (w/(output+"-receipt.json")).write_text(json.dumps(receipt,sort_keys=True,indent=2)+"\n")
     print(receipt,flush=True)
 if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     for s in ("work","base","repo","native"):p.add_argument("--"+s,type=Path,required=True)
-    a=p.parse_args();go(a.work,a.base,a.repo,a.native)
+    p.add_argument("--shared",action="store_true")
+    a=p.parse_args();go(a.work,a.base,a.repo,a.native,a.shared)

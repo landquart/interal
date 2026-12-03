@@ -1,21 +1,21 @@
 {
   "Latin_graph_included": true,
-  "candidates": 1081,
+  "candidates": 1184,
   "complete_within_predicate_explicit_parent_graph": true,
   "final_representatives": 0,
   "fixed_language_editions": 6,
-  "output_sha256": "d8af3d6aa15a9730de3844aa8199c314cac4e63893bfed616fb907a9ccaf068e",
+  "output_sha256": "30d493776d33fad86190a86b58ff7ab2cf42d6bf266c30bd8cb39ecd76f71842",
   "per_language": {
     "de": {
-      "added_strict_classical_descent_anchors": 23,
-      "candidate_reading_rows": 221,
+      "added_strict_classical_descent_anchors": 75,
+      "candidate_reading_rows": 244,
       "distinct_explicit_ancestor_forms": 37810,
       "explicit_edges": 64674,
-      "observed_input_models": 71,
+      "observed_input_models": 76,
       "original_lines": 371793,
-      "shortest_hop_1": 202,
-      "shortest_hop_2": 17,
-      "shortest_hop_3": 2
+      "shortest_hop_1": 221,
+      "shortest_hop_2": 20,
+      "shortest_hop_3": 3
     },
     "en": {
       "added_strict_classical_descent_anchors": 110,
@@ -38,27 +38,27 @@
       "shortest_hop_1": 14
     },
     "fr": {
-      "added_strict_classical_descent_anchors": 79,
-      "candidate_reading_rows": 279,
+      "added_strict_classical_descent_anchors": 104,
+      "candidate_reading_rows": 328,
       "distinct_explicit_ancestor_forms": 37918,
       "explicit_edges": 55443,
-      "observed_input_models": 104,
+      "observed_input_models": 112,
       "original_lines": 404127,
-      "shortest_hop_1": 167,
-      "shortest_hop_2": 87,
-      "shortest_hop_3": 23,
-      "shortest_hop_4": 2
+      "shortest_hop_1": 189,
+      "shortest_hop_2": 105,
+      "shortest_hop_3": 30,
+      "shortest_hop_4": 4
     },
     "it": {
-      "added_strict_classical_descent_anchors": 97,
-      "candidate_reading_rows": 223,
+      "added_strict_classical_descent_anchors": 134,
+      "candidate_reading_rows": 254,
       "distinct_explicit_ancestor_forms": 29194,
       "explicit_edges": 40572,
-      "observed_input_models": 105,
+      "observed_input_models": 129,
       "original_lines": 624122,
-      "shortest_hop_1": 168,
-      "shortest_hop_2": 48,
-      "shortest_hop_3": 7
+      "shortest_hop_1": 190,
+      "shortest_hop_2": 55,
+      "shortest_hop_3": 9
     },
     "ru": {
       "added_strict_classical_descent_anchors": 57,
@@ -71,8 +71,8 @@
     }
   },
   "production_changed": false,
-  "scanned_models": 478,
-  "scope_seed_sha256": "6ad0f627fd73c9151c0830282b18aab1763d7e00191a991d6b15dd45b255e514",
+  "scanned_models": 515,
+  "scope_seed_sha256": "a5b7b4fd671108d4882526e1d007f87f0f65a21b2e609d97bd9563fc8807dcf3",
   "source_linked_historical_prefix_anchors": [
     [
       "et11:membership:11851",
@@ -1613,6 +1613,13 @@
       "contraho",
       "n10877",
       "2d3a5efa9ba3d8bb8bc4bc017ae91a1f4fc5d0ec9b8c207be9b797fcaa565e02"
+    ],
+    [
+      "et11:membership:775",
+      "stage643:model:mov:fr:prefix:out:ex",
+      "emoueo",
+      "n15675",
+      "c1c8cc7eead465122961529d77962313c582d5bba38e9bb5f40e74c291f5db34"
     ]
   ],
   "unannotated_routes_still_open": true

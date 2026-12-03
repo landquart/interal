@@ -1210,3 +1210,35 @@ explicit candidate routes, and 954 external spelling evidence
 envelopes, of which 200 are already strictly noncompetitive within
 their documented windows. The experimental representative output
 is not promoted to a completely scoped production assignment.
+
+### Cross-language earliest branches and the F→P boundary
+
+Original dictionary clause roles now have an explicit check:
+a borrowed comparator is not the named etymological parent.
+The exact French *émotion* reading is attested through *émouvoir*
+and Latin e-/ex-movere. The historical comparison to *motion*
+does not move it into the unprefixed *motio* model. More generally,
+parallel headword sections and incidental comparatives are kept
+outside the automatic definitive path. For German *Modell*, the
+primary Pfeifer paragraph independently establishes the
+*modus → modulus → modellus → modello* route; the later German
+borrowing does not create a new lexical model.
+
+52 more exact archival formations were bound (38 Italian, 8
+French, 6 German). 40 additional original corpus lemma/POS
+profiles were verified (27 Italian, 8 French, 5 German). The working
+totals are 643 exact formative scopes, 516 working model keys, and
+475 independently recomputed lexical frequency intervals. 1,246
+documentary routes, 1,043 nonarchival frequency envelopes, and
+217 strict noncompetitive bounds are retained without universal
+coverage or new normative assignments.
+
+The JavaScript two-stage selection was separately compared against
+the frozen Decimal arithmetic across 256 deterministic interval
+fixtures (roots and affixes, open and closed). The representative
+filter uses F first; root P then uses A only on eligible alternatives.
+Affixes are ordered by F and their distinct model leaders are summed
+within each source before scoring. Existing root/affix point
+fixtures, a source-wise affix sum and strict safe early-pruning
+controls all match. These are arithmetic and conformance tests,
+not an independently adjudicated linguistic release evaluation.

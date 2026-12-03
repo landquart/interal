@@ -19,9 +19,11 @@ def rows(w,n,key):
     if sha256(raw).hexdigest()!=json.loads((w/(expected+"-receipt.json")).read_text())[key]:
         raise ValueError("original publisher POS digest changed")
     return list(map(json.loads,raw.splitlines()))
-def go(w,base,repo,native):
+def go(w,base,repo,native,shared=False):
     if (digest(base),digest(native))!=(BASE_LOCK,PIN):raise ValueError("fixed current lexical corpus drift")
-    records=load(w,"french-tlfi-full-classical-formation-paths","output_sha256")
+    label="verified-shared-classical-model-paths" if shared else "french-tlfi-full-classical-formation-paths"
+    output="french-shared-classical-original-lexical-frequencies" if shared else "french-tlfi-full-original-lexeme-frequencies"
+    records=[x for x in load(w,label,"output_sha256") if x["language"]=="fr"]
     web={r["archive_id"]:r for r in rows(w,"corpus-pos-observations","scope_pos_observations_sha") if r["language"]=="fr"}
     books={r["archive_id"]:r for r in rows(w,"lexique-book-pos-scope-observations","sha256")}
     cfg={r["id"]:r for r in json.loads((repo/"frequency-stage-4.7/source-lock.json").read_text())["sources"]}
@@ -74,10 +76,11 @@ def go(w,base,repo,native):
              first_component=r["first_component"],model=r["stable_model"],reference=r["reference"],F=v,weighted_ipm=ipm,ipm_by_source=obs,
              exact_current_open_lexical_scope=u[0],exact_original_typed_source_rows=seen,sense_frequency_asserted=False,production_changed=False))
     receipt=dict(verified_original_French_scopes=len(out),modern_dictionary_rows=n,source_allocations=dict(methods),hold_reasons=dict(holds),
-                 output_sha256=dump(w/"french-tlfi-full-original-lexeme-frequencies.jsonl.gz",out),production_changed=False)
-    (w/"french-tlfi-full-original-lexeme-frequencies-receipt.json").write_text(json.dumps(receipt,sort_keys=True,indent=2)+"\n")
+                 output_sha256=dump(w/(output+".jsonl.gz"),out),production_changed=False)
+    (w/(output+"-receipt.json")).write_text(json.dumps(receipt,sort_keys=True,indent=2)+"\n")
     print(receipt,flush=True)
 if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     for n in ("work","base","repo","native"):p.add_argument("--"+n,type=Path,required=True)
-    a=p.parse_args();go(a.work,a.base,a.repo,a.native)
+    p.add_argument("--shared",action="store_true")
+    a=p.parse_args();go(a.work,a.base,a.repo,a.native,a.shared)
