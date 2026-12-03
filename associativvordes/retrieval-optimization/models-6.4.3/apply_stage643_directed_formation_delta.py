@@ -241,7 +241,119 @@ def derive(w,base=None,frequency_zip=None,dictionary_zip=None):
         outgroups.append(g)
     if seen!=new.keys() or applied!=fq.keys() or len(out)!=len(models) or len(outgroups)!=4362 or sum(g["counts"]["total_retained"] for g in outgroups)!=8224:raise ValueError("scope loss")
     result={**stats,"documented_scope_count":stats["documented_scope_count"]+len(new),"directed_formation_certificates":len(new),"single_head_frequency_certificates":singleton_count,"archived_native_head_frequency_certificates":len(archived_fq),"newly_selected_working_representatives":added,"withdrawn_working_representatives":removed,"working_representatives":sum(bool(r.get("working_representative")) for r in out),"conditional_representatives":sum(bool(r.get("conditional_representative")) for r in out),"unselected":sum(not r.get("working_representative") for r in out),"without_even_conditional_candidate":sum(not r.get("working_representative") and not r.get("conditional_representative") for r in out),"first_blocker_counts":dict(Counter(g["first_actual_blocker"] for g in outgroups)),"global_representatives_certified":0,"production_changed":False}
+    frontier=current_competition_report(w,out,reviewed,basefreq,priorcaps,base)
+    frontmap={x['model']:x for x in frontier}
+    out=[{**m,'current_observed_frontier':frontmap[m['model']]} for m in out]
+    result['current_frontier_status_counts']=dict(Counter(x['status'] for x in frontier))
+    result['current_frontier_archive_comparisons']=sum(x['archive_comparisons'] for x in frontier)
+    result['current_frontier_archive_strictly_bounded']=sum(x['archive_strictly_bounded'] for x in frontier)
+    result['current_frontier_outside_compared']=sum(x['outside_compared'] for x in frontier)
+    result['current_frontier_raw_catalog_replayed']=base is not None
     return result,out,outgroups
+
+
+def current_competition_report(w,models,reviewed,frequencies,caps,base=None):
+    """Refresh all captured family/model comparisons using current proofs.
+
+    No closure of an unobserved search universe is inferred. This is a
+    prioritization ledger, not a normative selection or membership decision.
+    """
+    from select_stage643_observed_representatives import NAME, SAFE, verify
+    verify(w)
+    packet=obj(w,NAME);pins=packet["source_digests"]
+    ranks={x["model"]:x for x in read(w,"cross-source-model-frontier-ranking",pins["rank"])}
+    pri={x["model"]:x for x in read(w,"model-frequency-frontier-priorities",pins["priorities"])}
+    if ranks.keys()!=pri.keys():raise ValueError("frontier model mismatch")
+    family_priors=defaultdict(list);byfamily=defaultdict(list)
+    for x in pri.values():family_priors[x["family"],x["language"]].append(x)
+    for i,q in reviewed.items():byfamily[q["family"],q["language"]].append((i,q))
+    # The catalog is optional for CI. Only development lexical spelling
+    # profiles are inspected; do not read held-out answer labels.
+    rawcaps={}
+    if base is not None:
+        if digest(base)!=obj(w,PACKET)["base_sha256"]:raise ValueError("base changed")
+        with sqlite3.connect(base.resolve().as_uri()+"?mode=ro",uri=True) as db:
+            for i,doc in db.execute("""SELECT a.id,s.payload FROM archival_diagnostic a
+                    JOIN spelling_frequency s ON a.language=s.language AND a.word=s.word
+                    WHERE a.split='development' AND s.mode='exact'"""):
+                rawcaps[i]=cap_from_base(json.loads(doc))
+    newer=obj(w,"stage643-parallel-recovery-checkpoint-20261203.json")["conditional_comparisons"]
+    links=obj(w,"membership-documentary-links-20261203.json")
+    binding=obj(w,"native-membership-binding-resolution-20261203.json")["records"]
+    owner=obj(w,"membership-manual-decisions-20261203.json")
+    v,b=packet["newer_scope_controls"]
+    bound_reasons={"ceiling_strictly_below_verified_frequency_floor","reconciled_POS_ceiling_strictly_below_verified_frequency_floor"}
+    structural=SAFE-bound_reasons-{"proven_other_first_model"}
+    records=[]
+    for m in models:
+        k=m["model"];f=m["family"];lang=m["language"];rep=m.get("working_representative")
+        result=dict(model=k,family=f,language=lang,incumbent=rep,
+            archive_comparisons=0,archive_strictly_bounded=0,archive_open=[],
+            outside_compared=0,outside_open=[],newer_open=[],status="no_current_incumbent",
+            global_inventory_certified=False,final_representative=None)
+        if not rep:records.append(result);continue
+        floor=bounds(rep["F"])[0]
+        if floor<=0:raise ValueError("nonpositive incumbent")
+        old=pri.get(k);source=old or next(iter(family_priors[f,lang]),None);r=ranks.get(k)
+        if source is None:
+            result["status"]="archive_frontier_not_captured";records.append(result);continue
+        seen=set()
+        def compare(i,word,why):
+            if i==rep["scope"]:return
+            result["archive_comparisons"]+=1
+            q=reviewed.get(i)
+            if q and (q["family"],q["language"],q["word"])!=(f,lang,word):
+                raise ValueError("current competitor identity drift")
+            if why in structural:return
+            if q and (q.get("owner_derivative_rank_exclusion") or q.get("role")=="base" or q["authority"] in {"owner_excluded","prior_owner_excluded_or_transferred"}):return
+            if q and q.get("documented_model") and q["documented_model"]!=k and q["authority"] in ALLOWED:return
+            if old and why=="proven_other_first_model" and (not q or q.get("documented_model")!=k):return
+            interval=frequencies.get(i,q.get("frequency_F") if q else None)
+            hi=min(bounds(interval)[1] if interval else 100,caps.get(i,q.get("spelling_upper_F",100) if q else 100),rawcaps.get(i,100))
+            if hi<floor or (old and why in bound_reasons and floor>=old["verified_positive_F_floor"]):
+                result["archive_strictly_bounded"]+=1;return
+            result["archive_open"].append(dict(scope=i,word=word,previous_reason=why,upper_F=hi))
+        for why,values in source["frontier_candidates_by_reason"].items():
+            for i,word in values:
+                if i in seen:raise ValueError("duplicate archived competitor")
+                seen.add(i);compare(i,word,why)
+        if len(seen)!=source["archived_family_language_count"]:raise ValueError("archive competitor loss")
+        for i,q in byfamily[f,lang]:
+            if i not in seen:compare(i,q["word"],"current_extra_scope")
+        if r:
+            for c in r["observed_outside_candidates"]:
+                result["outside_compared"]+=1
+                if c["documented_separate_model"] and c["documented_separate_model"]!=k:continue
+                if c["every_observed_reading_is_excluded_from_this_model_only"] or c["every_observed_reading_is_grammatical_or_owner_excluded"]:continue
+                hi=bounds(c["exact_source_consolidated_F"])[1] if c["exact_source_consolidated_F"] is not None else bounds([0,c["highest_observed_ceiling"]])[1]
+                if hi>=floor:result["outside_open"].append(dict(word=c.get("word",c.get("key")),upper_F=hi))
+            for spelling in r["untriaged_potentially_competitive_outside_spellings"]:
+                result["outside_open"].append(dict(untriaged=spelling,upper_F=100))
+        family=f.split(":")[-1];comparisons=[x for x in newer if x["model"]==k]
+        def controlled(x):
+            return x["spelling_upper_F"]<floor or (x["incumbent_spelling"] and x["word"]==rep["word"]) or (k==v["model"] and x["word"]==v["word"])
+        for x in comparisons:
+            if not controlled(x):result["newer_open"].append(dict(word=x["word"],reason="newer_spelling",upper_F=x["spelling_upper_F"]))
+        for x in links:
+            if (x["family"],x["language"])!=(family,lang) or x["documentary_verdict"]!="support":continue
+            if k==v["model"] and x["word"]==v["word"] and x["reading"] in v["readings"]:continue
+            if any(y["word"]==x["word"] and controlled(y) for y in comparisons):continue
+            result["newer_open"].append(dict(word=x["word"],reason="newer_documentary_support"))
+        for x in binding:
+            if (x["family"],x["language"])!=(f,lang):continue
+            if k==b["model"] and x["word"]==b["word"] and x["normalized_form"]==b["normalized_form"]:continue
+            result["newer_open"].append(dict(word=x["word"],reason="newer_lexical_binding"))
+        for x in owner:
+            if (x.get("family"),x["language"])==(family,lang) and (rep["word"] in x["words"] or x.get("verdict")!="exclude"):
+                result["newer_open"].append(dict(words=x["words"],reason="newer_owner_review"))
+        if result["archive_open"]:result["status"]="archive_competition_open"
+        elif not r or not r["observed_outside_candidates"]:result["status"]="outside_frontier_not_captured"
+        elif result["outside_open"]:result["status"]="outside_competition_open"
+        elif result["newer_open"]:result["status"]="newer_intake_competition_open"
+        else:result["status"]="strict_dominance_within_captured_frontier"
+        records.append(result)
+    if len(records)!=len(models) or len({x["model"] for x in records})!=len(models):raise ValueError("current frontier census mismatch")
+    return records
 
 def materialize(w,out,base=None,frequency_zip=None,dictionary_zip=None):
     stats,models,groups=derive(w,base,frequency_zip,dictionary_zip);out.mkdir(parents=True,exist_ok=True)
