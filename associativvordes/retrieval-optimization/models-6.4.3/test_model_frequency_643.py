@@ -2894,3 +2894,18 @@ class ObservedWorkingRepresentativeTest(unittest.TestCase):
         self.assertFalse(outside_clear(q,"test",10))
         self.assertTrue(outside_clear(q,"test",10.01))
         self.assertFalse(outside_clear({**q,"can_overtake_current_floor":True},"test",10.01))
+
+class WorkingRegistryTest(unittest.TestCase):
+    def test_all_bound_models_have_working_registry_records(self):
+        from register_stage643_working_representatives import verify,apply_to_working_groups
+        counts=verify(HERE)
+        self.assertEqual(counts["models"],1035)
+        self.assertEqual(counts["working_representatives"],538)
+        self.assertEqual(counts["observed_frontier_selected"],11)
+        self.assertEqual(counts["new_documented_competitor_holds"],4)
+        self.assertEqual(counts["unselected"],497)
+        groups=apply_to_working_groups(HERE)
+        self.assertEqual(len(groups),1035)
+        self.assertEqual(sum(q["working_representative"] is not None for q in groups),538)
+        self.assertTrue(all(not q["global_representative_certified"] for q in groups))
+        self.assertTrue(all(q["working_representative"] is None for q in groups if q["new_competitor_holds"]))
