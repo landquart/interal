@@ -59,3 +59,21 @@ class TerminalLinksTests(unittest.TestCase):
         parent=self.entry("b","in-sto",'<orth lang="la" extent="full">instans</orth>')
         self.assertEqual(links(child+parent+self.entry("c","insto",''),[self.lead()])[0],[])
         self.assertEqual(links(child+self.entry("b","in-sto",'simile instans'),[self.lead()])[0],[])
+
+class WholeGroupBundlesTests(unittest.TestCase):
+    def test_multiple_lookups_cover_every_exact_scope_without_resolving_any(self):
+        from prioritize_stage643_complete_source_bundles import bundle
+        g=group("full",row("a",head="alpha"),row("b",head="beta"),language="fr")
+        graph,_=plan([g])
+        bundles, deferred=bundle(graph,[g])
+        self.assertEqual(deferred,0)
+        self.assertEqual(len(bundles),1)
+        self.assertEqual(len(bundles[0]["ranked_source_lookups"]),2)
+        self.assertTrue(bundles[0]["retrieval_hypotheses_not_formations"])
+
+    def test_groups_with_an_unrouted_scope_remain_in_census(self):
+        from prioritize_stage643_complete_source_bundles import bundle
+        a=group("incomplete",row("a",slots=2),row("b"))
+        b=group("mixed",row("c"),mixed=True)
+        graph,_=plan([a,b])
+        self.assertEqual(bundle(graph,[a,b]),([],2))

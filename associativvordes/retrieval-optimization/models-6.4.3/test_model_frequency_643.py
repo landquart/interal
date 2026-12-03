@@ -2874,4 +2874,4 @@ if __name__=="__main__":
 
 # Also run the shared-source and terminal-redirect tests in the named CI module.
 if __name__ == "test_model_frequency_643":
-    from test_shared_formation_graph import SharedFormationGraphTests, TerminalLinksTests
+    from test_shared_formation_graph import SharedFormationGraphTests, TerminalLinksTests, WholeGroupBundlesTests
