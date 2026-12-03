@@ -16,16 +16,26 @@ def run(before,after,cohort,out):
     ledger={r["scope"]:r for r in locked(after,n+".jsonl.gz",n+"-receipt.json","scope_sha256")}
     changed={k for k in older if older[k]["first_actual_blocker"]!=newer[k]["first_actual_blocker"]}
     expected={q["scope"]:q for q in rows}
-    advanced=set()
-    for k in changed:
+    owners={}
+    for k,g in older.items():
+        for i in g["scopes_awaiting_typed_frequency_proof"]:
+            if i in expected:
+                if i in owners:raise ValueError("ambiguous pending archival frequency scope")
+                owners[i]=k
+    if not rows or len(expected)!=len(rows) or owners.keys()!=expected.keys() or b["scopes_with_exact_lexical_frequency"]-a["scopes_with_exact_lexical_frequency"]!=len(rows):
+        raise ValueError("lexical frequency progress does not equal requested exact scopes")
+    whole=set()
+    for k in set(owners.values()):
         prev,now=older[k],newer[k]
         seen=set(prev["scopes_awaiting_typed_frequency_proof"])
-        if (prev["first_actual_blocker"],now["first_actual_blocker"])!=(
-                "original_lexeme_frequency_unresolved","all_archival_admitted_scopes_documented_global_horizon_not_proven") or not seen or not seen<=set(expected):
-            raise ValueError("unapproved frequency group transition")
-        advanced|=seen
-    if not rows or len(advanced)!=len(rows) or b["scopes_with_exact_lexical_frequency"]-a["scopes_with_exact_lexical_frequency"]!=len(rows):
-        raise ValueError("lexical frequency progress does not equal requested exact scopes")
+        if set(now["scopes_awaiting_typed_frequency_proof"])!=seen-expected.keys() or \
+           prev["scopes_awaiting_current_formative_proof"]!=now["scopes_awaiting_current_formative_proof"]:
+            raise ValueError("frequency changed an unrelated archival scope or a formation blocker")
+        if prev["first_actual_blocker"]=="original_lexeme_frequency_unresolved" and seen<=expected.keys():
+            if now["first_actual_blocker"]!="all_archival_admitted_scopes_documented_global_horizon_not_proven":
+                raise ValueError("completed group must still retain its external competitor requirement")
+            whole.add(k)
+    if changed!=whole:raise ValueError("unapproved frequency group transition")
     for i,q in expected.items():
         v=ledger[i]
         if v["documented_model"]!=q["model"] or v["frequency_F"]!=q["F"] or v["frequency_is_sense_specific"] or v["final_representative"] is not None:

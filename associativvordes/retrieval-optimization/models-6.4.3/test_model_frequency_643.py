@@ -395,7 +395,7 @@ class ModelProof(unittest.TestCase):
             self.assertTrue(q["membership_unchanged"])
             self.assertFalse(q["frequency_transferred"])
             self.assertEqual(integrated[q["archive_id"]]["documented_model"],q["stable_model"])
-            if q["archive_id"].split(":")[-1]!="3568":
+            if q["archive_id"].split(":")[-1] not in {"3562","3568"}:
                 self.assertIsNone(integrated[q["archive_id"]]["frequency_F"])
         t=json.loads((HERE/"stage643-dent-compounds-whole-group-transition.json").read_text())
         self.assertEqual((t["from_first_formation_blocker_to_frequency_only"],t["newly_finalized_representatives"]),(6,0))
@@ -506,7 +506,8 @@ class ModelProof(unittest.TestCase):
             self.assertTrue(q["membership_unchanged"])
             self.assertFalse(q["frequency_transferred"])
             self.assertEqual(integrated[q["archive_id"]]["documented_model"],q["stable_model"])
-            self.assertIsNone(integrated[q["archive_id"]]["frequency_F"])
+            if l!="fr":
+                self.assertIsNone(integrated[q["archive_id"]]["frequency_F"])
         t=json.loads((HERE/"stage643-vivarium-whole-group-transition.json").read_text())
         self.assertEqual((t["from_first_formation_blocker_to_frequency_only"],t["newly_finalized_representatives"]),(5,0))
         self.assertEqual(t["before"]["scopes_with_exact_lexical_frequency"],t["after"]["scopes_with_exact_lexical_frequency"])
@@ -1584,7 +1585,7 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(h["documented_first_component_scopes"],13)
         self.assertEqual(h["final_representatives"],0)
         t=json.loads((HERE/"independent-actual-frequency-receipt.json").read_text())
-        self.assertEqual(t["scopes"],1011)
+        self.assertEqual(t["scopes"],json.loads((HERE/"experimental-model-index-acceptance-audit.json").read_text())["exact_lexical_frequency_scopes"])
         self.assertEqual(t["mismatches"],0)
         m=json.loads((HERE/"exact-legacy-model-topology-receipt.json").read_text())
         self.assertEqual(m["observed_conflicts"],8)
@@ -2513,6 +2514,20 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(t["newly_finalized_representatives"],0)
         self.assertEqual(t["after"]["scopes_with_exact_lexical_frequency"],t["before"]["scopes_with_exact_lexical_frequency"])
 
+    def test_french_book_noun_stratum_is_not_whole_spelling_or_a_sense_frequency(self):
+        n="french-single-head-original-book-frequency"
+        b=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())
+        q=json.loads((HERE/(n+"-receipt.json")).read_text())
+        self.assertEqual(sha256(b).hexdigest(),q["output_sha256"])
+        data={r["word"]:r for r in map(json.loads,b.splitlines())}
+        self.assertEqual({k:r["exact_book_noun_ipm"] for k,r in data.items()},{"dentifrice":1.28,"pédalage":0.14,"vivarium":0.41})
+        self.assertEqual({r[1] for r in data["dentifrice"]["original_book_lemma_POS_rows"]},{"ADJ","NOM"})
+        self.assertIn("pacification",q["withheld_native_polysemy_guard"])
+        self.assertTrue(all(r["no_specific_sense_frequency_allocated"] for r in data.values()))
+        t=json.loads((HERE/"stage643-french-single-book-frequency-transition.json").read_text())
+        self.assertEqual((t["new_exact_lexical_intervals"],t["groups_advanced_to_external_competitor_coverage"]),(3,2))
+        self.assertEqual(t["specific_senses_assigned_frequency"],0)
+
     def test_stage11_registry_extension_preserves_authority_boundaries(self):
         name="stage643-development-registry-extension-rebind-queue"
         b=gzip.decompress((HERE/(name+".jsonl.gz")).read_bytes())
@@ -2546,7 +2561,7 @@ class ModelProof(unittest.TestCase):
     def test_current_readiness_separates_archival_replay_from_formal_acceptance(self):
         r=json.loads((HERE/"stage643-current-acceptance-readiness.json").read_text())
         self.assertEqual(r["available_archive_groups_reviewed"],4362)
-        self.assertEqual(r["actual_archival_lexical_F_scopes"],1011)
+        self.assertEqual(r["actual_archival_lexical_F_scopes"],json.loads((HERE/"independent-actual-frequency-receipt.json").read_text())["scopes"])
         self.assertEqual(r["experimentally_scoped_outside_adverbs_separate"],2)
         self.assertEqual(r["experimentally_scoped_outside_lexical_entries_total"],8)
         self.assertEqual(r["globally_certified_representatives"],0)
