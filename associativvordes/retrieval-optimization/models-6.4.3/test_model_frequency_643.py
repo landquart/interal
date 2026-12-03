@@ -113,6 +113,21 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(q["scored_items"],0)
         self.assertEqual(q["blank_form_bytes_sha256"],sha256((HERE/"independent-annotator-blank-form.json").read_bytes()).hexdigest())
 
+    def test_french_external_positive_lower_bound_is_not_a_competitor_win(self):
+        n="stage643-french-securus-outside-exact-book-wiki-positive-guards"
+        b=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())
+        r=json.loads((HERE/(n+"-receipt.json")).read_text())
+        self.assertEqual(sha256(b).hexdigest(),r["output_sha256"])
+        z=list(map(json.loads,b.splitlines()))
+        self.assertEqual({a["scope_word"] for a in z},{"sûr","assurer"})
+        self.assertTrue(all(a["crosses_incumbent_proven_lower"] and not a["provably_beats_incumbent_entire_interval"] for a in z))
+        self.assertTrue(all(a["membership_not_added"] and a["global_pool_not_approved"] for a in z))
+        rs=next(curr for line in gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes()).splitlines()
+                if (curr:=json.loads(line))["model"]=="stage643:model:cur:fr:prefix:apart:se")
+        self.assertEqual(rs["working_ranking_status"],"archive_unique_external_competitor_open")
+        self.assertIsNone(rs["final_representative"])
+        self.assertEqual({x["key"] for x in rs["observed_outside_candidates"] if x.get("documented_positive_outside_lexical_F_evidence")},{"sûr","assurer"})
+
     def test_exact_primary_bilingual_gloss_accepts_only_the_already_confirmed_scope(self):
         n="independent-german-russian-primary-gloss-branches"
         b=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())

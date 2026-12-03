@@ -209,6 +209,18 @@ def run(work):
                     "no_membership_or_F_granted","conserve_other_POS_or_homographs")):
                     raise ValueError("source reviewer evidence not limited to exact observed spelling and POS")
                 documented_outside_prefix[trip]=rp
+    corroborated_positive_outside={}
+    secure_name="stage643-french-securus-outside-exact-book-wiki-positive-guards"
+    if (work/(secure_name+"-receipt.json")).exists():
+        cert=get(work,secure_name+"-receipt.json")
+        if not cert["no_normative_membership_changes"] or not cert["no_global_representative_certificate"]:
+            raise ValueError("outside corpus evidence must not authorize model closure or membership")
+        for q in read(work,secure_name+".jsonl.gz",cert["output_sha256"]):
+            trip=(q["model"],q["scope_word"],q["scope_POS"])
+            if trip in corroborated_positive_outside or not(q["membership_not_added"] and q["global_pool_not_approved"]):
+                raise ValueError("unbound or duplicative outside lexical frequency floor")
+            corroborated_positive_outside[trip]=q
+    positive_outside_consumed=set()
     prefix_records_consumed=set()
     excluded_consumed=set()
     output=[];n=Counter()
@@ -243,6 +255,18 @@ def run(work):
                     raise ValueError("named source ceiling must be a tighter strict bound for the exact same scope")
             active=checked["F"][1] if checked else hi
             different=different_models.get((k,w))
+            documentary=[]
+            for option in lexical_options:
+                trip=(k,option["word"],option["POS"])
+                z=corroborated_positive_outside.get(trip)
+                if z is None or trip in positive_outside_consumed:continue
+                l0,u0=z["candidate_experimental_F"]
+                if z["incumbent_F_range"][0]!=floor or not 0<l0<=u0 or l0>hi:
+                    raise ValueError("outside original positive floor conflicts with a scoped earlier observation")
+                positive_outside_consumed.add(trip)
+                documentary.append(dict(exact_word=trip[1],POS=trip[2],original_source_F_lower=l0,
+                    higher_than_current_incumbent_lower=l0>floor,
+                    still_requires_normative_admission_and_complete_pool=True))
             other.append(dict(key=w,observations=options,highest_observed_ceiling=hi,
                               documented_separate_model=different,
                               exact_source_consolidated_F=checked["F"] if checked else None,
@@ -252,6 +276,8 @@ def run(work):
                                   "no_normative_competition_in_this_exact_owner_excluded_lexical_role" in q for q in options),
                               every_observed_reading_is_excluded_from_this_model_only=not lexical_options,
                               can_overtake_current_floor=bool(lexical_options) and active>=floor and different is None))
+            if documentary:
+                other[-1]["documented_positive_outside_lexical_F_evidence"]=documentary
         unseen=any(x["can_overtake_current_floor"] for x in other)
         state=("archive_unique_outside_spelling_leads_need_lexical_triage" if prior and ru_surface[k] else
                "archive_unique_no_outside_evidence_global_inventory_open" if prior and not other else
@@ -263,7 +289,10 @@ def run(work):
                    archive_pending=archive_unknown,observed_outside_candidates=other,verified_floor=floor,
                    untriaged_potentially_competitive_outside_spellings=sorted(set(ru_surface[k])),
                    working_ranking_status=state,global_candidate_inventory_closed=False,final_representative=None))
+    if len(positive_outside_consumed)!=len(corroborated_positive_outside):
+        raise ValueError("an independently typed outside positive proof no longer binds to its exact scope")
     r=dict(models_screened=len(output),state_counts=dict(n),globally_picked_representatives=0,
+        exact_positive_outside_lexical_floors_consumed=len(positive_outside_consumed),
         original_french_book_literal_caps_consumed=len(fr_book_caps),
         italian_external_verb_form_only_routes_consumed=len(form_only),
         exact_outside_prefix_roles_excluded_from_wrong_working_model=len(prefix_records_consumed),
