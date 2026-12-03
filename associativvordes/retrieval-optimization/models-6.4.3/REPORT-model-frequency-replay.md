@@ -1055,3 +1055,15 @@ experiment. Approved spelling profiles, coverage, independent
 arithmetic and the remaining model-pool and quality gates are
 reported separately. No production assignment or frozen membership
 decision has changed.
+
+The next exact-pivot pass adds eleven English archive scopes, for 291
+documented first formations and 229 model keys overall. The Latin
+pivot sameness check now fails the build if the earliest component
+diverges for the exact same family and classical pivot, even across
+borrowing languages. For example, *natural* inherits the established
+*-tura* of *nature*; *national* belongs to the distinct *natio* model.
+*Modulate/modulation*, *alternate/alternation* and *sonorous/sonority*
+share their respective earlier lexical pivots. *Saline* was not
+attached to the distinct Latin noun *salinae* just because that noun
+appears in a source with related words. *Auditory* remains reserved
+for an explicit determination of its first formation.

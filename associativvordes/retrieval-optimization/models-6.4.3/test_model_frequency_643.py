@@ -22,10 +22,17 @@ class ModelProof(unittest.TestCase):
         r=json.loads((HERE/"english-gcide-attested-first-models-receipt.json").read_text())
         self.assertEqual(sha256(x).hexdigest(),r["output_sha256"])
         v={a["word"]:a for a in map(json.loads,x.splitlines())}
-        self.assertEqual((len(v),r["distinct_models"]),(20,19))
+        self.assertEqual((len(v),r["distinct_models"]),(31,27))
         self.assertEqual(v["extension"]["stable_model"],v["extensive"]["stable_model"])
         self.assertNotEqual(v["attention"]["stable_model"],v["intention"]["stable_model"])
         self.assertNotEqual(v["natural"]["stable_model"],v["nation"]["stable_model"])
+        self.assertEqual(v["natural"]["first_component"],"-tura")
+        self.assertEqual(v["alternation"]["stable_model"],v["alternate"]["stable_model"])
+        self.assertEqual(v["modulation"]["stable_model"],v["modulate"]["stable_model"])
+        self.assertEqual(v["sonority"]["stable_model"],v["sonorous"]["stable_model"])
+        self.assertNotIn("auditory",v)  # directly documented donor, competing first-formation analysis
+        self.assertNotIn("immortal",v)  # the lexical negative prefix is a separate model
+
         self.assertNotIn("model",v)  # archived English VERB; found historical route was for the noun
         self.assertNotIn("structure",v)
         self.assertTrue(all(not a["normative_membership_changed"] and not a["model_pool_closed"] for a in v.values()))
@@ -242,7 +249,7 @@ class ModelProof(unittest.TestCase):
         r=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
-        self.assertEqual(r["documentary_model_keys_examined"],224)
+        self.assertEqual(r["documentary_model_keys_examined"],229)
         self.assertEqual(r["positive_floor_groups"],154)
         self.assertGreaterEqual(r["bounded_out_scope_model_pairs"],151)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
@@ -485,7 +492,7 @@ class ModelProof(unittest.TestCase):
         a=json.loads((HERE/"cross-source-model-frontier-ranking-receipt.json").read_text())
         b=gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes())
         self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
-        self.assertEqual(a["models_screened"],224)
+        self.assertEqual(a["models_screened"],229)
         self.assertNotIn("archive_unique_external_competitor_open",a["state_counts"])
         self.assertEqual(a["state_counts"]["archive_unique_finite_outside_clear_global_inventory_open"],6)
         p={x["model"]:x for x in map(json.loads,b.splitlines())}

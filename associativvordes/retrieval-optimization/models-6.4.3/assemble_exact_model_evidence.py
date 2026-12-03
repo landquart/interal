@@ -223,6 +223,19 @@ def run(work,base,member):
           exact_frequency_scopes=[x["scope"] for x in data if x["frequency_F"] is not None],
           blockers=sorted(blockers),model_pool_closed=False,final_representative=None))
 
+    # A classical lexical pivot is an exact historical identity, not an ending
+    # label. Its earliest component cannot drift across lexical readings or
+    # borrowing languages. Keep evidence untouched and fail closed on conflicts.
+    pivot_components=defaultdict(set)
+    for record in out:
+        key=record["documented_model"]
+        if key and ":latin-pivot:" in key:
+            namespace,pivot=key.split(":latin-pivot:",1)
+            pivot_components[namespace.rsplit(":",1)[0],pivot].add(record["documented_first_component"])
+    if any(len(parts)>1 for parts in pivot_components.values()):
+        raise ValueError(("documented pivot has divergent first component",{
+            k:sorted(v) for k,v in pivot_components.items() if len(v)>1}))
+
     documented_groups=[]
     for id,scopes in sorted(model_groups.items()):
         records=[catalogue[k] for k in scopes]
