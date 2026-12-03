@@ -1,0 +1,344 @@
+{
+  "schema": "stage643-independent-editorial-formation-delta/1",
+  "parent_sha": "a48732d21f8672a83b7a01d1d48300644bdc2c67",
+  "triage_sha256": "481a7c9a017294233b3b4358902c59b45b3ca34b89c5d56bfea50c0e8bee6c11",
+  "source_capture": "2026-12-03; inspected rendered dictionary/grammar text; excerpts are not original HTML byte hashes",
+  "sources": {
+    "fragGrammar": {
+      "url": "https://dcc.dickinson.edu/grammar/latin/derivation-adjectives",
+      "locator": "Allen & Greenough §252",
+      "excerpt": "frag-ilis frail | frangere (FRAG) to break",
+      "analysis": "Explicitly identifies the root and adjectival formative -ilis."
+    },
+    "fragAdj": {
+      "url": "https://www.etymonline.com/word/fragile",
+      "locator": "fragile (adj.), origin",
+      "excerpt": "a back-formation from fragility, or else from French fragile",
+      "analysis": "Both paths reach Latin fragilis; brittle material sense is independently attested."
+    },
+    "fragNoun": {
+      "url": "https://www.etymonline.com/word/fragility",
+      "locator": "fragility (n.), origin",
+      "excerpt": "from Latin fragilitatem (nominative fragilitas)",
+      "analysis": "Latin fragilitas derives from fragilis; quality of being easily broken attested from late 15c."
+    },
+    "gratVerb": {
+      "url": "https://www.treccani.it/vocabolario/gratificare/",
+      "locator": "Vocabolario, etymology and senses 2–3",
+      "excerpt": "comp. di gratus «accetto, gradito» e tema di facĕre «fare»",
+      "analysis": "The reward and satisfaction senses belong to the same inherited compound."
+    },
+    "gratNoun": {
+      "url": "https://www.treccani.it/vocabolario/gratificazione/",
+      "locator": "Vocabolario, etymology and senses 1–2",
+      "excerpt": "dal lat. gratificatio -onis",
+      "analysis": "Noun of reward or satisfaction; reuses the established gratificari/gratificatio chain."
+    },
+    "ridAdj": {
+      "url": "https://www.etymonline.com/word/ridiculous",
+      "locator": "ridiculous (adj.), origin",
+      "excerpt": "from Latin ridiculus \"laughable, funny, absurd,\" from ridere \"to laugh\"",
+      "analysis": "The target adjective is explicitly documented; ridiculously is a later related adverb."
+    },
+    "ridNoun": {
+      "url": "https://www.etymonline.com/word/ridicule",
+      "locator": "ridicule (n.), origin",
+      "excerpt": "\"absurd thing, object of mockery or contempt;\"",
+      "analysis": "French substantivized ridicule or Latin ridiculum, both reach ridiculus, so earliest documented formation is shared."
+    },
+    "ridAdv": {
+      "url": "https://www.1828.mshaffer.com/d/word/ridiculously",
+      "locator": "Webster 1828, RIDIC'ULOUSLY, adv.",
+      "excerpt": "In a manner worthy of contemptuous merriment",
+      "analysis": "Independent historical witness to the archived adverbial reading; later -ly is subordinate."
+    },
+    "vivGrammar": {
+      "url": "https://pressbooks.bccampus.ca/greeklatinroots/chapter/%C2%A788-adjectives-from-the-present-base-ax-uus-ulus-idus/",
+      "locator": "§88, item 1, vivere row",
+      "excerpt": "vivere | “live” | vivax | vivacious, vivacity",
+      "analysis": "Explicitly identifies -ax and both English descendants."
+    },
+    "vivAdj": {
+      "url": "https://www.etymonline.com/word/vivacious",
+      "locator": "vivacious (adj.), origin",
+      "excerpt": "from Latin vivax (genitive vivacis) \"lively, vigorous,\" from vivere",
+      "analysis": "The lively, active sense is attested; English -ous is subsequent."
+    },
+    "vivNoun": {
+      "url": "https://www.etymonline.com/word/vivacity",
+      "locator": "vivacity (n.), origin",
+      "excerpt": "\"liveliness of manner or character,\"",
+      "analysis": "Exact Russian archive gloss живость corresponds to the documented later meaning. Latin vivacitas derives from vivax."
+    },
+    "magnAdj": {
+      "url": "https://www.etymonline.com/word/magnanimous",
+      "locator": "magnanimous (adj.), origin",
+      "excerpt": "from magnanimity + -ous, or else from Latin magnanimus",
+      "analysis": "Both alternatives reach the magnus + animus compound; the elevated and generous disposition matches великодушный."
+    },
+    "magnNoun": {
+      "url": "https://www.etymonline.com/word/magnanimity",
+      "locator": "magnanimity (n.), origin",
+      "excerpt": "from magnanimus \"having a great soul,\" from magnus \"great\"",
+      "analysis": "The source specifies animus as the other constituent and generosity of spirit as the French meaning."
+    },
+    "mortVerb": {
+      "url": "https://www.etymonline.com/word/mortify",
+      "locator": "mortify (v.), origin",
+      "excerpt": "Religious sense of \"subdue the flesh by abstinence and discipline\"",
+      "analysis": "Latin mortificare through mortificus, from mors/mortis and facere; first compound is unchanged."
+    },
+    "mortNoun": {
+      "url": "https://www.etymonline.com/word/mortification",
+      "locator": "mortification (n.), origin",
+      "excerpt": "from past-participle stem of mortificare",
+      "analysis": "Act of mortifying is attested in the historical religious sense; the later noun suffix is subordinate."
+    }
+  },
+  "records": [
+    {
+      "archive_id": "et11:membership:4491",
+      "family": "et11:family:frag",
+      "language": "en",
+      "word": "fragile",
+      "POS": "adj",
+      "archive_gloss": "Easily broken, not sturdy; of delicate material.",
+      "lexeme": "et11:lexeme:4491",
+      "sense": "et11:sense:4491",
+      "stable_model": "stage643:model:frag:en:latin-pivot:fragilis",
+      "first_component": "-ilis",
+      "source_keys": [
+        "fragGrammar",
+        "fragAdj"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:4496",
+      "family": "et11:family:frag",
+      "language": "en",
+      "word": "fragility",
+      "POS": "noun",
+      "archive_gloss": "The condition or quality of being fragile; brittleness; frangibility.",
+      "lexeme": "et11:lexeme:4496",
+      "sense": "et11:sense:4496",
+      "stable_model": "stage643:model:frag:en:latin-pivot:fragilis",
+      "first_component": "-ilis",
+      "source_keys": [
+        "fragGrammar",
+        "fragNoun"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:5230",
+      "family": "et11:family:grat",
+      "language": "it",
+      "word": "gratificare",
+      "POS": "verb",
+      "archive_gloss": "to gratify, reward",
+      "lexeme": "et11:lexeme:5230",
+      "sense": "et11:sense:5230",
+      "stable_model": "stage643:model:grat:it:latin-pivot:gratifico",
+      "first_component": "-fic-:lexical_compound",
+      "source_keys": [
+        "gratVerb"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:5232",
+      "family": "et11:family:grat",
+      "language": "it",
+      "word": "gratificazione",
+      "POS": "noun",
+      "archive_gloss": "gratification",
+      "lexeme": "et11:lexeme:5232",
+      "sense": "et11:sense:5232",
+      "stable_model": "stage643:model:grat:it:latin-pivot:gratifico",
+      "first_component": "-fic-:lexical_compound",
+      "source_keys": [
+        "gratVerb",
+        "gratNoun"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:10023",
+      "family": "et11:family:rid",
+      "language": "en",
+      "word": "ridicule",
+      "POS": "noun",
+      "archive_gloss": "An object of sport or laughter; a laughing stock.",
+      "lexeme": "et11:lexeme:10023",
+      "sense": "et11:sense:10023",
+      "stable_model": "stage643:model:rid:en:latin-pivot:ridiculus",
+      "first_component": "ridiculus_deverbal_adjective",
+      "source_keys": [
+        "ridNoun",
+        "ridAdj"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:10024",
+      "family": "et11:family:rid",
+      "language": "en",
+      "word": "ridiculous",
+      "POS": "adj",
+      "archive_gloss": "Deserving of ridicule; foolish, absurd.",
+      "lexeme": "et11:lexeme:10024",
+      "sense": "et11:sense:10024",
+      "stable_model": "stage643:model:rid:en:latin-pivot:ridiculus",
+      "first_component": "ridiculus_deverbal_adjective",
+      "source_keys": [
+        "ridAdj"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:10028",
+      "family": "et11:family:rid",
+      "language": "en",
+      "word": "ridiculously",
+      "POS": "adv",
+      "archive_gloss": "In a ridiculous manner. In a way that is funny, embarrassing or extremely implausible.",
+      "lexeme": "et11:lexeme:10028",
+      "sense": "et11:sense:10028",
+      "stable_model": "stage643:model:rid:en:latin-pivot:ridiculus",
+      "first_component": "ridiculus_deverbal_adjective",
+      "source_keys": [
+        "ridAdv",
+        "ridAdj"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:12605",
+      "family": "et11:family:viv",
+      "language": "en",
+      "word": "vivacious",
+      "POS": "adj",
+      "archive_gloss": "Lively and animated; full of life and energy.",
+      "lexeme": "et11:lexeme:12605",
+      "sense": "et11:sense:12605",
+      "stable_model": "stage643:model:viv:en:latin-pivot:vivax",
+      "first_component": "-ax",
+      "source_keys": [
+        "vivGrammar",
+        "vivAdj"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:12606",
+      "family": "et11:family:viv",
+      "language": "en",
+      "word": "vivacity",
+      "POS": "noun",
+      "archive_gloss": "живость",
+      "lexeme": "et11:lexeme:12606",
+      "sense": "et11:sense:12606",
+      "stable_model": "stage643:model:viv:en:latin-pivot:vivax",
+      "first_component": "-ax",
+      "source_keys": [
+        "vivGrammar",
+        "vivNoun"
+      ],
+      "external_gloss_bridge": true,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:1790",
+      "family": "et11:family:anim",
+      "language": "en",
+      "word": "magnanimous",
+      "POS": "adj",
+      "archive_gloss": "великодушный",
+      "lexeme": "et11:lexeme:1790",
+      "sense": "et11:sense:1790",
+      "stable_model": "stage643:model:anim:en:latin-pivot:magnanimus",
+      "first_component": "magn-:lexical_compound",
+      "source_keys": [
+        "magnAdj",
+        "magnNoun"
+      ],
+      "external_gloss_bridge": true,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:1791",
+      "family": "et11:family:anim",
+      "language": "en",
+      "word": "magnanimity",
+      "POS": "noun",
+      "archive_gloss": "The quality of being magnanimous; kindness of nature; generosity.",
+      "lexeme": "et11:lexeme:1791",
+      "sense": "et11:sense:1791",
+      "stable_model": "stage643:model:anim:en:latin-pivot:magnanimus",
+      "first_component": "magn-:lexical_compound",
+      "source_keys": [
+        "magnNoun"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:907",
+      "family": "et11:family:mor",
+      "language": "en",
+      "word": "mortify",
+      "POS": "verb",
+      "archive_gloss": "To discipline (one's body, appetites etc.) by suppressing desires; to practise abstinence on.",
+      "lexeme": "et11:lexeme:907",
+      "sense": "et11:sense:907",
+      "stable_model": "stage643:model:mor:en:latin-pivot:mortifico",
+      "first_component": "-fic-:lexical_compound",
+      "source_keys": [
+        "mortVerb"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:916",
+      "family": "et11:family:mor",
+      "language": "en",
+      "word": "mortification",
+      "POS": "noun",
+      "archive_gloss": "The act of mortifying.",
+      "lexeme": "et11:lexeme:916",
+      "sense": "et11:sense:916",
+      "stable_model": "stage643:model:mor:en:latin-pivot:mortifico",
+      "first_component": "-fic-:lexical_compound",
+      "source_keys": [
+        "mortVerb",
+        "mortNoun"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    }
+  ],
+  "note": "For ridiculus the named historical adjective is the stable first-formation anchor; no unsupported exact segmentation of its debated suffix is asserted."
+}
