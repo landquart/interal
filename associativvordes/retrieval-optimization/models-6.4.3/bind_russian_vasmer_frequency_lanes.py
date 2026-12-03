@@ -15,11 +15,19 @@ def load(w,p,r,field):
     if sha256(b).hexdigest()!=json.loads((w/r).read_text())[field]:raise ValueError("locked source evidence changed")
     return list(map(json.loads,b.splitlines()))
 CURRENT_RU_PIN="86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e"
-def run(w,base,repo,native=None,prefix=False):
+def run(w,base,repo,native=None,prefix=False,contact_history=False,scrib_history=False):
     if digest(base)!=BASE_LOCK:raise ValueError("changed lexical archive")
     key="known-classical-prefix-direct-archived-scopes" if prefix else "russian-vasmer-classical-formation-chains"
     output="russian-strict-prefix-original-frequency-profiles" if prefix else "russian-vasmer-classical-frequency-profiles"
     receipt="russian-strict-prefix-original-frequency-profiles-receipt" if prefix else "russian-vasmer-classical-frequency-receipt"
+    if contact_history:
+        key="contactus-contagio-shared-first-history"
+        output="russian-contact-lineage-original-frequencies"
+        receipt=output+"-receipt"
+    if scrib_history:
+        key="scrib-explicit-prefix-recipient-histories"
+        output="russian-scrib-explicit-prefix-original-frequencies"
+        receipt=output+"-receipt"
     hist=[r for r in load(w,key+".jsonl.gz",key+"-receipt.json","output_sha256") if r["language"]=="ru"]
     raw=load(w,"sharoff-ru-pos-scope-observations.jsonl.gz","sharoff-ru-pos-receipt.json","sha256_decompressed_jsonl")
     pos={(r["archive_id"],r["approved_source_id"]):r for r in raw}
@@ -85,4 +93,6 @@ if __name__=="__main__":
     for x in ("work","base","repo"):p.add_argument("--"+x,type=Path,required=True)
     p.add_argument("--native",type=Path)
     p.add_argument("--prefix",action="store_true")
-    t=p.parse_args();run(t.work,t.base,t.repo,t.native,t.prefix)
+    p.add_argument("--contact-history",action="store_true")
+    p.add_argument("--scrib-history",action="store_true")
+    t=p.parse_args();run(t.work,t.base,t.repo,t.native,t.prefix,t.contact_history,t.scrib_history)
