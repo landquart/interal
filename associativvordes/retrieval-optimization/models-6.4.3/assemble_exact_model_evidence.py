@@ -506,7 +506,8 @@ def run(work,base,member):
             forms[i].append(dict(lane=historic_name,component=x["first_component"],
                  stable_model=x["stable_model"],source=x["reference"],explanation=x["historical_pivot"]["explanation"] if "historical_pivot" in x else x["decision_reason"]))
     from verify_independent_editorial_formation_delta import bind_into_assembly
-    bind_into_assembly(work,archive,development_slots,confirmed,prior_work,owner,forms)
+    if (work/"stage643-independent-editorial-formation-delta-20261203.json").exists():
+        bind_into_assembly(work,archive,development_slots,confirmed,prior_work,owner,forms)
     for nm,(f,w,c,reference,explanation) in EN_CONTROLS.items():
         i="et11:membership:"+nm; a=archive[i]
         if (a["family"],a["language"],a["word"])!=("et11:family:"+f,"en",w):raise ValueError("documentary control drift")

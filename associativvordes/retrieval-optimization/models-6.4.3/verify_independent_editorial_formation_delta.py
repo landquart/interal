@@ -9,7 +9,7 @@ from inventory_stage643_exact_remaining_work import locked
 from inventory_model_frequency_scopes import dump
 
 LABEL="stage643-independent-editorial-formation-delta-20261203"
-TRIAGE="stage643-earliest-formation-blocker-source-triage"
+TRIAGE="stage643-editorial-baseline-source-triage-20261203"
 ACTIVE={"exact_confirmed_archive_scope","prior_owner_working_scope","owner_accepted"}
 
 def load_packet(work):
