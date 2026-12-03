@@ -1,0 +1,180 @@
+{
+  "schema": "stage643-baseline-proposal-frequency-screen/1",
+  "source_rank_sha256": "e40aedb0bf5a93065ce16ac7902d84f0312c0a2be08245be6a3192d5f947425e",
+  "base_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+  "frequency_db_sha256": "17272a2d7e0790ab8e32fe851ff012e162ab1f436ad17e4eea576f6b90c805c4",
+  "proposal_rows": 15587,
+  "unique_spelling_profiles": 15532,
+  "counts": {
+    "alias_or_case_or_diacritic_needs_review": 1056,
+    "not_eliminated_by_spelling_frequency": 8901,
+    "strict_spelling_ceiling_below_floor": 5574,
+    "incumbent_spelling_not_compared": 11,
+    "possible_transliteration_needs_review": 45
+  },
+  "rows_sha256": "c3cc7464a46315d502a274a443031fa896b92a2eb6716e3797e696634a919012",
+  "seconds": 4.753733284000191,
+  "scope": "all recovered baseline proposals for the 12 finite leaders, not complete source universe",
+  "membership_changes": 0,
+  "model_assignments": 0,
+  "final_representatives": 0,
+  "production_changed": false,
+  "independent_test_used": false,
+  "models": [
+    {
+      "model": "stage643:model:aud:es:latin-pivot:auditio",
+      "leader": "audición",
+      "verified_floor": 19.11716006676182,
+      "proposal_rows": 1072,
+      "counts": {
+        "strict_spelling_ceiling_below_floor": 105,
+        "not_eliminated_by_spelling_frequency": 818,
+        "alias_or_case_or_diacritic_needs_review": 148,
+        "incumbent_spelling_not_compared": 1
+      },
+      "final_representative": null
+    },
+    {
+      "model": "stage643:model:aud:it:latin-pivot:auditio",
+      "leader": "audizione",
+      "verified_floor": 30.72016257383991,
+      "proposal_rows": 1181,
+      "counts": {
+        "strict_spelling_ceiling_below_floor": 189,
+        "not_eliminated_by_spelling_frequency": 944,
+        "alias_or_case_or_diacritic_needs_review": 47,
+        "incumbent_spelling_not_compared": 1
+      },
+      "final_representative": null
+    },
+    {
+      "model": "stage643:model:dent:it:native-suffix:profession:-ista",
+      "leader": "dentista",
+      "verified_floor": 11.419056846865846,
+      "proposal_rows": 434,
+      "counts": {
+        "strict_spelling_ceiling_below_floor": 58,
+        "not_eliminated_by_spelling_frequency": 356,
+        "alias_or_case_or_diacritic_needs_review": 19,
+        "incumbent_spelling_not_compared": 1
+      },
+      "final_representative": null
+    },
+    {
+      "model": "stage643:model:dorm:de:latin-pivot:dormitorius",
+      "leader": "Dormitorium",
+      "verified_floor": 0.30239634592801723,
+      "proposal_rows": 66,
+      "counts": {
+        "not_eliminated_by_spelling_frequency": 32,
+        "alias_or_case_or_diacritic_needs_review": 33,
+        "incumbent_spelling_not_compared": 1
+      },
+      "final_representative": null
+    },
+    {
+      "model": "stage643:model:form:ru:prefix:direction:in",
+      "leader": "информация",
+      "verified_floor": 81.79465458224814,
+      "proposal_rows": 3260,
+      "counts": {
+        "strict_spelling_ceiling_below_floor": 1746,
+        "not_eliminated_by_spelling_frequency": 1438,
+        "alias_or_case_or_diacritic_needs_review": 57,
+        "incumbent_spelling_not_compared": 1,
+        "possible_transliteration_needs_review": 18
+      },
+      "final_representative": null
+    },
+    {
+      "model": "stage643:model:mod:ru:latin-pivot:modulus",
+      "leader": "модель",
+      "verified_floor": 74.00543962811265,
+      "proposal_rows": 1880,
+      "counts": {
+        "strict_spelling_ceiling_below_floor": 1120,
+        "not_eliminated_by_spelling_frequency": 689,
+        "alias_or_case_or_diacritic_needs_review": 43,
+        "incumbent_spelling_not_compared": 1,
+        "possible_transliteration_needs_review": 27
+      },
+      "final_representative": null
+    },
+    {
+      "model": "stage643:model:nasc:fr:prefix:between:inter",
+      "leader": "international",
+      "verified_floor": 49.74076517643216,
+      "proposal_rows": 1467,
+      "counts": {
+        "strict_spelling_ceiling_below_floor": 381,
+        "not_eliminated_by_spelling_frequency": 923,
+        "alias_or_case_or_diacritic_needs_review": 162,
+        "incumbent_spelling_not_compared": 1
+      },
+      "final_representative": null
+    },
+    {
+      "model": "stage643:model:san:fr:latin-pivot:sanitas",
+      "leader": "santé",
+      "verified_floor": 47.24084035481639,
+      "proposal_rows": 4396,
+      "counts": {
+        "strict_spelling_ceiling_below_floor": 891,
+        "not_eliminated_by_spelling_frequency": 3122,
+        "alias_or_case_or_diacritic_needs_review": 382,
+        "incumbent_spelling_not_compared": 1
+      },
+      "final_representative": null
+    },
+    {
+      "model": "stage643:model:strig:it:prefix:together:con",
+      "leader": "costringere",
+      "verified_floor": 40.65830461135386,
+      "proposal_rows": 20,
+      "counts": {
+        "strict_spelling_ceiling_below_floor": 6,
+        "not_eliminated_by_spelling_frequency": 14
+      },
+      "final_representative": null
+    },
+    {
+      "model": "stage643:model:struct:fr:prefix:direction:in",
+      "leader": "instruction",
+      "verified_floor": 38.18634537596492,
+      "proposal_rows": 211,
+      "counts": {
+        "strict_spelling_ceiling_below_floor": 49,
+        "not_eliminated_by_spelling_frequency": 147,
+        "alias_or_case_or_diacritic_needs_review": 14,
+        "incumbent_spelling_not_compared": 1
+      },
+      "final_representative": null
+    },
+    {
+      "model": "stage643:model:struct:it:prefix:direction:in",
+      "leader": "istruzione",
+      "verified_floor": 45.26331424481009,
+      "proposal_rows": 185,
+      "counts": {
+        "strict_spelling_ceiling_below_floor": 59,
+        "not_eliminated_by_spelling_frequency": 120,
+        "alias_or_case_or_diacritic_needs_review": 5,
+        "incumbent_spelling_not_compared": 1
+      },
+      "final_representative": null
+    },
+    {
+      "model": "stage643:model:val:es:latin-pivot:ualor",
+      "leader": "valor",
+      "verified_floor": 73.61668433962988,
+      "proposal_rows": 1415,
+      "counts": {
+        "strict_spelling_ceiling_below_floor": 970,
+        "not_eliminated_by_spelling_frequency": 298,
+        "alias_or_case_or_diacritic_needs_review": 146,
+        "incumbent_spelling_not_compared": 1
+      },
+      "final_representative": null
+    }
+  ]
+}

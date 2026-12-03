@@ -21,7 +21,7 @@ jobs:
         run: |
           python -m unittest -v test_model_frequency_643 test_screen_new_membership_packet
           python audit_stage643_parallel_checkpoint.py
-          python -m unittest -v test_independent_editorial_formation_delta
+          python -m unittest -v test_independent_editorial_formation_delta test_baseline_proposal_frequency_screen
           python verify_independent_editorial_formation_delta.py
   npm:
     runs-on: ubuntu-latest
