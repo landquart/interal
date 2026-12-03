@@ -1,0 +1,33 @@
+{
+  "schema": "stage643-recovery-pass/1",
+  "parent_sha": "d4a2c7edb75641553cd06e2848ed49d0e020fea8",
+  "archive_coverage": {
+    "recovered_exact_article_loci": 561,
+    "pending_scopes_with_article": 454,
+    "groups_with_all_remaining_articles": 191,
+    "groups_with_partial_remaining_articles": 155,
+    "source_artifact_sha256": "ad1fb73f66731ef856ef670053880d540dd87089e86d47c99c44b91f1766e5f5"
+  },
+  "formation": {
+    "additional_documented_proposals": 24,
+    "cumulative_editorial_proposals": 52,
+    "cumulative_documented_pending_groups": 25,
+    "previous_documented_pending_groups": 18,
+    "unique_editorial_models": 32,
+    "fully_reassembled": false
+  },
+  "frequency": {
+    "profiles": 914,
+    "sources": 23,
+    "source_rows": 8250110,
+    "retained_raw_rows": 1638,
+    "prior_profile_matches_checked": 19,
+    "prior_profile_differences": 0,
+    "seconds": 24.147031591000086,
+    "new_strict_eliminations_observed": 0,
+    "artifact_sha256": "694a1bc3a91d65b65494ec4c23f2016635c3c45d60d52a84f5f62e96de5aa90c"
+  },
+  "production_changed": false,
+  "independent_test_used_for_training": false,
+  "blocker": "Exact frozen experimental-evidence.sqlite and original source inputs unavailable; no full assembly or final representative closure asserted."
+}
