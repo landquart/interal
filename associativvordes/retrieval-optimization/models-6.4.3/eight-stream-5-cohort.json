@@ -1,0 +1,605 @@
+{
+  "archival_blocker_input_sha256": "8ccbdedfd0ba4180698ee0313d412c898ea01bdd089155733cba454f95527c60",
+  "archival_pools_losing_first_formation_blocker_tentative": 5,
+  "automatic_membership_changes": false,
+  "base_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+  "frequency_changed": false,
+  "global_inventory_certified": false,
+  "new_model_documentations": 12,
+  "parent_sha": "22f6ca9f42f0aa767d9aa996abe39d841bfc007f",
+  "production_changed": false,
+  "records": [
+    {
+      "POS": "adj",
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Unambiguously audit-relational adjective in the locked slot, directly derived from аудитор + -ский. Existing audited Latin audītor branch settles the first step; -ский is downstream.",
+      "development_only": true,
+      "documented_first_component": "-tor",
+      "documented_model": "stage643:model:aud:ru:latin-pivot:auditor",
+      "donor_scope": "et11:membership:723",
+      "family": "et11:family:aud",
+      "frequency_F": null,
+      "frequency_transferred": false,
+      "gloss": "audit",
+      "historical_sources": [
+        {
+          "url": "https://gramota.ru/meta/audit"
+        }
+      ],
+      "language": "ru",
+      "lexeme": "et11:lexeme:725",
+      "membership_changed": false,
+      "old_model": "et11:model:4ee4c96627179c60d821f442d98edabf4968aee213bdde8be68a87bc9a663d30",
+      "role": "member",
+      "scope": "et11:membership:725",
+      "sense": "et11:sense:725",
+      "source_capture": {
+        "POS": "adj",
+        "archive": "ru.gz",
+        "archive_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "dictionary_url": "https://en.wiktionary.org/wiki/аудиторский#Russian",
+        "edition": "ru",
+        "entry": "ru.gz",
+        "etymology": "ауди́тор (audítor) + -ский (-skij)",
+        "glosses": [
+          "audit"
+        ],
+        "line": 233646,
+        "original_line": 233646,
+        "raw_sha256": "71f52d38d126c32f83a4272bb5960fcd03854d28a08e0c922fabca91e963151b",
+        "record_sha256": "71f52d38d126c32f83a4272bb5960fcd03854d28a08e0c922fabca91e963151b",
+        "slot": 0
+      },
+      "source_status": "confirmed",
+      "spelling_upper_F": 25.63220514088345,
+      "word": "аудиторский"
+    },
+    {
+      "POS": "noun",
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Matched noun explicitly borrowed from Latin procurator, cited by Lewis & Short as an agent noun on procuro. The independently documented pro- + curo precedes the agentive ending.",
+      "development_only": true,
+      "documented_first_component": "pro-",
+      "documented_model": "stage643:model:cur:ru:prefix:forward:pro",
+      "donor_scope": null,
+      "family": "et11:family:cur",
+      "frequency_F": null,
+      "frequency_transferred": false,
+      "gloss": "procurator",
+      "historical_sources": [
+        {
+          "url": "https://cld.bbaw.de/lemma/lat/procurator"
+        },
+        {
+          "url": "https://thrax.mpiwg-berlin.mpg.de/mpiwg-mpdl-cms-web/lt/GetDictionaryEntries?dictionary=ls&inputType=lemma&language=lat&outputFormat=html&outputType=dictFull&query=procuro"
+        }
+      ],
+      "language": "ru",
+      "lexeme": "et11:lexeme:3392",
+      "membership_changed": false,
+      "old_model": "et11:model:284f4d1b5a1401dbbbc20c2c0f64f016b66047f4b0085e16c540324a08516e49",
+      "role": "member",
+      "scope": "et11:membership:3392",
+      "sense": "et11:sense:3392",
+      "source_capture": {
+        "POS": "noun",
+        "archive": "ru.gz",
+        "archive_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "dictionary_url": "https://en.wiktionary.org/wiki/прокуратор#Russian",
+        "edition": "ru",
+        "entry": "ru.gz",
+        "etymology": "Borrowed from Latin prōcūrātor.",
+        "glosses": [
+          "procurator"
+        ],
+        "line": 406817,
+        "original_line": 406817,
+        "raw_sha256": "3669e244f9fe2d1b9e252e27ceeef01ac9161ceb9efe24f58f443c8633022a71",
+        "record_sha256": "3669e244f9fe2d1b9e252e27ceeef01ac9161ceb9efe24f58f443c8633022a71",
+        "slot": 0
+      },
+      "source_status": "confirmed",
+      "spelling_upper_F": 9.085902662416258,
+      "word": "прокуратор"
+    },
+    {
+      "POS": "noun",
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Exact dentist noun explicitly borrowed from French dentiste, analyzed by TLFi as dent + -iste. The first lexical derivative is the French professional formation, not Russian orthographic endings.",
+      "development_only": true,
+      "documented_first_component": "-iste:professional_suffix",
+      "documented_model": "stage643:model:dent:ru:french-pivot:dentiste",
+      "donor_scope": null,
+      "family": "et11:family:dent",
+      "frequency_F": null,
+      "frequency_transferred": false,
+      "gloss": "dentist",
+      "historical_sources": [
+        {
+          "url": "https://www.cnrtl.fr/etymologie/dentiste"
+        }
+      ],
+      "language": "ru",
+      "lexeme": "et11:lexeme:3582",
+      "membership_changed": false,
+      "old_model": "et11:model:0d68f16b8ad3fd979d463c1341c6052c9ac73c131992718bd8476eed44ede6c1",
+      "role": "representative",
+      "scope": "et11:membership:3582",
+      "sense": "et11:sense:3582",
+      "source_capture": {
+        "POS": "noun",
+        "archive": "ru.gz",
+        "archive_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "dictionary_url": "https://en.wiktionary.org/wiki/дантист#Russian",
+        "edition": "ru",
+        "entry": "ru.gz",
+        "etymology": "Borrowed from French dentiste.",
+        "glosses": [
+          "dentist"
+        ],
+        "line": 7646,
+        "original_line": 7646,
+        "raw_sha256": "0fb23ba02f255136b7ecee50955836708e949454c09fa88be1eec174e49a5efe",
+        "record_sha256": "0fb23ba02f255136b7ecee50955836708e949454c09fa88be1eec174e49a5efe",
+        "slot": 0
+      },
+      "source_status": "confirmed",
+      "spelling_upper_F": 24.72716954238687,
+      "word": "дантист"
+    },
+    {
+      "POS": "noun",
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Russian race-ending noun comes from English finish; English noun rests on the verb from Old French finir. TLFi establishes finir from Latin finire derived from finis. Verbalization in Latin predates subsequent English noun conversion.",
+      "development_only": true,
+      "documented_first_component": "-ire",
+      "documented_model": "stage643:model:fin:ru:latin-pivot:finire",
+      "donor_scope": null,
+      "family": "et11:family:fin",
+      "frequency_F": null,
+      "frequency_transferred": false,
+      "gloss": "finish (end of race, etc.)",
+      "historical_sources": [
+        {
+          "url": "https://www.cnrtl.fr/etymologie/finir"
+        },
+        {
+          "url": "https://www.ahdictionary.com/word/search.html?q=finish"
+        }
+      ],
+      "language": "ru",
+      "lexeme": "et11:lexeme:4270",
+      "membership_changed": false,
+      "old_model": "et11:model:774a024ff231adc9a81efb7a21bbe084faf95e1ec03bce4478841f895e093309",
+      "role": "representative",
+      "scope": "et11:membership:4270",
+      "sense": "et11:sense:4270",
+      "source_capture": {
+        "POS": "noun",
+        "archive": "ru.gz",
+        "archive_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "dictionary_url": "https://en.wiktionary.org/wiki/финиш#Russian",
+        "edition": "ru",
+        "entry": "ru.gz",
+        "etymology": "Etymology tree\nLatin fīnis\nProto-Indo-European *-yétider.\nLatin -iō\nLatin fīniō\nOld French finirbor.\nMiddle English finishen\nEnglish finishbor.\nRussian фи́ниш\nBorrowed from English finish.",
+        "glosses": [
+          "finish (end of race, etc.)"
+        ],
+        "line": 10674,
+        "original_line": 10674,
+        "raw_sha256": "14a872c7a05da01be85fe569522ddb58b6eebe35d65f50ac1a8dd178a318c8f2",
+        "record_sha256": "14a872c7a05da01be85fe569522ddb58b6eebe35d65f50ac1a8dd178a318c8f2",
+        "slot": 0
+      },
+      "source_status": "confirmed",
+      "spelling_upper_F": 36.6442934819404,
+      "word": "финиш"
+    },
+    {
+      "POS": "noun",
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Exact Russian linguistic noun, not an adjective; its documentary article explicitly gives Greek ὁμόφωνος with ὁμός and φωνή. The unrelated homographs and alternative POS are not included. ATILF independently records the same Greek formative path for the parallel linguistic noun.",
+      "development_only": true,
+      "documented_first_component": "φωνή:lexical_compound",
+      "documented_model": "stage643:model:homo:ru:greek-pivot:homophonos",
+      "donor_scope": null,
+      "family": "et11:family:homo",
+      "frequency_F": null,
+      "frequency_transferred": false,
+      "gloss": "homophone (words with the same pronunciation)",
+      "historical_sources": [
+        {
+          "url": "https://www.cnrtl.fr/etymologie/homophone"
+        }
+      ],
+      "language": "ru",
+      "lexeme": "et11:lexeme:5434",
+      "membership_changed": false,
+      "old_model": "et11:model:4a3fc43678775d9075aca2f916eb328dcc0e9a20f5c05ee9f440f91872ac785f",
+      "role": "representative",
+      "scope": "et11:membership:5434",
+      "sense": "et11:sense:5434",
+      "source_capture": {
+        "POS": "noun",
+        "archive": "ru.gz",
+        "archive_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "dictionary_url": "https://en.wiktionary.org/wiki/омофон#Russian",
+        "edition": "ru",
+        "entry": "ru.gz",
+        "etymology": "Borrowed from Ancient Greek ὁμόφωνος (homóphōnos), from ὁμός (homós, “same”) + φωνή (phōnḗ, “sound”).",
+        "glosses": [
+          "homophone (words with the same pronunciation)"
+        ],
+        "line": 13880,
+        "original_line": 13880,
+        "raw_sha256": "7e279e6094a8f696808349fbaafd8920e48a77cbea74a68b044556e1aa5eba84",
+        "record_sha256": "7e279e6094a8f696808349fbaafd8920e48a77cbea74a68b044556e1aa5eba84",
+        "slot": 0
+      },
+      "source_status": "confirmed",
+      "spelling_upper_F": 34.06144715820621,
+      "word": "омофон"
+    },
+    {
+      "POS": "noun",
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Modern noun from French collaboration. The medieval direct-noun path and documented modern French verb-derived path both converge on Late Latin col-laborare, the first assimilated con- plus labor branch. No archived gloss is broadened or reassigned.",
+      "development_only": true,
+      "documented_first_component": "con-",
+      "documented_model": "stage643:model:labor:ru:prefix:together:con",
+      "donor_scope": null,
+      "family": "et11:family:labor",
+      "frequency_F": null,
+      "frequency_transferred": false,
+      "gloss": "collaboration",
+      "historical_sources": [
+        {
+          "url": "https://www.cnrtl.fr/etymologie/collaboration"
+        },
+        {
+          "url": "https://www.cnrtl.fr/etymologie/collaborer"
+        }
+      ],
+      "language": "ru",
+      "lexeme": "et11:lexeme:5857",
+      "membership_changed": false,
+      "old_model": "et11:model:f73b5067a55412c7d485c6497ddbf75683a5be20d408dbd5611ce2e1d04c9295",
+      "role": "representative",
+      "scope": "et11:membership:5857",
+      "sense": "et11:sense:5857",
+      "source_capture": {
+        "POS": "noun",
+        "archive": "ru.gz",
+        "archive_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "dictionary_url": "https://en.wiktionary.org/wiki/коллаборация#Russian",
+        "edition": "ru",
+        "entry": "ru.gz",
+        "etymology": "Borrowed from French collaboration.",
+        "glosses": [
+          "collaboration"
+        ],
+        "line": 427680,
+        "original_line": 427680,
+        "raw_sha256": "b16f672f0fbc6c21027010f7b8344a882f541849f7960f8ee28f0d343035d174",
+        "record_sha256": "b16f672f0fbc6c21027010f7b8344a882f541849f7960f8ee28f0d343035d174",
+        "slot": 0
+      },
+      "source_status": "confirmed",
+      "spelling_upper_F": 34.72780181408713,
+      "word": "коллаборация"
+    },
+    {
+      "POS": "verb",
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Russian dictionary explicitly derives the verb from модель; locked verb reading concerns construction of a model, not the unrelated mould reading. French modèle and Italian modello preserve Latin modulus; Russian -ировать is downstream.",
+      "development_only": true,
+      "documented_first_component": "-ulus",
+      "documented_model": "stage643:model:mod:ru:latin-pivot:modulus",
+      "donor_scope": "et11:membership:7687",
+      "family": "et11:family:mod",
+      "frequency_F": null,
+      "frequency_transferred": false,
+      "gloss": "to model, to design, to fashion, to shape",
+      "historical_sources": [
+        {
+          "url": "https://www.cnrtl.fr/etymologie/mod%C3%A8le"
+        }
+      ],
+      "language": "ru",
+      "lexeme": "et11:lexeme:7695",
+      "membership_changed": false,
+      "old_model": "et11:model:9484472325d98da083cbba863e517c49aeeb50188b12a56766f12a1a394c1fd3",
+      "role": "member",
+      "scope": "et11:membership:7695",
+      "sense": "et11:sense:7695",
+      "source_capture": {
+        "POS": "verb",
+        "archive": "ru.gz",
+        "archive_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "dictionary_url": "https://en.wiktionary.org/wiki/моделировать#Russian",
+        "edition": "ru",
+        "entry": "ru.gz",
+        "etymology": "моде́ль (modɛ́lʹ) + -и́ровать (-írovatʹ)",
+        "glosses": [
+          "to model, to design, to fashion, to shape"
+        ],
+        "line": 232288,
+        "original_line": 232288,
+        "raw_sha256": "6f423057796c86d3a2012e0988160997a039daffaf1de3acfe66d7056e532cde",
+        "record_sha256": "6f423057796c86d3a2012e0988160997a039daffaf1de3acfe66d7056e532cde",
+        "slot": 0
+      },
+      "source_status": "confirmed",
+      "spelling_upper_F": 18.973683134065475,
+      "word": "моделировать"
+    },
+    {
+      "POS": "noun",
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Only the scientist sense, not the artistic sense. Russian source gives French naturaliste; Académie derives that head from Latin naturalis, which continues the independently documented natura pivot.",
+      "development_only": true,
+      "documented_first_component": "-tura",
+      "documented_model": "stage643:model:nasc:ru:latin-pivot:natura",
+      "donor_scope": "et11:membership:8006",
+      "family": "et11:family:nasc",
+      "frequency_F": null,
+      "frequency_transferred": false,
+      "gloss": "naturalist (natural scientist, one who studies nature)",
+      "historical_sources": [
+        {
+          "url": "https://www.dictionnaire-academie.fr/article/A9N0130"
+        },
+        {
+          "url": "https://www.cnrtl.fr/etymologie/nature"
+        }
+      ],
+      "language": "ru",
+      "lexeme": "et11:lexeme:8019",
+      "membership_changed": false,
+      "old_model": "et11:model:1d6a44a4bb5841f615c75ae014824029bbe4300924e66d8e2d8c6534d791f678",
+      "role": "member",
+      "scope": "et11:membership:8019",
+      "sense": "et11:sense:8019",
+      "source_capture": {
+        "POS": "noun",
+        "archive": "ru.gz",
+        "archive_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "dictionary_url": "https://en.wiktionary.org/wiki/натуралист#Russian",
+        "edition": "ru",
+        "entry": "ru.gz",
+        "etymology": "Ultimately borrowed from French naturaliste.",
+        "glosses": [
+          "naturalist (natural scientist, one who studies nature)"
+        ],
+        "line": 354484,
+        "original_line": 354484,
+        "raw_sha256": "48ab5e1f4b3076c326c90ce7466163ed9ac44ac014fbfc468272013638527bf0",
+        "record_sha256": "48ab5e1f4b3076c326c90ce7466163ed9ac44ac014fbfc468272013638527bf0",
+        "slot": 1
+      },
+      "source_status": "confirmed",
+      "spelling_upper_F": 14.316532672864685,
+      "word": "натуралист"
+    },
+    {
+      "POS": "noun",
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "French opposition is the explicit donor of the matched noun; the established French path passes through Latin oppositio and ob-ponere, with assimilated ob-. The source supports the shared model across meanings of this borrowed lexeme, without allocating any sense frequency.",
+      "development_only": true,
+      "documented_first_component": "ob-",
+      "documented_model": "stage643:model:pon:ru:prefix:against:ob",
+      "donor_scope": "et11:membership:9174",
+      "family": "et11:family:pon",
+      "frequency_F": null,
+      "frequency_transferred": false,
+      "gloss": "opposition",
+      "historical_sources": [
+        {
+          "url": "https://www.cnrtl.fr/etymologie/opposition"
+        },
+        {
+          "url": "https://cld.bbaw.de/lemma/lat/oppono"
+        }
+      ],
+      "language": "ru",
+      "lexeme": "et11:lexeme:9226",
+      "membership_changed": false,
+      "old_model": "et11:model:bcc0048b58efb8d958d5d880d5e8d38f5e051a691e7b9b5dcb625b6b713e7aeb",
+      "role": "representative",
+      "scope": "et11:membership:9226",
+      "sense": "et11:sense:9226",
+      "source_capture": {
+        "POS": "noun",
+        "archive": "ru.gz",
+        "archive_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "dictionary_url": "https://en.wiktionary.org/wiki/оппозиция#Russian",
+        "edition": "ru",
+        "entry": "ru.gz",
+        "etymology": "Borrowed from French opposition.",
+        "glosses": [
+          "opposition"
+        ],
+        "line": 11598,
+        "original_line": 11598,
+        "raw_sha256": "a4336c61b276cbfe990ed21c1c05cbe6136235805e9b94252d00885a8846b653",
+        "record_sha256": "a4336c61b276cbfe990ed21c1c05cbe6136235805e9b94252d00885a8846b653",
+        "slot": 0
+      },
+      "source_status": "confirmed",
+      "spelling_upper_F": 48.281556490220865,
+      "word": "оппозиция"
+    },
+    {
+      "POS": "noun",
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Gramota independently identifies the same continuation noun borrowed from English sequel. AHD documents that exact literary/cinematic reading and the chain through French sequelle to Latin sequēla from sequī. The lexical action/result noun is the formative pivot, not the later adaptation.",
+      "development_only": true,
+      "documented_first_component": "-ela",
+      "documented_model": "stage643:model:sequ:ru:latin-pivot:sequela",
+      "donor_scope": null,
+      "family": "et11:family:sequ",
+      "frequency_F": null,
+      "frequency_transferred": false,
+      "gloss": "sequel",
+      "historical_sources": [
+        {
+          "url": "https://gramota.ru/biblioteka/spravochniki/slovar-spravochnik-neprostye-slova/sikvel"
+        },
+        {
+          "url": "https://www.ahdictionary.com/word/search.html?q=sequel"
+        }
+      ],
+      "language": "ru",
+      "lexeme": "et11:lexeme:10584",
+      "membership_changed": false,
+      "old_model": "et11:model:6264fd62fef34d72e9ab95ecd0da972bb719c71e5c419e98542d1e37a405e43f",
+      "role": "representative",
+      "scope": "et11:membership:10584",
+      "sense": "et11:sense:10584",
+      "source_capture": {
+        "POS": "noun",
+        "archive": "ru.gz",
+        "archive_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "dictionary_url": "https://en.wiktionary.org/wiki/сиквел#Russian",
+        "edition": "ru",
+        "entry": "ru.gz",
+        "etymology": "First attested in 1992. Borrowed from English sequel.",
+        "glosses": [
+          "sequel"
+        ],
+        "line": 36939,
+        "original_line": 36939,
+        "raw_sha256": "c33dea43bc1ab7ef8349dae5f768c96c4e5e963a59c4c1b69b72eadc88bf712d",
+        "record_sha256": "c33dea43bc1ab7ef8349dae5f768c96c4e5e963a59c4c1b69b72eadc88bf712d",
+        "slot": 0
+      },
+      "source_status": "confirmed",
+      "spelling_upper_F": 45.18018035156455,
+      "word": "сиквел"
+    },
+    {
+      "POS": "noun",
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Exact musical performer sense borrowed from French soliste, which TLFi derives from solo + -iste. This suffix model is distinct from the native Russian verb of performing solo.",
+      "development_only": true,
+      "documented_first_component": "-iste",
+      "documented_model": "stage643:model:sol:ru:french-pivot:soliste",
+      "donor_scope": "et11:membership:10788",
+      "family": "et11:family:sol",
+      "frequency_F": null,
+      "frequency_transferred": false,
+      "gloss": "soloist, solo performer",
+      "historical_sources": [
+        {
+          "url": "https://www.cnrtl.fr/definition/soliste"
+        },
+        {
+          "url": "https://www.cnrtl.fr/etymologie/solo"
+        }
+      ],
+      "language": "ru",
+      "lexeme": "et11:lexeme:10810",
+      "membership_changed": false,
+      "old_model": "et11:model:970d1761b021b5750ac2ff73d35999e83d9860674eaf10e9b12fba130a87e288",
+      "role": "representative",
+      "scope": "et11:membership:10810",
+      "sense": "et11:sense:10810",
+      "source_capture": {
+        "POS": "noun",
+        "archive": "ru.gz",
+        "archive_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "dictionary_url": "https://en.wiktionary.org/wiki/солист#Russian",
+        "edition": "ru",
+        "entry": "ru.gz",
+        "etymology": "Borrowed from French soliste.",
+        "glosses": [
+          "soloist, solo performer"
+        ],
+        "line": 25972,
+        "original_line": 25972,
+        "raw_sha256": "56a7afea5b25bc6e1efac306272975d9e8e15bd4fcee8203a535a35468a9fdcd",
+        "record_sha256": "56a7afea5b25bc6e1efac306272975d9e8e15bd4fcee8203a535a35468a9fdcd",
+        "slot": 0
+      },
+      "source_status": "confirmed",
+      "spelling_upper_F": 30.266519146135238,
+      "word": "солист"
+    },
+    {
+      "POS": "verb",
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Exact verb of solo performance, explicitly from Russian соло + -ировать and not from солист. Locked Russian donor slots independently point to Italian solo, which TLFi traces to Latin solus.",
+      "development_only": true,
+      "documented_first_component": "-ировать",
+      "documented_model": "stage643:model:sol:ru:native-suffix:solo-performance:-irovat",
+      "donor_scope": null,
+      "family": "et11:family:sol",
+      "frequency_F": null,
+      "frequency_transferred": false,
+      "gloss": "to solo (to perform solo)",
+      "historical_sources": [
+        {
+          "url": "https://www.cnrtl.fr/etymologie/solo"
+        },
+        {
+          "archive": "ru.gz",
+          "archive_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+          "etymology": "Borrowed from Italian solo.",
+          "glosses": [
+            [
+              "solo"
+            ]
+          ],
+          "original_line": 352130,
+          "pos": "noun",
+          "raw_sha256": "19c1cae19d83e416b4c3d5c8397a9dc0a133b87f6a5933c8422ec5e357115010",
+          "word": "соло"
+        }
+      ],
+      "language": "ru",
+      "lexeme": "et11:lexeme:10811",
+      "membership_changed": false,
+      "old_model": "et11:model:970d1761b021b5750ac2ff73d35999e83d9860674eaf10e9b12fba130a87e288",
+      "role": "member",
+      "scope": "et11:membership:10811",
+      "sense": "et11:sense:10811",
+      "source_capture": {
+        "POS": "verb",
+        "archive": "ru.gz",
+        "archive_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "dictionary_url": "https://en.wiktionary.org/wiki/солировать#Russian",
+        "edition": "ru",
+        "entry": "ru.gz",
+        "etymology": "со́ло (sólo) + -и́ровать (-írovatʹ).",
+        "glosses": [
+          "to solo (to perform solo)"
+        ],
+        "line": 424319,
+        "original_line": 424319,
+        "raw_sha256": "c554f309c53376388d1082871af0b950fea491cd1ad85270a1c6aaa174f01b0c",
+        "record_sha256": "c554f309c53376388d1082871af0b950fea491cd1ad85270a1c6aaa174f01b0c",
+        "slot": 0
+      },
+      "source_status": "confirmed",
+      "spelling_upper_F": 9.742792802943354,
+      "word": "солировать"
+    }
+  ],
+  "schema": "stage643-eight-stream-russian/1",
+  "source_locks": {
+    "ru.gz": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e"
+  },
+  "triage_input_sha256": "481a7c9a017294233b3b4358902c59b45b3ca34b89c5d56bfea50c0e8bee6c11"
+}

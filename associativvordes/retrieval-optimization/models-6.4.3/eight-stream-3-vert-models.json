@@ -1,0 +1,206 @@
+{
+  "archive_group_count": 1,
+  "de_dedupe_note": "This packet asserts only the four specifically listed French scopes of the archival group. No translation or frequency evidence is carried.",
+  "development_frontier_sha256": "481a7c9a017294233b3b4358902c59b45b3ca34b89c5d56bfea50c0e8bee6c11",
+  "editorial_verification_boundary": "French editorial history and sample senses reviewed manually. Replay checks exact source identity, edition digests, archived/current lemmas and gloss anchors, and historical entry bytes; not an automated parse of publisher HTML.",
+  "frequency_transferred": false,
+  "head": "22f6ca9f42f0aa767d9aa996abe39d841bfc007f",
+  "latin_loci": {
+    "n14547": [
+      "dīversĭtas",
+      "7d713b8bb5d3d4798f36b4231dcfb89057a685535333f60e0daba14546afa30f"
+    ],
+    "n14549": [
+      "dīversus",
+      "1fcfef36564898e2fbfa670e7f69b67e4d20bb3f97b3fcfe212a86fea7c730fb"
+    ],
+    "n14551": [
+      "dī-verto",
+      "92be6f9f74ea0a2e8741d35c8058eb0933caf8b976ed9afa4ca05503afa90a53"
+    ],
+    "n50654": [
+      "verto",
+      "82492e5fb5e74c497495689d0f3a688f62cb524eb52de70c59a185cdc1f6b8dc"
+    ]
+  },
+  "latin_source_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+  "negative_controls": [
+    "diversion: military, pastime and entertainment readings",
+    "divers: indefinite quantifier, pronoun and noun",
+    "diversité: specialised social representation senses"
+  ],
+  "positive_scope_count": 4,
+  "production_changed": false,
+  "records": [
+    {
+      "POS": "verb",
+      "archival_group": "et11:model:fb94189056c126b2bbc752ba50044f200fbbde73f8171d5246d71352b56bcfd0",
+      "archive_locus": [
+        "1d6a5c2e73fcf956889428cb0e6e2d5dd1dba59837b3b5a2d172e70d098f5c72",
+        "database/source_rows.jsonl",
+        8085,
+        "a8166408889c2f112178c10a7af25211a4136921fb30941a46d55eed3df09c43"
+      ],
+      "archived_gloss": "Détourner de ce qui préoccupe, fatigue, ennuie en amusant, en récréant.",
+      "authority": "exact_confirmed_archive_scope",
+      "development_only": true,
+      "documented_first_component": "dis-",
+      "documented_model": "stage643:model:vert:fr:prefix:away:dis",
+      "editorial_sources": [
+        "https://www.dictionnaire-academie.fr/article/A9D2849",
+        "https://www.dictionnaire-academie.fr/article/A8D1741",
+        "https://www.cnrtl.fr/etymologie/divertir"
+      ],
+      "family": "et11:family:vert",
+      "formative_chain": [
+        "divertere",
+        "vertere"
+      ],
+      "frequency_transferred": false,
+      "language": "fr",
+      "lexeme": "et11:lexeme:12510",
+      "membership_changed": false,
+      "native_gloss": "to amuse; to entertain",
+      "native_locus": [
+        "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        25460,
+        0,
+        "29dd729265860752f2d1744677db654effaf97463facbe388f08ce2f064aa00b"
+      ],
+      "production_changed": false,
+      "reading_gate": "Académie 8e gives the literal archived gloss; 9e (amuse to take someone's mind off grief) agrees with the exact archived transitive reading, not distract with no entertainment.",
+      "scope": "et11:membership:12510",
+      "sense": "et11:sense:12510",
+      "word": "divertir"
+    },
+    {
+      "POS": "noun",
+      "archival_group": "et11:model:fb94189056c126b2bbc752ba50044f200fbbde73f8171d5246d71352b56bcfd0",
+      "archive_locus": [
+        "1d6a5c2e73fcf956889428cb0e6e2d5dd1dba59837b3b5a2d172e70d098f5c72",
+        "database/source_rows.jsonl",
+        8086,
+        "99b0fbd9c00bfc741d8c3c30fb7a085286392450a279188e341f48d830119879"
+      ],
+      "archived_gloss": "Action de détourner quelqu’un de ce qui le préoccupe, le chagrine.",
+      "authority": "exact_confirmed_archive_scope",
+      "development_only": true,
+      "documented_first_component": "dis-",
+      "documented_model": "stage643:model:vert:fr:prefix:away:dis",
+      "editorial_sources": [
+        "https://www.dictionnaire-academie.fr/article/A8D1739",
+        "https://www.cnrtl.fr/definition/diversion",
+        "https://www.cnrtl.fr/etymologie/diversion",
+        "https://digital-gaffiot.sourceforge.net/D.html"
+      ],
+      "family": "et11:family:vert",
+      "formative_chain": [
+        "diversio",
+        "divertere",
+        "vertere"
+      ],
+      "frequency_transferred": false,
+      "language": "fr",
+      "lexeme": "et11:lexeme:12511",
+      "membership_changed": false,
+      "native_gloss": "diversion",
+      "native_locus": [
+        "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        2844,
+        0,
+        "0cff266053f47e03087e6de6aa0fbbfd16bffeeb5c6c7af8180e78af83851019"
+      ],
+      "production_changed": false,
+      "reading_gate": "Académie 8e tome 1 p.409 has the exact literal archived gloss; TLFi B.1 and B.2 corroborate. Native slot 0's English gloss alone is underspecified; original exact FR reading and TLFi disambiguate from military diversion, pastime and entertainment. Gaffiot printed diversio (diverto).",
+      "scope": "et11:membership:12511",
+      "sense": "et11:sense:12511",
+      "word": "diversion"
+    },
+    {
+      "POS": "adj",
+      "archival_group": "et11:model:fb94189056c126b2bbc752ba50044f200fbbde73f8171d5246d71352b56bcfd0",
+      "archive_locus": [
+        "1d6a5c2e73fcf956889428cb0e6e2d5dd1dba59837b3b5a2d172e70d098f5c72",
+        "database/source_rows.jsonl",
+        8089,
+        "56f33d39f94d11919c01c41607c74452a1b5d842d0bc6526467fc71e0cce6f02"
+      ],
+      "archived_gloss": "различный",
+      "authority": "exact_confirmed_archive_scope",
+      "development_only": true,
+      "documented_first_component": "dis-",
+      "documented_model": "stage643:model:vert:fr:prefix:away:dis",
+      "editorial_sources": [
+        "https://www.cnrtl.fr/definition/divers",
+        "https://www.cnrtl.fr/etymologie/divers"
+      ],
+      "family": "et11:family:vert",
+      "formative_chain": [
+        "diversus",
+        "divertere",
+        "vertere"
+      ],
+      "frequency_transferred": false,
+      "language": "fr",
+      "lexeme": "et11:lexeme:12514",
+      "membership_changed": false,
+      "native_gloss": "various; varying",
+      "native_locus": [
+        "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        8677,
+        0,
+        "2656a412bbc27e65e9a2bdfa480987151056f061154ea687ea71e7121d306253"
+      ],
+      "production_changed": false,
+      "reading_gate": "TLFi I.A.2.b different, distinct (historical etymology sense 1 différent); adjective, not indefinite quantifier, pronoun, or miscellaneous-category noun.",
+      "scope": "et11:membership:12514",
+      "sense": "et11:sense:12514",
+      "word": "divers"
+    },
+    {
+      "POS": "noun",
+      "archival_group": "et11:model:fb94189056c126b2bbc752ba50044f200fbbde73f8171d5246d71352b56bcfd0",
+      "archive_locus": [
+        "1d6a5c2e73fcf956889428cb0e6e2d5dd1dba59837b3b5a2d172e70d098f5c72",
+        "database/source_rows.jsonl",
+        8090,
+        "3bf30360d190cffe1e7f863858775a49f1142465f2e863eaafc1950e4c215669"
+      ],
+      "archived_gloss": "Diversidad",
+      "authority": "exact_confirmed_archive_scope",
+      "development_only": true,
+      "documented_first_component": "dis-",
+      "documented_model": "stage643:model:vert:fr:prefix:away:dis",
+      "editorial_sources": [
+        "https://www.cnrtl.fr/definition/diversit%C3%A9",
+        "https://www.cnrtl.fr/etymologie/diversit%C3%A9",
+        "https://digital-gaffiot.sourceforge.net/D.html"
+      ],
+      "family": "et11:family:vert",
+      "formative_chain": [
+        "diversitas",
+        "diversus",
+        "divertere",
+        "vertere"
+      ],
+      "frequency_transferred": false,
+      "language": "fr",
+      "lexeme": "et11:lexeme:12515",
+      "membership_changed": false,
+      "native_gloss": "diversity",
+      "native_locus": [
+        "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        93790,
+        0,
+        "43f1a3a1e2dc2b88bcf05f1589c5a00d442454087a9e4574065f4204c5b6a8f3"
+      ],
+      "production_changed": false,
+      "reading_gate": "TLFi A general state of variety, without assigning separately specialised representation-policy senses. Latin diversitas independently named by TLFi and Lewis and Short; the nominal ending is later.",
+      "scope": "et11:membership:12515",
+      "sense": "et11:sense:12515",
+      "word": "diversité"
+    }
+  ],
+  "representatives_selected": 0,
+  "schema": "eight-stream-3-exact-historical-model/1"
+}

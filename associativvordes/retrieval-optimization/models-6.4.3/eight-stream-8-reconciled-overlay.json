@@ -1,0 +1,284 @@
+{
+  "archival_blocker_input_sha256": "8ccbdedfd0ba4180698ee0313d412c898ea01bdd089155733cba454f95527c60",
+  "archival_status_transitions": {
+    "earliest_model_documentation_needed -> earliest_model_documentation_needed": 6,
+    "earliest_model_documentation_needed -> original_lexeme_frequency_unresolved": 6
+  },
+  "base_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+  "by_stream": {
+    "3": 4,
+    "5": 12
+  },
+  "frequency_changed": false,
+  "globally_certified": 0,
+  "head": "22f6ca9f42f0aa767d9aa996abe39d841bfc007f",
+  "input_packets": {
+    "eight-stream-3-vert-models.json": "6923ea10cf16955bc780fcbcf49644c19a07c29c8a43261e382995b7af1eda1c",
+    "eight-stream-5-cohort.json": "5e6eaf0456574d8eeae2949803b47df54e08e762397d64691d3dc35b3548db01"
+  },
+  "membership_changed": false,
+  "patched_model_rows": [
+    {
+      "first_component": "-ela",
+      "frequency_F": null,
+      "model": "stage643:model:sequ:ru:latin-pivot:sequela",
+      "old_model": "et11:model:6264fd62fef34d72e9ab95ecd0da972bb719c71e5c419e98542d1e37a405e43f",
+      "scope": "et11:membership:10584",
+      "source_stream": 5
+    },
+    {
+      "first_component": "-iste",
+      "frequency_F": null,
+      "model": "stage643:model:sol:ru:french-pivot:soliste",
+      "old_model": "et11:model:970d1761b021b5750ac2ff73d35999e83d9860674eaf10e9b12fba130a87e288",
+      "scope": "et11:membership:10810",
+      "source_stream": 5
+    },
+    {
+      "first_component": "-ировать",
+      "frequency_F": null,
+      "model": "stage643:model:sol:ru:native-suffix:solo-performance:-irovat",
+      "old_model": "et11:model:970d1761b021b5750ac2ff73d35999e83d9860674eaf10e9b12fba130a87e288",
+      "scope": "et11:membership:10811",
+      "source_stream": 5
+    },
+    {
+      "first_component": "dis-",
+      "frequency_F": null,
+      "model": "stage643:model:vert:fr:prefix:away:dis",
+      "old_model": "et11:model:fb94189056c126b2bbc752ba50044f200fbbde73f8171d5246d71352b56bcfd0",
+      "scope": "et11:membership:12510",
+      "source_stream": 3
+    },
+    {
+      "first_component": "dis-",
+      "frequency_F": null,
+      "model": "stage643:model:vert:fr:prefix:away:dis",
+      "old_model": "et11:model:fb94189056c126b2bbc752ba50044f200fbbde73f8171d5246d71352b56bcfd0",
+      "scope": "et11:membership:12511",
+      "source_stream": 3
+    },
+    {
+      "first_component": "dis-",
+      "frequency_F": null,
+      "model": "stage643:model:vert:fr:prefix:away:dis",
+      "old_model": "et11:model:fb94189056c126b2bbc752ba50044f200fbbde73f8171d5246d71352b56bcfd0",
+      "scope": "et11:membership:12514",
+      "source_stream": 3
+    },
+    {
+      "first_component": "dis-",
+      "frequency_F": null,
+      "model": "stage643:model:vert:fr:prefix:away:dis",
+      "old_model": "et11:model:fb94189056c126b2bbc752ba50044f200fbbde73f8171d5246d71352b56bcfd0",
+      "scope": "et11:membership:12515",
+      "source_stream": 3
+    },
+    {
+      "first_component": "pro-",
+      "frequency_F": null,
+      "model": "stage643:model:cur:ru:prefix:forward:pro",
+      "old_model": "et11:model:284f4d1b5a1401dbbbc20c2c0f64f016b66047f4b0085e16c540324a08516e49",
+      "scope": "et11:membership:3392",
+      "source_stream": 5
+    },
+    {
+      "first_component": "-iste:professional_suffix",
+      "frequency_F": null,
+      "model": "stage643:model:dent:ru:french-pivot:dentiste",
+      "old_model": "et11:model:0d68f16b8ad3fd979d463c1341c6052c9ac73c131992718bd8476eed44ede6c1",
+      "scope": "et11:membership:3582",
+      "source_stream": 5
+    },
+    {
+      "first_component": "-ire",
+      "frequency_F": null,
+      "model": "stage643:model:fin:ru:latin-pivot:finire",
+      "old_model": "et11:model:774a024ff231adc9a81efb7a21bbe084faf95e1ec03bce4478841f895e093309",
+      "scope": "et11:membership:4270",
+      "source_stream": 5
+    },
+    {
+      "first_component": "φωνή:lexical_compound",
+      "frequency_F": null,
+      "model": "stage643:model:homo:ru:greek-pivot:homophonos",
+      "old_model": "et11:model:4a3fc43678775d9075aca2f916eb328dcc0e9a20f5c05ee9f440f91872ac785f",
+      "scope": "et11:membership:5434",
+      "source_stream": 5
+    },
+    {
+      "first_component": "con-",
+      "frequency_F": null,
+      "model": "stage643:model:labor:ru:prefix:together:con",
+      "old_model": "et11:model:f73b5067a55412c7d485c6497ddbf75683a5be20d408dbd5611ce2e1d04c9295",
+      "scope": "et11:membership:5857",
+      "source_stream": 5
+    },
+    {
+      "first_component": "-tor",
+      "frequency_F": null,
+      "model": "stage643:model:aud:ru:latin-pivot:auditor",
+      "old_model": "et11:model:4ee4c96627179c60d821f442d98edabf4968aee213bdde8be68a87bc9a663d30",
+      "scope": "et11:membership:725",
+      "source_stream": 5
+    },
+    {
+      "first_component": "-ulus",
+      "frequency_F": null,
+      "model": "stage643:model:mod:ru:latin-pivot:modulus",
+      "old_model": "et11:model:9484472325d98da083cbba863e517c49aeeb50188b12a56766f12a1a394c1fd3",
+      "scope": "et11:membership:7695",
+      "source_stream": 5
+    },
+    {
+      "first_component": "-tura",
+      "frequency_F": null,
+      "model": "stage643:model:nasc:ru:latin-pivot:natura",
+      "old_model": "et11:model:1d6a44a4bb5841f615c75ae014824029bbe4300924e66d8e2d8c6534d791f678",
+      "scope": "et11:membership:8019",
+      "source_stream": 5
+    },
+    {
+      "first_component": "ob-",
+      "frequency_F": null,
+      "model": "stage643:model:pon:ru:prefix:against:ob",
+      "old_model": "et11:model:bcc0048b58efb8d958d5d880d5e8d38f5e051a691e7b9b5dcb625b6b713e7aeb",
+      "scope": "et11:membership:9226",
+      "source_stream": 5
+    }
+  ],
+  "phase": "reconciled development-only overlay; not canonical index",
+  "production_changed": false,
+  "records": 16,
+  "touched_archival_model_pools": [
+    {
+      "after": "original_lexeme_frequency_unresolved",
+      "applied_scopes": [
+        "et11:membership:3582"
+      ],
+      "before": "earliest_model_documentation_needed",
+      "old_model": "et11:model:0d68f16b8ad3fd979d463c1341c6052c9ac73c131992718bd8476eed44ede6c1",
+      "remaining_formation_scopes": []
+    },
+    {
+      "after": "earliest_model_documentation_needed",
+      "applied_scopes": [
+        "et11:membership:8019"
+      ],
+      "before": "earliest_model_documentation_needed",
+      "old_model": "et11:model:1d6a44a4bb5841f615c75ae014824029bbe4300924e66d8e2d8c6534d791f678",
+      "remaining_formation_scopes": [
+        "et11:membership:8013",
+        "et11:membership:8014",
+        "et11:membership:8018"
+      ]
+    },
+    {
+      "after": "earliest_model_documentation_needed",
+      "applied_scopes": [
+        "et11:membership:3392"
+      ],
+      "before": "earliest_model_documentation_needed",
+      "old_model": "et11:model:284f4d1b5a1401dbbbc20c2c0f64f016b66047f4b0085e16c540324a08516e49",
+      "remaining_formation_scopes": [
+        "et11:membership:3393"
+      ]
+    },
+    {
+      "after": "original_lexeme_frequency_unresolved",
+      "applied_scopes": [
+        "et11:membership:5434"
+      ],
+      "before": "earliest_model_documentation_needed",
+      "old_model": "et11:model:4a3fc43678775d9075aca2f916eb328dcc0e9a20f5c05ee9f440f91872ac785f",
+      "remaining_formation_scopes": []
+    },
+    {
+      "after": "original_lexeme_frequency_unresolved",
+      "applied_scopes": [
+        "et11:membership:725"
+      ],
+      "before": "earliest_model_documentation_needed",
+      "old_model": "et11:model:4ee4c96627179c60d821f442d98edabf4968aee213bdde8be68a87bc9a663d30",
+      "remaining_formation_scopes": []
+    },
+    {
+      "after": "original_lexeme_frequency_unresolved",
+      "applied_scopes": [
+        "et11:membership:10584"
+      ],
+      "before": "earliest_model_documentation_needed",
+      "old_model": "et11:model:6264fd62fef34d72e9ab95ecd0da972bb719c71e5c419e98542d1e37a405e43f",
+      "remaining_formation_scopes": []
+    },
+    {
+      "after": "original_lexeme_frequency_unresolved",
+      "applied_scopes": [
+        "et11:membership:4270"
+      ],
+      "before": "earliest_model_documentation_needed",
+      "old_model": "et11:model:774a024ff231adc9a81efb7a21bbe084faf95e1ec03bce4478841f895e093309",
+      "remaining_formation_scopes": []
+    },
+    {
+      "after": "earliest_model_documentation_needed",
+      "applied_scopes": [
+        "et11:membership:7695"
+      ],
+      "before": "earliest_model_documentation_needed",
+      "old_model": "et11:model:9484472325d98da083cbba863e517c49aeeb50188b12a56766f12a1a394c1fd3",
+      "remaining_formation_scopes": [
+        "et11:membership:7692",
+        "et11:membership:7693",
+        "et11:membership:7694"
+      ]
+    },
+    {
+      "after": "earliest_model_documentation_needed",
+      "applied_scopes": [
+        "et11:membership:10810",
+        "et11:membership:10811"
+      ],
+      "before": "earliest_model_documentation_needed",
+      "old_model": "et11:model:970d1761b021b5750ac2ff73d35999e83d9860674eaf10e9b12fba130a87e288",
+      "remaining_formation_scopes": [
+        "et11:membership:10814"
+      ]
+    },
+    {
+      "after": "earliest_model_documentation_needed",
+      "applied_scopes": [
+        "et11:membership:9226"
+      ],
+      "before": "earliest_model_documentation_needed",
+      "old_model": "et11:model:bcc0048b58efb8d958d5d880d5e8d38f5e051a691e7b9b5dcb625b6b713e7aeb",
+      "remaining_formation_scopes": [
+        "et11:membership:9232"
+      ]
+    },
+    {
+      "after": "earliest_model_documentation_needed",
+      "applied_scopes": [
+        "et11:membership:5857"
+      ],
+      "before": "earliest_model_documentation_needed",
+      "old_model": "et11:model:f73b5067a55412c7d485c6497ddbf75683a5be20d408dbd5611ce2e1d04c9295",
+      "remaining_formation_scopes": [
+        "et11:membership:5858"
+      ]
+    },
+    {
+      "after": "original_lexeme_frequency_unresolved",
+      "applied_scopes": [
+        "et11:membership:12510",
+        "et11:membership:12511",
+        "et11:membership:12514",
+        "et11:membership:12515"
+      ],
+      "before": "earliest_model_documentation_needed",
+      "old_model": "et11:model:fb94189056c126b2bbc752ba50044f200fbbde73f8171d5246d71352b56bcfd0",
+      "remaining_formation_scopes": []
+    }
+  ],
+  "working_representatives_recomputed": false
+}
