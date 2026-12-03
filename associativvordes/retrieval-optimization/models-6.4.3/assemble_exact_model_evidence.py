@@ -471,6 +471,7 @@ def run(work,base,member):
           ("facilis-magnificus-donum-romance-recipients.jsonl.gz","facilis-magnificus-donum-romance-recipients-receipt.json"),
           ("fr-it-exact-purpose-law-and-sign-readings.jsonl.gz","fr-it-exact-purpose-law-and-sign-readings-receipt.json"),
           ("gratifico-english-whole-group-readings.jsonl.gz","gratifico-english-whole-group-readings-receipt.json"),
+          ("sensus-english-whole-group-readings.jsonl.gz","sensus-english-whole-group-readings-receipt.json"),
           ("anglo-norman-falconry-exact-branches.jsonl.gz","anglo-norman-falconry-exact-branches-receipt.json"),
           ("anglo-norman-vesture-exact-neutral-branches.jsonl.gz","anglo-norman-vesture-exact-neutral-branches-receipt.json"),
           ("gaffiot1934-exact-recipient-branches.jsonl.gz","gaffiot1934-exact-recipient-branches-receipt.json"),
