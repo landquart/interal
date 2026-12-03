@@ -1,0 +1,5 @@
+# Stage 6.4.3: two factum noun scopes
+
+English *fact* as something real and Spanish *hecho* as a deed have exact historical noun links to substantivized Latin *factum*, Lewis & Short n17533. The AHD verifies the Latin starting point without settling an English intermediary. DICCA-XV gives an explicit noun correspondence in Nebrija and actual historical examples. The Spanish native source separates noun, adjective and participle. Treccani also separates Italian *fatto¹* adjective and *fatto²* noun; the archived adjective is intentionally not rebound.
+
+Use predecessor dfdda9aa8709f6b976e25033948340f390a9bd1c as the archived group baseline, fixed member overlay, Lewis & Short XML and Spanish native source. Fetch the editorial captures from the verifier and keep them private. After verifying and registering the new route, replay the experimental census with `replay_congressus_assembly_refresh.sh` and independently validate the two group transitions with `verify_factum_whole_group_transition.py`. No frequency is assigned and no representative is finalized.
