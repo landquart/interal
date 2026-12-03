@@ -2568,6 +2568,23 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(t["newly_finalized_representatives"],0)
         self.assertEqual(t["after"]["scopes_with_exact_lexical_frequency"],t["before"]["scopes_with_exact_lexical_frequency"])
 
+    def test_contract_construction_and_eruption_follow_numbered_roles(self):
+        n="contract-and-eruption-numbered-readings"
+        b=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())
+        q=json.loads((HERE/(n+"-receipt.json")).read_text())
+        self.assertEqual(sha256(b).hexdigest(),q["output_sha256"])
+        data={x["word"]:x for x in map(json.loads,b.splitlines())}
+        self.assertEqual(set(data),{"contractor","eruzione"})
+        self.assertEqual(data["contractor"]["stable_model"],"stage643:model:trah:en:prefix:together:con")
+        self.assertEqual(data["contractor"]["reference"][3][-1],["I","B","2"])
+        self.assertEqual(data["eruzione"]["stable_model"],"stage643:model:rup:it:prefix:out:ex")
+        self.assertEqual(data["eruzione"]["reference"][3][-1],["II"])
+        self.assertTrue(all(x["no_membership_or_frequency_transferred"] for x in data.values()))
+        t=json.loads((HERE/"stage643-contract-eruption-working-transition.json").read_text())
+        self.assertEqual(t["new_exact_formations"],2)
+        self.assertEqual(t["newly_finalized_representatives"],0)
+        self.assertEqual(t["after"]["scopes_with_exact_lexical_frequency"],t["before"]["scopes_with_exact_lexical_frequency"])
+
     def test_stage11_registry_extension_preserves_authority_boundaries(self):
         name="stage643-development-registry-extension-rebind-queue"
         b=gzip.decompress((HERE/(name+".jsonl.gz")).read_bytes())
