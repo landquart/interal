@@ -2542,6 +2542,32 @@ class ModelProof(unittest.TestCase):
         self.assertEqual((t["new_exact_lexical_intervals"],t["groups_advanced_to_external_competitor_coverage"]),(1,1))
         self.assertEqual(t["specific_senses_assigned_frequency"],0)
 
+    def test_numbered_reference_does_not_promote_alternate_parent_hints(self):
+        from scout_latin_numbered_parent_locators import parse
+        self.assertEqual(parse("excedo, I. A. 2. and B. 2."),("excedo",[("I","A","2"),("I","B","2")]))
+        self.assertIsNone(parse("excedo, I. A. 2. or B. 2."))
+        self.assertIsNone(parse("cf. excedo, I. A. 2."))
+        n="stage643-unresolved-numbered-parent-locators"
+        b=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())
+        q=json.loads((HERE/(n+"-receipt.json")).read_text())
+        self.assertEqual(sha256(b).hexdigest(),q["output_sha256"])
+        self.assertTrue(all(r["each_number_component_present_but_reading_continuity_not_inferred"] for r in map(json.loads,b.splitlines())))
+        self.assertEqual(q["assigned_roles_models_memberships_or_frequencies"],0)
+
+    def test_excess_noun_uses_both_exact_classical_boundary_roles(self):
+        n="excess-excedo-numbered-boundary-noun"
+        b=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())
+        q=json.loads((HERE/(n+"-receipt.json")).read_text())
+        self.assertEqual(sha256(b).hexdigest(),q["output_sha256"])
+        x,=map(json.loads,b.splitlines())
+        self.assertEqual(x["stable_model"],"stage643:model:ced:en:prefix:out:ex")
+        self.assertEqual(x["reference"][-1][-1],["I.A.2.a","I.B.2.a"])
+        self.assertTrue(x["no_membership_or_frequency_transferred"])
+        t=json.loads((HERE/"stage643-excess-numbered-boundary-transition.json").read_text())
+        self.assertEqual(t["new_exact_formations"],1)
+        self.assertEqual(t["newly_finalized_representatives"],0)
+        self.assertEqual(t["after"]["scopes_with_exact_lexical_frequency"],t["before"]["scopes_with_exact_lexical_frequency"])
+
     def test_stage11_registry_extension_preserves_authority_boundaries(self):
         name="stage643-development-registry-extension-rebind-queue"
         b=gzip.decompress((HERE/(name+".jsonl.gz")).read_bytes())

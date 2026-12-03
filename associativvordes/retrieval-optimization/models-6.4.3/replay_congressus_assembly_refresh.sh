@@ -86,6 +86,7 @@ if [[ -n "${INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE:-}" ]]; then
     python attach_classical_batch_source_locators.py --work . --native "$INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE"
     python compile_stage643_earliest_blocker_triage.py --work . --native "$INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE" --member "$M"
     python scout_lewis_short_first_header_bracketed_parents.py --work . --native "$INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE" --lewis "$L"
+    python scout_latin_numbered_parent_locators.py --work . --native "$INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE" --source "$L"
 fi
 python audit_archival_partition_admissibility_queue.py --work .
 if [[ -n "${INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE:-}" && -n "${INTERAL643_SIGNED_STAGE11_ARCHIVE:-}" ]]; then
