@@ -1,0 +1,5070 @@
+{
+  "schema": "stage643-incremental-integrated-development-ledger/1",
+  "parent_sha": "b4ca0bc83e810fa722231e5268b65a31e2c0035d",
+  "base_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+  "base_identity_replay_sha256": "c6e5c81e39e7740373251dd97f5d4cad3cd2392b87a899a6c825cf36bcc8fc26",
+  "source_digests": {
+    "rank": "e40aedb0bf5a93065ce16ac7902d84f0312c0a2be08245be6a3192d5f947425e",
+    "priorities": "508754e65da4de3747dd5faa22bc4f820bd404b485af03651f5dfee5b4c6790b",
+    "reviewed": "a16011a066f5888ec24409331ff28a76c371d106a2f3f4e06a247408d8280ff0",
+    "groups": "4c89e3969e513021e9fda9f6a9ca05f3d7c42d5fe12950c61cf50e51e1d6d88f",
+    "outstanding": "e59cfc365f6fc0ff3820f63428a87e975eb4c421bf4576d6eaafe9c84a0c1565",
+    "triage": "481a7c9a017294233b3b4358902c59b45b3ca34b89c5d56bfea50c0e8bee6c11"
+  },
+  "additional_source_locks": {
+    "Interal_6.4_batch_review.zip": "da2affe348e981d10d41494b058aa05f8536c5e19f2365bf293ce503f0026928",
+    "Interal_6.4_final_provenance_2.zip": "07edce4ff86193ed1933ef7a8abfbc7ae34efa9848f9bf62dec6321569e2ba04"
+  },
+  "source_scope": "Incremental development overlay over published exact model and blocker ledgers and pinned effective-index.sqlite. This is not a byte-identical recovery of the unavailable old evidence database. No unexamined partition admitted, no new membership, no global closure. Per-group historical outside-route counts are not recomputed.",
+  "new_formation_evidence": [
+    {
+      "archive_id": "et11:membership:12199",
+      "family": "et11:family:trah",
+      "language": "it",
+      "word": "trazione",
+      "POS": "noun",
+      "archive_gloss": "traction",
+      "lexeme": "et11:lexeme:12199",
+      "sense": "et11:sense:12199",
+      "stable_model": "stage643:model:trah:it:latin-pivot:tractio",
+      "first_component": "-tio",
+      "source_capture": {
+        "archive": "Interal_6.4_batch_review.zip",
+        "archive_sha256": "da2affe348e981d10d41494b058aa05f8536c5e19f2365bf293ce503f0026928",
+        "entry": "ling64/current-source/target-records.jsonl.gz",
+        "line": 842,
+        "record_sha256": "dfbbde020111635969f2798743d7b523fa7fe605f641af14c068348a862a4007",
+        "raw_article_sha256": "19efd3e2de97821185aa2cfab35addec338479311abfa46faf8355e9e2405d5e",
+        "original_line": 1,
+        "excerpt": "From Latin tractiōnem, from tractus.",
+        "exact_recipient_slot": [
+          "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+          241081,
+          "35c85af474946ea24d63f3b5ce2f4eebf1458c1ee6f6f2a2d3ff73317e0cb42d",
+          0
+        ]
+      },
+      "same_first_formation_controls": [
+        {
+          "scope": "et11:membership:12138",
+          "model": "stage643:model:trah:en:latin-pivot:tractio",
+          "component": "-tio"
+        }
+      ],
+      "additional_dictionary_sources": [
+        "https://www.treccani.it/vocabolario/trazione/"
+      ],
+      "additional_historical_sources": [],
+      "decision_reason": "Treccani explicitly traces tractio to tractus, participle of trahere. Same documented nominal first formation as traction.",
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:3737",
+      "family": "et11:family:dic",
+      "language": "it",
+      "word": "dettato",
+      "POS": "noun",
+      "archive_gloss": "dictation",
+      "lexeme": "et11:lexeme:3737",
+      "sense": "et11:sense:3737",
+      "stable_model": "stage643:model:dic:it:latin-pivot:dicto",
+      "first_component": "-t-:frequentative",
+      "source_capture": {
+        "archive": "Interal_6.4_batch_review.zip",
+        "archive_sha256": "da2affe348e981d10d41494b058aa05f8536c5e19f2365bf293ce503f0026928",
+        "entry": "ling64/current-source/target-records.jsonl.gz",
+        "line": 649,
+        "record_sha256": "e706d7185cec6ba5fe192e71975dfe103c8f54c3e77513dec35b680cef452e47",
+        "raw_article_sha256": "22fc625c22cd21740ed3512d9062d5030ffcfb6ff257a9aa24caa838a6aecf53",
+        "original_line": 2,
+        "excerpt": "From Latin dictātus, dictātum.",
+        "exact_recipient_slot": [
+          "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+          26022,
+          "aa7a83bad578c9513e6f81d49438fe8b1f98c694c0ffaf98e416b74fb62c493f",
+          0
+        ]
+      },
+      "same_first_formation_controls": [
+        {
+          "scope": "et11:membership:3729",
+          "model": "stage643:model:dic:it:latin-pivot:dicto",
+          "component": "-t-:frequentative"
+        }
+      ],
+      "additional_dictionary_sources": [
+        "https://www.treccani.it/vocabolario/dettato/",
+        "https://www.treccani.it/vocabolario/dettare/"
+      ],
+      "additional_historical_sources": [],
+      "decision_reason": "Current Italian dictionary explicitly derives the noun from dettare and traces dettare to the Latin intensive dictare; nominalization does not create another first formative.",
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:9741",
+      "family": "et11:family:quis",
+      "language": "es",
+      "word": "cuestionario",
+      "POS": "noun",
+      "archive_gloss": "questionnaire",
+      "lexeme": "et11:lexeme:9741",
+      "sense": "et11:sense:9741",
+      "stable_model": "stage643:model:quis:es:latin-pivot:quaestio",
+      "first_component": "-tio",
+      "source_capture": {
+        "archive": "Interal_6.4_batch_review.zip",
+        "archive_sha256": "da2affe348e981d10d41494b058aa05f8536c5e19f2365bf293ce503f0026928",
+        "entry": "ling64/current-source/target-records.jsonl.gz",
+        "line": 352,
+        "record_sha256": "efc4eda0bce41c9b1724772188ad7a0152d7728b9ea0908e4d33807551f002f6",
+        "raw_article_sha256": "efef97ba303c28e81175b2f2810d12e2f6c343ea8d46d76aa83b5d173fb3f92b",
+        "original_line": 1,
+        "excerpt": "Borrowed from Late Latin quaestionārius, from quaestiono, from Latin quaestiō.",
+        "exact_recipient_slot": [
+          "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+          272229,
+          "5ce22f7f9be4a5e7bf5107c7b3db0a1363e0ae199fbb01ea0d547f57c3c998d2",
+          0
+        ]
+      },
+      "same_first_formation_controls": [
+        {
+          "scope": "et11:membership:9699",
+          "model": "stage643:model:quis:en:latin-pivot:quaestio",
+          "component": "-tio"
+        }
+      ],
+      "additional_dictionary_sources": [],
+      "additional_historical_sources": [],
+      "decision_reason": "Explicit continuous historical chain names the already documented Latin first nominal formation quaestio; the later adjective/noun and its recipient are not a new first formative.",
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:9752",
+      "family": "et11:family:quis",
+      "language": "it",
+      "word": "questionario",
+      "POS": "noun",
+      "archive_gloss": "questionnaire",
+      "lexeme": "et11:lexeme:9752",
+      "sense": "et11:sense:9752",
+      "stable_model": "stage643:model:quis:it:latin-pivot:quaestio",
+      "first_component": "-tio",
+      "source_capture": {
+        "archive": "Interal_6.4_batch_review.zip",
+        "archive_sha256": "da2affe348e981d10d41494b058aa05f8536c5e19f2365bf293ce503f0026928",
+        "entry": "ling64/current-source/target-records.jsonl.gz",
+        "line": 792,
+        "record_sha256": "d4c05ca845764b4c3c323e690f7f3c877bb467e0c923f84a8204ee0cb8a56b66",
+        "raw_article_sha256": "0a75dc9663d4adfcb9f1200718be7d434ead7ec837691c7353cd676f318a6299",
+        "original_line": 1,
+        "excerpt": "Borrowed from Late Latin quaestionārius, from quaestiono, from Latin quaestiōnem.",
+        "exact_recipient_slot": [
+          "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+          157134,
+          "4f9ed41d95a781e70f7d592eec6832b8d0cf08a458b38909e22e94671445a6a8",
+          0
+        ]
+      },
+      "same_first_formation_controls": [
+        {
+          "scope": "et11:membership:9699",
+          "model": "stage643:model:quis:en:latin-pivot:quaestio",
+          "component": "-tio"
+        }
+      ],
+      "additional_dictionary_sources": [],
+      "additional_historical_sources": [],
+      "decision_reason": "Same independently named historical first formation quaestio; the accusative quaestionem is inflection.",
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:10110",
+      "family": "et11:family:rup",
+      "language": "it",
+      "word": "corruttibile",
+      "POS": "adj",
+      "archive_gloss": "corruptible",
+      "lexeme": "et11:lexeme:10110",
+      "sense": "et11:sense:10110",
+      "stable_model": "stage643:model:rup:it:prefix:intensive:con",
+      "first_component": "con-",
+      "source_capture": {
+        "archive": "Interal_6.4_batch_review.zip",
+        "archive_sha256": "da2affe348e981d10d41494b058aa05f8536c5e19f2365bf293ce503f0026928",
+        "entry": "ling64/current-source/target-records.jsonl.gz",
+        "line": 636,
+        "record_sha256": "ffe43bbdd9cb9035a0b30337b6235a67a99b74d3748b14fe0412f75951cfab9b",
+        "raw_article_sha256": "22bf845706e056440860a8e3c777c3882619dda451aa105493a66d6d5e489886",
+        "original_line": 1,
+        "excerpt": "From Late Latin corruptibĭlis.",
+        "exact_recipient_slot": [
+          "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+          77131,
+          "ca2f1f85bfa1319318dc3132684910f90e263dc47e672c3d24256074447c67e2",
+          0
+        ]
+      },
+      "same_first_formation_controls": [
+        {
+          "scope": "et11:membership:10106",
+          "model": "stage643:model:rup:it:prefix:intensive:con",
+          "component": "con-"
+        }
+      ],
+      "additional_dictionary_sources": [
+        "https://www.treccani.it/vocabolario/ricerca/corruttibile/"
+      ],
+      "additional_historical_sources": [
+        {
+          "head": "corrumpere",
+          "archive_line": 18504,
+          "record_sha256": "eb0d5181905257c66ee70ca0627138b3bc0bd8f4eeb259b6ed64409922c77a27",
+          "raw_sha256": "b9a84d2edf44f4343e51f82ffb825bf7f0a8f340d3dc810163666af6db36f11e",
+          "original_line": 1152845,
+          "edition": "de",
+          "excerpt": "Ableitung zu dem Verb rumpere mit dem Präfix con-."
+        }
+      ],
+      "decision_reason": "Treccani identifies corruptibilis from corrumpere, participle corruptus. The same historical con- model is already documented for corrompere.",
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:10111",
+      "family": "et11:family:rup",
+      "language": "it",
+      "word": "incorruttibile",
+      "POS": "adj",
+      "archive_gloss": "incorruptible",
+      "lexeme": "et11:lexeme:10111",
+      "sense": "et11:sense:10111",
+      "stable_model": "stage643:model:rup:it:prefix:negative:in",
+      "first_component": "in-",
+      "source_capture": {
+        "archive": "Interal_6.4_batch_review.zip",
+        "archive_sha256": "da2affe348e981d10d41494b058aa05f8536c5e19f2365bf293ce503f0026928",
+        "entry": "ling64/current-source/target-records.jsonl.gz",
+        "line": 713,
+        "record_sha256": "83e716ce60c9e466d5762dabb886a146d0fbfc6d48beef6ad42a1ca81f399c52",
+        "raw_article_sha256": "177fa19c815920a0d99f34b3765c72adcdef4a133eb49cf4e652ca988ec0b51f",
+        "original_line": 1,
+        "excerpt": "From Late Latin incorruptibĭlis.",
+        "exact_recipient_slot": [
+          "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+          77130,
+          "8dcfb1fa9fef8fc8d169a66ec360c54b86ff25ed51bb09b1652769d38506d32c",
+          0
+        ]
+      },
+      "same_first_formation_controls": [],
+      "additional_dictionary_sources": [
+        "https://www.treccani.it/vocabolario/incorruttibile/",
+        "https://www.treccani.it/vocabolario/ricerca/corruttibile/"
+      ],
+      "additional_historical_sources": [],
+      "decision_reason": "Exact adjective continues late Latin incorruptibilis, a negative counterpart of corruptibilis. Independent negative prefix model, distinct from the intensive con- model, following existing negative-prefix precedent.",
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:4975",
+      "family": "et11:family:grad",
+      "language": "fr",
+      "word": "progressif",
+      "POS": "adj",
+      "archive_gloss": "progressive (gradually advancing)",
+      "lexeme": "et11:lexeme:4975",
+      "sense": "et11:sense:4975",
+      "stable_model": "stage643:model:grad:fr:prefix:forward:pro",
+      "first_component": "pro-",
+      "source_capture": {
+        "archive": "Interal_6.4_batch_review.zip",
+        "archive_sha256": "da2affe348e981d10d41494b058aa05f8536c5e19f2365bf293ce503f0026928",
+        "entry": "ling64/current-source/target-records.jsonl.gz",
+        "line": 563,
+        "record_sha256": "d7696d8367c0cbab2dce9953cc9ba67c1c71847265ac4213ffa1485c08596c5e",
+        "raw_article_sha256": "a1476948bb115b962ee6119d7e0510f40be2c5854cedfc3dd179ad2e16ef1725",
+        "original_line": 1,
+        "excerpt": "Borrowed from Latin prōgressīvus, from prōgredior (perfect participial stem: prōgress-) + -īvus. From progress(ion) + -if.",
+        "exact_recipient_slot": [
+          "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+          73228,
+          "87718cd71264980e2c434b082a9df5fa97177986a12226ba593115983b2b5616",
+          0
+        ]
+      },
+      "same_first_formation_controls": [],
+      "additional_dictionary_sources": [
+        "https://logeion.uchicago.edu/progredior"
+      ],
+      "additional_historical_sources": [],
+      "decision_reason": "Frieze-Dennison explicitly records pro + gradior; Lewis & Short confirms the forward-motion compound. The later adjectival formation does not supersede that historical prefix.",
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:4495",
+      "family": "et11:family:frag",
+      "language": "en",
+      "word": "infract",
+      "POS": "adj",
+      "archive_gloss": "Not broken or fractured; unharmed; whole.",
+      "lexeme": "et11:lexeme:4495",
+      "sense": "et11:sense:4495",
+      "stable_model": "stage643:model:frag:en:prefix:negative:in",
+      "first_component": "in-",
+      "source_capture": {
+        "archive": "Interal_6.4_batch_review.zip",
+        "archive_sha256": "da2affe348e981d10d41494b058aa05f8536c5e19f2365bf293ce503f0026928",
+        "entry": "ling64/current-source/target-records.jsonl.gz",
+        "line": 266,
+        "record_sha256": "4b0bb0199e095b888cf61b8028f72dbd17415b90e00a96e91054ae02c8fc7ed7",
+        "raw_article_sha256": "c66c30383247943bcc9e878465f3e497bbbbce73366f199519ce20c116b442bc",
+        "original_line": 2,
+        "excerpt": "From Latin īnfractus, from in- (“not”) + fractus (“broken”), past participle of fringō (“break”).",
+        "exact_recipient_slot": [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          428745,
+          "d89987dee2097936201319c7b0f7e4ebefa26e956cb7ce0da3a7a2d9583a6a39",
+          0
+        ]
+      },
+      "same_first_formation_controls": [],
+      "additional_dictionary_sources": [],
+      "additional_historical_sources": [],
+      "decision_reason": "Article's exact negative adjective explicitly names in- 'not' + fractus. Do not extend to the homographic English verb or the Latin positive-direction branch. The questionable spelling fringō in the captured prose is not used as a lexical donor.",
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:521",
+      "family": "et11:family:scrib",
+      "language": "es",
+      "word": "manuscrito",
+      "POS": "adj",
+      "archive_gloss": "handwritten",
+      "lexeme": "et11:lexeme:521",
+      "sense": "et11:sense:521",
+      "stable_model": "stage643:model:scrib:es:latin-pivot:manuscriptus",
+      "first_component": "manu-:lexical_compound",
+      "source_capture": {
+        "archive": "Interal_6.4_batch_review.zip",
+        "archive_sha256": "da2affe348e981d10d41494b058aa05f8536c5e19f2365bf293ce503f0026928",
+        "entry": "ling64/current-source/target-records.jsonl.gz",
+        "line": 434,
+        "record_sha256": "a72f3f43092ffffdf4f657aa87ec76adca097ae26e30bfc1871f0e0691d08d76",
+        "raw_article_sha256": "8f2dfd3027d90f9fe3686b8aa5a010b7e9d1fc9458d1b255597bc20046461f9b",
+        "original_line": 1,
+        "excerpt": "Borrowed from Medieval Latin manū scrīptus (literally “(thing) written by hand”).",
+        "exact_recipient_slot": [
+          "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+          202271,
+          "d40575c2af11b356c4da935a24957d2f7cf3ccc8a63dca82e75f1deca0f46356",
+          0
+        ]
+      },
+      "same_first_formation_controls": [],
+      "additional_dictionary_sources": [],
+      "additional_historical_sources": [],
+      "decision_reason": "Exact historical lexical compound manū + scrīptus (hand + written); the independent lexical compound component follows the documented manu- compound convention.",
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:11025",
+      "family": "et11:family:spec",
+      "language": "it",
+      "word": "ispezionare",
+      "POS": "verb",
+      "archive_gloss": "to inspect, to check, to survey, to patrol, to scope out",
+      "lexeme": "et11:lexeme:11025",
+      "sense": "et11:sense:11025",
+      "stable_model": "stage643:model:spec:it:prefix:direction:in",
+      "first_component": "in-",
+      "source_capture": {
+        "archive": "Interal_6.4_batch_review.zip",
+        "archive_sha256": "da2affe348e981d10d41494b058aa05f8536c5e19f2365bf293ce503f0026928",
+        "entry": "ling64/current-source/target-records.jsonl.gz",
+        "line": 737,
+        "record_sha256": "6f11ee80bebfe1ed9b30b7188e11218d0d7595cc80ca1c4ee0e6a7e77c3428d1",
+        "raw_article_sha256": "4c16ce31ffff2ae85d02b3ca2cc14606ba44dea65c3fd93089f91e06cc06e222",
+        "original_line": 1,
+        "excerpt": "From ispezione + -are.",
+        "exact_recipient_slot": [
+          "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+          22162,
+          "835eda3d533f98c91ce32cdbe450960b5f597c5499b7ac046ade504023424ffd",
+          0
+        ]
+      },
+      "same_first_formation_controls": [],
+      "additional_dictionary_sources": [
+        "https://www.treccani.it/vocabolario/ispezionare/",
+        "https://www.treccani.it/vocabolario/ispezione/"
+      ],
+      "additional_historical_sources": [
+        {
+          "head": "inspectio",
+          "archive_line": 47762,
+          "record_sha256": "8e4f3da5e0e553361f221e62326f193da2094b39f68fbec7d9f469c9b2fc27e2",
+          "raw_sha256": "65ec063150945d7caa3f49b46e9ce7d751cf93d58a984541c59fc17c6eaa7cee",
+          "original_line": 441887,
+          "edition": "ru",
+          "excerpt": "Происходит от inspicere «смотреть, глядеть», далее из in- + specere."
+        }
+      ],
+      "decision_reason": "Treccani documents ispezionare from ispezione, from inspectio, from inspicere. Recovered Latin article explicitly gives in- + specere; later verbal suffix is not a new first formative.",
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    }
+  ],
+  "new_bindings": [
+    {
+      "scope": "et11:membership:10023",
+      "family": "et11:family:rid",
+      "language": "en",
+      "word": "ridicule",
+      "lexeme": "et11:lexeme:10023",
+      "sense": "et11:sense:10023",
+      "gloss": "An object of sport or laughter; a laughing stock.",
+      "old_model": "et11:model:5bf17401cada7f32ccf0ab2bf62ab19555b9692f4ba3bde6dee9032138079880",
+      "documented_model": "stage643:model:rid:en:latin-pivot:ridiculus",
+      "documented_first_component": "ridiculus_deverbal_adjective",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 26.36631688,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:10024",
+      "family": "et11:family:rid",
+      "language": "en",
+      "word": "ridiculous",
+      "lexeme": "et11:lexeme:10024",
+      "sense": "et11:sense:10024",
+      "gloss": "Deserving of ridicule; foolish, absurd.",
+      "old_model": "et11:model:5bf17401cada7f32ccf0ab2bf62ab19555b9692f4ba3bde6dee9032138079880",
+      "documented_model": "stage643:model:rid:en:latin-pivot:ridiculus",
+      "documented_first_component": "ridiculus_deverbal_adjective",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 53.809059626,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:10028",
+      "family": "et11:family:rid",
+      "language": "en",
+      "word": "ridiculously",
+      "lexeme": "et11:lexeme:10028",
+      "sense": "et11:sense:10028",
+      "gloss": "In a ridiculous manner. In a way that is funny, embarrassing or extremely implausible.",
+      "old_model": "et11:model:5bf17401cada7f32ccf0ab2bf62ab19555b9692f4ba3bde6dee9032138079880",
+      "documented_model": "stage643:model:rid:en:latin-pivot:ridiculus",
+      "documented_first_component": "ridiculus_deverbal_adjective",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 17.179584826,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:10061",
+      "family": "et11:family:rup",
+      "language": "en",
+      "word": "abrupt",
+      "lexeme": "et11:lexeme:10061",
+      "sense": "et11:sense:10061",
+      "gloss": "Broken away (from restraint).",
+      "old_model": "et11:model:e6e5f73ede2078666b4d20516fa345e23b257b2bd6f30a015a851cecdeb8b781",
+      "documented_model": "stage643:model:rup:en:prefix:away:ab",
+      "documented_first_component": "ab-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 22.143930018,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:10066",
+      "family": "et11:family:rup",
+      "language": "en",
+      "word": "disrupt",
+      "lexeme": "et11:lexeme:10066",
+      "sense": "et11:sense:10066",
+      "gloss": "To throw into confusion or disorder.",
+      "old_model": "et11:model:8f9874d4f0c4e18c1908ed4290a16a8c984fc34ce443c13fee4e04ada177a11c",
+      "documented_model": "stage643:model:rup:en:prefix:apart:dis",
+      "documented_first_component": "dis-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 37.490930263,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:10105",
+      "family": "et11:family:rup",
+      "language": "it",
+      "word": "interruzione",
+      "lexeme": "et11:lexeme:10105",
+      "sense": "et11:sense:10105",
+      "gloss": "il cessare di una consequenzialità temporale",
+      "old_model": "et11:model:ee541e081c2f10530a980b2990dfe9dd29fbfd0462f6a574544d68693d0b4694",
+      "documented_model": "stage643:model:rup:it:prefix:between:inter",
+      "documented_first_component": "inter-",
+      "authority": "prior_owner_working_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 47.277854383,
+      "development_only": true,
+      "base_status": "owner_scope_retained",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:10110",
+      "family": "et11:family:rup",
+      "language": "it",
+      "word": "corruttibile",
+      "lexeme": "et11:lexeme:10110",
+      "sense": "et11:sense:10110",
+      "gloss": "corruptible",
+      "old_model": "et11:model:40280b84c9e06363c496e5091e7e18134a48e19575295afdb1089b080ce50d2f",
+      "documented_model": "stage643:model:rup:it:prefix:intensive:con",
+      "documented_first_component": "con-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 5.695824384,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "recovered_exact_direct_formation",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:10111",
+      "family": "et11:family:rup",
+      "language": "it",
+      "word": "incorruttibile",
+      "lexeme": "et11:lexeme:10111",
+      "sense": "et11:sense:10111",
+      "gloss": "incorruptible",
+      "old_model": "et11:model:40280b84c9e06363c496e5091e7e18134a48e19575295afdb1089b080ce50d2f",
+      "documented_model": "stage643:model:rup:it:prefix:negative:in",
+      "documented_first_component": "in-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 9.180637169,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "recovered_exact_direct_formation",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:11025",
+      "family": "et11:family:spec",
+      "language": "it",
+      "word": "ispezionare",
+      "lexeme": "et11:lexeme:11025",
+      "sense": "et11:sense:11025",
+      "gloss": "to inspect, to check, to survey, to patrol, to scope out",
+      "old_model": "et11:model:7bf54d14a677e06f24c460fbb773171485c033b1c1e3bc48ce40ec6abe2e3d9e",
+      "documented_model": "stage643:model:spec:it:prefix:direction:in",
+      "documented_first_component": "in-",
+      "authority": "prior_owner_working_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 28.491802973,
+      "development_only": true,
+      "base_status": "owner_scope_retained",
+      "source_status": "confirmed",
+      "evidence_lane": "recovered_exact_direct_formation",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:1118",
+      "family": "et11:family:fac",
+      "language": "en",
+      "word": "factor",
+      "lexeme": "et11:lexeme:1118",
+      "sense": "et11:sense:1118",
+      "gloss": "A doer, maker; a person who does things for another person or organization.",
+      "old_model": "et11:model:1af17003f182fdcad56b5342398d96a84565f5f1b5b7ec240eced447b86eeed4",
+      "documented_model": "stage643:model:fac:en:latin-pivot:factor",
+      "documented_first_component": "-tor",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 73.0725058,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:1119",
+      "family": "et11:family:fac",
+      "language": "en",
+      "word": "factory",
+      "lexeme": "et11:lexeme:1119",
+      "sense": "et11:sense:1119",
+      "gloss": "завод, фабрика",
+      "old_model": "et11:model:1af17003f182fdcad56b5342398d96a84565f5f1b5b7ec240eced447b86eeed4",
+      "documented_model": "stage643:model:fac:en:latin-pivot:factor",
+      "documented_first_component": "-tor",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 67.387437858,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:11223",
+      "family": "et11:family:strig",
+      "language": "en",
+      "word": "restrict",
+      "lexeme": "et11:lexeme:11223",
+      "sense": "et11:sense:11223",
+      "gloss": "To restrain within boundaries; to limit; to confine",
+      "old_model": "et11:model:b211b97c8c2a4a4c3a6bbeb477a3a6595b4d2450d1b1240f41b1cd261b3d43fc",
+      "documented_model": "stage643:model:strig:en:prefix:back:re",
+      "documented_first_component": "re-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 55.224104385,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:11224",
+      "family": "et11:family:strig",
+      "language": "en",
+      "word": "restriction",
+      "lexeme": "et11:lexeme:11224",
+      "sense": "et11:sense:11224",
+      "gloss": "The act of restricting, or the state of being restricted.",
+      "old_model": "et11:model:b211b97c8c2a4a4c3a6bbeb477a3a6595b4d2450d1b1240f41b1cd261b3d43fc",
+      "documented_model": "stage643:model:strig:en:prefix:back:re",
+      "documented_first_component": "re-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 51.198886812,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:11253",
+      "family": "et11:family:strig",
+      "language": "es",
+      "word": "restricción",
+      "lexeme": "et11:lexeme:11253",
+      "sense": "et11:sense:11253",
+      "gloss": "Acción y efecto de restringir.",
+      "old_model": "et11:model:501f537db25f42d90b9dd79d5fe900559f79923a9c9fe356bac36a1dff36e57c",
+      "documented_model": "stage643:model:strig:es:prefix:back:re",
+      "documented_first_component": "re-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 79.353646218,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:11256",
+      "family": "et11:family:strig",
+      "language": "es",
+      "word": "restrictivo",
+      "lexeme": "et11:lexeme:11256",
+      "sense": "et11:sense:11256",
+      "gloss": "restrictive",
+      "old_model": "et11:model:501f537db25f42d90b9dd79d5fe900559f79923a9c9fe356bac36a1dff36e57c",
+      "documented_model": "stage643:model:strig:es:prefix:back:re",
+      "documented_first_component": "re-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 21.945774024,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:12188",
+      "family": "et11:family:trah",
+      "language": "es",
+      "word": "extracción",
+      "lexeme": "et11:lexeme:12188",
+      "sense": "et11:sense:12188",
+      "gloss": "extraction",
+      "old_model": "et11:model:420510cfbd5657f631247acb4dc1d09cc6286a499959b768f28da2518b4bac1c",
+      "documented_model": "stage643:model:trah:es:prefix:out:ex",
+      "documented_first_component": "ex-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 71.616703206,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:12199",
+      "family": "et11:family:trah",
+      "language": "it",
+      "word": "trazione",
+      "lexeme": "et11:lexeme:12199",
+      "sense": "et11:sense:12199",
+      "gloss": "traction",
+      "old_model": "et11:model:fbf299245336471e07552cb29fb9ab5339747043bc922ab54605b4809d2a4e54",
+      "documented_model": "stage643:model:trah:it:latin-pivot:tractio",
+      "documented_first_component": "-tio",
+      "authority": "prior_owner_working_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 66.030889867,
+      "development_only": true,
+      "base_status": "owner_scope_retained",
+      "source_status": "confirmed",
+      "evidence_lane": "recovered_exact_direct_formation",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:12205",
+      "family": "et11:family:trah",
+      "language": "it",
+      "word": "estrazione",
+      "lexeme": "et11:lexeme:12205",
+      "sense": "et11:sense:12205",
+      "gloss": "ottenimento di qualcosa fuori da un'altra",
+      "old_model": "et11:model:84eac6b3219b89d880fd14e089399839258af3c9de62545c72abc3078fe19439",
+      "documented_model": "stage643:model:trah:it:prefix:out:ex",
+      "documented_first_component": "ex-",
+      "authority": "prior_owner_working_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 40.987293407,
+      "development_only": true,
+      "base_status": "owner_scope_retained",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:12207",
+      "family": "et11:family:trah",
+      "language": "it",
+      "word": "contrazione",
+      "lexeme": "et11:lexeme:12207",
+      "sense": "et11:sense:12207",
+      "gloss": "capacità di un oggetto di accorciarsi",
+      "old_model": "et11:model:d91aa4a601c1294238face1f487a8dad8ca62e981b924a28267043c45234ec2e",
+      "documented_model": "stage643:model:trah:it:prefix:together:con",
+      "documented_first_component": "con-",
+      "authority": "prior_owner_working_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 34.413922738,
+      "development_only": true,
+      "base_status": "owner_scope_retained",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:12213",
+      "family": "et11:family:trah",
+      "language": "it",
+      "word": "estrattivo",
+      "lexeme": "et11:lexeme:12213",
+      "sense": "et11:sense:12213",
+      "gloss": "che riguarda il prelievo di materiali di rilevanza economica dalla crosta terrestre",
+      "old_model": "et11:model:84eac6b3219b89d880fd14e089399839258af3c9de62545c72abc3078fe19439",
+      "documented_model": "stage643:model:trah:it:prefix:out:ex",
+      "documented_first_component": "ex-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 14.003072119,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:12605",
+      "family": "et11:family:viv",
+      "language": "en",
+      "word": "vivacious",
+      "lexeme": "et11:lexeme:12605",
+      "sense": "et11:sense:12605",
+      "gloss": "Lively and animated; full of life and energy.",
+      "old_model": "et11:model:0d453c88e24607a75de2dd5d49a4e35c50e13d329646bff64822db30fef1e8e7",
+      "documented_model": "stage643:model:viv:en:latin-pivot:vivax",
+      "documented_first_component": "-ax",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 7.357845251,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:12606",
+      "family": "et11:family:viv",
+      "language": "en",
+      "word": "vivacity",
+      "lexeme": "et11:lexeme:12606",
+      "sense": "et11:sense:12606",
+      "gloss": "живость",
+      "old_model": "et11:model:0d453c88e24607a75de2dd5d49a4e35c50e13d329646bff64822db30fef1e8e7",
+      "documented_model": "stage643:model:viv:en:latin-pivot:vivax",
+      "documented_first_component": "-ax",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 4.04708419,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:12739",
+      "family": "et11:family:voc",
+      "language": "it",
+      "word": "provocazione",
+      "lexeme": "et11:lexeme:12739",
+      "sense": "et11:sense:12739",
+      "gloss": "provocation",
+      "old_model": "et11:model:a21ecb25de5ed4f5d4fd77c657d50d1fca80b58e22024cd0f2f60fcf32996263",
+      "documented_model": "stage643:model:voc:it:prefix:forward:pro",
+      "documented_first_component": "pro-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 32.650001002,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:12745",
+      "family": "et11:family:voc",
+      "language": "it",
+      "word": "provocatore",
+      "lexeme": "et11:lexeme:12745",
+      "sense": "et11:sense:12745",
+      "gloss": "agitator",
+      "old_model": "et11:model:a21ecb25de5ed4f5d4fd77c657d50d1fca80b58e22024cd0f2f60fcf32996263",
+      "documented_model": "stage643:model:voc:it:prefix:forward:pro",
+      "documented_first_component": "pro-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 11.890464244,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:157",
+      "family": "et11:family:ocul",
+      "language": "es",
+      "word": "ocular",
+      "lexeme": "et11:lexeme:157",
+      "sense": "et11:sense:157",
+      "gloss": "ocular",
+      "old_model": "et11:model:1ea34221579e7c52250e773d4f6c47cc6a5021e65054532245c2e85c8e90df9b",
+      "documented_model": "stage643:model:ocul:es:latin-pivot:ocularis",
+      "documented_first_component": "-aris",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 32.069564254,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:1778",
+      "family": "et11:family:anim",
+      "language": "en",
+      "word": "animal",
+      "lexeme": "et11:lexeme:1778",
+      "sense": "et11:sense:1778",
+      "gloss": "Pertaining to the spirit or soul; relating to sensation or innervation.",
+      "old_model": "et11:model:7896ad4a6929cda77eddc514dbacdb264c286d9b6682d9af876d6674d801540f",
+      "documented_model": "stage643:model:anim:en:latin-pivot:animalis",
+      "documented_first_component": "-alis",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 87.310122399,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:1790",
+      "family": "et11:family:anim",
+      "language": "en",
+      "word": "magnanimous",
+      "lexeme": "et11:lexeme:1790",
+      "sense": "et11:sense:1790",
+      "gloss": "великодушный",
+      "old_model": "et11:model:6f56404fbdf22bb315e85e2609c27f66590856b2e3e06d4e783e9fefc1028d2f",
+      "documented_model": "stage643:model:anim:en:latin-pivot:magnanimus",
+      "documented_first_component": "magn-:lexical_compound",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 6.754856003,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:1791",
+      "family": "et11:family:anim",
+      "language": "en",
+      "word": "magnanimity",
+      "lexeme": "et11:lexeme:1791",
+      "sense": "et11:sense:1791",
+      "gloss": "The quality of being magnanimous; kindness of nature; generosity.",
+      "old_model": "et11:model:6f56404fbdf22bb315e85e2609c27f66590856b2e3e06d4e783e9fefc1028d2f",
+      "documented_model": "stage643:model:anim:en:latin-pivot:magnanimus",
+      "documented_first_component": "magn-:lexical_compound",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 3.840841505,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:261",
+      "family": "et11:family:ped",
+      "language": "en",
+      "word": "impede",
+      "lexeme": "et11:lexeme:261",
+      "sense": "et11:sense:261",
+      "gloss": "To get in the way of; to hinder.",
+      "old_model": "et11:model:ce63ddc35dec3b0ccaff01819854ddb9ce16abb84740287b0fcd06cfa71896fb",
+      "documented_model": "stage643:model:ped:en:prefix:direction:in",
+      "documented_first_component": "in-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 22.057773227,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:2883",
+      "family": "et11:family:cogn",
+      "language": "es",
+      "word": "reconocer",
+      "lexeme": "et11:lexeme:2883",
+      "sense": "et11:sense:2883",
+      "gloss": "Examinar con cuidado para enterarse de (conocer, averiguar) la identidad, naturaleza y circunstancias de una persona, animal o cosa.",
+      "old_model": "et11:model:0456bd2bdbce09618991f8fb533ec6ca9ab2386a9223540c0d9a3cf4dc8d8634",
+      "documented_model": "stage643:model:cogn:es:prefix:back:re",
+      "documented_first_component": "re-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 90.756863074,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:2884",
+      "family": "et11:family:cogn",
+      "language": "es",
+      "word": "reconocimiento",
+      "lexeme": "et11:lexeme:2884",
+      "sense": "et11:sense:2884",
+      "gloss": "recognition",
+      "old_model": "et11:model:0456bd2bdbce09618991f8fb533ec6ca9ab2386a9223540c0d9a3cf4dc8d8634",
+      "documented_model": "stage643:model:cogn:es:prefix:back:re",
+      "documented_first_component": "re-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 87.516406465,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:2888",
+      "family": "et11:family:cogn",
+      "language": "es",
+      "word": "reconocible",
+      "lexeme": "et11:lexeme:2888",
+      "sense": "et11:sense:2888",
+      "gloss": "recognizable",
+      "old_model": "et11:model:0456bd2bdbce09618991f8fb533ec6ca9ab2386a9223540c0d9a3cf4dc8d8634",
+      "documented_model": "stage643:model:cogn:es:prefix:back:re",
+      "documented_first_component": "re-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 20.470078706,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:3030",
+      "family": "et11:family:corp",
+      "language": "en",
+      "word": "incorporate",
+      "lexeme": "et11:lexeme:3030",
+      "sense": "et11:sense:3030",
+      "gloss": "To form into a body; to combine, as different ingredients, into one consistent mass.",
+      "old_model": "et11:model:795c35ca0a166a4264c278b208ccc801ed0168cc529ba46e77eb2525114d38f3",
+      "documented_model": "stage643:model:corp:en:prefix:direction:in",
+      "documented_first_component": "in-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 56.135391656,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:3737",
+      "family": "et11:family:dic",
+      "language": "it",
+      "word": "dettato",
+      "lexeme": "et11:lexeme:3737",
+      "sense": "et11:sense:3737",
+      "gloss": "dictation",
+      "old_model": "et11:model:f42122384d7fb26bb8352b64fc87bfd016a1669e8916a2e12dd64ed14d4b9504",
+      "documented_model": "stage643:model:dic:it:latin-pivot:dicto",
+      "documented_first_component": "-t-:frequentative",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 30.900724881,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "recovered_exact_direct_formation",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:4491",
+      "family": "et11:family:frag",
+      "language": "en",
+      "word": "fragile",
+      "lexeme": "et11:lexeme:4491",
+      "sense": "et11:sense:4491",
+      "gloss": "Easily broken, not sturdy; of delicate material.",
+      "old_model": "et11:model:17855ba62f2577b7c778e3a10d7fc7f6123d758da3228dda2622a4db981d1f4b",
+      "documented_model": "stage643:model:frag:en:latin-pivot:fragilis",
+      "documented_first_component": "-ilis",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 38.479515526,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:4495",
+      "family": "et11:family:frag",
+      "language": "en",
+      "word": "infract",
+      "lexeme": "et11:lexeme:4495",
+      "sense": "et11:sense:4495",
+      "gloss": "Not broken or fractured; unharmed; whole.",
+      "old_model": "et11:model:281c2933f90e137da71a67e8edd82f6bfe9a3ae94db6db46a6b70fc83ccb4a3d",
+      "documented_model": "stage643:model:frag:en:prefix:negative:in",
+      "documented_first_component": "in-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 66.680565507,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "recovered_exact_direct_formation",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:4496",
+      "family": "et11:family:frag",
+      "language": "en",
+      "word": "fragility",
+      "lexeme": "et11:lexeme:4496",
+      "sense": "et11:sense:4496",
+      "gloss": "The condition or quality of being fragile; brittleness; frangibility.",
+      "old_model": "et11:model:17855ba62f2577b7c778e3a10d7fc7f6123d758da3228dda2622a4db981d1f4b",
+      "documented_model": "stage643:model:frag:en:latin-pivot:fragilis",
+      "documented_first_component": "-ilis",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 11.283007152,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:4975",
+      "family": "et11:family:grad",
+      "language": "fr",
+      "word": "progressif",
+      "lexeme": "et11:lexeme:4975",
+      "sense": "et11:sense:4975",
+      "gloss": "progressive (gradually advancing)",
+      "old_model": "et11:model:2540e72538debd396d35137721cf1d6cd9b11805bc8690bbface0032ac5333b8",
+      "documented_model": "stage643:model:grad:fr:prefix:forward:pro",
+      "documented_first_component": "pro-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 35.3503394,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "recovered_exact_direct_formation",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:521",
+      "family": "et11:family:scrib",
+      "language": "es",
+      "word": "manuscrito",
+      "lexeme": "et11:lexeme:521",
+      "sense": "et11:sense:521",
+      "gloss": "handwritten",
+      "old_model": "et11:model:c65277b5585acb5cba9e9dcb401541b129d6db9153b2e7abb6f6bc8a5df2b625",
+      "documented_model": "stage643:model:scrib:es:latin-pivot:manuscriptus",
+      "documented_first_component": "manu-:lexical_compound",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 30.056010403,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "recovered_exact_direct_formation",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:5230",
+      "family": "et11:family:grat",
+      "language": "it",
+      "word": "gratificare",
+      "lexeme": "et11:lexeme:5230",
+      "sense": "et11:sense:5230",
+      "gloss": "to gratify, reward",
+      "old_model": "et11:model:8728f4754d601e9e7db8b606dc0b96922e1bd4bb56b0425faab77ce440baf40e",
+      "documented_model": "stage643:model:grat:it:latin-pivot:gratifico",
+      "documented_first_component": "-fic-:lexical_compound",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 27.818083851,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:5232",
+      "family": "et11:family:grat",
+      "language": "it",
+      "word": "gratificazione",
+      "lexeme": "et11:lexeme:5232",
+      "sense": "et11:sense:5232",
+      "gloss": "gratification",
+      "old_model": "et11:model:8728f4754d601e9e7db8b606dc0b96922e1bd4bb56b0425faab77ce440baf40e",
+      "documented_model": "stage643:model:grat:it:latin-pivot:gratifico",
+      "documented_first_component": "-fic-:lexical_compound",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 13.830568706,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:529",
+      "family": "et11:family:scrib",
+      "language": "es",
+      "word": "suscribir",
+      "lexeme": "et11:lexeme:529",
+      "sense": "et11:sense:529",
+      "gloss": "to subscribe",
+      "old_model": "et11:model:997d5e821f7d775ac72488c6a6bc8f2e73e3bd65f429bf931f9e1ad1f2845d77",
+      "documented_model": "stage643:model:scrib:es:prefix:under:sub",
+      "documented_first_component": "sub-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 37.648826594,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:530",
+      "family": "et11:family:scrib",
+      "language": "es",
+      "word": "suscripción",
+      "lexeme": "et11:lexeme:530",
+      "sense": "et11:sense:530",
+      "gloss": "subscription",
+      "old_model": "et11:model:997d5e821f7d775ac72488c6a6bc8f2e73e3bd65f429bf931f9e1ad1f2845d77",
+      "documented_model": "stage643:model:scrib:es:prefix:under:sub",
+      "documented_first_component": "sub-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 65.812273527,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:532",
+      "family": "et11:family:scrib",
+      "language": "it",
+      "word": "iscrizione",
+      "lexeme": "et11:lexeme:532",
+      "sense": "et11:sense:532",
+      "gloss": "inserimento di qualcuno in organizzazioni sociali",
+      "old_model": "et11:model:bb809e7d50297d7ec77bffe0de8bd6389edf6978f4e4e7ede8954bb4eec46f17",
+      "documented_model": "stage643:model:scrib:it:prefix:direction:in",
+      "documented_first_component": "in-",
+      "authority": "prior_owner_working_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 57.929814158,
+      "development_only": true,
+      "base_status": "owner_scope_retained",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:536",
+      "family": "et11:family:scrib",
+      "language": "it",
+      "word": "trascrizione",
+      "lexeme": "et11:lexeme:536",
+      "sense": "et11:sense:536",
+      "gloss": "copiatura di uno scritto",
+      "old_model": "et11:model:0e2f393194b50f8cfe9a033b5f8469e47a12937836d86c63a148c7235961f63b",
+      "documented_model": "stage643:model:scrib:it:prefix:across:trans",
+      "documented_first_component": "trans-",
+      "authority": "prior_owner_working_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 34.334454122,
+      "development_only": true,
+      "base_status": "owner_scope_retained",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:5623",
+      "family": "et11:family:jac",
+      "language": "es",
+      "word": "inyectar",
+      "lexeme": "et11:lexeme:5623",
+      "sense": "et11:sense:5623",
+      "gloss": "to inject",
+      "old_model": "et11:model:f11ff7532247f3e13099b8bbaedd15473abf1b3c2d82d2fc7b013985a56cf762",
+      "documented_model": "stage643:model:jac:es:prefix:direction:in",
+      "documented_first_component": "in-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 42.62053507,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:5626",
+      "family": "et11:family:jac",
+      "language": "es",
+      "word": "eyección",
+      "lexeme": "et11:lexeme:5626",
+      "sense": "et11:sense:5626",
+      "gloss": "Desplazamiento hacia el exterior, primordialmente el rápido y violento.",
+      "old_model": "et11:model:e4955353c23445f71d9dfa1721493046b51c5c067ffbe0376cc79e88e5190afb",
+      "documented_model": "stage643:model:jac:es:prefix:out:ex",
+      "documented_first_component": "ex-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 61.436041885,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:5627",
+      "family": "et11:family:jac",
+      "language": "es",
+      "word": "proyectar",
+      "lexeme": "et11:lexeme:5627",
+      "sense": "et11:sense:5627",
+      "gloss": "Lanzar, dirigir hacia adelante o a distancia.",
+      "old_model": "et11:model:bd45ebd16a3e37b4b33d3106bc542e9843259b5e7cb848b06fbc57495ec587d2",
+      "documented_model": "stage643:model:jac:es:prefix:forward:pro",
+      "documented_first_component": "pro-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 70.185286282,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:5628",
+      "family": "et11:family:jac",
+      "language": "es",
+      "word": "proyección",
+      "lexeme": "et11:lexeme:5628",
+      "sense": "et11:sense:5628",
+      "gloss": "Acción o efecto de proyectar o de proyectarse.",
+      "old_model": "et11:model:bd45ebd16a3e37b4b33d3106bc542e9843259b5e7cb848b06fbc57495ec587d2",
+      "documented_model": "stage643:model:jac:es:prefix:forward:pro",
+      "documented_first_component": "pro-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 81.379094321,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:5633",
+      "family": "et11:family:jac",
+      "language": "es",
+      "word": "proyector",
+      "lexeme": "et11:lexeme:5633",
+      "sense": "et11:sense:5633",
+      "gloss": "projector, video projector",
+      "old_model": "et11:model:bd45ebd16a3e37b4b33d3106bc542e9843259b5e7cb848b06fbc57495ec587d2",
+      "documented_model": "stage643:model:jac:es:prefix:forward:pro",
+      "documented_first_component": "pro-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 20.835894983,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:5637",
+      "family": "et11:family:jac",
+      "language": "es",
+      "word": "inyector",
+      "lexeme": "et11:lexeme:5637",
+      "sense": "et11:sense:5637",
+      "gloss": "injecting",
+      "old_model": "et11:model:f11ff7532247f3e13099b8bbaedd15473abf1b3c2d82d2fc7b013985a56cf762",
+      "documented_model": "stage643:model:jac:es:prefix:direction:in",
+      "documented_first_component": "in-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 20.987021515,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:5638",
+      "family": "et11:family:jac",
+      "language": "it",
+      "word": "iniettare",
+      "lexeme": "et11:lexeme:5638",
+      "sense": "et11:sense:5638",
+      "gloss": "inserire una sostanza medica o di varia tipologia in tessuti umani e non",
+      "old_model": "et11:model:4ad9cb0b49d74dbaee23e9dcc51bdd4494e5ec1852cd42e0cd394335c83b49c8",
+      "documented_model": "stage643:model:jac:it:prefix:direction:in",
+      "documented_first_component": "in-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 33.539759172,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:5639",
+      "family": "et11:family:jac",
+      "language": "it",
+      "word": "iniezione",
+      "lexeme": "et11:lexeme:5639",
+      "sense": "et11:sense:5639",
+      "gloss": "associazione corretta tra elementi di due insiemi separati",
+      "old_model": "et11:model:4ad9cb0b49d74dbaee23e9dcc51bdd4494e5ec1852cd42e0cd394335c83b49c8",
+      "documented_model": "stage643:model:jac:it:prefix:direction:in",
+      "documented_first_component": "in-",
+      "authority": "prior_owner_working_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 42.445645165,
+      "development_only": true,
+      "base_status": "owner_scope_retained",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:5644",
+      "family": "et11:family:jac",
+      "language": "it",
+      "word": "proiettare",
+      "lexeme": "et11:lexeme:5644",
+      "sense": "et11:sense:5644",
+      "gloss": "riconoscersi in parte o totalmente in qualcuno o qualcosa, talvolta comprendendo di più di sé e del soggetto in esame analizzandone i modi",
+      "old_model": "et11:model:9092ec3b8d5b5787818c9febff105fde180c055cf8944a96a94dd48995dda5f4",
+      "documented_model": "stage643:model:jac:it:prefix:forward:pro",
+      "documented_first_component": "pro-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 43.237625067,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:5654",
+      "family": "et11:family:jac",
+      "language": "it",
+      "word": "iniettore",
+      "lexeme": "et11:lexeme:5654",
+      "sense": "et11:sense:5654",
+      "gloss": "componente meccanico con l'obiettivo di immettere un fluido in un ambiente chiuso, in particolare carburante in un motore termico",
+      "old_model": "et11:model:4ad9cb0b49d74dbaee23e9dcc51bdd4494e5ec1852cd42e0cd394335c83b49c8",
+      "documented_model": "stage643:model:jac:it:prefix:direction:in",
+      "documented_first_component": "in-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 4.884432415,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:6025",
+      "family": "et11:family:liber",
+      "language": "fr",
+      "word": "libérer",
+      "lexeme": "et11:lexeme:6025",
+      "sense": "et11:sense:6025",
+      "gloss": "to liberate, to set free, to release from captivity",
+      "old_model": "et11:model:8901ac736db362bdb02db4521da12b637bd5e062408bdae5d8144f3e503377b5",
+      "documented_model": "stage643:model:liber:fr:latin-pivot:libero",
+      "documented_first_component": "-are:denominal_verb",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 89.457971363,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:7906",
+      "family": "et11:family:nasc",
+      "language": "en",
+      "word": "innate",
+      "lexeme": "et11:lexeme:7906",
+      "sense": "et11:sense:7906",
+      "gloss": "Inborn; existing or having existed since birth.",
+      "old_model": "et11:model:e8d45d1a21bb290acf87c9e34d00e60315ef954fa44abf9ab5a01ec63280085f",
+      "documented_model": "stage643:model:nasc:en:prefix:direction:in",
+      "documented_first_component": "in-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 21.366499748,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:7972",
+      "family": "et11:family:nasc",
+      "language": "es",
+      "word": "innato",
+      "lexeme": "et11:lexeme:7972",
+      "sense": "et11:sense:7972",
+      "gloss": "innate, inborn",
+      "old_model": "et11:model:07804849385ae64875ae83906bf9e6adcd99ff169a1a799187d9b5220c2e6e6b",
+      "documented_model": "stage643:model:nasc:es:prefix:direction:in",
+      "documented_first_component": "in-",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 22.456281458,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:907",
+      "family": "et11:family:mor",
+      "language": "en",
+      "word": "mortify",
+      "lexeme": "et11:lexeme:907",
+      "sense": "et11:sense:907",
+      "gloss": "To discipline (one's body, appetites etc.) by suppressing desires; to practise abstinence on.",
+      "old_model": "et11:model:018846e6fa57b1ac62a5bd19ca6d66fce63dcf1e0d17bb899754c7d58dcc066e",
+      "documented_model": "stage643:model:mor:en:latin-pivot:mortifico",
+      "documented_first_component": "-fic-:lexical_compound",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 11.933892413,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:916",
+      "family": "et11:family:mor",
+      "language": "en",
+      "word": "mortification",
+      "lexeme": "et11:lexeme:916",
+      "sense": "et11:sense:916",
+      "gloss": "The act of mortifying.",
+      "old_model": "et11:model:018846e6fa57b1ac62a5bd19ca6d66fce63dcf1e0d17bb899754c7d58dcc066e",
+      "documented_model": "stage643:model:mor:en:latin-pivot:mortifico",
+      "documented_first_component": "-fic-:lexical_compound",
+      "authority": "exact_confirmed_archive_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 4.88386977,
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "source_status": "confirmed",
+      "evidence_lane": "independent_editorial_formation_delta",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:9741",
+      "family": "et11:family:quis",
+      "language": "es",
+      "word": "cuestionario",
+      "lexeme": "et11:lexeme:9741",
+      "sense": "et11:sense:9741",
+      "gloss": "questionnaire",
+      "old_model": "et11:model:4f4b294ecba3402895696277401bf941feb961d9fd3e8b8af1e057a569ede25a",
+      "documented_model": "stage643:model:quis:es:latin-pivot:quaestio",
+      "documented_first_component": "-tio",
+      "authority": "prior_owner_working_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 66.166670916,
+      "development_only": true,
+      "base_status": "owner_scope_retained",
+      "source_status": "confirmed",
+      "evidence_lane": "recovered_exact_direct_formation",
+      "membership_changed": false,
+      "frequency_transferred": false
+    },
+    {
+      "scope": "et11:membership:9752",
+      "family": "et11:family:quis",
+      "language": "it",
+      "word": "questionario",
+      "lexeme": "et11:lexeme:9752",
+      "sense": "et11:sense:9752",
+      "gloss": "questionnaire",
+      "old_model": "et11:model:6274760ba4f1b518492e514f4f5d470c20e242cb45da7bad75d85848b126401b",
+      "documented_model": "stage643:model:quis:it:latin-pivot:quaestio",
+      "documented_first_component": "-tio",
+      "authority": "prior_owner_working_scope",
+      "frequency_F": null,
+      "spelling_upper_F": 34.097423662,
+      "development_only": true,
+      "base_status": "owner_scope_retained",
+      "source_status": "confirmed",
+      "evidence_lane": "recovered_exact_direct_formation",
+      "membership_changed": false,
+      "frequency_transferred": false
+    }
+  ],
+  "affected_model_records": [
+    {
+      "model": "stage643:model:anim:en:latin-pivot:animalis",
+      "family": "et11:family:anim",
+      "language": "en",
+      "archived_pool_ids": [
+        "et11:model:7896ad4a6929cda77eddc514dbacdb264c286d9b6682d9af876d6674d801540f"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:1778"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:1778"
+      ],
+      "working_representative": null,
+      "conditional_representative": {
+        "scope": "et11:membership:1778",
+        "lexeme": "et11:lexeme:1778",
+        "sense": "et11:sense:1778",
+        "word": "animal",
+        "first_component": "-alis",
+        "F": null
+      },
+      "status": "sole_documented_derivative_frequency_not_confirmed",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:anim:en:latin-pivot:magnanimus",
+      "family": "et11:family:anim",
+      "language": "en",
+      "archived_pool_ids": [
+        "et11:model:6f56404fbdf22bb315e85e2609c27f66590856b2e3e06d4e783e9fefc1028d2f"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:1790",
+        "et11:membership:1791"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:1790",
+        "et11:membership:1791"
+      ],
+      "working_representative": null,
+      "conditional_representative": null,
+      "status": "unresolved_documented_frequency_or_membership",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:cogn:es:prefix:back:re",
+      "family": "et11:family:cogn",
+      "language": "es",
+      "archived_pool_ids": [
+        "et11:model:0456bd2bdbce09618991f8fb533ec6ca9ab2386a9223540c0d9a3cf4dc8d8634"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:2883",
+        "et11:membership:2884",
+        "et11:membership:2888"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:2883",
+        "et11:membership:2884",
+        "et11:membership:2888"
+      ],
+      "working_representative": null,
+      "conditional_representative": null,
+      "status": "unresolved_documented_frequency_or_membership",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:corp:en:prefix:direction:in",
+      "family": "et11:family:corp",
+      "language": "en",
+      "archived_pool_ids": [
+        "et11:model:795c35ca0a166a4264c278b208ccc801ed0168cc529ba46e77eb2525114d38f3"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:3030",
+        "et11:membership:3032"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:3030"
+      ],
+      "working_representative": null,
+      "conditional_representative": null,
+      "status": "unresolved_documented_frequency_or_membership",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:dic:it:latin-pivot:dicto",
+      "family": "et11:family:dic",
+      "language": "it",
+      "archived_pool_ids": [
+        "et11:model:f42122384d7fb26bb8352b64fc87bfd016a1669e8916a2e12dd64ed14d4b9504"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:3729",
+        "et11:membership:3737"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:3737"
+      ],
+      "working_representative": {
+        "scope": "et11:membership:3729",
+        "lexeme": "et11:lexeme:3729",
+        "sense": "et11:sense:3729",
+        "word": "dettare",
+        "first_component": "-t-:frequentative",
+        "F": [
+          33.868447840391575,
+          46.9063632864329
+        ]
+      },
+      "conditional_representative": null,
+      "status": "selected_documented_subpool_pending_full_frontier",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:fac:en:latin-pivot:factor",
+      "family": "et11:family:fac",
+      "language": "en",
+      "archived_pool_ids": [
+        "et11:model:1af17003f182fdcad56b5342398d96a84565f5f1b5b7ec240eced447b86eeed4"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:1118",
+        "et11:membership:1119"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:1118",
+        "et11:membership:1119"
+      ],
+      "working_representative": null,
+      "conditional_representative": null,
+      "status": "unresolved_documented_frequency_or_membership",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:frag:en:latin-pivot:fragilis",
+      "family": "et11:family:frag",
+      "language": "en",
+      "archived_pool_ids": [
+        "et11:model:17855ba62f2577b7c778e3a10d7fc7f6123d758da3228dda2622a4db981d1f4b"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:4491",
+        "et11:membership:4496"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:4491",
+        "et11:membership:4496"
+      ],
+      "working_representative": null,
+      "conditional_representative": null,
+      "status": "unresolved_documented_frequency_or_membership",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:frag:en:prefix:negative:in",
+      "family": "et11:family:frag",
+      "language": "en",
+      "archived_pool_ids": [
+        "et11:model:281c2933f90e137da71a67e8edd82f6bfe9a3ae94db6db46a6b70fc83ccb4a3d"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:4495"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:4495"
+      ],
+      "working_representative": null,
+      "conditional_representative": {
+        "scope": "et11:membership:4495",
+        "lexeme": "et11:lexeme:4495",
+        "sense": "et11:sense:4495",
+        "word": "infract",
+        "first_component": "in-",
+        "F": null
+      },
+      "status": "sole_documented_derivative_frequency_not_confirmed",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:grad:fr:prefix:forward:pro",
+      "family": "et11:family:grad",
+      "language": "fr",
+      "archived_pool_ids": [
+        "et11:model:2540e72538debd396d35137721cf1d6cd9b11805bc8690bbface0032ac5333b8"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:4975"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:4975"
+      ],
+      "working_representative": null,
+      "conditional_representative": {
+        "scope": "et11:membership:4975",
+        "lexeme": "et11:lexeme:4975",
+        "sense": "et11:sense:4975",
+        "word": "progressif",
+        "first_component": "pro-",
+        "F": null
+      },
+      "status": "sole_documented_derivative_frequency_not_confirmed",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:grat:it:latin-pivot:gratifico",
+      "family": "et11:family:grat",
+      "language": "it",
+      "archived_pool_ids": [
+        "et11:model:8728f4754d601e9e7db8b606dc0b96922e1bd4bb56b0425faab77ce440baf40e"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:5230",
+        "et11:membership:5232"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:5230",
+        "et11:membership:5232"
+      ],
+      "working_representative": null,
+      "conditional_representative": null,
+      "status": "unresolved_documented_frequency_or_membership",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:jac:es:prefix:direction:in",
+      "family": "et11:family:jac",
+      "language": "es",
+      "archived_pool_ids": [
+        "et11:model:f11ff7532247f3e13099b8bbaedd15473abf1b3c2d82d2fc7b013985a56cf762"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:5623",
+        "et11:membership:5637"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:5623",
+        "et11:membership:5637"
+      ],
+      "working_representative": null,
+      "conditional_representative": null,
+      "status": "unresolved_documented_frequency_or_membership",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:jac:es:prefix:forward:pro",
+      "family": "et11:family:jac",
+      "language": "es",
+      "archived_pool_ids": [
+        "et11:model:bd45ebd16a3e37b4b33d3106bc542e9843259b5e7cb848b06fbc57495ec587d2"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:5627",
+        "et11:membership:5628",
+        "et11:membership:5633"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:5627",
+        "et11:membership:5628",
+        "et11:membership:5633"
+      ],
+      "working_representative": null,
+      "conditional_representative": null,
+      "status": "unresolved_documented_frequency_or_membership",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:jac:es:prefix:out:ex",
+      "family": "et11:family:jac",
+      "language": "es",
+      "archived_pool_ids": [
+        "et11:model:e4955353c23445f71d9dfa1721493046b51c5c067ffbe0376cc79e88e5190afb"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:5626"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:5626"
+      ],
+      "working_representative": null,
+      "conditional_representative": {
+        "scope": "et11:membership:5626",
+        "lexeme": "et11:lexeme:5626",
+        "sense": "et11:sense:5626",
+        "word": "eyección",
+        "first_component": "ex-",
+        "F": null
+      },
+      "status": "sole_documented_derivative_frequency_not_confirmed",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:jac:it:prefix:direction:in",
+      "family": "et11:family:jac",
+      "language": "it",
+      "archived_pool_ids": [
+        "et11:model:4ad9cb0b49d74dbaee23e9dcc51bdd4494e5ec1852cd42e0cd394335c83b49c8"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:5638",
+        "et11:membership:5639",
+        "et11:membership:5654"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:5638",
+        "et11:membership:5639",
+        "et11:membership:5654"
+      ],
+      "working_representative": null,
+      "conditional_representative": null,
+      "status": "unresolved_documented_frequency_or_membership",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:jac:it:prefix:forward:pro",
+      "family": "et11:family:jac",
+      "language": "it",
+      "archived_pool_ids": [
+        "et11:model:9092ec3b8d5b5787818c9febff105fde180c055cf8944a96a94dd48995dda5f4"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:5644"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:5644"
+      ],
+      "working_representative": null,
+      "conditional_representative": {
+        "scope": "et11:membership:5644",
+        "lexeme": "et11:lexeme:5644",
+        "sense": "et11:sense:5644",
+        "word": "proiettare",
+        "first_component": "pro-",
+        "F": null
+      },
+      "status": "sole_documented_derivative_frequency_not_confirmed",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:liber:fr:latin-pivot:libero",
+      "family": "et11:family:liber",
+      "language": "fr",
+      "archived_pool_ids": [
+        "et11:model:8901ac736db362bdb02db4521da12b637bd5e062408bdae5d8144f3e503377b5"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:6025"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:6025"
+      ],
+      "working_representative": null,
+      "conditional_representative": {
+        "scope": "et11:membership:6025",
+        "lexeme": "et11:lexeme:6025",
+        "sense": "et11:sense:6025",
+        "word": "libérer",
+        "first_component": "-are:denominal_verb",
+        "F": null
+      },
+      "status": "sole_documented_derivative_frequency_not_confirmed",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:mor:en:latin-pivot:mortifico",
+      "family": "et11:family:mor",
+      "language": "en",
+      "archived_pool_ids": [
+        "et11:model:018846e6fa57b1ac62a5bd19ca6d66fce63dcf1e0d17bb899754c7d58dcc066e"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:907",
+        "et11:membership:916"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:907",
+        "et11:membership:916"
+      ],
+      "working_representative": null,
+      "conditional_representative": null,
+      "status": "unresolved_documented_frequency_or_membership",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:nasc:en:prefix:direction:in",
+      "family": "et11:family:nasc",
+      "language": "en",
+      "archived_pool_ids": [
+        "et11:model:e8d45d1a21bb290acf87c9e34d00e60315ef954fa44abf9ab5a01ec63280085f"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:7906"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:7906"
+      ],
+      "working_representative": null,
+      "conditional_representative": {
+        "scope": "et11:membership:7906",
+        "lexeme": "et11:lexeme:7906",
+        "sense": "et11:sense:7906",
+        "word": "innate",
+        "first_component": "in-",
+        "F": null
+      },
+      "status": "sole_documented_derivative_frequency_not_confirmed",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:nasc:es:prefix:direction:in",
+      "family": "et11:family:nasc",
+      "language": "es",
+      "archived_pool_ids": [
+        "et11:model:07804849385ae64875ae83906bf9e6adcd99ff169a1a799187d9b5220c2e6e6b"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:7972"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:7972"
+      ],
+      "working_representative": null,
+      "conditional_representative": {
+        "scope": "et11:membership:7972",
+        "lexeme": "et11:lexeme:7972",
+        "sense": "et11:sense:7972",
+        "word": "innato",
+        "first_component": "in-",
+        "F": null
+      },
+      "status": "sole_documented_derivative_frequency_not_confirmed",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:ocul:es:latin-pivot:ocularis",
+      "family": "et11:family:ocul",
+      "language": "es",
+      "archived_pool_ids": [
+        "et11:model:1ea34221579e7c52250e773d4f6c47cc6a5021e65054532245c2e85c8e90df9b"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:157"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:157"
+      ],
+      "working_representative": null,
+      "conditional_representative": {
+        "scope": "et11:membership:157",
+        "lexeme": "et11:lexeme:157",
+        "sense": "et11:sense:157",
+        "word": "ocular",
+        "first_component": "-aris",
+        "F": null
+      },
+      "status": "sole_documented_derivative_frequency_not_confirmed",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:ped:en:prefix:direction:in",
+      "family": "et11:family:ped",
+      "language": "en",
+      "archived_pool_ids": [
+        "et11:model:ce63ddc35dec3b0ccaff01819854ddb9ce16abb84740287b0fcd06cfa71896fb"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:261"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:261"
+      ],
+      "working_representative": null,
+      "conditional_representative": {
+        "scope": "et11:membership:261",
+        "lexeme": "et11:lexeme:261",
+        "sense": "et11:sense:261",
+        "word": "impede",
+        "first_component": "in-",
+        "F": null
+      },
+      "status": "sole_documented_derivative_frequency_not_confirmed",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:quis:es:latin-pivot:quaestio",
+      "family": "et11:family:quis",
+      "language": "es",
+      "archived_pool_ids": [
+        "et11:model:4f4b294ecba3402895696277401bf941feb961d9fd3e8b8af1e057a569ede25a"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:9741"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:9741"
+      ],
+      "working_representative": null,
+      "conditional_representative": {
+        "scope": "et11:membership:9741",
+        "lexeme": "et11:lexeme:9741",
+        "sense": "et11:sense:9741",
+        "word": "cuestionario",
+        "first_component": "-tio",
+        "F": null
+      },
+      "status": "sole_documented_derivative_frequency_not_confirmed",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:quis:it:latin-pivot:quaestio",
+      "family": "et11:family:quis",
+      "language": "it",
+      "archived_pool_ids": [
+        "et11:model:6274760ba4f1b518492e514f4f5d470c20e242cb45da7bad75d85848b126401b"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:9752"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:9752"
+      ],
+      "working_representative": null,
+      "conditional_representative": {
+        "scope": "et11:membership:9752",
+        "lexeme": "et11:lexeme:9752",
+        "sense": "et11:sense:9752",
+        "word": "questionario",
+        "first_component": "-tio",
+        "F": null
+      },
+      "status": "sole_documented_derivative_frequency_not_confirmed",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:rid:en:latin-pivot:ridiculus",
+      "family": "et11:family:rid",
+      "language": "en",
+      "archived_pool_ids": [
+        "et11:model:5bf17401cada7f32ccf0ab2bf62ab19555b9692f4ba3bde6dee9032138079880"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:10023",
+        "et11:membership:10024",
+        "et11:membership:10028"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:10023",
+        "et11:membership:10024",
+        "et11:membership:10028"
+      ],
+      "working_representative": null,
+      "conditional_representative": null,
+      "status": "unresolved_documented_frequency_or_membership",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:rup:en:prefix:apart:dis",
+      "family": "et11:family:rup",
+      "language": "en",
+      "archived_pool_ids": [
+        "et11:model:8f9874d4f0c4e18c1908ed4290a16a8c984fc34ce443c13fee4e04ada177a11c"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:10066",
+        "et11:membership:10067"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:10066"
+      ],
+      "working_representative": null,
+      "conditional_representative": null,
+      "status": "unresolved_documented_frequency_or_membership",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:rup:en:prefix:away:ab",
+      "family": "et11:family:rup",
+      "language": "en",
+      "archived_pool_ids": [
+        "et11:model:e6e5f73ede2078666b4d20516fa345e23b257b2bd6f30a015a851cecdeb8b781"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:10061"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:10061"
+      ],
+      "working_representative": null,
+      "conditional_representative": {
+        "scope": "et11:membership:10061",
+        "lexeme": "et11:lexeme:10061",
+        "sense": "et11:sense:10061",
+        "word": "abrupt",
+        "first_component": "ab-",
+        "F": null
+      },
+      "status": "sole_documented_derivative_frequency_not_confirmed",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:rup:it:prefix:between:inter",
+      "family": "et11:family:rup",
+      "language": "it",
+      "archived_pool_ids": [
+        "et11:model:ee541e081c2f10530a980b2990dfe9dd29fbfd0462f6a574544d68693d0b4694"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:10104",
+        "et11:membership:10105"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:10105"
+      ],
+      "working_representative": null,
+      "conditional_representative": null,
+      "status": "unresolved_documented_frequency_or_membership",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:rup:it:prefix:intensive:con",
+      "family": "et11:family:rup",
+      "language": "it",
+      "archived_pool_ids": [
+        "et11:model:40280b84c9e06363c496e5091e7e18134a48e19575295afdb1089b080ce50d2f"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:10106",
+        "et11:membership:10110"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:10110"
+      ],
+      "working_representative": {
+        "scope": "et11:membership:10106",
+        "lexeme": "et11:lexeme:10106",
+        "sense": "et11:sense:10106",
+        "word": "corrompere",
+        "first_component": "con-",
+        "F": [
+          15.214181368949035,
+          41.13529831860137
+        ]
+      },
+      "conditional_representative": null,
+      "status": "selected_documented_subpool_pending_full_frontier",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:rup:it:prefix:negative:in",
+      "family": "et11:family:rup",
+      "language": "it",
+      "archived_pool_ids": [
+        "et11:model:40280b84c9e06363c496e5091e7e18134a48e19575295afdb1089b080ce50d2f"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:10111"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:10111"
+      ],
+      "working_representative": null,
+      "conditional_representative": {
+        "scope": "et11:membership:10111",
+        "lexeme": "et11:lexeme:10111",
+        "sense": "et11:sense:10111",
+        "word": "incorruttibile",
+        "first_component": "in-",
+        "F": null
+      },
+      "status": "sole_documented_derivative_frequency_not_confirmed",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:scrib:es:latin-pivot:manuscriptus",
+      "family": "et11:family:scrib",
+      "language": "es",
+      "archived_pool_ids": [
+        "et11:model:c65277b5585acb5cba9e9dcb401541b129d6db9153b2e7abb6f6bc8a5df2b625"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:521"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:521"
+      ],
+      "working_representative": null,
+      "conditional_representative": {
+        "scope": "et11:membership:521",
+        "lexeme": "et11:lexeme:521",
+        "sense": "et11:sense:521",
+        "word": "manuscrito",
+        "first_component": "manu-:lexical_compound",
+        "F": null
+      },
+      "status": "sole_documented_derivative_frequency_not_confirmed",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:scrib:es:prefix:under:sub",
+      "family": "et11:family:scrib",
+      "language": "es",
+      "archived_pool_ids": [
+        "et11:model:997d5e821f7d775ac72488c6a6bc8f2e73e3bd65f429bf931f9e1ad1f2845d77"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:529",
+        "et11:membership:530"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:529",
+        "et11:membership:530"
+      ],
+      "working_representative": null,
+      "conditional_representative": null,
+      "status": "unresolved_documented_frequency_or_membership",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:scrib:it:prefix:across:trans",
+      "family": "et11:family:scrib",
+      "language": "it",
+      "archived_pool_ids": [
+        "et11:model:0e2f393194b50f8cfe9a033b5f8469e47a12937836d86c63a148c7235961f63b"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:536"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:536"
+      ],
+      "working_representative": null,
+      "conditional_representative": {
+        "scope": "et11:membership:536",
+        "lexeme": "et11:lexeme:536",
+        "sense": "et11:sense:536",
+        "word": "trascrizione",
+        "first_component": "trans-",
+        "F": null
+      },
+      "status": "sole_documented_derivative_frequency_not_confirmed",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:scrib:it:prefix:direction:in",
+      "family": "et11:family:scrib",
+      "language": "it",
+      "archived_pool_ids": [
+        "et11:model:bb809e7d50297d7ec77bffe0de8bd6389edf6978f4e4e7ede8954bb4eec46f17"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:532"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:532"
+      ],
+      "working_representative": null,
+      "conditional_representative": {
+        "scope": "et11:membership:532",
+        "lexeme": "et11:lexeme:532",
+        "sense": "et11:sense:532",
+        "word": "iscrizione",
+        "first_component": "in-",
+        "F": null
+      },
+      "status": "sole_documented_derivative_frequency_not_confirmed",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:spec:it:prefix:direction:in",
+      "family": "et11:family:spec",
+      "language": "it",
+      "archived_pool_ids": [
+        "et11:model:7bf54d14a677e06f24c460fbb773171485c033b1c1e3bc48ce40ec6abe2e3d9e"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:11025"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:11025"
+      ],
+      "working_representative": null,
+      "conditional_representative": {
+        "scope": "et11:membership:11025",
+        "lexeme": "et11:lexeme:11025",
+        "sense": "et11:sense:11025",
+        "word": "ispezionare",
+        "first_component": "in-",
+        "F": null
+      },
+      "status": "sole_documented_derivative_frequency_not_confirmed",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:strig:en:prefix:back:re",
+      "family": "et11:family:strig",
+      "language": "en",
+      "archived_pool_ids": [
+        "et11:model:b211b97c8c2a4a4c3a6bbeb477a3a6595b4d2450d1b1240f41b1cd261b3d43fc"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:11223",
+        "et11:membership:11224"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:11223",
+        "et11:membership:11224"
+      ],
+      "working_representative": null,
+      "conditional_representative": null,
+      "status": "unresolved_documented_frequency_or_membership",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:strig:es:prefix:back:re",
+      "family": "et11:family:strig",
+      "language": "es",
+      "archived_pool_ids": [
+        "et11:model:501f537db25f42d90b9dd79d5fe900559f79923a9c9fe356bac36a1dff36e57c"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:11252",
+        "et11:membership:11253",
+        "et11:membership:11256"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:11253",
+        "et11:membership:11256"
+      ],
+      "working_representative": null,
+      "conditional_representative": null,
+      "status": "unresolved_documented_frequency_or_membership",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:trah:es:prefix:out:ex",
+      "family": "et11:family:trah",
+      "language": "es",
+      "archived_pool_ids": [
+        "et11:model:420510cfbd5657f631247acb4dc1d09cc6286a499959b768f28da2518b4bac1c"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:12188"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:12188"
+      ],
+      "working_representative": null,
+      "conditional_representative": {
+        "scope": "et11:membership:12188",
+        "lexeme": "et11:lexeme:12188",
+        "sense": "et11:sense:12188",
+        "word": "extracción",
+        "first_component": "ex-",
+        "F": null
+      },
+      "status": "sole_documented_derivative_frequency_not_confirmed",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:trah:it:latin-pivot:tractio",
+      "family": "et11:family:trah",
+      "language": "it",
+      "archived_pool_ids": [
+        "et11:model:fbf299245336471e07552cb29fb9ab5339747043bc922ab54605b4809d2a4e54"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:12199"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:12199"
+      ],
+      "working_representative": null,
+      "conditional_representative": {
+        "scope": "et11:membership:12199",
+        "lexeme": "et11:lexeme:12199",
+        "sense": "et11:sense:12199",
+        "word": "trazione",
+        "first_component": "-tio",
+        "F": null
+      },
+      "status": "sole_documented_derivative_frequency_not_confirmed",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:trah:it:prefix:out:ex",
+      "family": "et11:family:trah",
+      "language": "it",
+      "archived_pool_ids": [
+        "et11:model:84eac6b3219b89d880fd14e089399839258af3c9de62545c72abc3078fe19439"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:12205",
+        "et11:membership:12213"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:12205",
+        "et11:membership:12213"
+      ],
+      "working_representative": null,
+      "conditional_representative": null,
+      "status": "unresolved_documented_frequency_or_membership",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:trah:it:prefix:together:con",
+      "family": "et11:family:trah",
+      "language": "it",
+      "archived_pool_ids": [
+        "et11:model:d91aa4a601c1294238face1f487a8dad8ca62e981b924a28267043c45234ec2e"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:12207"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:12207"
+      ],
+      "working_representative": null,
+      "conditional_representative": {
+        "scope": "et11:membership:12207",
+        "lexeme": "et11:lexeme:12207",
+        "sense": "et11:sense:12207",
+        "word": "contrazione",
+        "first_component": "con-",
+        "F": null
+      },
+      "status": "sole_documented_derivative_frequency_not_confirmed",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:viv:en:latin-pivot:vivax",
+      "family": "et11:family:viv",
+      "language": "en",
+      "archived_pool_ids": [
+        "et11:model:0d453c88e24607a75de2dd5d49a4e35c50e13d329646bff64822db30fef1e8e7"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:12605",
+        "et11:membership:12606"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:12605",
+        "et11:membership:12606"
+      ],
+      "working_representative": null,
+      "conditional_representative": null,
+      "status": "unresolved_documented_frequency_or_membership",
+      "global_representative_certified": false
+    },
+    {
+      "model": "stage643:model:voc:it:prefix:forward:pro",
+      "family": "et11:family:voc",
+      "language": "it",
+      "archived_pool_ids": [
+        "et11:model:a21ecb25de5ed4f5d4fd77c657d50d1fca80b58e22024cd0f2f60fcf32996263"
+      ],
+      "archived_scopes_retained": [
+        "et11:membership:12738",
+        "et11:membership:12739",
+        "et11:membership:12745"
+      ],
+      "new_documented_scopes": [
+        "et11:membership:12739",
+        "et11:membership:12745"
+      ],
+      "working_representative": {
+        "scope": "et11:membership:12738",
+        "lexeme": "et11:lexeme:12738",
+        "sense": "et11:sense:12738",
+        "word": "provocare",
+        "first_component": "pro-",
+        "F": [
+          39.0785914730903,
+          70.72280492948676
+        ]
+      },
+      "conditional_representative": null,
+      "status": "selected_documented_subpool_pending_full_frontier",
+      "global_representative_certified": false
+    }
+  ],
+  "changed_archive_groups": [
+    {
+      "old_model": "et11:model:018846e6fa57b1ac62a5bd19ca6d66fce63dcf1e0d17bb899754c7d58dcc066e",
+      "family": "et11:family:mor",
+      "language": "en",
+      "counts": {
+        "current_admitted": 2,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 2,
+        "with_first_model_no_exact_F": 2,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:907",
+        "et11:membership:916"
+      ],
+      "model_keys": [
+        "stage643:model:mor:en:latin-pivot:mortifico"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:907",
+        "et11:membership:916"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:02ca4495a4517742a8a60a51ef51981baf65b391228fe4c1bf70e00c4858ee20",
+      "family": "et11:family:struct",
+      "language": "fr",
+      "counts": {
+        "current_admitted": 4,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 4,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:struct:fr:latin-pivot:structura",
+        "stage643:model:struct:fr:prefix:under:infra"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:11316"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:0364cb7c9fc7b80db7e70a2f82ac8b2060219242672f620179a07a5a96cc0233",
+      "family": "et11:family:grad",
+      "language": "es",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:grad:es:prefix:together:con"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:4988"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:0456bd2bdbce09618991f8fb533ec6ca9ab2386a9223540c0d9a3cf4dc8d8634",
+      "family": "et11:family:cogn",
+      "language": "es",
+      "counts": {
+        "current_admitted": 3,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 3,
+        "with_first_model_no_exact_F": 3,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:2883",
+        "et11:membership:2884",
+        "et11:membership:2888"
+      ],
+      "model_keys": [
+        "stage643:model:cogn:es:prefix:back:re"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:2883",
+        "et11:membership:2884",
+        "et11:membership:2888"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:07804849385ae64875ae83906bf9e6adcd99ff169a1a799187d9b5220c2e6e6b",
+      "family": "et11:family:nasc",
+      "language": "es",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 1,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:7972"
+      ],
+      "model_keys": [
+        "stage643:model:nasc:es:prefix:direction:in"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:7972"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:086c386c9bf9b0720f12ef2ab040a0e29e2de31023b6e3660fd77d2fc58e246d",
+      "family": "et11:family:viv",
+      "language": "de",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:viv:de:latin-pivot:vivarius"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:12619"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:0ae73faea92b60baa9c9b76882b3f21d72486f208230ab7beae572ca47f9dd2c",
+      "family": "et11:family:val",
+      "language": "es",
+      "counts": {
+        "current_admitted": 4,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 4,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 3
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:12389",
+        "et11:membership:12390",
+        "et11:membership:12397"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:val:es:latin-pivot:ualidus"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:12388"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:0d453c88e24607a75de2dd5d49a4e35c50e13d329646bff64822db30fef1e8e7",
+      "family": "et11:family:viv",
+      "language": "en",
+      "counts": {
+        "current_admitted": 2,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 2,
+        "with_first_model_no_exact_F": 2,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:12605",
+        "et11:membership:12606"
+      ],
+      "model_keys": [
+        "stage643:model:viv:en:latin-pivot:vivax"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:12605",
+        "et11:membership:12606"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:0e2f393194b50f8cfe9a033b5f8469e47a12937836d86c63a148c7235961f63b",
+      "family": "et11:family:scrib",
+      "language": "it",
+      "counts": {
+        "current_admitted": 2,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 2,
+        "with_first_model_no_exact_F": 1,
+        "without_first_model": 1
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:541"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:536"
+      ],
+      "model_keys": [
+        "stage643:model:scrib:it:prefix:across:trans"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [
+        "et11:membership:536"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:121f101ecabb93458623327a4abd261d849a37ccea53e4a6eade4bfbe5d6b613",
+      "family": "et11:family:fac",
+      "language": "de",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:fac:de:latin-pivot:factor"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:1213"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:1281ab4abfe4b9850cbf577178494896cbee80b9dea091786b8836ee86c22ca8",
+      "family": "et11:family:spec",
+      "language": "es",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:spec:es:prefix:direction:ad"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:11013"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:12b806718349bf37526dccea9a92a6a02ba59bad1f749606442d2e5a1146262e",
+      "family": "et11:family:fac",
+      "language": "de",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:fac:de:latin-pivot:factura"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:1214"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:13024ef4184327eda19457985fcf779fd666de36539d034f2d3a9c5791d52c61",
+      "family": "et11:family:ocul",
+      "language": "de",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:ocul:de:prefix:one:mono"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:141"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:17855ba62f2577b7c778e3a10d7fc7f6123d758da3228dda2622a4db981d1f4b",
+      "family": "et11:family:frag",
+      "language": "en",
+      "counts": {
+        "current_admitted": 2,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 2,
+        "with_first_model_no_exact_F": 2,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:4491",
+        "et11:membership:4496"
+      ],
+      "model_keys": [
+        "stage643:model:frag:en:latin-pivot:fragilis"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:4491",
+        "et11:membership:4496"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:19a7bddddb905f51bcfbb7e6e2eb8ffe7af990d596dc1287f93c27443f1edfce",
+      "family": "et11:family:cur",
+      "language": "fr",
+      "counts": {
+        "current_admitted": 3,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 3,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 2
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:3354",
+        "et11:membership:3356"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:cur:fr:latin-pivot:curo"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:3355"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:1af17003f182fdcad56b5342398d96a84565f5f1b5b7ec240eced447b86eeed4",
+      "family": "et11:family:fac",
+      "language": "en",
+      "counts": {
+        "current_admitted": 2,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 2,
+        "with_first_model_no_exact_F": 2,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:1118",
+        "et11:membership:1119"
+      ],
+      "model_keys": [
+        "stage643:model:fac:en:latin-pivot:factor"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:1118",
+        "et11:membership:1119"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:1d10a508ab4cddd8732a7a953da80a7b47174441962a9e8878f254397d38efcf",
+      "family": "et11:family:spec",
+      "language": "fr",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:spec:fr:prefix:direction:ad"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:10998"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:1e6b7e32ad5b0fdc4dde6cbfd67088d00470bd0b4ee9d87d704f46a03f96da62",
+      "family": "et11:family:ag",
+      "language": "es",
+      "counts": {
+        "current_admitted": 2,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 2,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 1
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:1615"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:ag:es:latin-pivot:agens"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:1614"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:1ea34221579e7c52250e773d4f6c47cc6a5021e65054532245c2e85c8e90df9b",
+      "family": "et11:family:ocul",
+      "language": "es",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 1,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:157"
+      ],
+      "model_keys": [
+        "stage643:model:ocul:es:latin-pivot:ocularis"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:157"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:20f695ddfe23da199a12ebb5e2d1550d13d654b59ab58209631a884a3ab64163",
+      "family": "et11:family:nasc",
+      "language": "es",
+      "counts": {
+        "current_admitted": 5,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 5,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 4
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:7970",
+        "et11:membership:7977",
+        "et11:membership:7978",
+        "et11:membership:7983"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:nasc:es:latin-pivot:natura"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:7971"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:23fa7d486970c3365159dad43792fa0845db293480669b93a1651b0bd9ca127a",
+      "family": "et11:family:fac",
+      "language": "es",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:fac:es:prefix:completion:per"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:1309"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:2540e72538debd396d35137721cf1d6cd9b11805bc8690bbface0032ac5333b8",
+      "family": "et11:family:grad",
+      "language": "fr",
+      "counts": {
+        "current_admitted": 2,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 2,
+        "with_first_model_no_exact_F": 1,
+        "without_first_model": 1
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:4969"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:4975"
+      ],
+      "model_keys": [
+        "stage643:model:grad:fr:prefix:forward:pro"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [
+        "et11:membership:4975"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:281c2933f90e137da71a67e8edd82f6bfe9a3ae94db6db46a6b70fc83ccb4a3d",
+      "family": "et11:family:frag",
+      "language": "en",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 1,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:4495"
+      ],
+      "model_keys": [
+        "stage643:model:frag:en:prefix:negative:in"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:4495"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:2da64570b1928ec3b2fb665cdb369c353c228309f67debdc30434cc4b2f412b2",
+      "family": "et11:family:port",
+      "language": "fr",
+      "counts": {
+        "current_admitted": 2,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 2,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 1
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:9276"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:port:fr:native-suffix:capacity:-able"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:9265"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:331ef13386629f88df37d14209b406fb5e47e26c914cb42eafd7ba3e27864d3b",
+      "family": "et11:family:ag",
+      "language": "es",
+      "counts": {
+        "current_admitted": 6,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 6,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 5
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:1607",
+        "et11:membership:1610",
+        "et11:membership:1611",
+        "et11:membership:1618",
+        "et11:membership:1619"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:ag:es:latin-pivot:activus"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:1608"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:34dd05cca64df8e2398d4afa9d5721ccec92c8b94f17d3617cfaefdddf44e8ba",
+      "family": "et11:family:fac",
+      "language": "es",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:fac:es:latin-pivot:manufactura"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:1299"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:3ca198a4425ee51670d0b4155478624309c38852cf244014e90834d5c90a3247",
+      "family": "et11:family:fac",
+      "language": "fr",
+      "counts": {
+        "current_admitted": 5,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 5,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 4
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:1247",
+        "et11:membership:1249",
+        "et11:membership:1255",
+        "et11:membership:1257"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:fac:fr:latin-pivot:facilis"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:1256"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:40280b84c9e06363c496e5091e7e18134a48e19575295afdb1089b080ce50d2f",
+      "family": "et11:family:rup",
+      "language": "it",
+      "counts": {
+        "current_admitted": 5,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 5,
+        "with_first_model_no_exact_F": 2,
+        "without_first_model": 2
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:10107",
+        "et11:membership:10112"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:10110",
+        "et11:membership:10111"
+      ],
+      "model_keys": [
+        "stage643:model:rup:it:prefix:intensive:con",
+        "stage643:model:rup:it:prefix:negative:in"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [
+        "et11:membership:10110",
+        "et11:membership:10111"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:4080a696bcf14ab87240848a24e8b80733f8e574debbabfbdbdb1af7079cbc4c",
+      "family": "et11:family:clam",
+      "language": "de",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:clam:de:prefix:forward:pro"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:2735"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:420510cfbd5657f631247acb4dc1d09cc6286a499959b768f28da2518b4bac1c",
+      "family": "et11:family:trah",
+      "language": "es",
+      "counts": {
+        "current_admitted": 3,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 3,
+        "with_first_model_no_exact_F": 1,
+        "without_first_model": 2
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:12196",
+        "et11:membership:12197"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:12188"
+      ],
+      "model_keys": [
+        "stage643:model:trah:es:prefix:out:ex"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [
+        "et11:membership:12188"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:48b6832ca3abd7b7263c1fb1dbcaf3bfefd7d4f66b4d502c0725c671b8c8b6ab",
+      "family": "et11:family:inter",
+      "language": "fr",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:inter:fr:latin-pivot:intervallum"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:389"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:4ad9cb0b49d74dbaee23e9dcc51bdd4494e5ec1852cd42e0cd394335c83b49c8",
+      "family": "et11:family:jac",
+      "language": "it",
+      "counts": {
+        "current_admitted": 3,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 3,
+        "with_first_model_no_exact_F": 3,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:5638",
+        "et11:membership:5639",
+        "et11:membership:5654"
+      ],
+      "model_keys": [
+        "stage643:model:jac:it:prefix:direction:in"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:5638",
+        "et11:membership:5639",
+        "et11:membership:5654"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:4f4b294ecba3402895696277401bf941feb961d9fd3e8b8af1e057a569ede25a",
+      "family": "et11:family:quis",
+      "language": "es",
+      "counts": {
+        "current_admitted": 3,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 3,
+        "with_first_model_no_exact_F": 1,
+        "without_first_model": 2
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:9733",
+        "et11:membership:9742"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:9741"
+      ],
+      "model_keys": [
+        "stage643:model:quis:es:latin-pivot:quaestio"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [
+        "et11:membership:9741"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:501f537db25f42d90b9dd79d5fe900559f79923a9c9fe356bac36a1dff36e57c",
+      "family": "et11:family:strig",
+      "language": "es",
+      "counts": {
+        "current_admitted": 3,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 3,
+        "with_first_model_no_exact_F": 2,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:11253",
+        "et11:membership:11256"
+      ],
+      "model_keys": [
+        "stage643:model:strig:es:prefix:back:re"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:11253",
+        "et11:membership:11256"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:5039c9acd73849cbf2796061ede3935cbf1a92e9f35a741e949658ab60029264",
+      "family": "et11:family:fac",
+      "language": "fr",
+      "counts": {
+        "current_admitted": 2,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 2,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 1
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:1280"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:fac:fr:latin-pivot:significo"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:1281"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:5bf17401cada7f32ccf0ab2bf62ab19555b9692f4ba3bde6dee9032138079880",
+      "family": "et11:family:rid",
+      "language": "en",
+      "counts": {
+        "current_admitted": 3,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 3,
+        "with_first_model_no_exact_F": 3,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:10023",
+        "et11:membership:10024",
+        "et11:membership:10028"
+      ],
+      "model_keys": [
+        "stage643:model:rid:en:latin-pivot:ridiculus"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:10023",
+        "et11:membership:10024",
+        "et11:membership:10028"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:5f44faa714237ac36ac9d557b0167b878cc41f1d69aac7b25cfd31c260b731fd",
+      "family": "et11:family:scrib",
+      "language": "de",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:scrib:de:latin-pivot:scriptum-nominalization"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:499"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:6274760ba4f1b518492e514f4f5d470c20e242cb45da7bad75d85848b126401b",
+      "family": "et11:family:quis",
+      "language": "it",
+      "counts": {
+        "current_admitted": 3,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 3,
+        "with_first_model_no_exact_F": 1,
+        "without_first_model": 2
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:9744",
+        "et11:membership:9753"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:9752"
+      ],
+      "model_keys": [
+        "stage643:model:quis:it:latin-pivot:quaestio"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [
+        "et11:membership:9752"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:6f56404fbdf22bb315e85e2609c27f66590856b2e3e06d4e783e9fefc1028d2f",
+      "family": "et11:family:anim",
+      "language": "en",
+      "counts": {
+        "current_admitted": 2,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 2,
+        "with_first_model_no_exact_F": 2,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:1790",
+        "et11:membership:1791"
+      ],
+      "model_keys": [
+        "stage643:model:anim:en:latin-pivot:magnanimus"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:1790",
+        "et11:membership:1791"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:6fafa786498b52eba1fbdcf99b24de8e0bb1f9d855a4be608c5fa40f643aaf51",
+      "family": "et11:family:son",
+      "language": "de",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:son:de:latin-pivot:sonare"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:10902"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:7896ad4a6929cda77eddc514dbacdb264c286d9b6682d9af876d6674d801540f",
+      "family": "et11:family:anim",
+      "language": "en",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 1,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:1778"
+      ],
+      "model_keys": [
+        "stage643:model:anim:en:latin-pivot:animalis"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:1778"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:795c35ca0a166a4264c278b208ccc801ed0168cc529ba46e77eb2525114d38f3",
+      "family": "et11:family:corp",
+      "language": "en",
+      "counts": {
+        "current_admitted": 4,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 4,
+        "with_first_model_no_exact_F": 3,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:3028",
+        "et11:membership:3029",
+        "et11:membership:3030"
+      ],
+      "model_keys": [
+        "stage643:model:corp:en:latin-pivot:corporo",
+        "stage643:model:corp:en:prefix:direction:in"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:3030"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:7bf54d14a677e06f24c460fbb773171485c033b1c1e3bc48ce40ec6abe2e3d9e",
+      "family": "et11:family:spec",
+      "language": "it",
+      "counts": {
+        "current_admitted": 3,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 3,
+        "with_first_model_no_exact_F": 1,
+        "without_first_model": 2
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:11026",
+        "et11:membership:11035"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:11025"
+      ],
+      "model_keys": [
+        "stage643:model:spec:it:prefix:direction:in"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [
+        "et11:membership:11025"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:80288c0a3c782cd4741e2703f2d4b9acdd94d484972b9f867978103ecec88fe8",
+      "family": "et11:family:inter",
+      "language": "es",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:inter:es:latin-pivot:intervallum"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:413"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:84eac6b3219b89d880fd14e089399839258af3c9de62545c72abc3078fe19439",
+      "family": "et11:family:trah",
+      "language": "it",
+      "counts": {
+        "current_admitted": 3,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 3,
+        "with_first_model_no_exact_F": 2,
+        "without_first_model": 1
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:12214"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:12205",
+        "et11:membership:12213"
+      ],
+      "model_keys": [
+        "stage643:model:trah:it:prefix:out:ex"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [
+        "et11:membership:12205",
+        "et11:membership:12213"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:8728f4754d601e9e7db8b606dc0b96922e1bd4bb56b0425faab77ce440baf40e",
+      "family": "et11:family:grat",
+      "language": "it",
+      "counts": {
+        "current_admitted": 2,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 2,
+        "with_first_model_no_exact_F": 2,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:5230",
+        "et11:membership:5232"
+      ],
+      "model_keys": [
+        "stage643:model:grat:it:latin-pivot:gratifico"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:5230",
+        "et11:membership:5232"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:8901ac736db362bdb02db4521da12b637bd5e062408bdae5d8144f3e503377b5",
+      "family": "et11:family:liber",
+      "language": "fr",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 1,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:6025"
+      ],
+      "model_keys": [
+        "stage643:model:liber:fr:latin-pivot:libero"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:6025"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:893cb82dfd5229fc850f152c190f69c31eebd4b3affdf6622a2fe03e7d9002c2",
+      "family": "et11:family:dent",
+      "language": "fr",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:dent:fr:latin-pivot:dentio"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:3557"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:8ec792c041acc86267d8cd3d28791ad9735c57dbefc9f2f402e16f26ed6be3ea",
+      "family": "et11:family:dent",
+      "language": "fr",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:dent:fr:latin-pivot:tridens"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:3559"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:8f9874d4f0c4e18c1908ed4290a16a8c984fc34ce443c13fee4e04ada177a11c",
+      "family": "et11:family:rup",
+      "language": "en",
+      "counts": {
+        "current_admitted": 2,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 2,
+        "with_first_model_no_exact_F": 1,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:10066"
+      ],
+      "model_keys": [
+        "stage643:model:rup:en:prefix:apart:dis"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:10066"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:8fbf286f5d51f8b01b5d8d9969bd7c5feda0a0733213843737e367e3355a279f",
+      "family": "et11:family:voc",
+      "language": "es",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:voc:es:latin-pivot:vocabulum"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:12725"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:9092ec3b8d5b5787818c9febff105fde180c055cf8944a96a94dd48995dda5f4",
+      "family": "et11:family:jac",
+      "language": "it",
+      "counts": {
+        "current_admitted": 3,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 3,
+        "with_first_model_no_exact_F": 1,
+        "without_first_model": 2
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:5645",
+        "et11:membership:5650"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:5644"
+      ],
+      "model_keys": [
+        "stage643:model:jac:it:prefix:forward:pro"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [
+        "et11:membership:5644"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:942a889aea8dc06a46a5f7240fd438d22d773c55c7019b2652f709fea3d8c795",
+      "family": "et11:family:vac",
+      "language": "de",
+      "counts": {
+        "current_admitted": 3,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 3,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 2
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:12311",
+        "et11:membership:12312"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:vac:de:prefix:out:ex"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:12310"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:950add96c850f1d72cdddaacdd5117d6402811fff371631c42603914d487cfeb",
+      "family": "et11:family:aud",
+      "language": "de",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:aud:de:latin-pivot:auditor"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:681"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:997d5e821f7d775ac72488c6a6bc8f2e73e3bd65f429bf931f9e1ad1f2845d77",
+      "family": "et11:family:scrib",
+      "language": "es",
+      "counts": {
+        "current_admitted": 2,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 2,
+        "with_first_model_no_exact_F": 2,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:529",
+        "et11:membership:530"
+      ],
+      "model_keys": [
+        "stage643:model:scrib:es:prefix:under:sub"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:529",
+        "et11:membership:530"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:9c1a84eb9d635278d007efc5f78352868cd99a1ac4b6dba9343208a8cd531a18",
+      "family": "et11:family:ped",
+      "language": "es",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:ped:es:italian-pivot:piedistallo"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:302"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:9d44d9fed2b1bf9ca0360d34b75a61d30850cd7c688306dd965dd1b11042259d",
+      "family": "et11:family:dent",
+      "language": "de",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:dent:de:french-pivot:dentiste"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:3550"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:a21ecb25de5ed4f5d4fd77c657d50d1fca80b58e22024cd0f2f60fcf32996263",
+      "family": "et11:family:voc",
+      "language": "it",
+      "counts": {
+        "current_admitted": 3,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 3,
+        "with_first_model_no_exact_F": 2,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:12739",
+        "et11:membership:12745"
+      ],
+      "model_keys": [
+        "stage643:model:voc:it:prefix:forward:pro"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:12739",
+        "et11:membership:12745"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:a3e3bf0333b65a070de2a08b88a235ef30a3c5d0c3050a4993030be8fad8c7db",
+      "family": "et11:family:ped",
+      "language": "fr",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:ped:fr:italian-pivot:piedistallo"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:289"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:a8c1712f708c99063fb33245e2041f93e2ec06dc901e62da64ff106d90cbacd5",
+      "family": "et11:family:dent",
+      "language": "de",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:dent:de:latin-pivot:dentio"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:3551"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:ac9e2cde9511582b39c13b401cc17200ac913d540a20e7f4d4e271908804f8ad",
+      "family": "et11:family:fac",
+      "language": "es",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:fac:es:latin-pivot:factor"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:1296"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:ae9c9d6e82b4ae870a7401f935d32d849b6425554937d1feae44d21d39660006",
+      "family": "et11:family:inter",
+      "language": "de",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:inter:de:latin-pivot:intervallum"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:371"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:b0656239fcb491ecc9ef1e819d06b7788f80f6844195507619f7ceac37fa56a8",
+      "family": "et11:family:spec",
+      "language": "de",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:spec:de:prefix:direction:ad"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:10983"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:b211b97c8c2a4a4c3a6bbeb477a3a6595b4d2450d1b1240f41b1cd261b3d43fc",
+      "family": "et11:family:strig",
+      "language": "en",
+      "counts": {
+        "current_admitted": 2,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 2,
+        "with_first_model_no_exact_F": 2,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:11223",
+        "et11:membership:11224"
+      ],
+      "model_keys": [
+        "stage643:model:strig:en:prefix:back:re"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:11223",
+        "et11:membership:11224"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:b30dacdf6b1c2506e884cfbcb77c18f9a606d5a85e296de3fd5ce7991df0aa59",
+      "family": "et11:family:lumin",
+      "language": "de",
+      "counts": {
+        "current_admitted": 2,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 2,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 1
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:6724"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:lumin:de:prefix:direction:in"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:6725"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:bb809e7d50297d7ec77bffe0de8bd6389edf6978f4e4e7ede8954bb4eec46f17",
+      "family": "et11:family:scrib",
+      "language": "it",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 1,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:532"
+      ],
+      "model_keys": [
+        "stage643:model:scrib:it:prefix:direction:in"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:532"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:bd45ebd16a3e37b4b33d3106bc542e9843259b5e7cb848b06fbc57495ec587d2",
+      "family": "et11:family:jac",
+      "language": "es",
+      "counts": {
+        "current_admitted": 3,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 3,
+        "with_first_model_no_exact_F": 3,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:5627",
+        "et11:membership:5628",
+        "et11:membership:5633"
+      ],
+      "model_keys": [
+        "stage643:model:jac:es:prefix:forward:pro"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:5627",
+        "et11:membership:5628",
+        "et11:membership:5633"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:bfc52683ccec4d7abe2978c7ef73640795964f89fc85a4d9df454ace2e4659a6",
+      "family": "et11:family:son",
+      "language": "fr",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:son:fr:latin-pivot:sonare"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:10916"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:c1084a470971fdfa0a113527a88baf5f256497cc905a5f0cb108de15cacf2035",
+      "family": "et11:family:voc",
+      "language": "fr",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:voc:fr:latin-pivot:vocabulum"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:12708"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:c65277b5585acb5cba9e9dcb401541b129d6db9153b2e7abb6f6bc8a5df2b625",
+      "family": "et11:family:scrib",
+      "language": "es",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 1,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:521"
+      ],
+      "model_keys": [
+        "stage643:model:scrib:es:latin-pivot:manuscriptus"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:521"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:ce63ddc35dec3b0ccaff01819854ddb9ce16abb84740287b0fcd06cfa71896fb",
+      "family": "et11:family:ped",
+      "language": "en",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 1,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:261"
+      ],
+      "model_keys": [
+        "stage643:model:ped:en:prefix:direction:in"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:261"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:d09e2903575b739e483fff64567d6dd6b907bbc461e3d9674e806deb27b29be6",
+      "family": "et11:family:fac",
+      "language": "es",
+      "counts": {
+        "current_admitted": 3,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 3,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 2
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:1300",
+        "et11:membership:1302"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:fac:es:latin-pivot:facilis"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:1301"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:d0a87cd812baca9084b9fae3e7686c0e0ada267ab9a947ded665d0873f88bc1b",
+      "family": "et11:family:sign",
+      "language": "fr",
+      "counts": {
+        "current_admitted": 3,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 3,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 2
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:10658",
+        "et11:membership:10659"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:sign:fr:latin-pivot:significo"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:10667"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:d91aa4a601c1294238face1f487a8dad8ca62e981b924a28267043c45234ec2e",
+      "family": "et11:family:trah",
+      "language": "it",
+      "counts": {
+        "current_admitted": 3,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 3,
+        "with_first_model_no_exact_F": 1,
+        "without_first_model": 2
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:12206",
+        "et11:membership:12215"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:12207"
+      ],
+      "model_keys": [
+        "stage643:model:trah:it:prefix:together:con"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [
+        "et11:membership:12207"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:e4955353c23445f71d9dfa1721493046b51c5c067ffbe0376cc79e88e5190afb",
+      "family": "et11:family:jac",
+      "language": "es",
+      "counts": {
+        "current_admitted": 2,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 2,
+        "with_first_model_no_exact_F": 1,
+        "without_first_model": 1
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:5625"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:5626"
+      ],
+      "model_keys": [
+        "stage643:model:jac:es:prefix:out:ex"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [
+        "et11:membership:5626"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:e4bd1ca6b3f2cd6ef3927236116969f73cbf2bea4a1d590adb5e7aad0357e0a3",
+      "family": "et11:family:fac",
+      "language": "de",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:fac:de:latin-pivot:manufactura"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:1215"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:e6e5f73ede2078666b4d20516fa345e23b257b2bd6f30a015a851cecdeb8b781",
+      "family": "et11:family:rup",
+      "language": "en",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 1,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:10061"
+      ],
+      "model_keys": [
+        "stage643:model:rup:en:prefix:away:ab"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:10061"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:e8d45d1a21bb290acf87c9e34d00e60315ef954fa44abf9ab5a01ec63280085f",
+      "family": "et11:family:nasc",
+      "language": "en",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 1,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:7906"
+      ],
+      "model_keys": [
+        "stage643:model:nasc:en:prefix:direction:in"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:7906"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:ee541e081c2f10530a980b2990dfe9dd29fbfd0462f6a574544d68693d0b4694",
+      "family": "et11:family:rup",
+      "language": "it",
+      "counts": {
+        "current_admitted": 2,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 2,
+        "with_first_model_no_exact_F": 1,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:10105"
+      ],
+      "model_keys": [
+        "stage643:model:rup:it:prefix:between:inter"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:10105"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:f04733a3ecf54694baa1f6fa40baffe3f1e407554bff414cbcac07733e2339e9",
+      "family": "et11:family:pon",
+      "language": "fr",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:pon:fr:prefix:under:sub"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:9177"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:f11ff7532247f3e13099b8bbaedd15473abf1b3c2d82d2fc7b013985a56cf762",
+      "family": "et11:family:jac",
+      "language": "es",
+      "counts": {
+        "current_admitted": 3,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 3,
+        "with_first_model_no_exact_F": 2,
+        "without_first_model": 1
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:5624"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:5623",
+        "et11:membership:5637"
+      ],
+      "model_keys": [
+        "stage643:model:jac:es:prefix:direction:in"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [
+        "et11:membership:5623",
+        "et11:membership:5637"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:f42122384d7fb26bb8352b64fc87bfd016a1669e8916a2e12dd64ed14d4b9504",
+      "family": "et11:family:dic",
+      "language": "it",
+      "counts": {
+        "current_admitted": 4,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 4,
+        "with_first_model_no_exact_F": 1,
+        "without_first_model": 2
+      },
+      "scopes_awaiting_current_formative_proof": [
+        "et11:membership:3732",
+        "et11:membership:3738"
+      ],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:3737"
+      ],
+      "model_keys": [
+        "stage643:model:dic:it:latin-pivot:dicto"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "earliest_model_documentation_needed",
+      "new_formations": [
+        "et11:membership:3737"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:f553b5648aa47478b772a3f0378845421567b1d4f6f7d805daec76d3735deaf4",
+      "family": "et11:family:fac",
+      "language": "fr",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:fac:fr:latin-pivot:manufactura"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:1253"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:f69cd3a5b7557822db75d18c4990de20e5df1ea273716cc9427cfda9601cfb36",
+      "family": "et11:family:rid",
+      "language": "es",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 0,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [],
+      "model_keys": [
+        "stage643:model:rid:es:latin-pivot:risibilis"
+      ],
+      "previous_first_blocker": "original_lexeme_frequency_unresolved",
+      "first_actual_blocker": "all_archival_admitted_scopes_documented_global_horizon_not_proven",
+      "new_formations": [],
+      "new_frequency_proofs": [
+        "et11:membership:10044"
+      ],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    },
+    {
+      "old_model": "et11:model:fbf299245336471e07552cb29fb9ab5339747043bc922ab54605b4809d2a4e54",
+      "family": "et11:family:trah",
+      "language": "it",
+      "counts": {
+        "current_admitted": 1,
+        "owner_excluded_from_derivative_rank": 0,
+        "total_retained": 1,
+        "with_first_model_no_exact_F": 1,
+        "without_first_model": 0
+      },
+      "scopes_awaiting_current_formative_proof": [],
+      "scopes_awaiting_typed_frequency_proof": [
+        "et11:membership:12199"
+      ],
+      "model_keys": [
+        "stage643:model:trah:it:latin-pivot:tractio"
+      ],
+      "previous_first_blocker": "earliest_model_documentation_needed",
+      "first_actual_blocker": "original_lexeme_frequency_unresolved",
+      "new_formations": [
+        "et11:membership:12199"
+      ],
+      "new_frequency_proofs": [],
+      "not_a_normative_change": true,
+      "open_inventory": true
+    }
+  ],
+  "metrics": {
+    "existing_bound_models": 1035,
+    "new_bound_models": 35,
+    "total_bound_models": 1070,
+    "newly_integrated_documented_scopes": 62,
+    "previous_editorial_scope_count": 52,
+    "additional_documentary_scope_count": 10,
+    "documented_scope_count": 1487,
+    "working_representatives": 594,
+    "conditional_representatives": 216,
+    "unselected": 476,
+    "without_even_conditional_candidate": 260,
+    "full_archive_formation_blocker_transitions": 28,
+    "full_archive_frequency_blocker_transitions": 32,
+    "archival_groups": 4362,
+    "archive_groups_affected": 85,
+    "first_blocker_counts": {
+      "all_archival_admitted_scopes_documented_global_horizon_not_proven": 368,
+      "earliest_model_documentation_needed": 2790,
+      "original_lexeme_frequency_unresolved": 223,
+      "no_active_archive_member": 7,
+      "no_current_admissibility_proof": 973,
+      "only_retained_scope_excluded_as_derivative_by_owner": 1
+    },
+    "prior_frequency_certificates_applied_to_pending_scope_lists": 44,
+    "global_representatives_certified": 0,
+    "production_changed": false
+  }
+}

@@ -2925,3 +2925,16 @@ class RecoveredAuditLexicalFrequencyTest(unittest.TestCase):
         r=verify(HERE)
         self.assertEqual((r["models"],r["working_representatives"],r["new_frequency_certificates"],r["conditional_representatives"],r["without_even_conditional_candidate"]),(1035,594,44,195,246))
         self.assertEqual(r["unselected"],441)
+
+class IncrementalDevelopmentLedgerTest(unittest.TestCase):
+    def test_merge_formation_packets_without_replacing_previous_scopes(self):
+        from integrate_stage643_development_ledger import build
+        stats,models,groups=build(HERE)
+        self.assertEqual(stats["newly_integrated_documented_scopes"],62)
+        self.assertEqual(stats["additional_documentary_scope_count"],10)
+        self.assertEqual(len(models),stats["total_bound_models"])
+        self.assertEqual(len(groups),4362)
+        self.assertEqual(sum(x["counts"]["total_retained"] for x in groups),8224)
+        self.assertEqual(stats["global_representatives_certified"],0)
+        self.assertFalse(stats["production_changed"])
+        self.assertEqual(sum(bool(x.get("working_representative")) for x in models),stats["working_representatives"])
