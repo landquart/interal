@@ -2918,3 +2918,10 @@ class WorkingRegistryTest(unittest.TestCase):
             g=groups[c["model"]]
             self.assertIn(c["scope"],g["archived_scopes_retained"])
             self.assertLess(c["F_spelling_upper"],g["working_representative"]["F"][0])
+
+class RecoveredAuditLexicalFrequencyTest(unittest.TestCase):
+    def test_scoped_recovered_audit_frequency_selects_only_existing_singletons(self):
+        from apply_stage643_audit_ledger_representatives import verify
+        r=verify(HERE)
+        self.assertEqual((r["models"],r["working_representatives"],r["new_frequency_certificates"],r["conditional_representatives"],r["without_even_conditional_candidate"]),(1035,594,44,195,246))
+        self.assertEqual(r["unselected"],441)

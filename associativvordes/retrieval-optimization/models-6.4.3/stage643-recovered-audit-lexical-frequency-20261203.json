@@ -1,0 +1,1566 @@
+{
+  "schema": "interal-stage643-recovered-audit-lexical-frequency/1",
+  "parent_sha": "a299d4fe1b5f39e56eec22719a63197bb2b73c9b",
+  "base_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+  "source_digests": {
+    "rank": "e40aedb0bf5a93065ce16ac7902d84f0312c0a2be08245be6a3192d5f947425e",
+    "priorities": "508754e65da4de3747dd5faa22bc4f820bd404b485af03651f5dfee5b4c6790b",
+    "reviewed": "a16011a066f5888ec24409331ff28a76c371d106a2f3f4e06a247408d8280ff0",
+    "groups": "4c89e3969e513021e9fda9f6a9ca05f3d7c42d5fe12950c61cf50e51e1d6d88f"
+  },
+  "source_config": {
+    "de": {
+      "file": "de/dlexdb.lemma.cleaned_ipm6.json",
+      "sha": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+      "archive": "dlexdb_audit.zip",
+      "ledger": "dlexdb_accepted.tsv.gz",
+      "denominator": 122322977,
+      "category": "normative",
+      "weight": 0.3333333333333333,
+      "category_sources": 2,
+      "dict": "https://www.duden.de/rechtschreibung/"
+    },
+    "es": {
+      "file": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "sha": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "archive": "Interal_frequency_audit.zip",
+      "ledger": "accepted_source_rows.tsv.gz",
+      "denominator": 451339902,
+      "category": "mixed",
+      "weight": 0.14285714285714285,
+      "category_sources": 2,
+      "dict": "https://dle.rae.es/"
+    },
+    "fr": {
+      "file": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "sha": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "archive": "Interal_frequency_audit.zip",
+      "ledger": "accepted_source_rows.tsv.gz",
+      "denominator": null,
+      "category": "web",
+      "weight": 0.3333333333333333,
+      "category_sources": 2,
+      "dict": "https://www.cnrtl.fr/definition/"
+    }
+  },
+  "archive_sha256": {
+    "dlexdb_audit.zip": "8a1fe955a25133135b7d282e0aa73d5716270f0235fbece6a9f8105d20178f61",
+    "Interal_frequency_audit.zip": "5527212fc6a6fb892a8c0392b8ff34795a201f3cc4c114eec322ba7ac98439c7",
+    "Interal_locked_frequency.zip": "082bc3623b70346bee11bd53ecc290814ee5d8c66a79046819c58463fd826f78"
+  },
+  "local_full_receipt_sha256": "027bf4626f01bd3ef803af1903f49f552d066dcb2eb84abe1efe82629e92d1db",
+  "accepted_rows": {
+    "de": 276672,
+    "es": 75035,
+    "fr": 145369
+  },
+  "reconstructed_rows": {
+    "de": 276672,
+    "es": 73069,
+    "fr": 133902
+  },
+  "raw_output_comparison_mismatches": 0,
+  "allocation_note": "Pinned acceptance ledgers reconstruct the approved outputs exactly. Positive floor only for individually reviewed head in original case and matching POS (where the source preserves POS); no allocation to a sense or other source, no new membership. Missing observations retain zero lower bound, unknown upper remains unknown. Historical multi-homonym controls previously withheld remain withheld.",
+  "records": [
+    {
+      "scope": "et11:membership:681",
+      "lexeme": "et11:lexeme:681",
+      "sense": "et11:sense:681",
+      "model": "stage643:model:aud:de:latin-pivot:auditor",
+      "family": "et11:family:aud",
+      "language": "de",
+      "word": "Auditor",
+      "first_component": "-tor",
+      "source_pos": "N",
+      "source_id": "de/dlexdb.lemma.cleaned_ipm6.json",
+      "source_sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+      "source_rank": "50879",
+      "source_aggregate_IPM": 0.269778,
+      "lexical_lower_IPM": 0.269778,
+      "raw_accepted_rows": [
+        {
+          "line": 85452,
+          "value": 33
+        }
+      ],
+      "dictionary": "https://www.duden.de/rechtschreibung/Auditor",
+      "gloss_control_paraphrase": "audit professional",
+      "archive_gloss": "Personne réalisant des audits (allemand : Audits) pour contrôler la bonne marche des processus industriels et de gestion : auditeur.",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        0.7390479765543965,
+        100
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:2735",
+      "lexeme": "et11:lexeme:2735",
+      "sense": "et11:sense:2735",
+      "model": "stage643:model:clam:de:prefix:forward:pro",
+      "family": "et11:family:clam",
+      "language": "de",
+      "word": "Proklamation",
+      "first_component": "pro-",
+      "source_pos": "N",
+      "source_id": "de/dlexdb.lemma.cleaned_ipm6.json",
+      "source_sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+      "source_rank": "8606",
+      "source_aggregate_IPM": 4.65162,
+      "lexical_lower_IPM": 4.65162,
+      "raw_accepted_rows": [
+        {
+          "line": 10741,
+          "value": 569
+        }
+      ],
+      "dictionary": "https://www.duden.de/rechtschreibung/Proklamation",
+      "gloss_control_paraphrase": "public or solemn announcement",
+      "archive_gloss": "proclamation",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        7.018807520886941,
+        100
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:3550",
+      "lexeme": "et11:lexeme:3550",
+      "sense": "et11:sense:3550",
+      "model": "stage643:model:dent:de:french-pivot:dentiste",
+      "family": "et11:family:dent",
+      "language": "de",
+      "word": "Dentist",
+      "first_component": "-iste:professional_suffix",
+      "source_pos": "N",
+      "source_id": "de/dlexdb.lemma.cleaned_ipm6.json",
+      "source_sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+      "source_rank": "43751",
+      "source_aggregate_IPM": 0.351528,
+      "lexical_lower_IPM": 0.351528,
+      "raw_accepted_rows": [
+        {
+          "line": 71238,
+          "value": 43
+        }
+      ],
+      "dictionary": "https://www.duden.de/rechtschreibung/Dentist",
+      "gloss_control_paraphrase": "historical dentist without university qualification",
+      "archive_gloss": "Zahnbehandler, der auf einer Fachschule vor allem zahnmedizinisch-zahntechnische Kenntnisse erlernte, dessen Ausbildung staatlich anerkannt, dem aber keine staatliche Bestallung (Approbation) erteilt wurde und der keine Hochschulabschlussprüfung für seine berufliche Tätigkeit nachzuweisen brauchte, und deshalb – im Gegensatz zum Zahnarzt – nur eingeschränkt die Zahnheilkunde ausüben durfte; nichtapprobierter Zahnbehandler",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        0.9457100678164363,
+        100
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:3551",
+      "lexeme": "et11:lexeme:3551",
+      "sense": "et11:sense:3551",
+      "model": "stage643:model:dent:de:latin-pivot:dentio",
+      "family": "et11:family:dent",
+      "language": "de",
+      "word": "Dentition",
+      "first_component": "dentio:tooth_emergence_verb",
+      "source_pos": "N",
+      "source_id": "de/dlexdb.lemma.cleaned_ipm6.json",
+      "source_sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+      "source_rank": "105880",
+      "source_aggregate_IPM": 0.065401,
+      "lexical_lower_IPM": 0.065401,
+      "raw_accepted_rows": [
+        {
+          "line": 228581,
+          "value": 8
+        }
+      ],
+      "dictionary": "https://www.duden.de/rechtschreibung/Dentition",
+      "gloss_control_paraphrase": "teething",
+      "archive_gloss": "Durchbruch/Hervorkommen der Zähne; Zahnung",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        0.18793641831645713,
+        100
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:1213",
+      "lexeme": "et11:lexeme:1213",
+      "sense": "et11:sense:1213",
+      "model": "stage643:model:fac:de:latin-pivot:factor",
+      "family": "et11:family:fac",
+      "language": "de",
+      "word": "Faktor",
+      "first_component": "-tor",
+      "source_pos": "N",
+      "source_id": "de/dlexdb.lemma.cleaned_ipm6.json",
+      "source_sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+      "source_rank": "1632",
+      "source_aggregate_IPM": 40.581092,
+      "lexical_lower_IPM": 40.581092,
+      "raw_accepted_rows": [
+        {
+          "line": 1938,
+          "value": 4964
+        }
+      ],
+      "dictionary": "https://www.duden.de/rechtschreibung/Faktor",
+      "gloss_control_paraphrase": "causal factor",
+      "archive_gloss": "фактор, деятельная причина",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        17.86229797888925,
+        100
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:1214",
+      "lexeme": "et11:lexeme:1214",
+      "sense": "et11:sense:1214",
+      "model": "stage643:model:fac:de:latin-pivot:factura",
+      "family": "et11:family:fac",
+      "language": "de",
+      "word": "Faktur",
+      "first_component": "-tura",
+      "source_pos": "N",
+      "source_id": "de/dlexdb.lemma.cleaned_ipm6.json",
+      "source_sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+      "source_rank": "31066",
+      "source_aggregate_IPM": 0.629481,
+      "lexical_lower_IPM": 0.629481,
+      "raw_accepted_rows": [
+        {
+          "line": 46834,
+          "value": 77
+        }
+      ],
+      "dictionary": "https://www.duden.de/rechtschreibung/Faktur",
+      "gloss_control_paraphrase": "invoice",
+      "archive_gloss": "invoice",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        1.5982362062933442,
+        100
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:1215",
+      "lexeme": "et11:lexeme:1215",
+      "sense": "et11:sense:1215",
+      "model": "stage643:model:fac:de:latin-pivot:manufactura",
+      "family": "et11:family:fac",
+      "language": "de",
+      "word": "Manufaktur",
+      "first_component": "manu-:lexical_compound",
+      "source_pos": "N",
+      "source_id": "de/dlexdb.lemma.cleaned_ipm6.json",
+      "source_sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+      "source_rank": "14802",
+      "source_aggregate_IPM": 2.04377,
+      "lexical_lower_IPM": 2.04377,
+      "raw_accepted_rows": [
+        {
+          "line": 19483,
+          "value": 250
+        }
+      ],
+      "dictionary": "https://www.duden.de/rechtschreibung/Manufaktur",
+      "gloss_control_paraphrase": "historical manual-production workshop",
+      "archive_gloss": "eine (historische) Produktionsstätte, in der gewerbliche Waren handwerklich in der Serie hergestellt werden, die Vorstufe zur Fabrik",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        4.112006555212691,
+        100
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:371",
+      "lexeme": "et11:lexeme:371",
+      "sense": "et11:sense:371",
+      "model": "stage643:model:inter:de:latin-pivot:intervallum",
+      "family": "et11:family:inter",
+      "language": "de",
+      "word": "Intervall",
+      "first_component": "vall-:classical_spacing_compound",
+      "source_pos": "N",
+      "source_id": "de/dlexdb.lemma.cleaned_ipm6.json",
+      "source_sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+      "source_rank": "8112",
+      "source_aggregate_IPM": 5.093074,
+      "lexical_lower_IPM": 5.093074,
+      "raw_accepted_rows": [
+        {
+          "line": 10057,
+          "value": 623
+        }
+      ],
+      "dictionary": "https://www.duden.de/rechtschreibung/Intervall",
+      "gloss_control_paraphrase": "interval",
+      "archive_gloss": "промежуток",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        7.394119356960765,
+        100
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:6725",
+      "lexeme": "et11:lexeme:6725",
+      "sense": "et11:sense:6725",
+      "model": "stage643:model:lumin:de:prefix:direction:in",
+      "family": "et11:family:lumin",
+      "language": "de",
+      "word": "Illumination",
+      "first_component": "in-",
+      "source_pos": "N",
+      "source_id": "de/dlexdb.lemma.cleaned_ipm6.json",
+      "source_sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+      "source_rank": "36073",
+      "source_aggregate_IPM": 0.490505,
+      "lexical_lower_IPM": 0.490505,
+      "raw_accepted_rows": [
+        {
+          "line": 56491,
+          "value": 60
+        }
+      ],
+      "dictionary": "https://www.duden.de/rechtschreibung/Illumination",
+      "gloss_control_paraphrase": "decorative illumination",
+      "archive_gloss": "иллюминация, праздничное освещение",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        1.2810821964373007,
+        100
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:141",
+      "lexeme": "et11:lexeme:141",
+      "sense": "et11:sense:141",
+      "model": "stage643:model:ocul:de:prefix:one:mono",
+      "family": "et11:family:ocul",
+      "language": "de",
+      "word": "Monokel",
+      "first_component": "mono-",
+      "source_pos": "N",
+      "source_id": "de/dlexdb.lemma.cleaned_ipm6.json",
+      "source_sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+      "source_rank": "16866",
+      "source_aggregate_IPM": 1.675891,
+      "lexical_lower_IPM": 1.675891,
+      "raw_accepted_rows": [
+        {
+          "line": 22628,
+          "value": 205
+        }
+      ],
+      "dictionary": "https://www.duden.de/rechtschreibung/Monokel",
+      "gloss_control_paraphrase": "single eyeglass",
+      "archive_gloss": "heute eher unübliche Sehhilfe, die aus einem Glas besteht und die am Auge eingeklemmt wird",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        3.554912751892918,
+        100
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:499",
+      "lexeme": "et11:lexeme:499",
+      "sense": "et11:sense:499",
+      "model": "stage643:model:scrib:de:latin-pivot:scriptum-nominalization",
+      "family": "et11:family:scrib",
+      "language": "de",
+      "word": "Skript",
+      "first_component": "scriptum_nominalization",
+      "source_pos": "N",
+      "source_id": "de/dlexdb.lemma.cleaned_ipm6.json",
+      "source_sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+      "source_rank": "33848",
+      "source_aggregate_IPM": 0.54773,
+      "lexical_lower_IPM": 0.54773,
+      "raw_accepted_rows": [
+        {
+          "line": 52221,
+          "value": 67
+        }
+      ],
+      "dictionary": "https://www.duden.de/rechtschreibung/Skript",
+      "gloss_control_paraphrase": "lecture transcript",
+      "archive_gloss": "script, notes, transcript (a writing or written document, particularly of a topic dealt with in university)",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        1.4137661901460732,
+        100
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:10902",
+      "lexeme": "et11:lexeme:10902",
+      "sense": "et11:sense:10902",
+      "model": "stage643:model:son:de:latin-pivot:sonare",
+      "family": "et11:family:son",
+      "language": "de",
+      "word": "Sonate",
+      "first_component": "sonare:classical_denominative_verb",
+      "source_pos": "N",
+      "source_id": "de/dlexdb.lemma.cleaned_ipm6.json",
+      "source_sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+      "source_rank": "7475",
+      "source_aggregate_IPM": 5.706205,
+      "lexical_lower_IPM": 5.706205,
+      "raw_accepted_rows": [
+        {
+          "line": 9205,
+          "value": 698
+        }
+      ],
+      "dictionary": "https://www.duden.de/rechtschreibung/Sonate",
+      "gloss_control_paraphrase": "instrumental composition",
+      "archive_gloss": "соната",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        7.878351771526633,
+        100
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:10983",
+      "lexeme": "et11:lexeme:10983",
+      "sense": "et11:sense:10983",
+      "model": "stage643:model:spec:de:prefix:direction:ad",
+      "family": "et11:family:spec",
+      "language": "de",
+      "word": "Aspekt",
+      "first_component": "ad-",
+      "source_pos": "N",
+      "source_id": "de/dlexdb.lemma.cleaned_ipm6.json",
+      "source_sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+      "source_rank": "2231",
+      "source_aggregate_IPM": 28.285773,
+      "lexical_lower_IPM": 28.285773,
+      "raw_accepted_rows": [
+        {
+          "line": 2648,
+          "value": 3460
+        }
+      ],
+      "dictionary": "https://www.duden.de/rechtschreibung/Aspekt",
+      "gloss_control_paraphrase": "aspect",
+      "archive_gloss": "аспект",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        15.872194261016826,
+        100
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12310",
+      "lexeme": "et11:lexeme:12310",
+      "sense": "et11:sense:12310",
+      "model": "stage643:model:vac:de:prefix:out:ex",
+      "family": "et11:family:vac",
+      "language": "de",
+      "word": "Evakuation",
+      "first_component": "ex-",
+      "source_pos": "N",
+      "source_id": "de/dlexdb.lemma.cleaned_ipm6.json",
+      "source_sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+      "source_rank": "84120",
+      "source_aggregate_IPM": 0.106276,
+      "lexical_lower_IPM": 0.106276,
+      "raw_accepted_rows": [
+        {
+          "line": 161491,
+          "value": 13
+        }
+      ],
+      "dictionary": "https://www.duden.de/rechtschreibung/Evakuation",
+      "gloss_control_paraphrase": "evacuation",
+      "archive_gloss": "эвакуация (населения)",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        0.3023963459280172,
+        100
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12619",
+      "lexeme": "et11:lexeme:12619",
+      "sense": "et11:sense:12619",
+      "model": "stage643:model:viv:de:latin-pivot:vivarius",
+      "family": "et11:family:viv",
+      "language": "de",
+      "word": "Vivarium",
+      "first_component": "-arius:living_place_ancestral_adjective",
+      "source_pos": "N",
+      "source_id": "de/dlexdb.lemma.cleaned_ipm6.json",
+      "source_sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+      "source_rank": "80101",
+      "source_aggregate_IPM": 0.122626,
+      "lexical_lower_IPM": 0.122626,
+      "raw_accepted_rows": [
+        {
+          "line": 141773,
+          "value": 15
+        }
+      ],
+      "dictionary": "https://www.duden.de/rechtschreibung/Vivarium",
+      "gloss_control_paraphrase": "animal enclosure",
+      "archive_gloss": "виварий",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        0.34755955336744965,
+        100
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:1608",
+      "lexeme": "et11:lexeme:1608",
+      "sense": "et11:sense:1608",
+      "model": "stage643:model:ag:es:latin-pivot:activus",
+      "family": "et11:family:ag",
+      "language": "es",
+      "word": "activar",
+      "first_component": "-iv",
+      "source_pos": "V",
+      "source_id": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "source_sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "source_rank": "4917",
+      "source_aggregate_IPM": 11.434841,
+      "lexical_lower_IPM": 11.434841,
+      "raw_accepted_rows": [
+        {
+          "line": 5847,
+          "value": 5161
+        }
+      ],
+      "dictionary": "https://dle.rae.es/activar",
+      "gloss_control_paraphrase": "activate a process",
+      "archive_gloss": "to activate (to encourage development or induce increased activity; to stimulate)",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        4.767747444652669,
+        60.13676459118771
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:1614",
+      "lexeme": "et11:lexeme:1614",
+      "sense": "et11:sense:1614",
+      "model": "stage643:model:ag:es:latin-pivot:agens",
+      "family": "et11:family:ag",
+      "language": "es",
+      "word": "agente",
+      "first_component": "agens:lexicalized_agent",
+      "source_pos": "N",
+      "source_id": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "source_sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "source_rank": "1227",
+      "source_aggregate_IPM": 86.139071,
+      "lexical_lower_IPM": 86.139071,
+      "raw_accepted_rows": [
+        {
+          "line": 1288,
+          "value": 38878
+        }
+      ],
+      "dictionary": "https://dle.rae.es/agente",
+      "gloss_control_paraphrase": "agent",
+      "archive_gloss": "Agent ou agente.",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        9.476321298293456,
+        87.68195328093184
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:4988",
+      "lexeme": "et11:lexeme:4988",
+      "sense": "et11:sense:4988",
+      "model": "stage643:model:grad:es:prefix:together:con",
+      "family": "et11:family:grad",
+      "language": "es",
+      "word": "congreso",
+      "first_component": "con-:together",
+      "source_pos": "N",
+      "source_id": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "source_sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "source_rank": "604",
+      "source_aggregate_IPM": 185.274999,
+      "lexical_lower_IPM": 185.274999,
+      "raw_accepted_rows": [
+        {
+          "line": 613,
+          "value": 83622
+        }
+      ],
+      "dictionary": "https://dle.rae.es/congreso",
+      "gloss_control_paraphrase": "assembly",
+      "archive_gloss": "Junta de varias personas para deliberar sobre algún negocio.",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        11.362845714388886,
+        74.38723975979093
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:11013",
+      "lexeme": "et11:lexeme:11013",
+      "sense": "et11:sense:11013",
+      "model": "stage643:model:spec:es:prefix:direction:ad",
+      "family": "et11:family:spec",
+      "language": "es",
+      "word": "aspecto",
+      "first_component": "ad-",
+      "source_pos": "N",
+      "source_id": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "source_sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "source_rank": "648",
+      "source_aggregate_IPM": 171.932505,
+      "lexical_lower_IPM": 171.932505,
+      "raw_accepted_rows": [
+        {
+          "line": 655,
+          "value": 77600
+        }
+      ],
+      "dictionary": "https://dle.rae.es/aspecto",
+      "gloss_control_paraphrase": "appearance",
+      "archive_gloss": "аспект",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        11.177836402937492,
+        80.34012822975406
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:1301",
+      "lexeme": "et11:lexeme:1301",
+      "sense": "et11:sense:1301",
+      "model": "stage643:model:fac:es:latin-pivot:facilis",
+      "family": "et11:family:fac",
+      "language": "es",
+      "word": "facilidad",
+      "first_component": "-ilis:deverbal_ability_adjective",
+      "source_pos": "N",
+      "source_id": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "source_sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "source_rank": "2721",
+      "source_aggregate_IPM": 31.083004,
+      "lexical_lower_IPM": 31.083004,
+      "raw_accepted_rows": [
+        {
+          "line": 2978,
+          "value": 14029
+        }
+      ],
+      "dictionary": "https://dle.rae.es/facilidad",
+      "gloss_control_paraphrase": "ease",
+      "archive_gloss": "ease (skill, facility)",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        7.023500674640364,
+        50.48856441112869
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:1296",
+      "lexeme": "et11:lexeme:1296",
+      "sense": "et11:sense:1296",
+      "model": "stage643:model:fac:es:latin-pivot:factor",
+      "family": "et11:family:fac",
+      "language": "es",
+      "word": "factor",
+      "first_component": "-tor",
+      "source_pos": "N",
+      "source_id": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "source_sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "source_rank": "907",
+      "source_aggregate_IPM": 121.593504,
+      "lexical_lower_IPM": 121.593504,
+      "raw_accepted_rows": [
+        {
+          "line": 935,
+          "value": 54880
+        }
+      ],
+      "dictionary": "https://dle.rae.es/factor",
+      "gloss_control_paraphrase": "causal factor",
+      "archive_gloss": "Pieza o elemento condicionante que contribuye a lograr un resultado.",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        10.322589129163001,
+        68.31675973148879
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:10044",
+      "lexeme": "et11:lexeme:10044",
+      "sense": "et11:sense:10044",
+      "model": "stage643:model:rid:es:latin-pivot:risibilis",
+      "family": "et11:family:rid",
+      "language": "es",
+      "word": "risible",
+      "first_component": "-bilis:deverbal_adjective",
+      "source_pos": "AJ",
+      "source_id": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "source_sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "source_rank": "20553",
+      "source_aggregate_IPM": 0.4963,
+      "lexical_lower_IPM": 0.4963,
+      "raw_accepted_rows": [
+        {
+          "line": 33572,
+          "value": 224
+        }
+      ],
+      "dictionary": "https://dle.rae.es/risible",
+      "gloss_control_paraphrase": "laughable",
+      "archive_gloss": "risible, laughable",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        0.5548528683635587,
+        6.380263643515742
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12725",
+      "lexeme": "et11:lexeme:12725",
+      "sense": "et11:sense:12725",
+      "model": "stage643:model:voc:es:latin-pivot:vocabulum",
+      "family": "et11:family:voc",
+      "language": "es",
+      "word": "vocabulario",
+      "first_component": "-bulum:classical_naming_noun",
+      "source_pos": "N",
+      "source_id": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "source_sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "source_rank": "9582",
+      "source_aggregate_IPM": 3.086366,
+      "lexical_lower_IPM": 3.086366,
+      "raw_accepted_rows": [
+        {
+          "line": 12685,
+          "value": 1393
+        }
+      ],
+      "dictionary": "https://dle.rae.es/vocabulario",
+      "gloss_control_paraphrase": "vocabulary",
+      "archive_gloss": "словарный запас",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        2.336475035524851,
+        27.749929131786182
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:413",
+      "lexeme": "et11:lexeme:413",
+      "sense": "et11:sense:413",
+      "model": "stage643:model:inter:es:latin-pivot:intervallum",
+      "family": "et11:family:inter",
+      "language": "es",
+      "word": "intervalo",
+      "first_component": "vall-:classical_spacing_compound",
+      "source_pos": "N",
+      "source_id": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "source_sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "source_rank": "8126",
+      "source_aggregate_IPM": 4.238491,
+      "lexical_lower_IPM": 4.238491,
+      "raw_accepted_rows": [
+        {
+          "line": 10462,
+          "value": 1913
+        }
+      ],
+      "dictionary": "https://dle.rae.es/intervalo",
+      "gloss_control_paraphrase": "interval",
+      "archive_gloss": "расстояние или промежуток",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        2.8475535475708793,
+        33.99318430556512
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:1309",
+      "lexeme": "et11:lexeme:1309",
+      "sense": "et11:sense:1309",
+      "model": "stage643:model:fac:es:prefix:completion:per",
+      "family": "et11:family:fac",
+      "language": "es",
+      "word": "perfecto",
+      "first_component": "per-",
+      "source_pos": "AJ",
+      "source_id": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "source_sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "source_rank": "2400",
+      "source_aggregate_IPM": 37.038604,
+      "lexical_lower_IPM": 37.038604,
+      "raw_accepted_rows": [
+        {
+          "line": 2626,
+          "value": 16717
+        }
+      ],
+      "dictionary": "https://dle.rae.es/perfecto",
+      "gloss_control_paraphrase": "perfect",
+      "archive_gloss": "perfect",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        7.437849290014757,
+        80.3592968112047
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:1299",
+      "lexeme": "et11:lexeme:1299",
+      "sense": "et11:sense:1299",
+      "model": "stage643:model:fac:es:latin-pivot:manufactura",
+      "family": "et11:family:fac",
+      "language": "es",
+      "word": "manufactura",
+      "first_component": "manu-:lexical_compound",
+      "source_pos": "N",
+      "source_id": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "source_sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "source_rank": "6016",
+      "source_aggregate_IPM": 7.878763,
+      "lexical_lower_IPM": 7.878763,
+      "raw_accepted_rows": [
+        {
+          "line": 7341,
+          "value": 3556
+        }
+      ],
+      "dictionary": "https://dle.rae.es/manufactura",
+      "gloss_control_paraphrase": "manual production or workshop",
+      "archive_gloss": "мануфактура (истор. предприятие ручного труда)",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        3.9981207572342585,
+        64.60455493997192
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:302",
+      "lexeme": "et11:lexeme:302",
+      "sense": "et11:sense:302",
+      "model": "stage643:model:ped:es:italian-pivot:piedistallo",
+      "family": "et11:family:ped",
+      "language": "es",
+      "word": "pedestal",
+      "first_component": "stallo:lexical_compound",
+      "source_pos": "N",
+      "source_id": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "source_sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "source_rank": "13967",
+      "source_aggregate_IPM": 1.371472,
+      "lexical_lower_IPM": 1.371472,
+      "raw_accepted_rows": [
+        {
+          "line": 20075,
+          "value": 619
+        }
+      ],
+      "dictionary": "https://dle.rae.es/pedestal",
+      "gloss_control_paraphrase": "pedestal",
+      "archive_gloss": "pedestal (the base or foot of a column, statue, vase, lamp, or the like)",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        1.3071470485679246,
+        17.640173486577062
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:7971",
+      "lexeme": "et11:lexeme:7971",
+      "sense": "et11:sense:7971",
+      "model": "stage643:model:nasc:es:latin-pivot:natura",
+      "family": "et11:family:nasc",
+      "language": "es",
+      "word": "naturaleza",
+      "first_component": "-tura",
+      "source_pos": "N",
+      "source_id": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "source_sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "source_rank": "1066",
+      "source_aggregate_IPM": 100.817587,
+      "lexical_lower_IPM": 100.817587,
+      "raw_accepted_rows": [
+        {
+          "line": 1126,
+          "value": 45503
+        }
+      ],
+      "dictionary": "https://dle.rae.es/naturaleza",
+      "gloss_control_paraphrase": "nature",
+      "archive_gloss": "природа",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        9.861906726447165,
+        76.67656818409647
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12388",
+      "lexeme": "et11:lexeme:12388",
+      "sense": "et11:sense:12388",
+      "model": "stage643:model:val:es:latin-pivot:ualidus",
+      "family": "et11:family:val",
+      "language": "es",
+      "word": "válido",
+      "first_component": "-idus",
+      "source_pos": "AJ",
+      "source_id": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "source_sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "source_rank": "2352",
+      "source_aggregate_IPM": 38.150848,
+      "lexical_lower_IPM": 38.150848,
+      "raw_accepted_rows": [
+        {
+          "line": 2973,
+          "value": 14074
+        },
+        {
+          "line": 7921,
+          "value": 3145
+        }
+      ],
+      "dictionary": "https://dle.rae.es/v%C3%A1lido",
+      "gloss_control_paraphrase": "valid",
+      "archive_gloss": "valid",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        7.508168986360233,
+        48.482594462360254
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:3355",
+      "lexeme": "et11:lexeme:3355",
+      "sense": "et11:sense:3355",
+      "model": "stage643:model:cur:fr:latin-pivot:curo",
+      "family": "et11:family:cur",
+      "language": "fr",
+      "word": "curable",
+      "first_component": "-are:denominal_verb",
+      "source_pos": "ADJ",
+      "source_id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "source_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "source_rank": "51649",
+      "source_aggregate_IPM": 0.042,
+      "lexical_lower_IPM": 0.042,
+      "raw_accepted_rows": [
+        {
+          "line": 536964,
+          "value": 0.042
+        }
+      ],
+      "dictionary": "https://www.cnrtl.fr/definition/curable",
+      "gloss_control_paraphrase": "curable",
+      "archive_gloss": "curable",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        0.12138390077430296,
+        34.99884055859106
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:3557",
+      "lexeme": "et11:lexeme:3557",
+      "sense": "et11:sense:3557",
+      "model": "stage643:model:dent:fr:latin-pivot:dentio",
+      "family": "et11:family:dent",
+      "language": "fr",
+      "word": "dentition",
+      "first_component": "dentio:tooth_emergence_verb",
+      "source_pos": "NOUN",
+      "source_id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "source_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "source_rank": "18667",
+      "source_aggregate_IPM": 0.658,
+      "lexical_lower_IPM": 0.658,
+      "raw_accepted_rows": [
+        {
+          "line": 541021,
+          "value": 0.658
+        }
+      ],
+      "dictionary": "https://www.cnrtl.fr/definition/dentition",
+      "gloss_control_paraphrase": "dentition",
+      "archive_gloss": "dentition",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        1.6612422430777738,
+        8.260585292940272
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:3559",
+      "lexeme": "et11:lexeme:3559",
+      "sense": "et11:sense:3559",
+      "model": "stage643:model:dent:fr:latin-pivot:tridens",
+      "family": "et11:family:dent",
+      "language": "fr",
+      "word": "trident",
+      "first_component": "tri-:numeral_compound",
+      "source_pos": "NOUN",
+      "source_id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "source_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "source_rank": "23094",
+      "source_aggregate_IPM": 0.386,
+      "lexical_lower_IPM": 0.386,
+      "raw_accepted_rows": [
+        {
+          "line": 725817,
+          "value": 0.386
+        }
+      ],
+      "dictionary": "https://www.cnrtl.fr/definition/trident",
+      "gloss_control_paraphrase": "trident",
+      "archive_gloss": "трезубец",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        1.0307092669167959,
+        9.261144678402681
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:10916",
+      "lexeme": "et11:lexeme:10916",
+      "sense": "et11:sense:10916",
+      "model": "stage643:model:son:fr:latin-pivot:sonare",
+      "family": "et11:family:son",
+      "language": "fr",
+      "word": "sonate",
+      "first_component": "sonare:classical_denominative_verb",
+      "source_pos": "NOUN",
+      "source_id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "source_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "source_rank": "6118",
+      "source_aggregate_IPM": 6.73,
+      "lexical_lower_IPM": 6.73,
+      "raw_accepted_rows": [
+        {
+          "line": 705909,
+          "value": 6.73
+        }
+      ],
+      "dictionary": "https://www.cnrtl.fr/definition/sonate",
+      "gloss_control_paraphrase": "sonata",
+      "archive_gloss": "инструментальное сочинение, соната",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        8.606913837484838,
+        19.159909023016297
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12708",
+      "lexeme": "et11:lexeme:12708",
+      "sense": "et11:sense:12708",
+      "model": "stage643:model:voc:fr:latin-pivot:vocabulum",
+      "family": "et11:family:voc",
+      "language": "fr",
+      "word": "vocabulaire",
+      "first_component": "-bulum:classical_naming_noun",
+      "source_pos": "NOUN",
+      "source_id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "source_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "source_rank": "5352",
+      "source_aggregate_IPM": 8.621,
+      "lexical_lower_IPM": 8.621,
+      "raw_accepted_rows": [
+        {
+          "line": 736801,
+          "value": 8.621
+        }
+      ],
+      "dictionary": "https://www.cnrtl.fr/definition/vocabulaire",
+      "gloss_control_paraphrase": "vocabulary",
+      "archive_gloss": "словарный запас",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        9.75208068137163,
+        38.92182148132633
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:389",
+      "lexeme": "et11:lexeme:389",
+      "sense": "et11:sense:389",
+      "model": "stage643:model:inter:fr:latin-pivot:intervallum",
+      "family": "et11:family:inter",
+      "language": "fr",
+      "word": "intervalle",
+      "first_component": "vall-:classical_spacing_compound",
+      "source_pos": "NOUN",
+      "source_id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "source_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "source_rank": "3710",
+      "source_aggregate_IPM": 16.075,
+      "lexical_lower_IPM": 16.075,
+      "raw_accepted_rows": [
+        {
+          "line": 602206,
+          "value": 16.075
+        }
+      ],
+      "dictionary": "https://www.cnrtl.fr/definition/intervalle",
+      "gloss_control_paraphrase": "interval",
+      "archive_gloss": "промежуток",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        12.857543691782567,
+        42.13455921413147
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:11316",
+      "lexeme": "et11:lexeme:11316",
+      "sense": "et11:sense:11316",
+      "model": "stage643:model:struct:fr:prefix:under:infra",
+      "family": "et11:family:struct",
+      "language": "fr",
+      "word": "infrastructure",
+      "first_component": "infra-",
+      "source_pos": "NOUN",
+      "source_id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "source_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "source_rank": "1160",
+      "source_aggregate_IPM": 81.773,
+      "lexical_lower_IPM": 81.773,
+      "raw_accepted_rows": [
+        {
+          "line": 600067,
+          "value": 81.773
+        }
+      ],
+      "dictionary": "https://www.cnrtl.fr/definition/infrastructure",
+      "gloss_control_paraphrase": "support or base",
+      "archive_gloss": "Ensemble des éléments constituant la base nécessaire à l’édification et au fonctionnement d’un système, abstrait ou concret.",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        21.81468032007726,
+        32.645920855919826
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:1281",
+      "lexeme": "et11:lexeme:1281",
+      "sense": "et11:sense:1281",
+      "model": "stage643:model:fac:fr:latin-pivot:significo",
+      "family": "et11:family:fac",
+      "language": "fr",
+      "word": "significatif",
+      "first_component": "signi-:lexical_compound",
+      "source_pos": "ADJ",
+      "source_id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "source_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "source_rank": "2090",
+      "source_aggregate_IPM": 39.4,
+      "lexical_lower_IPM": 39.4,
+      "raw_accepted_rows": [
+        {
+          "line": 703293,
+          "value": 39.4
+        }
+      ],
+      "dictionary": "https://www.cnrtl.fr/definition/significatif",
+      "gloss_control_paraphrase": "meaningful",
+      "archive_gloss": "significant, important",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        17.698003366009118,
+        40.45937922748705
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:10667",
+      "lexeme": "et11:lexeme:10667",
+      "sense": "et11:sense:10667",
+      "model": "stage643:model:sign:fr:latin-pivot:significo",
+      "family": "et11:family:sign",
+      "language": "fr",
+      "word": "significatif",
+      "first_component": "-fic-:lexical_compound",
+      "source_pos": "ADJ",
+      "source_id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "source_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "source_rank": "2090",
+      "source_aggregate_IPM": 39.4,
+      "lexical_lower_IPM": 39.4,
+      "raw_accepted_rows": [
+        {
+          "line": 703293,
+          "value": 39.4
+        }
+      ],
+      "dictionary": "https://www.cnrtl.fr/definition/significatif",
+      "gloss_control_paraphrase": "meaningful",
+      "archive_gloss": "meaningful, significant",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        17.698003366009118,
+        40.45937922748705
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:1256",
+      "lexeme": "et11:lexeme:1256",
+      "sense": "et11:sense:1256",
+      "model": "stage643:model:fac:fr:latin-pivot:facilis",
+      "family": "et11:family:fac",
+      "language": "fr",
+      "word": "facilité",
+      "first_component": "-ilis:deverbal_ability_adjective",
+      "source_pos": "NOUN",
+      "source_id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "source_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "source_rank": "5654",
+      "source_aggregate_IPM": 7.817,
+      "lexical_lower_IPM": 7.793,
+      "raw_accepted_rows": [
+        {
+          "line": 567508,
+          "value": 7.793
+        }
+      ],
+      "dictionary": "https://www.cnrtl.fr/definition/facilit%C3%A9",
+      "gloss_control_paraphrase": "ease",
+      "archive_gloss": "ease, easiness",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        9.278020986035216,
+        41.045656223947304
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:289",
+      "lexeme": "et11:lexeme:289",
+      "sense": "et11:sense:289",
+      "model": "stage643:model:ped:fr:italian-pivot:piedistallo",
+      "family": "et11:family:ped",
+      "language": "fr",
+      "word": "piédestal",
+      "first_component": "stallo:lexical_compound",
+      "source_pos": "NOUN",
+      "source_id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "source_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "source_rank": "8897",
+      "source_aggregate_IPM": 3.313,
+      "lexical_lower_IPM": 3.313,
+      "raw_accepted_rows": [
+        {
+          "line": 658804,
+          "value": 3.313
+        }
+      ],
+      "dictionary": "https://www.cnrtl.fr/definition/pi%C3%A9destal",
+      "gloss_control_paraphrase": "pedestal",
+      "archive_gloss": "Support isolé avec base et corniche, qui soutient une statue, une colonne, un candélabre, etc.",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        5.70638742192383,
+        17.934610349617692
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:10998",
+      "lexeme": "et11:lexeme:10998",
+      "sense": "et11:sense:10998",
+      "model": "stage643:model:spec:fr:prefix:direction:ad",
+      "family": "et11:family:spec",
+      "language": "fr",
+      "word": "aspect",
+      "first_component": "ad-",
+      "source_pos": "NOUN",
+      "source_id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "source_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "source_rank": "1350",
+      "source_aggregate_IPM": 68.486,
+      "lexical_lower_IPM": 68.486,
+      "raw_accepted_rows": [
+        {
+          "line": 485031,
+          "value": 68.486
+        }
+      ],
+      "dictionary": "https://www.cnrtl.fr/definition/aspect",
+      "gloss_control_paraphrase": "appearance",
+      "archive_gloss": "вид, внешность",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        20.806016604591935,
+        63.506297819519006
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:1253",
+      "lexeme": "et11:lexeme:1253",
+      "sense": "et11:sense:1253",
+      "model": "stage643:model:fac:fr:latin-pivot:manufactura",
+      "family": "et11:family:fac",
+      "language": "fr",
+      "word": "manufacture",
+      "first_component": "manu-:lexical_compound",
+      "source_pos": "NOUN",
+      "source_id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "source_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "source_rank": "3852",
+      "source_aggregate_IPM": 15.065,
+      "lexical_lower_IPM": 15.065,
+      "raw_accepted_rows": [
+        {
+          "line": 620842,
+          "value": 15.065
+        }
+      ],
+      "dictionary": "https://www.cnrtl.fr/definition/manufacture",
+      "gloss_control_paraphrase": "manual production",
+      "archive_gloss": "ручное производство",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        12.521704227098663,
+        54.051261850108816
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:9265",
+      "lexeme": "et11:lexeme:9265",
+      "sense": "et11:sense:9265",
+      "model": "stage643:model:port:fr:native-suffix:capacity:-able",
+      "family": "et11:family:port",
+      "language": "fr",
+      "word": "portable",
+      "first_component": "-able",
+      "source_pos": "ADJ",
+      "source_id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "source_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "source_rank": "5022",
+      "source_aggregate_IPM": 9.657,
+      "lexical_lower_IPM": 8.389,
+      "raw_accepted_rows": [
+        {
+          "line": 663080,
+          "value": 8.389
+        }
+      ],
+      "dictionary": "https://www.cnrtl.fr/definition/portable",
+      "gloss_control_paraphrase": "portable",
+      "archive_gloss": "Que l’on peut porter et déplacer facilement.",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        9.623085923216326,
+        47.26253175559871
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:9177",
+      "lexeme": "et11:lexeme:9177",
+      "sense": "et11:sense:9177",
+      "model": "stage643:model:pon:fr:prefix:under:sub",
+      "family": "et11:family:pon",
+      "language": "fr",
+      "word": "supposer",
+      "first_component": "sub-",
+      "source_pos": "VERB",
+      "source_id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "source_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "source_rank": "1956",
+      "source_aggregate_IPM": 42.995,
+      "lexical_lower_IPM": 42.995,
+      "raw_accepted_rows": [
+        {
+          "line": 712234,
+          "value": 42.995
+        }
+      ],
+      "dictionary": "https://www.cnrtl.fr/definition/supposer",
+      "gloss_control_paraphrase": "suppose",
+      "archive_gloss": "to suppose, to think, to reckon, to surmise",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        18.184358618736464,
+        78.47315263690413
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    }
+  ]
+}
