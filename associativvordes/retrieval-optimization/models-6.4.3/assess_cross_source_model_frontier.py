@@ -1,0 +1,99 @@
+"""Combine archival and crossed-source model competition without certifying open horizons."""
+from argparse import ArgumentParser
+from collections import Counter,defaultdict
+import gzip,json
+from hashlib import sha256
+from pathlib import Path
+from inventory_model_frequency_scopes import dump
+from scan_all_documented_model_neighbors import norm
+
+CLEAR={"locked_negative_kept_out_of_rank","base_not_a_contender","proven_other_first_model",
+       "ceiling_strictly_below_verified_frequency_floor","reconciled_POS_ceiling_strictly_below_verified_frequency_floor"}
+def read(work,file,check):
+    b=gzip.decompress((work/file).read_bytes())
+    if sha256(b).hexdigest()!=check:raise ValueError("wrong locked frontier evidence")
+    return list(map(json.loads,b.splitlines()))
+def get(work,name):
+    return json.loads((work/name).read_text())
+def run(work):
+    r=get(work,"model-frequency-frontier-priorities-receipt.json")
+    a=read(work,"model-frequency-frontier-priorities.jsonl.gz",r["output_sha256"])
+    outside_r=get(work,"outside-model-neighbor-spelling-bounds-receipt.json")
+    b=read(work,"outside-model-neighbor-spelling-bounds.jsonl.gz",outside_r["output_sha256"])
+    sh=get(work,"es-documented-competitive-horizons-receipt.json")
+    extra=read(work,"es-documented-competitive-horizons.jsonl.gz",sh["output_sha256"])
+    literal=get(work,"es-valorar-new-competitor-proof.json")
+    outside=defaultdict(lambda:defaultdict(list))
+    for row in b:
+        w=norm(row["word"])
+        outside[row["model"]][w].append(dict(lane="checked_reverse_search",word=row["word"],POS=row["pos"],
+            bound=row["bounded_F"],recorded=dict(route=row["saved_routes"],report="spelling ceiling; membership not awarded"),
+            proof_scope="spelling_only_not_lexical_identity"))
+    key="stage643:model:val:es:latin-pivot:ualor"
+    if literal["new_normative_membership_awarded"] or literal["observing_complete_indices"] or literal["word"]!="valorar":
+        raise ValueError("outsider diagnostic must not revise eligibility")
+    outside[key][norm("valorar")].append(dict(lane="exact_research_lexical_candidate",word="valorar",POS="verb",
+            bound=literal["lexeme_F"],recorded=literal["public_dictionary"],
+            proof_scope="reviewed_historical_route_and_lexical_frequency_only"))
+    fr_index=get(work,"sanitas-fr-outer-horizon-receipt.json")
+    fr_scope=get(work,"fr-sanitas-finite-dictionary-triage-receipt.json")
+    fr_key="stage643:model:san:fr:latin-pivot:sanitas"
+    fr_rows={x["word"]:x for x in read(work,"sanitas-fr-outer-horizon-profiles.jsonl.gz",fr_index["all_candidate_profiles_sha256"])}
+    for w in fr_scope["possible_research_competitors"]:
+        q=fr_rows[w]
+        if q["archive_membership"] or q["new_membership_or_model_promoted"]:
+            raise ValueError("new French membership not authorized by this audit")
+        outside[fr_key][norm(w)].append(dict(lane="localized_french_complete_source_pass",
+             word=w,POS=q["linked_original_citations"][0]["pos"],bound=[0,q["F_upper_research_only"]],
+             recorded=q["linked_original_citations"][0]["locus"],
+             proof_scope="possible_same_model_after_exact_membership_and_frequency_review"))
+    ar=get(work,"localized-auditio-model-horizon-receipt.json")
+    a0=read(work,"localized-auditio-model-horizon.jsonl.gz",ar["output_sha256"])
+    selected_auditio={
+        ("es","audicionar"):("https://www.collinsdictionary.com/es/diccionario/espanol-ingles/audicionar",
+            "documented_spanish_verb_pending_precise_donor"),
+        ("it","radioaudizione"):("https://www.treccani.it/vocabolario/radioaudizione/",
+            "documented_compound_retains_audizione_route_pending_lexical_membership"),
+    }
+    matched=set()
+    for q in a0:
+        k=q["language"],q["word"]
+        if k not in selected_auditio:continue
+        url,state=selected_auditio[k]
+        matched.add(k)
+        outside[q["model"]][norm(q["word"])].append(dict(lane="localized_auditio_retrieval",word=q["word"],
+            POS="verb" if q["language"]=="es" else "noun",bound=[0,q["spelling_upper_F"]],recorded=url,proof_scope=state))
+    if matched!=selected_auditio.keys():raise ValueError("localized auditio candidate lane incomplete")
+    focus={}
+    for row in extra:
+        if row.get("word")=="valorar":focus["valorar"]=True
+    if not focus:raise ValueError("current finite Spanish re-search missing candidate")
+    output=[];n=Counter()
+    for row in a:
+        k=row["model"];floor=row["verified_positive_F_floor"]; known=row["frontier_candidates_by_reason"]
+        leaders=known.get("may_be_frequency_leader_in_observed_subpool",[])
+        archive_unknown={x:y for x,y in known.items() if x not in CLEAR and x!="may_be_frequency_leader_in_observed_subpool" and y}
+        prior=floor>0 and len(leaders)==1 and not archive_unknown
+        other=[]
+        for w,options in sorted(outside[k].items()):
+            # If there are multiple documentary roles, avoid constraining the unbound
+            # ones with one lexeme. The most permissive recorded bound wins.
+            hi=max(q["bound"][1] for q in options)
+            other.append(dict(key=w,observations=options,highest_observed_ceiling=hi,
+                              can_overtake_current_floor=hi>=floor))
+        unseen=any(x["can_overtake_current_floor"] for x in other)
+        state=("archive_unique_external_competitor_open" if prior and unseen else
+               "archive_unique_finite_outside_clear_global_inventory_open" if prior else
+               "multiple_or_unbound_candidates_in_archive")
+        n[state]+=1
+        output.append(dict(model=k,language=row["language"],family=row["family"],observed_archive_leaders=leaders,
+                   archive_pending=archive_unknown,observed_outside_candidates=other,verified_floor=floor,
+                   working_ranking_status=state,global_candidate_inventory_closed=False,final_representative=None))
+    r=dict(models_screened=len(output),state_counts=dict(n),globally_picked_representatives=0,
+        production_changed=False,audit_scope="known archival + captured reverse + explicitly adjudicated outside candidates only",
+        output_sha256=dump(work/"cross-source-model-frontier-ranking.jsonl.gz",output))
+    (work/"cross-source-model-frontier-ranking-receipt.json").write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")
+    print(r,flush=True)
+if __name__=="__main__":
+    p=ArgumentParser(description=__doc__);p.add_argument("--work",type=Path,required=True)
+    run(p.parse_args().work)

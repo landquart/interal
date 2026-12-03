@@ -481,3 +481,42 @@ narrowed POS bound; at the latest floors 15 of the 97 separately screened
 outside archival leads cannot overtake their model's incumbent floor.
 The complete cross-source horizon and globally certified representatives
 remain open.
+
+### BNC omissions traced back to the original document-level ledger
+
+Recovered the author's [pinned per-document occurrence ledger](https://github.com/ssharoff/robust/blob/0c167487798b804c9128f4bf35558ea8fc1772df/bnc-doc.num.xz).
+All 109,083 published raw word-form rows reproduce both their pre-adjustment
+frequency and the number of contributing documents. The public raw
+wordlist equals exactly the subset with a minimum of four documents:
+109,083 eligible, none omitted above the cutoff. Within 2,683 retained
+English exact-spelling scopes, 124 literal spellings were omitted only
+by that cutoff, whereas 87 are not in the original *word-form* rows at all.
+For example *audiometric* occurs ten times in two documents and is omitted,
+not absent from BNC. Anonymous document lengths are not document IDs.
+The ledger provides no POS, assigned lexeme or newly authorized IPM;
+neither diagnostic is interpreted as zero lemma frequency.
+
+### Archive-only ranking no longer hides outside competitors
+
+The cross-source comparison keeps archived and external scopes separate.
+Only four of the 107 documented working models have exactly one apparent
+leader and no unresolved comparison within their archived family. None is
+safe to treat as closed. The additional targeted localized Spanish and
+Italian pass covers 1,824,913 original entries and reopens the two
+*auditiō* action branches independently of the agent branch.
+
+- The common Italian noun [radioaudizione](https://www.treccani.it/vocabolario/radioaudizione/)
+  is explicitly compounded from the noun *radio* and *audizione*. One
+  approved web spelling observation exists; the total is too open to rule
+  out conditionally. [Iperacusia](https://www.treccani.it/vocabolario/iperacusia/)
+  only glosses a **Greek** component as *audizione*: it does not evidence
+  a Latin *auditiō* route.
+- The distinct Spanish verb [audicionar](https://www.collinsdictionary.com/es/diccionario/espanol-ingles/audicionar)
+  occurs in original CORPES as a verb, but its precise route and frequency
+  inventory are not yet settled in the combined candidate census.
+- Previously identified *valor → valorar* and the French *sanité* and
+  *sanitariser* cases are explicitly represented in the combined frontier,
+  so neither *valor* nor *santé* gets an accidental closed-pool label.
+
+An outside lead is not an accepted additional member. No certified
+representative or production configuration is changed.

@@ -433,5 +433,34 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(rows["fr","recourir"]["first_component"],"re-")
         self.assertTrue(all(not x["new_membership"] and x["final_representative"] is None for x in rows.values()))
 
+    def test_bnc_document_cutoff_is_a_corpus_fact_not_a_lemma_zero(self):
+        r=json.loads((HERE/"bnc-original-document-distributions-receipt.json").read_text())
+        b=gzip.decompress((HERE/"bnc-original-document-coverage.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),r["archived_wordform_coverage_sha256"])
+        self.assertEqual(r["source_document_distributions"],13183627)
+        self.assertEqual(r["observed_minimum_document_count"],4)
+        self.assertEqual(r["word_rows_both_columns_equal"],109083)
+        self.assertEqual(r["above_cutoff_not_in_public_wordlist"],0)
+        self.assertFalse(r["exact_document_identity_reconciled"])
+        rows={x["word"]:x for x in map(json.loads,b.splitlines())}
+        self.assertEqual(rows["audiometric"]["original_observed_wordform_count"],10)
+        self.assertEqual(rows["audiometric"]["original_observed_document_count"],2)
+        self.assertTrue(all(not x["zero_lexeme_ipm_inferred"] for x in rows.values()))
+
+    def test_finite_frontier_retains_outside_leads_in_all_four_archive_singletons(self):
+        a=json.loads((HERE/"cross-source-model-frontier-ranking-receipt.json").read_text())
+        b=gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
+        self.assertEqual(a["models_screened"],107)
+        self.assertEqual(a["state_counts"]["archive_unique_external_competitor_open"],4)
+        p={x["model"]:x for x in map(json.loads,b.splitlines())}
+        def cand(k):
+            return {x["key"] for x in p[k]["observed_outside_candidates"] if x["can_overtake_current_floor"]}
+        self.assertIn("audicionar",cand("stage643:model:aud:es:latin-pivot:auditio"))
+        self.assertEqual(cand("stage643:model:aud:it:latin-pivot:auditio"),{"radioaudizione"})
+        self.assertIn("sanité",cand("stage643:model:san:fr:latin-pivot:sanitas"))
+        self.assertIn("valorar",cand("stage643:model:val:es:latin-pivot:ualor"))
+        self.assertTrue(all(not x["global_candidate_inventory_closed"] and x["final_representative"] is None for x in p.values()))
+
 if __name__=="__main__":
     unittest.main()
