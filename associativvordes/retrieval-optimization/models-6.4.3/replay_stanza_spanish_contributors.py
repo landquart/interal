@@ -14,7 +14,7 @@ import re
 from inventory_model_frequency_scopes import digest,dump
 from audit_stanza_spanish_wordform_mass import MIN,SOURCE,read
 
-def run(work,repo,filtered,models,full):
+def run(work,repo,filtered,models,full,label=""):
     import stanza
     import torch
     torch.set_num_threads(min(4,len(os.sched_getaffinity(0))))
@@ -45,15 +45,17 @@ def run(work,repo,filtered,models,full):
                 lines.append(l);contribution[lemma].append(l)
         if st%5000==0:print("Stanza processed",st+len(x),"/",len(rows),flush=True)
     same=sum(Decimal(str(round(t,6)))==Decimal(official[w][1]) for w,t in tot.items() if w in official)
+    suffix=("-"+label) if label else ""
+    basename="stanza-es-contributors-"+("full" if full else "focused")+suffix
     metadata=dict(stanza_version=stanza.__version__,pytorch_version=str(torch.__version__),model_files={
          str(q.relative_to(models)):digest(q) for q in sorted(models.rglob("*.pt"))},wordform_rows_processed=len(rows),
          complete_input_replayed=full,approved_spelling_lemma_rows_replayed_exactly=same,
          approved_total_lemma_rows=len(official),result_lemma_rows=len(tot),
          true_occurrence_pos_inferred=False,production_changed=False,
-         wordform_map_sha256=dump(work/("stanza-es-contributors-full.jsonl.gz" if full else "stanza-es-contributors-focused.jsonl.gz"),lines),
+         wordform_map_sha256=dump(work/(basename+".jsonl.gz"),lines),
          reviewed_heads={w:{"focused_or_full_replay_ipm":round(tot[w],6),"approved_ipm":str(official[w][1]) if w in official else None,
                      "tracked_contributions":len(contribution[w])} for w in sorted(names)})
-    fn="stanza-es-contributors-full-receipt.json" if full else "stanza-es-contributors-focused-receipt.json"
+    fn=basename+"-receipt.json"
     (work/fn).write_text(json.dumps(metadata,ensure_ascii=False,indent=2,sort_keys=True)+"\n")
     print(metadata,flush=True)
 
@@ -61,4 +63,7 @@ if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     for arg in ("work","repo","filtered","models"):p.add_argument("--"+arg,type=Path,required=True)
     p.add_argument("--full",action="store_true")
-    a=p.parse_args();run(a.work,a.repo,a.filtered,a.models,a.full)
+    p.add_argument("--label",default="")
+    a=p.parse_args()
+    if not re.fullmatch(r"[a-zA-Z0-9-]*",a.label):raise ValueError("invalid output label")
+    run(a.work,a.repo,a.filtered,a.models,a.full,a.label)

@@ -1,0 +1,63 @@
+{
+  "approved_spelling_lemma_rows_replayed_exactly": 20,
+  "approved_total_lemma_rows": 64322,
+  "complete_input_replayed": false,
+  "model_files": {
+    "es/backward_charlm/newswiki.pt": "bc1892d2d044c13668f449621cd85fac14e698aed107f9eea8fcae8f16fb595e",
+    "es/forward_charlm/newswiki.pt": "a8edffc309f86e8e31212eb15f90f188af2f93132d55a4dff17680d06308d2ea",
+    "es/lemma/combined_nocharlm.pt": "88a49c5acefc260b1934c5a9bdbe94e5b38bac287a8247b5f55715dc2a1ee300",
+    "es/mwt/combined.pt": "3e930b89ba7e2d17d894658edffff7a513e76ac32a2f04bd83e12d8a2e4e070c",
+    "es/pos/combined_charlm.pt": "3086ca78725736326e634c5798c48766cba1515a681bd5f20d69ef302bbee714",
+    "es/pretrain/conll17.pt": "d0c4fbb5a061f5fcca8855efbae04358313a1f00526e1a744986f5180c80846b",
+    "es/tokenize/combined.pt": "39343c9c4d4d9c6533ced1201d172e4ce47d3f757ee4f7f0bb248d54e484d6ba"
+  },
+  "production_changed": false,
+  "pytorch_version": "2.8.0+cpu",
+  "result_lemma_rows": 26,
+  "reviewed_heads": {
+    "audicionar": {
+      "approved_ipm": null,
+      "focused_or_full_replay_ipm": 0.0,
+      "tracked_contributions": 0
+    },
+    "audición": {
+      "approved_ipm": "2.298113",
+      "focused_or_full_replay_ipm": 2.298113,
+      "tracked_contributions": 2
+    },
+    "auditorio": {
+      "approved_ipm": "6.591145",
+      "focused_or_full_replay_ipm": 6.77409,
+      "tracked_contributions": 3
+    },
+    "auditoría": {
+      "approved_ipm": "8.612786",
+      "focused_or_full_replay_ipm": 8.612786,
+      "tracked_contributions": 2
+    },
+    "evaluación": {
+      "approved_ipm": "29.67814",
+      "focused_or_full_replay_ipm": 29.67814,
+      "tracked_contributions": 2
+    },
+    "evaluar": {
+      "approved_ipm": "58.891722",
+      "focused_or_full_replay_ipm": 49.08363,
+      "tracked_contributions": 19
+    },
+    "valor": {
+      "approved_ipm": "268.643893",
+      "focused_or_full_replay_ipm": 268.643893,
+      "tracked_contributions": 2
+    },
+    "valorar": {
+      "approved_ipm": "13.699263",
+      "focused_or_full_replay_ipm": 13.422791,
+      "tracked_contributions": 12
+    }
+  },
+  "stanza_version": "1.10.1",
+  "true_occurrence_pos_inferred": false,
+  "wordform_map_sha256": "948ace63090944470c0d7bab883971ba6ebd593abc77435cbb686a2a089aa4c9",
+  "wordform_rows_processed": 73
+}

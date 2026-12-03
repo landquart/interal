@@ -475,5 +475,30 @@ class ModelProof(unittest.TestCase):
         self.assertFalse(v["sense_IPM_assigned"])
         self.assertFalse(r["positive_lexical_frequency_integrated"])
 
+    def test_radioaudizione_original_sources_do_not_import_a_subtitle_zero(self):
+        r=json.loads((HERE/"it-radioaudizione-source-receipt.json").read_text())
+        self.assertEqual(r["itwac_original_labels_by_form"]["radioaudizione"],[[100201,"radioaudizione",149]])
+        self.assertEqual(r["itwac_original_labels_by_form"]["radioaudizioni"],[[2852287,"RADIOAUDIZIONI",1]])
+        self.assertEqual(r["reconciled_approved_itwac_spelling_ipm"],"0.095559")
+        self.assertGreater(r["source_conservative_F"][1],50)
+        self.assertLess(r["hypothesis_F_if_both_subtitle_exports_establish_approved_scope_zero"][1],1)
+        self.assertTrue(r["no_approved_lexeme_frequency_or_manual_zero_asserted"])
+        self.assertFalse(r["new_membership"])
+
+    def test_stanza_whole_input_replay_holds_changed_lemmas_and_binds_four_singular_floors(self):
+        r=json.loads((HERE/"stanza-es-contributors-full-receipt.json").read_text())
+        b=gzip.decompress((HERE/"stanza-es-contributors-full.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),r["wordform_map_sha256"])
+        self.assertEqual(r["wordform_rows_processed"],101981)
+        self.assertEqual(r["approved_spelling_lemma_rows_replayed_exactly"],60553)
+        self.assertNotEqual(r["reviewed_heads"]["auditorio"]["focused_or_full_replay_ipm"],float(r["reviewed_heads"]["auditorio"]["approved_ipm"]))
+        a=json.loads((HERE/"stanza-es-verified-singular-lexical-bounds-receipt.json").read_text())
+        r=gzip.decompress((HERE/"stanza-es-verified-singular-lexical-bounds.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(r).hexdigest(),a["output_sha256"])
+        self.assertEqual(a["scopes"],4)
+        scopes={x["word"]:x for x in map(json.loads,r.splitlines())}
+        self.assertEqual(scopes["valor"]["actual_lexical_source_IPM"],[118.467945,268.643893])
+        self.assertTrue(all(not x["entire_lemma_allocated_to_single_sense"] for x in scopes.values()))
+
 if __name__=="__main__":
     unittest.main()

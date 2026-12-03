@@ -1,4 +1,4 @@
-"""Reconcile the approved Spanish web numbers at the wordform / lexeme boundary."""
+"""Reconcile the approved Spanish mixed-source numbers at the wordform / lexeme boundary."""
 from argparse import ArgumentParser
 from collections import Counter
 from decimal import Decimal,ROUND_HALF_UP

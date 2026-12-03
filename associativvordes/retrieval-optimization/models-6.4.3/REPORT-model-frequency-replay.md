@@ -542,3 +542,33 @@ singular mass is conservatively scoped in the separate diagnostic.
 The potentially stronger bounds continue to overlap the observed
 competing scopes. No assumed POS tag, corpus-derived membership, weight
 or accepted lexical allocation was changed.
+
+### Italian outside candidate: original corpus attachment, not imputed zeros
+
+For *radioaudizione*, the original itWaC list has 149 occurrences under
+the literal singular and one uppercase plural under a different raw
+spelling. The approved singular spelling lane, 0.095559 IPM, reproduces
+from its raw locator and the frozen denominator without folding the
+plural into it. The two original OpenSubtitles public word-form lists
+(602,297 and 798,017 rows) show no spelling under the scoped
+*radio(-)audizion-* family, and the reviewed public Italian spaCy lookup
+contains no additional input mapping to the target. If those public
+occurrence exports were conclusively linked to both frozen approved
+subtitle representations at lexical scope, the resulting upper F
+would be 0.799571 rather than 50.799571. The broad approved-source
+interval remains unchanged pending complete transformation evidence.
+
+### Actual whole-input Stanza replay
+
+Replayed all 101,981 approved preprocessed Spanish wordforms with a pinned
+[Stanza](https://stanfordnlp.github.io/stanza/) 1.10.1 Spanish model and
+the earlier recorded singleton conversion method. Of 64,322 frozen
+lemma rows, 60,553 match their reconstructed IPM exactly. This does not
+establish the original archive-wide model version; different quantities
+for *auditorio, evaluar* and *valorar* are held rather than replaced by
+the replay. For the ordinary nouns *audición, auditoría, evaluación,
+valor*, exact total contributor agreement plus the lower-case singular
+source records identifies narrower positive lower bounds. The full
+approved lemma IPM remains an upper bound, not a POS prediction forced
+onto raw tokens. These four identified singular proofs have not yet
+changed the integrated ranking or its open global horizon.
