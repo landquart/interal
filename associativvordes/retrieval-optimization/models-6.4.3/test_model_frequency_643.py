@@ -563,12 +563,31 @@ class ModelProof(unittest.TestCase):
 
     def test_validation_admissibility_partition_counts_do_not_relax_acceptance(self):
         r=json.loads((HERE/"stage643-partition-admissibility-audit.json").read_text())
-        self.assertEqual(r["groups_by_partition_policy"],{"held_internal_validation_not_development_work":850,"development_evidence_to_reopen":132})
-        self.assertEqual(r["scopes_by_partition_policy"],{"held_internal_validation_not_development_work":1615,"development_evidence_to_reopen":294})
+        self.assertEqual(r["groups_by_partition_policy"],{"held_internal_validation_not_development_work":850,"development_evidence_to_reopen":130})
+        self.assertEqual(r["scopes_by_partition_policy"],{"held_internal_validation_not_development_work":1615,"development_evidence_to_reopen":291})
         self.assertEqual(sum(r["groups_by_partition_policy"].values()),r["archived_admissibility_blocker_groups"])
         self.assertTrue(r["aggregate_partition_counts_only"] and r["no_labels_or_comparisons_exported"])
         self.assertTrue(r["independent_acceptance_unchanged"])
         self.assertFalse(r["production_changed"] or r["no_closed_groups"])
+
+    def test_pan_archival_bridge_transfers_only_the_two_preexisting_exact_scope_links(self):
+        co="pan-reopened-exact-archival-development-bridges"
+        b=gzip.decompress((HERE/(co+".jsonl.gz")).read_bytes())
+        rec=json.loads((HERE/(co+"-receipt.json")).read_text())
+        self.assertEqual(sha256(b).hexdigest(),rec["output_sha256"])
+        x={q["archive_id"]:q for q in map(json.loads,b.splitlines())}
+        self.assertEqual(set(x),{"et11:membership:13054","et11:membership:13069"})
+        bound={q["scope"]:q for q in map(json.loads,gzip.decompress((HERE/"integrated-reviewed-bindings.jsonl.gz").read_bytes()).splitlines())}
+        for i,q in x.items():
+            self.assertEqual(q["partition"],"development")
+            self.assertTrue(q["old_archive_working_membership_recovered"] and q["membership_unchanged"])
+            self.assertEqual(bound[i]["authority"],"exact_confirmed_archive_scope")
+            self.assertEqual(bound[i]["documented_model"],q["stable_model"])
+            self.assertIsNone(bound[i]["frequency_F"])
+            self.assertIsNone(bound[i]["final_representative"])
+        t=json.loads((HERE/"stage643-pan-admissibility-bridge-parity.json").read_text())
+        self.assertTrue(t["validation_partition_unchanged"])
+        self.assertEqual((t["archive_development_groups_relinked"],t["normative_memberships_created"]),(2,0))
 
     def test_vivifico_life_branch_remains_distinct_from_mortifico(self):
         co="vivifico-life-compound-recipient-branches"
@@ -1297,7 +1316,7 @@ class ModelProof(unittest.TestCase):
         q=json.loads((HERE/"stage643-exclusive-outstanding-evidence-receipt.json").read_text())
         r=q["mutually_exclusive_first_blocker_counts"]
         self.assertEqual(sum(r.values()),4362)
-        self.assertEqual((r["earliest_model_documentation_needed"],r["original_lexeme_frequency_unresolved"]),(2869,172))
+        self.assertEqual((r["earliest_model_documentation_needed"],r["original_lexeme_frequency_unresolved"]),(2869,174))
         self.assertTrue(q["counts_descriptive_not_independent_quality_or_final_closure"])
     def test_shared_old_branch_never_treats_comparison_as_the_first_ancestor(self):
         v=json.loads((HERE/"verified-shared-classical-model-paths-receipt.json").read_text())
@@ -1527,7 +1546,7 @@ class ModelProof(unittest.TestCase):
         r=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
-        self.assertEqual(r["documentary_model_keys_examined"],966)
+        self.assertEqual(r["documentary_model_keys_examined"],968)
         self.assertEqual(r["positive_floor_groups"],756)
         self.assertGreaterEqual(r["bounded_out_scope_model_pairs"],151)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
@@ -1770,7 +1789,7 @@ class ModelProof(unittest.TestCase):
         a=json.loads((HERE/"cross-source-model-frontier-ranking-receipt.json").read_text())
         b=gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes())
         self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
-        self.assertEqual(a["models_screened"],966)
+        self.assertEqual(a["models_screened"],968)
         self.assertEqual(a["state_counts"]["archive_unique_external_competitor_open"],3)
         self.assertEqual(a["state_counts"]["archive_unique_finite_outside_clear_global_inventory_open"],11)
         p={x["model"]:x for x in map(json.loads,b.splitlines())}
