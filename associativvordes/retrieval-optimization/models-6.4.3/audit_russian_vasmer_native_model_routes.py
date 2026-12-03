@@ -9,6 +9,7 @@ from lxml import html
 from inventory_model_frequency_scopes import MEMBER_LOCK,digest,dump,sql
 PIN="8194a0b81cccf19082db052ddd5290172f30b0acb460b500b30e13f1f36878c6"
 CTR="https://starling.rinet.ru/"
+THIS_REVIEW=frozenset("2534 4483 5658 7687 1390 8005 1660 12751 11354 8004".split())
 DIRECT=re.compile(r"(?:производн(?:ое|ая|ый|ые)\s+от|образован(?:о|а|ный|ная|ное)?\s+от|из\s+того\s+же\s+глагола|от\s+глаг(?:ола|\.)|заимств(?:овано|ование)\s+из)\s*$",re.I)
 UNCERTAIN=re.compile(r"\b(?:возможно|вероятно|предположительно|недостоверно|неясно|сомнительно|скорее всего)\b",re.I)
 LATE=re.compile(r"\b(?:ср\.|сравни|родственно|словен\.|англ\.|лит\.)",re.I)
@@ -38,7 +39,8 @@ def run(w,source,member,filtered):
         if x["role"]=="base":known[x["family"]].add(norm(x["word"]));continue
         if x["role"] not in {"representative","member"}:continue
         tab["admitted_derivative_scopes"]+=1
-        if x["documented_model"]:tab["already_proven"]+=1;continue
+        if x["documented_model"] and x["scope"].rsplit(":",1)[-1] not in THIS_REVIEW:
+            tab["already_proven"]+=1;continue
         docs[norm(x["word"])].append(x)
     with sql(filtered) as d: old={i for i, in d.execute("SELECT number FROM article")}
     collection=defaultdict(list); allrows=0; old_kept=set()

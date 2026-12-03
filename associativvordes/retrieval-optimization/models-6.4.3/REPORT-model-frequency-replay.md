@@ -952,3 +952,22 @@ these two observed model horizons. Unresolved surface cues, including
 possible compounds and inflectional/OCR shapes, are kept in a
 separate triage set. They do not assert eligibility or prove a complete
 outside candidate inventory.
+
+
+### Russian subtitle transformation recovered for exact scope comparisons
+
+Replaying the original Russian 2018 wordform source with the pinned
+OpenCorpora/Pymorphy constructor reproduces 496,964 of 496,976
+approved lemma frequencies when each wordform's six-decimal IPM is
+rounded before aggregating it into the lemma. The alternative
+post-aggregation rounding only matches 426,851. Retained mass is
+152,944,432 tokens. The twelve residual spellings are reported
+separately and exclude both nominated nouns.
+
+Each named lemma exactly follows the recovered source pipeline. Only
+one non-ambiguous instrumental form is allocated to each whole noun:
+1,886 original *информацией* and 866 *моделью* occurrences. The
+separate history and corpus checks yield conservative category-blended
+F lower bounds of 81.794655 and 74.005440. These improve the outside
+comparison without allocating a particular semantic sense or claiming
+full equivalence for the twelve leftover source spellings.

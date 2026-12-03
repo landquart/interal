@@ -21,6 +21,7 @@ BOUND_LANES=(
  ("reviewed-typed-exact-lexeme-frequency-profiles.jsonl.gz","scope","lexeme","sense","first_component"),
  ("exact-russian-lexeme-frequency-profiles.jsonl.gz","scope","lexeme","sense","first_component"),
  ("russian-vasmer-classical-frequency-profiles.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("russian-subtitle-exact-scoped-frequency-floors.jsonl.gz","scope","lexeme","sense","first_component"),
 )
 
 # Language-specific documentary controls, not suffix extraction rules.

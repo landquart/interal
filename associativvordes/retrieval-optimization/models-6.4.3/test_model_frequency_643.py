@@ -461,7 +461,7 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
         self.assertEqual(a["models_screened"],174)
         self.assertNotIn("archive_unique_external_competitor_open",a["state_counts"])
-        self.assertEqual(a["state_counts"]["archive_unique_finite_outside_clear_global_inventory_open"],4)
+        self.assertEqual(a["state_counts"]["archive_unique_finite_outside_clear_global_inventory_open"],6)
         p={x["model"]:x for x in map(json.loads,b.splitlines())}
         def cand(k):
             return {x["key"] for x in p[k]["observed_outside_candidates"] if x["can_overtake_current_floor"]}
@@ -801,12 +801,31 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(r["pinned_Russian_dictionary_lines"],443260)
         self.assertEqual(r["missing_source_counts_filled_with_zero"],0)
         raw=gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes())
-        z=[q for q in map(json.loads,raw.splitlines()) if q["working_ranking_status"]=="archive_unique_outside_spelling_leads_need_lexical_triage"]
+        z=[q for q in map(json.loads,raw.splitlines()) if q["model"] in {"stage643:model:form:ru:prefix:direction:in","stage643:model:mod:ru:latin-pivot:modulus"}]
         self.assertEqual({q["model"] for q in z},{"stage643:model:form:ru:prefix:direction:in","stage643:model:mod:ru:latin-pivot:modulus"})
-        self.assertTrue(all(q["untriaged_potentially_competitive_outside_spellings"] and not q["global_candidate_inventory_closed"] for q in z))
+        self.assertTrue(all(not q["untriaged_potentially_competitive_outside_spellings"] and not q["global_candidate_inventory_closed"] for q in z))
         candidates={b["key"]:b for q in z for b in q["observed_outside_candidates"]}
         self.assertEqual(set(candidates),{"информационный","информативный","дезинформация","авиамодель","модуль"})
         self.assertTrue(all(not q["can_overtake_current_floor"] for q in candidates.values()))
+
+    def test_russian_subtitle_original_rounding_and_lexical_floor_scopes(self):
+        r=json.loads((HERE/"russian-subtitle-full-pymorphy-source-replay-receipt.json").read_text())
+        self.assertEqual(r["approved_lexical_profiles"],496976)
+        self.assertEqual(r["exact_approved_lemma_per_form_IPM_matches"],496964)
+        self.assertEqual(r["exact_approved_lemma_IPM_matches"],426851)
+        self.assertEqual(len(r["exact_rounding_residual_rows"]),12)
+        self.assertFalse(r["exact_source_lock_proof_complete"])
+        s=json.loads((HERE/"russian-subtitle-exact-scoped-frequency-floors-receipt.json").read_text())
+        b=gzip.decompress((HERE/"russian-subtitle-exact-scoped-frequency-floors.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),s["output_sha256"])
+        a={x["word"]:x for x in map(json.loads,b.splitlines())}
+        self.assertAlmostEqual(a["информация"]["F"][0],81.79465458224814)
+        self.assertAlmostEqual(a["модель"]["F"][0],74.00543962811265)
+        self.assertEqual(a["модель"]["selected_unambiguous_instrumental_singular"]["count"],866)
+        self.assertTrue(all(not r["source_profile_edited"] and not r["frequency_applies_to_single_sense"] for r in a.values()))
+        tri=json.loads((HERE/"russian-outside-surface-morphology-triage-receipt.json").read_text())
+        self.assertEqual(tri["competitive_unknown_surface_spellings"],78)
+        self.assertFalse(tri["global_lexeme_exclusion_applied"])
 
     def test_approved_morphological_search_does_not_merge_gloss_or_analogy(self):
         r=json.loads((HERE/"auditio-approved-morphology-horizon-receipt.json").read_text())
