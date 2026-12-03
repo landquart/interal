@@ -20,9 +20,35 @@ PACKET="stage643-directed-formation-and-head-frequency-20261204.json"
 HEAD_PACKET="stage643-archived-native-head-frequency-20261204.json"
 RECOVERED_PACKET="stage643-recovered-formation-cohort-20261204.json"
 RECOVERED_FREQ="stage643-recovered-native-head-frequency-20261204.json"
+GERMAN_PACKET="stage643-german-original-formation-20261204.json"
+GERMAN_FREQ="stage643-german-original-head-frequency-20261204.json"
+GERMAN_SOURCE="german-original.gz"
+GERMAN_SOURCE_SHA256="3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+
+def german_original_records(path, words):
+    """One exact, source-locked scan of the original German Wiktextract.
+
+    Casefold is used only for candidate retrieval and ambiguity screening.
+    Membership, model and lexical frequency are never inferred from casefold.
+    """
+    import re
+    if digest(path)!=GERMAN_SOURCE_SHA256:raise ValueError("original German source changed")
+    words={word.casefold() for word in words};out=defaultdict(list)
+    head=re.compile(br'^\{"word":\s*("(?:[^"\\]|\\.)*")')
+    n=0
+    with gzip.open(path,"rb") as f:
+        for n,raw in enumerate(f,1):
+            h=head.match(raw)
+            if h and json.loads(h[1]).casefold() not in words:continue
+            q=json.loads(raw)
+            if q.get("lang_code")!="de" or q.get("word","").casefold() not in words:continue
+            out[q["word"].casefold()].append((n,sha256(raw.rstrip(b"\n")).hexdigest(),q))
+    if n!=1344153:raise ValueError("German source row count changed")
+    return out
+
 
 def archived_head_frequencies(w, reviewed, pending, used, base_packet, archived, db=None,
-                              frequency_zip=None, dictionary_zip=None, packet_name=HEAD_PACKET):
+                              frequency_zip=None, dictionary_zip=None, packet_name=HEAD_PACKET, german_records=None):
     """Apply raw, native lemma observations only to a reviewed lexical head.
 
     Separate reading identity, one-head dictionary evidence, and corpus
@@ -30,10 +56,14 @@ def archived_head_frequencies(w, reviewed, pending, used, base_packet, archived,
     Works for all admitted model members, not just singleton nominees.
     """
     p=obj(w,packet_name)
+    german=p["dictionary_archive"]==GERMAN_SOURCE
+    dictionary_lock=GERMAN_SOURCE_SHA256 if german else base_packet["source_locks"][p["dictionary_archive"]]
+    if german and (packet_name!=GERMAN_FREQ or p["dictionary_entry"]!=GERMAN_SOURCE or p["source_scan"]["source_rows"]!=1344153 or p["source_scan"]["source_sha256"]!=GERMAN_SOURCE_SHA256):
+        raise ValueError("German frequency source census changed")
     if (p["schema"] not in ("stage643-archived-native-head-frequency/1","stage643-archived-native-head-frequency/2")
         or p["base_sha256"]!=base_packet["base_sha256"]
         or p["archive_sha256"]!=base_packet["source_locks"]["Interal_locked_frequency.zip"]
-        or p["dictionary_archive_sha256"]!=base_packet["source_locks"][p["dictionary_archive"]]
+        or p["dictionary_archive_sha256"]!=dictionary_lock
         or p["allocation"]!="lexeme_not_sense" or p["production_changed"]
         or p["global_representative_certified"]):
         raise ValueError("archived head proof source lock drift")
@@ -84,7 +114,21 @@ def archived_head_frequencies(w, reviewed, pending, used, base_packet, archived,
             or any(h["edition"] not in {"en",lang} or h["line"]<=0 or len(h["sha256"])!=64 for h in heads)):
             raise ValueError("missing exact dictionary head control")
         gloss=x.get("gloss",x.get("archive_gloss"))
-        if dictionary_zip is not None:
+        if german:
+            if lang!="de" or len(heads)!=1 or heads[0]["edition"]!="de" or len(heads[0]["exact_slots"])!=1:
+                raise ValueError("German exact head scope drift")
+            if german_records is not None:
+                import re
+                aa=german_records[word.casefold()]
+                if len(aa)!=1:raise ValueError("competing normalized German head: "+word)
+                no,h,a=aa[0];senses=a.get("senses",[])
+                if a["word"]!=word or a.get("pos")!=pos or any("form-of" in s.get("tags",[]) or s.get("form_of") or s.get("alt_of") for s in senses):
+                    raise ValueError("German exact lexical head changed")
+                prose=a.get("etymology_text",a.get("etymology_texts",[]));prose=" ".join(prose) if isinstance(prose,list) else prose
+                if len(set(re.findall(r"\[(\d+)\]",prose or "")))>1:raise ValueError("multiple numbered German etymologies")
+                slots=[j for j,s in enumerate(senses) if gloss in s.get("glosses",[])]
+                if heads!=[dict(edition="de",line=no,sha256=h,exact_slots=slots)]:raise ValueError("German frequency locator changed: "+i)
+        elif dictionary_zip is not None:
             actual=[]
             for no,h,q in captures[lang,word]:
                 aa=q["articles"]
@@ -121,10 +165,10 @@ def archived_head_frequencies(w, reviewed, pending, used, base_packet, archived,
     return result
 
 def recovered_formation_records(w, reviewed, triage, pending, base_packet, archived,
-                                db=None, dictionary_zip=None, historical_zip=None):
+                                db=None, dictionary_zip=None, historical_zip=None, packet_name=RECOVERED_PACKET, german_records=None):
     """Replay separately reviewed exact readings, never a spelling-to-model guess."""
     from bind_direct_archive_formations import normal
-    p=obj(w,RECOVERED_PACKET)
+    p=obj(w,packet_name)
     if (p["schema"]!="stage643-recovered-formation-cohort/1" or p["base_sha256"]!=base_packet["base_sha256"]
         or p["source_digests"]!=base_packet["source_digests"] or p["automatic_membership_changes"]
         or p["production_changed"] or p["global_inventory_certified"]):raise ValueError("recovered cohort lock drift")
@@ -135,6 +179,14 @@ def recovered_formation_records(w, reviewed, triage, pending, base_packet, archi
         c=q["source_capture"];wanted[c["archive"],c["entry"]].add(c["line"])
         for h in q["historical_sources"]:wanted[h["archive"],h["entry"]].add(h["record_line"])
     actual={}
+    if packet_name==GERMAN_PACKET:
+        if p["source_locks"][GERMAN_SOURCE]!=GERMAN_SOURCE_SHA256 or p["source_artifact_id"]!=15495619991:
+            raise ValueError("German original source lock drift")
+        if german_records is not None:
+            for rs in german_records.values():
+                for no,h,a in rs:
+                    if no in wanted[GERMAN_SOURCE,GERMAN_SOURCE]:
+                        actual[GERMAN_SOURCE,GERMAN_SOURCE,no]=(h,dict(language="de",word=a["word"],edition="de",line=no,raw_sha256=h,raw_article=a))
     for name,path in paths.items():
         if path is None:continue
         if digest(path)!=p["source_locks"][name]:raise ValueError("recovered archive changed")
@@ -147,7 +199,11 @@ def recovered_formation_records(w, reviewed, triage, pending, base_packet, archi
     def source(c,no):
         if (c["archive_sha256"]!=p["source_locks"][c["archive"]] or no<=0 or c["original_line"]<=0
             or len(c["record_sha256"])!=64 or len(c["raw_sha256"])!=64 or not c["etymology"]):raise ValueError("invalid recovered locator")
-        if paths[c["archive"]] is None:return None
+        if c["archive"]==GERMAN_SOURCE:
+            if packet_name!=GERMAN_PACKET or c["entry"]!=GERMAN_SOURCE or c["edition"]!="de" or c["raw_sha256"]!=c["record_sha256"] or c["line"]!=c["original_line"]:
+                raise ValueError("invalid German original locator")
+            if german_records is None:return None
+        elif paths[c["archive"]] is None:return None
         h,d=actual[c["archive"],c["entry"],no]
         if h!=c["record_sha256"] or d["edition"]!=c["edition"]:raise ValueError("recovered record changed")
         return d
@@ -186,7 +242,7 @@ def recovered_formation_records(w, reviewed, triage, pending, base_packet, archi
         x={**q,"evidence_lane":"recovered_exact_native_formation_cohort"};reviewed[i]=added[i]=x
     return added
 
-def derive(w,base=None,frequency_zip=None,dictionary_zip=None,historical_zip=None):
+def derive(w,base=None,frequency_zip=None,dictionary_zip=None,historical_zip=None,german_original=None):
     stats,models,groups=previous(w,base)
     p=obj(w,PACKET);ledger=obj(w,LEDGER);pins=ledger["source_digests"]
     if p["base_sha256"]!=ledger["base_sha256"] or p["source_digests"]!=pins or p["production_changed"] or p["global_representative_certified"]:raise ValueError("input lock drift")
@@ -249,6 +305,13 @@ def derive(w,base=None,frequency_zip=None,dictionary_zip=None,historical_zip=Non
         directed_count=len(new)
         recovered=recovered_formation_records(w,reviewed,triage,pending,p,archived,db,dictionary_zip,historical_zip)
         new.update(recovered);affected.update(x["documented_model"] for x in recovered.values())
+        known_before_german=set(bymodel)|{x["documented_model"] for x in new.values()}
+        german_records=None
+        if german_original is not None:
+            german_records=german_original_records(german_original,[r["word"] for n in (GERMAN_PACKET,GERMAN_FREQ) for r in obj(w,n)["records"]])
+        german_forms=recovered_formation_records(w,reviewed,triage,pending,p,archived,db,packet_name=GERMAN_PACKET,german_records=german_records)
+        new.update(german_forms);affected.update(x["documented_model"] for x in german_forms.values())
+        german_new_models={x["documented_model"] for x in german_forms.values()}-known_before_german
         for n in p["frequency_records"]:
             k=n["model"];i=n["scope"];r=bymodel[k];q=r.get("conditional_representative");x=reviewed[i]
             if not q or r["working_representative"] or i in fq or i not in freqpending or q["F"] is not None or any(n[z]!=q[z] for z in ("scope","lexeme","sense","word","first_component")):raise ValueError("not a current unresolved singleton")
@@ -269,6 +332,8 @@ def derive(w,base=None,frequency_zip=None,dictionary_zip=None,historical_zip=Non
         affected.update(reviewed[i]["documented_model"] for i in archived_fq)
         recovered_fq=archived_head_frequencies(w,reviewed,freqpending|new.keys(),basefreq.keys()|fq.keys(),p,archived,db,frequency_zip,dictionary_zip,RECOVERED_FREQ)
         fq.update(recovered_fq);affected.update(reviewed[i]["documented_model"] for i in recovered_fq)
+        german_fq=archived_head_frequencies(w,reviewed,freqpending|new.keys(),basefreq.keys()|fq.keys(),p,archived,db,frequency_zip,packet_name=GERMAN_FREQ,german_records=german_records)
+        fq.update(german_fq);affected.update(reviewed[i]["documented_model"] for i in german_fq)
     finally:
         if db is not None:db.close()
     basefreq.update(fq)
@@ -320,7 +385,7 @@ def derive(w,base=None,frequency_zip=None,dictionary_zip=None,historical_zip=Non
             g={**g,"scopes_awaiting_current_formative_proof":forms,"scopes_awaiting_typed_frequency_proof":freq,"counts":{**g["counts"],"without_first_model":len(forms),"with_first_model_no_exact_F":len(freq)},"model_keys":sorted(set(g["model_keys"])|{new[i]["documented_model"] for i in add}),"first_actual_blocker":status,"priority_bounds_and_outside_counts_are_frozen_baseline":True}
         outgroups.append(g)
     if seen!=new.keys() or applied!=fq.keys() or len(out)!=len(models) or len(outgroups)!=4362 or sum(g["counts"]["total_retained"] for g in outgroups)!=8224:raise ValueError("scope loss")
-    result={**stats,"documented_scope_count":stats["documented_scope_count"]+len(new),"directed_formation_certificates":directed_count,"recovered_formation_certificates":len(recovered),"recovered_native_frequency_certificates":len(recovered_fq),"recovered_new_bound_models":len(new_models),"total_bound_models":len(models),"new_bound_models":len(models)-stats["existing_bound_models"],"single_head_frequency_certificates":singleton_count,"archived_native_head_frequency_certificates":len(archived_fq),"newly_selected_working_representatives":added,"withdrawn_working_representatives":removed,"working_representatives":sum(bool(r.get("working_representative")) for r in out),"conditional_representatives":sum(bool(r.get("conditional_representative")) for r in out),"unselected":sum(not r.get("working_representative") for r in out),"without_even_conditional_candidate":sum(not r.get("working_representative") and not r.get("conditional_representative") for r in out),"first_blocker_counts":dict(Counter(g["first_actual_blocker"] for g in outgroups)),"global_representatives_certified":0,"production_changed":False}
+    result={**stats,"documented_scope_count":stats["documented_scope_count"]+len(new),"directed_formation_certificates":directed_count,"recovered_formation_certificates":len(recovered),"recovered_native_frequency_certificates":len(recovered_fq),"recovered_new_bound_models":len(new_models)-len(german_new_models),"german_original_new_bound_models":len(german_new_models),"german_original_formation_certificates":len(german_forms),"german_original_head_frequency_certificates":len(german_fq),"german_original_source_replayed":german_records is not None,"total_bound_models":len(models),"new_bound_models":len(models)-stats["existing_bound_models"],"single_head_frequency_certificates":singleton_count,"archived_native_head_frequency_certificates":len(archived_fq),"newly_selected_working_representatives":added,"withdrawn_working_representatives":removed,"working_representatives":sum(bool(r.get("working_representative")) for r in out),"conditional_representatives":sum(bool(r.get("conditional_representative")) for r in out),"unselected":sum(not r.get("working_representative") for r in out),"without_even_conditional_candidate":sum(not r.get("working_representative") and not r.get("conditional_representative") for r in out),"first_blocker_counts":dict(Counter(g["first_actual_blocker"] for g in outgroups)),"global_representatives_certified":0,"production_changed":False}
     rawcaps=development_caps(w,base)
     rankcaps={**rawcaps,**{i:min(rawcaps.get(i,100),v) for i,v in priorcaps.items()}}
     out,extra_rank,incompatible=refine_documented_rank(w,out,reviewed,basefreq,rankcaps)
@@ -510,8 +575,8 @@ def current_competition_report(w,models,reviewed,frequencies,caps,base=None):
     if len(records)!=len(models) or len({x["model"] for x in records})!=len(models):raise ValueError("current frontier census mismatch")
     return records
 
-def materialize(w,out,base=None,frequency_zip=None,dictionary_zip=None,historical_zip=None):
-    stats,models,groups=derive(w,base,frequency_zip,dictionary_zip,historical_zip);out.mkdir(parents=True,exist_ok=True)
+def materialize(w,out,base=None,frequency_zip=None,dictionary_zip=None,historical_zip=None,german_original=None):
+    stats,models,groups=derive(w,base,frequency_zip,dictionary_zip,historical_zip,german_original);out.mkdir(parents=True,exist_ok=True)
     for name,rows in (("working-model-registry",models),("archived-group-blockers",groups)):
         data="".join(json.dumps(q,ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\n" for q in rows).encode()
         target=out/(name+".jsonl.gz");tmp=target.with_suffix(".partial");tmp.write_bytes(gzip.compress(data,mtime=0));tmp.replace(target)
@@ -520,6 +585,6 @@ def materialize(w,out,base=None,frequency_zip=None,dictionary_zip=None,historica
     return stats
 if __name__=="__main__":
     import argparse
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--base",type=Path);parser.add_argument("--frequency-zip",type=Path);parser.add_argument("--dictionary-zip",type=Path);parser.add_argument("--historical-zip",type=Path);parser.add_argument("--out",type=Path)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--base",type=Path);parser.add_argument("--frequency-zip",type=Path);parser.add_argument("--dictionary-zip",type=Path);parser.add_argument("--historical-zip",type=Path);parser.add_argument("--german-original",type=Path);parser.add_argument("--out",type=Path)
     a=parser.parse_args();w=Path(__file__).parent
-    print(json.dumps(materialize(w,a.out,a.base,a.frequency_zip,a.dictionary_zip,a.historical_zip) if a.out else derive(w,a.base,a.frequency_zip,a.dictionary_zip,a.historical_zip)[0],sort_keys=True))
+    print(json.dumps(materialize(w,a.out,a.base,a.frequency_zip,a.dictionary_zip,a.historical_zip,a.german_original) if a.out else derive(w,a.base,a.frequency_zip,a.dictionary_zip,a.historical_zip,a.german_original)[0],sort_keys=True))

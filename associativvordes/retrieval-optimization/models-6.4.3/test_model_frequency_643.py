@@ -2955,11 +2955,14 @@ class DirectedFormationAndHeadFrequencyTest(unittest.TestCase):
     def test_scoped_derivations_and_single_head_frequency(self):
         from apply_stage643_directed_formation_delta import derive
         stats,models,groups=derive(HERE)
-        self.assertEqual(stats["total_bound_models"],1131)
+        self.assertEqual(stats["total_bound_models"],1197)
         self.assertEqual(stats["recovered_new_bound_models"],61)
-        self.assertEqual(stats["documented_scope_count"],1603)
+        self.assertEqual(stats["documented_scope_count"],1717)
         self.assertEqual(stats["recovered_formation_certificates"],100)
         self.assertEqual(stats["recovered_native_frequency_certificates"],73)
+        self.assertEqual(stats["german_original_new_bound_models"],66)
+        self.assertEqual(stats["german_original_formation_certificates"],114)
+        self.assertEqual(stats["german_original_head_frequency_certificates"],41)
         self.assertEqual(stats["directed_formation_certificates"],16)
         self.assertEqual(stats["single_head_frequency_certificates"],33)
         self.assertEqual(stats["archived_native_head_frequency_certificates"],27)
@@ -2997,3 +3000,25 @@ class DirectedFormationAndHeadFrequencyTest(unittest.TestCase):
         self.assertFalse(ids & pending)
         self.assertTrue(all(not r["global_representative_certified"] for r in models))
         self.assertEqual(sum(g["counts"]["total_retained"] for g in groups),8224)
+
+    def test_german_original_keeps_exact_formation_and_frequency_scopes(self):
+        from apply_stage643_directed_formation_delta import derive,GERMAN_PACKET,GERMAN_FREQ,GERMAN_SOURCE_SHA256
+        formation=json.loads((HERE/GERMAN_PACKET).read_text()); frequency=json.loads((HERE/GERMAN_FREQ).read_text())
+        stats,models,groups=derive(HERE)
+        forms={r["scope"]:r for r in formation["records"]};freq={r["scope"]:r for r in frequency["records"]}
+        self.assertEqual(len(forms),114);self.assertEqual(len(freq),41)
+        self.assertEqual(sum(len(r["observations"]) for r in freq.values()),78)
+        self.assertEqual(formation["source_locks"]["german-original.gz"],GERMAN_SOURCE_SHA256)
+        self.assertEqual(frequency["dictionary_archive_sha256"],GERMAN_SOURCE_SHA256)
+        self.assertEqual(frequency["source_scan"]["source_rows"],1344153)
+        self.assertTrue(all(not r["membership_changed"] and not r["frequency_transferred"] and r["development_only"] for r in forms.values()))
+        self.assertTrue(all(r["source_capture"]["record_sha256"]==r["source_capture"]["raw_sha256"] for r in forms.values()))
+        self.assertTrue(all(len(r["head_evidence"])==1 and len(r["head_evidence"][0]["exact_slots"])==1 for r in freq.values()))
+        pending={i for g in groups for i in g["scopes_awaiting_current_formative_proof"]}
+        self.assertFalse(forms.keys() & pending)
+        pending_freq={i for g in groups for i in g["scopes_awaiting_typed_frequency_proof"]}
+        self.assertFalse(freq.keys() & pending_freq)
+        models_by_scope={i:r["model"] for r in models for i in r.get("archived_scopes_retained",[])}
+        self.assertTrue(all(models_by_scope[i]==r["documented_model"] for i,r in forms.items()))
+        self.assertEqual(sum(g["counts"]["total_retained"] for g in groups),8224)
+        self.assertTrue(all(not r["global_representative_certified"] for r in models))
