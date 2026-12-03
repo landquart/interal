@@ -23,6 +23,20 @@ jobs:
           python audit_stage643_parallel_checkpoint.py
           python -m unittest -v test_independent_editorial_formation_delta test_baseline_proposal_frequency_screen
           python verify_independent_editorial_formation_delta.py
+      - name: Materialize reproducible development checkpoint
+        working-directory: associativvordes/retrieval-optimization/models-6.4.3
+        run: |
+          python apply_stage643_directed_formation_delta.py --out "$RUNNER_TEMP/stage643-output"
+          python prioritize_stage643_complete_source_bundles.py --work . --current --out "$RUNNER_TEMP/stage643-output"
+      - name: Upload current model proof checkpoint
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage643-current-model-proof
+          path: |
+            ${{ runner.temp }}/stage643-output
+            associativvordes/retrieval-optimization/models-6.4.3/
+          retention-days: 7
+          if-no-files-found: error
   npm:
     runs-on: ubuntu-latest
     steps:
