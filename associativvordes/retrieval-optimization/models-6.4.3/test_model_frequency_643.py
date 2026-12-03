@@ -161,5 +161,30 @@ class ModelProof(unittest.TestCase):
         self.assertTrue(all(x["representative"] is None for x in a.values()))
         self.assertEqual(len(a),r["first_component_scopes"])
 
+    def test_wac_recovery_and_open_priority_model_frontiers(self):
+        w=json.loads((HERE/"wacky-public-source-receipt.json").read_text())
+        self.assertEqual(w["sources"]["it"]["spelling_aggregates_reconciled"],115937)
+        self.assertEqual(w["sources"]["fr"]["spelling_aggregates_reconciled"],119651)
+        self.assertIsNone(w["sources"]["en"]["approved_denominator_reconstructed"])
+        self.assertIsNone(w["sources"]["de"]["approved_denominator_reconstructed"])
+        self.assertEqual(w["approved_frequency_changes"],0)
+        v=json.loads((HERE/"itwac-typed-view-receipt.json").read_text())
+        raw=gzip.decompress((HERE/"itwac-typed-research-only.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),v["outcome_sha256"])
+        x={q["word"]:q for q in map(json.loads,raw.splitlines())}
+        noun=lambda a:next(x for x in a["outside_source_positive_POS_research"] if x["pos"]=="noun")
+        self.assertGreater(noun(x["finalità"])["corpus_typed_form_count_excluding_ambiguous_surface_forms"],
+                           noun(x["finale"])["corpus_typed_form_count_excluding_ambiguous_surface_forms"])
+        self.assertEqual(v["approved_lexeme_allocations_granted"],0)
+        f=json.loads((HERE/"model-frontier-search-receipt.json").read_text())
+        raw=gzip.decompress((HERE/"model-frontier-search-focused.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),f["focused_rows_sha256"])
+        self.assertEqual(f["source_search_pairs_reviewed"],21892)
+        x={q["word"]:q for q in map(json.loads,raw.splitlines()) if q["family"]=="fin"}
+        self.assertEqual(x["finalista"]["article_pivot_options"][0]["structural_templates"][0][2],"finale")
+        self.assertIsNone(x["finalista"]["model_assignment"])
+        self.assertFalse(x["finalista"]["accepted_membership"])
+        self.assertEqual(f["closed_model_pools"],0)
+
 if __name__=="__main__":
     unittest.main()

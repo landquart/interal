@@ -1,0 +1,22 @@
+{
+  "approved_lexeme_allocations_granted": 0,
+  "independent_publisher_denominator": 1909826282,
+  "official_download_denominator": 1909826324,
+  "original_tagged_source": "https://github.com/franfranz/Word_Frequency_Lists_ITA/tree/4b4b59762e5e4480af1f8e9a4f4131c9201cea47",
+  "outcome_sha256": "171684a0e603102ec89b78165403e3a1b7fbea7e1298d24881089ee0cc6417ec",
+  "production_changed": false,
+  "reason": "Different processing stage; grouping by surface form and merging onto lemma can duplicate counts. Keep raw POS totals as independent evidence, not replacements for approved IPM.",
+  "replays": {
+    "adj": {
+      "multiple_lemma_keys_after_token_totals_join": 1,
+      "original_file_sha256": "6b0db6d41fb3d841096cd15d918de1b76dfb7481ceca0685ec4b2e405c7dcdc5",
+      "rows": 651441
+    },
+    "noun": {
+      "multiple_lemma_keys_after_token_totals_join": 19,
+      "original_file_sha256": "3afce2ae33468ee0e5730f12af9ce23c7c89bd02c67e881a6c463e149f697f1f",
+      "rows": 783905
+    }
+  },
+  "reviewed_terms": 10
+}

@@ -139,3 +139,28 @@ include Italian `finale` and `finalità` (shared `fīnālis` pivot) and separate
 English `nature` and `nativity`. The auditory adjective is held because sources
 differ on whether the agent step is independent in this exact reading.
 The model proofs do not repair missing corpus allocation by fiat.
+
+### WaCky original releases and renewed model frontier
+
+Four [original WaCky unigram files](https://wacky.sslmit.unibo.it/doku.php?id=frequency_lists)
+were downloaded and hashed. The Italian reconstruction matches 115,937 of
+116,014 approved spelling totals; French matches 119,651 of 119,708. The
+English and German bytes were verified but the available transformation did
+not reproduce the locked tables, so no replacement values were used for them.
+The original files do not contain parts of speech. An [independent tagged
+itWaC view](https://github.com/franfranz/Word_Frequency_Lists_ITA/tree/4b4b59762e5e4480af1f8e9a4f4131c9201cea47)
+shows why spelling totals alone mislead: the noun view has 69,353 unambiguous
+surface-form counts for `finale` and 115,011 for `finalità`, reversing the
+aggregate spelling comparison. The tagged view has a different processing
+boundary and known surface-to-lemma duplications. The scoped counts are
+diagnostics only, not substituted IPM or a claimed representative.
+
+Reopened saved sources for 21,892 candidate pairs across five priority
+models. The 195 focused outputs retain references outside the archive without
+granting membership. Italian `finalista` is documented as `finale + -ista`,
+while French `déréglementer` explicitly references `réglementer`. Both reach
+already documented historical bases but need exact-scope membership/frequency
+checks. In English, `sanitation` and `sanitize` have documented later routes
+from `sanitary` and `sanity`; a modern variant or inflection is not silently
+made an extra candidate. These findings do not justify closing any of those
+five pools.
