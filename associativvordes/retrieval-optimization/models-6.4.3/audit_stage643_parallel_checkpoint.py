@@ -21,7 +21,7 @@ def audit():
     graph, stats=plan(t)
     bundles,_=bundle(graph,t)
     by_model={x["model"]:x for x in r}
-    states=Counter()
+    states=Counter({"unmatched":0,"already_clear":0,"still_open":0})
     for x in f:
         if not x.get("proof_target_options"):continue
         row=by_model.get(x["model"],{})
