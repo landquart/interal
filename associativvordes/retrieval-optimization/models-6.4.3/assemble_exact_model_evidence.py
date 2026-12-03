@@ -135,6 +135,7 @@ BOUND_LANES=(
  ("german-shared-classical-original-lexical-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("spanish-single-lexical-head-original-corpus-bounds.jsonl.gz","scope","lexeme","sense","first_component"),
  ("french-single-head-original-book-frequency.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("corpes-incrementar-single-verb-frequency.jsonl.gz","scope","lexeme","sense","first_component"),
 )
 
 # Language-specific documentary controls, not suffix extraction rules.
@@ -357,6 +358,7 @@ def run(work,base,member):
                     "french-extended-verified-latin-bridge-typed-frequencies.jsonl.gz",
                     "spanish-single-lexical-head-original-corpus-bounds.jsonl.gz",
                     "french-single-head-original-book-frequency.jsonl.gz",
+                    "corpes-incrementar-single-verb-frequency.jsonl.gz",
                     "german-shared-classical-original-lexical-frequencies.jsonl.gz","french-original-parent-and-serial-typed-frequencies.jsonl.gz"}:
             receipt=name.removesuffix(".jsonl.gz")+"-receipt.json"
             bnc_check=json.loads((work/receipt).read_text())

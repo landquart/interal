@@ -2528,6 +2528,20 @@ class ModelProof(unittest.TestCase):
         self.assertEqual((t["new_exact_lexical_intervals"],t["groups_advanced_to_external_competitor_coverage"]),(3,2))
         self.assertEqual(t["specific_senses_assigned_frequency"],0)
 
+    def test_corpus_verb_anchor_requires_the_official_single_pos_reading(self):
+        n="corpes-incrementar-single-verb-frequency"
+        b=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())
+        q=json.loads((HERE/(n+"-receipt.json")).read_text())
+        self.assertEqual(sha256(b).hexdigest(),q["output_sha256"])
+        x,=map(json.loads,b.splitlines())
+        self.assertEqual(x["word"],"incrementar")
+        self.assertAlmostEqual(x["typed_exact_source_locators"]["es/corpes_xxi.lemma.cleaned_ipm6.json"][0],81.539029)
+        self.assertEqual(q["withheld_due_to_additional_official_POS_senses"],["naturaleza","nacionalista"])
+        self.assertTrue(x["no_specific_sense_frequency_allocated"])
+        t=json.loads((HERE/"stage643-corp-incrementar-frequency-transition.json").read_text())
+        self.assertEqual((t["new_exact_lexical_intervals"],t["groups_advanced_to_external_competitor_coverage"]),(1,1))
+        self.assertEqual(t["specific_senses_assigned_frequency"],0)
+
     def test_stage11_registry_extension_preserves_authority_boundaries(self):
         name="stage643-development-registry-extension-rebind-queue"
         b=gzip.decompress((HERE/(name+".jsonl.gz")).read_bytes())
