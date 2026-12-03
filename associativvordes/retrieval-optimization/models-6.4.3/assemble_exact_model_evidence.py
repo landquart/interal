@@ -333,6 +333,8 @@ def run(work,base,member):
           ("treccani-primary-canonical-slug-branches.jsonl.gz","treccani-primary-canonical-slug-branches-receipt.json"),
           ("verified-independent-segmented-ancient-formations.jsonl.gz","verified-independent-segmented-ancient-formations-receipt.json"),
           ("georges1913-exact-recipient-branches.jsonl.gz","georges1913-exact-recipient-branches-receipt.json"),
+          ("anglo-norman-falconry-exact-branches.jsonl.gz","anglo-norman-falconry-exact-branches-receipt.json"),
+          ("anglo-norman-vesture-exact-neutral-branches.jsonl.gz","anglo-norman-vesture-exact-neutral-branches-receipt.json"),
           ("gaffiot1934-exact-recipient-branches.jsonl.gz","gaffiot1934-exact-recipient-branches-receipt.json"),
           ("medieval-independent-grouped-branch-recoveries.jsonl.gz","medieval-independent-grouped-branch-recoveries-receipt.json"),
           ("owner-exact-model-decisions-20261203-formations.jsonl.gz","owner-exact-model-decisions-20261203-formations-receipt.json"),

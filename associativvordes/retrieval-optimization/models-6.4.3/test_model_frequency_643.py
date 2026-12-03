@@ -113,6 +113,39 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(q["scored_items"],0)
         self.assertEqual(q["blank_form_bytes_sha256"],sha256((HERE/"independent-annotator-blank-form.json").read_bytes()).hexdigest())
 
+    def test_mlw_bookmarks_are_only_exact_source_locators(self):
+        from audit_mlw_bookmarked_exact_donors import safe_bookmark_components
+        self.assertEqual(safe_bookmark_components("1. *ad-testo (Vw.)"),[])
+        self.assertEqual(safe_bookmark_components("2. *convolutio, convolutus"),["conuolutio","conuolutus"])
+        self.assertEqual(safe_bookmark_components("I-1"),[])
+        p=json.loads((HERE/"stage643-mlw-exact-donor-page-locators-receipt.json").read_text())
+        self.assertEqual((len(p["publisher_PDFs"]),p["held_archival_scopes_with_source_page"]),(14,65))
+        self.assertEqual(p["recipient_scopes_not_found_in_three_other_lookups"],37)
+        self.assertTrue(p["bookmarks_not_acceptance"] and p["source_bytes_not_redistributed"])
+
+    def test_anglo_norman_words_are_bound_without_attributing_airport_token_to_falconry(self):
+        def take(n):
+            d=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())
+            p=json.loads((HERE/(n+"-receipt.json")).read_text())
+            self.assertEqual(sha256(d).hexdigest(),p["output_sha256"])
+            return list(map(json.loads,d.splitlines()))
+        falcon,=take("anglo-norman-falconry-exact-branches")
+        garment,=take("anglo-norman-vesture-exact-neutral-branches")
+        self.assertEqual((falcon["word"],falcon["exact_archive_POS"],falcon["first_component"]),("reclaim","noun","re-"))
+        self.assertEqual((garment["word"],garment["exact_archive_POS"],garment["first_component"]),("vesture","noun","-ure"))
+        a,=take("stage643-anglo-norman-reclaim-conflicting-original-noun-witness")
+        self.assertIsNone(a["historical_falconry_lexical_F_after_context_gate"])
+        self.assertTrue(a["lower_frequency_witness_refuted_for_exact_scope"] and a["missing_amount_not_zero"])
+        self.assertTrue(a["shared_corpus_context_text_not_published"])
+        bindings={r["scope"]:r for r in map(json.loads,gzip.decompress((HERE/"integrated-reviewed-bindings.jsonl.gz").read_bytes()).splitlines())}
+        for q in (falcon,garment):
+            n=bindings[q["archive_id"]]
+            self.assertEqual(n["documented_model"],q["stable_model"])
+            self.assertIsNone(n["frequency_F"])
+        g=json.loads((HERE/"stage643-med-modern-index-exact-documentary-locators-receipt.json").read_text())
+        self.assertEqual((g["scopes_with_unique_mapped_source_ID"],g["groups_with_unique_locators_for_all_pending_scopes"]),(440,181))
+        self.assertTrue(g["no_normative_approvals"] and g["source_text_not_redistributed"])
+
     def test_georges_original_route_does_not_promote_unproved_thirds_or_redistribute_entries(self):
         def dataset(slug):
             receipt=json.loads((HERE/(slug+"-receipt.json")).read_text())
@@ -203,7 +236,7 @@ class ModelProof(unittest.TestCase):
     def test_mediolatinate_source_lookup_is_not_normative_or_original_frequency_evidence(self):
         n=json.loads((HERE/"stage643-ducange-exact-alternative-medieval-coverage-receipt.json").read_text())
         self.assertEqual((n["edition_repository_revision"],len(n["medieval_source_files"])),(14,24))
-        self.assertEqual((n["distinct_named_historical_forms_checked"],n["distinct_named_forms_with_head_lookup"]),(175,25))
+        self.assertEqual((n["distinct_named_historical_forms_checked"],n["distinct_named_forms_with_head_lookup"]),(174,25))
         self.assertTrue(n["lookup_is_not_historical_parent_proof"] and n["no_medieval_raw_or_derived_article_text_published"])
         r=json.loads((HERE/"stage643-exact-bilingual-archive-gloss-witnesses-receipt.json").read_text())
         self.assertEqual(r["distinct_scopes_with_at_least_one_witness"],0)
@@ -328,7 +361,7 @@ class ModelProof(unittest.TestCase):
         self.assertTrue(all(not a["membership_changed"] and a["no_frequency_imputed"] for a in rows))
         g=json.loads((HERE/"stage643-unbound-historical-readings-source-gates-receipt.json").read_text())
         self.assertEqual(sum(g["exclusive_route_counts"].values()),g["total_recoverable_scope_inventory"])
-        self.assertEqual((g["archival_groups_with_first_model_initially_open"],g["total_recoverable_scope_inventory"]),(2959,5067))
+        self.assertEqual((g["archival_groups_with_first_model_initially_open"],g["total_recoverable_scope_inventory"]),(2957,5065))
         d=json.loads((HERE/"stage643-one-slot-legacy-gloss-recovery-queue-receipt.json").read_text())
         self.assertTrue(d["no_model_or_frequency_or_gloss_assignment"])
         self.assertEqual(sum(a[2] for a in d["per_language"]),d["unique_current_head_POS_single_slot_without_exact_archive_gloss"])
@@ -729,7 +762,7 @@ class ModelProof(unittest.TestCase):
         q=json.loads((HERE/"stage643-exclusive-outstanding-evidence-receipt.json").read_text())
         r=q["mutually_exclusive_first_blocker_counts"]
         self.assertEqual(sum(r.values()),4362)
-        self.assertEqual((r["earliest_model_documentation_needed"],r["original_lexeme_frequency_unresolved"]),(2959,91))
+        self.assertEqual((r["earliest_model_documentation_needed"],r["original_lexeme_frequency_unresolved"]),(2957,93))
         self.assertTrue(q["counts_descriptive_not_independent_quality_or_final_closure"])
     def test_shared_old_branch_never_treats_comparison_as_the_first_ancestor(self):
         v=json.loads((HERE/"verified-shared-classical-model-paths-receipt.json").read_text())
@@ -756,7 +789,7 @@ class ModelProof(unittest.TestCase):
         self.assertFalse(d["scientific_independent_test_accessed"])
     def test_prior_display_alignment_is_diagnostic_not_independent_gold(self):
         d=json.loads((HERE/"owner-display-stage643-model-reconciliation-receipt.json").read_text())
-        self.assertEqual((d["earlier_numbered_family_headings"],d["exact_aligned_with_current_first_model"]),(180,611))
+        self.assertEqual((d["earlier_numbered_family_headings"],d["exact_aligned_with_current_first_model"]),(180,613))
         self.assertEqual(d["current_documentary_models_with_several_earlier_listed_words"],0)
         self.assertTrue(d["earlier_listed_representative_rows_not_independent_gold"])
     def test_late_equivalence_not_first_model(self):
@@ -959,7 +992,7 @@ class ModelProof(unittest.TestCase):
         r=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
-        self.assertEqual(r["documentary_model_keys_examined"],871)
+        self.assertEqual(r["documentary_model_keys_examined"],873)
         self.assertEqual(r["positive_floor_groups"],740)
         self.assertGreaterEqual(r["bounded_out_scope_model_pairs"],151)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
@@ -1202,7 +1235,7 @@ class ModelProof(unittest.TestCase):
         a=json.loads((HERE/"cross-source-model-frontier-ranking-receipt.json").read_text())
         b=gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes())
         self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
-        self.assertEqual(a["models_screened"],871)
+        self.assertEqual(a["models_screened"],873)
         self.assertEqual(a["state_counts"]["archive_unique_external_competitor_open"],3)
         self.assertEqual(a["state_counts"]["archive_unique_finite_outside_clear_global_inventory_open"],10)
         p={x["model"]:x for x in map(json.loads,b.splitlines())}
