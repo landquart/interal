@@ -123,6 +123,12 @@ def run(w,repo):
     p68=q("scrib-explicit-prefix-recipient-histories-receipt.json")
     ca68=q("stage643-pinned-adjacency-cache-parity-receipt.json")
     cd68=q("stage643-direct-adjacency-cache-parity-receipt.json")
+    p69=q("cross-recipient-pinned-latent-classical-pivots-receipt.json")
+    f69=q("french-cross-recipient-pivots-original-frequencies-receipt.json")
+    d69=q("spanish-german-cross-recipient-pivots-original-frequencies-receipt.json")
+    r69=q("russian-cross-recipient-pivots-original-frequencies-receipt.json")
+    b69=q("bnc-document-cross-recipient-pivots-lexical-floors-plus-disjoint-witnesses-receipt.json")
+    nr69=q("non-regression-from-80a1dd2-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
     old=json.loads((repo/"audit/associative-index-stage-5.5/final-receipt.json").read_text())
@@ -196,6 +202,10 @@ def run(w,repo):
      "exact_scoped_scribo_independent_prefix_histories":p68["exact_current_scopes"],
      "transitive_lookup_reused_cache_byte_equivalence":ca68["baseline_uncompressed_sha256"]==ca68["cached_uncompressed_sha256"],
      "direct_lookup_reused_cache_byte_equivalence":cd68["baseline_direct_candidate_sha256"]==cd68["reused_direct_candidate_sha256"],
+     "extra_exact_lexical_scopes_sharing_known_pinned_classical_pivots":p69["exact_current_cross_recipient_pivot_scopes"],
+     "extra_original_lexical_F_intervals_for_cross_recipient_pivots":sum((f69["verified_original_French_scopes"],
+        d69["exact_independent_source_PoS_lanes"],r69["positive_exact_lexical_F_scopes"],b69["joint_original_positive_POS_lower_bounds"])),
+     "earlier_committed_exact_lexical_F_intervals_preserved_or_refined":nr69["independently_classified_accounting"]["prior_F_preserved_or_tightened"],
      "touch_lineage_scoped_original_corpus_F":sum((f67["verified_original_French_scopes"],i67["exact_positive_lexical_lanes"],
         d67["exact_independent_source_PoS_lanes"],r67["positive_exact_lexical_F_scopes"],b67["joint_original_positive_POS_lower_bounds"])),
      "first_models_reopened_through_numbered_ancient_dictionary_ancestor_roles":p65["verified_numbered_ancestor_scopes"],
