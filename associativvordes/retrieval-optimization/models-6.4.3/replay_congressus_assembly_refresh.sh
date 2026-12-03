@@ -85,6 +85,7 @@ python compile_classical_donor_review_batches.py --work . --member "$M"
 if [[ -n "${INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE:-}" ]]; then
     python attach_classical_batch_source_locators.py --work . --native "$INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE"
     python compile_stage643_earliest_blocker_triage.py --work . --native "$INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE" --member "$M"
+    python plan_stage643_shared_formation_graph.py --work .
     python scout_lewis_short_first_header_bracketed_parents.py --work . --native "$INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE" --lewis "$L"
     python scout_latin_numbered_parent_locators.py --work . --native "$INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE" --source "$L"
 fi
