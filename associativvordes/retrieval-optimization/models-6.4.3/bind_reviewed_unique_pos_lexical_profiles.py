@@ -15,6 +15,14 @@ from review_frequency_model_frontier import recalc
 from recover_dlex_tagged_lemma_frequency import SID
 
 FR={
+ "11873":("tendance","NOUN","NOM","An ordinary noun under one TLFi historical formation; do not isolate its literal, human or statistical senses."),
+ "12373":("valable","ADJ","ADJ","The exact adjective derived from valoir, not selected substantivizations."),
+ "3556":("dentiste","NOUN","NOM","The common noun for the clinician including ordinary specializations."),
+ "3558":("dentier","NOUN","NOM","The related tooth-row and denture readings belong together in this noun, not independent corpus sense totals."),
+ "3990":("coexister","VERB","VER","One ordinary verb historically continuing coexsistere."),
+ "4123":("ferrique","ADJ","ADJ","The adjective derived from the element fer I, not the apparent rock-name or another head."),
+ "863":("pressentir","VERB","VER","The one historically prefixed lexical verb, not a frequency isolated to premonitions."),
+
  "11776":("tenable","ADJ","ADJ","Scope covers the one historical adjective formed from tenir, not individual senses."),
  "3784":("dignement","ADV","ADV","Reviewed ordinary adverb with no separate lexical homograph."),
  "9669":("puriste","ADJ","ADJ","Use the exact adjective only; the independently classified noun is not included."),
@@ -69,6 +77,14 @@ EN={
  "10707":("similitude","SUBST","The ordinary noun including resemblance and formal technical senses."),
  "11708":("temporarily","ADV","The ordinary manner adverb, without importing adjacent adjectives."),
 }
+IT={
+ "710":("audizione","One feminine noun; its audition, court and hearing senses are not individually counted."),
+ "3385":("curiosità","One invariant feminine noun with related mental and object senses."),
+ "4265":("finalità","One feminine noun for intended end or purpose and its philosophical extension."),
+ "949":("mortalità","One invariant feminine noun for mortality and quantified expressions of mortality."),
+ "8093":("negazione","The act and its conventional outputs share one feminine noun."),
+ "12402":("validità","The single feminine noun includes physical and legal senses."),
+}
 DE={
  "7934":("natürlich","natuerlich","adj","The checked adjectival token stratum. Do not equate the tagged adjective bounds with the entire discourse-adverb frequency."),
  "10224":("Sanität","Sanitaet","noun","Common noun in its separately tagged spelling."),
@@ -96,8 +112,13 @@ def run(work,base,repo):
     bncreceipt=json.loads((work/"bnc-original-spacy-contributor-replay-receipt.json").read_text())
     if sha256(bncraw).hexdigest()!=bncreceipt["output_sha256"]:raise ValueError("changed BNC contributor ledger")
     bnc={x["word"]:x for x in map(json.loads,bncraw.splitlines())}
+    itpath=work/"itwac-unique-lemma-scope-replay.jsonl.gz"
+    itraw=gzip.decompress(itpath.read_bytes())
+    itreceipt=json.loads((work/"itwac-unique-lemma-scope-replay-receipt.json").read_text())
+    if sha256(itraw).hexdigest()!=itreceipt["output_sha256"]:raise ValueError("changed itWaC lexical ledger")
+    ita={x["word"]:x for x in map(json.loads,itraw.splitlines())}
     out=[];methods=Counter()
-    for l,rows in (("fr",FR),("es",ES),("de",DE),("en",EN)):
+    for l,rows in (("fr",FR),("es",ES),("de",DE),("en",EN),("it",IT)):
         for i,v in sorted(rows.items()):
             r=pro[i];w=v[0]
             if (r["word"],r["language"],r["authority"])!=(w,l,"exact_confirmed_archive_scope") or not r["documented_model"]:
@@ -117,6 +138,8 @@ def run(work,base,repo):
                     if b["status"] in {"reconciled_book_lemma_pos_aggregate","narrower_book_pos_stratum"}:
                         exact[b["book_source"]]=(float(b["pos_candidate_ipm"]),[x for x in b["original_rows"] if x[1]==v[2]],True)
                     primary="https://www.cnrtl.fr/definition/"+quote(w) 
+                    if i=="4123":primary="https://www.dictionnaire-academie.fr/article/A9F0531"
+                    if i=="3990":primary="https://www.dictionnaire-academie.fr/article/A9C2816"
                     if i=="929":primary="https://www.dictionnaire-academie.fr/article/A9I0275"
                     if i=="923":primary="https://www.dictionnaire-academie.fr/article/A9I0276"
                     if i=="3157":primary="https://www.cnrtl.fr/definition/cr%C3%A9dible"
@@ -136,6 +159,12 @@ def run(work,base,repo):
                 here=bncreceipt["approved_source"]
                 exact={here:(float(q["printed_IPM"]),q["original_raw_contributors"],True)}
                 primary="https://www.merriam-webster.com/dictionary/"+quote(w)
+            elif l=="it":
+                q=ita[w]
+                if q["status"]!="unique_noun_lexical_scope_reconciled" or not q["positive_IPM"]:
+                    raise ValueError("itWaC lemma does not bind uniquely: "+w)
+                exact={q["frozen_frequency_source"]:(float(q["positive_IPM"]),q["raw_unigram_loci"],True)}
+                primary=q["dictionary"]
             else:
                 q=german[i]
                 if q["requested_pos"]!=v[2] or q["condition"] not in {"verified_exact_case_lemma_all_counts_in_requested_pos","verified_exact_case_with_narrower_requested_pos"}:

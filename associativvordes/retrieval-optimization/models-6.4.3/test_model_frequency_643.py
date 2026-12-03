@@ -196,7 +196,7 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(h["documented_first_component_scopes"],13)
         self.assertEqual(h["final_representatives"],0)
         t=json.loads((HERE/"independent-actual-frequency-receipt.json").read_text())
-        self.assertEqual(t["scopes"],75)
+        self.assertEqual(t["scopes"],86)
         self.assertEqual(t["mismatches"],0)
         m=json.loads((HERE/"exact-legacy-model-topology-receipt.json").read_text())
         self.assertEqual(m["observed_conflicts"],8)
@@ -216,9 +216,9 @@ class ModelProof(unittest.TestCase):
         r=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
-        self.assertEqual(r["documentary_model_keys_examined"],97)
-        self.assertEqual(r["positive_floor_groups"],47)
-        self.assertEqual(r["bounded_out_scope_model_pairs"],115)
+        self.assertEqual(r["documentary_model_keys_examined"],107)
+        self.assertEqual(r["positive_floor_groups"],60)
+        self.assertEqual(r["bounded_out_scope_model_pairs"],147)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
 
     def test_original_dictionary_and_serial_derivation_non_regression(self):
@@ -262,10 +262,10 @@ class ModelProof(unittest.TestCase):
         raw=gzip.decompress((HERE/"reviewed-typed-exact-lexeme-frequency-profiles.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
         rows=list(map(json.loads,raw.splitlines()))
-        self.assertEqual(len(rows),55)
-        self.assertEqual(r["corpus_scope_by_language"],{"fr":26,"es":16,"de":6,"en":7})
+        self.assertEqual(len(rows),68)
+        self.assertEqual(r["corpus_scope_by_language"],{"fr":33,"es":16,"de":6,"en":7,"it":6})
         self.assertTrue(all(x["F"][0]>0 and x["scope_score_is_not_sense_frequency"] and x["representative"] is None for x in rows))
-        self.assertEqual(sum(r["individual_source_attestations"].values()),93)
+        self.assertEqual(sum(r["individual_source_attestations"].values()),112)
         self.assertEqual(next(x for x in rows if x["word"]=="vocal" and x["language"]=="es")["language"],"es")
 
     def test_bounded_index_subtitle_and_sanitas_candidate_audits(self):
@@ -395,7 +395,7 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(sha256(b).hexdigest(),r["output_sha256"])
         self.assertEqual(r["outside_archival_candidate_rows"],97)
         self.assertEqual(r["frequency_sources_reconciled"],20)
-        self.assertEqual(r["strict_noncompetitive_leads"],10)
+        self.assertEqual(r["strict_noncompetitive_leads"],15)
         self.assertTrue(all(x["bounded_F"][1]<x["model_floor"] for x in map(json.loads,b.splitlines()) if x["cannot_win_this_model_by_bound"]))
         self.assertTrue(all(not x["positive_membership_awarded"] and not x["positive_lexical_frequency_proven"] for x in map(json.loads,b.splitlines())))
 
@@ -409,6 +409,29 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(len(rows),742)
         self.assertEqual(sum(not x["saved_routes"] for x in rows),98)
         self.assertTrue(all(x["archive_base_scopes"] and not x["accepted_new_membership"] for x in rows))
+
+    def test_itwac_original_morph_it_binds_only_exact_one_head_lexical_counts(self):
+        a=json.loads((HERE/"itwac-unique-lemma-scope-replay-receipt.json").read_text())
+        b=gzip.decompress((HERE/"itwac-unique-lemma-scope-replay.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
+        self.assertEqual(a["morphit_048_lines"],505074)
+        self.assertEqual(a["unique_lexical_scope_count"],6)
+        rows={x["word"]:x for x in map(json.loads,b.splitlines())}
+        self.assertEqual(rows["finalità"]["positive_IPM"],"88.795951")
+        self.assertIsNone(rows["uditorio"]["positive_IPM"])
+        self.assertEqual({x[1] for x in rows["uditorio"]["italian_edition_dictionary_loci"]},{"noun","adj"})
+        self.assertTrue(all(x["excluded_single_sense_allocation"] for x in rows.values()))
+
+    def test_reverse_doc_exact_models_keep_two_french_dent_formations_separate(self):
+        a=json.loads((HERE/"reviewed-reverse-base-formations-receipt.json").read_text())
+        b=gzip.decompress((HERE/"reviewed-reverse-base-formations.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
+        self.assertEqual(a["documented_exact_archive_models"],10)
+        rows={(x["language"],x["word"]):x for x in map(json.loads,b.splitlines())}
+        self.assertNotEqual(rows["fr","dentier"]["stable_model"],rows["fr","dentiste"]["stable_model"])
+        self.assertEqual(rows["fr","coexister"]["first_component"],"co-")
+        self.assertEqual(rows["fr","recourir"]["first_component"],"re-")
+        self.assertTrue(all(not x["new_membership"] and x["final_representative"] is None for x in rows.values()))
 
 if __name__=="__main__":
     unittest.main()

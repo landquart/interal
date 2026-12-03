@@ -449,3 +449,35 @@ and must not be added to the preceding scan without deduplicating scope.
 No derivation is accepted merely because an etymology template mentions
 a word that shares the selected spelling; the earliest formation and
 specific archival lexeme still must match.
+
+### First reconciled Italian lexical lanes; prior component proofs made rankable
+
+The approved Italian unigram was tied to the original [itWaC release](https://wacky.sslmit.unibo.it/doku.php?id=frequency_lists).
+The corpus original used the [Morph-it lexicon](https://docs.sslmit.unibo.it/doku.php?id=resources:morph-it)
+for Italian lemmatization; the recovered 0.48 publication supplies a
+separately checked morphological control (505,074 rows). Six narrow
+feminine nouns agree on lexical identity across that control, two original
+dictionary editions and the reviewed Treccani article, with one exact
+case-preserved original unigram and numerically reconciled approved
+IPM apiece: *audizione, curiosità, finalità, mortalità, negazione, validità*.
+For example [finalità](https://www.treccani.it/vocabolario/finalita/)
+is 88.795951 IPM as a lexical noun, not as an individual sense.
+The untyped original aggregate is not allocated to *uditorio*,
+whose adjective and noun are separate, or *vocale, mortale, finale* and
+the uncorroborated normalized *negazionismo* row. The earlier independent
+typed corpus approximation is not substituted for the original unigram.
+
+The reverse search plus a separate checked dictionary gives ten already
+documented component proofs stable working model identities. This keeps
+[dentiste](https://www.cnrtl.fr/etymologie/dentiste) and
+[dentier](https://www.cnrtl.fr/etymologie/dentier) separate and isolates the
+original Latin *co-* in [coexister](https://www.dictionnaire-academie.fr/article/A9C2816).
+French exact POS corroboration adds seven frequency profiles. There are
+now scoped lexical frequencies for all six languages: 86 scopes,
+89 independently recomputed observation lanes, 107 documented model
+keys and 60 positive model floors. The current old scope comparison
+rules out 147 ranking candidates strictly and one via an independently
+narrowed POS bound; at the latest floors 15 of the 97 separately screened
+outside archival leads cannot overtake their model's incumbent floor.
+The complete cross-source horizon and globally certified representatives
+remain open.
