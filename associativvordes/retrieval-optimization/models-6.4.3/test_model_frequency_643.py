@@ -2938,3 +2938,15 @@ class IncrementalDevelopmentLedgerTest(unittest.TestCase):
         self.assertEqual(stats["global_representatives_certified"],0)
         self.assertFalse(stats["production_changed"])
         self.assertEqual(sum(bool(x.get("working_representative")) for x in models),stats["working_representatives"])
+
+class IncrementalSingletonFrequencyTest(unittest.TestCase):
+    def test_select_typed_frequency_for_existing_nominees(self):
+        from apply_stage643_incremental_frequency_delta import derive
+        stats,models,groups=derive(HERE)
+        self.assertEqual(stats["total_bound_models"],1070)
+        self.assertEqual(stats["working_representatives"],608)
+        self.assertEqual(stats["conditional_representatives"],202)
+        self.assertEqual(stats["additional_frequency_certificates"],14)
+        self.assertEqual(len(groups),4362)
+        self.assertEqual(sum(g["counts"]["total_retained"] for g in groups),8224)
+        self.assertEqual(stats["global_representatives_certified"],0)

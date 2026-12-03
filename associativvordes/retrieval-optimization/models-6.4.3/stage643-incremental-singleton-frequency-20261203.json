@@ -1,0 +1,536 @@
+{
+  "schema": "stage643-incremental-singleton-frequency/1",
+  "parent_sha": "7527073ee3f252e4b30d12c8957fdd261a213cda",
+  "base_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+  "source_config": {
+    "de": {
+      "file": "de/dlexdb.lemma.cleaned_ipm6.json",
+      "sha": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+      "archive": "dlexdb_audit.zip",
+      "ledger": "dlexdb_accepted.tsv.gz",
+      "denominator": 122322977,
+      "category": "normative",
+      "weight": 0.3333333333333333,
+      "category_sources": 2,
+      "dict": "https://www.duden.de/rechtschreibung/"
+    },
+    "es": {
+      "file": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "sha": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "archive": "Interal_frequency_audit.zip",
+      "ledger": "accepted_source_rows.tsv.gz",
+      "denominator": 451339902,
+      "category": "mixed",
+      "weight": 0.14285714285714285,
+      "category_sources": 2,
+      "dict": "https://dle.rae.es/"
+    },
+    "fr": {
+      "file": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "sha": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "archive": "Interal_frequency_audit.zip",
+      "ledger": "accepted_source_rows.tsv.gz",
+      "denominator": null,
+      "category": "web",
+      "weight": 0.3333333333333333,
+      "category_sources": 2,
+      "dict": "https://www.cnrtl.fr/definition/"
+    }
+  },
+  "archive_sha256": {
+    "dlexdb_audit.zip": "8a1fe955a25133135b7d282e0aa73d5716270f0235fbece6a9f8105d20178f61",
+    "Interal_frequency_audit.zip": "5527212fc6a6fb892a8c0392b8ff34795a201f3cc4c114eec322ba7ac98439c7",
+    "Interal_locked_frequency.zip": "082bc3623b70346bee11bd53ecc290814ee5d8c66a79046819c58463fd826f78"
+  },
+  "local_full_receipt_sha256": "2c133f1966b78853cef963605c2b9766b96707903643d083e7ae08bc1702af5c",
+  "accepted_rows": {
+    "de": 276672,
+    "es": 75035,
+    "fr": 145369
+  },
+  "reconstructed_rows": {
+    "de": 276672,
+    "es": 73069,
+    "fr": 133902
+  },
+  "raw_output_comparison_mismatches": 0,
+  "allocation_note": "Individually confirmed lexeme head and POS, not individual sense. Same-POS ambiguous cases withheld. Other spelling variants leave source upper unknown. No change of criteria.",
+  "records": [
+    {
+      "scope": "et11:membership:13108",
+      "lexeme": "et11:lexeme:13108",
+      "sense": "et11:sense:13108",
+      "model": "stage643:model:carn:fr:latin-pivot:carnivorus",
+      "family": "et11:family:carn",
+      "language": "fr",
+      "word": "carnivore",
+      "first_component": "vorare:classical_compound",
+      "source_pos": "ADJ",
+      "source_id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "source_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "source_rank": "8383",
+      "source_aggregate_IPM": 3.732,
+      "lexical_lower_IPM": 2.199,
+      "raw_accepted_rows": [
+        {
+          "line": 512942,
+          "value": 2.199
+        }
+      ],
+      "dictionary": "https://www.cnrtl.fr/definition/carnivore/adjectif",
+      "gloss_control_paraphrase": "animal ou végétal consommant de la chair",
+      "archive_gloss": "плотоядный",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        4.332018521547099,
+        19.258715816188463
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:3372",
+      "lexeme": "et11:lexeme:3372",
+      "sense": "et11:sense:3372",
+      "model": "stage643:model:cur:es:latin-pivot:curiosus",
+      "family": "et11:family:cur",
+      "language": "es",
+      "word": "curioso",
+      "first_component": "-osus",
+      "source_pos": "ADJ",
+      "source_id": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "source_sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "source_rank": "3404",
+      "source_aggregate_IPM": 21.821691,
+      "lexical_lower_IPM": 21.821691,
+      "raw_accepted_rows": [
+        {
+          "line": 3859,
+          "value": 9849
+        }
+      ],
+      "dictionary": "https://dle.rae.es/curioso",
+      "gloss_control_paraphrase": "inclinado a aprender lo desconocido",
+      "archive_gloss": "любопытный; любознательный",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        6.201410563025507,
+        76.91441591122003
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:7650",
+      "lexeme": "et11:lexeme:7650",
+      "sense": "et11:sense:7650",
+      "model": "stage643:model:mod:fr:latin-pivot:modestus",
+      "family": "et11:family:mod",
+      "language": "fr",
+      "word": "modeste",
+      "first_component": "modestus:measure_adjective",
+      "source_pos": "ADJ",
+      "source_id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "source_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "source_rank": "2583",
+      "source_aggregate_IPM": 29.301,
+      "lexical_lower_IPM": 28.861,
+      "raw_accepted_rows": [
+        {
+          "line": 627940,
+          "value": 28.861
+        }
+      ],
+      "dictionary": "https://www.cnrtl.fr/definition/modeste",
+      "gloss_control_paraphrase": "sans prétention",
+      "archive_gloss": "modest, humble",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        15.98208750908876,
+        73.38571566672545
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:13009",
+      "lexeme": "et11:lexeme:13009",
+      "sense": "et11:sense:13009",
+      "model": "stage643:model:pan:fr:latin-pivot:panarium",
+      "family": "et11:family:pan",
+      "language": "fr",
+      "word": "panier",
+      "first_component": "-arium:classical_receptacle_noun",
+      "source_pos": "NOUN",
+      "source_id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "source_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "source_rank": "6047",
+      "source_aggregate_IPM": 6.877,
+      "lexical_lower_IPM": 6.877,
+      "raw_accepted_rows": [
+        {
+          "line": 649575,
+          "value": 6.877
+        }
+      ],
+      "dictionary": "https://www.cnrtl.fr/definition/panier",
+      "gloss_control_paraphrase": "récipient en vannerie",
+      "archive_gloss": "корзина",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        8.704443009926754,
+        53.5621584801375
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:10661",
+      "lexeme": "et11:lexeme:10661",
+      "sense": "et11:sense:10661",
+      "model": "stage643:model:sign:fr:prefix:direction:ad",
+      "family": "et11:family:sign",
+      "language": "fr",
+      "word": "assigner",
+      "first_component": "ad-",
+      "source_pos": "VERB",
+      "source_id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "source_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "source_rank": "4388",
+      "source_aggregate_IPM": 12.238,
+      "lexical_lower_IPM": 12.238,
+      "raw_accepted_rows": [
+        {
+          "line": 485362,
+          "value": 12.238
+        }
+      ],
+      "dictionary": "https://www.cnrtl.fr/definition/assigner",
+      "gloss_control_paraphrase": "attribuer ou fixer",
+      "archive_gloss": "to assign",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        11.463870943847983,
+        38.288617977388604
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12777",
+      "lexeme": "et11:lexeme:12777",
+      "sense": "et11:sense:12777",
+      "model": "stage643:model:vol:fr:latin-pivot:voluntas",
+      "family": "et11:family:vol",
+      "language": "fr",
+      "word": "volontaire",
+      "first_component": "voluntas_deverbal_will_noun",
+      "source_pos": "ADJ",
+      "source_id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "source_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "source_rank": "1961",
+      "source_aggregate_IPM": 42.885,
+      "lexical_lower_IPM": 23.556,
+      "raw_accepted_rows": [
+        {
+          "line": 737105,
+          "value": 23.556
+        }
+      ],
+      "dictionary": "https://www.cnrtl.fr/definition/volontaire",
+      "gloss_control_paraphrase": "fait intentionnellement",
+      "archive_gloss": "voluntary, deliberate",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        14.880414220115867,
+        58.60902925655681
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:4975",
+      "lexeme": "et11:lexeme:4975",
+      "sense": "et11:sense:4975",
+      "model": "stage643:model:grad:fr:prefix:forward:pro",
+      "family": "et11:family:grad",
+      "language": "fr",
+      "word": "progressif",
+      "first_component": "pro-",
+      "source_pos": "ADJ",
+      "source_id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "source_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "source_rank": "2977",
+      "source_aggregate_IPM": 23.449,
+      "lexical_lower_IPM": 23.449,
+      "raw_accepted_rows": [
+        {
+          "line": 666377,
+          "value": 23.449
+        }
+      ],
+      "dictionary": "https://www.cnrtl.fr/definition/progressif",
+      "gloss_control_paraphrase": "qui avance ou se développe par étapes",
+      "archive_gloss": "progressive (gradually advancing)",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        14.855908687825123,
+        35.35033939928529
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:5626",
+      "lexeme": "et11:lexeme:5626",
+      "sense": "et11:sense:5626",
+      "model": "stage643:model:jac:es:prefix:out:ex",
+      "family": "et11:family:jac",
+      "language": "es",
+      "word": "eyección",
+      "first_component": "ex-",
+      "source_pos": "N",
+      "source_id": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "source_sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "source_rank": "31040",
+      "source_aggregate_IPM": 0.121859,
+      "lexical_lower_IPM": 0.121859,
+      "raw_accepted_rows": [
+        {
+          "line": 64509,
+          "value": 55
+        }
+      ],
+      "dictionary": "https://dle.rae.es/eyecci%C3%B3n",
+      "gloss_control_paraphrase": "acción y efecto de eyectar",
+      "archive_gloss": "Desplazamiento hacia el exterior, primordialmente el rápido y violento.",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        0.14804943290561634,
+        61.43604188403093
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:6025",
+      "lexeme": "et11:lexeme:6025",
+      "sense": "et11:sense:6025",
+      "model": "stage643:model:liber:fr:latin-pivot:libero",
+      "family": "et11:family:liber",
+      "language": "fr",
+      "word": "libérer",
+      "first_component": "-are:denominal_verb",
+      "source_pos": "VERB",
+      "source_id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "source_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "source_rank": "1158",
+      "source_aggregate_IPM": 81.884,
+      "lexical_lower_IPM": 81.884,
+      "raw_accepted_rows": [
+        {
+          "line": 613194,
+          "value": 81.884
+        }
+      ],
+      "dictionary": "https://www.cnrtl.fr/definition/lib%C3%A9rer",
+      "gloss_control_paraphrase": "rendre la liberté à quelqu'un",
+      "archive_gloss": "to liberate, to set free, to release from captivity",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        21.822414135964554,
+        89.45797136293831
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:7972",
+      "lexeme": "et11:lexeme:7972",
+      "sense": "et11:sense:7972",
+      "model": "stage643:model:nasc:es:prefix:direction:in",
+      "family": "et11:family:nasc",
+      "language": "es",
+      "word": "innato",
+      "first_component": "in-",
+      "source_pos": "ADJ",
+      "source_id": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "source_sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "source_rank": "10362",
+      "source_aggregate_IPM": 2.607791,
+      "lexical_lower_IPM": 2.607791,
+      "raw_accepted_rows": [
+        {
+          "line": 13946,
+          "value": 1177
+        }
+      ],
+      "dictionary": "https://dle.rae.es/innato",
+      "gloss_control_paraphrase": "connatural",
+      "archive_gloss": "innate, inborn",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        2.0891267889293967,
+        22.45628145721194
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:157",
+      "lexeme": "et11:lexeme:157",
+      "sense": "et11:sense:157",
+      "model": "stage643:model:ocul:es:latin-pivot:ocularis",
+      "family": "et11:family:ocul",
+      "language": "es",
+      "word": "ocular",
+      "first_component": "-aris",
+      "source_pos": "ADJ",
+      "source_id": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "source_sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "source_rank": "9348",
+      "source_aggregate_IPM": 3.210441,
+      "lexical_lower_IPM": 3.210441,
+      "raw_accepted_rows": [
+        {
+          "line": 12345,
+          "value": 1449
+        }
+      ],
+      "dictionary": "https://dle.rae.es/ocular",
+      "gloss_control_paraphrase": "relativo a los ojos",
+      "archive_gloss": "ocular",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        2.39680296561962,
+        32.069564253567926
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:9741",
+      "lexeme": "et11:lexeme:9741",
+      "sense": "et11:sense:9741",
+      "model": "stage643:model:quis:es:latin-pivot:quaestio",
+      "family": "et11:family:quis",
+      "language": "es",
+      "word": "cuestionario",
+      "first_component": "-tio",
+      "source_pos": "N",
+      "source_id": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "source_sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "source_rank": "7101",
+      "source_aggregate_IPM": 5.643197,
+      "lexical_lower_IPM": 5.643197,
+      "raw_accepted_rows": [
+        {
+          "line": 8929,
+          "value": 2547
+        }
+      ],
+      "dictionary": "https://dle.rae.es/cuestionario",
+      "gloss_control_paraphrase": "lista de preguntas",
+      "archive_gloss": "questionnaire",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        3.355885974800578,
+        66.16667091575823
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:521",
+      "lexeme": "et11:lexeme:521",
+      "sense": "et11:sense:521",
+      "model": "stage643:model:scrib:es:latin-pivot:manuscriptus",
+      "family": "et11:family:scrib",
+      "language": "es",
+      "word": "manuscrito",
+      "first_component": "manu-:lexical_compound",
+      "source_pos": "ADJ",
+      "source_id": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "source_sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "source_rank": "7224",
+      "source_aggregate_IPM": 5.446006,
+      "lexical_lower_IPM": 5.446006,
+      "raw_accepted_rows": [
+        {
+          "line": 9107,
+          "value": 2458
+        }
+      ],
+      "dictionary": "https://dle.rae.es/manuscrito",
+      "gloss_control_paraphrase": "escrito a mano",
+      "archive_gloss": "handwritten",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        3.290458342343067,
+        30.056010402647985
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12188",
+      "lexeme": "et11:lexeme:12188",
+      "sense": "et11:sense:12188",
+      "model": "stage643:model:trah:es:prefix:out:ex",
+      "family": "et11:family:trah",
+      "language": "es",
+      "word": "extracción",
+      "first_component": "ex-",
+      "source_pos": "N",
+      "source_id": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "source_sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "source_rank": "4218",
+      "source_aggregate_IPM": 14.873491,
+      "lexical_lower_IPM": 14.873491,
+      "raw_accepted_rows": [
+        {
+          "line": 4891,
+          "value": 6713
+        }
+      ],
+      "dictionary": "https://dle.rae.es/extracci%C3%B3n",
+      "gloss_control_paraphrase": "acción y efecto de extraer",
+      "archive_gloss": "extraction",
+      "allocation": "lexeme_not_sense",
+      "F": [
+        5.338194765697892,
+        71.6167032052003
+      ],
+      "source_frequency_exact_case_verified": true,
+      "development_partition_locally_verified": true,
+      "membership_unchanged": true,
+      "global_representative_certified": false
+    }
+  ]
+}
