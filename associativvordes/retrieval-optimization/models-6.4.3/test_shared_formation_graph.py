@@ -34,3 +34,28 @@ class SharedFormationGraphTests(unittest.TestCase):
     def test_duplicate_scope_fails_closed(self):
         with self.assertRaises(ValueError):
             plan([group("one",row("a")),group("two",row("a"))])
+
+class TerminalLinksTests(unittest.TestCase):
+    def entry(self, ident, head, body):
+        return f'<entryFree id="{ident}"><orth lang="la" extent="full">{head}</orth>{body}</entryFree>'.encode()
+
+    def lead(self):
+        return {"historical_lookup":{"language":"la","heading":"instans"},
+                "eligible_recipients":[{"scope":"development"}],"conditional_whole_groups":["open"]}
+
+    def test_explicit_bidirectional_location_only(self):
+        from scout_stage643_classical_terminal_links import links
+        child=self.entry("a","instans",'v. insto <hi rend="ital">fin.</hi>')
+        parent=self.entry("b","in-sto",'<orth lang="la" extent="full">instans</orth>')
+        entries,n=links(child+parent,[self.lead()])
+        self.assertEqual(n,1)
+        self.assertEqual(len(entries),1)
+        self.assertEqual(entries[0]["recipient_scopes"],["development"])
+        self.assertTrue(entries[0]["historical_role_only_requires_recipient_validation"])
+
+    def test_later_comparison_or_competing_parent_does_not_count(self):
+        from scout_stage643_classical_terminal_links import links
+        child=self.entry("a","instans",'v. insto <hi rend="ital">fin.</hi>')
+        parent=self.entry("b","in-sto",'<orth lang="la" extent="full">instans</orth>')
+        self.assertEqual(links(child+parent+self.entry("c","insto",''),[self.lead()])[0],[])
+        self.assertEqual(links(child+self.entry("b","in-sto",'simile instans'),[self.lead()])[0],[])
