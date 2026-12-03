@@ -152,6 +152,17 @@ def run(work):
             bound=z["bounded_F"],
             recorded=paronym_entry if (model,w) in gramota_verified else typed,
             proof_scope="deliberately_overinclusive_source_spelling_envelope_not_membership"))
+    morph_name="italian-outside-clitic-forms-not-models"
+    form_only={}
+    if (work/(morph_name+"-receipt.json")).exists():
+        mr=get(work,morph_name+"-receipt.json")
+        if mr.get("linked_outside_spelling_scope_sha256")==outside_r["output_sha256"]:
+            for p in read(work,morph_name+".jsonl.gz",mr["output_sha256"]):
+                k=(p["model"],p["word"],p["POS"])
+                if (k in form_only or not p["incoming_verb_candidate_is_a_grammatical_form_not_a_lexical_derivative"]
+                    or not p["other_POS_reading_not_excluded"] or not p["no_frequency_reassigned"]):
+                    raise ValueError("grammatical-only result not scoped to a verbal alternative")
+                form_only[k]=p
     output=[];n=Counter()
     for row in a:
         k=row["model"];floor=row["verified_positive_F_floor"]; known=row["frontier_candidates_by_reason"]
@@ -162,7 +173,12 @@ def run(work):
         for w,options in sorted(outside[k].items()):
             # If there are multiple documentary roles, avoid constraining the unbound
             # ones with one lexeme. The most permissive recorded bound wins.
-            hi=max(q["bound"][1] for q in options)
+            for q in options:
+                c=form_only.get((k,q["word"],q["POS"]))
+                if c is not None:
+                    q["grammatical_only_as_this_exact_verbal_reading"]=[c["exact_base_verb"],c["pronoun"],c["independent_grammar"]]
+            lexical_options=[q for q in options if "grammatical_only_as_this_exact_verbal_reading" not in q]
+            hi=max(q["bound"][1] for q in (lexical_options or options))
             checked=ceilings.get((k,w))
             if checked:
                 if checked["incumbent_floor"]!=floor or checked["F"][1]>=floor or checked["F"][1]>hi:
@@ -172,7 +188,8 @@ def run(work):
             other.append(dict(key=w,observations=options,highest_observed_ceiling=hi,
                               documented_separate_model=different,
                               exact_source_consolidated_F=checked["F"] if checked else None,
-                              can_overtake_current_floor=active>=floor and different is None))
+                              every_observed_reading_is_grammatical_only=not lexical_options,
+                              can_overtake_current_floor=bool(lexical_options) and active>=floor and different is None))
         unseen=any(x["can_overtake_current_floor"] for x in other)
         state=("archive_unique_outside_spelling_leads_need_lexical_triage" if prior and ru_surface[k] else
                "archive_unique_no_outside_evidence_global_inventory_open" if prior and not other else
@@ -186,6 +203,7 @@ def run(work):
                    working_ranking_status=state,global_candidate_inventory_closed=False,final_representative=None))
     r=dict(models_screened=len(output),state_counts=dict(n),globally_picked_representatives=0,
         original_french_book_literal_caps_consumed=len(fr_book_caps),
+        italian_external_verb_form_only_routes_consumed=len(form_only),
         original_french_book_newly_noncompetitive_spelling_scope_routes=sum(bool(x["strictly_clear_observed_scope"]) for x in fr_book_caps.values()),
         production_changed=False,audit_scope="known archival + captured reverse + explicitly adjudicated outside candidates only",
         output_sha256=dump(work/"cross-source-model-frontier-ranking.jsonl.gz",output))

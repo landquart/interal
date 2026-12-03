@@ -147,6 +147,7 @@ def run(work,base,member):
           ("fr-tlfi-declared-base-suffix-models.jsonl.gz","fr-tlfi-declared-base-suffix-models-receipt.json"),
           ("english-gcide-attested-first-models.jsonl.gz","english-gcide-attested-first-models-receipt.json"),
           ("english-gcide-supplementary-first-models.jsonl.gz","english-gcide-supplementary-first-models-receipt.json"),
+          ("english-shared-latin-verified-bridges.jsonl.gz","english-shared-latin-verified-bridges-receipt.json"),
           ("spanish-dicca-attested-first-models.jsonl.gz","spanish-dicca-attested-first-models-receipt.json"),
           ("italian-treccani-classical-and-local-exact-models.jsonl.gz","italian-treccani-classical-and-local-exact-models-receipt.json"),
           ("italian-strig-exact-existing-model-scopes.jsonl.gz","italian-strig-exact-existing-model-scopes-receipt.json"),

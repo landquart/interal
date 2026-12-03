@@ -1385,3 +1385,34 @@ there was not used as a numeric zero. All 5,182,078 French and
 146 of 177 currently unsupported exact spelling heads have positive
 raw records; the data and exact locus are retained for subsequent
 lemma-alias and case review, not treated as POS or sense evidence.
+
+### Observed wordform buckets are not competing lexical heads
+
+A source-labelled language bridge now explicitly checks whether
+the English GCIDE Latin source and a previously proven family's
+first formative can be linked by strict historical edges.
+It surfaced five unbound working cases; four passed exact review
+(civility, inquisition, tenacity, vacuous). Contemporary is held
+because the dictionary also names an independent prefix; the
+single adduced base cannot settle the full formative order. The
+working model stage now has 759 first-formative scopes, 605
+model keys, 537 independently calculated F intervals, 1,448
+explicit documented routes and 1,181 outside spelling envelopes.
+
+For 147 outside model and POS routes, independent modern wordform
+locations were joined to positive unigrams from the original
+French and Italian WaCky editions. Twenty-eight would fall below
+the current F floor if that attested spelling preimage were proven
+complete. No unseen spelling or token was assumed absent, no
+individual sense or lexical IPM was assigned, and these
+conditional calculations are not final eliminations.
+
+A separate rule tests the exact Italian lexical head metadata for
+an attached grammatical pronoun. Nine of 67 outside verbal routes
+were proved to be grammatical forms rather than lexical
+derivatives; five have exact Morph-it evidence as well. For
+example, *informarlo* and *informarle* are verbal forms of
+*informare*. Other POS readings, all historical source counts
+and established memberships are preserved. This removes those
+verbal readings from model competition only, not from the search
+ledger or the source corpora.

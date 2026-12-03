@@ -75,6 +75,8 @@ def run(w,repo):
     fb54=q("french-original-book-observed-spelling-caps-receipt.json")
     wb54=q("wacky-outside-exact-original-spelling-census-receipt.json")
     q54=q("stage643-frequency-evidence-target-plan-receipt.json")
+    e55=q("english-shared-latin-verified-bridges-receipt.json")
+    w55=q("wacky-open-attested-preimage-conditional-floors-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
     old=json.loads((repo/"audit/associative-index-stage-5.5/final-receipt.json").read_text())
@@ -114,6 +116,9 @@ def run(w,repo):
      "additional_French_primary_or_serial_lexical_frequency_scopes":f52["verified_original_French_scopes"],
      "independent_numeric_mismatches":calc["mismatches"],
      "adjacent_spanish_subtitle_floor_strictly_orders_observed_challenger":valor["strictly_dominates_verified_external_scope"],
+     "additional_English_shared_first_models":e55["exact_manually_reconciled_scopes"],
+     "outside_Italian_proven_form_only_verbal_roles":f["italian_external_verb_form_only_routes_consumed"],
+     "outside_WaC_conditional_attested_spelling_lead_bounds":sum(n for l,a,n in w55["states"] if a=="conditional_strict_noncompetition"),
      "german_ag_exact_historical_routes":de["proven_exact_lexical_routes"],
      "german_other_historical_prefix_scopes":de_prefix["documented_scopes"],
      "pfeifer_unbound_archive_loci_screened":pfeifer["german_scope_inventory"]["unbound_exact_article_scopes"],
