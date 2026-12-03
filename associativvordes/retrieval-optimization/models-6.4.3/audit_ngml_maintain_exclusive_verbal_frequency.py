@@ -13,15 +13,19 @@ from review_frequency_model_frontier import recalc
 
 RAW="bnc-document-ngml-exact-manutenere-recipient-branches-lexical-floors-plus-disjoint-witnesses"
 NEW="bnc-document-ngml-manutenere-context-guarded-verbal-frequency"
-TAG=re.compile(rb'<w\b([^>]*\bhw="maintain"[^>]*)>\s*([A-Za-z]+)\s*</w>',re.I)
 VERB={"VVI","VVN","VVG","VVD","VVB","VVZ"}
 
-def run(w,bnc,repo):
+def run(w,bnc,repo,*,word="maintain",scope="et11:membership:11768",original=RAW,output=NEW):
+    if not re.fullmatch("[a-z]+",word) or not re.fullmatch(r"et11:membership:\d+",scope):
+        raise ValueError("invalid exact head or scoped archival ID")
+    if any(not re.fullmatch("[a-z0-9-]+",v) for v in (original,output)):
+        raise ValueError("invalid receipt file slug")
+    tag_pattern=re.compile(rb'<w\b([^>]*\bhw="'+re.escape(word.encode())+rb'"[^>]*)>\s*([A-Za-z]+)\s*</w>',re.I)
     if digest(bnc)!=PIN:raise ValueError("wrong original Oxford corpus edition")
-    d=gzip.decompress((w/(RAW+".jsonl.gz")).read_bytes());r=json.loads((w/(RAW+"-receipt.json")).read_text())
+    d=gzip.decompress((w/(original+".jsonl.gz")).read_bytes());r=json.loads((w/(original+"-receipt.json")).read_text())
     if sha256(d).hexdigest()!=r["output_sha256"]:raise ValueError("candidate contributor package changed")
     q,=map(json.loads,d.splitlines())
-    if q["scope"]!="et11:membership:11768" or q["word"]!="maintain":
+    if q["scope"]!=scope or q["word"]!=word:
         raise ValueError("target words unrelated to grammatical guard")
     by_file=defaultdict(dict);earlier={}
     for f,word,line,alln,n in q["matched_document_and_raw_wordform_loci"]:
@@ -32,7 +36,7 @@ def run(w,bnc,repo):
     with ZipFile(bnc) as z:
       for f,forms in by_file.items():
         allc=Counter();keep=Counter()
-        for m in TAG.finditer(z.read(f)):
+        for m in tag_pattern.finditer(z.read(f)):
             word=m[2].lower()
             if b'pos="VERB"' not in m[1] or word not in forms:continue
             lab=re.search(rb'\bc5="([^"]+)"',m[1])[1].decode()
@@ -52,10 +56,10 @@ def run(w,bnc,repo):
     q.update(F=f,weighted_ipm=wide,ipm_by_source=source,
              number_of_labeled_words_safe_lower=total,matched_document_and_raw_wordform_loci=good,
              ambiguous_nonverbal_source_labels_excluded=rej,exact_source_verbal_context_tags=True)
-    p=dict(source_locator=RAW,necessary_conflict_count=rej,prior_candidate_tokens=total+rej,retained_exclusive_verb_tokens=total,
+    p=dict(source_locator=original,necessary_conflict_count=rej,prior_candidate_tokens=total+rej,retained_exclusive_verb_tokens=total,
         exact_original_source_tag_counts=dict(counts),never_allocates_individual_sense_frequency=True,
-        production_changed=False,output_sha256=dump(w/(NEW+".jsonl.gz"),[q]))
-    (w/(NEW+"-receipt.json")).write_text(json.dumps(p,indent=2,sort_keys=True)+"\n");print(p)
+        production_changed=False,output_sha256=dump(w/(output+".jsonl.gz"),[q]))
+    (w/(output+"-receipt.json")).write_text(json.dumps(p,indent=2,sort_keys=True)+"\n");print(p)
 if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     for z in ("work","bnc","repo"):p.add_argument("--"+z,type=Path,required=True)
