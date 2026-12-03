@@ -22,9 +22,12 @@ def run(w,repo):
     de_prefix=q("german-historical-prefix-lanes-receipt.json")
     es_hist=q("spanish-nutritivo-documentary-lane-receipt.json")
     pfeifer=q("pfeifer-exact-head-priority-articles-receipt.json")
+    pfeifer_expanded=q("pfeifer-exact-head-priority-articles.expanded-receipt.json")
     pfeifer_proof=q("german-pfeifer-priority-prefix-proofs-receipt.json")
     pfeifer_suffix=q("german-pfeifer-priority-suffix-proofs-receipt.json")
     canonical=q("reconciled-documentary-model-keys-receipt.json")
+    fr_routes=q("fr-tlfi-priority-documentary-routes-receipt.json")
+    fr_models=q("fr-tlfi-priority-classical-chains-receipt.json")
     h=q("hermit-lookup-final-filter-provenance-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
@@ -64,8 +67,12 @@ def run(w,repo):
      "german_ag_exact_historical_routes":de["proven_exact_lexical_routes"],
      "german_other_historical_prefix_scopes":de_prefix["documented_scopes"],
      "pfeifer_unbound_archive_loci_screened":pfeifer["german_scope_inventory"]["unbound_exact_article_scopes"],
+     "pfeifer_expanded_distinct_heads_visited":pfeifer_expanded["fetched_priority_distinct_heads"],
+     "pfeifer_expanded_exact_heads_verified":pfeifer_expanded["states"]["article_names_exact_head"],
      "pfeifer_verified_priority_derivatives":pfeifer_proof["scopes"]+pfeifer_suffix["scoped_formations"],
      "previously_orphaned_model_keys_restored":canonical["reconciled_model_scope_keys"],
+     "public_tlfi_exact_word_POS_horizons":fr_routes["retrieval_outcomes"]["exact_head_and_POS_one_history"],
+     "fr_tlfi_separately_verified_model_scopes":fr_models["documentary_history_scopes"],
      "new_spanish_historical_nutritivo_scope":es_hist["proven_scopes"],
      "production_changed":False,"globally_certified_representatives":audit["globally_certified_representatives"],
      "formal_acceptance":{

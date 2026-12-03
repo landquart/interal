@@ -111,7 +111,8 @@ def run(work,base,member):
           ("spanish-nutritivo-documentary-lane.jsonl.gz","spanish-nutritivo-documentary-lane-receipt.json"),
           ("german-pfeifer-priority-prefix-proofs.jsonl.gz","german-pfeifer-priority-prefix-proofs-receipt.json"),
           ("german-pfeifer-priority-suffix-proofs.jsonl.gz","german-pfeifer-priority-suffix-proofs-receipt.json"),
-          ("reconciled-documentary-model-keys.jsonl.gz","reconciled-documentary-model-keys-receipt.json")):
+          ("reconciled-documentary-model-keys.jsonl.gz","reconciled-documentary-model-keys-receipt.json"),
+          ("fr-tlfi-priority-classical-chains.jsonl.gz","fr-tlfi-priority-classical-chains-receipt.json")):
         historic_raw=gzip.decompress((work/historic_name).read_bytes())
         historic_receipt=json.loads((work/historic_receipt_name).read_text())
         if sha256(historic_raw).hexdigest()!=historic_receipt["output_sha256"]:

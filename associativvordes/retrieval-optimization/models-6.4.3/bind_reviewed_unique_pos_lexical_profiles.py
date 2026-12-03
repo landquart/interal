@@ -15,6 +15,16 @@ from review_frequency_model_frontier import recalc
 from recover_dlex_tagged_lemma_frequency import SID
 
 FR={
+ "1258":("fait","NOUN","NOM","The ordinary lexical noun for a fact or deed is separated from the homographic past participle."),
+ "11883":("attendre","VERB","VER","The exact ordinary waiting verb. Its other senses are not separately quantified."),
+ "7947":("national","ADJ","ADJ","Exact adjective, with separately tagged nouns and person titles excluded."),
+ "1588":("activité","NOUN","NOM","The ordinary noun, retaining its modern activity senses in one corpus entry."),
+ "11788":("obtenir","VERB","VER","The ordinary lexical verb for obtaining, without assigning separate frequency to particular kinds of outcomes."),
+ "11304":("construire","VERB","VER","The ordinary construction verb with figurative and technical extensions, not distinct corpus senses."),
+ "11305":("construction","NOUN","NOM","The ordinary noun, including process and its product within the entry."),
+ "2488":("accès","NOUN","NOM","One historically attested noun, with its senses retained together."),
+ "770":("mouvement","NOUN","NOM","One ordinary noun, without a special subcount for a social movement."),
+ "3097":("création","NOUN","NOM","One ordinary noun for creation. The compatible books bin is used, not the unreconciled other row."),
  "11873":("tendance","NOUN","NOM","An ordinary noun under one TLFi historical formation; do not isolate its literal, human or statistical senses."),
  "12373":("valable","ADJ","ADJ","The exact adjective derived from valoir, not selected substantivizations."),
  "3556":("dentiste","NOUN","NOM","The common noun for the clinician including ordinary specializations."),

@@ -878,3 +878,23 @@ reallocating their original frequency data. The exact *serveur* reading
 has documentary evidence but lacks compatible accepted membership;
 it is neither reinstated nor counted for ranking. Missing keys now
 emit an explicit blocker rather than a silently skipped comparison.
+
+
+### Public TLFi exact-head evidence for French roots
+
+The official public [TLFi entries](https://www.atilf.fr/ressources/tlfi/)
+returned 57 exact word-and-part-of-speech histories among the sixty
+priority articles. This did not use the institution-gated bulk XML.
+Ten readings were then separately matched with the earliest formative
+event, using Latin dictionary anchors where appropriate. *Construire*
+and *construction* retain one older *con-* branch although they have
+distinct lexical frequencies. *Fait* is the noun, not every inflected
+use of *faire*. Corpus sources and labels were reconciled independently;
+no new normative decision or corpus estimate of an individual sense
+was created.
+
+
+A subsequent sweep of the remaining compact German article inventory
+read all 424 distinct locator routes. 421 returned explicitly named
+matching heads and three yielded broader or nonmatching pages. This is
+coverage of documentary lookup, not assignment of those 421 models.
