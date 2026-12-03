@@ -1820,5 +1820,64 @@
       "https://dle.rae.es/evento",
       "https://fravm.org/eventificacion-y-derecho-a-la-ciudad/"
     ]
+  },
+  {
+    "family": "rid",
+    "language": "es",
+    "word": "ridiculísimo",
+    "reading": "Absolute superlative of ridículo",
+    "native_line": 158747,
+    "native_slot": 0,
+    "native_raw_sha256": "fe7a51ce70e351480259cb9473c904bed2de2330b10bc1abacbfeb65771ccde6",
+    "native_archive_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+    "documentary_verdict": "link_existing",
+    "evidence": "native-membership-binding-resolution-20261203.json",
+    "reasons": "Regular superlative bound to existing adjective reading, not the noun et11:lexeme:10042; no new model.",
+    "sources": [
+      "https://dle.rae.es/rid%C3%ADculo"
+    ],
+    "source_head_ref": "wiki:ru:98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da:665532:s0",
+    "canonical_binding_applied": false,
+    "corrected_pos": "adj"
+  },
+  {
+    "family": "scrib",
+    "language": "es",
+    "word": "escriturario",
+    "reading": "Person versed in Scripture",
+    "native_line": 81548,
+    "native_slot": 2,
+    "native_raw_sha256": "da230da94f39f3e2b515f22e511d920af0f5919229540ceb43c0d7585d2a896a",
+    "native_archive_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+    "documentary_verdict": "support",
+    "evidence": "native-membership-binding-resolution-20261203.json",
+    "reasons": "Correct POS to noun in derived binding. Both source slots retained and mapped to the same DLE 24 1.b reading, not two canonical lexemes.",
+    "sources": [
+      "https://dle.rae.es/escriturario",
+      "https://dle.rae.es/escriturista"
+    ],
+    "source_head_ref": "DLE:24:es:escriturario:1.b:noun",
+    "canonical_binding_applied": false,
+    "corrected_pos": "noun"
+  },
+  {
+    "family": "scrib",
+    "language": "es",
+    "word": "escriturario",
+    "reading": "Person teaching Scripture",
+    "native_line": 81548,
+    "native_slot": 3,
+    "native_raw_sha256": "da230da94f39f3e2b515f22e511d920af0f5919229540ceb43c0d7585d2a896a",
+    "native_archive_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+    "documentary_verdict": "support",
+    "evidence": "native-membership-binding-resolution-20261203.json",
+    "reasons": "Correct POS to noun in derived binding. Both source slots retained and mapped to the same DLE 24 1.b reading, not two canonical lexemes.",
+    "sources": [
+      "https://dle.rae.es/escriturario",
+      "https://dle.rae.es/escriturista"
+    ],
+    "source_head_ref": "DLE:24:es:escriturario:1.b:noun",
+    "canonical_binding_applied": false,
+    "corrected_pos": "noun"
   }
 ]

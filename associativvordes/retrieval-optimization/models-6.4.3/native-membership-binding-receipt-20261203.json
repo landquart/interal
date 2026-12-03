@@ -1,0 +1,43 @@
+{
+  "parent_sha": "64ea6d5496a6507eba6668897000979efe2d49b7",
+  "scope": "six previously open native slots",
+  "reviewed_slots": 6,
+  "source_bindings": 3,
+  "editorial_correction_bindings": 2,
+  "insufficient_evidence": 1,
+  "owner_decisions_needed": 0,
+  "heads": 4,
+  "canonical_memberships_created": 0,
+  "canonical_identity_pending_for_source_heads": [
+    "DLE:24:es:accesorio:1.b:noun",
+    "wiki:ru:98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da:665532:s0",
+    "DLE:24:es:escriturario:1.b:noun"
+  ],
+  "prior_documentary_links_preserved": 110,
+  "documentary_links_added": 3,
+  "source_pins_verified": true,
+  "integrity_check": "ok",
+  "foreign_key_check": "ok",
+  "local_build_elapsed_seconds": 0.757,
+  "local_test_results": {
+    "deterministic_replay": "passed",
+    "duplicate_scope": "passed",
+    "cross_family": "passed",
+    "promotion_of_unresolved": "passed",
+    "false_canonical_id": "passed",
+    "wrong_pos": "passed",
+    "wrong_archive_identity": "passed"
+  },
+  "data_sha256": "10bdce6f694527de7ab68b2b09d17a259bedbb8cde53dc60877008cd275076b6",
+  "script_sha256": "3018acbcc2b01b61ed958dd3e85dfc20141869fc4f3bcf627824f01a7df7082a",
+  "delta_sha256": "4628af58b1b71ee026303008e2ca94a49f3cddf24af44d2451ada41864d2ad81",
+  "full_frozen_overlay_replayed": false,
+  "full_tests_run": false,
+  "production_changed": false,
+  "independent_test_used": false,
+  "limitations": [
+    "Source-level binding delta materialized independently of missing full frozen overlay. DLE references are documentary head keys, not canonical IDs.",
+    "Original anomalous spellings not certified. Pindonga withheld, no owner exclusion inferred.",
+    "Full prior intake and global coverage not independently reconstructed; no global stage acceptance claim."
+  ]
+}

@@ -74,6 +74,14 @@ def scan(base, catalog, stage642, intake, stage643, proposals):
             mark(r["language"], word, "recent_in_chat_decision")
     for r in json.loads((stage643 / "membership-documentary-links-20261203.json").read_text(encoding="utf-8")):
         mark(r["language"], r["word"], "prior_documentary_review")
+    bindings = stage643 / "native-membership-binding-resolution-20261203.json"
+    if bindings.exists():
+        for r in json.loads(bindings.read_text(encoding="utf-8"))["records"]:
+            # Hold already reviewed spellings for owner intake only. A source
+            # anomaly or evidence gap is not a family-wide exclusion.
+            mark(r["language"], r["word"], "prior_scoped_binding_review")
+            if r["normalized_form"] != r["word"]:
+                mark(r["language"], r["normalized_form"], "prior_scoped_binding_review")
     for r in read_rows(stage643 / "stage643-development-registry-extension-rebind-queue.jsonl.gz"):
         mark(r["language"], r["word"], "confirmed_archive_pending_linkage")
     ready, held = [], []
