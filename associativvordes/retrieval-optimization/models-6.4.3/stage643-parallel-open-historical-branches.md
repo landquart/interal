@@ -1,0 +1,9 @@
+# Parallel review: open historical branches, not ranking decisions
+
+## Spanish actuar, development scope 1623
+
+The RAE's current [actuar](https://dle.rae.es/actuar) confirms the acting/behaving reading and names medieval Latin actuare. That settles the recipient and immediate donor, not the earliest model. The exact frozen native entry points at a participial actus. The American Heritage [actuate](https://www.ahdictionary.com/word/search.html?q=actuate) and Partridge's *Origins* connect the same medieval verb to the noun actus. Du Cange's entry for ACTUARE (tome I, printed p. 31) glosses it with an expression using the act noun; this corroborates, but does not itself settle, the derivational question. The pinned Latin edition separates n635 (participle) from n636 (fourth-declension noun). Keep a distinct open branch from activar: no experimental model or frequency is assigned.
+
+## French mercenaire 7089 and Spanish mercenario 7099
+
+The French [Académie](https://www.dictionnaire-academie.fr/article/A9M1763) and [Larousse](https://www.larousse.fr/dictionnaires/francais/mercenaire/50576) and Spanish [DLE](https://dle.rae.es/mercenario) attest the hired-fighter reading. Both continue Latin mercenarius. Ernout and Meillet (printed p. 400) directly classify it as a derivative of the noun of pay, mercēs with genitive mercēdis. That establishes the immediate formative relationship, not an unconditional derivation from the archived base Italian merce. [Matasović, §4](https://hrcak.srce.hr/en/file/408515#page=7) and [Treccani mercede](https://www.treccani.it/vocabolario/mercede/) support mercēs from merx. The earlier Lewis & Short n28769 instead gives mereo for the pay noun. Preserve the confirmed archival scope, immediate history, and unresolved earliest family connection separately. Do not assign new frequency, change membership, or select a representative.
