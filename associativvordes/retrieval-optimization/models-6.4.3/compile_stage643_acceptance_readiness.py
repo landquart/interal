@@ -110,6 +110,10 @@ def run(w,repo):
     f65=q("french-three-prefix-scope-original-frequencies-receipt.json")
     i65=q("italian-three-prefix-scope-original-frequencies-receipt.json")
     q65=q("three-language-concedere-original-typed-frequencies-receipt.json")
+    p66=q("multilingual-shared-numbered-ancestor-histories-receipt.json")
+    f66=q("french-shared-numbered-histories-original-frequencies-receipt.json")
+    i66=q("italian-shared-numbered-histories-original-frequencies-receipt.json")
+    d66=q("spanish-german-shared-numbered-histories-original-frequencies-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
     old=json.loads((repo/"audit/associative-index-stage-5.5/final-receipt.json").read_text())
@@ -177,6 +181,8 @@ def run(w,repo):
      "BNC_disjoint_lexeme_floors_frequency_only_frontier":b64a["joint_original_positive_POS_lower_bounds"],
      "BNC_disjoint_lexeme_floors_broader_English_replay":b64b["joint_original_positive_POS_lower_bounds"],
      "first_models_from_recent_exact_publisher_prefix_cases":p64["exact_new_prefix_paths"],
+     "recipient_scope_formation_paths_in_five_shared_numbered_ancestor_families":p66["verified_exact_current_recipient_scopes"],
+     "recipient_scope_typed_F_intervals_in_shared_numbered_ancestor_families":f66["verified_original_French_scopes"]+i66["exact_positive_lexical_lanes"]+d66["exact_independent_source_PoS_lanes"],
      "first_models_reopened_through_numbered_ancient_dictionary_ancestor_roles":p65["verified_numbered_ancestor_scopes"],
      "concedere_lineage_confirmed_scope_count_including_one_key_refinement":c65["confirmed_scoped_readings"],
      "scoped_original_frequency_new_sources_in_stage65":sum((e65["joint_original_positive_POS_lower_bounds"],
