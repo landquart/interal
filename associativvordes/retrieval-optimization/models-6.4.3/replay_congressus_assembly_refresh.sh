@@ -42,6 +42,7 @@ python assess_cross_source_model_frontier.py --work .
 python compile_strict_rank_evidence_worklist.py --work .
 python inventory_stage643_exact_remaining_work.py --work .
 python audit_model_index_acceptance_status.py --work . --base "$B" --member "$M" --repo "$(dirname "$P")"
+python verify_actual_frequency_intervals.py --work . --repo "$P"
 python compile_stage643_acceptance_readiness.py --work . --repo "$(dirname "$P")"
 # Prioritize batches whose exact scopes can share one source review. Hints never assign a model.
 python compile_classical_donor_review_batches.py --work . --member "$M"
@@ -51,3 +52,6 @@ if [[ -n "${INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE:-}" ]]; then
     python attach_classical_batch_source_locators.py --work . --native "$INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE"
 fi
 python audit_archival_partition_admissibility_queue.py --work .
+if [[ -n "${INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE:-}" && -n "${INTERAL643_SIGNED_STAGE11_ARCHIVE:-}" ]]; then
+    python prepare_development_registry_extension_rebinds.py --work . --source "$INTERAL643_SIGNED_STAGE11_ARCHIVE" --overlay "$M" --native "$INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE"
+fi

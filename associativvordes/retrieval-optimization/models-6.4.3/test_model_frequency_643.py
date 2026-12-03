@@ -365,7 +365,8 @@ class ModelProof(unittest.TestCase):
             self.assertTrue(q["membership_unchanged"])
             self.assertFalse(q["frequency_transferred"])
             self.assertEqual(integrated[q["archive_id"]]["documented_model"],q["stable_model"])
-            self.assertIsNone(integrated[q["archive_id"]]["frequency_F"])
+            if q["archive_id"].split(":")[-1]!="3568":
+                self.assertIsNone(integrated[q["archive_id"]]["frequency_F"])
         t=json.loads((HERE/"stage643-dent-compounds-whole-group-transition.json").read_text())
         self.assertEqual((t["from_first_formation_blocker_to_frequency_only"],t["newly_finalized_representatives"]),(6,0))
         self.assertEqual(t["before"]["scopes_with_exact_lexical_frequency"],t["after"]["scopes_with_exact_lexical_frequency"])
@@ -408,7 +409,8 @@ class ModelProof(unittest.TestCase):
             self.assertTrue(q["membership_unchanged"])
             self.assertFalse(q["frequency_transferred"])
             self.assertEqual(integrated[q["archive_id"]]["documented_model"],q["stable_model"])
-            self.assertIsNone(integrated[q["archive_id"]]["frequency_F"])
+            if l!="es":
+                self.assertIsNone(integrated[q["archive_id"]]["frequency_F"])
         t=json.loads((HERE/"stage643-sonata-whole-group-transition.json").read_text())
         self.assertEqual((t["from_first_formation_blocker_to_frequency_only"],t["newly_finalized_representatives"]),(6,0))
         self.assertEqual(t["before"]["scopes_with_exact_lexical_frequency"],t["after"]["scopes_with_exact_lexical_frequency"])
@@ -1316,7 +1318,7 @@ class ModelProof(unittest.TestCase):
         q=json.loads((HERE/"stage643-exclusive-outstanding-evidence-receipt.json").read_text())
         r=q["mutually_exclusive_first_blocker_counts"]
         self.assertEqual(sum(r.values()),4362)
-        self.assertEqual((r["earliest_model_documentation_needed"],r["original_lexeme_frequency_unresolved"]),(2869,174))
+        self.assertEqual((r["earliest_model_documentation_needed"],r["original_lexeme_frequency_unresolved"]),(2869,172))
         self.assertTrue(q["counts_descriptive_not_independent_quality_or_final_closure"])
     def test_shared_old_branch_never_treats_comparison_as_the_first_ancestor(self):
         v=json.loads((HERE/"verified-shared-classical-model-paths-receipt.json").read_text())
@@ -1526,7 +1528,7 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(h["documented_first_component_scopes"],13)
         self.assertEqual(h["final_representatives"],0)
         t=json.loads((HERE/"independent-actual-frequency-receipt.json").read_text())
-        self.assertEqual(t["scopes"],1009)
+        self.assertEqual(t["scopes"],1011)
         self.assertEqual(t["mismatches"],0)
         m=json.loads((HERE/"exact-legacy-model-topology-receipt.json").read_text())
         self.assertEqual(m["observed_conflicts"],8)
@@ -1547,7 +1549,7 @@ class ModelProof(unittest.TestCase):
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
         self.assertEqual(r["documentary_model_keys_examined"],968)
-        self.assertEqual(r["positive_floor_groups"],756)
+        self.assertEqual(r["positive_floor_groups"],758)
         self.assertGreaterEqual(r["bounded_out_scope_model_pairs"],151)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
 
@@ -2238,10 +2240,37 @@ class ModelProof(unittest.TestCase):
         self.assertTrue(n["official_release_source_provenances"]["2018"]["mirror_packaging_predates_generation"])
         self.assertFalse(n["used_to_change_approved_frequency"])
 
+    def test_exact_spanish_corpus_bounds_preserve_models_and_exclude_polysemy(self):
+        name="spanish-single-lexical-head-original-corpus-bounds"
+        b=gzip.decompress((HERE/(name+".jsonl.gz")).read_bytes())
+        rec=json.loads((HERE/(name+"-receipt.json")).read_text())
+        self.assertEqual(sha256(b).hexdigest(),rec["output_sha256"])
+        data=list(map(json.loads,b.splitlines()))
+        self.assertEqual(len(data),2)
+        self.assertTrue(all(q["final_representative"] is None for q in data))
+        v=json.loads((HERE/"stage643-es-single-head-frequency-parity.json").read_text())
+        self.assertEqual(v["new_exact_lexical_intervals"],2)
+        self.assertEqual(v["groups_advanced_to_external_competitor_coverage"],2)
+        self.assertEqual(v["specific_senses_assigned_frequency"],0)
+        self.assertEqual(v["before"]["scopes_with_documented_first_component"],v["after"]["scopes_with_documented_first_component"])
+        self.assertEqual(v["before"]["bound_research_model_groups"],v["after"]["bound_research_model_groups"])
+
+    def test_stage11_registry_extension_preserves_authority_boundaries(self):
+        name="stage643-development-registry-extension-rebind-queue"
+        b=gzip.decompress((HERE/(name+".jsonl.gz")).read_bytes())
+        rec=json.loads((HERE/(name+"-receipt.json")).read_text())
+        self.assertEqual(sha256(b).hexdigest(),rec["output_sha256"])
+        self.assertEqual(rec["original_export_last_source_id"],12890)
+        self.assertEqual(rec["compatible_archive_ids_outside_earlier_export"],len(b.splitlines()))
+        self.assertEqual(sum(rec["by_next_source_action"].values()),len(b.splitlines()))
+        self.assertEqual(rec["working_admissions_granted"],0)
+        self.assertFalse(rec["protected_validation_source_rows_read_for_comparison"])
+        self.assertFalse(rec["production_changed"])
+
     def test_current_readiness_separates_archival_replay_from_formal_acceptance(self):
         r=json.loads((HERE/"stage643-current-acceptance-readiness.json").read_text())
         self.assertEqual(r["available_archive_groups_reviewed"],4362)
-        self.assertEqual(r["actual_archival_lexical_F_scopes"],1009)
+        self.assertEqual(r["actual_archival_lexical_F_scopes"],1011)
         self.assertEqual(r["experimentally_scoped_outside_adverbs_separate"],2)
         self.assertEqual(r["experimentally_scoped_outside_lexical_entries_total"],8)
         self.assertEqual(r["globally_certified_representatives"],0)
