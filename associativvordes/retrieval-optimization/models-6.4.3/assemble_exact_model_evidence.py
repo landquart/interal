@@ -106,7 +106,9 @@ def run(work,base,member):
           ("spanish-competitive-historical-models.jsonl.gz","spanish-competitive-historical-models-receipt.json"),
           ("reviewed-reverse-base-formations.jsonl.gz","reviewed-reverse-base-formations-receipt.json"),
           ("reviewed-italian-pronominal-models.jsonl.gz","reviewed-italian-pronominal-models-receipt.json"),
-          ("german-ag-historical-branches.jsonl.gz","german-ag-historical-branches-receipt.json")):
+          ("german-ag-historical-branches.jsonl.gz","german-ag-historical-branches-receipt.json"),
+          ("german-historical-prefix-lanes.jsonl.gz","german-historical-prefix-lanes-receipt.json"),
+          ("spanish-nutritivo-documentary-lane.jsonl.gz","spanish-nutritivo-documentary-lane-receipt.json")):
         historic_raw=gzip.decompress((work/historic_name).read_bytes())
         historic_receipt=json.loads((work/historic_receipt_name).read_text())
         if sha256(historic_raw).hexdigest()!=historic_receipt["output_sha256"]:

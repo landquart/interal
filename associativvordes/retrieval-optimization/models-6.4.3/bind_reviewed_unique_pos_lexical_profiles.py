@@ -51,6 +51,7 @@ FR={
  "9573":("pugnacité","NOUN","NOM","The whole ordinary noun, not only its physical-combat or figurative reading."),
 }
 ES={
+ "8376":("nutritivo","AJ","The ordinary adjective under the RAE head and the independently attested DiCCA-XV historical derivative."),
  "12387":("valioso","AJ","Use the ordinary adjective only, with historical nominal pivot valía separately documented."),
  "700":("auditorio","N","The ordinary noun under auditorio 1. RAE has a distinct adjective homograph, not aggregated into the nominal count."),
  "12395":("evaluar","V","The ordinary infinitive of the lexical verb, with its earlier donor route separately verified."),
@@ -87,6 +88,16 @@ IT={
  "12402":("validità","The single feminine noun includes physical and legal senses."),
 }
 DE={
+ "1021":("Advent","Advent","noun","The exact ordinary calendrical noun; do not assign the total to an individual church usage."),
+ "12687":("Advokat","Advokat","noun","The ordinary lawyer/advocate noun; its figurative meanings are not allotted distinct incidences."),
+ "2732":("Akklamation","Akklamation","noun","The ordinary noun for acclamation, including its established institutional usage."),
+ "3208":("Akkretion","Akkretion","noun","The exact tagged German noun for accretion, not a separate derivation for one subfield."),
+ "4959":("Aggression","Aggression","noun","The ordinary noun from the Latin action nominalization."),
+ "9715":("Akquisition","Akquisition","noun","The ordinary uptake or acquisition noun, retaining specialized senses."),
+ "12246":("Attribut","Attribut","noun","The ordinary feature noun; the grammatical reading is a specialized use within the one head."),
+ "11773":("Abstinenz","Abstinenz","noun","Ordinary noun for abstention; no personal or ambiguous non-noun readings."),
+ "10838":("absolut","absolut_Adjektiv","adj","Standalone German adjective only, not the separately catalogued adverb."),
+ "10839":("Absolution","Absolution","noun","Ordinary absolution noun, with its conventional ecclesiastical reading retained."),
  "1561":("Aktion","Aktion","noun","One current ordinary action noun. No separate semantic frequencies or historical spelling identity inferred."),
  "1562":("Akteur","Akteur","noun","The ordinary person noun. Performing in a play and participating in an event are not separate corpus senses."),
  "1566":("Reaktion","Reaktion","noun","Ordinary noun for a response, with chemical and historical extensions retained in the entry."),

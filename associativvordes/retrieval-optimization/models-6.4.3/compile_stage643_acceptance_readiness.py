@@ -19,6 +19,8 @@ def run(w,repo):
     st=q("stanza-es-contributors-full-june2026-all-receipt.json")
     valor=q("valor-original-subtitle-noun-floor-2018-receipt.json")
     de=q("german-ag-historical-branches-receipt.json")
+    de_prefix=q("german-historical-prefix-lanes-receipt.json")
+    es_hist=q("spanish-nutritivo-documentary-lane-receipt.json")
     h=q("hermit-lookup-final-filter-provenance-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
@@ -56,6 +58,8 @@ def run(w,repo):
      "independent_numeric_mismatches":calc["mismatches"],
      "adjacent_spanish_subtitle_floor_strictly_orders_observed_challenger":valor["strictly_dominates_verified_external_scope"],
      "german_ag_exact_historical_routes":de["proven_exact_lexical_routes"],
+     "german_other_historical_prefix_scopes":de_prefix["documented_scopes"],
+     "new_spanish_historical_nutritivo_scope":es_hist["proven_scopes"],
      "production_changed":False,"globally_certified_representatives":audit["globally_certified_representatives"],
      "formal_acceptance":{
        "archive_retention":audit["scope_retention_audit"],

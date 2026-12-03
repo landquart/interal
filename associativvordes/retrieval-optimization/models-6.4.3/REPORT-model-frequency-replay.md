@@ -818,3 +818,22 @@ do not establish corpus counts. Separately, all seven exact
 case-sensitive dlexDB noun bins reproduce the original lemma total.
 No named membership was removed or added; neither new model keys
 nor narrowed lexical frequencies assert overall pool completeness.
+
+### Donor prefix cross-check across ten German roots; Spanish *nutritivo*
+
+Eleven exact documentary German scopes use independent historical *ad-*
+or *ab-* before later lexical transformations. The re-analysis stores
+the exact Lewis & Short donor head and archive-record digest, the
+printed allomorph and a current German historical source. The older
+prefix survives the later participial or nominal formation; *absolut*
+and *Absolution* are one German root-model branch. *Attraktion* has
+a separately documented grammatical homograph. Its shared noun
+frequency was not allocated to the attraction reading without a
+conservative source trace.
+
+The University of Barcelona's [DiCCA-XV](https://stel.ub.edu/diccaxv/listings/NeologismsIndex/page%3A232/myLanguage%3Aes)
+explicitly traces the Spanish adjective *nutritivo* to *nutrir* and
+distinguishes it from independently borrowed *nutrimento*. The
+original CORPES adjective row allows a separate current lexical
+frequency bound. This resolves the former documentary hold for
+*nutritivo*, not the parallel alternative for French *tendon*.
