@@ -196,10 +196,10 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(h["documented_first_component_scopes"],13)
         self.assertEqual(h["final_representatives"],0)
         t=json.loads((HERE/"independent-actual-frequency-receipt.json").read_text())
-        self.assertEqual(t["scopes"],63)
+        self.assertEqual(t["scopes"],67)
         self.assertEqual(t["mismatches"],0)
         m=json.loads((HERE/"exact-legacy-model-topology-receipt.json").read_text())
-        self.assertEqual(m["observed_conflicts"],7)
+        self.assertEqual(m["observed_conflicts"],8)
         legacy=map(json.loads,gzip.decompress((HERE/"exact-legacy-model-topology-checks.jsonl.gz").read_bytes()).splitlines())
         case=next(x for x in legacy if {q["word"] for q in x["exact_scopes"]}=={"animation","animator"})
         self.assertEqual({x["word"] for x in case["exact_scopes"]},{"animation","animator"})
@@ -216,9 +216,9 @@ class ModelProof(unittest.TestCase):
         r=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
-        self.assertEqual(r["documentary_model_keys_examined"],95)
-        self.assertEqual(r["positive_floor_groups"],38)
-        self.assertEqual(r["bounded_out_scope_model_pairs"],72)
+        self.assertEqual(r["documentary_model_keys_examined"],96)
+        self.assertEqual(r["positive_floor_groups"],39)
+        self.assertEqual(r["bounded_out_scope_model_pairs"],104)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
 
     def test_original_dictionary_and_serial_derivation_non_regression(self):
@@ -253,8 +253,8 @@ class ModelProof(unittest.TestCase):
         raw=gzip.decompress((HERE/"reconciled-positive-POS-scope-ceilings.jsonl.gz").read_bytes())
         r=json.loads((HERE/"reconciled-positive-POS-scope-ceilings-receipt.json").read_text())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
-        self.assertEqual(r["strict_weighted_F_upper_reductions"],308)
-        self.assertEqual(r["independently_verified_POS_F_bounds"],338)
+        self.assertEqual(r["strict_weighted_F_upper_reductions"],491)
+        self.assertEqual(r["independently_verified_POS_F_bounds"],524)
         self.assertTrue(all(not x["standalone_lexeme_frequency_lower_proven"] and not x["sense_frequency_asserted"] for x in map(json.loads,raw.splitlines())))
 
     def test_reviewed_lexemes_earn_positive_model_competition_floors(self):
@@ -262,10 +262,10 @@ class ModelProof(unittest.TestCase):
         raw=gzip.decompress((HERE/"reviewed-typed-exact-lexeme-frequency-profiles.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
         rows=list(map(json.loads,raw.splitlines()))
-        self.assertEqual(len(rows),43)
-        self.assertEqual(r["corpus_scope_by_language"],{"fr":26,"es":11,"de":6})
+        self.assertEqual(len(rows),47)
+        self.assertEqual(r["corpus_scope_by_language"],{"fr":26,"es":15,"de":6})
         self.assertTrue(all(x["F"][0]>0 and x["scope_score_is_not_sense_frequency"] and x["representative"] is None for x in rows))
-        self.assertEqual(sum(r["individual_source_attestations"].values()),67)
+        self.assertEqual(sum(r["individual_source_attestations"].values()),84)
         self.assertEqual(next(x for x in rows if x["word"]=="vocal" and x["language"]=="es")["language"],"es")
 
     def test_bounded_index_subtitle_and_sanitas_candidate_audits(self):
@@ -317,6 +317,26 @@ class ModelProof(unittest.TestCase):
         raw=gzip.decompress((HERE/"held-localized-direct-native-formations.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),x["hold_sha256"])
         self.assertEqual({x["word"] for x in map(json.loads,raw.splitlines())},{"tendon","nutritivo"})
+
+    def test_corpes_original_positive_POS_and_spanish_model_competition(self):
+        s=json.loads((HERE/"corpes-original-lemma-pos-receipt.json").read_text())
+        self.assertEqual(s["approved_exact_spelling_sum_reconciliations"],101435)
+        self.assertEqual(s["unreconciled_approved_spellings_count"],24)
+        raw=gzip.decompress((HERE/"corpes-original-lemma-pos-scopes.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),s["pos_scope_sha256"])
+        w={a["archive_id"]:a for a in map(json.loads,raw.splitlines())}
+        self.assertEqual(w["8375"]["grammatical_code"],"A")
+        self.assertEqual(w["8375"]["positive_lemma_POS_ipm"],"0.266148")
+        self.assertEqual(w["700"]["grammatical_code"],"N")
+        r=json.loads((HERE/"spanish-competitive-historical-models-receipt.json").read_text())
+        self.assertEqual(r["model_scopes"],3)
+        q=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
+        self.assertEqual(q["additional_POS_bounded_out_pairs"],1)
+        f=gzip.decompress((HERE/"integrated-documented-formation-groups.jsonl.gz").read_bytes())
+        a={x["model"]:x for x in map(json.loads,f.splitlines())}
+        self.assertEqual(a["stage643:model:aud:es:latin-pivot:auditor"]["possible_lexemes"],
+                         ["et11:lexeme:700","et11:lexeme:704"])
+        self.assertIsNone(a["stage643:model:aud:es:latin-pivot:auditor"]["representative_lexeme"])
 
 if __name__=="__main__":
     unittest.main()

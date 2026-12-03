@@ -9,6 +9,8 @@ from review_frequency_model_frontier import recalc
 from recover_dlex_tagged_lemma_frequency import SID
 
 COLLECTIONS=(
+ ("corpes-original-lemma-pos-scopes.jsonl.gz","corpes-original-lemma-pos-receipt.json","pos_scope_sha256",
+  "source_status","reconciled_labeled_lemma_POS","approved_source_id","positive_lemma_POS_ipm","word"),
  ("corpus-pos-observations.jsonl.gz","corpus-pos-recovery-receipt.json","scope_pos_observations_sha",
   "source_status","narrower_pos_stratum_without_lexeme_identity","approved_source_id","measured_stratum_ipm","word"),
  ("lexique-book-pos-scope-observations.jsonl.gz","lexique-book-pos-receipt.json","_from_receipt",

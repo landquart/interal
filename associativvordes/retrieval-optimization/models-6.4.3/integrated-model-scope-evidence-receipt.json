@@ -1,8 +1,13 @@
 {
   "archived_model_pools": 4362,
   "archives": 13240,
-  "bound_research_model_groups": 95,
-  "documentary_models_across_multiple_previous_archive_pools": {},
+  "bound_research_model_groups": 96,
+  "documentary_models_across_multiple_previous_archive_pools": {
+    "stage643:model:aud:es:latin-pivot:auditor": [
+      "et11:model:8d3c750bf895dcb58a4cf9cb5aba8c1d0e95a48861b9fc286d83de67926eb342",
+      "et11:model:a38871110516c76a6f9e58fa7819c46d2c435be07418de332da4e13b07c89844"
+    ]
+  },
   "final_representatives": 0,
   "historical_archive_pools_with_distinct_proven_first_models": {
     "et11:model:136a3c32154788b56370871b79e47d2c13819ab25ea03c30302925d146e5b073": [
@@ -12,6 +17,10 @@
     "et11:model:1572603321b3d80f52d64e26fbe86de5f93c5dfe3c4c02ce850ef106b3f67c16": [
       "stage643:model:form:en:latin-pivot:formalis",
       "stage643:model:form:en:prefix:negative:in"
+    ],
+    "et11:model:34c2a5738ecbd6f39273663e43d5244aaeb374d8f89f18c1e0e4875e315dd0db": [
+      "stage643:model:val:es:latin-pivot:ualor",
+      "stage643:model:val:es:prefix:historical-evaluation:e"
     ],
     "et11:model:3995e0c7b68dca2272aa5cce70aa9039354fc663ebc04532e189c0bf3fb0fc66": [
       "stage643:model:mor:fr:latin-pivot:mortalis",
@@ -30,10 +39,10 @@
       "stage643:model:flex:en:prefix:negative:in"
     ]
   },
-  "pool_sha256": "53c87ca111dcdbf330be952944127993fca1daba457812235a71ba3e35ca1036",
+  "pool_sha256": "c504b9781606f60d76daf8e1a08633e687d46a74b0d7c5475e8eb65ebb34dbe5",
   "production_changed": false,
-  "research_sha256": "257ef9ec64c0b9a5af0a9b621ad87b110356f84a681f5dc18e85a4be16d48d66",
-  "reviewed_bindings_sha256": "aa7a2f4face9d2a67ab5ec01865ed73cde73b5b61beb7132e42d31e047e0ae72",
+  "research_sha256": "cfff82c41640eb565f09693eef26798595f57c0bf055292c10b8f019412a4a8d",
+  "reviewed_bindings_sha256": "a293305d094ca9ffdcae790d747dba8e10bb588364daec552e7de82eacaaee8d",
   "scope_authority_counts": {
     "exact_confirmed_archive_scope": 7117,
     "no_working_admissibility_claim": 6020,
@@ -42,8 +51,8 @@
     "prior_owner_excluded_or_transferred": 15,
     "prior_owner_working_scope": 82
   },
-  "scope_sha256": "20fbd05ce63b0a16f40363d684685b257e621ee043a9b153b5fb1fa3fbf7e3d8",
+  "scope_sha256": "df046542d59456a829c7c791392d58cd1ddd1c2d1c9908ade5149da17a9867e3",
   "scopes_with_conflicting_components": 0,
-  "scopes_with_documented_first_component": 150,
-  "scopes_with_exact_lexical_frequency": 63
+  "scopes_with_documented_first_component": 153,
+  "scopes_with_exact_lexical_frequency": 67
 }

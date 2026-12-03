@@ -355,3 +355,31 @@ There are now 150 first-formation scope proofs and 95 research model
 keys. Five of the six newly proven candidates have separately reconciled
 typed lexical corpus data (63 total lexical intervals, 64 independently
 recomputed actual observation lanes, 38 positive-model floors).
+
+### Original CORPES POS evidence and Spanish model boundaries
+
+The [official alphabetical CORPES lexical frequency source](https://www.rae.es/corpes/assets/rae/files/corpes/diccionario_frecuencias_corpes_alfa.tsv)
+is recovered in its exact current published archive. The literal sum of the
+grammatical-category rows reproduces 101,435 of the 101,459 approved lookup
+amounts; 24 unreconciled spellings were not transferred. Positive labeled
+strata reconcile for 1,260 exact archived cases. For [nutriente](https://dle.rae.es/nutriente)
+the original adjective stratum is 0.266148 IPM, rather than the combined
+spelling amount 19.059449. The additional partial-of-speech observations
+tighten the independently verified weighted upper bound for 491 archive
+scopes total across all available typed corpora. The number is a bound
+narrowing, not a sense-level occurrence count.
+
+The approved noun [auditorio](https://dle.rae.es/auditorio) continues the
+Latin agent branch via the substantivization of `auditorius`, not the
+action branch `audición`. In the currently observed agent subpool,
+`auditor` is dominated; both `auditorio` and `auditoría` remain viable
+because their F intervals intersect. By contrast, the French ancestor of
+[evaluar](https://dle.rae.es/evaluar) has a [historically independent é-](https://www.cnrtl.fr/etymologie/%C3%A9valuer)
+on `value`. Both `evaluar` and `evaluación` are removed from the observed
+unprefixed `valor` model comparison, not from the family.
+
+The audit now preserves 153 documented first-formation scopes, 96 explicit
+research model keys, 67 scoped lexical F intervals and 68 independently
+recomputed observation lanes. There are 104 strict archive ceiling
+comparisons and one additional exclusion from the POS-narrowed ceiling;
+the global candidate acceptance gate remains open.

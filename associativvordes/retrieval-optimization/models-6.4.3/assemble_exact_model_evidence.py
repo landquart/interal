@@ -102,7 +102,8 @@ def run(work,base,member):
           ("certified-classical-first-formations.jsonl.gz","certified-classical-first-formations-receipt.json"),
           ("localized-classical-first-formations.jsonl.gz","localized-classical-first-formations-receipt.json"),
           ("romance-classical-first-formations.jsonl.gz","romance-classical-first-formations-receipt.json"),
-          ("reviewed-localized-direct-native-formations.jsonl.gz","reviewed-localized-direct-native-formations-receipt.json")):
+          ("reviewed-localized-direct-native-formations.jsonl.gz","reviewed-localized-direct-native-formations-receipt.json"),
+          ("spanish-competitive-historical-models.jsonl.gz","spanish-competitive-historical-models-receipt.json")):
         historic_raw=gzip.decompress((work/historic_name).read_bytes())
         historic_receipt=json.loads((work/historic_receipt_name).read_text())
         if sha256(historic_raw).hexdigest()!=historic_receipt["output_sha256"]:

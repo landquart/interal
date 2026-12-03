@@ -1,10 +1,10 @@
 {
   "approved_spelling_aggregate_changes": 0,
   "automatically_set_representatives": 0,
-  "independently_verified_POS_F_bounds": 338,
-  "output_sha256": "330edd7f2639b7fe86b92bd31fd728de81a5b0733caf1fbd341f14816cb385e1",
+  "independently_verified_POS_F_bounds": 524,
+  "output_sha256": "afcad3988bcd8169972e3f6c5405fb3f28fba14492295076e1e294c1d7160ca4",
   "production_changed": false,
-  "reconciled_positive_POS_scope_records": 338,
+  "reconciled_positive_POS_scope_records": 524,
   "source_and_effect_counts": [
     [
       "de",
@@ -29,7 +29,22 @@
     [
       "es",
       "weighted_F_ceiling_narrowed",
-      68
+      251
+    ],
+    [
+      "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "does_not_strictly_narrow_approved_lexeme_ceiling",
+      997
+    ],
+    [
+      "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "positive_reconciled_POS_upper_only",
+      252
+    ],
+    [
+      "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "unresolved_raw_spelling_variants_retained",
+      11
     ],
     [
       "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
@@ -82,5 +97,5 @@
       10
     ]
   ],
-  "strict_weighted_F_upper_reductions": 308
+  "strict_weighted_F_upper_reductions": 491
 }

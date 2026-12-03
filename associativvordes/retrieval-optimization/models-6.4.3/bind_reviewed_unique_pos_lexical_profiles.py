@@ -43,6 +43,10 @@ FR={
  "9573":("pugnacité","NOUN","NOM","The whole ordinary noun, not only its physical-combat or figurative reading."),
 }
 ES={
+ "700":("auditorio","N","The ordinary noun under auditorio 1. RAE has a distinct adjective homograph, not aggregated into the nominal count."),
+ "12395":("evaluar","V","The ordinary infinitive of the lexical verb, with its earlier donor route separately verified."),
+ "12396":("evaluación","N","The ordinary event noun from evaluar; frequency covers the lexical entry, not one test context."),
+ "12715":("vocalista","N","The ordinary noun for the singer; do not import the separate adjective vocal."),
  "8375":("nutriente","AJ","The ordinary lexical adjective in the tagged lane, not the specialized noun uses."),
  "10234":("sanitario","AJ","The ordinary adjective relating to health, with independently tagged nouns outside this scope."),
  "12386":("valor","N","The ordinary common noun; worth, intensity and bravery are related dictionary senses."),
@@ -76,6 +80,7 @@ def run(work,base,repo):
     shared={(r["language"],r["archive_id"]):r for r in dat(work,"corpus-pos-observations.jsonl.gz")}
     books={r["archive_id"]:r for r in dat(work,"lexique-book-pos-scope-observations.jsonl.gz")}
     german={r["archive_id"]:r for r in dat(work,"dlex-v2/dlex-tagged-lemma-pos-scopes.jsonl.gz")}
+    corpes={r["archive_id"]:r for r in dat(work,"corpes-original-lemma-pos-scopes.jsonl.gz")}
     out=[];methods=Counter()
     for l,rows in (("fr",FR),("es",ES),("de",DE)):
         for i,v in sorted(rows.items()):
@@ -100,7 +105,15 @@ def run(work,base,repo):
                     if i=="929":primary="https://www.dictionnaire-academie.fr/article/A9I0275"
                     if i=="923":primary="https://www.dictionnaire-academie.fr/article/A9I0276"
                     if i=="3157":primary="https://www.cnrtl.fr/definition/cr%C3%A9dible"
-                else:primary="https://dle.rae.es/"+quote(w)
+                else:
+                    primary="https://dle.rae.es/"+quote(w)
+                    cp=corpes[i]
+                    if (cp["word"],cp["lexeme_id"],cp["sense_id"])!=(w,r["lexeme"],r["sense"]):
+                        raise ValueError("CORPES tag belongs to a different lexical entry")
+                    if cp["source_status"]=="reconciled_labeled_lemma_POS":
+                        expected={"AJ":"A","N":"N","V":"V","ADV":"R"}[p]
+                        if cp["grammatical_code"]!=expected:raise ValueError("CORPES adjective/noun crossed")
+                        exact[cp["approved_source_id"]]=(float(cp["positive_lemma_POS_ipm"]),cp["exact_POS_loci"],True)
             else:
                 q=german[i]
                 if q["requested_pos"]!=v[2] or q["condition"] not in {"verified_exact_case_lemma_all_counts_in_requested_pos","verified_exact_case_with_narrower_requested_pos"}:
