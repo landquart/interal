@@ -1010,3 +1010,24 @@ Morph-it. The source counts are 891 and 1,149, yielding 4.786580
 and 4.758865 IPM. The directly observed web spelling continues as an
 upper bound only and was not reallocated. At this checkpoint *processo*,
 *modello* and *nazionale* remain held for the distinct forms/heads.
+
+
+### Full exact TLFi lookup coverage and Italian context allocation
+
+The French open-public archive route reaches 997 word/POS page keys.
+920 yield one exact history, 60 lack a unique history, and 17 public
+routes did not respond. 221 of the exact histories provide native/base
+or independently linked Latin cues for further analysis. Three French
+native base-and-suffix cases now bind unambiguously: *portage*,
+*ferreux* and *ferrite*. The competing histories of *format* and
+*tendon* remain separate; the first visible suffix statement is not
+enough when the article explicitly retains a different historical path.
+
+All 55,829 original Italian 2018 first-film XML routes were replayed
+with checksums; all 18 independent spelling controls matched. Only
+case-preserved adjacent grammatical contexts inside the original
+token sequence were accepted, and only if their forms enter the
+approved lookup preimage. Those confirm lower bounds from 479 plural
+*processi* noun contexts, 668 plural *modelli* noun contexts, and 768
+*postnominal adjective* contexts for *nazionale/nazionali*. The
+homographic alternate usages are not assigned a lexical total.

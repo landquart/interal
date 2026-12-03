@@ -10,7 +10,7 @@ from reopen_classical_model_chains import read_classical,latin
 
 NATIVE=re.compile(r"\b(?:dér\.|dérivé(?:e)?|formé(?:e)?)\s+(?:de\s+|du\s+|d['’])([a-zà-ÿœæ'-]+)(?:[\s*\d]*)[;,]\s*(?:suff\.|suffixe)\s+(\(?-?[a-zà-ÿœæ]+\)?[a-zà-ÿœæ]+)",re.I)
 LATION=re.compile(r"\b(?:empr\.|emprunté(?:e)?)\s+(?:au|à\s+la|du)\s+(?:bas\s+|class\.?\s+|tardif\s+|médiév\.?\s+)?lat(?:in)?\.?\s+(?:class\.?\s+|tardif\s+|médiév\.?\s+)?([a-zāēīōūăĕĭŏŭ-]+)",re.I)
-AMB=re.compile(r"\b(?:peut-être|probablement|semble|hypothèse|aussi\s+possible|peut\s+aussi)\b",re.I)
+AMB=re.compile(r"\b(?:peut-être|probablement|semble|hypothèse|soit|plutôt|aussi\s+possible|peut\s+aussi)\b",re.I)
 def norm(s):return unicodedata.normalize("NFC",s.strip()).casefold()
 def run(w,cache,lewis,tag):
     if tag and not re.fullmatch(r"[a-z0-9_-]+",tag):raise ValueError("bad stored suffix")

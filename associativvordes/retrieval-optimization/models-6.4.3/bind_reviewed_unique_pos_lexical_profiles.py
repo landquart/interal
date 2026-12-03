@@ -15,6 +15,9 @@ from review_frequency_model_frontier import recalc
 from recover_dlex_tagged_lemma_frequency import SID
 
 FR={
+ "9266":("portage","NOUN","NOM","Ordinary lexical carrying noun; different modern applications remain senses, not separate occurrence totals."),
+ "4122":("ferreux","ADJ","ADJ","The current exact adjective; nouns and separately lexicalized forms are not counted."),
+ "4124":("ferrite","NOUN","NOM","The current iron-related noun; unrelated spellings and unreconciled book records are not allocated."),
  "11882":("attention","NOUN","NOM","The ordinary attention noun is separate from any independently tagged interjection."),
  "9182":("disposition","NOUN","NOM","The current arrangement noun with unseparated standard extensions."),
  "11302":("structure","NOUN","NOM","The ordinary noun for a structure; current usages are not allocated to individual meanings."),
