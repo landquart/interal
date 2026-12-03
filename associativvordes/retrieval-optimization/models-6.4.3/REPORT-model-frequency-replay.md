@@ -592,3 +592,38 @@ confirmed as the full original lemma preimage, F could be bounded by
 impute a neutral zero to *sanitariser*, whose spelling is absent from
 this exact observed ledger. This is a sensitivity estimate, not an
 accepted frequency transfer or a certified choice.
+
+### Exact original conversion releases; two outside challengers ruled out
+
+Recovered the historical subtitle lookup package and its source converter.
+The independent replay rebuilds all five original pre-filter tables
+byte for byte (two Spanish, two Italian, one French), then reconciles the
+frozen post-filter named records rather than treating the transformation
+as identity for every row. Stanza 1.12.2, the public version available at
+the June 2026 conversion date, independently reproduces the entire
+Spanish SLR21 approved output byte for byte (64,322 entries; SHA256
+`dadd74f3d1f788a594ba92d304445f1ee0ddec1b04f0cdd882f4cdda7afa95e2`).
+The 101,981 source contributor assignments are reproducible; the
+isolated-word POS predictions still are not real token-level tagging.
+
+This closes two concrete outside **comparisons**, without asserting a
+closed candidate inventory or granting memberships:
+
+- Spanish *audicionar* has F at most 17.864 versus *audición* at least
+  19.117 in the observed source competition. The original regular
+  spelling envelope retains ambiguous plurals and clitics. CORPES has a
+  verified verb record; LIFCACH labels its matching spelling a noun,
+  so the latter is not counted as positive verb frequency.
+- Italian *radioaudizione* has F at most 0.800 versus *audizione*
+  at least 30.720. Both complete original subtitle releases were
+  independently replayed through the historical lookup and definitively
+  lack candidate wordforms; the relevant web spelling is 0.095559 IPM.
+  This is a proved source-specific absence, not a default missing-value
+  zero or a claim that Italian speakers never use the word.
+
+The cross-source working result therefore has two archive-unique
+leaders whose **observed** outside challenger is strictly weaker,
+two archive-unique leaders with still-open challengers, and 103 model
+rows with unresolved or multiple archival candidates. No globally
+complete model pool or representative is certified; production remains
+unchanged.

@@ -68,6 +68,9 @@ def run(work):
     for row in extra:
         if row.get("word")=="valorar":focus["valorar"]=True
     if not focus:raise ValueError("current finite Spanish re-search missing candidate")
+    certified=get(work,"verified-external-competitor-source-bounds-receipt.json")
+    ceilings={(x["model"],norm(x["word"])):x for x in
+              read(work,"verified-external-competitor-source-bounds.jsonl.gz",certified["output_sha256"])}
     output=[];n=Counter()
     for row in a:
         k=row["model"];floor=row["verified_positive_F_floor"]; known=row["frontier_candidates_by_reason"]
@@ -79,8 +82,14 @@ def run(work):
             # If there are multiple documentary roles, avoid constraining the unbound
             # ones with one lexeme. The most permissive recorded bound wins.
             hi=max(q["bound"][1] for q in options)
+            checked=ceilings.get((k,w))
+            if checked:
+                if checked["incumbent_floor"]!=floor or checked["F"][1]>=floor or checked["F"][1]>hi:
+                    raise ValueError("named source ceiling must be a tighter strict bound for the exact same scope")
+            active=checked["F"][1] if checked else hi
             other.append(dict(key=w,observations=options,highest_observed_ceiling=hi,
-                              can_overtake_current_floor=hi>=floor))
+                              exact_source_consolidated_F=checked["F"] if checked else None,
+                              can_overtake_current_floor=active>=floor))
         unseen=any(x["can_overtake_current_floor"] for x in other)
         state=("archive_unique_external_competitor_open" if prior and unseen else
                "archive_unique_finite_outside_clear_global_inventory_open" if prior else

@@ -456,12 +456,16 @@ class ModelProof(unittest.TestCase):
         b=gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes())
         self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
         self.assertEqual(a["models_screened"],107)
-        self.assertEqual(a["state_counts"]["archive_unique_external_competitor_open"],4)
+        self.assertEqual(a["state_counts"]["archive_unique_external_competitor_open"],2)
+        self.assertEqual(a["state_counts"]["archive_unique_finite_outside_clear_global_inventory_open"],2)
         p={x["model"]:x for x in map(json.loads,b.splitlines())}
         def cand(k):
             return {x["key"] for x in p[k]["observed_outside_candidates"] if x["can_overtake_current_floor"]}
-        self.assertIn("audicionar",cand("stage643:model:aud:es:latin-pivot:auditio"))
-        self.assertEqual(cand("stage643:model:aud:it:latin-pivot:auditio"),{"radioaudizione"})
+        for l,w in (("es","audicionar"),("it","radioaudizione")):
+            k=f"stage643:model:aud:{l}:latin-pivot:auditio"
+            self.assertNotIn(w,cand(k))
+            q=next(x for x in p[k]["observed_outside_candidates"] if x["key"]==w)
+            self.assertLess(q["exact_source_consolidated_F"][1],p[k]["verified_floor"])
         self.assertIn("sanité",cand("stage643:model:san:fr:latin-pivot:sanitas"))
         self.assertIn("valorar",cand("stage643:model:val:es:latin-pivot:ualor"))
         self.assertTrue(all(not x["global_candidate_inventory_closed"] and x["final_representative"] is None for x in p.values()))
@@ -512,6 +516,19 @@ class ModelProof(unittest.TestCase):
         q={x["word"]:x for x in map(json.loads,r.splitlines())}
         self.assertLess(q["sanité"]["original_spelling_conditioned_hypothetical_F"][1],q["sanité"]["initial_archive_incumbent_lower"])
         self.assertTrue(all(not x["firm_candidate_exclusion"] and not x["actual_zero_imputed"] for x in q.values()))
+
+    def test_historical_hermit_and_June_stanza_source_reproduction(self):
+        h=json.loads((HERE/"hermit-lookup-final-filter-provenance-receipt.json").read_text())
+        p=gzip.decompress((HERE/"hermit-lookup-final-filter-provenance.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(p).hexdigest(),h["output_sha256"])
+        self.assertEqual(h["exact_intermediate_sources"],5)
+        self.assertTrue(all(x["byte_identical_uncleaned"] for x in map(json.loads,p.splitlines())))
+        s=json.loads((HERE/"stanza-es-contributors-full-june2026-all-receipt.json").read_text())
+        self.assertTrue(s["byte_identical_to_locked_approved_file"])
+        self.assertEqual(s["approved_spelling_lemma_rows_replayed_exactly"],64322)
+        self.assertEqual(s["all_wordform_contributor_rows"],101981)
+        r=gzip.decompress((HERE/"stanza-es-contributors-full-june2026-all.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(r).hexdigest(),s["wordform_map_sha256"])
 
 if __name__=="__main__":
     unittest.main()
