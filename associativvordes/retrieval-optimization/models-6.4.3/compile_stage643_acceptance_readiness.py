@@ -123,6 +123,15 @@ def run(w,repo):
     p68=q("scrib-explicit-prefix-recipient-histories-receipt.json")
     ca68=q("stage643-pinned-adjacency-cache-parity-receipt.json")
     cd68=q("stage643-direct-adjacency-cache-parity-receipt.json")
+    owner74=q("owner-exact-model-decisions-20261203-receipt.json")
+    key74=q("abstineo-exact-local-allomorph-consolidation-receipt.json")
+    fr74=q("french-owner-exact-model-decisions-20261203-formations-original-frequencies-receipt.json")
+    en74=q("bnc-document-owner-exact-model-decisions-20261203-formations-lexical-floors-plus-disjoint-witnesses-receipt.json")
+    name73="independent-primary-paraphrase-recoveries"
+    s73=q(name73+"-receipt.json")
+    f73=q("french-"+name73+"-original-frequencies-receipt.json")
+    i73=q("italian-"+name73+"-original-frequencies-receipt.json")
+    g73=q("spanish-german-"+name73+"-original-frequencies-receipt.json")
     name72="latin-numbered-and-independent-lexical-branch-cohorts"
     s72=q(name72+"-receipt.json")
     f72=q("french-"+name72+"-original-frequencies-receipt.json")
@@ -237,6 +246,16 @@ def run(w,repo):
      "original_lexical_frequency_intervals_for_historical_cohorts":sum((
          f72["verified_original_French_scopes"],i72["exact_positive_lexical_lanes"],
          g72["exact_independent_source_PoS_lanes"],e72["joint_original_positive_POS_lower_bounds"])),
+     "exact_independently_confirmed_archival_semantic_paraphrases":s73["exact_editorial_semantic_rebindings"],
+     "original_lexical_F_intervals_after_exact_paraphrase_checks":sum((
+         f73["verified_original_French_scopes"],i73["exact_positive_lexical_lanes"],
+         g73["exact_independent_source_PoS_lanes"])),
+     "owner_exact_model_choices_in_stage643_applied":owner74["owner_formation_decisions"],
+     "owner_scoped_non_admissible_candidates_not_competing":f["exact_owner_exclusions_on_candidate_model_readings_consumed"],
+     "word_lexemes_with_original_F_for_latest_owner_model_choices":fr74["verified_original_French_scopes"]+en74["joint_original_positive_POS_lower_bounds"],
+     "retained_exact_abstineo_allomorph_metadata_reconciliations":key74["exact_local_metadata_reconciliations"],
+     "exact_anatomical_lexeme_excluded_from_derivative_rank":owner74["derivative_rank_only_exclusions"],
+     "anatomical_french_tendon_formative_route_still_open":owner74["documented_unresolved_historical_route_without_representative_permission"]["scope"]=="et11:membership:11876",
      "earlier_committed_exact_lexical_F_intervals_preserved_or_refined":nr69["independently_classified_accounting"]["prior_F_preserved_or_tightened"],
      "touch_lineage_scoped_original_corpus_F":sum((f67["verified_original_French_scopes"],i67["exact_positive_lexical_lanes"],
         d67["exact_independent_source_PoS_lanes"],r67["positive_exact_lexical_F_scopes"],b67["joint_original_positive_POS_lower_bounds"])),

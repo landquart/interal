@@ -7,7 +7,7 @@ from pathlib import Path
 from inventory_model_frequency_scopes import dump
 from scan_all_documented_model_neighbors import norm
 
-CLEAR={"locked_negative_kept_out_of_rank","base_not_a_contender","proven_other_first_model",
+CLEAR={"locked_negative_kept_out_of_rank","owner_exact_archived_reading_not_a_derivative_contender","base_not_a_contender","proven_other_first_model",
        "ceiling_strictly_below_verified_frequency_floor","reconciled_POS_ceiling_strictly_below_verified_frequency_floor"}
 def read(work,file,check):
     b=gzip.decompress((work/file).read_bytes())
@@ -187,6 +187,17 @@ def run(work):
             outside[z["model"]][norm(z["word"])].append(dict(word=z["word"],POS=z["POS"],
                 bound=z["spelling_bound_only"],lane="historical_publisher_same_branch_modern_role_unknown",
                 recorded=z["record_sources"],proof_scope=z["status"]))
+    owner_exclusions={}
+    ex="owner-exact-model-decisions-20261203"
+    if (work/(ex+"-receipt.json")).exists():
+        o=get(work,ex+"-receipt.json")
+        for r in read(work,ex+"-exclusions.jsonl.gz",o["exclusion_output_sha256"]):
+            typed=(r["model"],r["word"],r["POS"])
+            if (typed in owner_exclusions or r["decision"]!="excluded_as_non_admissible_historical_form_only_in_strig_family"
+                or not r["inherited_etymological_connection_not_denied"] or r["excluded_other_word_classes"] or not r["historical_raw_frequency_evidence_retained"]):
+                raise ValueError("owner exclusion is not limited to the named exact model and lexical role")
+            owner_exclusions[typed]=r
+    excluded_consumed=set()
     output=[];n=Counter()
     for row in a:
         k=row["model"];floor=row["verified_positive_F_floor"]; known=row["frontier_candidates_by_reason"]
@@ -201,7 +212,11 @@ def run(work):
                 c=form_only.get((k,q["word"],q["POS"]))
                 if c is not None:
                     q["grammatical_only_as_this_exact_verbal_reading"]=[c["exact_base_verb"],c["pronoun"],c["independent_grammar"]]
-            lexical_options=[q for q in options if "grammatical_only_as_this_exact_verbal_reading" not in q]
+                o=owner_exclusions.get((k,q["word"],q["POS"]))
+                if o is not None:
+                    q["no_normative_competition_in_this_exact_owner_excluded_lexical_role"]=True
+                    excluded_consumed.add((k,q["word"],q["POS"]))
+            lexical_options=[q for q in options if "grammatical_only_as_this_exact_verbal_reading" not in q and "no_normative_competition_in_this_exact_owner_excluded_lexical_role" not in q]
             hi=max(q["bound"][1] for q in (lexical_options or options))
             checked=ceilings.get((k,w))
             if checked:
@@ -212,7 +227,8 @@ def run(work):
             other.append(dict(key=w,observations=options,highest_observed_ceiling=hi,
                               documented_separate_model=different,
                               exact_source_consolidated_F=checked["F"] if checked else None,
-                              every_observed_reading_is_grammatical_only=not lexical_options,
+                              every_observed_reading_is_grammatical_only=all("grammatical_only_as_this_exact_verbal_reading" in q for q in options),
+                              every_observed_reading_is_grammatical_or_owner_excluded=not lexical_options,
                               can_overtake_current_floor=bool(lexical_options) and active>=floor and different is None))
         unseen=any(x["can_overtake_current_floor"] for x in other)
         state=("archive_unique_outside_spelling_leads_need_lexical_triage" if prior and ru_surface[k] else
@@ -228,6 +244,7 @@ def run(work):
     r=dict(models_screened=len(output),state_counts=dict(n),globally_picked_representatives=0,
         original_french_book_literal_caps_consumed=len(fr_book_caps),
         italian_external_verb_form_only_routes_consumed=len(form_only),
+        exact_owner_exclusions_on_candidate_model_readings_consumed=len(excluded_consumed),
         original_french_book_newly_noncompetitive_spelling_scope_routes=sum(bool(x["strictly_clear_observed_scope"]) for x in fr_book_caps.values()),
         production_changed=False,audit_scope="known archival + captured reverse + explicitly adjudicated outside candidates only",
         output_sha256=dump(work/"cross-source-model-frontier-ranking.jsonl.gz",output))

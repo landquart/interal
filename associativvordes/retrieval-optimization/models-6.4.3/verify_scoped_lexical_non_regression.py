@@ -17,7 +17,10 @@ def compare(w,old,label):
     cur,cur_hash=load(w,"integrated-model-scope-evidence","scope_sha256")
     states=Counter();details=[]
     supported_key_change={
-      "et11:membership:2515":("stage643:model:ced:it:prefix:together:con","stage643:model:ced:it:prefix:intensive:con"),
+      "et11:membership:2515":("stage643:model:ced:it:prefix:together:con","stage643:model:ced:it:prefix:intensive:con","con-","con-"),
+      "et11:membership:11765":("stage643:model:ten:en:prefix:away:abs","stage643:model:ten:en:prefix:away:ab","abs-","ab-"),
+      "et11:membership:11790":("stage643:model:ten:fr:prefix:away:abs","stage643:model:ten:fr:prefix:away:ab","abs-","ab-"),
+      "et11:membership:11828":("stage643:model:ten:it:prefix:away:abs","stage643:model:ten:it:prefix:distance:abs","abs-","abs-"),
     }
     for i,a in sorted(prior.items()):
         b=cur[i]
@@ -27,7 +30,7 @@ def compare(w,old,label):
         m,n=a["documented_model"],b["documented_model"]
         f,g=a["frequency_F"],b["frequency_F"]
         if m and m!=n:
-            if supported_key_change.get(i)!=(m,n) or a["documented_first_component"]!=b["documented_first_component"]:
+            if supported_key_change.get(i)!=(m,n,a["documented_first_component"],b["documented_first_component"]):
                 raise ValueError(("unexplained formerly documented model regression",i,m,n))
             if not any(q.get("superseded_experimental_prefix_function_key")==m for q in b["evidence_locators"]):
                 raise ValueError(("metadata correction did not retain its earlier unsupported research key",i))

@@ -15,6 +15,7 @@ def read(work,p,expected):
     return list(map(json.loads,z.splitlines()))
 
 def classify(q,k,floor,intervals,pos_limits=None):
+    if q.get("owner_derivative_rank_exclusion"):return "owner_exact_archived_reading_not_a_derivative_contender"
     if q["authority"] in NEGATIVE:return "locked_negative_kept_out_of_rank"
     if q["role"]=="base":return "base_not_a_contender"
     if q["documented_model"] and q["documented_model"]!=k:return "proven_other_first_model"

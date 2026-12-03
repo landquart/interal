@@ -43,7 +43,7 @@ def run(w,member,ls):
             route={first[0]["key"]}|{latin(q["word"]) for q in path}
             route|={i for q in path for i in q["stated_parent_keys"]}
             for s in route:
-                for m in known[f].get(s,set()):pivot[s]=m
+                if known[f].get(s):pivot[s]=sorted(known[f][s])
             if len(first)>1 and any(u["key"] not in route for u in first[1:]):st="competing_or_unlinked_ancient_mentions"
             elif len(pivot)==1 and sum(map(len,pivot.values()))==1 and path and stop not in ("multiple_classical_homographs","cyclic_or_self_reference"):
                 st="one_old_pivot_with_directed_ancestry_check_gloss_in_original_dictionary"

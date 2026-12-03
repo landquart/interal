@@ -67,6 +67,11 @@ BOUND_LANES=(
  ("italian-latin-numbered-and-independent-lexical-branch-cohorts-original-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("spanish-german-latin-numbered-and-independent-lexical-branch-cohorts-original-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("bnc-document-latin-numbered-and-independent-lexical-branch-cohorts-lexical-floors-plus-disjoint-witnesses.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("french-independent-primary-paraphrase-recoveries-original-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("italian-independent-primary-paraphrase-recoveries-original-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("spanish-german-independent-primary-paraphrase-recoveries-original-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("french-owner-exact-model-decisions-20261203-formations-original-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("bnc-document-owner-exact-model-decisions-20261203-formations-lexical-floors-plus-disjoint-witnesses.jsonl.gz","scope","lexeme","sense","first_component"),
  ("spanish-german-cross-recipient-pivots-original-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("russian-cross-recipient-pivots-original-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("bnc-document-cross-recipient-pivots-lexical-floors-plus-disjoint-witnesses.jsonl.gz","scope","lexeme","sense","first_component"),
@@ -183,6 +188,11 @@ def run(work,base,member):
                     "italian-latin-numbered-and-independent-lexical-branch-cohorts-original-frequencies.jsonl.gz",
                     "spanish-german-latin-numbered-and-independent-lexical-branch-cohorts-original-frequencies.jsonl.gz",
                     "bnc-document-latin-numbered-and-independent-lexical-branch-cohorts-lexical-floors-plus-disjoint-witnesses.jsonl.gz",
+                    "french-independent-primary-paraphrase-recoveries-original-frequencies.jsonl.gz",
+                    "italian-independent-primary-paraphrase-recoveries-original-frequencies.jsonl.gz",
+                    "spanish-german-independent-primary-paraphrase-recoveries-original-frequencies.jsonl.gz",
+                    "french-owner-exact-model-decisions-20261203-formations-original-frequencies.jsonl.gz",
+                    "bnc-document-owner-exact-model-decisions-20261203-formations-lexical-floors-plus-disjoint-witnesses.jsonl.gz",
                     "spanish-german-cross-recipient-pivots-original-frequencies.jsonl.gz",
                     "russian-cross-recipient-pivots-original-frequencies.jsonl.gz",
                     "bnc-document-cross-recipient-pivots-lexical-floors-plus-disjoint-witnesses.jsonl.gz",
@@ -268,6 +278,8 @@ def run(work,base,member):
           ("natio-and-inter-exact-scope-models.jsonl.gz","natio-and-inter-exact-scope-models-receipt.json"),
           ("structura-independent-historical-branch-scopes.jsonl.gz","structura-independent-historical-branch-scopes-receipt.json"),
           ("latin-numbered-and-independent-lexical-branch-cohorts.jsonl.gz","latin-numbered-and-independent-lexical-branch-cohorts-receipt.json"),
+          ("independent-primary-paraphrase-recoveries.jsonl.gz","independent-primary-paraphrase-recoveries-receipt.json"),
+          ("owner-exact-model-decisions-20261203-formations.jsonl.gz","owner-exact-model-decisions-20261203-formations-receipt.json"),
           ("spanish-dicca-attested-first-models.jsonl.gz","spanish-dicca-attested-first-models-receipt.json"),
           ("italian-treccani-classical-and-local-exact-models.jsonl.gz","italian-treccani-classical-and-local-exact-models-receipt.json"),
           ("italian-strig-exact-existing-model-scopes.jsonl.gz","italian-strig-exact-existing-model-scopes-receipt.json"),
@@ -355,6 +367,43 @@ def run(work,base,member):
             if a["model"]==oldkey:
                 a["superseded_experimental_prefix_function_key"]=oldkey
                 a["model"]=new
+    lane="abstineo-exact-local-allomorph-consolidation"
+    pins=json.loads((work/(lane+"-receipt.json")).read_text())
+    raw=gzip.decompress((work/(lane+".jsonl.gz")).read_bytes())
+    if sha256(raw).hexdigest()!=pins["output_sha256"]:
+        raise ValueError("abstineo exact signed lexical roles changed")
+    for p in map(json.loads,raw.splitlines()):
+        i=p["archive_id"];x=archive[i]
+        previous,new=p["previous_model"],p["canonical_model"]
+        oldc,newc=p["previous_first_component"],p["canonical_first_component"]
+        if i in owner or not same_scope(x,p["family"],p["language"],p["word"],p["lexeme"],p["sense"],x["family"]) or not p["membership_unchanged"] or not p["source_frequency_unchanged"]:
+            raise ValueError("cannot reconcile a different authority or lexical scope")
+        if not any(a["stable_model"]==previous and a["component"]==oldc for a in forms[i]):
+            raise ValueError("superseded Allomorph proof not in the exact original scope")
+        if any(a["stable_model"] not in {previous,new,None} or a["component"] not in {oldc,newc} for a in forms[i]):
+            raise ValueError("source role conflicts, not a documented narrow alias")
+        for a in forms[i]:
+            a["superseded_experimental_prefix_function_key"]=previous
+            a["retained_original_formative_component"]=oldc
+            a["stable_model"]=new
+            a["component"]=newc
+        for a in lexical[i]:
+            if a["model"]==previous:
+                a["superseded_experimental_prefix_function_key"]=previous
+                a["model"]=new
+    owner_rank_excluded={}
+    adr="owner-exact-model-decisions-20261203"
+    sub=json.loads((work/(adr+"-receipt.json")).read_text())
+    locked=gzip.decompress((work/(adr+"-derivative-rank-exclusions.jsonl.gz")).read_bytes())
+    if sha256(locked).hexdigest()!=sub["derivative_rank_exclusion_output_sha256"]:
+        raise ValueError("owner derivative exclusion proof drift")
+    for q in map(json.loads,locked.splitlines()):
+        i=q["archive_id"];a=archive[i]
+        if (i in owner or i in owner_rank_excluded or not same_scope(a,q["family"],q["language"],q["word"],q["lexeme"],q["sense"],a["family"])
+            or q["decision"]!="owner_do_not_count_exact_anatomical_reading_as_derivative"
+            or not q["archive_and_sources_preserved"] or q["other_readings_excluded"] or forms[i]):
+            raise ValueError("derivative exclusion is not limited to the preserved exact historical archive sense")
+        owner_rank_excluded[i]=q
     out=[]; pool_results=[]; catalogue={}; model_groups=defaultdict(list); authority=Counter()
     for i,a in sorted(archive.items()):
         f=owner[i]["family"] if i in owner else a["family"]
@@ -373,7 +422,8 @@ def run(work,base,member):
         if f is None:blockers.append("no_current_exact_family")
         if state in {"owner_excluded","prior_owner_excluded_or_transferred"}:blockers.append("excluded_or_transferred")
         elif state=="no_working_admissibility_claim":blockers.append("no_confirmed_exact_membership")
-        if a["role"]=="base":blockers.append("base_is_not_a_derivative")
+        if i in owner_rank_excluded:blockers.append("owner_excluded_this_exact_sense_from_derivative_rank")
+        elif a["role"]=="base":blockers.append("base_is_not_a_derivative")
         elif not components:blockers.append("first_significant_component_unresolved")
         elif not ids:blockers.append("documented_component_without_canonical_model_key")
         if len(components)>1 or len(ids)>1:blockers.append("discordant_documentary_interpretations")
@@ -384,6 +434,7 @@ def run(work,base,member):
                documented_model=ids[0] if len(ids)==1 and len(components)==1 else None,frequency_F=exactF,
                frequency_is_sense_specific=False,evidence_locators=forms[i],lexical_frequency_lanes=lexical[i],
                pos_observations_without_lexeme_allocation=pos_evidence[i],blockers=blockers,final_representative=None)
+        if i in owner_rank_excluded:r["owner_derivative_rank_exclusion"]=owner_rank_excluded[i]
         catalogue[i]=r;out.append(r)
     for g in old:
         data=[catalogue[r["id"]] for r in g["archive_scope_rows"]]

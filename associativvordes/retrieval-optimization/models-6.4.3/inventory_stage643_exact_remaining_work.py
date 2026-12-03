@@ -29,10 +29,12 @@ def run(w):
     total=Counter();by=Counter();rows=[]
     for g in pools:
         candidates=[facts[i] for i in g["all_archived_scopes_retained"]]
-        admitted=[x for x in candidates if x["authority"] in ELIGIBLE]
+        owner_rank_denied=[x for x in candidates if x.get("owner_derivative_rank_exclusion")]
+        admitted=[x for x in candidates if x["authority"] in ELIGIBLE and not x.get("owner_derivative_rank_exclusion")]
         uncertain=[x for x in admitted if not x["documented_model"]]
         frequency=[x for x in admitted if x["documented_model"] and not x["frequency_F"]]
         if not candidates:st="no_active_archive_member"
+        elif owner_rank_denied and not admitted:st="only_retained_scope_excluded_as_derivative_by_owner"
         elif not admitted:st="no_current_admissibility_proof"
         elif uncertain:st="earliest_model_documentation_needed"
         elif frequency:st="original_lexeme_frequency_unresolved"
@@ -45,7 +47,7 @@ def run(w):
         models={a["documented_model"] for a in admitted if a["documented_model"]}
         observed=max((ranks[m]["verified_positive_F_floor"] for m in models),default=0)
         rows.append(dict(old_model=g["old_model"],language=g["language"],family=g["family"],
-             counts=dict(total_retained=len(candidates),current_admitted=len(admitted),without_first_model=len(uncertain),
+             counts=dict(total_retained=len(candidates),current_admitted=len(admitted),owner_excluded_from_derivative_rank=len(owner_rank_denied),without_first_model=len(uncertain),
                          with_first_model_no_exact_F=len(frequency)),
              scopes_awaiting_current_formative_proof=[a["scope"] for a in uncertain],
              scopes_awaiting_typed_frequency_proof=[a["scope"] for a in frequency],first_actual_blocker=st,
