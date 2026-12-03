@@ -19,6 +19,7 @@ def run(w,repo):
     st=q("stanza-es-contributors-full-june2026-all-receipt.json")
     h=q("hermit-lookup-final-filter-provenance-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
+    more=q("bound-more-outside-working-scopes-receipt.json")
     old=json.loads((repo/"audit/associative-index-stage-5.5/final-receipt.json").read_text())
     freeze=next((a["independentTest"] for a in old.values() if isinstance(a,dict) and "independentTest" in a),{})
     pools=read(w,"integrated-archived-model-frontiers.jsonl.gz",link["pool_sha256"])
@@ -41,6 +42,7 @@ def run(w,repo):
     result={
      "available_archive_groups_reviewed":len(pools),"working_first_formation_scopes":link["scopes_with_documented_first_component"],
      "experimental_working_models":f["models_screened"],"experimentally_scoped_outside_adverbs_separate":historic["new_experimental_proof_scopes"],
+     "experimentally_scoped_outside_lexical_entries_total":historic["new_experimental_proof_scopes"]+more["new_experimental_proof_scopes"],
      "actual_archival_lexical_F_scopes":calc["scopes"],"archive_by_language":dict(by),
      "group_level_overlapping_blockers":[[l,b,n] for (l,b),n in sorted(unbound.items())],
      "current_observed_competition_states":f["state_counts"],

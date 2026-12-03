@@ -651,9 +651,22 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(r["available_archive_groups_reviewed"],4362)
         self.assertEqual(r["actual_archival_lexical_F_scopes"],87)
         self.assertEqual(r["experimentally_scoped_outside_adverbs_separate"],2)
+        self.assertEqual(r["experimentally_scoped_outside_lexical_entries_total"],8)
         self.assertEqual(r["globally_certified_representatives"],0)
         self.assertFalse(r["formal_acceptance"]["stage_completion_claim_permitted"])
         self.assertFalse(r["formal_acceptance"]["approved_independent_test_available"])
+
+    def test_external_lexical_evidence_expanded_without_adding_normative_members(self):
+        v=json.loads((HERE/"more-outside-lexical-source-profiles-receipt.json").read_text())
+        b=gzip.decompress((HERE/"more-outside-lexical-source-profiles.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),v["output_sha256"])
+        self.assertEqual(v["external_exact_readings_supported"],6)
+        self.assertEqual(v["exact_positive_lexical_sources"],8)
+        y=json.loads((HERE/"bound-more-outside-working-scopes-receipt.json").read_text())
+        b=gzip.decompress((HERE/"bound-more-outside-working-scopes.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),y["output_sha256"])
+        self.assertEqual(y["independent_arithmetic_scopes"],6)
+        self.assertTrue(all(not r["normative_membership_added"] and not r["complete_candidate_inventory"] for r in map(json.loads,b.splitlines())))
 
 if __name__=="__main__":
     unittest.main()

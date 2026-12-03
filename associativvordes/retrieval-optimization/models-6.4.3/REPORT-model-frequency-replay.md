@@ -774,3 +774,18 @@ tracks the two fully sourced experimental outside adverbs. The frozen
 independent evaluation authorization is not present, and development
 controls do not substitute for it. This does not certify a finished
 model selection or change production.
+
+### Documentary candidates with additional positive original frequencies
+
+Six more outside candidates passed independent lexical-scope and
+direct nondeformation checks on the documented existing national bases:
+French *déshériter* and *démesure*, and Italian *conoscitore*,
+*lumeggiare*, *lumicino* and *strettezza*. Among the approved sources
+their verified literal/typed rows provide eight positive lexical source
+instances. Archive-first source constraints and exact source weighting
+remain unchanged; all six F intervals separately replay with the
+independent Decimal oracle. Together with the two earlier adverbs there
+are eight outside experimental candidate scopes, kept apart from the
+archival 87 frequency profiles. Both initial and follow-up outside
+outputs preserve normative memberships and do not select representatives
+without a complete working candidate inventory.
