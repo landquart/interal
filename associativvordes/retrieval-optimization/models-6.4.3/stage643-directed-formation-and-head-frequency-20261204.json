@@ -41,7 +41,34 @@
       "agenda: additional noun/verb headings",
       "vocaliste: ambiguous graph direction",
       "préjudiciable: independent derivational chain not sufficiently verified"
-    ]
+    ],
+    "recovered_archive_replay_20261204": {
+      "parent_sha": "a43649d4d3a6e489b9034e9fc2c217c9924039d0",
+      "formation_candidate_pairs": 52,
+      "added_formation_scopes": [
+        "et11:membership:540",
+        "et11:membership:4323",
+        "et11:membership:4327"
+      ],
+      "added_frequency_scopes": [
+        "et11:membership:1210",
+        "et11:membership:4947",
+        "et11:membership:6005",
+        "et11:membership:6714",
+        "et11:membership:126",
+        "et11:membership:12988",
+        "et11:membership:8805",
+        "et11:membership:488",
+        "et11:membership:12477",
+        "et11:membership:3543"
+      ],
+      "english_singleton_candidates_screened": 79,
+      "notes": [
+        "Original archive and source hashes checked locally against source lock.",
+        "Historical-only readings curriculum and modification withheld from this packet; homonym and POS competitors not assigned aggregate frequencies.",
+        "riflettore spelling upper bound is below documented riflettere lexical lower bound; membership retained."
+      ]
+    }
   },
   "formation_records": [
     {
@@ -378,6 +405,99 @@
         "review_date": "2026-12-04"
       },
       "decision_reason": "The documented adjective is the first-model donor. The subsequent doctrine-forming suffix does not start a new model."
+    },
+    {
+      "scope": "et11:membership:540",
+      "donor_scope": "et11:membership:531",
+      "family": "et11:family:scrib",
+      "language": "it",
+      "word": "descrizione",
+      "donor_word": "descrivere",
+      "gloss": "definizione di qualcosa per mezzo di parole",
+      "old_model": "et11:model:ff55c262b72852bbf9489b810adf2fdd0e599c30481bcd47f870af32661e67c4",
+      "lexeme": "et11:lexeme:540",
+      "sense": "et11:sense:540",
+      "POS": "noun",
+      "spelling_upper_F": 86.50378340240991,
+      "source_status": "confirmed",
+      "development_only": true,
+      "base_status": "owner_scope_retained",
+      "membership_changed": false,
+      "frequency_transferred": false,
+      "source_capture": {
+        "kind": "exact_archived_dictionary_derivation",
+        "archive": "Interal_6.4_batch_review.zip",
+        "entry": "ling64/current-source/target-records.jsonl.gz",
+        "line": 1239,
+        "original_line": 1,
+        "raw_sha256": "0603979af688d1e80dd2672c85bb40c15ead5384af3e3ed267a1714cf99cfceb",
+        "record_sha256": "2cdd83faeaec69c94a0846d1f93ef3f6694cbe08d869f826c49ec8b6252e9681",
+        "slot": 0,
+        "excerpt": "dal latino descriptio derivazione di describĕre ossia \"descrivere\""
+      },
+      "decision_reason": "Exact noun reading; bound donor identifies Latin describere; source derives descriptio from that ancestor. Keep de-."
+    },
+    {
+      "scope": "et11:membership:4323",
+      "donor_scope": "et11:membership:4326",
+      "family": "et11:family:flex",
+      "language": "it",
+      "word": "riflessione",
+      "donor_word": "riflettere",
+      "gloss": "fenomeno che avviene quando la luce interagisce con la materia",
+      "old_model": "et11:model:34d92dbabd9a0d11b1d49597e77329070f103cb71c52105e78c262e4dc36169e",
+      "lexeme": "et11:lexeme:4323",
+      "sense": "et11:sense:4323",
+      "POS": "noun",
+      "spelling_upper_F": 52.761200268225004,
+      "source_status": "confirmed",
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "membership_changed": false,
+      "frequency_transferred": false,
+      "source_capture": {
+        "kind": "exact_archived_dictionary_derivation",
+        "archive": "Interal_6.4_batch_review.zip",
+        "entry": "ling64/current-source/target-records.jsonl.gz",
+        "line": 1403,
+        "original_line": 1,
+        "raw_sha256": "5bcd264d8033237ee55879ddbe54e0a868d363f8e08fd5fb833b730f980b8a7b",
+        "record_sha256": "5809fe76e6d0351c5ea4010f4c6fbcd9fc5719d4dd6af7609661f471b4af09bd",
+        "slot": 2,
+        "excerpt": "dal latino tardo reflexio ossia \"ripiegamento\", derivazione di reflectĕre ovvero \"riflettere\""
+      },
+      "decision_reason": "Physical reflection reading; source identifies same Latin reflectere as bound donor. Keep re-."
+    },
+    {
+      "scope": "et11:membership:4327",
+      "donor_scope": "et11:membership:4326",
+      "family": "et11:family:flex",
+      "language": "it",
+      "word": "riflettore",
+      "donor_word": "riflettere",
+      "gloss": "proiettore per raccogliere e dirigere la luce",
+      "old_model": "et11:model:34d92dbabd9a0d11b1d49597e77329070f103cb71c52105e78c262e4dc36169e",
+      "lexeme": "et11:lexeme:4327",
+      "sense": "et11:sense:4327",
+      "POS": "noun",
+      "spelling_upper_F": 31.486872001257886,
+      "source_status": "confirmed",
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "membership_changed": false,
+      "frequency_transferred": false,
+      "source_capture": {
+        "kind": "exact_archived_dictionary_derivation",
+        "archive": "Interal_6.4_batch_review.zip",
+        "entry": "ling64/current-source/target-records.jsonl.gz",
+        "line": 1405,
+        "original_line": 2,
+        "raw_sha256": "9c55bcd0d4476ae20bc0a1f3cac899e6714455f231622b832cf89f08cb9488d9",
+        "record_sha256": "a589073fce237e961616576e417b48e9f98f872651cad2fd95dac86be02dcb08",
+        "slot": 0,
+        "excerpt": "da riflettere"
+      },
+      "decision_reason": "Exact noun reading: reflector, explicitly derived from riflettere. Keep earliest re-; do not use adjective article."
     }
   ],
   "frequency_records": [
@@ -1085,6 +1205,316 @@
         "url": "https://en.wiktionary.org/wiki/compensation#English",
         "head_inventory": "one English etymology; one noun heading; no competing lexical POS or inflected-form heading in inspected entry",
         "matching_reading_paraphrase": "compensating",
+        "review_date": "2026-12-04",
+        "source_license": "CC BY-SA; paraphrase and heading structure only"
+      },
+      "allocation": "lexeme_not_sense",
+      "source_status": "confirmed",
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "working_scope_only": true
+    },
+    {
+      "scope": "et11:membership:1210",
+      "lexeme": "et11:lexeme:1210",
+      "sense": "et11:sense:1210",
+      "word": "mortification",
+      "first_component": "morti-:lexical_compound",
+      "F": [
+        1.9658440314851298,
+        4.8838697695
+      ],
+      "model": "stage643:model:fac:en:latin-pivot:mortifico",
+      "family": "et11:family:fac",
+      "language": "en",
+      "source": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "source_sha256": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b",
+      "rank": "42578",
+      "ipm": 0.400149,
+      "archive_gloss": "The act of mortifying.",
+      "dictionary_review": {
+        "url": "https://en.wiktionary.org/wiki/mortification#English",
+        "head_inventory": "one English etymology; one noun heading; no competing lexical POS or inflected-form heading in inspected entry",
+        "matching_reading_paraphrase": "process of mortifying",
+        "review_date": "2026-12-04",
+        "source_license": "CC BY-SA; paraphrase and heading structure only"
+      },
+      "allocation": "lexeme_not_sense",
+      "source_status": "confirmed",
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "working_scope_only": true
+    },
+    {
+      "scope": "et11:membership:4947",
+      "lexeme": "et11:lexeme:4947",
+      "sense": "et11:sense:4947",
+      "word": "aggression",
+      "first_component": "ad-",
+      "F": [
+        12.321874012723393,
+        37.5364468712
+      ],
+      "model": "stage643:model:grad:en:prefix:direction:ad",
+      "family": "et11:family:grad",
+      "language": "en",
+      "source": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "source_sha256": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b",
+      "rank": "7609",
+      "ipm": 7.24551,
+      "archive_gloss": "агрессия",
+      "dictionary_review": {
+        "url": "https://en.wiktionary.org/wiki/aggression#English",
+        "head_inventory": "one English etymology; one noun heading; no competing lexical POS or inflected-form heading in inspected entry",
+        "matching_reading_paraphrase": "hostility or destructive action",
+        "review_date": "2026-12-04",
+        "source_license": "CC BY-SA; paraphrase and heading structure only"
+      },
+      "allocation": "lexeme_not_sense",
+      "source_status": "confirmed",
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "working_scope_only": true
+    },
+    {
+      "scope": "et11:membership:6005",
+      "lexeme": "et11:lexeme:6005",
+      "sense": "et11:sense:6005",
+      "word": "liberation",
+      "first_component": "-are:denominal_verb",
+      "F": [
+        13.236438096316038,
+        40.0568271962
+      ],
+      "model": "stage643:model:liber:en:latin-pivot:libero",
+      "family": "et11:family:liber",
+      "language": "en",
+      "source": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "source_sha256": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b",
+      "rank": "6827",
+      "ipm": 8.643213,
+      "archive_gloss": "The achievement of equal rights and status, particularly as seen as freedom from historic and structural oppression.",
+      "dictionary_review": {
+        "url": "https://en.wiktionary.org/wiki/liberation#English",
+        "head_inventory": "one English etymology; one noun heading; no competing lexical POS or inflected-form heading in inspected entry",
+        "matching_reading_paraphrase": "freedom from oppression and equal rights",
+        "review_date": "2026-12-04",
+        "source_license": "CC BY-SA; paraphrase and heading structure only"
+      },
+      "allocation": "lexeme_not_sense",
+      "source_status": "confirmed",
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "working_scope_only": true
+    },
+    {
+      "scope": "et11:membership:6714",
+      "lexeme": "et11:lexeme:6714",
+      "sense": "et11:sense:6714",
+      "word": "illumination",
+      "first_component": "in-",
+      "F": [
+        10.262048518746624,
+        22.7067908929
+      ],
+      "model": "stage643:model:lumin:en:prefix:direction:in",
+      "family": "et11:family:lumin",
+      "language": "en",
+      "source": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "source_sha256": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b",
+      "rank": "9813",
+      "ipm": 4.795022,
+      "archive_gloss": "освещение",
+      "dictionary_review": {
+        "url": "https://en.wiktionary.org/wiki/illumination#English",
+        "head_inventory": "one English etymology; one noun heading; no competing lexical POS or inflected-form heading in inspected entry",
+        "matching_reading_paraphrase": "provision of light",
+        "review_date": "2026-12-04",
+        "source_license": "CC BY-SA; paraphrase and heading structure only"
+      },
+      "allocation": "lexeme_not_sense",
+      "source_status": "confirmed",
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "working_scope_only": true
+    },
+    {
+      "scope": "et11:membership:126",
+      "lexeme": "et11:lexeme:126",
+      "sense": "et11:sense:126",
+      "word": "monocle",
+      "first_component": "mono-",
+      "F": [
+        0.7060639529868673,
+        5.3505468321
+      ],
+      "model": "stage643:model:ocul:en:prefix:one:mono",
+      "family": "et11:family:ocul",
+      "language": "en",
+      "source": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "source_sha256": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b",
+      "rank": "81196",
+      "ipm": 0.128498,
+      "archive_gloss": "A single lens, usually in a wire frame, and used to correct vision for only one eye.",
+      "dictionary_review": {
+        "url": "https://en.wiktionary.org/wiki/monocle#English",
+        "head_inventory": "one English etymology; one noun heading; no competing lexical POS or inflected-form heading in inspected entry",
+        "matching_reading_paraphrase": "one-eye corrective lens",
+        "review_date": "2026-12-04",
+        "source_license": "CC BY-SA; paraphrase and heading structure only"
+      },
+      "allocation": "lexeme_not_sense",
+      "source_status": "confirmed",
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "working_scope_only": true
+    },
+    {
+      "scope": "et11:membership:12988",
+      "lexeme": "et11:lexeme:12988",
+      "sense": "et11:sense:12988",
+      "word": "pannier",
+      "first_component": "-arium:classical_receptacle_noun",
+      "F": [
+        4.3681440236939775,
+        5.4551495719
+      ],
+      "model": "stage643:model:pan:en:latin-pivot:panarium",
+      "family": "et11:family:pan",
+      "language": "en",
+      "source": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "source_sha256": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b",
+      "rank": "23763",
+      "ipm": 1.112526,
+      "archive_gloss": "корзина для переноски груза",
+      "dictionary_review": {
+        "url": "https://en.wiktionary.org/wiki/pannier#English",
+        "head_inventory": "one English etymology; one noun heading; no competing lexical POS or inflected-form heading in inspected entry",
+        "matching_reading_paraphrase": "basket for carrying loads",
+        "review_date": "2026-12-04",
+        "source_license": "CC BY-SA; paraphrase and heading structure only"
+      },
+      "allocation": "lexeme_not_sense",
+      "source_status": "confirmed",
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "working_scope_only": true
+    },
+    {
+      "scope": "et11:membership:8805",
+      "lexeme": "et11:lexeme:8805",
+      "sense": "et11:sense:8805",
+      "word": "pendulum",
+      "first_component": "-ulus",
+      "F": [
+        6.896004244192012,
+        17.7404201365
+      ],
+      "model": "stage643:model:pend:en:latin-pivot:pendulus",
+      "family": "et11:family:pend",
+      "language": "en",
+      "source": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "source_sha256": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b",
+      "rank": "15515",
+      "ipm": 2.256613,
+      "archive_gloss": "A body suspended from a fixed support so that it swings freely back and forth under the influence of gravity, commonly used to regulate various devices such as clocks.",
+      "dictionary_review": {
+        "url": "https://en.wiktionary.org/wiki/pendulum#English",
+        "head_inventory": "one English etymology; one noun heading; no competing lexical POS or inflected-form heading in inspected entry",
+        "matching_reading_paraphrase": "suspended swinging body",
+        "review_date": "2026-12-04",
+        "source_license": "CC BY-SA; paraphrase and heading structure only"
+      },
+      "allocation": "lexeme_not_sense",
+      "source_status": "confirmed",
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "working_scope_only": true
+    },
+    {
+      "scope": "et11:membership:488",
+      "lexeme": "et11:lexeme:488",
+      "sense": "et11:sense:488",
+      "word": "subscription",
+      "first_component": "sub-",
+      "F": [
+        21.117574939947524,
+        41.592785461
+      ],
+      "model": "stage643:model:scrib:en:prefix:under:sub",
+      "family": "et11:family:scrib",
+      "language": "en",
+      "source": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "source_sha256": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b",
+      "rank": "2650",
+      "ipm": 36.17401,
+      "archive_gloss": "подписка (исторически подписание)",
+      "dictionary_review": {
+        "url": "https://en.wiktionary.org/wiki/subscription#English",
+        "head_inventory": "one English etymology; one noun heading; no competing lexical POS or inflected-form heading in inspected entry",
+        "matching_reading_paraphrase": "subscription or act of signing",
+        "review_date": "2026-12-04",
+        "source_license": "CC BY-SA; paraphrase and heading structure only"
+      },
+      "allocation": "lexeme_not_sense",
+      "source_status": "confirmed",
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "working_scope_only": true
+    },
+    {
+      "scope": "et11:membership:12477",
+      "lexeme": "et11:lexeme:12477",
+      "sense": "et11:sense:12477",
+      "word": "inversion",
+      "first_component": "in-",
+      "F": [
+        6.720552204204598,
+        17.4904681667
+      ],
+      "model": "stage643:model:vert:en:prefix:direction:in",
+      "family": "et11:family:vert",
+      "language": "en",
+      "source": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "source_sha256": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b",
+      "rank": "15967",
+      "ipm": 2.16024,
+      "archive_gloss": "Inversion.",
+      "dictionary_review": {
+        "url": "https://en.wiktionary.org/wiki/inversion#English",
+        "head_inventory": "one English etymology; one noun heading; no competing lexical POS or inflected-form heading in inspected entry",
+        "matching_reading_paraphrase": "turning upside down or reversing",
+        "review_date": "2026-12-04",
+        "source_license": "CC BY-SA; paraphrase and heading structure only"
+      },
+      "allocation": "lexeme_not_sense",
+      "source_status": "confirmed",
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "working_scope_only": true
+    },
+    {
+      "scope": "et11:membership:3543",
+      "lexeme": "et11:lexeme:3543",
+      "sense": "et11:sense:3543",
+      "word": "trident",
+      "first_component": "tri-:numeral_compound",
+      "F": [
+        9.753757687162551,
+        22.7011922922
+      ],
+      "model": "stage643:model:dent:en:latin-pivot:tridens",
+      "family": "et11:family:dent",
+      "language": "en",
+      "source": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "source_sha256": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b",
+      "rank": "10438",
+      "ipm": 4.312025,
+      "archive_gloss": "A three-pronged spear somewhat resembling a pitchfork.",
+      "dictionary_review": {
+        "url": "https://en.wiktionary.org/wiki/trident#English",
+        "head_inventory": "one English etymology; one noun heading; no competing lexical POS or inflected-form heading in inspected entry",
+        "matching_reading_paraphrase": "three-pronged spear",
         "review_date": "2026-12-04",
         "source_license": "CC BY-SA; paraphrase and heading structure only"
       },
