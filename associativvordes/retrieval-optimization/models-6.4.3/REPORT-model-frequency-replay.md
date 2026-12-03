@@ -837,3 +837,21 @@ distinguishes it from independently borrowed *nutrimento*. The
 original CORPES adjective row allows a separate current lexical
 frequency bound. This resolves the former documentary hold for
 *nutritivo*, not the parallel alternative for French *tendon*.
+
+
+### Targeted official Pfeifer headword and donor review
+
+The [Pfeifer headword inventory](https://doi.org/10.5281/zenodo.14013687)
+contains 24,461 publisher-locked locators. Matching exact German
+archival text yields 447 previously unassigned-to-a-model active
+member scopes, comprising 431 distinct heads; non-retained ledger
+rows are counted separately. Sixty higher-priority exact articles were
+read from the publisher. A current article locator or a related spelling
+is not itself a derivation, and article text is not redistributed.
+
+Seven entries were independently linked to their historical source
+and the exact earlier Latin prefix, with current readings and
+case-sensitive dlexDB data reconciled separately. For example,
+*attraktiv* and *Attraktion* both retain the *ad-* branch via *attrahere*,
+but the separate grammatical reading of *Attraktion* still prevents
+transferring the whole noun bin. No word was removed from the index.

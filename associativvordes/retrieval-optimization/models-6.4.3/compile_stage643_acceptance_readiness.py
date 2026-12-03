@@ -21,6 +21,8 @@ def run(w,repo):
     de=q("german-ag-historical-branches-receipt.json")
     de_prefix=q("german-historical-prefix-lanes-receipt.json")
     es_hist=q("spanish-nutritivo-documentary-lane-receipt.json")
+    pfeifer=q("pfeifer-exact-head-priority-articles-receipt.json")
+    pfeifer_proof=q("german-pfeifer-priority-prefix-proofs-receipt.json")
     h=q("hermit-lookup-final-filter-provenance-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
@@ -59,6 +61,8 @@ def run(w,repo):
      "adjacent_spanish_subtitle_floor_strictly_orders_observed_challenger":valor["strictly_dominates_verified_external_scope"],
      "german_ag_exact_historical_routes":de["proven_exact_lexical_routes"],
      "german_other_historical_prefix_scopes":de_prefix["documented_scopes"],
+     "pfeifer_unbound_archive_loci_screened":pfeifer["german_scope_inventory"]["unbound_exact_article_scopes"],
+     "pfeifer_verified_priority_derivatives":pfeifer_proof["scopes"],
      "new_spanish_historical_nutritivo_scope":es_hist["proven_scopes"],
      "production_changed":False,"globally_certified_representatives":audit["globally_certified_representatives"],
      "formal_acceptance":{

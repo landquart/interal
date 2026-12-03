@@ -88,6 +88,13 @@ IT={
  "12402":("validità","The single feminine noun includes physical and legal senses."),
 }
 DE={
+ "3210":("konkret","konkret","adj","The common literal/conceptual adjective, not the substantivized type."),
+ "1217":("perfekt","perfekt","adj","The exact German adjective for perfection; the unrelated grammatical noun is a separate uppercase reading."),
+ "12164":("attraktiv","attraktiv","adj","The exact adjective; no article frequency assigned to the homonymous grammatical noun Attraktion."),
+ "10544":("konsequent","konsequent","adj","The ordinary adjective including logical consistency, not individual disciplinary meanings."),
+ "9960":("korrekt","korrekt","adj","Ordinary adjective for correctness, with technical and figurative senses not separately apportioned."),
+ "9253":("transportieren","transportieren","verb","The German lexical carrying verb, with ordinary variants included."),
+ "11867":("intensiv","intensiv","adj","The exact strength/intensity adjective, not an attributive noun or separate sense count."),
  "1021":("Advent","Advent","noun","The exact ordinary calendrical noun; do not assign the total to an individual church usage."),
  "12687":("Advokat","Advokat","noun","The ordinary lawyer/advocate noun; its figurative meanings are not allotted distinct incidences."),
  "2732":("Akklamation","Akklamation","noun","The ordinary noun for acclamation, including its established institutional usage."),
