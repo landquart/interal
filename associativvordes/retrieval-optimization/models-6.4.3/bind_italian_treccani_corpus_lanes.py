@@ -14,9 +14,11 @@ def rows(w,name,rec,key):
     b=gzip.decompress((w/name).read_bytes())
     if sha256(b).hexdigest()!=json.loads((w/rec).read_text())[key]:raise ValueError("current independent reconstruction changed")
     return list(map(json.loads,b.splitlines()))
-def run(w,base,repo,morph,mod,native):
+def run(w,base,repo,morph,mod,native,expanded=False):
     if (digest(base),digest(morph))!=(BASE_LOCK,ARCHIVE_PIN):raise ValueError("archive or Morph-it changed")
-    rs=rows(w,"it-treccani-priority-early-formations.jsonl.gz","it-treccani-priority-early-formations-receipt.json","output_sha256")
+    formation="italian-treccani-classical-and-local-exact-models" if expanded else "it-treccani-priority-early-formations"
+    frequency="italian-treccani-expanded-typed-frequencies" if expanded else "it-treccani-priority-typed-frequencies"
+    rs=rows(w,formation+".jsonl.gz",formation+"-receipt.json","output_sha256")
     wanted={x["word"] for x in rs}
     with tarfile.open(morph,"r:gz") as f:
         a=f.extractfile("current_version/morph-it_048.txt").read()
@@ -36,7 +38,7 @@ def run(w,base,repo,morph,mod,native):
     out=[];held=[]
     with sql(base) as d:
         for x in rs:
-            word=x["word"];pos="noun" if word in NOUNS else "adj" if word in ADJ else "verb"
+            word=x["word"];pos=x["archive_POS"] if expanded else ("noun" if word in NOUNS else "adj" if word in ADJ else "verb")
             tag={"noun":"NOUN-","adj":"ADJ:","verb":"VER:"}[pos]
             lox=morph_loci[word]
             a,b=en.get(word,[]),it.get(word,[])
@@ -67,11 +69,12 @@ def run(w,base,repo,morph,mod,native):
                Morph_it_literals=lox,exact_independent_article_positions=[a[0],b[0]],
                no_single_sense_allocation=True,representative=None,production_changed=False))
     report=dict(exact_positive_lexical_lanes=len(out),preserved_nonallocated_word_scopes=held,
-     pos_breakdown=dict(Counter(x["exact_pos"] for x in out)),output_sha256=dump(w/"it-treccani-priority-typed-frequencies.jsonl.gz",out),
+     pos_breakdown=dict(Counter(x["exact_pos"] for x in out)),output_sha256=dump(w/(frequency+".jsonl.gz"),out),
      proven_word_POS_not_single_sense_frequency=True,production_changed=False)
-    (w/"it-treccani-priority-typed-frequencies-receipt.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
+    (w/(frequency+"-receipt.json")).write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
     print(report,flush=True)
 if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     for x in ("work","base","repo","morph","mod","native"):p.add_argument("--"+x,type=Path,required=True)
-    a=p.parse_args();run(a.work,a.base,a.repo,a.morph,a.mod,a.native)
+    p.add_argument("--expanded",action="store_true")
+    a=p.parse_args();run(a.work,a.base,a.repo,a.morph,a.mod,a.native,a.expanded)

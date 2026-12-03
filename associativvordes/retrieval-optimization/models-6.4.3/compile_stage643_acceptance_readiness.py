@@ -49,6 +49,10 @@ def run(w,repo):
     sf=q("spanish-dicca-attested-first-models-receipt.json")
     sfq=q("spanish-dicca-corpus-lexeme-frequencies-receipt.json")
     dfq=q("german-pfeifer-serial-dlex-scoped-frequencies-receipt.json")
+    im=q("italian-treccani-classical-and-local-exact-models-receipt.json")
+    iff=q("italian-treccani-expanded-typed-frequencies-receipt.json")
+    ip=q("italian-strig-exact-existing-model-scopes-receipt.json")
+    local=q("italian-costrittivo-bounded-competitor-receipt.json")
     h=q("hermit-lookup-final-filter-provenance-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
@@ -113,6 +117,10 @@ def run(w,repo):
      "spanish_DiCCA_independent_current_reading_chain_scopes":sf["scopes"],
      "spanish_independently_validated_original_CORPES_pos_freq_scopes":sfq["scoped_CORPES_profiles"],
      "german_independently_validated_original_dlex_case_pos_freq_scopes":dfq["bounded_German_scopes"],
+     "expanded_exact_Italian_Treccani_formation_scopes":im["scopes"],
+     "expanded_Italian_exact_original_lexical_frequency_scopes":iff["exact_positive_lexical_lanes"],
+     "Italian_old_constriction_and_restriction_scopes_with_verified_models":ip["model_scopes"],
+     "costrittivo_named_F_ceiling":local["F"][1],
      "bnc_English_exact_document_lexical_frequency_floors":gb["english_lexeme_lower_bounds"],
      "bnc_exact_original_lexical_bags":gb["exact_document_lexical_bags"],
      "all_direct_and_recursive_documentary_word_routes":gx["all_explicit_discovery_routes"],

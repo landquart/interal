@@ -1120,3 +1120,33 @@ with no arithmetic mismatch. 691 observed documentary discovery
 routes and 606 external spelling bounds are retained. These are
 not finite proof of the complete live candidate inventory; 6.4.3
 does not claim globally certified representatives.
+
+### Italian scope alignment and explicit Latin reverse ancestry
+
+The fixed Italian article tranche has 518 source attempts already
+cached, of which 476 have an exact current head and extractable
+etymological introduction. It supports 55 exact archive chains;
+44 original itWaC lexical scopes also pass Morph-it and both modern
+lexical inspections, and 11 were held. Four further established
+Italian archive readings in the constriction/restriction family
+receive separate prefix models, retaining two earlier owner-approved
+memberships as-is.
+
+The previous explicit reverse search did not index the Latin
+ancestor from models keyed by an independent prefix. Those seeds
+now carry original entry locators and hash comparisons, and the
+search follows strict original Latin child-to-parent entries as
+candidate discovery only. The six finite editions yield 939 distinct
+routes (338 beyond a one-step pass), with 793 outside frequency
+envelopes and 144 strict exclusions. *Costrittivo* is real and in
+scope for comparison, but original exact spelling bounds in the
+three approved sources give F≤3.451870 versus *costringere*
+F≥40.658304. Independent dictionary evidence puts *ricostringere* in
+the separate repetition-*ri-* model. No global model horizon is
+certified, no normative membership is newly assigned; a finite
+annotated source graph is not the complete real-world lexicon.
+
+Current assembled evidence: 466 exact first historical formation
+scopes, 378 working model keys and 300 independently verified
+lexical frequency intervals. Seven models have a strictly ordered
+observed frontier, but the complete candidate set remains unproven.

@@ -28,6 +28,7 @@ BOUND_LANES=(
  ("bnc-original-document-lexical-floors.jsonl.gz","scope","lexeme","sense","first_component"),
  ("spanish-dicca-corpus-lexeme-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("german-pfeifer-serial-dlex-scoped-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("italian-treccani-expanded-typed-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
 )
 
 # Language-specific documentary controls, not suffix extraction rules.
@@ -84,7 +85,7 @@ def run(work,base,member):
     for settings in BOUND_LANES:
         name,scope,lid,sid,first=settings
         if name in {"bnc-original-document-lexical-floors.jsonl.gz","spanish-dicca-corpus-lexeme-frequencies.jsonl.gz",
-                    "german-pfeifer-serial-dlex-scoped-frequencies.jsonl.gz"}:
+                    "german-pfeifer-serial-dlex-scoped-frequencies.jsonl.gz","italian-treccani-expanded-typed-frequencies.jsonl.gz"}:
             receipt=name.removesuffix(".jsonl.gz")+"-receipt.json"
             bnc_check=json.loads((work/receipt).read_text())
             bnc_raw=gzip.decompress((work/name).read_bytes())
@@ -134,7 +135,9 @@ def run(work,base,member):
           ("fr-tlfi-expanded-early-models.jsonl.gz","fr-tlfi-expanded-early-models-receipt.json"),
           ("fr-tlfi-declared-base-suffix-models.jsonl.gz","fr-tlfi-declared-base-suffix-models-receipt.json"),
           ("english-gcide-attested-first-models.jsonl.gz","english-gcide-attested-first-models-receipt.json"),
-          ("spanish-dicca-attested-first-models.jsonl.gz","spanish-dicca-attested-first-models-receipt.json")):
+          ("spanish-dicca-attested-first-models.jsonl.gz","spanish-dicca-attested-first-models-receipt.json"),
+          ("italian-treccani-classical-and-local-exact-models.jsonl.gz","italian-treccani-classical-and-local-exact-models-receipt.json"),
+          ("italian-strig-exact-existing-model-scopes.jsonl.gz","italian-strig-exact-existing-model-scopes-receipt.json")):
         historic_raw=gzip.decompress((work/historic_name).read_bytes())
         historic_receipt=json.loads((work/historic_receipt_name).read_text())
         if sha256(historic_raw).hexdigest()!=historic_receipt["output_sha256"]:

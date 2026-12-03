@@ -13,7 +13,11 @@ python replay_bnc_identical_document_bags.py --work . --edition "$BXML" --legacy
 python replay_bnc_legacy_markup_bags.py --work . --edition "$BXML" --legacy "$BLEDGER"
 python bind_bnc_exact_document_frequency_floors.py --work . --base "$BASE" --repo "$REPO"
 bash replay_checkpoint29.sh
-python audit_transitive_documented_neighbors.py --work . --editions "$ED" --overlay-receipt ../interal642/six-edition-head-reopening-receipt.json
+lewis_args=()
+if [[ "${STAGE643_USE_LATIN:-0}" == 1 ]]; then
+    lewis_args=(--lewis ../review-inputs/stage641-native-sources/lewis-short.xml)
+fi
+python audit_transitive_documented_neighbors.py --work . --editions "$ED" --overlay-receipt ../interal642/six-edition-head-reopening-receipt.json "${lewis_args[@]}"
 direct=$(mktemp -d "$ROOT/../.reverse44.XXXXXX")
 union=$(mktemp -d "$ROOT/../.union44.XXXXXX")
 trap 'rm -rf -- "$direct" "$union"' EXIT

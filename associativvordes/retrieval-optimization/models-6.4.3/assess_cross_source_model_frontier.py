@@ -92,6 +92,28 @@ def run(work):
         if key in ceilings or x["complete_model_inventory"] or not x["donor_unverified"]:
             raise ValueError("invalid novel bound or illicit donor adjudication")
         ceilings[key]=x
+    it_file="italian-costrittivo-bounded-competitor-receipt.json"
+    if (work/it_file).is_file():
+        it=get(work,it_file)
+        tk=it["model"]
+        if (it["word"],tk)!=("costrittivo","stage643:model:strig:it:prefix:together:con") or not it["target_family_membership_not_awarded"] or it["whole_model_pool_closed"]:
+            raise ValueError("named Italian outside scope conflicts with historic formation")
+        outside[tk][norm(it["word"])].append(dict(lane="Italian_Treccani_and_original_three_corpus_routes",word=it["word"],POS="adj",
+             bound=[0,100],recorded=it["dictionary"],proof_scope="independent_donor_with_complete_frozen_spelling_preimages"))
+        host=next((r for r in a if r["model"]==tk),None)
+        if not host or not it["F"][1]<host["verified_positive_F_floor"]:
+            raise ValueError("strict bound does not compare against tracked competing model")
+        ceilings[(tk,norm(it["word"]))]={"incumbent_floor":host["verified_positive_F_floor"],"F":it["F"]}
+    different_models={}
+    model_file="italian-ricostringere-other-model-boundary-receipt.json"
+    if (work/model_file).is_file():
+        e=get(work,model_file)
+        if e["word"]!="ricostringere" or e["assigned_normative_membership"] or not e["verified_separate_prefix_governs_independent_current_verb"] or e["root_original_model"]==e["verified_other_first_model"]:
+            raise ValueError("unproved comparative independent Italian prefix")
+        dkey=(e["root_original_model"],norm(e["word"]))
+        different_models[dkey]=e["verified_other_first_model"]
+        outside[dkey[0]][dkey[1]].append(dict(lane="verified_separate_first_component",word=e["word"],POS="verb",
+            bound=[0,100],recorded=e["current_publisher_article"],proof_scope="same_family_possible_but_other_model"))
     ru_loci=get(work,"russian-two-outside-model-frontiers-receipt.json")
     ru_surface=defaultdict(list)
     ru_by={(x["model"],x["word"]):x for x in read(work,"russian-two-outside-model-frontiers.jsonl.gz",ru_loci["output_sha256"])}
@@ -128,9 +150,11 @@ def run(work):
                 if checked["incumbent_floor"]!=floor or checked["F"][1]>=floor or checked["F"][1]>hi:
                     raise ValueError("named source ceiling must be a tighter strict bound for the exact same scope")
             active=checked["F"][1] if checked else hi
+            different=different_models.get((k,w))
             other.append(dict(key=w,observations=options,highest_observed_ceiling=hi,
+                              documented_separate_model=different,
                               exact_source_consolidated_F=checked["F"] if checked else None,
-                              can_overtake_current_floor=active>=floor))
+                              can_overtake_current_floor=active>=floor and different is None))
         unseen=any(x["can_overtake_current_floor"] for x in other)
         state=("archive_unique_outside_spelling_leads_need_lexical_triage" if prior and ru_surface[k] else
                "archive_unique_no_outside_evidence_global_inventory_open" if prior and not other else
