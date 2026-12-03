@@ -123,6 +123,9 @@ def run(w,repo):
     p68=q("scrib-explicit-prefix-recipient-histories-receipt.json")
     ca68=q("stage643-pinned-adjacency-cache-parity-receipt.json")
     cd68=q("stage643-direct-adjacency-cache-parity-receipt.json")
+    name75="treccani-exact-earlier-donor-role-recoveries"
+    s75=q(name75+"-receipt.json")
+    f75=q("italian-"+name75+"-original-frequencies-receipt.json")
     owner74=q("owner-exact-model-decisions-20261203-receipt.json")
     key74=q("abstineo-exact-local-allomorph-consolidation-receipt.json")
     fr74=q("french-owner-exact-model-decisions-20261203-formations-original-frequencies-receipt.json")
@@ -256,6 +259,8 @@ def run(w,repo):
      "retained_exact_abstineo_allomorph_metadata_reconciliations":key74["exact_local_metadata_reconciliations"],
      "exact_anatomical_lexeme_excluded_from_derivative_rank":owner74["derivative_rank_only_exclusions"],
      "anatomical_french_tendon_formative_route_still_open":owner74["documented_unresolved_historical_route_without_representative_permission"]["scope"]=="et11:membership:11876",
+     "exact_additional_Treccani_earliest_donor_histories":s75["new_exact_italian_archival_histories"],
+     "original_Italian_lexical_F_after_earliest_donor_checks":f75["exact_positive_lexical_lanes"],
      "earlier_committed_exact_lexical_F_intervals_preserved_or_refined":nr69["independently_classified_accounting"]["prior_F_preserved_or_tightened"],
      "touch_lineage_scoped_original_corpus_F":sum((f67["verified_original_French_scopes"],i67["exact_positive_lexical_lanes"],
         d67["exact_independent_source_PoS_lanes"],r67["positive_exact_lexical_F_scopes"],b67["joint_original_positive_POS_lower_bounds"])),
