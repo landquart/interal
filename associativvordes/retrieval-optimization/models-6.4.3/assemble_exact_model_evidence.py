@@ -374,6 +374,7 @@ def run(work,base,member):
           ("vivifico-life-compound-recipient-branches.jsonl.gz","vivifico-life-compound-recipient-branches-receipt.json"),
           ("mortificar-spanish-anatomical-early-compound.jsonl.gz","mortificar-spanish-anatomical-early-compound-receipt.json"),
           ("dent-two-classical-compound-recipient-branches.jsonl.gz","dent-two-classical-compound-recipient-branches-receipt.json"),
+          ("dentitio-and-dentiste-exact-recipient-readings.jsonl.gz","dentitio-and-dentiste-exact-recipient-readings-receipt.json"),
           ("ngml-exact-manutenere-recipient-branches.jsonl.gz","ngml-exact-manutenere-recipient-branches-receipt.json"),
           ("mlw-agenda-exact-lexical-noun-branches.jsonl.gz","mlw-agenda-exact-lexical-noun-branches-receipt.json"),
           ("mlw-exact-medieval-recipient-branches.jsonl.gz","mlw-exact-medieval-recipient-branches-receipt.json"),
