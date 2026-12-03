@@ -123,6 +123,90 @@
       "locator": "factory, noun, origin and later manufacturing sense",
       "excerpt": "from Late Latin factorium \"office for agents ('factors'),\" also \"oil press, mill,\"",
       "analysis": "The documented manufacturing-place noun descends through factorium from factor, so its earlier -tor formation is shared."
+    },
+    "animalLatin": {
+      "url": "https://logeion.org/animalis",
+      "locator": "Lewis & Short, animalis",
+      "excerpt": "ănĭmālis, e, adj. [anima].",
+      "analysis": "Direct Latin relational adjective from anima; formative -alis, not the subsequent nominalization."
+    },
+    "animalEnglish": {
+      "url": "https://www.etymonline.com/word/animal",
+      "locator": "animal (adj.), historical senses",
+      "excerpt": "From 1540s as \"pertaining to sensation;\"",
+      "analysis": "Recipient adjective and sensation sense match the archive; Latin animalis is the historical formation."
+    },
+    "incorporateEnglish": {
+      "url": "https://www.etymonline.com/word/incorporate",
+      "locator": "incorporate (v.), origin",
+      "excerpt": "incorporare \"unite into one body, embody, include,\" from Latin in-",
+      "analysis": "Incorporare combines directional in- and a verb on corpus; English mixture sense is documented. Reuses incorporation model."
+    },
+    "innateEnglish": {
+      "url": "https://www.etymonline.com/word/innate",
+      "locator": "innate (adj.), origin",
+      "excerpt": "innasci \"to be born in, originate in,\" from in- \"in\"",
+      "analysis": "Explicit positive locative/directional in- with nasci. Innatus is participial, not an independent suffix model."
+    },
+    "innatoSpanish": {
+      "url": "https://dle.rae.es/innato",
+      "locator": "RAE-ASALE, innato, innata, sense 1",
+      "excerpt": "Del lat. innātus, part. pas. de innasci 'nacer en', 'producirse'.",
+      "analysis": "Spanish adjective continues the same Latin branch and birth sense; the recipient is independently documented."
+    },
+    "abruptEnglish": {
+      "url": "https://www.etymonline.com/word/abrupt",
+      "locator": "abrupt (adj.), origin",
+      "excerpt": "abrumpere \"break off,\" from ab \"off, away from\"",
+      "analysis": "Latin participle abruptus has the separation prefix ab-, consistent with the literal archive reading."
+    },
+    "disruptEnglish": {
+      "url": "https://www.etymonline.com/word/disrupt",
+      "locator": "disrupt (v.) and linked disruption (n.)",
+      "excerpt": "from dis- \"apart\" (see dis-) + rumpere \"to break\"",
+      "analysis": "Both direct borrowing from disruptus and alternative back-formation from disruption converge on disrumpere; same independent prefix as disruption."
+    },
+    "impedeEnglish": {
+      "url": "https://www.etymonline.com/word/impede",
+      "locator": "impede (v.) and linked impediment (n.)",
+      "excerpt": "from assimilated form of in- \"into, in\"",
+      "analysis": "Direct borrowing and alternative back-formation converge on impedire, explicitly from pes/pedis. The archive hindrance reading is documented."
+    },
+    "restrictEnglish": {
+      "url": "https://www.etymonline.com/word/restrict",
+      "locator": "restrict (v.), origin",
+      "excerpt": "from Latin restrictus, past participle of restringere \"bind fast, restrain\"",
+      "analysis": "The English verb and archived limiting sense are documented."
+    },
+    "restrictionEnglish": {
+      "url": "https://www.etymonline.com/word/restriction",
+      "locator": "restriction (n.), origin",
+      "excerpt": "from re- \"back\" (see re-) + stringere \"draw tight\"",
+      "analysis": "Both verb and noun go through restringere; later action nominalizer does not create an additional first model."
+    },
+    "provocareItalian": {
+      "url": "https://www.treccani.it/vocabolario/provocare/",
+      "locator": "Treccani, provocare, etymology",
+      "excerpt": "comp. di pro-¹ e vocare «chiamare»",
+      "analysis": "The previously documented forward pro- branch is shared by the two historical nominal derivatives."
+    },
+    "provocazioneItalian": {
+      "url": "https://www.treccani.it/vocabolario/provocazione/",
+      "locator": "Treccani, provocazione, etymology",
+      "excerpt": "dal lat. provocatio -onis (der. di provocare: v. provocare)",
+      "analysis": "Action noun continues the established provocare branch; suffix is subsequent to the independent prefix."
+    },
+    "provocatoreItalian": {
+      "url": "https://www.treccani.it/vocabolario/provocatore/",
+      "locator": "Treccani, provocatore, etymology and noun sense",
+      "excerpt": "dal lat. provocator -oris",
+      "analysis": "Italian agent noun includes the archived agitator reading."
+    },
+    "provocatorLatin": {
+      "url": "https://logeion.org/provocator",
+      "locator": "Lewis & Short, provocator",
+      "excerpt": "prōvŏcātor, ōris, m. [provoco].",
+      "analysis": "Explicit Latin derivation from provoco; independent lexical agent suffix follows the prefix already present in the verb."
     }
   },
   "records": [
@@ -446,6 +530,210 @@
       "no_membership_or_frequency_transferred": true,
       "production_changed": false,
       "prior_formation_reference": "et11:membership:6005"
+    },
+    {
+      "archive_id": "et11:membership:1778",
+      "family": "et11:family:anim",
+      "language": "en",
+      "word": "animal",
+      "POS": "adj",
+      "archive_gloss": "Pertaining to the spirit or soul; relating to sensation or innervation.",
+      "lexeme": "et11:lexeme:1778",
+      "sense": "et11:sense:1778",
+      "stable_model": "stage643:model:anim:en:latin-pivot:animalis",
+      "first_component": "-alis",
+      "source_keys": [
+        "animalLatin",
+        "animalEnglish"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:3030",
+      "family": "et11:family:corp",
+      "language": "en",
+      "word": "incorporate",
+      "POS": "verb",
+      "archive_gloss": "To form into a body; to combine, as different ingredients, into one consistent mass.",
+      "lexeme": "et11:lexeme:3030",
+      "sense": "et11:sense:3030",
+      "stable_model": "stage643:model:corp:en:prefix:direction:in",
+      "first_component": "in-",
+      "source_keys": [
+        "incorporateEnglish"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:7972",
+      "family": "et11:family:nasc",
+      "language": "es",
+      "word": "innato",
+      "POS": "adj",
+      "archive_gloss": "innate, inborn",
+      "lexeme": "et11:lexeme:7972",
+      "sense": "et11:sense:7972",
+      "stable_model": "stage643:model:nasc:es:prefix:direction:in",
+      "first_component": "in-",
+      "source_keys": [
+        "innateEnglish",
+        "innatoSpanish"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:7906",
+      "family": "et11:family:nasc",
+      "language": "en",
+      "word": "innate",
+      "POS": "adj",
+      "archive_gloss": "Inborn; existing or having existed since birth.",
+      "lexeme": "et11:lexeme:7906",
+      "sense": "et11:sense:7906",
+      "stable_model": "stage643:model:nasc:en:prefix:direction:in",
+      "first_component": "in-",
+      "source_keys": [
+        "innateEnglish"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:10061",
+      "family": "et11:family:rup",
+      "language": "en",
+      "word": "abrupt",
+      "POS": "adj",
+      "archive_gloss": "Broken away (from restraint).",
+      "lexeme": "et11:lexeme:10061",
+      "sense": "et11:sense:10061",
+      "stable_model": "stage643:model:rup:en:prefix:away:ab",
+      "first_component": "ab-",
+      "source_keys": [
+        "abruptEnglish"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:10066",
+      "family": "et11:family:rup",
+      "language": "en",
+      "word": "disrupt",
+      "POS": "verb",
+      "archive_gloss": "To throw into confusion or disorder.",
+      "lexeme": "et11:lexeme:10066",
+      "sense": "et11:sense:10066",
+      "stable_model": "stage643:model:rup:en:prefix:apart:dis",
+      "first_component": "dis-",
+      "source_keys": [
+        "disruptEnglish"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:261",
+      "family": "et11:family:ped",
+      "language": "en",
+      "word": "impede",
+      "POS": "verb",
+      "archive_gloss": "To get in the way of; to hinder.",
+      "lexeme": "et11:lexeme:261",
+      "sense": "et11:sense:261",
+      "stable_model": "stage643:model:ped:en:prefix:direction:in",
+      "first_component": "in-",
+      "source_keys": [
+        "impedeEnglish"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:11223",
+      "family": "et11:family:strig",
+      "language": "en",
+      "word": "restrict",
+      "POS": "verb",
+      "archive_gloss": "To restrain within boundaries; to limit; to confine",
+      "lexeme": "et11:lexeme:11223",
+      "sense": "et11:sense:11223",
+      "stable_model": "stage643:model:strig:en:prefix:back:re",
+      "first_component": "re-",
+      "source_keys": [
+        "restrictEnglish",
+        "restrictionEnglish"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:11224",
+      "family": "et11:family:strig",
+      "language": "en",
+      "word": "restriction",
+      "POS": "noun",
+      "archive_gloss": "The act of restricting, or the state of being restricted.",
+      "lexeme": "et11:lexeme:11224",
+      "sense": "et11:sense:11224",
+      "stable_model": "stage643:model:strig:en:prefix:back:re",
+      "first_component": "re-",
+      "source_keys": [
+        "restrictionEnglish"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:12739",
+      "family": "et11:family:voc",
+      "language": "it",
+      "word": "provocazione",
+      "POS": "noun",
+      "archive_gloss": "provocation",
+      "lexeme": "et11:lexeme:12739",
+      "sense": "et11:sense:12739",
+      "stable_model": "stage643:model:voc:it:prefix:forward:pro",
+      "first_component": "pro-",
+      "source_keys": [
+        "provocareItalian",
+        "provocazioneItalian"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:12745",
+      "family": "et11:family:voc",
+      "language": "it",
+      "word": "provocatore",
+      "POS": "noun",
+      "archive_gloss": "agitator",
+      "lexeme": "et11:lexeme:12745",
+      "sense": "et11:sense:12745",
+      "stable_model": "stage643:model:voc:it:prefix:forward:pro",
+      "first_component": "pro-",
+      "source_keys": [
+        "provocareItalian",
+        "provocatoreItalian",
+        "provocatorLatin"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false
     }
   ],
   "note": "For ridiculus the named historical adjective is the stable first-formation anchor; no unsupported exact segmentation of its debated suffix is asserted.",
@@ -474,5 +762,63 @@
       }
     ],
     "note": "Old numerical IDs not assumed identical; unique literal meaning matched. Archive routes only used as discovery, independent dictionary checked."
-  }
+  },
+  "additional_editorial_batches": [
+    {
+      "parent_sha": "4b1c7603103feb2a7254ddac44d5bc99a38820a7",
+      "archive_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+      "scope_ids": [
+        "et11:membership:1778",
+        "et11:membership:3030",
+        "et11:membership:7972",
+        "et11:membership:7906",
+        "et11:membership:10061",
+        "et11:membership:10066",
+        "et11:membership:261",
+        "et11:membership:11223",
+        "et11:membership:11224",
+        "et11:membership:12739",
+        "et11:membership:12745"
+      ],
+      "source_capture": "2026-12-03 rendered dictionary text; locked archive exact identities checked; original source bytes not replayed",
+      "frequency_screen": {
+        "status": "conditional_only_existing_published_floor_and_locked_spelling_caps",
+        "model": "stage643:model:voc:it:prefix:forward:pro",
+        "incumbent": "provocare",
+        "verified_floor": 39.0785914730903,
+        "challengers": [
+          {
+            "word": "provocazione",
+            "F": [
+              0,
+              32.650001001588834
+            ],
+            "source_IPM": [
+              2.261673,
+              2.315236,
+              11.633164
+            ]
+          },
+          {
+            "word": "provocatore",
+            "F": [
+              0,
+              11.890464243485964
+            ],
+            "source_IPM": [
+              0.671518,
+              0.637829,
+              1.348085
+            ]
+          }
+        ],
+        "source_ids": [
+          "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+        ],
+        "scope": "spelling_frequency exact in locked effective index; no lexical frequency transfer, no membership changes, no final representative"
+      }
+    }
+  ]
 }
