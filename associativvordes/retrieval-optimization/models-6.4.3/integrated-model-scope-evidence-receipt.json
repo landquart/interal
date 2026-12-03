@@ -1,7 +1,7 @@
 {
   "archived_model_pools": 4362,
   "archives": 13240,
-  "bound_research_model_groups": 658,
+  "bound_research_model_groups": 668,
   "documentary_models_across_multiple_previous_archive_pools": {
     "stage643:model:aud:es:latin-pivot:auditor": [
       "et11:model:8d3c750bf895dcb58a4cf9cb5aba8c1d0e95a48861b9fc286d83de67926eb342",
@@ -14,6 +14,14 @@
   },
   "final_representatives": 0,
   "historical_archive_pools_with_distinct_proven_first_models": {
+    "et11:model:02ca4495a4517742a8a60a51ef51981baf65b391228fe4c1bf70e00c4858ee20": [
+      "stage643:model:struct:fr:latin-pivot:structura",
+      "stage643:model:struct:fr:prefix:under:infra"
+    ],
+    "et11:model:0f29fd0045594948592226e0f678e86bc23b4205d9553f62a7a8da433208f73d": [
+      "stage643:model:struct:it:latin-pivot:structura",
+      "stage643:model:struct:it:prefix:under:infra"
+    ],
     "et11:model:136a3c32154788b56370871b79e47d2c13819ab25ea03c30302925d146e5b073": [
       "stage643:model:mor:it:latin-pivot:mortalis",
       "stage643:model:mor:it:prefix:negative:im"
@@ -21,6 +29,14 @@
     "et11:model:1572603321b3d80f52d64e26fbe86de5f93c5dfe3c4c02ce850ef106b3f67c16": [
       "stage643:model:form:en:latin-pivot:formalis",
       "stage643:model:form:en:prefix:negative:in"
+    ],
+    "et11:model:198d68898485cbf95f8387da2c2a8c94286e5934cf19e7a7e5b9622a27b25880": [
+      "stage643:model:struct:fr:prefix:again:re",
+      "stage643:model:struct:fr:prefix:together:con"
+    ],
+    "et11:model:31f271eebeede12ae375a9bb7c131935538c48c564e3ffeac9daa30942dfcb43": [
+      "stage643:model:reg:en:prefix:intensive:con",
+      "stage643:model:reg:en:prefix:negative:in"
     ],
     "et11:model:34c2a5738ecbd6f39273663e43d5244aaeb374d8f89f18c1e0e4875e315dd0db": [
       "stage643:model:val:es:latin-pivot:ualor",
@@ -47,19 +63,43 @@
       "stage643:model:ocul:it:latin-pivot:ocularis",
       "stage643:model:ocul:it:prefix:inside:intra"
     ],
+    "et11:model:43a999dcde0f82ff0f6a89033f8d2907a3abc6092a56fa24c11a84b6bcc6e3a5": [
+      "stage643:model:struct:it:prefix:again:ri",
+      "stage643:model:struct:it:prefix:together:con"
+    ],
     "et11:model:55dd9a2d43040657a9c898bedcf02e06dadc92f5e7d48f096a92990c39b3c752": [
       "stage643:model:pat:en:latin-pivot:patientia",
       "stage643:model:pat:en:prefix:negative:in"
     ],
+    "et11:model:99fe594dd40a3750387f516ba24b7892281cb0fe75261b53c8a1d0fd86033286": [
+      "stage643:model:tag:it:latin-pivot:tangibilis",
+      "stage643:model:tag:it:prefix:negative:in"
+    ],
+    "et11:model:abfff36313d440f67bdcb2caa250384b3b9c478ef3900789186fc0ada6a5a357": [
+      "stage643:model:solu:en:latin-pivot:solubilis",
+      "stage643:model:solu:en:prefix:negative:in"
+    ],
+    "et11:model:ae92332d512bbac9e2bb6068b74ca0aa952816a72a9416dd5d18181143246922": [
+      "stage643:model:ordin:it:latin-pivot:ordinarius",
+      "stage643:model:ordin:it:prefix:outside:extra"
+    ],
     "et11:model:b66665b8351e430c9aebadb19ea8a29c68c69aa9d77ffd67503ac48ab3a46d60": [
       "stage643:model:flex:en:-ibil(is)",
       "stage643:model:flex:en:prefix:negative:in"
+    ],
+    "et11:model:cb18bc75860bb1fdc594dbc8f7ed1275c67aa9c352746d3759d74165d3f11e09": [
+      "stage643:model:reg:it:prefix:intensive:con",
+      "stage643:model:reg:it:prefix:negative:in"
+    ],
+    "et11:model:d8c495ad503fe0fba5cfc247ef33e9c015a79304facf6e0d01537359a1940c18": [
+      "stage643:model:tag:en:latin-pivot:tangibilis",
+      "stage643:model:tag:en:prefix:negative:in"
     ]
   },
-  "pool_sha256": "157f31988ce039d7f3ba76d8529e396efabbfd7b702a9060c0f1d103acea345b",
+  "pool_sha256": "5ea42b1715be680b6e02dbc0fde278a99231398445f51d3a67367d2516652555",
   "production_changed": false,
-  "research_sha256": "25479e4e74a41edba87e47a14abc953a51d2c08f87a327f99d8ebf1618eb6fcf",
-  "reviewed_bindings_sha256": "0f04deb4c62de2ade4cf505edf6439132ea12ac8ccdc220ce931c42337deea5d",
+  "research_sha256": "8b8b663b51f491f5d6bfa74411e5b12ceab06c56495038f811ec2614a7f1b241",
+  "reviewed_bindings_sha256": "1eda2ba5ed7deebb7de77e2ad26adfdc285e00bb06c63cc38d68495b761b83dc",
   "scope_authority_counts": {
     "exact_confirmed_archive_scope": 7117,
     "no_working_admissibility_claim": 6020,
@@ -68,8 +108,8 @@
     "prior_owner_excluded_or_transferred": 15,
     "prior_owner_working_scope": 82
   },
-  "scope_sha256": "abbabc64ef26a3c5ef4b7f748c5a38fdf62525352df8452e13ef1f3fc6fd6056",
+  "scope_sha256": "9bf57c4bbbd410503b5a4e10ffdab27c65b9f5172df93c05695c757fa65317c0",
   "scopes_with_conflicting_components": 0,
-  "scopes_with_documented_first_component": 887,
-  "scopes_with_exact_lexical_frequency": 708
+  "scopes_with_documented_first_component": 901,
+  "scopes_with_exact_lexical_frequency": 710
 }

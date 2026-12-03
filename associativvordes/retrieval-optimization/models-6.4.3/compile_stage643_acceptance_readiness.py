@@ -94,6 +94,9 @@ def run(w,repo):
     fr61=q("french-source-role-reconciled-original-frequencies-receipt.json")
     en61=q("bnc-document-reconciled-serial-source-lexical-floors-receipt.json")
     it61=q("italian-original-subtitle-frontier-predicate-frequencies-receipt.json")
+    s62=q("verified-serial-second-wave-archive-histories-receipt.json")
+    p62=q("verified-second-wave-independent-prefix-histories-receipt.json")
+    b62=q("bnc-document-unresolved-English-frontier-floors-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
     old=json.loads((repo/"audit/associative-index-stage-5.5/final-receipt.json").read_text())
@@ -149,6 +152,10 @@ def run(w,repo):
      "additional_French_source_role_lexical_F_scopes":fr61["verified_original_French_scopes"],
      "additional_BNC_document_serial_lexical_F_scopes":en61["joint_original_positive_POS_lower_bounds"],
      "additional_Italian_original_predicate_lexical_F_scopes":it61["exact_scoped_Italian_original_predicate_lower_frequency_profiles"],
+     "second_wave_serial_derivatives_with_corroboration":s62["scoped_serial_derivatives"],
+     "second_wave_independent_prefix_scopes":p62["confirmed_distinct_scope_histories"],
+     "English_frequency_only_blocker_heads_screened":b62["attempted_unique_normalized_lexical_heads"],
+     "English_frequency_only_blocker_heads_recovered":b62["joint_original_positive_POS_lower_bounds"],
      "additional_French_Spanish_German_verified_original_PoS_scopes":q58["exact_independent_source_PoS_lanes"],
      "additional_Italian_nominal_subtitle_scope_profiles":it58["exact_scoped_Italian_original_noun_lower_frequency_profiles"],
      "BNC_verified_original_per_document_wordform_PoS_scopes":b57["joint_original_positive_POS_lower_bounds"],

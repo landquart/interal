@@ -17,7 +17,7 @@ from bind_additional_BNC_named_lexical_document_floors import GRM,NATIVE_PIN,nor
 from replay_bnc_spacy_lookups import round_ipm
 from review_frequency_model_frontier import recalc
 
-def run(w,base,repo,raw,old,xml,wheel,native,participle=False,strict_prefix=False,serial_source=False,member=None):
+def run(w,base,repo,raw,old,xml,wheel,native,participle=False,strict_prefix=False,serial_source=False,member=None,unresolved_frontier=False):
     if (digest(base),digest(raw),digest(old),digest(xml),digest(native))!=(BASE_LOCK,RAW_PIN,DOC_PIN,XML_PIN,NATIVE_PIN):
         raise ValueError("exact original count source or independent publisher changed")
     expected={}
@@ -66,6 +66,28 @@ def run(w,base,repo,raw,old,xml,wheel,native,participle=False,strict_prefix=Fals
                 row,=d.execute("SELECT payload FROM archival_diagnostic WHERE id=?",(i,)).fetchone()
                 p={"noun":"N","verb":"V","adj":"ADJ","adv":"ADV"}[pos]
                 expected[a["word"]]=a|{"pos":p,"exact_lexical_gloss":json.loads(row)["gloss"]}
+    if unresolved_frontier:
+        from inventory_model_frequency_scopes import MEMBER_LOCK
+        if member is None or digest(member)!=MEMBER_LOCK:
+            raise ValueError("wrong archival lexical POS overlay")
+        needed={i for q in load(w,"earlier-frequency-blocker-snapshot62","output_sha256") if q["first_actual_blocker"]=="original_lexeme_frequency_unresolved" and q["language"]=="en" for i in q["scopes_awaiting_typed_frequency_proof"]}
+        all_cases=load(w,"earlier-frequency-blocker-English-verified-bindings62","output_sha256")
+        by_head=defaultdict(list);expected={}
+        with sql(member) as m:
+            for a in all_cases:
+                i=a["scope"]
+                if i not in needed:continue
+                pos,st=m.execute("SELECT pos,archive_status FROM archive_evidence WHERE id=?",(i.rsplit(":",1)[-1],)).fetchone()
+                if st!="confirmed" or a["language"]!="en" or not a["documented_model"] or a["frequency_F"] is not None:
+                    raise ValueError("scope is not an exactly documented earlier English frequency blocker")
+                p={"noun":"N","verb":"V","adj":"ADJ","adv":"ADV"}.get(pos)
+                if p is None:continue
+                by_head[a["word"]].append(dict(archive_id=i,word=a["word"],pos=p,lexeme=a["lexeme"],sense=a["sense"],
+                    exact_lexical_gloss=a["gloss"],stable_model=a["documented_model"],first_component=a["documented_first_component"],
+                    family=a["family"],reference=a["evidence_locators"]))
+        if {i for cases in by_head.values() for a in cases for i in [a["archive_id"]]}!=needed:
+            raise ValueError("missing part of the targeted English replay baseline")
+        expected={k:v[0] for k,v in by_head.items() if len(v)==1}
     with ZipFile(wheel) as z:table=z.read("spacy_lookups_data/data/en_lemma_lookup.json.gz")
     if sha256(table).hexdigest()!="8b5c845960584fdf72291e4f70f0a5e4401568492f4e090c013eec00d67bda05":
         raise ValueError("approved historical transform changed")
@@ -151,6 +173,7 @@ def run(w,base,repo,raw,old,xml,wheel,native,participle=False,strict_prefix=Fals
                 no_frequency_fixed_for_omissions=True,model_pool_closed=False,production_changed=False))
     name="bnc-document-strict-prefix-supplement-lexical-floors" if strict_prefix else ("bnc-document-participial-supplement-lexical-floors" if participle else "bnc-document-wordform-reconciled-lexical-floors")
     if serial_source:name="bnc-document-reconciled-serial-source-lexical-floors"
+    if unresolved_frontier:name="bnc-document-unresolved-English-frontier-floors"
     p=dict(anchored_documents_with_all_independent_controls_equal=len(known),joint_original_positive_POS_lower_bounds=len(result),
            attempted_unique_normalized_lexical_heads=len(expected),held_or_unavailable=dict(state),
            exact_lemma_POS_counts_do_not_distribute_individual_sense_frequency=True,production_changed=False,
@@ -164,5 +187,6 @@ if __name__=="__main__":
     spec.add_argument("--participle",action="store_true")
     spec.add_argument("--strict-prefix",action="store_true")
     spec.add_argument("--serial-source",action="store_true")
+    spec.add_argument("--unresolved-frontier",action="store_true")
     p.add_argument("--member",type=Path)
-    a=p.parse_args();run(a.work,a.base,a.repo,a.raw,a.old,a.xml,a.wheel,a.native,a.participle,a.strict_prefix,a.serial_source,a.member)
+    a=p.parse_args();run(a.work,a.base,a.repo,a.raw,a.old,a.xml,a.wheel,a.native,a.participle,a.strict_prefix,a.serial_source,a.member,a.unresolved_frontier)
