@@ -365,6 +365,7 @@ def run(work,base,member):
           ("independent-german-russian-primary-gloss-branches.jsonl.gz","independent-german-russian-primary-gloss-branches-receipt.json"),
           ("classical-dictare-exact-recipient-verbs.jsonl.gz","classical-dictare-exact-recipient-verbs-receipt.json"),
           ("congressus-shared-classical-assembly-noun-branches.jsonl.gz","congressus-shared-classical-assembly-noun-branches-receipt.json"),
+          ("aspectus-numbered-noun-recipient-branches.jsonl.gz","aspectus-numbered-noun-recipient-branches-receipt.json"),
           ("ngml-exact-manutenere-recipient-branches.jsonl.gz","ngml-exact-manutenere-recipient-branches-receipt.json"),
           ("mlw-agenda-exact-lexical-noun-branches.jsonl.gz","mlw-agenda-exact-lexical-noun-branches-receipt.json"),
           ("mlw-exact-medieval-recipient-branches.jsonl.gz","mlw-exact-medieval-recipient-branches-receipt.json"),
