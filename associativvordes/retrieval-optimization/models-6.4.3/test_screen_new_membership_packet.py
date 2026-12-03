@@ -1,3 +1,4 @@
+from contextlib import closing
 import gzip
 import json
 from pathlib import Path
@@ -30,12 +31,12 @@ class MembershipPacketScreen(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             base, catalog = root / "base.sqlite", root / "catalog.sqlite"
-            with sqlite3.connect(base) as db:
+            with closing(sqlite3.connect(base)) as db, db:
                 db.executescript(
                     "CREATE TABLE owner_decision(entry_id, status);"
                     "CREATE TABLE owner_entry(id, language, word);"
                 )
-            with sqlite3.connect(catalog) as db:
+            with closing(sqlite3.connect(catalog)) as db, db:
                 db.execute("CREATE TABLE decision(language, lemma, eligibility)")
             intake, packet = root / "intake.gz", root / "proposals.gz"
             intake.write_bytes(gzip.compress(b""))
@@ -59,3 +60,4 @@ class MembershipPacketScreen(unittest.TestCase):
             self.assertEqual(set(held), {"language", "word", "query", "reasons"})
         self.assertEqual(result["held"][0]["query"], "unrelated-family")
         self.assertEqual(result["provisionally_fresh"][0]["word"], "invented-test-proposal")
+

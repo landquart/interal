@@ -1,6 +1,7 @@
 """Conservative intake for owner annotation; does not decide membership."""
 import argparse
 from collections import Counter, defaultdict
+from contextlib import closing
 import gzip
 import json
 from pathlib import Path
@@ -37,7 +38,7 @@ def read_rows(p):
 
 
 def read_db(p, query):
-    with sqlite3.connect(Path(p).resolve().as_uri() + "?mode=ro", uri=True) as db:
+    with closing(sqlite3.connect(Path(p).resolve().as_uri() + "?mode=ro", uri=True)) as db:
         return db.execute(query).fetchall()
 
 
@@ -67,11 +68,11 @@ def scan(base, catalog, stage642, intake, stage643, proposals):
                  "owner-exact-model-decisions-20261203-derivative-rank-exclusions.jsonl.gz"):
         for r in read_rows(stage643 / file):
             mark(r["language"], r["word"], "prior_owner_exclusion_or_rank_boundary")
-    decisions = json.loads((stage643 / "membership-manual-decisions-20261203.json").read_text())
+    decisions = json.loads((stage643 / "membership-manual-decisions-20261203.json").read_text(encoding="utf-8"))
     for r in decisions:
         for word in r["words"]:
             mark(r["language"], word, "recent_in_chat_decision")
-    for r in json.loads((stage643 / "membership-documentary-links-20261203.json").read_text()):
+    for r in json.loads((stage643 / "membership-documentary-links-20261203.json").read_text(encoding="utf-8")):
         mark(r["language"], r["word"], "prior_documentary_review")
     for r in read_rows(stage643 / "stage643-development-registry-extension-rebind-queue.jsonl.gz"):
         mark(r["language"], r["word"], "confirmed_archive_pending_linkage")
@@ -98,5 +99,6 @@ if __name__ == "__main__":
         p.add_argument("--"+f, required=True, type=Path)
     a = p.parse_args()
     r = scan(a.base, a.catalog, a.stage642, a.intake, a.stage643, a.proposals)
-    a.out.write_text(json.dumps(r, ensure_ascii=False, indent=2, sort_keys=True)+"\n")
+    a.out.write_text(json.dumps(r, ensure_ascii=False, indent=2, sort_keys=True)+"\n", encoding="utf-8")
     print(r["counts"])
+
