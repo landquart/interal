@@ -378,6 +378,7 @@ def run(work,base,member):
           ("sonata-substantivized-music-recipient-nouns.jsonl.gz","sonata-substantivized-music-recipient-nouns-receipt.json"),
           ("intervallum-classical-spacing-recipient-nouns.jsonl.gz","intervallum-classical-spacing-recipient-nouns-receipt.json"),
           ("vocabulum-naming-and-vocabulary-recipient-nouns.jsonl.gz","vocabulum-naming-and-vocabulary-recipient-nouns-receipt.json"),
+          ("vivarium-lexicalized-place-recipient-nouns.jsonl.gz","vivarium-lexicalized-place-recipient-nouns-receipt.json"),
           ("ngml-exact-manutenere-recipient-branches.jsonl.gz","ngml-exact-manutenere-recipient-branches-receipt.json"),
           ("mlw-agenda-exact-lexical-noun-branches.jsonl.gz","mlw-agenda-exact-lexical-noun-branches-receipt.json"),
           ("mlw-exact-medieval-recipient-branches.jsonl.gz","mlw-exact-medieval-recipient-branches-receipt.json"),
