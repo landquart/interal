@@ -31,6 +31,7 @@ BOUND_LANES=(
  ("italian-treccani-expanded-typed-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("bnc-new-English-lexical-doc-lower-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("bnc-original-frontier-additional-lexical-doc-floors.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("bnc-original-supplementary-gcide-floors.jsonl.gz","scope","lexeme","sense","first_component"),
  ("french-tlfi-full-original-lexeme-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("french-shared-classical-original-lexical-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("french-original-parent-and-serial-typed-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
@@ -94,6 +95,7 @@ def run(work,base,member):
         if name in {"bnc-original-document-lexical-floors.jsonl.gz","spanish-dicca-corpus-lexeme-frequencies.jsonl.gz",
                     "german-pfeifer-serial-dlex-scoped-frequencies.jsonl.gz","italian-treccani-expanded-typed-frequencies.jsonl.gz","bnc-new-English-lexical-doc-lower-frequencies.jsonl.gz", "bnc-original-frontier-additional-lexical-doc-floors.jsonl.gz","french-tlfi-full-original-lexeme-frequencies.jsonl.gz",
                     "french-shared-classical-original-lexical-frequencies.jsonl.gz","italian-shared-classical-original-lexical-frequencies.jsonl.gz",
+                    "bnc-original-supplementary-gcide-floors.jsonl.gz",
                     "german-shared-classical-original-lexical-frequencies.jsonl.gz","french-original-parent-and-serial-typed-frequencies.jsonl.gz"}:
             receipt=name.removesuffix(".jsonl.gz")+"-receipt.json"
             bnc_check=json.loads((work/receipt).read_text())
@@ -144,6 +146,7 @@ def run(work,base,member):
           ("fr-tlfi-expanded-early-models.jsonl.gz","fr-tlfi-expanded-early-models-receipt.json"),
           ("fr-tlfi-declared-base-suffix-models.jsonl.gz","fr-tlfi-declared-base-suffix-models-receipt.json"),
           ("english-gcide-attested-first-models.jsonl.gz","english-gcide-attested-first-models-receipt.json"),
+          ("english-gcide-supplementary-first-models.jsonl.gz","english-gcide-supplementary-first-models-receipt.json"),
           ("spanish-dicca-attested-first-models.jsonl.gz","spanish-dicca-attested-first-models-receipt.json"),
           ("italian-treccani-classical-and-local-exact-models.jsonl.gz","italian-treccani-classical-and-local-exact-models-receipt.json"),
           ("italian-strig-exact-existing-model-scopes.jsonl.gz","italian-strig-exact-existing-model-scopes-receipt.json"),

@@ -67,11 +67,13 @@ def historical_extra_seeds(w,lewis,scope_rows):
     by_scope={r["scope"]:r for r in scope_rows}
     labels=(
       ("english-gcide-attested-first-models","historical_prefix_locus"),
+      ("english-gcide-supplementary-first-models","historical_prefix_locus"),
       ("spanish-dicca-attested-first-models","classical_independent_entry_refs"),
       ("italian-treccani-classical-and-local-exact-models","Latin_anchors"),
       ("italian-strig-exact-existing-model-scopes","exact_classical_anchors"),
       ("russian-vasmer-classical-formation-chains","classical_locus"),
       ("french-tlfi-full-classical-formation-paths","first_formation_original_loci"),
+      ("french-original-parent-and-serial-models","classical_prefix_anchor"),
       ("verified-shared-classical-model-paths","classical_prefix_anchor")
     )
     seeds=defaultdict(lambda:defaultdict(set)); evidence=[]

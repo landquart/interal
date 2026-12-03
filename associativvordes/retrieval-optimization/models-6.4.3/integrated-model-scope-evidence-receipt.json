@@ -1,7 +1,7 @@
 {
   "archived_model_pools": 4362,
   "archives": 13240,
-  "bound_research_model_groups": 550,
+  "bound_research_model_groups": 601,
   "documentary_models_across_multiple_previous_archive_pools": {
     "stage643:model:aud:es:latin-pivot:auditor": [
       "et11:model:8d3c750bf895dcb58a4cf9cb5aba8c1d0e95a48861b9fc286d83de67926eb342",
@@ -39,15 +39,19 @@
       "stage643:model:ocul:it:latin-pivot:ocularis",
       "stage643:model:ocul:it:prefix:inside:intra"
     ],
+    "et11:model:55dd9a2d43040657a9c898bedcf02e06dadc92f5e7d48f096a92990c39b3c752": [
+      "stage643:model:pat:en:latin-pivot:patientia",
+      "stage643:model:pat:en:prefix:negative:in"
+    ],
     "et11:model:b66665b8351e430c9aebadb19ea8a29c68c69aa9d77ffd67503ac48ab3a46d60": [
       "stage643:model:flex:en:-ibil(is)",
       "stage643:model:flex:en:prefix:negative:in"
     ]
   },
-  "pool_sha256": "170c64f41d7dc898504f49f8ca744f76117ca043edc997ee32b2bf91472e4e7e",
+  "pool_sha256": "8f6c1574dd529e204d6603a9435d9ad50d9b10240e36a412066865fc8c1e05e7",
   "production_changed": false,
-  "research_sha256": "27193f3121db8abd92f6d024c4f2b1a8beba2b0db3749932021c1dd1b49639a9",
-  "reviewed_bindings_sha256": "7fef5b05e6cbd08b11ef94f85377693b98c4caf40172d07f1b0e4f51a18e163d",
+  "research_sha256": "b9dd0d200344fe94e64312bc7209b88761915cc8eb9f3734ecd68bdac8128a7f",
+  "reviewed_bindings_sha256": "b6d0c67379cac0c83c781f46eb59b15ef56fa39776a03eb96ce72e0ca61bb188",
   "scope_authority_counts": {
     "exact_confirmed_archive_scope": 7117,
     "no_working_admissibility_claim": 6020,
@@ -56,8 +60,8 @@
     "prior_owner_excluded_or_transferred": 15,
     "prior_owner_working_scope": 82
   },
-  "scope_sha256": "7617edbdb9033d421b5e04f3a5fc527dbc5a0187c38f53b403ad4c1fc532244a",
+  "scope_sha256": "3e0606d054bbd0e1b47b7c4d2cf36474cd51b501a91770ee011b62571bcbbdfd",
   "scopes_with_conflicting_components": 0,
-  "scopes_with_documented_first_component": 701,
-  "scopes_with_exact_lexical_frequency": 534
+  "scopes_with_documented_first_component": 755,
+  "scopes_with_exact_lexical_frequency": 537
 }

@@ -45,7 +45,7 @@ def frontier(w):
 def normalize_gloss(x):
     return " ".join(re.findall(r"\w+",x.casefold()))
 
-def run(w,base,repo,raw,xml,wheel,native,use_frontier=False):
+def run(w,base,repo,raw,xml,wheel,native,use_frontier=False,supplement=False):
     if (digest(base),digest(raw),digest(xml),digest(native))!=(BASE_LOCK,RAW_PIN,XML_PIN,NATIVE_PIN):raise ValueError("approved or current source drift")
     qs=load(w,"english-gcide-attested-first-models","output_sha256")
     lock=load(w,"bnc-all-lexical-word-identical-document-controls","output_sha256")
@@ -57,7 +57,15 @@ def run(w,base,repo,raw,xml,wheel,native,use_frontier=False):
     with ZipFile(wheel) as q:
         table=q.read("spacy_lookups_data/data/en_lemma_lookup.json.gz")
     if sha256(table).hexdigest()!="8b5c845960584fdf72291e4f70f0a5e4401568492f4e090c013eec00d67bda05":raise ValueError("wrong lookup revision")
-    lem=json.loads(gzip.decompress(table)); W={a["word"]:a for a in load(w,"bnc-frozen-English-frequency-frontier-50","output_sha256")} if use_frontier else {a["word"]:a for a in qs if a["word"] not in ALREADY}
+    lem=json.loads(gzip.decompress(table))
+    if use_frontier:
+        W={a["word"]:a for a in load(w,"bnc-frozen-English-frequency-frontier-50","output_sha256")}
+    elif supplement:
+        qs=load(w,"english-gcide-supplementary-first-models","output_sha256")
+        W={a["word"]:a|{"exact_lexical_gloss":a["exact_frozen_reading"]} for a in qs}
+        if len(W)!=len(qs):raise ValueError("duplicate supplementary lexical head")
+    else:W={a["word"]:a for a in qs if a["word"] not in ALREADY}
+    require_gloss=use_frontier or supplement
     numbers={w:Decimal(x) for rr in json.loads(sourcefile.read_text(),parse_float=Decimal).values() for w,x in rr.items() if w in W}
     contributor=defaultdict(Counter)
     for s in raw.open(encoding="utf8"):
@@ -84,7 +92,7 @@ def run(w,base,repo,raw,xml,wheel,native,use_frontier=False):
             v=[n for n,x in enumerate(a.get("senses",())) if x.get("glosses") and not x.get("form_of") and not x.get("alt_of")]
             if v:
                 gloss={normalize_gloss(y) for i in v for y in list(a["senses"][i].get("glosses",()))+list(a["senses"][i].get("raw_glosses",()))}
-                doc_lexical[wrd].append(([k,sha256(b).hexdigest(),v],bool(use_frontier and normalize_gloss(W[wrd]["exact_lexical_gloss"]) in gloss)))
+                doc_lexical[wrd].append(([k,sha256(b).hexdigest(),v],bool(require_gloss and normalize_gloss(W[wrd]["exact_lexical_gloss"]) in gloss)))
     if k!=1499161:raise ValueError("current lexical dictionary truncated")
     out=[];hold=Counter()
     with sql(base) as d:
@@ -95,7 +103,7 @@ def run(w,base,repo,raw,xml,wheel,native,use_frontier=False):
             modern=doc_lexical[h]
             if len(modern)!=1:
                 hold["other_or_missing_current_pos_homograph"]+=1;continue
-            if use_frontier and not modern[0][1]:
+            if require_gloss and not modern[0][1]:
                 hold["exact_archived_gloss_not_seen_in_current_lexeme"]+=1;continue
             hits=cnt[h]
             if any(n>contributor[h][f] for f,n in hits.items()):raise ValueError("exact subset exceeds approved source form")
@@ -115,6 +123,7 @@ def run(w,base,repo,raw,xml,wheel,native,use_frontier=False):
                 full_original_doc_word_inventory_required=True,lower_by_document=dict(doc_counts[h]),literal_typed_lower_count=sum(hits.values()),
                 no_full_lexeme_or_specific_sense_IPM_asserted=True,representative=None,production_changed=False))
     output="bnc-original-frontier-additional-lexical-doc-floors" if use_frontier else "bnc-new-English-lexical-doc-lower-frequencies"
+    if supplement:output="bnc-original-supplementary-gcide-floors"
     r=dict(later_English_lexeme_positive_doc_floors=len(out),document_count=len(docs),held_historical_word_scopes=dict(hold),
            exact_locked_reading_sha256=sha256(json.dumps(docs).encode()).hexdigest(),production_changed=False,
            output_sha256=dump(w/(output+".jsonl.gz"),out))
@@ -123,5 +132,7 @@ def run(w,base,repo,raw,xml,wheel,native,use_frontier=False):
 if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     for n in ("work","base","repo","raw","xml","wheel","native"):p.add_argument("--"+n,type=Path,required=True)
-    p.add_argument("--frontier",action="store_true")
-    a=p.parse_args();run(a.work,a.base,a.repo,a.raw,a.xml,a.wheel,a.native,a.frontier)
+    modes=p.add_mutually_exclusive_group()
+    modes.add_argument("--frontier",action="store_true")
+    modes.add_argument("--supplement",action="store_true")
+    a=p.parse_args();run(a.work,a.base,a.repo,a.raw,a.xml,a.wheel,a.native,a.frontier,a.supplement)

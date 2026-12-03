@@ -1330,3 +1330,28 @@ readings, with no false equivalence implied by that diagnostic.
 First documented formation is still missing in 3,161 archival
 groups; 156 have evidence for their currently admitted archive
 members but no closed external inventory.
+
+### Literal Latin donor versus a mere English dictionary comparison
+
+The pinned GCIDE edition was reopened at 262 exact etymology
+entries. The early-formation supplement retains 54 independently
+validated English lexical chains (53 model keys); the portable
+donor filter vetoes comparison-only cases such as *requisition*
+in that edition. The explicitly marked Latin variant *diruptio*
+in the same donor phrase as *disruptio* is verified separately.
+No decision is imputed for *auditory*. Three additional BNC
+word/POS lower bounds were verified within the same 42 exact
+documents (conversation: 23, formation: 2, intersection: 1);
+none is a complete sense-specific count.
+
+The cross-language reverse graph now propagates original English
+prefix witnesses and explicit French source-linked parent
+witnesses, while new lexical relationships remain discovery
+candidates until tied to exact admissible scope. There are 755
+documented first-formative scopes, 601 working models, 537
+independently recomputed lexical F intervals, 1,419 documentary
+routes and 1,160 outside spelling envelopes. The current archival
+gate leaves 3,144 groups first missing a documentary formative
+chain, 72 first missing scoped frequency, 982 without an admitted
+reading and 7 empty. The 157 groups with documented current
+archived members remain open beyond that bounded archive.

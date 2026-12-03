@@ -89,7 +89,7 @@ def main(w,cache,lewis):
         models[i]=(k,c); guard[i]=ptr
         formed.append(dict(archive_id=i,family=s["family"],language="fr",word=s["word"],lexeme=s["lexeme"],sense=s["sense"],
             first_component=c,stable_model=k,exact_archive_POS=p["requested_pos"],reference=ptr,
-            decision_reason=detail,current_French_parent_scope=parent,later_French_suffix_not_new_model=suffix,
+            decision_reason=detail,classical_prefix_anchor=ptr[1][1:3] if parent is None and ":prefix:" in k else None,current_French_parent_scope=parent,later_French_suffix_not_new_model=suffix,
             normative_membership_changed=False,model_pool_closed=False,production_changed=False))
     for line in ROOTS.splitlines():
         n,w0,donor,eid,template,c,m=line.split("|");i="et11:membership:"+n

@@ -99,7 +99,7 @@ def load(w,label,receipt_key):
         raise ValueError(("unaligned source",label))
     return list(map(json.loads,raw.splitlines()))
 
-def run(w,base,member,lewis):
+def run(w,base,member,lewis,supplement=False):
     if (digest(base),digest(member),digest(lewis))!=(BASE_LOCK,MEMBER_LOCK,LS_PIN): raise ValueError("edition changed")
     a={x["word"]:x for x in load(w,"english-gcide-exact-historical-cues","output_sha256")}
     s={x["scope"]:x for x in load(w,"integrated-model-scope-evidence","scope_sha256")}
@@ -107,7 +107,8 @@ def run(w,base,member,lewis):
     historical=read_classical(lewis)
     out=[]
     with sql(member) as d:
-      for case in CASES.splitlines():
+      plan=(w/"gcide-frozen-supplementary-paths.tsv").read_text() if supplement else CASES
+      for case in plan.splitlines():
         k,f,word,pos,component,model,ancestry,early=case.split("|")
         i="et11:membership:"+k; family="et11:family:"+f; q=s[i]
         field=d.execute("SELECT pos, archive_status FROM archive_evidence WHERE id=?",(k,)).fetchone()
@@ -152,12 +153,14 @@ def run(w,base,member,lewis):
             historical_cues=links,historical_prefix_locus=prefix_locus,
             decision_reason=f"Exact dictionary ancestry: {ancestry}. The earliest substantive formation is {component}; later suffixes and transfer do not define it.",
             normative_membership_changed=False,sense_frequency_assigned=False,model_pool_closed=False,production_changed=False))
+    fname="english-gcide-supplementary-first-models" if supplement else "english-gcide-attested-first-models"
     report=dict(exact_scopes=len(out),distinct_models=len({x["stable_model"] for x in out}),
-        output_sha256=dump(w/"english-gcide-attested-first-models.jsonl.gz",out),production_changed=False)
-    (w/"english-gcide-attested-first-models-receipt.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
+        output_sha256=dump(w/(fname+".jsonl.gz"),out),production_changed=False)
+    (w/(fname+"-receipt.json")).write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
     print(report,flush=True)
 
 if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     for x in ("work","base","member","lewis"):p.add_argument("--"+x,type=Path,required=True)
-    a=p.parse_args();run(a.work,a.base,a.member,a.lewis)
+    p.add_argument("--supplement",action="store_true")
+    a=p.parse_args();run(a.work,a.base,a.member,a.lewis,a.supplement)

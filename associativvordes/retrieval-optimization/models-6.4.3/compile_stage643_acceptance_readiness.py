@@ -69,6 +69,9 @@ def run(w,repo):
     p51=q("stage643-alias-source-bound-model-candidates-receipt.json")
     s52=q("french-original-parent-and-serial-models-receipt.json")
     f52=q("french-original-parent-and-serial-typed-frequencies-receipt.json")
+    e53=q("english-gcide-supplementary-first-models-receipt.json")
+    b53=q("bnc-original-supplementary-gcide-floors-receipt.json")
+    e53roles=q("english-gcide-donor-role-audit-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
     old=json.loads((repo/"audit/associative-index-stage-5.5/final-receipt.json").read_text())
@@ -131,7 +134,8 @@ def run(w,repo):
      "fr_fully_screened_exact_public_history_slots":fr_full["full_current_head_cue_scan"],
      "italian_2018_full_title_context_frequency_floors":it_context["scoped_Italian_lexeme_frequency_floors"],
      "new_spanish_historical_nutritivo_scope":es_hist["proven_scopes"],
-     "english_GCIDE_and_Latin_exact_first_formations":ge["exact_scopes"],
+     "english_GCIDE_and_Latin_exact_first_formations":ge["exact_scopes"]+e53["exact_scopes"],
+     "English_GCIDE_donor_roles_documented_entries":e53roles["exact_historical_entries_audited"],
      "spanish_DiCCA_exact_publisher_pages":sd["pages_retrieved"],
      "spanish_DiCCA_independent_current_reading_chain_scopes":sf["scopes"],
      "spanish_independently_validated_original_CORPES_pos_freq_scopes":sfq["scoped_CORPES_profiles"],
@@ -148,7 +152,7 @@ def run(w,repo):
      "expanded_French_original_lexical_approved_IPM_profiles":ff48["verified_original_French_scopes"],
      "complete_attempted_live_Treccani_archive_heads":ipub["priority_heads_attempted"],
      "complete_live_Treccani_exact_current_head_history_lookups":ipub["outcomes"]["exact_current_publisher_article"],
-     "bnc_English_exact_document_lexical_frequency_floors":gb["english_lexeme_lower_bounds"]+bq["later_English_lexeme_positive_doc_floors"]+b51["later_English_lexeme_positive_doc_floors"],
+     "bnc_English_exact_document_lexical_frequency_floors":gb["english_lexeme_lower_bounds"]+bq["later_English_lexeme_positive_doc_floors"]+b51["later_English_lexeme_positive_doc_floors"]+b53["later_English_lexeme_positive_doc_floors"],
      "bnc_exact_original_lexical_bags":gb["exact_document_lexical_bags"],
      "all_direct_and_recursive_documentary_word_routes":gx["all_explicit_discovery_routes"],
      "native_or_classical_graph_only_routes":gx["discovery_by_gate"]["only_in_recursive_or_classical_alias_scan"],
