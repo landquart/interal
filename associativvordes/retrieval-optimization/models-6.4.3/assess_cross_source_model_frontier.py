@@ -110,7 +110,8 @@ def run(work):
                               exact_source_consolidated_F=checked["F"] if checked else None,
                               can_overtake_current_floor=active>=floor))
         unseen=any(x["can_overtake_current_floor"] for x in other)
-        state=("archive_unique_external_competitor_open" if prior and unseen else
+        state=("archive_unique_no_outside_evidence_global_inventory_open" if prior and not other else
+               "archive_unique_external_competitor_open" if prior and unseen else
                "archive_unique_finite_outside_clear_global_inventory_open" if prior else
                "multiple_or_unbound_candidates_in_archive")
         n[state]+=1

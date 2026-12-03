@@ -30,6 +30,9 @@ def run(w,repo):
     fr_models=q("fr-tlfi-priority-classical-chains-receipt.json")
     pfeifer_exact=q("pfeifer-expanded-exact-editorial-paragraph-leads-receipt.json")
     pfeifer_serial=q("pfeifer-section-attested-serial-models-receipt.json")
+    ru_routes=q("russian-vasmer-exact-head-formation-routes-receipt.json")
+    ru_proof=q("russian-vasmer-classical-formation-chains-receipt.json")
+    ru_freq=q("russian-vasmer-classical-frequency-receipt.json")
     h=q("hermit-lookup-final-filter-provenance-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
@@ -77,6 +80,9 @@ def run(w,repo):
      "fr_tlfi_separately_verified_model_scopes":fr_models["documentary_history_scopes"],
      "pfeifer_exact_head_paragraphs":pfeifer_exact["subject_rows"],
      "pfeifer_serial_earliest_formation_scopes":pfeifer_serial["exact_scopes"],
+     "vasmer_complete_source_articles":ru_routes["size_all_original_articles"],
+     "vasmer_exact_archival_model_scopes":ru_proof["exact_russian_documentary_model_scopes"],
+     "vasmer_scopes_with_lower_frequency_evidence":ru_freq["positive_exact_lexical_F_scopes"],
      "new_spanish_historical_nutritivo_scope":es_hist["proven_scopes"],
      "production_changed":False,"globally_certified_representatives":audit["globally_certified_representatives"],
      "formal_acceptance":{

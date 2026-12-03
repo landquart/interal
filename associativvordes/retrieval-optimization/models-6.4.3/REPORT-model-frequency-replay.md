@@ -910,3 +910,31 @@ Four of those are later forms of already documented models, including
 *perfekt/Perfektion* and *national/Nation*. *Segmentum* is explicitly
 recorded as later than *segmen*, so German *Segment* is not assigned
 a first model from its final spelling.
+
+
+### Complete Vasmer source and exact Russian model/frequency review
+
+The author-supplied complete digitized Vasmer edition contains 18,279
+articles. The 1,102 numbered records of the earlier working catalogue
+remain traceable. Exact modern spelling matched 128 admitted unbound
+Russian derivative scopes, of which 122 had not been carried with an
+exact head in that catalogue. An exact spelling match is not a
+derivational classification. Ten separate exact linguistic readings
+were then corroborated by Vasmer's documented donor and classical
+source anchors. *Нация* and *национальный* share the earlier *natio*
+formation, whereas *информация* retains the independent prefix from
+*informare*, before the later noun ending.
+
+Seventeen genuine typed source lanes supply positive bounds for the
+ten Russian scopes. For *процесс* and *проект*, the approved RuWaC
+source rows do not exactly reconcile, so no positive RuWaC amount is
+assigned. For *национальный*, the older RNC merged adjective/adverb
+bin is held; its separately reconciled RuWaC adjective data is used.
+No corpus count is attributed to an individual meaning. The source ZIP
+and article prose are not redistributed.
+
+
+Two additional Russian models have one observed leading archived scope,
+but no verified external comparison yet. They now receive an explicit
+missing-outside-evidence state, rather than being conflated with models
+whose known external candidates have documented weaker bounds.

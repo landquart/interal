@@ -196,7 +196,7 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(h["documented_first_component_scopes"],13)
         self.assertEqual(h["final_representatives"],0)
         t=json.loads((HERE/"independent-actual-frequency-receipt.json").read_text())
-        self.assertEqual(t["scopes"],144)
+        self.assertEqual(t["scopes"],154)
         self.assertEqual(t["mismatches"],0)
         m=json.loads((HERE/"exact-legacy-model-topology-receipt.json").read_text())
         self.assertEqual(m["observed_conflicts"],8)
@@ -216,8 +216,8 @@ class ModelProof(unittest.TestCase):
         r=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
-        self.assertEqual(r["documentary_model_keys_examined"],165)
-        self.assertEqual(r["positive_floor_groups"],113)
+        self.assertEqual(r["documentary_model_keys_examined"],174)
+        self.assertEqual(r["positive_floor_groups"],122)
         self.assertGreaterEqual(r["bounded_out_scope_model_pairs"],151)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
 
@@ -459,7 +459,7 @@ class ModelProof(unittest.TestCase):
         a=json.loads((HERE/"cross-source-model-frontier-ranking-receipt.json").read_text())
         b=gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes())
         self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
-        self.assertEqual(a["models_screened"],165)
+        self.assertEqual(a["models_screened"],174)
         self.assertNotIn("archive_unique_external_competitor_open",a["state_counts"])
         self.assertEqual(a["state_counts"]["archive_unique_finite_outside_clear_global_inventory_open"],4)
         p={x["model"]:x for x in map(json.loads,b.splitlines())}
@@ -777,6 +777,29 @@ class ModelProof(unittest.TestCase):
         self.assertNotEqual(m["formal"]["stable_model"],m["konform"]["stable_model"])
         self.assertTrue(all(not r["normative_membership_changed"] and not r["model_pool_closed"] for r in m.values()))
 
+    def test_russian_vasmer_documentary_and_frequency_grounds_stay_distinct(self):
+        h=json.loads((HERE/"russian-vasmer-exact-head-formation-routes-receipt.json").read_text())
+        self.assertEqual(h["size_all_original_articles"],18279)
+        self.assertEqual(h["current_scope_census"]["modern_exact_head_found"],128)
+        self.assertEqual(h["new_model_assignments"],0)
+        r=json.loads((HERE/"russian-vasmer-classical-formation-chains-receipt.json").read_text())
+        raw=gzip.decompress((HERE/"russian-vasmer-classical-formation-chains.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
+        z={q["word"]:q for q in map(json.loads,raw.splitlines())}
+        self.assertEqual(len(z),10)
+        self.assertEqual(z["национальный"]["stable_model"],z["нация"]["stable_model"])
+        self.assertEqual(z["информация"]["first_component"],"in-")
+        self.assertTrue(all(not r["new_normative_membership"] for r in z.values()))
+        f=json.loads((HERE/"russian-vasmer-classical-frequency-receipt.json").read_text())
+        self.assertEqual(sum(f["positive_typed_original_source_lanes"].values()),17)
+        self.assertEqual({r[0] for r in f["unbound_POS_or_source_rows"]},{"национальный","процесс","проект"})
+
+    def test_empty_outside_evidence_is_not_a_bounded_external_comparison(self):
+        raw=gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes())
+        z=[q for q in map(json.loads,raw.splitlines()) if q["working_ranking_status"]=="archive_unique_no_outside_evidence_global_inventory_open"]
+        self.assertEqual({q["model"] for q in z},{"stage643:model:form:ru:prefix:direction:in","stage643:model:mod:ru:latin-pivot:modulus"})
+        self.assertTrue(all(not q["observed_outside_candidates"] and not q["global_candidate_inventory_closed"] for q in z))
+
     def test_approved_morphological_search_does_not_merge_gloss_or_analogy(self):
         r=json.loads((HERE/"auditio-approved-morphology-horizon-receipt.json").read_text())
         b=gzip.decompress((HERE/"auditio-approved-morphology-horizon.jsonl.gz").read_bytes())
@@ -799,7 +822,7 @@ class ModelProof(unittest.TestCase):
     def test_current_readiness_separates_archival_replay_from_formal_acceptance(self):
         r=json.loads((HERE/"stage643-current-acceptance-readiness.json").read_text())
         self.assertEqual(r["available_archive_groups_reviewed"],4362)
-        self.assertEqual(r["actual_archival_lexical_F_scopes"],144)
+        self.assertEqual(r["actual_archival_lexical_F_scopes"],154)
         self.assertEqual(r["experimentally_scoped_outside_adverbs_separate"],2)
         self.assertEqual(r["experimentally_scoped_outside_lexical_entries_total"],8)
         self.assertEqual(r["globally_certified_representatives"],0)
