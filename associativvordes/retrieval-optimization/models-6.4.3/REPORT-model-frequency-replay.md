@@ -256,3 +256,20 @@ A narrower POS bin is only an upper bound, not a newly certified lower
 frequency or a frequency for one sense. The ranking screen checks these
 bounds but does not claim any further resolved comparison or a closed model
 pool on that basis; spelling variants and unreconciled cases are retained.
+
+### Corpus identity for 21 additional researched lexemes
+
+Reviewed the conventional dictionary heads for 21 separately indexed
+lexemes: nine in French, seven in Spanish and five in German. Thirty
+reconciled corpus source records were bound to these exact lexical identities.
+For example, the Spanish `vocal` profile uses only the adjective stratum, and
+the French `curiosité` profile does not assign separate invented frequencies
+to the feeling and the thing that evokes it. See the exact dictionary and raw
+count locators in the lexical profile file. The frozen Decimal oracle now
+matches all 38 actual profile observation lanes, spanning 37 lexical scopes.
+
+There are verified positive F lower bounds in 23 of the 89 researched model
+groups. The comparative screen excludes 29 scope/model pairings from observed
+competition (formerly nine) without deleting their membership or changing
+their original spelling totals. No globally complete model inventory has yet
+been certified.

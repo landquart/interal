@@ -196,7 +196,7 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(h["documented_first_component_scopes"],13)
         self.assertEqual(h["final_representatives"],0)
         t=json.loads((HERE/"independent-actual-frequency-receipt.json").read_text())
-        self.assertEqual(t["scopes"],16)
+        self.assertEqual(t["scopes"],37)
         self.assertEqual(t["mismatches"],0)
         m=json.loads((HERE/"exact-legacy-model-topology-receipt.json").read_text())
         self.assertEqual(m["observed_conflicts"],6)
@@ -217,8 +217,8 @@ class ModelProof(unittest.TestCase):
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
         self.assertEqual(r["documentary_model_keys_examined"],89)
-        self.assertEqual(r["positive_floor_groups"],4)
-        self.assertEqual(r["bounded_out_scope_model_pairs"],9)
+        self.assertEqual(r["positive_floor_groups"],23)
+        self.assertEqual(r["bounded_out_scope_model_pairs"],29)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
 
     def test_original_dictionary_and_serial_derivation_non_regression(self):
@@ -256,6 +256,17 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(r["strict_weighted_F_upper_reductions"],308)
         self.assertEqual(r["independently_verified_POS_F_bounds"],338)
         self.assertTrue(all(not x["standalone_lexeme_frequency_lower_proven"] and not x["sense_frequency_asserted"] for x in map(json.loads,raw.splitlines())))
+
+    def test_reviewed_lexemes_earn_positive_model_competition_floors(self):
+        r=json.loads((HERE/"reviewed-typed-exact-lexeme-frequency-receipt.json").read_text())
+        raw=gzip.decompress((HERE/"reviewed-typed-exact-lexeme-frequency-profiles.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
+        rows=list(map(json.loads,raw.splitlines()))
+        self.assertEqual(len(rows),21)
+        self.assertEqual(r["corpus_scope_by_language"],{"fr":9,"es":7,"de":5})
+        self.assertTrue(all(x["F"][0]>0 and x["scope_score_is_not_sense_frequency"] and x["representative"] is None for x in rows))
+        self.assertEqual(sum(r["individual_source_attestations"].values()),30)
+        self.assertEqual(next(x for x in rows if x["word"]=="vocal")["language"],"es")
 
 if __name__=="__main__":
     unittest.main()

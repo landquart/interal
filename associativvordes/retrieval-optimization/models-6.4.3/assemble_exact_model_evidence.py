@@ -18,6 +18,7 @@ BOUND_LANES=(
  ("german-exact-case-model-profiles-5.jsonl.gz","scope","lexeme","sense","first_component"),
  ("fr-strig-re-prefix-model-profiles.jsonl.gz","scope",None,"sense","first_independent_prefix"),
  ("fr-regul-ment-model-profiles.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("reviewed-typed-exact-lexeme-frequency-profiles.jsonl.gz","scope","lexeme","sense","first_component"),
 )
 
 # Language-specific documentary controls, not suffix extraction rules.
