@@ -101,7 +101,8 @@ def run(work,base,member):
     for historic_name,historic_receipt_name in (
           ("certified-classical-first-formations.jsonl.gz","certified-classical-first-formations-receipt.json"),
           ("localized-classical-first-formations.jsonl.gz","localized-classical-first-formations-receipt.json"),
-          ("romance-classical-first-formations.jsonl.gz","romance-classical-first-formations-receipt.json")):
+          ("romance-classical-first-formations.jsonl.gz","romance-classical-first-formations-receipt.json"),
+          ("reviewed-localized-direct-native-formations.jsonl.gz","reviewed-localized-direct-native-formations-receipt.json")):
         historic_raw=gzip.decompress((work/historic_name).read_bytes())
         historic_receipt=json.loads((work/historic_receipt_name).read_text())
         if sha256(historic_raw).hexdigest()!=historic_receipt["output_sha256"]:
@@ -111,7 +112,7 @@ def run(work,base,member):
             if not same_scope(a,x["family"],x["language"],x["word"],x["lexeme"],x["sense"],a["family"]):
                 raise ValueError("classical chain must not cross its exact native or localized reading")
             forms[i].append(dict(lane=historic_name,component=x["first_component"],
-                 stable_model=x["stable_model"],source=x["reference"],explanation=x["historical_pivot"]["explanation"]))
+                 stable_model=x["stable_model"],source=x["reference"],explanation=x["historical_pivot"]["explanation"] if "historical_pivot" in x else x["decision_reason"]))
     for nm,(f,w,c,reference,explanation) in EN_CONTROLS.items():
         i="et11:membership:"+nm; a=archive[i]
         if (a["family"],a["language"],a["word"])!=("et11:family:"+f,"en",w):raise ValueError("documentary control drift")

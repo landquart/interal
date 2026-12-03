@@ -15,6 +15,10 @@ from review_frequency_model_frontier import recalc
 from recover_dlex_tagged_lemma_frequency import SID
 
 FR={
+ "11776":("tenable","ADJ","ADJ","Scope covers the one historical adjective formed from tenir, not individual senses."),
+ "3784":("dignement","ADV","ADV","Reviewed ordinary adverb with no separate lexical homograph."),
+ "9669":("puriste","ADJ","ADJ","Use the exact adjective only; the independently classified noun is not included."),
+ "9670":("purisme","NOUN","NOM","One ordinary French noun with several senses; no separate sense count."),
  "12696":("vocal","ADJ","ADJ","Use the ordinary adjective about the voice, excluding the separate lexical noun or music acronym."),
  "148":("monoculaire","ADJ","ADJ","The exact ordinary adjective about one eye, not a nominalized device label."),
  "149":("oculaire","ADJ","ADJ","The exact adjective about the eye; instrumental and optical noun uses are separate."),
@@ -39,6 +43,7 @@ FR={
  "9573":("pugnacité","NOUN","NOM","The whole ordinary noun, not only its physical-combat or figurative reading."),
 }
 ES={
+ "8375":("nutriente","AJ","The ordinary lexical adjective in the tagged lane, not the specialized noun uses."),
  "10234":("sanitario","AJ","The ordinary adjective relating to health, with independently tagged nouns outside this scope."),
  "12386":("valor","N","The ordinary common noun; worth, intensity and bravery are related dictionary senses."),
  "703":("auditor","N","The ordinary agent noun, keeping its institutional and registration senses together."),
@@ -88,9 +93,9 @@ def run(work,base,repo):
                     exact[q["approved_source_id"]]=(numeric,marked,True)
                 if l=="fr":
                     b=books[i]
-                    if b["status"] not in {"reconciled_book_lemma_pos_aggregate","narrower_book_pos_stratum"} or b["lemma"]!=w or b["pos"]!=v[2]:
-                        raise ValueError("different exact book stratum")
-                    exact[b["book_source"]]=(float(b["pos_candidate_ipm"]),[x for x in b["original_rows"] if x[1]==v[2]],True)
+                    if b["lemma"]!=w or b["pos"]!=v[2]:raise ValueError("different exact book scope")
+                    if b["status"] in {"reconciled_book_lemma_pos_aggregate","narrower_book_pos_stratum"}:
+                        exact[b["book_source"]]=(float(b["pos_candidate_ipm"]),[x for x in b["original_rows"] if x[1]==v[2]],True)
                     primary="https://www.cnrtl.fr/definition/"+quote(w) 
                     if i=="929":primary="https://www.dictionnaire-academie.fr/article/A9I0275"
                     if i=="923":primary="https://www.dictionnaire-academie.fr/article/A9I0276"

@@ -196,10 +196,10 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(h["documented_first_component_scopes"],13)
         self.assertEqual(h["final_representatives"],0)
         t=json.loads((HERE/"independent-actual-frequency-receipt.json").read_text())
-        self.assertEqual(t["scopes"],58)
+        self.assertEqual(t["scopes"],63)
         self.assertEqual(t["mismatches"],0)
         m=json.loads((HERE/"exact-legacy-model-topology-receipt.json").read_text())
-        self.assertEqual(m["observed_conflicts"],6)
+        self.assertEqual(m["observed_conflicts"],7)
         legacy=map(json.loads,gzip.decompress((HERE/"exact-legacy-model-topology-checks.jsonl.gz").read_bytes()).splitlines())
         case=next(x for x in legacy if {q["word"] for q in x["exact_scopes"]}=={"animation","animator"})
         self.assertEqual({x["word"] for x in case["exact_scopes"]},{"animation","animator"})
@@ -216,8 +216,8 @@ class ModelProof(unittest.TestCase):
         r=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
-        self.assertEqual(r["documentary_model_keys_examined"],89)
-        self.assertEqual(r["positive_floor_groups"],33)
+        self.assertEqual(r["documentary_model_keys_examined"],95)
+        self.assertEqual(r["positive_floor_groups"],38)
         self.assertEqual(r["bounded_out_scope_model_pairs"],72)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
 
@@ -262,10 +262,10 @@ class ModelProof(unittest.TestCase):
         raw=gzip.decompress((HERE/"reviewed-typed-exact-lexeme-frequency-profiles.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
         rows=list(map(json.loads,raw.splitlines()))
-        self.assertEqual(len(rows),38)
-        self.assertEqual(r["corpus_scope_by_language"],{"fr":22,"es":10,"de":6})
+        self.assertEqual(len(rows),43)
+        self.assertEqual(r["corpus_scope_by_language"],{"fr":26,"es":11,"de":6})
         self.assertTrue(all(x["F"][0]>0 and x["scope_score_is_not_sense_frequency"] and x["representative"] is None for x in rows))
-        self.assertEqual(sum(r["individual_source_attestations"].values()),59)
+        self.assertEqual(sum(r["individual_source_attestations"].values()),67)
         self.assertEqual(next(x for x in rows if x["word"]=="vocal" and x["language"]=="es")["language"],"es")
 
     def test_bounded_index_subtitle_and_sanitas_candidate_audits(self):
@@ -304,6 +304,19 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(q["scope_retention_audit"]["separate_prior_owner_catalogue_preserved"],88)
         self.assertEqual(q["globally_certified_representatives"],0)
         self.assertFalse(q["independent_scientific_test_used"])
+
+    def test_native_direct_documentary_origins_and_alternatives(self):
+        x=json.loads((HERE/"reviewed-localized-direct-native-formations-receipt.json").read_text())
+        raw=gzip.decompress((HERE/"reviewed-localized-direct-native-formations.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),x["output_sha256"])
+        a={q["word"]:q for q in map(json.loads,raw.splitlines())}
+        self.assertEqual(len(a),6)
+        self.assertEqual(a["serviette"]["first_component"],"-iette")
+        self.assertEqual(a["nutriente"]["first_component"],"-nte")
+        self.assertNotEqual(a["puriste"]["stable_model"],a["purisme"]["stable_model"])
+        raw=gzip.decompress((HERE/"held-localized-direct-native-formations.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),x["hold_sha256"])
+        self.assertEqual({x["word"] for x in map(json.loads,raw.splitlines())},{"tendon","nutritivo"})
 
 if __name__=="__main__":
     unittest.main()

@@ -334,3 +334,24 @@ and archived type. Comparison with former model labels is not independent
 quality evaluation. The older external test freeze has no authorized
 certified sample, and it was not opened. The whole stage is not accepted:
 no globally complete candidate pool or representative was proved.
+
+### Directly documented native derivatives
+
+Examined 3,001 originally cited scopes for directly documented derivation
+from an exact same-language base. Verified six of eight new narrow leads
+with primary dictionary articles: [serviette](https://www.cnrtl.fr/etymologie/serviette)
+uses historically documented `-iette`, [tenable](https://www.cnrtl.fr/etymologie/tenable)
+uses `-able`, [dignement](https://www.cnrtl.fr/definition/dignement) uses
+`-ment`, and [nutriente](https://dle.rae.es/nutriente) is the lexical
+adjectival formation in `-nte`. [Puriste](https://www.cnrtl.fr/definition/puriste)
+and [purisme](https://www.cnrtl.fr/etymologie/purisme) are independent
+formations of `pur`; the older archive had them incorrectly grouped.
+
+The exact anatomical [tendon](https://www.cnrtl.fr/etymologie/tendon)
+reading has a separate possible Greek route, and [nutritivo](https://dle.rae.es/nutritivo)
+has an independently verified lexical entry without a separately certified
+earliest suffix in the references reviewed. Both remain open.
+There are now 150 first-formation scope proofs and 95 research model
+keys. Five of the six newly proven candidates have separately reconciled
+typed lexical corpus data (63 total lexical intervals, 64 independently
+recomputed actual observation lanes, 38 positive-model floors).
