@@ -565,8 +565,8 @@ class ModelProof(unittest.TestCase):
 
     def test_validation_admissibility_partition_counts_do_not_relax_acceptance(self):
         r=json.loads((HERE/"stage643-partition-admissibility-audit.json").read_text())
-        self.assertEqual(r["groups_by_partition_policy"],{"held_internal_validation_not_development_work":850,"development_evidence_to_reopen":128})
-        self.assertEqual(r["scopes_by_partition_policy"],{"held_internal_validation_not_development_work":1615,"development_evidence_to_reopen":289})
+        self.assertEqual(r["groups_by_partition_policy"],{"held_internal_validation_not_development_work":850,"development_evidence_to_reopen":125})
+        self.assertEqual(r["scopes_by_partition_policy"],{"held_internal_validation_not_development_work":1615,"development_evidence_to_reopen":284})
         self.assertEqual(sum(r["groups_by_partition_policy"].values()),r["archived_admissibility_blocker_groups"])
         self.assertTrue(r["aggregate_partition_counts_only"] and r["no_labels_or_comparisons_exported"])
         self.assertTrue(r["independent_acceptance_unchanged"])
@@ -974,9 +974,9 @@ class ModelProof(unittest.TestCase):
         a=json.loads((HERE/"transitive-documented-model-neighbors-receipt.json").read_text())
         b=json.loads((HERE/"expanded-documentary-model-search-receipt.json").read_text())
         c=json.loads((HERE/"expanded-outside-model-neighbor-spelling-bounds-receipt.json").read_text())
-        self.assertEqual((a["fixed_language_editions"],a["candidates"]),(6,1795))
+        self.assertEqual((a["fixed_language_editions"],a["candidates"]),(6,1796))
         self.assertEqual(b["discovery_by_gate"]["only_in_recursive_or_classical_alias_scan"],729)
-        self.assertEqual((b["all_explicit_discovery_routes"],c["outside_archival_candidate_rows"]),(1952,1620))
+        self.assertEqual((b["all_explicit_discovery_routes"],c["outside_archival_candidate_rows"]),(1958,1621))
         self.assertEqual(c["frequency_sources_reconciled"],23)
         self.assertTrue(a["unannotated_routes_still_open"])
         self.assertEqual((b["model_pools_closed"],c["final_representatives"]),(0,0))
@@ -1318,7 +1318,7 @@ class ModelProof(unittest.TestCase):
         q=json.loads((HERE/"stage643-exclusive-outstanding-evidence-receipt.json").read_text())
         r=q["mutually_exclusive_first_blocker_counts"]
         self.assertEqual(sum(r.values()),4362)
-        self.assertEqual((r["earliest_model_documentation_needed"],r["original_lexeme_frequency_unresolved"]),(2869,174))
+        self.assertEqual((r["earliest_model_documentation_needed"],r["original_lexeme_frequency_unresolved"]),(2869,177))
         self.assertTrue(q["counts_descriptive_not_independent_quality_or_final_closure"])
     def test_shared_old_branch_never_treats_comparison_as_the_first_ancestor(self):
         v=json.loads((HERE/"verified-shared-classical-model-paths-receipt.json").read_text())
@@ -1548,7 +1548,7 @@ class ModelProof(unittest.TestCase):
         r=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
-        self.assertEqual(r["documentary_model_keys_examined"],970)
+        self.assertEqual(r["documentary_model_keys_examined"],973)
         self.assertEqual(r["positive_floor_groups"],758)
         self.assertGreaterEqual(r["bounded_out_scope_model_pairs"],151)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
@@ -1791,7 +1791,7 @@ class ModelProof(unittest.TestCase):
         a=json.loads((HERE/"cross-source-model-frontier-ranking-receipt.json").read_text())
         b=gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes())
         self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
-        self.assertEqual(a["models_screened"],970)
+        self.assertEqual(a["models_screened"],973)
         self.assertEqual(a["state_counts"]["archive_unique_external_competitor_open"],3)
         self.assertEqual(a["state_counts"]["archive_unique_finite_outside_clear_global_inventory_open"],11)
         p={x["model"]:x for x in map(json.loads,b.splitlines())}
@@ -2268,6 +2268,41 @@ class ModelProof(unittest.TestCase):
         self.assertTrue(all(r["membership_unchanged"] and not r["frequency_transferred"] for r in data.values()))
         t=json.loads((HERE/"stage643-italian-registry-extension-working-transition.json").read_text())
         self.assertEqual(t["archive_development_groups_relinked"],2)
+        self.assertEqual(t["normative_memberships_created"],0)
+        self.assertEqual(t["after"]["scopes_with_exact_lexical_frequency"],t["before"]["scopes_with_exact_lexical_frequency"])
+
+    def test_development_donor_batch_reuses_history_not_the_recipient_decision(self):
+        from compile_registry_extension_donor_batches import donor_templates
+        raw={"etymology_templates":[
+            {"name":"ety","args":{"1":"es","2":":lbor","3":"la:carnivorus","tree":"1"}},
+            {"name":"surf","args":{"1":"es","2":"la","3":"vorare"}},
+            {"name":"ety","args":{"1":"es","2":":lbor","3":"la:caro","tree":"2"}},
+            {"name":"lbor","args":{"1":"es","2":"la","3":"caro | guess"}},
+            {"name":"inh","args":{"1":"it","2":"la","3":"caro"}},
+        ]}
+        self.assertEqual(list(donor_templates(raw,"es")),[("la","carnivorus")])
+        n="stage643-registry-extension-donor-batches"
+        b=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())
+        rec=json.loads((HERE/(n+"-receipt.json")).read_text())
+        self.assertEqual(sha256(b).hexdigest(),rec["output_sha256"])
+        data=list(map(json.loads,b.splitlines()))
+        self.assertTrue(all(r["recipient_senses_still_require_independent_review"] for r in data))
+        self.assertGreater(rec["multi_language_clusters"],0)
+        self.assertEqual(rec["formation_or_frequencies_granted"],0)
+
+    def test_carnivorus_reuses_one_classical_source_but_separates_recipient_pos(self):
+        n="registry-extension-carnivorus-exact-recipient-readings"
+        b=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())
+        rec=json.loads((HERE/(n+"-receipt.json")).read_text())
+        self.assertEqual(sha256(b).hexdigest(),rec["output_sha256"])
+        self.assertEqual(rec["shared_historical_checks_performed"],1)
+        self.assertTrue(rec["held_spanish_polysemy_requires_more_precise_binding"])
+        rows=list(map(json.loads,b.splitlines()))
+        self.assertEqual({(r["language"],r["exact_archive_POS"]) for r in rows},{("en","noun"),("fr","adj"),("it","adj")})
+        self.assertEqual({r["shared_classical_reference"][1] for r in rows},{"n6841"})
+        self.assertTrue(all(not r["frequency_transferred"] for r in rows))
+        t=json.loads((HERE/"stage643-carnivorus-registry-extension-working-transition.json").read_text())
+        self.assertEqual(t["archive_development_groups_relinked"],3)
         self.assertEqual(t["normative_memberships_created"],0)
         self.assertEqual(t["after"]["scopes_with_exact_lexical_frequency"],t["before"]["scopes_with_exact_lexical_frequency"])
 

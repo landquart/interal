@@ -54,4 +54,5 @@ fi
 python audit_archival_partition_admissibility_queue.py --work .
 if [[ -n "${INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE:-}" && -n "${INTERAL643_SIGNED_STAGE11_ARCHIVE:-}" ]]; then
     python prepare_development_registry_extension_rebinds.py --work . --source "$INTERAL643_SIGNED_STAGE11_ARCHIVE" --overlay "$M" --native "$INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE"
+    python compile_registry_extension_donor_batches.py --work . --native "$INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE"
 fi

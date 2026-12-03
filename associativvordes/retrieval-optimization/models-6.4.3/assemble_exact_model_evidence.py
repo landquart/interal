@@ -189,7 +189,8 @@ def run(work,base,member):
     old=read_rows(work,"archival-model-scopes-4362.jsonl.gz")
     development_slots={r["id"] for g in old for r in g["archive_scope_rows"] if r["input_partition"]=="development"}
     seen_links=set()
-    for name in ("pan-reopened-exact-archival-development-bridges","italian-registry-extension-treccani-working-bridges"):
+    for name in ("pan-reopened-exact-archival-development-bridges","italian-registry-extension-treccani-working-bridges",
+                 "registry-extension-carnivorus-exact-recipient-readings"):
         proof_bytes=gzip.decompress((work/(name+".jsonl.gz")).read_bytes())
         proof_receipt=json.loads((work/(name+"-receipt.json")).read_text())
         if sha256(proof_bytes).hexdigest()!=proof_receipt["output_sha256"] or not proof_receipt["validated_old_archive_links_only"]:
@@ -221,17 +222,28 @@ def run(work,base,member):
                 else:
                     registry=q["original_registry_row"]
                     receipt_source="1d6a5c2e73fcf956889428cb0e6e2d5dd1dba59837b3b5a2d172e70d098f5c72"
+                    approved_publishers = (
+                        {"it":("noun","https://www.treccani.it/vocabolario/")} if name=="italian-registry-extension-treccani-working-bridges"
+                        else {"en":("noun","https://www.ahdictionary.com/word/search.html?q="),
+                              "fr":("adj","https://www.dictionnaire-academie.fr/article/"),
+                              "it":("adj","https://www.treccani.it/vocabolario/")})
+                    required_pos,url_prefix=approved_publishers.get(a["language"],(None,None))
+                    if name=="registry-extension-carnivorus-exact-recipient-readings" and (
+                        q["shared_classical_reference"][1:]!=["n6841","3608fe92a92f7d62d845761aceba0999510bc6b2a4412d009bdac2593b03ac4e"]
+                        or proof_receipt["shared_historical_checks_performed"]!=1):
+                        raise ValueError("classical recipient bridge does not carry its exact historical source")
                     if (proof_receipt.get("registry_sha256")!=receipt_source or not q["independent_publisher_exact_sense_and_native_chain"]
                         or registry[0]!="f625f330fa740c088f0c894cfeff4a124d5c5f1ed6be82dcdd74cec4c7e8d4d7"
                         or not isinstance(registry[1],int) or len(registry[2])!=64
-                        or not tr[0].startswith("https://www.treccani.it/vocabolario/") or len(tr[1])!=64
+                        or not url_prefix or not tr[0].startswith(url_prefix) or len(tr[1])!=64
                         or not isinstance(line,int) or slot!=0 or len(raw_hash)!=64 or len(pin)!=64
-                        or q["exact_archive_POS"]!="noun" or a["language"]!="it"
+                        or q["exact_archive_POS"]!=required_pos
                         or source_db.execute("SELECT COUNT(*) FROM archive_evidence WHERE CAST(id AS INTEGER)>=?",(int(i.rsplit(":",1)[1]),)).fetchone()[0]):
                         raise ValueError("the linkage lacks an exact publisher/article proof in the signed registry extension")
                 seen_links.add(i);confirmed.add(exact)
                 forms[i].append(dict(lane=name+".jsonl.gz",component=q["first_component"],stable_model=q["stable_model"],
-                                     source=q["reference"],explanation="Restored exact archived link from an independently verified reopened source article."))
+                                     source=q["reference"]+([q["shared_classical_reference"]] if q.get("shared_classical_reference") else []),
+                                     explanation="Restored exact archived link from an independently verified reopened source article."))
         if len(seen_links)-checked_before!=proof_receipt["exact_previous_development_links_restored"]:
             raise ValueError("archive companion linkage count drift")
     for settings in BOUND_LANES:
