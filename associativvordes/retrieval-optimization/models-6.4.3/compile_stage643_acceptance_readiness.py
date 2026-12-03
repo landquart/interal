@@ -17,6 +17,8 @@ def run(w,repo):
     raw=q("raw-frequency-replay-receipt.json")
     f=q("cross-source-model-frontier-ranking-receipt.json")
     st=q("stanza-es-contributors-full-june2026-all-receipt.json")
+    valor=q("valor-original-subtitle-noun-floor-2018-receipt.json")
+    de=q("german-ag-historical-branches-receipt.json")
     h=q("hermit-lookup-final-filter-provenance-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
@@ -52,6 +54,8 @@ def run(w,repo):
      "exact_Stanza_official_mixed_source_reconstruction":st["byte_identical_to_locked_approved_file"],
      "subtitles_exact_historical_intermediate_sources":h["exact_intermediate_sources"],
      "independent_numeric_mismatches":calc["mismatches"],
+     "adjacent_spanish_subtitle_floor_strictly_orders_observed_challenger":valor["strictly_dominates_verified_external_scope"],
+     "german_ag_exact_historical_routes":de["proven_exact_lexical_routes"],
      "production_changed":False,"globally_certified_representatives":audit["globally_certified_representatives"],
      "formal_acceptance":{
        "archive_retention":audit["scope_retention_audit"],

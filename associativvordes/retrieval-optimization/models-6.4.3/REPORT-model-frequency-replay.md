@@ -789,3 +789,32 @@ are eight outside experimental candidate scopes, kept apart from the
 archival 87 frequency profiles. Both initial and follow-up outside
 outputs preserve normative memberships and do not select representatives
 without a complete working candidate inventory.
+
+### Complete Spanish 2018 XML replay and German *ag* branches
+
+The official 2018 subtitle archive, pinned by archive identifier and
+per-member ZIP checksums, covers 91,738 original first-film subtitle
+selections and reproduces all thirteen raw control counts exactly.
+For the ordinary noun *valor*, 7,165 adjacent definite articles plus
+lowercase word within a single XML token sequence supply a positive
+source floor (16.986550 IPM; 421,804,322 historical denominator).
+Other occurrences of the
+spelling and specific dictionary senses were not assigned to that
+bound. The source floor is divided by the historical corpus denominator
+and applied only to the 2018 subtitle lane; the 2016 mismatch is still
+held. *Valor* has F at least 73.616684; the observed exact *valorar* candidate
+has F at most 64.493622. The model candidate inventory remains open.
+
+The German *ag* family had seven previously unbound exact lexical
+scopes with independently documented historical chains, yielding six
+separate first branches. *Agent* and *Agentur* retain the same early
+lexicalized agent formation; *Akteur* is from the distinct āctor branch.
+*Aktion* is the action noun; *Reaktion* and *Transaktion* retain
+documented independent historical prefixes. The lexicalized Latin
+gerundive yields the separate *Agenda* branch. [Kluge's dictionary
+preview](https://api.pageplace.de/preview/DT0400.9783110223651_A37185488/preview-9783110223651_A37185488.pdf#page=91)
+and Duden's exact entries supply the historical distinctions; they
+do not establish corpus counts. Separately, all seven exact
+case-sensitive dlexDB noun bins reproduce the original lemma total.
+No named membership was removed or added; neither new model keys
+nor narrowed lexical frequencies assert overall pool completeness.

@@ -87,6 +87,13 @@ IT={
  "12402":("validità","The single feminine noun includes physical and legal senses."),
 }
 DE={
+ "1561":("Aktion","Aktion","noun","One current ordinary action noun. No separate semantic frequencies or historical spelling identity inferred."),
+ "1562":("Akteur","Akteur","noun","The ordinary person noun. Performing in a play and participating in an event are not separate corpus senses."),
+ "1566":("Reaktion","Reaktion","noun","Ordinary noun for a response, with chemical and historical extensions retained in the entry."),
+ "1569":("Agent","Agent","noun","The one ordinary agent noun under Duden’s documented agens lineage; uses of other lexical heads are not imported."),
+ "1570":("Agentur","Agentur","noun","The ordinary office/agency noun, from Agent with later suffix."),
+ "1571":("Agenda","Agenda","noun","The ordinary lexical noun for an agenda, not every Latin gerundive."),
+ "1576":("Transaktion","Transaktion","noun","The ordinary transaction noun; business and computing usage are not separate frequency estimates."),
  "7934":("natürlich","natuerlich","adj","The checked adjectival token stratum. Do not equate the tagged adjective bounds with the entire discourse-adverb frequency."),
  "10224":("Sanität","Sanitaet","noun","Common noun in its separately tagged spelling."),
  "11712":("temporär","temporaer","adj","The temporary adjective in the independently verified tagged bin."),
@@ -106,7 +113,11 @@ def run(work,base,repo):
     cfg={p["id"]:p for p in json.loads((repo/"frequency-stage-4.7/source-lock.json").read_text())["sources"]}
     shared={(r["language"],r["archive_id"]):r for r in dat(work,"corpus-pos-observations.jsonl.gz")}
     books={r["archive_id"]:r for r in dat(work,"lexique-book-pos-scope-observations.jsonl.gz")}
-    german={r["archive_id"]:r for r in dat(work,"dlex-v2/dlex-tagged-lemma-pos-scopes.jsonl.gz")}
+    de_path=work/"dlex-v2"
+    de_raw=gzip.decompress((de_path/"dlex-tagged-lemma-pos-scopes.jsonl.gz").read_bytes())
+    de_rec=json.loads((de_path/"dlex-tagged-lemma-pos-receipt.json").read_text())
+    if sha256(de_raw).hexdigest()!=de_rec["sha256"]:raise ValueError("German tagged evidence drift")
+    german={r["archive_id"]:r for r in map(json.loads,de_raw.splitlines())}
     corpes={r["archive_id"]:r for r in dat(work,"corpes-original-lemma-pos-scopes.jsonl.gz")}
     bncpath=work/"bnc-original-spacy-contributor-replay.jsonl.gz"
     bncraw=gzip.decompress(bncpath.read_bytes())
@@ -123,6 +134,11 @@ def run(work,base,repo):
     spansreceipt=json.loads((work/"stanza-es-byte-exact-lexical-floors-receipt.json").read_text())
     if sha256(spansraw).hexdigest()!=spansreceipt["output_sha256"]:raise ValueError("Spanish singular evidence drift")
     span={x["archive_id"]:x for x in map(json.loads,spansraw.splitlines())}
+    valor=json.loads((work/"valor-original-subtitle-noun-floor-2018-receipt.json").read_text())
+    if not valor["actual_comparative_frequency_change_allowed"] or not valor["within_xml_token_sequence_no_boundary"] or valor["matched_control_rows"]!=13:
+        raise ValueError("original subtitle lexical floor must pass all controls without crossing a token boundary")
+    src_rec=(work/valor["source_release_receipt"]).read_bytes()
+    if sha256(src_rec).hexdigest()!=valor["source_release_receipt_sha256"]:raise ValueError("subtitle corpus receipt drift")
     out=[];methods=Counter()
     for l,rows in (("fr",FR),("es",ES),("de",DE),("en",EN),("it",IT)):
         for i,v in sorted(rows.items()):
@@ -158,6 +174,15 @@ def run(work,base,repo):
                             raise ValueError("Spanish exact lowercase evidence crosses lexical scope")
                         low,high=z["actual_lexical_source_IPM"]
                         scoped_lower[z["source"]]=(low,high,z["confirmed_lowercase_singular_loci"])
+                    if i==valor["archive_id"]:
+                        if (w,p,r["lexeme"],r["sense"])!=(valor["word"],"N",valor["lexeme"],valor["sense"]):
+                            raise ValueError("adjacent subtitle count is not evidence for a different noun or sense")
+                        low=valor["actual_lexical_source_IPM"][0]
+                        high=valor["approved_exact_spelling_source_hi"]
+                        scoped_lower[valor["source"]]=(low,high,[{
+                            "receipt":valor["source_release_receipt"],"sha256":valor["source_release_receipt_sha256"],
+                            "literal_strictly_adjacent_count":valor["demonstrated_possible_noun_contexts"],
+                            "original_denominator":valor["historical_denominator"]}])
                     cp=corpes[i]
                     if (cp["word"],cp["lexeme_id"],cp["sense_id"])!=(w,r["lexeme"],r["sense"]):
                         raise ValueError("CORPES tag belongs to a different lexical entry")
@@ -180,6 +205,8 @@ def run(work,base,repo):
                 primary=q["dictionary"]
             else:
                 q=german[i]
+                if (q["word"],q["lexeme_id"],q["sense_id"])!=(w,r["lexeme"],r["sense"]):
+                    raise ValueError("German case and POS frequency belongs to another archive scope")
                 if q["requested_pos"]!=v[2] or q["condition"] not in {"verified_exact_case_lemma_all_counts_in_requested_pos","verified_exact_case_with_narrower_requested_pos"}:
                     raise ValueError("dlex historical exact POS scope differs")
                 exact={SID:(float(q["raw_selected_pos_ipm"]),q["source_locators"],q["condition"]=="verified_exact_case_lemma_all_counts_in_requested_pos")}
@@ -220,6 +247,7 @@ def run(work,base,repo):
       corpus_scope_by_language=dict(Counter(x["language"] for x in out)),
       output_sha256=dump(work/"reviewed-typed-exact-lexeme-frequency-profiles.jsonl.gz",out),
       partially_reconciled_singular_source_floors=len(span),
+      original_subtitle_exact_adjacent_noun_floors=1,
       includes_single_sense_ipm=False,approved_aggregate_frequencies_changed=False,production_changed=False)
     (work/"reviewed-typed-exact-lexeme-frequency-receipt.json").write_text(json.dumps(r,ensure_ascii=False,indent=2,sort_keys=True)+"\n")
     print(r,flush=True)

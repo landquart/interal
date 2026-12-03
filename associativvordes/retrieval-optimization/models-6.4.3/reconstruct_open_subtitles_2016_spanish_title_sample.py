@@ -24,7 +24,7 @@ def get(start,end):
     if len(data)!=end-start:raise ValueError(("bad range",start,end,len(data)))
     return data
 
-def decide(entries,lo,hi):
+def decide(entries,lo,hi,strict=False):
     blob=get(lo,hi)
     words=Counter(); selected=0;case=Counter(); contexts=Counter();examples=[];xml_heads=0
     for q in entries:
@@ -34,7 +34,7 @@ def decide(entries,lo,hi):
         pos=off+30+hd[-2]+hd[-1]
         payload=zlib.decompress(blob[pos:pos+q.compress_size],-15)
         if len(payload)!=q.file_size or zlib.crc32(payload)!=q.CRC:raise ValueError("checksum differs for "+q.filename)
-        selected+=1;prev=b""
+        selected+=1;prev=b""; end=0
         for m in TOK.finditer(payload):
             w=m[1]
             if not w:continue
@@ -43,14 +43,14 @@ def decide(entries,lo,hi):
             if lo_w in CONTROL:words[lo_w]+=1
             if lo_w==b"valor":
                 case["canonical_lowercase" if w==b"valor" else "other_surfaces"]+=1
-                if w==b"valor" and prev in ORD:
+                if w==b"valor" and prev in ORD and (not strict or not payload[end:m.start()].strip()):
                     contexts[prev.decode("utf8")]+=1
                     if len(examples)<10:examples.append([q.filename,m.start()])
-            prev=lo_w
+            prev=lo_w; end=m.end()
     return dict(documents=selected,xml_word_tags=xml_heads,source_selected_counts={k.decode():v for k,v in words.items()},
                 lowercase_counts=dict(case),reviewed_common_noun_contexts=dict(contexts),named_record_locators=examples)
 
-def run(work,index,surface,limited,resume,single_only,edition,declared_members,declared_titles):
+def run(work,index,surface,limited,resume,single_only,edition,declared_members,declared_titles,strict=False):
     if index.stat().st_size!=TOT:raise ValueError("wrong original ZIP index length")
     first={}; alternatives=Counter()
     with ZipFile(index) as z:
@@ -73,6 +73,7 @@ def run(work,index,surface,limited,resume,single_only,edition,declared_members,d
     if single_only:
         batches=[(a,b,[q for q in data if alternatives[q.filename.rsplit("/",1)[0].lower()]==1]) for a,b,data in batches]
     nametag="single-title" if single_only else ("prefix" if limited else "exact")
+    if strict:nametag+="-strict"
     checkpoint=work/f"opus{edition}-es-title-{nametag}-replay-checkpoint.json"
     received=[]
     if resume and checkpoint.exists():
@@ -82,7 +83,7 @@ def run(work,index,surface,limited,resume,single_only,edition,declared_members,d
             raise ValueError("checkpoint source-range census differs")
     done=len(received);complete={r["batch"] for r in received}
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as e:
-        pending={e.submit(decide,data,lo,hi):i for i,(lo,hi,data) in enumerate(batches) if i not in complete}
+        pending={e.submit(decide,data,lo,hi,strict):i for i,(lo,hi,data) in enumerate(batches) if i not in complete}
         for f in concurrent.futures.as_completed(pending):
             r=f.result();r["batch"]=pending[f];received.append(r);done+=1
             if done%5==0 or done==len(batches):print("finished",done,"of",len(batches),flush=True)
@@ -102,6 +103,7 @@ def run(work,index,surface,limited,resume,single_only,edition,declared_members,d
        selected_film_title_directories=docs,total_original_available_first_titles=len(order),xml_word_tags=tags,
        approved_raw_wordform_control_counts=compare,
        control_rows_matching_original=sum(x==y for x,y in compare.values()),
+       strict_contexts_no_intervening_xml_tags_or_bytes=strict,
        matched_threshold_source_version=not limited and not single_only and all(x==y for x,y in compare.values()),
        complete_archive_source_counts_reproduced=False,
        case_preserved_valor_counts=dict(cases),candidate_noun_context_counts=dict(contexts),
@@ -115,6 +117,7 @@ if __name__=="__main__":
     p.add_argument("--limit-batches",type=int,default=0)
     p.add_argument("--resume",action="store_true")
     p.add_argument("--single-title-only",action="store_true")
+    p.add_argument("--strict-context",action="store_true")
     p.add_argument("--edition",choices=["2016","2018"],default="2016")
     p.add_argument("--expected-titles",type=int)
     a=p.parse_args()
@@ -125,4 +128,4 @@ if __name__=="__main__":
         member_count=326320
         if a.expected_titles is None:raise ValueError("supply independently measured original 2018 directory count")
         titles=a.expected_titles
-    run(a.work,a.index,a.surface,a.limit_batches,a.resume,a.single_title_only,a.edition,member_count,titles)
+    run(a.work,a.index,a.surface,a.limit_batches,a.resume,a.single_title_only,a.edition,member_count,titles,a.strict_context)
