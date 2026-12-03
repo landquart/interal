@@ -8,6 +8,8 @@ from model_frequency_proof_gate import current_template_status,select
 from recover_sharoff_ru_pos_strata import SOURCES,allocate,rounded_ipm
 from decimal import Decimal
 from assemble_exact_model_evidence import frequency_hull
+from reopen_classical_model_chains import stated_parents
+from certify_classical_first_formations import candidates,normalize_rule,RULES
 from review_frequency_model_frontier import recalc
 
 HERE=Path(__file__).parent
@@ -141,6 +143,23 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(frequency_hull([{"F":[1,20]},{"F":[7,15]}]),[7,15])
         with self.assertRaises(ValueError):
             frequency_hull([{"F":[1,2]},{"F":[7,15]}])
+
+    def test_classical_first_formation_uses_documentary_pivot_not_suffix(self):
+        self.assertEqual(stated_parents("flexus, from flecto"),("flexus","flecto"))
+        self.assertEqual(stated_parents("id."),())
+        self.assertEqual(stated_parents("probably from porto"),())
+        r=json.loads((HERE/"certified-classical-first-formations-receipt.json").read_text())
+        raw=gzip.decompress((HERE/"certified-classical-first-formations.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
+        a={(x["language"],x["word"]):x for x in map(json.loads,raw.splitlines())}
+        self.assertEqual(a["it","finale"]["stable_model"],a["it","finalità"]["stable_model"])
+        self.assertNotEqual(a["en","native"]["stable_model"],a["en","nature"]["stable_model"])
+        self.assertEqual(a["en","native"]["stable_model"],a["en","nativity"]["stable_model"])
+        self.assertNotEqual(a["en","audition"]["stable_model"],a["en","auditor"]["stable_model"])
+        self.assertNotIn(("fr","nombreux"),a)
+        self.assertNotIn(("en","auditory"),a)
+        self.assertTrue(all(x["representative"] is None for x in a.values()))
+        self.assertEqual(len(a),r["first_component_scopes"])
 
 if __name__=="__main__":
     unittest.main()

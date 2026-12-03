@@ -123,3 +123,19 @@ formation. Sources: [Oxford animation](https://www.oxfordlearnersdictionaries.co
 and [Merriam-Webster flexibility](https://www.merriam-webster.com/dictionary/flexibility).
 The overlay intentionally does not certify a global representative based on a
 local model or the nominal size of an archived pool.
+
+### Independent directed classical routes
+
+Reopened all 8,224 archived candidate scopes through the pinned
+[Lewis & Short edition](https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls).
+There are 1,166 uniquely bound native readings with a structured Latin mention.
+The strict route traverse recovered 171 directed classical chains and separated
+17 cases marked as alternative or comparison. The French `nombreux` stays
+bound to French `nombre + -eux`; a Latin comparison is not a new first model.
+An explicit lexical pivot, rather than an ending rule, proved 42 archival
+first-component scopes (41 newly recorded in this overlay): 76 total scoped
+first-component records and 46 explicitly keyed research groups. Examples
+include Italian `finale` and `finalità` (shared `fīnālis` pivot) and separate
+English `nature` and `nativity`. The auditory adjective is held because sources
+differ on whether the agent step is independent in this exact reading.
+The model proofs do not repair missing corpus allocation by fiat.
