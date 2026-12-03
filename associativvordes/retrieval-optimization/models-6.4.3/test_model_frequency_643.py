@@ -462,5 +462,18 @@ class ModelProof(unittest.TestCase):
         self.assertIn("valorar",cand("stage643:model:val:es:latin-pivot:ualor"))
         self.assertTrue(all(not x["global_candidate_inventory_closed"] and x["final_representative"] is None for x in p.values()))
 
+    def test_spanish_mixed_source_mass_is_recovered_without_wordform_to_sense_transfer(self):
+        r=json.loads((HERE/"stanza-spanish-wordform-mass-receipt.json").read_text())
+        self.assertEqual(r["raw_wordforms"],2976458)
+        self.assertEqual(r["pre_lemmatization_rows"],101981)
+        self.assertEqual(r["approved_lemma_rows"],64322)
+        self.assertEqual(r["shared_exact_integer_denominator"],972972054)
+        self.assertEqual(r["audicionar_truncation_diagnostic"]["original_exact_lowercase_form_count"],36)
+        v=r["profiled_words"]["valor"]
+        self.assertEqual(v["lowercase_noun_surface_floor_research_only"],115266)
+        self.assertEqual(v["approved_lemma_rows"][1],261383)
+        self.assertFalse(v["sense_IPM_assigned"])
+        self.assertFalse(r["positive_lexical_frequency_integrated"])
+
 if __name__=="__main__":
     unittest.main()

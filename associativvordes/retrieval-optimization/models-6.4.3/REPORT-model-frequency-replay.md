@@ -520,3 +520,25 @@ Italian pass covers 1,824,913 original entries and reopens the two
 
 An outside lead is not an accepted additional member. No certified
 representative or production configuration is changed.
+
+### Exact normalization behind the Spanish mixed-source wordform list
+
+Recovered the original [OpenSLR Spanish corpus wordlist](https://www.openslr.org/21/)
+and both processed layers. The filtered pre-lemmatization table yields
+101,981 physical wordform rows (minimum 100) and a shared integer
+denominator of 972,972,054 conserved in the approved 64,322-row Stanza
+lemma table. All printed pre-lemma wordform IPMs round-trip exactly.
+Most post-lemma rows also round-trip, with micro-IPM differences expected
+from summing values already rounded at the wordform stage. The 36 raw
+lower-case *audicionar* tokens do not meet the 100-token input cutoff;
+the approved omission does not establish an actual lexical zero.
+
+The headword values for *valor* and *audición* reproduce the sum of the
+two relevant cleaned singular/plural wordform rows. That numeric equality
+does not allow the entire corpus count of *valores* or *audiciones* to
+be assigned to nouns: such forms can also belong to verbs, and the
+original Stanza converter saw each token in isolation. Only the lower-case
+singular mass is conservatively scoped in the separate diagnostic.
+The potentially stronger bounds continue to overlap the observed
+competing scopes. No assumed POS tag, corpus-derived membership, weight
+or accepted lexical allocation was changed.

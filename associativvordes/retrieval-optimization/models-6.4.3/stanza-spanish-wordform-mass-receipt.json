@@ -1,0 +1,114 @@
+{
+  "all_wordform_rows_independently_reconcile": true,
+  "approved_lemma_individual_round_trip_delta": {
+    "-0.000001": 2263,
+    "-0.000002": 89,
+    "-0.000003": 12,
+    "-0.000004": 3,
+    "0.000000": 59594,
+    "0.000001": 2247,
+    "0.000002": 90,
+    "0.000003": 21,
+    "0.000004": 3
+  },
+  "approved_lemma_rows": 64322,
+  "approved_lemma_table_sha256": "dadd74f3d1f788a594ba92d304445f1ee0ddec1b04f0cdd882f4cdda7afa95e2",
+  "audicionar_truncation_diagnostic": {
+    "an_absence_is_not_an_IPM_zero": true,
+    "in_approved_lemma_table": false,
+    "literal_form_in_cleaned_min100": false,
+    "original_exact_lowercase_form_count": 36,
+    "under_wordform_min100": true
+  },
+  "normalized_wordform_table_sha256": "86c63d100271a803d58981b7c5a616599a2af04515736510c36f97075ba53834",
+  "original_raw_count": 1030901626,
+  "positive_lexical_frequency_integrated": false,
+  "pre_lemmatization_rows": 101981,
+  "pre_wordforms_min_count": 100,
+  "production_changed": false,
+  "profiled_words": {
+    "audición": {
+      "approved_lemma_rows": [
+        13687,
+        2236,
+        "2.298113"
+      ],
+      "candidate_lexical_IPM_bound": [
+        1.493363,
+        2.298113
+      ],
+      "cleaned_contribution_by_form": [
+        [
+          "audición",
+          25541,
+          1523,
+          "1.565307"
+        ],
+        [
+          "audiciones",
+          38564,
+          713,
+          "0.732806"
+        ]
+      ],
+      "lowercase_noun_surface_floor_research_only": 1453,
+      "potential_F_if_wordform_contributors_independently_bound": [
+        19.11716006676182,
+        62.24956425421124
+      ],
+      "prior_F": [
+        18.508969054113102,
+        62.24956425421124
+      ],
+      "proof_status": "mass_reconciled_across_wordform_and_lemma_tables_for_review",
+      "raw_exact_lowercase_surface_tokens": 1453,
+      "raw_folded_surface_tokens": 1523,
+      "sense_IPM_assigned": false,
+      "single_noun_dictionary": "https://dle.rae.es/audici%C3%B3n",
+      "words_removed_on_cleaning": 0
+    },
+    "valor": {
+      "approved_lemma_rows": [
+        418,
+        261383,
+        "268.643893"
+      ],
+      "candidate_lexical_IPM_bound": [
+        118.467945,
+        268.643893
+      ],
+      "cleaned_contribution_by_form": [
+        [
+          "valor",
+          853,
+          120321,
+          "123.663367"
+        ],
+        [
+          "valores",
+          723,
+          141062,
+          "144.980526"
+        ]
+      ],
+      "lowercase_noun_surface_floor_research_only": 115266,
+      "potential_F_if_wordform_contributors_independently_bound": [
+        56.71608498885854,
+        100
+      ],
+      "prior_F": [
+        56.05086489929196,
+        100
+      ],
+      "proof_status": "mass_reconciled_across_wordform_and_lemma_tables_for_review",
+      "raw_exact_lowercase_surface_tokens": 115385,
+      "raw_folded_surface_tokens": 120440,
+      "sense_IPM_assigned": false,
+      "single_noun_dictionary": "https://dle.rae.es/valor",
+      "words_removed_on_cleaning": 119
+    }
+  },
+  "raw_archive_sha256": "505c8211bdbe81d05604af7e9729b71a5e320111bafaaa5b9cd113b48713446d",
+  "raw_wordforms": 2976458,
+  "shared_exact_integer_denominator": 972972054
+}
