@@ -14,7 +14,7 @@ from audit_original_bnc_transformation import PIN, DEN, SID
 Q=Decimal("0.000001")
 def round_ipm(n):
     return (Decimal(n)*1_000_000/DEN).quantize(Q,rounding=ROUND_HALF_UP)
-def go(work,raw,approved,wheel):
+def go(work,raw,approved,wheel,priority=False):
     if digest(raw)!=PIN:raise ValueError("BNС token source changed")
     with ZipFile(wheel) as z:
         material=z.read("spacy_lookups_data/data/en_lemma_lookup.json.gz")
@@ -25,14 +25,19 @@ def go(work,raw,approved,wheel):
         f=line.rstrip().split("\t")
         if len(f)==5 and all(x.isdecimal() for x in f[1:]):
             raw_lines.append((i,f[0],int(f[1]),int(f[2])))
-    exact_strata=list(map(json.loads,gzip.decompress((work/"bnc-complete-tagged-lexical-diagnostics.jsonl.gz").read_bytes()).splitlines()))
+    inp="bnc-gcide-priority-tagged-diagnostics" if priority else "bnc-complete-tagged-lexical-diagnostics"
+    tag=gzip.decompress((work/(inp+".jsonl.gz")).read_bytes())
+    if sha256(tag).hexdigest()!=json.loads((work/(inp+"-receipt.json")).read_text())["original_tagged_record_loci_sha256"]:
+        raise ValueError("original tagged file drift")
+    exact_strata=list(map(json.loads,tag.splitlines()))
+    outbase="bnc-gcide-priority-contributor-replay" if priority else "bnc-original-spacy-contributor-replay"
     rxs=[None,re.compile(r"^[a-z]+$"),re.compile(r"^[a-z]+(?:[-'][a-z]+)*$")]
     candidate_rec={}
-    for lookup_rule in ("literal","lookup_case_sensitive","lower_lookup","casefold_lookup"):
+    for lookup_rule in (("lookup_case_sensitive",) if priority else ("literal","lookup_case_sensitive","lower_lookup","casefold_lookup")):
         lookup=lambda w:(w if lookup_rule=="literal" else lemma.get(w,w) if lookup_rule=="lookup_case_sensitive"
              else lemma.get(w.lower(),w.lower()) if lookup_rule=="lower_lookup" else lemma.get(w.casefold(),w.casefold()))
-        for ni,rx in enumerate(rxs):
-            for j,field in enumerate(("raw","adjusted"),2):
+        for ni,rx in enumerate(rxs[:1] if priority else rxs):
+            for j,field in enumerate((("raw",) if priority else ("raw","adjusted")),2):
                 counts=Counter();loc=defaultdict(list)
                 for row in raw_lines:
                     i,w=row[:2]
@@ -57,16 +62,19 @@ def go(work,raw,approved,wheel):
         out.append({"word":w,"status":status,"printed_IPM":str(p.get(w)),
                     "original_raw_contributors":loc.get(w,[]),"binned_xml_forms":sorted(by_form.items()),
                     "pos":next(iter(r["pos_counts"])) if len(r["pos_counts"])==1 else None,
+                    **(dict(per_literal_original_form_match=bool(p.get(w)==round_ipm(counts[w]) and a==by_form and by_form),
+                            archive_lemma_pos_counts=r["pos_counts"], selected_wordform_tokens=r["selected_wordform_tokens"]) if priority else {}),
                     "xml_lexical_frequency_transferred":False,"sense_frequency_asserted":False})
     receipt={"lookup_package_sha256":digest(wheel),"english_lookup_bytes_sha256":sha256(material).hexdigest(),
              "approved_source":SID,"approved_source_sha256":digest(approved),
              "source_surface_rows":len(raw_lines),"experiments":variants,
              "scoped_results":dict(Counter(d["status"] for d in out)),
-             "output_sha256":dump(work/"bnc-original-spacy-contributor-replay.jsonl.gz",out),
+             "output_sha256":dump(work/f"{outbase}.jsonl.gz",out),
              "new_lexical_allocations":0,"production_changed":False}
-    (work/"bnc-original-spacy-contributor-replay-receipt.json").write_text(json.dumps(receipt,indent=2,sort_keys=True)+"\n")
+    (work/f"{outbase}-receipt.json").write_text(json.dumps(receipt,indent=2,sort_keys=True)+"\n")
     print({k:v for k,v in receipt.items() if k!="experiments"})
 if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     for s in ("work","raw","approved","wheel"):p.add_argument("--"+s,type=Path,required=True)
-    a=p.parse_args();go(a.work,a.raw,a.approved,a.wheel)
+    p.add_argument("--priority",action="store_true")
+    a=p.parse_args();go(a.work,a.raw,a.approved,a.wheel,a.priority)

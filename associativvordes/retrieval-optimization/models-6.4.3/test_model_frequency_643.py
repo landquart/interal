@@ -17,6 +17,32 @@ class ModelProof(unittest.TestCase):
     def row(self,id,lexeme,f,**k):
         return {"scope":id,"lexeme":lexeme,"F":f,"model":"root:test","confirmed_membership":True,
           "first_component_proven":True,"exact_lexeme_frequency":True,"excluded":False,**k}
+    def test_gcide_exact_english_same_ancestral_model(self):
+        x=gzip.decompress((HERE/"english-gcide-attested-first-models.jsonl.gz").read_bytes())
+        r=json.loads((HERE/"english-gcide-attested-first-models-receipt.json").read_text())
+        self.assertEqual(sha256(x).hexdigest(),r["output_sha256"])
+        v={a["word"]:a for a in map(json.loads,x.splitlines())}
+        self.assertEqual((len(v),r["distinct_models"]),(20,19))
+        self.assertEqual(v["extension"]["stable_model"],v["extensive"]["stable_model"])
+        self.assertNotEqual(v["attention"]["stable_model"],v["intention"]["stable_model"])
+        self.assertNotEqual(v["natural"]["stable_model"],v["nation"]["stable_model"])
+        self.assertNotIn("model",v)  # archived English VERB; found historical route was for the noun
+        self.assertNotIn("structure",v)
+        self.assertTrue(all(not a["normative_membership_changed"] and not a["model_pool_closed"] for a in v.values()))
+    def test_gcide_head_census_is_not_reading_approval(self):
+        x=gzip.decompress((HERE/"english-gcide-exact-historical-cues.jsonl.gz").read_bytes())
+        r=json.loads((HERE/"english-gcide-exact-historical-cues-receipt.json").read_text())
+        self.assertEqual(sha256(x).hexdigest(),r["output_sha256"])
+        self.assertEqual(r["metrics"]["exact_historical_head_candidate_scopes"],1312)
+        self.assertTrue(all(not a["new_model_key_assigned"] for a in map(json.loads,x.splitlines())))
+    def test_bnc_gcide_recheck_disallows_numeric_only_transfer(self):
+        a="bnc-gcide-priority-contributor-replay"
+        v=json.loads((HERE/(a+"-receipt.json")).read_text())
+        raw=gzip.decompress((HERE/(a+".jsonl.gz")).read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),v["output_sha256"])
+        self.assertEqual(v["scoped_results"]["published_total_only_without_identical_contributor_counts"],15)
+        self.assertEqual(v["new_lexical_allocations"],0)
+        self.assertTrue(all(not q["per_literal_original_form_match"] and not q["xml_lexical_frequency_transferred"] for q in map(json.loads,raw.splitlines())))
     def test_late_equivalence_not_first_model(self):
         self.assertEqual(current_template_status("From Late Latin flexibilitas. Equivalent to flex + -ibility.",True,False),
                          "modern_reanalysis_needs_historical_branch")
@@ -216,7 +242,7 @@ class ModelProof(unittest.TestCase):
         r=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
-        self.assertEqual(r["documentary_model_keys_examined"],206)
+        self.assertEqual(r["documentary_model_keys_examined"],224)
         self.assertEqual(r["positive_floor_groups"],154)
         self.assertGreaterEqual(r["bounded_out_scope_model_pairs"],151)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
@@ -459,7 +485,7 @@ class ModelProof(unittest.TestCase):
         a=json.loads((HERE/"cross-source-model-frontier-ranking-receipt.json").read_text())
         b=gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes())
         self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
-        self.assertEqual(a["models_screened"],206)
+        self.assertEqual(a["models_screened"],224)
         self.assertNotIn("archive_unique_external_competitor_open",a["state_counts"])
         self.assertEqual(a["state_counts"]["archive_unique_finite_outside_clear_global_inventory_open"],6)
         p={x["model"]:x for x in map(json.loads,b.splitlines())}

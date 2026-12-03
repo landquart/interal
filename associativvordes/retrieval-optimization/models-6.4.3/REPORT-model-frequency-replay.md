@@ -1031,3 +1031,27 @@ approved lookup preimage. Those confirm lower bounds from 479 plural
 *processi* noun contexts, 668 plural *modelli* noun contexts, and 768
 *postnominal adjective* contexts for *nazionale/nazionali*. The
 homographic alternate usages are not assigned a lexical total.
+
+### English historical source and full BNC comparison
+
+The fixed GNU GCIDE 0.54 release has 131,563 exact entry blocks across
+all 26 files. With the previously documented 42 English archive scopes
+excluded from the discovery set, 1,312 active English scopes have a
+literal historical entry and 92 do not. 258 distinct headwords have a
+parent cue independently recoverable from Lewis & Short. These offers
+are deliberately not assignments. 20 exact first historical formation
+scopes were then bound to 19 model keys, including the single earlier
+Latin prefix model for *extension* and *extensive*. The checked *model*
+and *structure* verbal scopes were not bound from the noun-only source.
+This yields 280 attested first-formation scopes and 224 distinct
+documented model keys in the updated archive.
+
+All 4,049 deposited BNC XML documents were scanned again. Fifteen of
+these twenty target spellings reproduce the approved normalized
+numeric frequency, but none preserve the independent XML per-form
+contributor frequencies exactly. Raw counts and tagged frequencies
+are retained separately; no new lexical IPM is claimed from that
+experiment. Approved spelling profiles, coverage, independent
+arithmetic and the remaining model-pool and quality gates are
+reported separately. No production assignment or frozen membership
+decision has changed.

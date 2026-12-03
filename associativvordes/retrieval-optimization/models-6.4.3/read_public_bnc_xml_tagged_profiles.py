@@ -14,13 +14,15 @@ ORIGIN="https://hdl.handle.net/20.500.14106/2554"
 ATTR=re.compile(rb'([a-zA-Z5]+)="([^"]*)"')
 DOC=re.compile(r"download/Texts/[^/]+/[^/]+/[^/]+\.xml\Z")
 
-def run(work,edition,surface,repo):
+def run(work,edition,surface,repo,names=None):
     if (digest(edition),digest(surface))!=(PIN,OLD_PIN):raise ValueError("BNC original source not exact")
     payload=(work/"integrated-reviewed-bindings.jsonl.gz").read_bytes()
     words={x["word"] for x in map(json.loads,gzip.decompress(payload).splitlines())
              if x["language"]=="en" and x["documented_first_component"] and " " not in x["word"]}
     words|={"temporarily","temporary","sanity","sanitary","native","nativity",
         "animation","animator","final","finality","flexible","flexibility","credibility","credible","special"}
+    if names is not None:words={x.strip() for x in names.split(",") if x.strip()}
+    output="bnc-complete-tagged-lexical-diagnostics" if names is None else "bnc-gcide-priority-tagged-diagnostics"
     norm={x.casefold() for x in words}
     pat=b"|".join(sorted(re.escape(w.encode()) for w in norm))
     check=re.compile(rb'<w\b[^>]*\bhw="(?:'+pat+rb')"[^>]*>(?P<surface>[^<]*)</w>',re.I)
@@ -64,11 +66,12 @@ def run(work,edition,surface,repo):
         out.append(s)
     r=dict(full_BNC_documents=len(files),publisher_resource=ORIGIN,download_sha256=PIN,selected_heads=len(out),
            numerical_comparisons=[[k,r,n] for (k,r),n in sorted(t.items())],
-           original_tagged_record_loci_sha256=dump(work/"bnc-complete-tagged-lexical-diagnostics.jsonl.gz",out),
+           original_tagged_record_loci_sha256=dump(work/f"{output}.jsonl.gz",out),
            production_changed=False)
-    (work/"bnc-complete-tagged-lexical-diagnostics-receipt.json").write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")
+    (work/f"{output}-receipt.json").write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")
     print(r,flush=True)
 if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     for x in ("work","edition","surface","repo"):p.add_argument("--"+x,type=Path,required=True)
-    a=p.parse_args();run(a.work,a.edition,a.surface,a.repo)
+    p.add_argument("--names")
+    a=p.parse_args();run(a.work,a.edition,a.surface,a.repo,a.names)
