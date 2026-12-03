@@ -14,7 +14,7 @@ def rows(w,name,rec,key):
     b=gzip.decompress((w/name).read_bytes())
     if sha256(b).hexdigest()!=json.loads((w/rec).read_text())[key]:raise ValueError("current independent reconstruction changed")
     return list(map(json.loads,b.splitlines()))
-def run(w,base,repo,morph,mod,native,expanded=False,shared=False,prefix=False,frontier=False):
+def run(w,base,repo,morph,mod,native,expanded=False,shared=False,prefix=False,frontier=False,three_prefix_scope=False,multilingual_numbered=False):
     if (digest(base),digest(morph))!=(BASE_LOCK,ARCHIVE_PIN):raise ValueError("archive or Morph-it changed")
     formation="italian-treccani-classical-and-local-exact-models" if expanded else "it-treccani-priority-early-formations"
     frequency="italian-treccani-expanded-typed-frequencies" if expanded else "it-treccani-priority-typed-frequencies"
@@ -27,7 +27,18 @@ def run(w,base,repo,morph,mod,native,expanded=False,shared=False,prefix=False,fr
     if frontier:
         formation="italian-unresolved-original-frequency-frontier"
         frequency="italian-unresolved-original-frequency-profiles"
+    if three_prefix_scope:
+        formation="three-publisher-prefix-history-proofs"
+        frequency="italian-three-prefix-scope-original-frequencies"
+    if multilingual_numbered:
+        formation="multilingual-shared-numbered-ancestor-histories"
+        frequency="italian-shared-numbered-histories-original-frequencies"
     rs=[a for a in rows(w,formation+".jsonl.gz",formation+"-receipt.json","output_sha256") if a["language"]=="it"]
+    if multilingual_numbered:
+        rs=[r|{"archive_POS":r["exact_archive_POS"]} for r in rs]
+    if three_prefix_scope:
+        if len(rs)!=1 or rs[0]["archive_id"]!="et11:membership:8625":raise ValueError("new source is not the verified exact scope")
+        rs=[r|{"archive_POS":"noun"} for r in rs]
     wanted={x["word"] for x in rs}
     with tarfile.open(morph,"r:gz") as f:
         a=f.extractfile("current_version/morph-it_048.txt").read()
@@ -47,7 +58,7 @@ def run(w,base,repo,morph,mod,native,expanded=False,shared=False,prefix=False,fr
     out=[];held=[]
     with sql(base) as d:
         for x in rs:
-            word=x["word"];pos=x["exact_archive_reading_wordclass"] if prefix else x["archive_POS"] if (expanded or shared or frontier) else ("noun" if word in NOUNS else "adj" if word in ADJ else "verb")
+            word=x["word"];pos=x["exact_archive_reading_wordclass"] if prefix else x["archive_POS"] if (expanded or shared or frontier or three_prefix_scope or multilingual_numbered) else ("noun" if word in NOUNS else "adj" if word in ADJ else "verb")
             tag={"noun":"NOUN-","adj":"ADJ:","verb":"VER:","adv":"ADV:"}[pos]
             lox=morph_loci[word]
             a,b=en.get(word,[]),it.get(word,[])
@@ -89,4 +100,6 @@ if __name__=="__main__":
     p.add_argument("--shared",action="store_true")
     p.add_argument("--prefix",action="store_true")
     p.add_argument("--frontier",action="store_true")
-    a=p.parse_args();run(a.work,a.base,a.repo,a.morph,a.mod,a.native,a.expanded,a.shared,a.prefix,a.frontier)
+    p.add_argument("--three-prefix-scope",action="store_true")
+    p.add_argument("--multilingual-numbered",action="store_true")
+    a=p.parse_args();run(a.work,a.base,a.repo,a.morph,a.mod,a.native,a.expanded,a.shared,a.prefix,a.frontier,a.three_prefix_scope,a.multilingual_numbered)

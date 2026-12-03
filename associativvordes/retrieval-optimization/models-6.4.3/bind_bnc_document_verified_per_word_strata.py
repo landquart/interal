@@ -17,7 +17,7 @@ from bind_additional_BNC_named_lexical_document_floors import GRM,NATIVE_PIN,nor
 from replay_bnc_spacy_lookups import round_ipm
 from review_frequency_model_frontier import recalc
 
-def run(w,base,repo,raw,old,xml,wheel,native,participle=False,strict_prefix=False,serial_source=False,member=None,unresolved_frontier=False,supplement_disjoint=False,numbered_source=False):
+def run(w,base,repo,raw,old,xml,wheel,native,participle=False,strict_prefix=False,serial_source=False,member=None,unresolved_frontier=False,supplement_disjoint=False,numbered_source=False,multilingual_numbered=False):
     if (digest(base),digest(raw),digest(old),digest(xml),digest(native))!=(BASE_LOCK,RAW_PIN,DOC_PIN,XML_PIN,NATIVE_PIN):
         raise ValueError("exact original count source or independent publisher changed")
     expected={}
@@ -88,10 +88,11 @@ def run(w,base,repo,raw,old,xml,wheel,native,participle=False,strict_prefix=Fals
         if {i for cases in by_head.values() for a in cases for i in [a["archive_id"]]}!=needed:
             raise ValueError("missing part of the targeted English replay baseline")
         expected={k:v[0] for k,v in by_head.items() if len(v)==1}
-    if numbered_source:
+    if numbered_source or multilingual_numbered:
         expected={}
+        label="multilingual-shared-numbered-ancestor-histories" if multilingual_numbered else "classical-numbered-ancestor-roles"
         with sql(base) as d:
-            for a in load(w,"classical-numbered-ancestor-roles","output_sha256"):
+            for a in load(w,label,"output_sha256"):
                 if a["language"]!="en":continue
                 i=a["archive_id"]
                 row,=d.execute("SELECT payload FROM archival_diagnostic WHERE id=?",(i,)).fetchone()
@@ -199,6 +200,7 @@ def run(w,base,repo,raw,old,xml,wheel,native,participle=False,strict_prefix=Fals
     if serial_source:name="bnc-document-reconciled-serial-source-lexical-floors"
     if unresolved_frontier:name="bnc-document-unresolved-English-frontier-floors"
     if numbered_source:name="bnc-document-numbered-classical-histories-lexical-floors"
+    if multilingual_numbered:name="bnc-document-multilingual-shared-numbered-histories-lexical-floors"
     if supplement_disjoint:
         name += "-plus-disjoint-witnesses"
     p=dict(anchored_documents_with_all_independent_controls_equal=originally_full_control_count,
@@ -221,6 +223,7 @@ if __name__=="__main__":
     spec.add_argument("--serial-source",action="store_true")
     spec.add_argument("--unresolved-frontier",action="store_true")
     spec.add_argument("--numbered-source",action="store_true")
+    spec.add_argument("--multilingual-numbered",action="store_true")
     p.add_argument("--member",type=Path)
     p.add_argument("--supplement-disjoint",action="store_true")
-    a=p.parse_args();run(a.work,a.base,a.repo,a.raw,a.old,a.xml,a.wheel,a.native,a.participle,a.strict_prefix,a.serial_source,a.member,a.unresolved_frontier,a.supplement_disjoint,a.numbered_source)
+    a=p.parse_args();run(a.work,a.base,a.repo,a.raw,a.old,a.xml,a.wheel,a.native,a.participle,a.strict_prefix,a.serial_source,a.member,a.unresolved_frontier,a.supplement_disjoint,a.numbered_source,a.multilingual_numbered)

@@ -104,6 +104,12 @@ def run(w,repo):
     b64a=q("bnc-document-unresolved-English-frontier-floors-plus-disjoint-witnesses-receipt.json")
     b64b=q("bnc-document-wordform-reconciled-lexical-floors-plus-disjoint-witnesses-receipt.json")
     p64=q("three-publisher-prefix-history-proofs-receipt.json")
+    p65=q("classical-numbered-ancestor-roles-receipt.json")
+    c65=q("verified-concedere-classical-prefix-roles-receipt.json")
+    e65=q("bnc-document-numbered-classical-histories-lexical-floors-plus-disjoint-witnesses-receipt.json")
+    f65=q("french-three-prefix-scope-original-frequencies-receipt.json")
+    i65=q("italian-three-prefix-scope-original-frequencies-receipt.json")
+    q65=q("three-language-concedere-original-typed-frequencies-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
     old=json.loads((repo/"audit/associative-index-stage-5.5/final-receipt.json").read_text())
@@ -171,6 +177,10 @@ def run(w,repo):
      "BNC_disjoint_lexeme_floors_frequency_only_frontier":b64a["joint_original_positive_POS_lower_bounds"],
      "BNC_disjoint_lexeme_floors_broader_English_replay":b64b["joint_original_positive_POS_lower_bounds"],
      "first_models_from_recent_exact_publisher_prefix_cases":p64["exact_new_prefix_paths"],
+     "first_models_reopened_through_numbered_ancient_dictionary_ancestor_roles":p65["verified_numbered_ancestor_scopes"],
+     "concedere_lineage_confirmed_scope_count_including_one_key_refinement":c65["confirmed_scoped_readings"],
+     "scoped_original_frequency_new_sources_in_stage65":sum((e65["joint_original_positive_POS_lower_bounds"],
+         f65["verified_original_French_scopes"],i65["exact_positive_lexical_lanes"],q65["exact_independent_source_PoS_lanes"])),
      "additional_French_Spanish_German_verified_original_PoS_scopes":q58["exact_independent_source_PoS_lanes"],
      "additional_Italian_nominal_subtitle_scope_profiles":it58["exact_scoped_Italian_original_noun_lower_frequency_profiles"],
      "BNC_verified_original_per_document_wordform_PoS_scopes":b57["joint_original_positive_POS_lower_bounds"],

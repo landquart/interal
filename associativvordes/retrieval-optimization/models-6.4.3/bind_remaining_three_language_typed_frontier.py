@@ -16,6 +16,7 @@ from review_frequency_model_frontier import recalc
 SPECS={"fr":{"7001":"adj","7005":"noun","8034":"adj"},
        "es":{"696":"noun","8042":"adj","11727":"adj"},
        "de":{"12159":"noun","681":"noun","12690":"noun","11864":"noun","12249":"noun","4960":"noun","7942":"adj","9251":"adj"}}
+CONCEDERE_SPECS={"fr":{"2479":"verb","2480":"noun"},"es":{"2497":"verb","2498":"noun"},"de":{"2469":"noun"}}
 DIRECT_SPECS={"fr":{"12509":"noun","6730":"verb"},"es":{"1058":"verb","3716":"noun"},"de":{"12824":"noun"}}
 PINS={"fr":("224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",404127),
       "es":("b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",814137),
@@ -39,12 +40,18 @@ def original_duden(name,latin_form,definition,cache):
         return None
     return [DU+name,sha256(x[0].encode()).hexdigest(),sha256(y[0].encode()).hexdigest()]
 
-def run(w,base,repo,ed,cache,prefix=False):
+def run(w,base,repo,ed,cache,prefix=False,concedere=False,multilingual_numbered=False):
     if digest(base)!=BASE_LOCK:raise ValueError("unchanged archive required")
     sc={q["scope"].split(":")[-1]:q for q in load(w,"integrated-model-scope-evidence","scope_sha256")}
-    specs=DIRECT_SPECS if prefix else SPECS
-    if prefix:
-        for a in load(w,"known-classical-prefix-direct-archived-scopes","output_sha256"):
+    specs=CONCEDERE_SPECS if concedere else (DIRECT_SPECS if prefix else SPECS)
+    if multilingual_numbered:
+        specs=defaultdict(dict)
+        for a in load(w,"multilingual-shared-numbered-ancestor-histories","output_sha256"):
+            if a["language"] in {"es","de"}:specs[a["language"]][a["archive_id"].split(":")[-1]]=a["exact_archive_POS"]
+
+    if prefix or concedere or multilingual_numbered:
+        lane="multilingual-shared-numbered-ancestor-histories" if multilingual_numbered else ("verified-concedere-classical-prefix-roles" if concedere else "known-classical-prefix-direct-archived-scopes")
+        for a in load(w,lane,"output_sha256"):
             i=a["archive_id"].split(":")[-1]
             if i not in specs.get(a["language"],{}):continue
             x=sc[i]
@@ -93,17 +100,21 @@ def run(w,base,repo,ed,cache,prefix=False):
                 if proof is None:metrics[l,"missing_or_same_POS_competing_lexical_head"]+=1;continue
             here={}
             if l=="de":
-                x=corpusde[i]; requested={"noun":"noun","adjective":"adj","adj":"adj"}
+                x=corpusde.get(i)
+                if x is None:metrics[l,"no_archival_original_PoS_source_profile"]+=1;continue
+                requested={"noun":"noun","adjective":"adj","adj":"adj"}
                 if requested[x["requested_pos"]]!=p or x["condition"] not in ("verified_exact_case_lemma_all_counts_in_requested_pos","verified_exact_case_with_narrower_requested_pos"):
                     metrics[l,"German_exact_approved_POS_not_verified"]+=1;continue
                 here[DE]=(float(x["raw_selected_pos_ipm"]),x["source_locators"],DOC_URL)
             elif l=="es":
-                x=corpuses[i]
+                x=corpuses.get(i)
+                if x is None:metrics[l,"no_archival_original_PoS_source_profile"]+=1;continue
                 if x["grammatical_code"]!={"noun":"N","adj":"A","verb":"V"}[p] or x["source_status"]!="reconciled_labeled_lemma_POS":
                     metrics[l,"Spanish_exact_approved_POS_not_verified"]+=1;continue
                 here[ES]=(float(x["positive_lemma_POS_ipm"]),x["exact_POS_loci"],ES_URL)
             else:
-                x=fweb[i]
+                x=fweb.get(i)
+                if x is None:metrics[l,"no_archival_original_PoS_source_profile"]+=1;continue
                 j={"noun":("NOUN","NOM"),"adj":("ADJ","ADJ"),"verb":("VERB","VER")}[p]
                 if x["target_pos"]==j[0] and x["source_status"] in {"pos_rows_add_no_distinction_to_spelling_aggregate","narrower_pos_stratum_without_lexeme_identity"}:
                     here[WEB]=(float(x["measured_stratum_ipm"] or x["approved_aggregate_ipm"]),x["raw_pos_locators"],WURL)
@@ -138,6 +149,8 @@ def run(w,base,repo,ed,cache,prefix=False):
                 final_representative=None,production_changed=False))
             metrics[l,"processed"]+=1
     output="three-language-strict-prefix-typed-evidence" if prefix else "three-language-old-frequency-frontier-typed-evidence"
+    if concedere:output="three-language-concedere-original-typed-frequencies"
+    if multilingual_numbered:output="spanish-german-shared-numbered-histories-original-frequencies"
     p=dict(exact_independent_source_PoS_lanes=len(out),per_language=[[l,k,n] for (l,k),n in sorted(metrics.items())],
        production_changed=False,no_lexeme_or_sense_frequency_inferred_from_absence=True,
        output_sha256=dump(w/(output+".jsonl.gz"),out))
@@ -147,4 +160,6 @@ if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     for a in ("work","base","repo","ed","cache"):p.add_argument("--"+a,type=Path,required=True)
     p.add_argument("--prefix",action="store_true")
-    x=p.parse_args();run(x.work,x.base,x.repo,x.ed,x.cache,x.prefix)
+    p.add_argument("--concedere",action="store_true")
+    p.add_argument("--multilingual-numbered",action="store_true")
+    x=p.parse_args();run(x.work,x.base,x.repo,x.ed,x.cache,x.prefix,x.concedere,x.multilingual_numbered)

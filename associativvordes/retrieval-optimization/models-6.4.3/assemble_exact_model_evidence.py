@@ -45,6 +45,10 @@ BOUND_LANES=(
  ("bnc-document-unresolved-English-frontier-floors-plus-disjoint-witnesses.jsonl.gz","scope","lexeme","sense","first_component"),
  ("bnc-document-wordform-reconciled-lexical-floors-plus-disjoint-witnesses.jsonl.gz","scope","lexeme","sense","first_component"),
  ("french-classical-formation-frontier-original-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("bnc-document-numbered-classical-histories-lexical-floors-plus-disjoint-witnesses.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("french-three-prefix-scope-original-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("italian-three-prefix-scope-original-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("three-language-concedere-original-typed-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("italian-unresolved-original-frequency-profiles.jsonl.gz","scope","lexeme","sense","first_component"),
  ("three-language-old-frequency-frontier-typed-evidence.jsonl.gz","scope","lexeme","sense","first_component"),
  ("italian-original-subtitle-frontier-noun-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
@@ -126,6 +130,10 @@ def run(work,base,member):
                     "bnc-document-unresolved-English-frontier-floors-plus-disjoint-witnesses.jsonl.gz",
                     "bnc-document-wordform-reconciled-lexical-floors-plus-disjoint-witnesses.jsonl.gz",
                     "french-classical-formation-frontier-original-frequencies.jsonl.gz",
+                    "bnc-document-numbered-classical-histories-lexical-floors-plus-disjoint-witnesses.jsonl.gz",
+                    "french-three-prefix-scope-original-frequencies.jsonl.gz",
+                    "italian-three-prefix-scope-original-frequencies.jsonl.gz",
+                    "three-language-concedere-original-typed-frequencies.jsonl.gz",
                     "italian-unresolved-original-frequency-profiles.jsonl.gz",
                     "three-language-old-frequency-frontier-typed-evidence.jsonl.gz",
                     "italian-original-subtitle-frontier-noun-frequencies.jsonl.gz",
@@ -189,6 +197,8 @@ def run(work,base,member):
           ("verified-second-wave-independent-prefix-histories.jsonl.gz","verified-second-wave-independent-prefix-histories-receipt.json"),
           ("french-classical-formation-frontier-reconciled.jsonl.gz","french-classical-formation-frontier-reconciled-receipt.json"),
           ("three-publisher-prefix-history-proofs.jsonl.gz","three-publisher-prefix-history-proofs-receipt.json"),
+          ("classical-numbered-ancestor-roles.jsonl.gz","classical-numbered-ancestor-roles-receipt.json"),
+          ("verified-concedere-classical-prefix-roles.jsonl.gz","verified-concedere-classical-prefix-roles-receipt.json"),
           ("spanish-dicca-attested-first-models.jsonl.gz","spanish-dicca-attested-first-models-receipt.json"),
           ("italian-treccani-classical-and-local-exact-models.jsonl.gz","italian-treccani-classical-and-local-exact-models-receipt.json"),
           ("italian-strig-exact-existing-model-scopes.jsonl.gz","italian-strig-exact-existing-model-scopes-receipt.json"),
@@ -254,6 +264,28 @@ def run(work,base,member):
             raise ValueError("pos-only evidence cannot be exact")
         pos_evidence[i].append([x["approved_source_id"],x["source_status"],x["measured_tag_ipm"]])
 
+    # A scoped historical-role correction changes only an experimental
+    # canonical key. Existing immutable corpus observations keep their exact
+    # word, reading, IPM and recalculated F. Arbitrary conflicts still fail closed.
+    key_lane="verified-concedere-classical-prefix-roles"
+    # The file and all of its exact scope identities already passed the
+    # independent attestation checks above.
+    for p in read_rows(work,key_lane+".jsonl.gz"):
+        oldkey=p["prior_unsupported_semantic_key_to_reconcile"]
+        if oldkey is None:continue
+        i=p["archive_id"];new=p["stable_model"];first=p["first_component"]
+        if i in owner or not any(a["stable_model"]==oldkey and a["component"]==first for a in forms[i]):
+            raise ValueError("targeted lexical model metadata correction lost its exact experimental predecessor")
+        if any(a["stable_model"] not in {None,oldkey,new} or a["component"]!=first for a in forms[i]):
+            raise ValueError("do not rewrite a conflicting model edge or different component")
+        for a in forms[i]:
+            if a["stable_model"]==oldkey:
+                a["superseded_experimental_prefix_function_key"]=oldkey
+                a["stable_model"]=new
+        for a in lexical[i]:
+            if a["model"]==oldkey:
+                a["superseded_experimental_prefix_function_key"]=oldkey
+                a["model"]=new
     out=[]; pool_results=[]; catalogue={}; model_groups=defaultdict(list); authority=Counter()
     for i,a in sorted(archive.items()):
         f=owner[i]["family"] if i in owner else a["family"]

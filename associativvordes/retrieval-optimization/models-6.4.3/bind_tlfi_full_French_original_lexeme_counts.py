@@ -19,7 +19,7 @@ def rows(w,n,key):
     if sha256(raw).hexdigest()!=json.loads((w/(expected+"-receipt.json")).read_text())[key]:
         raise ValueError("original publisher POS digest changed")
     return list(map(json.loads,raw.splitlines()))
-def go(w,base,repo,native,shared=False,serial=False,bridges=False,reconciled=False,historic_frontier=False):
+def go(w,base,repo,native,shared=False,serial=False,bridges=False,reconciled=False,historic_frontier=False,three_prefix_scope=False,multilingual_numbered=False):
     if (digest(base),digest(native))!=(BASE_LOCK,PIN):raise ValueError("fixed current lexical corpus drift")
     label="verified-shared-classical-model-paths" if shared else "french-tlfi-full-classical-formation-paths"
     output="french-shared-classical-original-lexical-frequencies" if shared else "french-tlfi-full-original-lexeme-frequencies"
@@ -35,8 +35,17 @@ def go(w,base,repo,native,shared=False,serial=False,bridges=False,reconciled=Fal
     if historic_frontier:
         label="french-classical-formation-frontier-reconciled"
         output="french-classical-formation-frontier-original-frequencies"
+    if three_prefix_scope:
+        label="three-publisher-prefix-history-proofs"
+        output="french-three-prefix-scope-original-frequencies"
+    if multilingual_numbered:
+        label="multilingual-shared-numbered-ancestor-histories"
+        output="french-shared-numbered-histories-original-frequencies"
     records=[x for x in load(w,label,"output_sha256") if x["language"]=="fr"
             and not x.get("scope_aggregate_will_not_be_reassigned_until_proven",False)]
+    if three_prefix_scope:
+        tags={"et11:membership:5263":"adjectif","et11:membership:1587":"nom"}
+        records=[x|{"exact_archive_POS":tags[x["archive_id"]]} for x in records]
     web={r["archive_id"]:r for r in rows(w,"corpus-pos-observations","scope_pos_observations_sha") if r["language"]=="fr"}
     books={r["archive_id"]:r for r in rows(w,"lexique-book-pos-scope-observations","sha256")}
     cfg={r["id"]:r for r in json.loads((repo/"frequency-stage-4.7/source-lock.json").read_text())["sources"]}
@@ -101,4 +110,6 @@ if __name__=="__main__":
     g.add_argument("--bridges",action="store_true")
     g.add_argument("--reconciled",action="store_true")
     g.add_argument("--historic-frontier",action="store_true")
-    a=p.parse_args();go(a.work,a.base,a.repo,a.native,a.shared,a.serial,a.bridges,a.reconciled,a.historic_frontier)
+    g.add_argument("--three-prefix-scope",action="store_true")
+    g.add_argument("--multilingual-numbered",action="store_true")
+    a=p.parse_args();go(a.work,a.base,a.repo,a.native,a.shared,a.serial,a.bridges,a.reconciled,a.historic_frontier,a.three_prefix_scope,a.multilingual_numbered)
