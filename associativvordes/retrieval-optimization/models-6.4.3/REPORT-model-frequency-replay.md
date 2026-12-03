@@ -1482,3 +1482,32 @@ appointed or removed. The prior owner registry independently
 displays 36/76 exact older alias spellings, including contrainte;
 this is preserved evidence, not a new current approval by
 spelling or an independent scientific dataset.
+
+### Earlier typed lexical frequency frontiers in four languages
+
+Ten remaining French, Spanish and German scopes were bound to
+reconciled tags from the exact original Lexique/LeXiK, CORPES
+and dlexDB releases. The German lowercase projection was not
+copied to different case words automatically: the original tag
+ledger certifies the exact case and category, and matching
+publisher definitions independently support *Regression* and
+*Kontribution*. German *Attraktion* and *Extension* remain open
+rather than conflating alternate lexical readings.
+
+The official Italian 2018 subtitle release was independently
+reopened across the same 55,829 CRC-verified unique films and
+its original published lookup reconstructed byte-for-byte.
+Five positive Italian noun lexical intervals were bounded using
+literal forms with independent noun-only morphological typing.
+For *scrittura*, the singular spelling has a genuine verb
+homograph; the proof uses only 161 strict contexts of the pure
+nominal plural *scritture*. Four other exact readings obtained
+positive lower bounds; unrelated or missing corpus observations
+were not assigned zero.
+
+One additional observed competitor falls strictly below its
+incumbent from the frequency update. There are 655 independently
+recomputed archived frequency intervals across 806 historical
+scopes; the model topology remains unchanged. The first remaining
+question is frequency for 41 old groups. The normative index,
+earlier owner decisions, formulas and production remain unchanged.

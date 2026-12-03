@@ -33,6 +33,8 @@ BOUND_LANES=(
  ("bnc-original-frontier-additional-lexical-doc-floors.jsonl.gz","scope","lexeme","sense","first_component"),
  ("bnc-original-supplementary-gcide-floors.jsonl.gz","scope","lexeme","sense","first_component"),
  ("bnc-document-wordform-reconciled-lexical-floors.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("three-language-old-frequency-frontier-typed-evidence.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("italian-original-subtitle-frontier-noun-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("french-tlfi-full-original-lexeme-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("french-shared-classical-original-lexical-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
  ("french-original-parent-and-serial-typed-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
@@ -99,6 +101,8 @@ def run(work,base,member):
                     "french-shared-classical-original-lexical-frequencies.jsonl.gz","italian-shared-classical-original-lexical-frequencies.jsonl.gz",
                     "bnc-original-supplementary-gcide-floors.jsonl.gz",
                     "bnc-document-wordform-reconciled-lexical-floors.jsonl.gz",
+                    "three-language-old-frequency-frontier-typed-evidence.jsonl.gz",
+                    "italian-original-subtitle-frontier-noun-frequencies.jsonl.gz",
                     "french-extended-verified-latin-bridge-typed-frequencies.jsonl.gz",
                     "german-shared-classical-original-lexical-frequencies.jsonl.gz","french-original-parent-and-serial-typed-frequencies.jsonl.gz"}:
             receipt=name.removesuffix(".jsonl.gz")+"-receipt.json"

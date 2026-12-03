@@ -83,6 +83,8 @@ def run(w,repo):
     b57=q("bnc-document-wordform-reconciled-lexical-floors-receipt.json")
     c57=q("french-strig-con-observed-competitive-horizon-receipt.json")
     r57=q("stage643-frequency-only-rebased-model-frontier-receipt.json")
+    q58=q("three-language-old-frequency-frontier-typed-evidence-receipt.json")
+    it58=q("italian-original-subtitle-frontier-noun-frequencies-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
     old=json.loads((repo/"audit/associative-index-stage-5.5/final-receipt.json").read_text())
@@ -122,6 +124,8 @@ def run(w,repo):
      "additional_French_primary_or_serial_lexical_frequency_scopes":f52["verified_original_French_scopes"],
      "independent_numeric_mismatches":calc["mismatches"],
      "adjacent_spanish_subtitle_floor_strictly_orders_observed_challenger":valor["strictly_dominates_verified_external_scope"],
+     "additional_French_Spanish_German_verified_original_PoS_scopes":q58["exact_independent_source_PoS_lanes"],
+     "additional_Italian_nominal_subtitle_scope_profiles":it58["exact_scoped_Italian_original_noun_lower_frequency_profiles"],
      "BNC_verified_original_per_document_wordform_PoS_scopes":b57["joint_original_positive_POS_lower_bounds"],
      "BNC_documents_with_exact_independent_control_groups":b57["anchored_documents_with_all_independent_controls_equal"],
      "independently_reused_F_only_morphological_discovery_routes":r57["unchanged_explicit_dictionary_routes"],
