@@ -1,0 +1,148 @@
+"""Apply independently reviewed directed chains and verified lemma-list singleton floors.
+
+Historical graph edges are only hypotheses until exact reading controls are reviewed.
+The scope remains development-only and no membership, sense frequency or global
+completeness is inferred from a spelling match.
+"""
+from pathlib import Path
+from collections import Counter, defaultdict
+from hashlib import sha256
+import json, gzip, math, sqlite3, zipfile
+from apply_stage643_incremental_frequency_delta import derive as previous, PACKET as FREQ14
+from integrate_stage643_development_ledger import NAME as LEDGER, TRIAGE, cap_from_base
+from apply_stage643_audit_ledger_representatives import PACKET as FREQ44
+from register_stage643_working_representatives import NAME as OLD0
+from select_stage643_observed_representatives import obj, read, ALLOWED
+from inventory_model_frequency_scopes import digest
+from model_frequency_proof_gate import select, bounds
+PACKET="stage643-directed-formation-and-head-frequency-20261204.json"
+
+def derive(w,base=None,frequency_zip=None):
+    stats,models,groups=previous(w,base)
+    p=obj(w,PACKET);ledger=obj(w,LEDGER);pins=ledger["source_digests"]
+    if p["base_sha256"]!=ledger["base_sha256"] or p["source_digests"]!=pins or p["production_changed"] or p["global_representative_certified"]:raise ValueError("input lock drift")
+    reviewed={x["scope"]:x for x in read(w,"integrated-reviewed-bindings",pins["reviewed"])}
+    documented={x["model"]:x for x in read(w,"integrated-documented-formation-groups",pins["groups"])}
+    for q in ledger["new_bindings"]:
+        if q["scope"] in reviewed:raise ValueError("old delta collision")
+        reviewed[q["scope"]]=q
+    triage={q["scope"]:(g,q) for g in read(w,TRIAGE,pins["triage"]) if not g["contains_uninspected_non_development_scope"] for q in g["pending_development_readings"]}
+    pending={i:g for g in groups for i in g["scopes_awaiting_current_formative_proof"]}
+    freqpending={i for g in groups for i in g["scopes_awaiting_typed_frequency_proof"]}
+    bymodel={r["model"]:r for r in models}
+    basefreq={q["scope"]:q["F"] for n in (FREQ44,FREQ14) for q in obj(w,n)["records"]}
+    priorcaps={x["scope"]:x["F_spelling_upper"] for x in obj(w,OLD0)["additional_spelling_caps"]}
+    source=p["frequency_config"]["source"];cfg=p["frequency_config"]
+    if cfg["category"]!="web" or cfg["category_sources"]!=1 or not math.isclose(cfg["weight"],1/3):raise ValueError("frequency method changed")
+    raw=None
+    if frequency_zip is not None:
+        if digest(frequency_zip)!=p["source_locks"]["Interal_locked_frequency.zip"]:raise ValueError("frequency archive changed")
+        with zipfile.ZipFile(frequency_zip) as z:
+            b=z.read(source)
+        if sha256(b).hexdigest()!=p["source_locks"][source]:raise ValueError("frequency source changed")
+        raw=json.loads(b)
+    def archived(db,q,old_model=None):
+        a=db.execute("select family,language,word,lexeme_id,sense_id,role,model_id,split,status,payload from archival_diagnostic where id=?",(q["scope"],)).fetchone()
+        if not a or a[:5]!=tuple(q[k] for k in ("family","language","word","lexeme","sense")) or a[5]=="base" or a[7:9]!=("development",q["base_status"]) or (old_model is not None and a[6]!=old_model):raise ValueError("exact archived identity changed")
+        d=json.loads(a[-1])
+        if d["source_status"]!="confirmed" or d["gloss"]!=q.get("gloss",q.get("archive_gloss")):raise ValueError("archival gloss or authority changed")
+        return json.loads(db.execute("select payload from spelling_frequency where language=? and word=? and mode='exact'",(q["language"],q["word"])).fetchone()[0])
+    db=None;new={};fq={};affected=set()
+    try:
+        if base is not None:
+            if digest(base)!=p["base_sha256"]:raise ValueError("base changed")
+            db=sqlite3.connect(base.resolve().as_uri()+"?mode=ro",uri=True)
+        for q in p["formation_records"]:
+            i=q["scope"];d=reviewed.get(q["donor_scope"]);g,t=triage[i]
+            if i in reviewed or i not in pending or not d or d["authority"] not in ALLOWED or d.get("owner_derivative_rank_exclusion") or d.get("role")=="base":raise ValueError("scope or donor not admitted")
+            if (g["family"],g["language"],t["word"],g["archival_group"])!=(q["family"],q["language"],q["word"],q["old_model"]) or (d["family"],d["language"],d["word"])!=(q["family"],q["language"],q["donor_word"]):raise ValueError("directed identity mismatch")
+            if not d["documented_model"] or not d["documented_first_component"] or q["membership_changed"] or q["frequency_transferred"] or not q["development_only"] or q["source_status"]!="confirmed":raise ValueError("unscoped formation")
+            if pending[i]["old_model"]!=q["old_model"] or q["base_status"] not in ("derivative_working_only","owner_scope_retained"):raise ValueError("archive pool mismatch")
+            c=q["source_capture"]
+            if c["kind"]=="exact_archived_dictionary_derivation":
+                if c["archive"] not in p["source_locks"] or c["line"]<=0 or len(c["raw_sha256"])!=64 or len(c["record_sha256"])!=64 or not c["excerpt"] or q["donor_word"].casefold() not in c["excerpt"].casefold():raise ValueError("archived source locator invalid")
+            elif c["kind"]=="etymdb_directed_edge_with_editorial_reading_control":
+                if c["snapshot"] not in p["source_locks"] or c["edge"]["kind"]!="der(s)" or c["edge"]["parent"]==c["edge"]["child"] or not c["dictionary_url"].startswith("https://") or not c["reading_paraphrase"] or not q["decision_reason"]:raise ValueError("graph evidence missing exact reading control")
+            else:raise ValueError("unknown formation source")
+            hi=q["spelling_upper_F"];bounds([0,hi])
+            if db is not None:
+                exact=cap_from_base(archived(db,q,q["old_model"]))
+                if hi<exact-1e-10 or hi>exact+1e-8:raise ValueError("spelling cap drift")
+            x={**q,"documented_model":d["documented_model"],"documented_first_component":d["documented_first_component"],"authority":"prior_owner_working_scope" if q["base_status"]=="owner_scope_retained" else "exact_confirmed_archive_scope","frequency_F":None,"evidence_lane":"directed_formation_and_head_frequency_delta"}
+            reviewed[i]=new[i]=x;affected.add(x["documented_model"])
+        for n in p["frequency_records"]:
+            k=n["model"];i=n["scope"];r=bymodel[k];q=r.get("conditional_representative");x=reviewed[i]
+            if not q or r["working_representative"] or i in fq or i not in freqpending or q["F"] is not None or any(n[z]!=q[z] for z in ("scope","lexeme","sense","word","first_component")):raise ValueError("not a current unresolved singleton")
+            if x["documented_model"]!=k or x["authority"] not in ALLOWED or x.get("owner_derivative_rank_exclusion") or n["allocation"]!="lexeme_not_sense" or n["source_sha256"]!=p["source_locks"][source] or n["source"]!=source or n["language"]!="en":raise ValueError("frequency identity drift")
+            if not n["dictionary_review"]["url"].endswith("#English") or not n["dictionary_review"]["matching_reading_paraphrase"] or not n["working_scope_only"] or not n["development_only"]:raise ValueError("missing homonym check")
+            lo,hi=bounds(n["F"])
+            if n["ipm"]<=0 or not math.isclose(lo,(100/3)*min(1,math.log1p(n["ipm"])/math.log(301)),rel_tol=1e-12,abs_tol=1e-10):raise ValueError("frequency formula drift")
+            if raw is not None and raw[n["rank"]]!= {n["word"]:n["ipm"]}:raise ValueError("source row drift")
+            if db is not None:
+                sp=archived(db,n);obs=next(x for x in sp["observations"] if x["source"]==source)
+                if obs["hits"]!=[dict(ipm=n["ipm"],match="exact",rank=n["rank"],spelling=n["word"])] or not math.isclose(hi,cap_from_base(sp),abs_tol=1e-9,rel_tol=1e-12):raise ValueError("catalog source row or cap drift")
+                if sp["categories"]["web"]["sourceIds"]!=[source] or not math.isclose(sp["categories"]["web"]["weight"],cfg["weight"]):raise ValueError("category drift")
+            fq[i]=n["F"];affected.add(k)
+    finally:
+        if db is not None:db.close()
+    basefreq.update(fq)
+    rows=defaultdict(list)
+    for x in reviewed.values():
+        k=x.get("documented_model")
+        if k in affected and x["authority"] in ALLOWED and not x.get("owner_derivative_rank_exclusion") and x.get("role")!="base":rows[k].append(x)
+    out=[];changed=[];removed=0;added=0
+    for r in models:
+        k=r["model"]
+        if k not in affected:out.append(r);continue
+        vals={};ranks=[]
+        for x in rows[k]:
+            i=x["scope"];f=basefreq.get(i,x.get("frequency_F"));cap=priorcaps.get(i,x.get("spelling_upper_F",100))
+            f2=[f[0],min(f[1],cap)] if f is not None else [0,cap]
+            vals[i]=(x,f2)
+            ranks.append(dict(scope=i,lexeme=x["lexeme"],F=f2,model=k,confirmed_membership=True,first_component_proven=True,exact_lexeme_frequency=f is not None,excluded=False))
+        proof=select(k,ranks,True);winner=proof["representative_scope"]
+        rep=None;cond=None;status="unresolved_documented_frequency_or_membership"
+        if winner:
+            x,f=vals[winner];rep=dict(scope=winner,lexeme=x["lexeme"],sense=x["sense"],word=x["word"],first_component=x["documented_first_component"],F=f)
+            status="selected_documented_subpool_pending_full_frontier"
+            if r.get("status")=="selected_observed_frontier" and r.get("working_representative")==rep:status=r["status"]
+        elif len(rows[k])==1:
+            x=rows[k][0];cond=dict(scope=x["scope"],lexeme=x["lexeme"],sense=x["sense"],word=x["word"],first_component=x["documented_first_component"],F=basefreq.get(x["scope"],x.get("frequency_F")));status="sole_documented_derivative_frequency_not_confirmed"
+        elif r.get("working_representative"):status="hold_new_documented_competitor"
+        if r.get("working_representative") and not rep:removed+=1
+        if not r.get("working_representative") and rep:added+=1
+        extra=[x for x in rows[k] if x["scope"] in new]
+        retained=set(documented.get(k,{}).get("archived_scopes_retained",[]))|set(r.get("archived_scopes_retained",[]))|{x["scope"] for x in rows[k]}
+        pools=set(documented.get(k,{}).get("archived_pool_ids",[]))|set(r.get("archived_pool_ids",[]))|{x["old_model"] for x in extra}
+        n={**r,"archived_scopes_retained":sorted(retained),"archived_pool_ids":sorted(pools),"new_documented_scopes":sorted(set(r.get("new_documented_scopes",[]))|{x["scope"] for x in extra}),"working_representative":rep,"conditional_representative":cond,"status":status,"global_representative_certified":False}
+        if winner in fq:n["frequency_evidence"]="approved_lemma_list_with_single_head_dictionary_review"
+        changed.append(n);out.append(n)
+    outgroups=[];seen=set();applied=set()
+    for g in groups:
+        forms=g["scopes_awaiting_current_formative_proof"];freq=g["scopes_awaiting_typed_frequency_proof"]
+        add=[i for i in forms if i in new];rm=[i for i in freq if i in fq]
+        seen.update(add);applied.update(rm)
+        if add or rm:
+            forms=[i for i in forms if i not in new];freq=sorted((set(freq)-set(rm))|set(add))
+            status=g["first_actual_blocker"]
+            if status in ("earliest_model_documentation_needed","original_lexeme_frequency_unresolved"):
+                status="earliest_model_documentation_needed" if forms else "original_lexeme_frequency_unresolved" if freq else "all_archival_admitted_scopes_documented_global_horizon_not_proven"
+            g={**g,"scopes_awaiting_current_formative_proof":forms,"scopes_awaiting_typed_frequency_proof":freq,"counts":{**g["counts"],"without_first_model":len(forms),"with_first_model_no_exact_F":len(freq)},"model_keys":sorted(set(g["model_keys"])|{new[i]["documented_model"] for i in add}),"first_actual_blocker":status,"priority_bounds_and_outside_counts_are_frozen_baseline":True}
+        outgroups.append(g)
+    if seen!=new.keys() or applied!=fq.keys() or len(out)!=len(models) or len(outgroups)!=4362 or sum(g["counts"]["total_retained"] for g in outgroups)!=8224:raise ValueError("scope loss")
+    result={**stats,"documented_scope_count":stats["documented_scope_count"]+len(new),"directed_formation_certificates":len(new),"single_head_frequency_certificates":len(fq),"newly_selected_working_representatives":added,"withdrawn_working_representatives":removed,"working_representatives":sum(bool(r.get("working_representative")) for r in out),"conditional_representatives":sum(bool(r.get("conditional_representative")) for r in out),"unselected":sum(not r.get("working_representative") for r in out),"without_even_conditional_candidate":sum(not r.get("working_representative") and not r.get("conditional_representative") for r in out),"first_blocker_counts":dict(Counter(g["first_actual_blocker"] for g in outgroups)),"global_representatives_certified":0,"production_changed":False}
+    return result,out,outgroups
+
+def materialize(w,out,base=None,frequency_zip=None):
+    stats,models,groups=derive(w,base,frequency_zip);out.mkdir(parents=True,exist_ok=True)
+    for name,rows in (("working-model-registry",models),("archived-group-blockers",groups)):
+        data="".join(json.dumps(q,ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\n" for q in rows).encode()
+        target=out/(name+".jsonl.gz");tmp=target.with_suffix(".partial");tmp.write_bytes(gzip.compress(data,mtime=0));tmp.replace(target)
+        stats[name+"_sha256"]=sha256(data).hexdigest()
+    target=out/"receipt.json";tmp=target.with_suffix(".partial");tmp.write_text(json.dumps(stats,sort_keys=True,indent=2)+"\n");tmp.replace(target)
+    return stats
+if __name__=="__main__":
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--base",type=Path);parser.add_argument("--frequency-zip",type=Path);parser.add_argument("--out",type=Path)
+    a=parser.parse_args();w=Path(__file__).parent
+    print(json.dumps(materialize(w,a.out,a.base,a.frequency_zip) if a.out else derive(w,a.base,a.frequency_zip)[0],sort_keys=True))

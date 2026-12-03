@@ -2950,3 +2950,18 @@ class IncrementalSingletonFrequencyTest(unittest.TestCase):
         self.assertEqual(len(groups),4362)
         self.assertEqual(sum(g["counts"]["total_retained"] for g in groups),8224)
         self.assertEqual(stats["global_representatives_certified"],0)
+
+class DirectedFormationAndHeadFrequencyTest(unittest.TestCase):
+    def test_scoped_derivations_and_single_head_frequency(self):
+        from apply_stage643_directed_formation_delta import derive
+        stats,models,groups=derive(HERE)
+        self.assertEqual(stats["total_bound_models"],1070)
+        self.assertEqual(stats["documented_scope_count"],1497)
+        self.assertEqual(stats["directed_formation_certificates"],10)
+        self.assertEqual(stats["single_head_frequency_certificates"],23)
+        self.assertEqual(stats["working_representatives"],608+stats["newly_selected_working_representatives"]-stats["withdrawn_working_representatives"])
+        self.assertGreaterEqual(stats["newly_selected_working_representatives"],23)
+        self.assertEqual(len(groups),4362)
+        self.assertEqual(sum(g["counts"]["total_retained"] for g in groups),8224)
+        self.assertEqual(stats["global_representatives_certified"],0)
+        print("DIRECTED_FORMATION_RECEIPT",json.dumps(stats,sort_keys=True))
