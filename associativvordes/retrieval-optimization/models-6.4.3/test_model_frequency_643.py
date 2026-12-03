@@ -2482,6 +2482,22 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(t["newly_finalized_representatives"],0)
         self.assertEqual(t["after"]["scopes_with_exact_lexical_frequency"],t["before"]["scopes_with_exact_lexical_frequency"])
 
+    def test_memory_and_civic_exact_paths_keep_specific_readings(self):
+        n="latin-memory-measure-and-civic-exact-readings"
+        b=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())
+        q=json.loads((HERE/(n+"-receipt.json")).read_text())
+        self.assertEqual(sha256(b).hexdigest(),q["output_sha256"])
+        data={r["word"]:r for r in map(json.loads,b.splitlines())}
+        self.assertEqual(set(data),{"memorable","mensuration","liberation","pacification"})
+        self.assertEqual(data["liberation"]["reference"][1][2],2)
+        self.assertEqual(data["memorable"]["stable_model"],"stage643:model:memor:en:latin-pivot:memoro")
+        self.assertEqual(data["pacification"]["first_component"],"paci-:lexical_compound")
+        self.assertTrue(all(r["no_membership_or_frequency_transferred"] for r in data.values()))
+        t=json.loads((HERE/"stage643-latin-memory-measure-civic-transition.json").read_text())
+        self.assertEqual((t["new_exact_formations"],t["from_first_formation_blocker_to_frequency_only"]),(4,4))
+        self.assertEqual(t["newly_finalized_representatives"],0)
+        self.assertEqual(t["after"]["scopes_with_exact_lexical_frequency"],t["before"]["scopes_with_exact_lexical_frequency"])
+
     def test_stage11_registry_extension_preserves_authority_boundaries(self):
         name="stage643-development-registry-extension-rebind-queue"
         b=gzip.decompress((HERE/(name+".jsonl.gz")).read_bytes())
