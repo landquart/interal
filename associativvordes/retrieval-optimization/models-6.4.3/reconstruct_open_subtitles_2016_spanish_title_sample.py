@@ -50,19 +50,19 @@ def decide(entries,lo,hi):
     return dict(documents=selected,xml_word_tags=xml_heads,source_selected_counts={k.decode():v for k,v in words.items()},
                 lowercase_counts=dict(case),reviewed_common_noun_contexts=dict(contexts),named_record_locators=examples)
 
-def run(work,index,surface,limited,resume,single_only):
+def run(work,index,surface,limited,resume,single_only,edition,declared_members,declared_titles):
     if index.stat().st_size!=TOT:raise ValueError("wrong original ZIP index length")
     first={}; alternatives=Counter()
     with ZipFile(index) as z:
         records=z.infolist()
-        if len(records)!=268303:raise ValueError("different frozen central directory")
+        if len(records)!=declared_members:raise ValueError("different frozen central directory")
         for q in records:
             if q.filename.startswith("OpenSubtitles/xml/es/") and q.filename.endswith(".xml"):
                 key=q.filename.rsplit("/",1)[0].lower()
                 first.setdefault(key,q)
                 alternatives[key]+=1
     order=sorted(first.values(),key=lambda x:x.header_offset)
-    if len(order)!=76142:raise ValueError("archive inventory disagrees with first-title census")
+    if len(order)!=declared_titles:raise ValueError("archive inventory disagrees with first-title census")
     batches=[]
     for q in order:
         a=q.header_offset;b=min( CENTRAL, a+q.compress_size+1200)
@@ -73,7 +73,7 @@ def run(work,index,surface,limited,resume,single_only):
     if single_only:
         batches=[(a,b,[q for q in data if alternatives[q.filename.rsplit("/",1)[0].lower()]==1]) for a,b,data in batches]
     nametag="single-title" if single_only else ("prefix" if limited else "exact")
-    checkpoint=work/f"opus2016-es-title-{nametag}-replay-checkpoint.json"
+    checkpoint=work/f"opus{edition}-es-title-{nametag}-replay-checkpoint.json"
     received=[]
     if resume and checkpoint.exists():
         received=json.loads(checkpoint.read_text())
@@ -106,7 +106,7 @@ def run(work,index,surface,limited,resume,single_only):
        complete_archive_source_counts_reproduced=False,
        case_preserved_valor_counts=dict(cases),candidate_noun_context_counts=dict(contexts),
        trusted_lexical_IPM_assigned=False,production_changed=False)
-    name=f"opus2016-es-title-{nametag}-replay-receipt.json"
+    name=f"opus{edition}-es-title-{nametag}-replay-receipt.json"
     (work/name).write_text(json.dumps(out,ensure_ascii=False,indent=2,sort_keys=True)+"\n")
     print(out,flush=True)
 if __name__=="__main__":
@@ -115,4 +115,14 @@ if __name__=="__main__":
     p.add_argument("--limit-batches",type=int,default=0)
     p.add_argument("--resume",action="store_true")
     p.add_argument("--single-title-only",action="store_true")
-    a=p.parse_args();run(a.work,a.index,a.surface,a.limit_batches,a.resume,a.single_title_only)
+    p.add_argument("--edition",choices=["2016","2018"],default="2016")
+    p.add_argument("--expected-titles",type=int)
+    a=p.parse_args()
+    member_count, titles=268303,76142
+    if a.edition=="2018":
+        URL="https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/es.zip"
+        TOT,CENTRAL,PIN=12339997731,12301152646,'"034fc7728df04efc34304cdd320f47a6"'
+        member_count=326320
+        if a.expected_titles is None:raise ValueError("supply independently measured original 2018 directory count")
+        titles=a.expected_titles
+    run(a.work,a.index,a.surface,a.limit_batches,a.resume,a.single_title_only,a.edition,member_count,titles)

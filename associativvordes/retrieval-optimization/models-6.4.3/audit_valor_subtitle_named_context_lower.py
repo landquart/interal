@@ -1,14 +1,13 @@
 """Check a strictly scoped noun frequency floor only after whole original source replay."""
 from argparse import ArgumentParser
-from collections import Counter
 import gzip,json
 from pathlib import Path
 from review_frequency_model_frontier import recalc
 from inventory_model_frequency_scopes import digest
-SRC="es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
-def go(w,repo):
-    a=json.loads((w/"opus2016-es-title-exact-replay-receipt.json").read_text())
-    if not a["complete_archive"] or a["selected_film_title_directories"]!=76142:
+def go(w,repo,edition):
+    SRC=f"es/hermit_{edition}_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+    a=json.loads((w/f"opus{edition}-es-title-exact-replay-receipt.json").read_text())
+    if not a["complete_archive"] or a["selected_film_title_directories"]!={"2016":76142,"2018":91738}[edition]:
         raise ValueError("full original XML collection was not read")
     r=json.loads((w/"hermit-lookup-final-filter-provenance-receipt.json").read_text())
     h=gzip.decompress((w/"hermit-lookup-final-filter-provenance.jsonl.gz").read_bytes())
@@ -51,8 +50,10 @@ def go(w,repo):
          "current_external_valorar_upper_F":old,
          "research_only_original_scope_mismatch":not exact,
          "strictly_dominates_verified_external_scope":bool(exact and bounds[0]>old),"full_model_pool_closed":False,"production_changed":False}
-    (w/"valor-original-subtitle-noun-floor-receipt.json").write_text(json.dumps(result,indent=2,sort_keys=True)+"\n")
+    name="valor-original-subtitle-noun-floor-receipt.json" if edition=="2016" else "valor-original-subtitle-noun-floor-2018-receipt.json"
+    (w/name).write_text(json.dumps(result,indent=2,sort_keys=True)+"\n")
     print(result,flush=True)
 if __name__=="__main__":
     p=ArgumentParser(description=__doc__);p.add_argument("--work",type=Path,required=True);p.add_argument("--repo",type=Path,required=True)
-    a=p.parse_args();go(a.work,a.repo)
+    p.add_argument("--edition",choices=["2016","2018"],default="2016")
+    a=p.parse_args();go(a.work,a.repo,a.edition)

@@ -748,3 +748,29 @@ separate Italian [*radioauditore*](https://www.treccani.it/vocabolario/radioaudi
 contains *auditore*. Using *radioaudizione* as a morphological analogy
 does not make it the lexical donor. These are first-model
 disambiguations, not exclusions from validated families.
+
+### Source lineage gate and current acceptance ledger
+
+In 18,988 films from the 2016 archive which have only one possible
+subtitle file, case-preserving XML contains 1,454 *el valor* contexts.
+The threshold for the *valor* lower bound to beat the observed *valorar*
+upper bound would be 1,296. File order cannot explain the count in this
+subset, but the available corpus package is dated April 2018 whereas the
+[original source count appeared in August 2016](https://github.com/hermitdave/FrequencyWords/commit/b4618471a851365c64a5f81a6bf3990fdc72ab00).
+The shared release label does not prove version equality. A separate
+2018 XML production archive predates the
+[February 2019 raw Spanish count](https://github.com/hermitdave/FrequencyWords/commit/bd9e23103f0a7f89b4c604ecf8638e6f62ee0211);
+its exact corpus replay is independent and must pass before any
+case-conditioned count is applied to that frozen source.
+
+The explicit current acceptance report accounts for all 4,362 archival
+groups and preserves 8,224 linked active archival members alongside all
+protected decisions. It distinguishes complete approved source-file
+and arithmetic replay from incomplete linguistic model attribution,
+pool completeness and blind scientific evaluation. Three currently
+observed archive-only leaders have weaker identified outside competitors;
+their configured source horizons are still held open. It separately
+tracks the two fully sourced experimental outside adverbs. The frozen
+independent evaluation authorization is not present, and development
+controls do not substitute for it. This does not certify a finished
+model selection or change production.

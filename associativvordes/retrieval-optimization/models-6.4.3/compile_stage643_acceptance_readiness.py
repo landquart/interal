@@ -1,0 +1,65 @@
+"""Aggregate current measured gates without substituting diagnostics for acceptance."""
+from argparse import ArgumentParser
+from collections import Counter,defaultdict
+import gzip,json
+from hashlib import sha256
+from pathlib import Path
+def read(work,name,h):
+    a=gzip.decompress((work/name).read_bytes())
+    if sha256(a).hexdigest()!=h:raise ValueError("unexpected snapshot")
+    return [json.loads(s) for s in a.splitlines()]
+
+def run(w,repo):
+    q=lambda name:json.loads((w/name).read_text())
+    link=q("integrated-model-scope-evidence-receipt.json")
+    audit=q("experimental-model-index-acceptance-audit.json")
+    calc=q("independent-actual-frequency-receipt.json")
+    raw=q("raw-frequency-replay-receipt.json")
+    f=q("cross-source-model-frontier-ranking-receipt.json")
+    st=q("stanza-es-contributors-full-june2026-all-receipt.json")
+    h=q("hermit-lookup-final-filter-provenance-receipt.json")
+    historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
+    old=json.loads((repo/"audit/associative-index-stage-5.5/final-receipt.json").read_text())
+    freeze=next((a["independentTest"] for a in old.values() if isinstance(a,dict) and "independentTest" in a),{})
+    pools=read(w,"integrated-archived-model-frontiers.jsonl.gz",link["pool_sha256"])
+    records=read(w,"integrated-model-scope-evidence.jsonl.gz",link["scope_sha256"])
+    # These are diagnostics only, remote workflow verifies the exact published SHA separately.
+    by=defaultdict(Counter); unbound=Counter();acct=set()
+    for r in pools:
+        l=r["language"]
+        by[l]["archival_groups_reviewed"]+=1
+        by[l]["archival_member_scopes"]+=len(r["all_archived_scopes_retained"])
+        by[l]["groups_with_at_least_one_named_first_component"]+=int(bool(r["proven_components"]))
+        by[l]["groups_with_at_least_one_exact_frequency_scope"]+=int(bool(r["exact_frequency_scopes"]))
+        by[l]["groups_without_archival_member"]+=int(not r["all_archived_scopes_retained"])
+        by[l]["certified_complete_groups"]+=int(r["model_pool_closed"])
+        for b in r["blockers"]:unbound[l,b]+=1
+        before=len(acct);acct.update(r["all_archived_scopes_retained"])
+        if len(acct)-before!=len(r["all_archived_scopes_retained"]):raise ValueError("duplicated archival group scope")
+    if len(pools)!=audit["full_model_pools"] or len(records)!=audit["rows"] or len(acct)!=audit["old_active_model_scopes"]:
+        raise ValueError("retained baseline census changed")
+    result={
+     "available_archive_groups_reviewed":len(pools),"working_first_formation_scopes":link["scopes_with_documented_first_component"],
+     "experimental_working_models":f["models_screened"],"experimentally_scoped_outside_adverbs_separate":historic["new_experimental_proof_scopes"],
+     "actual_archival_lexical_F_scopes":calc["scopes"],"archive_by_language":dict(by),
+     "group_level_overlapping_blockers":[[l,b,n] for (l,b),n in sorted(unbound.items())],
+     "current_observed_competition_states":f["state_counts"],
+     "all_approved_frequency_sources_recovered_byte_locked":raw["raw_sources"]==23,
+     "all_preserved_frequency_profiles_replayed":raw["profiles"],
+     "approved_spelling_profiles_not_independent_semantic_labels":True,
+     "exact_Stanza_official_mixed_source_reconstruction":st["byte_identical_to_locked_approved_file"],
+     "subtitles_exact_historical_intermediate_sources":h["exact_intermediate_sources"],
+     "independent_numeric_mismatches":calc["mismatches"],
+     "production_changed":False,"globally_certified_representatives":audit["globally_certified_representatives"],
+     "formal_acceptance":{
+       "archive_retention":audit["scope_retention_audit"],
+       "formula_checks_passed_on_current_available_lanes":calc["mismatches"]==0,
+       "finite_candidate_inventory_globally_complete":False,
+       "approved_independent_test_available":bool(freeze.get("authorized") and freeze.get("certifiedGroups")),
+       "archival_unresolved_traces_retained":True,"stage_completion_claim_permitted":False,
+       "reason":"Evidence distinguishes confirmed arithmetic, archive coverage, and scoped research ranking. No approved global model census or independent scientific test."}}
+    (w/"stage643-current-acceptance-readiness.json").write_text(json.dumps(result,indent=2,sort_keys=True)+"\n")
+    print({k:v for k,v in result.items() if k not in ("archive_by_language","group_level_overlapping_blockers")},flush=True)
+if __name__=="__main__":
+    p=ArgumentParser(description=__doc__);p.add_argument("--work",type=Path,required=True);p.add_argument("--repo",type=Path,required=True)
+    a=p.parse_args();run(a.work,a.repo)

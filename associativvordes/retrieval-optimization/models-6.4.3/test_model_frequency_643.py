@@ -637,5 +637,23 @@ class ModelProof(unittest.TestCase):
         self.assertEqual({x["research_assessment"] for x in q.values()},{"different_first_model_not_current_action_branch"})
         self.assertTrue(all(not x["new_membership_approved"] for x in q.values()))
 
+    def test_single_file_title_scope_is_order_invariant_not_release_verified(self):
+        n=json.loads((HERE/"valor-single-title-original-scope-guard-receipt.json").read_text())
+        self.assertEqual(n["order_invariant_sample_documents"],18988)
+        self.assertEqual(n["order_invariant_el_valor_contexts"],1454)
+        self.assertEqual(n["order_invariant_conditional_margin"],158)
+        self.assertFalse(n["official_release_source_provenances"]["2016"]["mirror_packaging_predates_generation"])
+        self.assertTrue(n["official_release_source_provenances"]["2018"]["mirror_packaging_predates_generation"])
+        self.assertFalse(n["used_to_change_approved_frequency"])
+
+    def test_current_readiness_separates_archival_replay_from_formal_acceptance(self):
+        r=json.loads((HERE/"stage643-current-acceptance-readiness.json").read_text())
+        self.assertEqual(r["available_archive_groups_reviewed"],4362)
+        self.assertEqual(r["actual_archival_lexical_F_scopes"],87)
+        self.assertEqual(r["experimentally_scoped_outside_adverbs_separate"],2)
+        self.assertEqual(r["globally_certified_representatives"],0)
+        self.assertFalse(r["formal_acceptance"]["stage_completion_claim_permitted"])
+        self.assertFalse(r["formal_acceptance"]["approved_independent_test_available"])
+
 if __name__=="__main__":
     unittest.main()
