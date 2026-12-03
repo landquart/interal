@@ -2956,9 +2956,10 @@ class DirectedFormationAndHeadFrequencyTest(unittest.TestCase):
         from apply_stage643_directed_formation_delta import derive
         stats,models,groups=derive(HERE)
         self.assertEqual(stats["total_bound_models"],1070)
-        self.assertEqual(stats["documented_scope_count"],1500)
-        self.assertEqual(stats["directed_formation_certificates"],13)
+        self.assertEqual(stats["documented_scope_count"],1503)
+        self.assertEqual(stats["directed_formation_certificates"],16)
         self.assertEqual(stats["single_head_frequency_certificates"],33)
+        self.assertEqual(stats["archived_native_head_frequency_certificates"],27)
         self.assertEqual(stats["working_representatives"],608+stats["newly_selected_working_representatives"]-stats["withdrawn_working_representatives"])
         self.assertGreaterEqual(stats["newly_selected_working_representatives"],33)
         self.assertEqual(len(groups),4362)
@@ -2981,3 +2982,15 @@ class DirectedFormationAndHeadFrequencyTest(unittest.TestCase):
             self.assertEqual(covered,pending[plan["archived_group"]])
         self.assertEqual(receipt["automatic_formation_or_membership_decisions"],0)
         print("CURRENT_SOURCE_BUNDLES_RECEIPT",json.dumps(receipt,sort_keys=True))
+
+    def test_archived_native_head_frequency_keeps_exact_scopes_and_intervals(self):
+        from apply_stage643_directed_formation_delta import derive, HEAD_PACKET
+        packet=json.loads((HERE/HEAD_PACKET).read_text())
+        stats,models,groups=derive(HERE)
+        ids={r["scope"] for r in packet["records"]}
+        self.assertEqual(len(ids),27)
+        self.assertEqual(sum(len(r["observations"]) for r in packet["records"]),33)
+        pending={i for g in groups for i in g["scopes_awaiting_typed_frequency_proof"]}
+        self.assertFalse(ids & pending)
+        self.assertTrue(all(not r["global_representative_certified"] for r in models))
+        self.assertEqual(sum(g["counts"]["total_retained"] for g in groups),8224)

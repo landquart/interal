@@ -17,7 +17,105 @@ from inventory_model_frequency_scopes import digest
 from model_frequency_proof_gate import select, bounds
 PACKET="stage643-directed-formation-and-head-frequency-20261204.json"
 
-def derive(w,base=None,frequency_zip=None):
+HEAD_PACKET="stage643-archived-native-head-frequency-20261204.json"
+
+def archived_head_frequencies(w, reviewed, pending, used, base_packet, archived, db=None,
+                              frequency_zip=None, dictionary_zip=None):
+    """Apply raw, native lemma observations only to a reviewed lexical head.
+
+    Separate reading identity, one-head dictionary evidence, and corpus
+    observations; other sources retain their previous unknown bounds.
+    Works for all admitted model members, not just singleton nominees.
+    """
+    p=obj(w,HEAD_PACKET)
+    if (p["schema"]!="stage643-archived-native-head-frequency/1"
+        or p["base_sha256"]!=base_packet["base_sha256"]
+        or p["archive_sha256"]!=base_packet["source_locks"]["Interal_locked_frequency.zip"]
+        or p["dictionary_archive_sha256"]!=base_packet["source_locks"][p["dictionary_archive"]]
+        or p["allocation"]!="lexeme_not_sense" or p["production_changed"]
+        or p["global_representative_certified"]):
+        raise ValueError("archived head proof source lock drift")
+    cfg=p["source_config"]
+    native={"native lemma unigrams","Lexique lemma field","dictionary of lexical frequencies","cleaned corpus lemma list"}
+    # These are the approved category weights, after renormalizing only
+    # languages lacking categories. No word-level renormalization.
+    expected={"en": {"web":(1/3,1)}, "es":{"normative":(3/7,1),"mixed":(1/7,2)},
+              "fr":{"normative":(1/3,1)}, "it":{"web":(1/2,1)}}
+    for s,c in cfg.items():
+        wt,n=expected[s.split("/")[0]][c["category"]]
+        if (len(c["sha256"])!=64 or c["lemmatization"] not in native
+            or not math.isclose(c["weight"],wt,rel_tol=1e-12)
+            or c["category_sources"]!=n):
+            raise ValueError("unapproved source category")
+    raw={}
+    if frequency_zip is not None:
+        if digest(frequency_zip)!=p["archive_sha256"]:raise ValueError("raw frequency archive changed")
+        with zipfile.ZipFile(frequency_zip) as z:
+            lock={s["id"]:s for s in json.loads(z.read("source-lock.json"))["sources"]}
+            for s,c in cfg.items():
+                b=z.read(s); a=lock[s]
+                if sha256(b).hexdigest()!=c["sha256"] or any(a[k]!=c[k] for k in ("sha256","category","lemmatization")):
+                    raise ValueError("raw lemma source drift")
+                raw[s]=json.loads(b)
+    captures=defaultdict(list)
+    if dictionary_zip is not None:
+        if digest(dictionary_zip)!=p["dictionary_archive_sha256"]:raise ValueError("dictionary archive drift")
+        words={(reviewed[r["scope"]]["language"],r["word"]) for r in p["records"]}
+        with zipfile.ZipFile(dictionary_zip) as z,gzip.GzipFile(fileobj=z.open(p["dictionary_entry"])) as f:
+            for no,line in enumerate(f,1):
+                q=json.loads(line);key=(q["language"],q["word"])
+                if key in words and q["status"]=="captured":
+                    captures[key].append((no,sha256(line.rstrip(b"\n")).hexdigest(),q))
+    result={}
+    for r in p["records"]:
+        i=r["scope"];x=reviewed[i];lang=x["language"];word=x["word"]
+        if (i not in pending or i in used or i in result or word!=r["word"]
+            or x["authority"] not in ALLOWED or x.get("owner_derivative_rank_exclusion")
+            or x.get("role")=="base" or not x["documented_model"] or x.get("frequency_F") is not None):
+            raise ValueError("frequency record is not a pending exact lexical head: "+i)
+        heads=r["head_evidence"]
+        if (not heads or len({h["edition"] for h in heads})!=len(heads)
+            or not any(h["exact_slots"] for h in heads)
+            or any(h["edition"] not in {"en",lang} or h["line"]<=0 or len(h["sha256"])!=64 for h in heads)):
+            raise ValueError("missing exact dictionary head control")
+        gloss=x.get("gloss",x.get("archive_gloss"))
+        if dictionary_zip is not None:
+            actual=[]
+            for no,h,q in captures[lang,word]:
+                aa=q["articles"]
+                if len(aa)!=1 or aa[0]["article"]["pos"]!="noun":
+                    raise ValueError("multiple or non-noun head")
+                senses=aa[0]["article"].get("senses",[])
+                if any("form-of" in s.get("tags",[]) or s.get("form_of") or s.get("alt_of") for s in senses):
+                    raise ValueError("competing form reading")
+                slots=[j for j,s in enumerate(senses) if gloss in s.get("glosses",[])]
+                actual.append(dict(edition=q["edition"],line=no,sha256=h,exact_slots=slots))
+            if actual!=heads:raise ValueError("archived dictionary evidence mismatch: "+i)
+        obs=r["observations"]; seen=set();cats=defaultdict(list)
+        if not obs:raise ValueError("no raw positive source rows")
+        for o in obs:
+            s=o["source"];c=cfg[s];v=o["ipm"]
+            if s in seen or not s.startswith(lang+"/") or not o["rank"].isdigit() or not isinstance(v,(float,int)) or isinstance(v,bool) or v<=0:
+                raise ValueError("invalid lemma row")
+            seen.add(s);cats[c["category"]].append((c,v))
+            if raw and raw[s].get(o["rank"])!={word:v}:raise ValueError("original lemma row changed")
+        floor=math.fsum(cs[0][0]["weight"]*min(100,100*math.log1p(math.fsum(v for c,v in cs)/cs[0][0]["category_sources"])/math.log(301)) for cs in cats.values())
+        lo,hi=bounds(r["F"])
+        if not math.isclose(floor,lo,abs_tol=1e-10,rel_tol=1e-12):raise ValueError("category order or F floor drift")
+        if db is not None:
+            q={**x,"base_status":x.get("base_status",x.get("old_status")),"gloss":gloss}
+            sp=archived(db,q); observations={o["source"]:o for o in sp["observations"]}
+            if not math.isclose(hi,cap_from_base(sp),abs_tol=1e-9,rel_tol=1e-12):raise ValueError("spelling cap changed")
+            for o in obs:
+                s=o["source"];c=cfg[s];a=sp["categories"][c["category"]]
+                if (s not in a["sourceIds"] or len(a["sourceIds"])!=c["category_sources"]
+                    or not math.isclose(a["weight"],c["weight"],rel_tol=1e-12)
+                    or observations[s]["hits"]!=[dict(ipm=o["ipm"],match="exact",rank=o["rank"],spelling=word)]):
+                    raise ValueError("catalog lemma row or category changed")
+        result[i]=r["F"]
+    return result
+
+def derive(w,base=None,frequency_zip=None,dictionary_zip=None):
     stats,models,groups=previous(w,base)
     p=obj(w,PACKET);ledger=obj(w,LEDGER);pins=ledger["source_digests"]
     if p["base_sha256"]!=ledger["base_sha256"] or p["source_digests"]!=pins or p["production_changed"] or p["global_representative_certified"]:raise ValueError("input lock drift")
@@ -47,7 +145,7 @@ def derive(w,base=None,frequency_zip=None):
         d=json.loads(a[-1])
         if d["source_status"]!="confirmed" or d["gloss"]!=q.get("gloss",q.get("archive_gloss")):raise ValueError("archival gloss or authority changed")
         return json.loads(db.execute("select payload from spelling_frequency where language=? and word=? and mode='exact'",(q["language"],q["word"])).fetchone()[0])
-    db=None;new={};fq={};affected=set()
+    db=None;new={};fq={};affected=set();archived_fq={};singleton_count=0
     try:
         if base is not None:
             if digest(base)!=p["base_sha256"]:raise ValueError("base changed")
@@ -61,6 +159,13 @@ def derive(w,base=None,frequency_zip=None):
             c=q["source_capture"]
             if c["kind"]=="exact_archived_dictionary_derivation":
                 if c["archive"] not in p["source_locks"] or c["line"]<=0 or len(c["raw_sha256"])!=64 or len(c["record_sha256"])!=64 or not c["excerpt"] or q["donor_word"].casefold() not in c["excerpt"].casefold():raise ValueError("archived source locator invalid")
+            elif c["kind"]=="exact_archived_suffix_template":
+                if (c["archive"] not in p["source_locks"] or c["line"]<=0
+                    or len(c["record_sha256"])!=64 or len(c["raw_sha256"])!=64
+                    or [c["pin"],c["original_line"],c["raw_sha256"],c["slot"]] not in t["exact_literal_slots"]
+                    or c["template"]!="suffix" or c["expansion"]!=q["donor_word"]+" + "+c["suffix"]
+                    or not c["dictionary_url"].startswith("https://") or not c["historical_control"]):
+                    raise ValueError("unproved exact suffix chain")
             elif c["kind"]=="etymdb_directed_edge_with_editorial_reading_control":
                 if c["snapshot"] not in p["source_locks"] or c["edge"]["kind"]!="der(s)" or c["edge"]["parent"]==c["edge"]["child"] or not c["dictionary_url"].startswith("https://") or not c["reading_paraphrase"] or not q["decision_reason"]:raise ValueError("graph evidence missing exact reading control")
             else:raise ValueError("unknown formation source")
@@ -83,6 +188,11 @@ def derive(w,base=None,frequency_zip=None):
                 if obs["hits"]!=[dict(ipm=n["ipm"],match="exact",rank=n["rank"],spelling=n["word"])] or not math.isclose(hi,cap_from_base(sp),abs_tol=1e-9,rel_tol=1e-12):raise ValueError("catalog source row or cap drift")
                 if sp["categories"]["web"]["sourceIds"]!=[source] or not math.isclose(sp["categories"]["web"]["weight"],cfg["weight"]):raise ValueError("category drift")
             fq[i]=n["F"];affected.add(k)
+        singleton_count=len(fq)
+        archived_fq=archived_head_frequencies(w,reviewed,freqpending|new.keys(),basefreq.keys()|fq.keys(),
+                         p,archived,db,frequency_zip,dictionary_zip)
+        fq.update(archived_fq)
+        affected.update(reviewed[i]["documented_model"] for i in archived_fq)
     finally:
         if db is not None:db.close()
     basefreq.update(fq)
@@ -120,21 +230,21 @@ def derive(w,base=None,frequency_zip=None):
     outgroups=[];seen=set();applied=set()
     for g in groups:
         forms=g["scopes_awaiting_current_formative_proof"];freq=g["scopes_awaiting_typed_frequency_proof"]
-        add=[i for i in forms if i in new];rm=[i for i in freq if i in fq]
+        add=[i for i in forms if i in new];rm=sorted((set(freq)|set(add))&fq.keys())
         seen.update(add);applied.update(rm)
         if add or rm:
-            forms=[i for i in forms if i not in new];freq=sorted((set(freq)-set(rm))|set(add))
+            forms=[i for i in forms if i not in new];freq=sorted((set(freq)|set(add))-set(rm))
             status=g["first_actual_blocker"]
             if status in ("earliest_model_documentation_needed","original_lexeme_frequency_unresolved"):
                 status="earliest_model_documentation_needed" if forms else "original_lexeme_frequency_unresolved" if freq else "all_archival_admitted_scopes_documented_global_horizon_not_proven"
             g={**g,"scopes_awaiting_current_formative_proof":forms,"scopes_awaiting_typed_frequency_proof":freq,"counts":{**g["counts"],"without_first_model":len(forms),"with_first_model_no_exact_F":len(freq)},"model_keys":sorted(set(g["model_keys"])|{new[i]["documented_model"] for i in add}),"first_actual_blocker":status,"priority_bounds_and_outside_counts_are_frozen_baseline":True}
         outgroups.append(g)
     if seen!=new.keys() or applied!=fq.keys() or len(out)!=len(models) or len(outgroups)!=4362 or sum(g["counts"]["total_retained"] for g in outgroups)!=8224:raise ValueError("scope loss")
-    result={**stats,"documented_scope_count":stats["documented_scope_count"]+len(new),"directed_formation_certificates":len(new),"single_head_frequency_certificates":len(fq),"newly_selected_working_representatives":added,"withdrawn_working_representatives":removed,"working_representatives":sum(bool(r.get("working_representative")) for r in out),"conditional_representatives":sum(bool(r.get("conditional_representative")) for r in out),"unselected":sum(not r.get("working_representative") for r in out),"without_even_conditional_candidate":sum(not r.get("working_representative") and not r.get("conditional_representative") for r in out),"first_blocker_counts":dict(Counter(g["first_actual_blocker"] for g in outgroups)),"global_representatives_certified":0,"production_changed":False}
+    result={**stats,"documented_scope_count":stats["documented_scope_count"]+len(new),"directed_formation_certificates":len(new),"single_head_frequency_certificates":singleton_count,"archived_native_head_frequency_certificates":len(archived_fq),"newly_selected_working_representatives":added,"withdrawn_working_representatives":removed,"working_representatives":sum(bool(r.get("working_representative")) for r in out),"conditional_representatives":sum(bool(r.get("conditional_representative")) for r in out),"unselected":sum(not r.get("working_representative") for r in out),"without_even_conditional_candidate":sum(not r.get("working_representative") and not r.get("conditional_representative") for r in out),"first_blocker_counts":dict(Counter(g["first_actual_blocker"] for g in outgroups)),"global_representatives_certified":0,"production_changed":False}
     return result,out,outgroups
 
-def materialize(w,out,base=None,frequency_zip=None):
-    stats,models,groups=derive(w,base,frequency_zip);out.mkdir(parents=True,exist_ok=True)
+def materialize(w,out,base=None,frequency_zip=None,dictionary_zip=None):
+    stats,models,groups=derive(w,base,frequency_zip,dictionary_zip);out.mkdir(parents=True,exist_ok=True)
     for name,rows in (("working-model-registry",models),("archived-group-blockers",groups)):
         data="".join(json.dumps(q,ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\n" for q in rows).encode()
         target=out/(name+".jsonl.gz");tmp=target.with_suffix(".partial");tmp.write_bytes(gzip.compress(data,mtime=0));tmp.replace(target)
@@ -143,6 +253,6 @@ def materialize(w,out,base=None,frequency_zip=None):
     return stats
 if __name__=="__main__":
     import argparse
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--base",type=Path);parser.add_argument("--frequency-zip",type=Path);parser.add_argument("--out",type=Path)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--base",type=Path);parser.add_argument("--frequency-zip",type=Path);parser.add_argument("--dictionary-zip",type=Path);parser.add_argument("--out",type=Path)
     a=parser.parse_args();w=Path(__file__).parent
-    print(json.dumps(materialize(w,a.out,a.base,a.frequency_zip) if a.out else derive(w,a.base,a.frequency_zip)[0],sort_keys=True))
+    print(json.dumps(materialize(w,a.out,a.base,a.frequency_zip,a.dictionary_zip) if a.out else derive(w,a.base,a.frequency_zip,a.dictionary_zip)[0],sort_keys=True))

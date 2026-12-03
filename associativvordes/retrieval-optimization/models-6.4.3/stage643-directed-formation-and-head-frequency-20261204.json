@@ -15,7 +15,8 @@
     "Interal_6.4_batch_review.zip": "da2affe348e981d10d41494b058aa05f8536c5e19f2365bf293ce503f0026928",
     "native100/native.sqlite": "31303fb0b826a99280bb87fcf12953d732baae551ce0bea653e02ce8de8ed840",
     "Interal_locked_frequency.zip": "082bc3623b70346bee11bd53ecc290814ee5d8c66a79046819c58463fd826f78",
-    "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b"
+    "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b",
+    "Interal_6.4.1_exact_and_derivative_routes.zip": "bba3216fdc3a8d28b950b8787942c4fc214185a579b957cd493e95a412311bcc"
   },
   "frequency_config": {
     "source": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
@@ -68,6 +69,12 @@
         "Historical-only readings curriculum and modification withheld from this packet; homonym and POS competitors not assigned aggregate frequencies.",
         "riflettore spelling upper bound is below documented riflettere lexical lower bound; membership retained."
       ]
+    },
+    "archived_suffix_route_replay": {
+      "scanned_routes": 9728,
+      "exact_candidate_pairs": 101,
+      "new_exact_proofs": 3,
+      "withheld": "locality: historical French / Latin route must be reviewed independently of modern suffix analysis"
     }
   },
   "formation_records": [
@@ -498,6 +505,114 @@
         "excerpt": "da riflettere"
       },
       "decision_reason": "Exact noun reading: reflector, explicitly derived from riflettere. Keep earliest re-; do not use adjective article."
+    },
+    {
+      "scope": "et11:membership:138",
+      "donor_scope": "et11:membership:129",
+      "family": "et11:family:ocul",
+      "language": "en",
+      "word": "ocularly",
+      "donor_word": "ocular",
+      "gloss": "By means of the eye; visually.",
+      "old_model": "et11:model:7d76e0db612a5ff11d9e39668b012a6e5cdfaf003ae38345c403e212c63faf70",
+      "lexeme": "et11:lexeme:138",
+      "sense": "et11:sense:138",
+      "POS": "adv",
+      "spelling_upper_F": 66.68179482880285,
+      "source_status": "confirmed",
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "membership_changed": false,
+      "frequency_transferred": false,
+      "source_capture": {
+        "kind": "exact_archived_suffix_template",
+        "archive": "Interal_6.4.1_exact_and_derivative_routes.zip",
+        "entry": "wiktionary/en-routes.jsonl",
+        "line": 1535,
+        "original_line": 408534,
+        "record_sha256": "04d6c8da683f128d477583a9b39ad597bbada2b065e265bb18a2c9e059c10f6a",
+        "raw_sha256": "ceb79b88c4362165db6608c3452537fa025cddb5078f3605a9fcc499bbc17aca",
+        "pin": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        "slot": 0,
+        "suffix": "-ly",
+        "template": "suffix",
+        "expansion": "ocular + -ly",
+        "dictionary_url": "https://en.wiktionary.org/wiki/ocularly#English",
+        "historical_control": "Explicit English etymology ocular + -ly, no earlier separate ancestor; exact visual reading."
+      },
+      "decision_reason": "Explicit English etymology ocular + -ly, no earlier separate ancestor; exact visual reading. Preserve the already documented earlier formative."
+    },
+    {
+      "scope": "et11:membership:5298",
+      "donor_scope": "et11:membership:5290",
+      "family": "et11:family:hered",
+      "language": "en",
+      "word": "hereditarily",
+      "donor_word": "hereditary",
+      "gloss": "In a hereditary manner.",
+      "old_model": "et11:model:e21079d57274acde34a6fc5c882eccc47e04f37d276a44bd79c2142a29b7cf0e",
+      "lexeme": "et11:lexeme:5298",
+      "sense": "et11:sense:5298",
+      "POS": "adv",
+      "spelling_upper_F": 66.69863551964295,
+      "source_status": "confirmed",
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "membership_changed": false,
+      "frequency_transferred": false,
+      "source_capture": {
+        "kind": "exact_archived_suffix_template",
+        "archive": "Interal_6.4.1_exact_and_derivative_routes.zip",
+        "entry": "wiktionary/en-routes.jsonl",
+        "line": 1529,
+        "original_line": 407833,
+        "record_sha256": "c1a4a41a07b8f8185f4ec136d364af96a1ea9e0173aa74fba211953f5de08b44",
+        "raw_sha256": "625c51fa5ad059857644657dcf10fe99e7940c49fbff20b78d68ccf09c5e1fb0",
+        "pin": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        "slot": 0,
+        "suffix": "-ly",
+        "template": "suffix",
+        "expansion": "hereditary + -ly",
+        "dictionary_url": "https://en.wiktionary.org/wiki/hereditarily#English",
+        "historical_control": "Explicit English etymology hereditary + -ly, no earlier separate ancestor; exact inherited reading."
+      },
+      "decision_reason": "Explicit English etymology hereditary + -ly, no earlier separate ancestor; exact inherited reading. Preserve the already documented earlier formative."
+    },
+    {
+      "scope": "et11:membership:6055",
+      "donor_scope": "et11:membership:6053",
+      "family": "et11:family:liber",
+      "language": "it",
+      "word": "liberalizzare",
+      "donor_word": "liberale",
+      "gloss": "to liberalize",
+      "old_model": "et11:model:7c88677a29a6eda638a7acf51661fb501227aa3ea11fa289dbfce2853713fadb",
+      "lexeme": "et11:lexeme:6055",
+      "sense": "et11:sense:6055",
+      "POS": "verb",
+      "spelling_upper_F": 13.482288402016714,
+      "source_status": "confirmed",
+      "development_only": true,
+      "base_status": "derivative_working_only",
+      "membership_changed": false,
+      "frequency_transferred": false,
+      "source_capture": {
+        "kind": "exact_archived_suffix_template",
+        "archive": "Interal_6.4.1_exact_and_derivative_routes.zip",
+        "entry": "wiktionary/it-routes.jsonl",
+        "line": 123,
+        "original_line": 92746,
+        "record_sha256": "0eee204975c4d6f04db866a405d3fb5cfb8be0502e26e793607eda8485757a0f",
+        "raw_sha256": "0fa73c6b4f6673de77e653e1e5efe4343fde9a398854398a29db3058db7ad02d",
+        "pin": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+        "slot": 0,
+        "suffix": "-izzare",
+        "template": "suffix",
+        "expansion": "liberale + -izzare",
+        "dictionary_url": "https://www.treccani.it/vocabolario/liberalizzare/",
+        "historical_control": "Treccani explicitly derives liberalizzare from liberale, with French and English analogical influence; keep earlier -alis."
+      },
+      "decision_reason": "Treccani explicitly derives liberalizzare from liberale, with French and English analogical influence; keep earlier -alis. Preserve the already documented earlier formative."
     }
   ],
   "frequency_records": [

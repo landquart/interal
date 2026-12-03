@@ -1,0 +1,901 @@
+{
+  "schema": "stage643-archived-native-head-frequency/1",
+  "parent_sha": "7e4e6b5ecb7c241cb3a2c2efe5321943ce8f9c3a",
+  "base_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+  "archive_sha256": "082bc3623b70346bee11bd53ecc290814ee5d8c66a79046819c58463fd826f78",
+  "dictionary_archive": "Interal_6.4_batch_review.zip",
+  "dictionary_archive_sha256": "da2affe348e981d10d41494b058aa05f8536c5e19f2365bf293ce503f0026928",
+  "dictionary_entry": "ling64/current-source/target-records.jsonl.gz",
+  "screened_scopes": 392,
+  "scopes_with_captured_dictionary": 71,
+  "records": [
+    {
+      "scope": "et11:membership:530",
+      "word": "suscripción",
+      "F": [
+        22.495032664241684,
+        65.81227352617844
+      ],
+      "observations": [
+        {
+          "source": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+          "rank": "2925",
+          "ipm": 27.801663
+        },
+        {
+          "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+          "rank": "6630",
+          "ipm": 7.126246
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 501,
+          "sha256": "b2a51f06215be802ed261a3f95546e91a7736fab53f5072f0a9a44a7c303350a",
+          "exact_slots": [
+            0
+          ]
+        },
+        {
+          "edition": "es",
+          "line": 1094,
+          "sha256": "4f767bb743ef621d5d15959fd10dc10195448c0da1e46298f022447aeb825298",
+          "exact_slots": []
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:532",
+      "word": "iscrizione",
+      "F": [
+        41.24579225985677,
+        57.929814157485225
+      ],
+      "observations": [
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "rank": "1130",
+          "ipm": 109.817609
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 735,
+          "sha256": "ca28d64bf66b9ebec84264f50a973e09dc3897f3290f7fd528b07cba8bef9707",
+          "exact_slots": []
+        },
+        {
+          "edition": "it",
+          "line": 1328,
+          "sha256": "a728c90a61f206976df5467b3426ac67787e3ce10b4298df1a6ddf04a717d72f",
+          "exact_slots": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:536",
+      "word": "trascrizione",
+      "F": [
+        21.4780819229665,
+        34.334454121278185
+      ],
+      "observations": [
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "rank": "6220",
+          "ipm": 10.606388
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 840,
+          "sha256": "3e8d3a5e1396f5b3eaaf0d6a21f73ac14e35ba59062a4aba71d58082dfddafcf",
+          "exact_slots": []
+        },
+        {
+          "edition": "it",
+          "line": 1433,
+          "sha256": "6b24cbd001a85134fd37490b6003285bc3d1ad8515f679044de67af05b30e000",
+          "exact_slots": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:2884",
+      "word": "reconocimiento",
+      "F": [
+        43.48799875892165,
+        87.51640646423886
+      ],
+      "observations": [
+        {
+          "source": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+          "rank": "1352",
+          "ipm": 76.625177
+        },
+        {
+          "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+          "rank": "1143",
+          "ipm": 95.280952
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 468,
+          "sha256": "4e99e8974d2974c6d9cff5bacfded9273c5f819b8965881a833f2ecfa20f10ad",
+          "exact_slots": [
+            0
+          ]
+        },
+        {
+          "edition": "es",
+          "line": 1061,
+          "sha256": "38350adbb476c9538644a1093019444a5ef3b88faa95a8b2f3551dd434e1ab51",
+          "exact_slots": []
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:3567",
+      "word": "dentición",
+      "F": [
+        3.655188146308284,
+        18.49871487730745
+      ],
+      "observations": [
+        {
+          "source": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+          "rank": "27083",
+          "ipm": 0.201622
+        },
+        {
+          "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+          "rank": "21458",
+          "ipm": 0.575749
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 359,
+          "sha256": "088df26449931540b00ae4003471e8aada7bf63c663e7c7b6445ad5b9f7f875c",
+          "exact_slots": [
+            0
+          ]
+        },
+        {
+          "edition": "es",
+          "line": 952,
+          "sha256": "e7eb3a5d4c29a00275f59c47d3c332be697b23d193698419ba55ee318e9005fb",
+          "exact_slots": []
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:3575",
+      "word": "dentizione",
+      "F": [
+        1.4754423322589278,
+        2.408040602645814
+      ],
+      "observations": [
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "rank": "64596",
+          "ipm": 0.183422
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 644,
+          "sha256": "96fe84b6163bb32336e502bfa5d3b3a30d28c2afd85f1ea6d8d9eabee72a48e8",
+          "exact_slots": []
+        },
+        {
+          "edition": "it",
+          "line": 1237,
+          "sha256": "70d5c9e378efb475f771a027ce22e5284b37e651b9409354bd0c191f16d52e36",
+          "exact_slots": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:4323",
+      "word": "riflessione",
+      "F": [
+        39.90967623806628,
+        52.761200268225004
+      ],
+      "observations": [
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "rank": "1322",
+          "ipm": 94.142756
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 810,
+          "sha256": "1ee1afe08288a39d19f2288b8fbda88ee2917b9110fd174f1f2dddaf80b72061",
+          "exact_slots": []
+        },
+        {
+          "edition": "it",
+          "line": 1403,
+          "sha256": "090de4a5346524d9d051b3ac233e9ade7e811d8264767b7e0c260739adb189b4",
+          "exact_slots": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:4974",
+      "word": "congrès",
+      "F": [
+        13.318704669925548,
+        79.98537133659221
+      ],
+      "observations": [
+        {
+          "source": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+          "rank": "5735",
+          "ipm": 8.78
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 534,
+          "sha256": "de73491421b887be9e293124bb18fdccda43b62cbb35d9436524b71c5e8df951",
+          "exact_slots": []
+        },
+        {
+          "edition": "fr",
+          "line": 1127,
+          "sha256": "894ff12abf7fea2b3c11b796ed3ee7ad25ade079bb523f575467551b21339e6b",
+          "exact_slots": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:5232",
+      "word": "gratificazione",
+      "F": [
+        9.78179565693263,
+        13.8305687059508
+      ],
+      "observations": [
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "rank": "17392",
+          "ipm": 2.054194
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 707,
+          "sha256": "f32d2ef3245a6b3d126d60172b598b6fbc818e6c181e0c6dcca6930dd687ff5f",
+          "exact_slots": [
+            0
+          ]
+        },
+        {
+          "edition": "it",
+          "line": 1300,
+          "sha256": "bdafe1a987d26c06cecf52f2cddc52e32c94e87d4ee48f46caff2a39c396c3ca",
+          "exact_slots": []
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:5294",
+      "word": "heritage",
+      "F": [
+        24.76154585417401,
+        52.725776069268676
+      ],
+      "observations": [
+        {
+          "source": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "rank": "1674",
+          "ipm": 68.373585
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 263,
+          "sha256": "ee3508bbc52741e1bcc3c13c3647f993838b1d02eee01a83cea5abfbea3a4a4c",
+          "exact_slots": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:5628",
+      "word": "proyección",
+      "F": [
+        37.62216189913994,
+        81.37909432023291
+      ],
+      "observations": [
+        {
+          "source": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+          "rank": "1630",
+          "ipm": 60.969571
+        },
+        {
+          "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+          "rank": "2039",
+          "ipm": 46.472684
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 458,
+          "sha256": "25c55d391d1901ec1cbd524613d6fc0e057db8b550f176ac88ebff340a8d7a7c",
+          "exact_slots": []
+        },
+        {
+          "edition": "es",
+          "line": 1051,
+          "sha256": "3913312e44d4f400e7f548f7fc3e3ceb5e7d4b5a7a1ad2da1fdab25e14be5734",
+          "exact_slots": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:5633",
+      "word": "proyector",
+      "F": [
+        11.778005547922897,
+        20.83589498298071
+      ],
+      "observations": [
+        {
+          "source": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+          "rank": "10254",
+          "ipm": 2.667613
+        },
+        {
+          "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+          "rank": "11194",
+          "ipm": 2.618026
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 460,
+          "sha256": "3510015f035f2c1c02ba64b0e7f9c2289122186f101807322ac79aaac5f8c660",
+          "exact_slots": [
+            0
+          ]
+        },
+        {
+          "edition": "es",
+          "line": 1053,
+          "sha256": "2e189d3a98498b63994d1c4c039b290af523eb33963fcc5c45c66c616ff61e91",
+          "exact_slots": []
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:5639",
+      "word": "iniezione",
+      "F": [
+        18.92103154499789,
+        42.44564516433441
+      ],
+      "observations": [
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "rank": "7658",
+          "ipm": 7.668435
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 722,
+          "sha256": "8d006073d3e4fe4ffc1e4ecade5aafe9938df9afcf5101d4c6f3c655dded6114",
+          "exact_slots": []
+        },
+        {
+          "edition": "it",
+          "line": 1315,
+          "sha256": "27a2cb689b1da89374baa38d6ec18d0b986af79cf6820e5a7f687026fc63f66a",
+          "exact_slots": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:5654",
+      "word": "iniettore",
+      "F": [
+        1.9647887590281896,
+        4.884432414098603
+      ],
+      "observations": [
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "rank": "54722",
+          "ipm": 0.251403
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 721,
+          "sha256": "d77d72d694d92499d5498856b939c0cbd369b77cb7246f0d36a7d4bc28e7409e",
+          "exact_slots": []
+        },
+        {
+          "edition": "it",
+          "line": 1314,
+          "sha256": "3d6f9b385f3c88fde1f32d10c26066f7f8d8add64189a0febef7302ed565f3b4",
+          "exact_slots": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:8001",
+      "word": "internazionalismo",
+      "F": [
+        4.836930243937655,
+        5.002068386607086
+      ],
+      "observations": [
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "rank": "30889",
+          "ipm": 0.736893
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 730,
+          "sha256": "a7a68f1d4ef62402a1f673e68465b0ebe7e05f5dc0deaf1e9b382d51f1e85364",
+          "exact_slots": [
+            0
+          ]
+        },
+        {
+          "edition": "it",
+          "line": 1323,
+          "sha256": "7d24223d221b6d8cad4e612219bf95f460c5fc4af16727e08b778d7cfcef4f36",
+          "exact_slots": []
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:9752",
+      "word": "questionario",
+      "F": [
+        25.32091690886551,
+        34.097423661503555
+      ],
+      "observations": [
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "rank": "4609",
+          "ipm": 16.996644
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 792,
+          "sha256": "4f43f47e5999ab386ae439505200c7df47d97136f165934b2e418a46844761e9",
+          "exact_slots": [
+            0
+          ]
+        },
+        {
+          "edition": "it",
+          "line": 1385,
+          "sha256": "12ef712416aceefeb51be049b4956fd1dca30187c87205dcc80ff83755ebe981",
+          "exact_slots": []
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:10007",
+      "word": "rettore",
+      "F": [
+        27.477521477441154,
+        42.38967314815411
+      ],
+      "observations": [
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "rank": "3890",
+          "ipm": 22.019574
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 805,
+          "sha256": "109f8edf59fbdf2401ffb7afd2764c24e0d12874f6129ba523ef5148672ee526",
+          "exact_slots": []
+        },
+        {
+          "edition": "it",
+          "line": 1398,
+          "sha256": "f5840b3b0eee72c92bc23fe36f5517bec00cf668caa1c3bcd1e833b3c8493839",
+          "exact_slots": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:10105",
+      "word": "interruzione",
+      "F": [
+        26.995104686375115,
+        47.277854382515756
+      ],
+      "observations": [
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "rank": "4030",
+          "ipm": 20.786288
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 732,
+          "sha256": "3f5421973dc49f6209301ed68e39d802a8994f7f4c7e55a35ce60d5e45f702c5",
+          "exact_slots": []
+        },
+        {
+          "edition": "it",
+          "line": 1325,
+          "sha256": "9e26cd2faa68508039ec25bcaaf3d69c242b038eebcf99a797d2078e9d73dcb4",
+          "exact_slots": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:10108",
+      "word": "eruzione",
+      "F": [
+        13.470223221723526,
+        26.437116907740148
+      ],
+      "observations": [
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "rank": "12249",
+          "ipm": 3.653041
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 676,
+          "sha256": "911fd11cc88a9ab6948cd909635c2f2070861b7b6cb665476ca496a7fd51df79",
+          "exact_slots": [
+            0
+          ]
+        },
+        {
+          "edition": "it",
+          "line": 1269,
+          "sha256": "a8c950101cbf65b7f15b137fe5ae0a312180b068256e3ed7d9f2c2aefa163799",
+          "exact_slots": []
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:11224",
+      "word": "restriction",
+      "F": [
+        21.914063168058608,
+        51.19888681143895
+      ],
+      "observations": [
+        {
+          "source": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "rank": "2400",
+          "ipm": 41.605325
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 302,
+          "sha256": "237d505f04686defa4164bbe5ba4e154d89aa044e227694e2e1fe23a8f6dfcfd",
+          "exact_slots": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:11253",
+      "word": "restricción",
+      "F": [
+        35.02168994179833,
+        79.35364621779485
+      ],
+      "observations": [
+        {
+          "source": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+          "rank": "1965",
+          "ipm": 48.424701
+        },
+        {
+          "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+          "rank": "2512",
+          "ipm": 35.158682
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 478,
+          "sha256": "83df1aa580617fc11981d4213ef3d5f441af2d828e7aa0e5699b90b1f1b70374",
+          "exact_slots": []
+        },
+        {
+          "edition": "es",
+          "line": 1071,
+          "sha256": "2c62438c216cb464ec34b1f4b58034fd907edbc74630d6b5e514c6a52dbf7131",
+          "exact_slots": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:11737",
+      "word": "temporalità",
+      "F": [
+        6.848482984558854,
+        56.848482984558856
+      ],
+      "observations": [
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "rank": "23839",
+          "ipm": 1.185186
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 834,
+          "sha256": "5a6fdfe7fd2198f673b0b7acf2b145d5ab21b37a927c8c1283fc3cb3e65b5e2b",
+          "exact_slots": [
+            0
+          ]
+        },
+        {
+          "edition": "it",
+          "line": 1427,
+          "sha256": "34de757fd79303eba65a60eec81e3a5fa3cbe77beaf50b1d8ff0a3c315e1519a",
+          "exact_slots": []
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:12199",
+      "word": "trazione",
+      "F": [
+        16.030889866282084,
+        66.03088986628208
+      ],
+      "observations": [
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "rank": "9757",
+          "ipm": 5.232647
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 842,
+          "sha256": "3ca246559db379e3809c4e9fdcbae8fac70735de6846d3045b50597469a29655",
+          "exact_slots": [
+            0
+          ]
+        },
+        {
+          "edition": "it",
+          "line": 1435,
+          "sha256": "2fbbc918187f5e6bc233ee1fb80a52ff2d2a49026208127216711b8b9400a1ac",
+          "exact_slots": []
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:12205",
+      "word": "estrazione",
+      "F": [
+        23.484280629368843,
+        40.98729340662496
+      ],
+      "observations": [
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "rank": "5363",
+          "ipm": 13.593082
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 685,
+          "sha256": "04b7e1b459f3c793695377110f83da26d1af59213af63756cfb691200cf4a199",
+          "exact_slots": []
+        },
+        {
+          "edition": "it",
+          "line": 1278,
+          "sha256": "325187e165b1086d0f9a30489823074b8920cd16005fa1d3845b5c1de8824591",
+          "exact_slots": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:12207",
+      "word": "contrazione",
+      "F": [
+        19.862856286272095,
+        34.413922737034085
+      ],
+      "observations": [
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "rank": "7085",
+          "ipm": 8.652242
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 633,
+          "sha256": "8fb4c0235e6c329ce9c3a00f10912ebae8bda195e53aec7539a7093fcc1e623c",
+          "exact_slots": []
+        },
+        {
+          "edition": "it",
+          "line": 1226,
+          "sha256": "aced73e18d688717003533b0a7f3c74f93d13dc9d96539bb23db64876fb0d001",
+          "exact_slots": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:12209",
+      "word": "ritrazione",
+      "F": [
+        0.6286694064687149,
+        0.9331875095434068
+      ],
+      "observations": [
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "rank": "106399",
+          "ipm": 0.074395
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 818,
+          "sha256": "c5dec78d986e6b7d82595f4682e5caf954c005ce1131861b80113ad374cd9005",
+          "exact_slots": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "et11:membership:12856",
+      "word": "convoluzione",
+      "F": [
+        0.962171159025083,
+        50.96217115902508
+      ],
+      "observations": [
+        {
+          "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "rank": "82764",
+          "ipm": 0.116082
+        }
+      ],
+      "head_evidence": [
+        {
+          "edition": "en",
+          "line": 634,
+          "sha256": "3a3b939f420b027cb5514a1f2c037caf69723c67c67c416c3dcc28eedd785bc9",
+          "exact_slots": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "source_config": {
+    "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+      "sha256": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b",
+      "category": "web",
+      "weight": 0.3333333333333333,
+      "category_sources": 1,
+      "lemmatization": "native lemma unigrams"
+    },
+    "es/corpes_xxi.lemma.cleaned_ipm6.json": {
+      "sha256": "75b69c18208199fb3a390abb448c06482311c06ce7b360d036af8dae6b464d34",
+      "category": "normative",
+      "weight": 0.42857142857142855,
+      "category_sources": 1,
+      "lemmatization": "dictionary of lexical frequencies"
+    },
+    "es/lifcach_1.1_all.lemma.cleaned_ipm6.json": {
+      "sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "category": "mixed",
+      "weight": 0.14285714285714285,
+      "category_sources": 2,
+      "lemmatization": "cleaned corpus lemma list"
+    },
+    "fr/lexique383.livres.lemma.cleaned_ipm6.json": {
+      "sha256": "c8fde28c6ba2d1c77b85ef58d0a84f0914616e13fea706c080d8a16685464671",
+      "category": "normative",
+      "weight": 0.3333333333333333,
+      "category_sources": 1,
+      "lemmatization": "Lexique lemma field"
+    },
+    "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+      "sha256": "aa1dc78b2bcf1eb34c47c34a47c315933b2ea914e4059281321efdfb531493a1",
+      "category": "web",
+      "weight": 0.5,
+      "category_sources": 1,
+      "lemmatization": "native lemma unigrams"
+    }
+  },
+  "editorial_controls": {
+    "5633": "RAE DLE proyector has only masculine noun meanings, https://dle.rae.es/proyector",
+    "5654": "Treccani iniettore is a masculine noun, https://www.treccani.it/vocabolario/iniettore/",
+    "10007": "Treccani rettore is a masculine noun, https://www.treccani.it/vocabolario/rettore/"
+  },
+  "allocation": "lexeme_not_sense",
+  "production_changed": false,
+  "global_representative_certified": false
+}
