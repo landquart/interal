@@ -45,3 +45,8 @@ python audit_model_index_acceptance_status.py --work . --base "$B" --member "$M"
 python compile_stage643_acceptance_readiness.py --work . --repo "$(dirname "$P")"
 # Prioritize batches whose exact scopes can share one source review. Hints never assign a model.
 python compile_classical_donor_review_batches.py --work . --member "$M"
+# A fixed signed native reading snapshot is optional for routine compute-only runs.
+# When present, refresh exact source locators, not verified meaning or model decisions.
+if [[ -n "${INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE:-}" ]]; then
+    python attach_classical_batch_source_locators.py --work . --native "$INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE"
+fi

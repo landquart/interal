@@ -379,6 +379,7 @@ def run(work,base,member):
           ("intervallum-classical-spacing-recipient-nouns.jsonl.gz","intervallum-classical-spacing-recipient-nouns-receipt.json"),
           ("vocabulum-naming-and-vocabulary-recipient-nouns.jsonl.gz","vocabulum-naming-and-vocabulary-recipient-nouns-receipt.json"),
           ("vivarium-lexicalized-place-recipient-nouns.jsonl.gz","vivarium-lexicalized-place-recipient-nouns-receipt.json"),
+          ("modestus-exact-measure-adjective-recipients.jsonl.gz","modestus-exact-measure-adjective-recipients-receipt.json"),
           ("ngml-exact-manutenere-recipient-branches.jsonl.gz","ngml-exact-manutenere-recipient-branches-receipt.json"),
           ("mlw-agenda-exact-lexical-noun-branches.jsonl.gz","mlw-agenda-exact-lexical-noun-branches-receipt.json"),
           ("mlw-exact-medieval-recipient-branches.jsonl.gz","mlw-exact-medieval-recipient-branches-receipt.json"),
