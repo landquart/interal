@@ -19,7 +19,7 @@ def rows(w,n,key):
     if sha256(raw).hexdigest()!=json.loads((w/(expected+"-receipt.json")).read_text())[key]:
         raise ValueError("original publisher POS digest changed")
     return list(map(json.loads,raw.splitlines()))
-def go(w,base,repo,native,shared=False,serial=False,bridges=False,reconciled=False,historic_frontier=False,three_prefix_scope=False,multilingual_numbered=False,contact_history=False,scrib_history=False):
+def go(w,base,repo,native,shared=False,serial=False,bridges=False,reconciled=False,historic_frontier=False,three_prefix_scope=False,multilingual_numbered=False,contact_history=False,scrib_history=False,cross_pivots=False):
     if (digest(base),digest(native))!=(BASE_LOCK,PIN):raise ValueError("fixed current lexical corpus drift")
     label="verified-shared-classical-model-paths" if shared else "french-tlfi-full-classical-formation-paths"
     output="french-shared-classical-original-lexical-frequencies" if shared else "french-tlfi-full-original-lexeme-frequencies"
@@ -47,6 +47,9 @@ def go(w,base,repo,native,shared=False,serial=False,bridges=False,reconciled=Fal
     if scrib_history:
         label="scrib-explicit-prefix-recipient-histories"
         output="french-scrib-explicit-prefix-original-frequencies"
+    if cross_pivots:
+        label="cross-recipient-pinned-latent-classical-pivots"
+        output="french-cross-recipient-pivots-original-frequencies"
     records=[x for x in load(w,label,"output_sha256") if x["language"]=="fr"
             and not x.get("scope_aggregate_will_not_be_reassigned_until_proven",False)]
     if three_prefix_scope:
@@ -120,4 +123,5 @@ if __name__=="__main__":
     g.add_argument("--multilingual-numbered",action="store_true")
     g.add_argument("--contact-history",action="store_true")
     g.add_argument("--scrib-history",action="store_true")
-    a=p.parse_args();go(a.work,a.base,a.repo,a.native,a.shared,a.serial,a.bridges,a.reconciled,a.historic_frontier,a.three_prefix_scope,a.multilingual_numbered,a.contact_history,a.scrib_history)
+    g.add_argument("--cross-pivots",action="store_true")
+    a=p.parse_args();go(a.work,a.base,a.repo,a.native,a.shared,a.serial,a.bridges,a.reconciled,a.historic_frontier,a.three_prefix_scope,a.multilingual_numbered,a.contact_history,a.scrib_history,a.cross_pivots)

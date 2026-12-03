@@ -131,7 +131,7 @@ def extend_latin(anchors,reverse):
             seen.add(new);queue.append(new)
     return anchors|{("la",x) for x in seen}
 
-def run(w,ed,overlay_receipt,lewis=None):
+def run(w,ed,overlay_receipt,lewis=None,adjacency_cache=None):
     src=json.loads(overlay_receipt.read_text())["by_language"]
     pins={f[0]:f[3] for line in (ed/"sources.tsv").read_text().splitlines() if (f:=line.split("\t"))}
     b=gzip.decompress((w/"integrated-reviewed-bindings.jsonl.gz").read_bytes())
@@ -140,6 +140,8 @@ def run(w,ed,overlay_receipt,lewis=None):
     semantic=list(map(json.loads,b.splitlines()))
     seed,original=model_anchors(semantic)
     hist,latin_graph,evidence=historical_extra_seeds(w,lewis,semantic) if lewis else ({},{},[])
+    from transitive_adjacency_cache import collect,source_revision
+    revision=source_revision(extract,alias,get_edges,norm,latin,PLAIN) if adjacency_cache else None
     out=[];by={}
     for l,pin in sorted(pins.items()):
         seeds=defaultdict(set)
@@ -150,7 +152,7 @@ def run(w,ed,overlay_receipt,lewis=None):
         base_anchors=sum(map(len,seeds.values()))
         if latin_graph:
             seeds={m:extend_latin(a,latin_graph) for m,a in seeds.items()}
-        graph,h=extract(l,ed/(l+".gz"),pin,src[l]["source_lines"])
+        graph,h=collect(l,ed/(l+".gz"),pin,src[l]["source_lines"],adjacency_cache,extract,revision)
         rows,j=reach(l,seeds,graph); out+=rows
         by[l]=h|j|dict(candidate_reading_rows=len(rows),observed_input_models=len(seeds),added_strict_classical_descent_anchors=sum(map(len,seeds.values()))-base_anchors)
         del graph
@@ -168,4 +170,5 @@ if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     for x in ("work","editions","overlay-receipt"):p.add_argument("--"+x,type=Path,required=True)
     p.add_argument("--lewis",type=Path)
-    a=p.parse_args();run(a.work,a.editions,a.overlay_receipt,a.lewis)
+    p.add_argument("--adjacency-cache",type=Path)
+    a=p.parse_args();run(a.work,a.editions,a.overlay_receipt,a.lewis,a.adjacency_cache)

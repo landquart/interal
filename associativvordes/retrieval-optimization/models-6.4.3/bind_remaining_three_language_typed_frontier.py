@@ -40,18 +40,18 @@ def original_duden(name,latin_form,definition,cache):
         return None
     return [DU+name,sha256(x[0].encode()).hexdigest(),sha256(y[0].encode()).hexdigest()]
 
-def run(w,base,repo,ed,cache,prefix=False,concedere=False,multilingual_numbered=False,contact_history=False,scrib_history=False):
+def run(w,base,repo,ed,cache,prefix=False,concedere=False,multilingual_numbered=False,contact_history=False,scrib_history=False,cross_pivots=False):
     if digest(base)!=BASE_LOCK:raise ValueError("unchanged archive required")
     sc={q["scope"].split(":")[-1]:q for q in load(w,"integrated-model-scope-evidence","scope_sha256")}
     specs=CONCEDERE_SPECS if concedere else (DIRECT_SPECS if prefix else SPECS)
-    if multilingual_numbered or contact_history or scrib_history:
+    if multilingual_numbered or contact_history or scrib_history or cross_pivots:
         specs=defaultdict(dict)
-        recent="scrib-explicit-prefix-recipient-histories" if scrib_history else ("contactus-contagio-shared-first-history" if contact_history else "multilingual-shared-numbered-ancestor-histories")
+        recent="cross-recipient-pinned-latent-classical-pivots" if cross_pivots else ("scrib-explicit-prefix-recipient-histories" if scrib_history else ("contactus-contagio-shared-first-history" if contact_history else "multilingual-shared-numbered-ancestor-histories"))
         for a in load(w,recent,"output_sha256"):
             if a["language"] in {"es","de"}:specs[a["language"]][a["archive_id"].split(":")[-1]]=a["exact_archive_POS"]
 
-    if prefix or concedere or multilingual_numbered or contact_history or scrib_history:
-        lane=recent if (multilingual_numbered or contact_history or scrib_history) else ("verified-concedere-classical-prefix-roles" if concedere else "known-classical-prefix-direct-archived-scopes")
+    if prefix or concedere or multilingual_numbered or contact_history or scrib_history or cross_pivots:
+        lane=recent if (multilingual_numbered or contact_history or scrib_history or cross_pivots) else ("verified-concedere-classical-prefix-roles" if concedere else "known-classical-prefix-direct-archived-scopes")
         for a in load(w,lane,"output_sha256"):
             i=a["archive_id"].split(":")[-1]
             if i not in specs.get(a["language"],{}):continue
@@ -154,6 +154,7 @@ def run(w,base,repo,ed,cache,prefix=False,concedere=False,multilingual_numbered=
     if multilingual_numbered:output="spanish-german-shared-numbered-histories-original-frequencies"
     if contact_history:output="spanish-german-contact-lineage-original-frequencies"
     if scrib_history:output="spanish-german-scrib-explicit-prefix-original-frequencies"
+    if cross_pivots:output="spanish-german-cross-recipient-pivots-original-frequencies"
     p=dict(exact_independent_source_PoS_lanes=len(out),per_language=[[l,k,n] for (l,k),n in sorted(metrics.items())],
        production_changed=False,no_lexeme_or_sense_frequency_inferred_from_absence=True,
        output_sha256=dump(w/(output+".jsonl.gz"),out))
@@ -167,4 +168,5 @@ if __name__=="__main__":
     p.add_argument("--multilingual-numbered",action="store_true")
     p.add_argument("--contact-history",action="store_true")
     p.add_argument("--scrib-history",action="store_true")
-    x=p.parse_args();run(x.work,x.base,x.repo,x.ed,x.cache,x.prefix,x.concedere,x.multilingual_numbered,x.contact_history,x.scrib_history)
+    p.add_argument("--cross-pivots",action="store_true")
+    x=p.parse_args();run(x.work,x.base,x.repo,x.ed,x.cache,x.prefix,x.concedere,x.multilingual_numbered,x.contact_history,x.scrib_history,x.cross_pivots)

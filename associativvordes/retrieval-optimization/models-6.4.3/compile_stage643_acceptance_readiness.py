@@ -120,6 +120,9 @@ def run(w,repo):
     d67=q("spanish-german-contact-lineage-original-frequencies-receipt.json")
     r67=q("russian-contact-lineage-original-frequencies-receipt.json")
     b67=q("bnc-document-contact-lineage-lexical-floors-plus-disjoint-witnesses-receipt.json")
+    p68=q("scrib-explicit-prefix-recipient-histories-receipt.json")
+    ca68=q("stage643-pinned-adjacency-cache-parity-receipt.json")
+    cd68=q("stage643-direct-adjacency-cache-parity-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
     old=json.loads((repo/"audit/associative-index-stage-5.5/final-receipt.json").read_text())
@@ -190,6 +193,9 @@ def run(w,repo):
      "recipient_scope_formation_paths_in_five_shared_numbered_ancestor_families":p66["verified_exact_current_recipient_scopes"],
      "recipient_scope_typed_F_intervals_in_shared_numbered_ancestor_families":f66["verified_original_French_scopes"]+i66["exact_positive_lexical_lanes"]+d66["exact_independent_source_PoS_lanes"],
      "touch_lineage_recipient_scope_histories":p67["new_exact_current_touch_lineage_scopes"],
+     "exact_scoped_scribo_independent_prefix_histories":p68["exact_current_scopes"],
+     "transitive_lookup_reused_cache_byte_equivalence":ca68["baseline_uncompressed_sha256"]==ca68["cached_uncompressed_sha256"],
+     "direct_lookup_reused_cache_byte_equivalence":cd68["baseline_direct_candidate_sha256"]==cd68["reused_direct_candidate_sha256"],
      "touch_lineage_scoped_original_corpus_F":sum((f67["verified_original_French_scopes"],i67["exact_positive_lexical_lanes"],
         d67["exact_independent_source_PoS_lanes"],r67["positive_exact_lexical_F_scopes"],b67["joint_original_positive_POS_lower_bounds"])),
      "first_models_reopened_through_numbered_ancient_dictionary_ancestor_roles":p65["verified_numbered_ancestor_scopes"],

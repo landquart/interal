@@ -73,7 +73,7 @@ def scan(l,path,expected,lines,anchors):
     if n!=lines:raise ValueError("incomplete dictionary lane "+l)
     return n,dict(candidates)
 
-def run(work,base,overlay,editions):
+def run(work,base,overlay,editions,adjacency_cache=None):
     if (digest(base),digest(overlay))!=(BASE_LOCK,MEMBER_LOCK):raise ValueError("wrong source snapshots")
     bindings=dat(work/"integrated-reviewed-bindings.jsonl.gz")
     seeds,originals=model_anchors(bindings)
@@ -91,8 +91,15 @@ def run(work,base,overlay,editions):
         for l,w,p in d.execute("SELECT language,word,payload FROM spelling_frequency WHERE mode='exact'"):
             freq[l,w]=json.loads(p)["F"]
     out=[]; summaries={}
+    if adjacency_cache is not None:
+        from cached_direct_neighbor_queries import scan_cached_direct
+        worker=scan_cached_direct
+        opts={"cache":adjacency_cache}
+    else:
+        worker=scan
+        opts={}
     with ProcessPoolExecutor(max_workers=3) as pool:
-        jobs={l:pool.submit(scan,l,editions/(l+".gz"),pins[l],cvs[l]["source_lines"],dict(seeds[l])) for l in sorted(pins)}
+        jobs={l:pool.submit(worker,l,editions/(l+".gz"),pins[l],cvs[l]["source_lines"],dict(seeds[l]),**opts) for l in sorted(pins)}
         for l,t in jobs.items():
             n,rows=t.result();c=Counter()
             for (m,word,pos),loc in sorted(rows.items()):
@@ -118,5 +125,6 @@ def run(work,base,overlay,editions):
 if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     for x in ("work","base","overlay","editions"):p.add_argument("--"+x,type=Path,required=True)
+    p.add_argument("--adjacency-cache",type=Path)
     a=p.parse_args()
-    print(run(a.work.resolve(),a.base,a.overlay,a.editions),flush=True)
+    print(run(a.work.resolve(),a.base,a.overlay,a.editions,a.adjacency_cache),flush=True)
