@@ -1442,3 +1442,43 @@ branch now has an explicit potentially competitive older
 inventory. 3,124 old groups still first lack documentation of a
 formative element, and no independent linguistic release metrics
 have been certified.
+
+### Document-specific BNC wordform matches and reused model discovery
+
+Within 674 uniquely identified documents whose two independent
+control groups exactly match the old BNC count ledger, each
+targeted contemporary Oxford XML POS observation was accepted
+only when its exact literal wordform count separately matched
+the corresponding original document ledger row. All accepted
+form counts also fit the full original contributor aggregate
+for their approved lemma. A unique exact dictionary head/POS
+and the actual earlier lexical gloss were required. From 161
+eligible archive scopes, 78 positive lower bounds passed:
+57 new experimental lexical F intervals and 20 stronger prior
+lower bounds (one retained unchanged). Examples are 585
+confirmed natural adjective tokens and 473 conversation noun
+tokens; these are deliberately lower bounds, not individual
+sense counts or inferred absences.
+
+A frequency-only replay proved the unchanged topology of 805
+documented stable lexical model seeds and retained exactly
+1,528 documentary routes and 1,244 external spelling envelopes.
+It updated only the relative decision of three observed external
+routes without redoing or reclassifying historical membership.
+Original source values and all first-formation proofs were
+preserved. The independent numeric oracle now reproduces all
+640 archived lexical F intervals. Fifty-five archival groups
+first lack scoped frequency, 194 have evidence for their shown
+archive members but no closed external inventory, and 3,124
+first lack an established historical formation.
+
+The French constringere search records six current named
+possibilities. Two old development-only words share the history
+and have strict experimental lexical book lower bounds above
+the documented incumbent upper bound: contraindre (F≥18.9684)
+and contrainte (F≥11.2046), against constriction F≤4.2881.
+The first two remain pending admissibility, so no leader is
+appointed or removed. The prior owner registry independently
+displays 36/76 exact older alias spellings, including contrainte;
+this is preserved evidence, not a new current approval by
+spelling or an independent scientific dataset.

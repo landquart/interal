@@ -79,6 +79,10 @@ def run(w,repo):
     w55=q("wacky-open-attested-preimage-conditional-floors-receipt.json")
     f56=q("french-extended-verified-latin-bridges-receipt.json")
     b56=q("french-extended-verified-latin-bridge-typed-frequencies-receipt.json")
+    own57=q("development-alias-current-owner-registry-corroboration-receipt.json")
+    b57=q("bnc-document-wordform-reconciled-lexical-floors-receipt.json")
+    c57=q("french-strig-con-observed-competitive-horizon-receipt.json")
+    r57=q("stage643-frequency-only-rebased-model-frontier-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
     old=json.loads((repo/"audit/associative-index-stage-5.5/final-receipt.json").read_text())
@@ -118,6 +122,11 @@ def run(w,repo):
      "additional_French_primary_or_serial_lexical_frequency_scopes":f52["verified_original_French_scopes"],
      "independent_numeric_mismatches":calc["mismatches"],
      "adjacent_spanish_subtitle_floor_strictly_orders_observed_challenger":valor["strictly_dominates_verified_external_scope"],
+     "BNC_verified_original_per_document_wordform_PoS_scopes":b57["joint_original_positive_POS_lower_bounds"],
+     "BNC_documents_with_exact_independent_control_groups":b57["anchored_documents_with_all_independent_controls_equal"],
+     "independently_reused_F_only_morphological_discovery_routes":r57["unchanged_explicit_dictionary_routes"],
+     "historical_alias_routes_spelling_corrobated_in_old_owner_registry":own57["states"]["exact_prior_owner_display_spelling"],
+     "French_con_classical_routes_with_conditional_competitive_proof":c57["typed_conditional_challengers"],
      "additional_French_original_donor_clause_models":f56["exact_first_branches_documented"],
      "additional_French_original_Corpus_POS_lanes":b56["verified_original_French_scopes"],
      "additional_English_shared_first_models":e55["exact_manually_reconciled_scopes"],

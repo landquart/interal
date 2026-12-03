@@ -1,0 +1,131 @@
+"""Recover lexical floors from independently linked document × exact contributor counts."""
+from argparse import ArgumentParser
+from collections import Counter,defaultdict
+from decimal import Decimal,ROUND_DOWN
+from hashlib import sha256
+from html import unescape
+from pathlib import Path
+from zipfile import ZipFile
+import gzip,json,lzma,re
+
+from inventory_model_frequency_scopes import BASE_LOCK,digest,dump,sql
+from verify_english_gcide_first_models import load
+from audit_original_bnc_transformation import DEN,SID,PIN as RAW_PIN
+from read_public_bnc_xml_tagged_profiles import PIN as XML_PIN,ATTR
+from replay_bnc_original_document_distributions import DOC_PIN
+from bind_additional_BNC_named_lexical_document_floors import GRM,NATIVE_PIN,normalize_gloss
+from replay_bnc_spacy_lookups import round_ipm
+from review_frequency_model_frontier import recalc
+
+def run(w,base,repo,raw,old,xml,wheel,native):
+    if (digest(base),digest(raw),digest(old),digest(xml),digest(native))!=(BASE_LOCK,RAW_PIN,DOC_PIN,XML_PIN,NATIVE_PIN):
+        raise ValueError("exact original count source or independent publisher changed")
+    expected={}
+    for label in ("english-gcide-attested-first-models","english-gcide-supplementary-first-models","bnc-frozen-English-frequency-frontier-50"):
+        for x in load(w,label,"output_sha256"):
+            a=x|{"exact_lexical_gloss":x.get("exact_frozen_reading",x.get("exact_lexical_gloss"))}
+            k=a["word"]
+            if k in expected and any(expected[k][z]!=a[z] for z in ("archive_id","pos","lexeme","sense")):raise ValueError("multiple exact head scope")
+            expected[k]=a
+    compounds=load(w,"english-shared-latin-candidate-bridge-review","output_sha256")
+    rights={a["archive_id"]:a for a in load(w,"english-shared-latin-verified-bridges","output_sha256")}
+    with sql(base) as d:
+        for q in compounds:
+            r=rights.get(q["scope"])
+            if not r:continue
+            z,=d.execute("SELECT payload FROM archival_diagnostic WHERE id=?",(q["scope"],)).fetchone()
+            expected[q["word"]]=r|{"pos":{"noun":"N","verb":"V","adj":"ADJ","adv":"ADV"}[q["archival_POS"]],
+                                  "exact_lexical_gloss":json.loads(z)["gloss"]}
+    with ZipFile(wheel) as z:table=z.read("spacy_lookups_data/data/en_lemma_lookup.json.gz")
+    if sha256(table).hexdigest()!="8b5c845960584fdf72291e4f70f0a5e4401568492f4e090c013eec00d67bda05":
+        raise ValueError("approved historical transform changed")
+    lemma=json.loads(gzip.decompress(table));forms=defaultdict(Counter)
+    for b in raw.open(encoding="utf8"):
+        a,n,*_=b.strip().split("\t");k=lemma.get(a,a)
+        if k in expected:forms[k][a]+=int(n)
+    cfg={q["id"]:q for q in json.loads((repo/"frequency-stage-4.7/source-lock.json").read_text())["sources"]}
+    q=repo/"frequency lists"/SID
+    if digest(q)!=cfg[SID]["sha256"]:raise ValueError("approved BNC source bytes changed")
+    val={k:Decimal(a) for x in json.loads(q.read_text(),parse_float=Decimal).values() for k,a in x.items() if k in expected}
+    valid={k for k in expected if forms[k] and val.get(k)==round_ipm(sum(forms[k].values()))}
+    words={w for k in valid for w in forms[k]}
+    known={a["legacy_length_not_identity"]:a["document"] for a in load(w,"bnc-exact-independent-document-control-links","output_sha256")
+           if sum(map(len,a["matched_controls"]))==sum(map(len,a["controls_both_sources_nonzero_or_present"]))}
+    raw_docs=defaultdict(dict);targets={k.encode():k for k in words}
+    with lzma.open(old,"rb") as f:
+        for n,b in enumerate(f,1):
+            a,num,d=b.split()
+            if a not in targets:continue
+            nd=int(d)
+            if nd not in known:continue
+            prev=raw_docs[nd].setdefault(targets[a],[])
+            prev.append([n,int(num)])
+    regex=re.compile(rb'<w\b[^>]*>\s*(?P<w>'+b"|".join(sorted(re.escape(x) for x in targets))+rb')\s*</w>',re.I)
+    source_loci=defaultdict(list);counts=Counter()
+    with ZipFile(xml) as z:
+        for n,d in known.items():
+            doc=z.read(d);literal=Counter();typed=defaultdict(Counter)
+            for m in regex.finditer(doc):
+                w0=m["w"].decode().lower();literal[w0]+=1
+                attrs={k.decode():v.decode() for k,v in ATTR.findall(m[0].split(b">",1)[0])}
+                if attrs.get("c5")=="NP0":continue
+                head=attrs.get("hw","").casefold()
+                if head in valid and w0 in forms[head] and attrs.get("pos")==GRM[expected[head]["pos"]][1]:
+                    typed[head][w0]+=1
+            for k,q in typed.items():
+                for w0,t in q.items():
+                    o=raw_docs[n].get(w0,[])
+                    if len(o)==1 and o[0][1]==literal[w0] and t<=literal[w0]:
+                        counts[k]+=t
+                        source_loci[k].append([d,w0,o[0][0],literal[w0],t])
+    kset=set(counts)
+    pf=re.compile(rb'"word"\s*:\s*"(?:'+b"|".join(sorted(re.escape(x.encode()) for x in kset))+rb')"')
+    lex=defaultdict(list)
+    with gzip.open(native,"rb") as g:
+        for n,b in enumerate(g,1):
+            if not pf.search(b):continue
+            a=json.loads(b);k=a.get("word")
+            if k not in kset or a.get("lang_code")!="en" or a.get("pos")!=GRM[expected[k]["pos"]][0]:continue
+            sens=[s for s in a.get("senses",[]) if s.get("glosses") and not s.get("form_of") and not s.get("alt_of")]
+            if not sens:continue
+            g={normalize_gloss(y) for s in sens for y in [*s.get("glosses",()),*s.get("raw_glosses",())]}
+            lex[k].append((n,sha256(b).hexdigest(),bool(normalize_gloss(expected[k]["exact_lexical_gloss"] or "") in g)))
+    if n!=1499161:raise ValueError("current lexical sense corpus not complete")
+    result=[];state=Counter()
+    with sql(base) as d:
+        for k,u in sorted(expected.items()):
+            if k not in valid:state["approved_exact_wordform_aggregate_not_reproduced"]+=1;continue
+            if k not in counts:state["no_positive_labeled_token_in_exact_per_document_contributor"]+=1;continue
+            m=lex[k]
+            if len(m)!=1 or not m[0][2]:state["missing_or_competing_current_dictionary_pos_and_reading"]+=1;continue
+            total=counts[k];measure=sum(forms[k].values())
+            per_form=Counter()
+            for d0,w0,line,all0,typed0 in source_loci[k]:per_form[w0]+=typed0
+            if not 0<total<=measure or any(n>forms[k][w0] for w0,n in per_form.items()):
+                raise ValueError("positive subset exceeds exact locked historical aggregate or constituent spelling")
+            lo=float((Decimal(total)*1_000_000/DEN).quantize(Decimal(".000001"),rounding=ROUND_DOWN))
+            b,=d.execute("SELECT payload FROM spelling_frequency WHERE language='en' AND word=? AND mode='exact'",(k,)).fetchone()
+            obs=[]
+            for a in json.loads(b)["observations"]:
+                sid=a["source"]
+                hi=None if any(r["match"]!="exact" for r in a["hits"]) else a["upper_IPM"]
+                if sid==SID and [Decimal(str(r["ipm"])) for r in a["hits"] if r["match"]=="exact" and r["spelling"]==k]!=[val[k]]:
+                    raise ValueError("reconciled count not part of approved lexical head source")
+                obs.append(dict(source=sid,ipm=[lo if sid==SID else 0,hi]))
+            sc,weighted=recalc(obs,cfg)
+            result.append(dict(scope=u["archive_id"],family=u["family"],language="en",word=k,lexeme=u["lexeme"],sense=u["sense"],
+                first_component=u["first_component"],model=u["stable_model"],F=sc,weighted_ipm=weighted,ipm_by_source=obs,
+                reference=["https://hdl.handle.net/20.500.14106/2554",u["reference"][0]],
+                number_of_labeled_words_safe_lower=total,matched_document_and_raw_wordform_loci=source_loci[k],
+                unique_current_lexical_PoS_and_archive_gloss=m[0],source_full_lexeme_or_sense_freq_not_asserted=True,
+                no_frequency_fixed_for_omissions=True,model_pool_closed=False,production_changed=False))
+    p=dict(anchored_documents_with_all_independent_controls_equal=len(known),joint_original_positive_POS_lower_bounds=len(result),
+           attempted_unique_normalized_lexical_heads=len(expected),held_or_unavailable=dict(state),
+           exact_lemma_POS_counts_do_not_distribute_individual_sense_frequency=True,production_changed=False,
+           output_sha256=dump(w/"bnc-document-wordform-reconciled-lexical-floors.jsonl.gz",result))
+    (w/"bnc-document-wordform-reconciled-lexical-floors-receipt.json").write_text(json.dumps(p,sort_keys=True,indent=2)+"\n")
+    print(p,flush=True)
+if __name__=="__main__":
+    p=ArgumentParser(description=__doc__)
+    for n in ("work","base","repo","raw","old","xml","wheel","native"):p.add_argument("--"+n,type=Path,required=True)
+    a=p.parse_args();run(a.work,a.base,a.repo,a.raw,a.old,a.xml,a.wheel,a.native)

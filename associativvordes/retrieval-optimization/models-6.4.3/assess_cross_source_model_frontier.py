@@ -163,6 +163,20 @@ def run(work):
                     or not p["other_POS_reading_not_excluded"] or not p["no_frequency_reassigned"]):
                     raise ValueError("grammatical-only result not scoped to a verbal alternative")
                 form_only[k]=p
+    con_name="french-strig-con-observed-competitive-horizon"
+    if (work/(con_name+"-receipt.json")).exists():
+        c=get(work,con_name+"-receipt.json")
+        if c["complete_candidate_horizon"] or c["protected_records_used_for_tuning"]:
+            raise ValueError("unapproved changes in the competing French constringere horizon")
+        for a0 in read(work,con_name+".jsonl.gz",c["output_sha256"]):
+            if not a0["no_normative_inclusion_awarded"] or not a0["archive_IPM_not_overwritten"]:
+                raise ValueError("external candidate may not silently become a member")
+            outside[a0["model"]][norm(a0["word"])].append(dict(word=a0["word"],POS=a0["POS"],
+                lane="named_French_constringere_historical_research_competitor",
+                bound=a0["full_spelling_envelope_only"],
+                recorded={"primary_dictionary":a0["dictionary"],"formal_eligibility_still_open":True,
+                          "typed_frequency_interval_if_admitted":a0["typed_book_lexical_experiment_F_if_admitted"]},
+                proof_scope="documented_historical_connection_not_normative_membership"))
     output=[];n=Counter()
     for row in a:
         k=row["model"];floor=row["verified_positive_F_floor"]; known=row["frontier_candidates_by_reason"]
