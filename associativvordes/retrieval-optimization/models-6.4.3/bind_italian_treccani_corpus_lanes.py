@@ -14,7 +14,7 @@ def rows(w,name,rec,key):
     b=gzip.decompress((w/name).read_bytes())
     if sha256(b).hexdigest()!=json.loads((w/rec).read_text())[key]:raise ValueError("current independent reconstruction changed")
     return list(map(json.loads,b.splitlines()))
-def run(w,base,repo,morph,mod,native,expanded=False,shared=False,prefix=False):
+def run(w,base,repo,morph,mod,native,expanded=False,shared=False,prefix=False,frontier=False):
     if (digest(base),digest(morph))!=(BASE_LOCK,ARCHIVE_PIN):raise ValueError("archive or Morph-it changed")
     formation="italian-treccani-classical-and-local-exact-models" if expanded else "it-treccani-priority-early-formations"
     frequency="italian-treccani-expanded-typed-frequencies" if expanded else "it-treccani-priority-typed-frequencies"
@@ -24,6 +24,9 @@ def run(w,base,repo,morph,mod,native,expanded=False,shared=False,prefix=False):
     if prefix:
         formation="known-classical-prefix-direct-archived-scopes"
         frequency="italian-strict-prefix-original-typed-frequencies"
+    if frontier:
+        formation="italian-unresolved-original-frequency-frontier"
+        frequency="italian-unresolved-original-frequency-profiles"
     rs=[a for a in rows(w,formation+".jsonl.gz",formation+"-receipt.json","output_sha256") if a["language"]=="it"]
     wanted={x["word"] for x in rs}
     with tarfile.open(morph,"r:gz") as f:
@@ -44,8 +47,8 @@ def run(w,base,repo,morph,mod,native,expanded=False,shared=False,prefix=False):
     out=[];held=[]
     with sql(base) as d:
         for x in rs:
-            word=x["word"];pos=x["exact_archive_reading_wordclass"] if prefix else x["archive_POS"] if (expanded or shared) else ("noun" if word in NOUNS else "adj" if word in ADJ else "verb")
-            tag={"noun":"NOUN-","adj":"ADJ:","verb":"VER:"}[pos]
+            word=x["word"];pos=x["exact_archive_reading_wordclass"] if prefix else x["archive_POS"] if (expanded or shared or frontier) else ("noun" if word in NOUNS else "adj" if word in ADJ else "verb")
+            tag={"noun":"NOUN-","adj":"ADJ:","verb":"VER:","adv":"ADV:"}[pos]
             lox=morph_loci[word]
             a,b=en.get(word,[]),it.get(word,[])
             h=originals.get(word,{})
@@ -85,4 +88,5 @@ if __name__=="__main__":
     p.add_argument("--expanded",action="store_true")
     p.add_argument("--shared",action="store_true")
     p.add_argument("--prefix",action="store_true")
-    a=p.parse_args();run(a.work,a.base,a.repo,a.morph,a.mod,a.native,a.expanded,a.shared,a.prefix)
+    p.add_argument("--frontier",action="store_true")
+    a=p.parse_args();run(a.work,a.base,a.repo,a.morph,a.mod,a.native,a.expanded,a.shared,a.prefix,a.frontier)
