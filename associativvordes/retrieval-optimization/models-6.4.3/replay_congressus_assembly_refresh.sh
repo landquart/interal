@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Rebuild the experimental census only. No normative membership is changed.
+set -euo pipefail
+cd "$(dirname "$0")"
+ROOT=$PWD
+P=../interal641/repo/associativvordes
+B=../interal641/snapshot/base.sqlite
+M=../interal642/experimental-evidence.sqlite
+ED=../interal641/kaikki
+L=../review-inputs/stage641-native-sources/lewis-short.xml
+A="${INTERAL643_VERIFIED_ADJACENCY_CACHE:-${TMPDIR:-/tmp}/interal643-adjacency-cache}"
+C="${INTERAL643_PINNED_FREQUENCY_SPELLING_CACHE:-${TMPDIR:-/tmp}/interal643-frequency-spelling-cache}"
+D=$(mktemp -d "$ROOT/../.refresh-direct.XXXXXX")
+U=$(mktemp -d "$ROOT/../.refresh-union.XXXXXX")
+trap 'rm -rf -- "$D" "$U"' EXIT
+python inventory_model_frequency_scopes.py --out . --base "$B" --membership "$M"
+python assemble_exact_model_evidence.py --work . --base "$B" --member "$M"
+if [[ ! -f raw-frequency-profiles-replayed.jsonl.gz ]]; then
+    python replay_raw_ipm_sources.py --base "$B" --lock "$P/frequency-stage-4.7/source-lock.json" --source-root "$P/frequency lists" --out .
+fi
+python prioritize_model_ranking_blockers.py --work .
+if [[ ! -f sanitas-fr-outer-horizon-profiles.jsonl.gz ]]; then
+    python expand_complete_sanitas_fr_horizon.py --work . --base "$B" --member "$M" --repo "$P" --source ../review-inputs/stage641-native-sources/fr-native.gz
+fi
+python audit_transitive_documented_neighbors.py --work . --editions "$ED" --overlay-receipt ../interal642/six-edition-head-reopening-receipt.json --lewis "$L" --adjacency-cache "$A"
+for f in integrated-reviewed-bindings.jsonl.gz integrated-model-scope-evidence-receipt.json model-frequency-frontier-priorities.jsonl.gz transitive-documented-model-neighbors.jsonl.gz transitive-documented-model-neighbors-receipt.json; do
+    ln -s "$ROOT/$f" "$U/"
+done
+ln -s "$ROOT/integrated-reviewed-bindings.jsonl.gz" "$D/"
+python scan_all_documented_model_neighbors.py --work "$D" --base "$B" --overlay "$M" --editions "$ED" --adjacency-cache "$A"
+python merge_documentary_frontier_universe.py --work "$U" --base "$B" --member "$M" --direct "$D"
+python bound_reverse_documentary_neighbors.py --work "$U" --repo "$P" --spelling-cache "$C"
+for s in .jsonl.gz -receipt.json; do
+    cp "$U/all-documented-model-reverse-neighbors$s" "expanded-documentary-model-search$s"
+    cp "$U/outside-model-neighbor-spelling-bounds$s" "expanded-outside-model-neighbor-spelling-bounds$s"
+done
+# Preserve scoped original-source protections when the candidate table hash changes.
+python bind_original_french_book_spelling_caps.py --work . --repo "$P" --original "${INTERAL643_PINNED_LEXIQUE383:-Lexique383-original.tsv}"
+python audit_italian_external_clitic_forms.py --work . --ed "$ED" --morph "${INTERAL643_PINNED_MORPH_IT:-it-morph/official.tgz}"
+python verify_french_independent_prefix_outside_competitors.py --work . --fr "$ED/fr.gz"
+python assess_cross_source_model_frontier.py --work .
+python compile_strict_rank_evidence_worklist.py --work .
+python inventory_stage643_exact_remaining_work.py --work .
+python audit_model_index_acceptance_status.py --work . --base "$B" --member "$M" --repo "$(dirname "$P")"
+python compile_stage643_acceptance_readiness.py --work . --repo "$(dirname "$P")"
