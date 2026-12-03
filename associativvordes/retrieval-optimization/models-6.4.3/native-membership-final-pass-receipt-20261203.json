@@ -25,8 +25,58 @@
   "production_changed": false,
   "independent_test_used": false,
   "limitations": [
-    "SQLite source catalog and original archived dictionary dumps unavailable in current runtime; prior source journal decoded from GitHub. Technical bindings not applied.",
+    "Pinned SQLite base and source catalog restored after documentary pass; original ES dump and complete current intake not recovered. Technical canonical bindings not applied.",
     "No comparable wall-clock benchmark; external source lookups grouped by lemma/etymon, reuse count not instrumented.",
     "All 17 known recovered open slots reviewed; no assertion of global queue completeness."
-  ]
+  ],
+  "restored_validation": {
+    "base_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+    "catalog_sha256": "328e40fe01297e9b4341af3edf465f5848352aea990884edd384b6dfbee6ccef",
+    "pinned_hashes_match": true,
+    "prior_decisions_sha256": "611951a169f7bd5903356ddf81e808e752e5380baec90149f40ddf037f8a1d19",
+    "sqlite_quick_check": {
+      "base": "ok",
+      "catalog": "ok",
+      "prior_decisions": "ok"
+    },
+    "canonical_lookup": {
+      "ridiculisimo": {
+        "existing_id": "et11:lexeme:10042",
+        "existing_sense": "noun; not adjective",
+        "catalog_adjective_reading": {
+          "edition": "ru",
+          "line": 665532,
+          "slot": 0,
+          "id": "wiki:ru:98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da:665532:s0",
+          "raw_sha256": "761ed398f072d7281e959592bd1cb41930e55b212795a0b090b7f46283fe33e3"
+        },
+        "candidate_ids": [
+          "E:515116:515117",
+          "E:515117:515117"
+        ],
+        "canonical_binding": null,
+        "reason": "Both candidates link to noun and adjective articles; cannot infer lexical identity."
+      },
+      "escriturario": {
+        "canonical_binding": null,
+        "reason": "No exact existing owner/archive/catalog lexical record in restored SQLite; both noun senses require canonical linkage."
+      }
+    },
+    "tests": {
+      "archived_owner_batch": {
+        "passed": 5,
+        "failed": 0
+      },
+      "archived_exact_archive_replay": {
+        "executed": 0,
+        "import_error": "No module named reconcile_archives"
+      },
+      "current_full_suite": false
+    },
+    "archive_materialization": {
+      "dictionary_evidence": "denied: no authorized raw-byte materialization path",
+      "exact_derivative_routes": "available"
+    },
+    "new_membership_decisions": 0
+  }
 }
