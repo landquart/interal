@@ -71,6 +71,19 @@ def run(work):
     certified=get(work,"verified-external-competitor-source-bounds-receipt.json")
     ceilings={(x["model"],norm(x["word"])):x for x in
               read(work,"verified-external-competitor-source-bounds.jsonl.gz",certified["output_sha256"])}
+    french=get(work,"verified-french-sanitas-outside-bounds-receipt.json")
+    for x in read(work,"verified-french-sanitas-outside-bounds.jsonl.gz",french["output_sha256"]):
+        k=x["model"],norm(x["word"])
+        if k in ceilings or x["complete_model_inventory"]:raise ValueError("invalid duplicate contender or complete-pool claim")
+        ceilings[k]=x
+    rare={
+      "sanitarisation":("https://doi.org/10.1684/sss.2018.0118","ordinary_author_attestation_of_sanitarisation_precise_ancestry_open"),
+      "sanitariste":("https://stm.cairn.info/revue-sciences-sociales-et-sante-2007-1-page-5","author_documented_neologism_donor_vs_native_formation_pending"),
+    }
+    for w,(source,state) in rare.items():
+        if w not in french["other_original_wordforms_needing_independent_history"]:raise ValueError("unobserved continuation")
+        outside[fr_key][norm(w)].append(dict(lane="fr_native_surface_plus_primary_publication",word=w,POS=None,
+            bound=[0,100],recorded=source,proof_scope=state))
     output=[];n=Counter()
     for row in a:
         k=row["model"];floor=row["verified_positive_F_floor"]; known=row["frontier_candidates_by_reason"]

@@ -627,3 +627,30 @@ two archive-unique leaders with still-open challengers, and 103 model
 rows with unresolved or multiple archival candidates. No globally
 complete model pool or representative is certified; production remains
 unchanged.
+
+### Stronger internal SLR21 evidence; French outside envelope widened
+
+The exact whole-input SLR21 replay now supports nine more precise
+lower-case lexical input bounds in the experimentally reviewed model
+scopes. Only the appropriate known dictionary category earned a lower
+bound from the matching original source wordform. *Auditorio* and the
+other documented or potential mixed POS homographs remain held in this
+corpus; the figures do not purport to verify single senses.
+
+The complete native frWaC release and the independently reconstructed
+French subtitle transformation put the known outside *sanité* and
+*sanitariser* within exact source-conditioned upper F limits 33.478753
+and 33.372992, respectively, below the working *santé* lower bound
+47.240840. The unknown book observation stays unknown. The broader
+verb envelope even counts the observed *sanitarisée* participle and
+all other original *sanitaris-* spellings conservatively, rather than
+mistaking the absence of a literal infinitive for an absence of the verb.
+
+The broader scan also establishes new external evidence of
+[*sanitarisation*](https://doi.org/10.1684/sss.2018.0118) and
+[*sanitariste*](https://stm.cairn.info/revue-sciences-sociales-et-sante-2007-1-page-5)
+in ordinary scholarship. Their correct ancestry, scope and frequency
+are not inferred from the shared spelling. They remain open outside
+candidates for the French model while the two already quantified
+comparisons stay closed. No complete worldwide inventory, confirmed
+new membership or production change is asserted.

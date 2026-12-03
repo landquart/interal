@@ -264,7 +264,7 @@ class ModelProof(unittest.TestCase):
         rows=list(map(json.loads,raw.splitlines()))
         self.assertEqual(len(rows),68)
         self.assertEqual(r["corpus_scope_by_language"],{"fr":33,"es":16,"de":6,"en":7,"it":6})
-        self.assertEqual(r["partially_reconciled_singular_source_floors"],4)
+        self.assertEqual(r["partially_reconciled_singular_source_floors"],9)
         valor=next(x for x in rows if x["word"]=="valor")
         self.assertGreater(valor["F"][0],56.7)
         self.assertEqual(len(valor["partial_lexical_floor_source_loci"]),1)
@@ -466,7 +466,9 @@ class ModelProof(unittest.TestCase):
             self.assertNotIn(w,cand(k))
             q=next(x for x in p[k]["observed_outside_candidates"] if x["key"]==w)
             self.assertLess(q["exact_source_consolidated_F"][1],p[k]["verified_floor"])
-        self.assertIn("sanité",cand("stage643:model:san:fr:latin-pivot:sanitas"))
+        fr_key="stage643:model:san:fr:latin-pivot:sanitas"
+        self.assertEqual(cand(fr_key),{"sanitarisation","sanitariste"})
+        self.assertIn("sanité",{x["key"] for x in p[fr_key]["observed_outside_candidates"]})
         self.assertIn("valorar",cand("stage643:model:val:es:latin-pivot:ualor"))
         self.assertTrue(all(not x["global_candidate_inventory_closed"] and x["final_representative"] is None for x in p.values()))
 
@@ -529,6 +531,24 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(s["all_wordform_contributor_rows"],101981)
         r=gzip.decompress((HERE/"stanza-es-contributors-full-june2026-all.jsonl.gz").read_bytes())
         self.assertEqual(sha256(r).hexdigest(),s["wordform_map_sha256"])
+
+    def test_exact_Stanza_expands_nine_lower_bounds_but_holds_homographs(self):
+        a=json.loads((HERE/"stanza-es-byte-exact-lexical-floors-receipt.json").read_text())
+        b=gzip.decompress((HERE/"stanza-es-byte-exact-lexical-floors.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
+        self.assertEqual(a["scopes"],9)
+        self.assertIn("auditorio",a["separately_held_ambiguities"])
+        self.assertTrue(all(not x["entire_lemma_allocated_to_single_sense"] for x in map(json.loads,b.splitlines())))
+
+    def test_French_original_lexical_envelopes_include_observed_participle(self):
+        a=json.loads((HERE/"verified-french-sanitas-outside-bounds-receipt.json").read_text())
+        b=gzip.decompress((HERE/"verified-french-sanitas-outside-bounds.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
+        self.assertEqual(a["strictly_below_archive_incumbent"],2)
+        q={x["word"]:x for x in map(json.loads,b.splitlines())}
+        self.assertTrue(all(x["kept_unverified_book_frequency_null"] and not x["complete_model_inventory"] for x in q.values()))
+        self.assertIn([2823499,"sanitarisée",1],q["sanitariser"]["original_native_lemma_upper_envelope"])
+        self.assertIn("sanitarisation",a["other_original_wordforms_needing_independent_history"])
 
 if __name__=="__main__":
     unittest.main()

@@ -117,9 +117,9 @@ def run(work,base,repo):
     itreceipt=json.loads((work/"itwac-unique-lemma-scope-replay-receipt.json").read_text())
     if sha256(itraw).hexdigest()!=itreceipt["output_sha256"]:raise ValueError("changed itWaC lexical ledger")
     ita={x["word"]:x for x in map(json.loads,itraw.splitlines())}
-    spans=work/"stanza-es-verified-singular-lexical-bounds.jsonl.gz"
+    spans=work/"stanza-es-byte-exact-lexical-floors.jsonl.gz"
     spansraw=gzip.decompress(spans.read_bytes())
-    spansreceipt=json.loads((work/"stanza-es-verified-singular-lexical-bounds-receipt.json").read_text())
+    spansreceipt=json.loads((work/"stanza-es-byte-exact-lexical-floors-receipt.json").read_text())
     if sha256(spansraw).hexdigest()!=spansreceipt["output_sha256"]:raise ValueError("Spanish singular evidence drift")
     span={x["archive_id"]:x for x in map(json.loads,spansraw.splitlines())}
     out=[];methods=Counter()
@@ -153,8 +153,8 @@ def run(work,base,repo):
                     primary="https://dle.rae.es/"+quote(w)
                     if i in span:
                         z=span[i]
-                        if z["word"]!=w or p!="N" or z["proof_status"]!="positive_singular_lexical_lower_proven":
-                            raise ValueError("Spanish singular evidence crosses exact noun scope")
+                        if z["word"]!=w or z["proof_status"]!="positive_exact_lowercase_lexical_lower_proven" or any(t["isolated_predicted_POS"]!={"N":"NOUN","V":"VERB","AJ":"ADJ"}.get(p) for t in z["confirmed_lowercase_singular_loci"]):
+                            raise ValueError("Spanish exact lowercase evidence crosses lexical scope")
                         low,high=z["actual_lexical_source_IPM"]
                         scoped_lower[z["source"]]=(low,high,z["confirmed_lowercase_singular_loci"])
                     cp=corpes[i]
