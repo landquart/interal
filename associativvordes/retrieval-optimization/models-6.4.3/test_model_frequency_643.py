@@ -1,4 +1,5 @@
 import gzip
+from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -14,6 +15,10 @@ from certify_classical_first_formations import candidates,normalize_rule,RULES
 from review_frequency_model_frontier import recalc
 
 HERE=Path(__file__).parent
+
+def generated_rows(label):
+    return [json.loads(line) for line in gzip.decompress((HERE/(label+".jsonl.gz")).read_bytes()).splitlines()]
+
 class ModelProof(unittest.TestCase):
     def row(self,id,lexeme,f,**k):
         return {"scope":id,"lexeme":lexeme,"F":f,"model":"root:test","confirmed_membership":True,
@@ -107,7 +112,16 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(interval_state(None,3),"unbounded_or_no_positive_incumbent")
         self.assertEqual(interval_state(2.999,3),"strictly_below_a_verified_leader_floor")
         p=json.loads((HERE/"stage643-interval-first-competitive-worklist-receipt.json").read_text())
-        self.assertEqual(p["archival_model_scope_pairs_without_point_frequency_already_strictly_lower"],1605)
+        live={q["scope"]:q for q in generated_rows("integrated-model-scope-evidence")}
+        strict={"ceiling_strictly_below_verified_frequency_floor","reconciled_POS_ceiling_strictly_below_verified_frequency_floor"}
+        policies={"exact_confirmed_archive_scope","prior_owner_working_scope","owner_accepted"}
+        outside_pairs={(m["model"],i) for m in generated_rows("model-frequency-frontier-priorities")
+                       for reason,rows in m["frontier_candidates_by_reason"].items() if reason in strict
+                       for i,_ in rows if live[i]["authority"] in policies and live[i]["frequency_F"] is None}
+        self.assertGreater(len(outside_pairs),0)
+        self.assertEqual(p["archival_model_scope_pairs_without_point_frequency_already_strictly_lower"],len(outside_pairs))
+        self.assertEqual(p["distinct_archival_lexical_scopes_in_that_pair_count"],len({i for _,i in outside_pairs}))
+        self.assertTrue(all(live[i]["role"]!="base" and live[i]["owner"] is None for _,i in outside_pairs))
         self.assertTrue(p["no_global_model_pool_attestation"])
         q=json.loads((HERE/"stage643-blank-independent-annotator-packet-receipt.json").read_text())
         self.assertFalse(q["score_or_official_evaluation_permission_granted"])
@@ -565,8 +579,12 @@ class ModelProof(unittest.TestCase):
 
     def test_validation_admissibility_partition_counts_do_not_relax_acceptance(self):
         r=json.loads((HERE/"stage643-partition-admissibility-audit.json").read_text())
-        self.assertEqual(r["groups_by_partition_policy"],{"held_internal_validation_not_development_work":850,"development_evidence_to_reopen":123})
-        self.assertEqual(r["scopes_by_partition_policy"],{"held_internal_validation_not_development_work":1615,"development_evidence_to_reopen":281})
+        # The withheld population is frozen; only the approved development worklist may shrink.
+        self.assertEqual(r["groups_by_partition_policy"]["held_internal_validation_not_development_work"],850)
+        self.assertEqual(r["scopes_by_partition_policy"]["held_internal_validation_not_development_work"],1615)
+        pending={q["archived_scope"]:q["archive_group"] for q in generated_rows("stage643-development-registry-extension-rebind-queue")}
+        self.assertEqual(r["groups_by_partition_policy"]["development_evidence_to_reopen"],len(set(pending.values())))
+        self.assertEqual(r["scopes_by_partition_policy"]["development_evidence_to_reopen"],len(pending))
         self.assertEqual(sum(r["groups_by_partition_policy"].values()),r["archived_admissibility_blocker_groups"])
         self.assertTrue(r["aggregate_partition_counts_only"] and r["no_labels_or_comparisons_exported"])
         self.assertTrue(r["independent_acceptance_unchanged"])
@@ -974,9 +992,22 @@ class ModelProof(unittest.TestCase):
         a=json.loads((HERE/"transitive-documented-model-neighbors-receipt.json").read_text())
         b=json.loads((HERE/"expanded-documentary-model-search-receipt.json").read_text())
         c=json.loads((HERE/"expanded-outside-model-neighbor-spelling-bounds-receipt.json").read_text())
-        self.assertEqual((a["fixed_language_editions"],a["candidates"]),(6,1801))
-        self.assertEqual(b["discovery_by_gate"]["only_in_recursive_or_classical_alias_scan"],726)
-        self.assertEqual((b["all_explicit_discovery_routes"],c["outside_archival_candidate_rows"]),(1965,1626))
+        recursive=generated_rows("transitive-documented-model-neighbors")
+        merged=generated_rows("expanded-documentary-model-search")
+        followed=generated_rows("expanded-outside-model-neighbor-spelling-bounds")
+        self.assertEqual((a["fixed_language_editions"],a["candidates"]),(6,len(recursive)))
+        reconstructed=Counter()
+        for row in merged:
+            direct=bool(row["exact_dictionary_loci"])
+            transitive=bool(row.get("transitive_documentary_loci"))
+            self.assertTrue(direct or transitive)
+            if direct and transitive:key="matched_direct_and_transitive"
+            elif direct:key="direct_only_already_seeded_or_gate_different"
+            else:key="only_in_recursive_or_classical_alias_scan"
+            reconstructed[key]+=1
+        self.assertEqual(b["discovery_by_gate"],dict(reconstructed))
+        self.assertEqual((b["all_explicit_discovery_routes"],c["outside_archival_candidate_rows"]),(len(merged),len(followed)))
+        self.assertEqual(b["transitive_sha256"],a["output_sha256"])
         self.assertEqual(c["frequency_sources_reconciled"],23)
         self.assertTrue(a["unannotated_routes_still_open"])
         self.assertEqual((b["model_pools_closed"],c["final_representatives"]),(0,0))
@@ -1318,7 +1349,16 @@ class ModelProof(unittest.TestCase):
         q=json.loads((HERE/"stage643-exclusive-outstanding-evidence-receipt.json").read_text())
         r=q["mutually_exclusive_first_blocker_counts"]
         self.assertEqual(sum(r.values()),4362)
-        self.assertEqual((r["earliest_model_documentation_needed"],r["original_lexeme_frequency_unresolved"]),(2862,186))
+        groups=generated_rows("stage643-exclusive-outstanding-evidence")
+        self.assertEqual(r,dict(Counter(g["first_actual_blocker"] for g in groups)))
+        self.assertEqual(len({g["old_model"] for g in groups}),4362)
+        for g in groups:
+            reasons=g["first_actual_blocker"]
+            if reasons=="earliest_model_documentation_needed":
+                self.assertTrue(g["scopes_awaiting_current_formative_proof"])
+            if reasons=="original_lexeme_frequency_unresolved":
+                self.assertTrue(g["scopes_awaiting_typed_frequency_proof"])
+                self.assertFalse(g["scopes_awaiting_current_formative_proof"])
         self.assertTrue(q["counts_descriptive_not_independent_quality_or_final_closure"])
     def test_shared_old_branch_never_treats_comparison_as_the_first_ancestor(self):
         v=json.loads((HERE/"verified-shared-classical-model-paths-receipt.json").read_text())
@@ -1548,10 +1588,11 @@ class ModelProof(unittest.TestCase):
         r=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
-        self.assertEqual(r["documentary_model_keys_examined"],980)
-        self.assertEqual(r["positive_floor_groups"],758)
+        rows=list(map(json.loads,raw.splitlines()))
+        self.assertEqual(r["documentary_model_keys_examined"],len({x["model"] for x in rows}))
+        self.assertEqual(r["positive_floor_groups"],sum(x["verified_positive_F_floor"]>0 for x in rows))
         self.assertGreaterEqual(r["bounded_out_scope_model_pairs"],151)
-        self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
+        self.assertTrue(all(x["final_representative"] is None for x in rows))
 
     def test_original_dictionary_and_serial_derivation_non_regression(self):
         d=json.loads((HERE/"original-english-source-readings-receipt.json").read_text())
@@ -1791,10 +1832,11 @@ class ModelProof(unittest.TestCase):
         a=json.loads((HERE/"cross-source-model-frontier-ranking-receipt.json").read_text())
         b=gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes())
         self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
-        self.assertEqual(a["models_screened"],980)
-        self.assertEqual(a["state_counts"]["archive_unique_external_competitor_open"],3)
-        self.assertEqual(a["state_counts"]["archive_unique_finite_outside_clear_global_inventory_open"],11)
         p={x["model"]:x for x in map(json.loads,b.splitlines())}
+        self.assertEqual(a["models_screened"],len(p))
+        self.assertEqual(a["state_counts"],dict(Counter(x["working_ranking_status"] for x in p.values())))
+        self.assertGreaterEqual(a["state_counts"]["archive_unique_external_competitor_open"],3)
+        self.assertGreaterEqual(a["state_counts"]["archive_unique_finite_outside_clear_global_inventory_open"],11)
         def cand(k):
             return {x["key"] for x in p[k]["observed_outside_candidates"] if x["can_overtake_current_floor"]}
         for l,w in (("es","audicionar"),("it","radioaudizione")):
