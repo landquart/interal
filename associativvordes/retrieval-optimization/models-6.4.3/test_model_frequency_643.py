@@ -240,6 +240,26 @@ class ModelProof(unittest.TestCase):
         self.assertEqual((t["from_first_formation_blocker_to_frequency_only"],t["newly_finalized_representatives"]),(4,0))
         self.assertEqual(t["before"]["scopes_with_exact_lexical_frequency"],t["after"]["scopes_with_exact_lexical_frequency"])
 
+    def test_bill_noun_routes_do_not_compete_with_artistic_facture_but_historical_facturer_stays(self):
+        co="french-facture-outside-exact-commercial-homographs"
+        b=gzip.decompress((HERE/(co+".jsonl.gz")).read_bytes())
+        rec=json.loads((HERE/(co+"-receipt.json")).read_text())
+        self.assertEqual(sha256(b).hexdigest(),rec["output_sha256"])
+        data={q["word"]:q for q in map(json.loads,b.splitlines())}
+        excluded={"facturation","facturette","facturier","surfacturation"}
+        self.assertEqual({q["word"] for q in data.values() if q["exclude_only_observed_exact_native_POS_from_this_model"]},excluded)
+        self.assertTrue(all(q["no_membership_or_frequency_granted"] for q in data.values()))
+        self.assertTrue(data["facturer"]["retained_historical_creation_homograph"])
+        r=json.loads((HERE/"cross-source-model-frontier-ranking-receipt.json").read_text())
+        self.assertEqual(r["exact_outside_homographic_parent_routes_excluded"],4)
+        self.assertEqual(r["globally_picked_representatives"],0)
+        lines=gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes()).splitlines()
+        a=next(q for q in map(json.loads,lines) if q["model"]=="stage643:model:fac:fr:latin-pivot:factura")
+        ranked={q["key"]:q for q in a["observed_outside_candidates"]}
+        self.assertTrue(all(ranked[w]["every_observed_reading_is_excluded_from_this_model_only"] and not ranked[w]["can_overtake_current_floor"] for w in excluded))
+        self.assertTrue(ranked["facturer"]["can_overtake_current_floor"])
+        self.assertFalse(a["global_candidate_inventory_closed"])
+
     def test_frequentative_dictare_excludes_the_noun_and_mixed_original_tags(self):
         def read(n):
             data=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())

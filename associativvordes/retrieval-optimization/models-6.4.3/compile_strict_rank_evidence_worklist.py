@@ -39,7 +39,7 @@ def run(w):
             proof=o["exact_source_consolidated_F"]
             upper=proof[1] if proof else o["highest_observed_ceiling"]
             rows=o["observations"]
-            sk=[z for z in rows if "no_normative_competition_in_this_exact_owner_excluded_lexical_role" not in z and "grammatical_only_as_this_exact_verbal_reading" not in z and "different_independent_prefix_model_in_this_exact_role" not in z]
+            sk=[z for z in rows if "no_normative_competition_in_this_exact_owner_excluded_lexical_role" not in z and "grammatical_only_as_this_exact_verbal_reading" not in z and "different_independent_prefix_model_in_this_exact_role" not in z and "different_attested_homographic_parent_in_this_exact_route" not in z]
             key=(model,o["key"])
             if not sk or o["documented_separate_model"] is not None:
                 policy_drops.add(key);continue

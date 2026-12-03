@@ -209,6 +209,30 @@ def run(work):
                     "no_membership_or_F_granted","conserve_other_POS_or_homographs")):
                     raise ValueError("source reviewer evidence not limited to exact observed spelling and POS")
                 documented_outside_prefix[trip]=rp
+    # Unlike prefix-role exclusions, these disambiguate a homographic parent.
+    # An unreviewed alternate native locus or a second typed lane remains open.
+    commercial_roles={}
+    homographs="french-facture-outside-exact-commercial-homographs"
+    if (work/(homographs+"-receipt.json")).exists() and outside_label.startswith("expanded-"):
+        hrec=get(work,homographs+"-receipt.json")
+        gre=get(work,"expanded-documentary-model-search-receipt.json")
+        graph={(q["model"],q["word"],q["pos"]):q for q in read(work,"expanded-documentary-model-search.jsonl.gz",gre["output_sha256"])}
+        for e in read(work,homographs+".jsonl.gz",hrec["output_sha256"]):
+            if not (e["no_membership_or_frequency_granted"] and hrec["not_a_census_or_final_closure"]):
+                raise ValueError("homograph proof would change membership or final ranking")
+            if e["retained_historical_creation_homograph"] or not e["exclude_only_observed_exact_native_POS_from_this_model"]:
+                continue
+            trip=e["model"],e["word"],e["POS"]
+            q=graph.get(trip)
+            if q is None or q.get("source_pin") not in (None,e["native_pin"]):
+                continue
+            current={(z["pinned_line"],z["raw_sha256"],tuple(z["available_ordinary_reading_slots"]),tuple(z["normalized_parent"]))
+                     for z in q.get("transitive_documentary_loci",[])}
+            only={(e["pinned_line"],e["native_line_sha256"],tuple(e["exact_slots"]),tuple(e["expected_normalized_parent"]))}
+            direct={(z[0],z[1],tuple(z[2])) for z in q.get("exact_dictionary_loci",[])}
+            if current==only and direct<={(e["pinned_line"],e["native_line_sha256"],tuple(e["exact_slots"]))}:
+                if trip in commercial_roles:raise ValueError("duplicate exact homograph proof")
+                commercial_roles[trip]=e
     corroborated_positive_outside={}
     secure_name="stage643-french-securus-outside-exact-book-wiki-positive-guards"
     if (work/(secure_name+"-receipt.json")).exists():
@@ -222,6 +246,7 @@ def run(work):
             corroborated_positive_outside[trip]=q
     positive_outside_consumed=set()
     prefix_records_consumed=set()
+    commercial_records_consumed=set()
     excluded_consumed=set()
     output=[];n=Counter()
     for row in a:
@@ -245,9 +270,13 @@ def run(work):
                 if h is not None:
                     q["different_independent_prefix_model_in_this_exact_role"]=h["independently_named_outside_prefix"]
                     prefix_records_consumed.add((k,q["word"],q["POS"]))
+                bill=commercial_roles.get((k,q["word"],q["POS"]))
+                if bill is not None and q["lane"]=="checked_reverse_search":
+                    q["different_attested_homographic_parent_in_this_exact_route"]=bill["commercial_head"]
+                    commercial_records_consumed.add((k,q["word"],q["POS"]))
             lexical_options=[q for q in options if not any(mark in q for mark in (
                 "grammatical_only_as_this_exact_verbal_reading","no_normative_competition_in_this_exact_owner_excluded_lexical_role",
-                "different_independent_prefix_model_in_this_exact_role"))]
+                "different_independent_prefix_model_in_this_exact_role","different_attested_homographic_parent_in_this_exact_route"))]
             hi=max(q["bound"][1] for q in (lexical_options or options))
             checked=ceilings.get((k,w))
             if checked:
@@ -296,6 +325,7 @@ def run(work):
         original_french_book_literal_caps_consumed=len(fr_book_caps),
         italian_external_verb_form_only_routes_consumed=len(form_only),
         exact_outside_prefix_roles_excluded_from_wrong_working_model=len(prefix_records_consumed),
+        exact_outside_homographic_parent_routes_excluded=len(commercial_records_consumed),
         exact_owner_exclusions_on_candidate_model_readings_consumed=len(excluded_consumed),
         original_french_book_newly_noncompetitive_spelling_scope_routes=sum(bool(x["strictly_clear_observed_scope"]) for x in fr_book_caps.values()),
         production_changed=False,audit_scope="known archival + captured reverse + explicitly adjudicated outside candidates only",
