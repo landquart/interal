@@ -184,3 +184,24 @@ no discrepancies. The established synthetic arithmetic suite separately
 passed 900 F cases, 180 affix-support cases, and 150 P-ranking comparisons.
 These arithmetic checks do not substitute for an independent linguistic
 acceptance test or certify any globally complete model pool.
+
+### Exact originally cited Romance readings and model triage
+
+Verified three more older dictionary editions by original file checksum and
+reopened cited lines in French, Spanish and Italian. This recovered an exact
+original lexical reading for another 2,297 archival scopes that had neither
+a unique English gloss binding nor an already recovered German/Russian
+anchor. An unrelated identical spelling, a word inflection, and multiple
+equally matching slots were kept separate. With the independent Latin chain
+check, 32 more first formations were documented: 121 exact scoped records
+and 80 research model keys in total. Corpus proof was not inferred from this
+word-formation evidence. The exact 16 lexical intervals remain within the
+same approved configuration and their independent arithmetic receipt is
+unchanged.
+
+The new bound screen inspects each documented model against its own recorded
+family and language, keeping known competing scopes and unresolved
+possibilities visible. In four model groups it has a positive verified F
+floor; in nine scope/model comparisons, the conservative competitor ceiling
+is already strictly below that floor. This is a review priority, not exclusion
+from the catalogue or certification of a complete search horizon.

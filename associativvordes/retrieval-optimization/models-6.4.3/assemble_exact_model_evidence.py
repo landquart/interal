@@ -98,7 +98,8 @@ def run(work,base,member):
                 forms[i].append(dict(lane=name,component=x[fld],stable_model=None,source=x.get(source_field)))
     for historic_name,historic_receipt_name in (
           ("certified-classical-first-formations.jsonl.gz","certified-classical-first-formations-receipt.json"),
-          ("localized-classical-first-formations.jsonl.gz","localized-classical-first-formations-receipt.json")):
+          ("localized-classical-first-formations.jsonl.gz","localized-classical-first-formations-receipt.json"),
+          ("romance-classical-first-formations.jsonl.gz","romance-classical-first-formations-receipt.json")):
         historic_raw=gzip.decompress((work/historic_name).read_bytes())
         historic_receipt=json.loads((work/historic_receipt_name).read_text())
         if sha256(historic_raw).hexdigest()!=historic_receipt["output_sha256"]:

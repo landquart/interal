@@ -205,5 +205,21 @@ class ModelProof(unittest.TestCase):
         self.assertEqual({x["word"] for x in case["exact_scopes"]},{"animation","animator"})
         self.assertTrue(case["already_separated_in_frozen_snapshot"])
 
+    def test_old_romance_citations_and_conservative_frontier_triage(self):
+        d=json.loads((HERE/"romance-cited-reading-receipt.json").read_text())
+        self.assertEqual(d["exact_new_romance_scope_slots"],2297)
+        d=json.loads((HERE/"romance-classical-first-formations-receipt.json").read_text())
+        raw=gzip.decompress((HERE/"romance-classical-first-formations.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),d["output_sha256"])
+        self.assertEqual(len(raw.splitlines()),32)
+        self.assertTrue(all(not x["model_pool_closed"] for x in map(json.loads,raw.splitlines())))
+        r=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
+        raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
+        self.assertEqual(r["documentary_model_keys_examined"],80)
+        self.assertEqual(r["positive_floor_groups"],4)
+        self.assertEqual(r["bounded_out_scope_model_pairs"],9)
+        self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
+
 if __name__=="__main__":
     unittest.main()
