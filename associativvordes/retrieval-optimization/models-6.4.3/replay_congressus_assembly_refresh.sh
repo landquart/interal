@@ -96,6 +96,7 @@ if [[ -n "${INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE:-}" ]]; then
     python plan_stage643_shared_formation_graph.py --work .
     python prioritize_stage643_complete_source_bundles.py --work .
     python scout_stage643_classical_terminal_links.py --work . --source "$L"
+    python prioritize_verified_latin_pivot_reuse.py --work . --native "$INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE" --source "$L"
     python scout_lewis_short_first_header_bracketed_parents.py --work . --native "$INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE" --lewis "$L"
     python scout_latin_numbered_parent_locators.py --work . --native "$INTERAL643_SIGNED_NATIVE_ARTICLE_CACHE" --source "$L"
 fi

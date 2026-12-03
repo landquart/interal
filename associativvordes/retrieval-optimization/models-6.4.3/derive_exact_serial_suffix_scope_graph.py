@@ -9,20 +9,30 @@ from bind_direct_archive_formations import derive,normal,readings,POS
 from model_frequency_proof_gate import HISTORICAL_WORDING,MODERN_EQUIVALENCE
 from propagate_documented_first_models import read
 from verify_english_gcide_first_models import load
+from inventory_stage643_exact_remaining_work import locked
 
 ALLOWED={"exact_confirmed_archive_scope","prior_owner_working_scope","owner_accepted"}
 CONFLICT_ID={"et11:membership:"+x for x in ("4432","11876","664")}
 ALTERN=re.compile(r"\b(?:possibly|probably|perhaps|forse|potrebbe|posiblemente|quizás|eventualmente|peut-être|probablement|возможно|предположительно|vermutlich|möglicherweise)\b",re.I)
-def run(w,member):
+def run(w,member,native=None,development_only=False):
     if digest(member)!=MEMBER_LOCK:raise ValueError("archived membership drift")
-    q={a["scope"]:a for a in load(w,"integrated-model-scope-evidence","scope_sha256")}
-    a=read(w,"archive-model-article-options.jsonl.gz","archive-model-article-receipt.json","uncompressed_sha256")
-    all_articles=read(w,"model-target-and-base-source-articles.jsonl.gz","archive-model-article-receipt.json","source_word_articles_sha256")
+    permitted=({r["id"] for q in locked(w,"archival-model-scopes-4362.jsonl.gz","scope-intake-receipt.json","scope_sha256")
+                for r in q["archive_scope_rows"] if r["input_partition"]=="development"} if development_only else None)
+    q={a["scope"]:a for a in load(w,"integrated-model-scope-evidence","scope_sha256")
+       if permitted is None or a["scope"] in permitted}
+    native=native or w
+    a=read(native,"archive-model-article-options.jsonl.gz","archive-model-article-receipt.json","uncompressed_sha256")
+    all_articles=read(native,"model-target-and-base-source-articles.jsonl.gz","archive-model-article-receipt.json","source_word_articles_sha256")
     u=defaultdict(list)
     for doc in all_articles:u[doc["language"],doc["word"]].append(doc)
     with sql(member) as db:
-        desc={f"et11:membership:{i}":(POS.get(p.lower()),normal(json.loads(b).get("sense","")))
-              for i,p,b in db.execute("SELECT id,pos,document_json FROM archive_evidence WHERE archive_status='confirmed'")}
+        if permitted is not None:
+            sql_text="""SELECT a.id,a.pos,a.document_json FROM archive_evidence a JOIN json_each(?) p
+                        ON a.id=p.value WHERE a.archive_status='confirmed'"""
+            source=db.execute(sql_text,(json.dumps(sorted(i.split(":")[-1] for i in q)),))
+        else:
+            source=db.execute("SELECT id,pos,document_json FROM archive_evidence WHERE archive_status='confirmed'")
+        desc={f"et11:membership:{i}":(POS.get(p.lower()),normal(json.loads(b).get("sense",""))) for i,p,b in source}
     canonical={}; by_word=defaultdict(list)
     for k,r in q.items():
         if r["authority"] not in ALLOWED or k not in desc or not r["family"]:continue
@@ -88,7 +98,7 @@ def run(w,member):
         out.append(dict(archive_id=k,language=t["language"],family=t["family"],word=t["word"],lexeme=t["lexeme"],sense=t["sense"],
            proposed_reading_paths=r,conflicting_earliest_paths=multiple,new_normative_membership=False,
            cannot_use_template_without_exact_two_current_lexical_readings=True,model_not_promoted_yet=True))
-    result=dict(exact_current_head_scopes_pinned=len(canonical),formal_documentary_seed_scopes=len(seeds),
+    result=dict(development_only=development_only,protected_validation_labels_accessed=False if development_only else None,exact_current_head_scopes_pinned=len(canonical),formal_documentary_seed_scopes=len(seeds),
        exact_direct_later_suffix_edges=sum(map(len,edges.values())),unbound_proposals=len(out),potential_seed_conflicts=len(clashes),
        audit_states=dict(states),source_scopes_digest=sha256(json.dumps(sorted(seeds)).encode()).hexdigest(),
        output_sha256=dump(w/"exact-native-serial-suffix-model-proposals.jsonl.gz",out),production_changed=False)
@@ -97,4 +107,6 @@ def run(w,member):
 if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     for r in ("work","member"):p.add_argument("--"+r,type=Path,required=True)
-    a=p.parse_args();run(a.work,a.member)
+    p.add_argument("--native",type=Path)
+    p.add_argument("--development-only",action="store_true")
+    a=p.parse_args();run(a.work,a.member,a.native,a.development_only)

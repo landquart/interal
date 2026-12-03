@@ -475,6 +475,7 @@ def run(work,base,member):
           ("mirabilis-exact-spelling-variant-readings.jsonl.gz","mirabilis-exact-spelling-variant-readings-receipt.json"),
           ("piedistallo-architectural-recipients.jsonl.gz","piedistallo-architectural-recipients-receipt.json"),
           ("amortir-english-debt-readings.jsonl.gz","amortir-english-debt-readings-receipt.json"),
+          ("intercursus-communication-dealings-readings.jsonl.gz","intercursus-communication-dealings-readings-receipt.json"),
           ("anglo-norman-falconry-exact-branches.jsonl.gz","anglo-norman-falconry-exact-branches-receipt.json"),
           ("anglo-norman-vesture-exact-neutral-branches.jsonl.gz","anglo-norman-vesture-exact-neutral-branches-receipt.json"),
           ("gaffiot1934-exact-recipient-branches.jsonl.gz","gaffiot1934-exact-recipient-branches-receipt.json"),
