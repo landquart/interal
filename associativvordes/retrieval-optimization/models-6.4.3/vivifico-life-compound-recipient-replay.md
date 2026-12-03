@@ -1,0 +1,5 @@
+# Stage 6.4.3: three exact vivifico recipient scopes
+
+Latin *vivifico* and *vivificatio* share a life compound on *vivus* and *facio*; the editors differ on whether to name the adjective *vivificus* as intermediary. The GCIDE and Webster originals attest English noun *vivification* with the life-giving meaning. The exact Spanish native verb and DLE, and the Italian Treccani entry, attest the life-giving or enlivening readings. The opposite death compound *mortifico* cannot supply a model for these cases.
+
+Use exact predecessor e314fbf26830c6a300d8b5ea62abf050ec639dfa, fixed 6.4.2 overlay, verified Lewis & Short XML, Spanish native source and GNU GCIDE 0.54, plus exact editor captures from verifier URLs. Keep editorial captures private. Register the emitted provenance, run `replay_congressus_assembly_refresh.sh` and independently prove the three first-gate transitions with `verify_vivifico_whole_group_transition.py`. No original frequency changes or representative selection are inferred.
