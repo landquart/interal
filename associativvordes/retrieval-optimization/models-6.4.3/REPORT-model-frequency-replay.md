@@ -938,3 +938,17 @@ Two additional Russian models have one observed leading archived scope,
 but no verified external comparison yet. They now receive an explicit
 missing-outside-evidence state, rather than being conflated with models
 whose known external candidates have documented weaker bounds.
+
+
+The targeted Russian outside screen reads the complete pinned
+443,260-record lexical export and all three approved frequency files,
+with separate literal word forms and deliberately overinclusive
+orthographic envelopes. The clear [Грамота derivation
+source](https://gramota.ru/poisk?mode=all&query=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%B5%D0%B9)
+covers *информационный* and *информативный*. Both strict spelling
+upper bounds fall below the independently verified *информация*
+floor. Three more named dictionary routes are strictly weaker within
+these two observed model horizons. Unresolved surface cues, including
+possible compounds and inflectional/OCR shapes, are kept in a
+separate triage set. They do not assert eligibility or prove a complete
+outside candidate inventory.

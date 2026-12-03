@@ -90,6 +90,26 @@ def run(work):
         if key in ceilings or x["complete_model_inventory"] or not x["donor_unverified"]:
             raise ValueError("invalid novel bound or illicit donor adjudication")
         ceilings[key]=x
+    ru_loci=get(work,"russian-two-outside-model-frontiers-receipt.json")
+    ru_surface=defaultdict(list)
+    ru_by={(x["model"],x["word"]):x for x in read(work,"russian-two-outside-model-frontiers.jsonl.gz",ru_loci["output_sha256"])}
+    paronym_entry="https://gramota.ru/poisk?mode=all&query=%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%B5%D0%B9"
+    ru_form="stage643:model:form:ru:prefix:direction:in"
+    gramota_verified={(ru_form,x) for x in ("информативный","информационный")}
+    if not gramota_verified<=ru_by.keys():raise ValueError("independent named Russian candidates missing")
+    for (model,w),z in ru_by.items():
+        if z["new_normative_membership"] or z["model_pool_closed"] or z["exact_lexical_identity_certified"]:
+            raise ValueError("raw Russian outsider did not enact authoritative decisions")
+        if z["normalized_family_archived"]:continue
+        typed=z["recorded"]
+        if not typed and (model,w) not in gramota_verified:
+            if z["can_overtake_without_more_source_evidence"]:ru_surface[model].append(w)
+            continue
+        outside[model][norm(w)].append(dict(word=w,POS="adj" if (model,w) in gramota_verified else typed[0]["pos"],
+            lane="named_russian_documentary_route_spelling_upper",
+            bound=z["bounded_F"],
+            recorded=paronym_entry if (model,w) in gramota_verified else typed,
+            proof_scope="deliberately_overinclusive_source_spelling_envelope_not_membership"))
     output=[];n=Counter()
     for row in a:
         k=row["model"];floor=row["verified_positive_F_floor"]; known=row["frontier_candidates_by_reason"]
@@ -110,13 +130,15 @@ def run(work):
                               exact_source_consolidated_F=checked["F"] if checked else None,
                               can_overtake_current_floor=active>=floor))
         unseen=any(x["can_overtake_current_floor"] for x in other)
-        state=("archive_unique_no_outside_evidence_global_inventory_open" if prior and not other else
+        state=("archive_unique_outside_spelling_leads_need_lexical_triage" if prior and ru_surface[k] else
+               "archive_unique_no_outside_evidence_global_inventory_open" if prior and not other else
                "archive_unique_external_competitor_open" if prior and unseen else
                "archive_unique_finite_outside_clear_global_inventory_open" if prior else
                "multiple_or_unbound_candidates_in_archive")
         n[state]+=1
         output.append(dict(model=k,language=row["language"],family=row["family"],observed_archive_leaders=leaders,
                    archive_pending=archive_unknown,observed_outside_candidates=other,verified_floor=floor,
+                   untriaged_potentially_competitive_outside_spellings=sorted(set(ru_surface[k])),
                    working_ranking_status=state,global_candidate_inventory_closed=False,final_representative=None))
     r=dict(models_screened=len(output),state_counts=dict(n),globally_picked_representatives=0,
         production_changed=False,audit_scope="known archival + captured reverse + explicitly adjudicated outside candidates only",

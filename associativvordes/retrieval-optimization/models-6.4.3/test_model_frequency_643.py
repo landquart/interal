@@ -794,11 +794,19 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(sum(f["positive_typed_original_source_lanes"].values()),17)
         self.assertEqual({r[0] for r in f["unbound_POS_or_source_rows"]},{"национальный","процесс","проект"})
 
-    def test_empty_outside_evidence_is_not_a_bounded_external_comparison(self):
+    def test_documented_russian_outsiders_bounded_without_promoting_surface_leads(self):
+        r=json.loads((HERE/"russian-two-outside-model-frontiers-receipt.json").read_text())
+        data=gzip.decompress((HERE/"russian-two-outside-model-frontiers.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(data).hexdigest(),r["output_sha256"])
+        self.assertEqual(r["pinned_Russian_dictionary_lines"],443260)
+        self.assertEqual(r["missing_source_counts_filled_with_zero"],0)
         raw=gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes())
-        z=[q for q in map(json.loads,raw.splitlines()) if q["working_ranking_status"]=="archive_unique_no_outside_evidence_global_inventory_open"]
+        z=[q for q in map(json.loads,raw.splitlines()) if q["working_ranking_status"]=="archive_unique_outside_spelling_leads_need_lexical_triage"]
         self.assertEqual({q["model"] for q in z},{"stage643:model:form:ru:prefix:direction:in","stage643:model:mod:ru:latin-pivot:modulus"})
-        self.assertTrue(all(not q["observed_outside_candidates"] and not q["global_candidate_inventory_closed"] for q in z))
+        self.assertTrue(all(q["untriaged_potentially_competitive_outside_spellings"] and not q["global_candidate_inventory_closed"] for q in z))
+        candidates={b["key"]:b for q in z for b in q["observed_outside_candidates"]}
+        self.assertEqual(set(candidates),{"информационный","информативный","дезинформация","авиамодель","модуль"})
+        self.assertTrue(all(not q["can_overtake_current_floor"] for q in candidates.values()))
 
     def test_approved_morphological_search_does_not_merge_gloss_or_analogy(self):
         r=json.loads((HERE/"auditio-approved-morphology-horizon-receipt.json").read_text())
