@@ -116,6 +116,21 @@ def run(work,base,member):
         forms[i].append(dict(lane="control.first_substantive_event",component=c,
              stable_model=f"stage643:model:{f}:en:{c}",source=reference,explanation=explanation))
 
+    serial="documented-serial-morphynet-formations.jsonl.gz"
+    serial_raw=gzip.decompress((work/serial).read_bytes())
+    serial_lock=json.loads((work/"documented-serial-morphynet-formations-receipt.json").read_text())
+    if sha256(serial_raw).hexdigest()!=serial_lock["output_sha256"]:raise ValueError("serial chain locked data changed")
+    for x in map(json.loads,serial_raw.splitlines()):
+        i=x["archive_id"];a=archive[i];parent=archive[x["source_scope"]]
+        if (a["family"],a["language"],a["word"])!=(x["family"],x["language"],x["word"]) or (
+                parent["family"],parent["language"],parent["word"])!=(x["family"],x["language"],x["base"]):
+            raise ValueError("serial derivative crosses exact language or family")
+        if not any(f.get("stable_model")==x["stable_model"] for f in forms[x["source_scope"]]):
+            raise ValueError("serial derivation lacks a frozen prior component")
+        forms[i].append(dict(lane=serial,component=x["first_component"],
+             stable_model=x["stable_model"],source=x["documentary_loci"],
+             explanation="Documented later suffix is subordinate to the earlier historical model."))
+
     for x in read_rows(work,"sharoff-ru-pos-scope-observations.jsonl.gz"):
         i="et11:membership:"+x["archive_id"]
         if i not in archive:raise ValueError("unbound original corpus observation")

@@ -221,5 +221,26 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(r["bounded_out_scope_model_pairs"],9)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
 
+    def test_original_dictionary_and_serial_derivation_non_regression(self):
+        d=json.loads((HERE/"original-english-source-readings-receipt.json").read_text())
+        self.assertEqual(d["inspected_unbound_scopes"],2099)
+        self.assertEqual(d["exact_original_english_scopes"],0)
+        self.assertFalse(d["frequency_transferred"])
+        m=json.loads((HERE/"morphynet-model-continuity-receipt.json").read_text())
+        self.assertEqual(m["same_family_bound_word_and_pos_pairs"],2028)
+        self.assertEqual(m["relevant_scoped_relations"],66)
+        x=json.loads((HERE/"documented-serial-morphynet-formations-receipt.json").read_text())
+        raw=gzip.decompress((HERE/"documented-serial-morphynet-formations.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),x["output_sha256"])
+        result={r["word"]:r for r in map(json.loads,raw.splitlines())}
+        self.assertEqual(result["temporarily"]["base"],"temporary")
+        self.assertEqual(result["temporarily"]["first_component"],"-arius")
+        self.assertEqual(result["temporarily"]["second_suffix"],"ly")
+        self.assertNotIn("auditory",result)
+        self.assertEqual(len(result),13)
+        t=json.loads((HERE/"bnc-original-surface-receipt.json").read_text())
+        self.assertEqual(t["approved_comparison_counts"]["one_literal_raw_row_replays_approved_spelling_amount"],57919)
+        self.assertEqual(t["new_exact_lexeme_allocations"],0)
+
 if __name__=="__main__":
     unittest.main()

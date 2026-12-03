@@ -205,3 +205,32 @@ possibilities visible. In four model groups it has a positive verified F
 floor; in nine scope/model comparisons, the conservative competitor ceiling
 is already strictly below that floor. This is a review priority, not exclusion
 from the catalogue or certification of a complete search horizon.
+
+### Complete original English archive, serial derivation, and BNC
+
+Recovered the [full exact English Wiktionary export](https://kaikki.org/dictionary/rawdata.html)
+that the older archive cited (3,082,476,978 compressed bytes, exact SHA-256
+`5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291`).
+The pinned original English and the five other original editions are now
+available for citation-led review. The 2,099 previously unresolved scopes
+yielded no further unique exact-gloss match in the English original after
+the localized recoveries. This is a measured lexical identity limit, not a
+missing file or evidence of absent lexemes.
+
+[All six MorphyNet derivation files](https://aclanthology.org/2021.sigmorphon-1.5/)
+were replayed by their exact source checksums (2,028 same-family word/POS
+links). MorphyNet is extracted from Wiktionary, so its entries locate
+morphology rather than supplying independent historical proof.
+Exact current dictionary attachment and a separately documented earlier model
+supported 13 later derivatives without creating additional first models.
+For example, `temporarily` retains the earlier `temporarius` formation via
+`temporary`. Fourteen possible independent prefix structures stay open
+pending earliest formation review. The integrated count is now 134 exact
+first-component records and 80 explicit research models.
+
+Recovered the [original BNC surface table](https://github.com/ssharoff/robust/blob/0c167487798b804c9128f4bf35558ea8fc1772df/bnc-clean2.num)
+and independently matched it byte for byte to the earlier working input.
+One literal raw count reproduces the locked aggregate for 57,919 of 79,804
+approved entries. The other cases are explicitly distinguished from actual
+missing frequency. The source carries no POS, and neither surface equality
+nor arithmetic equality can allocate its total to an exact lexeme.
