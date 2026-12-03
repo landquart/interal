@@ -1,14 +1,14 @@
 {
   "categories_of_unresolved_questions": {
-    "every_observed_source_already_bounded": 111,
-    "must_resolve_multiple_open_categories": 664,
-    "not_resolved_even_with_hypothetically_lowest_missing_caps": 26,
-    "working_observed_group_single_category_suffices": 157
+    "every_observed_source_already_bounded": 113,
+    "must_resolve_multiple_open_categories": 684,
+    "not_resolved_even_with_hypothetically_lowest_missing_caps": 25,
+    "working_observed_group_single_category_suffices": 160
   },
   "method": "monotonic counterfactual only, no source observation changed",
   "observed_incomplete_horizon_only": true,
-  "observed_open_challenger_questions": 958,
-  "output_sha256": "d87df720b14f3e3ccf4c9ba1ae34503b0d4cd505de40c675ae93edcba7672e66",
+  "observed_open_challenger_questions": 982,
+  "output_sha256": "5303164dcbfe335c5595a9fea0ee56ed6de7df040784bb7d8b4a1171b23f97c5",
   "production_changed": false,
   "single_category_proof_collection_groups": [
     [
@@ -33,7 +33,7 @@
       [
         "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
       ],
-      26
+      27
     ],
     [
       "it",
@@ -110,19 +110,27 @@
       2
     ],
     [
+      "it",
+      "subtitles",
+      [
+        "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+      ],
+      2
+    ],
+    [
+      "es",
+      "mixed",
+      [
+        "es/es_wordlist.lemmatized_stanza_ipm6.json"
+      ],
+      1
+    ],
+    [
       "es",
       "subtitles",
       [
         "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
         "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
-      ],
-      1
-    ],
-    [
-      "it",
-      "subtitles",
-      [
-        "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
       ],
       1
     ]

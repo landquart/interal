@@ -123,6 +123,16 @@ def run(w,repo):
     p68=q("scrib-explicit-prefix-recipient-histories-receipt.json")
     ca68=q("stage643-pinned-adjacency-cache-parity-receipt.json")
     cd68=q("stage643-direct-adjacency-cache-parity-receipt.json")
+    norm76="verified-exact-printed-latin-head-recoveries"
+    p76=q(norm76+"-receipt.json")
+    p76f=q("french-"+norm76+"-original-frequencies-receipt.json")
+    p76i=q("italian-"+norm76+"-original-frequencies-receipt.json")
+    p76g=q("spanish-german-"+norm76+"-original-frequencies-receipt.json")
+    p76b=q("bnc-document-"+norm76+"-lexical-floors-plus-disjoint-witnesses-receipt.json")
+    de76=q("pfeifer-independent-named-branch-recoveries-receipt.json")
+    deg76=q("spanish-german-pfeifer-independent-named-branch-recoveries-original-frequencies-receipt.json")
+    it76=q("treccani-primary-canonical-slug-branches-receipt.json")
+    itf76=q("italian-treccani-primary-canonical-slug-branches-original-frequencies-receipt.json")
     name75="treccani-exact-earlier-donor-role-recoveries"
     s75=q(name75+"-receipt.json")
     f75=q("italian-"+name75+"-original-frequencies-receipt.json")
@@ -261,6 +271,13 @@ def run(w,repo):
      "anatomical_french_tendon_formative_route_still_open":owner74["documented_unresolved_historical_route_without_representative_permission"]["scope"]=="et11:membership:11876",
      "exact_additional_Treccani_earliest_donor_histories":s75["new_exact_italian_archival_histories"],
      "original_Italian_lexical_F_after_earliest_donor_checks":f75["exact_positive_lexical_lanes"],
+     "exact_ancient_printed_head_lookup_recoveries":p76["exact_lexical_historical_recoveries"],
+     "original_lexical_F_intervals_after_printed_head_lookup_fix":sum((p76f["verified_original_French_scopes"],
+         p76i["exact_positive_lexical_lanes"],p76g["exact_independent_source_PoS_lanes"],p76b["joint_original_positive_POS_lower_bounds"])),
+     "current_Pfeifer_exact_earlier_role_recoveries":de76["exact_editorial_German_histories"],
+     "original_German_lexical_F_for_Pfeifer_exact_earlier_roles":deg76["exact_independent_source_PoS_lanes"],
+     "numbered_or_ASCII_publisher_slug_exact_historical_recoveries":it76["new_word_histories"],
+     "original_Italian_lexical_F_after_numbered_or_ASCII_publisher_slug_recovery":itf76["exact_positive_lexical_lanes"],
      "earlier_committed_exact_lexical_F_intervals_preserved_or_refined":nr69["independently_classified_accounting"]["prior_F_preserved_or_tightened"],
      "touch_lineage_scoped_original_corpus_F":sum((f67["verified_original_French_scopes"],i67["exact_positive_lexical_lanes"],
         d67["exact_independent_source_PoS_lanes"],r67["positive_exact_lexical_F_scopes"],b67["joint_original_positive_POS_lower_bounds"])),
