@@ -1,0 +1,265 @@
+{
+  "builder_base_ref": "e818106b84c4fe3e33283a11be1c806f7262af1b",
+  "languages_verified": 6,
+  "largest_observed_rss_bytes": 887062528,
+  "mode": "bounded dry-run of the stable builder for trusted approved frequency input; not full experimental-index release",
+  "production_changed": false,
+  "records": [
+    {
+      "bounded": true,
+      "conclusion": "Bounded samples completed. This report does not prove that a full production build fits in memory.",
+      "generated_at": "2026-12-03T00:44:17.829Z",
+      "input_root": "associativvordes/frequency lists",
+      "language": "de",
+      "limits": [
+        1000,
+        5000
+      ],
+      "samples": [
+        {
+          "duration_ms": 5327.59,
+          "exit_code": 0,
+          "max_records": 1000,
+          "parser_mode": "builder_selected",
+          "peak_hwm_bytes": 872747008,
+          "peak_rss_bytes": 872660992,
+          "records_read": 1000,
+          "signal": null,
+          "stderr": "",
+          "valid_lemmas": 1000
+        },
+        {
+          "duration_ms": 3515.47,
+          "exit_code": 0,
+          "max_records": 5000,
+          "parser_mode": "builder_selected",
+          "peak_hwm_bytes": 880697344,
+          "peak_rss_bytes": 880697344,
+          "records_read": 5000,
+          "signal": null,
+          "stderr": "",
+          "valid_lemmas": 5000
+        }
+      ],
+      "source_file": null
+    },
+    {
+      "bounded": true,
+      "conclusion": "Bounded samples completed. This report does not prove that a full production build fits in memory.",
+      "generated_at": "2026-12-03T00:44:25.573Z",
+      "input_root": "associativvordes/frequency lists",
+      "language": "en",
+      "limits": [
+        1000,
+        5000
+      ],
+      "samples": [
+        {
+          "duration_ms": 3890.9,
+          "exit_code": 0,
+          "max_records": 1000,
+          "parser_mode": "builder_selected",
+          "peak_hwm_bytes": 887062528,
+          "peak_rss_bytes": 887062528,
+          "records_read": 1000,
+          "signal": null,
+          "stderr": "",
+          "valid_lemmas": 1000
+        },
+        {
+          "duration_ms": 3779.1,
+          "exit_code": 0,
+          "max_records": 5000,
+          "parser_mode": "builder_selected",
+          "peak_hwm_bytes": 861016064,
+          "peak_rss_bytes": 861016064,
+          "records_read": 5000,
+          "signal": null,
+          "stderr": "",
+          "valid_lemmas": 5000
+        }
+      ],
+      "source_file": null
+    },
+    {
+      "bounded": true,
+      "conclusion": "Bounded samples completed. This report does not prove that a full production build fits in memory.",
+      "generated_at": "2026-12-03T00:44:32.915Z",
+      "input_root": "associativvordes/frequency lists",
+      "language": "es",
+      "limits": [
+        1000,
+        5000
+      ],
+      "samples": [
+        {
+          "duration_ms": 3747.45,
+          "exit_code": 0,
+          "max_records": 1000,
+          "parser_mode": "builder_selected",
+          "peak_hwm_bytes": 810823680,
+          "peak_rss_bytes": 810823680,
+          "records_read": 1000,
+          "signal": null,
+          "stderr": "",
+          "valid_lemmas": 1000
+        },
+        {
+          "duration_ms": 3526.77,
+          "exit_code": 0,
+          "max_records": 5000,
+          "parser_mode": "builder_selected",
+          "peak_hwm_bytes": 816467968,
+          "peak_rss_bytes": 815616000,
+          "records_read": 5000,
+          "signal": null,
+          "stderr": "",
+          "valid_lemmas": 5000
+        }
+      ],
+      "source_file": null
+    },
+    {
+      "bounded": true,
+      "conclusion": "Bounded samples completed. This report does not prove that a full production build fits in memory.",
+      "generated_at": "2026-12-03T00:44:38.107Z",
+      "input_root": "associativvordes/frequency lists",
+      "language": "fr",
+      "limits": [
+        1000,
+        5000
+      ],
+      "samples": [
+        {
+          "duration_ms": 2678.29,
+          "exit_code": 0,
+          "max_records": 1000,
+          "parser_mode": "builder_selected",
+          "peak_hwm_bytes": 561131520,
+          "peak_rss_bytes": 561131520,
+          "records_read": 1000,
+          "signal": null,
+          "stderr": "",
+          "valid_lemmas": 1000
+        },
+        {
+          "duration_ms": 2441.99,
+          "exit_code": 0,
+          "max_records": 5000,
+          "parser_mode": "builder_selected",
+          "peak_hwm_bytes": 617840640,
+          "peak_rss_bytes": 617840640,
+          "records_read": 5000,
+          "signal": null,
+          "stderr": "",
+          "valid_lemmas": 5000
+        }
+      ],
+      "source_file": null
+    },
+    {
+      "bounded": true,
+      "conclusion": "Bounded samples completed. This report does not prove that a full production build fits in memory.",
+      "generated_at": "2026-12-03T00:44:42.153Z",
+      "input_root": "associativvordes/frequency lists",
+      "language": "it",
+      "limits": [
+        1000,
+        5000
+      ],
+      "samples": [
+        {
+          "duration_ms": 1989.44,
+          "exit_code": 0,
+          "max_records": 1000,
+          "parser_mode": "builder_selected",
+          "peak_hwm_bytes": 493555712,
+          "peak_rss_bytes": 492982272,
+          "records_read": 1000,
+          "signal": null,
+          "stderr": "",
+          "valid_lemmas": 1000
+        },
+        {
+          "duration_ms": 1993.64,
+          "exit_code": 0,
+          "max_records": 5000,
+          "parser_mode": "builder_selected",
+          "peak_hwm_bytes": 568299520,
+          "peak_rss_bytes": 566775808,
+          "records_read": 5000,
+          "signal": null,
+          "stderr": "",
+          "valid_lemmas": 5000
+        }
+      ],
+      "source_file": null
+    },
+    {
+      "bounded": true,
+      "conclusion": "Bounded samples completed. This report does not prove that a full production build fits in memory.",
+      "generated_at": "2026-12-03T00:44:47.472Z",
+      "input_root": "associativvordes/frequency lists",
+      "language": "ru",
+      "limits": [
+        1000,
+        5000
+      ],
+      "samples": [
+        {
+          "duration_ms": 2746.31,
+          "exit_code": 0,
+          "max_records": 1000,
+          "parser_mode": "builder_selected",
+          "peak_hwm_bytes": 614064128,
+          "peak_rss_bytes": 613654528,
+          "records_read": 1000,
+          "signal": null,
+          "stderr": "",
+          "valid_lemmas": 1000
+        },
+        {
+          "duration_ms": 2502.62,
+          "exit_code": 0,
+          "max_records": 5000,
+          "parser_mode": "builder_selected",
+          "peak_hwm_bytes": 616402944,
+          "peak_rss_bytes": 614236160,
+          "records_read": 5000,
+          "signal": null,
+          "stderr": "",
+          "valid_lemmas": 5000
+        }
+      ],
+      "source_file": null
+    }
+  ],
+  "samples_verified": 12,
+  "scope_with_language_quotas": {
+    "de": [
+      1000,
+      5000
+    ],
+    "en": [
+      1000,
+      5000
+    ],
+    "es": [
+      1000,
+      5000
+    ],
+    "fr": [
+      1000,
+      5000
+    ],
+    "it": [
+      1000,
+      5000
+    ],
+    "ru": [
+      1000,
+      5000
+    ]
+  },
+  "stage643_pool_certified": false
+}

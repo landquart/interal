@@ -15,6 +15,19 @@ from review_frequency_model_frontier import recalc
 from recover_dlex_tagged_lemma_frequency import SID
 
 FR={
+ "12696":("vocal","ADJ","ADJ","Use the ordinary adjective about the voice, excluding the separate lexical noun or music acronym."),
+ "148":("monoculaire","ADJ","ADJ","The exact ordinary adjective about one eye, not a nominalized device label."),
+ "149":("oculaire","ADJ","ADJ","The exact adjective about the eye; instrumental and optical noun uses are separate."),
+ "3359":("curieux","ADJ","ADJ","The curious/strange senses are one adjective; nominalized uses are not imported."),
+ "4230":("final","ADJ","ADJ","The ordinary adjective; the noun for a final or finale is not charged to it."),
+ "684":("audience","NOUN","NOM","The whole common noun, without attributing the total to a single court or public-audience sense."),
+ "688":("auditeur","NOUN","NOM","The reviewed common agent noun; ordinary listening and specialized roles are preserved as senses."),
+ "7948":("naturel","ADJ","ADJ","The common adjective rather than substantivized noun usages."),
+ "7949":("nature","NOUN","NOM","The common noun in the exact reconciled book stratum. The unreconciled other corpus is not imported."),
+ "7961":("naturaliste","NOUN","NOM","The noun for the person; independently tagged adjectival uses are not imported."),
+ "923":("immortel","ADJ","ADJ","The ordinary adjective, excluding separate nominal designations."),
+ "925":("mortel","ADJ","ADJ","The ordinary adjective, not the nominalized human being."),
+ "9568":("pugnace","ADJ","ADJ","The ordinary adjective, without transferring independent spellings."),
  "10227":("santé","NOUN","NOM","One ordinary noun; exact lowercase scope rather than a proper name."),
  "11718":("temporaire","ADJ","ADJ","The adjective is separate from noun uses in the tagged source."),
  "11722":("temporairement","ADV","ADV","The single ordinary manner adverb derives from temporaire; no unrelated adverb head."),
@@ -26,6 +39,9 @@ FR={
  "9573":("pugnacité","NOUN","NOM","The whole ordinary noun, not only its physical-combat or figurative reading."),
 }
 ES={
+ "10234":("sanitario","AJ","The ordinary adjective relating to health, with independently tagged nouns outside this scope."),
+ "12386":("valor","N","The ordinary common noun; worth, intensity and bravery are related dictionary senses."),
+ "703":("auditor","N","The ordinary agent noun, keeping its institutional and registration senses together."),
  "10233":("sanidad","N","The ordinary noun from sanitas, with its meanings left inside the lexical article."),
  "695":("audición","N","The action, faculty or auditory occurrence of hearing in one ordinary noun."),
  "704":("auditoría","N","The noun of audit and the institutional uses documented under that head."),
@@ -35,6 +51,7 @@ ES={
  "12391":("valorizar","V","The ordinary verb with variants of financial and figurative usage."),
 }
 DE={
+ "7934":("natürlich","natuerlich","adj","The checked adjectival token stratum. Do not equate the tagged adjective bounds with the entire discourse-adverb frequency."),
  "10224":("Sanität","Sanitaet","noun","Common noun in its separately tagged spelling."),
  "11712":("temporär","temporaer","adj","The temporary adjective in the independently verified tagged bin."),
  "674":("Audienz","Audienz","noun","An exact common noun, not an unrelated personal or place name."),
@@ -62,25 +79,28 @@ def run(work,base,repo):
                 raise ValueError("new corpus frequency lookup without same exact lexical scope")
             if l in {"fr","es"}:
                 p=v[1];q=shared[l,i]
-                marked=q["raw_pos_locators"]
-                if q["source_status"]!="pos_rows_add_no_distinction_to_spelling_aggregate" or q["target_pos"]!=p or len(marked)!=1:
-                    raise ValueError("cross-lexeme tagged allocation does not reconcile exactly")
-                numeric=float(q["approved_aggregate_ipm"])
-                if abs(float(marked[0][-1])-numeric)>5.01e-7:raise ValueError("printed stratum IPM differs")
-                exact={q["approved_source_id"]:(numeric,marked)}
+                marked=q["raw_pos_locators"];exact={}
+                if q["source_status"] in {"pos_rows_add_no_distinction_to_spelling_aggregate","narrower_pos_stratum_without_lexeme_identity"}:
+                    if q["target_pos"]!=p or len(marked)!=1:
+                        raise ValueError("cross-lexeme tagged allocation does not reconcile exactly")
+                    numeric=float(q["approved_aggregate_ipm"]) if q["measured_stratum_ipm"] is None else float(q["measured_stratum_ipm"])
+                    if abs(float(marked[0][-1])-numeric)>5.01e-7:raise ValueError("printed stratum IPM differs")
+                    exact[q["approved_source_id"]]=(numeric,marked,True)
                 if l=="fr":
                     b=books[i]
-                    if b["status"]!="reconciled_book_lemma_pos_aggregate" or b["lemma"]!=w or b["pos"]!=v[2]:raise ValueError("different exact book stratum")
-                    exact[b["book_source"]]=(float(b["pos_candidate_ipm"]),b["original_rows"])
+                    if b["status"] not in {"reconciled_book_lemma_pos_aggregate","narrower_book_pos_stratum"} or b["lemma"]!=w or b["pos"]!=v[2]:
+                        raise ValueError("different exact book stratum")
+                    exact[b["book_source"]]=(float(b["pos_candidate_ipm"]),[x for x in b["original_rows"] if x[1]==v[2]],True)
                     primary="https://www.cnrtl.fr/definition/"+quote(w) 
                     if i=="929":primary="https://www.dictionnaire-academie.fr/article/A9I0275"
+                    if i=="923":primary="https://www.dictionnaire-academie.fr/article/A9I0276"
                     if i=="3157":primary="https://www.cnrtl.fr/definition/cr%C3%A9dible"
                 else:primary="https://dle.rae.es/"+quote(w)
             else:
                 q=german[i]
-                if q["requested_pos"]!=v[2] or q["condition"]!="verified_exact_case_lemma_all_counts_in_requested_pos":
+                if q["requested_pos"]!=v[2] or q["condition"] not in {"verified_exact_case_lemma_all_counts_in_requested_pos","verified_exact_case_with_narrower_requested_pos"}:
                     raise ValueError("dlex historical exact POS scope differs")
-                exact={SID:(float(q["raw_selected_pos_ipm"]),q["source_locators"])}
+                exact={SID:(float(q["raw_selected_pos_ipm"]),q["source_locators"],q["condition"]=="verified_exact_case_lemma_all_counts_in_requested_pos")}
                 primary="https://www.duden.de/rechtschreibung/"+v[1]
             with sql(base) as db:
                 a=db.execute("SELECT payload FROM spelling_frequency WHERE mode='exact' AND language=? AND word=?",(l,w)).fetchone()
@@ -90,11 +110,12 @@ def run(work,base,repo):
                 source=y["source"];alternate=any(z["match"]!="exact" for z in y["hits"])
                 lo=0;hi=y["upper_IPM"] if not alternate else None
                 if source in exact:
-                    lo,loc=exact[source]
+                    lo,loc,complete=exact[source]
                     paid=[z for z in y["hits"] if z["spelling"].casefold()==w.casefold()]
                     if not paid or max(z["ipm"] for z in paid)+1.01e-6<lo:
                         raise ValueError(f"{source} raw positive cannot be mapped into approved spelling scope {w}")
-                    hi=lo if not alternate or l=="de" else None
+                    hi=lo if complete and (not alternate or l=="de") else hi
+                    if hi is not None and hi<lo:raise ValueError("calibrated interval excludes its relative evidence itself")
                     methods[source]+=1
                 obs.append(dict(source=source,ipm=[lo,hi]))
             score,IPM=recalc(obs,cfg)

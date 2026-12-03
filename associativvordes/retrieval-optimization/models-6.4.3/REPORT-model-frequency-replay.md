@@ -273,3 +273,38 @@ groups. The comparative screen excludes 29 scope/model pairings from observed
 competition (formerly nine) without deleting their membership or changing
 their original spelling totals. No globally complete model inventory has yet
 been certified.
+
+### Exact lexical intervals, full-source candidate pilot and bounded builder audit
+
+Seventeen more reviewed lexical profiles use original typed source evidence.
+French adjective profiles (e.g. `final`, `curieux`, `mortel`) never inherit
+the frequency of the homographic noun. The German `natürlich` adjective
+receives its original attested contribution without treating the rest of the
+discourse-adverb usage as counted for the selected scope. French `nature`
+uses the book stratum only; the unreconciled wiki amount is not transferred.
+There are 54 exact scoped intervals in total (55 actual source-profile lanes
+verified against the independent Decimal arithmetic) and 29 models with a
+supported positive lower bound. Sixty-four scope/model pairings are already
+dominated in the current archive screen. This does not imply complete pools.
+
+The French `sanitas` test scans all 7,497,189 rows of one original pinned
+edition, supplementing 4,402 saved search words. 119 exact article heads
+contain a target ancestry term and 124 entries were reviewed as candidate
+scopes. An etymological translation of `santé` is not a derivative, and
+unrelated initialisms are not promoted. In the observed confirmed subpool,
+the `santé` lower F bound (47.24) exceeds the `sanitaire` upper bound (37.65).
+The word-family history is documented in the Académie articles for
+[santé](https://www.dictionnaire-academie.fr/article/A9S0401) and
+[sanitaire](https://www.dictionnaire-academie.fr/article/A9S0379).
+`sanité` and `sanitariser` still have unresolved admissible-frequency
+lanes, and the pilot does not certify a complete global candidate horizon.
+
+The [original publisher subtitle dumps](https://github.com/hermitdave/FrequencyWords/tree/525f9b560de45753a5ea01069454e72e9aa541c6/content)
+for all nine subtitle sources were recovered. 5,824,172 of 6,332,150 approved
+spelling values reproduce a literal original surface count at six decimals
+under the strongest candidate divisors used in the replay. These are
+diagnostics, not a substitute lemmatizer or a lexical-sense count.
+
+A no-write dry-run of the stable candidate builder also passed 12 small
+samples (1,000 and 5,000 items for each of six languages). This is a bounded
+technical audit only, not a full-scale experimental or production build.
