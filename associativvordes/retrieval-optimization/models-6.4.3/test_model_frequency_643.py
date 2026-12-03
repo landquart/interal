@@ -1163,5 +1163,36 @@ class ModelProof(unittest.TestCase):
         q=json.loads((HERE/"bnc-original-supplementary-gcide-floors-receipt.json").read_text())
         self.assertEqual(q["later_English_lexeme_positive_doc_floors"],3)
 
+    def test_Lexique_literal_printed_bound_does_not_impute_missing_rows(self):
+        from bind_original_french_book_spelling_caps import literal_cap
+        self.assertIsNone(literal_cap("inconnu",[])[0])
+        self.assertIsNone(literal_cap("imprimé",[(1,"imprimé","ADJ","0.00","0.07")])[0])
+        self.assertEqual(literal_cap("imprimé",[(1,"imprimé","ADJ","0.00","0.00")])[0],0.01)
+        name="french-original-book-observed-spelling-caps"
+        rec=json.loads((HERE/(name+"-receipt.json")).read_text())
+        raw=gzip.decompress((HERE/(name+".jsonl.gz")).read_bytes())
+        self.assertEqual(sha256(raw).hexdigest(),rec["output_sha256"])
+        self.assertEqual((rec["original_lines"],rec["minimum_nonzero_printed_book_lemma_IPM"]),(142694,"0.07"))
+        self.assertEqual((rec["counts"]["exact_original_book_cap"],rec["counts"]["additional_observed_challenger_strictly_noncompetitive"]),(39,18))
+        a=next(q for q in map(json.loads,raw.splitlines()) if q["word"]=="émotionnellement")
+        self.assertLess(a["upper_F_after_book_witness"],a["current_approved_model_floor"])
+        self.assertTrue(a["no_fabricated_zero_for_omission"] and a["no_membership_granted"])
+        rank=json.loads((HERE/"cross-source-model-frontier-ranking-receipt.json").read_text())
+        self.assertEqual(rank["original_french_book_literal_caps_consumed"],39)
+        self.assertEqual(rank["globally_picked_representatives"],0)
+
+    def test_counterfactual_only_prioritizes_unresolved_source_collection(self):
+        name="stage643-frequency-evidence-target-plan"
+        q=json.loads((HERE/(name+"-receipt.json")).read_text())
+        b=gzip.decompress((HERE/(name+".jsonl.gz")).read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),q["output_sha256"])
+        self.assertEqual(q["observed_open_challenger_questions"],624)
+        self.assertEqual(q["categories_of_unresolved_questions"]["working_observed_group_single_category_suffices"],117)
+        self.assertTrue(all(r["unknown_ipm_not_imputed"] and not r["new_model_or_membership_assigned"]
+                            for r in map(json.loads,b.splitlines())))
+        p=json.loads((HERE/"wacky-outside-exact-original-spelling-census-receipt.json").read_text())
+        self.assertEqual(sum(x["numbers"]["positive_original_raw_lemma_record"] for x in p["covered_language_cases"].values()),146)
+        self.assertTrue(p["exact_bucket_frequency_never_a_whole_lexical_assignment"])
+
 if __name__=="__main__":
     unittest.main()

@@ -25,12 +25,30 @@ def run(work):
     sh=get(work,"es-documented-competitive-horizons-receipt.json")
     extra=read(work,"es-documented-competitive-horizons.jsonl.gz",sh["output_sha256"])
     literal=get(work,"es-valorar-new-competitor-proof.json")
-    outside=defaultdict(lambda:defaultdict(list))
+    outside=defaultdict(lambda:defaultdict(list)); fr_book_caps={}
+    fr_cap_name="french-original-book-observed-spelling-caps"
+    if (work/(fr_cap_name+"-receipt.json")).exists():
+        br=get(work,fr_cap_name+"-receipt.json")
+        # A checkpoint taken while a new search is running never transfers
+        # older caps silently to new observations.
+        if br["linked_candidate_spelling_scope_sha256"]==outside_r["output_sha256"]:
+            for cap in read(work,fr_cap_name+".jsonl.gz",br["output_sha256"]):
+                k=(cap["model"],cap["word"],cap["POS"])
+                if k in fr_book_caps or not cap["no_membership_granted"]:raise ValueError("invalid source cap")
+                fr_book_caps[k]=cap
     for row in b:
         w=norm(row["word"])
+        cap=fr_book_caps.get((row["model"],row["word"],row["pos"]))
+        bound=row["bounded_F"]
+        receipt=dict(route=row["saved_routes"],report="spelling ceiling; membership not awarded")
+        if cap is not None:
+            if (cap["original_spelling_only_upper_F"],cap["current_approved_model_floor"])!=(bound[1],row["model_floor"]) or cap["upper_F_after_book_witness"]>bound[1]:
+                raise ValueError("wrong original or locus-specific spelling ceiling")
+            bound=[0,cap["upper_F_after_book_witness"]]
+            receipt["literal_Lexique383_book_lemma_IPM_upper"]=cap["upper_book_IPM"]
+            receipt["literal_book_edition"]=cap["original_source_documentation"]
         outside[row["model"]][w].append(dict(lane="checked_reverse_search",word=row["word"],POS=row["pos"],
-            bound=row["bounded_F"],recorded=dict(route=row["saved_routes"],report="spelling ceiling; membership not awarded"),
-            proof_scope="spelling_only_not_lexical_identity"))
+            bound=bound,recorded=receipt,proof_scope="spelling_only_not_lexical_identity"))
     key="stage643:model:val:es:latin-pivot:ualor"
     if literal["new_normative_membership_awarded"] or literal["observing_complete_indices"] or literal["word"]!="valorar":
         raise ValueError("outsider diagnostic must not revise eligibility")
@@ -167,6 +185,8 @@ def run(work):
                    untriaged_potentially_competitive_outside_spellings=sorted(set(ru_surface[k])),
                    working_ranking_status=state,global_candidate_inventory_closed=False,final_representative=None))
     r=dict(models_screened=len(output),state_counts=dict(n),globally_picked_representatives=0,
+        original_french_book_literal_caps_consumed=len(fr_book_caps),
+        original_french_book_newly_noncompetitive_spelling_scope_routes=sum(bool(x["strictly_clear_observed_scope"]) for x in fr_book_caps.values()),
         production_changed=False,audit_scope="known archival + captured reverse + explicitly adjudicated outside candidates only",
         output_sha256=dump(work/"cross-source-model-frontier-ranking.jsonl.gz",output))
     (work/"cross-source-model-frontier-ranking-receipt.json").write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")

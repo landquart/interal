@@ -1355,3 +1355,33 @@ gate leaves 3,144 groups first missing a documentary formative
 chain, 72 first missing scoped frequency, 982 without an admitted
 reading and 7 empty. The 157 groups with documented current
 archived members remain open beyond that bounded archive.
+
+### The original books source distinguishes omitted printed rows from missing evidence
+
+A monotonic sensitivity calculation identifies 624 observed
+frequency-comparison questions. In 117 of them, sufficient new
+information from one specific category alone can establish
+noncompetition; the reported cap is a proof target, not an imputed
+frequency. The remaining search is still an open frontier.
+
+Reading all 142,694 rows of the pinned Lexique 3.83 edition
+recovered original literal book-lemma witnesses for 39 previously
+unbounded spelling-scope routes. In the source these are decimal
+0.00 rows, not missing entries. The approved check uses the more
+permissive 0.01 upper bound per distinct visible spelling and POS,
+does not change the approved lists and does not make a sense-level
+frequency claim. Eighteen observed outside challenger routes now
+fall strictly below a known model floor, bringing the frozen
+spelling-route measure from 234 to 252. For example, the source
+caps *émotionnellement* below the already documented lexical
+floor for *émotion*. Cases lacking an exact original row remain open.
+
+The original three French/Italian historical subtitle lookup
+intermediates were also reproduced exactly over every current
+outside spelling candidate in those languages. Non-observation
+there was not used as a numeric zero. All 5,182,078 French and
+4,724,603 Italian original WaCky lemma rows were audited separately
+(119,651 and 115,937 original approved count controls, respectively).
+146 of 177 currently unsupported exact spelling heads have positive
+raw records; the data and exact locus are retained for subsequent
+lemma-alias and case review, not treated as POS or sense evidence.

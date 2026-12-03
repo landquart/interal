@@ -72,6 +72,9 @@ def run(w,repo):
     e53=q("english-gcide-supplementary-first-models-receipt.json")
     b53=q("bnc-original-supplementary-gcide-floors-receipt.json")
     e53roles=q("english-gcide-donor-role-audit-receipt.json")
+    fb54=q("french-original-book-observed-spelling-caps-receipt.json")
+    wb54=q("wacky-outside-exact-original-spelling-census-receipt.json")
+    q54=q("stage643-frequency-evidence-target-plan-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
     old=json.loads((repo/"audit/associative-index-stage-5.5/final-receipt.json").read_text())
@@ -157,7 +160,11 @@ def run(w,repo):
      "all_direct_and_recursive_documentary_word_routes":gx["all_explicit_discovery_routes"],
      "native_or_classical_graph_only_routes":gx["discovery_by_gate"]["only_in_recursive_or_classical_alias_scan"],
      "all_observed_outside_candidate_routes_with_spelling_bound":gx_f["outside_archival_candidate_rows"],
-     "outside_routes_proven_noncompetitive_for_current_model_floor":gx_f["strict_noncompetitive_leads"],
+     "outside_routes_proven_noncompetitive_for_current_model_floor":gx_f["strict_noncompetitive_leads"]+f["original_french_book_newly_noncompetitive_spelling_scope_routes"],
+     "outside_French_literal_original_book_caps":fb54["counts"]["exact_original_book_cap"],
+     "outside_French_original_book_additional_strict_bounds":f["original_french_book_newly_noncompetitive_spelling_scope_routes"],
+     "outside_French_and_Italian_unbound_WaC_raw_positive_heads":sum(v["numbers"]["positive_original_raw_lemma_record"] for v in wb54["covered_language_cases"].values()),
+     "outside_frequency_questions_resolvable_after_one_source_category":q54["categories_of_unresolved_questions"]["working_observed_group_single_category_suffices"],
      "production_changed":False,"globally_certified_representatives":audit["globally_certified_representatives"],
      "formal_acceptance":{
        "archive_retention":audit["scope_retention_audit"],
