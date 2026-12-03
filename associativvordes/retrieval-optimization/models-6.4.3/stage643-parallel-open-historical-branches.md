@@ -19,3 +19,15 @@ Both sausage readings are documented loans from the Italian plural. The [America
 ## English navy, locomotive, and locomotion
 
 The exact naval force sense is a French loan through *navie*, but Oxford's *navia* route and the Merriam-Webster *navigia* route select distinct early formations. Hold that choice. For the rail vehicle, the noun is an English shortening of *locomotive engine*; do not treat it as a new prefix. For both words in the movement/place family the element is the ablative *locō* of the noun *locus*, not the verb *locāre*. The recorded French noun *locomotion* postdates attested English use in Thomas Browne (1646), so do not adopt the proposed French-noun route. Precise intermediary and final first formation remain open.
+
+## Owner ruling: Spanish actuar stays in ag
+
+The owner explicitly retained the admitted Spanish acting/behaving reading in the ag family. There is no new family member to insert: the archive scope 1623 was already retained. This ruling does not choose between the historical nominal and participial variants of Latin *actus* and does not authorize either as the earliest experimental model. Preserve the existing member and continue to hold the exact first formation and frequency.
+
+## Division of review for merc
+
+The owner offered to annotate a separate set while work proceeds in parallel. The four noun readings meaning a hired fighter (7071, 7089, 7099, 7109) were sent in chat. Hold the merc family aside while the owner reviews this branch. Their ruling will be recorded separately from documentary first-model and frequency evidence.
+
+### Owner ruling: four merc hired-fighter nouns retained
+
+The owner selected inclusion for all four exact noun readings: English mercenary 7071, French mercenaire 7089, Spanish mercenario 7099 and Italian mercenario 7109. All four were already admitted as exact archival scopes. Do not convert this ruling into a confirmed path between mercēs and merx, choose a first model, assign frequency, or admit any additional readings (e.g. the adjective 'mercenary'/'self-interested').

@@ -480,6 +480,7 @@ def run(work,base,member):
           ("parallel-sign-ag-assign-activar-readings.jsonl.gz","parallel-sign-ag-assign-activar-readings-receipt.json"),
           ("parallel-sal-curr-exact-readings.jsonl.gz","parallel-sal-curr-exact-readings-receipt.json"),
           ("parallel-curr-fac-discursus-perfectus.jsonl.gz","parallel-curr-fac-discursus-perfectus-receipt.json"),
+          ("parallel-pon-conjecture-readings.jsonl.gz","parallel-pon-conjecture-readings-receipt.json"),
           ("anglo-norman-falconry-exact-branches.jsonl.gz","anglo-norman-falconry-exact-branches-receipt.json"),
           ("anglo-norman-vesture-exact-neutral-branches.jsonl.gz","anglo-norman-vesture-exact-neutral-branches-receipt.json"),
           ("gaffiot1934-exact-recipient-branches.jsonl.gz","gaffiot1934-exact-recipient-branches-receipt.json"),
