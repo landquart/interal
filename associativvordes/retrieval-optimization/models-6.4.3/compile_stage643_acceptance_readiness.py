@@ -24,6 +24,7 @@ def run(w,repo):
     pfeifer=q("pfeifer-exact-head-priority-articles-receipt.json")
     pfeifer_proof=q("german-pfeifer-priority-prefix-proofs-receipt.json")
     pfeifer_suffix=q("german-pfeifer-priority-suffix-proofs-receipt.json")
+    canonical=q("reconciled-documentary-model-keys-receipt.json")
     h=q("hermit-lookup-final-filter-provenance-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
@@ -64,6 +65,7 @@ def run(w,repo):
      "german_other_historical_prefix_scopes":de_prefix["documented_scopes"],
      "pfeifer_unbound_archive_loci_screened":pfeifer["german_scope_inventory"]["unbound_exact_article_scopes"],
      "pfeifer_verified_priority_derivatives":pfeifer_proof["scopes"]+pfeifer_suffix["scoped_formations"],
+     "previously_orphaned_model_keys_restored":canonical["reconciled_model_scope_keys"],
      "new_spanish_historical_nutritivo_scope":es_hist["proven_scopes"],
      "production_changed":False,"globally_certified_representatives":audit["globally_certified_representatives"],
      "formal_acceptance":{

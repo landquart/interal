@@ -864,3 +864,17 @@ formation; *-lich* is not the first meaningful component. The adjective
 Latin *alternus* formation, despite separate current corpus bins.
 *Nation*'s historical nominal formation is not merged with the
 *nativus* branch merely because *national* has the familiar spelling.
+
+
+### Stage binding omission found and fixed
+
+Nine earlier records with reviewed first-formative evidence had no
+canonical key. The model competition join therefore skipped the entries
+even where their corpus frequency was already verified. The scoped
+reconciliation returns eight of those entries to experimental competition
+with explicit model keys and the earlier authority unchanged. This
+includes *incertain*, *soliste*, and *nombreux*, without recalculating or
+reallocating their original frequency data. The exact *serveur* reading
+has documentary evidence but lacks compatible accepted membership;
+it is neither reinstated nor counted for ranking. Missing keys now
+emit an explicit blocker rather than a silently skipped comparison.

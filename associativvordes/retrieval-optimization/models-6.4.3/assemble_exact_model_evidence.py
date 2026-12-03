@@ -110,7 +110,8 @@ def run(work,base,member):
           ("german-historical-prefix-lanes.jsonl.gz","german-historical-prefix-lanes-receipt.json"),
           ("spanish-nutritivo-documentary-lane.jsonl.gz","spanish-nutritivo-documentary-lane-receipt.json"),
           ("german-pfeifer-priority-prefix-proofs.jsonl.gz","german-pfeifer-priority-prefix-proofs-receipt.json"),
-          ("german-pfeifer-priority-suffix-proofs.jsonl.gz","german-pfeifer-priority-suffix-proofs-receipt.json")):
+          ("german-pfeifer-priority-suffix-proofs.jsonl.gz","german-pfeifer-priority-suffix-proofs-receipt.json"),
+          ("reconciled-documentary-model-keys.jsonl.gz","reconciled-documentary-model-keys-receipt.json")):
         historic_raw=gzip.decompress((work/historic_name).read_bytes())
         historic_receipt=json.loads((work/historic_receipt_name).read_text())
         if sha256(historic_raw).hexdigest()!=historic_receipt["output_sha256"]:
@@ -189,6 +190,7 @@ def run(work,base,member):
         elif state=="no_working_admissibility_claim":blockers.append("no_confirmed_exact_membership")
         if a["role"]=="base":blockers.append("base_is_not_a_derivative")
         elif not components:blockers.append("first_significant_component_unresolved")
+        elif not ids:blockers.append("documented_component_without_canonical_model_key")
         if len(components)>1 or len(ids)>1:blockers.append("discordant_documentary_interpretations")
         if exactF is None:blockers.append("no_verified_lexeme_frequency_interval")
         if a["role"]!="base" and len(components)==1 and len(ids)==1:

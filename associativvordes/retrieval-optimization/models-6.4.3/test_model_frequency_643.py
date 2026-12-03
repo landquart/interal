@@ -216,8 +216,8 @@ class ModelProof(unittest.TestCase):
         r=json.loads((HERE/"model-frequency-frontier-priorities-receipt.json").read_text())
         raw=gzip.decompress((HERE/"model-frequency-frontier-priorities.jsonl.gz").read_bytes())
         self.assertEqual(sha256(raw).hexdigest(),r["output_sha256"])
-        self.assertEqual(r["documentary_model_keys_examined"],140)
-        self.assertEqual(r["positive_floor_groups"],93)
+        self.assertEqual(r["documentary_model_keys_examined"],148)
+        self.assertEqual(r["positive_floor_groups"],96)
         self.assertGreaterEqual(r["bounded_out_scope_model_pairs"],151)
         self.assertTrue(all(x["final_representative"] is None for x in map(json.loads,raw.splitlines())))
 
@@ -455,7 +455,7 @@ class ModelProof(unittest.TestCase):
         a=json.loads((HERE/"cross-source-model-frontier-ranking-receipt.json").read_text())
         b=gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes())
         self.assertEqual(sha256(b).hexdigest(),a["output_sha256"])
-        self.assertEqual(a["models_screened"],140)
+        self.assertEqual(a["models_screened"],148)
         self.assertNotIn("archive_unique_external_competitor_open",a["state_counts"])
         self.assertEqual(a["state_counts"]["archive_unique_finite_outside_clear_global_inventory_open"],4)
         p={x["model"]:x for x in map(json.loads,b.splitlines())}
@@ -716,6 +716,21 @@ class ModelProof(unittest.TestCase):
         self.assertEqual(q["alternativ"]["stable_model"],q["Alternative"]["stable_model"])
         self.assertEqual(q["national"]["first_component"],"-tio")
         self.assertTrue(all(not r["normative_membership_changed"] and not r["model_pool_closed"] for r in q.values()))
+
+    def test_documented_component_never_silently_skips_model_join(self):
+        r=json.loads((HERE/"reconciled-documentary-model-keys-receipt.json").read_text())
+        b=gzip.decompress((HERE/"reconciled-documentary-model-keys.jsonl.gz").read_bytes())
+        self.assertEqual(sha256(b).hexdigest(),r["output_sha256"])
+        self.assertEqual((r["baseline_documentary_component_only_scopes"],r["reconciled_model_scope_keys"]),(9,8))
+        rows={x["scope"]:x for x in map(json.loads,gzip.decompress((HERE/"integrated-reviewed-bindings.jsonl.gz").read_bytes()).splitlines())}
+        for q in map(json.loads,b.splitlines()):
+            self.assertEqual(rows[q["archive_id"]]["documented_model"],q["stable_model"])
+            self.assertEqual(rows[q["archive_id"]]["authority"],q["prior_authority_preserved"])
+            self.assertFalse(q["source_frequency_changed"])
+        held=rows["et11:membership:10603"]
+        self.assertIsNone(held["documented_model"])
+        self.assertIn("documented_component_without_canonical_model_key",held["blockers"])
+        self.assertIn("no_confirmed_exact_membership",held["blockers"])
 
     def test_approved_morphological_search_does_not_merge_gloss_or_analogy(self):
         r=json.loads((HERE/"auditio-approved-morphology-horizon-receipt.json").read_text())
