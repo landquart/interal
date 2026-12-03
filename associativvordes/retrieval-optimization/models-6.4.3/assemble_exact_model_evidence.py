@@ -468,6 +468,7 @@ def run(work,base,member):
           ("scriptum-shared-nominal-branches.jsonl.gz","scriptum-shared-nominal-branches-receipt.json"),
           ("english-exact-pay-present-inheritance.jsonl.gz","english-exact-pay-present-inheritance-receipt.json"),
           ("corporo-interruptus-solitas-exact-readings.jsonl.gz","corporo-interruptus-solitas-exact-readings-receipt.json"),
+          ("facilis-magnificus-donum-romance-recipients.jsonl.gz","facilis-magnificus-donum-romance-recipients-receipt.json"),
           ("anglo-norman-falconry-exact-branches.jsonl.gz","anglo-norman-falconry-exact-branches-receipt.json"),
           ("anglo-norman-vesture-exact-neutral-branches.jsonl.gz","anglo-norman-vesture-exact-neutral-branches-receipt.json"),
           ("gaffiot1934-exact-recipient-branches.jsonl.gz","gaffiot1934-exact-recipient-branches-receipt.json"),

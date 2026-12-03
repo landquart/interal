@@ -11,6 +11,11 @@ B=../interal641/snapshot/base.sqlite
 M=../interal642/experimental-evidence.sqlite
 ED=../interal641/kaikki
 L=../review-inputs/stage641-native-sources/lewis-short.xml
+# Check explicitly opted-in optional source folders before rewriting receipts.
+if [[ -n "${INTERAL643_SIGNED_STAGE11_ARCHIVE:-}" && ! -r "$INTERAL643_SIGNED_STAGE11_ARCHIVE" ]]; then
+    echo "Missing signed stage 1.1 archive: $INTERAL643_SIGNED_STAGE11_ARCHIVE" >&2
+    exit 66
+fi
 A="${INTERAL643_VERIFIED_ADJACENCY_CACHE:-${TMPDIR:-/tmp}/interal643-adjacency-cache}"
 C="${INTERAL643_PINNED_FREQUENCY_SPELLING_CACHE:-${TMPDIR:-/tmp}/interal643-frequency-spelling-cache}"
 D=$(mktemp -d "$ROOT/../.refresh-direct.XXXXXX")

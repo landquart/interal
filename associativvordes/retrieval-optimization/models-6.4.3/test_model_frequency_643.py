@@ -2752,11 +2752,18 @@ class ModelProof(unittest.TestCase):
         b=gzip.decompress((HERE/(n+".jsonl.gz")).read_bytes())
         self.assertEqual(sha256(b).hexdigest(),r["output_sha256"])
         p={q["word"]:q for q in map(json.loads,b.splitlines())}
-        self.assertEqual(len(p),9)
+        prior={"informarla","informarle","informarli","informarlo","informarvi",
+               "rifletterci","riflettermi","rifletterti","riflettervi"}
+        donare={"donargli","donarla","donarle","donarlo","donarmi","donarne"}
+        self.assertTrue(prior | donare <= p.keys())
+        self.assertEqual({p[w]["exact_base_verb"] for w in donare},{"donare"})
+        self.assertEqual({p[w]["model"] for w in donare},{"stage643:model:da:it:latin-pivot:donum"})
+        self.assertTrue(all(p[w]["POS"]=="verb" and p[w]["native_form_loci"] for w in donare))
+        self.assertEqual(len(b.splitlines()),r["form_only_routes"])
         self.assertEqual(tuple(p[w]["exact_base_verb"] for w in ("informarlo","informarle")),("informare","informare"))
         self.assertTrue(all(q["other_POS_reading_not_excluded"] and q["no_archive_member_removed"] and q["no_frequency_reassigned"] for q in p.values()))
         q=json.loads((HERE/"cross-source-model-frontier-ranking-receipt.json").read_text())
-        self.assertEqual(q["italian_external_verb_form_only_routes_consumed"],9)
+        self.assertEqual(q["italian_external_verb_form_only_routes_consumed"],r["form_only_routes"])
         for a in map(json.loads,gzip.decompress((HERE/"cross-source-model-frontier-ranking.jsonl.gz").read_bytes()).splitlines()):
             for q in a["observed_outside_candidates"]:
                 if q["key"] in {"informarle","informarlo"}:
