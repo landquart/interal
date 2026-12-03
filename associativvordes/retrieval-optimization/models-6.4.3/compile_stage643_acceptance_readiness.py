@@ -85,6 +85,10 @@ def run(w,repo):
     r57=q("stage643-frequency-only-rebased-model-frontier-receipt.json")
     q58=q("three-language-old-frequency-frontier-typed-evidence-receipt.json")
     it58=q("italian-original-subtitle-frontier-noun-frequencies-receipt.json")
+    p59=q("exact-classical-participle-parent-bridges-receipt.json")
+    b59=q("bnc-document-participial-supplement-lexical-floors-receipt.json")
+    old59=q("spanish-audientia-historic-competitor-receipt.json")
+    independent59=q("stage643-independent-validation-metadata-preflight.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
     old=json.loads((repo/"audit/associative-index-stage-5.5/final-receipt.json").read_text())
@@ -124,6 +128,11 @@ def run(w,repo):
      "additional_French_primary_or_serial_lexical_frequency_scopes":f52["verified_original_French_scopes"],
      "independent_numeric_mismatches":calc["mismatches"],
      "adjacent_spanish_subtitle_floor_strictly_orders_observed_challenger":valor["strictly_dominates_verified_external_scope"],
+     "internal_review_candidates_in_unlabeled_packet":independent59["candidate_spellings"],
+     "internal_review_candidate_assessments_uploaded":independent59["independent_review_finished"],
+     "lexical_first_models_with_original_classical_participial_ancestor":p59["newly_documented_exact_current_scopes"],
+     "lexical_BNC_floors_for_classically_verified_participial_branches":b59["joint_original_positive_POS_lower_bounds"],
+     "documented_historical_audientia_external_reading_candidates":old59["exact_named_historical_external_scope"],
      "additional_French_Spanish_German_verified_original_PoS_scopes":q58["exact_independent_source_PoS_lanes"],
      "additional_Italian_nominal_subtitle_scope_profiles":it58["exact_scoped_Italian_original_noun_lower_frequency_profiles"],
      "BNC_verified_original_per_document_wordform_PoS_scopes":b57["joint_original_positive_POS_lower_bounds"],

@@ -177,6 +177,16 @@ def run(work):
                 recorded={"primary_dictionary":a0["dictionary"],"formal_eligibility_still_open":True,
                           "typed_frequency_interval_if_admitted":a0["typed_book_lexical_experiment_F_if_admitted"]},
                 proof_scope="documented_historical_connection_not_normative_membership"))
+    historical="spanish-audientia-historic-competitor"
+    if (work/(historical+"-receipt.json")).exists():
+        cert=get(work,historical+"-receipt.json")
+        for z in read(work,historical+".jsonl.gz",cert["output_sha256"]):
+            if (not z["modern_ordinary_admissibility_not_certified"] or not z["archival_membership_not_added"]
+                or cert["search_exhaustive"]):
+                raise ValueError("historically recorded head is not an admitted modern representative")
+            outside[z["model"]][norm(z["word"])].append(dict(word=z["word"],POS=z["POS"],
+                bound=z["spelling_bound_only"],lane="historical_publisher_same_branch_modern_role_unknown",
+                recorded=z["record_sources"],proof_scope=z["status"]))
     output=[];n=Counter()
     for row in a:
         k=row["model"];floor=row["verified_positive_F_floor"]; known=row["frontier_candidates_by_reason"]

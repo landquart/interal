@@ -1511,3 +1511,41 @@ recomputed archived frequency intervals across 806 historical
 scopes; the model topology remains unchanged. The first remaining
 question is frequency for 41 old groups. The normative index,
 earlier owner decisions, formulas and production remain unchanged.
+
+### The original classical participle annotation and remaining test gate
+
+The Lewis & Short XML was reread at the head-grammar level, not
+just the generic etymology subdivision. The audit recovered
+678 unique noun/verb-head grammatical pointers, requiring a
+participle marker and an explicit from/see citation to a single
+parent verb. Twelve previously unbound exact national readers
+can now be linked to independently corroborated first root
+prefixes through this documentary pointer. For example, the
+English *erect* inherits ex- through *erigo*, while the explicitly
+marked Latin participle is not another independent earliest model.
+The connected folder remains research-only and no membership
+or prior owner verdict changes.
+
+The independently linked BNC document × wordform proof adds
+seven original lexical lower bounds in this tranche, including
+*contribute* (240), *convenient* (123), and *emotion* (66). The
+available evidence comprises 818 first-formative identities,
+647 working model keys, 662 independently recalculated
+archival lexical frequencies, 1,549 documentary routes and
+1,259 outside spelling envelopes. Seven finite observed winner
+comparisons remain separate from global completeness and from
+two still-open comparisons with known outside leads.
+
+For Spanish *audiencia*, a historically recorded *audienciero*
+was identified in the 1869 Academy edition. Its modern ordinary
+eligibility and source frequencies are not certified, so its
+historical relevance is retained in competition diagnostics
+without voting it into the normative index.
+
+Only metadata from the independent review package was checked.
+It contains 2,569 candidate spellings in 28 internal validation
+families, zero completed independent reviews, and a blank
+answer template. No candidate rows, answer forms, or evaluation
+labels were opened to perform this check. This package does not
+constitute a finished population estimate or independent closed
+test, and the frozen external gate is still not authorized.

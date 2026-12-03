@@ -1,14 +1,14 @@
 {
   "categories_of_unresolved_questions": {
-    "every_observed_source_already_bounded": 98,
-    "must_resolve_multiple_open_categories": 510,
+    "every_observed_source_already_bounded": 101,
+    "must_resolve_multiple_open_categories": 520,
     "not_resolved_even_with_hypothetically_lowest_missing_caps": 21,
-    "working_observed_group_single_category_suffices": 135
+    "working_observed_group_single_category_suffices": 137
   },
   "method": "monotonic counterfactual only, no source observation changed",
   "observed_incomplete_horizon_only": true,
-  "observed_open_challenger_questions": 764,
-  "output_sha256": "a4a6641222a322e303fe5afd3e80f156e10ef18930a1e0fe9b9fe80203735739",
+  "observed_open_challenger_questions": 779,
+  "output_sha256": "ceffdb5b5da9ef9f99d80d3dd36a387eca8b79cea71ee82fdc8e5ead45ecf53c",
   "production_changed": false,
   "single_category_proof_collection_groups": [
     [
@@ -82,6 +82,14 @@
       "subtitles",
       [
         "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+      ],
+      2
+    ],
+    [
+      "en",
+      "normative",
+      [
+        "en/bnc-clean2.lemmatized_spacy_ipm6.json"
       ],
       2
     ],
