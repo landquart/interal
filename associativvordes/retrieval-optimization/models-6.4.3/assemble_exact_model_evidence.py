@@ -26,6 +26,8 @@ BOUND_LANES=(
  ("italian-subtitle-exact-plural-noun-frequency.jsonl.gz","scope","lexeme","sense","first_component"),
  ("italian-2018-validated-context-frequency-lanes.jsonl.gz","scope","lexeme","sense","first_component"),
  ("bnc-original-document-lexical-floors.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("spanish-dicca-corpus-lexeme-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
+ ("german-pfeifer-serial-dlex-scoped-frequencies.jsonl.gz","scope","lexeme","sense","first_component"),
 )
 
 # Language-specific documentary controls, not suffix extraction rules.
@@ -81,11 +83,13 @@ def run(work,base,member):
     old=read_rows(work,"archival-model-scopes-4362.jsonl.gz")
     for settings in BOUND_LANES:
         name,scope,lid,sid,first=settings
-        if name=="bnc-original-document-lexical-floors.jsonl.gz":
-            bnc_check=json.loads((work/"bnc-original-document-lexical-floors-receipt.json").read_text())
+        if name in {"bnc-original-document-lexical-floors.jsonl.gz","spanish-dicca-corpus-lexeme-frequencies.jsonl.gz",
+                    "german-pfeifer-serial-dlex-scoped-frequencies.jsonl.gz"}:
+            receipt=name.removesuffix(".jsonl.gz")+"-receipt.json"
+            bnc_check=json.loads((work/receipt).read_text())
             bnc_raw=gzip.decompress((work/name).read_bytes())
             if sha256(bnc_raw).hexdigest()!=bnc_check["output_sha256"]:
-                raise ValueError("document-level BNC evidence changed")
+                raise ValueError("original lexical corpus evidence changed: "+name)
         for x in read_rows(work,name):
             i=x[scope]; a=archive[i]
             if x["F"] is None:continue
@@ -129,7 +133,8 @@ def run(work,base,member):
           ("it-treccani-priority-early-formations.jsonl.gz","it-treccani-priority-early-formations-receipt.json"),
           ("fr-tlfi-expanded-early-models.jsonl.gz","fr-tlfi-expanded-early-models-receipt.json"),
           ("fr-tlfi-declared-base-suffix-models.jsonl.gz","fr-tlfi-declared-base-suffix-models-receipt.json"),
-          ("english-gcide-attested-first-models.jsonl.gz","english-gcide-attested-first-models-receipt.json")):
+          ("english-gcide-attested-first-models.jsonl.gz","english-gcide-attested-first-models-receipt.json"),
+          ("spanish-dicca-attested-first-models.jsonl.gz","spanish-dicca-attested-first-models-receipt.json")):
         historic_raw=gzip.decompress((work/historic_name).read_bytes())
         historic_receipt=json.loads((work/historic_receipt_name).read_text())
         if sha256(historic_raw).hexdigest()!=historic_receipt["output_sha256"]:

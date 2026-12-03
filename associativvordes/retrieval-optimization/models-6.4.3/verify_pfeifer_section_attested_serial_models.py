@@ -22,6 +22,33 @@ CASES={
 "12307":("vac","Vakuum","-uus","latin-pivot:vacuus","vacuus","The technical lexical noun is a substantivization of neuter vacuus, from vacare. The lexical adjective is an earlier substantive stage."),
 "4420":("form","konform","con-","prefix:agreement:con","conformis","The first Latin form pairs the independent agreement prefix with forma, rather than the separate formalis suffix.")
 }
+CASES.update({
+    '11865': ('tend', 'extensiv', 'ex-', 'prefix:outward:ex', 'extensivus', 'Latin extensivus runs via the participle extensum of ex-tendere, not the terminal adjectival form.'),
+    '12683': ('voc', 'vokal', '-alis', 'latin-pivot:uocalis', 'uocalis', 'Latin vocalis was a separate relational adjective on vox; later French or German routes retain that derivation.'),
+    '12431': ('ver', 'veritabel', '-itas', 'latin-pivot:ueritas', 'ueritas', 'French véritable retains the independently lexical Latin veritas behind vérité; the later ability suffix is not first.'),
+    '7641': ('mod', 'modulieren', '-ulus', 'latin-pivot:modulus', 'modulus', 'Latin modulus from modus already supplies the lexical diminutive later continued by modulari.'),
+    '1794': ('anim', 'Animation', '-tio', 'latin-pivot:animatio', 'animatio', 'Latin animatio is the first distinct action noun on animo, not the agent animator.'),
+    '9258': ('port', 'Deportation', 'de-', 'prefix:away:de', 'deportatio', 'The Latin noun deportatio is from de-portare; the independent directional prefix predates -tio.'),
+    '9164': ('pon', 'Disposition', 'dis-', 'prefix:apart:dis', 'dispositio', 'The source traces dispositio to dis-ponere, not an undifferentiated group of nouns in -position.'),
+    '12248': ('tribu', 'Distribution', 'dis-', 'prefix:separation:dis', 'distributio', 'The Latin noun distributio came from dis-tribuere; the prefix predates -tio.'),
+    '12310': ('vac', 'Evakuation', 'ex-', 'prefix:out:ex', 'euacuatio', 'Latin evacuatio carries the independent e-/ex- out model of evacuare.'),
+    '11864': ('tend', 'Extension', 'ex-', 'prefix:outward:ex', 'extensio', 'The modern hair-extension scope continues the same extended noun, from Latin extensio on ex-tendere.'),
+    '6725': ('lumin', 'Illumination', 'in-', 'prefix:direction:in', 'illuminatio', 'Latin illuminatio continues illuminare with the assimilated directional in-, earlier than the nominalizer.'),
+    '9155': ('pon', 'Komposition', 'con-', 'prefix:together:con', 'compositio', 'Latin compositio continues com-ponere. The cumulative con- is independent and earlier than -tio.'),
+    '11291': ('struct', 'Konstruktion', 'con-', 'prefix:together:con', 'constructio', 'Underlying Latin constructio continues con-struere; the simple structura route is independent.'),
+    '12249': ('tribu', 'Kontribution', 'con-', 'prefix:together:con', 'contributio', 'Latin contributio continues con-tribuere before the action suffix.'),
+    '1025': ('ven', 'Konvention', 'con-', 'prefix:together:con', 'conuentio', 'The agreement sense continues the meeting/joining con- in convenire via the Latin noun conventio.'),
+    '7638': ('mod', 'Modulation', '-ulus', 'latin-pivot:modulus', 'modulatio', 'Lewis and Short trace modulatio through modulor to the already lexical root derivative modulus.'),
+    '9158': ('pon', 'Opposition', 'ob-', 'prefix:against:ob', 'oppositio', 'Latin oppositio continues ob-ponere; the obp- is an earlier attested variant of the independent prefix.'),
+    '282': ('ped', 'Pedal', '-alis', 'latin-pivot:pedalis', 'pedalis', 'The specialized noun ultimately substantivizes the already lexical Latin foot adjective pedalis; that formation precedes the technical sense.'),
+    '9152': ('pon', 'Position', '-tio', 'latin-pivot:positio', 'positio', 'Latin positio is the unprefixed action/place noun on pono, distinct from compositio and oppositio.'),
+    '4960': ('grad', 'Regression', 're-', 'prefix:back:re', 'regressio', 'Latin regressio continues re-gredi; the independently lexical backward prefix precedes nominalization.'),
+    '9959': ('reg', 'Rektor', '-tor', 'latin-pivot:rector', 'rector', 'The learned school title continues Latin rector, the original agent noun from rego.'),
+    '11159': ('st', 'Substanz', 'sub-', 'prefix:under:sub', 'substantia', 'Latin substantia continues sub-stare. The later -ntia does not replace the first root prefix.'),
+    '3417': ('da', 'Tradition', 'trans-', 'prefix:across:trans', 'traditio', 'Latin traditio continues trado and its attested transdo variant; the method does not split it on the later noun ending.'),
+    '4423': ('form', 'Transformation', 'trans-', 'prefix:across:trans', 'transformatio', 'Latin transformatio continues trans-formare, with the independent earlier prefix crossing or changing the form.'),
+})
+
 def run(w,base):
     if digest(base)!=BASE_LOCK:raise ValueError("base archive changed")
     receipt=json.loads((w/"pfeifer-expanded-exact-editorial-paragraph-leads-receipt.json").read_text())

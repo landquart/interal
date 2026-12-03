@@ -44,6 +44,11 @@ def run(w,repo):
     gb=q("bnc-original-document-lexical-floors-receipt.json")
     gx=q("expanded-documentary-model-search-receipt.json")
     gx_f=q("expanded-outside-model-neighbor-spelling-bounds-receipt.json")
+    ge=q("english-gcide-attested-first-models-receipt.json")
+    sd=q("spanish-dicca-current-scope-index-witnesses-receipt.json")
+    sf=q("spanish-dicca-attested-first-models-receipt.json")
+    sfq=q("spanish-dicca-corpus-lexeme-frequencies-receipt.json")
+    dfq=q("german-pfeifer-serial-dlex-scoped-frequencies-receipt.json")
     h=q("hermit-lookup-final-filter-provenance-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
@@ -103,6 +108,11 @@ def run(w,repo):
      "fr_fully_screened_exact_public_history_slots":fr_full["full_current_head_cue_scan"],
      "italian_2018_full_title_context_frequency_floors":it_context["scoped_Italian_lexeme_frequency_floors"],
      "new_spanish_historical_nutritivo_scope":es_hist["proven_scopes"],
+     "english_GCIDE_and_Latin_exact_first_formations":ge["exact_scopes"],
+     "spanish_DiCCA_exact_publisher_pages":sd["pages_retrieved"],
+     "spanish_DiCCA_independent_current_reading_chain_scopes":sf["scopes"],
+     "spanish_independently_validated_original_CORPES_pos_freq_scopes":sfq["scoped_CORPES_profiles"],
+     "german_independently_validated_original_dlex_case_pos_freq_scopes":dfq["bounded_German_scopes"],
      "bnc_English_exact_document_lexical_frequency_floors":gb["english_lexeme_lower_bounds"],
      "bnc_exact_original_lexical_bags":gb["exact_document_lexical_bags"],
      "all_direct_and_recursive_documentary_word_routes":gx["all_explicit_discovery_routes"],

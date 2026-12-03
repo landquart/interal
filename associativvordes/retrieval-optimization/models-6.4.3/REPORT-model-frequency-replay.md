@@ -1092,3 +1092,31 @@ lexemes. Some floors are very small. The remaining corpus and individual
 senses are unallocated. The 196 archival lexical-F intervals were
 verified against the independent Decimal implementation, with no
 numeric discrepancies.
+
+### Expanded historical and original tagged-corpus evidence
+
+The complete public University of Barcelona DiCCA-XV neologism
+index contains 348 pages and 6,958 distinct editorial entries. 191
+exact archived Spanish word headings have historical witnesses.
+42 unique current archived Spanish readings can be tied to named
+original derivations and previously verified classical first pivots.
+Forty-two standalone lexeme/POS scopes also reconcile to original
+CORPES and the approved source bytes, without claiming sense IPM.
+
+GCIDE and Lewis & Short separately support an additional 50 exact
+English archival chains (81 from this route in total). Two mismatched
+archival parts of speech did not pass the transfer gate. The direct
+Pfeifer route adds 24 confirmed German historical chains (36 from
+this specific route). 29 German original dlexDB case/POS profiles
+were also bound to unique current lexical heads; seven unmatched or
+ambiguous heads did not receive frequencies. The German clean-up is
+case-only for the approved spelling, and retains exact case in the
+original tagged corpus locators. It does not allocate frequencies
+by a diacritic-insensitive guess.
+
+The assembled ledger has 407 attested first formations, 336 working
+model keys, and 256 independently recomputed lexical-F intervals
+with no arithmetic mismatch. 691 observed documentary discovery
+routes and 606 external spelling bounds are retained. These are
+not finite proof of the complete live candidate inventory; 6.4.3
+does not claim globally certified representatives.
