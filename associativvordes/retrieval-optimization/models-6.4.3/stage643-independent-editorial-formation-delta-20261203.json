@@ -93,6 +93,36 @@
       "locator": "mortification (n.), origin",
       "excerpt": "from past-participle stem of mortificare",
       "analysis": "Act of mortifying is attested in the historical religious sense; the later noun suffix is subordinate."
+    },
+    "ocularRAE": {
+      "url": "https://dle.rae.es/ocular",
+      "locator": "ocular, etymology and sense 1",
+      "excerpt": "Del lat. tardío oculāris.",
+      "analysis": "The adjective pertaining to the eyes continues Latin ocularis, the previously reviewed -aris formative."
+    },
+    "libererTLFi": {
+      "url": "https://www.cnrtl.fr/etymologie/lib%C3%A9rer",
+      "locator": "Étymologie et histoire, libérer",
+      "excerpt": "Empr. au lat. liberare « rendre libre »",
+      "analysis": "The French verb continues the previously reviewed denominal Latin libero, derived from liber."
+    },
+    "factorEty": {
+      "url": "https://www.etymonline.com/word/factor",
+      "locator": "factor, noun, origin",
+      "excerpt": "from Latin factor \"doer, maker, performer,\"",
+      "analysis": "The agent noun from facere uses the previously reviewed -tor formation."
+    },
+    "factorNED": {
+      "url": "https://wehd.com/33/Factor.html",
+      "locator": "Factor, historical noun sense 1",
+      "excerpt": "One who makes or does (anything); a doer, maker, performer, perpetrator",
+      "analysis": "The archived doer/maker reading is explicitly attested."
+    },
+    "factoryEty": {
+      "url": "https://www.etymonline.com/word/factory",
+      "locator": "factory, noun, origin and later manufacturing sense",
+      "excerpt": "from Late Latin factorium \"office for agents ('factors'),\" also \"oil press, mill,\"",
+      "analysis": "The documented manufacturing-place noun descends through factorium from factor, so its earlier -tor formation is shared."
     }
   },
   "records": [
@@ -338,7 +368,111 @@
       "external_gloss_bridge": false,
       "no_membership_or_frequency_transferred": true,
       "production_changed": false
+    },
+    {
+      "archive_id": "et11:membership:157",
+      "family": "et11:family:ocul",
+      "language": "es",
+      "word": "ocular",
+      "POS": "adj",
+      "archive_gloss": "ocular",
+      "lexeme": "et11:lexeme:157",
+      "sense": "et11:sense:157",
+      "stable_model": "stage643:model:ocul:es:latin-pivot:ocularis",
+      "first_component": "-aris",
+      "source_keys": [
+        "ocularRAE"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false,
+      "prior_formation_reference": "et11:membership:129"
+    },
+    {
+      "archive_id": "et11:membership:1118",
+      "family": "et11:family:fac",
+      "language": "en",
+      "word": "factor",
+      "POS": "noun",
+      "archive_gloss": "A doer, maker; a person who does things for another person or organization.",
+      "lexeme": "et11:lexeme:1118",
+      "sense": "et11:sense:1118",
+      "stable_model": "stage643:model:fac:en:latin-pivot:factor",
+      "first_component": "-tor",
+      "source_keys": [
+        "factorEty",
+        "factorNED"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false,
+      "prior_formation_reference": "et11:membership:1213"
+    },
+    {
+      "archive_id": "et11:membership:1119",
+      "family": "et11:family:fac",
+      "language": "en",
+      "word": "factory",
+      "POS": "noun",
+      "archive_gloss": "завод, фабрика",
+      "lexeme": "et11:lexeme:1119",
+      "sense": "et11:sense:1119",
+      "stable_model": "stage643:model:fac:en:latin-pivot:factor",
+      "first_component": "-tor",
+      "source_keys": [
+        "factorEty",
+        "factoryEty"
+      ],
+      "external_gloss_bridge": true,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false,
+      "prior_formation_reference": "et11:membership:1213"
+    },
+    {
+      "archive_id": "et11:membership:6025",
+      "family": "et11:family:liber",
+      "language": "fr",
+      "word": "libérer",
+      "POS": "verb",
+      "archive_gloss": "to liberate, to set free, to release from captivity",
+      "lexeme": "et11:lexeme:6025",
+      "sense": "et11:sense:6025",
+      "stable_model": "stage643:model:liber:fr:latin-pivot:libero",
+      "first_component": "-are:denominal_verb",
+      "source_keys": [
+        "libererTLFi"
+      ],
+      "external_gloss_bridge": false,
+      "no_membership_or_frequency_transferred": true,
+      "production_changed": false,
+      "prior_formation_reference": "et11:membership:6005"
     }
   ],
-  "note": "For ridiculus the named historical adjective is the stable first-formation anchor; no unsupported exact segmentation of its debated suffix is asserted."
+  "note": "For ridiculus the named historical adjective is the stable first-formation anchor; no unsupported exact segmentation of its debated suffix is asserted.",
+  "archive_chain_reuse": {
+    "source": "Interal_180_svodnyi_etimologicheskii_reestr.zip",
+    "sha256": "8eeefa040567f784a87928d3a910e65bd8c614f557796c102f583db184641369",
+    "record_file": "slovarnye_tsepochki.jsonl",
+    "records": 2076,
+    "development_pending_source_rows": 482,
+    "unique_direct_prior_pivot_routes": 3,
+    "locator_rows": [
+      {
+        "scope": "et11:membership:157",
+        "line": 23,
+        "sha256": "8daeffabb6b3758e0bf128a7a677220f0ee014badb6aba2d0975d43a142b309e"
+      },
+      {
+        "scope": "et11:membership:1118",
+        "line": 202,
+        "sha256": "df4479ac3f36de084877e65d96e92bf37d1485f785c813b0984e3e065a9bb0ac"
+      },
+      {
+        "scope": "et11:membership:6025",
+        "line": 1051,
+        "sha256": "b5c6be050f30f20e4f18f1f2fd929eeee4fd862320cf7928aa05e6b1ac89860d"
+      }
+    ],
+    "note": "Old numerical IDs not assumed identical; unique literal meaning matched. Archive routes only used as discovery, independent dictionary checked."
+  }
 }

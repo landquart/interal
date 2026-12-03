@@ -6,8 +6,8 @@ from verify_independent_editorial_formation_delta import load_packet,bind_into_a
 class EditorialDeltaTest(unittest.TestCase):
     def test_exact_packet_and_group_cohesion(self):
         rows,r=load_packet(Path(__file__).parent)
-        self.assertEqual((r["exact_editorial_formations"],r["fully_documented_pending_archive_groups"]),(13,6))
-        self.assertEqual(len({x["stable_model"] for x in rows}),6)
+        self.assertEqual((r["exact_editorial_formations"],r["fully_documented_pending_archive_groups"]),(17,9))
+        self.assertEqual(len({x["stable_model"] for x in rows}),9)
         self.assertFalse(r["production_changed"])
         self.assertEqual(r["frequency_transfers"],0)
         self.assertEqual(r["final_representatives"],0)
@@ -19,7 +19,7 @@ class EditorialDeltaTest(unittest.TestCase):
         confirmed={tuple(q[k] for k in ("family","language","word","lexeme","sense")) for q in rows}
         f=defaultdict(list)
         bind_into_assembly(w,archive,ids,confirmed,set(),{},f)
-        self.assertEqual(len(f),13)
+        self.assertEqual(len(f),17)
         with self.assertRaises(ValueError):
             bind_into_assembly(w,archive,ids,set(),set(),{},defaultdict(list))
         with self.assertRaises(ValueError):
