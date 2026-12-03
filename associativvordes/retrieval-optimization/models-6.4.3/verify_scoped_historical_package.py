@@ -1,0 +1,81 @@
+"""Common fail-closed verifier for grouped developmental lexical proofs."""
+from argparse import ArgumentParser
+from dataclasses import dataclass
+from hashlib import sha256
+from pathlib import Path
+import json
+from inventory_stage643_exact_remaining_work import locked
+from inventory_model_frequency_scopes import digest,dump
+from reopen_classical_model_chains import E,H,LS_PIN,LS_URL,latin
+from verify_manufactura_recipient_cohort import editorial
+
+@dataclass(frozen=True)
+class Case:
+    family: str
+    language: str
+    word: str
+    pos: str
+    slot: int
+    gloss: str
+    articles: tuple
+    # Native route can stop at an entry; extra editorially verified ancestry
+    # is separate, never filled in as an automatic inheritance.
+    native_prefix: tuple
+    full_classical_chain: tuple
+    first_component: str
+    model_tail: str
+    reason: str
+    authority: str="exact_confirmed_archive_scope"
+
+def args():
+    p=ArgumentParser()
+    for arg in ("work","native","source","editors"):
+        p.add_argument("--"+arg,type=Path,required=True)
+    return p.parse_args()
+
+def run_package(w,native,source,ed,label,cases,historical):
+    if digest(source)!=LS_PIN:
+        raise ValueError("unapproved Latin edition")
+    nodes={m[1].decode():m[0] for m in E.finditer(source.read_bytes()) if m[1].decode() in historical}
+    if set(nodes)!=set(historical):
+        raise ValueError("historical nodes missing")
+    for k,(form,*qs) in historical.items():
+        if latin(H.search(nodes[k])[1].decode())!=form or not all(q in nodes[k] for q in qs):
+            raise ValueError(f"unverified original word or role: {k!r}")
+    ids={"et11:membership:"+i for i in cases}
+    dev={r["id"] for q in locked(w,"archival-model-scopes-4362.jsonl.gz","scope-intake-receipt.json","scope_sha256")
+         for r in q["archive_scope_rows"] if r["id"] in ids and r["input_partition"]=="development"}
+    if ids!=dev:
+        raise ValueError("not exclusively development")
+    arc={q["scope"]:q for q in locked(w,"integrated-model-scope-evidence.jsonl.gz","integrated-model-scope-evidence-receipt.json","scope_sha256") if q["scope"] in dev}
+    nat={q["archive_id"]:q for q in locked(native,"classical-exact-model-route-evidence.jsonl.gz","classical-model-route-receipt.json","exact_route_sha256") if q["archive_id"] in dev}
+    out=[]
+    seen_lexical_sources={}
+    for i,c in cases.items():
+        k="et11:membership:"+i; a,r=nat[k],arc[k]
+        if (r["family"],r["language"],r["word"],r["gloss"],r["authority"])!=(
+              "et11:family:"+c.family,c.language,c.word,c.gloss,c.authority) or r["role"]=="base" or r.get("owner"):
+            raise ValueError(f"exact archived recipient changed: {k}")
+        if (a["word"],a["lexeme"],a["sense"],a["archived_pos"],a["native_locus"][2])!=(c.word,r["lexeme"],r["sense"],c.pos,c.slot):
+            raise ValueError(f"exact native recipient changed: {k}")
+        links=a["classical_chain"]
+        if tuple(z["entry"] for z in links)!=c.native_prefix or any(
+              z["byte_sha256"]!=sha256(nodes[z["entry"]]).hexdigest() for z in links):
+            raise ValueError("classical identity or route changed")
+        if not c.full_classical_chain or c.full_classical_chain[:len(c.native_prefix)]!=c.native_prefix:
+            raise ValueError("extra roles would replace previously exact route")
+        mod=f"stage643:model:{c.family}:{c.language}:{c.model_tail}"
+        if r["documented_model"] not in (None,mod):
+            raise ValueError("cannot displace documented model")
+        for pub in c.articles:
+            if pub not in seen_lexical_sources:
+                seen_lexical_sources[pub]=editorial(*pub,ed)
+        out.append(dict(archive_id=k,language=c.language,word=c.word,family=r["family"],lexeme=r["lexeme"],sense=r["sense"],
+           first_component=c.first_component,stable_model=mod,
+           reference=[*[seen_lexical_sources[p] for p in c.articles],a["native_locus"],[LS_URL,[[p,sha256(nodes[p]).hexdigest()] for p in c.full_classical_chain]]],
+           decision_reason=c.reason,no_membership_or_frequency_transferred=True,production_changed=False))
+    rc=dict(working_scope_count=len(out),new_memberships=0,frequencies_transferred=0,
+        editorial_source_checks=len(seen_lexical_sources),historical_nodes_checked_once=len(nodes),
+        production_changed=False,output_sha256=dump(w/(label+".jsonl.gz"),out))
+    (w/(label+"-receipt.json")).write_text(json.dumps(rc,sort_keys=True,indent=2)+"\n")
+    print(rc)
