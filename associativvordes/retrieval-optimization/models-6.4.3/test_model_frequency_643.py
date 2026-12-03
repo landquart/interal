@@ -2318,6 +2318,24 @@ class ModelProof(unittest.TestCase):
         self.assertFalse(rec["protected_validation_source_rows_read_for_comparison"])
         self.assertFalse(rec["production_changed"])
 
+    def test_current_summary_cannot_read_stale_arithmetic_from_equal_size_snapshot(self):
+        from compile_stage643_acceptance_readiness import check_current_arithmetic_receipt
+        link=json.loads((HERE/"integrated-model-scope-evidence-receipt.json").read_text())
+        audit=json.loads((HERE/"experimental-model-index-acceptance-audit.json").read_text())
+        calc=json.loads((HERE/"independent-actual-frequency-receipt.json").read_text())
+        check_current_arithmetic_receipt(link,audit,calc)
+        stale=dict(calc,verified_reviewed_bindings_sha256="0"*64)
+        with self.assertRaisesRegex(ValueError,"current reviewed bindings"):
+            check_current_arithmetic_receipt(link,audit,stale)
+
+    def test_independent_replay_parallelism_kept_exact_outputs(self):
+        d=json.loads((HERE/"stage643-parallel-independent-replay-parity.json").read_text())
+        self.assertEqual(len(d["regenerated_outputs_sha256"]),d["regenerated_outputs_byte_identical"])
+        self.assertGreaterEqual(d["regenerated_outputs_byte_identical"],35)
+        self.assertGreater(d["serial_seconds"],d["parallel_seconds"])
+        self.assertFalse(d["archive_coverage_or_linguistic_quality_changed"])
+        self.assertFalse(d["production_changed"])
+
     def test_current_readiness_separates_archival_replay_from_formal_acceptance(self):
         r=json.loads((HERE/"stage643-current-acceptance-readiness.json").read_text())
         self.assertEqual(r["available_archive_groups_reviewed"],4362)

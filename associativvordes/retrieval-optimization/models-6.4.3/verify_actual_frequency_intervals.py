@@ -35,6 +35,7 @@ def run(work,repo):
                     authority=x["authority"],lexeme_id=x["lexeme"],sense_specific_frequency=False))
     r=dict(reference="independent frozen Decimal oracle stage 3.3",scopes=len(ready),
       actual_frequency_lane_counts=dict(t),mismatches=0,changed_configured_frequency_weights=False,
+      verified_reviewed_bindings_sha256=lock["reviewed_bindings_sha256"],
       verified_scope_sha256=dump(work/"independent-actual-frequency-intervals.jsonl.gz",ready),production_changed=False)
     (work/"independent-actual-frequency-receipt.json").write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")
     print(r,flush=True)

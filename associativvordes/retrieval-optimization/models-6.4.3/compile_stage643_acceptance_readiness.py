@@ -9,11 +9,21 @@ def read(work,name,h):
     if sha256(a).hexdigest()!=h:raise ValueError("unexpected snapshot")
     return [json.loads(s) for s in a.splitlines()]
 
+def check_current_arithmetic_receipt(link,audit,calc):
+    binding=link["reviewed_bindings_sha256"]
+    if (len(binding)!=64 or calc.get("verified_reviewed_bindings_sha256")!=binding or
+        calc["scopes"]!=link["scopes_with_exact_lexical_frequency"] or
+        calc["scopes"]!=audit["exact_lexical_frequency_scopes"]):
+        raise ValueError("arithmetic receipt does not verify the current reviewed bindings")
+    if calc["mismatches"] or calc["changed_configured_frequency_weights"]:
+        raise ValueError("arithmetic receipt does not preserve the locked frequency calculation")
+
 def run(w,repo):
     q=lambda name:json.loads((w/name).read_text())
     link=q("integrated-model-scope-evidence-receipt.json")
     audit=q("experimental-model-index-acceptance-audit.json")
     calc=q("independent-actual-frequency-receipt.json")
+    check_current_arithmetic_receipt(link,audit,calc)
     raw=q("raw-frequency-replay-receipt.json")
     f=q("cross-source-model-frontier-ranking-receipt.json")
     st=q("stanza-es-contributors-full-june2026-all-receipt.json")

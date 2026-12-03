@@ -22,12 +22,39 @@ python prioritize_model_ranking_blockers.py --work .
 if [[ ! -f sanitas-fr-outer-horizon-profiles.jsonl.gz ]]; then
     python expand_complete_sanitas_fr_horizon.py --work . --base "$B" --member "$M" --repo "$P" --source ../review-inputs/stage641-native-sources/fr-native.gz
 fi
-python audit_transitive_documented_neighbors.py --work . --editions "$ED" --overlay-receipt ../interal642/six-edition-head-reopening-receipt.json --lewis "$L" --adjacency-cache "$A"
+# Separate subprocesses only read the frozen integrated snapshot; the outputs
+# are kept in distinct paths. Wait for every fork before advancing the replay.
+run_independent() {
+    local task pid rc=0 log="$D/run-logs"
+    local -a pids=() tasks=("$@")
+    mkdir -p "$log"
+    for task in "${tasks[@]}"; do
+        if [[ "${INTERAL643_SERIAL_REPLAY:-0}" == 1 ]]; then
+            "$task" || return "$?"
+        else
+            "$task" >"$log/$task.log" 2>&1 &
+            pids+=("$!")
+        fi
+    done
+    if [[ "${INTERAL643_SERIAL_REPLAY:-0}" != 1 ]]; then
+        for pid in "${pids[@]}"; do
+            wait "$pid" || rc=1
+        done
+        for task in "${tasks[@]}"; do cat "$log/$task.log"; done
+    fi
+    return "$rc"
+}
+recursive_routes() {
+    python audit_transitive_documented_neighbors.py --work . --editions "$ED" --overlay-receipt ../interal642/six-edition-head-reopening-receipt.json --lewis "$L" --adjacency-cache "$A"
+}
+direct_routes() {
+    python scan_all_documented_model_neighbors_indexed.py --work "$D" --base "$B" --overlay "$M" --editions "$ED" --adjacency-cache "$A"
+}
+ln -s "$ROOT/integrated-reviewed-bindings.jsonl.gz" "$D/"
+run_independent recursive_routes direct_routes
 for f in integrated-reviewed-bindings.jsonl.gz integrated-model-scope-evidence-receipt.json model-frequency-frontier-priorities.jsonl.gz transitive-documented-model-neighbors.jsonl.gz transitive-documented-model-neighbors-receipt.json; do
     ln -s "$ROOT/$f" "$U/"
 done
-ln -s "$ROOT/integrated-reviewed-bindings.jsonl.gz" "$D/"
-python scan_all_documented_model_neighbors_indexed.py --work "$D" --base "$B" --overlay "$M" --editions "$ED" --adjacency-cache "$A"
 python merge_documentary_frontier_universe.py --work "$U" --base "$B" --member "$M" --direct "$D"
 python bound_reverse_documentary_neighbors.py --work "$U" --repo "$P" --spelling-cache "$C"
 for s in .jsonl.gz -receipt.json; do
@@ -35,9 +62,16 @@ for s in .jsonl.gz -receipt.json; do
     cp "$U/outside-model-neighbor-spelling-bounds$s" "expanded-outside-model-neighbor-spelling-bounds$s"
 done
 # Preserve scoped original-source protections when the candidate table hash changes.
-python bind_original_french_book_spelling_caps.py --work . --repo "$P" --original "${INTERAL643_PINNED_LEXIQUE383:-Lexique383-original.tsv}"
-python audit_italian_external_clitic_forms.py --work . --ed "$ED" --morph "${INTERAL643_PINNED_MORPH_IT:-it-morph/official.tgz}"
-python verify_french_independent_prefix_outside_competitors.py --work . --fr "$ED/fr.gz"
+french_book_caps() {
+    python bind_original_french_book_spelling_caps.py --work . --repo "$P" --original "${INTERAL643_PINNED_LEXIQUE383:-Lexique383-original.tsv}"
+}
+italian_clitics() {
+    python audit_italian_external_clitic_forms.py --work . --ed "$ED" --morph "${INTERAL643_PINNED_MORPH_IT:-it-morph/official.tgz}"
+}
+french_prefix_competitors() {
+    python verify_french_independent_prefix_outside_competitors.py --work . --fr "$ED/fr.gz"
+}
+run_independent french_book_caps italian_clitics french_prefix_competitors
 python assess_cross_source_model_frontier.py --work .
 python compile_strict_rank_evidence_worklist.py --work .
 python inventory_stage643_exact_remaining_work.py --work .
