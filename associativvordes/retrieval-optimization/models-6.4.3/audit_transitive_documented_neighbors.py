@@ -70,7 +70,8 @@ def historical_extra_seeds(w,lewis,scope_rows):
       ("spanish-dicca-attested-first-models","classical_independent_entry_refs"),
       ("italian-treccani-classical-and-local-exact-models","Latin_anchors"),
       ("italian-strig-exact-existing-model-scopes","exact_classical_anchors"),
-      ("russian-vasmer-classical-formation-chains","classical_locus")
+      ("russian-vasmer-classical-formation-chains","classical_locus"),
+      ("french-tlfi-full-classical-formation-paths","first_formation_original_loci")
     )
     seeds=defaultdict(lambda:defaultdict(set)); evidence=[]
     for label,kind in labels:

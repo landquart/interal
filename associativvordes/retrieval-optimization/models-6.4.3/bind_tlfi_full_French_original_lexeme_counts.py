@@ -1,0 +1,83 @@
+"""Allocate only exact French POS source counts when both named head witnesses are unique."""
+from argparse import ArgumentParser
+from collections import Counter,defaultdict
+from decimal import Decimal
+from hashlib import sha256
+from pathlib import Path
+import gzip,json
+from inventory_model_frequency_scopes import BASE_LOCK,digest,dump,sql
+from verify_english_gcide_first_models import load
+from review_frequency_model_frontier import recalc
+
+PIN="224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7"
+TAG={"nom":("noun","NOUN","NOM"),"verbe":("verb","VERB","VER"),"adjectif":("adj","ADJ","ADJ"),"adverbe":("adv","ADV","ADV")}
+BOOK="fr/lexique383.livres.lemma.cleaned_ipm6.json"
+WEB="fr/lexik.wikipedia.lemma.cleaned_ipm6.json"
+def rows(w,n,key):
+    raw=gzip.decompress((w/(n+".jsonl.gz")).read_bytes())
+    expected="corpus-pos-recovery" if n=="corpus-pos-observations" else "lexique-book-pos"
+    if sha256(raw).hexdigest()!=json.loads((w/(expected+"-receipt.json")).read_text())[key]:
+        raise ValueError("original publisher POS digest changed")
+    return list(map(json.loads,raw.splitlines()))
+def go(w,base,repo,native):
+    if (digest(base),digest(native))!=(BASE_LOCK,PIN):raise ValueError("fixed current lexical corpus drift")
+    records=load(w,"french-tlfi-full-classical-formation-paths","output_sha256")
+    web={r["archive_id"]:r for r in rows(w,"corpus-pos-observations","scope_pos_observations_sha") if r["language"]=="fr"}
+    books={r["archive_id"]:r for r in rows(w,"lexique-book-pos-scope-observations","sha256")}
+    cfg={r["id"]:r for r in json.loads((repo/"frequency-stage-4.7/source-lock.json").read_text())["sources"]}
+    if any(digest(repo/"frequency lists"/s)!=cfg[s]["sha256"] for s in (BOOK,WEB)):
+        raise ValueError("approved spelling inputs no longer equal the locked versions")
+    want={(a["word"],TAG[a["exact_archive_POS"]][0]) for a in records}; current=defaultdict(list)
+    with gzip.open(native,"rb") as a:
+      for n,b in enumerate(a,1):
+        q=json.loads(b);k=q.get("word"),q.get("pos")
+        if q.get("lang_code")!="fr" or k not in want:continue
+        useful=[i for i,x in enumerate(q.get("senses",())) if x.get("glosses") and not x.get("form_of") and not x.get("alt_of")]
+        if useful:current[k].append([n,sha256(b).hexdigest(),useful])
+    if n!=404127:raise ValueError("current independent dictionary not complete")
+    out=[];holds=Counter();methods=Counter()
+    with sql(base) as db:
+      for r in records:
+        i=r["archive_id"].rsplit(":",1)[-1];word=r["word"]; expected=TAG[r["exact_archive_POS"]]
+        u=current[word,expected[0]]
+        if len(u)!=1:holds["missing_or_competing_current_POS_head"]+=1;continue
+        seen={}
+        if i in web:
+            p=web[i]
+            if (p["word"],p["family"],p["lexeme_id"],p["sense_id"])!=(word,r["family"],r["lexeme"],r["sense"]):
+                raise ValueError("wrong French open article scope")
+            if p["target_pos"]==expected[1] and p["source_status"] in {"pos_rows_add_no_distinction_to_spelling_aggregate","narrower_pos_stratum_without_lexeme_identity"}:
+                if len(p["raw_pos_locators"])!=1:raise ValueError("several original lexical rows have not been tied")
+                a,=p["raw_pos_locators"]; q=Decimal(p["measured_stratum_ipm"] or p["approved_aggregate_ipm"])
+                if abs(q-Decimal(a[-1]))>Decimal("0.000000501"):raise ValueError("changed typed web frequency")
+                seen[WEB]=(float(q),[a])
+        if i in books:
+            p=books[i]
+            if (p["lemma"],p["family"],p["lexeme_id"],p["sense_id"])!=(word,r["family"],r["lexeme"],r["sense"]):
+                raise ValueError("wrong French book lexical reading")
+            if p["pos"]==expected[2] and p["status"] in {"reconciled_book_lemma_pos_aggregate","narrower_book_pos_stratum"}:
+                seen[BOOK]=(float(p["pos_candidate_ipm"]),[z for z in p["original_rows"] if z[1]==expected[2]])
+        if not seen:holds["no_reconciled_scoped_primary_POS_counts"]+=1;continue
+        row=db.execute("SELECT payload FROM spelling_frequency WHERE language='fr' AND word=? AND mode='exact'",(word,)).fetchone()
+        if row is None:holds["no_approved_main_spelling_rows"]+=1;continue
+        obs=[]
+        for a in json.loads(row[0])["observations"]:
+            s=a["source"];lower=0;high=a["upper_IPM"] if not any(p["match"]!="exact" for p in a["hits"]) else None
+            if s in seen:
+                lower=seen[s][0]; upper=[x["ipm"] for x in a["hits"] if x["spelling"]==word and x["match"]=="exact"]
+                if len(upper)!=1 or upper[0]+5.01e-7<lower:raise ValueError(("typed subset exceeds approved spelling",word,s))
+                high=lower;methods[s]+=1
+            obs.append(dict(source=s,ipm=[lower,high]))
+        v,ipm=recalc(obs,cfg)
+        if v[0]<=0:raise ValueError("unproved lexical floor")
+        out.append(dict(scope=r["archive_id"],language="fr",family=r["family"],word=word,lexeme=r["lexeme"],sense=r["sense"],
+             first_component=r["first_component"],model=r["stable_model"],reference=r["reference"],F=v,weighted_ipm=ipm,ipm_by_source=obs,
+             exact_current_open_lexical_scope=u[0],exact_original_typed_source_rows=seen,sense_frequency_asserted=False,production_changed=False))
+    receipt=dict(verified_original_French_scopes=len(out),modern_dictionary_rows=n,source_allocations=dict(methods),hold_reasons=dict(holds),
+                 output_sha256=dump(w/"french-tlfi-full-original-lexeme-frequencies.jsonl.gz",out),production_changed=False)
+    (w/"french-tlfi-full-original-lexeme-frequencies-receipt.json").write_text(json.dumps(receipt,sort_keys=True,indent=2)+"\n")
+    print(receipt,flush=True)
+if __name__=="__main__":
+    p=ArgumentParser(description=__doc__)
+    for n in ("work","base","repo","native"):p.add_argument("--"+n,type=Path,required=True)
+    a=p.parse_args();go(a.work,a.base,a.repo,a.native)

@@ -55,6 +55,8 @@ def run(w,repo):
     local=q("italian-costrittivo-bounded-competitor-receipt.json")
     bq=q("bnc-new-English-lexical-doc-lower-frequencies-receipt.json")
     ipub=q("it-treccani-exact-priority-articles.full-receipt.json")
+    f48=q("french-tlfi-full-classical-formation-paths-receipt.json")
+    ff48=q("french-tlfi-full-original-lexeme-frequencies-receipt.json")
     h=q("hermit-lookup-final-filter-provenance-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
@@ -123,6 +125,8 @@ def run(w,repo):
      "expanded_Italian_exact_original_lexical_frequency_scopes":iff["exact_positive_lexical_lanes"],
      "Italian_old_constriction_and_restriction_scopes_with_verified_models":ip["model_scopes"],
      "costrittivo_named_F_ceiling":local["F"][1],
+     "expanded_French_TLFi_classical_first_formations":f48["exact_recognized_French_current_scopes"],
+     "expanded_French_original_lexical_approved_IPM_profiles":ff48["verified_original_French_scopes"],
      "complete_attempted_live_Treccani_archive_heads":ipub["priority_heads_attempted"],
      "complete_live_Treccani_exact_current_head_history_lookups":ipub["outcomes"]["exact_current_publisher_article"],
      "bnc_English_exact_document_lexical_frequency_floors":gb["english_lexeme_lower_bounds"]+bq["later_English_lexeme_positive_doc_floors"],

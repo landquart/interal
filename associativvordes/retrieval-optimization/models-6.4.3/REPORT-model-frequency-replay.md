@@ -1182,3 +1182,31 @@ routes and 829 nonarchival spelling envelopes; 160 of the latter
 are strictly noncompetitive in their observed working scope.
 No covered source or independent evaluation is redefined as proof
 of complete global candidate inventory.
+
+### French named historical pivots and exclusive open-work census
+
+The full TLFi article evidence and the independently pinned Latin
+clauses establish the first substantive formation in 51 further
+French archival readings. In later national/structure continuations,
+the earliest historically established model is retained rather than
+creating an independent model for every late suffix. The independent
+current lexical head matches the original approved POS stratum in
+51 cases: 50 Lexique books observations and 51 original Wikipedia
+observations, with no allocation of a time-era or individual sense.
+
+The first-blocker census accounts for all 4,362 archived groups
+and all 8,224 archived active members without double-counting an
+exclusive category. 3,193 groups still have admissible members
+lacking evidence of first formation. 982 have no currently
+admissible exact archived member; 55 first lack lexical frequency
+evidence; 125 have fully documented eligible *archival* scopes but
+no certified complete wider candidate inventory; and seven old
+archive groups are empty. None of the categories implies missing
+wordforms or frequencies equal zero, or a passed independent test.
+
+The build now has 591 attested first formations, 479 working keys,
+435 independently checked lexical frequency intervals, 1,137
+explicit candidate routes, and 954 external spelling evidence
+envelopes, of which 200 are already strictly noncompetitive within
+their documented windows. The experimental representative output
+is not promoted to a completely scoped production assignment.
