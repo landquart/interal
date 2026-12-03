@@ -100,6 +100,10 @@ def run(w,repo):
     p63=q("french-classical-formation-frontier-reconciled-receipt.json")
     f63=q("french-classical-formation-frontier-original-frequencies-receipt.json")
     i63=q("italian-unresolved-original-frequency-profiles-receipt.json")
+    d64=q("bnc-second-disjoint-document-links-receipt.json")
+    b64a=q("bnc-document-unresolved-English-frontier-floors-plus-disjoint-witnesses-receipt.json")
+    b64b=q("bnc-document-wordform-reconciled-lexical-floors-plus-disjoint-witnesses-receipt.json")
+    p64=q("three-publisher-prefix-history-proofs-receipt.json")
     historic=q("bound-outside-adverbs-working-hypotheses-receipt.json")
     more=q("bound-more-outside-working-scopes-receipt.json")
     old=json.loads((repo/"audit/associative-index-stage-5.5/final-receipt.json").read_text())
@@ -162,6 +166,11 @@ def run(w,repo):
      "French_exact_current_readings_with_new_classical_chain":p63["new_exact_French_scope_histories"],
      "French_exact_classical_chain_lexical_F_scopes":f63["verified_original_French_scopes"],
      "Italian_frequency_only_scope_with_new_original_lexical_F":i63["exact_positive_lexical_lanes"],
+     "verified_BNC_disjoint_additional_document_joins":d64["additional_reconciled_document_links"],
+     "BNC_total_new_and_previous_anchored_documents":b64a["total_anchored_documents_with_exact_joins"],
+     "BNC_disjoint_lexeme_floors_frequency_only_frontier":b64a["joint_original_positive_POS_lower_bounds"],
+     "BNC_disjoint_lexeme_floors_broader_English_replay":b64b["joint_original_positive_POS_lower_bounds"],
+     "first_models_from_recent_exact_publisher_prefix_cases":p64["exact_new_prefix_paths"],
      "additional_French_Spanish_German_verified_original_PoS_scopes":q58["exact_independent_source_PoS_lanes"],
      "additional_Italian_nominal_subtitle_scope_profiles":it58["exact_scoped_Italian_original_noun_lower_frequency_profiles"],
      "BNC_verified_original_per_document_wordform_PoS_scopes":b57["joint_original_positive_POS_lower_bounds"],

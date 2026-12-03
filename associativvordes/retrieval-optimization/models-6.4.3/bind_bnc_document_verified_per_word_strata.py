@@ -17,7 +17,7 @@ from bind_additional_BNC_named_lexical_document_floors import GRM,NATIVE_PIN,nor
 from replay_bnc_spacy_lookups import round_ipm
 from review_frequency_model_frontier import recalc
 
-def run(w,base,repo,raw,old,xml,wheel,native,participle=False,strict_prefix=False,serial_source=False,member=None,unresolved_frontier=False):
+def run(w,base,repo,raw,old,xml,wheel,native,participle=False,strict_prefix=False,serial_source=False,member=None,unresolved_frontier=False,supplement_disjoint=False,numbered_source=False):
     if (digest(base),digest(raw),digest(old),digest(xml),digest(native))!=(BASE_LOCK,RAW_PIN,DOC_PIN,XML_PIN,NATIVE_PIN):
         raise ValueError("exact original count source or independent publisher changed")
     expected={}
@@ -88,6 +88,16 @@ def run(w,base,repo,raw,old,xml,wheel,native,participle=False,strict_prefix=Fals
         if {i for cases in by_head.values() for a in cases for i in [a["archive_id"]]}!=needed:
             raise ValueError("missing part of the targeted English replay baseline")
         expected={k:v[0] for k,v in by_head.items() if len(v)==1}
+    if numbered_source:
+        expected={}
+        with sql(base) as d:
+            for a in load(w,"classical-numbered-ancestor-roles","output_sha256"):
+                if a["language"]!="en":continue
+                i=a["archive_id"]
+                row,=d.execute("SELECT payload FROM archival_diagnostic WHERE id=?",(i,)).fetchone()
+                pos={"noun":"N","verb":"V","adj":"ADJ","adv":"ADV"}[a["exact_archive_POS"]]
+                if a["word"] in expected:raise ValueError("ambiguous exact scope for historical audit")
+                expected[a["word"]]=a|{"pos":pos,"exact_lexical_gloss":json.loads(row)["gloss"]}
     with ZipFile(wheel) as z:table=z.read("spacy_lookups_data/data/en_lemma_lookup.json.gz")
     if sha256(table).hexdigest()!="8b5c845960584fdf72291e4f70f0a5e4401568492f4e090c013eec00d67bda05":
         raise ValueError("approved historical transform changed")
@@ -103,6 +113,20 @@ def run(w,base,repo,raw,old,xml,wheel,native,participle=False,strict_prefix=Fals
     words={w for k in valid for w in forms[k]}
     known={a["legacy_length_not_identity"]:a["document"] for a in load(w,"bnc-exact-independent-document-control-links","output_sha256")
            if sum(map(len,a["matched_controls"]))==sum(map(len,a["controls_both_sources_nonzero_or_present"]))}
+    originally_full_control_count=len(known)
+    if supplement_disjoint:
+        f="bnc-second-disjoint-document-links"
+        r=json.loads((w/(f+"-receipt.json")).read_text())
+        keys=set(r["new_disjoint_control_words"])
+        if len(r["new_disjoint_control_words"])!=len(keys) or keys & words:
+            raise ValueError("new independent controls overlap a particular target's original wordform set")
+        from replay_bnc_document_control_links import ALL
+        if set(ALL) & words:raise ValueError("earlier controls overlap a particular target's original wordform set")
+        for q in load(w,f,"output_sha256"):
+            n=q["legacy_proxy"];p=q["document"]
+            if n in known or p in known.values() or q["new_disjoint_controls_agree"]<20 or q["max_nonmatching_legacy_count"]>q["new_disjoint_controls_agree"]-10:
+                raise ValueError("the disjoint independent document join is not unique")
+            known[n]=p
     raw_docs=defaultdict(dict);targets={k.encode():k for k in words}
     with lzma.open(old,"rb") as f:
         for n,b in enumerate(f,1):
@@ -174,10 +198,18 @@ def run(w,base,repo,raw,old,xml,wheel,native,participle=False,strict_prefix=Fals
     name="bnc-document-strict-prefix-supplement-lexical-floors" if strict_prefix else ("bnc-document-participial-supplement-lexical-floors" if participle else "bnc-document-wordform-reconciled-lexical-floors")
     if serial_source:name="bnc-document-reconciled-serial-source-lexical-floors"
     if unresolved_frontier:name="bnc-document-unresolved-English-frontier-floors"
-    p=dict(anchored_documents_with_all_independent_controls_equal=len(known),joint_original_positive_POS_lower_bounds=len(result),
+    if numbered_source:name="bnc-document-numbered-classical-histories-lexical-floors"
+    if supplement_disjoint:
+        name += "-plus-disjoint-witnesses"
+    p=dict(anchored_documents_with_all_independent_controls_equal=originally_full_control_count,
+           total_anchored_documents_with_exact_joins=len(known), supplementary_disjoint_document_joins_used=supplement_disjoint,
+           joint_original_positive_POS_lower_bounds=len(result),
            attempted_unique_normalized_lexical_heads=len(expected),held_or_unavailable=dict(state),
            exact_lemma_POS_counts_do_not_distribute_individual_sense_frequency=True,production_changed=False,
            output_sha256=dump(w/(name+".jsonl.gz"),result))
+    if not supplement_disjoint:
+        p.pop("total_anchored_documents_with_exact_joins")
+        p.pop("supplementary_disjoint_document_joins_used")
     (w/(name+"-receipt.json")).write_text(json.dumps(p,sort_keys=True,indent=2)+"\n")
     print(p,flush=True)
 if __name__=="__main__":
@@ -188,5 +220,7 @@ if __name__=="__main__":
     spec.add_argument("--strict-prefix",action="store_true")
     spec.add_argument("--serial-source",action="store_true")
     spec.add_argument("--unresolved-frontier",action="store_true")
+    spec.add_argument("--numbered-source",action="store_true")
     p.add_argument("--member",type=Path)
-    a=p.parse_args();run(a.work,a.base,a.repo,a.raw,a.old,a.xml,a.wheel,a.native,a.participle,a.strict_prefix,a.serial_source,a.member,a.unresolved_frontier)
+    p.add_argument("--supplement-disjoint",action="store_true")
+    a=p.parse_args();run(a.work,a.base,a.repo,a.raw,a.old,a.xml,a.wheel,a.native,a.participle,a.strict_prefix,a.serial_source,a.member,a.unresolved_frontier,a.supplement_disjoint,a.numbered_source)
