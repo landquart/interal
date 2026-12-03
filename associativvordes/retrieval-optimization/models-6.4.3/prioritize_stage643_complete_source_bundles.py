@@ -62,7 +62,68 @@ def run(w):
     (w/(OUT+"-receipt.json")).write_text(json.dumps(r,sort_keys=True,indent=2)+"\n")
     print(r)
 
+
+def current_bundle(w, groups):
+    """Refresh the existing shared lookup plan against the integrated ledger.
+
+    Reuse the pinned source hints; remove only already documented scopes.
+    Every remaining scope must still be represented before calling a group
+    fully routed. A route is a lookup hypothesis, not a proof of formation.
+    """
+    from plan_stage643_shared_formation_graph import plan
+    from integrate_stage643_development_ledger import NAME as LEDGER, TRIAGE as CURRENT_TRIAGE
+    from select_stage643_observed_representatives import read as read_pinned, obj
+    pins=obj(w,LEDGER)["source_digests"]
+    active={g["old_model"]:set(g["scopes_awaiting_current_formative_proof"])
+            for g in groups if g["first_actual_blocker"]=="earliest_model_documentation_needed"}
+    if any(not ids for ids in active.values()):
+        raise ValueError("formation blocker without pending scope")
+    filtered=[]
+    for g in read_pinned(w,CURRENT_TRIAGE,pins["triage"]):
+        expected=active.get(g["archival_group"])
+        if expected is None:continue
+        rows=[r for r in g["pending_development_readings"] if r["scope"] in expected]
+        if {r["scope"] for r in rows}!=expected:continue
+        filtered.append({**g,"pending_development_readings":rows})
+    graph,gr=plan(filtered)
+    out,_=bundle(graph,filtered)
+    selected={tuple(q["lookup"]) for g in out for q in g["ranked_source_lookups"]}
+    counts=dict(sorted(Counter(len(g["ranked_source_lookups"]) for g in out).items()))
+    receipt=dict(group_census=len(active),groups_with_source_route_for_every_pending_scope=len(out),
+        groups_retained_without_complete_routing=len(active)-len(out),
+        groups_missing_complete_pinned_triage=len(active)-len(filtered),
+        planned_group_counts_by_lookups=counts,
+        distinct_groups_potentially_resolvable_from_one_lookup=counts.get(1,0),
+        unshared_lookups=sum(len(g["ranked_source_lookups"]) for g in out),
+        shared_requests=len(selected),deduplicated_historical_lookup_requests=gr["deduplicated_historical_lookup_requests"],
+        avoided_duplicate_requests_if_run_all_edges=gr["avoided_duplicate_requests_if_run_all_edges"],
+        upstream_triage_sha256=pins["triage"],
+        source_hints_frozen_not_a_new_dictionary_search=True,
+        automatic_formation_or_membership_decisions=0,
+        protected_validation_labels_accessed=False,production_changed=False)
+    return out,receipt
+
+def run_current(w, destination=None):
+    from apply_stage643_directed_formation_delta import derive
+    _,_,groups=derive(w)
+    out,receipt=current_bundle(w,groups)
+    destination=destination or w
+    destination.mkdir(parents=True,exist_ok=True)
+    name="stage643-current-complete-source-bundles"
+    receipt["private_bundles_sha256"]=dump(destination/(name+".jsonl.gz"),out)
+    tmp=destination/(name+"-receipt.json.partial")
+    tmp.write_text(json.dumps(receipt,sort_keys=True,indent=2)+"\n")
+    tmp.replace(destination/(name+"-receipt.json"))
+    print(json.dumps(receipt,sort_keys=True))
+    return receipt
+
 if __name__=="__main__":
     p=ArgumentParser()
     p.add_argument("--work",type=Path,required=True)
-    run(p.parse_args().work)
+    p.add_argument("--current",action="store_true",help="Replan against current integrated groups")
+    p.add_argument("--out",type=Path,help="Current-plan output directory")
+    args=p.parse_args()
+    if args.current:run_current(args.work,args.out)
+    else:
+        if args.out:p.error("--out requires --current")
+        run(args.work)

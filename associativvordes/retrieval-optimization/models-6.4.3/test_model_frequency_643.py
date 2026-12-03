@@ -2965,3 +2965,19 @@ class DirectedFormationAndHeadFrequencyTest(unittest.TestCase):
         self.assertEqual(sum(g["counts"]["total_retained"] for g in groups),8224)
         self.assertEqual(stats["global_representatives_certified"],0)
         print("DIRECTED_FORMATION_RECEIPT",json.dumps(stats,sort_keys=True))
+
+    def test_refresh_complete_source_bundles_after_integration(self):
+        from apply_stage643_directed_formation_delta import derive
+        from prioritize_stage643_complete_source_bundles import current_bundle
+        stats,_,groups=derive(HERE)
+        plans,receipt=current_bundle(HERE,groups)
+        self.assertEqual(receipt["group_census"],stats["first_blocker_counts"]["earliest_model_documentation_needed"])
+        self.assertEqual(receipt["group_census"],receipt["groups_with_source_route_for_every_pending_scope"]+receipt["groups_retained_without_complete_routing"])
+        self.assertEqual(len(plans),receipt["groups_with_source_route_for_every_pending_scope"])
+        self.assertGreater(len(plans),0)
+        pending={g["old_model"]:set(g["scopes_awaiting_current_formative_proof"]) for g in groups}
+        for plan in plans:
+            covered={scope for lookup in plan["ranked_source_lookups"] for scope in lookup["recipient_scopes"]}
+            self.assertEqual(covered,pending[plan["archived_group"]])
+        self.assertEqual(receipt["automatic_formation_or_membership_decisions"],0)
+        print("CURRENT_SOURCE_BUNDLES_RECEIPT",json.dumps(receipt,sort_keys=True))
