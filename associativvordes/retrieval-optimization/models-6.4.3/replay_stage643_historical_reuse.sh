@@ -11,9 +11,11 @@ for name,pin in (
  ('stage643-historical-reuse-integrated-models.json','b6579a7fb33fdfeba2af1e1d72ab92bfd20539fd771d59d562498fb3090ccbbc'),
  ('stage643-historical-priority-integrated-models.json','1f5ba6eea1d6a13f34e4be01ebb107ad4e5092759ff308d5e1eac81fbabfe8bb'),
  ('stage643-historical-closeout-models.json','b72b6be36e6a0b3d298c99314c47670585750d61397859e134f813ba6cb77c50'),
- ('stage643-historical-frozen-source-models.json','eba9c8fe0c49d4da63b8cc4a8f3dae6d3eac6814c108b01ac9cab986b588b23c')):
+ ('stage643-historical-frozen-source-models.json','eba9c8fe0c49d4da63b8cc4a8f3dae6d3eac6814c108b01ac9cab986b588b23c'),
+ ('stage643-historical-directed-reviewed-models.json','0ce3a1e0fe59d4dab702e564c99ed643d5d33177abfb5fb787d9b86c00dd5bb0'),
+ ('stage643-historical-explicit-parent-models.json','5f50b1bff14b99cb33f7bc020448828afa419ac76d8b4c983fb5119052d2ee66')):
     raw=gzip.decompress(base64.b64decode(Path(name+'.gz.b64.txt').read_text()))
     assert hashlib.sha256(raw).hexdigest()==pin
     (Path(sys.argv[1])/name).write_bytes(raw)
 PY
-bash replay_stage643_post_wave10.sh "$out" "$base" --reviewed-model-packet "$packetdir/stage643-historical-reuse-integrated-models.json" --reviewed-model-packet "$packetdir/stage643-historical-priority-integrated-models.json" --reviewed-model-packet "$packetdir/stage643-historical-closeout-models.json" --reviewed-model-packet "$packetdir/stage643-historical-frozen-source-models.json" "$@"
+bash replay_stage643_post_wave10.sh "$out" "$base" --reviewed-model-packet "$packetdir/stage643-historical-reuse-integrated-models.json" --reviewed-model-packet "$packetdir/stage643-historical-priority-integrated-models.json" --reviewed-model-packet "$packetdir/stage643-historical-closeout-models.json" --reviewed-model-packet "$packetdir/stage643-historical-frozen-source-models.json" --reviewed-model-packet "$packetdir/stage643-historical-directed-reviewed-models.json" --reviewed-model-packet "$packetdir/stage643-historical-explicit-parent-models.json" "$@"
