@@ -1,0 +1,151 @@
+{
+  "applied_to_experimental_registry": false,
+  "frequency_receipt_pin": "67b3369269298c00f3e039c98f2113e61745b619a906412b116a85f8a56e52bc",
+  "global_representative_certified": false,
+  "held": {
+    "adjudication": "Lexique shows NOM 0.20 IPM; two separate ordinary readings in the native source, no shared aggregate assigned.",
+    "confluencia": "Same-normalized proper-name head requires raw agreement on casing; not allocated."
+  },
+  "model_packet_pins": {
+    "stage643-short-latin-reviewed-models-02.json": "5667f97aba7d2d57ebab947c386b7bc803336b98f07eff9ee41168838c5b428b",
+    "stage643-short-latin-reviewed-models.json": "cea048d546535de31fc656d29d182445ef7405b4aa70837a3bffaa2946d5e201"
+  },
+  "original_sha256": "16203075050080abd4e5eabe35db5723bc74563707ea62244e48d94ba17d38cb",
+  "production_changed": false,
+  "raw_original_replayed": false,
+  "rows": [
+    {
+      "F": [
+        0.9919862047443813,
+        15.406932052811165
+      ],
+      "family": "et11:family:viv",
+      "first_component": "pario:lexical_compound",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "es",
+      "lexeme": "et11:lexeme:12647",
+      "lexical_head": {
+        "edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "line": 309599,
+        "pos": "adj",
+        "raw_sha256": "0eaf3be1757b981b453f2640895971ad6226278cfa28d5ee30dfa6207cf076d6"
+      },
+      "model": "stage643:model:viv:es:latin-pivot:viviparus",
+      "original_loci": [
+        [
+          615181,
+          "A",
+          26,
+          "0.141221",
+          "37881"
+        ]
+      ],
+      "scope": "et11:membership:12647",
+      "sense": "et11:sense:12647",
+      "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "typed_corpus_ipm": "0.141221",
+      "word": "vivíparo",
+      "working_only": true
+    },
+    {
+      "F": [
+        16.06198058192231,
+        34.43161909391512
+      ],
+      "family": "et11:family:form",
+      "first_component": "con-",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "es",
+      "lexeme": "et11:lexeme:4448",
+      "lexical_head": {
+        "edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "line": 40980,
+        "pos": "adj",
+        "raw_sha256": "616be9cc3038d1fb6391e13888449c834e100f3f6d82f19aa3a22c6fe4394601"
+      },
+      "model": "stage643:model:form:es:prefix:agreement:con",
+      "original_loci": [
+        [
+          138419,
+          "A",
+          1379,
+          "7.490163",
+          "6764"
+        ]
+      ],
+      "scope": "et11:membership:4448",
+      "sense": "et11:sense:4448",
+      "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "typed_corpus_ipm": "7.490163",
+      "word": "conforme",
+      "working_only": true
+    },
+    {
+      "F": [
+        14.238456716015744,
+        60.391370188928875
+      ],
+      "family": "et11:family:hered",
+      "first_component": "-itas:denominal_inheritance_noun",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "es",
+      "lexeme": "et11:lexeme:5307",
+      "lexical_head": {
+        "edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "line": 221155,
+        "pos": "adj",
+        "raw_sha256": "3d4e62d5a3a3974434fecca593c4dcf80468e8b1c15f45a80b747ac21637a808"
+      },
+      "model": "stage643:model:hered:es:latin-pivot:hereditas",
+      "original_loci": [
+        [
+          293900,
+          "A",
+          1042,
+          "5.659717",
+          "7991"
+        ]
+      ],
+      "scope": "et11:membership:5307",
+      "sense": "et11:sense:5307",
+      "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "typed_corpus_ipm": "5.659717",
+      "word": "hereditario",
+      "working_only": true
+    },
+    {
+      "F": [
+        2.5950655734735997,
+        48.48558788130684
+      ],
+      "family": "et11:family:jur",
+      "first_component": "per-",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "es",
+      "lexeme": "et11:lexeme:5769",
+      "lexical_head": {
+        "edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "line": 132950,
+        "pos": "noun",
+        "raw_sha256": "1a924685223f0b25458cfb38eb396fc9da3d08fe70066093a31db04ff451920f"
+      },
+      "model": "stage643:model:jur:es:prefix:false-oath:per",
+      "original_loci": [
+        [
+          441377,
+          "N",
+          76,
+          "0.412801",
+          "26096"
+        ]
+      ],
+      "scope": "et11:membership:5769",
+      "sense": "et11:sense:5769",
+      "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "typed_corpus_ipm": "0.412801",
+      "word": "perjurio",
+      "working_only": true
+    }
+  ],
+  "source_url": "https://www.rae.es/corpes/assets/rae/files/corpes/diccionario_frecuencias_corpes_alfa.tsv"
+}

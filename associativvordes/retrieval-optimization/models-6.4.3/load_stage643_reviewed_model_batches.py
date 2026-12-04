@@ -7,6 +7,8 @@ from integrate_stage643_development_ledger import cap_from_base
 APPROVED = {
  "cea048d546535de31fc656d29d182445ef7405b4aa70837a3bffaa2946d5e201":
  frozenset(f"et11:membership:{n}" for n in (4380,5688,12647)),
+ "5667f97aba7d2d57ebab947c386b7bc803336b98f07eff9ee41168838c5b428b":
+ frozenset(f"et11:membership:{n}" for n in (5716,5769,3937,5307,4448,11227)),
 }
 EXCLUSIONS=(
  "owner-exact-model-decisions-20261203-exclusions.jsonl.gz",
