@@ -1,0 +1,94 @@
+{
+  "schema": "stage643-historical-evidence-handoff/1",
+  "base_commit": "efefe57aaede6851371a8981f945a0dea534bafd",
+  "source_base_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+  "input_pins": {
+    "remaining_scopes": "c0ff39382eb04113f73e8acaeff65f5abc89fda8ff0a471ddea6dddd87bdd462",
+    "remaining_routes": "6b590630dfbca22b55129791ae0b6afcc6835d3bb3656f9530bcd99a2867a87e",
+    "working_registry": "fbbcf878cb6123aeacd80ce9b952a3e295180de59720c9ed2162e66b37c7e9ce",
+    "group_blockers": "89e302e513abbf0ffb30a8e36fd48218b591d06967c7e559a412193bf9bf4cde"
+  },
+  "recovered_artifacts": {
+    "es": 15887999011,
+    "en": 15888429424,
+    "de": 15888987561,
+    "ru": 15889247612,
+    "it": 15889828879,
+    "fr": 15890127675
+  },
+  "raw_records_verified": 71719,
+  "documented_witnesses": 2847,
+  "scopes_censused": 3126,
+  "routes_censused": 1340,
+  "exact_gloss_scopes": 2561,
+  "route_coverage": {
+    "typed_historical_claims_extracted": 368,
+    "editorial_historical_claims_without_typed_edges": 107,
+    "exact_head_only_or_inflection": 61,
+    "variant_locator_only_requires_identity": 490,
+    "no_exact_head_in_recovered_cached_records": 312,
+    "historical_edition_unavailable": 2
+  },
+  "scope_coverage": {
+    "exact_native_sense_and_explicit_historical_claim": 171,
+    "explicit_historical_claim_without_exact_donor_article": 130,
+    "exact_native_sense_without_direct_route_claim": 520,
+    "exact_native_sense_no_historical_route": 1740,
+    "historical_route_without_exact_native_sense": 260,
+    "no_exact_native_sense_or_route": 305
+  },
+  "editorial": {
+    "reviewed": 29,
+    "path_supported": 7,
+    "path_supported_new_model_review": 1,
+    "historical_branch_conflict": 8,
+    "held": 13,
+    "intermediate_records": 48,
+    "supported_scope_ids": [
+      1603,
+      1386,
+      4345,
+      7717,
+      5817,
+      6965,
+      12171,
+      7090
+    ],
+    "national_owner_review_required": true
+  },
+  "output_pins": {
+    "routes": "0d53c1f9d3f764f882d7d34683f79823ed64d7d13cb39893d395454da6b4b6bd",
+    "scopes": "0ed9c00818f733fd84786c7b5ff608b86ff188b9b66e888e4b70b8b9a993ecff",
+    "source_records": "c431e660c65a0dbf7c42a6a6db49ca676134491c4bfb49780d60b3e758b766db",
+    "editorial": "be8b5d143537bb7147312dcf263e324aab0978514292a5f038d0b7723cd991c9",
+    "intermediates": "036be15898ba7b48b321ca6b0dba8eb69c0f294c5ee116d10abf8d2fac86b0e7"
+  },
+  "local_artifact": {
+    "filename": "Interal_643_historical_evidence_handoff_20261205.zip",
+    "sha256": "7f40fea5e32f3fe61ed7481b1e47f88bef604eef037195ab025cced291f43ce4",
+    "manifest_sha256": "52f49ed48e50d1b6da2ca0fcb407b1166a32ab0dd5369f9f80072d7bfa42c3b3",
+    "repository_contains_receipt_only": true
+  },
+  "local_tests": {
+    "passed": 7,
+    "failed": 0,
+    "tests": [
+      "scope_identity",
+      "route_identity",
+      "no_assignment",
+      "records",
+      "editorial",
+      "counts",
+      "pins"
+    ]
+  },
+  "national_assignments": 0,
+  "groups_closed": 0,
+  "production_changed": false,
+  "complete": false,
+  "blockers": [
+    "Original source-locked stage643 SQLite and full carrier archives unavailable to current runtime. Recovered artifact subsets are not full corpora.",
+    "Negative cached lookup is not absence.",
+    "National owner adjudication and locked replay not completed."
+  ]
+}
