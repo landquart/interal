@@ -1,0 +1,28 @@
+name: Stage 6.4.2 targeted source capture
+on:
+  push:
+    branches:
+      - audit/interal-642-membership-integration-20261204
+    paths:
+      - '.github/workflows/stage642-targeted-source-capture.yml'
+      - 'associativvordes/retrieval-optimization/models-6.4.3/capture_stage642_pending_sources.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - working-directory: associativvordes/retrieval-optimization/models-6.4.3
+        run: python capture_stage642_pending_sources.py --out "$RUNNER_TEMP/stage642-sources"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage642-pending-exact-sources
+          path: ${{ runner.temp }}/stage642-sources
+          if-no-files-found: error
+          retention-days: 7
