@@ -1,0 +1,39 @@
+{
+  "alias_links": 15,
+  "database_sha256": "9c9fb145c9deab9082c5581e3777cd8916dae79c3c6c3956debfcf25094fed0e",
+  "development_queue": {
+    "admitted_experimental": 277,
+    "held_current_boundary": 4
+  },
+  "files": {
+    "stage642-final-development-queue.jsonl.gz": {
+      "rows": 281,
+      "sha256": "a0f878ff927cc0139ece8c850a62cb8ae49c3abe27477b763feb8ba2657ca4f9",
+      "uncompressed_sha256": "baec9a72e20fc6116255c1b3f72e0c521a96eff9ebc053e05198bac66697c44a"
+    },
+    "stage642-model-frequency-handoff.jsonl.gz": {
+      "rows": 688,
+      "sha256": "d91d5ee0f21e853b19f90c1e5d05358e38f9445b8632ea3eaf180e47edb853c5",
+      "uncompressed_sha256": "5197835dd0e46a46ef08e21c1bfcb857380a92712d3e72b81baef6738e340337"
+    },
+    "stage642-source-links-handoff.jsonl.gz": {
+      "rows": 15,
+      "sha256": "7ff83218cfc0cefe3e26e4531a3f51748a4b4c774a7685ad622af90f0cc94f2d",
+      "uncompressed_sha256": "56b4ef20f312824e5b65f4007da6c52eb40412cf313ba6f71dc821892910cb5a"
+    }
+  },
+  "global_canonical_ids_assigned": false,
+  "language_counts": {
+    "de": 155,
+    "en": 60,
+    "es": 295,
+    "fr": 64,
+    "it": 74,
+    "ru": 40
+  },
+  "memberships": 688,
+  "model_frequency_assigned": false,
+  "production_changed": false,
+  "protected_labels_accessed": false,
+  "schema": "stage642-handoff/1"
+}
