@@ -1,0 +1,73 @@
+{
+  "additional_closed_captured_frontier_models": [],
+  "applied_artifact_sha256": {
+    "stage643-archive-frequency-wave08.json": "f990e7ab61026f324b51a55c1882f7ba173441a1efcd6400dd4ddb9d87e55d1c",
+    "stage643-corpes-es-wave08.json": "1fa83acf5797f84ec7a31e6c2c48f439bf4b2373047d558a630ea1de32f708c8",
+    "stage643-ende-wave08-editorial-models.json": "f2ff029125fdc240d52fd96c30f43c3672c0b8a61380cd560d2fae0a0aca8cfc",
+    "stage643-esit-wave08-editorial-models.json": "ccc6f5a2126c01b933818b47e4cdf22e8e7b74a594d7e86cee42cc27c8b73b5c",
+    "stage643-french-wave08-editorial-models.json": "7d8fe7d0e02eac41b016a2d8deb9fb90e05fddf68a11f97292dfb24904e6aa0d",
+    "stage643-russian-editorial-followup-models-08.json": "1f21e9d999b68a8f09eb59c02a3efe21a6f6f08769f0825189ac902e2e7e8a24",
+    "stage643-russian-editorial-reviewed-models-08.json": "6be8f88614adcc17be176ea5d84c61fcc21f8218d196ee8cbf3c04a510577e96",
+    "stage643-russian-dual-pos-wave08.json": "112ab1d176019d010a9951f82735585c3c05bfd1ea9171bd0d9e5e7e8e882b50"
+  },
+  "archived_group_blockers_uncompressed_sha256": "8ce0074a02948b4d34e2357cf64b2f14803a1394ca19b400bf4ea9adfa75381f",
+  "base_snapshot_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+  "bound_models_after": 1530,
+  "bound_models_before": 1486,
+  "certified_representatives": 0,
+  "corpus_floors_after": 48,
+  "corpus_floors_before": 41,
+  "documented_scopes_after": 2243,
+  "documented_scopes_before": 2166,
+  "first_blockers": {
+    "all_archival_admitted_scopes_documented_global_horizon_not_proven": 493,
+    "earliest_model_documentation_needed": 2343,
+    "no_active_archive_member": 7,
+    "no_current_admissibility_proof": 973,
+    "only_retained_scope_excluded_as_derivative_by_owner": 1,
+    "original_lexeme_frequency_unresolved": 545
+  },
+  "new_records_by_language": {
+    "de": 2,
+    "en": 14,
+    "es": 20,
+    "fr": 24,
+    "it": 7,
+    "ru": 10
+  },
+  "newly_reopened_captured_frontier_models": [
+    "stage643:model:numer:fr:prefix:out:ex"
+  ],
+  "parent": "50fdc56b1b3d30d691d236ef9854a229a978cd25",
+  "parent_tree": "be934c789682bf6860534a79e265821d96ca1b36",
+  "passed_tests": 287,
+  "production_changed": false,
+  "protected_scores_accessed": false,
+  "raw_german_metadata_exact_parity": true,
+  "research_only_additional_artifacts": {
+    "stage643-legacy-to-current-explicit-alignment-bridge.json": "39de1e96446d6d71d8259c1df240d422d597d16ca3fe1606c130903ece819234",
+    "stage643-memorandum-it-frequency-hold.json": "8b2d1ad7e11b9a9f1578a0b61dd5a3cd0c98f979bcac95dd4316c41ff0e7434b",
+    "stage643-prompt1-anim-memberships.json": "57aec7fd9333e8abed86460c02e4925caf8804450ccfe3efbf41852611503354",
+    "stage643-shared-frequency-intake-wave08-receipt.json": "5de1a7b4861298e5e64263a75e82965dd2acd3b61de04f39db9cad96991dda9c",
+    "stage643-shared-frequency-intake-wave08.jsonl.gz": "b2967f0c3512675bfc2fdac897185f6003c937484630e22e9d56d7fccb78e116",
+    "stage643-wave08-holds.json": "d6f851639e0bc8eef890eefc907c07436cec303d15d3a5b372f26781d5ce0fc4"
+  },
+  "rollback_exact_parity": true,
+  "schema": "stage643-parallel-integration/08",
+  "transitions": [
+    {
+      "count": 45,
+      "source": "earliest_model_documentation_needed",
+      "target": "original_lexeme_frequency_unresolved"
+    },
+    {
+      "count": 6,
+      "source": "original_lexeme_frequency_unresolved",
+      "target": "all_archival_admitted_scopes_documented_global_horizon_not_proven"
+    }
+  ],
+  "working_model_registry_uncompressed_sha256": "f78126a4c955d8df58e81e94c6b59600302129d6b8fa213376b843467c65c7c2",
+  "working_representatives_after": 674,
+  "working_representatives_before": 675,
+  "as_of_commit_parent": "f68512b6cce251bcb0333aa7e05cdcd42561181f"
+}
