@@ -39,3 +39,35 @@ def load_development_overlay(path, db, archived, reviewed, groups):
         out[i]=bind
     if len(out)!=p["records"]: raise ValueError("scope loss")
     return out
+
+EN_ES_IT_PIN="6e3eeb79db46ed3b14c0b854d9f0425557bd729e687cda434917a26a6f9a16f1"
+
+def load_en_es_it_development(path, db, archived, reviewed, groups):
+    if db is None:
+        raise ValueError("EN/ES/IT formation overlay requires locked base")
+    raw=Path(path).read_bytes()
+    if sha256(raw).hexdigest()!=EN_ES_IT_PIN:
+        raise ValueError("EN/ES/IT development packet digest changed")
+    p=json.loads(raw)
+    if any(p[k] for k in ("production_changed","membership_changed","frequency_changed",
+                           "global_representative_certified","applied_to_experimental_registry")):
+        raise ValueError("EN/ES/IT packet authority drift")
+    pending={i:g["old_model"] for g in groups for i in g["scopes_awaiting_current_formative_proof"]}
+    out={}
+    for q in p["records"]:
+        i=q["scope"];old=q["old_model"];la=q["language"];family=q["family"]
+        if (i in reviewed or i in out or pending.get(i)!=old or not q["development_only"] or
+            q["frequency_F"] is not None or la not in ("en","es","it")):
+            raise ValueError("EN/ES/IT scope is not a pending development binding")
+        r=db.execute("select role,status,model_id from archival_diagnostic where id=? and split='development'",(i,)).fetchone()
+        if not r or r[0]=="base" or r[1:]!=("derivative_working_only",old):
+            raise ValueError("EN/ES/IT development scope not eligible")
+        key=q["documented_model"];component=q["documented_first_component"]
+        if not key.startswith("stage643:model:"+family.split(":")[-1]+":"+la+":") or not component:
+            raise ValueError("EN/ES/IT model key drift")
+        bind={**q,"gloss":q["archived_gloss"],"base_status":r[1],"role":r[0],"authority":"exact_confirmed_archive_scope",
+              "evidence_lane":"eight_stream_reconciled_en_es_it_formation"}
+        bind["spelling_upper_F"]=cap_from_base(archived(db,bind,old))
+        out[i]=bind
+    if len(out)!=p["bindings"]: raise ValueError("EN/ES/IT scope loss")
+    return out
