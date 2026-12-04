@@ -49,7 +49,7 @@ jobs:
             python -m unittest -v test_screen_new_membership_packet
           fi
           python unpack_stage642_intake_bundle.py
-          python -m unittest -v test_stage642_intake_final
+          python -m unittest -v test_stage642_intake_final test_stage642_gate_v2
   npm:
     runs-on: ubuntu-latest
     steps:
