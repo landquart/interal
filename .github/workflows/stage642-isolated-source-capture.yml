@@ -1,0 +1,29 @@
+name: Stage 6.4.2 isolated remaining source capture
+on:
+  push:
+    branches:
+      - audit/interal-642-independent-source-review-20261204
+    paths:
+      - '.github/workflows/stage642-isolated-source-capture.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - working-directory: associativvordes/retrieval-optimization/models-6.4.3
+        run: |
+          cp stage642-source-only-manifest.json stage642-intake-source-manifest.json
+          python capture_stage642_intake_sources.py --out "$RUNNER_TEMP/stage642-isolated-sources"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage642-isolated-remaining-sources
+          path: ${{ runner.temp }}/stage642-isolated-sources
+          if-no-files-found: error
+          retention-days: 7
