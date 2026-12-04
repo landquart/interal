@@ -1,0 +1,30 @@
+name: Stage 6.4.3 complete source edition recovery
+on:
+  push:
+    branches:
+      - audit/interal-643-historical-cache-reuse-20261204
+    paths:
+      - '.github/workflows/stage643-complete-source-editions.yml'
+      - 'associativvordes/retrieval-optimization/models-6.4.3/replay_stage643_complete_source_editions.py'
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [en, de, fr, es, it, ru]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install orjson
+      - run: python associativvordes/retrieval-optimization/models-6.4.3/replay_stage643_complete_source_editions.py ${{ matrix.edition }} recovered
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage643-complete-source-edition-${{ matrix.edition }}
+          path: recovered/
