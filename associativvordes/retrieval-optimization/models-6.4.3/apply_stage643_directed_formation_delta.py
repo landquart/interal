@@ -21,6 +21,16 @@ from load_stage643_reviewed_model_batches import load_model_batches
 from load_stage643_reviewed_frequency_batches import load_frequency_batches
 PACKET="stage643-directed-formation-and-head-frequency-20261204.json"
 
+REVIEWED_FREQUENCY_EVIDENCE = {
+    "corpes":"archived_corpes_pos_lexical_floor",
+    "lexique":"archived_lexique_original_pos_lexical_floor",
+    "unigram":"archived_en_it_native_unigram_lexical_floor",
+    "bnc_literal":"archived_bnc_literal_tagged_wordform_floor",
+    "bnc_context":"archived_bnc_context_guarded_attested_token_floor",
+    "ru_dual_pos":"archived_rnc_and_ruwac_pos_lexical_floors",
+    "dlex_literal":"archived_dlexdb_literal_case_lemma_floor",
+}
+
 HEAD_PACKET="stage643-archived-native-head-frequency-20261204.json"
 RECOVERED_PACKET="stage643-recovered-formation-cohort-20261204.json"
 RECOVERED_FREQ="stage643-recovered-native-head-frequency-20261204.json"
@@ -351,7 +361,10 @@ def derive(w,base=None,frequency_zip=None,dictionary_zip=None,historical_zip=Non
         further=load_model_batches(reviewed_model_packets,db,archived,reviewed,groups,w)
         further_models={x["documented_model"] for x in further.values()}-(bymodel.keys()|affected)
         reviewed.update(further);new.update(further);affected.update(x["documented_model"] for x in further.values())
-        further_fq=load_frequency_batches(reviewed_frequency_packets,further,basefreq.keys()|fq.keys())
+        further_lanes={}
+        further_fq=load_frequency_batches(reviewed_frequency_packets,further,basefreq.keys()|fq.keys(),provenance_by_scope=further_lanes)
+        if further_fq.keys()!=further_lanes.keys() or not set(further_lanes.values())<=REVIEWED_FREQUENCY_EVIDENCE.keys():
+            raise ValueError("reviewed frequency lane provenance missing or unsupported")
         fq.update(further_fq)
     finally:
         if db is not None:db.close()
@@ -392,7 +405,7 @@ def derive(w,base=None,frequency_zip=None,dictionary_zip=None,historical_zip=Non
         if winner in fq:n["frequency_evidence"]="approved_lemma_list_with_single_head_dictionary_review"
         if winner in eight_fq:n["frequency_evidence"]="archived_rnc_or_ruwac_pos_with_lexical_head_review"
         if winner in eight_more_fq:n["frequency_evidence"]="archived_en_it_native_unigram_lexical_floor"
-        if winner in further_fq:n["frequency_evidence"]="archived_corpes_pos_lexical_floor"
+        if winner in further_fq:n["frequency_evidence"]=REVIEWED_FREQUENCY_EVIDENCE[further_lanes[winner]]
         changed.append(n);out.append(n)
     outgroups=[];seen=set();applied=set()
     for g in groups:

@@ -1,0 +1,599 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "7eda2522cff72a6b4d1f7b11b15b2bedd84a8d8ce42200a22cb7670855ff1efc",
+  "bindings": 12,
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "5bafc6f1c58305fb02422745d5fc686a0123f89f",
+  "membership_changed": false,
+  "production_changed": false,
+  "protected_scores_accessed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Kuznetsov attests the exact complete abstention from alcohol and its Latin abstinentia source. Lewis–Short states that the noun derives from abs-tineo, the away/abstention branch of tenere, before nominal formation.",
+      "development_only": true,
+      "documented_first_component": "ab-",
+      "documented_model": "stage643:model:ten:ru:prefix:away:ab",
+      "family": "et11:family:ten",
+      "frequency_F": null,
+      "gloss": "книжн. полное воздержание от употребления спиртных напитков",
+      "language": "ru",
+      "lexeme": "et11:lexeme:11837",
+      "old_model": "et11:model:5539be5c6b62f82b6138684e0fed9e2b770ef142fe38c6acd080d546334d7978",
+      "role": "representative",
+      "scope": "et11:membership:11837",
+      "sense": "et11:sense:11837",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [],
+        "earlier": [
+          {
+            "head": "abstĭnentĭa",
+            "node": "n241",
+            "sha256": "6a1cf99f95ec1fd6193b4527fa983884a60e7ec16124b830eeba5ccee01f9ba7"
+          },
+          {
+            "head": "tĕnĕo",
+            "node": "n47770",
+            "sha256": "5c226fd5ac97657f5b04a137883272162d89e8cdb45e0c51ccf9435207baf5a7"
+          }
+        ],
+        "entry": {
+          "head": "abs-tĭnĕo",
+          "node": "n242",
+          "sha256": "6f3e2f90c05e6169f236073e1b8140f4454e3ee584058e5f94d06bde7cfd9c19"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 7921,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "abstinence",
+        "publisher": "https://terminy.info/russian-language/explanatory-dictionary-kuznecova/abstinenciya",
+        "raw_sha256": "37bee8e0c7b2fb83a73303201aeddd50c9d63227b92b69cd0d7474a78ec7e465",
+        "related_publishers": [],
+        "slot": 0
+      },
+      "word": "абстиненция"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Kuznetsov lists the adjective precisely under the abstinence noun, itself from Latin abstinentia; the earliest source branch is abs-tineo. Recipient relational use is kept distinct from any unsupported specialist reading.",
+      "development_only": true,
+      "documented_first_component": "ab-",
+      "documented_model": "stage643:model:ten:ru:prefix:away:ab",
+      "family": "et11:family:ten",
+      "frequency_F": null,
+      "gloss": "связанный, соотносящийся по значению с существительным абстиненция",
+      "language": "ru",
+      "lexeme": "et11:lexeme:11839",
+      "old_model": "et11:model:5539be5c6b62f82b6138684e0fed9e2b770ef142fe38c6acd080d546334d7978",
+      "role": "member",
+      "scope": "et11:membership:11839",
+      "sense": "et11:sense:11839",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [],
+        "earlier": [
+          {
+            "head": "abstĭnentĭa",
+            "node": "n241",
+            "sha256": "6a1cf99f95ec1fd6193b4527fa983884a60e7ec16124b830eeba5ccee01f9ba7"
+          },
+          {
+            "head": "tĕnĕo",
+            "node": "n47770",
+            "sha256": "5c226fd5ac97657f5b04a137883272162d89e8cdb45e0c51ccf9435207baf5a7"
+          }
+        ],
+        "entry": {
+          "head": "abs-tĭnĕo",
+          "node": "n242",
+          "sha256": "6f3e2f90c05e6169f236073e1b8140f4454e3ee584058e5f94d06bde7cfd9c19"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 7920,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "abstinence; abstinent",
+        "publisher": "https://terminy.info/russian-language/explanatory-dictionary-kuznecova/abstinenciya",
+        "raw_sha256": "f2e83ddb91339b4b36d87676fba1856936d7bdcb8bddfeea84f5ebed437864ae",
+        "related_publishers": [],
+        "slot": 0
+      },
+      "word": "абстинентный"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The Russian Encyclopedia binds the government resource-exploitation agreement. Shansky documents German or French transmission from concessio on concedere; Lewis–Short identifies concessio and the con- formation on cedere. No different commercial franchise reading is assigned.",
+      "development_only": true,
+      "documented_first_component": "con-",
+      "documented_model": "stage643:model:ced:ru:prefix:intensive:con",
+      "family": "et11:family:ced",
+      "frequency_F": null,
+      "gloss": "экон. договор государства с иностранной фирмой или частным предпринимателем, дающий право эксплуатировать на определённых условиях предприятия, полезные ископаемые, земельные угодья и т. д.",
+      "language": "ru",
+      "lexeme": "et11:lexeme:2533",
+      "old_model": "et11:model:7082760800cb2b7e59f42f0a083ed10f11602e7f41408e3a88d1926455b9b3c1",
+      "role": "representative",
+      "scope": "et11:membership:2533",
+      "sense": "et11:sense:2533",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [
+          [
+            "de",
+            "konzession"
+          ],
+          [
+            "la",
+            "concessiō"
+          ]
+        ],
+        "earlier": [
+          {
+            "head": "concessĭo",
+            "node": "n9793",
+            "sha256": "bcebe8b5cc04e33356fd877ed4fd67f8c66e9b99e9ddde5f81facda1cef59691"
+          },
+          {
+            "head": "cēdo",
+            "node": "n7275",
+            "sha256": "93c8cf5c149176ae983e10787aae258040efad7aa827aeba7303d2b49c7be541"
+          }
+        ],
+        "entry": {
+          "head": "con-cēdo",
+          "node": "n9766",
+          "sha256": "6422a9382e2d96db3d94a2f5581706058ec88a229c834fb9d85d2a3389adc9c8"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 353697,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "concession",
+        "publisher": "https://gufo.me/dict/shansky/%D0%BA%D0%BE%D0%BD%D1%86%D0%B5%D1%81%D1%81%D0%B8%D1%8F",
+        "raw_sha256": "ae966a3cc3dfde162cc8cd76ceff9881849150740f34027ea3cfbf49d40e0460",
+        "related_publishers": [
+          "https://old.bigenc.ru/law/text/2094412"
+        ],
+        "slot": 0
+      },
+      "word": "концессия"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The archived physical deformation result fits Anikin’s historical account of alteration of shape or volume from the action noun deformatio. The publication explicitly connects it to the prefixed verb deformare; Lewis–Short distinguishes the relevant misshaping verb from the homographic shaping verb.",
+      "development_only": true,
+      "documented_first_component": "de-",
+      "documented_model": "stage643:model:form:ru:prefix:away:de",
+      "family": "et11:family:form",
+      "frequency_F": null,
+      "gloss": "результат такого действия; изменение формы объекта под действием приложенных к нему сил, усадки и т. п.",
+      "language": "ru",
+      "lexeme": "et11:lexeme:4479",
+      "old_model": "et11:model:ef394d84d4578c100aea6dc604bd42f57d1771797ba94adb8006047f58da6e62",
+      "role": "representative",
+      "scope": "et11:membership:4479",
+      "sense": "et11:sense:4479",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [
+          [
+            "la",
+            "deformatio"
+          ]
+        ],
+        "earlier": [
+          {
+            "head": "formo",
+            "node": "n18596",
+            "sha256": "de2da86394dbbaadff7b7ae294422692032ba0698bead6d2ca3dbb5aa9df4cb6"
+          },
+          {
+            "head": "forma",
+            "node": "n18566",
+            "sha256": "6de3cdc8c6263e91368974a66467a63c7e9724dd23de9ab0496d509f96d9fa47"
+          }
+        ],
+        "entry": {
+          "head": "dē-formo",
+          "node": "n12733",
+          "sha256": "91a242de5c240c0e5ae8adce302ca16108f3f6fc6559d83f553675dd6e6028b5"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 29665,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "deformation",
+        "publisher": "https://ruslang.ru/doc/anikin/Anikin-RES-XIII.pdf#page=307",
+        "raw_sha256": "b2334c13c8e43ce9cf3f57f4b2cb781f20dea96c036247477b8eae1e39f02318",
+        "related_publishers": [
+          "https://journals.rcsi.science/2073-6681/article/view/285708/ru_RU"
+        ],
+        "slot": 0
+      },
+      "word": "деформация"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The MAS and Kuznetsov attest the exact reshaping or transformation noun and Latin transformatio. Garbovsky relates it to transformare, attested as trans-formo in Lewis–Short. The stage record excludes voltage and theatrical senses.",
+      "development_only": true,
+      "documented_first_component": "trans-",
+      "documented_model": "stage643:model:form:ru:prefix:across:trans",
+      "family": "et11:family:form",
+      "frequency_F": null,
+      "gloss": "книжн. преобразование, превращение или изменение вида, формы, существенных свойств чего-либо",
+      "language": "ru",
+      "lexeme": "et11:lexeme:4481",
+      "old_model": "et11:model:9b7bbb69dcf731a6976ab3243bc1d7515870fb9d73faf2ad6b0ac6bff0382ab7",
+      "role": "representative",
+      "scope": "et11:membership:4481",
+      "sense": "et11:sense:4481",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [],
+        "earlier": [
+          {
+            "head": "formo",
+            "node": "n18596",
+            "sha256": "de2da86394dbbaadff7b7ae294422692032ba0698bead6d2ca3dbb5aa9df4cb6"
+          }
+        ],
+        "entry": {
+          "head": "trans-formo",
+          "node": "n48788",
+          "sha256": "1259682a39b58cb217551d0416c34f6d90cefb16e7ad2ed9e045a9b2f7036ca1"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 31538,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "transformation",
+        "publisher": "https://lexicography.online/explanatory/%D1%82/%D1%82%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8F",
+        "raw_sha256": "96e98c4ccdf72384e02113a9041afb2e5337176498d83ea1e09b0b2519788ca0",
+        "related_publishers": [
+          "https://rkiff.philol.msu.ru/wp-content/uploads/2020/05/%D0%93%D0%B0%D1%80%D0%B1%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9.pdf#page=359"
+        ],
+        "slot": 0
+      },
+      "word": "трансформация"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The Russian Academy orthographic portal attests the precise Russian verb’s route through German transformieren to Latin transformo. Duden and Lewis–Short establish trans- on formare; the Russian verbal ending postdates that branch.",
+      "development_only": true,
+      "documented_first_component": "trans-",
+      "documented_model": "stage643:model:form:ru:prefix:across:trans",
+      "family": "et11:family:form",
+      "frequency_F": null,
+      "gloss": "книжн. преобразовывать (преобразовать), превращать (превратить) из одного в другое; видоизменять (видоизменить)",
+      "language": "ru",
+      "lexeme": "et11:lexeme:4487",
+      "old_model": "et11:model:9b7bbb69dcf731a6976ab3243bc1d7515870fb9d73faf2ad6b0ac6bff0382ab7",
+      "role": "member",
+      "scope": "et11:membership:4487",
+      "sense": "et11:sense:4487",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [
+          [
+            "de",
+            "transformieren"
+          ]
+        ],
+        "earlier": [
+          {
+            "head": "formo",
+            "node": "n18596",
+            "sha256": "de2da86394dbbaadff7b7ae294422692032ba0698bead6d2ca3dbb5aa9df4cb6"
+          }
+        ],
+        "entry": {
+          "head": "trans-formo",
+          "node": "n48788",
+          "sha256": "1259682a39b58cb217551d0416c34f6d90cefb16e7ad2ed9e045a9b2f7036ca1"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 230586,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "to transform, to convert",
+        "publisher": "https://oross.ruslang.ru/abc/part/te?end=14133&start=14083",
+        "raw_sha256": "f14808859ac5e2ae2afc86dc3116d00b9e5347833d3cf200c48a6040a8ec6d9e",
+        "related_publishers": [
+          "https://www.duden.de/rechtschreibung/transformieren"
+        ],
+        "slot": 0
+      },
+      "word": "трансформировать"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Fasmer and Shansky trace the recipient retirement or disability payment to Latin pensio, identified by Lewis–Short as an action noun from the paying/weighing pendo. Immediate Polish or possible German transmission does not change the first model. The retirement state, a separate local dictionary slot, is not selected.",
+      "development_only": true,
+      "documented_first_component": "pensio_deverbal_nominalization",
+      "documented_model": "stage643:model:pend:ru:latin-pivot:pensio",
+      "family": "et11:family:pend",
+      "frequency_F": null,
+      "gloss": "пенсия как выплата по возрасту или нетрудоспособности",
+      "language": "ru",
+      "lexeme": "et11:lexeme:8875",
+      "old_model": "et11:model:24f1ed6d458bed0e0c94bdb203dfdb8ec7ad588a07e58c5793e6308a4b896fc9",
+      "role": "representative",
+      "scope": "et11:membership:8875",
+      "sense": "et11:sense:8875",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [
+          [
+            "la",
+            "pendō"
+          ],
+          [
+            "la",
+            "pensio"
+          ]
+        ],
+        "earlier": [
+          {
+            "head": "pendo",
+            "node": "n34485",
+            "sha256": "c83788dca042114d0fefacf7f54b9846d431fd3711bde971c2c0dfdb778d7882"
+          }
+        ],
+        "entry": {
+          "head": "pensĭo",
+          "node": "n34536",
+          "sha256": "69c358f1493db92223c6c52653b4abd3e7fc411e9c90892c5d66aae3cf184c3e"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 9239,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "pension",
+        "publisher": "https://lexicography.online/%D0%BF/%D0%BF%D0%B5%D0%BD%D1%81%D0%B8%D1%8F",
+        "raw_sha256": "7b57e1cfdb324be27088063feb98be1f5721c0e4c9aa004eb1877ce22674b8fb",
+        "related_publishers": [],
+        "slot": 0
+      },
+      "word": "пенсия"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Kuznetsov and Ozhegov place the Russian relational adjective under the retirement payment noun, with Fasmer and Shansky connecting that noun to the Latin action noun pensio. The adjective takes the same earliest branch, before the Russian adjective ending.",
+      "development_only": true,
+      "documented_first_component": "pensio_deverbal_nominalization",
+      "documented_model": "stage643:model:pend:ru:latin-pivot:pensio",
+      "family": "et11:family:pend",
+      "frequency_F": null,
+      "gloss": "относящийся к пенсии",
+      "language": "ru",
+      "lexeme": "et11:lexeme:8877",
+      "old_model": "et11:model:24f1ed6d458bed0e0c94bdb203dfdb8ec7ad588a07e58c5793e6308a4b896fc9",
+      "role": "member",
+      "scope": "et11:membership:8877",
+      "sense": "et11:sense:8877",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [],
+        "earlier": [
+          {
+            "head": "pendo",
+            "node": "n34485",
+            "sha256": "c83788dca042114d0fefacf7f54b9846d431fd3711bde971c2c0dfdb778d7882"
+          }
+        ],
+        "entry": {
+          "head": "pensĭo",
+          "node": "n34536",
+          "sha256": "69c358f1493db92223c6c52653b4abd3e7fc411e9c90892c5d66aae3cf184c3e"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 32172,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "pension; pensionary",
+        "publisher": "https://lexicography.online/%D0%BF/%D0%BF%D0%B5%D0%BD%D1%81%D0%B8%D1%8F",
+        "raw_sha256": "203f1954542a3167ae770829f2375c40c2180103e604733edae7052989dc8185",
+        "related_publishers": [],
+        "slot": 0
+      },
+      "word": "пенсионный"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The Russian historical reference dictionary explicitly connects a written military arrangement plan to Latin dispositio. The arranging verb is dis-pono in Lewis–Short, earlier than the noun; only the archived arrangement slot, not the marching order or general disposition slots, is selected.",
+      "development_only": true,
+      "documented_first_component": "dis-",
+      "documented_model": "stage643:model:pon:ru:prefix:apart:dis",
+      "family": "et11:family:pon",
+      "frequency_F": null,
+      "gloss": "воен. план расположения войск, военных кораблей для боя или на месте стоянки",
+      "language": "ru",
+      "lexeme": "et11:lexeme:9233",
+      "old_model": "et11:model:e8eab123302766f6d4b8b74f5f80fa51145f673472fb63e73875330f7646c38b",
+      "role": "representative",
+      "scope": "et11:membership:9233",
+      "sense": "et11:sense:9233",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [
+          [
+            "la",
+            "dispositiō"
+          ]
+        ],
+        "earlier": [
+          {
+            "head": "pōno",
+            "node": "n37010",
+            "sha256": "b80750153ea37de0029a1f2301dbf7153801b02196a548a1d5b03b6d0921e3ca"
+          }
+        ],
+        "entry": {
+          "head": "dis-pōno",
+          "node": "n14341",
+          "sha256": "9d0e639862112b36da70fe09a3d7fa5b095796de0ba7edffc05ca099fd324556"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 353673,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "disposition (of troops, etc.)",
+        "publisher": "https://djvu.online/file/CSjcOtEz5nIVa",
+        "raw_sha256": "ce68681b0debd3d5012e518094e7847dd416bc8463d32210e58c0b8bcb5c14ef",
+        "related_publishers": [],
+        "slot": 0
+      },
+      "word": "диспозиция"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Shansky and Ushakov document the trade action and the English loan, ultimately from Latin importare, the inward prefix on portare. The record is the importation act, not the collective imported goods or a computing reading.",
+      "development_only": true,
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:port:ru:prefix:direction:in",
+      "family": "et11:family:port",
+      "frequency_F": null,
+      "gloss": "экон. ввоз в какую-либо страну товаров из-за границы",
+      "language": "ru",
+      "lexeme": "et11:lexeme:9316",
+      "old_model": "et11:model:b89605bb08370d4596378256dc27a3a679486751e69b431388847ea0d0f1e9ab",
+      "role": "representative",
+      "scope": "et11:membership:9316",
+      "sense": "et11:sense:9316",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [],
+        "earlier": [
+          {
+            "head": "porto",
+            "node": "n37152",
+            "sha256": "d3e821115d35367f6258a0bf8245b84cc78ad7cbfa6f24f6c831dd59ceef7e5e"
+          }
+        ],
+        "entry": {
+          "head": "importo",
+          "node": "n21985",
+          "sha256": "c8c48bece1d14aac13d87999cce216a83f205cd54597091a804b5cd8b9452020"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 12928,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "import",
+        "publisher": "https://lexicography.online/%D0%B8/%D0%B8%D0%BC%D0%BF%D0%BE%D1%80%D1%82",
+        "raw_sha256": "f2eac53acfbbd4145249d1e585ddf0e02397f77f27142005ffcbefa9654d3ec7",
+        "related_publishers": [
+          "https://slovorod.ru/etym-shansky/esrja-mgu/_pdf/red-shanski-07.pdf#page=61"
+        ],
+        "slot": 0
+      },
+      "word": "импорт"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Gramota’s Kuznetsov head gives the forced removal reading, also present in TLFi’s French noun and Duden’s verb. The pinned Latin deporto attests the exile branch, with de- on portare before the corresponding action-noun ending. No exact immediate channel for the Russian borrowing is inferred.",
+      "development_only": true,
+      "documented_first_component": "de-",
+      "documented_model": "stage643:model:port:ru:prefix:away:de",
+      "family": "et11:family:port",
+      "frequency_F": null,
+      "gloss": "насильственное переселение лица, группы лиц или целого народа за пределы своего государства или места проживания как мера уголовного или административного наказания; изгнание, высылка",
+      "language": "ru",
+      "lexeme": "et11:lexeme:9319",
+      "old_model": "et11:model:21ba29a56d1a4a0dd506dc641f0ad3abde48c1046ba9d0587fafdb63c9087a15",
+      "role": "representative",
+      "scope": "et11:membership:9319",
+      "sense": "et11:sense:9319",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [],
+        "earlier": [
+          {
+            "head": "porto",
+            "node": "n37152",
+            "sha256": "d3e821115d35367f6258a0bf8245b84cc78ad7cbfa6f24f6c831dd59ceef7e5e"
+          }
+        ],
+        "entry": {
+          "head": "dē-porto",
+          "node": "n13211",
+          "sha256": "3e4f1e5a4a11fd55cfdcc03daa5ad66d81ba490263f76dba7e51e52e6b49af32"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 18654,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "deportation",
+        "publisher": "https://gramota.ru/meta/deportatsiya",
+        "raw_sha256": "ee17fa66191958f3789ff7ef34426e35194f5493267b0f9ff5d764732bacf46f",
+        "related_publishers": [
+          "https://www.cnrtl.fr/definition/d%C3%A9portations",
+          "https://www.duden.de/rechtschreibung/deportieren"
+        ],
+        "slot": 0
+      },
+      "word": "депортация"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Moscow University’s historical dictionary attests Russian reshaping of the English agent noun importer from the trade verb import. Ushakov confirms the recipient reading; the first model is Latin importare from portare, before the English and Russian agent formation.",
+      "development_only": true,
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:port:ru:prefix:direction:in",
+      "family": "et11:family:port",
+      "frequency_F": null,
+      "gloss": "importer",
+      "language": "ru",
+      "lexeme": "et11:lexeme:9322",
+      "old_model": "et11:model:b89605bb08370d4596378256dc27a3a679486751e69b431388847ea0d0f1e9ab",
+      "role": "member",
+      "scope": "et11:membership:9322",
+      "sense": "et11:sense:9322",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [],
+        "earlier": [
+          {
+            "head": "porto",
+            "node": "n37152",
+            "sha256": "d3e821115d35367f6258a0bf8245b84cc78ad7cbfa6f24f6c831dd59ceef7e5e"
+          }
+        ],
+        "entry": {
+          "head": "importo",
+          "node": "n21985",
+          "sha256": "c8c48bece1d14aac13d87999cce216a83f205cd54597091a804b5cd8b9452020"
+        },
+        "lexical_scope_basis": "literal archive slot",
+        "line": 29910,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "importer",
+        "publisher": "https://slovorod.ru/etym-shansky/esrja-mgu/_pdf/red-shanski-07.pdf#page=61",
+        "raw_sha256": "bc8f60ab515c1784ad60cc86ae4a3c4ff5142495c7aa85269b2f7a68ec6d8fef",
+        "related_publishers": [
+          "https://terminy.info/russian-language/ushakovs-explanatory-dictionary/importer",
+          "https://lexicography.online/%D0%B8/%D0%B8%D0%BC%D0%BF%D0%BE%D1%80%D1%82"
+        ],
+        "slot": 0
+      },
+      "word": "импортёр"
+    }
+  ],
+  "triage_input_sha256": "481a7c9a017294233b3b4358902c59b45b3ca34b89c5d56bfea50c0e8bee6c11"
+}

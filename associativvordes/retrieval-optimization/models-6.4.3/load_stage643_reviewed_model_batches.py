@@ -5,6 +5,16 @@ from pathlib import Path
 from integrate_stage643_development_ledger import cap_from_base
 
 APPROVED = {
+ "5b80a9ade329a68d9e2b46dfceb431ac4ec2ac86dbd74d95172eea171d21e392":
+ frozenset(f"et11:membership:{n}" for n in (361,362,9941,9942,9649,9653,9654,12669,12670,2730,2731,10635,10637,1546,1547,9240,9249)),
+ "b7d32a1ebd5690ad075fe729c5a668cb6f98d2c4e560781fdda771d55c05beb8":
+ frozenset(f"et11:membership:{n}" for n in (2536,2538,5014,5007,12039,12047)),
+ "c48839f94c4aa96696ae14aa2c20ce94e41b457a1555a2c861bb1fe91df5e343":
+ frozenset(f"et11:membership:{n}" for n in (146,153,382,384,687,778,5341,5342,5401,6034,7720,11454)),
+ "7850bc3de8762d7b5483b3c626322fa05b86d88ab658ecdc95b4d0bf958d0a41":
+ frozenset(f"et11:membership:{n}" for n in (4479,4481,4487,9316,9322,9319,2533,11837,11839,8875,8877,9233)),
+ "6e984d6dea4f8328aaa6ee9556d6887f34c7e2b7544d23fcf63779f975450c6c":
+ frozenset(f"et11:membership:{n}" for n in (1071,983,10051,12719,12023,4449,10674,4315,528,10097,5624,3301,8518,978)),
  "1bc6edcdfcd18e787ce90ab0038b321b82a7a5aa6073c3b981c1f4221d8e25c8":
  frozenset(f"et11:membership:{n}" for n in (2474,2472,2475,4957)),
  "34f7284a864edc060c8b614ae8b2bc9cf2a72fdb8c5f6e86f292ba1fd731d689":

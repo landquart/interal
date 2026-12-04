@@ -12,6 +12,10 @@ LEXIQUE_PIN="637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b"
 BNC="en/bnc-clean2.lemmatized_spacy_ipm6.json"
 BNC_PIN="2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f"
 APPROVED = {
+ "27121c3fe1fb600d08a5bfa6b48081b1ee0f282f52b6a276d80aadaaea5d75f7": (
+   "corpes", {"2bb73c126bbd4b5dbb938aced53c339d5a0a72cc8e2d94b8e3de958b9a4fe665",
+              "d52d32a2ffefb20cc6f02915826487cd8b61af1886e2739e22b68d8d4ad5dfd0"},
+   {"et11:membership:936":"adj","et11:membership:10437":"noun"}),
  "22f0542ceca98e1d8ac6e1cff691a1f5e7f859898a1afb8654ce2f218cd14e96": (
    "dlex_literal", {"33b44683c9095701881db991c2400a2d587d7af43f0c5d8c5a6f0d139f032272"},
    {"et11:membership:10776":"adj"}),
@@ -184,10 +188,10 @@ def provenance(q, lane, pos):
         raise ValueError("reviewed lexical unigram provenance drift")
     return float(q["lower_ipm"]),web[2]
 
-def load_frequency_batches(paths, formation_bindings, already_bound):
+def load_frequency_batches(paths, formation_bindings, already_bound, *, provenance_by_scope=None):
     if not paths:return {}
     if not formation_bindings:raise ValueError("reviewed frequencies require validated development model packets")
-    result={}
+    result={}; sources={}
     for path in paths:
         raw=Path(path).read_bytes(); lock=APPROVED.get(sha256(raw).hexdigest())
         if lock is None:raise ValueError("reviewed frequency packet not checksum-approved")
@@ -226,6 +230,8 @@ def load_frequency_batches(paths, formation_bindings, already_bound):
             if not (valid and math.isfinite(lo) and math.isfinite(hi)
                     and 0<lo<=hi<=min(100,m["spelling_upper_F"]+1e-8)):
                 raise ValueError("reviewed frequency interval conflicts with provenance or spelling cap")
-            result[i]=[lo,hi];seen.add(i)
+            result[i]=[lo,hi];sources[i]=lane;seen.add(i)
         if seen!=lock.keys():raise ValueError("reviewed frequency packet scope loss")
+    if provenance_by_scope is not None:
+        provenance_by_scope.update(sources)
     return result

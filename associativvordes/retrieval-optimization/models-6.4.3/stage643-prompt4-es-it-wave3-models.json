@@ -1,0 +1,583 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "7eda2522cff72a6b4d1f7b11b15b2bedd84a8d8ce42200a22cb7670855ff1efc",
+  "bindings": 14,
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "5bafc6f1c58305fb02422745d5fc686a0123f89f",
+  "membership_changed": false,
+  "production_changed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani binds the modern derisive adjective to late Latin risibilis and explicitly identifies ridere and its participle risus. Lewis–Short directly names rideo in the risibilis entry; morphology precedes the shift in meaning. Same pivot as Spanish risible.",
+      "development_only": true,
+      "documented_first_component": "-bilis:deverbal_adjective",
+      "documented_model": "stage643:model:rid:it:latin-pivot:risibilis",
+      "family": "et11:family:rid",
+      "frequency_F": null,
+      "gloss": "ridiculous, risible, laughable, ludicrous",
+      "language": "it",
+      "lexeme": "et11:lexeme:10051",
+      "old_model": "et11:model:11c879f30c02a5d0b953c25fe34e9a175fb944d32081d4d1c12df5f6d3d7a427",
+      "role": "representative",
+      "scope": "et11:membership:10051",
+      "sense": "et11:sense:10051",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": null,
+        "earlier": [
+          {
+            "hash": "68eefc108ffbf4d42a83ff36201a745bf562fcbf2ad7ee6110babe5e40f2c377",
+            "head": "rīdĕo",
+            "node": "n41740"
+          },
+          {
+            "hash": "f0abc7704303e3613c7d1dac53698c8afb261bfbfecc302dc19602ed4cdeebf6",
+            "head": "rīsĭbĭlis",
+            "node": "n41783"
+          }
+        ],
+        "line": 356985,
+        "native_edition_sha256": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+        "publisher": "https://www.treccani.it/vocabolario/risibile/",
+        "raw_sha256": "96832a91daab61c98010dd4b4b02b0b3d19a2a08ffa4e3beb973dae300d782f6",
+        "slot": 0
+      },
+      "word": "risibile"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE and ASALE explicitly take Latin eruptio from erumpere. Lewis–Short has the earlier e-/ex- plus rumpo verb and makes the action noun depend on that verb. No frequency is assigned to individual eruption senses.",
+      "development_only": true,
+      "documented_first_component": "ex-",
+      "documented_model": "stage643:model:rup:es:prefix:out:ex",
+      "family": "et11:family:rup",
+      "frequency_F": null,
+      "gloss": "eruption",
+      "language": "es",
+      "lexeme": "et11:lexeme:10097",
+      "old_model": "et11:model:7c1d61b21c396b52404d3cbf969c97328927634054ea989f19538bdb74cb30dd",
+      "role": "representative",
+      "scope": "et11:membership:10097",
+      "sense": "et11:sense:10097",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": null,
+        "earlier": [
+          {
+            "hash": "5978816f561c8c50760865615fc9998c095eb15f28bfb9ace6447eeef6f58b5d",
+            "head": "ē-rumpo",
+            "node": "n16205"
+          },
+          {
+            "hash": "73bf1d2615f4a48057ea6c9882c7d14c4d855b4c0fc9650bb735592d0fd83dac",
+            "head": "ēruptĭo",
+            "node": "n16208"
+          },
+          {
+            "hash": "a1e9ce7b6371511c898ce692e41473fb706b50fcf4eace94a67b190beabc6f9c",
+            "head": "rumpo",
+            "node": "n42012"
+          }
+        ],
+        "line": 128560,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "publisher": "https://dle.rae.es/erupci%C3%B3n",
+        "raw_sha256": "ab4bbfbea7b127bcd5b2ab19713b5f8847f48f1fb81da19db48bec7a4f09970a",
+        "slot": 0
+      },
+      "word": "erupción"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE and ASALE identify Latin assignare for designating something to someone. Lewis–Short explicitly lists the ads- variant alongside assigno, and binds signo to signum. Directed ad- is earlier than the borrowing and matches the English, French and Italian branches.",
+      "development_only": true,
+      "documented_first_component": "ad-",
+      "documented_model": "stage643:model:sign:es:prefix:direction:ad",
+      "family": "et11:family:sign",
+      "frequency_F": null,
+      "gloss": "to assign",
+      "language": "es",
+      "lexeme": "et11:lexeme:10674",
+      "old_model": "et11:model:d6910b1509e80fc16cb6c91bbab34a7ae80a1998c8e878d2fb5ef144cf83e511",
+      "role": "representative",
+      "scope": "et11:membership:10674",
+      "sense": "et11:sense:10674",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": null,
+        "earlier": [
+          {
+            "hash": "3ab525bc5908435eddd39a1f35966b2b6bcc459efd38361df78d365b6e01951a",
+            "head": "assigno",
+            "node": "n4067"
+          },
+          {
+            "hash": "9ec7fe01f1ca90fc177d763b03b8f0525d30eceebc1111137cfb4306a8bd43dd",
+            "head": "signo",
+            "node": "n44226"
+          }
+        ],
+        "line": 17840,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "publisher": "https://dle.rae.es/asignar",
+        "raw_sha256": "2086c62b31526c19970ea7065d992eb6f53c22736f682b022fa5443276403587",
+        "slot": 0
+      },
+      "word": "asignar"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani derives the preventive adjective from Latin praeventus, the participle of praevenire. The earlier prae- plus venire branch already exists in Italian; later -ivo does not make the first model.",
+      "development_only": true,
+      "documented_first_component": "prae-",
+      "documented_model": "stage643:model:ven:it:prefix:before:prae",
+      "family": "et11:family:ven",
+      "frequency_F": null,
+      "gloss": "preventive, preemptive",
+      "language": "it",
+      "lexeme": "et11:lexeme:1071",
+      "old_model": "et11:model:fe10546b4192f18d70c9138bcacf703b054f3b957bcdbaa478534ebb788fa3a4",
+      "role": "member",
+      "scope": "et11:membership:1071",
+      "sense": "et11:sense:1071",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": null,
+        "earlier": [
+          {
+            "hash": "50703f25447a9be81a42b2d45b5afbeee11b64fdbc873ddaf3689ff31782c3b8",
+            "head": "prae-vĕnĭo",
+            "node": "n38166"
+          },
+          {
+            "hash": "19e82c0694598124e810fd0e7117cb0c354b3da8443023c2c26393d7c5e11636",
+            "head": "vĕnĭo",
+            "node": "n50442"
+          }
+        ],
+        "line": 11144,
+        "native_edition_sha256": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+        "publisher": "https://www.treccani.it/vocabolario/preventivo/",
+        "raw_sha256": "c3ec9359312a12147ca794f829a49b28c323839dc758984c9a5bb4903291ea55",
+        "slot": 0
+      },
+      "word": "preventivo"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE and ASALE identify the apparent justification noun from Latin praetextus. Lewis–Short separates the noun from the participle but derives both from prae-texo; the earlier prefix comes before the noun.",
+      "development_only": true,
+      "documented_first_component": "prae-",
+      "documented_model": "stage643:model:tex:es:prefix:before:prae",
+      "family": "et11:family:tex",
+      "frequency_F": null,
+      "gloss": "pretext",
+      "language": "es",
+      "lexeme": "et11:lexeme:12023",
+      "old_model": "et11:model:c432af8ef6d7ca4431f66801b38a94c43ed4e9e47fc57612f2144a402d1687c5",
+      "role": "representative",
+      "scope": "et11:membership:12023",
+      "sense": "et11:sense:12023",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": null,
+        "earlier": [
+          {
+            "hash": "9553dc51c66cff6d3def111a3f38197f5a22deeea8fa67d11b9dc6773edf8f47",
+            "head": "prae-texo",
+            "node": "n38110"
+          },
+          {
+            "hash": "f805ffbdb26209e05358bb8562da8942c5fcfd98f095397ee48e3fec6765e1f7",
+            "head": "praetextus",
+            "node": "n38115"
+          },
+          {
+            "hash": "3f421d8ea8c1c27a8ead1e41d93f7ea037b9a20dfc5066fdf03bbc8e0b8010ee",
+            "head": "texo",
+            "node": "n48055"
+          }
+        ],
+        "line": 219626,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "publisher": "https://dle.rae.es/pretexto",
+        "raw_sha256": "183aab8913ad0c80b80f1232659be0f4a2cad3332040aa8c8c10254e991ae9d2",
+        "slot": 0
+      },
+      "word": "pretexto"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE and ASALE identify Latin invocatio and the action of invoking. Lewis–Short makes invoco its source; the existing directional in- plus voco model precedes nominalization.",
+      "development_only": true,
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:voc:es:prefix:direction:in",
+      "family": "et11:family:voc",
+      "frequency_F": null,
+      "gloss": "invocation",
+      "language": "es",
+      "lexeme": "et11:lexeme:12719",
+      "old_model": "et11:model:d4d84fce0803d6091880e22948b61d99dd68a311fea8f08ff26d41c93c441ff5",
+      "role": "member",
+      "scope": "et11:membership:12719",
+      "sense": "et11:sense:12719",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": null,
+        "earlier": [
+          {
+            "hash": "3163690247b2cd1ed183c06118b2bb7d59b972caae11834972a0f690df6c3c1c",
+            "head": "in-vŏco",
+            "node": "n24808"
+          },
+          {
+            "hash": "99d9081b92dcade5ab4f2d5cdbcca5bb84d827fde59b46f525b0e1653e25eccb",
+            "head": "invŏcātĭo",
+            "node": "n24804"
+          },
+          {
+            "hash": "f13c4e64484b4d064efc0e8938934c4ef31837721aba3561f23fbf08f1261db6",
+            "head": "vŏco",
+            "node": "n51266"
+          }
+        ],
+        "line": 426431,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "publisher": "https://dle.rae.es/invocaci%C3%B3n",
+        "raw_sha256": "1a7326527a82206ccdb476e62c5b5493fa706f8f08802b3ac4e1b7cb44d35994",
+        "slot": 0
+      },
+      "word": "invocación"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE and ASALE give classical excursio for the excursion/trip noun. Lewis–Short links excursio to the earlier ex-curro, so the first operation is the outward prefix, not nominalization.",
+      "development_only": true,
+      "documented_first_component": "ex-",
+      "documented_model": "stage643:model:curr:es:prefix:out:ex",
+      "family": "et11:family:curr",
+      "frequency_F": null,
+      "gloss": "excursion, trip",
+      "language": "es",
+      "lexeme": "et11:lexeme:3301",
+      "old_model": "et11:model:aaf0f9b93c1b4d40e5259682e06d1e6d64c882c598d0053df7130a0b7627b614",
+      "role": "representative",
+      "scope": "et11:membership:3301",
+      "sense": "et11:sense:3301",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": null,
+        "earlier": [
+          {
+            "hash": "3ddacea9352ed79bea48b7c4b56eb8c12d47c98a3351c52a64d64955015dbef9",
+            "head": "ex-curro",
+            "node": "n16750"
+          },
+          {
+            "hash": "09e8c5d0d6c2ab347367bae913954c15b92f7f92e2cadb930bc1df1e711d9e9c",
+            "head": "excursĭo",
+            "node": "n16753"
+          },
+          {
+            "hash": "4984bbc7691f66d77c598ca9f5237467b045509553fa3f3f3b325e5f07f1310d",
+            "head": "curro",
+            "node": "n12030"
+          }
+        ],
+        "line": 139009,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "publisher": "https://dle.rae.es/excursi%C3%B3n",
+        "raw_sha256": "62d268561d3a8778c1f834153664e8aa075e80025a6da5428a4f076a59244a69",
+        "slot": 0
+      },
+      "word": "excursión"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE and ASALE identify Latin inflexio and the turning/bending noun. Lewis–Short explicitly derives the noun from in-flecto, also attested as a physical bending verb. Same earlier directional in- as Italian inflessione.",
+      "development_only": true,
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:flex:es:prefix:direction:in",
+      "family": "et11:family:flex",
+      "frequency_F": null,
+      "gloss": "inflection (a turning away from a straight course)",
+      "language": "es",
+      "lexeme": "et11:lexeme:4315",
+      "old_model": "et11:model:ce1425928f8b5e01ac78dfc6cc1ff345acc48de731b4fb6e4d18d74b5284af5e",
+      "role": "representative",
+      "scope": "et11:membership:4315",
+      "sense": "et11:sense:4315",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": null,
+        "earlier": [
+          {
+            "hash": "333bea2ff52cb4618ff203d0c1584b0dc0a2cbc91d66bb8ee0c759baa21af806",
+            "head": "in-flecto",
+            "node": "n23244"
+          },
+          {
+            "hash": "91ce6ddc6d06cd993d5579883f6fbe12fdc110caa45c84a0d680d5f05bbbdb29",
+            "head": "inflexĭo",
+            "node": "n23247"
+          },
+          {
+            "hash": "bca8fb1227adf7ae26df732ce43606210b4314e6bef53b8d0acc7f043fdb0acf",
+            "head": "flecto",
+            "node": "n18352"
+          }
+        ],
+        "line": 128542,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "publisher": "https://dle.rae.es/inflexi%C3%B3n",
+        "raw_sha256": "b654b78b90e34585049a7eb6c9040a0beded0af0d59f8fa6f9db55ef7525cceb",
+        "slot": 0
+      },
+      "word": "inflexión"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE and ASALE identify Latin deformare for the exact verb. The out-of-shape Latin de-formo entry relates it to forma, the same base as formo. This is the away/reversal prefix branch, not the homographic Latin bring-into-form verb.",
+      "development_only": true,
+      "documented_first_component": "de-",
+      "documented_model": "stage643:model:form:es:prefix:away:de",
+      "family": "et11:family:form",
+      "frequency_F": null,
+      "gloss": "to deform",
+      "language": "es",
+      "lexeme": "et11:lexeme:4449",
+      "old_model": "et11:model:a6ceb9dcaf1499135f7b043892e1f90d59e90825a6ed57d33d7139966a20f5d2",
+      "role": "representative",
+      "scope": "et11:membership:4449",
+      "sense": "et11:sense:4449",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": "https://dle.rae.es/formar",
+        "earlier": [
+          {
+            "hash": "91a242de5c240c0e5ae8adce302ca16108f3f6fc6559d83f553675dd6e6028b5",
+            "head": "dē-formo",
+            "node": "n12733"
+          },
+          {
+            "hash": "de2da86394dbbaadff7b7ae294422692032ba0698bead6d2ca3dbb5aa9df4cb6",
+            "head": "formo",
+            "node": "n18596"
+          }
+        ],
+        "line": 29735,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "publisher": "https://dle.rae.es/deformar",
+        "raw_sha256": "32b2922684c232577a4a73bee577f5574cc52c91163e7b265c57b46a04262654",
+        "slot": 0
+      },
+      "word": "deformar"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE and ASALE distinguish the exact rewrite meaning and the repetition value of re-. The pinned Spanish native entry explicitly segments re- plus escribir; the latter is the Spanish continuation of scribere.",
+      "development_only": true,
+      "documented_first_component": "re-",
+      "documented_model": "stage643:model:scrib:es:prefix:again:re",
+      "family": "et11:family:scrib",
+      "frequency_F": null,
+      "gloss": "to rewrite",
+      "language": "es",
+      "lexeme": "et11:lexeme:528",
+      "old_model": "et11:model:e2166f8cd4407331f9bc7a851a9db19f584b1380a62ec0ed7c5ff08958b6d729",
+      "role": "representative",
+      "scope": "et11:membership:528",
+      "sense": "et11:sense:528",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": "https://dle.rae.es/re-",
+        "earlier": [
+          {
+            "hash": "6ab5d517f65b2ac570a322e876db314c5c9a9431eb3d5c8ff4b74fc471b6df0b",
+            "head": "scrībo",
+            "node": "n43092"
+          }
+        ],
+        "line": 122709,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "publisher": "https://dle.rae.es/reescribir",
+        "raw_sha256": "a798933484bb2e66b84fa8fcc03256f60f69c26c30135b736ff5beabc5015a8b",
+        "slot": 0
+      },
+      "word": "reescribir"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE and ASALE tie inyección to iniectio and the act of injecting. Lewis–Short links injectio to inicio, with in- plus jacio; this prefixes the root before the action noun, matching the existing Spanish direction model.",
+      "development_only": true,
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:jac:es:prefix:direction:in",
+      "family": "et11:family:jac",
+      "frequency_F": null,
+      "gloss": "injection",
+      "language": "es",
+      "lexeme": "et11:lexeme:5624",
+      "old_model": "et11:model:f11ff7532247f3e13099b8bbaedd15473abf1b3c2d82d2fc7b013985a56cf762",
+      "role": "representative",
+      "scope": "et11:membership:5624",
+      "sense": "et11:sense:5624",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": null,
+        "earlier": [
+          {
+            "hash": "709e837b94f7ba19a8b28f63cbccf6b4af29a5c625f32bcbeb479fe86b96ab1a",
+            "head": "īnĭcĭo",
+            "node": "n23465"
+          },
+          {
+            "hash": "984bfc62bf7808b1194d112c8bb080e3c968a833b96e8941faa136ce08f801f3",
+            "head": "injectĭo",
+            "node": "n23497"
+          },
+          {
+            "hash": "f7d011d45e1e401f1e9c59245cbaf5d00075a0fb78fa6854fc19c7cf3238f3ec",
+            "head": "jăcĭo",
+            "node": "n25153"
+          }
+        ],
+        "line": 129158,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "publisher": "https://dle.rae.es/inyecci%C3%B3n",
+        "raw_sha256": "0cd1495b783c8bf09d2dc004f8f784d419e0be92e44b58bd479ee971d8dd076c",
+        "slot": 0
+      },
+      "word": "inyección"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE and ASALE identify the dependency verb from Medieval Latin subordinare; Treccani independently spells out Medieval Latin sub- plus ordinare, and Lewis–Short establishes ordino as related to ordo. The earlier under branch is retained.",
+      "development_only": true,
+      "documented_first_component": "sub-",
+      "documented_model": "stage643:model:ordin:es:prefix:under:sub",
+      "family": "et11:family:ordin",
+      "frequency_F": null,
+      "gloss": "to subordinate",
+      "language": "es",
+      "lexeme": "et11:lexeme:8518",
+      "old_model": "et11:model:8cfe38ff8d68593eaf247e7dbcf9f2773ae9a830040e45cf08dc13d647494a56",
+      "role": "representative",
+      "scope": "et11:membership:8518",
+      "sense": "et11:sense:8518",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": "https://www.treccani.it/vocabolario/subordinare/",
+        "earlier": [
+          {
+            "hash": "517be30d3aa7a1ace8f20bab14c50d0f493e7404408ddb02e0a259e4653d2e6b",
+            "head": "ordĭno",
+            "node": "n32944"
+          }
+        ],
+        "line": 78389,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "publisher": "https://dle.rae.es/subordinar",
+        "raw_sha256": "0eedce3211a1b8930753d6c5f7f0f257cd1156df1d879892b197f8552d660f72",
+        "slot": 0
+      },
+      "word": "subordinar"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE and ASALE define the exact reopen action, and give repetition as the corresponding re- prefix. The pinned Spanish native entry explicitly segments re- plus abrir; Latin aperire is the earlier base, not an earlier Latin repeat-prefix model.",
+      "development_only": true,
+      "documented_first_component": "re-",
+      "documented_model": "stage643:model:aper:es:prefix:again:re",
+      "family": "et11:family:aper",
+      "frequency_F": null,
+      "gloss": "to reopen",
+      "language": "es",
+      "lexeme": "et11:lexeme:978",
+      "old_model": "et11:model:3da4271a9a7dad760619246045e0b1f8afd9ef7b15d4f0b172a1362b7a7ebce6",
+      "role": "representative",
+      "scope": "et11:membership:978",
+      "sense": "et11:sense:978",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": "https://dle.rae.es/re-",
+        "earlier": [
+          {
+            "hash": "e7289550d698943ccb8b44a874adeab75cc565ffd7546c794fe1f84f92090bee",
+            "head": "ăpĕrĭo",
+            "node": "n2980"
+          }
+        ],
+        "line": 7076,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "publisher": "https://dle.rae.es/reabrir",
+        "raw_sha256": "96c8d1e52a52273b9e8646c80740df55d54c576cf6b78bf4908d131633dcfc3a",
+        "slot": 0
+      },
+      "word": "reabrir"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani identifies Italian ri- plus aprire for reopening, and independently derives aprire from aperire. The Italian repetitive ri- is the first operation on the scoped root after the base word.",
+      "development_only": true,
+      "documented_first_component": "re-",
+      "documented_model": "stage643:model:aper:it:prefix:again:re",
+      "family": "et11:family:aper",
+      "frequency_F": null,
+      "gloss": "to reopen",
+      "language": "it",
+      "lexeme": "et11:lexeme:983",
+      "old_model": "et11:model:9b153cfec0175f37cb92eadb2dd78ac9cea394dd17b5e14a4296250b12b4a88a",
+      "role": "representative",
+      "scope": "et11:membership:983",
+      "sense": "et11:sense:983",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": "https://www.treccani.it/vocabolario/aprire/",
+        "earlier": [
+          {
+            "hash": "e7289550d698943ccb8b44a874adeab75cc565ffd7546c794fe1f84f92090bee",
+            "head": "ăpĕrĭo",
+            "node": "n2980"
+          }
+        ],
+        "line": 132339,
+        "native_edition_sha256": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+        "publisher": "https://www.treccani.it/vocabolario/riaprire/",
+        "raw_sha256": "ce92993d7255b75f82b73715d2fa678232bd864e861ba63f99c30ef6124520da",
+        "slot": 0
+      },
+      "word": "riaprire"
+    }
+  ],
+  "triage_sha256": "481a7c9a017294233b3b4358902c59b45b3ca34b89c5d56bfea50c0e8bee6c11"
+}
