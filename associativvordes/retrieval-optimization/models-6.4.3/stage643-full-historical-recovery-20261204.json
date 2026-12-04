@@ -1,0 +1,149 @@
+{
+  "schema": "stage643-full-historical-recovery/1",
+  "date": "2026-12-04",
+  "base_expanded_sha": "105547ecdcb2106d0b53d4431d5d358942d21cbf",
+  "previous_research_sha": "49e7f4cb6fb340aa4283493dd4bb89287c590198",
+  "ledger_uncompressed_sha256": "9b2beec238d3e23e129943882346f836c3d8f39549a0fac72c7a66816ea066be",
+  "formation_groups": 2264,
+  "formation_scopes": 3859,
+  "route_count": 1620,
+  "route_states": {
+    "recovered_locator": 1155,
+    "public_exact_head": 5,
+    "variant_candidate_only": 70,
+    "public_alternative_only": 5,
+    "no_locator_in_replayed_sources": 385
+  },
+  "scopes_with_explicit_route": 1322,
+  "scopes_without_explicit_route": 2537,
+  "source_carrier": {
+    "historical_anchors": 219619,
+    "native_candidates": 910214,
+    "relations": 1471206,
+    "source_id_path_scopes": 678,
+    "raw_full_etymdb": false
+  },
+  "spanish_pinned_source_lines": 1019825,
+  "v26": {
+    "exact_pending_scopes": 112,
+    "identity_bindings_reconciled": 25,
+    "identity_binding_held": 1,
+    "reviewed_path_proposals": 13,
+    "conditional_groups": 9,
+    "remaining_without_reviewed_path": 99
+  },
+  "national_scope_counts": {
+    "en": 892,
+    "de": 470,
+    "fr": 573,
+    "es": 747,
+    "it": 672,
+    "ru": 505
+  },
+  "priorities": {
+    "aggregate_comparisons": 35,
+    "represented_comparisons": 27,
+    "represented_scopes": 20,
+    "previously_documented_scopes": 7,
+    "aggregate_only_comparisons": 8,
+    "reviewed_pending_scopes": 13,
+    "documented_historical_paths": 7,
+    "partial_paths": 5,
+    "ambiguous_archive_reading": 1
+  },
+  "proposal_target_to_parent": [
+    {
+      "target": "et11:membership:10903",
+      "parent": "et11:membership:10904",
+      "status": "requires_national_owner_acceptance"
+    },
+    {
+      "target": "et11:membership:11183",
+      "parent": "et11:membership:11181",
+      "status": "requires_national_owner_acceptance"
+    },
+    {
+      "target": "et11:membership:12327",
+      "parent": "et11:membership:12326",
+      "status": "requires_national_owner_acceptance"
+    },
+    {
+      "target": "et11:membership:12727",
+      "parent": "et11:membership:12720",
+      "status": "requires_national_owner_acceptance"
+    },
+    {
+      "target": "et11:membership:12728",
+      "parent": "et11:membership:12722",
+      "status": "requires_national_owner_acceptance"
+    },
+    {
+      "target": "et11:membership:12758",
+      "parent": "et11:membership:12753",
+      "status": "requires_national_owner_acceptance"
+    },
+    {
+      "target": "et11:membership:1661",
+      "parent": "et11:membership:1660",
+      "status": "requires_national_owner_acceptance"
+    },
+    {
+      "target": "et11:membership:2782",
+      "parent": "et11:membership:2778",
+      "status": "requires_national_owner_acceptance"
+    },
+    {
+      "target": "et11:membership:4989",
+      "parent": "et11:membership:4983",
+      "status": "requires_national_owner_acceptance"
+    },
+    {
+      "target": "et11:membership:5823",
+      "parent": "et11:membership:5822",
+      "status": "requires_national_owner_acceptance"
+    },
+    {
+      "target": "et11:membership:7048",
+      "parent": "et11:membership:7044",
+      "status": "requires_national_owner_acceptance"
+    },
+    {
+      "target": "et11:membership:7484",
+      "parent": "et11:membership:7481",
+      "status": "requires_national_owner_acceptance"
+    },
+    {
+      "target": "et11:membership:7723",
+      "parent": "et11:membership:7722",
+      "status": "requires_national_owner_acceptance"
+    }
+  ],
+  "artifact": {
+    "name": "Interal_stage643_historical_recovery_20261204.zip",
+    "bytes": 2476580,
+    "sha256": "1501308fb6088c1373f523f8f31ec30459aaca3ea2e67ca2bc3e1b583bd599a1",
+    "full_artifact_in_git": false
+  },
+  "output_pins": {
+    "route_census_sha256": "98fe60df1bc457456af90f14c6d1ca1ddc8d6c4b55cc9ba8f742b8bcf051d5e9",
+    "scope_census_sha256": "7ee789baa2101642e9b89c2a65c74d2034bf884e2b09f20cc790b10488aefab8",
+    "proposals_sha256": "925cdcab8da21b1c1479a72b555ff8813d419267d4c7c3aa3b95788dc2e35b8f",
+    "editorial_observations_sha256": "fe2111e39fafd0e5626b4c0e699652377eac2dee7a5bd378e45d35e6be2dc95a"
+  },
+  "tests": {
+    "targeted_passed": 244,
+    "additional_test_missing_fixture": "evidence-6.4.2/remaining-native-batch-decisions-240.jsonl.gz",
+    "final_merge_repeat_identical": true,
+    "archive_integrity_passed": true
+  },
+  "limitations": [
+    "Full locked national and Latin/MED source editions not restored; public editorial URLs not raw-byte pinned.",
+    "Exact original SQLite and membership lock not recovered; no global model/rank integration performed.",
+    "A source heading or source-ID path does not prove a specific historical or national sense.",
+    "Eight aggregate-only rival comparisons lack individual IDs."
+  ],
+  "new_model_decisions": 0,
+  "production_changed": false,
+  "protected_labels_accessed": false,
+  "complete": false
+}
