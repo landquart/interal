@@ -1,0 +1,480 @@
+{
+  "schema": "stage642.documentary_review_checkpoint.v1",
+  "base_commit": "3deac8cc9964ec37bbc343c5a9aa09adfec1c041",
+  "source": {
+    "file": "es-native.gz",
+    "sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+    "line_base": 1,
+    "sense_slot_base": 0
+  },
+  "owner_base_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+  "input_pairs": 103,
+  "documentary_alignments_pending_replay": 30,
+  "base_alignments": 19,
+  "derivative_alignments": 11,
+  "unreviewed_pairs": 73,
+  "registry_replay": false,
+  "production": false,
+  "protected_sample_data_included": false,
+  "scope": "Review checkpoint only. Verify against current gate crosswalk and authority before replay. Do not assign new models, merge prior senses, or create memberships automatically. Base roles are classification-only.",
+  "rows": [
+    {
+      "archive_id": "et11:membership:2496",
+      "query": "et11:element:ced",
+      "language": "es",
+      "word": "ceder",
+      "archive_role": "base",
+      "source_line": 90201,
+      "source_slots": [
+        0
+      ],
+      "raw_sha256": "0bf58388edeece0fa6a920720381fbdff4b6e881e640208553bbc0eb628a9a8d",
+      "national": "ced",
+      "note": "Transfer of rights or use; Latin cedere.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:3055",
+      "query": "et11:element:corp",
+      "language": "es",
+      "word": "corpus",
+      "archive_role": "base",
+      "source_line": 78335,
+      "source_slots": [
+        0
+      ],
+      "raw_sha256": "39bc1a692dddf7d5edd19c5d6a75a11f96dc36d5be710e24be7e20b89f7ce440",
+      "national": "corp",
+      "note": "Collection of catalogued data; Latin corpus.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:3107",
+      "query": "et11:element:cre",
+      "language": "es",
+      "word": "crear",
+      "archive_role": "base",
+      "source_line": 2077,
+      "source_slots": [
+        0
+      ],
+      "raw_sha256": "817e08ed639459553fe8e9285391be1f34bfb4fbb3f81cbe39b7769c5e0b6231",
+      "national": "cre",
+      "note": "Bring something into existence; Latin creare.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:3116",
+      "query": "et11:element:cre",
+      "language": "es",
+      "word": "creacionismo",
+      "archive_role": "member",
+      "source_line": 1009837,
+      "source_slots": [
+        0
+      ],
+      "raw_sha256": "7fcc0c0eb75bc45a421fba00ea914461b0befabd91211618c2c5af4bf4a745c0",
+      "national": "cre",
+      "note": "Creation doctrine; creación from crear.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:3785",
+      "query": "et11:element:dign",
+      "language": "es",
+      "word": "digno",
+      "archive_role": "base",
+      "source_line": 1100,
+      "source_slots": [
+        2
+      ],
+      "raw_sha256": "37ab937b1f15cdf2c89a7348d009018ae58d1cde5f0921326f94e319ae8defc8",
+      "national": "dign",
+      "note": "Worthy of respect; Latin dignus.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:5270",
+      "query": "et11:element:habit",
+      "language": "es",
+      "word": "habitación",
+      "archive_role": "representative",
+      "source_line": 40036,
+      "source_slots": [
+        1
+      ],
+      "raw_sha256": "7bc307e2d7e9b264776946595a95307c5d0b0e7627bd2607ea82e233d6c61bdc",
+      "national": "habit",
+      "note": "Dwelling; Latin habitare.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:7048",
+      "query": "et11:element:ment",
+      "language": "es",
+      "word": "mentalmente",
+      "archive_role": "member",
+      "source_line": 1004756,
+      "source_slots": [
+        0
+      ],
+      "raw_sha256": "8c0ce6a64538d407ca2e1a0472e20e5a56034a25cd175bd1fa132fa4d5386182",
+      "national": "ment",
+      "note": "Mentally; mental from Latin mentalis.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:7093",
+      "query": "et11:element:merc",
+      "language": "es",
+      "word": "mercader",
+      "archive_role": "member",
+      "source_line": 281982,
+      "source_slots": [
+        0
+      ],
+      "raw_sha256": "d4bf168184eb68403039afdc2afda7f811b52867e14112dca80234f66810e0f1",
+      "national": "merc",
+      "note": "Trader in goods; mercado from Latin mercatus.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:7658",
+      "query": "et11:element:mod",
+      "language": "es",
+      "word": "modo",
+      "archive_role": "base",
+      "source_line": 41299,
+      "source_slots": [
+        0
+      ],
+      "raw_sha256": "de6a329ee9885f1d36e098d5f50e2fa74383529bf886dbb96a5c0e7965f13d36",
+      "national": "mod",
+      "note": "Way or manner; Latin modus.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:782",
+      "query": "et11:element:mov",
+      "language": "es",
+      "word": "mover",
+      "archive_role": "base",
+      "source_line": 6088,
+      "source_slots": [
+        0
+      ],
+      "raw_sha256": "0e8b3d17524412cb6910523598fbcc573098cc61cfc4a8e9a028998c695fb2de",
+      "national": "mov",
+      "note": "Move, change position; Latin movere.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:8043",
+      "query": "et11:element:nav",
+      "language": "es",
+      "word": "nave",
+      "archive_role": "base",
+      "source_line": 20272,
+      "source_slots": [
+        0
+      ],
+      "raw_sha256": "26824c6810591425f54cc1378d0dadc21104d29ff39a3dcd1269d8e8eb8d7ad9",
+      "national": "nav",
+      "note": "Ship; Latin navis.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:8083",
+      "query": "et11:element:neg",
+      "language": "es",
+      "word": "negar",
+      "archive_role": "base",
+      "source_line": 6187,
+      "source_slots": [
+        1
+      ],
+      "raw_sha256": "daa810e16f1901d6b128699e16950b5e8332c56aa87ea1fa983277666a81aa49",
+      "national": "neg",
+      "note": "Deny truth; Latin negare.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:9575",
+      "query": "et11:element:pugn",
+      "language": "es",
+      "word": "pugnar",
+      "archive_role": "base",
+      "source_line": 857500,
+      "source_slots": [
+        0
+      ],
+      "raw_sha256": "6e2ea2cda6cd14f27a864d52bc44b399bed0a00bd4e41e0c9a138f61012637c4",
+      "national": "pugn",
+      "note": "Fight, struggle; Latin pugnare.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:224",
+      "query": "et11:element:regul",
+      "language": "es",
+      "word": "regla",
+      "archive_role": "base",
+      "source_line": 40364,
+      "source_slots": [
+        0
+      ],
+      "raw_sha256": "0df403afd05c514c7c69d1922c18ac5d8eccb18a7586cfc436e2f77fb701bf4e",
+      "national": "regl",
+      "note": "Rule governing conduct; Latin regula.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:229",
+      "query": "et11:element:regul",
+      "language": "es",
+      "word": "regulador",
+      "archive_role": "representative",
+      "source_line": 998922,
+      "source_slots": [
+        0
+      ],
+      "raw_sha256": "1d2370760418ada079ff381adfd2c2e3eeb2ab253e76fc7e7ff5f38ea8d35539",
+      "national": "regul",
+      "note": "Regulating mechanism; regular.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:234",
+      "query": "et11:element:regul",
+      "language": "es",
+      "word": "regularmente",
+      "archive_role": "member",
+      "source_line": 891395,
+      "source_slots": [
+        0,
+        1
+      ],
+      "raw_sha256": "d1b357f5f3ffda741eccf62055c3b8cc076eb804fa9919a7cdfc004ad7b66201",
+      "national": "regul",
+      "note": "Usually and according to rules; regular branch of regula.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:10151",
+      "query": "et11:element:sal",
+      "language": "es",
+      "word": "sal",
+      "archive_role": "base",
+      "source_line": 18306,
+      "source_slots": [
+        0
+      ],
+      "raw_sha256": "cd7df44c8e74119f395958f500ac8db3988d02b2676b1258a931be74ce342977",
+      "national": "sal",
+      "note": "Salt as condiment; Latin sal.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:10154",
+      "query": "et11:element:sal",
+      "language": "es",
+      "word": "salar",
+      "archive_role": "representative",
+      "source_line": 12614,
+      "source_slots": [
+        0
+      ],
+      "raw_sha256": "f69487348713efd22542944c81e9195cb9b0bac9a64ebbff9225dcec0fb45d22",
+      "national": "sal",
+      "note": "Add salt to food; sal + ar. Preserve prior separate preservation sense.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:10203",
+      "query": "et11:element:salv",
+      "language": "es",
+      "word": "salvo",
+      "archive_role": "base",
+      "source_line": 40232,
+      "source_slots": [
+        0,
+        1
+      ],
+      "raw_sha256": "05259bf52ca4f364b4d9494bc079f8e45287c771b48eee6c38654330beba0b95",
+      "national": "salv",
+      "note": "Safe, escaped or protected from danger; Latin salvus.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:10232",
+      "query": "et11:element:san",
+      "language": "es",
+      "word": "sano",
+      "archive_role": "base",
+      "source_line": 20035,
+      "source_slots": [
+        0
+      ],
+      "raw_sha256": "0eb6dc2840483166266aad3602d27cddf1f155a2e6f868aed8dedae0d22f0c8f",
+      "national": "san",
+      "note": "Healthy; Latin sanus.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:519",
+      "query": "et11:element:scrib",
+      "language": "es",
+      "word": "escribir",
+      "archive_role": "base",
+      "source_line": 564,
+      "source_slots": [
+        0
+      ],
+      "raw_sha256": "bbb5a670043739b18a5c4366b7e7e437a515d265320a31d4075332897b7b2502",
+      "national": "scrib",
+      "note": "Writing signs; Latin scribere.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:870",
+      "query": "et11:element:sent",
+      "language": "es",
+      "word": "sentir",
+      "archive_role": "base",
+      "source_line": 6103,
+      "source_slots": [
+        0,
+        1
+      ],
+      "raw_sha256": "0ac57194f558035c6e2df095f145abd1f97c887f994495d895eccfe1b7e4bc0b",
+      "national": "sent",
+      "note": "Perceive sensations or feel emotions; Latin sentire.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:873",
+      "query": "et11:element:sent",
+      "language": "es",
+      "word": "sentimental",
+      "archive_role": "member",
+      "source_line": 142328,
+      "source_slots": [
+        0,
+        1
+      ],
+      "raw_sha256": "e83bf874f1b729961f790dc0c4d81a311e7ed122af267ad36302ab3714fb22ab",
+      "national": "sent",
+      "note": "Pertaining to feelings; sentimiento from sentir.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:10669",
+      "query": "et11:element:sign",
+      "language": "es",
+      "word": "signo",
+      "archive_role": "base",
+      "source_line": 985,
+      "source_slots": [
+        0,
+        1,
+        2
+      ],
+      "raw_sha256": "37be651dddaa97f3f64133ac09427ce9062b65a997bbbc8f6d6c8eace1a35e71",
+      "national": "sign",
+      "note": "Sign, indication, written symbol; Latin signum.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:10791",
+      "query": "et11:element:sol",
+      "language": "es",
+      "word": "solo",
+      "archive_role": "base",
+      "source_line": 52258,
+      "source_slots": [
+        0,
+        2
+      ],
+      "raw_sha256": "b0309475438faf5327e9caa82bb9674549aee160f056255fb4b9c06a65d538c8",
+      "national": "sol",
+      "note": "Unique, sole; Latin solus.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:10925",
+      "query": "et11:element:son",
+      "language": "es",
+      "word": "son",
+      "archive_role": "base",
+      "source_line": 26795,
+      "source_slots": [
+        0
+      ],
+      "raw_sha256": "acf4f4c02152f2d8a07b5d0ad7f3453b9702e78d1073bbd067b7f6738689471b",
+      "national": "son",
+      "note": "Rhythmic sound; Latin sonus. Preserve prior decision and identity.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:12327",
+      "query": "et11:element:vac",
+      "language": "es",
+      "word": "evacuación",
+      "archive_role": "member",
+      "source_line": 201722,
+      "source_slots": [
+        0
+      ],
+      "raw_sha256": "c1378c05d90703614e21067116332eb411216dd6fa113aa3b837782fea5c7fa7",
+      "national": "vac",
+      "note": "Evacuation; evacuar from Latin evacuare.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:12385",
+      "query": "et11:element:val",
+      "language": "es",
+      "word": "valer",
+      "archive_role": "base",
+      "source_line": 40920,
+      "source_slots": [
+        0,
+        2
+      ],
+      "raw_sha256": "b714f6bdefd1afa51010a06495fd96d11692a0cf7dbd96ee82c42ac34934b807",
+      "national": "val",
+      "note": "Have value; Latin valere.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:1619",
+      "query": "et11:element:ag",
+      "language": "es",
+      "word": "activismo",
+      "archive_role": "member",
+      "source_line": 105931,
+      "source_slots": [
+        0
+      ],
+      "raw_sha256": "c1de582d0e84db66f22e120675a16bc5f53266e05ee550f9df459bda8d2bef18",
+      "national": "act",
+      "note": "Activism; activo from Latin activus.",
+      "status": "documentary_alignment_pending_replay"
+    },
+    {
+      "archive_id": "et11:membership:1618",
+      "query": "et11:element:ag",
+      "language": "es",
+      "word": "activista",
+      "archive_role": "member",
+      "source_line": 526805,
+      "source_slots": [
+        0
+      ],
+      "raw_sha256": "0604e8957bdd20ab85b7182812561d01561dae7903c23adb18d96e1ea2660ae0",
+      "national": "act",
+      "note": "Activist; activo from Latin activus.",
+      "status": "documentary_alignment_pending_replay"
+    }
+  ]
+}
