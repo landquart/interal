@@ -21,4 +21,11 @@ class DlexLiteralTest(unittest.TestCase):
         r=deepcopy(ROW);r["original_token_POS_claimed"]=True
         with self.assertRaises(ValueError):verified_dlex_literal(r,MODEL,"noun")
 
+    def test_exact_lowercase_and_distinct_noun(self):
+        r,=json.loads((ROOT/"stage643-solitaer-exact-case-dlex-floor.json").read_text())["rows"]
+        m,=[a for a in json.loads((ROOT/"stage643-german-reviewed-models-01.json").read_text())["records"] if a["scope"]==r["scope"]]
+        self.assertEqual(verified_dlex_literal(r,m,"adj"),r["F"])
+        r["excluded_uppercase_noun_locus"][1]="solitär"
+        with self.assertRaises(ValueError):verified_dlex_literal(r,m,"adj")
+
 if __name__=="__main__":unittest.main()

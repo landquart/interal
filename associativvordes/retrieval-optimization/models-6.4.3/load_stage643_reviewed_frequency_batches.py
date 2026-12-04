@@ -12,6 +12,9 @@ LEXIQUE_PIN="637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b"
 BNC="en/bnc-clean2.lemmatized_spacy_ipm6.json"
 BNC_PIN="2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f"
 APPROVED = {
+ "22f0542ceca98e1d8ac6e1cff691a1f5e7f859898a1afb8654ce2f218cd14e96": (
+   "dlex_literal", {"33b44683c9095701881db991c2400a2d587d7af43f0c5d8c5a6f0d139f032272"},
+   {"et11:membership:10776":"adj"}),
  "69b375ae21b2d971b7a02f9a631f6c3c44e4ec2cd85110b87f5818ae5403d707": (
    "dlex_literal", {"33b44683c9095701881db991c2400a2d587d7af43f0c5d8c5a6f0d139f032272"},
    {"et11:membership:6726":"noun"}),
@@ -98,7 +101,7 @@ def verified_dlex_literal(q,m,pos):
     loc,word,count,value=q["original_case_lexical_locus"]
     ipm=Decimal(q["typed_corpus_ipm"])
     head=q["lexical_head"]; ref=m["source"]
-    if (q["language"]!="de" or pos!="noun" or head["pos"]!=pos or q["original_token_POS_claimed"]
+    if (q["language"]!="de" or pos not in {"noun","adj"} or head["pos"]!=pos or q["original_token_POS_claimed"]
             or q["raw_normalizer"]!=N or q["original_lemma_sha256"]!=LEMMA_SHA or q["source"]!=SID
             or q["source_sha256"]!="250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4"
             or head["edition_sha256"]!=ref["native_edition_sha256"]
@@ -106,6 +109,11 @@ def verified_dlex_literal(q,m,pos):
             or word!=q["word"] or loc<1 or count<1 or ipm!=rounded_ipm(count,N)
             or Decimal(value).quantize(Decimal(".000001"))!=ipm):
         raise ValueError("reviewed dlexDB lemma or dictionary evidence drift")
+    if pos=="adj":
+        alt_loc,alt,alt_count,alt_value=q["excluded_uppercase_noun_locus"]
+        if (word!=word.lower() or alt!=word[0].upper()+word[1:] or alt_loc<1 or loc==alt_loc
+                or alt_count<1 or Decimal(alt_value).quantize(Decimal(".000001"))!=rounded_ipm(alt_count,N)):
+            raise ValueError("reviewed dlexDB competing case not separated")
     obs=q["spelling_frequency_observations"]
     if len(obs)!=4 or {r["source"] for r in obs}!=cfg.keys():
         raise ValueError("reviewed dlexDB frequency source drift")

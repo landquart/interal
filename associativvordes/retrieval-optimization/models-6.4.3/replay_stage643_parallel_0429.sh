@@ -18,4 +18,5 @@ python -B apply_stage643_directed_formation_delta.py --base "$base" \
  --reviewed-model-packet stage643-french-editorial-models-02.json --reviewed-model-packet stage643-prompt4-es-it-wave2-models.json \
  --reviewed-model-packet stage643-russian-editorial-branches-reviewed-models-03.json \
  --reviewed-frequency-packet stage643-fresh-russian-noun-pos-floors.json --reviewed-frequency-packet stage643-lumineszenz-dlex-floor.json \
+ --reviewed-frequency-packet stage643-solitaer-exact-case-dlex-floor.json \
  --out "$out" "$@"
