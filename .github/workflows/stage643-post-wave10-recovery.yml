@@ -1,0 +1,37 @@
+name: Stage 6.4 post-wave10 recovery
+on:
+  push:
+    branches:
+      - audit/interal-64-post-wave10-recovery-20261204
+    paths:
+      - '.github/workflows/stage643-post-wave10-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checkpoint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Export pinned research code for local source-locked replay
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage643-wave10-replay-code
+          path: associativvordes/retrieval-optimization/models-6.4.3/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Check standalone unit tests
+        working-directory: associativvordes/retrieval-optimization/models-6.4.3
+        run: python -m unittest -v test_model_frequency_643 test_screen_new_membership_packet test_stage643_development_scale_rank_replay
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm test
