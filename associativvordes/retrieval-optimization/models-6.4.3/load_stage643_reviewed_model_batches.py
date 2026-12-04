@@ -5,6 +5,8 @@ from pathlib import Path
 from integrate_stage643_development_ledger import cap_from_base
 
 APPROVED = {
+ "d5c38bbdbe6ae4165abb1a4f943d6612e9a7bfe1946f9117f5cedd3c49409b6f":
+ frozenset(f"et11:membership:{n}" for n in (3362,1721,1368,6742,9992,1308,12530,8322)),
  "cea048d546535de31fc656d29d182445ef7405b4aa70837a3bffaa2946d5e201":
  frozenset(f"et11:membership:{n}" for n in (4380,5688,12647)),
  "5667f97aba7d2d57ebab947c386b7bc803336b98f07eff9ee41168838c5b428b":

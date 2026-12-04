@@ -1,0 +1,338 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "12fb6154b8883a19d86383c7e40a4dfd75199b0de53ee1c0da5c77d477925f6e",
+  "bindings": 8,
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "030da2f99ceda261132974e1a5f975e814a553d5",
+  "membership_changed": false,
+  "production_changed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The RAE confirms the rare adjectival annual reading, distinct from the frequent noun. Lewis–Short identifies annus plus verto in anniversarius; per the archive use the annual-return compound, not a local adjectival suffix.",
+      "development_only": true,
+      "documented_first_component": "anni-:lexical_compound",
+      "documented_model": "stage643:model:vert:es:latin-pivot:anniversarius",
+      "family": "et11:family:vert",
+      "frequency_F": null,
+      "gloss": "annual; yearly",
+      "language": "es",
+      "lexeme": "et11:lexeme:12530",
+      "old_model": "et11:model:7515d575503d790a9cec673b355bbf4b8e1149aac7ed7871197fa02eaaf70cae",
+      "role": "representative",
+      "scope": "et11:membership:12530",
+      "sense": "et11:sense:12530",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": [
+          {
+            "hash": "82492e5fb5e74c497495689d0f3a688f62cb524eb52de70c59a185cdc1f6b8dc",
+            "head": "verto",
+            "node": "n50654"
+          }
+        ],
+        "entry": {
+          "documentary_head": "annĭversārĭus",
+          "entry": "n2666",
+          "entry_sha256": "edd88f0b28467eb3d3b4b93e96f07c82c48a150dea975b2f994cdf98c9484fe6",
+          "introductory_etymology": "annusverto",
+          "stated_parent_keys": [
+            "annusuerto"
+          ]
+        },
+        "line": 127773,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "publisher": "https://dle.rae.es/aniversario",
+        "raw_sha256": "4bd017687893d71c0765dda995ebe002a842598b785d88e451544e18c3c38a71",
+        "slot": 0
+      },
+      "word": "aniversario"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The RAE records the fulfil reading and Latin satisfacere; the Latin entry directs to the construction with satis. Bind the lexical satis + facere formation, rather than a productive Spanish prefix.",
+      "development_only": true,
+      "documented_first_component": "satis-:lexical_compound",
+      "documented_model": "stage643:model:fac:es:latin-pivot:satisfacio",
+      "family": "et11:family:fac",
+      "frequency_F": null,
+      "gloss": "to satisfy, fulfil / fulfill",
+      "language": "es",
+      "lexeme": "et11:lexeme:1308",
+      "old_model": "et11:model:535d0e02341017c8451c528b1707698992ef571b1de75389e0eaa442ddbdfbe1",
+      "role": "representative",
+      "scope": "et11:membership:1308",
+      "sense": "et11:sense:1308",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": [
+          {
+            "hash": "262a0ef26635ca601841de67febe58d0c06b5efc95dc21882c3dd603ba630b7c",
+            "head": "sătis",
+            "node": "n42705"
+          }
+        ],
+        "entry": {
+          "documentary_head": "sătisfăcĭo",
+          "entry": "n42711",
+          "entry_sha256": "f11800a872aff204a01189d347413b8f3c40255999916ab9a6fd5240380e70cc",
+          "introductory_etymology": "",
+          "stated_parent_keys": []
+        },
+        "line": 4008,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "publisher": "https://dle.rae.es/satisfacer",
+        "raw_sha256": "e2b0e26cfafd3cc58b4fbe47cdcae85407150e4adbe24a84b88cc06a83a979f5",
+        "slot": 0
+      },
+      "word": "satisfacer"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani explicitly distinguishes the adjective and documents Latin magnus + the stem of facere. This is the already bound magnificus first compound, not the distinct first-person form of magnificare.",
+      "development_only": true,
+      "documented_first_component": "magni-:lexical_compound",
+      "documented_model": "stage643:model:fac:it:latin-pivot:magnificus",
+      "family": "et11:family:fac",
+      "frequency_F": null,
+      "gloss": "magnificent",
+      "language": "it",
+      "lexeme": "et11:lexeme:1368",
+      "old_model": "et11:model:d9e98ac9ed489841cc82d1d799d2724bb8715b10a7d5f4d1d0c1f1dd9955972a",
+      "role": "representative",
+      "scope": "et11:membership:1368",
+      "sense": "et11:sense:1368",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": [],
+        "entry": {
+          "documentary_head": "magnĭfĭcus",
+          "entry": "n27637",
+          "entry_sha256": "a33f208c31b1a5e95b43b7684a71b5c654bef9fbbc9a17d5ae62ac2479e4f46c",
+          "introductory_etymology": "",
+          "stated_parent_keys": []
+        },
+        "line": 1879,
+        "native_edition_sha256": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+        "publisher": "https://www.treccani.it/vocabolario/magnifico/",
+        "raw_sha256": "46cef277ba99e7f8deba6db36293b2d874313b71234b25e4235fb7792617a80b",
+        "slot": 0
+      },
+      "word": "magnifico"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The modern noun denotes a heated verbal dispute. Latin altercatio documents the same sense and the earlier verb altercor from alter. The first formation is the dispute verb, not the later action noun or alternus.",
+      "development_only": true,
+      "documented_first_component": "altercor_denominal_dispute_verb",
+      "documented_model": "stage643:model:alter:en:latin-pivot:altercor",
+      "family": "et11:family:alter",
+      "frequency_F": null,
+      "gloss": "An angry or heated dispute.",
+      "language": "en",
+      "lexeme": "et11:lexeme:1721",
+      "old_model": "et11:model:a1c70f5657933679972c2fc46fed334f5806bbc9706f6e202d0c2b94636881c8",
+      "role": "representative",
+      "scope": "et11:membership:1721",
+      "sense": "et11:sense:1721",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": [
+          {
+            "hash": "b7614871e7a0004dac9f265cc1d80030754c1a41928a596c727731ca9b0e826d",
+            "head": "altercor",
+            "node": "n2020"
+          }
+        ],
+        "entry": {
+          "documentary_head": "altercātĭo",
+          "entry": "n2017",
+          "entry_sha256": "3fe5e916dc820b01115e2a42820019139844fea7300d62d89e94ce0d08a30010",
+          "introductory_etymology": "id.",
+          "stated_parent_keys": []
+        },
+        "line": 19690,
+        "native_edition_sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        "publisher": "https://www.merriam-webster.com/dictionary/altercation",
+        "raw_sha256": "59c6fc5ee79014eac62275d353ce3048f76cda4990c62648559357efd0dcb211",
+        "slot": 0
+      },
+      "word": "altercation"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "TLFi records the professional noun in 1781 and identifies the French compound pédi- + -cure. The archived root cur is attested through the second element (Latin cura), not through the foot component, which is the lookup locator only.",
+      "development_only": true,
+      "documented_first_component": "pédi-:lexical_compound",
+      "documented_model": "stage643:model:cur:fr:compound:pedi-cure",
+      "family": "et11:family:cur",
+      "frequency_F": null,
+      "gloss": "chiropodist, podiatrist",
+      "language": "fr",
+      "lexeme": "et11:lexeme:3362",
+      "old_model": "et11:model:063550813e3ba28d01fe7b3653c149af9d4567d9e47d55e9f08a1173f9921901",
+      "role": "representative",
+      "scope": "et11:membership:3362",
+      "sense": "et11:sense:3362",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": [
+          {
+            "hash": "4a2d69d54b42b6e7718a55b340aff249bdc08d7e858465480bf0a5ac432233d1",
+            "head": "cūra",
+            "node": "n11978"
+          }
+        ],
+        "entry": {
+          "documentary_head": "pēs",
+          "entry": "n35756",
+          "entry_sha256": "97aee9ba7dc5c6668bf204535d2eddaf72cb1384f63cf990df6ad38fa0052433",
+          "introductory_etymology": "kindr. with Sanscr. pād, foot, from root pad, ire; Gr. ποδ-, ποῦς; Goth. fōt; old Germ. vuoz; Engl. foot",
+          "stated_parent_keys": []
+        },
+        "line": 256490,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "publisher": "https://www.cnrtl.fr/etymologie/p%C3%A9dicure",
+        "raw_sha256": "7acbc39339e601899ffec2d9750ebd91f03c220894e83e0c8487533f2848992b",
+        "slot": 0
+      },
+      "word": "pédicure"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The RAE records the figurative person reading and the plural donor luminaria. Lewis–Short explicitly derives luminare from lumen and documents both the light-giver and celestial readings. The archived person reading uses the same noun; the lamp reading is not separately bound here.",
+      "development_only": true,
+      "documented_first_component": "luminare_light_giver_noun",
+      "documented_model": "stage643:model:lumin:es:latin-pivot:luminare",
+      "family": "et11:family:lumin",
+      "frequency_F": null,
+      "gloss": "luminary, star, celebrity",
+      "language": "es",
+      "lexeme": "et11:lexeme:6742",
+      "old_model": "et11:model:bf3dc25a682dc2a7e3f9bb9ca19dce822df38becf42bbf4a77f095a6365cf114",
+      "role": "representative",
+      "scope": "et11:membership:6742",
+      "sense": "et11:sense:6742",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": [
+          {
+            "hash": "d149e4d3764bd7e22f7860a34daaecf00ceab43eb2442fd148d9b5b0970f3639",
+            "head": "lūmĭnāre",
+            "node": "n27194"
+          }
+        ],
+        "entry": {
+          "documentary_head": "lūmen",
+          "entry": "n27193",
+          "entry_sha256": "5b2caa635e4fc7e6587a25f122630ff823488b8beb9932623788b04f2d59ac74",
+          "introductory_etymology": "contr. from lucmen, from the root luc; v. luceo",
+          "stated_parent_keys": []
+        },
+        "line": 130268,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "publisher": "https://dle.rae.es/luminaria",
+        "raw_sha256": "310380d2feb2215f05a4985147c93a389bc6984c03adb8394c7dcf7e3dd29083",
+        "slot": 0
+      },
+      "word": "luminaria"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "TLFi attests the number-related adjective in 1616 and explicitly gives learned formation from Latin numerus with French -ique. This scope does not bind the modern digital noun.",
+      "development_only": true,
+      "documented_first_component": "-ique",
+      "documented_model": "stage643:model:numer:fr:native-suffix:relational:-ique",
+      "family": "et11:family:numer",
+      "frequency_F": null,
+      "gloss": "number, numeric, numerical",
+      "language": "fr",
+      "lexeme": "et11:lexeme:8322",
+      "old_model": "et11:model:9fb04261e3f6e6da45f974c002402dae534d36ebaf43dc7ae6ad4e27be95f4a8",
+      "role": "representative",
+      "scope": "et11:membership:8322",
+      "sense": "et11:sense:8322",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": [],
+        "entry": {
+          "documentary_head": "nŭmĕrus",
+          "entry": "n31419",
+          "entry_sha256": "2a862646f57961fa0f8f39b4240f8815c726f015b6dd8cac3000541ae6d297e9",
+          "introductory_etymology": "Gr. νέμω, to distribute; cf.: numa, nemus, nummus",
+          "stated_parent_keys": []
+        },
+        "line": 87402,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "publisher": "https://www.cnrtl.fr/etymologie/num%C3%A9rique",
+        "raw_sha256": "b98629ef691293afeeca576132955cbbc8cd6840591b85013023796787f9996a",
+        "slot": 0
+      },
+      "word": "numérique"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The RAE marks the governing reading as an adjective from Latin rector. The Latin formative is the actor noun on rego; the modern university title is not the selected scope.",
+      "development_only": true,
+      "documented_first_component": "rector_deverbal_agent_noun",
+      "documented_model": "stage643:model:reg:es:latin-pivot:rector",
+      "family": "et11:family:reg",
+      "frequency_F": null,
+      "gloss": "governing, directing",
+      "language": "es",
+      "lexeme": "et11:lexeme:9992",
+      "old_model": "et11:model:cd1dc1c5875a78e0e4b96130bea4aa3ae5468e314d9b210c2b1ada7852975c02",
+      "role": "representative",
+      "scope": "et11:membership:9992",
+      "sense": "et11:sense:9992",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": [
+          {
+            "hash": "1d0c5522bc1b27bf83ca3f640e51ddeb0fe2ff9d3d1e6e999f26683f4765d796",
+            "head": "rĕgo",
+            "node": "n40913"
+          }
+        ],
+        "entry": {
+          "documentary_head": "rector",
+          "entry": "n40664",
+          "entry_sha256": "570c18eebc03d97202741527da13f58e36f04b9e8f873b87fef7f7271cc6dadd",
+          "introductory_etymology": "rego",
+          "stated_parent_keys": [
+            "rego"
+          ]
+        },
+        "line": 4991,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "publisher": "https://dle.rae.es/rector",
+        "raw_sha256": "d9071517154c27e85a4c31e02cd8be14ea45f4834f850bb8f9c9650e66f31c96",
+        "slot": 0
+      },
+      "word": "rector"
+    }
+  ],
+  "route_batch_sha256": "865ec85bee0efc07a63848fc0ff29e1e87ddf67176fb6bccf35590b16595eac1",
+  "withheld": {
+    "466": "Constructed-script noun must not be assigned to the Latin conscriptus locus; check modern independent sources for the exact coinage.",
+    "5764": "Jury-member jurado: RAE gives Spanish participial origin, native supplement gives direct descent from Latin juratus; exact first nominal stage not bound.",
+    "9673": "Pureza: suffixation within Spanish and continuation of Latin puritia both remain documentary possibilities."
+  }
+}
