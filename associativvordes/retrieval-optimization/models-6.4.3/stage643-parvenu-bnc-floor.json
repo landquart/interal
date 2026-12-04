@@ -1,0 +1,59 @@
+{
+  "applied_to_experimental_registry": false,
+  "census_sha256": "df1e2adb187009740a6e75d26dac5c40390070a1b245cf8fa490bf438364a2f1",
+  "checked_source_token_counts_only": true,
+  "global_representative_certified": false,
+  "model_packet_pins": {
+    "stage643-short-romance-reviewed-models-01.json": "2b12187be0e2b34dee56003011ba8d622504e102e4d55fb3686b4d3e9d1b6415"
+  },
+  "normalizer": 95796123,
+  "normative_weight": 0.3333333333333333,
+  "production_changed": false,
+  "rows": [
+    {
+      "F": [
+        0.6348760924580195,
+        34.29431649669434
+      ],
+      "exact_raw_bnc_spelling_tokens": 11,
+      "excluded_plural_tokens": 6,
+      "family": "et11:family:ven",
+      "first_component": "per-",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "en",
+      "lexeme": "et11:lexeme:1005",
+      "lexical_head": {
+        "edition_sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        "line": 31279,
+        "pos": "noun",
+        "raw_sha256": "06f2e54b43cd020d1d177cb1c37d39fce98f59579b6956e8e1b007d3728c4477"
+      },
+      "model": "stage643:model:ven:en:prefix:through:per",
+      "original_loci": [
+        [
+          11,
+          "SUBST",
+          "NN1",
+          "parvenu",
+          "0.114827"
+        ]
+      ],
+      "plural_published_separately": true,
+      "rank": "59058",
+      "raw_pos": "SUBST",
+      "scope": "et11:membership:1005",
+      "sense": "et11:sense:1005",
+      "source": "en/bnc-clean2.lemmatized_spacy_ipm6.json",
+      "source_sha256": "2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f",
+      "typed_corpus_ipm": "0.114827",
+      "word": "parvenu",
+      "working_only": true
+    }
+  ],
+  "source_pins": {
+    "lookup": "8b5c845960584fdf72291e4f70f0a5e4401568492f4e090c013eec00d67bda05",
+    "raw": "5d6e12ca8cb5c298cc2c9fcb20348a3b626b65c3e7f20f5b45d2fb74a40de28e",
+    "xml": "5e803cc76ac2cf89260688ec93f60c6a0389ea08a5aea427057acad0c30901f5"
+  },
+  "source_url": "https://hdl.handle.net/20.500.14106/2554"
+}

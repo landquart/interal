@@ -1,0 +1,87 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "92dc3855cdc1ceb52fbef01bd8fe484e5d18330c5760b6112729b21d54110371",
+  "bindings": 2,
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "3f711b2b306e15bb7f70239ea5852f677307f133",
+  "membership_changed": false,
+  "production_changed": false,
+  "protected_scores_accessed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Gramota identifies the exact Russian linguistic adjective and its French lineage, not the newer English commercial noun. The linguistic encyclopedia defines the precise distribution-based method and traces the expression to Latin distribuere. Earlier dīs- on tribuere predates the French and Russian adjectival morphology.",
+      "development_only": true,
+      "documented_first_component": "dis-",
+      "documented_model": "stage643:model:tribu:ru:prefix:separation:dis",
+      "family": "et11:family:tribu",
+      "frequency_F": null,
+      "gloss": "лингв. основывающийся на исследовании дистрибуции языковых единиц",
+      "language": "ru",
+      "lexeme": "et11:lexeme:12293",
+      "old_model": "et11:model:65cddfba9a81f08b8be48592b50b729e85a7169031d8e1e750831ff1ba751af7",
+      "role": "member",
+      "scope": "et11:membership:12293",
+      "sense": "et11:sense:12293",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "edition_sha256": "2b0d1b747110610fba155ab5f18a87892c898bc0672eae81635588a771ea85d3",
+        "entry": {
+          "head": "dis-trĭbŭo",
+          "node": "n14486",
+          "sha256": "94955261f479878960607a5d38265dd18cbbf28dc9d4adbaf5e1034a331f57d8"
+        },
+        "exact_sense_link": "editorial Russian linguistic definition and Gramota's lexical identification",
+        "part_of_speech": "adj",
+        "publisher": "https://gramota.ru/spravka/vopros/294171",
+        "related_publishers": [
+          "https://old.bigenc.ru/linguistics/text/1959364",
+          "https://rus-yaz.niv.ru/doc/dictionary/linguistic-encyclopedic/articles/406/distributivnyj-analiz.htm"
+        ]
+      },
+      "word": "дистрибутивный"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The Academy dictionary confirms the economic diversification noun, not the verb, and traces it to Late Latin diversificatio. The same formed diversus is traced by TLFi to divertere; its dī- (dis-) on verto precedes further compounding and nominalization.",
+      "development_only": true,
+      "documented_first_component": "dis-",
+      "documented_model": "stage643:model:vert:ru:prefix:away:dis",
+      "family": "et11:family:vert",
+      "frequency_F": null,
+      "gloss": "экон. увеличение ассортимента производимых товаров, типов производства, направлений инвестиций и других видов деятельности",
+      "language": "ru",
+      "lexeme": "et11:lexeme:12558",
+      "old_model": "et11:model:bd315f5e28af191242f287659475fc7c250ae27921804960a55b72993d79ad55",
+      "role": "member",
+      "scope": "et11:membership:12558",
+      "sense": "et11:sense:12558",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "edition_sha256": "e559fa2eef5243926e78a68d7e41bd97b8d63efd9437cd6434ce11b251346d09",
+        "entry": {
+          "head": "dī-verto",
+          "node": "n14551",
+          "sha256": "92be6f9f74ea0a2e8741d35c8058eb0933caf8b976ed9afa4ca05503afa90a53"
+        },
+        "exact_sense_link": "academy dictionary disambiguates the economic readings while the pinned native article supplies the head",
+        "line": 234126,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "part_of_speech": "noun",
+        "publisher": "https://imwerden.de/pdf/novye_slova_i_znacheniya_slovar_1984__ocr.pdf#page=199",
+        "raw_sha256": "da497d3900000242b38dd6c3881cb6a51bbb90b7cd55635cfd153c2a2d122d3f",
+        "related_publishers": [
+          "https://www.cnrtl.fr/etymologie/diversifier",
+          "https://www.cnrtl.fr/definition/divers"
+        ],
+        "slot": 0
+      },
+      "word": "диверсификация"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "92dc3855cdc1ceb52fbef01bd8fe484e5d18330c5760b6112729b21d54110371",
+  "bindings": 3,
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "3f711b2b306e15bb7f70239ea5852f677307f133",
+  "membership_changed": false,
+  "production_changed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The lowercase adjective expressing living individually has the French solitaire donor; Duden and Lewis–Short independently specify Latin solitarius from solus. The capitalized Solitär nouns are outside this scope.",
+      "development_only": true,
+      "documented_first_component": "solitarius_adjective_of_solus",
+      "documented_model": "stage643:model:sol:de:latin-pivot:solitarius",
+      "family": "et11:family:sol",
+      "frequency_F": null,
+      "gloss": "solitary",
+      "language": "de",
+      "lexeme": "et11:lexeme:10776",
+      "old_model": "et11:model:5552ca31869fd44c0e71252fa9c92ae5fdd2c9b2c00cae3edde8c9447c9a7b18",
+      "role": "representative",
+      "scope": "et11:membership:10776",
+      "sense": "et11:sense:10776",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "additional_publisher": null,
+        "earlier": [
+          {
+            "hash": "0839808fe764a7718b98b522a02f3d823f370ff72edcd931a2783bf2c70508ec",
+            "head": "sōlĭtārĭus",
+            "node": "n44639"
+          }
+        ],
+        "line": 255045,
+        "native_edition_sha256": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520",
+        "primary_coinage": null,
+        "publisher": "https://www.duden.de/rechtschreibung/solitaer",
+        "raw_sha256": "a9d761f31785e71b769687b58751ab26f1a2003435e53480de2801d63ad6915e",
+        "route": [
+          "fr",
+          "solitaire"
+        ],
+        "slot": 0
+      },
+      "word": "solitär"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Duden confirms the complaint about a defective purchase and gives re- + clamare. The supplement has French mediation, but both routes preserve the same earlier Latin re- branch. The Lewis–Short source spells the entry re-clamo, pinned independently by node ID rather than treating the old unresolved lookup as negative evidence.",
+      "development_only": true,
+      "documented_first_component": "re-",
+      "documented_model": "stage643:model:clam:de:prefix:back:re",
+      "family": "et11:family:clam",
+      "frequency_F": null,
+      "gloss": "to complain (about something purchased)",
+      "language": "de",
+      "lexeme": "et11:lexeme:2736",
+      "old_model": "et11:model:36dd669507b12a7daae2546a03ef9b9372a5d6269e2c82e13db30dc85c4a4f72",
+      "role": "member",
+      "scope": "et11:membership:2736",
+      "sense": "et11:sense:2736",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "additional_publisher": null,
+        "earlier": [
+          {
+            "hash": "a69ac0cacfe4971a0294bff73a269da7a9b5ae502e18221b0ea119ae17455b42",
+            "head": "rē^-clāmo",
+            "node": "n40592"
+          }
+        ],
+        "line": 203764,
+        "native_edition_sha256": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520",
+        "primary_coinage": null,
+        "publisher": "https://www.duden.de/rechtschreibung/reklamieren",
+        "raw_sha256": "bfcab518f2d29d07226bfbe04d7209f02f8234879e189d117dc3c880c9f4d0f2",
+        "route": [
+          "la",
+          "reclāmō"
+        ],
+        "slot": 0
+      },
+      "word": "reklamieren"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Merriam-Webster directly specifies German Luminescenz from Latin lumin- plus German -escenz and cites Wiedemann 1888 p. 447. That German primary coinage predates the 1889 English first attestation and corrects the reversed borrowing suggested by the supplement. Duden confirms the scientific term in German.",
+      "development_only": true,
+      "documented_first_component": "-escenz",
+      "documented_model": "stage643:model:lumin:de:technical-suffix:state:-escenz",
+      "family": "et11:family:lumin",
+      "frequency_F": null,
+      "gloss": "luminescence",
+      "language": "de",
+      "lexeme": "et11:lexeme:6726",
+      "old_model": "et11:model:6e808d2f502380f464e982ec4a25d18db2db495608e21ee90bc82cc2c89cb32a",
+      "role": "representative",
+      "scope": "et11:membership:6726",
+      "sense": "et11:sense:6726",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "additional_publisher": "https://www.duden.de/rechtschreibung/Lumineszenz",
+        "earlier": [
+          {
+            "hash": "5b2caa635e4fc7e6587a25f122630ff823488b8beb9932623788b04f2d59ac74",
+            "head": "lūmen",
+            "node": "n27193"
+          }
+        ],
+        "line": 112207,
+        "native_edition_sha256": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520",
+        "primary_coinage": "https://doi.org/10.1002/andp.18882700703",
+        "publisher": "https://www.merriam-webster.com/dictionary/luminescence",
+        "raw_sha256": "2844c41e523e9127827de51580decad5b05d06dd4119ba7aa4c27f386f95cfa9",
+        "route": [
+          "la",
+          "lumen"
+        ],
+        "slot": 0
+      },
+      "word": "Lumineszenz"
+    }
+  ],
+  "route_batch_sha256": "865ec85bee0efc07a63848fc0ff29e1e87ddf67176fb6bccf35590b16595eac1",
+  "withheld": {
+    "841": "Sensation etymological authorities do not uniformly specify the ancestry of late Latin sensatio; Pfeifer supplies sensatus/sensus while TLFi gives direct formation on the ordinary supine of sentire. Exact first derivational point is not bound."
+  }
+}
