@@ -1,0 +1,40 @@
+name: Stage 6.4.3 remaining historical sources
+on:
+  push:
+    branches:
+      - audit/interal-643-historical-cache-reuse-20261204
+    paths:
+      - '.github/workflows/stage643-historical-source-recovery.yml'
+      - 'associativvordes/retrieval-optimization/models-6.4.3/stage643-historical-open-routes.tsv'
+      - 'associativvordes/retrieval-optimization/models-6.4.3/replay_stage643_public_historical_sources.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Scan the public dictionary editions once, preserving source locks
+        working-directory: associativvordes/retrieval-optimization/models-6.4.3/
+        run: python replay_stage643_public_historical_sources.py "${{ runner.temp }}/stage643-historical-public"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage643-historical-public-source-results
+          path: ${{ runner.temp }}/stage643-historical-public/
+          if-no-files-found: warn
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Existing historical and model guards
+        working-directory: associativvordes/retrieval-optimization/models-6.4.3/
+        run: python -m unittest -q test_med_short_routes test_shared_formation_graph test_post_wave10_editorial_packet test_reviewed_model_batches test_model_frequency_643
