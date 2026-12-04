@@ -98,3 +98,27 @@ class HistoricalIntegration(unittest.TestCase):
     else:
      self.assertEqual(s['explicit_parent']['scope'],w['scope']);self.assertEqual(parent['language'],r['language']);self.assertEqual(r['documented_model'],w['model']);self.assertTrue(s['compared_articles']);self.assertTrue(all(e['source_sha256']==pins[e['edition']] for e in s['compared_articles']))
   self.assertEqual(len(all_ids),148);self.assertFalse(all_ids&{f'et11:membership:{n}' for n in (828,10153,11855,466,1620,1725,1933,4394,10646,12297,1601,5592,7912,5591)})
+
+import base64,gzip,hashlib,json,unittest,unicodedata
+from pathlib import Path
+from load_stage643_reviewed_model_batches import APPROVED
+HERE=Path(__file__).parent
+class HistoricalRecoveryExtension(unittest.TestCase):
+ def test_recovered_cache_packets(self):
+  pins={'en':'5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291','de':'3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe','fr':'33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c','es':'206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1','it':'075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80','ru':'98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da'}
+  batches=(('pivot-reviewed','921fdc2b6ab9051f49a93f3b379a31a76b9e7a392339e865d52c975d7dd989ac',60),('iterative-parent','5fc900fe9287c2140767f55eaede2d02c1c29946d556b6041e96a350763db5ba',7),('direct-branch','1474a0d52de0f3cefca64629fd64a09bc273ef15b917dbe8e45a1c19ce709b0b',27),('priority-reuse','2f7cf0e4f21eff5d22e7314805115ee765ae777391281003762efb92d97e27a1',5))
+  norm=lambda s:unicodedata.normalize('NFC',s.strip()).casefold();seen={};all_pins={x[1] for x in batches}
+  for name,pin,count in batches:
+   raw=gzip.decompress(base64.b64decode((HERE/('stage643-historical-'+name+'-models.json.gz.b64.txt')).read_text()));self.assertEqual(hashlib.sha256(raw).hexdigest(),pin);p=json.loads(raw);rows=p['records'];ids={r['scope'] for r in rows};self.assertEqual(len(ids),len(rows));self.assertEqual(len(ids),count);self.assertEqual(p['bindings'],count);self.assertEqual(ids,APPROVED[pin]);self.assertFalse(ids&seen.keys());self.assertEqual(p['original_base_sha256'],'dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1')
+   for k in ('production_changed','membership_changed','frequency_changed','global_representative_certified','applied_to_experimental_registry'):self.assertFalse(p[k])
+   for r in rows:
+    self.assertTrue(r['development_only']);self.assertIsNone(r['frequency_F']);self.assertEqual(r['authority'],'exact_confirmed_archive_scope');self.assertEqual(r['base_status'],'derivative_working_only');self.assertNotEqual(r['role'],'base');self.assertTrue(r['decision_reason']);s=r['source'];self.assertTrue(s['owner_final_national_model_unchanged']);self.assertTrue(s['source_edition_approval_not_inferred']);self.assertTrue(s['target_evidence']);self.assertTrue(r['documented_model'].startswith('stage643:model:'+r['family'].split(':')[-1]+':'+r['language']+':'))
+    found=False
+    for e in s['target_evidence']:
+     a=e['article'];self.assertEqual(a['source_sha256'],pins[a['edition']]);self.assertEqual(a['language'],r['language']);self.assertGreater(a['line'],0);self.assertEqual(len(a['raw_sha256']),64);found|=any(norm(g)==norm(r['gloss']) for i in e['slots'] for g in a['senses'][i]['glosses'])
+    self.assertTrue(found);w=s['historical_witness'];self.assertEqual(w['family'],r['family']);self.assertEqual(w['documented_model'].split(':',4)[-1],r['documented_model'].split(':',4)[-1]);self.assertEqual(w['documented_first_component'],r['documented_first_component'])
+    if w['packet']=='same_packet_preceding_record' or w['pin'] in all_pins:
+     parent=seen[w['scope']];self.assertEqual(parent['documented_model'],w['documented_model']);self.assertEqual(parent['sense'],w['sense'])
+    else:self.assertEqual(len(w['pin']),64)
+    seen[r['scope']]=r
+  self.assertEqual(len(seen),99)
