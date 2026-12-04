@@ -1,0 +1,92 @@
+{
+  "schema": "stage642-frozen-queue-availability/1",
+  "database_sha256": "014c7da91e162142ffacd5193363ad4853cdbaf44a5162936ca632289be3aa97",
+  "group_source_git_blob": "63afb76a78f8d514c57674a64edbae92b8f05385",
+  "group_source_path": "associativvordes/retrieval-optimization/models-6.4.3/stage643-exclusive-outstanding-evidence.jsonl.gz",
+  "group_prefix_sha256": "eaa4e73c14a75c6be323cfc5458b016c8005a081904f04d20835f8325c1b8ed5",
+  "source_pins": {
+    "worklist.sqlite": "7f4802901e1a0a2a386a33158554baf0f6a9e3a1b8be7e10c2a7decdf73dfb3b",
+    "frame.sqlite": "27cf824d73284a6894c915393559e48e2cecd06259fec2e6d9a423d815d5cf3a",
+    "stage642-intake-supplemental-sources.jsonl.gz": "f3b50efe8c3f8462a44e8e8f64502b5a5ba4ed6cb236a327f8308a69e7a1e9f5",
+    "target-records.jsonl.gz": "6e18dcf8ddb573dd2e96ce68f63a4b08bb09300958fec990759a1c8cb7d58ea1",
+    "intake-de-original-articles.jsonl.gz": "c4ef05bed0a779833a74cd67004f3cc5b7e38ee1dca186f2a3592cd102a1cc82",
+    "historical-articles.jsonl.gz": "867cbfb5dd10ef0e70753183d0499dfbc9d534a8b954f2e7c1f84520a80114d0",
+    "dictionary-missing.jsonl.gz": "d1a496c5bcb808201c2145925fc3daf5efdeffbd91b8124f4994de1613c3faa7",
+    "evidence-records.jsonl.gz": "9cb7c9f6d1749a848d14473986f6136582f3979f62f61107a084ea51232aa2da",
+    "Interal_6.4.2_pending247_source_capture_20261204.zip": "3ab115d37a2a041028c98e25ea412b0a98f21fa6bb3b8a8a2aa0dd4551c1cceb"
+  },
+  "groups": 973,
+  "scopes": 1896,
+  "split_counts": {
+    "development": {
+      "groups": 123,
+      "scopes": 281,
+      "by_status": {
+        "admitted_exact_scope": 276,
+        "held_current_boundary": 4,
+        "held_composite_scope_partial_replacement": 1
+      },
+      "by_language": {
+        "en": {
+          "admitted_exact_scope": 45
+        },
+        "de": {
+          "admitted_exact_scope": 31
+        },
+        "fr": {
+          "admitted_exact_scope": 51
+        },
+        "es": {
+          "admitted_exact_scope": 55,
+          "held_current_boundary": 1,
+          "held_composite_scope_partial_replacement": 1
+        },
+        "it": {
+          "admitted_exact_scope": 56
+        },
+        "ru": {
+          "admitted_exact_scope": 38,
+          "held_current_boundary": 3
+        }
+      }
+    },
+    "internal_validation": {
+      "groups": 850,
+      "scopes": 1615,
+      "by_status": {
+        "candidate_locators_without_raw_article": 619,
+        "no_recovered_exact_article_or_locator": 996
+      },
+      "by_language": {
+        "en": {
+          "candidate_locators_without_raw_article": 191,
+          "no_recovered_exact_article_or_locator": 170
+        },
+        "de": {
+          "candidate_locators_without_raw_article": 56,
+          "no_recovered_exact_article_or_locator": 161
+        },
+        "fr": {
+          "no_recovered_exact_article_or_locator": 129,
+          "candidate_locators_without_raw_article": 146
+        },
+        "es": {
+          "candidate_locators_without_raw_article": 87,
+          "no_recovered_exact_article_or_locator": 195
+        },
+        "it": {
+          "candidate_locators_without_raw_article": 103,
+          "no_recovered_exact_article_or_locator": 176
+        },
+        "ru": {
+          "no_recovered_exact_article_or_locator": 165,
+          "candidate_locators_without_raw_article": 36
+        }
+      }
+    }
+  },
+  "protected_scientific_labels_used": false,
+  "independent_membership_adjudication_complete": false,
+  "production_changed": false,
+  "scope": "Exact source availability only; not a membership verdict, not a validation accuracy metric."
+}
