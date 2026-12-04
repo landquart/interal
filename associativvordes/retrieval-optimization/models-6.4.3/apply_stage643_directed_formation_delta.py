@@ -19,6 +19,7 @@ from load_stage643_reconciled_development import load_development_overlay, load_
 from load_stage643_reconciled_frequency import load_lexical_frequencies, load_en_it_floors
 from load_stage643_reviewed_model_batches import load_model_batches
 from load_stage643_reviewed_frequency_batches import load_frequency_batches
+from load_stage643_archive_frequency_floor import load as archived_original_floors
 PACKET="stage643-directed-formation-and-head-frequency-20261204.json"
 
 REVIEWED_FREQUENCY_EVIDENCE = {
@@ -256,7 +257,7 @@ def recovered_formation_records(w, reviewed, triage, pending, base_packet, archi
         x={**q,"evidence_lane":"recovered_exact_native_formation_cohort"};reviewed[i]=added[i]=x
     return added
 
-def derive(w,base=None,frequency_zip=None,dictionary_zip=None,historical_zip=None,german_original=None,eight_overlay=None,eight_frequency=None,eight_en_es_it=None,eight_en_it_frequency=None,reviewed_model_packets=None,reviewed_frequency_packets=None):
+def derive(w,base=None,frequency_zip=None,dictionary_zip=None,historical_zip=None,german_original=None,eight_overlay=None,eight_frequency=None,eight_en_es_it=None,eight_en_it_frequency=None,reviewed_model_packets=None,reviewed_frequency_packets=None,archived_frequency_packet=None):
     stats,models,groups=previous(w,base)
     p=obj(w,PACKET);ledger=obj(w,LEDGER);pins=ledger["source_digests"]
     if p["base_sha256"]!=ledger["base_sha256"] or p["source_digests"]!=pins or p["production_changed"] or p["global_representative_certified"]:raise ValueError("input lock drift")
@@ -366,6 +367,10 @@ def derive(w,base=None,frequency_zip=None,dictionary_zip=None,historical_zip=Non
         if further_fq.keys()!=further_lanes.keys() or not set(further_lanes.values())<=REVIEWED_FREQUENCY_EVIDENCE.keys():
             raise ValueError("reviewed frequency lane provenance missing or unsupported")
         fq.update(further_fq)
+        if archived_frequency_packet is not None:
+            extra, lanes = archived_original_floors(archived_frequency_packet,db,reviewed,freqpending|new.keys(),basefreq.keys()|fq.keys(),ALLOWED)
+            further_fq.update(extra); further_lanes.update(lanes); fq.update(extra)
+            affected.update(reviewed[i]["documented_model"] for i in extra)
     finally:
         if db is not None:db.close()
     basefreq.update(fq)
@@ -427,7 +432,7 @@ def derive(w,base=None,frequency_zip=None,dictionary_zip=None,historical_zip=Non
         result.update(eight_en_es_it_new_bindings=len(eight_more),eight_en_es_it_new_models=len(eight_more_models),eight_en_it_frequency_allocations=len(eight_more_fq))
     if reviewed_model_packets:
         result.update(reviewed_model_packet_bindings=len(further),reviewed_model_packet_new_models=len(further_models))
-    if reviewed_frequency_packets:
+    if reviewed_frequency_packets or archived_frequency_packet is not None:
         result.update(reviewed_frequency_packet_allocations=len(further_fq))
     rawcaps=development_caps(w,base)
     rankcaps={**rawcaps,**{i:min(rawcaps.get(i,100),v) for i,v in priorcaps.items()}}
@@ -618,8 +623,8 @@ def current_competition_report(w,models,reviewed,frequencies,caps,base=None):
     if len(records)!=len(models) or len({x["model"] for x in records})!=len(models):raise ValueError("current frontier census mismatch")
     return records
 
-def materialize(w,out,base=None,frequency_zip=None,dictionary_zip=None,historical_zip=None,german_original=None,eight_overlay=None,eight_frequency=None,eight_en_es_it=None,eight_en_it_frequency=None,reviewed_model_packets=None,reviewed_frequency_packets=None):
-    stats,models,groups=derive(w,base,frequency_zip,dictionary_zip,historical_zip,german_original,eight_overlay,eight_frequency,eight_en_es_it,eight_en_it_frequency,reviewed_model_packets,reviewed_frequency_packets);out.mkdir(parents=True,exist_ok=True)
+def materialize(w,out,base=None,frequency_zip=None,dictionary_zip=None,historical_zip=None,german_original=None,eight_overlay=None,eight_frequency=None,eight_en_es_it=None,eight_en_it_frequency=None,reviewed_model_packets=None,reviewed_frequency_packets=None,archived_frequency_packet=None):
+    stats,models,groups=derive(w,base,frequency_zip,dictionary_zip,historical_zip,german_original,eight_overlay,eight_frequency,eight_en_es_it,eight_en_it_frequency,reviewed_model_packets,reviewed_frequency_packets,archived_frequency_packet);out.mkdir(parents=True,exist_ok=True)
     for name,rows in (("working-model-registry",models),("archived-group-blockers",groups)):
         data="".join(json.dumps(q,ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\n" for q in rows).encode()
         target=out/(name+".jsonl.gz");tmp=target.with_suffix(".partial");tmp.write_bytes(gzip.compress(data,mtime=0));tmp.replace(target)
@@ -629,5 +634,6 @@ def materialize(w,out,base=None,frequency_zip=None,dictionary_zip=None,historica
 if __name__=="__main__":
     import argparse
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--base",type=Path);parser.add_argument("--frequency-zip",type=Path);parser.add_argument("--dictionary-zip",type=Path);parser.add_argument("--historical-zip",type=Path);parser.add_argument("--german-original",type=Path);parser.add_argument("--out",type=Path);parser.add_argument("--eight-overlay",type=Path);parser.add_argument("--eight-frequency",type=Path);parser.add_argument("--eight-en-es-it",type=Path);parser.add_argument("--eight-en-it-frequency",type=Path);parser.add_argument("--reviewed-model-packet",type=Path,action="append");parser.add_argument("--reviewed-frequency-packet",type=Path,action="append")
+    parser.add_argument("--archived-frequency-packet",type=Path)
     a=parser.parse_args();w=Path(__file__).parent
-    print(json.dumps(materialize(w,a.out,a.base,a.frequency_zip,a.dictionary_zip,a.historical_zip,a.german_original,a.eight_overlay,a.eight_frequency,a.eight_en_es_it,a.eight_en_it_frequency,a.reviewed_model_packet,a.reviewed_frequency_packet) if a.out else derive(w,a.base,a.frequency_zip,a.dictionary_zip,a.historical_zip,a.german_original,a.eight_overlay,a.eight_frequency,a.eight_en_es_it,a.eight_en_it_frequency,a.reviewed_model_packet,a.reviewed_frequency_packet)[0],sort_keys=True))
+    print(json.dumps(materialize(w,a.out,a.base,a.frequency_zip,a.dictionary_zip,a.historical_zip,a.german_original,a.eight_overlay,a.eight_frequency,a.eight_en_es_it,a.eight_en_it_frequency,a.reviewed_model_packet,a.reviewed_frequency_packet,a.archived_frequency_packet) if a.out else derive(w,a.base,a.frequency_zip,a.dictionary_zip,a.historical_zip,a.german_original,a.eight_overlay,a.eight_frequency,a.eight_en_es_it,a.eight_en_it_frequency,a.reviewed_model_packet,a.reviewed_frequency_packet,a.archived_frequency_packet)[0],sort_keys=True))

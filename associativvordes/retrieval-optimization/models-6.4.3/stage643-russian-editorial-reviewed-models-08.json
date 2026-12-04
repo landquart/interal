@@ -1,0 +1,336 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "fdf0b65a558cd83e9f6c57edbbfa06cd231ea3fbd1735ced6fe5f95b456726fc",
+  "bindings": 7,
+  "cohort_metadata": {
+    "parked": [
+      "et11:membership:1844",
+      "et11:membership:9757"
+    ],
+    "recipient": "Pinned Kaikki English-edition Russian extract, source mirrors not used for formation without named editorial evidence",
+    "source_version": "Wave08 #5 RU, seven individually adjudicated exact senses"
+  },
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "50fdc56b",
+  "membership_changed": false,
+  "production_changed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Грамота удостоверяет 14-строчное стихотворение, Фасмер фиксирует итальянское sonetto и более раннее sonet от son < sonus. TLFi фиксирует старопровансальское sonet и параллельное старофранцузское sonet; уточнение канала не меняет исторического уменьшительного от son, позднее получившего в итальянском точное значение жанра.",
+      "development_only": true,
+      "documented_first_component": "-et",
+      "documented_model": "stage643:model:son:ru:historical-romance-diminutive:sonet",
+      "family": "et11:family:son",
+      "frequency_F": null,
+      "gloss": "сонет",
+      "language": "ru",
+      "lexeme": "et11:lexeme:10958",
+      "old_model": "et11:model:58f4deab14c80fa962cd383a7a5a2ac88f562b950dcc977e0eab185dbd9df8bf",
+      "role": "representative",
+      "scope": "et11:membership:10958",
+      "sense": "et11:sense:10958",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "sŏnus",
+            "node": "n44734",
+            "sha256": "38a4d936a8a87950a75314a49bb5d87e3fd1f95c5622a6a55dfd06da4afede6e"
+          }
+        ],
+        "identity_bridge": "Грамота удостоверяет 14-строчное стихотворение, Фасмер фиксирует итальянское sonetto и более раннее sonet от son < sonus. TLFi фиксирует старопровансальское sonet и параллельное старофранцузское sonet; уточнение канала не меняет исторического уменьшительного от son, позднее получившего в итальянском точное значение жанра.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 6570,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "sonnet",
+        "publisher": "https://gramota.ru/meta/sonet",
+        "publishers": [
+          "https://gramota.ru/meta/sonet",
+          "https://gufo.me/dict/vasmer/%D1%81%D0%BE%D0%BD%D0%B5%D1%82",
+          "https://www.cnrtl.fr/etymologie/sonnet"
+        ],
+        "raw_sha256": "98a5e5c6bf623771f3a1b201af2aeddee22a11741a0e220e68e5516d418f40be",
+        "slot": 0
+      },
+      "word": "сонет"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Шанский подтверждает конкретное в смысле определённой формы, через французский concret из латинского причастного прилагательного concretus; Lewis–Short документирует con-cresco как рост/срастание воедино и отдельно маркированное причастие №1. Не используется одноимённое существительное №2 или значение given.",
+      "development_only": true,
+      "documented_first_component": "con-",
+      "documented_model": "stage643:model:cresc:ru:prefix:together:con",
+      "family": "et11:family:cresc",
+      "frequency_F": null,
+      "gloss": "реально существующий, предметно определенный, чётко обозначенный",
+      "language": "ru",
+      "lexeme": "et11:lexeme:3248",
+      "old_model": "et11:model:049fc6ab56544ff88e923eb2c618da18eef52e5dc9e2cc4876721b2c3b5b24eb",
+      "role": "representative",
+      "scope": "et11:membership:3248",
+      "sense": "et11:sense:3248",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "cresco",
+            "node": "n11570",
+            "sha256": "e33bb9b870c51916ffe679ec3c4529cac1a896005a40efdb23f7a2bb9e0d43fc"
+          },
+          {
+            "head": "con-cresco",
+            "node": "n9917",
+            "sha256": "4cf165011ba9141bde9f76267f70d47beb513ddde1125946d4e124a58eaa0cab"
+          },
+          {
+            "head": "concrētus",
+            "node": "n9919",
+            "sha256": "0f026826ba162f033257e6bc62524c17f3a678c6ba59ba5a89bd517edbc8de83"
+          }
+        ],
+        "identity_bridge": "Шанский подтверждает конкретное в смысле определённой формы, через французский concret из латинского причастного прилагательного concretus; Lewis–Short документирует con-cresco как рост/срастание воедино и отдельно маркированное причастие №1. Не используется одноимённое существительное №2 или значение given.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 6347,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "concrete, specific, particular, perceivable, real",
+        "publisher": "https://gufo.me/dict/shansky/%D0%BA%D0%BE%D0%BD%D0%BA%D1%80%D0%B5%D1%82%D0%BD%D1%8B%D0%B9",
+        "publishers": [
+          "https://gufo.me/dict/shansky/%D0%BA%D0%BE%D0%BD%D0%BA%D1%80%D0%B5%D1%82%D0%BD%D1%8B%D0%B9"
+        ],
+        "raw_sha256": "228b638c104f39808066ba31115689c931bc84b762da17ca0c6113ce9ca6abe9",
+        "slot": 0
+      },
+      "word": "конкретный"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "МАС указывает действие конкретизировать, делать предметно определённым; словарь и TLFi подтверждают линию к конкретный/concret, а Шанский и латинские статьи закрепляют ранее образованное con-cresco, прежде чем concretus стало основой глагола и имени действия.",
+      "development_only": true,
+      "documented_first_component": "con-",
+      "documented_model": "stage643:model:cresc:ru:prefix:together:con",
+      "family": "et11:family:cresc",
+      "frequency_F": null,
+      "gloss": "книжн. действие по значению гл. конкретизировать, конкретизироваться; добавление характеристик, придание конкретного выражения чему-либо",
+      "language": "ru",
+      "lexeme": "et11:lexeme:3250",
+      "old_model": "et11:model:049fc6ab56544ff88e923eb2c618da18eef52e5dc9e2cc4876721b2c3b5b24eb",
+      "role": "member",
+      "scope": "et11:membership:3250",
+      "sense": "et11:sense:3250",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "cresco",
+            "node": "n11570",
+            "sha256": "e33bb9b870c51916ffe679ec3c4529cac1a896005a40efdb23f7a2bb9e0d43fc"
+          },
+          {
+            "head": "con-cresco",
+            "node": "n9917",
+            "sha256": "4cf165011ba9141bde9f76267f70d47beb513ddde1125946d4e124a58eaa0cab"
+          },
+          {
+            "head": "concrētus",
+            "node": "n9919",
+            "sha256": "0f026826ba162f033257e6bc62524c17f3a678c6ba59ba5a89bd517edbc8de83"
+          }
+        ],
+        "identity_bridge": "МАС указывает действие конкретизировать, делать предметно определённым; словарь и TLFi подтверждают линию к конкретный/concret, а Шанский и латинские статьи закрепляют ранее образованное con-cresco, прежде чем concretus стало основой глагола и имени действия.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 353902,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "concretization, detailing, specification (process of making something more specific), clarification",
+        "publisher": "https://gufo.me/dict/mas/%D0%BA%D0%BE%D0%BD%D0%BA%D1%80%D0%B5%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F",
+        "publishers": [
+          "https://gufo.me/dict/mas/%D0%BA%D0%BE%D0%BD%D0%BA%D1%80%D0%B5%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F",
+          "https://gufo.me/dict/mas/%D0%BA%D0%BE%D0%BD%D0%BA%D1%80%D0%B5%D1%82%D0%B8%D0%B7%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C",
+          "https://gufo.me/dict/shansky/%D0%BA%D0%BE%D0%BD%D0%BA%D1%80%D0%B5%D1%82%D0%BD%D1%8B%D0%B9",
+          "https://www.cnrtl.fr/definition/concr%C3%A9tisations"
+        ],
+        "raw_sha256": "3981bf1b8b8c8a8a80448c265eae3954c4d7ac210d9d691e3634db4bb4201b48",
+        "slot": 0
+      },
+      "word": "конкретизация"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Шанский подтверждает заимствование французского названия велосипеда, а TLFi документирует точно педальную разновидность и сложение véloci- + -pède. Итоговый первый компонент — французское сложение, не латинское pedalis и не поздняя метафора.",
+      "development_only": true,
+      "documented_first_component": "veloci-:lexical_compound",
+      "documented_model": "stage643:model:ped:ru:french-pivot:velocipede",
+      "family": "et11:family:ped",
+      "frequency_F": null,
+      "gloss": "транспортное средство, приводимое в движение мускульной силой ездока через педали или (редко) через ручные рычаги",
+      "language": "ru",
+      "lexeme": "et11:lexeme:328",
+      "old_model": "et11:model:120de9d86a987cb0b9f097dd4a4cc61f13259fb1d282e9dd5133470349c627e4",
+      "role": "representative",
+      "scope": "et11:membership:328",
+      "sense": "et11:sense:328",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "pēs",
+            "node": "n35756",
+            "sha256": "97aee9ba7dc5c6668bf204535d2eddaf72cb1384f63cf990df6ad38fa0052433"
+          },
+          {
+            "head": "vēlox",
+            "node": "n50375",
+            "sha256": "1f4261e1ef00167e43b09d90fe5339a51bf52346212c0a8a8a28cde63c05f46e"
+          }
+        ],
+        "identity_bridge": "Шанский подтверждает заимствование французского названия велосипеда, а TLFi документирует точно педальную разновидность и сложение véloci- + -pède. Итоговый первый компонент — французское сложение, не латинское pedalis и не поздняя метафора.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 1062,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "bicycle, bike",
+        "publisher": "https://www.slovorod.ru/etym-shansky/esrja-mgu/_pdf/red-shanski-03.pdf#page=46",
+        "publishers": [
+          "https://www.slovorod.ru/etym-shansky/esrja-mgu/_pdf/red-shanski-03.pdf#page=46",
+          "https://www.cnrtl.fr/etymologie/v%C3%A9locip%C3%A8de"
+        ],
+        "raw_sha256": "38f41a9af72f6f38b3bf1b5173a573263f17d3172092669a67e7e75b23124c6e",
+        "slot": 0
+      },
+      "word": "велосипед"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Ефремова явно соотносит прилагательное с велосипед; исходная французская модель véloci- + -pède предшествует русскому относительному суффиксу.",
+      "development_only": true,
+      "documented_first_component": "veloci-:lexical_compound",
+      "documented_model": "stage643:model:ped:ru:french-pivot:velocipede",
+      "family": "et11:family:ped",
+      "frequency_F": null,
+      "gloss": "имеющий отношение к велосипеду, свойственный велосипеду",
+      "language": "ru",
+      "lexeme": "et11:lexeme:329",
+      "old_model": "et11:model:120de9d86a987cb0b9f097dd4a4cc61f13259fb1d282e9dd5133470349c627e4",
+      "role": "member",
+      "scope": "et11:membership:329",
+      "sense": "et11:sense:329",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "pēs",
+            "node": "n35756",
+            "sha256": "97aee9ba7dc5c6668bf204535d2eddaf72cb1384f63cf990df6ad38fa0052433"
+          },
+          {
+            "head": "vēlox",
+            "node": "n50375",
+            "sha256": "1f4261e1ef00167e43b09d90fe5339a51bf52346212c0a8a8a28cde63c05f46e"
+          }
+        ],
+        "identity_bridge": "Ефремова явно соотносит прилагательное с велосипед; исходная французская модель véloci- + -pède предшествует русскому относительному суффиксу.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 234541,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "bicycle",
+        "publisher": "https://slovar.cc/rus/efremova/142427.html",
+        "publishers": [
+          "https://slovar.cc/rus/efremova/142427.html",
+          "https://www.slovorod.ru/etym-shansky/esrja-mgu/_pdf/red-shanski-03.pdf#page=46",
+          "https://www.cnrtl.fr/etymologie/v%C3%A9locip%C3%A8de"
+        ],
+        "raw_sha256": "c5d4bfecce8e15cf54beece21e5ef9153ad36ad269f9b83a074ba9d61ddf0421",
+        "slot": 0
+      },
+      "word": "велосипедный"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "МАС подтверждает формулировать в смысле выражения словами. Тамерьян со ссылкой на Авилову приводит альтернативные французский и немецкий каналы для точного значения; TLFi выводит французский глагол из formule, а обе альтернативы сохраняют латинскую formula. Lewis–Short явно маркирует её как уменьшительное от forma. Этот же русский ключ уже существует; канал не навязывается.",
+      "development_only": true,
+      "documented_first_component": "-ula",
+      "documented_model": "stage643:model:form:ru:latin-pivot:formula",
+      "family": "et11:family:form",
+      "frequency_F": null,
+      "gloss": "выражать словами",
+      "language": "ru",
+      "lexeme": "et11:lexeme:4485",
+      "old_model": "et11:model:0f399f92cbf0c4aa8a75ed9753ea87aa09c09b0f7c3ab0224c0138ff89a1a942",
+      "role": "member",
+      "scope": "et11:membership:4485",
+      "sense": "et11:sense:4485",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "formŭla",
+            "node": "n18602",
+            "sha256": "c894c3202b6b65edd3df0ec308c408da30bfe5f99d953a63ddd536c8e7f40be5"
+          }
+        ],
+        "identity_bridge": "МАС подтверждает формулировать в смысле выражения словами. Тамерьян со ссылкой на Авилову приводит альтернативные французский и немецкий каналы для точного значения; TLFi выводит французский глагол из formule, а обе альтернативы сохраняют латинскую formula. Lewis–Short явно маркирует её как уменьшительное от forma. Этот же русский ключ уже существует; канал не навязывается.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 35703,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "to formulate, to phrase, to word, to lay down (rules, demands, etc.)",
+        "publisher": "https://gufo.me/dict/mas/%D1%84%D0%BE%D1%80%D0%BC%D1%83%D0%BB%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C",
+        "publishers": [
+          "https://gufo.me/dict/mas/%D1%84%D0%BE%D1%80%D0%BC%D1%83%D0%BB%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C",
+          "https://tamertu.narod.ru/Tamerian_slovar.htm",
+          "https://www.cnrtl.fr/etymologie/formuler"
+        ],
+        "raw_sha256": "bbe9b5729c7defdeb74a49b100b216687bab091b448dc9d2887050ad23d41b83",
+        "slot": 0
+      },
+      "word": "формулировать"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Архивное énonciation связывается с первым значением МАС, действие формулировать (не фиксированная математическая формула и не второй словарный результат действия). Предшествующее семейное образование — formula от forma; русское -ка позднее.",
+      "development_only": true,
+      "documented_first_component": "-ula",
+      "documented_model": "stage643:model:form:ru:latin-pivot:formula",
+      "family": "et11:family:form",
+      "frequency_F": null,
+      "gloss": "Formulation, énonciation.",
+      "language": "ru",
+      "lexeme": "et11:lexeme:4486",
+      "old_model": "et11:model:0f399f92cbf0c4aa8a75ed9753ea87aa09c09b0f7c3ab0224c0138ff89a1a942",
+      "role": "member",
+      "scope": "et11:membership:4486",
+      "sense": "et11:sense:4486",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "formŭla",
+            "node": "n18602",
+            "sha256": "c894c3202b6b65edd3df0ec308c408da30bfe5f99d953a63ddd536c8e7f40be5"
+          }
+        ],
+        "identity_bridge": "Архивное énonciation связывается с первым значением МАС, действие формулировать (не фиксированная математическая формула и не второй словарный результат действия). Предшествующее семейное образование — formula от forma; русское -ка позднее.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 12600,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "formulating, formulation, verbalizing",
+        "publisher": "https://gufo.me/dict/mas/%D1%84%D0%BE%D1%80%D0%BC%D1%83%D0%BB%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0",
+        "publishers": [
+          "https://gufo.me/dict/mas/%D1%84%D0%BE%D1%80%D0%BC%D1%83%D0%BB%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0",
+          "https://tamertu.narod.ru/Tamerian_slovar.htm",
+          "https://www.cnrtl.fr/etymologie/formuler"
+        ],
+        "raw_sha256": "8a113156f092bd29eca0aeeed00fcd89ebb61353c85c89f8907b8c52c999dc31",
+        "slot": 0
+      },
+      "word": "формулировка"
+    }
+  ],
+  "review_case_file_sha256": "77d2cf81811d4bfe78dcfdb6e9886f70fb718282a7f9a756de50b96a391bbe9d"
+}

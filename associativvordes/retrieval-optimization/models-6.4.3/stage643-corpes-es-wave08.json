@@ -1,0 +1,129 @@
+{
+  "applied_to_experimental_registry": false,
+  "frequency_receipt_pin": "67b3369269298c00f3e039c98f2113e61745b619a906412b116a85f8a56e52bc",
+  "global_representative_certified": false,
+  "model_packet_pins": {
+    "stage643-esit-wave06-editorial-models.json": "9414999c0cf0fa1814e08e5cf4581191575910ee6e3190c9b5774ad73b3c49c2",
+    "stage643-prompt4-es-it-wave2-models.json": "d52d32a2ffefb20cc6f02915826487cd8b61af1886e2739e22b68d8d4ad5dfd0",
+    "stage643-prompt4-es-it-wave3-models.json": "6e984d6dea4f8328aaa6ee9556d6887f34c7e2b7544d23fcf63779f975450c6c"
+  },
+  "original_sha256": "16203075050080abd4e5eabe35db5723bc74563707ea62244e48d94ba17d38cb",
+  "production_changed": false,
+  "raw_original_replayed": false,
+  "rows": [
+    {
+      "F": [
+        11.662851599999739,
+        32.15668229031194
+      ],
+      "editorial_reading_review": "DLE one transitive reading, refuse a request; bilingual alternate to deny only glosses the same denial of authorization.",
+      "family": "et11:family:neg",
+      "first_component": "de-",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "es",
+      "lexeme": "et11:lexeme:8086",
+      "lexical_head": {
+        "edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "line": 168850,
+        "pos": "verb",
+        "raw_sha256": "6c250ce3416b3e8bb7f455664b18e7c36671f72da267788f28cb175287cb4cbf"
+      },
+      "model": "stage643:model:neg:es:prefix:intensive:de",
+      "native_lexical_head": {
+        "edition_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+        "line": 52107,
+        "pos": "verb",
+        "raw_sha256": "7d6e2086d267c1753d5d0466558d4583cdb1e3975b3ae37aa8ff4a8c1410f59a"
+      },
+      "original_loci": [
+        [
+          169986,
+          "V",
+          686,
+          "3.726071",
+          "10027"
+        ]
+      ],
+      "primary_editorial_head": "https://dle.rae.es/denegar",
+      "scope": "et11:membership:8086",
+      "sense": "et11:sense:8086",
+      "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "typed_corpus_ipm": "3.726071",
+      "word": "denegar",
+      "working_only": true
+    },
+    {
+      "F": [
+        17.071862459749138,
+        35.413203735589306
+      ],
+      "editorial_reading_review": "DLE one transitive definition reopening a former closure; pronominal usage of wound is tagged within that entry as the same action.",
+      "family": "et11:family:aper",
+      "first_component": "re-",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "es",
+      "lexeme": "et11:lexeme:978",
+      "lexical_head": {
+        "edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "line": 7076,
+        "pos": "verb",
+        "raw_sha256": "96c8d1e52a52273b9e8646c80740df55d54c576cf6b78bf4908d131633dcfc3a"
+      },
+      "model": "stage643:model:aper:es:prefix:again:re",
+      "native_lexical_head": null,
+      "original_loci": [
+        [
+          491932,
+          "V",
+          1604,
+          "8.712270",
+          "6227"
+        ]
+      ],
+      "primary_editorial_head": "https://dle.rae.es/reabrir",
+      "scope": "et11:membership:978",
+      "sense": "et11:sense:978",
+      "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "typed_corpus_ipm": "8.712270",
+      "word": "reabrir",
+      "working_only": true
+    },
+    {
+      "F": [
+        3.440605909507208,
+        47.00415578447125
+      ],
+      "editorial_reading_review": "DLE one adjective definition exhibiting goodwill or favor.",
+      "family": "et11:family:vol",
+      "first_component": "bene_volens_compound",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "es",
+      "lexeme": "et11:lexeme:12787",
+      "lexical_head": {
+        "edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "line": 235877,
+        "pos": "adj",
+        "raw_sha256": "1c3cdaf0b718505527dd3edefc84a9d9c333e07d10519bb22265fa6d8c5d3cb8"
+      },
+      "model": "stage643:model:vol:es:latin-pivot:benevolens",
+      "native_lexical_head": null,
+      "original_loci": [
+        [
+          77924,
+          "A",
+          107,
+          "0.581180",
+          "22981"
+        ]
+      ],
+      "primary_editorial_head": "https://dle.rae.es/benevolente",
+      "scope": "et11:membership:12787",
+      "sense": "et11:sense:12787",
+      "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "typed_corpus_ipm": "0.581180",
+      "word": "benevolente",
+      "working_only": true
+    }
+  ],
+  "source_url": "https://www.rae.es/corpes/assets/rae/files/corpes/diccionario_frecuencias_corpes_alfa.tsv"
+}

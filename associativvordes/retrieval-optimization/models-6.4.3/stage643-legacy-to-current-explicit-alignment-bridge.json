@@ -1,0 +1,163 @@
+{
+  "archive_model_buckets": 4362,
+  "archive_unique_families": 140,
+  "artifact_origin": "Wave08 06:59 UTC pinned tree; latest replay interface shipped in that tree is named parallel_0629",
+  "canonical_element_id_populated_units": 0,
+  "current_modern_overlay_four_independent_runs": false,
+  "estimate_of_unaligned_linguistic_universe": null,
+  "exact_element_id_joins_are_diagnostic_only": true,
+  "independently_scored": false,
+  "model_families": 110,
+  "modern_overlay_blob_digests": {
+    "archived_group_blockers_uncompressed_sha256": "fdf0b65a558cd83e9f6c57edbbfa06cd231ea3fbd1735ced6fe5f95b456726fc",
+    "working_model_registry_uncompressed_sha256": "0b2043d8624dc6ca39d702dc599310f6055ec13a8733f7e38b9b95af79433966"
+  },
+  "normative_denominator": null,
+  "overlay_cli": {
+    "declared_argparse_options": [
+      "--base",
+      "--dictionary-zip",
+      "--eight-en-es-it",
+      "--eight-en-it-frequency",
+      "--eight-frequency",
+      "--eight-overlay",
+      "--frequency-zip",
+      "--german-original",
+      "--historical-zip",
+      "--out",
+      "--reviewed-frequency-packet",
+      "--reviewed-model-packet"
+    ],
+    "driver_name": "apply_stage643_directed_formation_delta.py",
+    "driver_sha256": "3e24a0ea1745592b8255d5989d4b49d0f0829af2e680488bbf5428fd38256bfe"
+  },
+  "production_changed": false,
+  "run_arguments_support_scale_selection": false,
+  "scale": {
+    "1": {
+      "archive_model_buckets_incident_to_exact_element_ids": 0,
+      "bound_models_incident_to_exact_element_ids": 0,
+      "explicit_alignment_units": 2,
+      "explicit_alignments": [
+        {
+          "element": "et11:element:liber",
+          "legacy_unit": "E:181147"
+        },
+        {
+          "element": "et11:element:son",
+          "legacy_unit": "E:6067"
+        }
+      ],
+      "strictly_exact_element_id_modern_overlap": [],
+      "unit_count": 2361,
+      "unit_count_without_explicit_alignment": 2359,
+      "unverified_same_suffix_candidates": [
+        "liber",
+        "son"
+      ]
+    },
+    "5": {
+      "archive_model_buckets_incident_to_exact_element_ids": 0,
+      "bound_models_incident_to_exact_element_ids": 0,
+      "explicit_alignment_units": 3,
+      "explicit_alignments": [
+        {
+          "element": "stage44:element:inter",
+          "legacy_unit": "E:10383"
+        },
+        {
+          "element": "et11:element:liber",
+          "legacy_unit": "E:181147"
+        },
+        {
+          "element": "et11:element:son",
+          "legacy_unit": "E:6067"
+        }
+      ],
+      "strictly_exact_element_id_modern_overlap": [],
+      "unit_count": 11711,
+      "unit_count_without_explicit_alignment": 11708,
+      "unverified_same_suffix_candidates": [
+        "inter",
+        "liber",
+        "son"
+      ]
+    },
+    "25": {
+      "archive_model_buckets_incident_to_exact_element_ids": 0,
+      "bound_models_incident_to_exact_element_ids": 0,
+      "explicit_alignment_units": 3,
+      "explicit_alignments": [
+        {
+          "element": "stage44:element:inter",
+          "legacy_unit": "E:10383"
+        },
+        {
+          "element": "et11:element:liber",
+          "legacy_unit": "E:181147"
+        },
+        {
+          "element": "et11:element:son",
+          "legacy_unit": "E:6067"
+        }
+      ],
+      "strictly_exact_element_id_modern_overlap": [],
+      "unit_count": 58496,
+      "unit_count_without_explicit_alignment": 58493,
+      "unverified_same_suffix_candidates": [
+        "inter",
+        "liber",
+        "son"
+      ]
+    },
+    "100": {
+      "archive_model_buckets_incident_to_exact_element_ids": 0,
+      "bound_models_incident_to_exact_element_ids": 0,
+      "explicit_alignment_units": 3,
+      "explicit_alignments": [
+        {
+          "element": "stage44:element:inter",
+          "legacy_unit": "E:10383"
+        },
+        {
+          "element": "et11:element:liber",
+          "legacy_unit": "E:181147"
+        },
+        {
+          "element": "et11:element:son",
+          "legacy_unit": "E:6067"
+        }
+      ],
+      "strictly_exact_element_id_modern_overlap": [],
+      "unit_count": 233933,
+      "unit_count_without_explicit_alignment": 233930,
+      "unverified_same_suffix_candidates": [
+        "inter",
+        "liber",
+        "son"
+      ]
+    }
+  },
+  "schema": "stage643-legacy-to-current-explicit-alignment-bridge/1",
+  "source_catalog_sha256": "328e40fe01297e9b4341af3edf465f5848352aea990884edd384b6dfbee6ccef",
+  "source_scale_digests": {
+    "1": [
+      2361,
+      "c5aebc6a5a42dab19b09ceda5defced79cf9f3c1d442c5010f2138dc3cdf139c"
+    ],
+    "5": [
+      11711,
+      "dadfdc1f9de414c09cf8edc11efef54a4514e16af61193b1f74a4f018ef47299"
+    ],
+    "25": [
+      58496,
+      "47a8b80ce16ca05b6caccfb57d0268c1e228dff9f931bc0adf96746bda09d6d2"
+    ],
+    "100": [
+      233933,
+      "4bd9c7ebe2ca10ec5a018689b4c35675e20568f72c887c4d133e52d3659f5b18"
+    ]
+  },
+  "working_bound_models": 1486,
+  "working_representatives": 675
+}

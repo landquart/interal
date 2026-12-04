@@ -1,0 +1,362 @@
+{
+  "editions": {
+    "de": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520",
+    "en": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99"
+  },
+  "metadata": {
+    "cohort": "wave08 EN/DE reviewed early morphology, development only"
+  },
+  "review": [
+    {
+      "component": "in_prefix_on_venire",
+      "edition": "en",
+      "family": "ven",
+      "gloss": "To come upon; to find; to discover.",
+      "language": "en",
+      "latin_ids": [
+        "n24717"
+      ],
+      "line": 19988,
+      "pos": "verb",
+      "publishers": [
+        "https://www.merriam-webster.com/dictionary/invent"
+      ],
+      "raw_sha256": "88c6a6e5c19aa333bcea5cefdc3ce05d347d9cc9f4fa8639ef66c410b6d19c91",
+      "reason": "Exact obsolete finding/discovering sense continues in- plus venire and its participle inventus; no reliance on a nominal homograph or the modern meaning of devise.",
+      "scope": "et11:membership:1002",
+      "slot": 2,
+      "suffix": "prefix:direction:in",
+      "word": "invent"
+    },
+    {
+      "component": "ruptura_noun_of_rumpere",
+      "edition": "en",
+      "family": "rup",
+      "gloss": "A burst, split, or break.",
+      "language": "en",
+      "latin_ids": [
+        "n42036"
+      ],
+      "line": 68774,
+      "pos": "noun",
+      "publishers": [
+        "https://www.merriam-webster.com/dictionary/rupture"
+      ],
+      "raw_sha256": "a265ea20b1a9e96876064de045f9d5641f09ae0bc475327b769eba69a3a23450",
+      "reason": "The recipient fracture/break noun continues Latin ruptura, the noun derived from ruptus of rumpere; Lewis-Short confirms the dedicated fracture noun.",
+      "scope": "et11:membership:10058",
+      "slot": 0,
+      "suffix": "latin-pivot:ruptura",
+      "word": "rupture"
+    },
+    {
+      "component": "prae_prefix_on_venire",
+      "edition": "de",
+      "family": "ven",
+      "gloss": "prevention (the act of preventing or hindering)",
+      "language": "de",
+      "latin_ids": [
+        "n38166",
+        "n38167"
+      ],
+      "line": 23381,
+      "pos": "noun",
+      "publishers": [
+        "https://www.duden.de/rechtschreibung/Praevention",
+        "https://www.merriam-webster.com/dictionary/prevent"
+      ],
+      "raw_sha256": "3ff41a35e938d7fc55ce8e49f5c90a2d761cea12ae64c82b6b383f8875632b7a",
+      "reason": "Duden documents French prévention from Late Latin praeventio; the connected preempting formation praevenire is explicitly segmented as prae- plus venire in the recipient etymological comparison.",
+      "scope": "et11:membership:1026",
+      "slot": 0,
+      "suffix": "prefix:before:prae",
+      "word": "Prävention"
+    },
+    {
+      "component": "re_prefix_on_tribuere",
+      "edition": "en",
+      "family": "tribu",
+      "gloss": "Punishment inflicted in the spirit of moral outrage or personal vengeance.",
+      "language": "en",
+      "latin_ids": [
+        "n41520"
+      ],
+      "line": 52442,
+      "pos": "noun",
+      "publishers": [
+        "https://www.merriam-webster.com/dictionary/retribution"
+      ],
+      "raw_sha256": "21493fe977e1bd51bf8f8259e0196cdd80a616cd68314703eaf173df47edae1f",
+      "reason": "The exact punitive recipient noun continues Late Latin retributio from retribuere to repay; the publisher explicitly segments re- plus tribuere, and records the punitive reading.",
+      "scope": "et11:membership:12238",
+      "slot": 0,
+      "suffix": "prefix:back:re",
+      "word": "retribution"
+    },
+    {
+      "component": "cognitio_action_noun_of_cognoscere",
+      "edition": "en",
+      "family": "cogn",
+      "gloss": "The process of knowing, of acquiring knowledge and understanding through thought and through the senses.",
+      "language": "en",
+      "latin_ids": [
+        "n8938",
+        "n8922"
+      ],
+      "line": 12645,
+      "pos": "noun",
+      "publishers": [
+        "https://www.merriam-webster.com/dictionary/cognition"
+      ],
+      "raw_sha256": "83084772ebbf37b0937cf39f7221b006f8ec6c11cdc203037e182ce70f63634a",
+      "reason": "Latin cognitio is the action noun of cognoscere, the specified COGN base; Merriam-Webster gives the recipient history and action/comprehension nexus.",
+      "scope": "et11:membership:2855",
+      "slot": 0,
+      "suffix": "latin-pivot:cognitio",
+      "word": "cognition"
+    },
+    {
+      "component": "re_prefix_on_cognoscere",
+      "edition": "en",
+      "family": "cogn",
+      "gloss": "The act of recognizing or the condition of being recognized (matching a current observation with a memory of a prior observation of the same entity).",
+      "language": "en",
+      "latin_ids": [
+        "n40608",
+        "n40607"
+      ],
+      "line": 52464,
+      "pos": "noun",
+      "publishers": [
+        "https://www.merriam-webster.com/dictionary/recognition"
+      ],
+      "raw_sha256": "36aa1725d4a51836d8cc55b526cc6c05048035fa76b28d298eb53285b7b11886",
+      "reason": "The archival mental recognition noun is the recipient of Latin recognitio from recognoscere; Lewis-Short attests recognizing again and the nominal recognition reading.",
+      "scope": "et11:membership:2859",
+      "slot": 0,
+      "suffix": "prefix:back:re",
+      "word": "recognition"
+    },
+    {
+      "component": "dictio_action_noun_from_dicere",
+      "edition": "en",
+      "family": "dic",
+      "gloss": "Choice and use of words, especially with regard to effective communication; the effectiveness and degree of clarity of word choice and expression.",
+      "language": "en",
+      "latin_ids": [
+        "n13804",
+        "n13820"
+      ],
+      "line": 6911,
+      "pos": "noun",
+      "publishers": [
+        "https://www.merriam-webster.com/dictionary/diction"
+      ],
+      "raw_sha256": "073f032316049a555239978ef4637cd893b1ef22543a545be2f9098a2133d8e2",
+      "reason": "Latin dictio is the action noun of dicere; Anglo-French and English history and the learned expression sense are documented by Merriam-Webster.",
+      "scope": "et11:membership:3649",
+      "slot": 0,
+      "suffix": "latin-pivot:dictio",
+      "word": "diction"
+    },
+    {
+      "component": "prae_prefix_on_dicere",
+      "edition": "en",
+      "family": "dic",
+      "gloss": "To make a prediction: to forecast, foretell, or estimate a future event on the basis of knowledge and reasoning; to prophesy a future event on the basis of mystical knowledge or power.",
+      "language": "en",
+      "latin_ids": [
+        "n13804",
+        "n37518"
+      ],
+      "line": 55552,
+      "pos": "verb",
+      "publishers": [
+        "https://www.merriam-webster.com/dictionary/predict"
+      ],
+      "raw_sha256": "83879ef6cffb741ba8c077a38ce294bb94ec188d32f108c9fd108e160041cf27",
+      "reason": "Recipient from praedictus of the exact third-conjugation praedicere to foretell (not the first-conjugation public-crying verb); the publisher explicitly gives prae plus dicere.",
+      "scope": "et11:membership:3652",
+      "slot": 0,
+      "suffix": "prefix:before:prae",
+      "word": "predict"
+    },
+    {
+      "component": "in_prefix_on_habitare",
+      "edition": "en",
+      "family": "habit",
+      "gloss": "To live or reside in.",
+      "language": "en",
+      "latin_ids": [
+        "n20088",
+        "n23415"
+      ],
+      "line": 41604,
+      "pos": "verb",
+      "publishers": [
+        "https://www.merriam-webster.com/dictionary/inhabit"
+      ],
+      "raw_sha256": "04ef6dbecbfd25e0fb41b7328eeb584cfd99a0e66f9a8ae760e146866692d526",
+      "reason": "The publisher documents in- plus habitare, alongside the exact Latin inhabitare and particular recipient sense.",
+      "scope": "et11:membership:5244",
+      "slot": 0,
+      "suffix": "prefix:direction:in",
+      "word": "inhabit"
+    },
+    {
+      "component": "in_prefix_on_habitare",
+      "edition": "en",
+      "family": "habit",
+      "gloss": "Someone or thing who lives in a place.",
+      "language": "en",
+      "latin_ids": [
+        "n20088",
+        "n23415"
+      ],
+      "line": 30196,
+      "pos": "noun",
+      "publishers": [
+        "https://www.merriam-webster.com/dictionary/inhabitant",
+        "https://www.merriam-webster.com/dictionary/inhabit"
+      ],
+      "raw_sha256": "7c347099f10a8ea9426651dcdab0593cbb8a616d42c6eb8cf90e6135ab9ef016",
+      "reason": "The recipient occupant noun continues the inhabit branch. Compare the French inhabitant and present-participial inhabitans in the frozen recipient history; Lewis-Short documents the exact inhabitare branch, not the unprefixed habitual verb.",
+      "scope": "et11:membership:5250",
+      "slot": 0,
+      "suffix": "prefix:direction:in",
+      "word": "inhabitant"
+    },
+    {
+      "component": "laboratorium_place_noun_from_laborare",
+      "edition": "de",
+      "family": "labor",
+      "gloss": "laboratory",
+      "language": "de",
+      "latin_ids": [
+        "n25504"
+      ],
+      "line": 4318,
+      "pos": "noun",
+      "publishers": [
+        "https://www.duden.de/rechtschreibung/Labor",
+        "https://www.duden.de/rechtschreibung/Laboratorium"
+      ],
+      "raw_sha256": "aa380224d73ac13d8de75106d7b655c0cd5c4acf4e0e0eaf05e69fdc564172bc",
+      "reason": "Duden documents Labor as a shortening of Laboratorium and independently gives the latter as Medieval Latin laboratorium from laborare; this is the laboratory noun, not the unrelated modern labor translation.",
+      "scope": "et11:membership:5822",
+      "slot": 0,
+      "suffix": "latin-pivot:laboratorium",
+      "word": "Labor"
+    },
+    {
+      "component": "con_prefix_on_memorare",
+      "edition": "en",
+      "family": "memor",
+      "gloss": "The act of commemorating; an observance or celebration to honor the memory of some person or event.",
+      "language": "en",
+      "latin_ids": [
+        "n9325",
+        "n9321"
+      ],
+      "line": 34071,
+      "pos": "noun",
+      "publishers": [
+        "https://www.merriam-webster.com/dictionary/commemoration",
+        "https://www.merriam-webster.com/dictionary/commemorate"
+      ],
+      "raw_sha256": "18b69cc19878f3f0ed88e26fd4d72ec54a39211f0c5e8318e8f6e5907a9b65b6",
+      "reason": "The recipient action noun agrees with the exact Latin commemoratio branch, from commemorare, whose com- plus memorare structure is explicit in the recipient publisher and matches the existing Spanish con model.",
+      "scope": "et11:membership:6951",
+      "slot": 0,
+      "suffix": "prefix:together:con",
+      "word": "commemoration"
+    },
+    {
+      "component": "mobilis_adjective_from_movere",
+      "edition": "en",
+      "family": "mov",
+      "gloss": "Able to move freely or easily.",
+      "language": "en",
+      "latin_ids": [
+        "n29348"
+      ],
+      "line": 1881,
+      "pos": "adj",
+      "publishers": [
+        "https://www.merriam-webster.com/dictionary/mobile"
+      ],
+      "raw_sha256": "3e04d63d7593800161fbd5506fc225d8bf398d3c429200e0497f58b3d55b17fa",
+      "reason": "The free-movement adjective continues Latin mobilis from movere, explicitly documented through Anglo-French; this is not the English telephone or sculpture noun.",
+      "scope": "et11:membership:731",
+      "slot": 1,
+      "suffix": "latin-pivot:mobilis",
+      "word": "mobile"
+    },
+    {
+      "component": "mobilis_adjective_from_movere",
+      "edition": "en",
+      "family": "mov",
+      "gloss": "A type of motor vehicle designed to move on the ground under its own stored power and intended to carry a driver, a small number of additional passengers, and a very limited amount of other load.",
+      "language": "en",
+      "latin_ids": [
+        "n29348"
+      ],
+      "line": 17875,
+      "pos": "noun",
+      "publishers": [
+        "https://www.merriam-webster.com/dictionary/automobile",
+        "https://www.merriam-webster.com/dictionary/mobile"
+      ],
+      "raw_sha256": "a52607f754ea9397514a5279aaa5f5262cfbeeac9068ff01e05d90d7f7912a4b",
+      "reason": "The vehicle noun goes back to French automobile from auto- plus mobile, itself the documented Latin mobilis branch of MOV. Auto- is later than that first formative movement adjective.",
+      "scope": "et11:membership:748",
+      "slot": 0,
+      "suffix": "latin-pivot:mobilis",
+      "word": "automobile"
+    },
+    {
+      "component": "negativus_adjective_of_negare",
+      "edition": "en",
+      "family": "neg",
+      "gloss": "Not positive or neutral; bad; undesirable; unfavourable.",
+      "language": "en",
+      "latin_ids": [
+        "n30665",
+        "n30681"
+      ],
+      "line": 39157,
+      "pos": "adj",
+      "publishers": [
+        "https://www.merriam-webster.com/dictionary/negative"
+      ],
+      "raw_sha256": "0b7985886db5f70e12feff5734625278384f9a8f8b3d8ed42f913e5afa5be194",
+      "reason": "Merriam-Webster gives the full Latin negatus plus -ivus route and distinguishes the adjective from later nominal and verbal senses; the archival unfavorable sense is a development within that adjective.",
+      "scope": "et11:membership:8062",
+      "slot": 0,
+      "suffix": "latin-pivot:negativus",
+      "word": "negative"
+    },
+    {
+      "component": "con_prefix_on_venire",
+      "edition": "en",
+      "family": "ven",
+      "gloss": "A secret, unauthorized or illegal religious meeting.",
+      "language": "en",
+      "latin_ids": [
+        "n10977",
+        "n10979"
+      ],
+      "line": 83051,
+      "pos": "noun",
+      "publishers": [
+        "https://www.merriam-webster.com/dictionary/conventicle"
+      ],
+      "raw_sha256": "ff068dcff1977bb3bf856e8e9e0b86470919b1a471c153a0adf7a0008488052d",
+      "reason": "Merriam-Webster expressly documents conventiculum from conventus, ultimately convenire to assemble, and traces the narrow secret religious meeting from that exact recipient branch.",
+      "scope": "et11:membership:996",
+      "slot": 0,
+      "suffix": "prefix:together:con",
+      "word": "conventicle"
+    }
+  ]
+}

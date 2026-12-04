@@ -1,0 +1,1140 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "fdf0b65a558cd83e9f6c57edbbfa06cd231ea3fbd1735ced6fe5f95b456726fc",
+  "bindings": 24,
+  "cohort_metadata": {
+    "known_holds_unchanged": true,
+    "language": "fr",
+    "protected_labels_accessed": false,
+    "review_kind": "exact native scope and independent editorial formation",
+    "wave": "08"
+  },
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "50fdc56b1b3d30d691d236ef9854a229a978cd25",
+  "membership_changed": false,
+  "production_changed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The laughable reading goes via risibilis from Latin ridere (risum), not the separate capacity-to-laugh reading attested in TLFi.",
+      "development_only": true,
+      "documented_first_component": "-bilis:deverbal_adjective",
+      "documented_model": "stage643:model:rid:fr:latin-pivot:risibilis",
+      "family": "et11:family:rid",
+      "frequency_F": null,
+      "gloss": "смешной",
+      "language": "fr",
+      "lexeme": "et11:lexeme:10037",
+      "old_model": "et11:model:10f6b68a94cab96131c901b5cc4bcad656f88c66fde38f08c5764804fb96dc87",
+      "role": "representative",
+      "scope": "et11:membership:10037",
+      "sense": "et11:sense:10037",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "rīsĭbĭlis",
+            "node": "n41783",
+            "sha256": "f0abc7704303e3613c7d1dac53698c8afb261bfbfecc302dc19602ed4cdeebf6"
+          },
+          {
+            "head": "rīdĕo",
+            "node": "n41740",
+            "sha256": "68eefc108ffbf4d42a83ff36201a745bf562fcbf2ad7ee6110babe5e40f2c377"
+          }
+        ],
+        "identity_bridge": "The laughable reading goes via risibilis from Latin ridere (risum), not the separate capacity-to-laugh reading attested in TLFi.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 6264,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "risible, laughable",
+        "publisher": "https://www.cnrtl.fr/etymologie/risible",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/risible"
+        ],
+        "raw_sha256": "c75d77d62d2f7793996b72923fdbd4971e5eed9fc284ba26351a5a7707071c12",
+        "slot": 0
+      },
+      "word": "risible"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Excessive matches the borrowed medieval excessivus on already attested excessus of excedere.",
+      "development_only": true,
+      "documented_first_component": "ex-",
+      "documented_model": "stage643:model:ced:fr:prefix:out:ex",
+      "family": "et11:family:ced",
+      "frequency_F": null,
+      "gloss": "чрезмерный",
+      "language": "fr",
+      "lexeme": "et11:lexeme:2492",
+      "old_model": "et11:model:053903625ddfad6b3f89b0cd746a5496bd01f1d3505ccbb6effd8d71c3e1fcf0",
+      "role": "member",
+      "scope": "et11:membership:2492",
+      "sense": "et11:sense:2492",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "excessus",
+            "node": "n16668",
+            "sha256": "cea2aa4a5d066e9e9f676ef544ee7f880abe7b305bb82366c0a81b1890ea5f52"
+          },
+          {
+            "head": "ex-cēdo",
+            "node": "n16644",
+            "sha256": "4b15072f5ca7a0367dbed9f1187b988d0a77331b457fb4f8cef60b8d9c89ba5f"
+          },
+          {
+            "head": "cēdo",
+            "node": "n7275",
+            "sha256": "93c8cf5c149176ae983e10787aae258040efad7aa827aeba7303d2b49c7be541"
+          }
+        ],
+        "identity_bridge": "Excessive matches the borrowed medieval excessivus on already attested excessus of excedere.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 89136,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "excessive",
+        "publisher": "https://www.cnrtl.fr/etymologie/excessif",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/excessif"
+        ],
+        "raw_sha256": "f55bb9662ac76508f237d8e7941cf75516954c0d70acac2fb50e9ca80fc7e5f8",
+        "slot": 0
+      },
+      "word": "excessif"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The solicitation/intercession verb continues intercedere, with the specific intercede-for sense documented by TLFi and distinct from obstruct.",
+      "development_only": true,
+      "documented_first_component": "inter-",
+      "documented_model": "stage643:model:ced:fr:prefix:between:inter",
+      "family": "et11:family:ced",
+      "frequency_F": null,
+      "gloss": "Prier, solliciter pour quelqu’un, afin de lui procurer quelque bien ou de le garantir de quelque mal.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:2495",
+      "old_model": "et11:model:6359948ccc950cdc38138f181653cdb067ee14673f1e02074f0a52c35d932581",
+      "role": "representative",
+      "scope": "et11:membership:2495",
+      "sense": "et11:sense:2495",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "inter-cēdo",
+            "node": "n24182",
+            "sha256": "c69cfd0a5cc2830cce29dbd50b744ac573b87d2b58d395851650580f1f822182"
+          },
+          {
+            "head": "cēdo",
+            "node": "n7275",
+            "sha256": "93c8cf5c149176ae983e10787aae258040efad7aa827aeba7303d2b49c7be541"
+          }
+        ],
+        "identity_bridge": "The solicitation/intercession verb continues intercedere, with the specific intercede-for sense documented by TLFi and distinct from obstruct.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 224911,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "to intercede",
+        "publisher": "https://www.cnrtl.fr/etymologie/interc%C3%A9der",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/interc%C3%A9der"
+        ],
+        "raw_sha256": "deb023efd18edabb1170425fdc589fca55c5cc0bf563061a8b36087003438c4f",
+        "slot": 0
+      },
+      "word": "intercéder"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The applauding sense is the favorable use of Latin acclamare, with directional ad- assimilated to ac- before clamare.",
+      "development_only": true,
+      "documented_first_component": "ad-",
+      "documented_model": "stage643:model:clam:fr:prefix:direction:ad",
+      "family": "et11:family:clam",
+      "frequency_F": null,
+      "gloss": "Saluer par des acclamations.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:2741",
+      "old_model": "et11:model:d2a3a5d7e7d00a0b15830995e4766210c8ee5365321cf8d0878363090a85e936",
+      "role": "representative",
+      "scope": "et11:membership:2741",
+      "sense": "et11:sense:2741",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "ac-clāmo",
+            "node": "n375",
+            "sha256": "0c19fb1dd9a4c1f07dc6ddf5ed328b1647438acfabfd1b7d350522541608df7c"
+          },
+          {
+            "head": "clāmo",
+            "node": "n8478",
+            "sha256": "fa30dc8e6d013b81329f3a148d10afd1e6dd5575135325970de30aacc49035c8"
+          }
+        ],
+        "identity_bridge": "The applauding sense is the favorable use of Latin acclamare, with directional ad- assimilated to ac- before clamare.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 105296,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "to acclaim, applaud (to shout applause)",
+        "publisher": "https://www.cnrtl.fr/etymologie/acclamer",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/acclamer"
+        ],
+        "raw_sha256": "027b565c8c3cf232ddb4d58472827b05031f43502b12dec45bc3b4d1af2acbc0",
+        "slot": 0
+      },
+      "word": "acclamer"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "TLFi attests the public announcement sense and medieval Latin proclamatio, a later noun from the pro-clamare formation.",
+      "development_only": true,
+      "documented_first_component": "pro-",
+      "documented_model": "stage643:model:clam:fr:prefix:forward:pro",
+      "family": "et11:family:clam",
+      "frequency_F": null,
+      "gloss": "Action de proclamer.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:2745",
+      "old_model": "et11:model:8aff24b63c5e9e150abac2cb78290334b36d4ad2673527c5c19e0f0b202eb010",
+      "role": "member",
+      "scope": "et11:membership:2745",
+      "sense": "et11:sense:2745",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "proclāmātĭo",
+            "node": "n38470",
+            "sha256": "499a4d33bb848144f7413fc31d20aa4df116e442f76f48c330d12c8ffec5c1e4"
+          },
+          {
+            "head": "pro-clāmo",
+            "node": "n38472",
+            "sha256": "2c1e87c4cddd2d384a0cc74ef07e0b7f7fa949db5d10ee7b805d2b4cd8adf646"
+          },
+          {
+            "head": "clāmo",
+            "node": "n8478",
+            "sha256": "fa30dc8e6d013b81329f3a148d10afd1e6dd5575135325970de30aacc49035c8"
+          }
+        ],
+        "identity_bridge": "TLFi attests the public announcement sense and medieval Latin proclamatio, a later noun from the pro-clamare formation.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 5469,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "proclamation; announcement",
+        "publisher": "https://www.cnrtl.fr/etymologie/proclamation",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/proclamation",
+          "https://www.cnrtl.fr/etymologie/proclamer"
+        ],
+        "raw_sha256": "5d5c5494cdb248f09bdf55cbff11ff937954e8bbbfdb3cc14c530d8ae0d07342",
+        "slot": 0
+      },
+      "word": "proclamation"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The archived on-foot adjective matches the native on-foot reading, not the disparaging or depictions slots; Latin pedester is formed from pes, pedis.",
+      "development_only": true,
+      "documented_first_component": "pedester_denominative_adjective_from_pes",
+      "documented_model": "stage643:model:ped:fr:latin-pivot:pedester",
+      "family": "et11:family:ped",
+      "frequency_F": null,
+      "gloss": "пеший",
+      "language": "fr",
+      "lexeme": "et11:lexeme:293",
+      "old_model": "et11:model:d6a1fb0221320cd528d1dac6d0d4a8b925205601414625736dc7a9b872ec0756",
+      "role": "representative",
+      "scope": "et11:membership:293",
+      "sense": "et11:sense:293",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "pĕdester",
+            "node": "n34332",
+            "sha256": "72b1f8665387aa2fe8c923be5ce87416ce5ed7e17ecc200d027a27041c9e5f74"
+          },
+          {
+            "head": "pēs",
+            "node": "n35756",
+            "sha256": "97aee9ba7dc5c6668bf204535d2eddaf72cb1384f63cf990df6ad38fa0052433"
+          }
+        ],
+        "identity_bridge": "The archived on-foot adjective matches the native on-foot reading, not the disparaging or depictions slots; Latin pedester is formed from pes, pedis.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 217431,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "walking, involving walking, on foot",
+        "publisher": "https://www.dictionnaire-academie.fr/article/A9P1174",
+        "publishers": [
+          "https://www.dictionnaire-academie.fr/article/A9P1174"
+        ],
+        "raw_sha256": "f20a781c38bfc95aaaebf22aba1f80f5e7dd8598fc0127636472083b5b2c721d",
+        "slot": 3
+      },
+      "word": "pédestre"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The archived act of contradicting matches Latin contradictio; the first formation is contra plus dicere, not the later action-noun ending.",
+      "development_only": true,
+      "documented_first_component": "contra-",
+      "documented_model": "stage643:model:dic:fr:prefix:against:contra",
+      "family": "et11:family:dic",
+      "frequency_F": null,
+      "gloss": "Action de contredire.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:3690",
+      "old_model": "et11:model:2d10633b5092796e4417c20dce98cba196a3c05bee7acdb679744881b760b71d",
+      "role": "representative",
+      "scope": "et11:membership:3690",
+      "sense": "et11:sense:3690",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "contrādictĭo",
+            "node": "n10871",
+            "sha256": "86fe76873a25521f9f1d9e871f19449dfa85b066d2cf35a8114c359eec653d95"
+          },
+          {
+            "head": "contrā-dīco",
+            "node": "n10870",
+            "sha256": "d4e1401a8782ed4a728a299892e57b124de853be91a71eb69b471ae08373d05c"
+          },
+          {
+            "head": "dīco",
+            "node": "n13804",
+            "sha256": "6aaf6a16f58f8a1b8d498e72d8bcbafc60d4593e18d8b00f21f365b7a614ec8f"
+          }
+        ],
+        "identity_bridge": "The archived act of contradicting matches Latin contradictio; the first formation is contra plus dicere, not the later action-noun ending.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 4273,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "contradiction",
+        "publisher": "https://www.cnrtl.fr/etymologie/contradiction",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/contradiction",
+          "https://www.cnrtl.fr/etymologie/contredire"
+        ],
+        "raw_sha256": "a7688f75ac856f43c62b0c9ae93ef6d80b988c765aafdfce89213983d1fcbb10",
+        "slot": 0
+      },
+      "word": "contradiction"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The act of predicting matches Latin praedictio, from praedicere meaning to say in advance; distinguish praedicare meaning proclaim.",
+      "development_only": true,
+      "documented_first_component": "prae-",
+      "documented_model": "stage643:model:dic:fr:prefix:before:prae",
+      "family": "et11:family:dic",
+      "frequency_F": null,
+      "gloss": "Action de prédire.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:3695",
+      "old_model": "et11:model:70192fc9f650eba62a4959c420fe810a888658b119152b98430582312f934cf0",
+      "role": "representative",
+      "scope": "et11:membership:3695",
+      "sense": "et11:sense:3695",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "praedictĭo",
+            "node": "n37519",
+            "sha256": "82be0143562d2d030c8ffd0edcb6dd6f4301e433185df86d3dc8b3f86c8a3e45"
+          },
+          {
+            "head": "prae-dīco",
+            "node": "n37518",
+            "sha256": "625cc24db1bbdf5a7deff1165bd5b2fe2029c682b58a2b6fc6b30690861fa328"
+          },
+          {
+            "head": "dīco",
+            "node": "n13804",
+            "sha256": "6aaf6a16f58f8a1b8d498e72d8bcbafc60d4593e18d8b00f21f365b7a614ec8f"
+          }
+        ],
+        "identity_bridge": "The act of predicting matches Latin praedictio, from praedicere meaning to say in advance; distinguish praedicare meaning proclaim.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 117706,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "prediction (act of predicting; statement about the future)",
+        "publisher": "https://www.cnrtl.fr/etymologie/pr%C3%A9diction",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/pr%C3%A9diction",
+          "https://www.cnrtl.fr/etymologie/pr%C3%A9dire"
+        ],
+        "raw_sha256": "6fa36ca1b54cb2defb875c8355d20401ab335e3711346b57b8eb5bc05532f04c",
+        "slot": 0
+      },
+      "word": "prédiction"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The ecclesiastical act of blessing corresponds to the benediction slot and to the documented liturgical benedictio; the earliest combination is bene and dicere.",
+      "development_only": true,
+      "documented_first_component": "bene-:lexical_compound",
+      "documented_model": "stage643:model:dic:fr:latin-pivot:benedico",
+      "family": "et11:family:dic",
+      "frequency_F": null,
+      "gloss": "Action de bénir, de consacrer au culte, au service divin avec certaines cérémonies.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:3697",
+      "old_model": "et11:model:815b79f67e73811c8a466441775a255da0f8900941b39582d7e9a183a0b7c065",
+      "role": "representative",
+      "scope": "et11:membership:3697",
+      "sense": "et11:sense:3697",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "bĕnĕdictĭo",
+            "node": "n5171",
+            "sha256": "d8d2da2c80c7e04d791056eeca879c64d98e346af1d1885b4d92a7a8998bcee8"
+          },
+          {
+            "head": "bĕnĕdīco",
+            "node": "n5170",
+            "sha256": "d2a202685e427bd721767ecb82213567a6276a018b9169eda262e1a6fdea08e7"
+          },
+          {
+            "head": "dīco",
+            "node": "n13804",
+            "sha256": "6aaf6a16f58f8a1b8d498e72d8bcbafc60d4593e18d8b00f21f365b7a614ec8f"
+          }
+        ],
+        "identity_bridge": "The ecclesiastical act of blessing corresponds to the benediction slot and to the documented liturgical benedictio; the earliest combination is bene and dicere.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 140011,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "benediction",
+        "publisher": "https://www.cnrtl.fr/etymologie/b%C3%A9n%C3%A9diction",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/b%C3%A9n%C3%A9diction",
+          "https://www.cnrtl.fr/etymologie/b%C3%A9nir"
+        ],
+        "raw_sha256": "e3170e7ea315406cadc8a2f5a602873d0e747af583d0357cc50e8325c1084847",
+        "slot": 1
+      },
+      "word": "bénédiction"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "TLFi documents the transitive causing-indignation use, not merely the reflexive; indignari continues the already formed negative indignus.",
+      "development_only": true,
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:dign:fr:prefix:negative:in",
+      "family": "et11:family:dign",
+      "frequency_F": null,
+      "gloss": "Remplir quelqu’un d’indignation.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:3783",
+      "old_model": "et11:model:f360636c7391551ac39544f3d613a9973874dbd9f7876f0ee37e16d9655c5c20",
+      "role": "member",
+      "scope": "et11:membership:3783",
+      "sense": "et11:sense:3783",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "in-dignor",
+            "node": "n22823",
+            "sha256": "568453a9cd4e9ad8c08650130a508dbbbeb84dd0af15ccecef43a53d050cf072"
+          },
+          {
+            "head": "in-dignus",
+            "node": "n22824",
+            "sha256": "aeb1f9aea6276597a201806a86ce16d3a762cb05d28dc028b4bc9fdcc6f34a8f"
+          },
+          {
+            "head": "dignus",
+            "node": "n13937",
+            "sha256": "e3e6b6d94f453512407e7d34509e66a07c25596187ae6418696acb54b6ee0a05"
+          }
+        ],
+        "identity_bridge": "TLFi documents the transitive causing-indignation use, not merely the reflexive; indignari continues the already formed negative indignus.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 161320,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "to fill with indignation, exasperate",
+        "publisher": "https://www.cnrtl.fr/etymologie/indigner",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/indigner"
+        ],
+        "raw_sha256": "eb521b15b74138ce366c06f274f5eacb03be2519d70e7851315943a98d26b545",
+        "slot": 0
+      },
+      "word": "indigner"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Ferruginous in the explicit material sense is borrowed from ferrugineus, based on ferrugo, the independently attested first formation from ferrum.",
+      "development_only": true,
+      "documented_first_component": "ferrugo_denominative_noun_from_ferrum",
+      "documented_model": "stage643:model:ferr:fr:latin-pivot:ferrugo",
+      "family": "et11:family:ferr",
+      "frequency_F": null,
+      "gloss": "Qui tient de la nature du fer, ou qui comporte des parties de fer.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:4125",
+      "old_model": "et11:model:af1bf4fe9d6055f81532851b7459b1cc98ca05bf8254cea6ce7311af6bc61c00",
+      "role": "representative",
+      "scope": "et11:membership:4125",
+      "sense": "et11:sense:4125",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "ferrūgĭnĕus",
+            "node": "n17988",
+            "sha256": "aeef7c2ec9cde0958edf74ea2c91aa2b5cf92f6d252351900c8fcb7aa0f496f4"
+          },
+          {
+            "head": "ferrūgo",
+            "node": "n17990",
+            "sha256": "f47525d62ec669aa16609b88c926da5de8dcc80cee42239e9ef4f90fcff884bf"
+          },
+          {
+            "head": "ferrum",
+            "node": "n17991",
+            "sha256": "4a725dbea39630cc25d5abe1d4445222ae1e455946c6803ce76240a71a192cf0"
+          }
+        ],
+        "identity_bridge": "Ferruginous in the explicit material sense is borrowed from ferrugineus, based on ferrugo, the independently attested first formation from ferrum.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 247525,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "ferruginous",
+        "publisher": "https://www.cnrtl.fr/etymologie/ferrugineux",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/ferrugineux"
+        ],
+        "raw_sha256": "e64b19f0676725574f95b24bc67f19115916514a2639cd0ce11dea2b9daf509b",
+        "slot": 0
+      },
+      "word": "ferrugineux"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The finish/complete reading continues Latin finire, a denominative on finis; exclude the modern construction finir par.",
+      "development_only": true,
+      "documented_first_component": "-ire:denominal_verb",
+      "documented_model": "stage643:model:fin:fr:latin-pivot:finio",
+      "family": "et11:family:fin",
+      "frequency_F": null,
+      "gloss": "Achever, terminer, arriver à échéance, cesser, finaliser.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:4231",
+      "old_model": "et11:model:170f591987247632b0885fd9439edb1b936a0e9efb91ce299ea33a515e97be21",
+      "role": "representative",
+      "scope": "et11:membership:4231",
+      "sense": "et11:sense:4231",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "fīnĭo",
+            "node": "n18201",
+            "sha256": "ad5cd9b0a72f769bb41f37b4a656821598848042429cf1765399e17bee66bec5"
+          },
+          {
+            "head": "fīnis",
+            "node": "n18202",
+            "sha256": "5e02a84dc842d3a14c588f93e23a0a09c9d47e69855e6de032713d0060e78780"
+          }
+        ],
+        "identity_bridge": "The finish/complete reading continues Latin finire, a denominative on finis; exclude the modern construction finir par.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 6397,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "to finish, end, complete",
+        "publisher": "https://www.cnrtl.fr/etymologie/finir",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/finir"
+        ],
+        "raw_sha256": "05dab8c6825af06e61646183417ab16ab7440ecfb4cf81d5fb8321fb3acffe6d",
+        "slot": 0
+      },
+      "word": "finir"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The abstract influence reading derives from medieval influentia through Latin influere; classify the earlier into-flow formation without a frequency claim.",
+      "development_only": true,
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:flu:fr:prefix:direction:in",
+      "family": "et11:family:flu",
+      "frequency_F": null,
+      "gloss": "влияние",
+      "language": "fr",
+      "lexeme": "et11:lexeme:4363",
+      "old_model": "et11:model:1c3882118d0fb8fafe837bf4da4dc8e23d3465dafb29bfdada22db9b6c32533c",
+      "role": "representative",
+      "scope": "et11:membership:4363",
+      "sense": "et11:sense:4363",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "in-flŭo",
+            "node": "n23258",
+            "sha256": "79c4dd705fa1eb08be2d434e0290296f1e70630bb00d6bf3efd5ef53514dc08d"
+          },
+          {
+            "head": "flŭo",
+            "node": "n18447",
+            "sha256": "6c732b6f5fb48ed49dce1eabc9069c6b4901bb9d8d55fd46ec23689b55c5b5c9"
+          }
+        ],
+        "identity_bridge": "The abstract influence reading derives from medieval influentia through Latin influere; classify the earlier into-flow formation without a frequency claim.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 1663,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "influence",
+        "publisher": "https://www.cnrtl.fr/etymologie/influence",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/influence",
+          "https://www.cnrtl.fr/etymologie/influer"
+        ],
+        "raw_sha256": "ae69bcfda5671e3eeca326f5feb4750784b9656a63f4506128592c74050be067",
+        "slot": 0
+      },
+      "word": "influence"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The tributary watercourse adjective continues affluens of affluere, Latin ad- assimilated before fluere; the noun is not included.",
+      "development_only": true,
+      "documented_first_component": "ad-",
+      "documented_model": "stage643:model:flu:fr:prefix:direction:ad",
+      "family": "et11:family:flu",
+      "frequency_F": null,
+      "gloss": "Qui se jette dans un autre en parlant d’un cours d’eau.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:4364",
+      "old_model": "et11:model:3ba50fff73ce3e91d36b4a9e6b1ec8b343782b684b7f47187056d85c4ff2e4f7",
+      "role": "representative",
+      "scope": "et11:membership:4364",
+      "sense": "et11:sense:4364",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "af-flŭo",
+            "node": "n1494",
+            "sha256": "2fb7c39553817406984d29bf883713818224960b312752bf3187ca741e6acca5"
+          },
+          {
+            "head": "flŭo",
+            "node": "n18447",
+            "sha256": "6c732b6f5fb48ed49dce1eabc9069c6b4901bb9d8d55fd46ec23689b55c5b5c9"
+          }
+        ],
+        "identity_bridge": "The tributary watercourse adjective continues affluens of affluere, Latin ad- assimilated before fluere; the noun is not included.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 2751,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "tributary",
+        "publisher": "https://www.dictionnaire-academie.fr/article/A9A0757",
+        "publishers": [
+          "https://www.dictionnaire-academie.fr/article/A9A0757",
+          "https://www.dictionnaire-academie.fr/article/A9A0758"
+        ],
+        "raw_sha256": "4cbde38c85abeed5d84d9c4bac6ed91b1831a61ffeb8c6f8b8e2aef54836bb03",
+        "slot": 0
+      },
+      "word": "affluent"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The outflow adjective continues effluens of effluere, with ex- assimilated before fluere; do not extend to substances as nouns.",
+      "development_only": true,
+      "documented_first_component": "ex-",
+      "documented_model": "stage643:model:flu:fr:prefix:out:ex",
+      "family": "et11:family:flu",
+      "frequency_F": null,
+      "gloss": "Qui s’écoule en dehors, en parlant en particulier d’un fluide.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:4365",
+      "old_model": "et11:model:d569167eef5464bf2e82ed940d81435c934472378ec8cc80ecc573a4e1eb35ef",
+      "role": "representative",
+      "scope": "et11:membership:4365",
+      "sense": "et11:sense:4365",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "ef-flŭo",
+            "node": "n15257",
+            "sha256": "7a4b3110e978df2b486ed82a74da8fda558a37071dd01a021eb7e76323c12aef"
+          },
+          {
+            "head": "flŭo",
+            "node": "n18447",
+            "sha256": "6c732b6f5fb48ed49dce1eabc9069c6b4901bb9d8d55fd46ec23689b55c5b5c9"
+          }
+        ],
+        "identity_bridge": "The outflow adjective continues effluens of effluere, with ex- assimilated before fluere; do not extend to substances as nouns.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 10414,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "effluent",
+        "publisher": "https://www.dictionnaire-academie.fr/article/A9E0502",
+        "publishers": [
+          "https://www.dictionnaire-academie.fr/article/A9E0502"
+        ],
+        "raw_sha256": "74fa1a94ceedb0cd7ed5f37e9a7c9a58c5d80a85f14852207835a860112e673a",
+        "slot": 0
+      },
+      "word": "effluent"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "TLFi distinguishes river junction from the other Latin blood-afflux meaning; the exact river-junction noun derives from confluent, continuing confluens of confluere.",
+      "development_only": true,
+      "documented_first_component": "con-",
+      "documented_model": "stage643:model:flu:fr:prefix:together:con",
+      "family": "et11:family:flu",
+      "frequency_F": null,
+      "gloss": "Point où un cours d’eau, appelé affluent, se jette dans un autre.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:4368",
+      "old_model": "et11:model:3b23b4d0791cdce0990cbb730b16d764ff5c827649a1c757e01c002fbb6f93ec",
+      "role": "representative",
+      "scope": "et11:membership:4368",
+      "sense": "et11:sense:4368",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "con-flŭo",
+            "node": "n10176",
+            "sha256": "2bd671eb665b7fed6873d7f11262430627a21316b11db05416aa6e126769fb76"
+          },
+          {
+            "head": "flŭo",
+            "node": "n18447",
+            "sha256": "6c732b6f5fb48ed49dce1eabc9069c6b4901bb9d8d55fd46ec23689b55c5b5c9"
+          }
+        ],
+        "identity_bridge": "TLFi distinguishes river junction from the other Latin blood-afflux meaning; the exact river-junction noun derives from confluent, continuing confluens of confluere.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 3556,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "confluence",
+        "publisher": "https://www.cnrtl.fr/etymologie/confluence",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/confluence",
+          "https://www.cnrtl.fr/etymologie/confluent",
+          "https://www.cnrtl.fr/etymologie/confluer"
+        ],
+        "raw_sha256": "04b16546ae3e6204db1d7bb5f2f745ca1057752af1d5f3c4472ba89e90b4f161",
+        "slot": 0
+      },
+      "word": "confluence"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The physical transitive distortion sense continues the disfiguring homonym deformare, not deformare to fashion, via the reversive Latin de- formation.",
+      "development_only": true,
+      "documented_first_component": "de-",
+      "documented_model": "stage643:model:form:fr:prefix:away:de",
+      "family": "et11:family:form",
+      "frequency_F": null,
+      "gloss": "Deformar.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:4434",
+      "old_model": "et11:model:9325cf0da3e63fb7d0edbe9f5b33ef2a53a42da8725bc15b207bc040610d7ffd",
+      "role": "representative",
+      "scope": "et11:membership:4434",
+      "sense": "et11:sense:4434",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "dē-formo",
+            "node": "n12733",
+            "sha256": "91a242de5c240c0e5ae8adce302ca16108f3f6fc6559d83f553675dd6e6028b5"
+          },
+          {
+            "head": "formo",
+            "node": "n18596",
+            "sha256": "de2da86394dbbaadff7b7ae294422692032ba0698bead6d2ca3dbb5aa9df4cb6"
+          },
+          {
+            "head": "forma",
+            "node": "n18566",
+            "sha256": "6de3cdc8c6263e91368974a66467a63c7e9724dd23de9ab0496d509f96d9fa47"
+          }
+        ],
+        "identity_bridge": "The physical transitive distortion sense continues the disfiguring homonym deformare, not deformare to fashion, via the reversive Latin de- formation.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 186841,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "to distort, to twist out of shape, to contort (to bring something out of shape)",
+        "publisher": "https://www.cnrtl.fr/etymologie/d%C3%A9former",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/d%C3%A9former",
+          "https://www.dictionnaire-academie.fr/article/A9D0836"
+        ],
+        "raw_sha256": "9c840cc91b06089f50fd4f93087229176e51fccff026f0ad6ed423fa6b5a1b14",
+        "slot": 0
+      },
+      "word": "déformer"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The invariant adjective, not the clothing noun, is from uniformis, expressly compounded of unus and forma.",
+      "development_only": true,
+      "documented_first_component": "uni-:lexical_compound",
+      "documented_model": "stage643:model:form:fr:latin-pivot:uniformis",
+      "family": "et11:family:form",
+      "frequency_F": null,
+      "gloss": "Qui présente partout et toujours la même forme, la même unicité, la même constance, la même manière d’être; où l’on n’aperçoit aucune différence, aucun changement.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:4437",
+      "old_model": "et11:model:60b52fd00e33bb3364a978d74e66843a372e7c0dc2657b87d95b69342f7a8a79",
+      "role": "representative",
+      "scope": "et11:membership:4437",
+      "sense": "et11:sense:4437",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "ūnĭ-formis",
+            "node": "n49836",
+            "sha256": "bbda21eb4cf989bb84eaa75e199d6098a759b9d50e50c20e2b6d7d3abf989df5"
+          },
+          {
+            "head": "forma",
+            "node": "n18566",
+            "sha256": "6de3cdc8c6263e91368974a66467a63c7e9724dd23de9ab0496d509f96d9fa47"
+          }
+        ],
+        "identity_bridge": "The invariant adjective, not the clothing noun, is from uniformis, expressly compounded of unus and forma.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 20199,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "uniform (unvarying)",
+        "publisher": "https://www.dictionnaire-academie.fr/article/A9U0086",
+        "publishers": [
+          "https://www.dictionnaire-academie.fr/article/A9U0086"
+        ],
+        "raw_sha256": "c2f9ecbec0d481a1b5466e46bd84336011a9a18f318a136d7e80bcf1bce23612",
+        "slot": 0
+      },
+      "word": "uniforme"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The news-giving human noun is derived from informer, whose prior form was remodelled on Latin informare; the later agent suffix is not the first formation.",
+      "development_only": true,
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:form:fr:prefix:direction:in",
+      "family": "et11:family:form",
+      "frequency_F": null,
+      "gloss": "Celui qui informe d’une nouvelle.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:4442",
+      "old_model": "et11:model:24f703c44ae8f601bbfeae6b594d2019f1f2861d1ab42e000b47b3f152aa463c",
+      "role": "member",
+      "scope": "et11:membership:4442",
+      "sense": "et11:sense:4442",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "in-formo",
+            "node": "n23273",
+            "sha256": "aa56c948009d2cd2344147a6c746d63ea86adb1786258ebc0e65abe2fe5a2f69"
+          },
+          {
+            "head": "forma",
+            "node": "n18566",
+            "sha256": "6de3cdc8c6263e91368974a66467a63c7e9724dd23de9ab0496d509f96d9fa47"
+          }
+        ],
+        "identity_bridge": "The news-giving human noun is derived from informer, whose prior form was remodelled on Latin informare; the later agent suffix is not the first formation.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 21471,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "informant, informer – one who informs",
+        "publisher": "https://www.cnrtl.fr/etymologie/informateur",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/informateur",
+          "https://www.cnrtl.fr/etymologie/informer"
+        ],
+        "raw_sha256": "1fbb44baf80af2ac2adea2effaa31b8124a171c791d63b4dc95f6a76b87b6011",
+        "slot": 0
+      },
+      "word": "informateur"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The physical backward adjective is from Latin retrogradus, expressly linked to retrogradior; do not use the figurative disapproving slot.",
+      "development_only": true,
+      "documented_first_component": "retro-",
+      "documented_model": "stage643:model:grad:fr:prefix:back:retro",
+      "family": "et11:family:grad",
+      "frequency_F": null,
+      "gloss": "Qui va, qui se fait en arrière.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:4968",
+      "old_model": "et11:model:ef99d15f05c872f21bbbec0db8314cfd6a6c76a6d6b13e4c4f667b6c0f4058b8",
+      "role": "representative",
+      "scope": "et11:membership:4968",
+      "sense": "et11:sense:4968",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "rē^trōgrădus",
+            "node": "n41539",
+            "sha256": "9075b6103bd3f7d8454ea9e46003597a56e896ce2d214aceaff51ac93ee9edb1"
+          },
+          {
+            "head": "grădĭor",
+            "node": "n19798",
+            "sha256": "06f15b15c60a08974e760350047d0009afb44ec219a16f206f25f690c36ae6b7"
+          }
+        ],
+        "identity_bridge": "The physical backward adjective is from Latin retrogradus, expressly linked to retrogradior; do not use the figurative disapproving slot.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 221856,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "retrograde",
+        "publisher": "https://www.cnrtl.fr/etymologie/r%C3%A9trograde",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/r%C3%A9trograde"
+        ],
+        "raw_sha256": "7d35782c34f715f6cd14679e5568ced5d2217f8799521aad3b2b4238b64f2e8b",
+        "slot": 0
+      },
+      "word": "rétrograde"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The advance/development noun is from Latin progressus noun, not the same-spelt participle, continuing progredior.",
+      "development_only": true,
+      "documented_first_component": "pro-",
+      "documented_model": "stage643:model:grad:fr:prefix:forward:pro",
+      "family": "et11:family:grad",
+      "frequency_F": null,
+      "gloss": "прогресс",
+      "language": "fr",
+      "lexeme": "et11:lexeme:4969",
+      "old_model": "et11:model:2540e72538debd396d35137721cf1d6cd9b11805bc8690bbface0032ac5333b8",
+      "role": "representative",
+      "scope": "et11:membership:4969",
+      "sense": "et11:sense:4969",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "prōgressus",
+            "node": "n38680",
+            "sha256": "442637d832f17122dc864258978eb4e42eacad191ecfb225f257c7400fced2c0"
+          },
+          {
+            "head": "prō-grĕdĭor",
+            "node": "n38676",
+            "sha256": "23116b81f87f54c97bd63be08bd11b382b070a5c254def00016fa745a1127f43"
+          },
+          {
+            "head": "grădĭor",
+            "node": "n19798",
+            "sha256": "06f15b15c60a08974e760350047d0009afb44ec219a16f206f25f690c36ae6b7"
+          }
+        ],
+        "identity_bridge": "The advance/development noun is from Latin progressus noun, not the same-spelt participle, continuing progredior.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 16673,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "progress",
+        "publisher": "https://www.cnrtl.fr/etymologie/progr%C3%A8s",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/progr%C3%A8s"
+        ],
+        "raw_sha256": "a0d76cce6bc68c55e0d2f49a72092bf806b6a73f0cf2542dc3656ded0f987515",
+        "slot": 0
+      },
+      "word": "progrès"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "General liberation matches the preserved liberation slot, not the release/discharge slots. Liberatio follows the denominative liberare on liber, free.",
+      "development_only": true,
+      "documented_first_component": "-are:denominal_verb",
+      "documented_model": "stage643:model:liber:fr:latin-pivot:libero",
+      "family": "et11:family:liber",
+      "frequency_F": null,
+      "gloss": "освобождение",
+      "language": "fr",
+      "lexeme": "et11:lexeme:6026",
+      "old_model": "et11:model:9934ad083c5c5e0ab35ee3022783be3a1c8e82c9d7ca566a0529cd46742763b2",
+      "role": "representative",
+      "scope": "et11:membership:6026",
+      "sense": "et11:sense:6026",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "lībĕrātĭo",
+            "node": "n26474",
+            "sha256": "943fdd527769d624754beb4e5b1e52b48279aa432ff4373ecf7365b5cc836b62"
+          },
+          {
+            "head": "lībĕro",
+            "node": "n26479",
+            "sha256": "c70fb765d6ab432c9e022657b926441f07d21ebda5e67d9e9f68ab569eaa0005"
+          },
+          {
+            "head": "līber",
+            "node": "n26465",
+            "sha256": "8fe78a87fd495aee8a1e2fe7b0008359869813d0ab9e1af63d528911824665dc"
+          }
+        ],
+        "identity_bridge": "General liberation matches the preserved liberation slot, not the release/discharge slots. Liberatio follows the denominative liberare on liber, free.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 29057,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "liberation",
+        "publisher": "https://www.cnrtl.fr/etymologie/lib%C3%A9ration",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/lib%C3%A9ration",
+          "https://www.cnrtl.fr/etymologie/lib%C3%A9rer"
+        ],
+        "raw_sha256": "20a69b9fccfe609c316478ed7be545c89ed8a3b89399d71b3985fff74254a14f",
+        "slot": 3
+      },
+      "word": "libération"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The exact action noun is enumeratio in Académie; whether transmitted through that noun or énumérer, earliest supported formation is e-/ex- with numerus.",
+      "development_only": true,
+      "documented_first_component": "ex-",
+      "documented_model": "stage643:model:numer:fr:prefix:out:ex",
+      "family": "et11:family:numer",
+      "frequency_F": null,
+      "gloss": "Action d’énumérer.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:8325",
+      "old_model": "et11:model:7be906450e1f7b05ca05d1b9c9d9e940d56f3dd3b6c497f03a8fe92925d25dfc",
+      "role": "member",
+      "scope": "et11:membership:8325",
+      "sense": "et11:sense:8325",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "ē-nŭmĕro",
+            "node": "n15855",
+            "sha256": "1d35c48ce11f4c34ff82c5f13ee6d942c60c60acdf86ca9449bb54625a3dcddf"
+          },
+          {
+            "head": "nŭmĕrus",
+            "node": "n31419",
+            "sha256": "2a862646f57961fa0f8f39b4240f8815c726f015b6dd8cac3000541ae6d297e9"
+          }
+        ],
+        "identity_bridge": "The exact action noun is enumeratio in Académie; whether transmitted through that noun or énumérer, earliest supported formation is e-/ex- with numerus.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 201583,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "enumeration",
+        "publisher": "https://www.dictionnaire-academie.fr/article/A9E2019",
+        "publishers": [
+          "https://www.dictionnaire-academie.fr/article/A9E2019",
+          "https://www.dictionnaire-academie.fr/article/A9E2020",
+          "https://www.cnrtl.fr/etymologie/%C3%A9num%C3%A9rer"
+        ],
+        "raw_sha256": "14f0b80fe73098fb615721d5b51f9b5e010836218c62c9966d80e62e982bf335",
+        "slot": 0
+      },
+      "word": "énumération"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The shared-suffering noun goes via ecclesiastical compassio from compatior, formed on pati with com-; not the distinct passion branch.",
+      "development_only": true,
+      "documented_first_component": "con-",
+      "documented_model": "stage643:model:pat:fr:prefix:together:con",
+      "family": "et11:family:pat",
+      "frequency_F": null,
+      "gloss": "Sentiment qui nous fait partager la souffrance d’autrui (par intuition ou connaissance de cette souffrance-là).",
+      "language": "fr",
+      "lexeme": "et11:lexeme:8605",
+      "old_model": "et11:model:5e002d554367cc8ddfa524b62f922d8da0e8d046a18beea257fe81f19841ecf7",
+      "role": "representative",
+      "scope": "et11:membership:8605",
+      "sense": "et11:sense:8605",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "com-pătĭor",
+            "node": "n9543",
+            "sha256": "4ed66be2c76a24e0023084e0d2a16a7ceca87202da81eb4f7cad252d5bf23b62"
+          },
+          {
+            "head": "pătĭor",
+            "node": "n34121",
+            "sha256": "8ca23677a033176311b452e8ddc02fe0ddf289a416452eaf5acbe1f9f7aa4554"
+          }
+        ],
+        "identity_bridge": "The shared-suffering noun goes via ecclesiastical compassio from compatior, formed on pati with com-; not the distinct passion branch.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 6446,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "compassion, pity",
+        "publisher": "https://www.cnrtl.fr/etymologie/compassion",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/compassion",
+          "https://www.cnrtl.fr/etymologie/compatir"
+        ],
+        "raw_sha256": "068b16edb342c876f1d692bce8ea9f03f3d9101a5759881d7b0986214afe0c1d",
+        "slot": 0
+      },
+      "word": "compassion"
+    }
+  ],
+  "review_case_file_sha256": "fb4b7510d7a43381c003f32f05f9785c589d50cfe6b47cdc2bc6600527ea05c2"
+}

@@ -12,6 +12,7 @@ LEXIQUE_PIN="637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b"
 BNC="en/bnc-clean2.lemmatized_spacy_ipm6.json"
 BNC_PIN="2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f"
 APPROVED = {
+ '1fa83acf5797f84ec7a31e6c2c48f439bf4b2373047d558a630ea1de32f708c8': ('corpes', {'6e984d6dea4f8328aaa6ee9556d6887f34c7e2b7544d23fcf63779f975450c6c', '9414999c0cf0fa1814e08e5cf4581191575910ee6e3190c9b5774ad73b3c49c2', 'd52d32a2ffefb20cc6f02915826487cd8b61af1886e2739e22b68d8d4ad5dfd0'}, {'et11:membership:12787': 'adj', 'et11:membership:8086': 'verb', 'et11:membership:978': 'verb'}),
  "8c572c2b2bee875590d1021c67a966533c2f5a14c53086c6e5eb48a69c0c6429": (
    "lexique", {'2513ee9395f5e1ecbaf06cf65fca590d3d6ed7cc2f4ebc0e3d16cbd226b5cf1b', '26d9e27c4217cc8666a5408bb0d41a4c27d691543541c58626259c0d3ba54c74'},
    {"et11:membership:3947":"adj","et11:membership:8562":"noun"}),

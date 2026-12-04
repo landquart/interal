@@ -1,0 +1,167 @@
+{
+  "applied_to_experimental_registry": false,
+  "frozen_archived_blocker_sha256": "fdf0b65a558cd83e9f6c57edbbfa06cd231ea3fbd1735ced6fe5f95b456726fc",
+  "frozen_registry_sha256": "0b2043d8624dc6ca39d702dc599310f6055ec13a8733f7e38b9b95af79433966",
+  "global_representative_certified": false,
+  "original_archive_replayed": true,
+  "production_changed": false,
+  "rows": [
+    {
+      "F": [
+        7.546047075282267,
+        50.5180896002543
+      ],
+      "excluded_noun_loci": [
+        [
+          80060,
+          "NOM",
+          "17.36"
+        ]
+      ],
+      "family": "et11:family:scrib",
+      "first_component": "manu-:lexical_compound",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "fr",
+      "lexeme": "et11:lexeme:507",
+      "lexical_head_review": [
+        {
+          "edition": "supplement",
+          "edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+          "line": 93986,
+          "pos": "adj",
+          "raw_sha256": "2f6e3539a629822b413381d096cf3b6123fa1fffd7b36962e1ab16040b648460",
+          "slots": [
+            [
+              0,
+              [
+                "manuscript (handwritten, or by extension typewritten)"
+              ]
+            ]
+          ],
+          "spelling": "manuscrit"
+        },
+        {
+          "edition": "native",
+          "edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+          "line": 299223,
+          "pos": "adj",
+          "raw_sha256": "5fd2be5c448f47999b6a2eb7c77b025815fc5a63b3935a93ed8990edc3d9e988",
+          "slots": [
+            [
+              0,
+              [
+                "Qui est écrit à la main, par opposition à ce qui est imprimé, ou copié à la machine."
+              ]
+            ]
+          ],
+          "spelling": "manuscrit"
+        }
+      ],
+      "model": "stage643:model:scrib:fr:latin-pivot:manuscriptus",
+      "original_loci": [
+        [
+          80059,
+          "ADJ",
+          "2.64"
+        ]
+      ],
+      "publisher": "https://www.cnrtl.fr/definition/manuscrit/adjectif",
+      "scope": "et11:membership:507",
+      "sense": "et11:sense:507",
+      "source": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+      "source_sha256": "637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b",
+      "typed_corpus_ipm": "2.64",
+      "word": "manuscrit",
+      "working_only": true
+    },
+    {
+      "F": [
+        17.58250042427109,
+        21.09238026059357
+      ],
+      "family": "et11:family:son",
+      "first_component": "sonare:classical_denominative_verb",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "ru",
+      "lexeme": "et11:lexeme:10951",
+      "lexical_head": {
+        "edition": "ru",
+        "edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "line": 28754,
+        "pos": "noun",
+        "raw_sha256": "da01fd952bd8bb144ceb472921d8e672b33c1212ffadf99d987725111da2f796",
+        "slots": [
+          [
+            0,
+            [
+              "sonata"
+            ]
+          ]
+        ],
+        "spelling": "соната"
+      },
+      "model": "stage643:model:son:ru:latin-pivot:sonare",
+      "publisher": "https://lexicography.online/explanatory/kuznetsov/%D1%81/%D1%81%D0%BE%D0%BD%D0%B0%D1%82%D0%B0",
+      "scope": "et11:membership:10951",
+      "sense": "et11:sense:10951",
+      "spelling_frequency_observations": [
+        {
+          "ipm": [
+            0,
+            0.823829
+          ],
+          "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"
+        },
+        {
+          "ipm": [
+            4.405263,
+            4.405263
+          ],
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json"
+        },
+        {
+          "ipm": [
+            2.754612,
+            2.754612
+          ],
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+        }
+      ],
+      "typed_corpus_counts": [
+        {
+          "POS_tag": "s",
+          "denominator": 64241339,
+          "exact_IPM": "4.405263",
+          "original_loci": [
+            [
+              15944,
+              "s",
+              283
+            ]
+          ],
+          "rank": "15913",
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+          "source_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827"
+        },
+        {
+          "POS_tag": "n",
+          "denominator": 1464816263,
+          "exact_IPM": "2.754612",
+          "original_loci": [
+            [
+              23567,
+              "n",
+              4035
+            ]
+          ],
+          "rank": "20298",
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+          "source_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6"
+        }
+      ],
+      "word": "соната",
+      "working_only": true
+    }
+  ],
+  "source_lock_sha256": "d1a0777c5318b35992b60413cf43de203e3f1b7b709b1f3d5e7c5ca769cdee79"
+}
