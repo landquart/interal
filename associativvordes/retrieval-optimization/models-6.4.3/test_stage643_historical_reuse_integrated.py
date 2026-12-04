@@ -72,3 +72,29 @@ class HistoricalIntegration(unittest.TestCase):
     previous=list(map(json.loads,b.splitlines())) if name.endswith('.gz') else json.loads(b)['records']
     cache[name]=(hashlib.sha256(b).hexdigest(),{x['scope']:x for x in previous})
    h,index=cache[name];self.assertEqual(h,w['pin']);parent=index[w['scope']];self.assertEqual(parent['documented_model'],w['model']);self.assertEqual(parent['documented_first_component'],w['component']);self.assertEqual(parent['family'],r['family']);self.assertEqual(r['documented_model'].split(':',4)[-1],w['model'].split(':',4)[-1]);self.assertEqual(r['documented_first_component'],w['component'])
+ def test_directed_and_explicit_parent_packets(self):
+  pins={'en':'5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291','de':'3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe','fr':'33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c','es':'206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1','it':'075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80','ru':'98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da'}
+  import unicodedata
+  norm=lambda s:unicodedata.normalize('NFC',s.strip()).casefold()
+  new=(('stage643-historical-directed-reviewed-models.json','0ce3a1e0fe59d4dab702e564c99ed643d5d33177abfb5fb787d9b86c00dd5bb0',109),('stage643-historical-explicit-parent-models.json','5f50b1bff14b99cb33f7bc020448828afa419ac76d8b4c983fb5119052d2ee66',39))
+  cache={};all_ids=set();old='dd99cf50e59bb3e82a28bdf6a5ca4be1cf147241ec60d231b73148c97c6cb605';self.assertNotIn(old,APPROVED)
+  for name,pin,count in new:
+   raw=gzip.decompress(base64.b64decode((HERE/(name+'.gz.b64.txt')).read_text()));self.assertEqual(hashlib.sha256(raw).hexdigest(),pin);p=json.loads(raw);rows=p['records'];ids={r['scope'] for r in rows};self.assertEqual(len(ids),len(rows));self.assertEqual(count,len(ids));self.assertEqual(ids,APPROVED[pin]);self.assertEqual(p['bindings'],count);self.assertFalse(ids&all_ids);all_ids.update(ids)
+   self.assertEqual(p['original_base_sha256'],'dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1')
+   for k in ('production_changed','membership_changed','frequency_changed','global_representative_certified','applied_to_experimental_registry'):self.assertFalse(p[k])
+   for r in rows:
+    self.assertTrue(r['development_only']);self.assertIsNone(r['frequency_F']);self.assertEqual(r['authority'],'exact_confirmed_archive_scope');self.assertEqual(r['base_status'],'derivative_working_only');self.assertNotEqual(r['role'],'base');s=r['source'];self.assertTrue(s['owner_final_national_model_unchanged']);self.assertTrue(s['source_edition_approval_not_inferred']);self.assertTrue(s['target_evidence'])
+    for e in s['target_evidence']:
+     self.assertEqual(e['source_sha256'],pins[e['edition']]);self.assertEqual(e['language'],r['language']);self.assertIn(norm(r['gloss']),[norm(g) for z in e['senses'] for g in z['glosses']]);self.assertGreater(e['line'],0);self.assertEqual(len(e['raw_sha256']),64)
+    w=s['historical_witness'];pn=w['packet']
+    if pn not in cache:
+     f=HERE/pn
+     if f.exists():b=f.read_bytes();b=gzip.decompress(b) if pn.endswith('.gz') else b
+     else:b=gzip.decompress(base64.b64decode((HERE/(pn+'.gz.b64.txt')).read_text()))
+     previous=list(map(json.loads,b.splitlines())) if pn.endswith('.gz') else json.loads(b)['records'];cache[pn]=(hashlib.sha256(b).hexdigest(),{x['scope']:x for x in previous})
+    h,index=cache[pn];self.assertEqual(h,w['pin']);parent=index[w['scope']];self.assertEqual(parent['documented_model'],w['model']);self.assertEqual(parent['documented_first_component'],w['component']);self.assertEqual(parent['family'],r['family']);self.assertEqual(r['documented_model'].split(':',4)[-1],w['model'].split(':',4)[-1]);self.assertEqual(r['documented_first_component'],w['component'])
+    if 'directed_path' in s:
+     path=s['directed_path'];self.assertTrue(path);self.assertTrue(all(path[i]['donor']==path[i+1]['source'] for i in range(len(path)-1)));self.assertTrue(all(e['article']['source_sha256']==pins[e['article']['edition']] for e in path))
+    else:
+     self.assertEqual(s['explicit_parent']['scope'],w['scope']);self.assertEqual(parent['language'],r['language']);self.assertEqual(r['documented_model'],w['model']);self.assertTrue(s['compared_articles']);self.assertTrue(all(e['source_sha256']==pins[e['edition']] for e in s['compared_articles']))
+  self.assertEqual(len(all_ids),148);self.assertFalse(all_ids&{f'et11:membership:{n}' for n in (828,10153,11855,466,1620,1725,1933,4394,10646,12297,1601,5592,7912,5591)})
