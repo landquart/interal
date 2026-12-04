@@ -5,6 +5,7 @@ on:
       - audit/interal-64-post-wave10-recovery-20261204
     paths:
       - '.github/workflows/stage643-post-wave10-recovery.yml'
+      - 'associativvordes/retrieval-optimization/models-6.4.3/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,16 +17,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Export pinned research code for local source-locked replay
+      - name: Check reviewed packet, pinned evidence and independent unit tests
+        working-directory: associativvordes/retrieval-optimization/models-6.4.3
+        run: python -m unittest -q test_post_wave10_editorial_packet test_reviewed_model_batches test_model_frequency_643 test_screen_new_membership_packet test_stage643_development_scale_rank_replay test_saved_documentary_route_lookup test_stage643_incremental_preview test_shared_formation_graph
+      - name: Export pinned research code and checkpoint receipt
         uses: actions/upload-artifact@v4
         with:
-          name: stage643-wave10-replay-code
+          name: stage643-post-wave10-reviewed-code
           path: associativvordes/retrieval-optimization/models-6.4.3/
           retention-days: 7
           if-no-files-found: error
-      - name: Check standalone unit tests
-        working-directory: associativvordes/retrieval-optimization/models-6.4.3
-        run: python -m unittest -v test_model_frequency_643 test_screen_new_membership_packet test_stage643_development_scale_rank_replay
   npm:
     runs-on: ubuntu-latest
     steps:
