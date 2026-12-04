@@ -1,0 +1,62 @@
+name: Stage 6.4.2 isolated publisher byte recheck
+on:
+  push:
+    branches:
+      - audit/interal-642-independent-source-review-20261204
+    paths:
+      - '.github/workflows/stage642-publisher-byte-recheck.yml'
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Capture public sources without membership labels
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/capture.py" <<'PY'
+          import base64,collections,concurrent.futures,datetime,gzip,hashlib,json,os,pathlib,subprocess,tempfile,threading,time,urllib.request,urllib.parse,urllib.error
+          urls = ["http://www.ginras.ru/struct/5/30/concepc.php","https://dict.leo.org/%D0%BD%D0%B5%D0%BC%D0%B5%D1%86%D0%BA%D0%B8%D0%B9-%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9/Pulmonologin","https://ende.dict.cc/?s=Pulmonologin","https://ginras.ru/struct/5/30/concepc.php","https://vocabularies.unesco.org/unesco/ru/page/concept11406","https://www.duden.de/rechtschreibung/Datum","https://www.duden.de/rechtschreibung/Fundament","https://www.duden.de/rechtschreibung/Koerper","https://www.duden.de/rechtschreibung/Kurs","https://www.duden.de/rechtschreibung/Stress","https://www.duden.de/rechtschreibung/Tendenz","https://www.etymonline.com/word/sediment","https://www.mhh.de/en/pneumology/research/mol-pneumo/staff-team","https://www.rae.es/dhle/apulmonado","https://www.rae.es/dhle/panettone","https://www.rae.es/dhle/pulmonado","https://www.rae.es/dhle/pulmonados","https://www.rae.es/dhle/pulmonar","https://www.rae.es/dhle/pulmonolog%C3%ADa","https://www.treccani.it/vocabolario/carne/","https://www.treccani.it/vocabolario/donare/","https://www.treccani.it/vocabolario/panettone/","https://www.treccani.it/vocabolario/stress/","https://www.treccani.it/vocabolario/tempo/"]
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'stage642-v26-capture'
+          root.mkdir()
+          limits=collections.defaultdict(lambda:threading.Semaphore(2))
+          def capture(url):
+              row={'url':url,'retrieved_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+              try:
+                  parts=urllib.parse.urlsplit(url)
+                  address=urllib.parse.urlunsplit((parts.scheme,parts.netloc,urllib.parse.quote(parts.path,safe='/%:@!$&\'()*+,;=-._~'),parts.query,''))
+                  # Existing percent escapes are preserved.
+                  address=address.replace('%25','%')
+                  with limits[parts.netloc]:
+                      req=urllib.request.Request(address,headers={'User-Agent':'Interal lexicographic research source verification/1.0','Accept':'text/html,application/pdf,application/xhtml+xml,*/*','Accept-Encoding':'identity'})
+                      with urllib.request.urlopen(req,timeout=22) as r:
+                          body=r.read(25*1024*1024+1)
+                          if len(body)>25*1024*1024: raise ValueError('size limit')
+                          row.update(status='captured',http_status=r.status,final_url=r.url,headers={k:r.headers.get(k) for k in ('Content-Type','Date','Last-Modified','ETag','Content-Encoding')},bytes=len(body),sha256=hashlib.sha256(body).hexdigest(),raw_base64=base64.b64encode(body).decode('ascii'))
+                      time.sleep(.25)
+              except Exception as e:
+                  row.update(status='failed',error=type(e).__name__+': '+str(e))
+              return row
+          with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
+              rows=list(ex.map(capture,urls))
+          raw=gzip.compress((''.join(json.dumps(r,sort_keys=True,ensure_ascii=False)+'\n' for r in rows)).encode('utf-8'),mtime=0)
+          (root/'public.pem').write_text("-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAio9MNl++se2diYwiiM5l\nCB1HpljR830CwNUAkXVIeUU+oBCykUs9gaWOwombHVWc70aAfDhpIn58v6sAAeJM\n6aBxhFWMnvh5SrWRgcq/j1K+34txEfBqOLr0ypg0BcSJCjwVvGi1HUCvWJxNSlNy\nXZVo6/lQ88w3Ar0kQceMJAaEJPLK5MEaJEcHVd404lm8UJGuf2kf1wgAahw8c9DR\nAMQzukA7/QE9dQPfoy1JTMcBGDwcXFFlvuErUsFSl4IHV0xVnPAro5bGZKAJTjyX\nLTxbsjyNv8oacyLUfH6h1NFsisNiH3NDxcwuDilXbsoGRuCyZVsQ9UC/QfEHxTzI\noQIDAQAB\n-----END PUBLIC KEY-----\n")
+          with tempfile.TemporaryDirectory() as d:
+              p=pathlib.Path(d);(p/'source.gz').write_bytes(raw)
+              (p/'password').write_text(os.urandom(32).hex())
+              subprocess.run(['openssl','enc','-aes-256-cbc','-pbkdf2','-iter','200000','-salt','-in',str(p/'source.gz'),'-out',str(root/'sources.enc'),'-pass','file:'+str(p/'password')],check=True)
+              subprocess.run(['openssl','pkeyutl','-encrypt','-pubin','-inkey',str(root/'public.pem'),'-pkeyopt','rsa_padding_mode:oaep','-pkeyopt','rsa_oaep_md:sha256','-in',str(p/'password'),'-out',str(root/'key.enc')],check=True)
+          receipt={'requests':len(rows),'counts':dict(collections.Counter(r['status'] for r in rows)),'plaintext_sha256':hashlib.sha256(raw).hexdigest(),'encrypted_sha256':hashlib.sha256((root/'sources.enc').read_bytes()).hexdigest(),'key_sha256':hashlib.sha256((root/'key.enc').read_bytes()).hexdigest(),'no_scope_labels':True,'development_or_production_changed':False}
+          (root/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+          print(json.dumps(receipt,sort_keys=True))
+          PY
+          python "$RUNNER_TEMP/capture.py"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage642-v26-publisher-recheck-encrypted
+          path: ${{ runner.temp }}/stage642-v26-capture/
+          retention-days: 1
