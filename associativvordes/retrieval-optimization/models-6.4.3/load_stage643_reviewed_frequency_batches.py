@@ -8,6 +8,12 @@ LATIN_03="de993d184cca006a24d01e62fe5af520e7e173492dbb26f1bb79ffec8a763be2"
 CORPES_PINS={"cea048d546535de31fc656d29d182445ef7405b4aa70837a3bffaa2946d5e201",
              "5667f97aba7d2d57ebab947c386b7bc803336b98f07eff9ee41168838c5b428b"}
 APPROVED = {
+ "49e96d93f919743ce46e396c1a415e6b8d5baba5532b696475755c4d7ee68082": (
+   "corpes", {"d5c38bbdbe6ae4165abb1a4f943d6612e9a7bfe1946f9117f5cedd3c49409b6f"},
+   {"et11:membership:12530":"adj","et11:membership:1308":"verb","et11:membership:9992":"adj"}),
+ "61651c214099ab80684f788c8babcca327cc7bb8c9b27e6d8d01d8cd8a7aa708": (
+   "unigram", {"d5c38bbdbe6ae4165abb1a4f943d6612e9a7bfe1946f9117f5cedd3c49409b6f"},
+   {"et11:membership:1721":"noun"}),
  "d1cacaec64357a03557b3783eeb5ec759b7c2e06ad71b45ec1da0389d7c78c76": ("corpes", CORPES_PINS, {
    "et11:membership:12647":"adj","et11:membership:4448":"adj",
    "et11:membership:5307":"adj","et11:membership:5769":"noun",
@@ -29,7 +35,7 @@ def provenance(q, lane, pos):
     if lane=="corpes":
         if q["language"]!="es" or q["source"]!=SID or q["lexical_head"]["pos"]!=pos:
             raise ValueError("reviewed frequency scope identity drift")
-        if not q["original_loci"] or any(a[1]!={"noun":"N","adj":"A"}[pos] for a in q["original_loci"]):
+        if not q["original_loci"] or any(a[1]!={"noun":"N","adj":"A","verb":"V"}[pos] for a in q["original_loci"]):
             raise ValueError("reviewed POS provenance not present")
         return float(q["typed_corpus_ipm"]),3/7
     language=q["language"]

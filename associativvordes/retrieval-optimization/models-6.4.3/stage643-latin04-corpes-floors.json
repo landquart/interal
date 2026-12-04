@@ -1,0 +1,116 @@
+{
+  "applied_to_experimental_registry": false,
+  "frequency_receipt_pin": "67b3369269298c00f3e039c98f2113e61745b619a906412b116a85f8a56e52bc",
+  "global_representative_certified": false,
+  "held": {
+    "luminaria": "The N lane combines separate lamp/light and notable-person readings; no aggregate allocated."
+  },
+  "model_packet_pins": {
+    "stage643-short-latin-reviewed-models-04.json": "d5c38bbdbe6ae4165abb1a4f943d6612e9a7bfe1946f9117f5cedd3c49409b6f"
+  },
+  "original_sha256": "16203075050080abd4e5eabe35db5723bc74563707ea62244e48d94ba17d38cb",
+  "production_changed": false,
+  "raw_original_replayed": false,
+  "rows": [
+    {
+      "F": [
+        1.1685972974622776,
+        81.34199102469188
+      ],
+      "family": "et11:family:vert",
+      "first_component": "anni-:lexical_compound",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "es",
+      "lexeme": "et11:lexeme:12530",
+      "lexical_head": {
+        "edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "line": 127773,
+        "pos": "adj",
+        "raw_sha256": "4bd017687893d71c0765dda995ebe002a842598b785d88e451544e18c3c38a71"
+      },
+      "model": "stage643:model:vert:es:latin-pivot:anniversarius",
+      "original_loci": [
+        [
+          33718,
+          "A",
+          31,
+          "0.168379",
+          "35766"
+        ]
+      ],
+      "scope": "et11:membership:12530",
+      "sense": "et11:sense:12530",
+      "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "typed_corpus_ipm": "0.168379",
+      "word": "aniversario",
+      "working_only": true
+    },
+    {
+      "F": [
+        25.660909939312745,
+        76.69060099309829
+      ],
+      "family": "et11:family:fac",
+      "first_component": "satis-:lexical_compound",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "es",
+      "lexeme": "et11:lexeme:1308",
+      "lexical_head": {
+        "edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "line": 4008,
+        "pos": "verb",
+        "raw_sha256": "e2b0e26cfafd3cc58b4fbe47cdcae85407150e4adbe24a84b88cc06a83a979f5"
+      },
+      "model": "stage643:model:fac:es:latin-pivot:satisfacio",
+      "original_loci": [
+        [
+          531594,
+          "V",
+          5428,
+          "29.482670",
+          "2942"
+        ]
+      ],
+      "scope": "et11:membership:1308",
+      "sense": "et11:sense:1308",
+      "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "typed_corpus_ipm": "29.482670",
+      "word": "satisfacer",
+      "working_only": true
+    },
+    {
+      "F": [
+        15.03938047072205,
+        44.640557140123114
+      ],
+      "family": "et11:family:reg",
+      "first_component": "rector_deverbal_agent_noun",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "es",
+      "lexeme": "et11:lexeme:9992",
+      "lexical_head": {
+        "edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "line": 4991,
+        "pos": "adj",
+        "raw_sha256": "d9071517154c27e85a4c31e02cd8be14ea45f4834f850bb8f9c9650e66f31c96"
+      },
+      "model": "stage643:model:reg:es:latin-pivot:rector",
+      "original_loci": [
+        [
+          498909,
+          "A",
+          1180,
+          "6.409276",
+          "7433"
+        ]
+      ],
+      "scope": "et11:membership:9992",
+      "sense": "et11:sense:9992",
+      "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "typed_corpus_ipm": "6.409276",
+      "word": "rector",
+      "working_only": true
+    }
+  ],
+  "source_url": "https://www.rae.es/corpes/assets/rae/files/corpes/diccionario_frecuencias_corpes_alfa.tsv"
+}

@@ -27,13 +27,13 @@ class ReviewedFrequencyBatchTests(unittest.TestCase):
                 load_frequency_batches([p],self.bindings,set())
 
     def test_multiple_independently_pinned_corpus_lanes(self):
-        extra=[self.packet.with_name(n) for n in ("stage643-admirador-pos-floor.json","stage643-short-latin-en-it-floors.json")]
+        extra=[self.packet.with_name(n) for n in ("stage643-admirador-pos-floor.json","stage643-short-latin-en-it-floors.json","stage643-latin04-corpes-floors.json","stage643-altercation-floor.json")]
         bindings=copy.deepcopy(self.bindings)
         for p in extra:
             for q in json.loads(p.read_text())["rows"]:
                 bindings[q["scope"]]={**q,"documented_model":q["model"],"documented_first_component":q["first_component"],
                     "spelling_upper_F":q["F"][1],"development_only":True}
-        self.assertEqual(len(bindings),8)
+        self.assertEqual(len(bindings),12)
         out=load_frequency_batches([self.packet,*extra],bindings,set())
         self.assertEqual(out.keys(),bindings.keys())
         self.assertEqual(out,load_frequency_batches([*extra,self.packet],bindings,set()))
@@ -47,3 +47,12 @@ class ReviewedFrequencyBatchTests(unittest.TestCase):
             provenance(en,"unigram","verb")
         with self.assertRaisesRegex(ValueError,"lexical unigram provenance drift"):
             provenance({**en,"source_sha256":"invalid"},"unigram","noun")
+
+    def test_spanish_verb_requires_original_V_lane(self):
+        from load_stage643_reviewed_frequency_batches import provenance
+        packet=self.packet.with_name("stage643-latin04-corpes-floors.json")
+        q=next(r for r in json.loads(packet.read_text())["rows"] if r["word"]=="satisfacer")
+        self.assertEqual(provenance(q,"corpes","verb")[0],29.482670)
+        q["original_loci"]=[[a,"A",c,d,e] for a,_,c,d,e in q["original_loci"]]
+        with self.assertRaisesRegex(ValueError,"POS provenance not present"):
+            provenance(q,"corpes","verb")
