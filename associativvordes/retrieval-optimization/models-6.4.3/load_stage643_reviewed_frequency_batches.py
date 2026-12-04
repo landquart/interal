@@ -7,7 +7,11 @@ from recover_corpes_original_lemma_pos import SID
 LATIN_03="de993d184cca006a24d01e62fe5af520e7e173492dbb26f1bb79ffec8a763be2"
 CORPES_PINS={"cea048d546535de31fc656d29d182445ef7405b4aa70837a3bffaa2946d5e201",
              "5667f97aba7d2d57ebab947c386b7bc803336b98f07eff9ee41168838c5b428b"}
+LEXIQUE="fr/lexique383.livres.lemma.cleaned_ipm6.json"
+LEXIQUE_PIN="637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b"
 APPROVED = {
+ "cadab47ef290d149d7a2635855326e9223d1c3b78e74e38e77d88bc7a51cc45c": (
+   "lexique", {LATIN_03}, {"et11:membership:856":"adj"}),
  "49e96d93f919743ce46e396c1a415e6b8d5baba5532b696475755c4d7ee68082": (
    "corpes", {"d5c38bbdbe6ae4165abb1a4f943d6612e9a7bfe1946f9117f5cedd3c49409b6f"},
    {"et11:membership:12530":"adj","et11:membership:1308":"verb","et11:membership:9992":"adj"}),
@@ -38,6 +42,20 @@ def provenance(q, lane, pos):
         if not q["original_loci"] or any(a[1]!={"noun":"N","adj":"A","verb":"V"}[pos] for a in q["original_loci"]):
             raise ValueError("reviewed POS provenance not present")
         return float(q["typed_corpus_ipm"]),3/7
+    if lane=="lexique":
+        heads=q["lexical_head_review"]
+        if (q["language"]!="fr" or (q["source"],q["source_sha256"])!=(LEXIQUE,LEXIQUE_PIN)
+            or len(heads)!=2 or {h["edition"] for h in heads}!={"supplement","native"}
+            or any(h["pos"]!=pos or h["spelling"]!=q["word"] for h in heads)):
+            raise ValueError("reviewed French POS head drift")
+        loc=q["original_loci"]
+        if not loc or any(a[0]<1 or a[1]!={"noun":"NOM","adj":"ADJ"}[pos] for a in loc):
+            raise ValueError("reviewed Lexique original POS drift")
+        from decimal import Decimal
+        ipm=Decimal(q["typed_corpus_ipm"])
+        if ipm!=sum(Decimal(a[2]) for a in loc):
+            raise ValueError("reviewed Lexique POS corpus total drift")
+        return float(ipm),1/3
     language=q["language"]
     web=WEB.get(language)
     heads=q["lexical_head_review"]
@@ -58,7 +76,8 @@ def load_frequency_batches(paths, formation_bindings, already_bound):
         if lock is None:raise ValueError("reviewed frequency packet not checksum-approved")
         lane,pins,lock=lock
         p=json.loads(raw)
-        proved_pins=set(p["model_packet_pins"].values()) if lane=="corpes" else {p["model_packet_sha256"]}
+        proved_pins=set(p["model_packet_pins"].values()) if lane in {"corpes","lexique"} else {p["model_packet_sha256"]}
+        if lane=="lexique" and (p["original_sha256"]!=LEXIQUE_PIN or not p["raw_original_replayed"]):raise ValueError("reviewed Lexique source lock drift")
         if lane=="unigram" and p["source_lock_sha256"]!=WEB_LOCK:raise ValueError("reviewed unigram source lock drift")
         if any(p[k] for k in ("production_changed","global_representative_certified","applied_to_experimental_registry")) or proved_pins!=pins:
             raise ValueError("reviewed frequency authority or model packet drift")

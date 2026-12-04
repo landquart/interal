@@ -27,13 +27,13 @@ class ReviewedFrequencyBatchTests(unittest.TestCase):
                 load_frequency_batches([p],self.bindings,set())
 
     def test_multiple_independently_pinned_corpus_lanes(self):
-        extra=[self.packet.with_name(n) for n in ("stage643-admirador-pos-floor.json","stage643-short-latin-en-it-floors.json","stage643-latin04-corpes-floors.json","stage643-altercation-floor.json")]
+        extra=[self.packet.with_name(n) for n in ("stage643-admirador-pos-floor.json","stage643-short-latin-en-it-floors.json","stage643-latin04-corpes-floors.json","stage643-altercation-floor.json","stage643-sensoriel-lexique-floor.json")]
         bindings=copy.deepcopy(self.bindings)
         for p in extra:
             for q in json.loads(p.read_text())["rows"]:
                 bindings[q["scope"]]={**q,"documented_model":q["model"],"documented_first_component":q["first_component"],
                     "spelling_upper_F":q["F"][1],"development_only":True}
-        self.assertEqual(len(bindings),12)
+        self.assertEqual(len(bindings),13)
         out=load_frequency_batches([self.packet,*extra],bindings,set())
         self.assertEqual(out.keys(),bindings.keys())
         self.assertEqual(out,load_frequency_batches([*extra,self.packet],bindings,set()))
@@ -56,3 +56,11 @@ class ReviewedFrequencyBatchTests(unittest.TestCase):
         q["original_loci"]=[[a,"A",c,d,e] for a,_,c,d,e in q["original_loci"]]
         with self.assertRaisesRegex(ValueError,"POS provenance not present"):
             provenance(q,"corpes","verb")
+
+    def test_lexique_must_bind_the_original_pos(self):
+        from load_stage643_reviewed_frequency_batches import provenance
+        row=json.loads(self.packet.with_name("stage643-sensoriel-lexique-floor.json").read_text())["rows"][0]
+        self.assertEqual(provenance(row,"lexique","adj"),(0.54,1/3))
+        row["original_loci"]=[[119639,"NOM","0.54"]]
+        with self.assertRaisesRegex(ValueError,"Lexique original POS drift"):
+            provenance(row,"lexique","adj")
