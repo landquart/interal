@@ -1,0 +1,28 @@
+name: Stage 6.4.3 historical source fallback
+on:
+  push:
+    branches:
+      - audit/interal-643-historical-cache-reuse-20261204
+    paths:
+      - '.github/workflows/stage643-historical-source-fallback.yml'
+      - 'associativvordes/retrieval-optimization/models-6.4.3/replay_stage643_historical_source_fallback.py'
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover alternative source access
+        working-directory: associativvordes/retrieval-optimization/models-6.4.3/
+        run: python replay_stage643_historical_source_fallback.py "${{ runner.temp }}/stage643-historical-fallback"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage643-historical-fallback-source-results
+          path: ${{ runner.temp }}/stage643-historical-fallback/
+          if-no-files-found: warn
