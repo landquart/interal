@@ -1,0 +1,57 @@
+name: Stage 6.4.2 membership evidence and integration
+on:
+  push:
+    branches:
+      - audit/interal-642-membership-integration-20261204
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Export frozen development review journals
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage642-development-review-journals
+          path: |
+            associativvordes/retrieval-optimization/evidence-6.4.2/*.py
+            associativvordes/retrieval-optimization/evidence-6.4.2/*receipt.json
+            associativvordes/retrieval-optimization/evidence-6.4.2/first-batch-evidence-45.jsonl.gz
+            associativvordes/retrieval-optimization/evidence-6.4.2/native-confirmed-branch-readings.jsonl.gz
+            associativvordes/retrieval-optimization/evidence-6.4.2/native-extra-es-readings.jsonl.gz
+            associativvordes/retrieval-optimization/evidence-6.4.2/remaining-native-batch-decisions-240.jsonl.gz
+            associativvordes/retrieval-optimization/evidence-6.4.2/english-affix-reading-decisions.jsonl.gz
+            associativvordes/retrieval-optimization/evidence-6.4.2/exact-methodology-exclusion-controls.jsonl.gz
+            associativvordes/retrieval-optimization/evidence-6.4.2/reviewed-current-forms-59.jsonl.gz
+            associativvordes/retrieval-optimization/evidence-6.4.2/finite-glemm-reading-decisions-19.jsonl.gz
+            associativvordes/retrieval-optimization/evidence-6.4.2/nested-terminal-boundary-results.jsonl.gz
+            associativvordes/retrieval-optimization/evidence-6.4.2/documented-full-loans-4.jsonl.gz
+            associativvordes/retrieval-optimization/evidence-6.4.2/owner-boundary-response-642.jsonl.gz
+            associativvordes/retrieval-optimization/evidence-6.4.2/archive-boundary-addendum-9.jsonl.gz
+            associativvordes/retrieval-optimization/evidence-6.4.2/finite-archive-boundary-decisions.jsonl.gz
+            associativvordes/retrieval-optimization/evidence-6.4.2/intake/intake-receipt.json
+            associativvordes/retrieval-optimization/evidence-6.4.2/added-pair-scope-*.jsonl.gz
+          if-no-files-found: error
+          retention-days: 7
+      - name: Membership integration checks
+        working-directory: associativvordes/retrieval-optimization/models-6.4.3
+        run: |
+          if test -f test_stage642_membership_integration.py; then
+            python -m unittest -v test_stage642_membership_integration test_screen_new_membership_packet
+          else
+            python -m unittest -v test_screen_new_membership_packet
+          fi
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm test
