@@ -4,14 +4,44 @@ from hashlib import sha256
 from pathlib import Path
 from recover_corpes_original_lemma_pos import SID
 
+LATIN_03="de993d184cca006a24d01e62fe5af520e7e173492dbb26f1bb79ffec8a763be2"
+CORPES_PINS={"cea048d546535de31fc656d29d182445ef7405b4aa70837a3bffaa2946d5e201",
+             "5667f97aba7d2d57ebab947c386b7bc803336b98f07eff9ee41168838c5b428b"}
 APPROVED = {
- "d1cacaec64357a03557b3783eeb5ec759b7c2e06ad71b45ec1da0389d7c78c76": {
+ "d1cacaec64357a03557b3783eeb5ec759b7c2e06ad71b45ec1da0389d7c78c76": ("corpes", CORPES_PINS, {
    "et11:membership:12647":"adj","et11:membership:4448":"adj",
    "et11:membership:5307":"adj","et11:membership:5769":"noun",
- }
+ }),
+ "50e62693ed672ae4af36bcd93efe56c26f7c8ac349ece92ac70d648cb6fba44a": (
+   "corpes", {LATIN_03}, {"et11:membership:7483":"adj"}),
+ "9ae2e54c675532f7e6eb853abab596592ec1d47f31cbfbace2eef8efddd54466": (
+   "unigram", {LATIN_03}, {"et11:membership:12299":"noun","et11:membership:1091":"adj","et11:membership:10449":"noun"}),
 }
-LOCKS=frozenset({"cea048d546535de31fc656d29d182445ef7405b4aa70837a3bffaa2946d5e201",
-                 "5667f97aba7d2d57ebab947c386b7bc803336b98f07eff9ee41168838c5b428b"})
+WEB={
+ "en":("en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+       "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b",1/3),
+ "it":("it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+       "aa1dc78b2bcf1eb34c47c34a47c315933b2ea914e4059281321efdfb531493a1",1/2),
+}
+WEB_LOCK="d1a0777c5318b35992b60413cf43de203e3f1b7b709b1f3d5e7c5ca769cdee79"
+
+def provenance(q, lane, pos):
+    if lane=="corpes":
+        if q["language"]!="es" or q["source"]!=SID or q["lexical_head"]["pos"]!=pos:
+            raise ValueError("reviewed frequency scope identity drift")
+        if not q["original_loci"] or any(a[1]!={"noun":"N","adj":"A"}[pos] for a in q["original_loci"]):
+            raise ValueError("reviewed POS provenance not present")
+        return float(q["typed_corpus_ipm"]),3/7
+    language=q["language"]
+    web=WEB.get(language)
+    heads=q["lexical_head_review"]
+    editions={"en"} if language=="en" else {"it","it-native"}
+    if (not web or (q["source"],q["source_sha256"])!=web[:2]
+        or len(heads)!=len(editions) or {h["edition"] for h in heads}!=editions
+        or any(h["pos"]!=pos or h["spelling"]!=q["word"] for h in heads)
+        or not q["rank"].isdigit() or int(q["rank"])<1):
+        raise ValueError("reviewed lexical unigram provenance drift")
+    return float(q["lower_ipm"]),web[2]
 
 def load_frequency_batches(paths, formation_bindings, already_bound):
     if not paths:return {}
@@ -20,8 +50,11 @@ def load_frequency_batches(paths, formation_bindings, already_bound):
     for path in paths:
         raw=Path(path).read_bytes(); lock=APPROVED.get(sha256(raw).hexdigest())
         if lock is None:raise ValueError("reviewed frequency packet not checksum-approved")
+        lane,pins,lock=lock
         p=json.loads(raw)
-        if any(p[k] for k in ("production_changed","global_representative_certified","applied_to_experimental_registry")) or set(p["model_packet_pins"].values())!=LOCKS:
+        proved_pins=set(p["model_packet_pins"].values()) if lane=="corpes" else {p["model_packet_sha256"]}
+        if lane=="unigram" and p["source_lock_sha256"]!=WEB_LOCK:raise ValueError("reviewed unigram source lock drift")
+        if any(p[k] for k in ("production_changed","global_representative_certified","applied_to_experimental_registry")) or proved_pins!=pins:
             raise ValueError("reviewed frequency authority or model packet drift")
         seen=set()
         for q in p["rows"]:
@@ -30,18 +63,15 @@ def load_frequency_batches(paths, formation_bindings, already_bound):
                 raise ValueError("frequency scope not newly documented or already bound")
             m=formation_bindings[i]
             if (not q["frequency_is_lemma_not_specific_sense"] or not q["working_only"] or not m["development_only"]
-                or q["language"]!="es" or q["source"]!=SID or q["lexical_head"]["pos"]!=lock[i]
                 or any(q[k]!=m[k] for k in ("language","word","family","lexeme","sense"))
                 or (q["model"],q["first_component"])!=(m["documented_model"],m["documented_first_component"])):
                 raise ValueError("reviewed frequency scope identity drift")
-            lo,hi=q["F"]; ipm=float(q["typed_corpus_ipm"])
-            expected=(3/7)*min(100,100*math.log1p(ipm)/math.log(301))
+            lo,hi=q["F"]; ipm,weight=provenance(q,lane,lock[i])
+            expected=weight*min(100,100*math.log1p(ipm)/math.log(301))
             if not (math.isfinite(ipm) and ipm>0 and math.isfinite(lo) and math.isfinite(hi)
                     and 0<lo<=hi<=min(100,m["spelling_upper_F"]+1e-8)
                     and math.isclose(lo,expected,abs_tol=1e-9,rel_tol=1e-12)):
                 raise ValueError("reviewed frequency interval conflicts with provenance or spelling cap")
-            if not q["original_loci"] or any(a[1]!={"noun":"N","adj":"A"}[lock[i]] for a in q["original_loci"]):
-                raise ValueError("reviewed POS provenance not present")
             result[i]=[lo,hi];seen.add(i)
         if seen!=lock.keys():raise ValueError("reviewed frequency packet scope loss")
     return result

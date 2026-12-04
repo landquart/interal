@@ -25,3 +25,25 @@ class ReviewedFrequencyBatchTests(unittest.TestCase):
             p=Path(d)/"packet.json";p.write_bytes(self.packet.read_bytes()+b" ")
             with self.assertRaisesRegex(ValueError,"not checksum-approved"):
                 load_frequency_batches([p],self.bindings,set())
+
+    def test_multiple_independently_pinned_corpus_lanes(self):
+        extra=[self.packet.with_name(n) for n in ("stage643-admirador-pos-floor.json","stage643-short-latin-en-it-floors.json")]
+        bindings=copy.deepcopy(self.bindings)
+        for p in extra:
+            for q in json.loads(p.read_text())["rows"]:
+                bindings[q["scope"]]={**q,"documented_model":q["model"],"documented_first_component":q["first_component"],
+                    "spelling_upper_F":q["F"][1],"development_only":True}
+        self.assertEqual(len(bindings),8)
+        out=load_frequency_batches([self.packet,*extra],bindings,set())
+        self.assertEqual(out.keys(),bindings.keys())
+        self.assertEqual(out,load_frequency_batches([*extra,self.packet],bindings,set()))
+        with self.assertRaisesRegex(ValueError,"already bound"):
+            load_frequency_batches([self.packet,*extra,extra[0]],bindings,set())
+
+    def test_provenance_guards_refuse_other_part_of_speech_or_source(self):
+        from load_stage643_reviewed_frequency_batches import provenance
+        en=json.loads(self.packet.with_name("stage643-short-latin-en-it-floors.json").read_text())["rows"][0]
+        with self.assertRaisesRegex(ValueError,"lexical unigram provenance drift"):
+            provenance(en,"unigram","verb")
+        with self.assertRaisesRegex(ValueError,"lexical unigram provenance drift"):
+            provenance({**en,"source_sha256":"invalid"},"unigram","noun")

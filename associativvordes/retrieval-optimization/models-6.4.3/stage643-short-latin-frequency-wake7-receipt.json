@@ -1,0 +1,93 @@
+{
+  "archived-group-blockers_sha256": "12fb6154b8883a19d86383c7e40a4dfd75199b0de53ee1c0da5c77d477925f6e",
+  "documented_scope_count": 1758,
+  "first_blocker_counts": {
+    "all_archival_admitted_scopes_documented_global_horizon_not_proven": 462,
+    "earliest_model_documentation_needed": 2661,
+    "no_active_archive_member": 7,
+    "no_current_admissibility_proof": 973,
+    "only_retained_scope_excluded_as_derivative_by_owner": 1,
+    "original_lexeme_frequency_unresolved": 258
+  },
+  "global_representatives_certified": 0,
+  "parent": "4f268fa6ed064cafa4dc9d4a591b50624ac6b148",
+  "production_changed": false,
+  "protected_validation_accessed": false,
+  "raw_German_and_metadata_outputs_identical": true,
+  "tests_passed": 238,
+  "total_bound_models": 1222,
+  "transition_count": 4,
+  "transitions": [
+    {
+      "archive": "et11:model:d57bf689e63ff1706efd649741a11ce7537e91bd54e2b69032bab6f07502243b",
+      "family": "et11:family:sec",
+      "model": [
+        "stage643:model:sec:it:prefix:direction:in"
+      ],
+      "scope": "et11:membership:10449",
+      "word": "insetto"
+    },
+    {
+      "archive": "et11:model:7f7b761775f22b95b6aba345fa1fb7e981d0c587ec7d87434d83e7e80845775b",
+      "family": "et11:family:mir",
+      "model": [
+        "stage643:model:mir:es:prefix:direction:ad"
+      ],
+      "scope": "et11:membership:7483",
+      "word": "admirador"
+    },
+    {
+      "archive": "et11:model:65e41ec3e9a40a9b98c7012d521db7960e198a79f71092c6f0051aea0ce30e49",
+      "family": "et11:family:vac",
+      "model": [
+        "stage643:model:vac:en:latin-pivot:vacuus"
+      ],
+      "scope": "et11:membership:12299",
+      "word": "vacuity"
+    },
+    {
+      "archive": "et11:model:7fa37e7a6f83eb5061a848f7bc64be91c7d0f98af3a0168827f8afbf54771766",
+      "family": "et11:family:fac",
+      "model": [
+        "stage643:model:fac:en:latin-pivot:beatificus"
+      ],
+      "scope": "et11:membership:1091",
+      "word": "beatific"
+    }
+  ],
+  "unchanged_without_flags": true,
+  "working-model-registry_sha256": "24ac14d530eca8f0abafae782ea98d0eafb5512951b5352795b66b702854987d",
+  "working_representative_changes": [
+    {
+      "after": {
+        "F": [
+          0.6030722713585219,
+          1.7864806702321148
+        ],
+        "first_component": "beati-:lexical_compound",
+        "lexeme": "et11:lexeme:1091",
+        "scope": "et11:membership:1091",
+        "sense": "et11:sense:1091",
+        "word": "beatific"
+      },
+      "before": null,
+      "model": "stage643:model:fac:en:latin-pivot:beatificus"
+    },
+    {
+      "after": {
+        "F": [
+          21.36700456704105,
+          48.42337255776242
+        ],
+        "first_component": "in-",
+        "lexeme": "et11:lexeme:10449",
+        "scope": "et11:membership:10449",
+        "sense": "et11:sense:10449",
+        "word": "insetto"
+      },
+      "before": null,
+      "model": "stage643:model:sec:it:prefix:direction:in"
+    }
+  ],
+  "working_representatives": 679
+}
