@@ -2,13 +2,16 @@
 set -eu
 cd -- "$(dirname -- "$0")"
 out=$1; base=$2; shift 2
-packet=$(mktemp)
-trap 'rm -f "$packet"' EXIT
-python - "$packet" <<'PY'
+packetdir=$(mktemp -d)
+trap 'rm -rf "$packetdir"' EXIT
+python - "$packetdir" <<'PY'
 import base64,gzip,hashlib,sys
 from pathlib import Path
-raw=gzip.decompress(base64.b64decode(Path('stage643-historical-reuse-integrated-models.json.gz.b64.txt').read_text()))
-assert hashlib.sha256(raw).hexdigest()=='b6579a7fb33fdfeba2af1e1d72ab92bfd20539fd771d59d562498fb3090ccbbc'
-Path(sys.argv[1]).write_bytes(raw)
+for name,pin in (
+ ('stage643-historical-reuse-integrated-models.json','b6579a7fb33fdfeba2af1e1d72ab92bfd20539fd771d59d562498fb3090ccbbc'),
+ ('stage643-historical-priority-integrated-models.json','1f5ba6eea1d6a13f34e4be01ebb107ad4e5092759ff308d5e1eac81fbabfe8bb')):
+    raw=gzip.decompress(base64.b64decode(Path(name+'.gz.b64.txt').read_text()))
+    assert hashlib.sha256(raw).hexdigest()==pin
+    (Path(sys.argv[1])/name).write_bytes(raw)
 PY
-bash replay_stage643_post_wave10.sh "$out" "$base" --reviewed-model-packet "$packet" "$@"
+bash replay_stage643_post_wave10.sh "$out" "$base" --reviewed-model-packet "$packetdir/stage643-historical-reuse-integrated-models.json" --reviewed-model-packet "$packetdir/stage643-historical-priority-integrated-models.json" "$@"
