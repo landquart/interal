@@ -1,0 +1,133 @@
+{
+  "archive_bytes": 3401784,
+  "archive_sha256": "a482a05953d4f0688dd47a24575f67dfc1415628a744807fbe9fe140397e6d5d",
+  "files": {
+    "REPORT-stage642-intake-recovery-followup.md": "57576111e546b8c166b7d422de6b78cfefbee9690129be12033ca543dcb205f8",
+    "apply_stage642_intake_followup.py": "264b62956691b9329e0bf2972a7150ce30fdd58b2cf6e631b38b7786000db8d5",
+    "apply_stage642_intake_recovery.py": "21b6aace783a1dec6bd513f0dd1aed7ddcbd640e70d040290f48dcd52f52aa47",
+    "build_stage642_intake_recovery.py": "07340f8c8c91a6f5c97415619099a8109526b382ad7815f730a6c741198327d4",
+    "export_stage642_handoff.py": "e4576951ed2d7a68c096c4c57a8bba574f89c495cb3b61576b8cd51558a24e67",
+    "extract_stage642_intake_german.py": "f16176fff603fce92c71db62d3c0b8c27b5cc0ac7978c957e8be58a5926b4aee",
+    "final-handoff/stage642-final-development-queue.jsonl.gz": "a9665eb44e9c240788b79c25b50a3d5828fd0053fed404df525f61b9de875fdb",
+    "final-handoff/stage642-handoff-receipt.json": "4daea20d8713f6691c9cada55acee7347b1e4651a65b0f83e121470096d6ec40",
+    "final-handoff/stage642-model-frequency-handoff.jsonl.gz": "22bc1e97d2cb14be171ae4324791b25c9965786afa2e5d03d8619447dd9aa284",
+    "final-handoff/stage642-source-links-handoff.jsonl.gz": "7ff83218cfc0cefe3e26e4531a3f51748a4b4c774a7685ad622af90f0cc94f2d",
+    "recovery-inputs/intake-current.json": "8190a273bc1ce270b5d505d6966c809c5d2bd92befc44faf0b2836de26f7af73",
+    "recovery-inputs/intake-de-original-articles.jsonl.gz": "c4ef05bed0a779833a74cd67004f3cc5b7e38ee1dca186f2a3592cd102a1cc82",
+    "recovery-inputs/productive-native-proposals-1322.jsonl.gz": "f9209a563cf9fe850d046296c725e2b8c612d666562825d3957af6c03a6cd01a",
+    "recovery-inputs/productive-native-proposals-receipt.json": "050f9b0cb1fb4cb2c5997f4e82865413c43cd45435078acbfea90fac7b96d024",
+    "recovery-inputs/scoped-owner-decisions.jsonl.gz": "8a3879362ee1e2fb4f5e9dc9ea2a726630a0bbfad1bc291d6d6e6a53f07501cb",
+    "recovery-inputs/stage642-intake-supplemental-receipt.json": "42a9e75864553bcd6f26e3f00c8fc19a3ea44ad70713de2c86178d499055096e",
+    "review_stage642_followup.py": "290654bb27e5fc595326cbea1ed49fa808593381c18ff5884551a35ec06da067",
+    "screen_stage642_followup.py": "ed78401b339f1c837290e3e2685f8cace6c7fbda0e7e2f9ea7ea359026c11be0",
+    "stage642-intake-additional-decisions.jsonl.gz": "45c123f4935d7e1801620488c2759d5275cd258c66eee78ce9650923feefa17c",
+    "stage642-intake-additional-evidence.jsonl.gz": "34e677053ca115383111e27ea874149a482a6dbeac2f545be64352477c06a11e",
+    "stage642-intake-additional-memberships.jsonl.gz": "0618f07bd82aa28fee5d42606443580119ef8ff007b38781d38c4ea1a1b293ad",
+    "stage642-intake-application-receipt.json": "67b802e7a47806b03812f2f4391b0f012f4738c1990417aab91e8611ed70f5e7",
+    "stage642-intake-current-corrections.jsonl.gz": "d4015512bfe3e66f4d7c1fa6a64e7b476e3c36f7f0846d2fc58dcaae0e867541",
+    "stage642-intake-followup-application-receipt.json": "2589738a2ae89ad9eaf8b70505b8a20d808c848b417f64ec2382012b50a3fdc4",
+    "stage642-intake-followup-decisions.jsonl.gz": "7aff8045c9b907abafac6f99b4156c247d0dd81a2367a73a5a0baba00ba80e19",
+    "stage642-intake-followup-dispositions.jsonl.gz": "57d22b6f0cc90589335c2a41a28b93a1ec3fc7f018528b6a4a1d0d4e828169b4",
+    "stage642-intake-followup-evidence.jsonl.gz": "06c441af8028441bd7b33b0d3af34d4bc947632ded5971ef69116f56f7f09f0b",
+    "stage642-intake-followup-ledger.jsonl.gz": "403b074d5f081ed3ecd11713bf7c7f8824328b4bfb2b55763c727944d7d0ce4c",
+    "stage642-intake-followup-memberships.jsonl.gz": "5579297c5e319a237c3ebfd13753c41c18c0397816bb3894c708b16fdc197320",
+    "stage642-intake-followup-receipt.json": "68022b2b72f40f40af87668d508b9d7b07046bf1a320b29c83b043371930a595",
+    "stage642-intake-recovery-receipt.json": "41f4c63de028813e7085a24465d5f140f935307b70d0049eae7a596b12327cc4",
+    "stage642-intake-source-manifest.json": "2ef23d230327f862440d77046b6fe1df55f5c5278d4ee1ab8566a5427baaaafc",
+    "stage642-recovered-intake-dispositions.jsonl.gz": "979a15f75067de74378d05bb296d4f06e07c9100918227f98189db5ca13b2c93",
+    "test_stage642_intake_final.py": "11f422331bb35cff7efbdf7ae6a76cb13ce1f66b75570aaa817e92cf7ecca106"
+  },
+  "parts": [
+    {
+      "bytes": 240000,
+      "git_blob_sha": "cf3ea8573fab406d12d8006eb0af454986c877bf",
+      "name": "stage642-intake-bundle.part00",
+      "sha256": "628af2357e2d9c189663d34924ede4af8fc0f7c4438fa5a06e15be3e47c2f300"
+    },
+    {
+      "bytes": 240000,
+      "git_blob_sha": "f57719b9618044120f7469af8abdb2c8112cf542",
+      "name": "stage642-intake-bundle.part01",
+      "sha256": "c37e128dcbcde8cf2eace3c665d878f2652de9ec00f2e3e13473df4f35e7a9e6"
+    },
+    {
+      "bytes": 240000,
+      "git_blob_sha": "c00b2aba6e4808b8d70f80a1d86895c77eee53fe",
+      "name": "stage642-intake-bundle.part02",
+      "sha256": "d519fefd0bd4455e8a16bbc1819dd7136328a60f6ea8bf82177e2739af3d22c5"
+    },
+    {
+      "bytes": 240000,
+      "git_blob_sha": "64cb05967ddaaedc3ae253244aedeeafc696ffcd",
+      "name": "stage642-intake-bundle.part03",
+      "sha256": "51e3d4cdae5f99a88f22f6ea01860c3576243baf83e55a9b95e14eb6739dbe47"
+    },
+    {
+      "bytes": 240000,
+      "git_blob_sha": "3b37e04c606b68962bbc5baf079d3a49c955ef05",
+      "name": "stage642-intake-bundle.part04",
+      "sha256": "d13e78e3a52a8a0014f9988d0af7ded26b65214e9dad40b16492682449a9b042"
+    },
+    {
+      "bytes": 240000,
+      "git_blob_sha": "15490f4ecedcb51cf5f629392a0cac14bcea563d",
+      "name": "stage642-intake-bundle.part05",
+      "sha256": "8f19d53b0721950e77c605c511ede22c7b637a4bc39686f220aaa720acece429"
+    },
+    {
+      "bytes": 240000,
+      "git_blob_sha": "7b1efc83b671516cf65088cb4ba04eef961bd2fa",
+      "name": "stage642-intake-bundle.part06",
+      "sha256": "d7f9ff13a5bcb9b8e724abcd4ff77bfb2abf6cf74e3301dea1683a644c6c1a38"
+    },
+    {
+      "bytes": 240000,
+      "git_blob_sha": "691c32ffe74000c3051eaa57073d486c13147ca9",
+      "name": "stage642-intake-bundle.part07",
+      "sha256": "9f0f3a1d0072637dbba4c67251df43d2ab3211db651251375e4ef6fb8d5ff051"
+    },
+    {
+      "bytes": 240000,
+      "git_blob_sha": "2aba380fc407e5ef2394618724b4415fdaf60751",
+      "name": "stage642-intake-bundle.part08",
+      "sha256": "166b8d738d3c1c693952a9c7e6a0c7cfdb185ea5d1b17d01b72ba3a49ed1951e"
+    },
+    {
+      "bytes": 240000,
+      "git_blob_sha": "332304ae0fa56feed2791d1df641ed3c443095ca",
+      "name": "stage642-intake-bundle.part09",
+      "sha256": "7bc4f663f3dcd937ed8b524a406615b498cc66a8e6f6507f7a275cc72b909c3c"
+    },
+    {
+      "bytes": 240000,
+      "git_blob_sha": "b1d3edc62a85cd39b7c1d236f94fb71f8fd371f5",
+      "name": "stage642-intake-bundle.part10",
+      "sha256": "4eabfcd3541d22e73cf444c585e42affcd8285ab871913f84c552ddb59e9f832"
+    },
+    {
+      "bytes": 240000,
+      "git_blob_sha": "912142b6495be0d1e5553ecb7452dbe4f43c1296",
+      "name": "stage642-intake-bundle.part11",
+      "sha256": "fe56a45601d4954c0b2c39465f35afadb52c97472d6a517a4e66fd975e43ee1b"
+    },
+    {
+      "bytes": 240000,
+      "git_blob_sha": "25641803c7a41a337cfb300160fa6e8433b8195b",
+      "name": "stage642-intake-bundle.part12",
+      "sha256": "87ea8aba6a83fc1487f571c0fd9d2ee737524f0e4372d014a9401784da1b7cfb"
+    },
+    {
+      "bytes": 240000,
+      "git_blob_sha": "89b586f63e709276f99180497da7e77a5dde717c",
+      "name": "stage642-intake-bundle.part13",
+      "sha256": "80789610dae4d0c2f60a03dce79264c1d6dcab5d32844c7263fa8fed20db601c"
+    },
+    {
+      "bytes": 41784,
+      "git_blob_sha": "77b7f90f0312c9d237c792cbf371f79eefe37822",
+      "name": "stage642-intake-bundle.part14",
+      "sha256": "f02fe4b6dbde8b8165581368ca3e3d5f2b9fda8ae71aaf75323fa3ac9f0e8c2d"
+    }
+  ],
+  "schema": "stage642-publication/1"
+}

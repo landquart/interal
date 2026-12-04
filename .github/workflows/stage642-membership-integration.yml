@@ -48,6 +48,8 @@ jobs:
           else
             python -m unittest -v test_screen_new_membership_packet
           fi
+          python unpack_stage642_intake_bundle.py
+          python -m unittest -v test_stage642_intake_final
   npm:
     runs-on: ubuntu-latest
     steps:
