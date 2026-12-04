@@ -1,0 +1,294 @@
+{
+  "binding_resolution": {
+    "heads": [
+      {
+        "family": "et11:family:ced",
+        "kind": "external_documentary_head",
+        "language": "es",
+        "lemma": "accesorio",
+        "lexeme_id": null,
+        "locator": "DLE 24, accesorio 1.b",
+        "meaning": "Auxiliary device or tool",
+        "pos": "noun",
+        "sense_id": null,
+        "source_ref": "DLE:24:es:accesorio:1.b:noun",
+        "source_url": "https://dle.rae.es/accesorio"
+      },
+      {
+        "edition": "ru",
+        "family": "et11:family:rid",
+        "kind": "existing_catalog_reading",
+        "language": "es",
+        "lemma": "ridículo",
+        "lexeme_id": null,
+        "line": 665532,
+        "locator": "DLE 24, ridículo², adjectival readings",
+        "pos": "adj",
+        "raw_sha256": "761ed398f072d7281e959592bd1cb41930e55b212795a0b090b7f46283fe33e3",
+        "sense_id": null,
+        "slot": 0,
+        "source_ref": "wiki:ru:98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da:665532:s0",
+        "source_url": "https://dle.rae.es/rid%C3%ADculo"
+      },
+      {
+        "family": "et11:family:scrib",
+        "kind": "external_documentary_head",
+        "language": "es",
+        "lemma": "escriturario",
+        "lexeme_id": null,
+        "locator": "DLE 24, escriturario 1.b -> escriturista 1",
+        "meaning": "Person knowledgeable about Scripture or teaching its contents",
+        "pos": "noun",
+        "sense_id": null,
+        "source_ref": "DLE:24:es:escriturario:1.b:noun",
+        "source_url": "https://dle.rae.es/escriturario"
+      },
+      {
+        "family": "et11:family:val",
+        "kind": "existing_development_archive",
+        "language": "es",
+        "lemma": "valioso",
+        "lexeme_id": "et11:lexeme:12387",
+        "locator": "registry_ipm_updated.tsv row 7964, development, source record 12387",
+        "pos": "adj",
+        "sense_id": "et11:sense:12387",
+        "source_ref": "et11:membership:12387",
+        "source_url": "https://dle.rae.es/valioso"
+      }
+    ],
+    "parent_sha": "64ea6d5496a6507eba6668897000979efe2d49b7",
+    "records": [
+      {
+        "archive_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+        "canonical_membership_created": false,
+        "eligible_raw_reading": null,
+        "family": "et11:family:ced",
+        "head_ref": "DLE:24:es:accesorio:1.b:noun",
+        "language": "es",
+        "line": 97039,
+        "normalized_form": "accesorio",
+        "raw_sha256": "e8c8319554c57729875b42987213f135820298a5e33feb7ed5b1b0093092aa40",
+        "reason": "DLE 24 1.b explicitly attests the device sense as masculine; original feminine reading retained without admission; correct target recorded as documented noun from acceso.",
+        "slot": 2,
+        "status": "editorial_correction_bound",
+        "word": "accesoria"
+      },
+      {
+        "archive_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+        "canonical_membership_created": false,
+        "eligible_raw_reading": null,
+        "family": "et11:family:pend",
+        "head_ref": null,
+        "language": "es",
+        "line": 54051,
+        "normalized_form": "pindonga",
+        "raw_sha256": "24f855335c4cc17065ef55337889e1f88eac17b958d5acc9e009f2ea2a61a2f9",
+        "reason": "Argentine brand adjective: exact historical branch and admissible pend correspondence not demonstrated; withhold from eligible index, not an owner exclusion.",
+        "slot": 0,
+        "status": "insufficient_evidence",
+        "word": "pindonga"
+      },
+      {
+        "archive_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+        "canonical_membership_created": false,
+        "eligible_raw_reading": true,
+        "family": "et11:family:rid",
+        "head_ref": "wiki:ru:98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da:665532:s0",
+        "language": "es",
+        "line": 158747,
+        "normalized_form": "ridiculísimo",
+        "raw_sha256": "fe7a51ce70e351480259cb9473c904bed2de2330b10bc1abacbfeb65771ccde6",
+        "reason": "Regular superlative bound to existing adjective reading, not the noun et11:lexeme:10042; no new model.",
+        "slot": 0,
+        "status": "source_bound",
+        "word": "ridiculísimo"
+      },
+      {
+        "archive_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+        "canonical_membership_created": false,
+        "eligible_raw_reading": true,
+        "family": "et11:family:scrib",
+        "head_ref": "DLE:24:es:escriturario:1.b:noun",
+        "language": "es",
+        "line": 81548,
+        "normalized_form": "escriturario",
+        "raw_sha256": "da230da94f39f3e2b515f22e511d920af0f5919229540ceb43c0d7585d2a896a",
+        "reason": "Correct POS to noun in derived binding. Both source slots retained and mapped to the same DLE 24 1.b reading, not two canonical lexemes.",
+        "slot": 2,
+        "status": "source_bound",
+        "word": "escriturario"
+      },
+      {
+        "archive_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+        "canonical_membership_created": false,
+        "eligible_raw_reading": true,
+        "family": "et11:family:scrib",
+        "head_ref": "DLE:24:es:escriturario:1.b:noun",
+        "language": "es",
+        "line": 81548,
+        "normalized_form": "escriturario",
+        "raw_sha256": "da230da94f39f3e2b515f22e511d920af0f5919229540ceb43c0d7585d2a896a",
+        "reason": "Correct POS to noun in derived binding. Both source slots retained and mapped to the same DLE 24 1.b reading, not two canonical lexemes.",
+        "slot": 3,
+        "status": "source_bound",
+        "word": "escriturario"
+      },
+      {
+        "archive_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+        "canonical_membership_created": false,
+        "eligible_raw_reading": null,
+        "family": "et11:family:val",
+        "head_ref": "et11:membership:12387",
+        "language": "es",
+        "line": 528992,
+        "normalized_form": "valiosísimo",
+        "raw_sha256": "3b1f3396686c883b4a37fc81b268afe6047f34a2a7703657a794e454461c6c30",
+        "reason": "Source typo proposal recorded without approving anomalous form. Correct superlative linked to existing development valioso identity; no separate model or lexical ID.",
+        "slot": 0,
+        "status": "editorial_correction_bound",
+        "word": "valisosísimo"
+      }
+    ],
+    "schema": "stage643-native-source-binding-delta/1",
+    "scope": "six previously open recovered slots; experimental source references only"
+  },
+  "manual_decisions": [
+    {
+      "family": "son",
+      "language": "en",
+      "reading": "bird",
+      "verdict": "exclude",
+      "words": [
+        "swan"
+      ]
+    },
+    {
+      "family": "regul",
+      "language": "es",
+      "reading": "ploughshare and pass of the plough",
+      "verdict": "exclude",
+      "words": [
+        "reja"
+      ]
+    },
+    {
+      "family": "ferr",
+      "language": "es",
+      "reading": "horse-foot shackles",
+      "verdict": "exclude",
+      "words": [
+        "herropea",
+        "harropea"
+      ]
+    },
+    {
+      "family": "intro",
+      "language": "fr",
+      "reading": "inherent / inherently",
+      "verdict": "assign_working_label_not_inter",
+      "words": [
+        "intrinsèque",
+        "intrinsèquement"
+      ]
+    },
+    {
+      "language": "en",
+      "verdict": "retained_exact_readings",
+      "words": [
+        "salami",
+        "temporize",
+        "mercenary"
+      ]
+    },
+    {
+      "language": "es",
+      "verdict": "retained_exact_readings",
+      "words": [
+        "salami",
+        "actuar",
+        "mercenario"
+      ]
+    },
+    {
+      "language": "fr",
+      "verdict": "retained_exact_readings",
+      "words": [
+        "temporiser",
+        "mercenaire"
+      ]
+    },
+    {
+      "language": "it",
+      "verdict": "retained_exact_readings",
+      "words": [
+        "mercenario"
+      ]
+    },
+    {
+      "language": "en",
+      "verdict": "do_not_merge_nav_and_navig_not_an_assignment",
+      "words": [
+        "navy"
+      ]
+    },
+    {
+      "family": "tempor",
+      "language": "de",
+      "reading": "exact speed-related compound readings at source slots 475915:0, 420412:0, 422529:0, 396912:0",
+      "verdict": "exclude",
+      "words": [
+        "Höllentempo",
+        "Temposchwelle",
+        "Temposünder",
+        "Tempoverschärfung"
+      ]
+    },
+    {
+      "family": "tex",
+      "language": "es",
+      "reading": "exact pronominal dancing reading at 90235:0",
+      "verdict": "exclude",
+      "words": [
+        "tejerse"
+      ]
+    },
+    {
+      "family": "fac",
+      "language": "es",
+      "reading": "exact 'can be done' reading at 1016786:0",
+      "verdict": "exclude",
+      "words": [
+        "hacible"
+      ]
+    }
+  ],
+  "source_file_pins": {
+    "archive-boundary-addendum-9.jsonl.gz": "b4097885bfff13e4b0a957b32b9d43ff08fa8acb96ddfe620f76145538e3e97e",
+    "ced.json": "28b533672afae8e105da821a343538d8ace9d2a7d2df2363a08936ed5a795a1e",
+    "documented-full-loans-4.jsonl.gz": "0ede39091721f3cad200f779f74819027e062e95b814c09217c38e84448657c6",
+    "english-affix-reading-decisions.jsonl.gz": "3a69099a0fdacbcf6060bb736b3437783fabc570eafb851cdcda88c9aa7abdc0",
+    "exact-methodology-exclusion-controls.jsonl.gz": "ca00f44fe924cc26a3557f462af88ee2c8836b451afde2035f3b98054be5a25f",
+    "finite-archive-boundary-decisions.jsonl.gz": "de6f1f71292d3d162d41cd979bd16f1272b4945d434b5e99080c28ab83593597",
+    "finite-glemm-reading-decisions-19.jsonl.gz": "35d948b63ee100577f2dc040b8cb7ee78c73c9e524d12f2e4298b9b5f7aebfe1",
+    "first-batch-evidence-45.jsonl.gz": "16424d03d8dd99262dd191e68a76f5ff38f7ef330ddbe22c513227e1f9a83f34",
+    "membership-documentary-links-20261203.json": "31cf369116b035a120202a95268de60c26e324c78e105ced607f0f649fa2acf5",
+    "membership-manual-decisions-20261203.json": "5f898c65dc78fa2ee79e1c31c034a96fd452b0a2234ac3e2d5c820a7762851d6",
+    "native-confirmed-branch-readings.jsonl.gz": "cc01cfa78200aa69460205272634e1005a71a5acb958716d716d2204bb4448ef",
+    "native-extra-es-readings.jsonl.gz": "99fce4b5a326a213b76fe9a2f9775d1994899acf74522fb373c4fa1fcaf00e04",
+    "native-membership-binding-resolution-20261203.json": "10bdce6f694527de7ab68b2b09d17a259bedbb8cde53dc60877008cd275076b6",
+    "nested-terminal-boundary-results.jsonl.gz": "df7147eefd6701d8cd3a0cd8616091f36b03a7cc118816aadb65ae158e3f4ca3",
+    "owner-boundary-response-642.jsonl.gz": "c41c21b48e0eafa0a5537c17f39e09be8fad221e91c92052121c91b5e83645f1",
+    "remaining-native-batch-decisions-240.jsonl.gz": "f996846a859acff22d34c5eabb6e56012c13c3ba46dacdc4440460ad55290333",
+    "reviewed-current-forms-59.jsonl.gz": "f9bfcf3a720b876067cd63b73e73a4dc919d533504d907800bbb5761c171ff58",
+    "stage643-native-membership-final-pass-20261203.json": "361159c8369793359d3c2af4a8bd0c783a6c4d88b4b001fc97b9cf50ddf537a2",
+    "stage643-prompt1-alter-membership-evidence.json": "69cf248d8041ac3c452cde34dd93dc5911b2e0c05a8ceeb6840f2d28115d96ea",
+    "stage643-prompt1-anim-memberships.json": "57aec7fd9333e8abed86460c02e4925caf8804450ccfe3efbf41852611503354",
+    "stage643-prompt1-form-additional-memberships.json": "d069a82be50bc0255d9aa8649356f0b4e6e6ee02780e61f3cf3a126c88d1bcc7",
+    "stage643-prompt1-form-membership-evidence.json": "23a68d6357958b53c87485e10f6600951d9e910bf506da3e75507e931f90472b",
+    "stage643-prompt1-loc-sal-memberships.json": "78f485107f9e775ca10578e37a073c15ab229156a0bf7eec9adac045df0e2569",
+    "stage643-prompt1-regul-flex-neg-memberships.json": "13ad6beea47c72da38883c3153748bcdebc62a6ef694e22903405036f21fc9e3",
+    "stage643-prompt1-ten-memberships.json": "bab1721642b0b0aaf449fd2d02d761c597601bbd589da03d91a99eb0bd7b7f75",
+    "stage643-prompt1-val-memberships.json": "ac6a6dae748e3369b28b0752741de6cf83f28c48fc145e212375376e80d09a89",
+    "stage643-prompt1-viv-memberships.json": "e5157d1df9989a95d2f7ec0a060d399a158068c4201600dbd69c0e05c7e24cab"
+  }
+}
