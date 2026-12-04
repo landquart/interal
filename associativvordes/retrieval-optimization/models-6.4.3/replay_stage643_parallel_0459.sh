@@ -9,4 +9,5 @@ bash replay_stage643_parallel_0429.sh "$out" "$base" \
  --reviewed-model-packet stage643-french-editorial-models-03.json \
  --reviewed-model-packet stage643-russian-editorial-followup-reviewed-models-04.json \
  --reviewed-model-packet stage643-english-wave04-editorial-models.json \
- --reviewed-frequency-packet stage643-corpes-single-head-floors-wave04.json "$@"
+ --reviewed-frequency-packet stage643-corpes-single-head-floors-wave04.json \
+ --reviewed-frequency-packet stage643-russian-transport-verb-pos-floor.json "$@"

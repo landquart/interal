@@ -12,6 +12,9 @@ LEXIQUE_PIN="637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b"
 BNC="en/bnc-clean2.lemmatized_spacy_ipm6.json"
 BNC_PIN="2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f"
 APPROVED = {
+ "cbd45708d85ed2054490079915b033b7d7058393e554b9fe4c7508893fc5f033": (
+   "ru_dual_pos", {"34f7284a864edc060c8b614ae8b2bc9cf2a72fdb8c5f6e86f292ba1fd731d689"},
+   {"et11:membership:9315":"verb"}),
  "27121c3fe1fb600d08a5bfa6b48081b1ee0f282f52b6a276d80aadaaea5d75f7": (
    "corpes", {"2bb73c126bbd4b5dbb938aced53c339d5a0a72cc8e2d94b8e3de958b9a4fe665",
               "d52d32a2ffefb20cc6f02915826487cd8b61af1886e2739e22b68d8d4ad5dfd0"},
@@ -65,7 +68,7 @@ def verified_russian_dual_pos(q,m,pos):
     settings={name:{"category":cat} for name,cat in
               zip((f"ru/{SOURCES[k]['approved']}" for k in ("rnc","ruwac")),("normative","web"))}
     settings["ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"]={"category":"subtitles"}
-    if q["language"]!="ru" or pos!="noun" or q["lexical_head"]["pos"]!=pos:
+    if q["language"]!="ru" or pos not in {"noun","verb"} or q["lexical_head"]["pos"]!=pos:
         raise ValueError("reviewed Russian part-of-speech drift")
     head=q["lexical_head"]; ref=m["source"]
     if any(head[k]!=ref[k] for k in ("line","slot","raw_sha256")) or head["edition_sha256"]!=ref["native_edition_sha256"]:

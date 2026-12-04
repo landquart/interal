@@ -1,0 +1,97 @@
+{
+  "applied_to_experimental_registry": false,
+  "global_representative_certified": false,
+  "held": {
+    "реформа": "An older military dismissal/reduction meaning and ordinary political usage are not separated by POS.",
+    "экспортёр": "No exact original ё word row in either locked lists; no e-to-ё or zero allocation.",
+    "юриспруденция": "The science and practical branch are not separated by POS; ruWaC includes an extra unknown-tag row."
+  },
+  "model_packet_pins": {
+    "stage643-russian-editorial-branches-reviewed-models-03.json": "34f7284a864edc060c8b614ae8b2bc9cf2a72fdb8c5f6e86f292ba1fd731d689"
+  },
+  "original_archive_replayed": true,
+  "pending_sha256": "7eda2522cff72a6b4d1f7b11b15b2bedd84a8d8ce42200a22cb7670855ff1efc",
+  "production_changed": false,
+  "rows": [
+    {
+      "F": [
+        15.493679171230422,
+        21.004894450356062
+      ],
+      "family": "et11:family:port",
+      "first_component": "trans-",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "ru",
+      "lexeme": "et11:lexeme:9315",
+      "lexical_head": {
+        "edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "line": 355371,
+        "pos": "verb",
+        "raw_sha256": "45885a8100f06d6b41e34e8daeb63daded476f11245fcd7508bcdadf1ad9b9a8",
+        "slot": 0
+      },
+      "lexical_publisher": "https://terminy.info/russian-language/explanatory-dictionary-kuznecova/transportirovat",
+      "model": "stage643:model:port:ru:prefix:across:trans",
+      "scope": "et11:membership:9315",
+      "sense": "et11:sense:9315",
+      "spelling_frequency_observations": [
+        {
+          "ipm": [
+            0,
+            1.569197
+          ],
+          "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"
+        },
+        {
+          "ipm": [
+            3.798177,
+            3.798177
+          ],
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json"
+        },
+        {
+          "ipm": [
+            1.957925,
+            1.957925
+          ],
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+        }
+      ],
+      "typed_corpus_counts": [
+        {
+          "POS_tag": "v",
+          "denominator": 64241339,
+          "exact_IPM": "3.798177",
+          "original_loci": [
+            [
+              17081,
+              "v",
+              244
+            ]
+          ],
+          "rank": "17550",
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+          "source_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827"
+        },
+        {
+          "POS_tag": "v",
+          "denominator": 1464816263,
+          "exact_IPM": "1.957925",
+          "original_loci": [
+            [
+              26545,
+              "v",
+              2868
+            ]
+          ],
+          "rank": "25033",
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+          "source_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6"
+        }
+      ],
+      "word": "транспортировать",
+      "working_only": true
+    }
+  ],
+  "source_lock_sha256": "d1a0777c5318b35992b60413cf43de203e3f1b7b709b1f3d5e7c5ca769cdee79"
+}
