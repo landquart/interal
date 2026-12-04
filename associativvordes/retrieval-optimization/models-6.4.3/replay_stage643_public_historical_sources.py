@@ -86,8 +86,8 @@ def run():
         records=result.pop('results')
         raw=''.join(json.dumps(r,sort_keys=True,ensure_ascii=False,separators=(',',':'))+'\n' for r in records).encode()
         target=OUT/(result['source']+'.jsonl.gz');target.write_bytes(gzip.compress(raw,mtime=0));result['output_sha256']=sha256(raw).hexdigest()
-    census=[{'route':list(r),'successfully_scanned_sources':attempted[r],'positive_sources':positive[r],'model_assigned':False} for r in ROUTES]
+    census=[{'route':list(r),'successfully_scanned_sources':attempted.get(r,[]),'positive_sources':positive.get(r,[]),'model_assigned':False} for r in ROUTES]
     raw=''.join(json.dumps(r,sort_keys=True,ensure_ascii=False)+'\n' for r in census).encode();(OUT/'route-results.jsonl.gz').write_bytes(gzip.compress(raw,mtime=0))
-    receipt={'schema':'stage643-public-historical-source-recovery/1','route_input_sha256':sha256(canonical).hexdigest(),'routes':len(ROUTES),'routes_with_successful_source_scan':len(attempted),'routes_with_positive_entries':len(positive),'route_output_sha256':sha256(raw).hexdigest(),'source_results':results,'new_model_decisions':0,'protected_labels_accessed':False,'production_changed':False}
+    receipt={'schema':'stage643-public-historical-source-recovery/1','route_input_sha256':sha256(canonical).hexdigest(),'routes':len(ROUTES),'routes_with_successful_source_scan':sum(bool(x['successfully_scanned_sources']) for x in census),'routes_with_positive_entries':sum(bool(x['positive_sources']) for x in census),'route_output_sha256':sha256(raw).hexdigest(),'source_results':results,'new_model_decisions':0,'protected_labels_accessed':False,'production_changed':False}
     (OUT/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,ensure_ascii=False,indent=2)+'\n');print(json.dumps(receipt,ensure_ascii=False))
 if __name__=='__main__':run()
