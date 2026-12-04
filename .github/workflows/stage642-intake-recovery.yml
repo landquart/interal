@@ -1,0 +1,27 @@
+name: Stage 6.4.2 frozen intake inputs
+on:
+  push:
+    branches:
+      - audit/interal-642-membership-integration-20261204
+    paths:
+      - '.github/workflows/stage642-intake-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  frozen-inputs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage642-frozen-intake-inputs
+          path: |
+            associativvordes/retrieval-optimization/diagnostic-6.4.1/*.py
+            associativvordes/retrieval-optimization/diagnostic-6.4.1/owner-*.json
+            associativvordes/retrieval-optimization/diagnostic-6.4.1/romance-native-results/
+            associativvordes/retrieval-optimization/diagnostic-6.4.1/explicit-prose-results/
+            associativvordes/retrieval-optimization/diagnostic-6.4.1/final-development-800.jsonl.gz
+            associativvordes/retrieval-optimization/chain-model-6.4/*.py
+          if-no-files-found: error
+          retention-days: 7
