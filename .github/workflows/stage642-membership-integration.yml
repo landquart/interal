@@ -43,6 +43,7 @@ jobs:
         run: |
           if test -f test_stage642_membership_integration.py; then
             python -m unittest -v test_stage642_membership_integration test_screen_new_membership_packet
+            if test -f test_stage642_queue_delta.py; then python -m unittest -v test_stage642_queue_delta; fi
           else
             python -m unittest -v test_screen_new_membership_packet
           fi
