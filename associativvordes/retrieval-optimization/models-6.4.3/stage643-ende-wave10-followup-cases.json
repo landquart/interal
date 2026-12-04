@@ -1,0 +1,220 @@
+{
+  "editions": {
+    "de-raw": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+    "en": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99"
+  },
+  "metadata": {
+    "lane": "Wave10 EN/DE follow-up exact models",
+    "scope": "exact development archival readings only"
+  },
+  "review": [
+    {
+      "component": "ex-",
+      "edition": "en",
+      "family": "dent",
+      "gloss": "Toothless.",
+      "language": "en",
+      "latin_ids": [
+        "n15135",
+        "n13100"
+      ],
+      "line": 151989,
+      "pos": "adj",
+      "publishers": [
+        "https://www.ahdictionary.com/word/search.html?q=edentulous"
+      ],
+      "raw_sha256": "05a8d5da25de3c4856571319316d983a694a7671b9add09ff2e0b98ec23a1579",
+      "reason": "The toothless adjective is assigned explicitly to Latin edentulus, with privative e- (ex-) and the stem dent-. The prefix predates the English adjectival adaptation.",
+      "scope": "et11:membership:3546",
+      "slot": 0,
+      "suffix": "prefix:out:ex",
+      "word": "edentulous"
+    },
+    {
+      "component": "-bilis:deverbal_adjective",
+      "edition": "en",
+      "family": "rid",
+      "gloss": "Of or pertaining to laughter.",
+      "language": "en",
+      "latin_ids": [
+        "n41783",
+        "n41788",
+        "n41740"
+      ],
+      "line": 42838,
+      "pos": "adj",
+      "publishers": [
+        "https://www.ahdictionary.com/word/search.html?q=risible",
+        "https://www.merriam-webster.com/dictionary/risible"
+      ],
+      "raw_sha256": "3bb466ae0310d4137b4cd18dd9124160a619e3d1d27909201eb77cd7a8d6143f",
+      "reason": "American Heritage separates this exact relational laughter reading and derives the adjective from Late Latin risibilis and the participial stem of ridere. The first distinct adjectival formative is preserved.",
+      "scope": "et11:membership:10025",
+      "slot": 0,
+      "suffix": "latin-pivot:risibilis",
+      "word": "risible"
+    },
+    {
+      "component": "-bilis:deverbal_adjective",
+      "edition": "en",
+      "family": "rid",
+      "gloss": "The property of being risible.",
+      "language": "en",
+      "latin_ids": [
+        "n41783",
+        "n41788",
+        "n41740"
+      ],
+      "line": 215090,
+      "pos": "noun",
+      "publishers": [
+        "https://www.ahdictionary.com/word/search.html?q=risible"
+      ],
+      "raw_sha256": "b753d5bd0fdfe43875db9d1f276035580692436fe024f3c4769e626258f067a8",
+      "reason": "American Heritage lists risibility as the noun under risible, whose historical Latin risibilis is identified. Nominal quality formation is later than the adjectival branch.",
+      "scope": "et11:membership:10031",
+      "slot": 0,
+      "suffix": "latin-pivot:risibilis",
+      "word": "risibility"
+    },
+    {
+      "component": "re-",
+      "edition": "en",
+      "family": "fac",
+      "gloss": ": to refresh with food or drink",
+      "identity_bridge": "The editorial definition and the fixed recipient gloss denote the same specific reading; their wording differs.",
+      "language": "en",
+      "latin_ids": [
+        "n40798",
+        "n40786"
+      ],
+      "line": 428743,
+      "native_gloss": "To refresh; restore after hunger or fatigue.",
+      "pos": "verb",
+      "publishers": [
+        "https://www.merriam-webster.com/dictionary/refect"
+      ],
+      "raw_sha256": "69c031bff02dc74493e7f6c4c67119fe453a783218702d2eb56c80558cfc8cb1",
+      "reason": "Merriam–Webster lists the exact archaic refreshing-by-food verb and its source refectus, the participle of reficere. The first historically distinguished addition is re-.",
+      "scope": "et11:membership:1154",
+      "slot": 0,
+      "suffix": "prefix:back:re",
+      "word": "refect"
+    },
+    {
+      "component": "ocular:lexical_compound",
+      "edition": "en",
+      "family": "inter",
+      "gloss": "Between the eyes.",
+      "language": "en",
+      "latin_ids": [
+        "n24154",
+        "n32230"
+      ],
+      "line": 135096,
+      "pos": "adj",
+      "publishers": [
+        "https://www.merriam-webster.com/dictionary/interocular",
+        "https://www.merriam-webster.com/dictionary/ocular"
+      ],
+      "raw_sha256": "a89f336962999f78059ef1f0d204cfc91d4b537176bf3f62c12bcd6ead493974",
+      "reason": "Merriam–Webster explicitly identifies the between-the-eyes adjective as inter- plus ocular. Relative to the archived INTER family, the new first added lexical partner is the already available English adjective ocular.",
+      "scope": "et11:membership:358",
+      "slot": 0,
+      "suffix": "native-compound:ocular",
+      "word": "interocular"
+    },
+    {
+      "component": "-aris",
+      "edition": "en",
+      "family": "ocul",
+      "gloss": "Between the eyes.",
+      "language": "en",
+      "latin_ids": [
+        "n32230",
+        "n32239"
+      ],
+      "line": 135096,
+      "pos": "adj",
+      "publishers": [
+        "https://www.merriam-webster.com/dictionary/interocular",
+        "https://www.merriam-webster.com/dictionary/ocular"
+      ],
+      "raw_sha256": "a89f336962999f78059ef1f0d204cfc91d4b537176bf3f62c12bcd6ead493974",
+      "reason": "The same literal adjective contains English ocular; within the distinct OCUL family it descends first through Latin ocularis, built on oculus. The documented modern inter- comes later.",
+      "scope": "et11:membership:136",
+      "slot": 0,
+      "suffix": "latin-pivot:ocularis",
+      "word": "interocular"
+    },
+    {
+      "component": "-tio",
+      "edition": "en",
+      "family": "sec",
+      "gloss": "Relating to a section.",
+      "language": "en",
+      "latin_ids": [
+        "n43247",
+        "n43232"
+      ],
+      "line": 162770,
+      "pos": "adj",
+      "publishers": [
+        "https://www.merriam-webster.com/dictionary/sectional",
+        "https://www.merriam-webster.com/dictionary/section"
+      ],
+      "raw_sha256": "db59f63b6cb211baf6b0232164872bdda5636e4f31171caa4b526915d0694898",
+      "reason": "In the literal relating-to-a-section adjective the English -al is added after section. The source of section is Latin sectio, explicitly the act-of-cutting noun from secare; the first model matches the existing sectio branch.",
+      "scope": "et11:membership:10392",
+      "slot": 0,
+      "suffix": "latin-pivot:sectio",
+      "word": "sectional"
+    },
+    {
+      "component": "de-",
+      "edition": "de-raw",
+      "family": "clam",
+      "gloss": "kunstgerechtes Vortragen (einer Dichtung)",
+      "language": "de",
+      "latin_ids": [
+        "n12505",
+        "n12510"
+      ],
+      "line": 9583,
+      "pos": "noun",
+      "publishers": [
+        "https://www.duden.de/rechtschreibung/Deklamation"
+      ],
+      "raw_sha256": "716dd4798acbc4ddaba346c094406dd1f17fd34f8c532d602cd330bdf5de0ee4",
+      "reason": "The exact artistic recitation sense continues declamatio from declamare as identified by Duden and Lewis–Short. The first prefix de- precedes the action-noun formation.",
+      "scope": "et11:membership:2733",
+      "slot": 0,
+      "suffix": "prefix:away:de",
+      "word": "Deklamation"
+    },
+    {
+      "component": "ex-",
+      "edition": "de-raw",
+      "family": "rup",
+      "gloss": "извержение",
+      "identity_bridge": "The editorial definition and the fixed recipient gloss denote the same specific reading; their wording differs.",
+      "language": "de",
+      "latin_ids": [
+        "n16208",
+        "n16205"
+      ],
+      "line": 182688,
+      "native_gloss": "vulkanischer Ausstoß von Lava, Gestein und Asche",
+      "pos": "noun",
+      "publishers": [
+        "https://www.duden.de/rechtschreibung/Eruption"
+      ],
+      "raw_sha256": "85c46fc54fe94388a46627713c4e7206c952886be02d733631cb8e1db0d88b74",
+      "reason": "Duden distinguishes the volcanic eruption noun and identifies eruptio. Lewis–Short explicitly derives that noun from erumpo, the ex-/e- branch of rumpo, before the nominal formative.",
+      "scope": "et11:membership:10078",
+      "slot": 0,
+      "suffix": "prefix:out:ex",
+      "word": "Eruption"
+    }
+  ]
+}

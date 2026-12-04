@@ -1,0 +1,653 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "f8b0e35da7cfb608ec683104bf70a4d31b4a03aee76969f99cf25b6646a944c5",
+  "bindings": 14,
+  "cohort_metadata": {
+    "independent_of_protected_scores": true,
+    "source_version": "Wave10 #4 primary editorial exact scopes, disjoint follow-up"
+  },
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "e3334c12efe00500a8d69bd18d5734325d42e046",
+  "membership_changed": false,
+  "production_changed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani trattore¹ derives trarre, under the specific agricultural-vehicle head; the frozen recipient etymology identifies native tratto plus -ore. The same spelling for the trattoria keeper is separately numbered and not included.",
+      "development_only": true,
+      "documented_first_component": "-ore:agent",
+      "documented_model": "stage643:model:trah:it:native-suffix:agent:ore",
+      "family": "et11:family:trah",
+      "frequency_F": null,
+      "gloss": "veicolo agricolo costituito da un mezzo meccanico semovente munito di ruote speciali o di cingoli con motori di potenza variabile (da ~20 Hp fino a oltre 230 Hp) utilizzato, completo di relativa attrezzatura portata o trainata, per operazioni agricole quali: aratura, erpicatura, trinciatura, trattamenti antiparassitari, trasporto prodotti/materiali con rimorchi, traino, ecc..",
+      "language": "it",
+      "lexeme": "et11:lexeme:12200",
+      "old_model": "et11:model:9dd7fa3e663b82c96dc1d8a301dcad10e1a7f1572a998490f5710cbb2fc01709",
+      "role": "representative",
+      "scope": "et11:membership:12200",
+      "sense": "et11:sense:12200",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "trăho",
+            "node": "n48709",
+            "sha256": "7b7c9d20d9d27770c369896daa5991f09d5347573ad1d1c3e24a3727959d96ce"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 41129,
+        "native_edition_sha256": "075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80",
+        "native_gloss": "veicolo agricolo costituito da un mezzo meccanico semovente munito di ruote speciali o di cingoli con motori di potenza variabile (da ~20 Hp fino a oltre 230 Hp) utilizzato, completo di relativa attrezzatura portata o trainata, per operazioni agricole quali: aratura, erpicatura, trinciatura, trattamenti antiparassitari, trasporto prodotti/materiali con rimorchi, traino, ecc..",
+        "publisher": "https://www.treccani.it/vocabolario/trattore1/",
+        "publishers": [
+          "https://www.treccani.it/vocabolario/trattore1/",
+          "https://www.treccani.it/vocabolario/trarre/"
+        ],
+        "raw_sha256": "7f37d187215264ae665d08f1467ba08f3715ba649d0ee1e8a91caa80adc501b9",
+        "slot": 0
+      },
+      "word": "trattore"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE gives Latin erraticus for the changing-place sense; Treccani independently identifies erraticus as derivative of errare.",
+      "development_only": true,
+      "documented_first_component": "-aticus:deverbal_adjective",
+      "documented_model": "stage643:model:err:es:latin-pivot:erraticus",
+      "family": "et11:family:err",
+      "frequency_F": null,
+      "gloss": "Que varía de sitio.",
+      "language": "es",
+      "lexeme": "et11:lexeme:3955",
+      "old_model": "et11:model:16fe90d216a176ef7c9469ce2d6f30c9370fbf08bd608490b78494881fe88163",
+      "role": "representative",
+      "scope": "et11:membership:3955",
+      "sense": "et11:sense:3955",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "errātĭcus",
+            "node": "n16174",
+            "sha256": "753bfe076e212a0ec413e489458d6d3a2cd1bbd1a351a7ade680cd1dd493c6fa"
+          },
+          {
+            "head": "erro",
+            "node": "n16181",
+            "sha256": "6cbc3dd7767493b49c2e838f146addba08b6afaa5ae0e5af4883a5ec3aea630f"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 19808,
+        "native_edition_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+        "native_gloss": "Que varía de sitio.",
+        "publisher": "https://dle.rae.es/err%C3%A1tico",
+        "publishers": [
+          "https://dle.rae.es/err%C3%A1tico",
+          "https://www.treccani.it/vocabolario/erratico/"
+        ],
+        "raw_sha256": "2b57b73951c677d7b09beff70a26944fc1615bb31a932e442a5cff666baee2e9",
+        "slot": 0
+      },
+      "word": "errático"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE gives Latin erroneus. Treccani and Lewis–Short tie it to the wandering-agent noun erro; the -on- nominal stem precedes -eus. The reading is faulty/incorrect.",
+      "development_only": true,
+      "documented_first_component": "-on-:agent_noun",
+      "documented_model": "stage643:model:err:es:latin-pivot:erro",
+      "family": "et11:family:err",
+      "frequency_F": null,
+      "gloss": "ошибочный",
+      "language": "es",
+      "lexeme": "et11:lexeme:3956",
+      "old_model": "et11:model:25a5c51f3b5b2ba5ac3f370fb48c150a0afe70b85da89474e40f7a9895447020",
+      "role": "representative",
+      "scope": "et11:membership:3956",
+      "sense": "et11:sense:3956",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "errōnĕus",
+            "node": "n16183",
+            "sha256": "48e27d6a05045602a076dd78721ea0a6f61255666cb1c4a733a9914ecf6d4aef"
+          },
+          {
+            "head": "erro",
+            "node": "n16182",
+            "sha256": "0d175b6bb0925624e1f87323e8042e8604a3de5c63488e3fe43ea3c80d485786"
+          },
+          {
+            "head": "erro",
+            "node": "n16181",
+            "sha256": "6cbc3dd7767493b49c2e838f146addba08b6afaa5ae0e5af4883a5ec3aea630f"
+          }
+        ],
+        "identity_bridge": "Russian adjective «ошибочный» denotes containing error, the RAE primary and pinned English first reading.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 206778,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "erroneous",
+        "publisher": "https://dle.rae.es/err%C3%B3neo",
+        "publishers": [
+          "https://dle.rae.es/err%C3%B3neo",
+          "https://www.treccani.it/vocabolario/erroneo/"
+        ],
+        "raw_sha256": "9acbc58428280e68b593775d22bfcd2f6580c21403b5e51981cece5a55d60d73",
+        "slot": 0
+      },
+      "word": "erróneo"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Spanish erróneamente transparently continues the erroneous adjective with adverbial -mente; RAE and Treccani provide the earlier Latin erroneus/agent noun formation.",
+      "development_only": true,
+      "documented_first_component": "-on-:agent_noun",
+      "documented_model": "stage643:model:err:es:latin-pivot:erro",
+      "family": "et11:family:err",
+      "frequency_F": null,
+      "gloss": "erroneously",
+      "language": "es",
+      "lexeme": "et11:lexeme:3959",
+      "old_model": "et11:model:25a5c51f3b5b2ba5ac3f370fb48c150a0afe70b85da89474e40f7a9895447020",
+      "role": "member",
+      "scope": "et11:membership:3959",
+      "sense": "et11:sense:3959",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "errōnĕus",
+            "node": "n16183",
+            "sha256": "48e27d6a05045602a076dd78721ea0a6f61255666cb1c4a733a9914ecf6d4aef"
+          },
+          {
+            "head": "erro",
+            "node": "n16182",
+            "sha256": "0d175b6bb0925624e1f87323e8042e8604a3de5c63488e3fe43ea3c80d485786"
+          },
+          {
+            "head": "erro",
+            "node": "n16181",
+            "sha256": "6cbc3dd7767493b49c2e838f146addba08b6afaa5ae0e5af4883a5ec3aea630f"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 126916,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "erroneously",
+        "publisher": "https://dle.rae.es/err%C3%B3neamente",
+        "publishers": [
+          "https://dle.rae.es/err%C3%B3neamente",
+          "https://dle.rae.es/err%C3%B3neo",
+          "https://www.treccani.it/vocabolario/erroneo/"
+        ],
+        "raw_sha256": "b3610dde1a738318cfed93350b074637b8c3396d0412047e352b9dd2a0303350",
+        "slot": 0
+      },
+      "word": "erróneamente"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani gives Latin erraticus from errare and identifies its multisite wandering reading, which matches the frozen recipient head.",
+      "development_only": true,
+      "documented_first_component": "-aticus:deverbal_adjective",
+      "documented_model": "stage643:model:err:it:latin-pivot:erraticus",
+      "family": "et11:family:err",
+      "frequency_F": null,
+      "gloss": "in continuo movimento, senza soffermarsi a lungo in un posto; vagabondando",
+      "language": "it",
+      "lexeme": "et11:lexeme:3964",
+      "old_model": "et11:model:e97766d1403eacbc0995ee75c880bb3cb334536baee28fcecca00281fe8db242",
+      "role": "representative",
+      "scope": "et11:membership:3964",
+      "sense": "et11:sense:3964",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "errātĭcus",
+            "node": "n16174",
+            "sha256": "753bfe076e212a0ec413e489458d6d3a2cd1bbd1a351a7ade680cd1dd493c6fa"
+          },
+          {
+            "head": "erro",
+            "node": "n16181",
+            "sha256": "6cbc3dd7767493b49c2e838f146addba08b6afaa5ae0e5af4883a5ec3aea630f"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 777200,
+        "native_edition_sha256": "075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80",
+        "native_gloss": "in continuo movimento, senza soffermarsi a lungo in un posto; vagabondando",
+        "publisher": "https://www.treccani.it/vocabolario/erratico/",
+        "publishers": [
+          "https://www.treccani.it/vocabolario/erratico/"
+        ],
+        "raw_sha256": "e911af77360c26190f03dcb3150dcebb298ed28c03136268e1aaab612a46ab4c",
+        "slot": 0
+      },
+      "word": "erratico"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani derives Latin erroneus from the person noun errō, errōnis, ultimately errare; its logical-falsity adjectival sense is the exact archived reading.",
+      "development_only": true,
+      "documented_first_component": "-on-:agent_noun",
+      "documented_model": "stage643:model:err:it:latin-pivot:erro",
+      "family": "et11:family:err",
+      "frequency_F": null,
+      "gloss": "qualcosa di contrario alla logica, alla razionalità",
+      "language": "it",
+      "lexeme": "et11:lexeme:3965",
+      "old_model": "et11:model:055508c0abd18b4ea1d1fd144104707932c34b5d75e4589f9a92fa99d34637e0",
+      "role": "member",
+      "scope": "et11:membership:3965",
+      "sense": "et11:sense:3965",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "errōnĕus",
+            "node": "n16183",
+            "sha256": "48e27d6a05045602a076dd78721ea0a6f61255666cb1c4a733a9914ecf6d4aef"
+          },
+          {
+            "head": "erro",
+            "node": "n16182",
+            "sha256": "0d175b6bb0925624e1f87323e8042e8604a3de5c63488e3fe43ea3c80d485786"
+          },
+          {
+            "head": "erro",
+            "node": "n16181",
+            "sha256": "6cbc3dd7767493b49c2e838f146addba08b6afaa5ae0e5af4883a5ec3aea630f"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 53729,
+        "native_edition_sha256": "075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80",
+        "native_gloss": "qualcosa di contrario alla logica, alla razionalità",
+        "publisher": "https://www.treccani.it/vocabolario/erroneo/",
+        "publishers": [
+          "https://www.treccani.it/vocabolario/erroneo/"
+        ],
+        "raw_sha256": "dcc046a2f71ecf4df0fc49888e28f094f6c4042704ea397e5425f5bf2f4aab97",
+        "slot": 0
+      },
+      "word": "erroneo"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani explicitly records the adverb erroneamente under erroneo; it preserves earlier -on- before adjectival and adverbial suffixes.",
+      "development_only": true,
+      "documented_first_component": "-on-:agent_noun",
+      "documented_model": "stage643:model:err:it:latin-pivot:erro",
+      "family": "et11:family:err",
+      "frequency_F": null,
+      "gloss": "erroneously, mistakenly",
+      "language": "it",
+      "lexeme": "et11:lexeme:3967",
+      "old_model": "et11:model:055508c0abd18b4ea1d1fd144104707932c34b5d75e4589f9a92fa99d34637e0",
+      "role": "representative",
+      "scope": "et11:membership:3967",
+      "sense": "et11:sense:3967",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "errōnĕus",
+            "node": "n16183",
+            "sha256": "48e27d6a05045602a076dd78721ea0a6f61255666cb1c4a733a9914ecf6d4aef"
+          },
+          {
+            "head": "erro",
+            "node": "n16182",
+            "sha256": "0d175b6bb0925624e1f87323e8042e8604a3de5c63488e3fe43ea3c80d485786"
+          },
+          {
+            "head": "erro",
+            "node": "n16181",
+            "sha256": "6cbc3dd7767493b49c2e838f146addba08b6afaa5ae0e5af4883a5ec3aea630f"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 146593,
+        "native_edition_sha256": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+        "native_gloss": "erroneously, mistakenly",
+        "publisher": "https://www.treccani.it/vocabolario/erroneamente/",
+        "publishers": [
+          "https://www.treccani.it/vocabolario/erroneamente/",
+          "https://www.treccani.it/vocabolario/erroneo/"
+        ],
+        "raw_sha256": "0b39febdc86017fb0dd53d72bc18734f8dcd9f19372200db7e602ebed4f1facc",
+        "slot": 0
+      },
+      "word": "erroneamente"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE explicitly derives the ecological noun from the Latin inflected habitat of habitare, rather than a separate formational root. Lewis–Short derives habito from habeo.",
+      "development_only": true,
+      "documented_first_component": "-it-:frequentative_verb",
+      "documented_model": "stage643:model:habit:es:latin-pivot:habitare",
+      "family": "et11:family:habit",
+      "frequency_F": null,
+      "gloss": "Conjunto de características geográficas en que normalmente se desarrolla un organismo vivo o un grupo de ellos.",
+      "language": "es",
+      "lexeme": "et11:lexeme:5268",
+      "old_model": "et11:model:f48152b5bac03c5846952b1998085a9cf49fbf82cbe379aba1a11a33dee90188",
+      "role": "member",
+      "scope": "et11:membership:5268",
+      "sense": "et11:sense:5268",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "hăbĭto",
+            "node": "n20088",
+            "sha256": "fab6ca85f9b3db9a71be06352fca1b25cef5c7f2faae821f623bd84d897a1c47"
+          },
+          {
+            "head": "hăbĕo",
+            "node": "n20077",
+            "sha256": "804a6ef3eb906b5dbce662c3041fef73c4fcf08f6c85441d20c76ecef6df07bb"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 39806,
+        "native_edition_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+        "native_gloss": "Conjunto de características geográficas en que normalmente se desarrolla un organismo vivo o un grupo de ellos.",
+        "publisher": "https://dle.rae.es/h%C3%A1bitat",
+        "publishers": [
+          "https://dle.rae.es/h%C3%A1bitat"
+        ],
+        "raw_sha256": "4bcbf376ed58ed1e58f3636ae5c9040af47775906f4a2c04861c811fa6c39ff0",
+        "slot": 0
+      },
+      "word": "hábitat"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE gives Latin habitare for the literal reside/dwell verb; Lewis–Short derives habito from habeo.",
+      "development_only": true,
+      "documented_first_component": "-it-:frequentative_verb",
+      "documented_model": "stage643:model:habit:es:latin-pivot:habitare",
+      "family": "et11:family:habit",
+      "frequency_F": null,
+      "gloss": "to inhabit, to live or dwell in / on",
+      "language": "es",
+      "lexeme": "et11:lexeme:5269",
+      "old_model": "et11:model:f48152b5bac03c5846952b1998085a9cf49fbf82cbe379aba1a11a33dee90188",
+      "role": "member",
+      "scope": "et11:membership:5269",
+      "sense": "et11:sense:5269",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "hăbĭto",
+            "node": "n20088",
+            "sha256": "fab6ca85f9b3db9a71be06352fca1b25cef5c7f2faae821f623bd84d897a1c47"
+          },
+          {
+            "head": "hăbĕo",
+            "node": "n20077",
+            "sha256": "804a6ef3eb906b5dbce662c3041fef73c4fcf08f6c85441d20c76ecef6df07bb"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 59218,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "to inhabit, to live or dwell in / on",
+        "publisher": "https://dle.rae.es/habitar",
+        "publishers": [
+          "https://dle.rae.es/habitar"
+        ],
+        "raw_sha256": "3a58a88e6f2bcc466a329857f92314bc929af5e53dbf2e57eec7930548dd2d80",
+        "slot": 0
+      },
+      "word": "habitar"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE explicitly derives the adjective inhabitant from habitar and the participial -nte, with the archived literal inhabit reading.",
+      "development_only": true,
+      "documented_first_component": "-nt-:present_participle",
+      "documented_model": "stage643:model:habit:es:latin-pivot:habitans",
+      "family": "et11:family:habit",
+      "frequency_F": null,
+      "gloss": "Que habita en un determinado lugar.",
+      "language": "es",
+      "lexeme": "et11:lexeme:5271",
+      "old_model": "et11:model:f48152b5bac03c5846952b1998085a9cf49fbf82cbe379aba1a11a33dee90188",
+      "role": "member",
+      "scope": "et11:membership:5271",
+      "sense": "et11:sense:5271",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "hăbĭto",
+            "node": "n20088",
+            "sha256": "fab6ca85f9b3db9a71be06352fca1b25cef5c7f2faae821f623bd84d897a1c47"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 2513,
+        "native_edition_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+        "native_gloss": "Que habita en un determinado lugar.",
+        "publisher": "https://dle.rae.es/habitante",
+        "publishers": [
+          "https://dle.rae.es/habitante",
+          "https://dle.rae.es/habitar"
+        ],
+        "raw_sha256": "14ba3d6cd983f4b0c171800283a4c8db942117e4259c4b67009ad1b3febd9dcc",
+        "slot": 0
+      },
+      "word": "habitante"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE gives Latin inhabitabilis for exactly the negative nonhabitable adjective. Treccani cross-checks the Latin prefix as privative in- rather than directional in-.",
+      "development_only": true,
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:habit:es:prefix:negative:in",
+      "family": "et11:family:habit",
+      "frequency_F": null,
+      "gloss": "Que no es habitable.",
+      "language": "es",
+      "lexeme": "et11:lexeme:5273",
+      "old_model": "et11:model:f48152b5bac03c5846952b1998085a9cf49fbf82cbe379aba1a11a33dee90188",
+      "role": "member",
+      "scope": "et11:membership:5273",
+      "sense": "et11:sense:5273",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "hăbĭtābĭlis",
+            "node": "n20081",
+            "sha256": "bb40f4b861df4476b808a360c5add5ab5a5e675b8f6e27a579705df1bed3f07d"
+          },
+          {
+            "head": "hăbĭto",
+            "node": "n20088",
+            "sha256": "fab6ca85f9b3db9a71be06352fca1b25cef5c7f2faae821f623bd84d897a1c47"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 972584,
+        "native_edition_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+        "native_gloss": "Que no es habitable.",
+        "publisher": "https://dle.rae.es/inhabitable",
+        "publishers": [
+          "https://dle.rae.es/inhabitable",
+          "https://www.treccani.it/vocabolario/inabitabile/"
+        ],
+        "raw_sha256": "158b3deb49270d439df59362c6ccef9f700365509776b201a0b9ec4e160abafb",
+        "slot": 0
+      },
+      "word": "inhabitable"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani identifies Latin habitat as the finite inflection of habitare and gives the exact environmental sense; it is not the homographic general metaphorical habitat.",
+      "development_only": true,
+      "documented_first_component": "-it-:frequentative_verb",
+      "documented_model": "stage643:model:habit:it:latin-pivot:habitare",
+      "family": "et11:family:habit",
+      "frequency_F": null,
+      "gloss": "insieme di condizioni ambientali ottimali per la vita di un determinato essere vivente",
+      "language": "it",
+      "lexeme": "et11:lexeme:5278",
+      "old_model": "et11:model:23b2d49d3e5070b565c08a841708c96e58a96a5a72ef6b32e6b6dd044c160394",
+      "role": "member",
+      "scope": "et11:membership:5278",
+      "sense": "et11:sense:5278",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "hăbĭto",
+            "node": "n20088",
+            "sha256": "fab6ca85f9b3db9a71be06352fca1b25cef5c7f2faae821f623bd84d897a1c47"
+          },
+          {
+            "head": "hăbĕo",
+            "node": "n20077",
+            "sha256": "804a6ef3eb906b5dbce662c3041fef73c4fcf08f6c85441d20c76ecef6df07bb"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 111607,
+        "native_edition_sha256": "075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80",
+        "native_gloss": "insieme di condizioni ambientali ottimali per la vita di un determinato essere vivente",
+        "publisher": "https://www.treccani.it/vocabolario/habitat/",
+        "publishers": [
+          "https://www.treccani.it/vocabolario/habitat/"
+        ],
+        "raw_sha256": "04efa61a824ecbba53e29c87a9d3470e796023f2a8110cfe25c5264aab3a3ab9",
+        "slot": 0
+      },
+      "word": "habitat"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani explicitly identifies Latin inhabitabilis as in- (privative) plus habitabilis, and the exact unable-to-be-inhabited meaning.",
+      "development_only": true,
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:habit:it:prefix:negative:in",
+      "family": "et11:family:habit",
+      "frequency_F": null,
+      "gloss": "uninhabitable",
+      "language": "it",
+      "lexeme": "et11:lexeme:5283",
+      "old_model": "et11:model:23b2d49d3e5070b565c08a841708c96e58a96a5a72ef6b32e6b6dd044c160394",
+      "role": "member",
+      "scope": "et11:membership:5283",
+      "sense": "et11:sense:5283",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "hăbĭtābĭlis",
+            "node": "n20081",
+            "sha256": "bb40f4b861df4476b808a360c5add5ab5a5e675b8f6e27a579705df1bed3f07d"
+          },
+          {
+            "head": "hăbĭto",
+            "node": "n20088",
+            "sha256": "fab6ca85f9b3db9a71be06352fca1b25cef5c7f2faae821f623bd84d897a1c47"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 277162,
+        "native_edition_sha256": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+        "native_gloss": "uninhabitable",
+        "publisher": "https://www.treccani.it/vocabolario/inabitabile/",
+        "publishers": [
+          "https://www.treccani.it/vocabolario/inabitabile/"
+        ],
+        "raw_sha256": "8577f813827e665d61fc42079788850d6a50de920e5a9eb390b0eab8564b9a8a",
+        "slot": 0
+      },
+      "word": "inabitabile"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani identifies acquisire as a back-formation from acquisito, the Latin participle acquisitus of acquirere, not a new suffix derivation. Lewis–Short explicitly gives ac-quiro from quaero: assimilated ad- is the first historical formative.",
+      "development_only": true,
+      "documented_first_component": "ad-",
+      "documented_model": "stage643:model:quis:it:prefix:direction:ad",
+      "family": "et11:family:quis",
+      "frequency_F": null,
+      "gloss": "Acquérir, obtenir, gagner.",
+      "language": "it",
+      "lexeme": "et11:lexeme:9746",
+      "old_model": "et11:model:73920aa9979306b69d7b8abf6853cdf1165009b2f31a4be4689c034d85110517",
+      "role": "representative",
+      "scope": "et11:membership:9746",
+      "sense": "et11:sense:9746",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "ac-quīro",
+            "node": "n554",
+            "sha256": "3a221424d21d9f9e5af3fbe32f06f43b191b902d8e8287989c88157ca907b8a7"
+          },
+          {
+            "head": "quaero",
+            "node": "n39941",
+            "sha256": "895ba9bad4260507efeca01fb2707d873fc274fdfa2bbd54e4560c3c217cba99"
+          }
+        ],
+        "identity_bridge": "The archive’s French list labels the exact general acquire / obtain reading; both the frozen recipient sense and Treccani’s acquire rights or knowledge support that specific sense.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 143213,
+        "native_edition_sha256": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+        "native_gloss": "to acquire",
+        "publisher": "https://www.treccani.it/vocabolario/acquisire/",
+        "publishers": [
+          "https://www.treccani.it/vocabolario/acquisire/",
+          "https://www.treccani.it/vocabolario/acquisito/",
+          "https://www.treccani.it/vocabolario/acquistare/"
+        ],
+        "raw_sha256": "1192093a3e4ba4a38dfc4655b32a0c017dc46e2bda292c1239dd193ca16a86dc",
+        "slot": 0
+      },
+      "word": "acquisire"
+    }
+  ],
+  "review_case_file_sha256": "ca2cf117e4e7f4368756c8cd07e24ad66cc940b176b2da87bff0a9d87a00748d"
+}

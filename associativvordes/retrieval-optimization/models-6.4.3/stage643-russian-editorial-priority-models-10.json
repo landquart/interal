@@ -1,0 +1,61 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "f8b0e35da7cfb608ec683104bf70a4d31b4a03aee76969f99cf25b6646a944c5",
+  "bindings": 1,
+  "cohort_metadata": {
+    "source_version": "Wave10 RU single comparison-priority polygraphic format"
+  },
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "e3334c12efe00500a8d69bd18d5734325d42e046",
+  "membership_changed": false,
+  "production_changed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "У Кузнецова немецкое Format и точное значение размера печатного издания; в Duden именно книжный размер, из лат. formatum, субстантивированного причастия formare. В Lewis–Short formo явно производно от forma. Поэтому ранняя ступень этой русско-немецкой линии — латинский производный глагол, до поздней субстантивации participium; французский формат не используется как доказательство.",
+      "development_only": true,
+      "documented_first_component": "-a-:latin_denominative_verb",
+      "documented_model": "stage643:model:form:ru:latin-pivot:formare",
+      "family": "et11:family:form",
+      "frequency_F": null,
+      "gloss": "полигр. размер книги или другого печатного издания, листа, карточки и т. п.",
+      "language": "ru",
+      "lexeme": "et11:lexeme:4477",
+      "old_model": "et11:model:94e1c26e5871e06a847be8cff3768581a1eb9c8cd9aaa3181d92fff3dfcf1eaf",
+      "role": "representative",
+      "scope": "et11:membership:4477",
+      "sense": "et11:sense:4477",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "forma",
+            "node": "n18566",
+            "sha256": "6de3cdc8c6263e91368974a66467a63c7e9724dd23de9ab0496d509f96d9fa47"
+          },
+          {
+            "head": "formo",
+            "node": "n18596",
+            "sha256": "de2da86394dbbaadff7b7ae294422692032ba0698bead6d2ca3dbb5aa9df4cb6"
+          }
+        ],
+        "identity_bridge": "У Кузнецова немецкое Format и точное значение размера печатного издания; в Duden именно книжный размер, из лат. formatum, субстантивированного причастия formare. В Lewis–Short formo явно производно от forma. Поэтому ранняя ступень этой русско-немецкой линии — латинский производный глагол, до поздней субстантивации participium; французский формат не используется как доказательство.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 15813,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "size, format",
+        "publisher": "https://terminy.info/russian-language/explanatory-dictionary-kuznecova/format",
+        "publishers": [
+          "https://terminy.info/russian-language/explanatory-dictionary-kuznecova/format",
+          "https://www.duden.de/rechtschreibung/Format"
+        ],
+        "raw_sha256": "e11559934a7580c273a61b9e9ccac4bba51325a26f992915a42b7b150b3c9928",
+        "slot": 0
+      },
+      "word": "формат"
+    }
+  ],
+  "review_case_file_sha256": "34b550a4058b845e288395283f7e91d7cdadfd1f436c418f4a949d18742b7b10"
+}

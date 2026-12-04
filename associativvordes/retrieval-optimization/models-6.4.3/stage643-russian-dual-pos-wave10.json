@@ -1,0 +1,417 @@
+{
+  "applied_to_experimental_registry": false,
+  "global_representative_certified": false,
+  "held": {
+    "конверсия": "Multiple specialist senses not isolated by noun POS.",
+    "лаборатория": "Distinct figurative domain apart from facility/organization.",
+    "рецессия": "Economics and dentistry distinct; no frequency transfer."
+  },
+  "model_packet_pins": {
+    "stage643-russian-editorial-branches-reviewed-models-04.json": "7850bc3de8762d7b5483b3c626322fa05b86d88ab658ecdc95b4d0bf958d0a41",
+    "stage643-russian-editorial-followup-models-08.json": "1f21e9d999b68a8f09eb59c02a3efe21a6f6f08769f0825189ac902e2e7e8a24",
+    "stage643-russian-editorial-followup-models-09.json": "52baf1cc8c6f996e98ada1817e94cc9cbc61e7e13614e46d872e54ad62e4e349",
+    "stage643-russian-editorial-reviewed-models-06.json": "8f78f43392aa837607ee1a28c200b75ca6caf2e281e4ea8172ee3d0ab546fdb2",
+    "stage643-russian-editorial-reviewed-models-08.json": "6be8f88614adcc17be176ea5d84c61fcc21f8218d196ee8cbf3c04a510577e96"
+  },
+  "original_archive_replayed": true,
+  "pending_sha256": "f8b0e35da7cfb608ec683104bf70a4d31b4a03aee76969f99cf25b6646a944c5",
+  "production_changed": false,
+  "rows": [
+    {
+      "F": [
+        5.346550863080755,
+        5.823027057094981
+      ],
+      "family": "et11:family:quis",
+      "first_component": "re-",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "ru",
+      "lexeme": "et11:lexeme:9757",
+      "lexical_head": {
+        "edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "line": 236651,
+        "pos": "noun",
+        "raw_sha256": "9c37c2c1e745c09af1e129354f6abbbad0d8165c5cce17c72d09d3ef534d5c73",
+        "slot": 0
+      },
+      "lexical_publisher": "https://lexicography.online/explanatory/kuznetsov/р/реквизиция",
+      "model": "stage643:model:quis:ru:prefix:back:re",
+      "scope": "et11:membership:9757",
+      "sense": "et11:sense:9757",
+      "spelling_frequency_observations": [
+        {
+          "ipm": [
+            0,
+            0.084999
+          ],
+          "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"
+        },
+        {
+          "ipm": [
+            0.622652,
+            0.622652
+          ],
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json"
+        },
+        {
+          "ipm": [
+            0.539317,
+            0.539317
+          ],
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+        }
+      ],
+      "typed_corpus_counts": [
+        {
+          "POS_tag": "s",
+          "denominator": 64241339,
+          "exact_IPM": "0.622652",
+          "original_loci": [
+            [
+              51069,
+              "s",
+              40
+            ]
+          ],
+          "rank": "45269",
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+          "source_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827"
+        },
+        {
+          "POS_tag": "n",
+          "denominator": 1464816263,
+          "exact_IPM": "0.539317",
+          "original_loci": [
+            [
+              59785,
+              "n",
+              790
+            ]
+          ],
+          "rank": "52184",
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+          "source_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6"
+        }
+      ],
+      "word": "реквизиция",
+      "working_only": true
+    },
+    {
+      "F": [
+        11.27817182194145,
+        11.316233816411787
+      ],
+      "family": "et11:family:cresc",
+      "first_component": "con-",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "ru",
+      "lexeme": "et11:lexeme:3250",
+      "lexical_head": {
+        "edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "line": 353902,
+        "pos": "noun",
+        "raw_sha256": "3981bf1b8b8c8a8a80448c265eae3954c4d7ac210d9d691e3634db4bb4201b48",
+        "slot": 0
+      },
+      "lexical_publisher": "https://lexicography.online/explanatory/kuznetsov/к/конкретизация",
+      "model": "stage643:model:cresc:ru:prefix:together:con",
+      "scope": "et11:membership:3250",
+      "sense": "et11:sense:3250",
+      "spelling_frequency_observations": [
+        {
+          "ipm": [
+            0,
+            0.006538
+          ],
+          "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"
+        },
+        {
+          "ipm": [
+            2.039185,
+            2.039185
+          ],
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json"
+        },
+        {
+          "ipm": [
+            1.269101,
+            1.269101
+          ],
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+        }
+      ],
+      "typed_corpus_counts": [
+        {
+          "POS_tag": "s",
+          "denominator": 64241339,
+          "exact_IPM": "2.039185",
+          "original_loci": [
+            [
+              24785,
+              "s",
+              131
+            ]
+          ],
+          "rank": "25750",
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+          "source_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827"
+        },
+        {
+          "POS_tag": "n",
+          "denominator": 1464816263,
+          "exact_IPM": "1.269101",
+          "original_loci": [
+            [
+              35003,
+              "n",
+              1859
+            ]
+          ],
+          "rank": "32263",
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+          "source_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6"
+        }
+      ],
+      "word": "конкретизация",
+      "working_only": true
+    },
+    {
+      "F": [
+        15.234190671624972,
+        16.499611925329294
+      ],
+      "family": "et11:family:pat",
+      "first_component": "-ivus",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "ru",
+      "lexeme": "et11:lexeme:8632",
+      "lexical_head": {
+        "edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "line": 30648,
+        "pos": "noun",
+        "raw_sha256": "2636fe49a46c40489ced6cb47984bd11fa461dd3dee3c0c090470a298d06980c",
+        "slot": 0
+      },
+      "lexical_publisher": "https://lexicography.online/explanatory/kuznetsov/п/пассивность",
+      "model": "stage643:model:pat:ru:latin-pivot:passivus",
+      "scope": "et11:membership:8632",
+      "sense": "et11:sense:8632",
+      "spelling_frequency_observations": [
+        {
+          "ipm": [
+            0,
+            0.241918
+          ],
+          "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"
+        },
+        {
+          "ipm": [
+            2.910898,
+            2.910898
+          ],
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json"
+        },
+        {
+          "ipm": [
+            2.4713,
+            2.4713
+          ],
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+        }
+      ],
+      "typed_corpus_counts": [
+        {
+          "POS_tag": "s",
+          "denominator": 64241339,
+          "exact_IPM": "2.910898",
+          "original_loci": [
+            [
+              20548,
+              "s",
+              187
+            ]
+          ],
+          "rank": "20784",
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+          "source_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827"
+        },
+        {
+          "POS_tag": "n",
+          "denominator": 1464816263,
+          "exact_IPM": "2.471300",
+          "original_loci": [
+            [
+              23297,
+              "n",
+              3620
+            ]
+          ],
+          "rank": "21676",
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+          "source_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6"
+        }
+      ],
+      "word": "пассивность",
+      "working_only": true
+    },
+    {
+      "F": [
+        46.596576590655175,
+        73.9535742996301
+      ],
+      "family": "et11:family:pat",
+      "first_component": "-nt-:lexicalized_participle",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "ru",
+      "lexeme": "et11:lexeme:8633",
+      "lexical_head": {
+        "edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "line": 11651,
+        "pos": "noun",
+        "raw_sha256": "e9072745217eea0104ff46055147fee926ce0ae58f1050767654e9dd88329d28",
+        "slot": 0
+      },
+      "lexical_publisher": "https://lexicography.online/explanatory/kuznetsov/п/пациент",
+      "model": "stage643:model:pat:ru:latin-pivot:patiens",
+      "scope": "et11:membership:8633",
+      "sense": "et11:sense:8633",
+      "spelling_frequency_observations": [
+        {
+          "ipm": [
+            0,
+            107.189257
+          ],
+          "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"
+        },
+        {
+          "ipm": [
+            45.469164,
+            45.469164
+          ],
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json"
+        },
+        {
+          "ipm": [
+            61.750407,
+            61.750407
+          ],
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+        }
+      ],
+      "typed_corpus_counts": [
+        {
+          "POS_tag": "s",
+          "denominator": 64241339,
+          "exact_IPM": "45.469164",
+          "original_loci": [
+            [
+              3157,
+              "s",
+              2921
+            ]
+          ],
+          "rank": "2724",
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+          "source_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827"
+        },
+        {
+          "POS_tag": "n",
+          "denominator": 1464816263,
+          "exact_IPM": "61.750407",
+          "original_loci": [
+            [
+              2390,
+              "n",
+              90453
+            ]
+          ],
+          "rank": "2118",
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+          "source_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6"
+        }
+      ],
+      "word": "пациент",
+      "working_only": true
+    },
+    {
+      "F": [
+        18.42391094924229,
+        20.980653507918955
+      ],
+      "family": "et11:family:form",
+      "first_component": "trans-",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "ru",
+      "lexeme": "et11:lexeme:4487",
+      "lexical_head": {
+        "edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "line": 230586,
+        "pos": "verb",
+        "raw_sha256": "f14808859ac5e2ae2afc86dc3116d00b9e5347833d3cf200c48a6040a8ec6d9e",
+        "slot": 0
+      },
+      "lexical_publisher": "https://lexicography.online/explanatory/kuznetsov/т/трансформировать",
+      "model": "stage643:model:form:ru:prefix:across:trans",
+      "scope": "et11:membership:4487",
+      "sense": "et11:sense:4487",
+      "spelling_frequency_observations": [
+        {
+          "ipm": [
+            0,
+            0.549215
+          ],
+          "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"
+        },
+        {
+          "ipm": [
+            4.171769,
+            4.171769
+          ],
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json"
+        },
+        {
+          "ipm": [
+            3.532184,
+            3.532184
+          ],
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+        }
+      ],
+      "typed_corpus_counts": [
+        {
+          "POS_tag": "v",
+          "denominator": 64241339,
+          "exact_IPM": "4.171769",
+          "original_loci": [
+            [
+              16239,
+              "v",
+              268
+            ]
+          ],
+          "rank": "16525",
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+          "source_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827"
+        },
+        {
+          "POS_tag": "v",
+          "denominator": 1464816263,
+          "exact_IPM": "3.532184",
+          "original_loci": [
+            [
+              18234,
+              "v",
+              5174
+            ]
+          ],
+          "rank": "17305",
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+          "source_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6"
+        }
+      ],
+      "word": "трансформировать",
+      "working_only": true
+    }
+  ],
+  "source_lock_sha256": "d1a0777c5318b35992b60413cf43de203e3f1b7b709b1f3d5e7c5ca769cdee79"
+}

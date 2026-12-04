@@ -1,0 +1,180 @@
+{
+  "applied_to_experimental_registry": false,
+  "frequency_receipt_pin": "67b3369269298c00f3e039c98f2113e61745b619a906412b116a85f8a56e52bc",
+  "global_representative_certified": false,
+  "model_packet_pins": {
+    "stage643-esit-wave07-followup-models.json": "d0e4f284f6cea6bc5c35d3218964a981c28a39d4286647c679d408d907d030cc",
+    "stage643-esit-wave09-editorial-models.json": "ffdef7e8973c1129c564db514e83db33c69306c66f52e82715663d7173ffa8ff",
+    "stage643-esit-wave09-followup-models.json": "5b6886605084a3568cdc81b0bcba6158663ac5610fd6d666bf6021efcf08b398"
+  },
+  "original_sha256": "16203075050080abd4e5eabe35db5723bc74563707ea62244e48d94ba17d38cb",
+  "production_changed": false,
+  "raw_original_replayed": false,
+  "rows": [
+    {
+      "F": [
+        4.996112491477257,
+        49.66177301028898
+      ],
+      "editorial_reading_review": "DLE one noun for action or result of acclamation, matching both frozen editions.",
+      "family": "et11:family:clam",
+      "first_component": "ad-",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "es",
+      "lexeme": "et11:lexeme:2753",
+      "lexical_head": {
+        "edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "line": 263197,
+        "pos": "noun",
+        "raw_sha256": "65c83313d4a961108809b56474cc0ce215c6095de0c4bf2f0f82336c4f9de921"
+      },
+      "model": "stage643:model:clam:es:prefix:direction:ad",
+      "native_lexical_head": {
+        "edition_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+        "line": 140854,
+        "pos": "noun",
+        "raw_sha256": "7de293e359046e96cbf43a5a442608238f5f1281b41988ecd1b80163bf1fbe98"
+      },
+      "original_loci": [
+        [
+          6252,
+          "N",
+          174,
+          "0.945097",
+          "18985"
+        ]
+      ],
+      "primary_editorial_head": "https://dle.rae.es/aclamación",
+      "scope": "et11:membership:2753",
+      "sense": "et11:sense:2753",
+      "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "typed_corpus_ipm": "0.945097",
+      "word": "aclamación",
+      "working_only": true
+    },
+    {
+      "F": [
+        25.521807833083304,
+        38.811343898987346
+      ],
+      "editorial_reading_review": "DLE one noun for the purpose for which something is done, matching both frozen editions.",
+      "family": "et11:family:fin",
+      "first_component": "-alis",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "es",
+      "lexeme": "et11:lexeme:4252",
+      "lexical_head": {
+        "edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "line": 11724,
+        "pos": "noun",
+        "raw_sha256": "f4a668ef182b14175ccad1ff5e5f72bb07f200d79545dfe68c2961b8bdda2c89"
+      },
+      "model": "stage643:model:fin:es:latin-pivot:finalis",
+      "native_lexical_head": {
+        "edition_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+        "line": 85155,
+        "pos": "noun",
+        "raw_sha256": "81a1f830f523c2dd0748babdc52f79882fbae533b60e3e52546df659105932ca"
+      },
+      "original_loci": [
+        [
+          264524,
+          "N",
+          5325,
+          "28.923217",
+          "2980"
+        ]
+      ],
+      "primary_editorial_head": "https://dle.rae.es/finalidad",
+      "scope": "et11:membership:4252",
+      "sense": "et11:sense:4252",
+      "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "typed_corpus_ipm": "28.923217",
+      "word": "finalidad",
+      "working_only": true
+    },
+    {
+      "F": [
+        0.0811350425165899,
+        14.39513657109472
+      ],
+      "editorial_reading_review": "DLE one verb to free an enslaved person, agreeing with both frozen editions and the aligned Russian archive gloss.",
+      "family": "et11:family:manu",
+      "first_component": "manu-:lexical_compound",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "es",
+      "lexeme": "et11:lexeme:91",
+      "lexical_head": {
+        "edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "line": 504331,
+        "pos": "verb",
+        "raw_sha256": "c79870f852ce0c15328ae81fa4bcbde02031c0e7c54f0a525b5010dfd7bb8f95"
+      },
+      "model": "stage643:model:manu:es:latin-pivot:manumitto",
+      "native_lexical_head": {
+        "edition_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+        "line": 843790,
+        "pos": "verb",
+        "raw_sha256": "66cadb4861454cafa4ea99b7f85dc945beed5550f91d05b184f26ba3703c5025"
+      },
+      "original_loci": [
+        [
+          361766,
+          "V",
+          2,
+          "0.010863",
+          "80559"
+        ]
+      ],
+      "primary_editorial_head": "https://dle.rae.es/manumitir",
+      "scope": "et11:membership:91",
+      "sense": "et11:sense:91",
+      "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "typed_corpus_ipm": "0.010863",
+      "word": "manumitir",
+      "working_only": true
+    },
+    {
+      "F": [
+        0.3971903691418429,
+        14.798637193678045
+      ],
+      "editorial_reading_review": "DLE one noun for that act of freeing, agreeing with both frozen editions and the aligned Russian archive gloss.",
+      "family": "et11:family:manu",
+      "first_component": "manu-:lexical_compound",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "es",
+      "lexeme": "et11:lexeme:92",
+      "lexical_head": {
+        "edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "line": 553861,
+        "pos": "noun",
+        "raw_sha256": "58a62af710c2d17b701473d2194fd519e5aa8db127b9023882ae86d1bd378dce"
+      },
+      "model": "stage643:model:manu:es:latin-pivot:manumitto",
+      "native_lexical_head": {
+        "edition_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+        "line": 1007987,
+        "pos": "noun",
+        "raw_sha256": "f003a7efa5946804860e03bb610199386d8c49fbf455a66bf1a2b2abe0fb2811"
+      },
+      "original_loci": [
+        [
+          361758,
+          "N",
+          10,
+          "0.054316",
+          "51276"
+        ]
+      ],
+      "primary_editorial_head": "https://dle.rae.es/manumisión",
+      "scope": "et11:membership:92",
+      "sense": "et11:sense:92",
+      "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "typed_corpus_ipm": "0.054316",
+      "word": "manumisión",
+      "working_only": true
+    }
+  ],
+  "source_url": "https://www.rae.es/corpes/assets/rae/files/corpes/diccionario_frecuencias_corpes_alfa.tsv"
+}

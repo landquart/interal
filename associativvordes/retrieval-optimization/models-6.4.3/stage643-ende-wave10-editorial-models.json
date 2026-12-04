@@ -1,0 +1,357 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "f8b0e35da7cfb608ec683104bf70a4d31b4a03aee76969f99cf25b6646a944c5",
+  "bindings": 8,
+  "cohort_metadata": {
+    "lane": "Wave10 EN/DE first models",
+    "scope": "exact development archival readings only"
+  },
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "e3334c12efe00500a8d69bd18d5734325d42e046",
+  "membership_changed": false,
+  "production_changed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Duden lists the physical oscillation sense separately and supplies resonantia from resonare. Lewis–Short identifies re- plus sono as first formative, not the later nominal ending.",
+      "development_only": true,
+      "documented_first_component": "re-",
+      "documented_model": "stage643:model:son:de:prefix:back:re",
+      "family": "et11:family:son",
+      "frequency_F": null,
+      "gloss": "резонанс системы",
+      "language": "de",
+      "lexeme": "et11:lexeme:10908",
+      "old_model": "et11:model:781b82a16c32f9d013b6c87c70d6c4932ae63d926698333e372e64e5858a2a90",
+      "role": "representative",
+      "scope": "et11:membership:10908",
+      "sense": "et11:sense:10908",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "rĕ-sŏno",
+            "node": "n41363",
+            "sha256": "191249338d7e027f53f6c47f12ade32d36cbffeac1a1e1257529fc4c3cd23b7e"
+          }
+        ],
+        "identity_bridge": "The frozen recipient and separately enumerated editorial reading denote the same specific archived sense, expressed in the archive in Russian.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 60016,
+        "native_edition_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+        "native_gloss": "Schwingen eines Systems durch Anregung von außen",
+        "publisher": "https://www.duden.de/rechtschreibung/Resonanz",
+        "publishers": [
+          "https://www.duden.de/rechtschreibung/Resonanz"
+        ],
+        "raw_sha256": "4a2eb89363cdd1d31ce672c96c805f09e979aceebe5a2713105494eaafdae505",
+        "slot": 0
+      },
+      "word": "Resonanz"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The institutional dining hall noun descends via French from refectorium, itself referred to Latin reficere. Lewis–Short explicitly separates re- plus facio at the first formative, before the dining-place noun.",
+      "development_only": true,
+      "documented_first_component": "re-",
+      "documented_model": "stage643:model:fac:en:prefix:back:re",
+      "family": "et11:family:fac",
+      "frequency_F": null,
+      "gloss": "A dining hall, especially in an institution such as a college or monastery.",
+      "language": "en",
+      "lexeme": "et11:lexeme:1155",
+      "old_model": "et11:model:eed4638995f6be655df3684d044c38e61fed879d4982d2c57db6f6a71f2bd3ba",
+      "role": "representative",
+      "scope": "et11:membership:1155",
+      "sense": "et11:sense:1155",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "rĕ-fĭcĭo",
+            "node": "n40798",
+            "sha256": "347746fd15d1d84268fe57742df3f0ba9424bc5a199fde8c0f202a75203adab8"
+          },
+          {
+            "head": "făcĭo",
+            "node": "n17516",
+            "sha256": "6db26af5419de4e188a2720bb681eb9d212b83099deab88a03f80b65bf35b595"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 45964,
+        "native_edition_sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        "native_gloss": "A dining hall, especially in an institution such as a college or monastery.",
+        "publisher": "https://www.merriam-webster.com/dictionary/refectory",
+        "publishers": [
+          "https://www.merriam-webster.com/dictionary/refectory"
+        ],
+        "raw_sha256": "5abff42a1fadfcd85aabe3228ee3353b5cc96b9872595b800693110e6ce5fb66",
+        "slot": 0
+      },
+      "word": "refectory"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Duden derives the attested proof-of-correctness noun from verificatio and verificare, explicitly verus plus facere. This preserves the first compound already used for the corresponding FAC model.",
+      "development_only": true,
+      "documented_first_component": "veri-:lexical_compound",
+      "documented_model": "stage643:model:fac:de:latin-pivot:verifico",
+      "family": "et11:family:fac",
+      "frequency_F": null,
+      "gloss": "Nachweis der Richtigkeit einer Vermutung, Behauptung oder eines Umstandes",
+      "language": "de",
+      "lexeme": "et11:lexeme:1236",
+      "old_model": "et11:model:6529e58843c1a1941e7ab58144961603c7532a8ab99df9696def295430100cea",
+      "role": "representative",
+      "scope": "et11:membership:1236",
+      "sense": "et11:sense:1236",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "făcĭo",
+            "node": "n17516",
+            "sha256": "6db26af5419de4e188a2720bb681eb9d212b83099deab88a03f80b65bf35b595"
+          },
+          {
+            "head": "vērus",
+            "node": "n50667",
+            "sha256": "e317fecb260005fc2cb20f04a7bab3ad16f070917d0fdd3d5faeb868ab2ee12f"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 127848,
+        "native_edition_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+        "native_gloss": "Nachweis der Richtigkeit einer Vermutung, Behauptung oder eines Umstandes",
+        "publisher": "https://www.duden.de/rechtschreibung/Verifikation",
+        "publishers": [
+          "https://www.duden.de/rechtschreibung/Verifikation",
+          "https://www.duden.de/rechtschreibung/verifizieren"
+        ],
+        "raw_sha256": "a264d2af4bf9ccbbfc8c7d884d03a82bea06b41c83bfe0053691028382770625",
+        "slot": 0
+      },
+      "word": "Verifikation"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The same literal emancipation verb is attested through Anglo-French from Latin manus plus mittere; the first branch is the identified manus-containing compound manumitto.",
+      "development_only": true,
+      "documented_first_component": "manu-:lexical_compound",
+      "documented_model": "stage643:model:manu:en:latin-pivot:manumitto",
+      "family": "et11:family:manu",
+      "frequency_F": null,
+      "gloss": "освобождать раба, отпускать на волю",
+      "language": "en",
+      "lexeme": "et11:lexeme:23",
+      "old_model": "et11:model:06d706aad9901a18b27a6eac790523bf9626b6e84028262a2de9db8031518563",
+      "role": "member",
+      "scope": "et11:membership:23",
+      "sense": "et11:sense:23",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "mănūmitto",
+            "node": "n27973",
+            "sha256": "b94eb7ff6310a8b353ff969315255c7a463952f2440dab53adfb8893bdeb32fa"
+          }
+        ],
+        "identity_bridge": "The frozen recipient and separately enumerated editorial reading denote the same specific archived sense, expressed in the archive in Russian.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 95904,
+        "native_edition_sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        "native_gloss": "To release (someone) from slavery; to free.",
+        "publisher": "https://www.merriam-webster.com/dictionary/manumit",
+        "publishers": [
+          "https://www.merriam-webster.com/dictionary/manumit"
+        ],
+        "raw_sha256": "da6392a04a941dac51786ab4006b5607c614ce6d0c27bfd0af64d8e800acc996",
+        "slot": 0
+      },
+      "word": "manumit"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The confer-dignity verb came through French from Late Latin dignificare, formed from dignus with the factitive constituent derived from facere.",
+      "development_only": true,
+      "documented_first_component": "-ficare:factitive",
+      "documented_model": "stage643:model:dign:en:latin-pivot:dignifico",
+      "family": "et11:family:dign",
+      "frequency_F": null,
+      "gloss": "To invest with dignity or honour.",
+      "language": "en",
+      "lexeme": "et11:lexeme:3766",
+      "old_model": "et11:model:f34528c642bdb7127a216198270584653b0f253b8acf74eedbc7c8ea1a2f642a",
+      "role": "representative",
+      "scope": "et11:membership:3766",
+      "sense": "et11:sense:3766",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "dignus",
+            "node": "n13937",
+            "sha256": "e3e6b6d94f453512407e7d34509e66a07c25596187ae6418696acb54b6ee0a05"
+          },
+          {
+            "head": "făcĭo",
+            "node": "n17516",
+            "sha256": "6db26af5419de4e188a2720bb681eb9d212b83099deab88a03f80b65bf35b595"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 61627,
+        "native_edition_sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        "native_gloss": "To invest with dignity or honour.",
+        "publisher": "https://www.merriam-webster.com/dictionary/dignify",
+        "publishers": [
+          "https://www.merriam-webster.com/dictionary/dignify"
+        ],
+        "raw_sha256": "8767bfc6dfec6abfdb3192999c589213dee51f4491166c11314c95203cee6bef",
+        "slot": 0
+      },
+      "word": "dignify"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The publisher registers the adjective expressing dignity separately and links dignified morphologically to dignify. The parent verb continues the Late Latin dignificare factitive; the English participial adjective is later.",
+      "development_only": true,
+      "documented_first_component": "-ficare:factitive",
+      "documented_model": "stage643:model:dign:en:latin-pivot:dignifico",
+      "family": "et11:family:dign",
+      "frequency_F": null,
+      "gloss": "Having an attitude or bearing that connotes respectability and poise.",
+      "language": "en",
+      "lexeme": "et11:lexeme:3767",
+      "old_model": "et11:model:f34528c642bdb7127a216198270584653b0f253b8acf74eedbc7c8ea1a2f642a",
+      "role": "member",
+      "scope": "et11:membership:3767",
+      "sense": "et11:sense:3767",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "dignus",
+            "node": "n13937",
+            "sha256": "e3e6b6d94f453512407e7d34509e66a07c25596187ae6418696acb54b6ee0a05"
+          },
+          {
+            "head": "făcĭo",
+            "node": "n17516",
+            "sha256": "6db26af5419de4e188a2720bb681eb9d212b83099deab88a03f80b65bf35b595"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 76556,
+        "native_edition_sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        "native_gloss": "Having an attitude or bearing that connotes respectability and poise.",
+        "publisher": "https://www.merriam-webster.com/dictionary/dignified",
+        "publishers": [
+          "https://www.merriam-webster.com/dictionary/dignified",
+          "https://www.merriam-webster.com/dictionary/dignify"
+        ],
+        "raw_sha256": "83e0c9eb19b3ef7e470fa8c981c501f402ca2079c3c1a56a6874af8f0398f69c",
+        "slot": 0
+      },
+      "word": "dignified"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "For the act of freeing from slavery, the publisher traces manumissio to manumittere; the same first manuscript-attested compound precedes the action noun suffix.",
+      "development_only": true,
+      "documented_first_component": "manu-:lexical_compound",
+      "documented_model": "stage643:model:manu:en:latin-pivot:manumitto",
+      "family": "et11:family:manu",
+      "frequency_F": null,
+      "gloss": "отпущение раба на волю",
+      "language": "en",
+      "lexeme": "et11:lexeme:44",
+      "old_model": "et11:model:06d706aad9901a18b27a6eac790523bf9626b6e84028262a2de9db8031518563",
+      "role": "representative",
+      "scope": "et11:membership:44",
+      "sense": "et11:sense:44",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "mănūmissĭo",
+            "node": "n27970",
+            "sha256": "50fb6efcd5a791e6ebdeccb7d086183da9ef8dcc2fe9c33c521a6fdaafd207bf"
+          },
+          {
+            "head": "mănūmitto",
+            "node": "n27973",
+            "sha256": "b94eb7ff6310a8b353ff969315255c7a463952f2440dab53adfb8893bdeb32fa"
+          }
+        ],
+        "identity_bridge": "The frozen recipient and separately enumerated editorial reading denote the same specific archived sense, expressed in the archive in Russian.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 95907,
+        "native_edition_sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        "native_gloss": "Release from slavery or other legally sanctioned servitude; the giving of freedom.",
+        "publisher": "https://www.merriam-webster.com/dictionary/manumission",
+        "publishers": [
+          "https://www.merriam-webster.com/dictionary/manumission",
+          "https://www.merriam-webster.com/dictionary/manumit"
+        ],
+        "raw_sha256": "e3bcf200b1ca8d79e2c049b4f9f99eeda735a6a8a7819342788785ff76ccf8af",
+        "slot": 0
+      },
+      "word": "manumission"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Writing on the exterior continues superscribere, explicitly from super- and scribere in Merriam–Webster; the first addition is the locative prefix.",
+      "development_only": true,
+      "documented_first_component": "super-",
+      "documented_model": "stage643:model:scrib:en:prefix:over:super",
+      "family": "et11:family:scrib",
+      "frequency_F": null,
+      "gloss": "to write on the exterior of, the surface of, or above.",
+      "language": "en",
+      "lexeme": "et11:lexeme:482",
+      "old_model": "et11:model:9b4838bee34d02f892f7798ac3038ffeff0e56e55c1ff0446ce0e89a98361d2b",
+      "role": "representative",
+      "scope": "et11:membership:482",
+      "sense": "et11:sense:482",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "sŭper-scrībo",
+            "node": "n46856",
+            "sha256": "be711a0d528f78eb5a0ed559418e1efb47c71d57268979259aacfc2bc15f9a1b"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 133091,
+        "native_edition_sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        "native_gloss": "to write on the exterior of, the surface of, or above.",
+        "publisher": "https://www.merriam-webster.com/dictionary/superscribe",
+        "publishers": [
+          "https://www.merriam-webster.com/dictionary/superscribe"
+        ],
+        "raw_sha256": "15524086e714cd4fabe23502b28a03923eed15f94a09f49d537223837d87f590",
+        "slot": 0
+      },
+      "word": "superscribe"
+    }
+  ],
+  "review_case_file_sha256": "08774fcf217a67f90176b210aae0d88475584167d1345caa96aba27665c3f9f3"
+}

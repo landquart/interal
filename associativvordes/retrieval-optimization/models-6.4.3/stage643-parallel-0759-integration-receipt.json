@@ -1,0 +1,80 @@
+{
+  "additional_closed_captured_frontier_models": [],
+  "applied_artifact_sha256": {
+    "stage643-corpes-es-wave10.json": "08988c40dea1c4f6c980920140bf23520433c5c7f53a5b8170e30cb4df43a387",
+    "stage643-ende-wave10-editorial-models.json": "aa09632c680aae09350e570aa497c06ad77bc27df3a7bda992e741cdfaa92559",
+    "stage643-ende-wave10-followup-models.json": "1ab822341908f0350ed0e89e205ed8a587db4ef2cb067028b6cb5c9789358443",
+    "stage643-esit-wave10-editorial-models.json": "d7b32a1c686d9b7d881a49e25646c7835ca65864fa7cceaa73194110ad350d1a",
+    "stage643-esit-wave10-followup-models.json": "629417d718fd1768ef2cd64b93819436d1e67ec682d00dd51d75255568a63807",
+    "stage643-french-wave10-editorial-models.json": "8468588985ee5c03c3f907c42a33221209baf64e62a543698f39d1cfc08df3d7",
+    "stage643-french-wave10-followup-models.json": "c09dddc2353eefac5086344c59c3eec509bc8aa62b045988d0cb18eefdf78ae5",
+    "stage643-lexique-wave10.json": "d040995b36935310fe387699cecec3e893c76c8fe4714b5d7c351c828aeb8f35",
+    "stage643-russian-dual-pos-wave10.json": "c6182e59f25ba89cefb374b2d38a28fca018ed83f679f1bd2df7174091bce840",
+    "stage643-russian-editorial-followup-models-10.json": "63821e6b02695bd2202f4976aed5eb859186d6165c934f68601c418d3e4a75e3",
+    "stage643-russian-editorial-priority-models-10.json": "801cb6f4c3ca7d31bfa1e11911a701f73900c6cf6d882f84483679f6dbcebccd",
+    "stage643-russian-editorial-reviewed-models-10.json": "9ab290b00db50606f2be55b5310d33927550daf378fdc9317324db328796d5c0"
+  },
+  "archived_group_blockers_uncompressed_sha256": "3a87d999cb8a858559eb7e2d963e3dd68b6b8ac198c90a06b259d67d430a4dcc",
+  "base_snapshot_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+  "bound_models_after": 1641,
+  "bound_models_before": 1587,
+  "certified_representatives": 0,
+  "corpus_floors_after": 72,
+  "corpus_floors_before": 62,
+  "documented_scopes_after": 2435,
+  "documented_scopes_before": 2349,
+  "first_blockers": {
+    "all_archival_admitted_scopes_documented_global_horizon_not_proven": 503,
+    "earliest_model_documentation_needed": 2269,
+    "no_active_archive_member": 7,
+    "no_current_admissibility_proof": 973,
+    "only_retained_scope_excluded_as_derivative_by_owner": 1,
+    "original_lexeme_frequency_unresolved": 609
+  },
+  "new_frequency_proofs_by_language": {
+    "es": 4,
+    "fr": 1,
+    "ru": 5
+  },
+  "new_records_by_language": {
+    "de": 4,
+    "en": 13,
+    "es": 19,
+    "fr": 25,
+    "it": 13,
+    "ru": 12
+  },
+  "newly_reopened_captured_frontier_models": [],
+  "parent": "e3334c12efe00500a8d69bd18d5734325d42e046",
+  "parent_tree": "bb55e4abdc9d63cb89ae550e06182a4b16828e16",
+  "passed_tests": 302,
+  "production_changed": false,
+  "protected_scores_accessed": false,
+  "raw_german_metadata_exact_parity": true,
+  "research_only_additional_artifacts": {
+    "stage643-development-rank-delta-wave10.json": "b4da144d4321acc22f4e75e6d03016c2df1316f993df34029108519a84177920",
+    "stage643-development-scale-rank-replay.json": "ff83b072cc9693f4e136bc6df083ac112494ea40923e81c3d9804e628c512111",
+    "stage643-prompt1-regul-flex-neg-memberships.json": "13ad6beea47c72da38883c3153748bcdebc62a6ef694e22903405036f21fc9e3",
+    "stage643-shared-frequency-intake-wave10-receipt.json": "f573714fdf1a8a4b61d03644f682683c0363951c1679528b3bfe31094a6ce3fd",
+    "stage643-shared-frequency-intake-wave10.jsonl.gz": "ba14b23cb88e0f98804ff127ab9f9d2c9323087b2bc2fb3dbc43c789f5350c9b",
+    "stage643-single-rival-priorities-wave10.json": "aea63b8be865a52eddf5746023d17fafb5854c6411721f870fd2473ae97c6405",
+    "stage643-web-single-heads-wave10.json": "bdcad5300bc0c7a089562401fbd88a90c0254bd341143a251adf17b78756ec04"
+  },
+  "rollback_exact_parity": true,
+  "schema": "stage643-parallel-integration/10",
+  "transitions": [
+    {
+      "count": 41,
+      "source": "earliest_model_documentation_needed",
+      "target": "original_lexeme_frequency_unresolved"
+    },
+    {
+      "count": 3,
+      "source": "original_lexeme_frequency_unresolved",
+      "target": "all_archival_admitted_scopes_documented_global_horizon_not_proven"
+    }
+  ],
+  "working_model_registry_uncompressed_sha256": "3cfc773d467bd40c2b5777a69bfb1b22af37730caba5e65130f5cce68902a3c5",
+  "working_representatives_after": 674,
+  "working_representatives_before": 674
+}

@@ -1,0 +1,80 @@
+{
+  "applied_to_experimental_registry": false,
+  "global_representative_certified": false,
+  "held": {
+    "acclamer": "Académie independently lists appointing with acclamation.",
+    "numérateur": "Exact lemma has no positive books IPM.",
+    "numérologie": "Exact lemma has no positive books IPM.",
+    "salinité": "Technical quantitative value versus generic condition; no allocation without more exact evidence."
+  },
+  "model_packet_pins": {
+    "stage643-french-wave09-followup-models.json": "a075bc11c436361de3be705522d9ec1719a7a6cabdcd3d9be6da2a51daadea37"
+  },
+  "original_sha256": "637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b",
+  "production_changed": false,
+  "raw_original_replayed": true,
+  "rows": [
+    {
+      "F": [
+        0.3951716679438874,
+        11.446100157629559
+      ],
+      "family": "et11:family:port",
+      "first_component": "ex-",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "fr",
+      "lexeme": "et11:lexeme:9279",
+      "lexical_head_review": [
+        {
+          "dictionary_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+          "edition": "supplement",
+          "line": 92457,
+          "pos": "noun",
+          "raw_sha256": "b57b88d777da726ef79e99f25f6d9df471d6343614e4c59152e10a3b1a678ac1",
+          "slots": [
+            [
+              0,
+              [
+                "exporter"
+              ]
+            ]
+          ],
+          "spelling": "exportateur"
+        },
+        {
+          "dictionary_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+          "edition": "native",
+          "line": 290719,
+          "pos": "noun",
+          "raw_sha256": "0cbf7d266ee0a276fa24d61a4f1d94940efbba4c482ed89d87bb71ac16ed0af3",
+          "slots": [
+            [
+              0,
+              [
+                "Celui qui exporte des marchandises en pays étranger."
+              ]
+            ]
+          ],
+          "spelling": "exportateur"
+        }
+      ],
+      "model": "stage643:model:port:fr:prefix:out:ex",
+      "original_loci": [
+        [
+          54098,
+          "NOM",
+          "0.07"
+        ]
+      ],
+      "publisher": "https://usito.usherbrooke.ca/lexies/mots/exportateur",
+      "scope": "et11:membership:9279",
+      "sense": "et11:sense:9279",
+      "source": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+      "source_sha256": "637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b",
+      "typed_corpus_ipm": "0.07",
+      "word": "exportateur",
+      "working_only": true
+    }
+  ],
+  "source_url": "https://openlexicon.fr/datasets-info/Lexique383/README-Lexique.html"
+}
