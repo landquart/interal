@@ -50,3 +50,25 @@ class HistoricalIntegration(unittest.TestCase):
     previous=list(map(json.loads,b.splitlines())) if name.endswith('.gz') else json.loads(b)['records']
     cache[name]=(hashlib.sha256(b).hexdigest(),{x['scope']:x for x in previous})
    h,index=cache[name];self.assertEqual(h,w['pin']);parent=index[w['scope']];self.assertEqual(parent['documented_model'],w['model']);self.assertEqual(parent['documented_first_component'],w['component']);self.assertEqual(parent['family'],r['family']);self.assertTrue(w['historical_fact_only'] or parent['language']==r['language'])
+ def test_frozen_source_packet(self):
+  pin='eba9c8fe0c49d4da63b8cc4a8f3dae6d3eac6814c108b01ac9cab986b588b23c'
+  raw=gzip.decompress(base64.b64decode((HERE/'stage643-historical-frozen-source-models.json.gz.b64.txt').read_text()));self.assertEqual(hashlib.sha256(raw).hexdigest(),pin);p=json.loads(raw);rows=p['records'];ids={r['scope'] for r in rows}
+  self.assertEqual(len(ids),len(rows));self.assertEqual(len(rows),437);self.assertEqual(ids,APPROVED[pin]);self.assertEqual(p['bindings'],437)
+  for prior_pin in ('b6579a7fb33fdfeba2af1e1d72ab92bfd20539fd771d59d562498fb3090ccbbc','1f5ba6eea1d6a13f34e4be01ebb107ad4e5092759ff308d5e1eac81fbabfe8bb','b72b6be36e6a0b3d298c99314c47670585750d61397859e134f813ba6cb77c50'):self.assertFalse(ids&APPROVED[prior_pin])
+  self.assertEqual(p['original_base_sha256'],'dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1')
+  for k in ('production_changed','membership_changed','frequency_changed','global_representative_certified','applied_to_experimental_registry'):self.assertFalse(p[k])
+  pins={'en':'5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291','de':'3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe','fr':'33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c','es':'206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1','it':'075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80','ru':'98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da'}
+  cache={}
+  for r in rows:
+   self.assertTrue(r['development_only']);self.assertIsNone(r['frequency_F']);self.assertEqual(r['authority'],'exact_confirmed_archive_scope');self.assertEqual(r['base_status'],'derivative_working_only');self.assertNotEqual(r['role'],'base')
+   self.assertTrue(r['documented_model'].startswith('stage643:model:'+r['family'].split(':')[-1]+':'+r['language']+':'));self.assertTrue(r['documented_first_component']);s=r['source'];self.assertTrue(s['owner_final_national_model_unchanged']);self.assertTrue(s['source_edition_approval_not_inferred'])
+   for e in s['target_evidence']:
+    self.assertEqual(e['source_sha256'],pins[e['edition']]);self.assertEqual(e['language'],r['language']);self.assertGreater(e['line'],0);self.assertEqual(len(e['raw_sha256']),64);self.assertIn(__import__('unicodedata').normalize('NFC',r['gloss'].strip()).casefold(),[__import__('unicodedata').normalize('NFC',g.strip()).casefold() for z in e['senses'] for g in z['glosses']]);self.assertTrue(e['etymology'])
+   w=s['historical_witness'];name=w['packet']
+   if name not in cache:
+    f=HERE/name
+    if f.exists():b=f.read_bytes();b=gzip.decompress(b) if name.endswith('.gz') else b
+    else:b=gzip.decompress(base64.b64decode((HERE/(name+'.gz.b64.txt')).read_text()))
+    previous=list(map(json.loads,b.splitlines())) if name.endswith('.gz') else json.loads(b)['records']
+    cache[name]=(hashlib.sha256(b).hexdigest(),{x['scope']:x for x in previous})
+   h,index=cache[name];self.assertEqual(h,w['pin']);parent=index[w['scope']];self.assertEqual(parent['documented_model'],w['model']);self.assertEqual(parent['documented_first_component'],w['component']);self.assertEqual(parent['family'],r['family']);self.assertEqual(r['documented_model'].split(':',4)[-1],w['model'].split(':',4)[-1]);self.assertEqual(r['documented_first_component'],w['component'])
