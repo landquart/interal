@@ -1,0 +1,927 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "e2e68591bb882ab58f93def10f9cab9c9988ae664fcf48052d2341fdfacc82c4",
+  "bindings": 21,
+  "cohort_metadata": {},
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "9f9512e8a3c62bbc836ff5268798a9fd9f7a188b",
+  "membership_changed": false,
+  "production_changed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE identifies salary with Latin salarium and sal; the historical Latin articles identify the prior salarius adjective and the nominal branch. No claim about the use of salt as money.",
+      "development_only": true,
+      "documented_first_component": "salarius_denominative_adjective_from_sal",
+      "documented_model": "stage643:model:sal:es:latin-pivot:salarius",
+      "family": "et11:family:sal",
+      "frequency_F": null,
+      "gloss": "wage, wages, salary",
+      "language": "es",
+      "lexeme": "et11:lexeme:10156",
+      "old_model": "et11:model:5cf68b4d3eaeada470f636ca1cd3bbac6d4d4258ff6f1176062f4fd8f07b604a",
+      "role": "representative",
+      "scope": "et11:membership:10156",
+      "sense": "et11:sense:10156",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "sălārĭus",
+            "node": "n42301",
+            "sha256": "a82a098e529edc5ab90e093ca70c5ac5bdee4f2712e51916d095bf2a4a02fed3"
+          },
+          {
+            "head": "sălārĭum",
+            "node": "n42300",
+            "sha256": "90b76c6d78ffba4fe0cca82d6424883ee5d29b7b8fbbb1def3a1094a0e8857d9"
+          },
+          {
+            "head": "sal",
+            "node": "n42285",
+            "sha256": "0e1c683b0c6952235ad0300280946fdf81e7bb3ddf432cda825522561dfed834"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 127752,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "wage, wages, salary",
+        "publisher": "https://dle.rae.es/salario",
+        "publishers": [
+          "https://dle.rae.es/salario"
+        ],
+        "raw_sha256": "203ac352b38bd7b1dafaa3e29f9665b327cfa572f13366aef3a75032a2a9f8a4",
+        "slot": 0
+      },
+      "word": "salario"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE gives Latin retrospectus from retrospicere with -ivo; the verb's first retro- formation is prior to its participle and the adjective.",
+      "development_only": true,
+      "documented_first_component": "retro-",
+      "documented_model": "stage643:model:spec:es:prefix:back:retro",
+      "family": "et11:family:spec",
+      "frequency_F": null,
+      "gloss": "retrospective",
+      "language": "es",
+      "lexeme": "et11:lexeme:11015",
+      "old_model": "et11:model:a908a685a7e2cac72fc9cfd6776179d5f14c80c0157a185f03a15900ee429544",
+      "role": "representative",
+      "scope": "et11:membership:11015",
+      "sense": "et11:sense:11015",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "rē^trō-spĭcĭo",
+            "node": "n41544",
+            "sha256": "db9df6c93fbc356ca75cac95c80b7b18062fc15dbdac797f561da631c49dd52b"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 328313,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "retrospective",
+        "publisher": "https://dle.rae.es/retrospectivo",
+        "publishers": [
+          "https://dle.rae.es/retrospectivo"
+        ],
+        "raw_sha256": "bdbc1f08cfcc576e8962870bbf0b3d77c92c010ca07df70fdfb3f9507580cceb",
+        "slot": 0
+      },
+      "word": "retrospectivo"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani explicitly gives retro- and the -spectivus branch of verbs from specere with French model. Latin retrospicio corroborates the components, not direct borrowing of the Italian adjective.",
+      "development_only": true,
+      "documented_first_component": "retro-",
+      "documented_model": "stage643:model:spec:it:prefix:back:retro",
+      "family": "et11:family:spec",
+      "frequency_F": null,
+      "gloss": "retrospective",
+      "language": "it",
+      "lexeme": "et11:lexeme:11030",
+      "old_model": "et11:model:a7ce285df9f6009242cd36a66da763234f66f64bf408490a43c3ea04e7e5d4ba",
+      "role": "representative",
+      "scope": "et11:membership:11030",
+      "sense": "et11:sense:11030",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "rē^trō-spĭcĭo",
+            "node": "n41544",
+            "sha256": "db9df6c93fbc356ca75cac95c80b7b18062fc15dbdac797f561da631c49dd52b"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 186994,
+        "native_edition_sha256": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+        "native_gloss": "retrospective",
+        "publisher": "https://www.treccani.it/vocabolario/retrospettivo/",
+        "publishers": [
+          "https://www.treccani.it/vocabolario/retrospettivo/"
+        ],
+        "raw_sha256": "a3744140ef2f69045ff3978bfe1f80724c280ab1ac5397cfb135b6b3261e0057",
+        "slot": 0
+      },
+      "word": "retrospettivo"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE describes the maintenance noun as the action of mantener, whose etymology it gives as Latin manu tenere. The first lexical compound precedes -miento.",
+      "development_only": true,
+      "documented_first_component": "manu-:lexical_compound",
+      "documented_model": "stage643:model:ten:es:latin-pivot:manuteneo",
+      "family": "et11:family:ten",
+      "frequency_F": null,
+      "gloss": "maintenance",
+      "language": "es",
+      "lexeme": "et11:lexeme:11812",
+      "old_model": "et11:model:34e4fd7735fa76b4256be7e4a2ad5767779eb461dcc540890e982e989238a53f",
+      "role": "member",
+      "scope": "et11:membership:11812",
+      "sense": "et11:sense:11812",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "mănus",
+            "node": "n27977",
+            "sha256": "35eed5646221be6d6793d8947a55c74b91b3a01d56e7433154f5924d3e1b73a9"
+          },
+          {
+            "head": "tĕnĕo",
+            "node": "n47770",
+            "sha256": "5c226fd5ac97657f5b04a137883272162d89e8cdb45e0c51ccf9435207baf5a7"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 127964,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "maintenance",
+        "publisher": "https://dle.rae.es/mantenimiento",
+        "publishers": [
+          "https://dle.rae.es/mantenimiento",
+          "https://dle.rae.es/mantener"
+        ],
+        "raw_sha256": "c552728a2c7373035e5c631dc780a5b18d9b1b5532e012678b88ee7d11fbcce4",
+        "slot": 0
+      },
+      "word": "mantenimiento"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani derives the action noun from mantenere and derives that from Latin manu tenere. The noun retains the already documented manu- branch of this model.",
+      "development_only": true,
+      "documented_first_component": "manu-:lexical_compound",
+      "documented_model": "stage643:model:ten:it:latin-pivot:manuteneo",
+      "family": "et11:family:ten",
+      "frequency_F": null,
+      "gloss": "maintenance (all senses)",
+      "language": "it",
+      "lexeme": "et11:lexeme:11830",
+      "old_model": "et11:model:a3593327f2564b9514ee1de3d9bcdb890d152927313434fefbc36e4d9973d271",
+      "role": "member",
+      "scope": "et11:membership:11830",
+      "sense": "et11:sense:11830",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "mănus",
+            "node": "n27977",
+            "sha256": "35eed5646221be6d6793d8947a55c74b91b3a01d56e7433154f5924d3e1b73a9"
+          },
+          {
+            "head": "tĕnĕo",
+            "node": "n47770",
+            "sha256": "5c226fd5ac97657f5b04a137883272162d89e8cdb45e0c51ccf9435207baf5a7"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 61503,
+        "native_edition_sha256": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+        "native_gloss": "maintenance (all senses)",
+        "publisher": "https://www.treccani.it/vocabolario/mantenimento/",
+        "publishers": [
+          "https://www.treccani.it/vocabolario/mantenimento/",
+          "https://www.treccani.it/vocabolario/mantenere/"
+        ],
+        "raw_sha256": "46ebfba42b5cdad09b1499ebc9e14b75f96432c954054d81c5012d9a5166f455",
+        "slot": 0
+      },
+      "word": "mantenimento"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE gives Latin tractio and the action of pulling. Lewis–Short attests traho and tract- independently; no Classical tractio attestation asserted.",
+      "development_only": true,
+      "documented_first_component": "-tio",
+      "documented_model": "stage643:model:trah:es:latin-pivot:tractio",
+      "family": "et11:family:trah",
+      "frequency_F": null,
+      "gloss": "traction",
+      "language": "es",
+      "lexeme": "et11:lexeme:12182",
+      "old_model": "et11:model:cd838eb6ccf9f24ae5ccaa0c25ad07f8eb3181ba5ee7c86b6ea869f1bcb132ac",
+      "role": "representative",
+      "scope": "et11:membership:12182",
+      "sense": "et11:sense:12182",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "trăho",
+            "node": "n48709",
+            "sha256": "7b7c9d20d9d27770c369896daa5991f09d5347573ad1d1c3e24a3727959d96ce"
+          },
+          {
+            "head": "tractus",
+            "node": "n48665",
+            "sha256": "c9a2eedc8fc103a4ce6cf99485a7b02fd9c94a10f463ca66c4a6b461d2f18c2d"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 204763,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "traction",
+        "publisher": "https://dle.rae.es/tracci%C3%B3n",
+        "publishers": [
+          "https://dle.rae.es/tracci%C3%B3n"
+        ],
+        "raw_sha256": "429a6f642ba382c6e6502d8ec910d9e9bb5d3614fc2530727171a4de85434bcb",
+        "slot": 0
+      },
+      "word": "tracción"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE explicitly gives Latin benevolens for the favorable adjective; the first independent lexical operation is bene plus inflected volens.",
+      "development_only": true,
+      "documented_first_component": "bene_volens_compound",
+      "documented_model": "stage643:model:vol:es:latin-pivot:benevolens",
+      "family": "et11:family:vol",
+      "frequency_F": null,
+      "gloss": "benevolent",
+      "language": "es",
+      "lexeme": "et11:lexeme:12787",
+      "old_model": "et11:model:b5971c7fda2a39ed8bcb98a284cd0885fce5b61edd04f516c21938f5859a9f1f",
+      "role": "representative",
+      "scope": "et11:membership:12787",
+      "sense": "et11:sense:12787",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "bĕnĕ-vŏlens",
+            "node": "n5187",
+            "sha256": "2817efbd364a6eda5180f892725cba4caf49baff44efbe69c100712ceb27a2fd"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 235877,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "benevolent",
+        "publisher": "https://dle.rae.es/benevolente",
+        "publishers": [
+          "https://dle.rae.es/benevolente"
+        ],
+        "raw_sha256": "1c3cdaf0b718505527dd3edefc84a9d9c333e07d10519bb22265fa6d8c5d3cb8",
+        "slot": 0
+      },
+      "word": "benevolente"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani identifies late Latin animator and its organizer specializations. The inherited agent-noun pivot remains distinct from the action-noun animation model.",
+      "development_only": true,
+      "documented_first_component": "-tor:agent",
+      "documented_model": "stage643:model:anim:it:latin-pivot:animator",
+      "family": "et11:family:anim",
+      "frequency_F": null,
+      "gloss": "organizer",
+      "language": "it",
+      "lexeme": "et11:lexeme:1836",
+      "old_model": "et11:model:167ca9f3dbf3f1a55a94c935b12c93a074c18f9d4414c96001c675fb5308ff90",
+      "role": "representative",
+      "scope": "et11:membership:1836",
+      "sense": "et11:sense:1836",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "ănĭmātor",
+            "node": "n2622",
+            "sha256": "a968b2a2737dca5bb464111e7788bfd8ec8be79843ca81b99951dcb533422c28"
+          },
+          {
+            "head": "ănĭmo",
+            "node": "n2628",
+            "sha256": "b9b3944d9c506b57566358130d4f90fc859b1235790969487410455b379ac254"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 247510,
+        "native_edition_sha256": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+        "native_gloss": "organizer",
+        "publisher": "https://www.treccani.it/vocabolario/animatore/",
+        "publishers": [
+          "https://www.treccani.it/vocabolario/animatore/"
+        ],
+        "raw_sha256": "5e941d96584d94959ced1919856306a1aaa0ef7ebfd9927d275caa6074153aae",
+        "slot": 0
+      },
+      "word": "animatore"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE explicitly gives credibilis, yielding the credence adjective before the abstract credibility noun. Lewis–Short verifies Latin credibilis from credo.",
+      "development_only": true,
+      "documented_first_component": "-bilis",
+      "documented_model": "stage643:model:cred:es:latin-pivot:credibilis",
+      "family": "et11:family:cred",
+      "frequency_F": null,
+      "gloss": "credibility",
+      "language": "es",
+      "lexeme": "et11:lexeme:3169",
+      "old_model": "et11:model:5c3385ea34f0831fc512c92c7e4058cdaf1d4413be3a31cd755a74e43b0b70f9",
+      "role": "representative",
+      "scope": "et11:membership:3169",
+      "sense": "et11:sense:3169",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "crēdĭbĭlis",
+            "node": "n11519",
+            "sha256": "142449d7739761dbd4bcc051bd6e6eb06c8cefb819d79482537db63f5a004315"
+          },
+          {
+            "head": "crēdo",
+            "node": "n11525",
+            "sha256": "b518885b450f013a13840fcd03b03de476bee50a06409176dd5f629a2deae703"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 202513,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "credibility",
+        "publisher": "https://dle.rae.es/credibilidad",
+        "publishers": [
+          "https://dle.rae.es/credibilidad"
+        ],
+        "raw_sha256": "b5d040b93179ec9f5628b754609489713f289726819c9fd018bd54f681915fdd",
+        "slot": 0
+      },
+      "word": "credibilidad"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani explicitly gives Latin error from errare, with the mistake reading; a separate Italian suffix is not the first formation.",
+      "development_only": true,
+      "documented_first_component": "error_deverbal_state_noun_from_errare",
+      "documented_model": "stage643:model:err:it:latin-pivot:error",
+      "family": "et11:family:err",
+      "frequency_F": null,
+      "gloss": "mistake, error, slip, howler, blunder, goof",
+      "language": "it",
+      "lexeme": "et11:lexeme:3962",
+      "old_model": "et11:model:44e065ade3b4161907d60134d5a9dcdab93180af1812a9f18bb710842664e9a0",
+      "role": "representative",
+      "scope": "et11:membership:3962",
+      "sense": "et11:sense:3962",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "error",
+            "node": "n16184",
+            "sha256": "abbaa92f71bcc2d50990c6ed47b3c50a40dc8c2806695d4a0d54a138ebb61a94"
+          },
+          {
+            "head": "erro",
+            "node": "n16181",
+            "sha256": "6cbc3dd7767493b49c2e838f146addba08b6afaa5ae0e5af4883a5ec3aea630f"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 21083,
+        "native_edition_sha256": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+        "native_gloss": "mistake, error, slip, howler, blunder, goof",
+        "publisher": "https://www.treccani.it/vocabolario/errore/",
+        "publishers": [
+          "https://www.treccani.it/vocabolario/errore/"
+        ],
+        "raw_sha256": "172607d2f8bacc1d2176cac23670a0c9ad517519ea9bfd26d3e021fbc5576403",
+        "slot": 0
+      },
+      "word": "errore"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE derives the exact iron-bearing adjective from ferrugo with -oso; Lewis–Short supports the earlier ferrum-based rust noun.",
+      "development_only": true,
+      "documented_first_component": "ferrugo_denominative_noun_from_ferrum",
+      "documented_model": "stage643:model:ferr:es:latin-pivot:ferrugo",
+      "family": "et11:family:ferr",
+      "frequency_F": null,
+      "gloss": "ferruginous",
+      "language": "es",
+      "lexeme": "et11:lexeme:4134",
+      "old_model": "et11:model:282bf68d9903ec5616bf5f4c113e48b14d3d86a48b0120a1dfdf5abe37ad6e07",
+      "role": "representative",
+      "scope": "et11:membership:4134",
+      "sense": "et11:sense:4134",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "ferrūgo",
+            "node": "n17990",
+            "sha256": "f47525d62ec669aa16609b88c926da5de8dcc80cee42239e9ef4f90fcff884bf"
+          },
+          {
+            "head": "ferrum",
+            "node": "n17991",
+            "sha256": "4a725dbea39630cc25d5abe1d4445222ae1e455946c6803ce76240a71a192cf0"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 250083,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "ferruginous",
+        "publisher": "https://dle.rae.es/ferruginoso",
+        "publishers": [
+          "https://dle.rae.es/ferruginoso"
+        ],
+        "raw_sha256": "c1e69d3b8dad9c920f13efec216a609f9dd8754699db4b7d24c296f8bac25372",
+        "slot": 0
+      },
+      "word": "ferruginoso"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani explicitly identifies Latin ferrugo for the adjective meaning iron-bearing; the first branch on ferrum is the prior rust noun.",
+      "development_only": true,
+      "documented_first_component": "ferrugo_denominative_noun_from_ferrum",
+      "documented_model": "stage643:model:ferr:it:latin-pivot:ferrugo",
+      "family": "et11:family:ferr",
+      "frequency_F": null,
+      "gloss": "ferruginous",
+      "language": "it",
+      "lexeme": "et11:lexeme:4141",
+      "old_model": "et11:model:89577be5ee862e9e9e6bebbf885afcda26b6e4c8a94ea571c92f9ed8548e0515",
+      "role": "representative",
+      "scope": "et11:membership:4141",
+      "sense": "et11:sense:4141",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "ferrūgo",
+            "node": "n17990",
+            "sha256": "f47525d62ec669aa16609b88c926da5de8dcc80cee42239e9ef4f90fcff884bf"
+          },
+          {
+            "head": "ferrum",
+            "node": "n17991",
+            "sha256": "4a725dbea39630cc25d5abe1d4445222ae1e455946c6803ce76240a71a192cf0"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 428374,
+        "native_edition_sha256": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+        "native_gloss": "ferruginous",
+        "publisher": "https://www.treccani.it/vocabolario/ferruginoso/",
+        "publishers": [
+          "https://www.treccani.it/vocabolario/ferruginoso/"
+        ],
+        "raw_sha256": "c15bf5b570451a8e1fa342de17a8153e585ebc5b9f419f0aa3f1cab0581a9f95",
+        "slot": 0
+      },
+      "word": "ferruginoso"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE gives confinar from confín, itself from Latin confinis. The earlier con-finis first compound with the indexed finis survives domestic verbalization.",
+      "development_only": true,
+      "documented_first_component": "con-",
+      "documented_model": "stage643:model:fin:es:prefix:together:con",
+      "family": "et11:family:fin",
+      "frequency_F": null,
+      "gloss": "to confine, to limit, to restrict, to keep within bounds",
+      "language": "es",
+      "lexeme": "et11:lexeme:4251",
+      "old_model": "et11:model:d51d7ca63cf25ec9a10c2c4a27169c2579f115214cc1d4f6a0a6912bb40039b8",
+      "role": "representative",
+      "scope": "et11:membership:4251",
+      "sense": "et11:sense:4251",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "con-fīnis",
+            "node": "n10126",
+            "sha256": "3ea3100656a67a906759c69c59f22e51d3969efa8c782fd94d94800ec4562e27"
+          },
+          {
+            "head": "fīnis",
+            "node": "n18202",
+            "sha256": "5e02a84dc842d3a14c588f93e23a0a09c9d47e69855e6de032713d0060e78780"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 18568,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "to confine, to limit, to restrict, to keep within bounds",
+        "publisher": "https://dle.rae.es/confinar",
+        "publishers": [
+          "https://dle.rae.es/confinar",
+          "https://dle.rae.es/conf%C3%ADn"
+        ],
+        "raw_sha256": "e0788e6e4ad1443112077423470bf398ef490a652247a2b05f6ce13364f72d19",
+        "slot": 0
+      },
+      "word": "confinar"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE links the bodily-flexion noun to Latin flexio and illustrates the exercise sense. The exact record belongs to the Latin action noun, not a homographic morphological meaning.",
+      "development_only": true,
+      "documented_first_component": "-tio",
+      "documented_model": "stage643:model:flex:es:latin-pivot:flexio",
+      "family": "et11:family:flex",
+      "frequency_F": null,
+      "gloss": "curl; exercise performed by flexing a joint on the exertion",
+      "language": "es",
+      "lexeme": "et11:lexeme:4309",
+      "old_model": "et11:model:ecb7784bace20c142c00b6ae9ec55471a1f0a2f3a263cdca894296d9cea5153b",
+      "role": "representative",
+      "scope": "et11:membership:4309",
+      "sense": "et11:sense:4309",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "flexĭo",
+            "node": "n18366",
+            "sha256": "3f6d8266ad02f5554a33f69b309e2b2da5b59a8ac8d9521cef4b60f5c19fc059"
+          },
+          {
+            "head": "flecto",
+            "node": "n18352",
+            "sha256": "bca8fb1227adf7ae26df732ce43606210b4314e6bef53b8d0acc7f043fdb0acf"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 130281,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "curl; exercise performed by flexing a joint on the exertion",
+        "publisher": "https://dle.rae.es/flexi%C3%B3n",
+        "publishers": [
+          "https://dle.rae.es/flexi%C3%B3n"
+        ],
+        "raw_sha256": "5b01eeba7ab6ceb02cb1bc2d979e6fa59e96ff4e3ec0d46d27f1aec215e8dedf",
+        "slot": 1
+      },
+      "word": "flexión"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE separately attests the felicitate verb and gives Latin congratulari. Lewis–Short defines its base gratulor, listed from gratus; con- is later than that first lexical formation.",
+      "development_only": true,
+      "documented_first_component": "gratulari_deadjectival_verb_from_gratus",
+      "documented_model": "stage643:model:grat:es:latin-pivot:gratulor",
+      "family": "et11:family:grat",
+      "frequency_F": null,
+      "gloss": "to congratulate",
+      "language": "es",
+      "lexeme": "et11:lexeme:5220",
+      "old_model": "et11:model:b493f7b0c7f942f9feeb2e80a88a78e9a210171edee2ad076ba405602f8c6d14",
+      "role": "representative",
+      "scope": "et11:membership:5220",
+      "sense": "et11:sense:5220",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "con-grātŭlor",
+            "node": "n10283",
+            "sha256": "783005f73cd1a3be793795cdc19546e3e8c337636d968a01682f4fada7c4fa0f"
+          },
+          {
+            "head": "grātŭlor",
+            "node": "n19920",
+            "sha256": "377123b5fa7ed33b891f8f875ac1c55ebb7c1b50c4bf1d583b3527e87213e6ee"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 18571,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "to congratulate",
+        "publisher": "https://dle.rae.es/congratular",
+        "publishers": [
+          "https://dle.rae.es/congratular"
+        ],
+        "raw_sha256": "972cef08acfaba6e9a64bf4c0ea9c31cee6a4b91cebb23de14afb2581b3d5546",
+        "slot": 0
+      },
+      "word": "congratular"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE specifies medieval habitualis on Latin habitus noun. This is adjectival on the indexed habit root, not the dwelling verb habitare.",
+      "development_only": true,
+      "documented_first_component": "-alis:denominal_adjective",
+      "documented_model": "stage643:model:habit:es:latin-pivot:habitualis",
+      "family": "et11:family:habit",
+      "frequency_F": null,
+      "gloss": "habitual",
+      "language": "es",
+      "lexeme": "et11:lexeme:5267",
+      "old_model": "et11:model:7a394e4c0864d4be7a332dba01b27050c02543656cc7e44ef3c7dec583c877c1",
+      "role": "representative",
+      "scope": "et11:membership:5267",
+      "sense": "et11:sense:5267",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "hăbĭtus",
+            "node": "n20093",
+            "sha256": "5942dcbea7f7a9550c18481a5fe0c2f6baf7b44e23f084092f1e04c94011b9dc"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 487,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "habitual",
+        "publisher": "https://dle.rae.es/habitual",
+        "publishers": [
+          "https://dle.rae.es/habitual"
+        ],
+        "raw_sha256": "199be8a80afa10d38fe46c2f38729c2ce1899fbe3cd880018b6cd576442fcaf8",
+        "slot": 0
+      },
+      "word": "habitual"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE gives late Latin habituari for accustoming; the earlier habitus noun anchors the base, and the denominal verb is not the habitualis adjective model.",
+      "development_only": true,
+      "documented_first_component": "-ari:denominal_verb",
+      "documented_model": "stage643:model:habit:es:latin-pivot:habituari",
+      "family": "et11:family:habit",
+      "frequency_F": null,
+      "gloss": "to habituate; to be inured to, be accustomed to (by habit)",
+      "language": "es",
+      "lexeme": "et11:lexeme:5274",
+      "old_model": "et11:model:aeb9c28551c28876fbce7580a0f06ecda9fe46e66fda33f14f0b1a8e303c49c4",
+      "role": "representative",
+      "scope": "et11:membership:5274",
+      "sense": "et11:sense:5274",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "hăbĭtus",
+            "node": "n20093",
+            "sha256": "5942dcbea7f7a9550c18481a5fe0c2f6baf7b44e23f084092f1e04c94011b9dc"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 239910,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "to habituate; to be inured to, be accustomed to (by habit)",
+        "publisher": "https://dle.rae.es/habituar",
+        "publishers": [
+          "https://dle.rae.es/habituar"
+        ],
+        "raw_sha256": "556b7c70f17a9028851fc4b08f0dd3f3b9eb7d3efa441d7197958dbbb8315e70",
+        "slot": 0
+      },
+      "word": "habituar"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE specifies medieval laboratorium for a workplace, from Latin laborare plus -torium; the exact laboratory noun follows that locative suffix.",
+      "development_only": true,
+      "documented_first_component": "-torium",
+      "documented_model": "stage643:model:labor:es:latin-pivot:laboratorium",
+      "family": "et11:family:labor",
+      "frequency_F": null,
+      "gloss": "laboratory",
+      "language": "es",
+      "lexeme": "et11:lexeme:5839",
+      "old_model": "et11:model:c585ad11692d990671e74fd55446a5ad8eedf425ee501862c53c933070dbf3f6",
+      "role": "representative",
+      "scope": "et11:membership:5839",
+      "sense": "et11:sense:5839",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "lăbōro",
+            "node": "n25504",
+            "sha256": "5ae0e8b4f1503dc4e0bfd643ee0c08e9d36f7ba8737208786b6e0f95c648d533"
+          },
+          {
+            "head": "lăbor",
+            "node": "n25495",
+            "sha256": "5f532f36301bac48179c777e0bcadeada180e87dd4cfa4fd913450fac7dedd4d"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 119672,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "laboratory",
+        "publisher": "https://dle.rae.es/laboratorio",
+        "publishers": [
+          "https://dle.rae.es/laboratorio"
+        ],
+        "raw_sha256": "8a4d8a50c7c76693a484a372ae54bfef0c4c6839aa868fbd163fe781ce0e548c",
+        "slot": 0
+      },
+      "word": "laboratorio"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani distinguishes the modern libertine noun borrowed through French. TLFi identifies its route through libertinus, libertus and earlier liberare; the Italian classical reading is not substituted.",
+      "development_only": true,
+      "documented_first_component": "-are:denominal_verb",
+      "documented_model": "stage643:model:liber:it:latin-pivot:libero",
+      "family": "et11:family:liber",
+      "frequency_F": null,
+      "gloss": "libertine",
+      "language": "it",
+      "lexeme": "et11:lexeme:6059",
+      "old_model": "et11:model:1bcf2a28c0ef440b71aa2b87446e3ef5f2006d4461c96b36ce761ca5ef34a8d3",
+      "role": "representative",
+      "scope": "et11:membership:6059",
+      "sense": "et11:sense:6059",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "lībĕro",
+            "node": "n26479",
+            "sha256": "c70fb765d6ab432c9e022657b926441f07d21ebda5e67d9e9f68ab569eaa0005"
+          },
+          {
+            "head": "lībertīnus",
+            "node": "n26485",
+            "sha256": "16c23c0e39100d0ef7daf854f84ac50e33d6d1f4dd9a214fdfa7820207da2979"
+          },
+          {
+            "head": "lībertus",
+            "node": "n26487",
+            "sha256": "7a8b4b77b2dd16ef143957497162077fa6de82406c504ff185a46bc3054ffe13"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 284328,
+        "native_edition_sha256": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+        "native_gloss": "libertine",
+        "publisher": "https://www.treccani.it/vocabolario/libertino/",
+        "publishers": [
+          "https://www.treccani.it/vocabolario/libertino/",
+          "https://www.cnrtl.fr/etymologie/libertin"
+        ],
+        "raw_sha256": "4e4e3aa4e52b90939b3d8aef0d65b1e27d88d1163b47fb3b1ab1f1a1f6e64aad",
+        "slot": 0
+      },
+      "word": "libertino"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE gives Latin motio for the motion noun; Lewis–Short explicitly associates the noun with moveo. This Latin action formation precedes the Spanish head.",
+      "development_only": true,
+      "documented_first_component": "-tio",
+      "documented_model": "stage643:model:mov:es:latin-pivot:motio",
+      "family": "et11:family:mov",
+      "frequency_F": null,
+      "gloss": "motion",
+      "language": "es",
+      "lexeme": "et11:lexeme:779",
+      "old_model": "et11:model:07301247d216e0be8e9ebe7ed6d3948e26de3bf6f96235d54e38e85ab49eb0f9",
+      "role": "representative",
+      "scope": "et11:membership:779",
+      "sense": "et11:sense:779",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "mōtĭo",
+            "node": "n29772",
+            "sha256": "16c07d3d11c986a133cbf2735f707545b4f99b503c93c44a6ecea961b20dd909"
+          },
+          {
+            "head": "mŏvĕo",
+            "node": "n29781",
+            "sha256": "d06aab3991ad7dd48f425bc19415af4a926e3d63ebac21fe36c976d97dd8cb99"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 11182,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "motion",
+        "publisher": "https://dle.rae.es/moci%C3%B3n",
+        "publishers": [
+          "https://dle.rae.es/moci%C3%B3n"
+        ],
+        "raw_sha256": "29e9c0d605540f9f60c2b8ec025fbce9fdc6d7814f83b18115cc30dfbeb23f48",
+        "slot": 0
+      },
+      "word": "moción"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE identifies late Latin mortificare built from mors, mortis and -ficare. The semantic evolution into causing affliction preserves this compound.",
+      "development_only": true,
+      "documented_first_component": "-fic-:lexical_compound",
+      "documented_model": "stage643:model:mor:es:latin-pivot:mortifico",
+      "family": "et11:family:mor",
+      "frequency_F": null,
+      "gloss": "to mortify",
+      "language": "es",
+      "lexeme": "et11:lexeme:943",
+      "old_model": "et11:model:2511e70275b2a52b4f9e5b23ef4bfb88ef2fbbad96b0098b5f81bb45d69af40e",
+      "role": "representative",
+      "scope": "et11:membership:943",
+      "sense": "et11:sense:943",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "mortĭfĭco",
+            "node": "n29741",
+            "sha256": "fde3dd7e2bc064040d52188e343572a6926d13429a8eaad1fe6a1417def9d924"
+          },
+          {
+            "head": "mors",
+            "node": "n29724",
+            "sha256": "376788ebfa6f024b3abad46a45cf14a02dbf766d6274c2e767cc93674cc3651f"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 256422,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "to mortify",
+        "publisher": "https://dle.rae.es/mortificar",
+        "publishers": [
+          "https://dle.rae.es/mortificar"
+        ],
+        "raw_sha256": "3b38d51d057ab74e5aff58ac5c9eb8fb8a679145295e036605be7fd86af5288f",
+        "slot": 0
+      },
+      "word": "mortificar"
+    }
+  ],
+  "review_case_file_sha256": "a608a9a070761aeaed0ca8a7f3b98a261ef1a72eb01d8b019e8e83875ef5dcab"
+}

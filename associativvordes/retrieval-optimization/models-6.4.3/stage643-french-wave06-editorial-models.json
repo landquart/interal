@@ -1,0 +1,335 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "e2e68591bb882ab58f93def10f9cab9c9988ae664fcf48052d2341fdfacc82c4",
+  "bindings": 8,
+  "cohort_metadata": {},
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "9f9512e8a3c62bbc836ff5268798a9fd9f7a188b",
+  "membership_changed": false,
+  "production_changed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The exact cutting-into-sections verb is French section + -er per TLFi. The earlier lexical noun is attested as Latin sectio, from the cutting verb, prior to the new French verb.",
+      "development_only": true,
+      "documented_first_component": "-tio",
+      "documented_model": "stage643:model:sec:fr:latin-pivot:sectio",
+      "family": "et11:family:sec",
+      "frequency_F": null,
+      "gloss": "to section (cut into sections)",
+      "language": "fr",
+      "lexeme": "et11:lexeme:10416",
+      "old_model": "et11:model:30ae37386f67db3151eaf5bd8f2f4fb109dc88e33f45482a60a7dea097e1a3e6",
+      "role": "member",
+      "scope": "et11:membership:10416",
+      "sense": "et11:sense:10416",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "sectĭo",
+            "node": "n43247",
+            "sha256": "73166ea7324e8975dfca1f99ac76d9331283173bf268f645e139567c1e6507d9"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 46341,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "to section (cut into sections)",
+        "publisher": "https://www.cnrtl.fr/etymologie/sectionner",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/sectionner",
+          "https://www.cnrtl.fr/etymologie/section"
+        ],
+        "raw_sha256": "a5063ac5864f99f12b125a8f03afad8f943bcf50f73dc9363052d3104a5dd06e",
+        "slot": 0
+      },
+      "word": "sectionner"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The handwritten-name noun is the French derivative of signer in TLFi, with legal Latin signatura cited only for comparison. Signer continues the earlier Latin signare, which is independently formed on signum.",
+      "development_only": true,
+      "documented_first_component": "signare_denominative_verb_from_signum",
+      "documented_model": "stage643:model:sign:fr:latin-pivot:signo",
+      "family": "et11:family:sign",
+      "frequency_F": null,
+      "gloss": "signature (a person's name written in their own handwriting)",
+      "language": "fr",
+      "lexeme": "et11:lexeme:10660",
+      "old_model": "et11:model:80ecabd456663fb43cd73f4c9cf0dda405fe78db4aa8d85f0effd84c3df28336",
+      "role": "representative",
+      "scope": "et11:membership:10660",
+      "sense": "et11:sense:10660",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "signo",
+            "node": "n44226",
+            "sha256": "9ec7fe01f1ca90fc177d763b03b8f0525d30eceebc1111137cfb4306a8bd43dd"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 6595,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "signature (a person's name written in their own handwriting)",
+        "publisher": "https://www.cnrtl.fr/etymologie/signature",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/signature",
+          "https://www.cnrtl.fr/etymologie/signer"
+        ],
+        "raw_sha256": "1738cce8ed2a39dcb4ee54ffafec6d01d92bc4b4cc2a5b05bd6a31bf6414f66a",
+        "slot": 0
+      },
+      "word": "signature"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The historical stalling sense is specifically attested by TLFi from around 1460 and derived with -iser from Latin tempus, temporis. Medieval temporizare is a comparison with the same formation, not independent evidence for a different earlier derivative.",
+      "development_only": true,
+      "documented_first_component": "-iser",
+      "documented_model": "stage643:model:tempor:fr:native-suffix:verb:-iser",
+      "family": "et11:family:tempor",
+      "frequency_F": null,
+      "gloss": "to temporize, stall",
+      "language": "fr",
+      "lexeme": "et11:lexeme:11723",
+      "old_model": "et11:model:a54a56e8924e193033ce2fe852e590cb02a6923b7d461f9ca1cee3cedc8e6790",
+      "role": "representative",
+      "scope": "et11:membership:11723",
+      "sense": "et11:sense:11723",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "tempus",
+            "node": "n47738",
+            "sha256": "b968e968a628093c5cb9b4eeed508d440f75262e349abff1e61a3e3b1daff99a"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 215883,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "to temporize, stall",
+        "publisher": "https://www.cnrtl.fr/etymologie/temporiser",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/temporiser"
+        ],
+        "raw_sha256": "cdf07af3fc4fe82e9f168fe41dcd2d0a438d87560055daf7694f847dd5aab263",
+        "slot": 0
+      },
+      "word": "temporiser"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The archive universe noun is French univers from the neutral Latin universum. TLFi and Lewis–Short explicitly reconstruct the first classical compound universus as unus plus versus of vertere; later substantivization is not the first formation.",
+      "development_only": true,
+      "documented_first_component": "uni-:lexical_compound",
+      "documented_model": "stage643:model:vert:fr:latin-pivot:universus",
+      "family": "et11:family:vert",
+      "frequency_F": null,
+      "gloss": "universe",
+      "language": "fr",
+      "lexeme": "et11:lexeme:12512",
+      "old_model": "et11:model:054bc5b42844b1663617e793321770fc7cc01bed194138f7eae41077af7df777",
+      "role": "representative",
+      "scope": "et11:membership:12512",
+      "sense": "et11:sense:12512",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "ūnĭversus",
+            "node": "n49861",
+            "sha256": "4e9bfab14c9ed2cba6cebeee1eef8576355b80d79f99762bc825b24c75841d7a"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 12469,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "universe",
+        "publisher": "https://www.cnrtl.fr/etymologie/univers",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/univers"
+        ],
+        "raw_sha256": "473d151a3c8b7f293ead919b2b3622aeefede7d731cb8ae44372cd3a8f327b32",
+        "slot": 0
+      },
+      "word": "univers"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The exact uncertainty noun is from French certitude with in-, per TLFi. The first nominal formation was Late Latin certitudo built on certus; in- is much later in this exact noun pathway and does not inherit the incertain model.",
+      "development_only": true,
+      "documented_first_component": "-itudo:abstract_state_noun",
+      "documented_model": "stage643:model:cert:fr:latin-pivot:certitudo",
+      "family": "et11:family:cert",
+      "frequency_F": null,
+      "gloss": "uncertainty",
+      "language": "fr",
+      "lexeme": "et11:lexeme:2560",
+      "old_model": "et11:model:8ad8325e17e5d387b2860ab3ff3139b2be0dd1e3ff75d1b8f00bbf2bb4743dc8",
+      "role": "member",
+      "scope": "et11:membership:2560",
+      "sense": "et11:sense:2560",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "certus",
+            "node": "n7592",
+            "sha256": "be8f78f7b78a3031b921ba02997c51e994b75f4c7d1284664f6194c693a077b7"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 7424,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "uncertainty",
+        "publisher": "https://www.cnrtl.fr/etymologie/incertitude",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/incertitude",
+          "https://www.cnrtl.fr/etymologie/certitude"
+        ],
+        "raw_sha256": "90ea105f672550262eafebb7c6f3ac53d8ccdaab5b5a52d20c82eef2cc607dd1",
+        "slot": 0
+      },
+      "word": "incertitude"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The medical adjective follows Medieval Latin curativus formed on curatum of curare, explicitly documented by TLFi. The first lexical derivative of cura on this route is curare; the adjective ending is later.",
+      "development_only": true,
+      "documented_first_component": "-are:denominal_verb",
+      "documented_model": "stage643:model:cur:fr:latin-pivot:curo",
+      "family": "et11:family:cur",
+      "frequency_F": null,
+      "gloss": "curative (having curing properties)",
+      "language": "fr",
+      "lexeme": "et11:lexeme:3354",
+      "old_model": "et11:model:19a7bddddb905f51bcfbb7e6e2eb8ffe7af990d596dc1287f93c27443f1edfce",
+      "role": "representative",
+      "scope": "et11:membership:3354",
+      "sense": "et11:sense:3354",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "cūro",
+            "node": "n12025",
+            "sha256": "d1776a90ab843ecbad211280b75d95e8e7d1bb1ff39af60ac149343db36e6a5f"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 189278,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "curative (having curing properties)",
+        "publisher": "https://www.cnrtl.fr/etymologie/curatif",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/curatif"
+        ],
+        "raw_sha256": "328db31c08eb84f48fc65af5ea7e334353dcde56ae38ed70208b29b281780d46",
+        "slot": 0
+      },
+      "word": "curatif"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The archived irregular movement verb continues Latin fluctuare per TLFi. Lewis–Short explicitly treats the earlier fluctus motion noun as a derivative of fluo; the denominal Latin verb continues that first lexical formation.",
+      "development_only": true,
+      "documented_first_component": "-tus:deverbal_motion_noun",
+      "documented_model": "stage643:model:flu:fr:latin-pivot:fluctus",
+      "family": "et11:family:flu",
+      "frequency_F": null,
+      "gloss": "to fluctuate (to vary irregularly; to swing)",
+      "language": "fr",
+      "lexeme": "et11:lexeme:4361",
+      "old_model": "et11:model:73d107d7fc5e528bd8a955da83dc959192204eb807519e73cabeefadf3c25114",
+      "role": "member",
+      "scope": "et11:membership:4361",
+      "sense": "et11:sense:4361",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "fluctŭo",
+            "node": "n18427",
+            "sha256": "e9e9c88bc246b5b6e4dbcf8a725ff519ad0265fb0cecd40d37b29c1af9293701"
+          },
+          {
+            "head": "fluctus",
+            "node": "n18429",
+            "sha256": "38338b7eddc38c3b77117055f7f0f9efd9e7abde24445d6c72db933935b781a9"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 94578,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "to fluctuate (to vary irregularly; to swing)",
+        "publisher": "https://www.cnrtl.fr/etymologie/fluctuer",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/fluctuer"
+        ],
+        "raw_sha256": "85c4cc3d6ff1f3753250ee20b25eb6c9f0a10f83d492eacf4d60983aa3f8c3bb",
+        "slot": 0
+      },
+      "word": "fluctuer"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "TLFi traces the peace-restoring noun to Latin pacificatio from pacificatum; the Academy and Lewis–Short document pacificare, the earlier compound of pax, pacis and facere.",
+      "development_only": true,
+      "documented_first_component": "-fic-:lexical_compound",
+      "documented_model": "stage643:model:pac:fr:latin-pivot:pacifico",
+      "family": "et11:family:pac",
+      "frequency_F": null,
+      "gloss": "pacification",
+      "language": "fr",
+      "lexeme": "et11:lexeme:8563",
+      "old_model": "et11:model:4b99984936259340ff33e5f6d65d33dedd3d94c8884fc296599916fd70990c5f",
+      "role": "member",
+      "scope": "et11:membership:8563",
+      "sense": "et11:sense:8563",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "pācĭfĭco",
+            "node": "n33306",
+            "sha256": "9ed0a3e9c51e95f106ec707e6bf0fb4ab05950b9b002dda15cfe6e4a58dfd2ec"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 20603,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "native_gloss": "pacification",
+        "publisher": "https://www.cnrtl.fr/etymologie/pacification",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/pacification",
+          "https://www.dictionnaire-academie.fr/article/A9P0015"
+        ],
+        "raw_sha256": "d60a29f82a63a17cb46c3f10e2f7f2e74015584ac84dbbacd5555c858a96276a",
+        "slot": 0
+      },
+      "word": "pacification"
+    }
+  ],
+  "review_case_file_sha256": "449dd46ea2dab4c23bc0899856e52099d9593ef335a65c3250e55b56064a130b"
+}

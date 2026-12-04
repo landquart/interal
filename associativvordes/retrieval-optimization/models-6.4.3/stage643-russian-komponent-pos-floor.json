@@ -1,0 +1,95 @@
+{
+  "applied_to_experimental_registry": false,
+  "global_representative_certified": false,
+  "held": {
+    "инспекция": "Activity and inspecting body share noun POS; no allocation."
+  },
+  "model_packet_pins": {
+    "stage643-russian-editorial-followup-reviewed-models-05.json": "4f9cde80c6c8b931ed93d91dd723e1c0dfdf8b4591b4afc94a7b42d8a7d95e79"
+  },
+  "original_archive_replayed": true,
+  "pending_sha256": "e2e68591bb882ab58f93def10f9cab9c9988ae664fcf48052d2341fdfacc82c4",
+  "production_changed": false,
+  "rows": [
+    {
+      "F": [
+        46.0551792719741,
+        56.34108783864459
+      ],
+      "family": "et11:family:pon",
+      "first_component": "con-",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "ru",
+      "lexeme": "et11:lexeme:9222",
+      "lexical_head": {
+        "edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "line": 7107,
+        "pos": "noun",
+        "raw_sha256": "77ea5ca3be91967cc06f994a740576766039782611cbab78af6447e3413a54ab",
+        "slot": 0
+      },
+      "lexical_publisher": "https://gramota.ru/biblioteka/spravochniki/slovar-trudnostey/komponent-i-komponenta",
+      "model": "stage643:model:pon:ru:prefix:together:con",
+      "scope": "et11:membership:9222",
+      "sense": "et11:sense:9222",
+      "spelling_frequency_observations": [
+        {
+          "ipm": [
+            0,
+            4.818744
+          ],
+          "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"
+        },
+        {
+          "ipm": [
+            58.544857,
+            58.544857
+          ],
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json"
+        },
+        {
+          "ipm": [
+            43.635507,
+            43.635507
+          ],
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+        }
+      ],
+      "typed_corpus_counts": [
+        {
+          "POS_tag": "s",
+          "denominator": 64241339,
+          "exact_IPM": "58.544857",
+          "original_loci": [
+            [
+              2425,
+              "s",
+              3761
+            ]
+          ],
+          "rank": "2191",
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+          "source_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827"
+        },
+        {
+          "POS_tag": "n",
+          "denominator": 1464816263,
+          "exact_IPM": "43.635507",
+          "original_loci": [
+            [
+              3018,
+              "n",
+              63918
+            ]
+          ],
+          "rank": "2826",
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+          "source_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6"
+        }
+      ],
+      "word": "компонент",
+      "working_only": true
+    }
+  ],
+  "source_lock_sha256": "d1a0777c5318b35992b60413cf43de203e3f1b7b709b1f3d5e7c5ca769cdee79"
+}

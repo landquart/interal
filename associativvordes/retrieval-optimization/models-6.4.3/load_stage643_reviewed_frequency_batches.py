@@ -12,6 +12,18 @@ LEXIQUE_PIN="637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b"
 BNC="en/bnc-clean2.lemmatized_spacy_ipm6.json"
 BNC_PIN="2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f"
 APPROVED = {
+ "2ab875fd49ca780b5860a49be1d1e4d1e90a3da1e15c3d8a099377ad5142446c": (
+   "ru_dual_pos", {"4f9cde80c6c8b931ed93d91dd723e1c0dfdf8b4591b4afc94a7b42d8a7d95e79"},
+   {"et11:membership:9222":"noun"}),
+ "711cc9f6274641896faa29fcc4a8fd404a4dbdb8cf7d16b516c87693470341da": (
+   "lexique", {"63d6378e09ef2d4070053dde51c2e1d316ed5b0dbdb45a4509359fdb19be70c6"},
+   {"et11:membership:399":"verb"}),
+ "7f1582aec30cae066a3f061d1f3b8aa90eb906a43648f869eb41a4a5263c2854": (
+   "corpes", {"91de70a460669cdac12a1ba6d7398b67d705ab57dae55e8e2b423994a88761a8"},
+   {"et11:membership:1825":"verb","et11:membership:423":"verb"}),
+ "8d2a2d1c1f4ec50c25a33da76e649ddbeda4ba8f36ffab6bc802335a7ebfb342": (
+   "unigram", {"e31e662d91f519147e863822c85bfa053e95eb006ea97798ab86b820e3d2b9e8"},
+   {"et11:membership:1782":"noun"}),
  "7b90086bc49942163e284ef4df413a4abe3a08e693b73f964886447e2b2ee44d": (
    "ru_dual_pos", {"7850bc3de8762d7b5483b3c626322fa05b86d88ab658ecdc95b4d0bf958d0a41"},
    {"et11:membership:9319":"noun"}),
@@ -155,7 +167,7 @@ def provenance(q, lane, pos):
             or any(h["pos"]!=pos or h["spelling"]!=q["word"] for h in heads)):
             raise ValueError("reviewed French POS head drift")
         loc=q["original_loci"]
-        if not loc or any(a[0]<1 or a[1]!={"noun":"NOM","adj":"ADJ"}[pos] for a in loc):
+        if not loc or any(a[0]<1 or a[1]!={"noun":"NOM","adj":"ADJ","verb":"VER"}[pos] for a in loc):
             raise ValueError("reviewed Lexique original POS drift")
         from decimal import Decimal
         ipm=Decimal(q["typed_corpus_ipm"])

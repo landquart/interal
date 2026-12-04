@@ -1,0 +1,77 @@
+{
+  "applied_to_experimental_registry": false,
+  "global_representative_certified": false,
+  "held": {
+    "hétérozygote": "Only ADJ book stratum; archived definition targets NOUN."
+  },
+  "model_packet_pins": {
+    "stage643-french-editorial-models-01.json": "63d6378e09ef2d4070053dde51c2e1d316ed5b0dbdb45a4509359fdb19be70c6"
+  },
+  "original_sha256": "637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b",
+  "production_changed": false,
+  "raw_original_replayed": true,
+  "rows": [
+    {
+      "F": [
+        3.0301020385021746,
+        39.80157776084005
+      ],
+      "family": "et11:family:inter",
+      "first_component": "cedere:lexical_compound",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "fr",
+      "lexeme": "et11:lexeme:399",
+      "lexical_head_review": [
+        {
+          "dictionary_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+          "edition": "supplement",
+          "line": 224911,
+          "pos": "verb",
+          "raw_sha256": "deb023efd18edabb1170425fdc589fca55c5cc0bf563061a8b36087003438c4f",
+          "slots": [
+            [
+              0,
+              [
+                "to intercede"
+              ]
+            ]
+          ],
+          "spelling": "intercéder"
+        },
+        {
+          "dictionary_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+          "edition": "native",
+          "line": 296568,
+          "pos": "verb",
+          "raw_sha256": "a1eb5ec3e574b2550a111f4432037c2bd8e5374400ee2b00fd087b9b66d07556",
+          "slots": [
+            [
+              0,
+              [
+                "Prier, solliciter pour quelqu’un, afin de lui procurer quelque bien ou de le garantir de quelque mal."
+              ]
+            ]
+          ],
+          "spelling": "intercéder"
+        }
+      ],
+      "model": "stage643:model:inter:fr:latin-pivot:intercedo",
+      "original_loci": [
+        [
+          72329,
+          "VER",
+          "0.68"
+        ]
+      ],
+      "publisher": "https://www.dictionnaire-academie.fr/article/A9I1646",
+      "scope": "et11:membership:399",
+      "sense": "et11:sense:399",
+      "source": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+      "source_sha256": "637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b",
+      "typed_corpus_ipm": "0.68",
+      "word": "intercéder",
+      "working_only": true
+    }
+  ],
+  "source_url": "https://openlexicon.fr/datasets-info/Lexique383/README-Lexique.html"
+}
