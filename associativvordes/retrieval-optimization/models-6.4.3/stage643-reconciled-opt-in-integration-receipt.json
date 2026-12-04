@@ -1,0 +1,44 @@
+{
+  "allocated_frequency_records": 0,
+  "archive_blockers_sha256": "8a21972228fbd45ebd77775189cb7c4f4105374bb9234a9b995d216fbcdf0a40",
+  "base_policy_or_excluded_pools_changed": false,
+  "baseline_outputs_byte_identical": true,
+  "documented_records": 1733,
+  "final_representatives_certified": 0,
+  "first_blocker_counts": {
+    "all_archival_admitted_scopes_documented_global_horizon_not_proven": 448,
+    "earliest_model_documentation_needed": 2680,
+    "no_active_archive_member": 7,
+    "no_current_admissibility_proof": 973,
+    "only_retained_scope_excluded_as_derivative_by_owner": 1,
+    "original_lexeme_frequency_unresolved": 253
+  },
+  "models": 1207,
+  "mutated_overlay_rejected_before_output": true,
+  "new_model_bindings": 16,
+  "new_models": 10,
+  "old_representative_changes": [
+    {
+      "after": null,
+      "before": {
+        "F": [
+          23.028324390414355,
+          27.24716658883897
+        ],
+        "first_component": "-tor",
+        "lexeme": "et11:lexeme:723",
+        "scope": "et11:membership:723",
+        "sense": "et11:sense:723",
+        "word": "аудитор"
+      },
+      "model": "stage643:model:aud:ru:latin-pivot:auditor"
+    }
+  ],
+  "opt_in_only": true,
+  "parent": "f09ccc413eac50393c8d2e07731477328e874d9f",
+  "production_changed": false,
+  "registry_sha256": "e1935354b5d47a5e6299e2278a803e0bd3a8229e29fcb56e71d800cc44740df4",
+  "stage": "6.4.3",
+  "tests_passed": 218,
+  "with_overlay_german_raw_and_metadata_replay_byte_identical": true
+}
