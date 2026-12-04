@@ -1,0 +1,62 @@
+name: Stage 6.4.2 isolated publisher byte verification
+on:
+  push:
+    branches:
+      - audit/interal-642-independent-source-review-20261204
+    paths:
+      - '.github/workflows/stage642-publisher-byte-verification.yml'
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Capture public sources without membership labels
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/capture.py" <<'PY'
+          import base64,collections,concurrent.futures,datetime,gzip,hashlib,json,os,pathlib,subprocess,tempfile,threading,time,urllib.request,urllib.parse,urllib.error
+          urls = ["https://api.libraryiksu.kg/elibrary/books/SPO%20Tsisyk_latinskiy%20yazyk%20i%20medicinskay%20terminologia71069.pdf","https://browse.dict.cc/deutsch-russisch/subkutan.html","https://deen.dict.cc/?s=hypodermal","https://dict.leo.org/russisch-deutsch/%D0%BF%D1%83%D0%BB%D1%8C%D0%BC%D0%BE%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3","https://dizionario.internazionale.it/parola/eradicazione","https://dizionario.internazionale.it/parola/radicolare","https://flexikon.doccheck.com/de/Konduktion","https://gufo.me/amp/dict/gallicisms/%D1%80%D0%B5%D0%B8%D0%BD%D0%BA%D0%B0%D1%80%D0%BD%D0%B0%D1%86%D0%B8%D1%8F","https://gufo.me/amp/dict/ushakov/%D0%B4%D0%BE%D0%BA%D1%82%D0%BE%D1%80%D0%B0%D1%82","https://gufo.me/dict/gallicisms/карнивор","https://gufo.me/dict/semenov/аккомпанемент","https://gufo.me/dict/shansky/%D0%BF%D0%B0%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C","https://gufo.me/dict/vasmer/%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D1%8C%D0%BE%D0%BD","https://infomedspb.ru/encyclopedia/slovar/pnevmonit.html","https://med.niv.ru/doc/encyclopedia/medicine/fc/slovar-207-13.htm","https://temporalraeweb.rae.es/dhle/panettone","https://temporalraeweb.rae.es/dhle/pulmonado","https://temporalraeweb.rae.es/dhle/pulmonolog%C3%ADa","https://usito.usherbrooke.ca/d%C3%A9finitions/cardiopulmonaire","https://www.ciil.fr/fr/equipes/pichavant-immunomodulation-ciblee-contre-les-infections-et-maladies-pulmonaires","https://www.duden.de/rechtschreibung/Applikator","https://www.duden.de/rechtschreibung/Datum","https://www.duden.de/rechtschreibung/Dezisionismus","https://www.duden.de/rechtschreibung/Exklusion","https://www.duden.de/rechtschreibung/Fundament","https://www.duden.de/rechtschreibung/Hyperaktivitaet","https://www.duden.de/rechtschreibung/Injektion","https://www.duden.de/rechtschreibung/Karnivore_Tier","https://www.duden.de/rechtschreibung/Koerper","https://www.duden.de/rechtschreibung/Kurs","https://www.duden.de/rechtschreibung/Nomination","https://www.duden.de/rechtschreibung/Opposition","https://www.duden.de/rechtschreibung/Paniermehl","https://www.duden.de/rechtschreibung/Possession","https://www.duden.de/rechtschreibung/Praesumtion","https://www.duden.de/rechtschreibung/Probation","https://www.duden.de/rechtschreibung/Spektakel_Krawall","https://www.duden.de/rechtschreibung/Spektakel_Schauspiel","https://www.duden.de/rechtschreibung/Stress","https://www.duden.de/rechtschreibung/Tempo_Geschwindigkeit","https://www.duden.de/rechtschreibung/Tendenz","https://www.duden.de/rechtschreibung/Transvestismus","https://www.duden.de/rechtschreibung/Transvestitismus","https://www.duden.de/rechtschreibung/Zivilitaet","https://www.duden.de/rechtschreibung/aktiv","https://www.duden.de/rechtschreibung/direkt_Adjektiv","https://www.duden.de/rechtschreibung/effektiv","https://www.duden.de/rechtschreibung/fundamental","https://www.duden.de/rechtschreibung/fundieren","https://www.duden.de/rechtschreibung/injizieren","https://www.duden.de/rechtschreibung/inkarnieren","https://www.duden.de/rechtschreibung/inklusiv","https://www.duden.de/rechtschreibung/irregulaer","https://www.duden.de/rechtschreibung/karnivor","https://www.duden.de/rechtschreibung/konkret","https://www.duden.de/rechtschreibung/konkretisieren","https://www.duden.de/rechtschreibung/ligieren","https://www.duden.de/rechtschreibung/purifizieren","https://www.duden.de/rechtschreibung/radiologisch","https://www.duden.de/rechtschreibung/reflektieren","https://www.duden.de/rechtschreibung/regulaer","https://www.duden.de/rechtschreibung/reinkarnieren","https://www.duden.de/rechtschreibung/schreiben","https://www.duden.de/rechtschreibung/sonor","https://www.duden.de/rechtschreibung/visibel","https://www.ginras.ru/struct/5/30/concepc.php","https://www.leading-medicine-guide.com/fr/specialite-medicale/medecine-interne/pneumologie-poumons","https://www.multitran.com/ru/dictionary/english-russian/sediment","https://www.treccani.it/enciclopedia/oliguria/","https://www.treccani.it/vocabolario/accompagnare/","https://www.treccani.it/vocabolario/adrenale/","https://www.treccani.it/vocabolario/adrenalina/","https://www.treccani.it/vocabolario/adrenergico/","https://www.treccani.it/vocabolario/adreno/","https://www.treccani.it/vocabolario/attrarre/","https://www.treccani.it/vocabolario/carne/","https://www.treccani.it/vocabolario/carnevale/","https://www.treccani.it/vocabolario/carnitina/","https://www.treccani.it/vocabolario/compagno2/","https://www.treccani.it/vocabolario/distrarre/","https://www.treccani.it/vocabolario/donare/","https://www.treccani.it/vocabolario/estrarre/","https://www.treccani.it/vocabolario/luogonativita/","https://www.treccani.it/vocabolario/panare/","https://www.treccani.it/vocabolario/panetto/","https://www.treccani.it/vocabolario/panettone/","https://www.treccani.it/vocabolario/panforte/","https://www.treccani.it/vocabolario/panificare/","https://www.treccani.it/vocabolario/panificatore/","https://www.treccani.it/vocabolario/panificio/","https://www.treccani.it/vocabolario/panino/","https://www.treccani.it/vocabolario/puritano/","https://www.treccani.it/vocabolario/reggente/","https://www.treccani.it/vocabolario/renale/","https://www.treccani.it/vocabolario/renina/","https://www.treccani.it/vocabolario/riarmare/","https://www.treccani.it/vocabolario/ritrarre/","https://www.treccani.it/vocabolario/sale/","https://www.treccani.it/vocabolario/stress/","https://www.treccani.it/vocabolario/surrenale/","https://www.treccani.it/vocabolario/surrene/","https://www.treccani.it/vocabolario/tempo/","https://www.treccani.it/vocabolario/travestire/","https://www.treccani.it/vocabolario/travestitismo/","https://www.work5.ru/article/latinsko-russkij_slovar__klinicheskih_terminov"]
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'stage642-v26-capture'
+          root.mkdir()
+          limits=collections.defaultdict(lambda:threading.Semaphore(2))
+          def capture(url):
+              row={'url':url,'retrieved_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+              try:
+                  parts=urllib.parse.urlsplit(url)
+                  address=urllib.parse.urlunsplit((parts.scheme,parts.netloc,urllib.parse.quote(parts.path,safe='/%:@!$&\'()*+,;=-._~'),parts.query,''))
+                  # Existing percent escapes are preserved.
+                  address=address.replace('%25','%')
+                  with limits[parts.netloc]:
+                      req=urllib.request.Request(address,headers={'User-Agent':'Interal lexicographic research source verification/1.0','Accept':'text/html,application/pdf,application/xhtml+xml,*/*','Accept-Encoding':'identity'})
+                      with urllib.request.urlopen(req,timeout=22) as r:
+                          body=r.read(25*1024*1024+1)
+                          if len(body)>25*1024*1024: raise ValueError('size limit')
+                          row.update(status='captured',http_status=r.status,final_url=r.url,headers={k:r.headers.get(k) for k in ('Content-Type','Date','Last-Modified','ETag','Content-Encoding')},bytes=len(body),sha256=hashlib.sha256(body).hexdigest(),raw_base64=base64.b64encode(body).decode('ascii'))
+                      time.sleep(.25)
+              except Exception as e:
+                  row.update(status='failed',error=type(e).__name__+': '+str(e))
+              return row
+          with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
+              rows=list(ex.map(capture,urls))
+          raw=gzip.compress((''.join(json.dumps(r,sort_keys=True,ensure_ascii=False)+'\n' for r in rows)).encode('utf-8'),mtime=0)
+          (root/'public.pem').write_text("-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAio9MNl++se2diYwiiM5l\nCB1HpljR830CwNUAkXVIeUU+oBCykUs9gaWOwombHVWc70aAfDhpIn58v6sAAeJM\n6aBxhFWMnvh5SrWRgcq/j1K+34txEfBqOLr0ypg0BcSJCjwVvGi1HUCvWJxNSlNy\nXZVo6/lQ88w3Ar0kQceMJAaEJPLK5MEaJEcHVd404lm8UJGuf2kf1wgAahw8c9DR\nAMQzukA7/QE9dQPfoy1JTMcBGDwcXFFlvuErUsFSl4IHV0xVnPAro5bGZKAJTjyX\nLTxbsjyNv8oacyLUfH6h1NFsisNiH3NDxcwuDilXbsoGRuCyZVsQ9UC/QfEHxTzI\noQIDAQAB\n-----END PUBLIC KEY-----\n")
+          with tempfile.TemporaryDirectory() as d:
+              p=pathlib.Path(d);(p/'source.gz').write_bytes(raw)
+              (p/'password').write_text(os.urandom(32).hex())
+              subprocess.run(['openssl','enc','-aes-256-cbc','-pbkdf2','-iter','200000','-salt','-in',str(p/'source.gz'),'-out',str(root/'sources.enc'),'-pass','file:'+str(p/'password')],check=True)
+              subprocess.run(['openssl','pkeyutl','-encrypt','-pubin','-inkey',str(root/'public.pem'),'-pkeyopt','rsa_padding_mode:oaep','-pkeyopt','rsa_oaep_md:sha256','-in',str(p/'password'),'-out',str(root/'key.enc')],check=True)
+          receipt={'requests':len(rows),'counts':dict(collections.Counter(r['status'] for r in rows)),'plaintext_sha256':hashlib.sha256(raw).hexdigest(),'encrypted_sha256':hashlib.sha256((root/'sources.enc').read_bytes()).hexdigest(),'key_sha256':hashlib.sha256((root/'key.enc').read_bytes()).hexdigest(),'no_scope_labels':True,'development_or_production_changed':False}
+          (root/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+          print(json.dumps(receipt,sort_keys=True))
+          PY
+          python "$RUNNER_TEMP/capture.py"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage642-v26-publisher-capture-encrypted
+          path: ${{ runner.temp }}/stage642-v26-capture/
+          retention-days: 1
