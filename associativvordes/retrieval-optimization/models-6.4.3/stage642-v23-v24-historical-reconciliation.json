@@ -1,0 +1,133 @@
+{
+  "schema": "stage642-v23-v24-historical-reconciliation/1",
+  "previous_commit": "f36272d9afd92ee62395f23069bf26efd494a72e",
+  "rule": [
+    "documented etymological connection",
+    "non-deformed national correspondence"
+  ],
+  "target_semantics_membership_gate": false,
+  "prior_active": 2045,
+  "active": 2133,
+  "new_memberships": 88,
+  "new_memberships_since_v9": 95,
+  "historical_intake_total": 1322,
+  "historical_hold_pairs": 105,
+  "resolved": 101,
+  "residual": 4,
+  "prior_gate_subqueue_held": 0,
+  "development_boundary_held": 0,
+  "archive_rows_preserved": 13240,
+  "normative_rows_preserved": 319,
+  "base_sha256": "ff4d667c9300f6a1f7fc6d22c4daf40329cdb1cc38ca96a7769f94aba28ccb9d",
+  "v23_sha256": "8aebcd2b79f03bd032b5be83fb76120e631470d140d22505ff3dad142077d051",
+  "output_sha256": "4eb1a71be6dff85f0100503d5400db3e619e9222342a09957c4d545794595e55",
+  "byte_identical_replay": true,
+  "quick_check": "ok",
+  "foreign_key_check": "ok",
+  "handoff_sha256": "56ade3ad8a6a2c07f1453f09ac349f31c7b9fbbf9d8922ffa231a4185b34bdb5",
+  "handoff_counts_by_language": {
+    "de": 596,
+    "en": 60,
+    "es": 1185,
+    "fr": 64,
+    "it": 75,
+    "ru": 153
+  },
+  "v23_dispositions": {
+    "admitted_experimental": 72,
+    "resolved_source_form_not_independent_head": 30,
+    "linked_previous_exact_decision": 34,
+    "held_owner_or_source": 11,
+    "excluded_exact_source_reading": 38,
+    "source_editorial_placeholder": 1
+  },
+  "v23_new": {
+    "cre/es/criar": 11,
+    "ferr/es/fierro": 8,
+    "curr/es/correntón": 6,
+    "ten/es/teniente": 4,
+    "ag/de/Aktmalerei": 3,
+    "err/es/yerro": 3,
+    "nasc/de/Nationalchina": 2,
+    "pend/es/independentista": 2,
+    "pend/es/pensadero": 2,
+    "sign/es/señalero": 2,
+    "vert/es/versero": 2,
+    "voc/es/vocero": 2,
+    "ag/de/Aktfoto": 1,
+    "clam/es/aclamamiento": 1,
+    "curr/ru/курсантка": 1,
+    "fac/es/facer": 1,
+    "grat/es/grado": 1,
+    "mir/es/maravillar": 1,
+    "mon/es/amonestamiento": 1,
+    "mon/es/monitorizar": 1,
+    "mov/de/emotionsarm": 1,
+    "mov/de/emotionsvoll": 1,
+    "pend/es/pensable": 1,
+    "pend/es/pensadera": 1,
+    "pend/es/pensado": 1,
+    "pend/es/pensador": 1,
+    "pend/es/pensante": 1,
+    "pend/es/pensativamente": 1,
+    "port/es/importancia": 1,
+    "regul/es/regloso": 1,
+    "sequ/es/seguidor": 1,
+    "son/es/sonidero": 1,
+    "st/es/estatuar": 1,
+    "st/es/estatuita": 1,
+    "tend/es/intensar": 1,
+    "val/es/valorear": 1,
+    "ver/es/vero": 1
+  },
+  "v24_new": {
+    "pac/es/paceño": 6,
+    "curr/es/cursiento": 4,
+    "pac/es/pacense": 3,
+    "ordin/de/Ordensstern": 1,
+    "pend/es/pensador": 1,
+    "st/de/Staatsferne": 1
+  },
+  "remaining": [
+    {
+      "family": "clam",
+      "word": "llamar",
+      "language": "es",
+      "question": "cl > ll merged palatal cluster reflex"
+    },
+    {
+      "family": "judic",
+      "word": "juzgar",
+      "language": "es",
+      "question": "judic > juzg contraction and consonantal reflexes"
+    },
+    {
+      "family": "tex",
+      "word": "tejer",
+      "language": "es",
+      "question": "tex > tej; preserve separate owner exclusion of tejerse exact reading"
+    },
+    {
+      "family": "voc",
+      "word": "bogar",
+      "language": "es",
+      "question": "vocare vs competing Old Italian/Germanic vogare ancestry"
+    }
+  ],
+  "artifacts": {
+    "evidence": {
+      "name": "Interal_642_v24_evidence_20261204.zip",
+      "sha256": "24383e86153cb90bfa5ccb0782c651486b1edf773bf69fa50d5d4d1252fade4c",
+      "bytes": 2187491
+    },
+    "sqlite": {
+      "name": "Interal_642_v24_SQLite_20261204.zip",
+      "sha256": "c047e52c7c37a171123c1c2e3fb16bba19758422400602df4dd899bf515e6252",
+      "bytes": 142575381
+    }
+  },
+  "protected_used": false,
+  "production": false,
+  "complete": false,
+  "notes": "Staatsferne native source lacks a gloss; explicitly marked editorial gloss derived from attested usage, with separate web text witnesses. No protected data in this manifest or development packet. Full reproducible scripts, raw dictionary captures, deltas and SQLite are delivered in separately downloadable archives; this commit does not contain those files."
+}
