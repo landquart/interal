@@ -1,0 +1,50 @@
+"""Opt-in registry for checksum-approved development formation packets."""
+import json
+from hashlib import sha256
+from pathlib import Path
+from integrate_stage643_development_ledger import cap_from_base
+
+APPROVED = {
+ "cea048d546535de31fc656d29d182445ef7405b4aa70837a3bffaa2946d5e201":
+ frozenset(f"et11:membership:{n}" for n in (4380,5688,12647)),
+}
+EXCLUSIONS=(
+ "owner-exact-model-decisions-20261203-exclusions.jsonl.gz",
+ "owner-exact-model-decisions-20261203-derivative-rank-exclusions.jsonl.gz",
+)
+
+def load_model_batches(paths, db, archived, reviewed, groups, work):
+    if not paths:return {}
+    if db is None:raise ValueError("reviewed packets require locked development archive")
+    import gzip
+    excluded=set()
+    for name in EXCLUSIONS:
+        with gzip.open(work/name,"rt",encoding="utf-8") as h:
+            excluded.update((q["language"],q["word"].casefold()) for q in map(json.loads,h))
+    pending={i:g["old_model"] for g in groups for i in g["scopes_awaiting_current_formative_proof"]}
+    out={}
+    for path in paths:
+        raw=Path(path).read_bytes(); lock=APPROVED.get(sha256(raw).hexdigest())
+        if lock is None:raise ValueError("reviewed model packet not checksum-approved")
+        p=json.loads(raw)
+        if any(p[k] for k in ("production_changed","membership_changed","frequency_changed",
+                               "global_representative_certified","applied_to_experimental_registry")):
+            raise ValueError("only development model evidence is allowed")
+        seen=set()
+        for q in p["records"]:
+            i=q["scope"]; old=q["old_model"];la=q["language"];word=q["word"]
+            if (i not in lock or i in out or i in reviewed or pending.get(i)!=old or not q["development_only"]
+                or q["authority"]!="exact_confirmed_archive_scope" or q["frequency_F"] is not None
+                or (la,word.casefold()) in excluded):
+                raise ValueError("reviewed model scope already decided, protected or outside approved packet")
+            r=db.execute("select role,status,model_id from archival_diagnostic where id=? and split='development'",(i,)).fetchone()
+            if not r or r!= (q["role"],"derivative_working_only",old) or r[0]=="base" or r[1]!=q["base_status"]:
+                raise ValueError("reviewed model scope not eligible")
+            key=q["documented_model"];component=q["documented_first_component"]
+            if not key.startswith("stage643:model:"+q["family"].split(":")[-1]+":"+la+":") or not component:
+                raise ValueError("reviewed model key drift")
+            bind=dict(q,evidence_lane="reviewed_checksum_approved_development_formation")
+            bind["spelling_upper_F"]=cap_from_base(archived(db,bind,old))
+            out[i]=bind;seen.add(i)
+        if seen!=lock or len(seen)!=p["bindings"]:raise ValueError("reviewed model packet scope loss")
+    return out

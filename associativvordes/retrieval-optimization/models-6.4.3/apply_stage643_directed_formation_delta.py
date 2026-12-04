@@ -17,6 +17,7 @@ from inventory_model_frequency_scopes import digest
 from model_frequency_proof_gate import select, bounds
 from load_stage643_reconciled_development import load_development_overlay, load_en_es_it_development
 from load_stage643_reconciled_frequency import load_lexical_frequencies, load_en_it_floors
+from load_stage643_reviewed_model_batches import load_model_batches
 PACKET="stage643-directed-formation-and-head-frequency-20261204.json"
 
 HEAD_PACKET="stage643-archived-native-head-frequency-20261204.json"
@@ -244,7 +245,7 @@ def recovered_formation_records(w, reviewed, triage, pending, base_packet, archi
         x={**q,"evidence_lane":"recovered_exact_native_formation_cohort"};reviewed[i]=added[i]=x
     return added
 
-def derive(w,base=None,frequency_zip=None,dictionary_zip=None,historical_zip=None,german_original=None,eight_overlay=None,eight_frequency=None,eight_en_es_it=None,eight_en_it_frequency=None):
+def derive(w,base=None,frequency_zip=None,dictionary_zip=None,historical_zip=None,german_original=None,eight_overlay=None,eight_frequency=None,eight_en_es_it=None,eight_en_it_frequency=None,reviewed_model_packets=None):
     stats,models,groups=previous(w,base)
     p=obj(w,PACKET);ledger=obj(w,LEDGER);pins=ledger["source_digests"]
     if p["base_sha256"]!=ledger["base_sha256"] or p["source_digests"]!=pins or p["production_changed"] or p["global_representative_certified"]:raise ValueError("input lock drift")
@@ -346,6 +347,9 @@ def derive(w,base=None,frequency_zip=None,dictionary_zip=None,historical_zip=Non
         reviewed.update(eight_more);new.update(eight_more);affected.update(x["documented_model"] for x in eight_more.values())
         eight_more_fq=load_en_it_floors(eight_en_it_frequency,eight_more,basefreq.keys()|fq.keys()) if eight_en_it_frequency is not None else {}
         fq.update(eight_more_fq)
+        further=load_model_batches(reviewed_model_packets,db,archived,reviewed,groups,w)
+        further_models={x["documented_model"] for x in further.values()}-(bymodel.keys()|affected)
+        reviewed.update(further);new.update(further);affected.update(x["documented_model"] for x in further.values())
     finally:
         if db is not None:db.close()
     basefreq.update(fq)
@@ -399,11 +403,13 @@ def derive(w,base=None,frequency_zip=None,dictionary_zip=None,historical_zip=Non
             g={**g,"scopes_awaiting_current_formative_proof":forms,"scopes_awaiting_typed_frequency_proof":freq,"counts":{**g["counts"],"without_first_model":len(forms),"with_first_model_no_exact_F":len(freq)},"model_keys":sorted(set(g["model_keys"])|{new[i]["documented_model"] for i in add}),"first_actual_blocker":status,"priority_bounds_and_outside_counts_are_frozen_baseline":True}
         outgroups.append(g)
     if seen!=new.keys() or applied!=fq.keys() or len(out)!=len(models) or len(outgroups)!=4362 or sum(g["counts"]["total_retained"] for g in outgroups)!=8224:raise ValueError("scope loss")
-    result={**stats,"documented_scope_count":stats["documented_scope_count"]+len(new),"directed_formation_certificates":directed_count,"recovered_formation_certificates":len(recovered),"recovered_native_frequency_certificates":len(recovered_fq),"recovered_new_bound_models":len(new_models)-len(german_new_models)-len(eight_models)-len(eight_more_models),"german_original_new_bound_models":len(german_new_models),"german_original_formation_certificates":len(german_forms),"german_original_head_frequency_certificates":len(german_fq),"german_original_source_replayed":german_records is not None,"total_bound_models":len(models),"new_bound_models":len(models)-stats["existing_bound_models"],"single_head_frequency_certificates":singleton_count,"archived_native_head_frequency_certificates":len(archived_fq),"newly_selected_working_representatives":added,"withdrawn_working_representatives":removed,"working_representatives":sum(bool(r.get("working_representative")) for r in out),"conditional_representatives":sum(bool(r.get("conditional_representative")) for r in out),"unselected":sum(not r.get("working_representative") for r in out),"without_even_conditional_candidate":sum(not r.get("working_representative") and not r.get("conditional_representative") for r in out),"first_blocker_counts":dict(Counter(g["first_actual_blocker"] for g in outgroups)),"global_representatives_certified":0,"production_changed":False}
+    result={**stats,"documented_scope_count":stats["documented_scope_count"]+len(new),"directed_formation_certificates":directed_count,"recovered_formation_certificates":len(recovered),"recovered_native_frequency_certificates":len(recovered_fq),"recovered_new_bound_models":len(new_models)-len(german_new_models)-len(eight_models)-len(eight_more_models)-len(further_models),"german_original_new_bound_models":len(german_new_models),"german_original_formation_certificates":len(german_forms),"german_original_head_frequency_certificates":len(german_fq),"german_original_source_replayed":german_records is not None,"total_bound_models":len(models),"new_bound_models":len(models)-stats["existing_bound_models"],"single_head_frequency_certificates":singleton_count,"archived_native_head_frequency_certificates":len(archived_fq),"newly_selected_working_representatives":added,"withdrawn_working_representatives":removed,"working_representatives":sum(bool(r.get("working_representative")) for r in out),"conditional_representatives":sum(bool(r.get("conditional_representative")) for r in out),"unselected":sum(not r.get("working_representative") for r in out),"without_even_conditional_candidate":sum(not r.get("working_representative") and not r.get("conditional_representative") for r in out),"first_blocker_counts":dict(Counter(g["first_actual_blocker"] for g in outgroups)),"global_representatives_certified":0,"production_changed":False}
     if eight_overlay is not None:
         result.update(eight_overlay_new_bindings=len(eight),eight_overlay_new_models=len(eight_models),eight_overlay_freq_allocations=len(eight_fq))
     if eight_en_es_it is not None:
         result.update(eight_en_es_it_new_bindings=len(eight_more),eight_en_es_it_new_models=len(eight_more_models),eight_en_it_frequency_allocations=len(eight_more_fq))
+    if reviewed_model_packets:
+        result.update(reviewed_model_packet_bindings=len(further),reviewed_model_packet_new_models=len(further_models))
     rawcaps=development_caps(w,base)
     rankcaps={**rawcaps,**{i:min(rawcaps.get(i,100),v) for i,v in priorcaps.items()}}
     out,extra_rank,incompatible=refine_documented_rank(w,out,reviewed,basefreq,rankcaps)
@@ -593,8 +599,8 @@ def current_competition_report(w,models,reviewed,frequencies,caps,base=None):
     if len(records)!=len(models) or len({x["model"] for x in records})!=len(models):raise ValueError("current frontier census mismatch")
     return records
 
-def materialize(w,out,base=None,frequency_zip=None,dictionary_zip=None,historical_zip=None,german_original=None,eight_overlay=None,eight_frequency=None,eight_en_es_it=None,eight_en_it_frequency=None):
-    stats,models,groups=derive(w,base,frequency_zip,dictionary_zip,historical_zip,german_original,eight_overlay,eight_frequency,eight_en_es_it,eight_en_it_frequency);out.mkdir(parents=True,exist_ok=True)
+def materialize(w,out,base=None,frequency_zip=None,dictionary_zip=None,historical_zip=None,german_original=None,eight_overlay=None,eight_frequency=None,eight_en_es_it=None,eight_en_it_frequency=None,reviewed_model_packets=None):
+    stats,models,groups=derive(w,base,frequency_zip,dictionary_zip,historical_zip,german_original,eight_overlay,eight_frequency,eight_en_es_it,eight_en_it_frequency,reviewed_model_packets);out.mkdir(parents=True,exist_ok=True)
     for name,rows in (("working-model-registry",models),("archived-group-blockers",groups)):
         data="".join(json.dumps(q,ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\n" for q in rows).encode()
         target=out/(name+".jsonl.gz");tmp=target.with_suffix(".partial");tmp.write_bytes(gzip.compress(data,mtime=0));tmp.replace(target)
@@ -603,6 +609,6 @@ def materialize(w,out,base=None,frequency_zip=None,dictionary_zip=None,historica
     return stats
 if __name__=="__main__":
     import argparse
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--base",type=Path);parser.add_argument("--frequency-zip",type=Path);parser.add_argument("--dictionary-zip",type=Path);parser.add_argument("--historical-zip",type=Path);parser.add_argument("--german-original",type=Path);parser.add_argument("--out",type=Path);parser.add_argument("--eight-overlay",type=Path);parser.add_argument("--eight-frequency",type=Path);parser.add_argument("--eight-en-es-it",type=Path);parser.add_argument("--eight-en-it-frequency",type=Path)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--base",type=Path);parser.add_argument("--frequency-zip",type=Path);parser.add_argument("--dictionary-zip",type=Path);parser.add_argument("--historical-zip",type=Path);parser.add_argument("--german-original",type=Path);parser.add_argument("--out",type=Path);parser.add_argument("--eight-overlay",type=Path);parser.add_argument("--eight-frequency",type=Path);parser.add_argument("--eight-en-es-it",type=Path);parser.add_argument("--eight-en-it-frequency",type=Path);parser.add_argument("--reviewed-model-packet",type=Path,action="append")
     a=parser.parse_args();w=Path(__file__).parent
-    print(json.dumps(materialize(w,a.out,a.base,a.frequency_zip,a.dictionary_zip,a.historical_zip,a.german_original,a.eight_overlay,a.eight_frequency,a.eight_en_es_it,a.eight_en_it_frequency) if a.out else derive(w,a.base,a.frequency_zip,a.dictionary_zip,a.historical_zip,a.german_original,a.eight_overlay,a.eight_frequency,a.eight_en_es_it,a.eight_en_it_frequency)[0],sort_keys=True))
+    print(json.dumps(materialize(w,a.out,a.base,a.frequency_zip,a.dictionary_zip,a.historical_zip,a.german_original,a.eight_overlay,a.eight_frequency,a.eight_en_es_it,a.eight_en_it_frequency,a.reviewed_model_packet) if a.out else derive(w,a.base,a.frequency_zip,a.dictionary_zip,a.historical_zip,a.german_original,a.eight_overlay,a.eight_frequency,a.eight_en_es_it,a.eight_en_it_frequency,a.reviewed_model_packet)[0],sort_keys=True))
