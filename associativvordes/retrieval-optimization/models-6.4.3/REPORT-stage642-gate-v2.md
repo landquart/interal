@@ -1,0 +1,22 @@
+# Stage 6.4.2 — exact archive rebind and frozen queue recovery (2026-12-04)
+
+Base commit `f7e1baf13b5e69568b7a3f02cce135a5047441b0`. Base SQLite SHA-256 `71957f11162f674b73d3b86dcaba6588da91df1ea173fb27b7c93e5588cc9c26`. New SQLite SHA-256 `014c7da91e162142ffacd5193363ad4853cdbaf44a5162936ca632289be3aa97` (identical independent replay). All 1,868 previous active payloads preserved; 18 new exact development archive scope memberships, 1,886 active experimental plus 91 unchanged base working memberships = 1,977. The 18 are outside the frozen 1,896-scope blocker queue; do not reduce that denominator. No model or frequency assigned, no fabricated canonical ID, production unchanged.
+
+## Intake
+The old crosswalk did not normalize the `pin` field for Spanish original source routes and did not connect some previously reviewed source routes to supplemental readings. The new view `stage642_current_intake_disposition_v2` retains all 1,322 prior intake dispositions and attaches a sense-scoped crosswalk for the 423 prior-held pairs. 217 pairs now link at least one reviewed reading (previously 56; +161 pairs). Other 206: 177 known development scope review, 23 prior-decision reading review, 6 evidence alignment. A link does not certify every sense; all existing decisions, other senses, and bans remain. `stage642-gate-v2-delta.json` holds exact admissions and links; `stage642-gate-v2-source-extract.json` preserves the locked extract (rename to `collected.json` before replay). Fresh supplemental publisher observations are not claimed to be archived original page bytes. The exact source path and sense evidence are stored per decision.
+
+## Original blocker queue
+Recovered original 973-group universe from `stage643-exclusive-outstanding-evidence.jsonl.gz`, Git blob `63afb76a78f8d514c57674a64edbae92b8f05385`. Prefix transfer was verified against unique full archive model IDs in SQLite; 973 unique matches / 1,896 unique active archive IDs; 123 development groups / 281 scopes, 850 independent groups / 1,615 scopes; 28 independent families and no family overlap with development. No scientific labels read, no independent judgments used for development. Existing independent scope identities and source availability were screened read-only against the recovered worklist and article captures. The 619 independent scopes with exact spelling reading locators lack raw article bytes in the recovered sources; the other 996 have no exact locator/article in this collection. These are source availability results, not membership verdicts or exclusion reasons. All 1,615 still need independent adjudication. Development: 276 admitted exact scopes, 4 boundary holds, 1 partially replaced composite scope. The audit receipt contains per-language counts and exact source hashes. Independent detailed availability list is stored separately, not used as a development input or published in the development repository.
+
+## Tests and replay
+25 existing tests plus 6 new targeted tests passed locally. SQLite quick_check and foreign_key_check both passed. Replay two separate output files, never modify baseline:
+
+```sh
+python reconcile_stage642_gate_v2.py --base finite.sqlite --out gate-v2.sqlite --handoff gate-v2-handoff --collected collected.json --proposals productive-native-proposals-1322.jsonl.gz --german intake-de-original-articles.jsonl.gz --historical historical-articles.jsonl.gz
+python -m unittest test_stage642_gate_v2.py
+```
+
+Sources: `Interal_6.4.2_recovered_intake_adjudication_20261204.tar.xz`, `Interal_6.4_batch_review.zip`, exact extract. To rebuild availability audit: `audit_stage642_frozen_queue.py --help`; `frame.sqlite` and `worklist.sqlite` (validation-worklist.sqlite renamed) from `Interal_6.4_catalog(1).zip`; source capture files from batch review, prior recovery, and pending247 capture archives. All inputs are content-locked. To rederive prefix list from original group file: select groups where `first_actual_blocker == 'no_current_admissibility_proof'`, sort first eight hex characters of final `old_model` component; join with full IDs in SQLite and verify counts. Output reports exact missing evidence without converting missing source to rejection. Rollback: retain previous frozen DB and previous intake view. 
+
+## Blocker
+Full original dictionary and carrier archives still unavailable through file materialization; no successful raw-byte retrieval. No independent quality metrics or complete-stage certificate. Additional development gate cases remain open. No production switch.
