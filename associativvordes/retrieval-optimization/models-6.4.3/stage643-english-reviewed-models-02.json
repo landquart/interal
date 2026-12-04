@@ -1,0 +1,307 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "68c6e854e1cdba32c3eb6e755b2c3bec452a76deec3c03e0430f3158a8ba94d5",
+  "bindings": 6,
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "18be5ec8b6e82ef3373a5e3e05b86b6c4bb0a2ba",
+  "med_locator_sha256": "dd3adf622ec4da64cf5fcfd282e971c13ddb1a982c11a48a38527363ba466d74",
+  "membership_changed": false,
+  "production_changed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The exact religious deliverance noun comes through Anglo-French to Middle English; the first lexical branch is Latin salvare from salvus. Lewis–Short explicitly associates the late-Latin noun with Vulgate deliverance and attests the earlier deadjectival verb.",
+      "development_only": true,
+      "documented_first_component": "salvare_deadjectival_verb",
+      "documented_model": "stage643:model:salv:en:latin-pivot:salvo",
+      "family": "et11:family:salv",
+      "frequency_F": null,
+      "gloss": "The process of being saved, the state of having been saved (from hell).",
+      "language": "en",
+      "lexeme": "et11:lexeme:10181",
+      "old_model": "et11:model:bfac1097f656d7e3fbb488c537d837407f31e53b6d3ed4b13048613cbd32874f",
+      "role": "representative",
+      "scope": "et11:membership:10181",
+      "sense": "et11:sense:10181",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "MED_locator": {
+          "entry": "MED38630",
+          "entry_sha256": "ffa37a84ca12a1b9a7ae176c4363de1872dc584ea8b0b3b8dc3c15cc4f8d4726",
+          "exact_kind": "head",
+          "flags": [],
+          "pos": [
+            "noun"
+          ],
+          "url": "https://quod.lib.umich.edu/m/middle-english-dictionary/dictionary/MED38630"
+        },
+        "earlier": [
+          {
+            "hash": "b4986883e82f72102fa358ea5f765cc7c37ced0cdab82070576b23ec04b4dfa6",
+            "head": "salvo",
+            "node": "n42441"
+          },
+          {
+            "hash": "dfc594146e64e4f2bd695298365080f678e337cc3d383f3365e68bc0b4b5db2d",
+            "head": "salvātĭo",
+            "node": "n42431"
+          }
+        ],
+        "line": 46747,
+        "native_edition_sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        "publisher": "https://www.merriam-webster.com/dictionary/salvation",
+        "raw_sha256": "c7431a9b46357ae048595f104139c0d66d8dfbeb3cc2155e1effcda8c8d60cf3",
+        "route": [
+          "enm",
+          "savacioun"
+        ],
+        "slot": 0
+      },
+      "word": "salvation"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The deserted-place adjective continues Middle English desolat and Latin desolatus. Lewis–Short records the earlier dē-sōlō verb and Merriam-Webster analyzes de- away plus solus. The later participle is not the first lexical formative.",
+      "development_only": true,
+      "documented_first_component": "de-",
+      "documented_model": "stage643:model:sol:en:prefix:away:de",
+      "family": "et11:family:sol",
+      "frequency_F": null,
+      "gloss": "Deserted and devoid of inhabitants.",
+      "language": "en",
+      "lexeme": "et11:lexeme:10768",
+      "old_model": "et11:model:dd6b16cee9465b0ec1045d9a694239d64800d59212a03726720e753e3c7055e7",
+      "role": "representative",
+      "scope": "et11:membership:10768",
+      "sense": "et11:sense:10768",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "MED_locator": {
+          "entry": "MED11332",
+          "entry_sha256": "c41cb3097629d0882bcd790436138862f020b6ab05b3194c96e5303e95ee15dc",
+          "exact_kind": "head",
+          "flags": [],
+          "pos": [
+            "adjective"
+          ],
+          "url": "https://quod.lib.umich.edu/m/middle-english-dictionary/dictionary/MED11332"
+        },
+        "earlier": [
+          {
+            "hash": "2c2814a13226f619d231ea7af9687068b91852f036d7a307fd149bde59b6e3a9",
+            "head": "dē-sōlo",
+            "node": "n13397"
+          }
+        ],
+        "line": 52855,
+        "native_edition_sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        "publisher": "https://www.merriam-webster.com/dictionary/desolate",
+        "raw_sha256": "83246fb4cd04f87ca67e8d7e8b857b1e3d01c1242566f42c055b9e46fa2e99f8",
+        "route": [
+          "enm",
+          "desolat"
+        ],
+        "slot": 0
+      },
+      "word": "desolate"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Merriam-Webster records both the solution-making verb and Latin dis- + solvere. The chemical sense is not an independent lexical homonym of the earlier loosening verb. Reuse dis-, not the senses of solvent noun.",
+      "development_only": true,
+      "documented_first_component": "dis-",
+      "documented_model": "stage643:model:solu:en:prefix:separation:dis",
+      "family": "et11:family:solu",
+      "frequency_F": null,
+      "gloss": "To disintegrate chemically into a solution by immersion into a liquid or other material.",
+      "language": "en",
+      "lexeme": "et11:lexeme:10821",
+      "old_model": "et11:model:b32ca3b1bf72e1b225462c8ccfd66a7c1c207e57ca2f22ebbfeceec63e3aa522",
+      "role": "representative",
+      "scope": "et11:membership:10821",
+      "sense": "et11:sense:10821",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "MED_locator": {
+          "entry": "MED12110",
+          "entry_sha256": "73416f5e05c31c71ccd16719c24521e792c6b77ef12a6c96fe65de2367caf6d3",
+          "exact_kind": "head",
+          "flags": [],
+          "pos": [
+            "verb"
+          ],
+          "url": "https://quod.lib.umich.edu/m/middle-english-dictionary/dictionary/MED12110"
+        },
+        "earlier": [
+          {
+            "hash": "1c71bb81bc9810503adde302731a1bc4f0b60aba11e227fdf8b8a575efe837a8",
+            "head": "dis-solvo",
+            "node": "n14429"
+          }
+        ],
+        "line": 46060,
+        "native_edition_sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        "publisher": "https://www.merriam-webster.com/dictionary/dissolve",
+        "raw_sha256": "59091d095e3d1eaae7f497b167fccb26e023b9507f0d0d35f3e4a416fd714187",
+        "route": [
+          "enm",
+          "dissolven"
+        ],
+        "slot": 4
+      },
+      "word": "dissolve"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The exact acquiring verb continues Middle English obteinen and Latin obtinere, either mediated by Anglo-French or reinforced by Latin. Both routes share the ob- bound branch on tenere. The contact route therefore does not change the first formative.",
+      "development_only": true,
+      "documented_first_component": "ob-",
+      "documented_model": "stage643:model:ten:en:prefix:retention:ob",
+      "family": "et11:family:ten",
+      "frequency_F": null,
+      "gloss": "To get hold of; to gain possession of, to procure; to acquire, in any way.",
+      "language": "en",
+      "lexeme": "et11:lexeme:11761",
+      "old_model": "et11:model:5d93b8d2866c5cc4c2ac7e245e2f127f2e4b0e98f1fd6bc4e846099680d057e8",
+      "role": "representative",
+      "scope": "et11:membership:11761",
+      "sense": "et11:sense:11761",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "MED_locator": {
+          "entry": "MED30131",
+          "entry_sha256": "78c0824a6960cacbd09c64331847d3eacaa095c46affd7cce2d1bd1d1abd9ec1",
+          "exact_kind": "head",
+          "flags": [],
+          "pos": [
+            "verb"
+          ],
+          "url": "https://quod.lib.umich.edu/m/middle-english-dictionary/dictionary/MED30131"
+        },
+        "earlier": [
+          {
+            "hash": "78a8bc3a17250e45585dfe237e15010ad0bb696563f42af89895b5e498bad60f",
+            "head": "ob-tĭnĕo",
+            "node": "n31972"
+          }
+        ],
+        "line": 25060,
+        "native_edition_sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        "publisher": "https://www.merriam-webster.com/dictionary/obtain",
+        "raw_sha256": "6cafa871df2f0e09e3e93bbaba7d4730c7b62401721f7a94f49dfad38282073c",
+        "route": [
+          "enm",
+          "obteinen"
+        ],
+        "slot": 0
+      },
+      "word": "obtain"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "For the exact hurried-writing verb, Merriam-Webster separates the Medieval Latin scribillare derivative on scribere from the unrelated historical scribble about wool carding. The Middle English scriblen locator and pinned native exact reading anchor that route.",
+      "development_only": true,
+      "documented_first_component": "scribillare_derivative_of_scribere",
+      "documented_model": "stage643:model:scrib:en:medieval-latin-pivot:scribillare",
+      "family": "et11:family:scrib",
+      "frequency_F": null,
+      "gloss": "To write or draw carelessly and in a hurry.",
+      "language": "en",
+      "lexeme": "et11:lexeme:475",
+      "old_model": "et11:model:f4c59c30a83693c91b28f1921f6110366de19ac6f89378cb3436a958594c1506",
+      "role": "representative",
+      "scope": "et11:membership:475",
+      "sense": "et11:sense:475",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "MED_locator": {
+          "entry": "MED39037",
+          "entry_sha256": "b459c39cb17d47b87060325991b604a09c70270540f4eac618378a367a4c1f81",
+          "exact_kind": "head",
+          "flags": [],
+          "pos": [
+            "verb"
+          ],
+          "url": "https://quod.lib.umich.edu/m/middle-english-dictionary/dictionary/MED39037"
+        },
+        "earlier": [
+          {
+            "hash": "6ab5d517f65b2ac570a322e876db314c5c9a9431eb3d5c8ff4b74fc471b6df0b",
+            "head": "scrībo",
+            "node": "n43092"
+          }
+        ],
+        "line": 35903,
+        "native_edition_sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        "publisher": "https://www.merriam-webster.com/dictionary/scribble",
+        "raw_sha256": "ba1b79893ff9f777f95cb69785bfd014fbac4556256b6145671ed2d89c370c71",
+        "route": [
+          "enm",
+          "scriblen"
+        ],
+        "slot": 0
+      },
+      "word": "scribble"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Merriam-Webster documents the Old French -if adjective through penser from Latin pensare, explicitly the iterative of pendere. Lewis–Short classifies Latin penso as a frequentative on pendo. That first formation predates French -if.",
+      "development_only": true,
+      "documented_first_component": "penso_iterative_verb",
+      "documented_model": "stage643:model:pend:en:latin-pivot:penso",
+      "family": "et11:family:pend",
+      "frequency_F": null,
+      "gloss": "Engaged in, involving, or reflecting deep or serious thought.",
+      "language": "en",
+      "lexeme": "et11:lexeme:8817",
+      "old_model": "et11:model:fb898bfef8bd906548869f99c1a0a724ffc4dfd6868828bb79b1bfd3b18ef21b",
+      "role": "representative",
+      "scope": "et11:membership:8817",
+      "sense": "et11:sense:8817",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "MED_locator": {
+          "entry": "MED32862",
+          "entry_sha256": "c9539090a9b97e8fccbe18995decf0dfe18c055b3539f8050578f8ed2f2f8f07",
+          "exact_kind": "head",
+          "flags": [],
+          "pos": [
+            "adjective"
+          ],
+          "url": "https://quod.lib.umich.edu/m/middle-english-dictionary/dictionary/MED32862"
+        },
+        "earlier": [
+          {
+            "hash": "0eb84c8c8d1a74dc1ff6ef962e72374afdf846d371e2353d0d1f6d295fa4c5a2",
+            "head": "penso",
+            "node": "n34541"
+          }
+        ],
+        "line": 31002,
+        "native_edition_sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        "publisher": "https://www.merriam-webster.com/dictionary/pensive",
+        "raw_sha256": "4ddba1ec8350ab5843572943dd289f113645cf3c752f66cf8f62241374fd88db",
+        "route": [
+          "enm",
+          "pensif"
+        ],
+        "slot": 0
+      },
+      "word": "pensive"
+    }
+  ],
+  "route_batch_sha256": "865ec85bee0efc07a63848fc0ff29e1e87ddf67176fb6bccf35590b16595eac1"
+}

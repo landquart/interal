@@ -1,0 +1,177 @@
+{
+  "applied_to_experimental_registry": false,
+  "global_representative_certified": false,
+  "held": {
+    "диверсия": "A distinct older military-deception reading appears in historical dictionaries; no whole noun counts allocated.",
+    "дистрибутивный": "No reconciled RNC adjective-only row; ruWaC adjective bin does not split linguistic and other domains.",
+    "сектор": "Target noun shares POS with distinct sphere/department reading."
+  },
+  "model_packet_pins": {
+    "stage643-russian-companions-reviewed-models-02.json": "1e47a9f32e44055c3097c64485d77f6da7159f06190e9a790eb6969fdb7d6bec",
+    "stage643-short-russian-reviewed-models-01.json": "1e6a47ce93eccab5a3d3b957416d6925cec7b1ff87d4a7d2de51689235ac1330"
+  },
+  "original_archive_replayed": true,
+  "pending_sha256": "68c6e854e1cdba32c3eb6e755b2c3bec452a76deec3c03e0430f3158a8ba94d5",
+  "production_changed": false,
+  "rows": [
+    {
+      "F": [
+        20.63748637237146,
+        23.868619833953016
+      ],
+      "family": "et11:family:tribu",
+      "first_component": "dis-",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "ru",
+      "lexeme": "et11:lexeme:12294",
+      "lexical_head": {
+        "edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "line": 234907,
+        "pos": "noun",
+        "raw_sha256": "170f48ea647c647304f9b5d10d5d68c6f33cb9414cb29aaeafef6fe75aff0ea3",
+        "slot": 0
+      },
+      "lexical_publisher": "https://gramota.ru/spravka/vopros/294171",
+      "model": "stage643:model:tribu:ru:prefix:separation:dis",
+      "scope": "et11:membership:12294",
+      "sense": "et11:sense:12294",
+      "spelling_frequency_observations": [
+        {
+          "ipm": [
+            0,
+            0.738831
+          ],
+          "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"
+        },
+        {
+          "ipm": [
+            3.40902,
+            3.40902
+          ],
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json"
+        },
+        {
+          "ipm": [
+            6.766036,
+            6.766036
+          ],
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+        }
+      ],
+      "typed_corpus_counts": [
+        {
+          "POS_tag": "s",
+          "denominator": 64241339,
+          "exact_IPM": "3.409020",
+          "original_loci": [
+            [
+              18192,
+              "s",
+              219
+            ]
+          ],
+          "rank": "18780",
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+          "source_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827"
+        },
+        {
+          "POS_tag": "n",
+          "denominator": 1464816263,
+          "exact_IPM": "6.766036",
+          "original_loci": [
+            [
+              12742,
+              "n",
+              9911
+            ]
+          ],
+          "rank": "11264",
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+          "source_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6"
+        }
+      ],
+      "word": "дистрибьютор",
+      "working_only": true
+    },
+    {
+      "F": [
+        17.279439516968502,
+        17.720609064581872
+      ],
+      "family": "et11:family:vert",
+      "first_component": "dis-",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "ru",
+      "lexeme": "et11:lexeme:12558",
+      "lexical_head": {
+        "edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "line": 234126,
+        "pos": "noun",
+        "raw_sha256": "da497d3900000242b38dd6c3881cb6a51bbb90b7cd55635cfd153c2a2d122d3f",
+        "slot": 0
+      },
+      "lexical_publisher": "https://imwerden.de/pdf/novye_slova_i_znacheniya_slovar_1984__ocr.pdf#page=199",
+      "model": "stage643:model:vert:ru:prefix:away:dis",
+      "scope": "et11:membership:12558",
+      "sense": "et11:sense:12558",
+      "spelling_frequency_observations": [
+        {
+          "ipm": [
+            0,
+            0.07846
+          ],
+          "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"
+        },
+        {
+          "ipm": [
+            4.436396,
+            4.436396
+          ],
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json"
+        },
+        {
+          "ipm": [
+            2.544346,
+            2.544346
+          ],
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+        }
+      ],
+      "typed_corpus_counts": [
+        {
+          "POS_tag": "s",
+          "denominator": 64241339,
+          "exact_IPM": "4.436396",
+          "original_loci": [
+            [
+              16367,
+              "s",
+              285
+            ]
+          ],
+          "rank": "15820",
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+          "source_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827"
+        },
+        {
+          "POS_tag": "n",
+          "denominator": 1464816263,
+          "exact_IPM": "2.544346",
+          "original_loci": [
+            [
+              23024,
+              "n",
+              3727
+            ]
+          ],
+          "rank": "21319",
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+          "source_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6"
+        }
+      ],
+      "word": "диверсификация",
+      "working_only": true
+    }
+  ],
+  "source_lock_sha256": "d1a0777c5318b35992b60413cf43de203e3f1b7b709b1f3d5e7c5ca769cdee79"
+}

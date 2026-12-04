@@ -1,0 +1,118 @@
+{
+  "available_unit_columns_read_only": true,
+  "catalog_sha256": "328e40fe01297e9b4341af3edf465f5848352aea990884edd384b6dfbee6ccef",
+  "final_acceptance": false,
+  "independent_labels_accessed": false,
+  "legacy_100_raw_source_processing_supported_by_pinned_receipts": true,
+  "legacy_receipt_pins": {
+    "scaling-stage-6.1/manifest.json": "3d7e06edd8efbd6a5198629bae1bdf24c593c501b565283819c6be8669dfd8dd",
+    "scaling-stage-6.2/experiment-receipt.json": "262561aa2932f7cef4f9161486186fd8ed48498d67106260b8f1e33e93879a45",
+    "scaling-stage-6.3/final-local-receipt.json": "0bc5fa0438ac6432ae4c9cc1d7937bd4235b3e20ad722f39c9ead398a1b3eff7",
+    "scaling-stage-6.4/closure-receipt.json": "5caeb19fec0188241c6d44bfe261bc6ec7a2036f79958b79f8ab7fd8a7b332d4",
+    "scaling-stage-6.4/receipts/native100-receipt.json": "f68cfe3a7caeb00284c6b58f4d47105110746aee42026e0574cecda115641505",
+    "scaling-stage-6.4/receipts/typed100-receipt.json": "c078f22d909142090575f7ab3f01aee9c7d4019523ee7d6cbbd07e08d70a42d0"
+  },
+  "new_independent_score": null,
+  "normative_100_percent_proven": false,
+  "normative_denominator": null,
+  "production_changed": false,
+  "schema": "stage643-four-scale-source-comparability-preflight/1",
+  "scope": "legacy pinned finite source unit frame only",
+  "source_identical_catalog_and_preflight": true,
+  "source_role_language_not_guarantee_of_control_language_quality": true,
+  "source_scales": {
+    "1": {
+      "h_prefix_historical_pin_sha256": "2a237ef5206e90e96e0b8be6124261a6c7db4914a90fd8d5c1b27c5f9965e6c0",
+      "historical_units": 2197,
+      "independently_reconstructed_combined_ids_sha256": "c5aebc6a5a42dab19b09ceda5defced79cf9f3c1d442c5010f2138dc3cdf139c",
+      "independently_reconstructed_typed_ids_sha256": "4a7c98f7e7069aa6ee33fca77849c752afce92e1257bdcc00028e5a5cb8a73df",
+      "inherited_combined_serialization_hash_recomputed": false,
+      "inherited_combined_serialization_sha256": "c5aebc6a5a42dab19b09ceda5defced79cf9f3c1d442c5010f2138dc3cdf139c",
+      "measured_source_percent": 1.0092633360834085,
+      "source_units": 2361,
+      "source_units_by_control_lane": {
+        "de": 121,
+        "en": 230,
+        "es": 95,
+        "fr": 161,
+        "it": 91,
+        "other_source_languages": 1601,
+        "ru": 62
+      },
+      "typed_units": 164
+    },
+    "100": {
+      "h_prefix_historical_pin_sha256": "c3b4095452183a79deff2f88230f3593728764fa0b455f340a38e0dd6d5e23d5",
+      "historical_units": 219619,
+      "independently_reconstructed_combined_ids_sha256": "4bd9c7ebe2ca10ec5a018689b4c35675e20568f72c887c4d133e52d3659f5b18",
+      "independently_reconstructed_typed_ids_sha256": "c26a69cc1fac68db07fc8000b2a53811029cc3451935110464040d2219f2ead3",
+      "inherited_combined_serialization_hash_recomputed": false,
+      "inherited_combined_serialization_sha256": "4bd9c7ebe2ca10ec5a018689b4c35675e20568f72c887c4d133e52d3659f5b18",
+      "measured_source_percent": 100.0,
+      "source_units": 233933,
+      "source_units_by_control_lane": {
+        "de": 12334,
+        "en": 23485,
+        "es": 8831,
+        "fr": 16887,
+        "it": 9281,
+        "other_source_languages": 157159,
+        "ru": 5956
+      },
+      "typed_units": 14314
+    },
+    "25": {
+      "h_prefix_historical_pin_sha256": "5095e1ee54276f173dda1b4132b17b11ab395ec349bd8fb823a74cf4a9d8b9de",
+      "historical_units": 54905,
+      "independently_reconstructed_combined_ids_sha256": "47a8b80ce16ca05b6caccfb57d0268c1e228dff9f931bc0adf96746bda09d6d2",
+      "independently_reconstructed_typed_ids_sha256": "2b6ec6028d43d57b709c0985b3f9443bb62ca39f45d20eba7a17135a4a74df62",
+      "inherited_combined_serialization_hash_recomputed": false,
+      "inherited_combined_serialization_sha256": "47a8b80ce16ca05b6caccfb57d0268c1e228dff9f931bc0adf96746bda09d6d2",
+      "measured_source_percent": 25.005450278498543,
+      "source_units": 58496,
+      "source_units_by_control_lane": {
+        "de": 3106,
+        "en": 5933,
+        "es": 2316,
+        "fr": 4285,
+        "it": 2341,
+        "other_source_languages": 39019,
+        "ru": 1496
+      },
+      "typed_units": 3591
+    },
+    "5": {
+      "h_prefix_historical_pin_sha256": "8f7f626837894fc9ddc2546f22ceac8b2f4c618376998bf02dc5934f2ad5ac0e",
+      "historical_units": 10981,
+      "independently_reconstructed_combined_ids_sha256": "dadfdc1f9de414c09cf8edc11efef54a4514e16af61193b1f74a4f018ef47299",
+      "independently_reconstructed_typed_ids_sha256": "625b381d3476e01914d7c6cf262a8da8727d10d600a8bdfd9a9eb11c8bda40f6",
+      "inherited_combined_serialization_hash_recomputed": false,
+      "inherited_combined_serialization_sha256": "dadfdc1f9de414c09cf8edc11efef54a4514e16af61193b1f74a4f018ef47299",
+      "measured_source_percent": 5.006134235016009,
+      "source_units": 11711,
+      "source_units_by_control_lane": {
+        "de": 613,
+        "en": 1170,
+        "es": 490,
+        "fr": 902,
+        "it": 445,
+        "other_source_languages": 7812,
+        "ru": 279
+      },
+      "typed_units": 730
+    }
+  },
+  "source_strata_typed": 32,
+  "source_subset_ids_strictly_nested": true,
+  "stage61_old_provisional_archived_element_replay_excluded": true,
+  "stage643_current_overlay_four_separate_runs_replayed": false,
+  "stage643_development_outcomes": {
+    "archival_groups": 4362,
+    "documented_scope_count": 1805,
+    "global_representatives_certified": 0,
+    "total_bound_models": 1262,
+    "working_representatives": 684
+  },
+  "stage643_scope_separate_from_source_scales": true,
+  "stage643_snapshot": "18be5ec8b6e82ef3373a5e3e05b86b6c4bb0a2ba"
+}

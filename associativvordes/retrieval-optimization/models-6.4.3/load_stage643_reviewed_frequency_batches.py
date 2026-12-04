@@ -12,6 +12,13 @@ LEXIQUE_PIN="637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b"
 BNC="en/bnc-clean2.lemmatized_spacy_ipm6.json"
 BNC_PIN="2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f"
 APPROVED = {
+ "69b375ae21b2d971b7a02f9a631f6c3c44e4ec2cd85110b87f5818ae5403d707": (
+   "dlex_literal", {"33b44683c9095701881db991c2400a2d587d7af43f0c5d8c5a6f0d139f032272"},
+   {"et11:membership:6726":"noun"}),
+ "8298a711e4133cefd1f341cf659005f3956d731a87e3b601b3bbc39eb5395f08": (
+   "ru_dual_pos", {"1e6a47ce93eccab5a3d3b957416d6925cec7b1ff87d4a7d2de51689235ac1330",
+                   "1e47a9f32e44055c3097c64485d77f6da7159f06190e9a790eb6969fdb7d6bec"},
+   {"et11:membership:12294":"noun","et11:membership:12558":"noun"}),
  "5d545c50a797a38ede536b1d4172d7ba304f6d1a57bd9c667ac6f82f7575ede5": (
    "bnc_context", {"2b12187be0e2b34dee56003011ba8d622504e102e4d55fb3686b4d3e9d1b6415"},
    {"et11:membership:1007":"noun","et11:membership:12677":"verb"}),
@@ -42,6 +49,73 @@ WEB={
        "aa1dc78b2bcf1eb34c47c34a47c315933b2ea914e4059281321efdfb531493a1",1/2),
 }
 WEB_LOCK="d1a0777c5318b35992b60413cf43de203e3f1b7b709b1f3d5e7c5ca769cdee79"
+
+def verified_russian_dual_pos(q,m,pos):
+    from decimal import Decimal
+    from recover_sharoff_ru_pos_strata import SOURCES,rounded_ipm
+    from review_frequency_model_frontier import recalc
+    proof_cfg={f"ru/{r['approved']}":r for r in SOURCES.values()}
+    settings={name:{"category":cat} for name,cat in
+              zip((f"ru/{SOURCES[k]['approved']}" for k in ("rnc","ruwac")),("normative","web"))}
+    settings["ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"]={"category":"subtitles"}
+    if q["language"]!="ru" or pos!="noun" or q["lexical_head"]["pos"]!=pos:
+        raise ValueError("reviewed Russian part-of-speech drift")
+    head=q["lexical_head"]; ref=m["source"]
+    if any(head[k]!=ref[k] for k in ("line","slot","raw_sha256")) or head["edition_sha256"]!=ref["native_edition_sha256"]:
+        raise ValueError("reviewed Russian source head drift")
+    loci=q["typed_corpus_counts"]; obs=q["spelling_frequency_observations"]
+    if (len(loci)!=2 or {r["source"] for r in loci}!=proof_cfg.keys()
+            or len(obs)!=3 or {r["source"] for r in obs}!=settings.keys()):
+        raise ValueError("reviewed Russian source scope drift")
+    lower={}
+    for r in loci:
+        cfg=proof_cfg[r["source"]]; ((line,tag,count),)=r["original_loci"]
+        ipm=Decimal(r["exact_IPM"])
+        if (r["source_sha256"]!=cfg["sha256"] or r["denominator"]!=cfg["denominator"]
+                or tag!=cfg["tags"][pos] or r["POS_tag"]!=tag or not r["rank"].isdigit()
+                or line<1 or count<1 or ipm!=rounded_ipm(count,cfg["denominator"])):
+            raise ValueError("reviewed Russian corpus provenance drift")
+        lower[r["source"]]=float(ipm)
+    for r in obs:
+        l,h=r["ipm"]
+        if l!=lower.get(r["source"],0) or (h is not None and (not math.isfinite(h) or h<l)):
+            raise ValueError("reviewed Russian lexical corpus observation drift")
+    f,_=recalc(obs,settings)
+    return f
+
+
+def verified_dlex_literal(q,m,pos):
+    from decimal import Decimal
+    from recover_dlex_tagged_lemma_frequency import N,SID,LEMMA_SHA
+    from recover_sharoff_ru_pos_strata import rounded_ipm
+    from review_frequency_model_frontier import recalc
+    cfg={
+        "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json":{"category":"subtitles"},
+        "de/deu_lemma_rank_word_ipm_corrected.json":{"category":"normative"},
+        SID:{"category":"normative"},
+        "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json":{"category":"web"},
+    }
+    loc,word,count,value=q["original_case_lexical_locus"]
+    ipm=Decimal(q["typed_corpus_ipm"])
+    head=q["lexical_head"]; ref=m["source"]
+    if (q["language"]!="de" or pos!="noun" or head["pos"]!=pos or q["original_token_POS_claimed"]
+            or q["raw_normalizer"]!=N or q["original_lemma_sha256"]!=LEMMA_SHA or q["source"]!=SID
+            or q["source_sha256"]!="250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4"
+            or head["edition_sha256"]!=ref["native_edition_sha256"]
+            or any(head[k]!=ref[k] for k in ("line","raw_sha256"))
+            or word!=q["word"] or loc<1 or count<1 or ipm!=rounded_ipm(count,N)
+            or Decimal(value).quantize(Decimal(".000001"))!=ipm):
+        raise ValueError("reviewed dlexDB lemma or dictionary evidence drift")
+    obs=q["spelling_frequency_observations"]
+    if len(obs)!=4 or {r["source"] for r in obs}!=cfg.keys():
+        raise ValueError("reviewed dlexDB frequency source drift")
+    for r in obs:
+        l,h=r["ipm"]
+        if l!=(float(ipm) if r["source"]==SID else 0) or (h is not None and (not math.isfinite(h) or h<l)):
+            raise ValueError("reviewed dlexDB lexical corpus observation drift")
+    f,_=recalc(obs,cfg)
+    return f
+
 
 def provenance(q, lane, pos):
     if lane=="corpes":
@@ -111,13 +185,16 @@ def load_frequency_batches(paths, formation_bindings, already_bound):
         if lock is None:raise ValueError("reviewed frequency packet not checksum-approved")
         lane,pins,lock=lock
         p=json.loads(raw)
-        proved_pins=set(p["model_packet_pins"].values()) if lane in {"corpes","lexique","bnc_literal","bnc_context"} else {p["model_packet_sha256"]}
+        proved_pins=set(p["model_packet_pins"].values()) if lane in {"corpes","lexique","bnc_literal","bnc_context","ru_dual_pos","dlex_literal"} else {p["model_packet_sha256"]}
         if lane=="lexique" and (p["original_sha256"]!=LEXIQUE_PIN or not p["raw_original_replayed"]):raise ValueError("reviewed Lexique source lock drift")
         if lane=="bnc_literal" and (p["normalizer"]!=95796123 or not p["checked_source_token_counts_only"]):
             raise ValueError("reviewed BNC locked normalizer drift")
         if lane=="bnc_context" and (p["normalizer"]!=95796123 or p["guard_sha256"]!="e88f212e3810eb06faa7ecec603e543ccadb358565cda40825ea15e9e540665f"):
             raise ValueError("reviewed BNC context receipt drift")
-        if lane=="unigram" and p["source_lock_sha256"]!=WEB_LOCK:raise ValueError("reviewed unigram source lock drift")
+        if lane=="ru_dual_pos" and not p["original_archive_replayed"]:raise ValueError("reviewed Russian POS raw evidence absent")
+        if lane=="dlex_literal" and (not p["original_archive_replayed"] or p["original_archive_member_crc32"]!="e7b13cf0" or p["original_archive_member"]!="dlex/data/lem.tsv"):
+            raise ValueError("reviewed dlexDB original member drift")
+        if lane in {"unigram","ru_dual_pos","dlex_literal"} and p["source_lock_sha256"]!=WEB_LOCK:raise ValueError("reviewed unigram source lock drift")
         if any(p[k] for k in ("production_changed","global_representative_certified","applied_to_experimental_registry")) or proved_pins!=pins:
             raise ValueError("reviewed frequency authority or model packet drift")
         seen=set()
@@ -130,11 +207,16 @@ def load_frequency_batches(paths, formation_bindings, already_bound):
                 or any(q[k]!=m[k] for k in ("language","word","family","lexeme","sense"))
                 or (q["model"],q["first_component"])!=(m["documented_model"],m["documented_first_component"])):
                 raise ValueError("reviewed frequency scope identity drift")
-            lo,hi=q["F"]; ipm,weight=provenance(q,lane,lock[i])
-            expected=weight*min(100,100*math.log1p(ipm)/math.log(301))
-            if not (math.isfinite(ipm) and ipm>0 and math.isfinite(lo) and math.isfinite(hi)
-                    and 0<lo<=hi<=min(100,m["spelling_upper_F"]+1e-8)
-                    and math.isclose(lo,expected,abs_tol=1e-9,rel_tol=1e-12)):
+            lo,hi=q["F"]
+            if lane in {"ru_dual_pos","dlex_literal"}:
+                f=(verified_russian_dual_pos if lane=="ru_dual_pos" else verified_dlex_literal)(q,m,lock[i])
+                valid=all(math.isclose(a,b,abs_tol=1e-9,rel_tol=1e-12) for a,b in zip(f,(lo,hi)))
+            else:
+                ipm,weight=provenance(q,lane,lock[i])
+                expected=weight*min(100,100*math.log1p(ipm)/math.log(301))
+                valid=math.isfinite(ipm) and ipm>0 and math.isclose(lo,expected,abs_tol=1e-9,rel_tol=1e-12)
+            if not (valid and math.isfinite(lo) and math.isfinite(hi)
+                    and 0<lo<=hi<=min(100,m["spelling_upper_F"]+1e-8)):
                 raise ValueError("reviewed frequency interval conflicts with provenance or spelling cap")
             result[i]=[lo,hi];seen.add(i)
         if seen!=lock.keys():raise ValueError("reviewed frequency packet scope loss")
