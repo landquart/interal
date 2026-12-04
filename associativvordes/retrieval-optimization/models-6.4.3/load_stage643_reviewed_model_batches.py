@@ -9,6 +9,8 @@ APPROVED = {
  frozenset(f"et11:membership:{n}" for n in (4380,5688,12647)),
  "5667f97aba7d2d57ebab947c386b7bc803336b98f07eff9ee41168838c5b428b":
  frozenset(f"et11:membership:{n}" for n in (5716,5769,3937,5307,4448,11227)),
+ "de993d184cca006a24d01e62fe5af520e7e173492dbb26f1bb79ffec8a763be2":
+ frozenset(f"et11:membership:{n}" for n in (12299,1091,856,7483,12845,10449)),
 }
 EXCLUSIONS=(
  "owner-exact-model-decisions-20261203-exclusions.jsonl.gz",

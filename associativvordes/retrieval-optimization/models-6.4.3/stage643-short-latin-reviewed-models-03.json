@@ -1,0 +1,278 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "2f690ae00387d8555b0465f9b690d7273636dfabad8e8e1693d2f32d99caa059",
+  "bindings": 6,
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "61b39505df61147c9a6de7a124706d81a9b48dd0",
+  "membership_changed": false,
+  "production_changed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The exact zoological noun continues Latin insectum, from the participle of in-secare; nominal use follows the directional cutting verb, not a homographic branch.",
+      "development_only": true,
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:sec:it:prefix:direction:in",
+      "family": "et11:family:sec",
+      "frequency_F": null,
+      "gloss": "insect, bug",
+      "language": "it",
+      "lexeme": "et11:lexeme:10449",
+      "old_model": "et11:model:d57bf689e63ff1706efd649741a11ce7537e91bd54e2b69032bab6f07502243b",
+      "role": "representative",
+      "scope": "et11:membership:10449",
+      "sense": "et11:sense:10449",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": [
+          {
+            "hash": "9e9a62497d2e4a0ce7f3ee24268f2586f54fb65d6693b315b4fc8214d42a4d8c",
+            "head": "insectum",
+            "node": "n23770"
+          },
+          {
+            "hash": "07c99999cb8fbe9bec37313c72491db1035caf38facac1fd80759aa6f216313a",
+            "head": "in-sĕco",
+            "node": "n23761"
+          }
+        ],
+        "entry": {
+          "documentary_head": "insectus",
+          "entry": "n23772",
+          "entry_sha256": "3b6247a2d032f657763e752abe30319e9be66e8a55270c42f4ee1c21f6849f43",
+          "introductory_etymology": "",
+          "stated_parent_keys": []
+        },
+        "line": 20666,
+        "native_edition_sha256": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+        "publisher": "https://www.treccani.it/vocabolario/insetto_res-378be87e-0021-11de-9d89-0016357eee51/",
+        "raw_sha256": "c62f56ad5c19b0abe456e42a2755461c5816c6ad466f80d5873e4d95c9010651",
+        "slot": 0
+      },
+      "word": "insetto"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Latin beatus plus the making formative -ficus supplies the original compound. Distinct from the vivus or aedes compounds and from an appearance-only reading.",
+      "development_only": true,
+      "documented_first_component": "beati-:lexical_compound",
+      "documented_model": "stage643:model:fac:en:latin-pivot:beatificus",
+      "family": "et11:family:fac",
+      "frequency_F": null,
+      "gloss": "Blessed, blissful, heavenly.",
+      "language": "en",
+      "lexeme": "et11:lexeme:1091",
+      "old_model": "et11:model:7fa37e7a6f83eb5061a848f7bc64be91c7d0f98af3a0168827f8afbf54771766",
+      "role": "representative",
+      "scope": "et11:membership:1091",
+      "sense": "et11:sense:1091",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": [
+          {
+            "hash": "e7edf3ee738cc6028abd81e4fbef405ff2547370acb19d194d26ee8511012146",
+            "head": "bĕātĭfĭco",
+            "node": "n5082"
+          },
+          {
+            "hash": "d3956b311beee95dfc7d3437237efa2ff7236a45cc10b7393207da7e418228d2",
+            "head": "bĕātus",
+            "node": "n5088"
+          }
+        ],
+        "entry": {
+          "documentary_head": "bĕātĭfĭcus",
+          "entry": "n5083",
+          "entry_sha256": "97c96440c2965988fbc89c2a5f2153c0d0817cdb259492a6d36206c74cf673eb",
+          "introductory_etymology": "id.",
+          "stated_parent_keys": []
+        },
+        "line": 23154,
+        "native_edition_sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        "publisher": "https://www.ahdictionary.com/word/search.html?q=beatific",
+        "raw_sha256": "0e08b86e1aa7d72777b2b48a02e1b2697de60766dfd10836e206cf3b39f0b3a3",
+        "slot": 0
+      },
+      "word": "beatific"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Vacuity continues the ordinary emptiness noun vacuitas from vacuus, explicitly derived from vacare. The earlier adjective is the existing first model.",
+      "development_only": true,
+      "documented_first_component": "-uus",
+      "documented_model": "stage643:model:vac:en:latin-pivot:vacuus",
+      "family": "et11:family:vac",
+      "frequency_F": null,
+      "gloss": "Emptiness.",
+      "language": "en",
+      "lexeme": "et11:lexeme:12299",
+      "old_model": "et11:model:65e41ec3e9a40a9b98c7012d521db7960e198a79f71092c6f0051aea0ce30e49",
+      "role": "representative",
+      "scope": "et11:membership:12299",
+      "sense": "et11:sense:12299",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": [
+          {
+            "hash": "e2565d8bbcdd1c4990885361a2b6f13524948f5d2d0c55d23fc9e5f0b49e5f39",
+            "head": "văcŭus",
+            "node": "n50071"
+          },
+          {
+            "hash": "6e8f59b6ebfe167ed44063baea68c49d3d4c2a7852471f44d63658f2a59b3e9e",
+            "head": "văco",
+            "node": "n50065"
+          }
+        ],
+        "entry": {
+          "documentary_head": "văcŭĭtas",
+          "entry": "n50068",
+          "entry_sha256": "628a52e5501d9295f7bfe7bbf806e91533da5d45fd35e1b4f6f18832deb2b1f4",
+          "introductory_etymology": "id.",
+          "stated_parent_keys": []
+        },
+        "line": 147859,
+        "native_edition_sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        "publisher": "https://www.ahdictionary.com/word/search.html?q=vacuity",
+        "raw_sha256": "ce3af4e4d2cc3d43a52be6e3487d10bb598535ff7c22a36e29f53087546e4fa3",
+        "slot": 0
+      },
+      "word": "vacuity"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The RAE explicitly attests the Latin book/scroll donor; Latin volumen is formed on volvere. Sound and cubic capacity are not used.",
+      "development_only": true,
+      "documented_first_component": "-men:deverbal_result_noun",
+      "documented_model": "stage643:model:volu:es:latin-pivot:volumen",
+      "family": "et11:family:volu",
+      "frequency_F": null,
+      "gloss": "volume (a bound book)",
+      "language": "es",
+      "lexeme": "et11:lexeme:12845",
+      "old_model": "et11:model:1784a3ebe6a7a8f52500299b624bb02c7ef0443b12d70f65e9df7509d3c3b5a6",
+      "role": "representative",
+      "scope": "et11:membership:12845",
+      "sense": "et11:sense:12845",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": [
+          {
+            "hash": "6150568b4876434ef2e659113ff7c582544cb3bc846d104a780e53c15cbb470c",
+            "head": "volvo",
+            "node": "n51363"
+          }
+        ],
+        "entry": {
+          "documentary_head": "vŏlūmen",
+          "entry": "n51331",
+          "entry_sha256": "c588df9a2956a2ea98f5c9ef7b598dc67b5b44195bc15b29c6d2bf0617699957",
+          "introductory_etymology": "volvo; a thing that is rolled or wound up; hence",
+          "stated_parent_keys": []
+        },
+        "line": 10834,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "publisher": "https://dle.rae.es/volumen",
+        "raw_sha256": "922e80ff74a77e2f0fe032edbcdb4dd93873fbfd324b364b5248d15846554cb6",
+        "slot": 1
+      },
+      "word": "volumen"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The adjective expressing admiration continues the ad-miror branch through admirator. Neither the admirer noun nor a bare agent suffix alone supplies the model.",
+      "development_only": true,
+      "documented_first_component": "ad-",
+      "documented_model": "stage643:model:mir:es:prefix:direction:ad",
+      "family": "et11:family:mir",
+      "frequency_F": null,
+      "gloss": "admiring",
+      "language": "es",
+      "lexeme": "et11:lexeme:7483",
+      "old_model": "et11:model:7f7b761775f22b95b6aba345fa1fb7e981d0c587ec7d87434d83e7e80845775b",
+      "role": "member",
+      "scope": "et11:membership:7483",
+      "sense": "et11:sense:7483",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": [
+          {
+            "hash": "25063b547f95effd734eff563cc115ce03bad74a05b3737104a5f65c95fd04c9",
+            "head": "ad-mīror",
+            "node": "n889"
+          }
+        ],
+        "entry": {
+          "documentary_head": "admīrātor",
+          "entry": "n888",
+          "entry_sha256": "eb93e7f0500d19d190bac77e57dc57aa73e4ada1381b51eb16ef8eb20cd4fda5",
+          "introductory_etymology": "id.",
+          "stated_parent_keys": []
+        },
+        "line": 129397,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "publisher": "https://dle.rae.es/admirador",
+        "raw_sha256": "acdf887d9b3b8ab06a9e86a90e5a5e809310a3f175b099bf728f70772429a200",
+        "slot": 0
+      },
+      "word": "admirador"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Académie identifies sensorium and TLFi derives that word from the sense noun sensus on sentire. The French adjectival ending is later.",
+      "development_only": true,
+      "documented_first_component": "sensus_deverbal_perception_noun",
+      "documented_model": "stage643:model:sent:fr:latin-pivot:sensus",
+      "family": "et11:family:sent",
+      "frequency_F": null,
+      "gloss": "sensory, sensorial",
+      "language": "fr",
+      "lexeme": "et11:lexeme:856",
+      "old_model": "et11:model:0b5c3bc89344953e7b7136ac4693d0012fc1f62aa794d3878a14cf775c7e242c",
+      "role": "representative",
+      "scope": "et11:membership:856",
+      "sense": "et11:sense:856",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": [
+          {
+            "hash": "a8851579d3e60122b42ecacd1d681b57ec2a2aa39139f32698e9ea1cf48b938b",
+            "head": "sensus",
+            "node": "n43664"
+          }
+        ],
+        "entry": {
+          "documentary_head": "sensōrĭum",
+          "entry": "n43660",
+          "entry_sha256": "5411fd184cf26be27e98b00b00fc01c19afba825c5c5d81ae6bba9ca16b46302",
+          "introductory_etymology": "id.",
+          "stated_parent_keys": []
+        },
+        "line": 246861,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "publisher": "https://www.dictionnaire-academie.fr/article/A9S1239",
+        "raw_sha256": "a4c5dad324358493bdf6b8acdd93f6b9e5208bea50d76f75918620bbc5a67493",
+        "slot": 0
+      },
+      "word": "sensoriel"
+    }
+  ],
+  "route_batch_sha256": "865ec85bee0efc07a63848fc0ff29e1e87ddf67176fb6bccf35590b16595eac1",
+  "withheld": {
+    "3544": "Exact English tooth-material reading is clear, but early French versus English dentine/dentin route needs stronger documentary control.",
+    "8384": "Treccani derives nutritivo within Italian from nutrire, whereas the supplemental native source cites Late Latin nutritivus; first historical route not bound."
+  }
+}
