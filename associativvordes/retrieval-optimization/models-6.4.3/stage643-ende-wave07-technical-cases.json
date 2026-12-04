@@ -1,0 +1,132 @@
+{
+  "editions": {
+    "de-original": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+    "en": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99"
+  },
+  "review": [
+    {
+      "component": "flexibilis_deverbal_adjective_from_flectere",
+      "edition": "de-original",
+      "family": "flex",
+      "gloss": "nicht biegbar oder biegsam",
+      "language": "de",
+      "latin_ids": [
+        "n18362",
+        "n18352"
+      ],
+      "line": 1131517,
+      "native_gloss": "nicht biegbar oder biegsam",
+      "pos": "adj",
+      "publishers": [
+        "https://www.duden.de/rechtschreibung/unflexibel",
+        "https://www.duden.de/rechtschreibung/flexibel"
+      ],
+      "raw_sha256": "e07d7e79b2fb22d0f8e88058e61dcb1921967df09d9013b166453a45246aa56e",
+      "reason": "Local German un- is later than the Latin flexibilis adjective derived from flectere.",
+      "scope": "et11:membership:4298",
+      "slot": 0,
+      "suffix": "latin-pivot:flexibilis",
+      "word": "unflexibel"
+    },
+    {
+      "component": "finire_denominative_verb_from_finis",
+      "edition": "de-original",
+      "family": "fin",
+      "gloss": "finite",
+      "identity_bridge": "The exact grammatical finite adjective follows finitus from finire, an earlier independent verb from finis.",
+      "language": "de",
+      "latin_ids": [
+        "n18201",
+        "n18208"
+      ],
+      "line": 1029013,
+      "native_gloss": "als Verbform konjugiert, flektiert; hinsichtlich der grammatischen Person bestimmt",
+      "pos": "adj",
+      "publishers": [
+        "https://www.duden.de/rechtschreibung/finit"
+      ],
+      "raw_sha256": "5ae9744d1628931bf313ef1d5e2d38071d28e922c655d39770f7a508f128e8c0",
+      "reason": "The exact grammatical finite adjective follows finitus from finire, an earlier independent verb from finis.",
+      "scope": "et11:membership:4221",
+      "slot": 0,
+      "suffix": "latin-pivot:finio",
+      "word": "finit"
+    },
+    {
+      "component": "finire_denominative_verb_from_finis",
+      "edition": "de-original",
+      "family": "fin",
+      "gloss": "Modo infinitivo.",
+      "identity_bridge": "The actual non-finite grammatical form follows Late Latin infinitivus; the earlier shared independent verb is finire from finis.",
+      "language": "de",
+      "latin_ids": [
+        "n18201",
+        "n18208",
+        "n23209",
+        "n23210"
+      ],
+      "line": 12525,
+      "native_gloss": "Verbform, die durch Person, Numerus und Modus nicht bestimmt ist; Grundform, Nennform",
+      "pos": "noun",
+      "publishers": [
+        "https://www.duden.de/rechtschreibung/Infinitiv"
+      ],
+      "raw_sha256": "732581f7696f53ce10670d979c86ab3ae77d3ac7935d4dddfe9ee10264c66828",
+      "reason": "The actual non-finite grammatical form follows Late Latin infinitivus; the earlier shared independent verb is finire from finis.",
+      "scope": "et11:membership:4228",
+      "slot": 0,
+      "suffix": "latin-pivot:finio",
+      "word": "Infinitiv"
+    },
+    {
+      "component": "mortalis_denominative_adjective_from_mors",
+      "edition": "en",
+      "family": "mor",
+      "gloss": "Not susceptible to death; living forever; never dying.",
+      "language": "en",
+      "latin_ids": [
+        "n29733",
+        "n21758",
+        "n21759"
+      ],
+      "line": 28086,
+      "native_gloss": "Not susceptible to death; living forever; never dying.",
+      "pos": "adj",
+      "publishers": [
+        "https://www.merriam-webster.com/dictionary/immortal"
+      ],
+      "raw_sha256": "498bca03f1bbfa29369980f7d06bffd4bc5d81f4e6b6a0ffcd74af08e0f0ece6",
+      "reason": "Merriam-Webster locates the literal deathless adjective in Latin in- and mortalis, whose first lexical formation from mors predates negative inflection.",
+      "scope": "et11:membership:902",
+      "slot": 0,
+      "suffix": "latin-pivot:mortalis",
+      "word": "immortal"
+    },
+    {
+      "component": "mortalis_denominative_adjective_from_mors",
+      "edition": "en",
+      "family": "mor",
+      "gloss": "бессмертие",
+      "identity_bridge": "This is literal deathlessness, not enduring renown; the first historical formative is mortalis from mors.",
+      "language": "en",
+      "latin_ids": [
+        "n29733",
+        "n21758",
+        "n21759"
+      ],
+      "line": 28092,
+      "native_gloss": "The condition of being immortal.",
+      "pos": "noun",
+      "publishers": [
+        "https://www.merriam-webster.com/dictionary/immortality",
+        "https://www.merriam-webster.com/dictionary/immortal"
+      ],
+      "raw_sha256": "c6e0326ef747a294d2ddeb1d633614435a7e6b8bd23df3cf04650930b52d97fe",
+      "reason": "This is literal deathlessness, not enduring renown; the first historical formative is mortalis from mors.",
+      "scope": "et11:membership:914",
+      "slot": 0,
+      "suffix": "latin-pivot:mortalis",
+      "word": "immortality"
+    }
+  ]
+}

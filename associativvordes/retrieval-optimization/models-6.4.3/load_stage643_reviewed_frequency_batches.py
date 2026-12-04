@@ -12,6 +12,18 @@ LEXIQUE_PIN="637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b"
 BNC="en/bnc-clean2.lemmatized_spacy_ipm6.json"
 BNC_PIN="2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f"
 APPROVED = {
+ "8c572c2b2bee875590d1021c67a966533c2f5a14c53086c6e5eb48a69c0c6429": (
+   "lexique", {'2513ee9395f5e1ecbaf06cf65fca590d3d6ed7cc2f4ebc0e3d16cbd226b5cf1b', '26d9e27c4217cc8666a5408bb0d41a4c27d691543541c58626259c0d3ba54c74'},
+   {"et11:membership:3947":"adj","et11:membership:8562":"noun"}),
+ "5ce3d619575ca1c893f41263b0a779a1a8764a8618a063f951ed6634e2622d0c": (
+   "ru_dual_pos", {'4f9cde80c6c8b931ed93d91dd723e1c0dfdf8b4591b4afc94a7b42d8a7d95e79', '8f78f43392aa837607ee1a28c200b75ca6caf2e281e4ea8172ee3d0ab546fdb2'},
+   {"et11:membership:8544":"verb","et11:membership:12217":"noun","et11:membership:7115":"noun"}),
+ "a313380c44a2a9a2791ce5e7383fcdb761b25eb84dbd61b61244f998e815d50b": (
+   "corpes", {'2bb73c126bbd4b5dbb938aced53c339d5a0a72cc8e2d94b8e3de958b9a4fe665', '9414999c0cf0fa1814e08e5cf4581191575910ee6e3190c9b5774ad73b3c49c2', 'e5b401ec194a0ada65d52fe0c751bd70cc900bd3856d3d68e5cc5b43ab54a0c0'},
+   {"et11:membership:4452":"noun","et11:membership:5274":"verb","et11:membership:2882":"adj","et11:membership:4523":"noun"}),
+ "091e39450ecc2535ccf20d6509264453d7531edad3ffd336555d1dc681604816": (
+   "unigram", {"91de70a460669cdac12a1ba6d7398b67d705ab57dae55e8e2b423994a88761a8"},
+   {"et11:membership:428":"adj"}),
  "2ab875fd49ca780b5860a49be1d1e4d1e90a3da1e15c3d8a099377ad5142446c": (
    "ru_dual_pos", {"4f9cde80c6c8b931ed93d91dd723e1c0dfdf8b4591b4afc94a7b42d8a7d95e79"},
    {"et11:membership:9222":"noun"}),

@@ -1,0 +1,141 @@
+{
+  "applied_to_experimental_registry": false,
+  "global_representative_certified": false,
+  "held": {
+    "contractuel": "Adjectival contract labels and personnel uses are not separated by POS.",
+    "fluctuer": "Rare physical and figurative patterns not isolated in the local head.",
+    "pacifier": "Restoring peace and producing calm are independently listed."
+  },
+  "model_packet_pins": {
+    "stage643-french-editorial-models-04.json": "2513ee9395f5e1ecbaf06cf65fca590d3d6ed7cc2f4ebc0e3d16cbd226b5cf1b",
+    "stage643-french-wave06-companion-models.json": "26d9e27c4217cc8666a5408bb0d41a4c27d691543541c58626259c0d3ba54c74"
+  },
+  "original_sha256": "637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b",
+  "production_changed": false,
+  "raw_original_replayed": true,
+  "rows": [
+    {
+      "F": [
+        2.5218975184489287,
+        7.394153936112994
+      ],
+      "family": "et11:family:pac",
+      "first_component": "-fic-:lexical_compound",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "fr",
+      "lexeme": "et11:lexeme:8562",
+      "lexical_head_review": [
+        {
+          "dictionary_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+          "edition": "supplement",
+          "line": 166131,
+          "pos": "noun",
+          "raw_sha256": "a563390432f30843117bc4acd2f429c834cbb63e0df4c317ff3f6dfe0e030217",
+          "slots": [
+            [
+              0,
+              [
+                "pacifism"
+              ]
+            ]
+          ],
+          "spelling": "pacifisme"
+        },
+        {
+          "dictionary_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+          "edition": "native",
+          "line": 302667,
+          "pos": "noun",
+          "raw_sha256": "f9e34c21eb74b4f3a4bc8c375a6e9ed6d6dff415a521df5f0e896550d522422a",
+          "slots": [
+            [
+              0,
+              [
+                "Doctrine de ceux qui croient à la possibilité d’établir la paix universelle et qui s’efforcent d’en préparer l’avènement."
+              ]
+            ]
+          ],
+          "spelling": "pacifisme"
+        }
+      ],
+      "model": "stage643:model:pac:fr:latin-pivot:pacificus",
+      "original_loci": [
+        [
+          91215,
+          "NOM",
+          "0.54"
+        ]
+      ],
+      "publisher": "https://www.cnrtl.fr/definition/pacifisme",
+      "scope": "et11:membership:8562",
+      "sense": "et11:sense:8562",
+      "source": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+      "source_sha256": "637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b",
+      "typed_corpus_ipm": "0.54",
+      "word": "pacifisme",
+      "working_only": true
+    },
+    {
+      "F": [
+        3.2350587689863617,
+        47.48420687639646
+      ],
+      "family": "et11:family:err",
+      "first_component": "-on-:agent_noun",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "fr",
+      "lexeme": "et11:lexeme:3947",
+      "lexical_head_review": [
+        {
+          "dictionary_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+          "edition": "supplement",
+          "line": 140780,
+          "pos": "adj",
+          "raw_sha256": "06df52b1ff547431d772180c1e14a837495bc73060b99312d7003e296bc5dc37",
+          "slots": [
+            [
+              0,
+              [
+                "wrong; erroneous"
+              ]
+            ]
+          ],
+          "spelling": "erroné"
+        },
+        {
+          "dictionary_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+          "edition": "native",
+          "line": 289922,
+          "pos": "adj",
+          "raw_sha256": "6456deedd5d20c8c392784871b0bc1a8b0b55a86eaa7514f42f5b81608b01ac5",
+          "slots": [
+            [
+              0,
+              [
+                "Entaché d’erreur, faux, inapproprié."
+              ]
+            ]
+          ],
+          "spelling": "erroné"
+        }
+      ],
+      "model": "stage643:model:err:fr:latin-pivot:erron",
+      "original_loci": [
+        [
+          52022,
+          "ADJ",
+          "0.74"
+        ]
+      ],
+      "publisher": "https://www.cnrtl.fr/definition/erron%C3%A9",
+      "scope": "et11:membership:3947",
+      "sense": "et11:sense:3947",
+      "source": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+      "source_sha256": "637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b",
+      "typed_corpus_ipm": "0.74",
+      "word": "erroné",
+      "working_only": true
+    }
+  ],
+  "source_url": "https://openlexicon.fr/datasets-info/Lexique383/README-Lexique.html"
+}

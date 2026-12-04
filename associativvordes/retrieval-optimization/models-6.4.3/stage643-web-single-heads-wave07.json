@@ -1,0 +1,171 @@
+{
+  "automatic_allocations": 0,
+  "input_scopes": 42,
+  "production_changed": false,
+  "protected_scores_accessed": false,
+  "qualified_editorial_check": 4,
+  "results": [
+    {
+      "digest": "9414999c0cf0fa1814e08e5cf4581191575910ee6e3190c9b5774ad73b3c49c2",
+      "frequency_allocated": false,
+      "gloss": "retrospective",
+      "head_slots": [
+        {
+          "edition": "it",
+          "line": 186994,
+          "pos": "adj",
+          "sha256": "a3744140ef2f69045ff3978bfe1f80724c280ab1ac5397cfb135b6b3261e0057",
+          "slots": [
+            [
+              0,
+              [
+                "retrospective"
+              ]
+            ]
+          ]
+        },
+        {
+          "edition": "it-native",
+          "line": 109054,
+          "pos": "adj",
+          "sha256": "d5b5cc4bbf5b73ea18f144950654c7460d7713558478fee097c06e38a5bc1d21",
+          "slots": [
+            [
+              0,
+              [
+                "che si riferisce a cose di tempi addietro"
+              ]
+            ]
+          ]
+        }
+      ],
+      "language": "it",
+      "lemma_spelling_hint": 1.647588,
+      "model_packet": "stage643-esit-wave06-editorial-models.json",
+      "pos": "adj",
+      "scope": "et11:membership:11030",
+      "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "still_requires_editorial_review": true,
+      "word": "retrospettivo"
+    },
+    {
+      "digest": "d52d32a2ffefb20cc6f02915826487cd8b61af1886e2739e22b68d8d4ad5dfd0",
+      "frequency_allocated": false,
+      "gloss": "to gratify, reward",
+      "head_slots": [
+        {
+          "edition": "it",
+          "line": 207645,
+          "pos": "verb",
+          "sha256": "71f48ec54fe7c23755da581fd5f620610a7c3358f0237ec9d5598fd5ff3531b3",
+          "slots": [
+            [
+              0,
+              [
+                "to gratify, reward"
+              ]
+            ]
+          ]
+        },
+        {
+          "edition": "it-native",
+          "line": 443494,
+          "pos": "verb",
+          "sha256": "f44f084207918d4b3341b949ffcfe9a2ff35c0b053176f6cb74af698f5e05a12",
+          "slots": [
+            [
+              0,
+              [
+                "dare soddisfazione per lo svolgimento di qualcosa"
+              ]
+            ]
+          ]
+        }
+      ],
+      "language": "it",
+      "lemma_spelling_hint": 4.908132,
+      "model_packet": "stage643-prompt4-es-it-wave2-models.json",
+      "pos": "verb",
+      "scope": "et11:membership:1365",
+      "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "still_requires_editorial_review": true,
+      "word": "gratificare"
+    },
+    {
+      "digest": "91de70a460669cdac12a1ba6d7398b67d705ab57dae55e8e2b423994a88761a8",
+      "frequency_allocated": false,
+      "gloss": "intercontinental",
+      "head_slots": [
+        {
+          "edition": "it",
+          "line": 24793,
+          "pos": "adj",
+          "sha256": "75faa7b6676139e3ec267bb9b65685ed7d817dbf30eef8c32f00123179a54f79",
+          "slots": [
+            [
+              0,
+              [
+                "intercontinental"
+              ]
+            ]
+          ]
+        },
+        {
+          "edition": "it-native",
+          "line": 34628,
+          "pos": "adj",
+          "sha256": "ea42ebc05d3f8c0d8d676e71d6503f9a5ebf8aa23985657c17dc131d909d2cf7",
+          "slots": [
+            [
+              0,
+              [
+                "che va da un continente all'altro"
+              ]
+            ]
+          ]
+        }
+      ],
+      "language": "it",
+      "lemma_spelling_hint": 1.575759,
+      "model_packet": "stage643-prompt4-es-it-wave4-models.json",
+      "pos": "adj",
+      "scope": "et11:membership:428",
+      "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "still_requires_editorial_review": true,
+      "word": "intercontinentale"
+    },
+    {
+      "digest": "5667f97aba7d2d57ebab947c386b7bc803336b98f07eff9ee41168838c5b428b",
+      "frequency_allocated": false,
+      "gloss": "The deliberate giving of false or misleading testimony under oath.",
+      "head_slots": [
+        {
+          "edition": "en",
+          "line": 43060,
+          "pos": "noun",
+          "sha256": "58cdda8bc9eb9bd3d67be0920b73717260ddda309e761dd45809fcc98f91eb9d",
+          "slots": [
+            [
+              0,
+              [
+                "The deliberate giving of false or misleading testimony under oath."
+              ]
+            ]
+          ]
+        }
+      ],
+      "language": "en",
+      "lemma_spelling_hint": 0.594587,
+      "model_packet": "stage643-short-latin-reviewed-models-02.json",
+      "pos": "noun",
+      "scope": "et11:membership:5716",
+      "source": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "still_requires_editorial_review": true,
+      "word": "perjury"
+    }
+  ],
+  "unique_names": {
+    "en": 23,
+    "it": 19
+  }
+}

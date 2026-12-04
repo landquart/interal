@@ -1,0 +1,874 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "344a416c62f23ac7cd0ba3c724ecbf5740ba5eabe7ead3710df66fd68ce8d3d2",
+  "bindings": 20,
+  "cohort_metadata": {},
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "5a198f696117e87462e5fb062bb91faa4d5dd56f",
+  "membership_changed": false,
+  "production_changed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE derives the section noun from Latin sector meaning one who cuts. The historical actor noun is sector1 from secare, not homographic sector2.",
+      "development_only": true,
+      "documented_first_component": "sector_deverbal_agent_noun_from_secare",
+      "documented_model": "stage643:model:sec:es:latin-pivot:sector",
+      "family": "et11:family:sec",
+      "frequency_F": null,
+      "gloss": "section",
+      "language": "es",
+      "lexeme": "et11:lexeme:10427",
+      "old_model": "et11:model:663ecbf7dda16a29cf402c7928f8e29a42df33575e8b2bf3f48040587afc8912",
+      "role": "representative",
+      "scope": "et11:membership:10427",
+      "sense": "et11:sense:10427",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "sector",
+            "node": "n43250",
+            "sha256": "e5077bd35f60e183917e390a52f7b5201987bd05ed68552455879cbe4efb36fd"
+          },
+          {
+            "head": "sĕco",
+            "node": "n43232",
+            "sha256": "95d903cd5600e8cf29de73ea09b868f50534ea916e6833ff3400abc16633ae2a"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 9581,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "section",
+        "publisher": "https://dle.rae.es/sector",
+        "publishers": [
+          "https://dle.rae.es/sector"
+        ],
+        "raw_sha256": "f97a55a7c54f9ee1d812f5d4fb22c1f0445d9937f45a718679cf9796d6272a4b",
+        "slot": 0
+      },
+      "word": "sector"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE gives Latin solutio for solution; that action noun derives from soluere before the later semantic extension.",
+      "development_only": true,
+      "documented_first_component": "solutio_deverbal_action_noun_from_soluere",
+      "documented_model": "stage643:model:solu:es:latin-pivot:solutio",
+      "family": "et11:family:solu",
+      "frequency_F": null,
+      "gloss": "Solution.",
+      "language": "es",
+      "lexeme": "et11:lexeme:10855",
+      "old_model": "et11:model:2a8dba06bca7ec39263a5a872767a9df66723274a7adb236ef3d1f043d976983",
+      "role": "representative",
+      "scope": "et11:membership:10855",
+      "sense": "et11:sense:10855",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "sŏlūtĭo",
+            "node": "n44693",
+            "sha256": "ed27a439341f41e65ae04eb4b078eefe4faccdcacd937d610f8e86083a4df3b3"
+          },
+          {
+            "head": "solvo",
+            "node": "n44698",
+            "sha256": "89f7de6ea9beb7145e883b35084c1e65082fb414c41068e9bc88e423a81b264e"
+          }
+        ],
+        "identity_bridge": "The literal archive gloss and frozen native gloss differ only in capitalization and terminal punctuation.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 10959,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "solution",
+        "publisher": "https://dle.rae.es/soluci%C3%B3n",
+        "publishers": [
+          "https://dle.rae.es/soluci%C3%B3n"
+        ],
+        "raw_sha256": "379dece1b70e90bf2b793e2c80d0d7fdf5985d97b50d974a1cf870c5b49b2228",
+        "slot": 0
+      },
+      "word": "solución"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The contact verb points to contacto, which RAE takes from contactus, the noun of con-tingere; the compound precedes deverbal and Spanish formations.",
+      "development_only": true,
+      "documented_first_component": "con-",
+      "documented_model": "stage643:model:tag:es:prefix:together:con",
+      "family": "et11:family:tag",
+      "frequency_F": null,
+      "gloss": "to contact, to reach out to",
+      "language": "es",
+      "lexeme": "et11:lexeme:11473",
+      "old_model": "et11:model:4e79753449ce8189efeeed15bd200bf785090384e4c244285f747783418d9479",
+      "role": "member",
+      "scope": "et11:membership:11473",
+      "sense": "et11:sense:11473",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "contactus",
+            "node": "n10722",
+            "sha256": "806a667c748933e78ff188a3a8b2099ebe11c64fa0fd4a358bacca5a0b0012c4"
+          },
+          {
+            "head": "con-tingo",
+            "node": "n10824",
+            "sha256": "35c1d487b40d65cd82b6f8a350aa1763ae9f65b3c89b4079ff5d42975ce2b9d7"
+          },
+          {
+            "head": "tango",
+            "node": "n47460",
+            "sha256": "492dd41d1b26eb023ce562b64ebe6bea399f593c7814965d9e29d0fe304fe225"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 18583,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "to contact, to reach out to",
+        "publisher": "https://dle.rae.es/contactar",
+        "publishers": [
+          "https://dle.rae.es/contactar",
+          "https://dle.rae.es/contacto"
+        ],
+        "raw_sha256": "da65291ed3c006b0cfe4dbec71529d3b4ed92c48b87e73ddbbba7e4acb96c523",
+        "slot": 0
+      },
+      "word": "contactar"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE traces textile via French to Latin textilis from texere. Spanish substantivization for textile material follows the earlier Latin formative; no nudist term reading adopted.",
+      "development_only": true,
+      "documented_first_component": "textilis_deverbal_adjective_from_texere",
+      "documented_model": "stage643:model:tex:es:latin-pivot:textilis",
+      "family": "et11:family:tex",
+      "frequency_F": null,
+      "gloss": "textile",
+      "language": "es",
+      "lexeme": "et11:lexeme:12020",
+      "old_model": "et11:model:75f27da01a33ea57c9db416da50dbafe024f3b87d5fd800987446104f3f1c9a6",
+      "role": "representative",
+      "scope": "et11:membership:12020",
+      "sense": "et11:sense:12020",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "textĭlis",
+            "node": "n48056",
+            "sha256": "dacca5f6a2b8fd71b1dbccb5c68835a85623ad6dd451e8a97d13ce95f78fe2f8"
+          },
+          {
+            "head": "texo",
+            "node": "n48055",
+            "sha256": "3f421d8ea8c1c27a8ead1e41d93f7ea037b9a20dfc5066fdf03bbc8e0b8010ee"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 126877,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "textile",
+        "publisher": "https://dle.rae.es/textil",
+        "publishers": [
+          "https://dle.rae.es/textil"
+        ],
+        "raw_sha256": "25767a58237059630d88eabfda2db112f9d2a499232b40c7a460ddf103960a6a",
+        "slot": 0
+      },
+      "word": "textil"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE gives Medieval veracitas and Latin verax for the adjective; Lewis–Short explicitly derives that veracity adjective from verus.",
+      "development_only": true,
+      "documented_first_component": "-ax",
+      "documented_model": "stage643:model:ver:es:latin-pivot:verax",
+      "family": "et11:family:ver",
+      "frequency_F": null,
+      "gloss": "veracity, truthfulness",
+      "language": "es",
+      "lexeme": "et11:lexeme:12447",
+      "old_model": "et11:model:8a73bd412d9267e0aec37adbd7c13c1a8f215742d54a387d2401be35a74b3b5f",
+      "role": "representative",
+      "scope": "et11:membership:12447",
+      "sense": "et11:sense:12447",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "vērax",
+            "node": "n50496",
+            "sha256": "39b8814cf1091ff6e20f17af00ea3dacdf56d4649026ed4fa49fdf596c51b9f5"
+          },
+          {
+            "head": "vērus",
+            "node": "n50667",
+            "sha256": "e317fecb260005fc2cb20f04a7bab3ad16f070917d0fdd3d5faeb868ab2ee12f"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 285418,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "veracity, truthfulness",
+        "publisher": "https://dle.rae.es/veracidad",
+        "publishers": [
+          "https://dle.rae.es/veracidad",
+          "https://dle.rae.es/veraz"
+        ],
+        "raw_sha256": "83c7e85393ed088f2a80afe3096b558e641800ac0679c7677400093cf388edd8",
+        "slot": 0
+      },
+      "word": "veracidad"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE directly derives Medieval versio in the change or translation branch from Latin vertere. Do not assign a false Classical date to versio.",
+      "development_only": true,
+      "documented_first_component": "versio_deverbal_action_noun_from_vertere",
+      "documented_model": "stage643:model:vert:es:latin-pivot:versio",
+      "family": "et11:family:vert",
+      "frequency_F": null,
+      "gloss": "Version.",
+      "language": "es",
+      "lexeme": "et11:lexeme:12519",
+      "old_model": "et11:model:c11e1bc828c64031db8aae1333703f34d747ff3fe9dbf90e142e2789dbd8d2c0",
+      "role": "representative",
+      "scope": "et11:membership:12519",
+      "sense": "et11:sense:12519",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "verto",
+            "node": "n50654",
+            "sha256": "82492e5fb5e74c497495689d0f3a688f62cb524eb52de70c59a185cdc1f6b8dc"
+          }
+        ],
+        "identity_bridge": "The literal archive gloss and frozen native gloss differ only in capitalization and terminal punctuation.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 124975,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "version",
+        "publisher": "https://dle.rae.es/versi%C3%B3n",
+        "publishers": [
+          "https://dle.rae.es/versi%C3%B3n"
+        ],
+        "raw_sha256": "656a8438fffe4c845058da7e06526ed99810eaa7ad3a11bcfdeac26e5bbd4798",
+        "slot": 0
+      },
+      "word": "versión"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE identifies the cross-dressing verb as from French travestir. TLFi traces the French borrowing to Italian tra- from trans- plus vestire before subsequent sense narrowing.",
+      "development_only": true,
+      "documented_first_component": "trans-",
+      "documented_model": "stage643:model:vest:es:prefix:across:trans",
+      "family": "et11:family:vest",
+      "frequency_F": null,
+      "gloss": "to dress up in drag (as members of the opposite sex)",
+      "language": "es",
+      "lexeme": "et11:lexeme:12588",
+      "old_model": "et11:model:7ced8066d2c3082c6db80f10667be2a3c289682500812272d96fdb850f3f28d2",
+      "role": "member",
+      "scope": "et11:membership:12588",
+      "sense": "et11:sense:12588",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "vestĭo",
+            "node": "n50732",
+            "sha256": "44c3bf9b87eccf2f8a427a711e238c19856949b618ada85f7df5862bbc81cbc4"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 287768,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "to dress up in drag (as members of the opposite sex)",
+        "publisher": "https://dle.rae.es/travestir",
+        "publishers": [
+          "https://dle.rae.es/travestir",
+          "https://www.cnrtl.fr/etymologie/travestir"
+        ],
+        "raw_sha256": "2e6f1ce3650a41558416fba2435fbe8de6ba89e43077a64cbbe222ef561b7531",
+        "slot": 0
+      },
+      "word": "travestir"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani attests the exact Italian costume-disguise verb; TLFi explicitly derives Italian travestire from tra- (historical trans-) plus vestire.",
+      "development_only": true,
+      "documented_first_component": "trans-",
+      "documented_model": "stage643:model:vest:it:prefix:across:trans",
+      "family": "et11:family:vest",
+      "frequency_F": null,
+      "gloss": "to disguise",
+      "language": "it",
+      "lexeme": "et11:lexeme:12595",
+      "old_model": "et11:model:b092ec2abd3c853f6345f5246ab70ae197bf1a7ed8688648cf1b3b2bffb74134",
+      "role": "representative",
+      "scope": "et11:membership:12595",
+      "sense": "et11:sense:12595",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "vestĭo",
+            "node": "n50732",
+            "sha256": "44c3bf9b87eccf2f8a427a711e238c19856949b618ada85f7df5862bbc81cbc4"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 164741,
+        "native_edition_sha256": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+        "native_gloss": "to disguise",
+        "publisher": "https://www.treccani.it/vocabolario/travestire/",
+        "publishers": [
+          "https://www.treccani.it/vocabolario/travestire/",
+          "https://www.cnrtl.fr/etymologie/travestir"
+        ],
+        "raw_sha256": "7afe619e39c5f4f0555b8c2467c80a74771f41bf000142684cf3d133505cd2b4",
+        "slot": 0
+      },
+      "word": "travestire"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE gives Latin devolutio and devolvere. Latin de-volvere is the earlier compound before the noun of returning.",
+      "development_only": true,
+      "documented_first_component": "de-",
+      "documented_model": "stage643:model:volu:es:prefix:away:de",
+      "family": "et11:family:volu",
+      "frequency_F": null,
+      "gloss": "return",
+      "language": "es",
+      "lexeme": "et11:lexeme:12849",
+      "old_model": "et11:model:1a4748139a3ef322ad07dc031b381f73d9210d9962a4121fbebefc56353f17dc",
+      "role": "representative",
+      "scope": "et11:membership:12849",
+      "sense": "et11:sense:12849",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "dē-volvo",
+            "node": "n13623",
+            "sha256": "fbf9aada2a9d47bc66f68b633ec07923af8a077f43553c6bf197c4b53985f6d6"
+          },
+          {
+            "head": "volvo",
+            "node": "n51363",
+            "sha256": "6150568b4876434ef2e659113ff7c582544cb3bc846d104a780e53c15cbb470c"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 126991,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "return",
+        "publisher": "https://dle.rae.es/devoluci%C3%B3n",
+        "publishers": [
+          "https://dle.rae.es/devoluci%C3%B3n",
+          "https://dle.rae.es/devolver"
+        ],
+        "raw_sha256": "91a3fc8bdedba4c786bf17f056eddd0c898db03961351d5a64fa1f1acca5ee99",
+        "slot": 0
+      },
+      "word": "devolución"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE identifies Medieval actuare for the act or behave verb. That formation is based on actus, the action noun of agere, not the participial homograph.",
+      "development_only": true,
+      "documented_first_component": "actus_deverbal_action_noun_from_agere",
+      "documented_model": "stage643:model:ag:es:latin-pivot:actus",
+      "family": "et11:family:ag",
+      "frequency_F": null,
+      "gloss": "to act, to behave",
+      "language": "es",
+      "lexeme": "et11:lexeme:1623",
+      "old_model": "et11:model:35d2d631e581623fb3068b30f116d93a7c138949ec69dbdf043c4fe72e40be71",
+      "role": "representative",
+      "scope": "et11:membership:1623",
+      "sense": "et11:sense:1623",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "actus",
+            "node": "n636",
+            "sha256": "a90b991aac0acfa012af3fb8ec169dd54e011a528fbedfcd531a9d25ab201c04"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 11169,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "to act, to behave",
+        "publisher": "https://dle.rae.es/actuar",
+        "publishers": [
+          "https://dle.rae.es/actuar"
+        ],
+        "raw_sha256": "ee154b81a8546cca926a21c11401b6865c2ec88b09984c44ce579e413f9bdc50",
+        "slot": 0
+      },
+      "word": "actuar"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani explicitly derives the quick-look noun from occhio, from Latin oculus; the suffixed Italian noun is distinct from the fish homograph.",
+      "development_only": true,
+      "documented_first_component": "-ata",
+      "documented_model": "stage643:model:ocul:it:native-suffix:nominal:-ata",
+      "family": "et11:family:ocul",
+      "frequency_F": null,
+      "gloss": "look, glance, gander",
+      "language": "it",
+      "lexeme": "et11:lexeme:171",
+      "old_model": "et11:model:b0dd4033b3b0306e5b47ccb0f946400cd0e6608536aa822d225cac65b91369e8",
+      "role": "representative",
+      "scope": "et11:membership:171",
+      "sense": "et11:sense:171",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "ŏcŭlus",
+            "node": "n32239",
+            "sha256": "1e0718191ac7d301c616cf1be568900715fb1472c2f43f56c52ec0dd647065e7"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 147349,
+        "native_edition_sha256": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+        "native_gloss": "look, glance, gander",
+        "publisher": "https://www.treccani.it/vocabolario/occhiata1/",
+        "publishers": [
+          "https://www.treccani.it/vocabolario/occhiata1/",
+          "https://www.treccani.it/vocabolario/occhio/"
+        ],
+        "raw_sha256": "baf6e00f91f14129def21439c4af58e6213d6547ea4cf5d58533fc07ece643d4",
+        "slot": 0
+      },
+      "word": "occhiata"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE gives the dispute noun from altercar and altercari expressly derived from alter; the Latin verb predates the Spanish noun.",
+      "development_only": true,
+      "documented_first_component": "altercari_denominative_verb_from_alter",
+      "documented_model": "stage643:model:alter:es:latin-pivot:alterco",
+      "family": "et11:family:alter",
+      "frequency_F": null,
+      "gloss": "altercation",
+      "language": "es",
+      "lexeme": "et11:lexeme:1754",
+      "old_model": "et11:model:762e8d67f1e8c0ecda3fa67bd20daa4efbf07bffd1152e8d7cf99d10c265e566",
+      "role": "representative",
+      "scope": "et11:membership:1754",
+      "sense": "et11:sense:1754",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "alterco",
+            "node": "n2019",
+            "sha256": "7da466e1e3e2eb49cc5a7db9957077d25494e296d97803a62b83577b5fbad074"
+          },
+          {
+            "head": "alter",
+            "node": "n2015",
+            "sha256": "8cf3cc63e13bf4e9067387ef144f57e3fefba689afd1bf504ae1202a4e8cb867"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 263563,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "altercation",
+        "publisher": "https://dle.rae.es/altercado",
+        "publishers": [
+          "https://dle.rae.es/altercado",
+          "https://dle.rae.es/altercar"
+        ],
+        "raw_sha256": "d17624a080b9b341e2cd72e9b6ed88c6cbe6373fec3bca1749183815cee5c3a6",
+        "slot": 0
+      },
+      "word": "altercado"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE gives Latin pedestris for the adjective about going on foot. The Latin adjective is directly formed on the ped- stem of pes.",
+      "development_only": true,
+      "documented_first_component": "pedester_denominative_adjective_from_pes",
+      "documented_model": "stage643:model:ped:es:latin-pivot:pedester",
+      "family": "et11:family:ped",
+      "frequency_F": null,
+      "gloss": "pedestrian, walking",
+      "language": "es",
+      "lexeme": "et11:lexeme:303",
+      "old_model": "et11:model:b776438bd58127607bd8a42fa8c8ba1892f2be59fd3055eda2f793d42aa9b8dd",
+      "role": "representative",
+      "scope": "et11:membership:303",
+      "sense": "et11:sense:303",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "pĕdester",
+            "node": "n34332",
+            "sha256": "72b1f8665387aa2fe8c923be5ce87416ce5ed7e17ecc200d027a27041c9e5f74"
+          },
+          {
+            "head": "pēs",
+            "node": "n35756",
+            "sha256": "97aee9ba7dc5c6668bf204535d2eddaf72cb1384f63cf990df6ad38fa0052433"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 138965,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "pedestrian, walking",
+        "publisher": "https://dle.rae.es/pedestre",
+        "publishers": [
+          "https://dle.rae.es/pedestre"
+        ],
+        "raw_sha256": "6d593019e9369ac1de3e3b63added5f00d447ca393ff26cdb423af0b618b4b29",
+        "slot": 0
+      },
+      "word": "pedestre"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE gives the Latin action noun cursus from currere for the course or trajectory noun; this is not the homographic participle.",
+      "development_only": true,
+      "documented_first_component": "cursus_deverbal_action_noun",
+      "documented_model": "stage643:model:curr:es:latin-pivot:cursus",
+      "family": "et11:family:curr",
+      "frequency_F": null,
+      "gloss": "course, trajectory, route, direction",
+      "language": "es",
+      "lexeme": "et11:lexeme:3293",
+      "old_model": "et11:model:e92dc6e53503c0340051f454721ecbc5687a48db4645cccaf29d516503c565f8",
+      "role": "representative",
+      "scope": "et11:membership:3293",
+      "sense": "et11:sense:3293",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "cursus",
+            "node": "n12045",
+            "sha256": "ba1e1ccdd98dec2ec2c21367af3e55c3453b9d8a186fbe445d698c2d1225f8b8"
+          },
+          {
+            "head": "curro",
+            "node": "n12030",
+            "sha256": "4984bbc7691f66d77c598ca9f5237467b045509553fa3f3f3b325e5f07f1310d"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 11698,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "course, trajectory, route, direction",
+        "publisher": "https://dle.rae.es/curso",
+        "publishers": [
+          "https://dle.rae.es/curso"
+        ],
+        "raw_sha256": "406276b62b4d3824c168ccb897ed4578093e0d87ea1be98bdf4230ee9c53c005",
+        "slot": 0
+      },
+      "word": "curso"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Latin curiositas, attested in the inquisitiveness sense, is explicitly derived from curiosus, which Lewis–Short derives from cura.",
+      "development_only": true,
+      "documented_first_component": "curiosus_denominative_adjective_from_cura",
+      "documented_model": "stage643:model:cur:es:latin-pivot:curiosus",
+      "family": "et11:family:cur",
+      "frequency_F": null,
+      "gloss": "curiosity",
+      "language": "es",
+      "lexeme": "et11:lexeme:3373",
+      "old_model": "et11:model:7d2091f4a1340aacbbecc972b5c10b3a1f6d93fc739f44251f58ac96e8429976",
+      "role": "member",
+      "scope": "et11:membership:3373",
+      "sense": "et11:sense:3373",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "cūrĭōsĭtas",
+            "node": "n12017",
+            "sha256": "b27ba7e1b86cba2b2fcd3037682c5e0c19deccd7a2d2efdc8a944f367ff63f1f"
+          },
+          {
+            "head": "cūrĭōsus",
+            "node": "n12020",
+            "sha256": "22452c331747a2dadd3ffbc5284baf856207037491d1b1d3801e90f1c5a43340"
+          },
+          {
+            "head": "cūra",
+            "node": "n11978",
+            "sha256": "4a2d69d54b42b6e7718a55b340aff249bdc08d7e858465480bf0a5ac432233d1"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 126299,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "curiosity",
+        "publisher": "https://dle.rae.es/curiosidad",
+        "publishers": [
+          "https://dle.rae.es/curiosidad",
+          "https://dle.rae.es/curioso"
+        ],
+        "raw_sha256": "08f127aecb9834336ab49c9cd609af74a50196706bcb1628bbf6bfba00a672af",
+        "slot": 0
+      },
+      "word": "curiosidad"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE explicitly gives diente plus -ista for the professional noun. This does not revise the previously accepted dent correspondence.",
+      "development_only": true,
+      "documented_first_component": "-ista",
+      "documented_model": "stage643:model:dent:es:native-suffix:profession:-ista",
+      "family": "et11:family:dent",
+      "frequency_F": null,
+      "gloss": "dentist",
+      "language": "es",
+      "lexeme": "et11:lexeme:3565",
+      "old_model": "et11:model:583e8733ca7e61e8043f822dcf32da5994e969a4acc1c57c53c55f8b0e066115",
+      "role": "representative",
+      "scope": "et11:membership:3565",
+      "sense": "et11:sense:3565",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "dens",
+            "node": "n13100",
+            "sha256": "ca313fc619edee88750b6c09907fa69b30c836848a1432924e082931276a949c"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 87213,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "dentist",
+        "publisher": "https://dle.rae.es/dentista",
+        "publishers": [
+          "https://dle.rae.es/dentista"
+        ],
+        "raw_sha256": "f87e14efd70acf470e29020d7754bf9bdf99bf72f9aac52e1cc8d1575e32285e",
+        "slot": 0
+      },
+      "word": "dentista"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The exact worthily adverb is defined as in a worthy way; it adds Spanish -mente to the inherited adjective digno from Latin dignus.",
+      "development_only": true,
+      "documented_first_component": "-mente",
+      "documented_model": "stage643:model:dign:es:native-suffix:adverbial:-mente",
+      "family": "et11:family:dign",
+      "frequency_F": null,
+      "gloss": "worthily",
+      "language": "es",
+      "lexeme": "et11:lexeme:3794",
+      "old_model": "et11:model:8687935d8f3338739950d0037ec44cf2bdfe4a4d14117f66b7761ce0ca00c6a3",
+      "role": "representative",
+      "scope": "et11:membership:3794",
+      "sense": "et11:sense:3794",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "dignus",
+            "node": "n13937",
+            "sha256": "e3e6b6d94f453512407e7d34509e66a07c25596187ae6418696acb54b6ee0a05"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 254507,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "worthily",
+        "publisher": "https://dle.rae.es/dignamente",
+        "publishers": [
+          "https://dle.rae.es/dignamente",
+          "https://dle.rae.es/digno"
+        ],
+        "raw_sha256": "d6d97c31515e105ad224e4f8660f71ba787dad510fd6e350d1053e1a3c5dc82f",
+        "slot": 0
+      },
+      "word": "dignamente"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani gives the substantivized modern Latin gerundive of memorare from memor. The denominative verb predates that substantivization.",
+      "development_only": true,
+      "documented_first_component": "memorare_denominative_verb_from_memor",
+      "documented_model": "stage643:model:memor:it:latin-pivot:memoro",
+      "family": "et11:family:memor",
+      "frequency_F": null,
+      "gloss": "memorandum",
+      "language": "it",
+      "lexeme": "et11:lexeme:6981",
+      "old_model": "et11:model:0d16311a34feccf8ec15843ac554800a5e4fec86d08a21a5e10a4e1d4e398db8",
+      "role": "representative",
+      "scope": "et11:membership:6981",
+      "sense": "et11:sense:6981",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "mĕmŏro",
+            "node": "n28619",
+            "sha256": "d9d9bdbb5432795fa766ecfdc1de8f77189d88c3e682a8c66cc4450d8b20f2e5"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 6618,
+        "native_edition_sha256": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+        "native_gloss": "memorandum",
+        "publisher": "https://www.treccani.it/vocabolario/memorandum/",
+        "publishers": [
+          "https://www.treccani.it/vocabolario/memorandum/",
+          "https://www.treccani.it/vocabolario/memorare/"
+        ],
+        "raw_sha256": "b5b4a8b5a30d12851fa18c2305fa268db67b284b12b14075bc4a0d89dc870950",
+        "slot": 0
+      },
+      "word": "memorandum"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE and Lewis–Short identify the payment or pension noun with Latin pensio from pendo; the monetary reading is selected, not the lodging homonym.",
+      "development_only": true,
+      "documented_first_component": "pensio_deverbal_payment_noun_from_pendere",
+      "documented_model": "stage643:model:pend:es:latin-pivot:pensio",
+      "family": "et11:family:pend",
+      "frequency_F": null,
+      "gloss": "pension",
+      "language": "es",
+      "lexeme": "et11:lexeme:8851",
+      "old_model": "et11:model:cb42e7c66cf719e8cf8d2e2e37879ec92e3d8b0a150a9aaa47298bcbe43dc7ba",
+      "role": "representative",
+      "scope": "et11:membership:8851",
+      "sense": "et11:sense:8851",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "pensĭo",
+            "node": "n34536",
+            "sha256": "69c358f1493db92223c6c52653b4abd3e7fc411e9c90892c5d66aae3cf184c3e"
+          },
+          {
+            "head": "pendo",
+            "node": "n34485",
+            "sha256": "c83788dca042114d0fefacf7f54b9846d431fd3711bde971c2c0dfdb778d7882"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 129770,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "pension",
+        "publisher": "https://dle.rae.es/pensi%C3%B3n",
+        "publishers": [
+          "https://dle.rae.es/pensi%C3%B3n"
+        ],
+        "raw_sha256": "26b57c261d5e2f2bf65d237ccdbb26facd7a55c1d16688b12df9e5107c129885",
+        "slot": 1
+      },
+      "word": "pensión"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE gives Latin imponere for the loading or imposition verb. The earliest compound is in- plus ponere with assimilation; this is not the English spelling.",
+      "development_only": true,
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:pon:es:prefix:direction:in",
+      "family": "et11:family:pon",
+      "frequency_F": null,
+      "gloss": "to impose, impress",
+      "language": "es",
+      "lexeme": "et11:lexeme:9192",
+      "old_model": "et11:model:aaeae91c19b7a363bd7d7ad46903dee5d07024c777f62f60d858c6953917ffac",
+      "role": "representative",
+      "scope": "et11:membership:9192",
+      "sense": "et11:sense:9192",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "impōno",
+            "node": "n21980",
+            "sha256": "8b0a390ec253f7985719e14423dc0ce93c40e6c60007eb078d22791788662573"
+          },
+          {
+            "head": "pōno",
+            "node": "n37010",
+            "sha256": "b80750153ea37de0029a1f2301dbf7153801b02196a548a1d5b03b6d0921e3ca"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 10504,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "native_gloss": "to impose, impress",
+        "publisher": "https://dle.rae.es/imponer",
+        "publishers": [
+          "https://dle.rae.es/imponer"
+        ],
+        "raw_sha256": "5fac7cab267a3ab6c7f7f5002d3ca7455d57fcbe3f9f6ea980eb620c9e6cf9ff",
+        "slot": 0
+      },
+      "word": "imponer"
+    }
+  ],
+  "review_case_file_sha256": "0f3a9920822b6e9303ee86279e9df4cac389dbb8659c2d8261f37b46c22f0668"
+}

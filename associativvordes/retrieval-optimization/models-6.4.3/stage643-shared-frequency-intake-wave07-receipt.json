@@ -1,0 +1,61 @@
+{
+  "frequency_allocations": 0,
+  "frozen_blocker_sha256": "344a416c62f23ac7cd0ba3c724ecbf5740ba5eabe7ead3710df66fd68ce8d3d2",
+  "frozen_source_lock_sha256": "d1a0777c5318b35992b60413cf43de203e3f1b7b709b1f3d5e7c5ca769cdee79",
+  "individual_routes": 664,
+  "membership_changes": 0,
+  "missing_or_held": {
+    "held_or_not_confirmed": 36,
+    "no_supported_positive_exact_spelling_route": 98,
+    "not_eligible_development_entry": 4
+  },
+  "model_assignments": 0,
+  "output_sha256": "c79bc0e015ebc9f65f365da58deb9c4a87743c54eed4d4ab054b92890428f6c4",
+  "production_changed": false,
+  "protected_scores_accessed": false,
+  "scopes_with_any_suitable_frozen_spelling_hint": 448,
+  "source_coverage": [
+    {
+      "distinct_spelling_queries": 170,
+      "sole_pending_scope_routes": 78,
+      "source": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+    },
+    {
+      "distinct_spelling_queries": 166,
+      "sole_pending_scope_routes": 75,
+      "source": "en/bnc-clean2.lemmatized_spacy_ipm6.json"
+    },
+    {
+      "distinct_spelling_queries": 88,
+      "sole_pending_scope_routes": 70,
+      "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+    },
+    {
+      "distinct_spelling_queries": 64,
+      "sole_pending_scope_routes": 60,
+      "source": "es/corpes_xxi.lemma.cleaned_ipm6.json"
+    },
+    {
+      "distinct_spelling_queries": 56,
+      "sole_pending_scope_routes": 25,
+      "source": "fr/lexique383.livres.lemma.cleaned_ipm6.json"
+    },
+    {
+      "distinct_spelling_queries": 52,
+      "sole_pending_scope_routes": 21,
+      "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+    },
+    {
+      "distinct_spelling_queries": 48,
+      "sole_pending_scope_routes": 20,
+      "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json"
+    },
+    {
+      "distinct_spelling_queries": 9,
+      "sole_pending_scope_routes": 4,
+      "source": "de/dlexdb.lemma.cleaned_ipm6.json"
+    }
+  ],
+  "total_pending_scopes": 586,
+  "unique_source_spelling_queries": 653
+}

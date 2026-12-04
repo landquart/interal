@@ -1,0 +1,255 @@
+{
+  "applied_to_experimental_registry": false,
+  "global_representative_certified": false,
+  "held": {
+    "вакансия": "Crystallographic and employment nouns cannot be split by lemma/POS.",
+    "координатор": "Same-POS device reading is separately attested; no allocation."
+  },
+  "model_packet_pins": {
+    "stage643-russian-editorial-followup-reviewed-models-05.json": "4f9cde80c6c8b931ed93d91dd723e1c0dfdf8b4591b4afc94a7b42d8a7d95e79",
+    "stage643-russian-editorial-reviewed-models-06.json": "8f78f43392aa837607ee1a28c200b75ca6caf2e281e4ea8172ee3d0ab546fdb2"
+  },
+  "original_archive_replayed": true,
+  "pending_sha256": "344a416c62f23ac7cd0ba3c724ecbf5740ba5eabe7ead3710df66fd68ce8d3d2",
+  "production_changed": false,
+  "rows": [
+    {
+      "F": [
+        21.53484262247155,
+        27.67932447670561
+      ],
+      "family": "et11:family:ordin",
+      "first_component": "con-",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "ru",
+      "lexeme": "et11:lexeme:8544",
+      "lexical_head": {
+        "edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "line": 3334,
+        "pos": "verb",
+        "raw_sha256": "3c976465cc49c5e2265c34ea98bc559538103467773beef91451083f78b14d4f",
+        "slot": 0
+      },
+      "lexical_publisher": "https://gufo.me/dict/ozhegov/%D0%BA%D0%BE%D0%BE%D1%80%D0%B4%D0%B8%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C",
+      "model": "stage643:model:ordin:ru:prefix:together:con",
+      "scope": "et11:membership:8544",
+      "sense": "et11:sense:8544",
+      "spelling_frequency_observations": [
+        {
+          "ipm": [
+            0,
+            1.863421
+          ],
+          "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"
+        },
+        {
+          "ipm": [
+            6.973703,
+            6.973703
+          ],
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json"
+        },
+        {
+          "ipm": [
+            4.007329,
+            4.007329
+          ],
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+        }
+      ],
+      "typed_corpus_counts": [
+        {
+          "POS_tag": "v",
+          "denominator": 64241339,
+          "exact_IPM": "6.973703",
+          "original_loci": [
+            [
+              11182,
+              "v",
+              448
+            ]
+          ],
+          "rank": "11565",
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+          "source_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827"
+        },
+        {
+          "POS_tag": "v",
+          "denominator": 1464816263,
+          "exact_IPM": "4.007329",
+          "original_loci": [
+            [
+              16692,
+              "v",
+              5870
+            ]
+          ],
+          "rank": "15940",
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+          "source_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6"
+        }
+      ],
+      "word": "координировать",
+      "working_only": true
+    },
+    {
+      "F": [
+        36.13047168454435,
+        45.44776057320652
+      ],
+      "family": "et11:family:trah",
+      "first_component": "-tor",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "ru",
+      "lexeme": "et11:lexeme:12217",
+      "lexical_head": {
+        "edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "line": 4666,
+        "pos": "noun",
+        "raw_sha256": "68e43ba1b91593ffa612cdeb0ff47d9c5b9faee93af87226d332cdd04fe76a6b",
+        "slot": 0
+      },
+      "lexical_publisher": "https://terminy.info/russian-language/explanatory-dictionary-kuznecova/traktor",
+      "model": "stage643:model:trah:ru:latin-pivot:tractor",
+      "scope": "et11:membership:12217",
+      "sense": "et11:sense:12217",
+      "spelling_frequency_observations": [
+        {
+          "ipm": [
+            0,
+            3.929531
+          ],
+          "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"
+        },
+        {
+          "ipm": [
+            36.285047,
+            36.285047
+          ],
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json"
+        },
+        {
+          "ipm": [
+            12.032226,
+            12.032226
+          ],
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+        }
+      ],
+      "typed_corpus_counts": [
+        {
+          "POS_tag": "s",
+          "denominator": 64241339,
+          "exact_IPM": "36.285047",
+          "original_loci": [
+            [
+              4101,
+              "s",
+              2331
+            ]
+          ],
+          "rank": "3323",
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+          "source_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827"
+        },
+        {
+          "POS_tag": "n",
+          "denominator": 1464816263,
+          "exact_IPM": "12.032226",
+          "original_loci": [
+            [
+              8524,
+              "n",
+              17625
+            ]
+          ],
+          "rank": "7499",
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+          "source_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6"
+        }
+      ],
+      "word": "трактор",
+      "working_only": true
+    },
+    {
+      "F": [
+        21.577147960460845,
+        25.96055296263217
+      ],
+      "family": "et11:family:merc",
+      "first_component": "con-",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "ru",
+      "lexeme": "et11:lexeme:7115",
+      "lexical_head": {
+        "edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "line": 30036,
+        "pos": "noun",
+        "raw_sha256": "ac439c13f941f436b91f47d469f4b1a3a3349645aa7be714cc13fccc35bd34fb",
+        "slot": 0
+      },
+      "lexical_publisher": "https://gufo.me/dict/kuznetsov/%D0%BA%D0%BE%D0%BC%D0%BC%D0%B5%D1%80%D1%86%D0%B8%D1%8F",
+      "model": "stage643:model:merc:ru:prefix:together:con",
+      "scope": "et11:membership:7115",
+      "sense": "et11:sense:7115",
+      "spelling_frequency_observations": [
+        {
+          "ipm": [
+            0,
+            1.118053
+          ],
+          "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"
+        },
+        {
+          "ipm": [
+            4.794421,
+            4.794421
+          ],
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json"
+        },
+        {
+          "ipm": [
+            5.940677,
+            5.940677
+          ],
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+        }
+      ],
+      "typed_corpus_counts": [
+        {
+          "POS_tag": "s",
+          "denominator": 64241339,
+          "exact_IPM": "4.794421",
+          "original_loci": [
+            [
+              14790,
+              "s",
+              308
+            ]
+          ],
+          "rank": "15038",
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+          "source_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827"
+        },
+        {
+          "POS_tag": "n",
+          "denominator": 1464816263,
+          "exact_IPM": "5.940677",
+          "original_loci": [
+            [
+              13607,
+              "n",
+              8702
+            ]
+          ],
+          "rank": "12309",
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+          "source_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6"
+        }
+      ],
+      "word": "коммерция",
+      "working_only": true
+    }
+  ],
+  "source_lock_sha256": "d1a0777c5318b35992b60413cf43de203e3f1b7b709b1f3d5e7c5ca769cdee79"
+}

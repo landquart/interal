@@ -1,0 +1,144 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "344a416c62f23ac7cd0ba3c724ecbf5740ba5eabe7ead3710df66fd68ce8d3d2",
+  "bindings": 3,
+  "cohort_metadata": {},
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "5a198f696117e87462e5fb062bb91faa4d5dd56f",
+  "membership_changed": false,
+  "production_changed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Кузнецов прямо соотносит манеру произнесения с латинским dictio; Lewis–Short документирует dictio как существительное от dico именно со значением произнесения речи.",
+      "development_only": true,
+      "documented_first_component": "dictio_deverbal_action_noun",
+      "documented_model": "stage643:model:dic:ru:latin-pivot:dictio",
+      "family": "et11:family:dic",
+      "frequency_F": null,
+      "gloss": "в речи, пении, декламации — произношение, степень отчётливости в произнесении слов, слогов, звуков",
+      "language": "ru",
+      "lexeme": "et11:lexeme:3753",
+      "old_model": "et11:model:317cfc24a849dd6e552127d6b5b8247588f64c48e6159e7b24db03ca10c9b48f",
+      "role": "representative",
+      "scope": "et11:membership:3753",
+      "sense": "et11:sense:3753",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "dictĭo",
+            "node": "n13820",
+            "sha256": "105df3f02085e15c3fbe1f7067c928f6f5d64b9b8897a98e6b0cccde69cdc32e"
+          }
+        ],
+        "identity_bridge": "Кузнецов прямо соотносит манеру произнесения с латинским dictio; Lewis–Short документирует dictio как существительное от dico именно со значением произнесения речи.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 353126,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "diction",
+        "publisher": "https://gufo.me/dict/kuznetsov/%D0%B4%D0%B8%D0%BA%D1%86%D0%B8%D1%8F",
+        "publishers": [
+          "https://gufo.me/dict/kuznetsov/%D0%B4%D0%B8%D0%BA%D1%86%D0%B8%D1%8F"
+        ],
+        "raw_sha256": "d949d8570675cf772dfdad4824e7b6a664048ed22c12169abb4d92d3057e6be6",
+        "slot": 0
+      },
+      "word": "дикция"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "МАС прямо отличает коллектив слушателей от помещения и даёт auditorium. Закреплённая статья указывает французское auditoire, TLFi фиксирует слушателей и латинскую ветвь; Lewis–Short документирует auditorius от ранее образованного auditor от audio.",
+      "development_only": true,
+      "documented_first_component": "auditor_deverbal_agent_noun_from_audire",
+      "documented_model": "stage643:model:aud:ru:latin-pivot:auditor",
+      "family": "et11:family:aud",
+      "frequency_F": null,
+      "gloss": "собир. слушатели; те, к кому обращается оратор, средство массовой информации и т. п.",
+      "language": "ru",
+      "lexeme": "et11:lexeme:722",
+      "old_model": "et11:model:e426d465ff8db8c59c62a89f3365d021a6f47d961ae40961192a467b30b74558",
+      "role": "representative",
+      "scope": "et11:membership:722",
+      "sense": "et11:sense:722",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "audĭo",
+            "node": "n4453",
+            "sha256": "32240bbceb1843fea123a66923d5ae4d18f84a32cce737b193d9c3487f2fd315"
+          },
+          {
+            "head": "audītor",
+            "node": "n4457",
+            "sha256": "59c31e1e7d3349e1c794aed61a214ad7e291a24e07f62dd35e072b0399246634"
+          },
+          {
+            "head": "audītōrĭus",
+            "node": "n4459",
+            "sha256": "98bd76075407c7c36dfeb7d25e218bc911fceb66045eb856924374bb0469412a"
+          }
+        ],
+        "identity_bridge": "МАС прямо отличает коллектив слушателей от помещения и даёт auditorium. Закреплённая статья указывает французское auditoire, TLFi фиксирует слушателей и латинскую ветвь; Lewis–Short документирует auditorius от ранее образованного auditor от audio.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 1987,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "audience",
+        "publisher": "https://gufo.me/dict/mas/%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D1%8F",
+        "publishers": [
+          "https://gufo.me/dict/mas/%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D1%8F",
+          "https://www.cnrtl.fr/etymologie/auditoire"
+        ],
+        "raw_sha256": "a1b9789945400fff0d5a1676a7a42d6571a3b2220a1c23c65410a809b1190684",
+        "slot": 1
+      },
+      "word": "аудитория"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Точное служебное подчинение подтверждается МАС. Фасмер фиксирует путь через польскую форму из subordinatio; Treccani выделяет более раннее среднелатинское sub- в subordinare.",
+      "development_only": true,
+      "documented_first_component": "sub-",
+      "documented_model": "stage643:model:ordin:ru:prefix:under:sub",
+      "family": "et11:family:ordin",
+      "frequency_F": null,
+      "gloss": "книжн. отношения между единицами иерархии; система строгого служебного подчинения младших старшим, нижестоящих вышестоящим и т. п.",
+      "language": "ru",
+      "lexeme": "et11:lexeme:8539",
+      "old_model": "et11:model:500dfc474921df553350eba7a688bde7ee17a3bf4550af7f7561cde3fcc5471e",
+      "role": "representative",
+      "scope": "et11:membership:8539",
+      "sense": "et11:sense:8539",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "ordĭno",
+            "node": "n32944",
+            "sha256": "517be30d3aa7a1ace8f20bab14c50d0f493e7404408ddb02e0a259e4653d2e6b"
+          }
+        ],
+        "identity_bridge": "Точное служебное подчинение подтверждается МАС. Фасмер фиксирует путь через польскую форму из subordinatio; Treccani выделяет более раннее среднелатинское sub- в subordinare.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 335575,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "seniority, subordination",
+        "publisher": "https://gufo.me/dict/mas/%D1%81%D1%83%D0%B1%D0%BE%D1%80%D0%B4%D0%B8%D0%BD%D0%B0%D1%86%D0%B8%D1%8F",
+        "publishers": [
+          "https://gufo.me/dict/mas/%D1%81%D1%83%D0%B1%D0%BE%D1%80%D0%B4%D0%B8%D0%BD%D0%B0%D1%86%D0%B8%D1%8F",
+          "https://www.treccani.it/vocabolario/subordinare/",
+          "https://www.vasmer.narod.ru/p679.htm"
+        ],
+        "raw_sha256": "7a9c52721cd0a3d4d420a5dee9eecdddb2d71658e893fc3aa5761fdde11a0570",
+        "slot": 0
+      },
+      "word": "субординация"
+    }
+  ],
+  "review_case_file_sha256": "e3df6c44387fe485e068e5d8ee5498c29c72ca7dcd54fd391c902bf6bbf5c101"
+}
