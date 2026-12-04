@@ -1,0 +1,34 @@
+name: Stage 6.4.3 integrated historical reuse
+on:
+  push:
+    branches:
+      - audit/interal-643-historical-cache-reuse-20261204
+    paths:
+      - '.github/workflows/stage643-historical-integrated.yml'
+      - 'associativvordes/retrieval-optimization/models-6.4.3/stage643-historical-reuse-integrated-models.json.gz.b64.txt'
+      - 'associativvordes/retrieval-optimization/models-6.4.3/load_stage643_reviewed_model_batches.py'
+      - 'associativvordes/retrieval-optimization/models-6.4.3/test_stage643_historical_reuse_integrated.py'
+      - 'associativvordes/retrieval-optimization/models-6.4.3/replay_stage643_historical_reuse.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify complete evidence and guards
+        working-directory: associativvordes/retrieval-optimization/models-6.4.3/
+        run: python -m unittest -q test_stage643_historical_reuse_integrated test_reviewed_model_batches test_model_frequency_643 test_shared_formation_graph test_post_wave10_editorial_packet test_stage643_incremental_preview test_stage643_development_scale_rank_replay test_saved_documentary_route_lookup test_med_short_routes
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm test
