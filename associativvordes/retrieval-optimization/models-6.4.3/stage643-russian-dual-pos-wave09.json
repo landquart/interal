@@ -1,0 +1,336 @@
+{
+  "applied_to_experimental_registry": false,
+  "global_representative_certified": false,
+  "held": {
+    "велосипед": "Distinct additional meanings and two raw ruWaC POS rows.",
+    "коммерциализировать": "No exact original RNC positive row; no inference of zero.",
+    "сентиментальность": "Additional independently numbered plural sense."
+  },
+  "model_packet_pins": {
+    "stage643-russian-editorial-followup-models-07.json": "9f0533cf950f5784a6f6182c460c902855ab0a86d0720d0275aab08988ad6ca5",
+    "stage643-russian-editorial-reviewed-models-06.json": "8f78f43392aa837607ee1a28c200b75ca6caf2e281e4ea8172ee3d0ab546fdb2",
+    "stage643-russian-editorial-reviewed-models-08.json": "6be8f88614adcc17be176ea5d84c61fcc21f8218d196ee8cbf3c04a510577e96"
+  },
+  "original_archive_replayed": true,
+  "pending_sha256": "8ce0074a02948b4d34e2357cf64b2f14803a1394ca19b400bf4ea9adfa75381f",
+  "production_changed": false,
+  "rows": [
+    {
+      "F": [
+        35.83830613767598,
+        47.27600989071132
+      ],
+      "family": "et11:family:vac",
+      "first_component": "vacans_lexicalized_adjective",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "ru",
+      "lexeme": "et11:lexeme:12339",
+      "lexical_head": {
+        "edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "line": 1054,
+        "pos": "noun",
+        "raw_sha256": "49f32574a3335d36403536ce37becc3df5e4dba6c331f05a7b6e565e1331d158",
+        "slot": 0
+      },
+      "lexical_publisher": "https://lexicography.online/explanatory/kuznetsov/в/вакансия",
+      "model": "stage643:model:vac:ru:latin-pivot:vacans",
+      "scope": "et11:membership:12339",
+      "sense": "et11:sense:12339",
+      "spelling_frequency_observations": [
+        {
+          "ipm": [
+            0,
+            6.087177
+          ],
+          "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"
+        },
+        {
+          "ipm": [
+            7.222764,
+            7.222764
+          ],
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json"
+        },
+        {
+          "ipm": [
+            55.209655,
+            55.209655
+          ],
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+        }
+      ],
+      "typed_corpus_counts": [
+        {
+          "POS_tag": "s",
+          "denominator": 64241339,
+          "exact_IPM": "7.222764",
+          "original_loci": [
+            [
+              12575,
+              "s",
+              464
+            ]
+          ],
+          "rank": "11285",
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+          "source_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827"
+        },
+        {
+          "POS_tag": "n",
+          "denominator": 1464816263,
+          "exact_IPM": "55.209655",
+          "original_loci": [
+            [
+              3536,
+              "n",
+              80872
+            ]
+          ],
+          "rank": "2344",
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+          "source_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6"
+        }
+      ],
+      "word": "вакансия",
+      "working_only": true
+    },
+    {
+      "F": [
+        23.969316811235032,
+        26.350917908252544
+      ],
+      "family": "et11:family:form",
+      "first_component": "-ula",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "ru",
+      "lexeme": "et11:lexeme:4485",
+      "lexical_head": {
+        "edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "line": 35703,
+        "pos": "verb",
+        "raw_sha256": "bbe9b5729c7defdeb74a49b100b216687bab091b448dc9d2887050ad23d41b83",
+        "slot": 0
+      },
+      "lexical_publisher": "https://lexicography.online/explanatory/kuznetsov/ф/формулировать",
+      "model": "stage643:model:form:ru:latin-pivot:formula",
+      "scope": "et11:membership:4485",
+      "sense": "et11:sense:4485",
+      "spelling_frequency_observations": [
+        {
+          "ipm": [
+            0,
+            0.503449
+          ],
+          "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"
+        },
+        {
+          "ipm": [
+            7.269462,
+            7.269462
+          ],
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json"
+        },
+        {
+          "ipm": [
+            6.325025,
+            6.325025
+          ],
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+        }
+      ],
+      "typed_corpus_counts": [
+        {
+          "POS_tag": "v",
+          "denominator": 64241339,
+          "exact_IPM": "7.269462",
+          "original_loci": [
+            [
+              10786,
+              "v",
+              467
+            ]
+          ],
+          "rank": "11257",
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+          "source_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827"
+        },
+        {
+          "POS_tag": "v",
+          "denominator": 1464816263,
+          "exact_IPM": "6.325025",
+          "original_loci": [
+            [
+              12221,
+              "v",
+              9265
+            ]
+          ],
+          "rank": "11771",
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+          "source_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6"
+        }
+      ],
+      "word": "формулировать",
+      "working_only": true
+    },
+    {
+      "F": [
+        16.383574355395805,
+        20.583842900809646
+      ],
+      "family": "et11:family:son",
+      "first_component": "-et",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "ru",
+      "lexeme": "et11:lexeme:10958",
+      "lexical_head": {
+        "edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "line": 6570,
+        "pos": "noun",
+        "raw_sha256": "98a5e5c6bf623771f3a1b201af2aeddee22a11741a0e220e68e5516d418f40be",
+        "slot": 0
+      },
+      "lexical_publisher": "https://lexicography.online/explanatory/kuznetsov/с/сонет",
+      "model": "stage643:model:son:ru:historical-romance-diminutive:sonet",
+      "scope": "et11:membership:10958",
+      "sense": "et11:sense:10958",
+      "spelling_frequency_observations": [
+        {
+          "ipm": [
+            0,
+            1.052671
+          ],
+          "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"
+        },
+        {
+          "ipm": [
+            2.56844,
+            2.56844
+          ],
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json"
+        },
+        {
+          "ipm": [
+            3.631855,
+            3.631855
+          ],
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+        }
+      ],
+      "typed_corpus_counts": [
+        {
+          "POS_tag": "s",
+          "denominator": 64241339,
+          "exact_IPM": "2.568440",
+          "original_loci": [
+            [
+              22539,
+              "s",
+              165
+            ]
+          ],
+          "rank": "22500",
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+          "source_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827"
+        },
+        {
+          "POS_tag": "n",
+          "denominator": 1464816263,
+          "exact_IPM": "3.631855",
+          "original_loci": [
+            [
+              19871,
+              "n",
+              5320
+            ]
+          ],
+          "rank": "16995",
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+          "source_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6"
+        }
+      ],
+      "word": "сонет",
+      "working_only": true
+    },
+    {
+      "F": [
+        11.203785835797477,
+        16.378485768671016
+      ],
+      "family": "et11:family:ordin",
+      "first_component": "sub-",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "ru",
+      "lexeme": "et11:lexeme:8539",
+      "lexical_head": {
+        "edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "line": 335575,
+        "pos": "noun",
+        "raw_sha256": "7a9c52721cd0a3d4d420a5dee9eecdddb2d71658e893fc3aa5761fdde11a0570",
+        "slot": 0
+      },
+      "lexical_publisher": "https://lexicography.online/explanatory/kuznetsov/с/субординация",
+      "model": "stage643:model:ordin:ru:prefix:under:sub",
+      "scope": "et11:membership:8539",
+      "sense": "et11:sense:8539",
+      "spelling_frequency_observations": [
+        {
+          "ipm": [
+            0,
+            1.425354
+          ],
+          "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"
+        },
+        {
+          "ipm": [
+            2.350511,
+            2.350511
+          ],
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json"
+        },
+        {
+          "ipm": [
+            1.032211,
+            1.032211
+          ],
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+        }
+      ],
+      "typed_corpus_counts": [
+        {
+          "POS_tag": "s",
+          "denominator": 64241339,
+          "exact_IPM": "2.350511",
+          "original_loci": [
+            [
+              25945,
+              "s",
+              151
+            ]
+          ],
+          "rank": "23718",
+          "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+          "source_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827"
+        },
+        {
+          "POS_tag": "n",
+          "denominator": 1464816263,
+          "exact_IPM": "1.032211",
+          "original_loci": [
+            [
+              39402,
+              "n",
+              1512
+            ]
+          ],
+          "rank": "36359",
+          "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+          "source_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6"
+        }
+      ],
+      "word": "субординация",
+      "working_only": true
+    }
+  ],
+  "source_lock_sha256": "d1a0777c5318b35992b60413cf43de203e3f1b7b709b1f3d5e7c5ca769cdee79"
+}

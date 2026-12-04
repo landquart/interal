@@ -1,0 +1,364 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "8ce0074a02948b4d34e2357cf64b2f14803a1394ca19b400bf4ea9adfa75381f",
+  "bindings": 8,
+  "cohort_metadata": {
+    "human_review": "TLFi and Académie exact head and formation",
+    "scope": "Additional disjoint FR exact development word formations"
+  },
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "b1d5be4621e9bfa75b416e8572fed89b5585d38a",
+  "membership_changed": false,
+  "production_changed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Physical sanitation sense. TLFi spells out the French a- and -ir formation from sain; first formative is the factitive a- branch.",
+      "development_only": true,
+      "documented_first_component": "a-",
+      "documented_model": "stage643:model:san:fr:native-prefix:factitive:a",
+      "family": "et11:family:san",
+      "frequency_F": null,
+      "gloss": "Rendre sain.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:10230",
+      "old_model": "et11:model:6d12c80a6a9ac7d54f5d8231ee229bad3debdfebcf81c3fed77bcc84f1b252b0",
+      "role": "member",
+      "scope": "et11:membership:10230",
+      "sense": "et11:sense:10230",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "sānus",
+            "node": "n42553",
+            "sha256": "c484bb570d71e4a7b3c764c2d52b888190e3165aca21997c73d698397aac408e"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 273510,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Rendre sain.",
+        "publisher": "https://www.cnrtl.fr/etymologie/assainir",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/assainir",
+          "https://www.dictionnaire-academie.fr/article/A9A2803"
+        ],
+        "raw_sha256": "98ae2c18f6046248f29ad1e5ed99072b02cf5ea8718c7085c8bdcc946c2cccd8",
+        "slot": 0
+      },
+      "word": "assainir"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Académie derives the exact action noun from the present participial stem of assainir, which TLFi derives from sain with factitive a-.",
+      "development_only": true,
+      "documented_first_component": "a-",
+      "documented_model": "stage643:model:san:fr:native-prefix:factitive:a",
+      "family": "et11:family:san",
+      "frequency_F": null,
+      "gloss": "Action d’assainir.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:10231",
+      "old_model": "et11:model:6d12c80a6a9ac7d54f5d8231ee229bad3debdfebcf81c3fed77bcc84f1b252b0",
+      "role": "representative",
+      "scope": "et11:membership:10231",
+      "sense": "et11:sense:10231",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "sānus",
+            "node": "n42553",
+            "sha256": "c484bb570d71e4a7b3c764c2d52b888190e3165aca21997c73d698397aac408e"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 273511,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Action d’assainir.",
+        "publisher": "https://www.dictionnaire-academie.fr/article/A9A2804",
+        "publishers": [
+          "https://www.dictionnaire-academie.fr/article/A9A2804",
+          "https://www.cnrtl.fr/etymologie/assainir"
+        ],
+        "raw_sha256": "2d1b69935dcfc7ce9913a4bb9ab784e78836708e6017bc4e5db9e7c82f4d2146",
+        "slot": 0
+      },
+      "word": "assainissement"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The adjective meaning asleep is the lexicalized participle of endormir, which the Académie derives from Latin indormire. The first formative is in-, not the participial ending.",
+      "development_only": true,
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:dorm:fr:prefix:direction:in",
+      "family": "et11:family:dorm",
+      "frequency_F": null,
+      "gloss": "Qui se trouve dans un état de sommeil.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:3881",
+      "old_model": "et11:model:a4438a79122b09c671de5b321a50857c5ceab326607287076b8e5ae3c3d95128",
+      "role": "member",
+      "scope": "et11:membership:3881",
+      "sense": "et11:sense:3881",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "in-dormĭo",
+            "node": "n22897",
+            "sha256": "21d1aa9755c5a4e90203b4201130d545b3a33224f3b755bbd89a2ef0514a422f"
+          },
+          {
+            "head": "dormĭo",
+            "node": "n14747",
+            "sha256": "25e501a1515e233d626fc30799e9e2d8d3e3f794f0c0d586861986a0129215dc"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 27110,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Qui se trouve dans un état de sommeil.",
+        "publisher": "https://www.dictionnaire-academie.fr/article/A9E1482",
+        "publishers": [
+          "https://www.dictionnaire-academie.fr/article/A9E1482",
+          "https://www.dictionnaire-academie.fr/article/A9E1483"
+        ],
+        "raw_sha256": "f4956b8e712fadda677815dc03b553d5078e6bacec5103467ade3f46109d98ea",
+        "slot": 0
+      },
+      "word": "endormi"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Académie I gives Latin importare for bringing foreign goods into a country; Académie II is a different head and is not included.",
+      "development_only": true,
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:port:fr:prefix:direction:in",
+      "family": "et11:family:port",
+      "frequency_F": null,
+      "gloss": "importare (beni dall'estero)",
+      "language": "fr",
+      "lexeme": "et11:lexeme:9269",
+      "old_model": "et11:model:4ca0990d8247bcf3a242f7dfabe5791bc6ef2c70583fd4c7477a250bd2c345c1",
+      "role": "representative",
+      "scope": "et11:membership:9269",
+      "sense": "et11:sense:9269",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "importo",
+            "node": "n21985",
+            "sha256": "c8c48bece1d14aac13d87999cce216a83f205cd54597091a804b5cd8b9452020"
+          },
+          {
+            "head": "porto",
+            "node": "n37152",
+            "sha256": "d3e821115d35367f6258a0bf8245b84cc78ad7cbfa6f24f6c831dd59ceef7e5e"
+          }
+        ],
+        "identity_bridge": "Académie I gives Latin importare for bringing foreign goods into a country; Académie II is a different head and is not included.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 295437,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Apporter, introduire dans un pays des productions étrangères.",
+        "publisher": "https://www.dictionnaire-academie.fr/article/A9I0430",
+        "publishers": [
+          "https://www.dictionnaire-academie.fr/article/A9I0430"
+        ],
+        "raw_sha256": "c0e793df248108d89ee50b9d0009276ab8ace22905c90c2eb78c336e9e5362e8",
+        "slot": 0
+      },
+      "word": "importer"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The commercial export sense is documented in 1756 and preserves ex-portare; possible English influence in this use is from the same formative.",
+      "development_only": true,
+      "documented_first_component": "ex-",
+      "documented_model": "stage643:model:port:fr:prefix:out:ex",
+      "family": "et11:family:port",
+      "frequency_F": null,
+      "gloss": "Transporter hors d’un État des produits du sol ou de l’industrie.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:9270",
+      "old_model": "et11:model:e538099cf91196603a8403ac4999e6095d99deae197ef47b0e1bbe1562781575",
+      "role": "representative",
+      "scope": "et11:membership:9270",
+      "sense": "et11:sense:9270",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "ex-porto",
+            "node": "n17096",
+            "sha256": "490b1fc8b8ced4b316314d8fa570e70d57e770b988db1f835381528a37ca63f5"
+          },
+          {
+            "head": "porto",
+            "node": "n37152",
+            "sha256": "d3e821115d35367f6258a0bf8245b84cc78ad7cbfa6f24f6c831dd59ceef7e5e"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 290730,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Transporter hors d’un État des produits du sol ou de l’industrie.",
+        "publisher": "https://www.cnrtl.fr/etymologie/exporter",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/exporter"
+        ],
+        "raw_sha256": "b8d5a7c577db15152b07c8b105b6233f6e5123d03939690efe80111c4cf0eea9",
+        "slot": 0
+      },
+      "word": "exporter"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The literal bearing/support sense is documented from late Latin supportare, with assimilated sub- plus portare, distinct from the English-derived sports noun.",
+      "development_only": true,
+      "documented_first_component": "sub-",
+      "documented_model": "stage643:model:port:fr:prefix:under:sub",
+      "family": "et11:family:port",
+      "frequency_F": null,
+      "gloss": "Porter ; soutenir.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:9272",
+      "old_model": "et11:model:23f13ab6dade11b43566603ebac0cb14d5190b7f0e70365be35d1811f2535f22",
+      "role": "representative",
+      "scope": "et11:membership:9272",
+      "sense": "et11:sense:9272",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "sup-porto",
+            "node": "n46983",
+            "sha256": "5b178382d56f02cceb32584949eac9f335495a8abfe57cc6a779fde19a76ac1b"
+          },
+          {
+            "head": "porto",
+            "node": "n37152",
+            "sha256": "d3e821115d35367f6258a0bf8245b84cc78ad7cbfa6f24f6c831dd59ceef7e5e"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 239411,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Porter ; soutenir.",
+        "publisher": "https://www.cnrtl.fr/etymologie/supporter",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/supporter"
+        ],
+        "raw_sha256": "d6df443031627f658bc78a1e5eb3eb2c8646ed716696c845f0cc284341ca7e96",
+        "slot": 0
+      },
+      "word": "supporter"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "TLFi derives the trader noun from exporter with -ateur, after the classical ex-portare formation.",
+      "development_only": true,
+      "documented_first_component": "ex-",
+      "documented_model": "stage643:model:port:fr:prefix:out:ex",
+      "family": "et11:family:port",
+      "frequency_F": null,
+      "gloss": "Celui qui exporte des marchandises en pays étranger.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:9279",
+      "old_model": "et11:model:e538099cf91196603a8403ac4999e6095d99deae197ef47b0e1bbe1562781575",
+      "role": "member",
+      "scope": "et11:membership:9279",
+      "sense": "et11:sense:9279",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "ex-porto",
+            "node": "n17096",
+            "sha256": "490b1fc8b8ced4b316314d8fa570e70d57e770b988db1f835381528a37ca63f5"
+          },
+          {
+            "head": "porto",
+            "node": "n37152",
+            "sha256": "d3e821115d35367f6258a0bf8245b84cc78ad7cbfa6f24f6c831dd59ceef7e5e"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 290719,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Celui qui exporte des marchandises en pays étranger.",
+        "publisher": "https://www.cnrtl.fr/etymologie/exportateur",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/exportateur",
+          "https://www.cnrtl.fr/etymologie/exporter"
+        ],
+        "raw_sha256": "0cbf7d266ee0a276fa24d61a4f1d94940efbba4c482ed89d87bb71ac16ed0af3",
+        "slot": 0
+      },
+      "word": "exportateur"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The error-free reading continues correctus, from corrigere with con- assimilated before r, already documented in this French family.",
+      "development_only": true,
+      "documented_first_component": "con-",
+      "documented_model": "stage643:model:reg:fr:prefix:intensive:con",
+      "family": "et11:family:reg",
+      "frequency_F": null,
+      "gloss": "Où il n’y a pas de fautes. Il se dit surtout du style, de l’expression et du langage.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:9972",
+      "old_model": "et11:model:beb4b740cb28091411f7928349b6e14ed5f4c8d8ef1c9f210c2aaec98026a3b2",
+      "role": "representative",
+      "scope": "et11:membership:9972",
+      "sense": "et11:sense:9972",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "correctus",
+            "node": "n11276",
+            "sha256": "7e17bd2247d5369523d4ea7e57e167e83554d4c7067267d18feb60842ccc1519"
+          },
+          {
+            "head": "cor-rĭgo",
+            "node": "n11292",
+            "sha256": "9922f9429b5e70569cd44dbcc91e7376b4bad3ca3d99af90ceef941fea3eb021"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 225638,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Où il n’y a pas de fautes. Il se dit surtout du style, de l’expression et du langage.",
+        "publisher": "https://www.cnrtl.fr/etymologie/correct",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/correct",
+          "https://www.cnrtl.fr/etymologie/corriger"
+        ],
+        "raw_sha256": "23e5d474230537c27c527715c721354e83edf9d81939d0e12a3aaa4f37407bde",
+        "slot": 0
+      },
+      "word": "correct"
+    }
+  ],
+  "review_case_file_sha256": "119df31dff3d341f498c5f26fe0eac1bc5662751c162d08413a4adbcc250c58b"
+}

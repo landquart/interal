@@ -1,0 +1,150 @@
+{
+  "applied_to_experimental_registry": false,
+  "global_representative_certified": false,
+  "model_packet_pins": {
+    "stage643-ende-wave06-editorial-models.json": "88783e6233581e619efe8ba2f3a8dfcd26713fb61cfd33bd1e472880486bda9e",
+    "stage643-german-wave05-editorial-models.json": "188ba346d887dde4be15287d7c5ac7a3fc48ba7fdb6ee1689d3766514e74dd38"
+  },
+  "original_archive_member": "dlex/data/lem.tsv",
+  "original_archive_member_crc32": "e7b13cf0",
+  "original_archive_replayed": true,
+  "pending_sha256": "8ce0074a02948b4d34e2357cf64b2f14803a1394ca19b400bf4ea9adfa75381f",
+  "production_changed": false,
+  "rows": [
+    {
+      "F": [
+        2.052249704250747,
+        14.607102970940907
+      ],
+      "family": "et11:family:spec",
+      "first_component": "sub-",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "de",
+      "lexeme": "et11:lexeme:10986",
+      "lexical_editorial": "https://www.duden.de/rechtschreibung/suspekt",
+      "lexical_head": {
+        "edition_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+        "line": 7446,
+        "pos": "adj",
+        "raw_sha256": "23c00b95a707016ef0bf575c7ac4c5eca5e4b1a48175becccadf9733504db8d1"
+      },
+      "model": "stage643:model:spec:de:prefix:under:sub",
+      "original_case_lexical_locus": [
+        37485,
+        "suspekt",
+        103,
+        "0.84203313658725"
+      ],
+      "original_lemma_release": "https://zenodo.org/records/15264903",
+      "original_lemma_sha256": "62d06b766e3c7e890fd9d497fdc7b91608846bc86404f5c3eca8da4283d40fe2",
+      "original_token_POS_claimed": false,
+      "raw_normalizer": 122322977,
+      "scope": "et11:membership:10986",
+      "sense": "et11:sense:10986",
+      "source": "de/dlexdb.lemma.cleaned_ipm6.json",
+      "source_sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+      "spelling_frequency_observations": [
+        {
+          "ipm": [
+            0,
+            0.6244
+          ],
+          "source": "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "ipm": [
+            0,
+            1.86488
+          ],
+          "source": "de/deu_lemma_rank_word_ipm_corrected.json"
+        },
+        {
+          "ipm": [
+            0.842033,
+            0.842033
+          ],
+          "source": "de/dlexdb.lemma.cleaned_ipm6.json"
+        },
+        {
+          "ipm": [
+            0,
+            2.189636
+          ],
+          "source": "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+        }
+      ],
+      "typed_corpus_ipm": "0.842033",
+      "unique_casefolded_original_lemma": true,
+      "word": "suspekt",
+      "working_only": true
+    },
+    {
+      "F": [
+        1.670422320133405,
+        20.894236970468796
+      ],
+      "family": "et11:family:ven",
+      "first_component": "prae-",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "de",
+      "lexeme": "et11:lexeme:1028",
+      "lexical_editorial": "https://www.duden.de/rechtschreibung/praeventiv",
+      "lexical_head": {
+        "edition_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+        "line": 37330,
+        "pos": "adj",
+        "raw_sha256": "463bdae1d942d214b210fac523211eb6fa89d44bc0f23de013f7d88c05e617e9"
+      },
+      "model": "stage643:model:ven:de:prefix:before:prae",
+      "original_case_lexical_locus": [
+        44821,
+        "präventiv",
+        81,
+        "0.66218139867541"
+      ],
+      "original_lemma_release": "https://zenodo.org/records/15264903",
+      "original_lemma_sha256": "62d06b766e3c7e890fd9d497fdc7b91608846bc86404f5c3eca8da4283d40fe2",
+      "original_token_POS_claimed": false,
+      "raw_normalizer": 122322977,
+      "scope": "et11:membership:1028",
+      "sense": "et11:sense:1028",
+      "source": "de/dlexdb.lemma.cleaned_ipm6.json",
+      "source_sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+      "spelling_frequency_observations": [
+        {
+          "ipm": [
+            0,
+            0.154491
+          ],
+          "source": "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+        },
+        {
+          "ipm": [
+            0,
+            2.797319
+          ],
+          "source": "de/deu_lemma_rank_word_ipm_corrected.json"
+        },
+        {
+          "ipm": [
+            0.662181,
+            0.662181
+          ],
+          "source": "de/dlexdb.lemma.cleaned_ipm6.json"
+        },
+        {
+          "ipm": [
+            0,
+            10.353225
+          ],
+          "source": "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+        }
+      ],
+      "typed_corpus_ipm": "0.662181",
+      "unique_casefolded_original_lemma": true,
+      "word": "präventiv",
+      "working_only": true
+    }
+  ],
+  "source_lock_sha256": "d1a0777c5318b35992b60413cf43de203e3f1b7b709b1f3d5e7c5ca769cdee79"
+}

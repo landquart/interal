@@ -1,0 +1,801 @@
+{
+  "editions": {
+    "es": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+    "es-native": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+    "it": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+    "it-native": "075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80"
+  },
+  "review": [
+    {
+      "scope": "et11:membership:8613",
+      "language": "es",
+      "edition": "es-native",
+      "family": "pat",
+      "word": "paciente",
+      "pos": "adj",
+      "gloss": "Que tiene paciencia, que soporta o padece sin inmutarse.",
+      "line": 90267,
+      "slot": 0,
+      "raw_sha256": "a9a3089de306ccb15c8f18693094d3b7ce5977ebf497139b791063c1272dc0ee",
+      "latin_ids": [
+        "n34113",
+        "n34121"
+      ],
+      "publishers": [
+        "https://dle.rae.es/paciente"
+      ],
+      "reason": "RAE identifies patient adjective as Latin patiens, the present participle of pati; Lewis–Short explicitly separates the exact participle from the noun patientia.",
+      "suffix": "latin-pivot:patiens",
+      "component": "-nt-:present_participle"
+    },
+    {
+      "scope": "et11:membership:8614",
+      "language": "es",
+      "edition": "es",
+      "family": "pat",
+      "word": "paciencia",
+      "pos": "noun",
+      "gloss": "patience, forbearance (the quality of being patient)",
+      "line": 125828,
+      "slot": 0,
+      "raw_sha256": "cb2edbd5ff7974c436c11d2c72bd16461309105fae029d43ffbf01ef296627a1",
+      "latin_ids": [
+        "n34115",
+        "n34121"
+      ],
+      "publishers": [
+        "https://dle.rae.es/paciencia"
+      ],
+      "reason": "RAE gives Latin patientia for the noun. Lewis–Short derives that abstract noun from patior; distinguish it from the adjective patiens and from the negative compounds.",
+      "suffix": "latin-pivot:patientia",
+      "component": "-entia"
+    },
+    {
+      "scope": "et11:membership:8617",
+      "language": "es",
+      "edition": "es-native",
+      "family": "pat",
+      "word": "impaciente",
+      "pos": "adj",
+      "gloss": "Que carece de paciencia",
+      "line": 48763,
+      "slot": 0,
+      "raw_sha256": "08e0115d451888538392ead1826f6c4249039644ed8eb860e7a39ec12cd211ad",
+      "latin_ids": [
+        "n21821",
+        "n34113"
+      ],
+      "publishers": [
+        "https://dle.rae.es/impaciente"
+      ],
+      "reason": "The negative adjective continues Latin impatiens; Lewis–Short records inpatiens beside impatiens, and the contrast with patiens independently supports the old negative prefix.",
+      "suffix": "prefix:negative:in",
+      "component": "in-"
+    },
+    {
+      "scope": "et11:membership:8618",
+      "language": "es",
+      "edition": "es",
+      "family": "pat",
+      "word": "impaciencia",
+      "pos": "noun",
+      "gloss": "impatience",
+      "line": 227520,
+      "slot": 0,
+      "raw_sha256": "29ba8ff5fc799ec21e4145ce5e6306949c86a7f61238e97c6ab6ef90e31575e2",
+      "latin_ids": [
+        "n21823",
+        "n21821",
+        "n34113"
+      ],
+      "publishers": [
+        "https://dle.rae.es/impaciencia"
+      ],
+      "reason": "RAE gives impatientia and Lewis–Short identifies impatiens as its direct base; the earlier negative in- precedes the abstract noun suffix.",
+      "suffix": "prefix:negative:in",
+      "component": "in-"
+    },
+    {
+      "scope": "et11:membership:2504",
+      "language": "es",
+      "edition": "es",
+      "family": "ced",
+      "word": "suceder",
+      "pos": "verb",
+      "gloss": "(a) следовать (за + твор. п.); сменять",
+      "line": 16722,
+      "slot": 1,
+      "raw_sha256": "dc8edb0d2b798f0fd3ed75ec802695b890352040d78897b0e13765b537804a78",
+      "latin_ids": [
+        "n46244"
+      ],
+      "publishers": [
+        "https://dle.rae.es/suceder"
+      ],
+      "reason": "RAE derives the exact following or succession sense from succedere; Lewis–Short records assimilation of sub- and the following sense before the recipient innovation.",
+      "suffix": "prefix:under:sub",
+      "component": "sub-",
+      "identity_bridge": "Exact equivalent of the archival Russian dual explanation ‘следовать за; сменять’ under RAE’s two immediate uses of succession, not the happen or triumph readings.",
+      "native_gloss": "to succeed to, to follow"
+    },
+    {
+      "scope": "et11:membership:2505",
+      "language": "es",
+      "edition": "es",
+      "family": "ced",
+      "word": "sucesión",
+      "pos": "noun",
+      "gloss": "sequence",
+      "line": 11439,
+      "slot": 1,
+      "raw_sha256": "459e5e32eb566835e2259cf898435658c39239a6c6381ee7205ec187a3f07758",
+      "latin_ids": [
+        "n46257",
+        "n46244"
+      ],
+      "publishers": [
+        "https://dle.rae.es/sucesi%C3%B3n"
+      ],
+      "reason": "RAE gives successio, and Lewis–Short explicitly derives the sequence or succession noun from succedo II; sub- is the first formation.",
+      "suffix": "prefix:under:sub",
+      "component": "sub-"
+    },
+    {
+      "scope": "et11:membership:2512",
+      "language": "es",
+      "edition": "es",
+      "family": "ced",
+      "word": "sucesor",
+      "pos": "adj",
+      "gloss": "succeeding",
+      "line": 201435,
+      "slot": 0,
+      "raw_sha256": "fb9095eb1703cdc7014048ffcfb093374fc7bd4800c188a8838da93e5fec5eda",
+      "latin_ids": [
+        "n46259",
+        "n46244"
+      ],
+      "publishers": [
+        "https://dle.rae.es/sucesor"
+      ],
+      "reason": "RAE marks exact succeeding-in-office successor as adjectival, where also usable substantivally. The Latin head explicitly derives the agent from succedo II: first historical sub-.",
+      "suffix": "prefix:under:sub",
+      "component": "sub-"
+    },
+    {
+      "scope": "et11:membership:12328",
+      "language": "es",
+      "edition": "es",
+      "family": "vac",
+      "word": "vacación",
+      "pos": "noun",
+      "gloss": "vacation, holiday",
+      "line": 7045,
+      "slot": 0,
+      "raw_sha256": "6faade0f79e255a95dfc70f11b175bb78318885ed16acafca29fa72f1d8bee72",
+      "latin_ids": [
+        "n50047",
+        "n50065"
+      ],
+      "publishers": [
+        "https://dle.rae.es/vacaci%C3%B3n"
+      ],
+      "reason": "RAE identifies the independent singular lemma vacación and Latin vacatio. Lewis–Short derives this action or state noun from vaco. Model placement does not count the regular plural as a second independent lexical head.",
+      "suffix": "latin-pivot:vacatio",
+      "component": "-atio"
+    },
+    {
+      "scope": "et11:membership:4244",
+      "language": "es",
+      "edition": "es",
+      "family": "fin",
+      "word": "final",
+      "pos": "noun",
+      "gloss": "final (the last round, game or match in a contest, after which the winner is determined)",
+      "line": 2131,
+      "slot": 0,
+      "raw_sha256": "e395b754fa7c7bd871afe484f7492803e14097c347090d1c0ea493eba5f15a67",
+      "latin_ids": [
+        "n18195",
+        "n18202"
+      ],
+      "publishers": [
+        "https://dle.rae.es/final"
+      ],
+      "reason": "RAE recognizes the sporting final as a noun under the final adjective from late Latin finalis. Lewis–Short explicitly derives finalis from finis. The sports conversion is later than the Latin adjective.",
+      "suffix": "latin-pivot:finalis",
+      "component": "-alis"
+    },
+    {
+      "scope": "et11:membership:4245",
+      "language": "es",
+      "edition": "es",
+      "family": "fin",
+      "word": "finalizar",
+      "pos": "verb",
+      "gloss": "to finalize, finish",
+      "line": 126528,
+      "slot": 0,
+      "raw_sha256": "6c388f20a28feaf5fc433d56f91bee6836b5beed168fbaa75a7b612be2432162",
+      "latin_ids": [
+        "n18195",
+        "n18202"
+      ],
+      "publishers": [
+        "https://dle.rae.es/finalizar",
+        "https://dle.rae.es/final"
+      ],
+      "reason": "RAE explicitly gives final plus -izar; its final derives from Latin finalis, from finis in Lewis–Short. The older -alis formation therefore precedes Spanish verbalization.",
+      "suffix": "latin-pivot:finalis",
+      "component": "-alis"
+    },
+    {
+      "scope": "et11:membership:4252",
+      "language": "es",
+      "edition": "es",
+      "family": "fin",
+      "word": "finalidad",
+      "pos": "noun",
+      "gloss": "purpose, objective, aim",
+      "line": 11724,
+      "slot": 0,
+      "raw_sha256": "f4a668ef182b14175ccad1ff5e5f72bb07f200d79545dfe68c2961b8bdda2c89",
+      "latin_ids": [
+        "n18196",
+        "n18195",
+        "n18202"
+      ],
+      "publishers": [
+        "https://dle.rae.es/finalidad",
+        "https://dle.rae.es/final"
+      ],
+      "reason": "RAE gives Latin finalitas for the purpose noun; Lewis–Short traces finalitas through finalis before the abstract suffix.",
+      "suffix": "latin-pivot:finalis",
+      "component": "-alis"
+    },
+    {
+      "scope": "et11:membership:4450",
+      "language": "es",
+      "edition": "es-native",
+      "family": "form",
+      "word": "reforma",
+      "pos": "noun",
+      "gloss": "Acción o efecto de reformar o de reformarse",
+      "line": 107879,
+      "slot": 0,
+      "raw_sha256": "f8b62cadf46975ec0516047711a970f807a8c72c9528e0a7b6ddca88c6edbb85",
+      "latin_ids": [
+        "n40829"
+      ],
+      "publishers": [
+        "https://dle.rae.es/reforma",
+        "https://dle.rae.es/reformar"
+      ],
+      "reason": "RAE links the action/effect noun to reformar from Latin reformare, and the separately lemmatized re-formo documents the older re-.",
+      "suffix": "prefix:back:re",
+      "component": "re-"
+    },
+    {
+      "scope": "et11:membership:1304",
+      "language": "es",
+      "edition": "es",
+      "family": "fac",
+      "word": "efecto",
+      "pos": "noun",
+      "gloss": "эффект, результат",
+      "line": 11558,
+      "slot": 0,
+      "raw_sha256": "eb1a3cb8a4f784b683694c05b1aa0c5cc2e93548b92953f7e5da75dc857b3698",
+      "latin_ids": [
+        "n15232",
+        "n17516"
+      ],
+      "publishers": [
+        "https://dle.rae.es/efecto"
+      ],
+      "reason": "The Spanish result noun continues Latin effectus. Lewis–Short gives efficio with perfect feci, supine fectum and the older variant ecfacio; the original ex- precedes the action/result noun.",
+      "suffix": "prefix:out:ex",
+      "component": "ex-",
+      "identity_bridge": "Exact result reading in RAE (result of a cause) coincides with the Russian gloss «эффект, результат» rather than a technical use.",
+      "native_gloss": "effect"
+    },
+    {
+      "scope": "et11:membership:1306",
+      "language": "es",
+      "edition": "es",
+      "family": "fac",
+      "word": "eficacia",
+      "pos": "noun",
+      "gloss": "действенность",
+      "line": 129795,
+      "slot": 1,
+      "raw_sha256": "23a0680762a1a0603c3ad2d911b526abec4e8763ac1c87db9d77275535061a58",
+      "latin_ids": [
+        "n15225",
+        "n15228",
+        "n15232",
+        "n17516"
+      ],
+      "publishers": [
+        "https://dle.rae.es/eficacia"
+      ],
+      "reason": "RAE gives Latin efficacia, and Lewis–Short connects it through efficax to efficio. The documented ex- branch is older than its adjective and abstract noun.",
+      "suffix": "prefix:out:ex",
+      "component": "ex-",
+      "identity_bridge": "«Действенность» in the RAE substantive effectiveness reading, rather than a separate technical usage.",
+      "native_gloss": "effectiveness"
+    },
+    {
+      "scope": "et11:membership:1300",
+      "language": "es",
+      "edition": "es",
+      "family": "fac",
+      "word": "fácil",
+      "pos": "adj",
+      "gloss": "лёгкий, нетрудный",
+      "line": 15202,
+      "slot": 0,
+      "raw_sha256": "4e492cfe44f6d702ecaa04453613f0a84f1b75e6b3b3bdba606036d914e21c46",
+      "latin_ids": [
+        "n17511",
+        "n17516"
+      ],
+      "publishers": [
+        "https://dle.rae.es/f%C3%A1cil"
+      ],
+      "reason": "RAE derives the ordinary easy adjective from Latin facilis, and Lewis–Short directly identifies facio as the root. This is the established ES facilis model.",
+      "suffix": "latin-pivot:facilis",
+      "component": "-ilis:deverbal_ability_adjective",
+      "identity_bridge": "Russian «лёгкий, нетрудный» maps to the RAE ordinary no-great-effort adjective.",
+      "native_gloss": "easy, facile, simple (requiring little effort)"
+    },
+    {
+      "scope": "et11:membership:1302",
+      "language": "es",
+      "edition": "es-native",
+      "family": "fac",
+      "word": "facilitar",
+      "pos": "verb",
+      "gloss": "Hacer posible, fácil o poco laboriosa la ejecución de alguna cosa o la adquisición de algún objeto.",
+      "line": 95340,
+      "slot": 0,
+      "raw_sha256": "8c2886e01d2636b2ee52399ee9a1522e729c1a9e8402a8322d99c6144d3e63d6",
+      "latin_ids": [
+        "n17511",
+        "n17516"
+      ],
+      "publishers": [
+        "https://dle.rae.es/facilitar",
+        "https://dle.rae.es/f%C3%A1cil"
+      ],
+      "reason": "RAE defines the verb in terms of making easy; the exact native head supports derivation from fácil. Latin facilis from facio provides the older productive formative.",
+      "suffix": "latin-pivot:facilis",
+      "component": "-ilis:deverbal_ability_adjective"
+    },
+    {
+      "scope": "et11:membership:9285",
+      "language": "es",
+      "edition": "es",
+      "family": "port",
+      "word": "importar",
+      "pos": "verb",
+      "gloss": "ввозить, импортировать",
+      "line": 11381,
+      "slot": 2,
+      "raw_sha256": "f0f2a53776e1bbaf825fed97df71faa15e1658d7f5fea01439f879ca48b9c728",
+      "latin_ids": [
+        "n21985",
+        "n37152"
+      ],
+      "publishers": [
+        "https://dle.rae.es/importar"
+      ],
+      "reason": "RAE identifies Latin importare in the explicit foreign-goods sense, and Lewis–Short records the inporto variant and the exact importing usage.",
+      "suffix": "prefix:direction:in",
+      "component": "in-",
+      "identity_bridge": "Russian «ввозить, импортировать» maps to RAE's exact foreign merchandise entry, not ‘to be important’.",
+      "native_gloss": "to import"
+    },
+    {
+      "scope": "et11:membership:9294",
+      "language": "es",
+      "edition": "es-native",
+      "family": "port",
+      "word": "importador",
+      "pos": "adj",
+      "gloss": "Que importa mercadurías, modas, costumbres, etc de otros países o territorios.",
+      "line": 962545,
+      "slot": 0,
+      "raw_sha256": "571646b8f55495d74898373cd7f69e050e24d93a5a9fc2ebcd99347b61c86629",
+      "latin_ids": [
+        "n21985",
+        "n37152"
+      ],
+      "publishers": [
+        "https://dle.rae.es/importador",
+        "https://dle.rae.es/importar"
+      ],
+      "reason": "RAE distinguishes the adjective introducing foreign goods from substantive usage and anchors the verb in Latin importare/inporto. This agent derivative continues the older in- directional model.",
+      "suffix": "prefix:direction:in",
+      "component": "in-"
+    },
+    {
+      "scope": "et11:membership:6169",
+      "language": "it",
+      "edition": "it-native",
+      "family": "loc",
+      "word": "locale",
+      "pos": "adj",
+      "gloss": "Proprio e particolare di una zona, spec. sul piano degli aspetti culturali, economici o anche amministrativi",
+      "line": 12532,
+      "slot": 0,
+      "raw_sha256": "d41a06add3e7b9805715d02ad80041b5fdcc797eba5bee6b23fef0a7386c8f48",
+      "latin_ids": [
+        "n26878",
+        "n26903"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/locale1/"
+      ],
+      "reason": "Treccani gives late Latin localis from locus for the regional adjective; the Latin -alis is the earliest formative in the branch.",
+      "suffix": "latin-pivot:localis",
+      "component": "-alis:denominal_adjective"
+    },
+    {
+      "scope": "et11:membership:6170",
+      "language": "it",
+      "edition": "it-native",
+      "family": "loc",
+      "word": "località",
+      "pos": "noun",
+      "gloss": "centro abitato di piccole dimensioni",
+      "line": 108672,
+      "slot": 1,
+      "raw_sha256": "87ed7e27236ece17f4cc96eb569b7d0548e4073e7819a642ae51f03e433e2d3f",
+      "latin_ids": [
+        "n26878",
+        "n26903"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/localita/",
+        "https://www.treccani.it/vocabolario/locale1/"
+      ],
+      "reason": "Treccani expressly distinguishes the concrete settlement sense acquired following French localité from the older abstract Latin localitas; both have the older localis/locus base before the noun formation.",
+      "suffix": "latin-pivot:localis",
+      "component": "-alis:denominal_adjective"
+    },
+    {
+      "scope": "et11:membership:6171",
+      "language": "it",
+      "edition": "it-native",
+      "family": "loc",
+      "word": "localizzare",
+      "pos": "verb",
+      "gloss": "definire il punto esatto in cui si manifesta un fenomeno",
+      "line": 450483,
+      "slot": 0,
+      "raw_sha256": "7e1391a87ffb2acdc7d2154c4e5d590b51a2618cac5d4bf59738ffcbff7d011b",
+      "latin_ids": [
+        "n26878",
+        "n26903"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/localizzare/",
+        "https://www.treccani.it/vocabolario/locale1/"
+      ],
+      "reason": "Treccani explicitly gives locale as base of localizzare on the French pattern; the Latin adjective in -alis precedes that adaptation.",
+      "suffix": "latin-pivot:localis",
+      "component": "-alis:denominal_adjective"
+    },
+    {
+      "scope": "et11:membership:6176",
+      "language": "it",
+      "edition": "it-native",
+      "family": "loc",
+      "word": "localizzazione",
+      "pos": "noun",
+      "gloss": "identificazione di un luogo",
+      "line": 414140,
+      "slot": 0,
+      "raw_sha256": "f1f80d9ed7db82c63c1bb3b8788426f171890c79f52a9426051f164dbcb2d4e1",
+      "latin_ids": [
+        "n26878",
+        "n26903"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/localizzazione/",
+        "https://www.treccani.it/vocabolario/localizzare/",
+        "https://www.treccani.it/vocabolario/locale1/"
+      ],
+      "reason": "Treccani derives the positioning noun from localizzare, itself formed from locale with a French pattern. The -alis adjective precedes both later suffixes.",
+      "suffix": "latin-pivot:localis",
+      "component": "-alis:denominal_adjective"
+    },
+    {
+      "scope": "et11:membership:6177",
+      "language": "it",
+      "edition": "it",
+      "family": "loc",
+      "word": "localizzatore",
+      "pos": "adj",
+      "gloss": "locating",
+      "line": 172977,
+      "slot": 0,
+      "raw_sha256": "e84415b0c953a797e0000179e1ef470978df2b08c3caf036929f283eea150c4b",
+      "latin_ids": [
+        "n26878",
+        "n26903"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/localizzatore/",
+        "https://www.treccani.it/vocabolario/localizzare/",
+        "https://www.treccani.it/vocabolario/locale1/"
+      ],
+      "reason": "Treccani records localizzatore as an adjective meaning capable of pinpointing, separately from the instruments as nouns, and directly derives it from localizzare and its older localis base.",
+      "suffix": "latin-pivot:localis",
+      "component": "-alis:denominal_adjective"
+    },
+    {
+      "scope": "et11:membership:10571",
+      "language": "it",
+      "edition": "it-native",
+      "family": "sequ",
+      "word": "sequenziale",
+      "pos": "adj",
+      "gloss": "che riguarda una sequenza",
+      "line": 422607,
+      "slot": 0,
+      "raw_sha256": "79fe9f401c7272a8008a8d1c4ecc6ff5363361a24471f02a2bf96455e6a282db",
+      "latin_ids": [
+        "n43823"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/sequenziale/",
+        "https://www.treccani.it/vocabolario/sequenza/"
+      ],
+      "reason": "Treccani derives sequenziale from sequenza, following Latin sequentia. The present-participial root and form are attested under sequor; the earlier sequentia branch already exists in the experimental registry.",
+      "suffix": "latin-pivot:sequentia",
+      "component": "-entia"
+    },
+    {
+      "scope": "et11:membership:10574",
+      "language": "it",
+      "edition": "it",
+      "family": "sequ",
+      "word": "seguente",
+      "pos": "adj",
+      "gloss": "следующий",
+      "line": 20625,
+      "slot": 0,
+      "raw_sha256": "872c580821b5aeb8ced3427b7d35ef95ff09f3583c793ecf0edd19dd621d4883",
+      "latin_ids": [
+        "n43823"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/seguente/",
+        "https://www.treccani.it/vocabolario/seguire/"
+      ],
+      "reason": "Treccani identifies seguente as the present participle of seguire and the distinct following adjective; unprefixed participial branch of Latin sequi.",
+      "suffix": "latin-pivot:sequens",
+      "component": "-nt-:present_participle",
+      "identity_bridge": "Russian «следующий» corresponds to Italian ‘which comes next’ in Treccani’s exact adjectival head, not the noun/verb side entries.",
+      "native_gloss": "following, next, subsequent, succeeding"
+    },
+    {
+      "scope": "et11:membership:10573",
+      "language": "it",
+      "edition": "it-native",
+      "family": "sequ",
+      "word": "conseguente",
+      "pos": "adj",
+      "gloss": "che è il risultato inevitabile o più possibile di una premessa",
+      "line": 132953,
+      "slot": 0,
+      "raw_sha256": "e0421ef0089afe1ab24e69409d2a1f95011617359c88be2058662249fbb9a7a4",
+      "latin_ids": [
+        "n10479",
+        "n43823"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/conseguente/",
+        "https://www.treccani.it/vocabolario/conseguire/"
+      ],
+      "reason": "Treccani gives present participle of conseguire in the logical consequence sense; it identifies conseguire as Latin con-sequi. The early con- precedes the Italian participle.",
+      "suffix": "prefix:continuous_following:con",
+      "component": "con-"
+    },
+    {
+      "scope": "et11:membership:10578",
+      "language": "it",
+      "edition": "it-native",
+      "family": "sequ",
+      "word": "consecutivo",
+      "pos": "adj",
+      "gloss": "che è susseguente senza alcune interruzioni nel tempo",
+      "line": 51930,
+      "slot": 0,
+      "raw_sha256": "e4894fcbfbb1a3514dca14a72c242c650c8d528287649fa8797f814ab4534c46",
+      "latin_ids": [
+        "n10479",
+        "n43823"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/consecutivo/",
+        "https://www.treccani.it/vocabolario/conseguire/"
+      ],
+      "reason": "Treccani gives medieval consecutivus from classical consequi, whose participle consecutus is documented by Lewis–Short. The prefix con- precedes this participle and the later adjective.",
+      "suffix": "prefix:continuous_following:con",
+      "component": "con-"
+    },
+    {
+      "scope": "et11:membership:10579",
+      "language": "it",
+      "edition": "it-native",
+      "family": "sequ",
+      "word": "conseguentemente",
+      "pos": "adv",
+      "gloss": "in modo conseguente",
+      "line": 57047,
+      "slot": 0,
+      "raw_sha256": "8962a7657103762bc11f5b5a2c8fcb185e346882789b772dff3ecbba6425a680",
+      "latin_ids": [
+        "n10479",
+        "n43823"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/conseguente/",
+        "https://www.treccani.it/vocabolario/conseguire/"
+      ],
+      "reason": "Treccani includes conseguentemente as a derived adverb under conseguente, allowing a consequent logical sense; classical con-sequi predates the later adverb.",
+      "suffix": "prefix:continuous_following:con",
+      "component": "con-"
+    },
+    {
+      "scope": "et11:membership:1346",
+      "language": "it",
+      "edition": "it",
+      "family": "fac",
+      "word": "facile",
+      "pos": "adj",
+      "gloss": "лёгкий, нетрудный",
+      "line": 2933,
+      "slot": 0,
+      "raw_sha256": "198ccfd7b4a022158ee9824c68cad7d98f2796e728a6d20903f18d610707c0a7",
+      "latin_ids": [
+        "n17511",
+        "n17516"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/facile/"
+      ],
+      "reason": "Treccani explicitly derives easy facile from Latin facilis, which is marked as a derivative of facere. Model is analogous to the existing ES model without carrying over any frequency.",
+      "suffix": "latin-pivot:facilis",
+      "component": "-ilis:deverbal_ability_adjective",
+      "identity_bridge": "Russian «лёгкий, нетрудный» corresponds to the Treccani ordinary without-effort reading, not the cosy/tractable use.",
+      "native_gloss": "easy"
+    },
+    {
+      "scope": "et11:membership:1347",
+      "language": "it",
+      "edition": "it-native",
+      "family": "fac",
+      "word": "facilità",
+      "pos": "noun",
+      "gloss": "l'essere facile, che si può mettere in atto senza fatica",
+      "line": 74523,
+      "slot": 0,
+      "raw_sha256": "247d60668a35d145e790e3ea28935d1e0a0026728b8193f8cbb77419d5b9b52b",
+      "latin_ids": [
+        "n17512",
+        "n17511",
+        "n17516"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/facilita/",
+        "https://www.treccani.it/vocabolario/facile/"
+      ],
+      "reason": "Treccani gives Latin facilitas and the adjectival quality. Lewis–Short derives facilitas from facilis, so the ability adjective is the older formative.",
+      "suffix": "latin-pivot:facilis",
+      "component": "-ilis:deverbal_ability_adjective"
+    },
+    {
+      "scope": "et11:membership:1348",
+      "language": "it",
+      "edition": "it-native",
+      "family": "fac",
+      "word": "facilitare",
+      "pos": "verb",
+      "gloss": "Faciliter, rendre facile.",
+      "line": 140462,
+      "slot": 0,
+      "raw_sha256": "60905a54b6494a6958713a5c671713159816ab2d09c3f3969047a54acdb33a32",
+      "latin_ids": [
+        "n17511",
+        "n17516"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/facilitare/",
+        "https://www.treccani.it/vocabolario/facile/"
+      ],
+      "reason": "Treccani directly derives facilitare from facile; Latin facilis from facere precedes the later verb.",
+      "suffix": "latin-pivot:facilis",
+      "component": "-ilis:deverbal_ability_adjective",
+      "identity_bridge": "French ‘Faciliter, rendre facile’ is the same make-easier sense as Italian ‘rendere agevole’ and Treccani’s ‘rendere facile o più facile’.",
+      "native_gloss": "rendere agevole"
+    },
+    {
+      "scope": "et11:membership:5280",
+      "language": "it",
+      "edition": "it-native",
+      "family": "habit",
+      "word": "abitazione",
+      "pos": "noun",
+      "gloss": "casa dove si risiede",
+      "line": 74528,
+      "slot": 0,
+      "raw_sha256": "cb8bba35508e6fd38ffc2ec8097056bf198e72497f97976868dc374325d63ce5",
+      "latin_ids": [
+        "n20083",
+        "n20088"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/abitazione/",
+        "https://www.treccani.it/vocabolario/abitare/"
+      ],
+      "reason": "Treccani gives Latin habitatio, from habitare, for the noun in the dwelling sense; Lewis–Short distinguishes that sense from the action.",
+      "suffix": "latin-pivot:habitatio",
+      "component": "-atio"
+    },
+    {
+      "scope": "et11:membership:5281",
+      "language": "it",
+      "edition": "it-native",
+      "family": "habit",
+      "word": "abitante",
+      "pos": "noun",
+      "gloss": "chi abita in un determinato ente territoriale",
+      "line": 38422,
+      "slot": 0,
+      "raw_sha256": "71ecdaa05c5a7100bf54d0da3042c091c1cce9ca47db100a2308d7661eda0720",
+      "latin_ids": [
+        "n20088"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/abitante/",
+        "https://www.treccani.it/vocabolario/abitare/"
+      ],
+      "reason": "Treccani gives substantive abitante from the present participle of abitare; the pinned Latin habito entry documents the genitive plural habitantum as an early participial form.",
+      "suffix": "latin-pivot:habitans",
+      "component": "-nt-:present_participle"
+    },
+    {
+      "scope": "et11:membership:5285",
+      "language": "it",
+      "edition": "it-native",
+      "family": "habit",
+      "word": "disabitato",
+      "pos": "adj",
+      "gloss": "che non è abitato",
+      "line": 301259,
+      "slot": 0,
+      "raw_sha256": "0cced05d813e4f9e1314acca157bf99071ba5321fac37d2f54bd3475728dab8b",
+      "latin_ids": [
+        "n20088"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/disabitare/",
+        "https://www.treccani.it/vocabolario/abitare/"
+      ],
+      "reason": "Treccani derives disabitare from dis- and abitare and directly attests the frequent adjectival disabitato. This negative branch is separate from inability-to-inhabit inabitabile.",
+      "suffix": "prefix:privative:dis",
+      "component": "dis-"
+    }
+  ],
+  "metadata": {
+    "source": "Wave09 ES/IT independently reviewed exact documentary model findings, not new family membership.",
+    "parked": {
+      "2511": "Russian gloss combines event and outcome; locked English dictionary separates these into different slots.",
+      "5283": "Treccani derives inhabitabilis from negative in- + preformed habitabilis; defer model pending control of competing earlier -bilis vs negative formative."
+    }
+  }
+}

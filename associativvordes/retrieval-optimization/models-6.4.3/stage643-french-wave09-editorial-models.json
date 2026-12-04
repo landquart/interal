@@ -1,0 +1,924 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "8ce0074a02948b4d34e2357cf64b2f14803a1394ca19b400bf4ea9adfa75381f",
+  "bindings": 18,
+  "cohort_metadata": {
+    "human_review": "TLFi exact sense and formation, pinned native French reading with Lewis–Short whenever classical",
+    "scope": "FR exact development word formations; last verified snapshot wave08 frequencies"
+  },
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "b1d5be4621e9bfa75b416e8572fed89b5585d38a",
+  "membership_changed": false,
+  "production_changed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The lawyer head proceeds from Latin advocatus, substantivized from advocare (ad + vocare). The unrelated fruit homonym is not part of this binding.",
+      "development_only": true,
+      "documented_first_component": "ad-",
+      "documented_model": "stage643:model:voc:fr:prefix:direction:ad",
+      "family": "et11:family:voc",
+      "frequency_F": null,
+      "gloss": "Professionnel du droit, inscrit à un barreau, chargé de défendre, d’assister une partie dans un procès et de plaider devant un tribunal.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:12700",
+      "old_model": "et11:model:76d6f43067137ceb68277c5b19515bf08e148869ff01b2192d5904e81c49c623",
+      "role": "representative",
+      "scope": "et11:membership:12700",
+      "sense": "et11:sense:12700",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "advŏcātus",
+            "node": "n1104",
+            "sha256": "24d96df060d317a481e23a9128874f7c0a8cecd736fd5000d07710b82b36daec"
+          },
+          {
+            "head": "ad-vŏco",
+            "node": "n1105",
+            "sha256": "51a84d46578b6846647b03a8181cccec3e6340e5ececb0596df82bf78221eb5d"
+          },
+          {
+            "head": "vŏco",
+            "node": "n51266",
+            "sha256": "f13c4e64484b4d064efc0e8938934c4ef31837721aba3561f23fbf08f1261db6"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 12479,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Professionnel du droit, inscrit à un barreau, chargé de défendre, d’assister une partie dans un procès et de plaider devant un tribunal.",
+        "publisher": "https://www.cnrtl.fr/etymologie/avocat",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/avocat"
+        ],
+        "raw_sha256": "69327af259e9bc63e3281cea910b72cb66a5b0a7e0b1df4c467fc8039eeb9811",
+        "slot": 0
+      },
+      "word": "avocat"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "TLFi attests calling forth spirits from the fourteenth century and Latin evocare, the ex- formation of vocare with historical e- before voiced v.",
+      "development_only": true,
+      "documented_first_component": "ex-",
+      "documented_model": "stage643:model:voc:fr:prefix:out:ex",
+      "family": "et11:family:voc",
+      "frequency_F": null,
+      "gloss": "Appeler, faire venir, faire apparaître, en parlant surtout des âmes, des esprits.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:12705",
+      "old_model": "et11:model:b8c0312095ad264a02b85d9e90ad26b9454e11cfca4e5947c15274626a9f3a4c",
+      "role": "representative",
+      "scope": "et11:membership:12705",
+      "sense": "et11:sense:12705",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "ē-vŏco",
+            "node": "n16506",
+            "sha256": "280c2d858dff07350092b868b5d4b45a4776853affa597c8f00dbcbd90ef98b1"
+          },
+          {
+            "head": "vŏco",
+            "node": "n51266",
+            "sha256": "f13c4e64484b4d064efc0e8938934c4ef31837721aba3561f23fbf08f1261db6"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 290429,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Appeler, faire venir, faire apparaître, en parlant surtout des âmes, des esprits.",
+        "publisher": "https://www.cnrtl.fr/etymologie/%C3%A9voquer",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/%C3%A9voquer"
+        ],
+        "raw_sha256": "b0e4d68c8d6863c3559e5acc52fe2d3ef0cfb5be36c86be3ea71dfcde997c7d7",
+        "slot": 0
+      },
+      "word": "évoquer"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The attested dismiss/deprive of office sense comes from revocare, where TLFi identifies re- plus vocare; not a frequency allocation across the annul sense.",
+      "development_only": true,
+      "documented_first_component": "re-",
+      "documented_model": "stage643:model:voc:fr:prefix:back:re",
+      "family": "et11:family:voc",
+      "frequency_F": null,
+      "gloss": "Destituer ; ôter à quelqu’un, pour des raisons de mécontentement, les fonctions, le pouvoir, l’emploi amovible qu’on lui avait donné.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:12707",
+      "old_model": "et11:model:6734d5b940e9e75ee01ff826b412880b3e644ec7f3e758d4c1dc6cf89f95fdad",
+      "role": "representative",
+      "scope": "et11:membership:12707",
+      "sense": "et11:sense:12707",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "rĕ-vŏco",
+            "node": "n41613",
+            "sha256": "1e11525287406afffc259cba06a8d8b3135c1fd43f24aadfe4265aff596ba325"
+          },
+          {
+            "head": "vŏco",
+            "node": "n51266",
+            "sha256": "f13c4e64484b4d064efc0e8938934c4ef31837721aba3561f23fbf08f1261db6"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 309221,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Destituer ; ôter à quelqu’un, pour des raisons de mécontentement, les fonctions, le pouvoir, l’emploi amovible qu’on lui avait donné.",
+        "publisher": "https://www.cnrtl.fr/etymologie/r%C3%A9voquer",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/r%C3%A9voquer"
+        ],
+        "raw_sha256": "836786d220a5066da714d1e5e67db12f8b874160180116ea9cbb2dc165867d86",
+        "slot": 0
+      },
+      "word": "révoquer"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "French fragile is learned from classical fragilis, the adjectival formative of frango. The first formation is preserved in the exact easily broken sense.",
+      "development_only": true,
+      "documented_first_component": "-ilis",
+      "documented_model": "stage643:model:frag:fr:latin-pivot:fragilis",
+      "family": "et11:family:frag",
+      "frequency_F": null,
+      "gloss": "Qui se rompt ou se brise facilement.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:4511",
+      "old_model": "et11:model:b14b5484c630c696dc120b52d87a5228678c576ad37473aabe2661691c851525",
+      "role": "representative",
+      "scope": "et11:membership:4511",
+      "sense": "et11:sense:4511",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "frăgĭlis",
+            "node": "n18687",
+            "sha256": "9f8766015386e5380082b5b6ddaeea454989016372757d4f55f08cea955dedaa"
+          },
+          {
+            "head": "frango",
+            "node": "n18704",
+            "sha256": "e8af591a20d2deb9ebc9aaee8bab028baf39b19362a0948bfff1a51d7aa6c1f0"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 237144,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Qui se rompt ou se brise facilement.",
+        "publisher": "https://www.cnrtl.fr/etymologie/fragile",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/fragile"
+        ],
+        "raw_sha256": "4d2dce9aa257270a2754cfb52889f64214b97298b18914a4b3132efddb357303",
+        "slot": 0
+      },
+      "word": "fragile"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The physical susceptibility to breaking is documented from classical fragilitas; fragilis supplies the earlier productive first formative rather than later -itas.",
+      "development_only": true,
+      "documented_first_component": "-ilis",
+      "documented_model": "stage643:model:frag:fr:latin-pivot:fragilis",
+      "family": "et11:family:frag",
+      "frequency_F": null,
+      "gloss": "Disposition à être cassé, être brisé facilement.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:4515",
+      "old_model": "et11:model:b14b5484c630c696dc120b52d87a5228678c576ad37473aabe2661691c851525",
+      "role": "member",
+      "scope": "et11:membership:4515",
+      "sense": "et11:sense:4515",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "frăgĭlĭtas",
+            "node": "n18688",
+            "sha256": "e2b5000c3aead43f8d14c382ad69c38307a2a53eac3a3dd2a0685c6107236ff7"
+          },
+          {
+            "head": "frăgĭlis",
+            "node": "n18687",
+            "sha256": "9f8766015386e5380082b5b6ddaeea454989016372757d4f55f08cea955dedaa"
+          },
+          {
+            "head": "frango",
+            "node": "n18704",
+            "sha256": "e8af591a20d2deb9ebc9aaee8bab028baf39b19362a0948bfff1a51d7aa6c1f0"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 292285,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Disposition à être cassé, être brisé facilement.",
+        "publisher": "https://www.cnrtl.fr/etymologie/fragilit%C3%A9",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/fragilit%C3%A9",
+          "https://www.cnrtl.fr/etymologie/fragile"
+        ],
+        "raw_sha256": "e52a8b22b7f8ae5ac8b61a3f2f1970b4eb22267bd0033be087d8faca6e0912e7",
+        "slot": 0
+      },
+      "word": "fragilité"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The archived Russian gloss means heredity, not the earlier property-inheritance senses. TLFi attests the later transmission reading on the inherited noun from hereditas.",
+      "development_only": true,
+      "documented_first_component": "-itas",
+      "documented_model": "stage643:model:hered:fr:latin-pivot:hereditas",
+      "family": "et11:family:hered",
+      "frequency_F": null,
+      "gloss": "наследственность",
+      "language": "fr",
+      "lexeme": "et11:lexeme:5301",
+      "old_model": "et11:model:2ad614dd00a7b8c6ea310bf17ab5d618b293b05500029ec960c09a33169b5453",
+      "role": "member",
+      "scope": "et11:membership:5301",
+      "sense": "et11:sense:5301",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "hērēdĭtas",
+            "node": "n20523",
+            "sha256": "51db26878b3f8c7072c85ea8805c8687a9d2e9993f79b296d42388cf4b517a07"
+          },
+          {
+            "head": "hēres",
+            "node": "n20528",
+            "sha256": "902708351b6c37bde0d4401c4779a78ba9b302fd9898fe98372cc31c0a02d758"
+          }
+        ],
+        "identity_bridge": "The archived Russian gloss means heredity, not the earlier property-inheritance senses. TLFi attests the later transmission reading on the inherited noun from hereditas.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 294500,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Transmission des traits génétiques qui déterminent le phénotype, tout en tenant compte de l’interaction avec l’environnement et les expériences de vie.",
+        "publisher": "https://www.cnrtl.fr/etymologie/h%C3%A9r%C3%A9dit%C3%A9",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/h%C3%A9r%C3%A9dit%C3%A9"
+        ],
+        "raw_sha256": "74231f91a6d987da3e7d115848b4e61df13ec82c0e94aaea2b3b9d01cb3a6f80",
+        "slot": 3
+      },
+      "word": "hérédité"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The archived adjective means hereditary, passed to descendants. TLFi explicitly records that reading and takes Latin hereditarius from hereditas; -arius is later.",
+      "development_only": true,
+      "documented_first_component": "-itas",
+      "documented_model": "stage643:model:hered:fr:latin-pivot:hereditas",
+      "family": "et11:family:hered",
+      "frequency_F": null,
+      "gloss": "наследственный",
+      "language": "fr",
+      "lexeme": "et11:lexeme:5302",
+      "old_model": "et11:model:2ad614dd00a7b8c6ea310bf17ab5d618b293b05500029ec960c09a33169b5453",
+      "role": "representative",
+      "scope": "et11:membership:5302",
+      "sense": "et11:sense:5302",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "hērēdĭtārĭus",
+            "node": "n20522",
+            "sha256": "f14b2fce6845b3939f345163690d446227f7422fff2b448dfe2ed725a789f74f"
+          },
+          {
+            "head": "hērēdĭtas",
+            "node": "n20523",
+            "sha256": "51db26878b3f8c7072c85ea8805c8687a9d2e9993f79b296d42388cf4b517a07"
+          },
+          {
+            "head": "hēres",
+            "node": "n20528",
+            "sha256": "902708351b6c37bde0d4401c4779a78ba9b302fd9898fe98372cc31c0a02d758"
+          }
+        ],
+        "identity_bridge": "The archived adjective means hereditary, passed to descendants. TLFi explicitly records that reading and takes Latin hereditarius from hereditas; -arius is later.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 6967,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Qui passe aux descendants.",
+        "publisher": "https://www.cnrtl.fr/etymologie/h%C3%A9r%C3%A9ditaire",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/h%C3%A9r%C3%A9ditaire",
+          "https://www.cnrtl.fr/etymologie/h%C3%A9r%C3%A9dit%C3%A9"
+        ],
+        "raw_sha256": "3bc4ab7df9dd9c8280873749816a56e939c9a9360c39602009c14181080bd16c",
+        "slot": 1
+      },
+      "word": "héréditaire"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The medical liquid-introduction verb is a French physician formation modeled on Latin injectare to serve injection; both the verb and noun retain the same in- jacio branch.",
+      "development_only": true,
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:jac:fr:prefix:direction:in",
+      "family": "et11:family:jac",
+      "frequency_F": null,
+      "gloss": "Introduire un liquide dans l’organisme par le moyen d’une seringue ou de tout autre instrument, en parlant du liquide comme de la partie dans laquelle se fait l'injection.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:5606",
+      "old_model": "et11:model:5bcfef780f7fece9b358e2ff268b002ef1acdde5c8ba17a460ea086dc186dcc8",
+      "role": "member",
+      "scope": "et11:membership:5606",
+      "sense": "et11:sense:5606",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "injecto",
+            "node": "n23500",
+            "sha256": "fbf3d5467b2e83d6910092dfc822384e2e29e4aca4ed8b96a2f8766e36f58463"
+          },
+          {
+            "head": "injectĭo",
+            "node": "n23497",
+            "sha256": "984bfc62bf7808b1194d112c8bb080e3c968a833b96e8941faa136ce08f801f3"
+          },
+          {
+            "head": "injĭcĭo",
+            "node": "n23504",
+            "sha256": "7e7ae76586d5876879b810bafed1fe92aebcb0a351f3a3069628bb3318e198ee"
+          },
+          {
+            "head": "jăcĭo",
+            "node": "n25153",
+            "sha256": "f7d011d45e1e401f1e9c59245cbaf5d00075a0fb78fa6854fc19c7cf3238f3ec"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 296257,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Introduire un liquide dans l’organisme par le moyen d’une seringue ou de tout autre instrument, en parlant du liquide comme de la partie dans laquelle se fait l'injection.",
+        "publisher": "https://www.cnrtl.fr/etymologie/injecter",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/injecter",
+          "https://www.cnrtl.fr/etymologie/injection"
+        ],
+        "raw_sha256": "68e203949eb29600ce9c1cf0a6d7f62c980aeb62210d068c958386e3681ec6fe",
+        "slot": 0
+      },
+      "word": "injecter"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The expulsion verb comes from Latin ejectare, the out- branch of the jacio/jactare formation, not a suffix added in French.",
+      "development_only": true,
+      "documented_first_component": "ex-",
+      "documented_model": "stage643:model:jac:fr:prefix:out:ex",
+      "family": "et11:family:jac",
+      "frequency_F": null,
+      "gloss": "Expulser.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:5608",
+      "old_model": "et11:model:9cdf91c16a9300b4a4ffaef9f6ce6eb067a7927b67a744b1f48e1b71fcd252c1",
+      "role": "representative",
+      "scope": "et11:membership:5608",
+      "sense": "et11:sense:5608",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "ējecto",
+            "node": "n15352",
+            "sha256": "0dd16c44f272a2117d86cfd0f7191f8b64e020159f634fbef57e6eb847946fed"
+          },
+          {
+            "head": "ējicio",
+            "node": "n15356",
+            "sha256": "2517774f3f3994f3ec7296b1f5b1fdb3b6b1bc11922c930d711b11d78beceb1b"
+          },
+          {
+            "head": "jacto",
+            "node": "n25166",
+            "sha256": "70328a640d66d91a13155ac75a553bd18fcf63f4b42b82cf9b615fe5a9abb4e3"
+          },
+          {
+            "head": "jăcĭo",
+            "node": "n25153",
+            "sha256": "f7d011d45e1e401f1e9c59245cbaf5d00075a0fb78fa6854fc19c7cf3238f3ec"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 552394,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Expulser.",
+        "publisher": "https://www.cnrtl.fr/etymologie/%C3%A9jecter",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/%C3%A9jecter"
+        ],
+        "raw_sha256": "48c89f213a968433d48cb03006f354a50e647d1952e40f31e7639ca1b373e054",
+        "slot": 0
+      },
+      "word": "éjecter"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The exact expulsion noun is Latin ejectio, in the ex- branch of jacio; its noun ending is later than that first formative.",
+      "development_only": true,
+      "documented_first_component": "ex-",
+      "documented_model": "stage643:model:jac:fr:prefix:out:ex",
+      "family": "et11:family:jac",
+      "frequency_F": null,
+      "gloss": "Action ou fait d’éjecter ou d’être éjecté.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:5609",
+      "old_model": "et11:model:9cdf91c16a9300b4a4ffaef9f6ce6eb067a7927b67a744b1f48e1b71fcd252c1",
+      "role": "member",
+      "scope": "et11:membership:5609",
+      "sense": "et11:sense:5609",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "ējectĭo",
+            "node": "n15351",
+            "sha256": "a455a89647b3da45eb1571875ac390c41437e93d4315833b734ad1dff58fb066"
+          },
+          {
+            "head": "ējicio",
+            "node": "n15356",
+            "sha256": "2517774f3f3994f3ec7296b1f5b1fdb3b6b1bc11922c930d711b11d78beceb1b"
+          },
+          {
+            "head": "jăcĭo",
+            "node": "n25153",
+            "sha256": "f7d011d45e1e401f1e9c59245cbaf5d00075a0fb78fa6854fc19c7cf3238f3ec"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 1455456,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Action ou fait d’éjecter ou d’être éjecté.",
+        "publisher": "https://www.cnrtl.fr/etymologie/%C3%A9jection",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/%C3%A9jection"
+        ],
+        "raw_sha256": "d6f99ce77c3c888a4464b5a9c4f3ffb302c6ff6c77a6d05580cd016e2818f98b",
+        "slot": 0
+      },
+      "word": "éjection"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The exact repel/return reading belongs to imperial Latin rejectare, retaining re- in the jactare family, not a recent French reinvention.",
+      "development_only": true,
+      "documented_first_component": "re-",
+      "documented_model": "stage643:model:jac:fr:prefix:back:re",
+      "family": "et11:family:jac",
+      "frequency_F": null,
+      "gloss": "Repousser ; renvoyer.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:5610",
+      "old_model": "et11:model:475bc72206d44a976f52855c429b0801ea3b1e9d0f67721810c6dc9bbe800414",
+      "role": "representative",
+      "scope": "et11:membership:5610",
+      "sense": "et11:sense:5610",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "rējecto",
+            "node": "n40937",
+            "sha256": "6f3ba042cea4c79b53351650f6c079be3d4b5c1368a5fb8f23e5f16131974043"
+          },
+          {
+            "head": "rējĭcĭo",
+            "node": "n40940",
+            "sha256": "7eb8b1fd02b6c41b7dcf24bcd9478ccf29142f06b42574ef095bb8b450a6b6fa"
+          },
+          {
+            "head": "jacto",
+            "node": "n25166",
+            "sha256": "70328a640d66d91a13155ac75a553bd18fcf63f4b42b82cf9b615fe5a9abb4e3"
+          },
+          {
+            "head": "jăcĭo",
+            "node": "n25153",
+            "sha256": "f7d011d45e1e401f1e9c59245cbaf5d00075a0fb78fa6854fc19c7cf3238f3ec"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 308383,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Repousser ; renvoyer.",
+        "publisher": "https://www.cnrtl.fr/etymologie/rejeter",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/rejeter"
+        ],
+        "raw_sha256": "4c8b36842368f41ccbacd9d6dba450355542ead9b05ba16226373d066f313dd9",
+        "slot": 1
+      },
+      "word": "rejeter"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The rejection reading is the French deverbal noun from rejeter, itself in the older re- branch of jactare.",
+      "development_only": true,
+      "documented_first_component": "re-",
+      "documented_model": "stage643:model:jac:fr:prefix:back:re",
+      "family": "et11:family:jac",
+      "frequency_F": null,
+      "gloss": "Action de repousser une chose, de n’en pas vouloir, de ne pas l’admettre.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:5611",
+      "old_model": "et11:model:475bc72206d44a976f52855c429b0801ea3b1e9d0f67721810c6dc9bbe800414",
+      "role": "member",
+      "scope": "et11:membership:5611",
+      "sense": "et11:sense:5611",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "rējecto",
+            "node": "n40937",
+            "sha256": "6f3ba042cea4c79b53351650f6c079be3d4b5c1368a5fb8f23e5f16131974043"
+          },
+          {
+            "head": "rējĭcĭo",
+            "node": "n40940",
+            "sha256": "7eb8b1fd02b6c41b7dcf24bcd9478ccf29142f06b42574ef095bb8b450a6b6fa"
+          },
+          {
+            "head": "jacto",
+            "node": "n25166",
+            "sha256": "70328a640d66d91a13155ac75a553bd18fcf63f4b42b82cf9b615fe5a9abb4e3"
+          },
+          {
+            "head": "jăcĭo",
+            "node": "n25153",
+            "sha256": "f7d011d45e1e401f1e9c59245cbaf5d00075a0fb78fa6854fc19c7cf3238f3ec"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 529956,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Action de repousser une chose, de n’en pas vouloir, de ne pas l’admettre.",
+        "publisher": "https://www.cnrtl.fr/etymologie/rejet",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/rejet",
+          "https://www.cnrtl.fr/etymologie/rejeter"
+        ],
+        "raw_sha256": "ed061409beb4bdbdec345bd19bd012a74353ec7ad3e5666f093878d3f79f8e1a",
+        "slot": 0
+      },
+      "word": "rejet"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The action against a proposal is the historically documented objection reading from objectio, itself from the supine of obicere.",
+      "development_only": true,
+      "documented_first_component": "ob-",
+      "documented_model": "stage643:model:jac:fr:prefix:against:ob",
+      "family": "et11:family:jac",
+      "frequency_F": null,
+      "gloss": "Ce que l’on oppose à une affirmation, à une proposition, à une demande.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:5615",
+      "old_model": "et11:model:87615945d7e50f2430fc136db72572953e33622674692ecbf97efada908aec11",
+      "role": "member",
+      "scope": "et11:membership:5615",
+      "sense": "et11:sense:5615",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "objectĭo",
+            "node": "n31643",
+            "sha256": "b41e0a412a6d881d8bd837dda215b02f1ced2655ddfd67a49104ffa04dabff19"
+          },
+          {
+            "head": "ōbĭcĭo",
+            "node": "n31628",
+            "sha256": "bf87d6d8c38735aea18f6eecb04e74f631b0bc47bd8cdc56f0471d13e04efe95"
+          },
+          {
+            "head": "jăcĭo",
+            "node": "n25153",
+            "sha256": "f7d011d45e1e401f1e9c59245cbaf5d00075a0fb78fa6854fc19c7cf3238f3ec"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 231995,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Ce que l’on oppose à une affirmation, à une proposition, à une demande.",
+        "publisher": "https://www.cnrtl.fr/etymologie/objection",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/objection",
+          "https://www.cnrtl.fr/etymologie/objet"
+        ],
+        "raw_sha256": "a8603eed163e94e4386a0b1a7a4df8d76d53b5bc5f3fae7136a6159924486520",
+        "slot": 0
+      },
+      "word": "objection"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The subordinated adjective is the directly documented subjectus, from subjicere with sub-; no allocation to the nominal topic sense.",
+      "development_only": true,
+      "documented_first_component": "sub-",
+      "documented_model": "stage643:model:jac:fr:prefix:under:sub",
+      "family": "et11:family:jac",
+      "frequency_F": null,
+      "gloss": "Soumis, subordonné, dépendant, obligé d’obéir.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:5616",
+      "old_model": "et11:model:a0d2e800885224e961c9349bbc862089af1341b128e8b18f5f27da042f197446",
+      "role": "representative",
+      "scope": "et11:membership:5616",
+      "sense": "et11:sense:5616",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "subjectus",
+            "node": "n45918",
+            "sha256": "33fce0c08a6ffc3dfca846838ec91b9aa9e560ac23aef7cf16082f86ff271590"
+          },
+          {
+            "head": "sūb-ĭcĭo",
+            "node": "n45870",
+            "sha256": "ef5d50e6687826da816ca94dd8c9ee73a3edc113c1ed0d42dc7243dd3d4f79f3"
+          },
+          {
+            "head": "jăcĭo",
+            "node": "n25153",
+            "sha256": "f7d011d45e1e401f1e9c59245cbaf5d00075a0fb78fa6854fc19c7cf3238f3ec"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 1161,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Soumis, subordonné, dépendant, obligé d’obéir.",
+        "publisher": "https://www.cnrtl.fr/etymologie/sujet",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/sujet"
+        ],
+        "raw_sha256": "2f538d15e18c04e6e64f10ce7a83faf6dd37a75dcfbbc501b34b0c860bb6ed7e",
+        "slot": 0
+      },
+      "word": "sujet"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The philosophical quality noun is from subjectif or influenced by German Subjektivität; either exact route retains the identified earlier sub-jacio formative.",
+      "development_only": true,
+      "documented_first_component": "sub-",
+      "documented_model": "stage643:model:jac:fr:prefix:under:sub",
+      "family": "et11:family:jac",
+      "frequency_F": null,
+      "gloss": "Caractère de ce qui est subjectif, en rapport avec un individu.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:5617",
+      "old_model": "et11:model:a0d2e800885224e961c9349bbc862089af1341b128e8b18f5f27da042f197446",
+      "role": "member",
+      "scope": "et11:membership:5617",
+      "sense": "et11:sense:5617",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "subjectīvus",
+            "node": "n45914",
+            "sha256": "443ebc7c30032e4994fa57a17d5fe71e482d401bc31c9e40cc10b6ebfb5ffbd7"
+          },
+          {
+            "head": "subjectus",
+            "node": "n45918",
+            "sha256": "33fce0c08a6ffc3dfca846838ec91b9aa9e560ac23aef7cf16082f86ff271590"
+          },
+          {
+            "head": "sūb-ĭcĭo",
+            "node": "n45870",
+            "sha256": "ef5d50e6687826da816ca94dd8c9ee73a3edc113c1ed0d42dc7243dd3d4f79f3"
+          },
+          {
+            "head": "jăcĭo",
+            "node": "n25153",
+            "sha256": "f7d011d45e1e401f1e9c59245cbaf5d00075a0fb78fa6854fc19c7cf3238f3ec"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 13155,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Caractère de ce qui est subjectif, en rapport avec un individu.",
+        "publisher": "https://www.cnrtl.fr/etymologie/subjectivit%C3%A9",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/subjectivit%C3%A9",
+          "https://www.cnrtl.fr/etymologie/subjectif",
+          "https://www.cnrtl.fr/etymologie/sujet"
+        ],
+        "raw_sha256": "2764a0b94699334adaafb327a79c2788ba698a59fe98415500d40c7e36327973",
+        "slot": 0
+      },
+      "word": "subjectivité"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The optical beam instrument is the 1882 reading, from projectum, the supine of projicere; first formative pro-, not the later instrumental suffix.",
+      "development_only": true,
+      "documented_first_component": "pro-",
+      "documented_model": "stage643:model:jac:fr:prefix:forward:pro",
+      "family": "et11:family:jac",
+      "frequency_F": null,
+      "gloss": "Appareil qui projette un faisceau de rayons lumineux.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:5618",
+      "old_model": "et11:model:b3f558e9ff4b8885a14ee22c7f50257ba766f57f4b19cdf0527c93ce18f69cf8",
+      "role": "member",
+      "scope": "et11:membership:5618",
+      "sense": "et11:sense:5618",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "prōjectus",
+            "node": "n38699",
+            "sha256": "c3d3228beeb2ae432583aabf9303c3e4261b7c9850487282dc882fd80f5de958"
+          },
+          {
+            "head": "prō-ĭcĭo",
+            "node": "n38690",
+            "sha256": "4fd3c5ddf3cb0531d94b35bee060f84d86c62cf099c8296bf54757019c92a176"
+          },
+          {
+            "head": "jăcĭo",
+            "node": "n25153",
+            "sha256": "f7d011d45e1e401f1e9c59245cbaf5d00075a0fb78fa6854fc19c7cf3238f3ec"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 306225,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Appareil qui projette un faisceau de rayons lumineux.",
+        "publisher": "https://www.cnrtl.fr/etymologie/projecteur",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/projecteur"
+        ],
+        "raw_sha256": "11323cf7c03166d63d5f3313bb5ac295eee07fcb3d1fb3f53bc1a5e522d4824b",
+        "slot": 0
+      },
+      "word": "projecteur"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Latin subjectivus proceeds through subjectus; possible German influence on the exact philosophical use does not change the established sub-jacio branch.",
+      "development_only": true,
+      "documented_first_component": "sub-",
+      "documented_model": "stage643:model:jac:fr:prefix:under:sub",
+      "family": "et11:family:jac",
+      "frequency_F": null,
+      "gloss": "Qui a rapport au sujet, en parlant de ce qui se passe dans notre esprit, de ce qui est en nous et s’oppose à objectif.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:5619",
+      "old_model": "et11:model:a0d2e800885224e961c9349bbc862089af1341b128e8b18f5f27da042f197446",
+      "role": "member",
+      "scope": "et11:membership:5619",
+      "sense": "et11:sense:5619",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "subjectīvus",
+            "node": "n45914",
+            "sha256": "443ebc7c30032e4994fa57a17d5fe71e482d401bc31c9e40cc10b6ebfb5ffbd7"
+          },
+          {
+            "head": "subjectus",
+            "node": "n45918",
+            "sha256": "33fce0c08a6ffc3dfca846838ec91b9aa9e560ac23aef7cf16082f86ff271590"
+          },
+          {
+            "head": "sūb-ĭcĭo",
+            "node": "n45870",
+            "sha256": "ef5d50e6687826da816ca94dd8c9ee73a3edc113c1ed0d42dc7243dd3d4f79f3"
+          },
+          {
+            "head": "jăcĭo",
+            "node": "n25153",
+            "sha256": "f7d011d45e1e401f1e9c59245cbaf5d00075a0fb78fa6854fc19c7cf3238f3ec"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 311941,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Qui a rapport au sujet, en parlant de ce qui se passe dans notre esprit, de ce qui est en nous et s’oppose à objectif.",
+        "publisher": "https://www.cnrtl.fr/etymologie/subjectif",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/subjectif",
+          "https://www.cnrtl.fr/etymologie/sujet"
+        ],
+        "raw_sha256": "bd12515e32f15dd4ed11d35861b67aae00aab4da3fb82e79c598cc2e57e5aba0",
+        "slot": 0
+      },
+      "word": "subjectif"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The instrument sense is attested from 1867, an agent/instrument nominal from injecter, with the older inherited formation in-.",
+      "development_only": true,
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:jac:fr:prefix:direction:in",
+      "family": "et11:family:jac",
+      "frequency_F": null,
+      "gloss": "Instrument à l’aide duquel on fait des injections, on injecte un fluide quelque part.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:5622",
+      "old_model": "et11:model:5bcfef780f7fece9b358e2ff268b002ef1acdde5c8ba17a460ea086dc186dcc8",
+      "role": "member",
+      "scope": "et11:membership:5622",
+      "sense": "et11:sense:5622",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "injecto",
+            "node": "n23500",
+            "sha256": "fbf3d5467b2e83d6910092dfc822384e2e29e4aca4ed8b96a2f8766e36f58463"
+          },
+          {
+            "head": "injectĭo",
+            "node": "n23497",
+            "sha256": "984bfc62bf7808b1194d112c8bb080e3c968a833b96e8941faa136ce08f801f3"
+          },
+          {
+            "head": "injĭcĭo",
+            "node": "n23504",
+            "sha256": "7e7ae76586d5876879b810bafed1fe92aebcb0a351f3a3069628bb3318e198ee"
+          },
+          {
+            "head": "jăcĭo",
+            "node": "n25153",
+            "sha256": "f7d011d45e1e401f1e9c59245cbaf5d00075a0fb78fa6854fc19c7cf3238f3ec"
+          }
+        ],
+        "identity_bridge": null,
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 55907,
+        "native_edition_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "native_gloss": "Instrument à l’aide duquel on fait des injections, on injecte un fluide quelque part.",
+        "publisher": "https://www.cnrtl.fr/etymologie/injecteur",
+        "publishers": [
+          "https://www.cnrtl.fr/etymologie/injecteur",
+          "https://www.cnrtl.fr/etymologie/injecter",
+          "https://www.cnrtl.fr/etymologie/injection"
+        ],
+        "raw_sha256": "d8938bf78078e581ff1a37624df0611d93ef945f8b5fca981043aa6488cb62f5",
+        "slot": 0
+      },
+      "word": "injecteur"
+    }
+  ],
+  "review_case_file_sha256": "39aad08608747d1ba570c72393cbbbd6fcd4561c5901c9d211a50d0f83e2a0d2"
+}

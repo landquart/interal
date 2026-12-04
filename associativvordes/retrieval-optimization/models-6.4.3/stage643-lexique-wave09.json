@@ -1,0 +1,142 @@
+{
+  "applied_to_experimental_registry": false,
+  "global_representative_certified": false,
+  "held": {
+    "acclamer": "Académie independently lists appointing with acclamation.",
+    "numérateur": "Exact lemma has no positive books IPM.",
+    "numérologie": "Exact lemma has no positive books IPM.",
+    "salinité": "Technical quantitative value versus generic condition; no allocation without more exact evidence."
+  },
+  "model_packet_pins": {
+    "stage643-french-wave06-editorial-models.json": "fed4973f53864b0e2a5083d2bd79fffa7fe4bd82c013cf83cf8914fdc6751fbb",
+    "stage643-french-wave07-editorial-models.json": "fc8263fc480109b60d0a1e180cc095b0556503496a92ce07274abfc7034c587b"
+  },
+  "original_sha256": "637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b",
+  "production_changed": false,
+  "raw_original_replayed": true,
+  "rows": [
+    {
+      "F": [
+        3.2350587689863617,
+        13.721296330922883
+      ],
+      "family": "et11:family:frag",
+      "first_component": "fragmentum_deverbal_fragment_noun_from_frango",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "fr",
+      "lexeme": "et11:lexeme:4517",
+      "lexical_head_review": [
+        {
+          "dictionary_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+          "edition": "supplement",
+          "line": 248656,
+          "pos": "verb",
+          "raw_sha256": "ca700fbda25472d036e236fb98fc5c516ac04697fcc0ac5206e4813b608db572",
+          "slots": [
+            [
+              0,
+              [
+                "to split up, divide, fragment"
+              ]
+            ]
+          ],
+          "spelling": "fragmenter"
+        },
+        {
+          "dictionary_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+          "edition": "native",
+          "line": 292302,
+          "pos": "verb",
+          "raw_sha256": "57640952b5fb22e444191c239d4b73dbb10a5ef6b316a92103c576ed76743f80",
+          "slots": [
+            [
+              0,
+              [
+                "Mettre à l’état de fragments."
+              ]
+            ]
+          ],
+          "spelling": "fragmenter"
+        }
+      ],
+      "model": "stage643:model:frag:fr:latin-pivot:fragmentum",
+      "original_loci": [
+        [
+          58824,
+          "VER",
+          "0.74"
+        ]
+      ],
+      "publisher": "https://www.cnrtl.fr/definition/fragmenter",
+      "scope": "et11:membership:4517",
+      "sense": "et11:sense:4517",
+      "source": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+      "source_sha256": "637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b",
+      "typed_corpus_ipm": "0.74",
+      "word": "fragmenter",
+      "working_only": true
+    },
+    {
+      "F": [
+        3.2350587689863617,
+        8.474363260917489
+      ],
+      "family": "et11:family:tempor",
+      "first_component": "-iser",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "fr",
+      "lexeme": "et11:lexeme:11723",
+      "lexical_head_review": [
+        {
+          "dictionary_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+          "edition": "supplement",
+          "line": 215883,
+          "pos": "verb",
+          "raw_sha256": "cdf07af3fc4fe82e9f168fe41dcd2d0a438d87560055daf7694f847dd5aab263",
+          "slots": [
+            [
+              0,
+              [
+                "to temporize, stall"
+              ]
+            ]
+          ],
+          "spelling": "temporiser"
+        },
+        {
+          "dictionary_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+          "edition": "native",
+          "line": 313017,
+          "pos": "verb",
+          "raw_sha256": "0fa6d1a60ebf6dadf954b15f6fe2df4d264f205c57ccf9a4fd4c6ad19d8742d8",
+          "slots": [
+            [
+              0,
+              [
+                "Retarder ou différer, dans l’attente d’une occasion favorable ou d’un temps plus propice."
+              ]
+            ]
+          ],
+          "spelling": "temporiser"
+        }
+      ],
+      "model": "stage643:model:tempor:fr:native-suffix:verb:-iser",
+      "original_loci": [
+        [
+          127899,
+          "VER",
+          "0.74"
+        ]
+      ],
+      "publisher": "https://www.dictionnaire-academie.fr/article/A9T0657",
+      "scope": "et11:membership:11723",
+      "sense": "et11:sense:11723",
+      "source": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+      "source_sha256": "637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b",
+      "typed_corpus_ipm": "0.74",
+      "word": "temporiser",
+      "working_only": true
+    }
+  ],
+  "source_url": "https://openlexicon.fr/datasets-info/Lexique383/README-Lexique.html"
+}

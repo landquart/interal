@@ -1,0 +1,335 @@
+{
+  "editions": {
+    "es": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+    "it": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+    "it-native": "075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80"
+  },
+  "review": [
+    {
+      "scope": "et11:membership:2775",
+      "language": "it",
+      "edition": "it-native",
+      "family": "clam",
+      "word": "declamare",
+      "pos": "verb",
+      "gloss": "pronunciare (parole, discorsi, scritti) a voce alta e con stile oratorio",
+      "line": 510719,
+      "slot": 0,
+      "raw_sha256": "29f44bbaa83659ff1efd71864b5ea92f99cd6191c19fcf8d6e216802613f48a7",
+      "latin_ids": [
+        "n12510"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/declamare/"
+      ],
+      "reason": "Treccani explicitly gives classical de-clamare plus its oratorical usage. The old prefix precedes any noun formation.",
+      "suffix": "prefix:away:de",
+      "component": "de-"
+    },
+    {
+      "scope": "et11:membership:2776",
+      "language": "it",
+      "edition": "it",
+      "family": "clam",
+      "word": "declamazione",
+      "pos": "noun",
+      "gloss": "declamation",
+      "line": 92688,
+      "slot": 0,
+      "raw_sha256": "12860c847bfd7ae81c3f62c29bee6ad9e7799a049cb9ea373cd505da049c3dba",
+      "latin_ids": [
+        "n12505",
+        "n12510"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/declamazione/",
+        "https://www.treccani.it/vocabolario/declamare/"
+      ],
+      "reason": "Treccani gives Latin declamatio for the action of declaiming, and Lewis–Short explicitly gives declamo and its de- prefixed structure.",
+      "suffix": "prefix:away:de",
+      "component": "de-"
+    },
+    {
+      "scope": "et11:membership:8342",
+      "language": "it",
+      "edition": "it-native",
+      "family": "numer",
+      "word": "enumerare",
+      "pos": "verb",
+      "gloss": "esporre una lista di argomenti in modo ordinato e dettagliato",
+      "line": 422018,
+      "slot": 0,
+      "raw_sha256": "ccf962c599a0813c7039494f14dc5add6b86d62b40284a406af0b862a0c0d987",
+      "latin_ids": [
+        "n15855",
+        "n31419"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/enumerare/"
+      ],
+      "reason": "Treccani identifies Latin enumerare as e- plus numerare and the exact orderly-listing use. Pinned classical enumeratio and enumero distinguish the earlier prefix from the later abstract noun.",
+      "suffix": "prefix:out:ex",
+      "component": "ex-"
+    },
+    {
+      "scope": "et11:membership:8343",
+      "language": "it",
+      "edition": "it-native",
+      "family": "numer",
+      "word": "enumerazione",
+      "pos": "noun",
+      "gloss": "azione e riusultato dell'enumerare",
+      "line": 92487,
+      "slot": 0,
+      "raw_sha256": "a08b2a44281ee8b57c5fed9c3ee5f08ab77ff6f222bf48c60dc9ad9b7a56f5f6",
+      "latin_ids": [
+        "n15854",
+        "n15855",
+        "n31419"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/enumerazione/",
+        "https://www.treccani.it/vocabolario/enumerare/"
+      ],
+      "reason": "Treccani gives Latin enumeratio in the act/result of enumerating and editorially records the older e- compound in enumerare. Lewis–Short explicitly derives the noun from the verb. This is morphology, not a basis for allocating aggregate frequency across separately listed meanings.",
+      "suffix": "prefix:out:ex",
+      "component": "ex-"
+    },
+    {
+      "scope": "et11:membership:91",
+      "language": "es",
+      "edition": "es",
+      "family": "manu",
+      "word": "manumitir",
+      "pos": "verb",
+      "gloss": "отпускать на волю",
+      "line": 504331,
+      "slot": 0,
+      "raw_sha256": "c79870f852ce0c15328ae81fa4bcbde02031c0e7c54f0a525b5010dfd7bb8f95",
+      "latin_ids": [
+        "n27973",
+        "n29328"
+      ],
+      "publishers": [
+        "https://dle.rae.es/manumitir"
+      ],
+      "reason": "RAE gives Latin manumittere as the source of the freeing of a slave; Lewis–Short directly anchors manus plus mitto as the older compound.",
+      "suffix": "latin-pivot:manumitto",
+      "component": "manu-:lexical_compound",
+      "identity_bridge": "RAE's historical sense and the Russian «отпускать на волю» refer to emancipation from slavery; the exact donor corroborates the restricted reading.",
+      "native_gloss": "to manumit, to emancipate (to free from slavery)"
+    },
+    {
+      "scope": "et11:membership:92",
+      "language": "es",
+      "edition": "es",
+      "family": "manu",
+      "word": "manumisión",
+      "pos": "noun",
+      "gloss": "отпущение на волю",
+      "line": 553861,
+      "slot": 0,
+      "raw_sha256": "58a62af710c2d17b701473d2194fd519e5aa8db127b9023882ae86d1bd378dce",
+      "latin_ids": [
+        "n27970",
+        "n27973",
+        "n29328"
+      ],
+      "publishers": [
+        "https://dle.rae.es/manumisi%C3%B3n",
+        "https://dle.rae.es/manumitir"
+      ],
+      "reason": "RAE gives Latin manumissio, and Lewis–Short derives that noun directly from manumitto. The earlier lexical compound with manus predates nominalization.",
+      "suffix": "latin-pivot:manumitto",
+      "component": "manu-:lexical_compound",
+      "identity_bridge": "RAE defines freeing a person from slavery via manumitir; exact equivalent of archived Russian «отпущение на волю».",
+      "native_gloss": "manumission"
+    },
+    {
+      "scope": "et11:membership:9984",
+      "language": "es",
+      "edition": "es",
+      "family": "reg",
+      "word": "rectángulo",
+      "pos": "noun",
+      "gloss": "rectangle",
+      "line": 129865,
+      "slot": 0,
+      "raw_sha256": "fbbf591d90114406ffd93db0e1f15dd283cdbab65c489b71eba0bf994a958aa2",
+      "latin_ids": [
+        "n40667",
+        "n2581"
+      ],
+      "publishers": [
+        "https://dle.rae.es/rect%C3%A1ngulo"
+      ],
+      "reason": "RAE identifies Latin rectangulus for the geometrical head and distinguishes the noun quadrilateral from the adjectival use. The form combines the independently documented classical rectus and angulus.",
+      "suffix": "latin-pivot:rectangulus",
+      "component": "angulus:lexical_compound"
+    },
+    {
+      "scope": "et11:membership:9985",
+      "language": "es",
+      "edition": "es",
+      "family": "reg",
+      "word": "rectangular",
+      "pos": "adj",
+      "gloss": "rectangular",
+      "line": 1656,
+      "slot": 0,
+      "raw_sha256": "b102118ce53b31b8a46103e19b04c2baea9c1cf31da83a353d48db88c1cc1be2",
+      "latin_ids": [
+        "n40667",
+        "n2581"
+      ],
+      "publishers": [
+        "https://dle.rae.es/rectangular",
+        "https://dle.rae.es/rect%C3%A1ngulo"
+      ],
+      "reason": "RAE gives the having-the-shape-of-a-rectangle adjective and the Latin precursor of rectángulo. The earlier lexical compound predates later Spanish adjectival reformation.",
+      "suffix": "latin-pivot:rectangulus",
+      "component": "angulus:lexical_compound"
+    },
+    {
+      "scope": "et11:membership:3574",
+      "language": "it",
+      "edition": "it-native",
+      "family": "dent",
+      "word": "dentatura",
+      "pos": "noun",
+      "gloss": "disposizione dei denti",
+      "line": 126669,
+      "slot": 0,
+      "raw_sha256": "2f814b658ca50b4e14de4991c4a6a19a21f2648f5dd9efdcf249fbd0c8ecc3ee",
+      "latin_ids": [
+        "n13100"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/dentatura/"
+      ],
+      "reason": "Treccani expressly derives the arrangement of teeth from dente and separates it from mechanical teeth. This suffixal configuration noun is distinct from the learned Latin dentatus adjective.",
+      "suffix": "native-suffix:configuration:-atura",
+      "component": "-atura"
+    },
+    {
+      "scope": "et11:membership:3578",
+      "language": "it",
+      "edition": "it",
+      "family": "dent",
+      "word": "dentato",
+      "pos": "adj",
+      "gloss": "toothed",
+      "line": 23722,
+      "slot": 0,
+      "raw_sha256": "9c1370284debd7eab9a65cb58f538f62c38021156c63db11561a9e611f3d2505",
+      "latin_ids": [
+        "n13114",
+        "n13100"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/dentato/"
+      ],
+      "reason": "Treccani identifies Latin dentatus from dens/dentis for the toothed adjective, a derivation directly marked in Lewis–Short.",
+      "suffix": "latin-pivot:dentatus",
+      "component": "-atus"
+    },
+    {
+      "scope": "et11:membership:10446",
+      "language": "it",
+      "edition": "it-native",
+      "family": "sec",
+      "word": "segmentazione",
+      "pos": "noun",
+      "gloss": "suddivisione in segmenti",
+      "line": 420284,
+      "slot": 0,
+      "raw_sha256": "2ed19c5fdcab9f6594bbc3d068d03e778c1805f34b2542f41f1034e05deb0330",
+      "latin_ids": [
+        "n43345",
+        "n43232"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/segmentazione/",
+        "https://www.treccani.it/vocabolario/segmentare/",
+        "https://www.treccani.it/vocabolario/segmento/"
+      ],
+      "reason": "Treccani traces the exact subdivision noun through segmentare to segmento. Lewis–Short explicitly derives segmentum from seco, giving the earlier -mentum branch already documented in this language.",
+      "suffix": "latin-pivot:segmentum",
+      "component": "-mentum"
+    },
+    {
+      "scope": "et11:membership:10447",
+      "language": "it",
+      "edition": "it-native",
+      "family": "sec",
+      "word": "segmentare",
+      "pos": "verb",
+      "gloss": "ripartire in segmenti",
+      "line": 460528,
+      "slot": 0,
+      "raw_sha256": "a955f31500059fb36ca42b1263f7420a1d70146044621b9d61df88269ed71f32",
+      "latin_ids": [
+        "n43345",
+        "n43232"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/segmentare/",
+        "https://www.treccani.it/vocabolario/segmento/"
+      ],
+      "reason": "Treccani identifies the exact dividing-into-segments verb as a derivative of segmento, from the independently pinned Latin segmentum of seco. The older -mentum precedes verbalization.",
+      "suffix": "latin-pivot:segmentum",
+      "component": "-mentum"
+    },
+    {
+      "scope": "et11:membership:4384",
+      "language": "it",
+      "edition": "it",
+      "family": "flu",
+      "word": "fluidità",
+      "pos": "noun",
+      "gloss": "текучесть",
+      "line": 128891,
+      "slot": 0,
+      "raw_sha256": "c01655dc6893066b23392276e2bb576a26c8a6273a76ccd903c141b4e61a025f",
+      "latin_ids": [
+        "n18439",
+        "n18447"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/fluidita/",
+        "https://www.treccani.it/vocabolario/fluido/"
+      ],
+      "reason": "Treccani traces the physical property from fluido, directly linked to Latin fluidus from fluere. The earlier Latin -idus model remains distinct from figurative fluency.",
+      "suffix": "latin-pivot:fluidus",
+      "component": "-idus",
+      "identity_bridge": "Treccani matches physical текучесть and the pinned English head fluidity, distinct from figurative fluency.",
+      "native_gloss": "fluidity"
+    },
+    {
+      "scope": "et11:membership:4998",
+      "language": "it",
+      "edition": "it",
+      "family": "grad",
+      "word": "gradazione",
+      "pos": "noun",
+      "gloss": "gradation",
+      "line": 143149,
+      "slot": 0,
+      "raw_sha256": "4e1dc6e9335c33e7d08b1da7313caa78f5c27dae3bea24df1999cf3cecc664a1",
+      "latin_ids": [
+        "n19795",
+        "n19801"
+      ],
+      "publishers": [
+        "https://www.treccani.it/vocabolario/gradazione/"
+      ],
+      "reason": "Treccani explicitly gives Latin gradatio from gradus, and the locked native exact gradation matches the ordinary passage by degrees rather than an unrelated later technical noun.",
+      "suffix": "latin-pivot:gradatio",
+      "component": "-atio"
+    }
+  ],
+  "metadata": {
+    "source": "Wave09 ES/IT independently reviewed exact documentary model findings, not new family membership.",
+    "parked": {}
+  }
+}

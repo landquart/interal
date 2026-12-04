@@ -1,0 +1,55 @@
+{
+  "applied_to_experimental_registry": false,
+  "frequency_receipt_pin": "67b3369269298c00f3e039c98f2113e61745b619a906412b116a85f8a56e52bc",
+  "global_representative_certified": false,
+  "model_packet_pins": {
+    "stage643-esit-wave07-editorial-models.json": "08d64cdd3fd901f2fb72f093a3ce351870bcb9621392077a94d6835d1279b890"
+  },
+  "original_sha256": "16203075050080abd4e5eabe35db5723bc74563707ea62244e48d94ba17d38cb",
+  "production_changed": false,
+  "raw_original_replayed": false,
+  "rows": [
+    {
+      "F": [
+        21.93084656064181,
+        67.3805895141019
+      ],
+      "editorial_reading_review": "The DLE has one verbal definition, establishing contact or communication with someone; transitive syntax is listed within the same reading.",
+      "family": "et11:family:tag",
+      "first_component": "con-",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "es",
+      "lexeme": "et11:lexeme:11473",
+      "lexical_head": {
+        "edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "line": 18583,
+        "pos": "verb",
+        "raw_sha256": "da65291ed3c006b0cfe4dbec71529d3b4ed92c48b87e73ddbbba7e4acb96c523"
+      },
+      "model": "stage643:model:tag:es:prefix:together:con",
+      "native_lexical_head": {
+        "edition_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+        "line": 59306,
+        "pos": "verb",
+        "raw_sha256": "3120656bd941d309ee87971d5349e962a172416fe395b67af2fb8142f147320e"
+      },
+      "original_loci": [
+        [
+          142544,
+          "V",
+          3231,
+          "17.549467",
+          "4123"
+        ]
+      ],
+      "primary_editorial_head": "https://dle.rae.es/contactar",
+      "scope": "et11:membership:11473",
+      "sense": "et11:sense:11473",
+      "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "typed_corpus_ipm": "17.549467",
+      "word": "contactar",
+      "working_only": true
+    }
+  ],
+  "source_url": "https://www.rae.es/corpes/assets/rae/files/corpes/diccionario_frecuencias_corpes_alfa.tsv"
+}

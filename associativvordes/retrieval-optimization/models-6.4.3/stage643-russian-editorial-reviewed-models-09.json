@@ -1,0 +1,343 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "8ce0074a02948b4d34e2357cf64b2f14803a1394ca19b400bf4ea9adfa75381f",
+  "bindings": 8,
+  "cohort_metadata": {
+    "parked": [
+      "et11:membership:10698",
+      "et11:membership:1955"
+    ],
+    "source_version": "Wave09 RU independent eight exact formative bindings"
+  },
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "b1d5be4621e9bfa75b416e8572fed89b5585d38a",
+  "membership_changed": false,
+  "production_changed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Шанский документирует русское название руководителя как заимствование, возводимое к производному от латинского dirigere «управлять». Lewis–Short фиксирует di-rigo и исходный rego. Имя должности не сводится к прямому суффиксальному производному rego.",
+      "development_only": true,
+      "documented_first_component": "di-",
+      "documented_model": "stage643:model:reg:ru:prefix:di",
+      "family": "et11:family:reg",
+      "frequency_F": null,
+      "gloss": "официальный руководитель предприятия, организации",
+      "language": "ru",
+      "lexeme": "et11:lexeme:10016",
+      "old_model": "et11:model:277c82fe1ea5b292913ca4490b90e7e8f6b690abf92f42ecef9883f364de2c8d",
+      "role": "representative",
+      "scope": "et11:membership:10016",
+      "sense": "et11:sense:10016",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "dī-rĭgo",
+            "node": "n14128",
+            "sha256": "f06364d88b1d671f290fd6d916e0685f272517ce11f4d942ea9f150786a62213"
+          },
+          {
+            "head": "rĕgo",
+            "node": "n40913",
+            "sha256": "1d0c5522bc1b27bf83ca3f640e51ddeb0fe2ff9d3d1e6e999f26683f4765d796"
+          }
+        ],
+        "identity_bridge": "Шанский документирует русское название руководителя как заимствование, возводимое к производному от латинского dirigere «управлять». Lewis–Short фиксирует di-rigo и исходный rego. Имя должности не сводится к прямому суффиксальному производному rego.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 5228,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "manager, director, principal, headmaster",
+        "publisher": "https://www.slovorod.ru/etym-shansky/esrja-mgu/_pdf/red-shanski-05.pdf#page=127",
+        "publishers": [
+          "https://www.slovorod.ru/etym-shansky/esrja-mgu/_pdf/red-shanski-05.pdf#page=127",
+          "https://gufo.me/dict/vasmer/%D0%B4%D0%B8%D1%80%D0%B5%D0%BA%D1%82%D0%BE%D1%80"
+        ],
+        "raw_sha256": "53bcde1bc393de246d7ce2f46773d8c723c244e679a07e845663f81584551265",
+        "slot": 0
+      },
+      "word": "директор"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Фасмер выводит русское оповещающее слово через немецкий или французский из среднелатинского signāle; TLFi уточняет, что это субстантивированное signalis от signum, поэтому при обоих путях впервые присоединено -al-.",
+      "development_only": true,
+      "documented_first_component": "-al",
+      "documented_model": "stage643:model:sign:ru:late-latin-pivot:signale",
+      "family": "et11:family:sign",
+      "frequency_F": null,
+      "gloss": "оповещающий знак",
+      "language": "ru",
+      "lexeme": "et11:lexeme:10697",
+      "old_model": "et11:model:fde7c01a5e9b27eb8d8c0c94bd488b024bfb00b2f5d766ed6c0e78e9ce27b086",
+      "role": "representative",
+      "scope": "et11:membership:10697",
+      "sense": "et11:sense:10697",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "signum",
+            "node": "n44227",
+            "sha256": "486d08131b6f8073db3751d778e45f5a0fab2699781d6d5023542fda98b42788"
+          }
+        ],
+        "identity_bridge": "Фасмер выводит русское оповещающее слово через немецкий или французский из среднелатинского signāle; TLFi уточняет, что это субстантивированное signalis от signum, поэтому при обоих путях впервые присоединено -al-.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 5131,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "signal",
+        "publisher": "https://gufo.me/dict/vasmer/%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB",
+        "publishers": [
+          "https://gufo.me/dict/vasmer/%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB",
+          "https://www.cnrtl.fr/etymologie/signal"
+        ],
+        "raw_sha256": "6502af1dc46cafdc12e8c5c60a0fde161164abf7e96c33b8b102836605f999f8",
+        "slot": 0
+      },
+      "word": "сигнал"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Академический словарь Шанского фиксирует французское actif из латинского actīvus, а Lewis–Short связывает его с ago, actum. Первый словообразовательный шаг — латинское -iv-, а не русский конечный суффикс. Здесь деятельное прилагательное, не специальное значение.",
+      "development_only": true,
+      "documented_first_component": "-iv",
+      "documented_model": "stage643:model:ag:ru:latin-pivot:activus",
+      "family": "et11:family:ag",
+      "frequency_F": null,
+      "gloss": "осуществляющий интенсивную деятельность",
+      "language": "ru",
+      "lexeme": "et11:lexeme:1653",
+      "old_model": "et11:model:46d36d7c9fa76914deaf2f5123e257918cff51768913e8dcaf2442b8d2ac18ff",
+      "role": "representative",
+      "scope": "et11:membership:1653",
+      "sense": "et11:sense:1653",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "actīvus",
+            "node": "n620",
+            "sha256": "40618cbaa07ab1f060359d1b425167365ceabb65d460750d4f567782e45bc437"
+          },
+          {
+            "head": "ăgo",
+            "node": "n1605",
+            "sha256": "01d2e555bfc7593b5484de49ad1d9f25df84df8c4b8425ef0e478b9da768bbb6"
+          }
+        ],
+        "identity_bridge": "Академический словарь Шанского фиксирует французское actif из латинского actīvus, а Lewis–Short связывает его с ago, actum. Первый словообразовательный шаг — латинское -iv-, а не русский конечный суффикс. Здесь деятельное прилагательное, не специальное значение.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 12035,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "active, proactive, energetic",
+        "publisher": "https://www.slovorod.ru/etym-shansky/esrja-mgu/_pdf/red-shanski-01.pdf#page=70",
+        "publishers": [
+          "https://www.slovorod.ru/etym-shansky/esrja-mgu/_pdf/red-shanski-01.pdf#page=70"
+        ],
+        "raw_sha256": "54ca2d550119a12c875129615f70b43969391f8ca1ec43b7c80633622ff61cbe",
+        "slot": 0
+      },
+      "word": "активный"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Академический словарь Шанского фиксирует французское actif из латинского actīvus, а Lewis–Short связывает его с ago, actum. Первый словообразовательный шаг — латинское -iv-, а не русский конечный суффикс. Существительное в архиве — отвлеченное свойство активного, с русским -ость.",
+      "development_only": true,
+      "documented_first_component": "-iv",
+      "documented_model": "stage643:model:ag:ru:latin-pivot:activus",
+      "family": "et11:family:ag",
+      "frequency_F": null,
+      "gloss": "книжн. свойство по значению прилагательного активный",
+      "language": "ru",
+      "lexeme": "et11:lexeme:1657",
+      "old_model": "et11:model:46d36d7c9fa76914deaf2f5123e257918cff51768913e8dcaf2442b8d2ac18ff",
+      "role": "member",
+      "scope": "et11:membership:1657",
+      "sense": "et11:sense:1657",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "actīvus",
+            "node": "n620",
+            "sha256": "40618cbaa07ab1f060359d1b425167365ceabb65d460750d4f567782e45bc437"
+          },
+          {
+            "head": "ăgo",
+            "node": "n1605",
+            "sha256": "01d2e555bfc7593b5484de49ad1d9f25df84df8c4b8425ef0e478b9da768bbb6"
+          }
+        ],
+        "identity_bridge": "Академический словарь Шанского фиксирует французское actif из латинского actīvus, а Lewis–Short связывает его с ago, actum. Первый словообразовательный шаг — латинское -iv-, а не русский конечный суффикс. Существительное в архиве — отвлеченное свойство активного, с русским -ость.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 27157,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "activity",
+        "publisher": "https://www.slovorod.ru/etym-shansky/esrja-mgu/_pdf/red-shanski-01.pdf#page=70",
+        "publishers": [
+          "https://www.slovorod.ru/etym-shansky/esrja-mgu/_pdf/red-shanski-01.pdf#page=70",
+          "https://gufo.me/dict/kuznetsov/%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D1%8C"
+        ],
+        "raw_sha256": "b62baa91e2dc4d4c2404171056284fd80a25c30b987082b8e32ede9517214064",
+        "slot": 0
+      },
+      "word": "активность"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Академический словарь Шанского фиксирует французское actif из латинского actīvus, а Lewis–Short связывает его с ago, actum. Первый словообразовательный шаг — латинское -iv-, а не русский конечный суффикс. Активист в толковании Кузнецова — деятельный участник коллектива, а не технический термин; морфема -ист позднее.",
+      "development_only": true,
+      "documented_first_component": "-iv",
+      "documented_model": "stage643:model:ag:ru:latin-pivot:activus",
+      "family": "et11:family:ag",
+      "frequency_F": null,
+      "gloss": "деятельный член какой-либо организации, активный участник общественного движения и т. п.",
+      "language": "ru",
+      "lexeme": "et11:lexeme:1663",
+      "old_model": "et11:model:46d36d7c9fa76914deaf2f5123e257918cff51768913e8dcaf2442b8d2ac18ff",
+      "role": "member",
+      "scope": "et11:membership:1663",
+      "sense": "et11:sense:1663",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [
+          {
+            "head": "actīvus",
+            "node": "n620",
+            "sha256": "40618cbaa07ab1f060359d1b425167365ceabb65d460750d4f567782e45bc437"
+          },
+          {
+            "head": "ăgo",
+            "node": "n1605",
+            "sha256": "01d2e555bfc7593b5484de49ad1d9f25df84df8c4b8425ef0e478b9da768bbb6"
+          }
+        ],
+        "identity_bridge": "Академический словарь Шанского фиксирует французское actif из латинского actīvus, а Lewis–Short связывает его с ago, actum. Первый словообразовательный шаг — латинское -iv-, а не русский конечный суффикс. Активист в толковании Кузнецова — деятельный участник коллектива, а не технический термин; морфема -ист позднее.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 10025,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "activist, active worker",
+        "publisher": "https://www.slovorod.ru/etym-shansky/esrja-mgu/_pdf/red-shanski-01.pdf#page=70",
+        "publishers": [
+          "https://www.slovorod.ru/etym-shansky/esrja-mgu/_pdf/red-shanski-01.pdf#page=70",
+          "https://gufo.me/dict/kuznetsov/%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B8%D1%81%D1%82"
+        ],
+        "raw_sha256": "f2fb11113ccbb2f835ea39a41b8be8e1642c1ed8893194de641f1723fcc00a1a",
+        "slot": 0
+      },
+      "word": "активист"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "БРЭ описывает дисциплину по вещественным источникам и состав архео- и -логия. TLFi фиксирует античное ἀρχαιολογία и его сложение; современный маршрут заимствования не влияет на более ранний компонент -лог-.",
+      "development_only": true,
+      "documented_first_component": "-log-:lexical_compound",
+      "documented_model": "stage643:model:archa:ru:greek-pivot:archaiologia",
+      "family": "et11:family:archa",
+      "frequency_F": null,
+      "gloss": "гуманитарная наука, изучающая историю развития человечества путём нахождения, документации и исследования исторических артефактов",
+      "language": "ru",
+      "lexeme": "et11:lexeme:1951",
+      "old_model": "et11:model:3efe63a9b2853ff5fc253640863cf6cde1b299834f9ddf36582c63a9e97a0e02",
+      "role": "member",
+      "scope": "et11:membership:1951",
+      "sense": "et11:sense:1951",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [],
+        "identity_bridge": "БРЭ описывает дисциплину по вещественным источникам и состав архео- и -логия. TLFi фиксирует античное ἀρχαιολογία и его сложение; современный маршрут заимствования не влияет на более ранний компонент -лог-.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 9915,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "archaeology",
+        "publisher": "https://opentextnn.ru/history/archeology/glossary-archeology/bolshaja-rossijskaja-jenciklopedija-m-2005/",
+        "publishers": [
+          "https://opentextnn.ru/history/archeology/glossary-archeology/bolshaja-rossijskaja-jenciklopedija-m-2005/",
+          "https://www.cnrtl.fr/etymologie/arch%C3%A9ologie"
+        ],
+        "raw_sha256": "cf86e3d2d79865ba4cc2eccb1ba50aa7c14ac454f769fbf858ca415991cc48f9",
+        "slot": 0
+      },
+      "word": "археология"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "БРЭ описывает дисциплину по вещественным источникам и состав архео- и -логия. TLFi фиксирует античное ἀρχαιολογία и его сложение; современный маршрут заимствования не влияет на более ранний компонент -лог-. Русское название специалиста по этой науке сохраняет сложение.",
+      "development_only": true,
+      "documented_first_component": "-log-:lexical_compound",
+      "documented_model": "stage643:model:archa:ru:greek-pivot:archaiologia",
+      "family": "et11:family:archa",
+      "frequency_F": null,
+      "gloss": "специалист в области археологии",
+      "language": "ru",
+      "lexeme": "et11:lexeme:1952",
+      "old_model": "et11:model:3efe63a9b2853ff5fc253640863cf6cde1b299834f9ddf36582c63a9e97a0e02",
+      "role": "representative",
+      "scope": "et11:membership:1952",
+      "sense": "et11:sense:1952",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [],
+        "identity_bridge": "БРЭ описывает дисциплину по вещественным источникам и состав архео- и -логия. TLFi фиксирует античное ἀρχαιολογία и его сложение; современный маршрут заимствования не влияет на более ранний компонент -лог-. Русское название специалиста по этой науке сохраняет сложение.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 6524,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "archaeologist (someone who is skilled in, professes, or practices archaeology, male or female)",
+        "publisher": "https://opentextnn.ru/history/archeology/glossary-archeology/bolshaja-rossijskaja-jenciklopedija-m-2005/",
+        "publishers": [
+          "https://opentextnn.ru/history/archeology/glossary-archeology/bolshaja-rossijskaja-jenciklopedija-m-2005/",
+          "https://www.cnrtl.fr/etymologie/arch%C3%A9ologie",
+          "https://gufo.me/dict/kuznetsov/%D0%B0%D1%80%D1%85%D0%B5%D0%BE%D0%BB%D0%BE%D0%B3"
+        ],
+        "raw_sha256": "70fbeeeddec242431d578efc25cea7dacf227021cdf580354d7d8dab66fc9e35",
+        "slot": 0
+      },
+      "word": "археолог"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "БРЭ описывает дисциплину по вещественным источникам и состав архео- и -логия. TLFi фиксирует античное ἀρχαιολογία и его сложение; современный маршрут заимствования не влияет на более ранний компонент -лог-. Ушаков фиксирует прилагательное по отношению к археологии; русский формант позднее сложения.",
+      "development_only": true,
+      "documented_first_component": "-log-:lexical_compound",
+      "documented_model": "stage643:model:archa:ru:greek-pivot:archaiologia",
+      "family": "et11:family:archa",
+      "frequency_F": null,
+      "gloss": "связанный, соотносящийся по значению с существительным археология",
+      "language": "ru",
+      "lexeme": "et11:lexeme:1953",
+      "old_model": "et11:model:3efe63a9b2853ff5fc253640863cf6cde1b299834f9ddf36582c63a9e97a0e02",
+      "role": "member",
+      "scope": "et11:membership:1953",
+      "sense": "et11:sense:1953",
+      "source": {
+        "additional_editorial_locator": null,
+        "earlier": [],
+        "identity_bridge": "БРЭ описывает дисциплину по вещественным источникам и состав архео- и -логия. TLFi фиксирует античное ἀρχαιολογία и его сложение; современный маршрут заимствования не влияет на более ранний компонент -лог-. Ушаков фиксирует прилагательное по отношению к археологии; русский формант позднее сложения.",
+        "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "line": 23944,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "archaeological (relating to the science or research of archaeology)",
+        "publisher": "https://opentextnn.ru/history/archeology/glossary-archeology/bolshaja-rossijskaja-jenciklopedija-m-2005/",
+        "publishers": [
+          "https://opentextnn.ru/history/archeology/glossary-archeology/bolshaja-rossijskaja-jenciklopedija-m-2005/",
+          "https://www.cnrtl.fr/etymologie/arch%C3%A9ologie",
+          "https://gufo.me/dict/ushakov/%D0%B0%D1%80%D1%85%D0%B5%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9"
+        ],
+        "raw_sha256": "8d3e403e362d0600a06071be4902b4f3f0ef5ee88cef94250d374e9265affdc2",
+        "slot": 0
+      },
+      "word": "археологический"
+    }
+  ],
+  "review_case_file_sha256": "d505ac33aff1dbc9234c97b04ad9acaacd058cf400ec8c8be6114bef3d2286d3"
+}

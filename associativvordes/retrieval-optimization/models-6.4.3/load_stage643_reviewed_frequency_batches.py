@@ -12,6 +12,11 @@ LEXIQUE_PIN="637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b"
 BNC="en/bnc-clean2.lemmatized_spacy_ipm6.json"
 BNC_PIN="2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f"
 APPROVED = {
+ '64411b5f83552dea9d21e509873d0ed447aa0043f61e6723796ada4f443b79aa': ('lexique', {'fc8263fc480109b60d0a1e180cc095b0556503496a92ce07274abfc7034c587b', 'fed4973f53864b0e2a5083d2bd79fffa7fe4bd82c013cf83cf8914fdc6751fbb'}, {'et11:membership:11723': 'verb', 'et11:membership:4517': 'verb'}),
+ '7aab456672e30fc9e350d7024d1ad57eb6d9c86207d88880b1c47197bba10b3d': ('dlex_literal', {'188ba346d887dde4be15287d7c5ac7a3fc48ba7fdb6ee1689d3766514e74dd38', '88783e6233581e619efe8ba2f3a8dfcd26713fb61cfd33bd1e472880486bda9e'}, {'et11:membership:1028': 'adj', 'et11:membership:10986': 'adj'}),
+ '87c895e86910e7de2cec8e2a2ea2391b7dfbd53d4f0e94cb01a97a4247d3c9a0': ('corpes', {'08d64cdd3fd901f2fb72f093a3ce351870bcb9621392077a94d6835d1279b890'}, {'et11:membership:11473': 'verb'}),
+ 'ea3765a18ee20794b3c1ff5ff861cf2bbc6697d8e84a4c65a8ba1590cf5f3239': ('ru_dual_pos', {'6be8f88614adcc17be176ea5d84c61fcc21f8218d196ee8cbf3c04a510577e96', '8f78f43392aa837607ee1a28c200b75ca6caf2e281e4ea8172ee3d0ab546fdb2', '9f0533cf950f5784a6f6182c460c902855ab0a86d0720d0275aab08988ad6ca5'}, {'et11:membership:10958': 'noun', 'et11:membership:12339': 'noun', 'et11:membership:4485': 'verb', 'et11:membership:8539': 'noun'}),
+ 'f7e24db6498012036df19e8c348426a114913caee61ad3af42ae221188489344': ('corpes', {'08d64cdd3fd901f2fb72f093a3ce351870bcb9621392077a94d6835d1279b890', 'ccc6f5a2126c01b933818b47e4cdf22e8e7b74a594d7e86cee42cc27c8b73b5c'}, {'et11:membership:12726': 'adj', 'et11:membership:1754': 'noun', 'et11:membership:3565': 'noun', 'et11:membership:3997': 'verb', 'et11:membership:4000': 'noun'}),
  '112ab1d176019d010a9951f82735585c3c05bfd1ea9171bd0d9e5e7e8e882b50': (
    'ru_dual_pos', {'9f0533cf950f5784a6f6182c460c902855ab0a86d0720d0275aab08988ad6ca5','8f78f43392aa837607ee1a28c200b75ca6caf2e281e4ea8172ee3d0ab546fdb2'},
    {'et11:membership:3753':'noun','et11:membership:7117':'noun'}),
@@ -153,7 +158,11 @@ def verified_dlex_literal(q,m,pos):
             or word!=q["word"] or loc<1 or count<1 or ipm!=rounded_ipm(count,N)
             or Decimal(value).quantize(Decimal(".000001"))!=ipm):
         raise ValueError("reviewed dlexDB lemma or dictionary evidence drift")
-    if pos=="adj":
+    if pos=="adj" and q.get("unique_casefolded_original_lemma") is True:
+        if (word!=word.lower() or "excluded_uppercase_noun_locus" in q or
+                q.get("lexical_editorial")!=ref.get("publisher") or ref.get("identity_bridge") is not None):
+            raise ValueError("reviewed dlexDB unique head provenance drift")
+    elif pos=="adj":
         alt_loc,alt,alt_count,alt_value=q["excluded_uppercase_noun_locus"]
         if (word!=word.lower() or alt!=word[0].upper()+word[1:] or alt_loc<1 or loc==alt_loc
                 or alt_count<1 or Decimal(alt_value).quantize(Decimal(".000001"))!=rounded_ipm(alt_count,N)):
