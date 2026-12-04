@@ -1,0 +1,607 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "dba2dd12c1ed5270b598348831141f0e6763fb44c6d123c920c1e0a5f9e04a2a",
+  "bindings": 12,
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "7611080b6fab777279ef50d2a0cf7c06d3723864",
+  "membership_changed": false,
+  "production_changed": false,
+  "protected_scores_accessed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The Moscow University etymological dictionary explicitly attests the independent or unconditional adjective, from German absolut and Latin absolutus. The pinned verb ab-solvo gives the prefix model before the participial and adjectival developments. No older absolute-monarch homonym was substituted.",
+      "development_only": true,
+      "documented_first_component": "ab-",
+      "documented_model": "stage643:model:solu:ru:prefix:separation:ab",
+      "family": "et11:family:solu",
+      "frequency_F": null,
+      "gloss": "существующий, рассматриваемый, оцениваемый вне связи, зависимости от чего-либо",
+      "language": "ru",
+      "lexeme": "et11:lexeme:10885",
+      "old_model": "et11:model:46d2b6d63e7faf09b3a06aa578f21e116b2ad1bb19482a3ecbd4c173c38ba469",
+      "role": "representative",
+      "scope": "et11:membership:10885",
+      "sense": "et11:sense:10885",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [
+          [
+            "la",
+            "absolūtus"
+          ]
+        ],
+        "earlier": [
+          {
+            "head": "absŏlūtus",
+            "node": "n222",
+            "sha256": "663e7594aa37e4e51b43310ed1df59f46f67fd28eef9b89663c28828fd0c7a66"
+          },
+          {
+            "head": "solvo",
+            "node": "n44698",
+            "sha256": "89f7de6ea9beb7145e883b35084c1e65082fb414c41068e9bc88e423a81b264e"
+          }
+        ],
+        "entry": {
+          "head": "ab-solvo",
+          "node": "n223",
+          "sha256": "2016358f9e8991daf542ee6881b8e96078e1542fefe6b6472b3b95e187289a55"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 964,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "absolute",
+        "publisher": "https://www.slovorod.ru/etym-shansky/esrja-mgu/_pdf/red-shanski-01.pdf#page=22",
+        "raw_sha256": "ee91ede1711da45900fd44eec89ac699b8fed5fa18382be446bb0875be09d26c",
+        "related_publishers": [
+          "https://lexicography.online/etymology/shansky/%D0%B0/%D0%B0%D0%B1%D1%81%D0%BE%D0%BB%D1%8E%D1%82%D0%BD%D1%8B%D0%B9"
+        ],
+        "slot": 0
+      },
+      "word": "абсолютный"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The Moscow University etymological dictionary records the political noun undelimited monarchy via French absolutisme from absolu. First ab- on Latin solvere precedes participle absolūtus and the modern -isme. No equivalence to a philosophical usage is inferred.",
+      "development_only": true,
+      "documented_first_component": "ab-",
+      "documented_model": "stage643:model:solu:ru:prefix:separation:ab",
+      "family": "et11:family:solu",
+      "frequency_F": null,
+      "gloss": "полит. форма правления, при которой верховная власть не ограничивается конституцией",
+      "language": "ru",
+      "lexeme": "et11:lexeme:10886",
+      "old_model": "et11:model:46d2b6d63e7faf09b3a06aa578f21e116b2ad1bb19482a3ecbd4c173c38ba469",
+      "role": "member",
+      "scope": "et11:membership:10886",
+      "sense": "et11:sense:10886",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [],
+        "earlier": [
+          {
+            "head": "absŏlūtus",
+            "node": "n222",
+            "sha256": "663e7594aa37e4e51b43310ed1df59f46f67fd28eef9b89663c28828fd0c7a66"
+          },
+          {
+            "head": "solvo",
+            "node": "n44698",
+            "sha256": "89f7de6ea9beb7145e883b35084c1e65082fb414c41068e9bc88e423a81b264e"
+          }
+        ],
+        "entry": {
+          "head": "ab-solvo",
+          "node": "n223",
+          "sha256": "2016358f9e8991daf542ee6881b8e96078e1542fefe6b6472b3b95e187289a55"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 7992,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "absolutism",
+        "publisher": "https://djvu.online/file/ILACZeYoy98U4",
+        "raw_sha256": "c8a8d88c90c932b0dbf3ee2ee37b18805a2891d3a52929b08ffb61934b6bb5f2",
+        "related_publishers": [
+          "https://www.slovorod.ru/etym-shansky/esrja-mgu/_pdf/red-shanski-01.pdf#page=21"
+        ],
+        "slot": 0
+      },
+      "word": "абсолютизм"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Kuznetsov confirms both the organization of interacting parts and the Latin structura lineage, whose original arrangement sense is discussed by the HSE monograph. Lewis–Short directly identifies struere as source; the first model is -ura and distinct from con-struere.",
+      "development_only": true,
+      "documented_first_component": "-ura",
+      "documented_model": "stage643:model:struct:ru:latin-pivot:structura",
+      "family": "et11:family:struct",
+      "frequency_F": null,
+      "gloss": "внутреннее устройство, компоненты объекта вместе с их взаимосвязями",
+      "language": "ru",
+      "lexeme": "et11:lexeme:11352",
+      "old_model": "et11:model:32a60c6504bc9357650f356ae58840a0dfadd787af9122d5e299be4b9cbb4020",
+      "role": "representative",
+      "scope": "et11:membership:11352",
+      "sense": "et11:sense:11352",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [],
+        "earlier": [
+          {
+            "head": "strŭo",
+            "node": "n45638",
+            "sha256": "f0313a653b4a8d7fe0a7bdb970d393ac01c6ef01a59989c7fecc3f555a15867c"
+          }
+        ],
+        "entry": {
+          "head": "structūra",
+          "node": "n45624",
+          "sha256": "f9a7eec218598cc774f2f511b6490bf3bc739baed61d7f1259451c521a2b1d20"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 10501,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "structure",
+        "publisher": "https://terminy.info/russian-language/explanatory-dictionary-kuznecova/struktura",
+        "raw_sha256": "06e51d70748c0f29c4a4abb4c33a94c56f1e259a0779b26e6b5a554d942db50a",
+        "related_publishers": [
+          "https://www.hse.ru/data/2011/02/22/1208571833/main2.pdf#page=145"
+        ],
+        "slot": 0
+      },
+      "word": "структура"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Kuznetsov lists the Russian relational adjective under структура, itself from Latin structura. The -ura noun family is historically prior to the recipient adjective suffix and to any construction-model comparison.",
+      "development_only": true,
+      "documented_first_component": "-ura",
+      "documented_model": "stage643:model:struct:ru:latin-pivot:structura",
+      "family": "et11:family:struct",
+      "frequency_F": null,
+      "gloss": "связанный, соотносящийся по значению с существительным структура",
+      "language": "ru",
+      "lexeme": "et11:lexeme:11353",
+      "old_model": "et11:model:32a60c6504bc9357650f356ae58840a0dfadd787af9122d5e299be4b9cbb4020",
+      "role": "member",
+      "scope": "et11:membership:11353",
+      "sense": "et11:sense:11353",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [],
+        "earlier": [
+          {
+            "head": "strŭo",
+            "node": "n45638",
+            "sha256": "f0313a653b4a8d7fe0a7bdb970d393ac01c6ef01a59989c7fecc3f555a15867c"
+          }
+        ],
+        "entry": {
+          "head": "structūra",
+          "node": "n45624",
+          "sha256": "f9a7eec218598cc774f2f511b6490bf3bc739baed61d7f1259451c521a2b1d20"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 33066,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "structural",
+        "publisher": "https://terminy.info/russian-language/explanatory-dictionary-kuznecova/struktura",
+        "raw_sha256": "f89486b178d8a7558514a0175d04451633d4066d9c84ab2ec3bf686b55792e97",
+        "related_publishers": [
+          "https://lexicography.online/explanatory/kuznetsov/%D1%81/%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%BD%D1%8B%D0%B9"
+        ],
+        "slot": 0
+      },
+      "word": "структурный"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Kuznetsov attests the precise intentional obstruction/protest reading, with Shansky’s French obstruction from Latin obstructio. The pinned Latin noun explicitly refers to obstruo, so ob- on struere is first. No medical obstruction reading was selected.",
+      "development_only": true,
+      "documented_first_component": "ob-",
+      "documented_model": "stage643:model:struct:ru:prefix:against:ob",
+      "family": "et11:family:struct",
+      "frequency_F": null,
+      "gloss": "книжн. препятствование действиям кого-либо, чего-либо; намеренный срыв какого-либо мероприятия как вид протеста, приём борьбы (например, парламентской); действия, демонстративно направленные на препятствование работы какого-либо органа, мероприятия и т. п.",
+      "language": "ru",
+      "lexeme": "et11:lexeme:11357",
+      "old_model": "et11:model:d2f2db6204b12a9cbd87b4d7f8aeba8121e890ec0f55b931884711b57bc6964a",
+      "role": "representative",
+      "scope": "et11:membership:11357",
+      "sense": "et11:sense:11357",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [],
+        "earlier": [
+          {
+            "head": "ob-structĭo",
+            "node": "n31924",
+            "sha256": "a7b112ebf0daa004a7f655a2e2d0cc3b7bce03e58699b7d697ad12a36604af42"
+          },
+          {
+            "head": "strŭo",
+            "node": "n45638",
+            "sha256": "f0313a653b4a8d7fe0a7bdb970d393ac01c6ef01a59989c7fecc3f555a15867c"
+          }
+        ],
+        "entry": {
+          "head": "ob-strŭo",
+          "node": "n31928",
+          "sha256": "8b0d934cd2096975ae0cd715b57406f03def5dce91ca3510aafdb59f10010f95"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 353813,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "obstruction",
+        "publisher": "https://gufo.me/dict/shansky/%D0%BE%D0%B1%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F",
+        "raw_sha256": "0d3e6f632c05dd46c78e9ab8534b6c4536e7414b536a4727b501caf4161c856a",
+        "related_publishers": [
+          "https://lexicography.online/explanatory/kuznetsov/%D0%BE/%D0%BE%D0%B1%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F"
+        ],
+        "slot": 0
+      },
+      "word": "обструкция"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Kuznetsov lists the destructive adjective specifically under the nonmedical destruction reading of деструкция, names Latin destructio, and the specialist dictionary independently confirms the destructive/nonproductive reading traced to the same Latin base. Earliest de- on struere is attested by destruo.",
+      "development_only": true,
+      "documented_first_component": "de-",
+      "documented_model": "stage643:model:struct:ru:prefix:away:de",
+      "family": "et11:family:struct",
+      "frequency_F": null,
+      "gloss": "ведущий к деструкции; сопровождающийся распадом структурных отношений, организационных связей, функциональных зависимостей; неплодотворный, разрушительный",
+      "language": "ru",
+      "lexeme": "et11:lexeme:11364",
+      "old_model": "et11:model:67ecb6e4440683113f369e804640d214f9b316799d751a8da860327621115238",
+      "role": "representative",
+      "scope": "et11:membership:11364",
+      "sense": "et11:sense:11364",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [],
+        "earlier": [
+          {
+            "head": "strŭo",
+            "node": "n45638",
+            "sha256": "f0313a653b4a8d7fe0a7bdb970d393ac01c6ef01a59989c7fecc3f555a15867c"
+          }
+        ],
+        "entry": {
+          "head": "dē-strŭo",
+          "node": "n13471",
+          "sha256": "15ec27ef4c8db766793375d36ba93cd2410e9ab57049dd304abb786bba043cdf"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 388670,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "destructive",
+        "publisher": "https://lexicography.online/explanatory/kuznetsov/%D0%B4/%D0%B4%D0%B5%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8F",
+        "raw_sha256": "451a3d8a8001c8c359068c72acd6554a51dfdc5cb3c654580114aba3fb093d98",
+        "related_publishers": [
+          "https://psychology_pedagogy.academic.ru/5618/%D0%94%D0%B5%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9"
+        ],
+        "slot": 0
+      },
+      "word": "деструктивный"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Kuznetsov gives the technical material organization sense and names Latin textura. The Latin head explicitly derives the noun from texere; this is the -tura branch, not the textile-adjective branch or computer graphics reading.",
+      "development_only": true,
+      "documented_first_component": "-tura",
+      "documented_model": "stage643:model:tex:ru:latin-pivot:textura",
+      "family": "et11:family:tex",
+      "frequency_F": null,
+      "gloss": "техн. особенности строения твёрдого вещества, обусловленные характером расположения, преимущественной ориентации его составных частей, слоёв",
+      "language": "ru",
+      "lexeme": "et11:lexeme:12040",
+      "old_model": "et11:model:3b152dc301fd929ff3917084dfdde94fef98b90fd1bb5b9cba6e42c87ffe5212",
+      "role": "representative",
+      "scope": "et11:membership:12040",
+      "sense": "et11:sense:12040",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [],
+        "earlier": [
+          {
+            "head": "texo",
+            "node": "n48055",
+            "sha256": "3f421d8ea8c1c27a8ead1e41d93f7ea037b9a20dfc5066fdf03bbc8e0b8010ee"
+          }
+        ],
+        "entry": {
+          "head": "textūra",
+          "node": "n48063",
+          "sha256": "38170f9e11adc80e0ae8b636c9d50f7dd094cfd3c8ab7d1f8984fc842a2511b2"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 27493,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "texture",
+        "publisher": "https://terminy.info/russian-language/explanatory-dictionary-kuznecova/tekstura",
+        "raw_sha256": "b21666d715a1eda754081bf7e3015a11c6901f9da8ae2c4475cb00ed2fab8cea",
+        "related_publishers": [
+          "https://publications.hse.ru/pubs/share/folder/az4qlfk130/69672895.pdf#page=3"
+        ],
+        "slot": 0
+      },
+      "word": "текстура"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The Russian Academy dictionary and Kuznetsov specifically attest the coherent linguistic passage from Latin contextus; the historical study and Lewis–Short distinguish the noun contextus from the participle and trace it through contexere. First con- precedes nominalization; general circumstances and other senses are excluded.",
+      "development_only": true,
+      "documented_first_component": "con-",
+      "documented_model": "stage643:model:tex:ru:prefix:together:con",
+      "family": "et11:family:tex",
+      "frequency_F": null,
+      "gloss": "филол. относительно законченный в смысловом отношении отрезок письменной или устной речи, текста, содержащий данное слово, выражение и т. п.",
+      "language": "ru",
+      "lexeme": "et11:lexeme:12041",
+      "old_model": "et11:model:829fe2a864b566aab81275933ee8e33a1fb5c7a58ef55f768b26651613125d93",
+      "role": "representative",
+      "scope": "et11:membership:12041",
+      "sense": "et11:sense:12041",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [],
+        "earlier": [
+          {
+            "head": "contextus",
+            "node": "n10806",
+            "sha256": "6bfe9859ef0d268564ed5b6f57a9574d5b69a4a85a91d9907efe45b1a8e67ed7"
+          },
+          {
+            "head": "texo",
+            "node": "n48055",
+            "sha256": "3f421d8ea8c1c27a8ead1e41d93f7ea037b9a20dfc5066fdf03bbc8e0b8010ee"
+          }
+        ],
+        "entry": {
+          "head": "con-texo",
+          "node": "n10801",
+          "sha256": "b19e7d3bbcc757c9395fa53515128a8aa411bd84906334e3843c4abb7fd15a40"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 10685,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "context",
+        "publisher": "https://ruslang.ru/sites/default/files/doc/normativnyje_slovari/slovar_inostr_slov.pdf#page=905",
+        "raw_sha256": "3de01cd03cbf054873cdbe00a5393712ff1bdbe54ceef989f869eb6bc565e58c",
+        "related_publishers": [
+          "https://lexicography.online/explanatory/kuznetsov/%D0%BA/%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%BA%D1%81%D1%82",
+          "https://ruins.magazines.gorky.media/nlo/2010/2/antropologiya-konteksta-k-istorii-obshheponyatnyh-ponyatij-v-filologii.html"
+        ],
+        "slot": 0
+      },
+      "word": "контекст"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Kuznetsov connects industrial conversion to Latin conversio; the Russian Academy monograph gives the corresponding Krysin industrial sense and the proceedings passage attests the narrower defense-industry case. The first con-verto formation predates the action noun; the finance and grammatical meanings are excluded.",
+      "development_only": true,
+      "documented_first_component": "con-",
+      "documented_model": "stage643:model:vert:ru:prefix:together:con",
+      "family": "et11:family:vert",
+      "frequency_F": null,
+      "gloss": "полит. перевод предприятий, выпускающих военную продукцию, на производство гражданской, мирной продукции",
+      "language": "ru",
+      "lexeme": "et11:lexeme:12553",
+      "old_model": "et11:model:60682a763ab46596376f8b4bd553efd723771c9b7ba947791a597d44d26c0a10",
+      "role": "representative",
+      "scope": "et11:membership:12553",
+      "sense": "et11:sense:12553",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [],
+        "earlier": [
+          {
+            "head": "conversĭo",
+            "node": "n10997",
+            "sha256": "e09d33d9f2159a10a0de54656b73bf21816792899e1ffc5c4d914ecda91a6e92"
+          },
+          {
+            "head": "verto",
+            "node": "n50654",
+            "sha256": "82492e5fb5e74c497495689d0f3a688f62cb524eb52de70c59a185cdc1f6b8dc"
+          }
+        ],
+        "entry": {
+          "head": "con-verto",
+          "node": "n11004",
+          "sha256": "d941b365499b028b267b07282c2d543fee3aa61702f468a0e0e7f531cf7789c0"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 30046,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "conversion",
+        "publisher": "https://lexicography.online/explanatory/%D0%BA/%D0%BA%D0%BE%D0%BD%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F",
+        "raw_sha256": "b5e7d4ce78e939251b3e2fc85bdf53ecfed7f4b0ffbcc0956232fa67c2dcdd16",
+        "related_publishers": [
+          "https://new.ras.ru/upload/iblock/660/2lcvr2bngy8vljar9quchtierzjp2g93.pdf#page=17",
+          "https://www.id-yug.com/images/id-yug/Book_id-yug/490-f.pdf#page=65"
+        ],
+        "slot": 0
+      },
+      "word": "конверсия"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Kuznetsov and the Small Academic Dictionary attest the precise stylistic word-order inversion, attributed to Latin inversio. The Latin noun explicitly refers to invertere with in- on vertere. Other inversion operations are not assigned.",
+      "development_only": true,
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:vert:ru:prefix:direction:in",
+      "family": "et11:family:vert",
+      "frequency_F": null,
+      "gloss": "лингв. изменение обычного порядка слов в предложении с целью подчёркивания смысловой значимости какого-либо слова или придания всей фразе особой стилистической окрашенности",
+      "language": "ru",
+      "lexeme": "et11:lexeme:12554",
+      "old_model": "et11:model:e46f52949eabc132888cad29109c4e8b6a1e50f89e1762f29bbfdd3d58073f37",
+      "role": "representative",
+      "scope": "et11:membership:12554",
+      "sense": "et11:sense:12554",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [
+          [
+            "la",
+            "inversiō"
+          ]
+        ],
+        "earlier": [
+          {
+            "head": "inversĭo",
+            "node": "n24733",
+            "sha256": "ba0fdc24d76ffe22703b106207cc2307643cf61e747f6c85445f6acce2802bbd"
+          },
+          {
+            "head": "verto",
+            "node": "n50654",
+            "sha256": "82492e5fb5e74c497495689d0f3a688f62cb524eb52de70c59a185cdc1f6b8dc"
+          }
+        ],
+        "entry": {
+          "head": "in-verto",
+          "node": "n24739",
+          "sha256": "d7f5fea1a81225e0270c236d3264eb5f003e7baa71e824a5b44d244c9937ec91"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 354225,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "inversion",
+        "publisher": "https://terminy.info/russian-language/explanatory-dictionary-kuznecova/inversiya",
+        "raw_sha256": "3c566614905f1947652f07636827ae7d055c63698dead44f95365efea90df8b2",
+        "related_publishers": [
+          "https://lexicography.online/%D0%B8/%D0%B8%D0%BD%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F"
+        ],
+        "slot": 0
+      },
+      "word": "инверсия"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The Small Academic Dictionary, Kuznetsov and Ushakov attest the physical trip/outing from Latin excursio, with the university textbook describing the historical progression to a recreational outing. Lewis–Short connects excursio to ex-curro, first ex- on currere. The museum tour commentary and group senses are not selected.",
+      "development_only": true,
+      "documented_first_component": "ex-",
+      "documented_model": "stage643:model:curr:ru:prefix:out:ex",
+      "family": "et11:family:curr",
+      "frequency_F": null,
+      "gloss": "прогулка, выезд куда-либо",
+      "language": "ru",
+      "lexeme": "et11:lexeme:3322",
+      "old_model": "et11:model:443b5c0c0367594f7f66311b83ea7da9d2663e30e10c8d27378c1b34743e4292",
+      "role": "representative",
+      "scope": "et11:membership:3322",
+      "sense": "et11:sense:3322",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [
+          [
+            "la",
+            "excursiō"
+          ]
+        ],
+        "earlier": [
+          {
+            "head": "excursĭo",
+            "node": "n16753",
+            "sha256": "09e8c5d0d6c2ab347367bae913954c15b92f7f92e2cadb930bc1df1e711d9e9c"
+          },
+          {
+            "head": "curro",
+            "node": "n12030",
+            "sha256": "4984bbc7691f66d77c598ca9f5237467b045509553fa3f3f3b325e5f07f1310d"
+          }
+        ],
+        "entry": {
+          "head": "ex-curro",
+          "node": "n16750",
+          "sha256": "3ddacea9352ed79bea48b7c4b56eb8c12d47c98a3351c52a64d64955015dbef9"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 24013,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "excursion, trip, visit, journey, sightseeing, hike, outing (brief recreational trip)",
+        "publisher": "https://lexicography.online/%D1%8D/%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D1%8F",
+        "raw_sha256": "da92116c244e94885e9b398fe3450795ff9679d11ab4f256ca5f0a0046cadcca",
+        "related_publishers": [
+          "https://mes.msu.ru/images/pdf/op/mp.pdf#page=63"
+        ],
+        "slot": 0
+      },
+      "word": "экскурсия"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Shansky describes the newspaper worker loan through French from the English reporter on report; Merriam–Webster explicitly gives Latin reportare from re- and portare, before the agent suffix. The archived news worker is not the financial transaction репорт.",
+      "development_only": true,
+      "documented_first_component": "re-",
+      "documented_model": "stage643:model:port:ru:prefix:back:re",
+      "family": "et11:family:port",
+      "frequency_F": null,
+      "gloss": "сотрудник средства массовой информации (газеты, журнала, радио, кино, телевидения), передающий сведения о текущих событиях",
+      "language": "ru",
+      "lexeme": "et11:lexeme:9324",
+      "old_model": "et11:model:f0ddb730501b61d6b85a28d60e7eab11b05457fc3092ae238f3e235b705c270f",
+      "role": "representative",
+      "scope": "et11:membership:9324",
+      "sense": "et11:sense:9324",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_lookup_hints": [],
+        "earlier": [
+          {
+            "head": "porto",
+            "node": "n37152",
+            "sha256": "d3e821115d35367f6258a0bf8245b84cc78ad7cbfa6f24f6c831dd59ceef7e5e"
+          }
+        ],
+        "entry": {
+          "head": "rĕ-porto",
+          "node": "n41212",
+          "sha256": "a77d0d4646fb5985a5e2c463391a5ab146f45577d3a3bd73d96714e119fefd8f"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 9204,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "news reporter",
+        "publisher": "https://www.slovorod.ru/etym-shansky/shan-r.htm",
+        "raw_sha256": "b92547605cefc33db51769b0ca1be0751178a08a6b212301f649fc0644ce0405",
+        "related_publishers": [
+          "https://www.merriam-webster.com/dictionary/report",
+          "https://gufo.me/amp/dict/shansky/%D1%80%D0%B5%D0%BF%D0%BE%D1%80%D1%82%D0%B5%D1%80"
+        ],
+        "slot": 0
+      },
+      "word": "репортёр"
+    }
+  ],
+  "triage_input_sha256": "481a7c9a017294233b3b4358902c59b45b3ca34b89c5d56bfea50c0e8bee6c11"
+}

@@ -1,0 +1,415 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "dba2dd12c1ed5270b598348831141f0e6763fb44c6d123c920c1e0a5f9e04a2a",
+  "bindings": 8,
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "7611080b6fab777279ef50d2a0cf7c06d3723864",
+  "membership_changed": false,
+  "production_changed": false,
+  "protected_scores_accessed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The MAS and Ushakov distinguish the action inspection from the agency or committee. Shansky identifies French inspection from Latin inspectio and inspicere. The pinned Latin entries support the first in- formation on specio before nominalization.",
+      "development_only": true,
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:spec:ru:prefix:direction:in",
+      "family": "et11:family:spec",
+      "frequency_F": null,
+      "gloss": "действие по значению гл. инспектировать; осмотр, проверка чего-либо с целью выявления несоответствий правилам, недостач и т.п.",
+      "language": "ru",
+      "lexeme": "et11:lexeme:11039",
+      "old_model": "et11:model:37b0d3c15080f30abf7c2e97469e11634f79b6f385472027ac2ffdf9d8333345",
+      "role": "member",
+      "scope": "et11:membership:11039",
+      "sense": "et11:sense:11039",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "classical_evidence_role": "first_branch_head",
+        "donor_lookup_hints": [],
+        "earlier": [
+          {
+            "head": "inspectĭo",
+            "node": "n23916",
+            "sha256": "04c38c07395830e50922ddea08a7ab0d8786ae04107b4b1444d04cbea9af4591"
+          },
+          {
+            "head": "spĕcĭo",
+            "node": "n44917",
+            "sha256": "88ad16288f89b74a453c8ba07c0de593a3e044b892c452904eb7ff27c22e3258"
+          }
+        ],
+        "entry": {
+          "head": "inspĭcĭo",
+          "node": "n23931",
+          "sha256": "770e38e2f88f06281a754b048edc0a2fd3c239937e51b6668687181c187cb259"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 15799,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "inspection",
+        "publisher": "https://lexicography.online/%D0%B8/%D0%B8%D0%BD%D1%81%D0%BF%D0%B5%D0%BA%D1%86%D0%B8%D1%8F",
+        "raw_sha256": "3dd1f5c6bf35a6608793618a250b6d8157af27c420e46dd780d1507eb5df070e",
+        "related_publishers": [
+          "https://lexicography.online/etymology/shansky/%D0%B8/%D0%B8%D0%BD%D1%81%D0%BF%D0%B5%D0%BA%D1%86%D0%B8%D1%8F"
+        ],
+        "slot": 0
+      },
+      "word": "инспекция"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Ushakov and Uspensky explicitly decompose the modern mathematical term into together co- and the Latin ordered branch ordinatus, with TLFi’s earliest mathematical use independently attested. Lewis–Short authenticates the ancient base only. The first co- model is on ordin-; address or whereabouts is excluded.",
+      "development_only": true,
+      "documented_first_component": "con-",
+      "documented_model": "stage643:model:ordin:ru:prefix:together:con",
+      "family": "et11:family:ordin",
+      "frequency_F": null,
+      "gloss": "матем., геогр. число, определяющее положение точки в системе координат",
+      "language": "ru",
+      "lexeme": "et11:lexeme:8537",
+      "old_model": "et11:model:54bf536ff6f29b8f3c0445c0f278cdfd81ec6cbae0be02c2e36a52155638c766",
+      "role": "representative",
+      "scope": "et11:membership:8537",
+      "sense": "et11:sense:8537",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "classical_evidence_role": "supporting_base_only_later_branch_editorial",
+        "donor_lookup_hints": [],
+        "earlier": [
+          {
+            "head": "ordĭnātus",
+            "node": "n32943",
+            "sha256": "16d829b7f0608e20ad0c25c4ecede868ef32ed6008b907579ec348e14e859d5f"
+          },
+          {
+            "head": "ordo",
+            "node": "n32947",
+            "sha256": "f62ba9425856ef4df18b1e47642c8c1a9ff58d7b2e314e09ccddae53cfab1531"
+          }
+        ],
+        "entry": {
+          "head": "ordĭno",
+          "node": "n32944",
+          "sha256": "517be30d3aa7a1ace8f20bab14c50d0f493e7404408ddb02e0a259e4653d2e6b"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 13814,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "coordinate",
+        "publisher": "https://lexicography.online/%D0%BA/%D0%BA%D0%BE%D0%BE%D1%80%D0%B4%D0%B8%D0%BD%D0%B0%D1%82%D0%B0",
+        "raw_sha256": "aea24513a858ad1a4ea2470405c85297c01cfd27c52d2e75e11d57e90eb00801",
+        "related_publishers": [
+          "https://www.duden.de/rechtschreibung/koordinieren",
+          "https://www.cnrtl.fr/etymologie/coordonner"
+        ],
+        "slot": 0
+      },
+      "word": "координата"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Ozhegov gives the action noun beside the exact coordination verb, whose comparable French explicitly adds co- to ordonner and whose German source lists medieval coordinare from Latin ordinare. The first co- branch is secured without deciding the exact transfer route or adding the physiology-specific readings.",
+      "development_only": true,
+      "documented_first_component": "con-",
+      "documented_model": "stage643:model:ordin:ru:prefix:together:con",
+      "family": "et11:family:ordin",
+      "frequency_F": null,
+      "gloss": "действие по значению гл. координировать",
+      "language": "ru",
+      "lexeme": "et11:lexeme:8538",
+      "old_model": "et11:model:54bf536ff6f29b8f3c0445c0f278cdfd81ec6cbae0be02c2e36a52155638c766",
+      "role": "member",
+      "scope": "et11:membership:8538",
+      "sense": "et11:sense:8538",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "classical_evidence_role": "supporting_base_only_later_branch_editorial",
+        "donor_lookup_hints": [],
+        "earlier": [
+          {
+            "head": "ordo",
+            "node": "n32947",
+            "sha256": "f62ba9425856ef4df18b1e47642c8c1a9ff58d7b2e314e09ccddae53cfab1531"
+          }
+        ],
+        "entry": {
+          "head": "ordĭno",
+          "node": "n32944",
+          "sha256": "517be30d3aa7a1ace8f20bab14c50d0f493e7404408ddb02e0a259e4653d2e6b"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 30070,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "coordination, dispatching, managing",
+        "publisher": "https://lexicography.online/%D0%BA/%D0%BA%D0%BE%D0%BE%D1%80%D0%B4%D0%B8%D0%BD%D0%B0%D1%86%D0%B8%D1%8F",
+        "raw_sha256": "1781fa4cb6bde2c25f6c13007015e636a938fd3ff8d4d897fb7be8bde3592674",
+        "related_publishers": [
+          "https://lexicography.online/%D0%BA/%D0%BA%D0%BE%D0%BE%D1%80%D0%B4%D0%B8%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C",
+          "https://www.duden.de/rechtschreibung/koordinieren",
+          "https://www.cnrtl.fr/etymologie/coordonner"
+        ],
+        "slot": 0
+      },
+      "word": "координация"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Lopatin and Ulukhanov explicitly derive the Russian agent noun from координировать with -атор and Kuznetsov confirms the person reading. Earlier co- on ordin- precedes the donor agreement verb and the Russian agent ending. Lewis–Short authenticates the ancient base only.",
+      "development_only": true,
+      "documented_first_component": "con-",
+      "documented_model": "stage643:model:ordin:ru:prefix:together:con",
+      "family": "et11:family:ordin",
+      "frequency_F": null,
+      "gloss": "Лицо, координирующее что-л",
+      "language": "ru",
+      "lexeme": "et11:lexeme:8543",
+      "old_model": "et11:model:54bf536ff6f29b8f3c0445c0f278cdfd81ec6cbae0be02c2e36a52155638c766",
+      "role": "member",
+      "scope": "et11:membership:8543",
+      "sense": "et11:sense:8543",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "classical_evidence_role": "supporting_base_only_later_branch_editorial",
+        "donor_lookup_hints": [],
+        "earlier": [
+          {
+            "head": "ordo",
+            "node": "n32947",
+            "sha256": "f62ba9425856ef4df18b1e47642c8c1a9ff58d7b2e314e09ccddae53cfab1531"
+          }
+        ],
+        "entry": {
+          "head": "ordĭno",
+          "node": "n32944",
+          "sha256": "517be30d3aa7a1ace8f20bab14c50d0f493e7404408ddb02e0a259e4653d2e6b"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 25683,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "coordinator (one who coordinates)",
+        "publisher": "https://ruslang.ru/doc/lopatin-uluxanov.pdf#page=287",
+        "raw_sha256": "d77a8e49dcefae317a8e3689836c655d861b2ab2cd92c8c2ea17a1c203ecf2bf",
+        "related_publishers": [
+          "https://lexicography.online/explanatory/kuznetsov/%D0%BA/%D0%BA%D0%BE%D0%BE%D1%80%D0%B4%D0%B8%D0%BD%D0%B0%D1%82%D0%BE%D1%80",
+          "https://www.duden.de/rechtschreibung/koordinieren",
+          "https://www.cnrtl.fr/etymologie/coordonner"
+        ],
+        "slot": 0
+      },
+      "word": "координатор"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Kuznetsov confirms the agreement verb; Uspensky connects it with the co- plus ordin- branch, independently documented by TLFi and Duden for their respective exact donor forms. The Russian ending is later. Lewis–Short supplies the ancient ordinare base only.",
+      "development_only": true,
+      "documented_first_component": "con-",
+      "documented_model": "stage643:model:ordin:ru:prefix:together:con",
+      "family": "et11:family:ordin",
+      "frequency_F": null,
+      "gloss": "согласовывать (согласовать), приводить (привести) в соответствие с чем-либо какие-либо действия, явления и т. п., устанавливать (установить) целесообразное соотношение между какими-либо действиями, явлениями",
+      "language": "ru",
+      "lexeme": "et11:lexeme:8544",
+      "old_model": "et11:model:54bf536ff6f29b8f3c0445c0f278cdfd81ec6cbae0be02c2e36a52155638c766",
+      "role": "member",
+      "scope": "et11:membership:8544",
+      "sense": "et11:sense:8544",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "classical_evidence_role": "supporting_base_only_later_branch_editorial",
+        "donor_lookup_hints": [],
+        "earlier": [
+          {
+            "head": "ordo",
+            "node": "n32947",
+            "sha256": "f62ba9425856ef4df18b1e47642c8c1a9ff58d7b2e314e09ccddae53cfab1531"
+          }
+        ],
+        "entry": {
+          "head": "ordĭno",
+          "node": "n32944",
+          "sha256": "517be30d3aa7a1ace8f20bab14c50d0f493e7404408ddb02e0a259e4653d2e6b"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 3334,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "to coordinate",
+        "publisher": "https://lexicography.online/explanatory/kuznetsov/%D0%BA/%D0%BA%D0%BE%D0%BE%D1%80%D0%B4%D0%B8%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C",
+        "raw_sha256": "3c976465cc49c5e2265c34ea98bc559538103467773beef91451083f78b14d4f",
+        "related_publishers": [
+          "https://lexicography.online/%D0%BA/%D0%BA%D0%BE%D0%BE%D1%80%D0%B4%D0%B8%D0%BD%D0%B0%D1%82%D0%B0",
+          "https://www.duden.de/rechtschreibung/koordinieren",
+          "https://www.cnrtl.fr/etymologie/coordonner"
+        ],
+        "slot": 0
+      },
+      "word": "координировать"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Kuznetsov defines the antiwar movement; Shansky documents French pacifisme from pacifique and the underlying Latin pacificus compound of pax and facere. The transparent paci- stem in this archived scope is retained; no broader peace correspondence is inferred.",
+      "development_only": true,
+      "documented_first_component": "facere_compound",
+      "documented_model": "stage643:model:pac:ru:latin-pivot:pacificus",
+      "family": "et11:family:pac",
+      "frequency_F": null,
+      "gloss": "полит. мировоззрение, основанное на осуждении всяческих войн, также основанное на этом мировоззрении антивоенное движение, участники которого отрицают всякие войны, в том числе национально-освободительные и революционные",
+      "language": "ru",
+      "lexeme": "et11:lexeme:8577",
+      "old_model": "et11:model:54966e1e3b1666c60ddd69f6b865c7dd52a1808a9ac770874f29c8c330ededf5",
+      "role": "member",
+      "scope": "et11:membership:8577",
+      "sense": "et11:sense:8577",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "classical_evidence_role": "first_branch_head",
+        "donor_lookup_hints": [],
+        "earlier": [
+          {
+            "head": "pax",
+            "node": "n34250",
+            "sha256": "8dc7100840524dccb6ad97c1f0b08cc6361b57ec363c60676e1a8a1e56a587fe"
+          },
+          {
+            "head": "făcĭo",
+            "node": "n17516",
+            "sha256": "6db26af5419de4e188a2720bb681eb9d212b83099deab88a03f80b65bf35b595"
+          }
+        ],
+        "entry": {
+          "head": "pācĭfĭcus",
+          "node": "n33307",
+          "sha256": "840f22bc3b28df9f0e58a92117ffa11f78edcb2325c82f2b537c5c659554a947"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 408934,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "pacifism",
+        "publisher": "https://lexicography.online/%D0%BF/%D0%BF%D0%B0%D1%86%D0%B8%D1%84%D0%B8%D0%B7%D0%BC",
+        "raw_sha256": "33b3f3d7886675eb1c4cd8bbcc9c98ff234ab04d60f2d0c1ad4305bc45029b3c",
+        "related_publishers": [
+          "https://lexicography.online/etymology/shansky/%D0%BF/%D0%BF%D0%B0%D1%86%D0%B8%D1%84%D0%B8%D0%B7%D0%BC",
+          "https://www.cnrtl.fr/etymologie/pacifique"
+        ],
+        "slot": 0
+      },
+      "word": "пацифизм"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The Russian dictionary of foreign words documents the antiwar advocate and its French pacifiste route. Whether the immediate French step is pacifisme or pacifique, the two documented descriptions reach the same prior Latin pacificus compound, whose peace and making stems are independently checked.",
+      "development_only": true,
+      "documented_first_component": "facere_compound",
+      "documented_model": "stage643:model:pac:ru:latin-pivot:pacificus",
+      "family": "et11:family:pac",
+      "frequency_F": null,
+      "gloss": "приверженец или представитель пацифизма; тот, кто осуждает любые войны и выступает за их прекращение и предотвращение",
+      "language": "ru",
+      "lexeme": "et11:lexeme:8578",
+      "old_model": "et11:model:54966e1e3b1666c60ddd69f6b865c7dd52a1808a9ac770874f29c8c330ededf5",
+      "role": "representative",
+      "scope": "et11:membership:8578",
+      "sense": "et11:sense:8578",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "classical_evidence_role": "first_branch_head",
+        "donor_lookup_hints": [],
+        "earlier": [
+          {
+            "head": "pax",
+            "node": "n34250",
+            "sha256": "8dc7100840524dccb6ad97c1f0b08cc6361b57ec363c60676e1a8a1e56a587fe"
+          },
+          {
+            "head": "făcĭo",
+            "node": "n17516",
+            "sha256": "6db26af5419de4e188a2720bb681eb9d212b83099deab88a03f80b65bf35b595"
+          }
+        ],
+        "entry": {
+          "head": "pācĭfĭcus",
+          "node": "n33307",
+          "sha256": "840f22bc3b28df9f0e58a92117ffa11f78edcb2325c82f2b537c5c659554a947"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 10201,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "pacifist",
+        "publisher": "https://ponjatija.ru/node/13473",
+        "raw_sha256": "b4265225c82cf9c8c92f4723c26476aef0f70f7c3a1fa4dd596bc5b077f23f7d",
+        "related_publishers": [
+          "https://www.cnrtl.fr/etymologie/pacifiste",
+          "https://lexicography.online/etymology/shansky/%D0%BF/%D0%BF%D0%B0%D1%86%D0%B8%D1%84%D0%B8%D0%B7%D0%BC",
+          "https://www.cnrtl.fr/etymologie/pacifique"
+        ],
+        "slot": 0
+      },
+      "word": "пацифист"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Kuznetsov and MAS identify the precise noun constituent and its Latin compositional participle componens. Lewis–Short gives com-pono and the unassimilated conp- as a variant, establishing the existing together model before the participial ending.",
+      "development_only": true,
+      "documented_first_component": "con-",
+      "documented_model": "stage643:model:pon:ru:prefix:together:con",
+      "family": "et11:family:pon",
+      "frequency_F": null,
+      "gloss": "составная часть чего-либо",
+      "language": "ru",
+      "lexeme": "et11:lexeme:9222",
+      "old_model": "et11:model:42df09b893e120e7e0806ac62574afad1389d7b5e5ed137bab74afd2cf93faf6",
+      "role": "representative",
+      "scope": "et11:membership:9222",
+      "sense": "et11:sense:9222",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "classical_evidence_role": "first_branch_head",
+        "donor_lookup_hints": [
+          [
+            "la",
+            "compōnō"
+          ]
+        ],
+        "earlier": [
+          {
+            "head": "pōno",
+            "node": "n37010",
+            "sha256": "b80750153ea37de0029a1f2301dbf7153801b02196a548a1d5b03b6d0921e3ca"
+          }
+        ],
+        "entry": {
+          "head": "com-pōno",
+          "node": "n9647",
+          "sha256": "4aa0658fbe9a607243e0a24a6c1863c91a0ad1c77f5f348b21ce664ed8351b94"
+        },
+        "lexical_scope_basis": "reviewed bilingual head plus exact independent Russian editorial sense",
+        "line": 7107,
+        "native_edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+        "native_gloss": "component, constituent (smaller, self-contained part of larger entity)",
+        "publisher": "https://lexicography.online/%D0%BA/%D0%BA%D0%BE%D0%BC%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%82",
+        "raw_sha256": "77ea5ca3be91967cc06f994a740576766039782611cbab78af6447e3413a54ab",
+        "related_publishers": [],
+        "slot": 0
+      },
+      "word": "компонент"
+    }
+  ],
+  "triage_input_sha256": "481a7c9a017294233b3b4358902c59b45b3ca34b89c5d56bfea50c0e8bee6c11"
+}

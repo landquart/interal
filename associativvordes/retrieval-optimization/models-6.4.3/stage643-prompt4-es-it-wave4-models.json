@@ -1,0 +1,771 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "dba2dd12c1ed5270b598348831141f0e6763fb44c6d123c920c1e0a5f9e04a2a",
+  "bindings": 17,
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "7611080b6fab777279ef50d2a0cf7c06d3723864",
+  "membership_changed": false,
+  "production_changed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE and ASALE identify Latin salvatio, with the established salvare verb behind the corresponding action; Lewis–Short attests salvatio and explicitly derives salvo from salvus. No Spanish native -ción origin or separate count by sense is inferred.",
+      "development_only": true,
+      "documented_first_component": "salvare_deadjectival_verb",
+      "documented_model": "stage643:model:salv:es:latin-pivot:salvo",
+      "family": "et11:family:salv",
+      "frequency_F": null,
+      "gloss": "salvation",
+      "language": "es",
+      "lexeme": "et11:lexeme:10200",
+      "old_model": "et11:model:88c821f698c2e5099c95642fea085a1fad4e4f1f7d91d3dc5066ee2a9e664e5f",
+      "role": "representative",
+      "scope": "et11:membership:10200",
+      "sense": "et11:sense:10200",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": "https://dle.rae.es/salvar",
+        "earlier": [
+          {
+            "hash": "dfc594146e64e4f2bd695298365080f678e337cc3d383f3365e68bc0b4b5db2d",
+            "head": "salvātĭo",
+            "node": "n42431"
+          },
+          {
+            "hash": "b4986883e82f72102fa358ea5f765cc7c37ced0cdab82070576b23ec04b4dfa6",
+            "head": "salvo",
+            "node": "n42441"
+          }
+        ],
+        "line": 132709,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "prior_pending_scope_count": 1,
+        "publisher": "https://dle.rae.es/salvaci%C3%B3n",
+        "raw_sha256": "b5b591ac9c6cffe11433ac995236f3eff3eccf48bb5269db2cf512d9a4a2ecc2",
+        "recipient_bridge": false,
+        "slot": 0,
+        "source_gloss": "salvation",
+        "source_pos": "noun"
+      },
+      "word": "salvación"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The physical support verb is from Latin sustinere in RAE and ASALE; Lewis–Short explicitly identifies subs for sub plus teneo and attests physical upholding. Same under branch as Italian sostenere material.",
+      "development_only": true,
+      "documented_first_component": "sub-",
+      "documented_model": "stage643:model:ten:es:prefix:under:sub",
+      "family": "et11:family:ten",
+      "frequency_F": null,
+      "gloss": "to hold, to hold up, to prop up, to sustain, to underpin (physically)",
+      "language": "es",
+      "lexeme": "et11:lexeme:11804",
+      "old_model": "et11:model:76ddf07b8402180463facebda8fd8c48038f594c82e5f92896ad630cacf54850",
+      "role": "representative",
+      "scope": "et11:membership:11804",
+      "sense": "et11:sense:11804",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": null,
+        "earlier": [
+          {
+            "hash": "a10dfc1920732a10c6badc4ec9f7a59d66dc39e178b993b2c1059c49d33be113",
+            "head": "sustĭnĕo",
+            "node": "n47146"
+          },
+          {
+            "hash": "5c226fd5ac97657f5b04a137883272162d89e8cdb45e0c51ccf9435207baf5a7",
+            "head": "tĕnĕo",
+            "node": "n47770"
+          }
+        ],
+        "line": 10799,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "prior_pending_scope_count": 1,
+        "publisher": "https://dle.rae.es/sostener",
+        "raw_sha256": "e34d18049a4bd82ebf79d7198b7c12b58f2a0f81b18f4b85ef8b0e21709bab16",
+        "recipient_bridge": false,
+        "slot": 0,
+        "source_gloss": "to hold, to hold up, to prop up, to sustain, to underpin (physically)",
+        "source_pos": "verb"
+      },
+      "word": "sostener"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani separately documents the noun referring to what is inside a container and derives it from contenere by substantivizing its participle; the verb preserves Latin contineo (con- plus teneo in Lewis–Short). Thus earliest lexical prefix is con-, not the participial ending.",
+      "development_only": true,
+      "documented_first_component": "con-",
+      "documented_model": "stage643:model:ten:it:prefix:together:con",
+      "family": "et11:family:ten",
+      "frequency_F": null,
+      "gloss": "tutto quello che si trova all'interno di un contenitore",
+      "language": "it",
+      "lexeme": "et11:lexeme:11818",
+      "old_model": "et11:model:1323a450b30a26926c8e50e71725218b14be017111229fc0e3b21a4e2548c347",
+      "role": "member",
+      "scope": "et11:membership:11818",
+      "sense": "et11:sense:11818",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": "https://www.treccani.it/vocabolario/contenere/",
+        "earlier": [
+          {
+            "hash": "290b0df1cf9ebe31832b3c9663411c54cf65a4d83d1e6059090572e93a14fa72",
+            "head": "con-tĭnĕo",
+            "node": "n10823"
+          },
+          {
+            "hash": "5c226fd5ac97657f5b04a137883272162d89e8cdb45e0c51ccf9435207baf5a7",
+            "head": "tĕnĕo",
+            "node": "n47770"
+          }
+        ],
+        "line": 49648,
+        "native_edition_sha256": "075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80",
+        "prior_pending_scope_count": 2,
+        "publisher": "https://www.treccani.it/vocabolario/contenuto2/",
+        "raw_sha256": "f07450d6b7d72a9b1cef9f9fe269b82ec5629b79a55a9a0e59f04df4e164fff6",
+        "recipient_bridge": false,
+        "slot": 0,
+        "source_gloss": "tutto quello che si trova all'interno di un contenitore",
+        "source_pos": "noun"
+      },
+      "word": "contenuto"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE and ASALE identify Latin retributio for the payment/recompense noun. Lewis–Short explicitly derives that noun from retribuo and gives returning or repaying; re- plus tribuo precedes the noun.",
+      "development_only": true,
+      "documented_first_component": "re-",
+      "documented_model": "stage643:model:tribu:es:prefix:back:re",
+      "family": "et11:family:tribu",
+      "frequency_F": null,
+      "gloss": "payment",
+      "language": "es",
+      "lexeme": "et11:lexeme:12271",
+      "old_model": "et11:model:685f63793712f8a8a4eeb0cebb6658d7f22ac9404087712563c236217422dddd",
+      "role": "representative",
+      "scope": "et11:membership:12271",
+      "sense": "et11:sense:12271",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": null,
+        "earlier": [
+          {
+            "hash": "871ee6bde13136af7b2b596dba12f3b1a2994b1bcaf0020612899f4e5c21ce20",
+            "head": "rē^-trĭbŭo",
+            "node": "n41520"
+          },
+          {
+            "hash": "5d75e3e8cb81c78dc475aff15fc9551e2477275513f15e0170db1f57ac9cc9c8",
+            "head": "rē^trĭbūtĭo",
+            "node": "n41521"
+          },
+          {
+            "hash": "6a46390d0974fd3e28459f037dd00547644b18ceb32f2721a9fe5768939c9e9d",
+            "head": "trĭbŭo",
+            "node": "n49002"
+          }
+        ],
+        "line": 238973,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "prior_pending_scope_count": 1,
+        "publisher": "https://dle.rae.es/retribuci%C3%B3n",
+        "raw_sha256": "27da4a20cc9b21825dccf401e6305e08881e675f11290646b27e1dce8aafce5a",
+        "recipient_bridge": false,
+        "slot": 1,
+        "source_gloss": "payment",
+        "source_pos": "noun"
+      },
+      "word": "retribución"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani identifies Late Latin vivificare and explicates vivus plus facere for the exact making-alive verb; Lewis–Short supplies the earlier vivificus compound and its derivative verb. The second component -fic- matches the French vivifico verb branch.",
+      "development_only": true,
+      "documented_first_component": "-fic-:lexical_compound",
+      "documented_model": "stage643:model:viv:it:latin-pivot:vivifico",
+      "family": "et11:family:viv",
+      "frequency_F": null,
+      "gloss": "to vivify, animate",
+      "language": "it",
+      "lexeme": "et11:lexeme:12653",
+      "old_model": "et11:model:a0a39b9dc15a2d7887fd62048d57a0d8d6ca694da7819f13474608dc6ff505c5",
+      "role": "representative",
+      "scope": "et11:membership:12653",
+      "sense": "et11:sense:12653",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": null,
+        "earlier": [
+          {
+            "hash": "674d6e6eb222d47d586065e5293e9189732c5a0205a5e69d4359653adba6021f",
+            "head": "vīvĭfĭco",
+            "node": "n51233"
+          },
+          {
+            "hash": "f0fed28937ade794da1310b26c611853184dc3551b9645e3508b3db15eb5970c",
+            "head": "vīvĭfĭcus",
+            "node": "n51234"
+          },
+          {
+            "hash": "c6ce961ffe0ca48ea732e0d608385c610d97706bf1e461fecfaa8f9acb469fda",
+            "head": "vīvus",
+            "node": "n51239"
+          }
+        ],
+        "line": 343475,
+        "native_edition_sha256": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+        "prior_pending_scope_count": 1,
+        "publisher": "https://www.treccani.it/vocabolario/vivificare/",
+        "raw_sha256": "07422bfc5ea21a30a87fd28dce44d8f83d51b4b9324df7f2279b19bce848f869",
+        "recipient_bridge": false,
+        "slot": 0,
+        "source_gloss": "to vivify, animate",
+        "source_pos": "verb"
+      },
+      "word": "vivificare"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani distinguishes the lawyer profession from the figurative defender and derives avvocato from advocatus and advocare; Lewis–Short attests both the preceding ad-voco and the legal noun. The consonant assimilation does not introduce another formative component. This is the archived Russian lawyer gloss, not the figurative definition.",
+      "development_only": true,
+      "documented_first_component": "ad-",
+      "documented_model": "stage643:model:voc:it:prefix:direction:ad",
+      "family": "et11:family:voc",
+      "frequency_F": null,
+      "gloss": "адвокат",
+      "language": "it",
+      "lexeme": "et11:lexeme:12735",
+      "old_model": "et11:model:a02cdf94b1891186f629d990390f8e05c52a84d8fd029a551f91c5dac99232ac",
+      "role": "representative",
+      "scope": "et11:membership:12735",
+      "sense": "et11:sense:12735",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": null,
+        "earlier": [
+          {
+            "hash": "24d96df060d317a481e23a9128874f7c0a8cecd736fd5000d07710b82b36daec",
+            "head": "advŏcātus",
+            "node": "n1104"
+          },
+          {
+            "hash": "51a84d46578b6846647b03a8181cccec3e6340e5ececb0596df82bf78221eb5d",
+            "head": "ad-vŏco",
+            "node": "n1105"
+          },
+          {
+            "hash": "f13c4e64484b4d064efc0e8938934c4ef31837721aba3561f23fbf08f1261db6",
+            "head": "vŏco",
+            "node": "n51266"
+          }
+        ],
+        "line": 8556,
+        "native_edition_sha256": "075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80",
+        "prior_pending_scope_count": 1,
+        "publisher": "https://www.treccani.it/vocabolario/avvocato/",
+        "raw_sha256": "17b4b04ec737015b8f76cc34c73cc17235ff66e500ed86c1af59a255b0d62e33",
+        "recipient_bridge": true,
+        "slot": 0,
+        "source_gloss": "professionista laureato in giurisprudenza, abilitato ad assistere e difendere una parte, per iscritto e verbalmente, in un processo civile, penale, amministrativo o tributario, davanti a un giudice oppure in una disputa stragiudiziale, in forza di un mandato e previo pagamento di un onorario",
+        "source_pos": "noun"
+      },
+      "word": "avvocato"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE and ASALE attribute Spanish oculista to French oculiste formed on Latin oculus with French -iste; TLFi confirms the technical derivative and its early specialist attestations. This flags the same French first suffix, not a separate Italian or Spanish first stage, and makes no narrower professional frequency assignment.",
+      "development_only": true,
+      "documented_first_component": "-iste:agent",
+      "documented_model": "stage643:model:ocul:es:native-suffix:iste:agent",
+      "family": "et11:family:ocul",
+      "frequency_F": null,
+      "gloss": "oculist (either an optometrist or an ophthalmologist)",
+      "language": "es",
+      "lexeme": "et11:lexeme:158",
+      "old_model": "et11:model:51165f65bc632b8f7d717db3792a3c5b082e1bf81b6ea360f9d80a08f67cc283",
+      "role": "representative",
+      "scope": "et11:membership:158",
+      "sense": "et11:sense:158",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": "https://www.cnrtl.fr/etymologie/oculiste",
+        "earlier": [
+          {
+            "hash": "1e0718191ac7d301c616cf1be568900715fb1472c2f43f56c52ec0dd647065e7",
+            "head": "ŏcŭlus",
+            "node": "n32239"
+          }
+        ],
+        "line": 203352,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "prior_pending_scope_count": 1,
+        "publisher": "https://dle.rae.es/oculista",
+        "raw_sha256": "7978e55379d1b9dd9c90db4c1d653a46010a95704bcea92c9a37342f34ce4963",
+        "recipient_bridge": false,
+        "slot": 0,
+        "source_gloss": "oculist (either an optometrist or an ophthalmologist)",
+        "source_pos": "noun"
+      },
+      "word": "oculista"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE and ASALE explicitly form desanimar from des- plus animar and define taking away the ánimo; their des- article gives a privative value. The first lexical operation on the animate/encourage base is domestic des-, not a forced reconstruction of distinct Latin prefixes.",
+      "development_only": true,
+      "documented_first_component": "des-",
+      "documented_model": "stage643:model:anim:es:prefix:privative:des",
+      "family": "et11:family:anim",
+      "frequency_F": null,
+      "gloss": "to discourage, to dishearten, to dispirit",
+      "language": "es",
+      "lexeme": "et11:lexeme:1825",
+      "old_model": "et11:model:e352a027d948126b2907ea56491af6873f71d6b0c6c2d377d52545685ba9be6a",
+      "role": "representative",
+      "scope": "et11:membership:1825",
+      "sense": "et11:sense:1825",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": "https://dle.rae.es/des-",
+        "earlier": [
+          {
+            "hash": "b9b3944d9c506b57566358130d4f90fc859b1235790969487410455b379ac254",
+            "head": "ănĭmo",
+            "node": "n2628"
+          }
+        ],
+        "line": 29771,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "prior_pending_scope_count": 1,
+        "publisher": "https://dle.rae.es/desanimar",
+        "raw_sha256": "b8a94628bfd72169ea1c12192ad09b13a4267ab56551c8761f58909137b402da",
+        "recipient_bridge": false,
+        "slot": 0,
+        "source_gloss": "to discourage, to dishearten, to dispirit",
+        "source_pos": "verb"
+      },
+      "word": "desanimar"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE and ASALE identify Latin redanimare; Lewis–Short explicitly attests red-animo in the restore-to-life reading of this record. The -d- is the form of the repetitive prefix before the vowel, not another branch.",
+      "development_only": true,
+      "documented_first_component": "re-",
+      "documented_model": "stage643:model:anim:es:prefix:again:re",
+      "family": "et11:family:anim",
+      "frequency_F": null,
+      "gloss": "to revive",
+      "language": "es",
+      "lexeme": "et11:lexeme:1826",
+      "old_model": "et11:model:06dab060ccc3e0b31ceb97b7ed563124571d7a088ea170f6ce4ae35ec25110e9",
+      "role": "representative",
+      "scope": "et11:membership:1826",
+      "sense": "et11:sense:1826",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": "https://dle.rae.es/re-",
+        "earlier": [
+          {
+            "hash": "80edbe452fd162a6977efd4be7aff0d57c8cb46e6484ff504107de57dd920e94",
+            "head": "rĕd-ănĭmo",
+            "node": "n40700"
+          },
+          {
+            "hash": "b9b3944d9c506b57566358130d4f90fc859b1235790969487410455b379ac254",
+            "head": "ănĭmo",
+            "node": "n2628"
+          }
+        ],
+        "line": 74960,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "prior_pending_scope_count": 1,
+        "publisher": "https://dle.rae.es/reanimar",
+        "raw_sha256": "7b3ae4e84ed1721a1819b5bfdd997da27ef5641ee15ce4efa857d98361597b44",
+        "recipient_bridge": false,
+        "slot": 1,
+        "source_gloss": "to revive",
+        "source_pos": "verb"
+      },
+      "word": "reanimar"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE and ASALE identify Latin intercedere for verbally intervening in another's favor; Lewis–Short attests the earlier inter plus cedere. With inter the indexed root, cedere is the lexical compound component, as in the aligned French intercedo model.",
+      "development_only": true,
+      "documented_first_component": "cedere:lexical_compound",
+      "documented_model": "stage643:model:inter:es:latin-pivot:intercedo",
+      "family": "et11:family:inter",
+      "frequency_F": null,
+      "gloss": "to intercede",
+      "language": "es",
+      "lexeme": "et11:lexeme:423",
+      "old_model": "et11:model:5c2060619e0bb51dacafca0c5300722b75dcbdebbfa3fdcde8897db6c4fded66",
+      "role": "representative",
+      "scope": "et11:membership:423",
+      "sense": "et11:sense:423",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": null,
+        "earlier": [
+          {
+            "hash": "97edd8698566ca469d6608b1ca965eaaa2eb98124b0b799e2f7a2446d50f7b36",
+            "head": "inter",
+            "node": "n24154"
+          },
+          {
+            "hash": "c69cfd0a5cc2830cce29dbd50b744ac573b87d2b58d395851650580f1f822182",
+            "head": "inter-cēdo",
+            "node": "n24182"
+          },
+          {
+            "hash": "93c8cf5c149176ae983e10787aae258040efad7aa827aeba7303d2b49c7be541",
+            "head": "cēdo",
+            "node": "n7275"
+          }
+        ],
+        "line": 18292,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "prior_pending_scope_count": 1,
+        "publisher": "https://dle.rae.es/interceder",
+        "raw_sha256": "24316ffba3c9c90906bb879cc3605167493a8feec315e89bbf58d7afceb189dd",
+        "recipient_bridge": false,
+        "slot": 0,
+        "source_gloss": "to intercede",
+        "source_pos": "verb"
+      },
+      "word": "interceder"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani explicitly gives Italian inter- and continente for the exact involving multiple continents adjective. The inter member is the index root, so record the continent lexical component with the original Italian base; do not infer a Latin compound.",
+      "development_only": true,
+      "documented_first_component": "continente:lexical_compound",
+      "documented_model": "stage643:model:inter:it:native-compound:continente",
+      "family": "et11:family:inter",
+      "frequency_F": null,
+      "gloss": "intercontinental",
+      "language": "it",
+      "lexeme": "et11:lexeme:428",
+      "old_model": "et11:model:75dacffe13a3f3e30d16361bc3fd4f7bdc974bd1dcae79d8cf43c40156d07ed7",
+      "role": "representative",
+      "scope": "et11:membership:428",
+      "sense": "et11:sense:428",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": null,
+        "earlier": [
+          {
+            "hash": "97edd8698566ca469d6608b1ca965eaaa2eb98124b0b799e2f7a2446d50f7b36",
+            "head": "inter",
+            "node": "n24154"
+          }
+        ],
+        "line": 24793,
+        "native_edition_sha256": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+        "prior_pending_scope_count": 1,
+        "publisher": "https://www.treccani.it/vocabolario/intercontinentale/",
+        "raw_sha256": "75faa7b6676139e3ec267bb9b65685ed7d817dbf30eef8c32f00123179a54f79",
+        "recipient_bridge": false,
+        "slot": 0,
+        "source_gloss": "intercontinental",
+        "source_pos": "adj"
+      },
+      "word": "intercontinentale"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani explicitly derives the cross-cultural adjective from inter- and cultura. As the indexed element is inter, the added culture lexeme is the first component, not a prefix applied to an unindexed culture form.",
+      "development_only": true,
+      "documented_first_component": "cultura:lexical_compound",
+      "documented_model": "stage643:model:inter:it:native-compound:cultura",
+      "family": "et11:family:inter",
+      "frequency_F": null,
+      "gloss": "intercultural",
+      "language": "it",
+      "lexeme": "et11:lexeme:429",
+      "old_model": "et11:model:9466c8db32fde41b87ceb38cb2419678dac18fdc92ddb658a7b105f88de29d69",
+      "role": "representative",
+      "scope": "et11:membership:429",
+      "sense": "et11:sense:429",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": null,
+        "earlier": [
+          {
+            "hash": "97edd8698566ca469d6608b1ca965eaaa2eb98124b0b799e2f7a2446d50f7b36",
+            "head": "inter",
+            "node": "n24154"
+          }
+        ],
+        "line": 24794,
+        "native_edition_sha256": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+        "prior_pending_scope_count": 1,
+        "publisher": "https://www.treccani.it/vocabolario/interculturale/",
+        "raw_sha256": "c9ee546cc14360d92aab74cf949d259d446074b0428a98a6c32662edf9e7de83",
+        "recipient_bridge": false,
+        "slot": 0,
+        "source_gloss": "intercultural",
+        "source_pos": "adj"
+      },
+      "word": "interculturale"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani identifies deflexio from deflectere for deflection. Classical de-flecto is attested as turning or bending aside in Lewis–Short: de- precedes the action noun and matches the away/aside branch.",
+      "development_only": true,
+      "documented_first_component": "de-",
+      "documented_model": "stage643:model:flex:it:prefix:away:de",
+      "family": "et11:family:flex",
+      "frequency_F": null,
+      "gloss": "deflection",
+      "language": "it",
+      "lexeme": "et11:lexeme:4324",
+      "old_model": "et11:model:cfeccc738da2f21c56e991274144a6588b945332feb0c4de7a492c5e3bfad6cb",
+      "role": "representative",
+      "scope": "et11:membership:4324",
+      "sense": "et11:sense:4324",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": null,
+        "earlier": [
+          {
+            "hash": "4f8f36709064b091b234cdda490bb67fdec276ca8d0b07951c930ba842ee9c6d",
+            "head": "dē-flecto",
+            "node": "n12704"
+          },
+          {
+            "hash": "bca8fb1227adf7ae26df732ce43606210b4314e6bef53b8d0acc7f043fdb0acf",
+            "head": "flecto",
+            "node": "n18352"
+          }
+        ],
+        "line": 384381,
+        "native_edition_sha256": "edfb787898b80c6ed20db5601741c8d42ad6f59c1c618e396ab34c702a448b63",
+        "prior_pending_scope_count": 1,
+        "publisher": "https://www.treccani.it/vocabolario/deflessione/",
+        "raw_sha256": "f4d4fe22ac41e51522a058ae508281482646db93d074f0d1a965b9757c47354c",
+        "recipient_bridge": false,
+        "slot": 0,
+        "source_gloss": "deflection",
+        "source_pos": "noun"
+      },
+      "word": "deflessione"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE and ASALE bind the word to Latin fractio and document both division and part of a whole. Lewis–Short gives fractio as a breaking on the fract- stem of frango. The resulting part reading retains the same -tio pivot as the attested Italian branch.",
+      "development_only": true,
+      "documented_first_component": "-tio",
+      "documented_model": "stage643:model:frag:es:latin-pivot:fractio",
+      "family": "et11:family:frag",
+      "frequency_F": null,
+      "gloss": "part, fragment",
+      "language": "es",
+      "lexeme": "et11:lexeme:4520",
+      "old_model": "et11:model:a5b3a404d06879aecdd9caef8caf6bb575451234b68ad1d3b623c49df55bdf7a",
+      "role": "representative",
+      "scope": "et11:membership:4520",
+      "sense": "et11:sense:4520",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": null,
+        "earlier": [
+          {
+            "hash": "edf49768d19f361870e5ce3c444c9be22dd346c24150397c5ea2bf4951948fdf",
+            "head": "fractĭo",
+            "node": "n18680"
+          },
+          {
+            "hash": "0f7f2d17e853720cff01e8e1dae556349ef0456adc8932e14e80e7a9e67f4055",
+            "head": "fractus",
+            "node": "n18683"
+          },
+          {
+            "hash": "e8af591a20d2deb9ebc9aaee8bab028baf39b19362a0948bfff1a51d7aa6c1f0",
+            "head": "frango",
+            "node": "n18704"
+          }
+        ],
+        "line": 128817,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "prior_pending_scope_count": 1,
+        "publisher": "https://dle.rae.es/fracci%C3%B3n",
+        "raw_sha256": "39774cb4943f69b52297e991129fc58e0f2e276a52363aa961c641d77bcdd113",
+        "recipient_bridge": false,
+        "slot": 1,
+        "source_gloss": "part, fragment",
+        "source_pos": "noun"
+      },
+      "word": "fracción"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE and ASALE identify Latin commemoratio for the act of commemorating and commemorare for its verb; Lewis–Short records the early com-/con- plus memoro, so the noun remains in the existing con-memor branch.",
+      "development_only": true,
+      "documented_first_component": "con-",
+      "documented_model": "stage643:model:memor:es:prefix:together:con",
+      "family": "et11:family:memor",
+      "frequency_F": null,
+      "gloss": "commemoration",
+      "language": "es",
+      "lexeme": "et11:lexeme:6972",
+      "old_model": "et11:model:fe3c416c70ceb1ee22ab3cb6dcdf7cde8beceaa9ea917b154d140595fd9abf72",
+      "role": "member",
+      "scope": "et11:membership:6972",
+      "sense": "et11:sense:6972",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": "https://dle.rae.es/conmemorar",
+        "earlier": [
+          {
+            "hash": "0a151fdd76059e64aa3c6ee00093b14369989ab43a3a8a64faa1cfd06de5526b",
+            "head": "commĕmŏrātĭo",
+            "node": "n9321"
+          },
+          {
+            "hash": "872b26f1454bbcf774d861459369c79f298fae177f1383a9cc268d27ee28b472",
+            "head": "com-mĕmŏro",
+            "node": "n9325"
+          },
+          {
+            "hash": "d9d9bdbb5432795fa766ecfdc1de8f77189d88c3e682a8c66cc4450d8b20f2e5",
+            "head": "mĕmŏro",
+            "node": "n28619"
+          }
+        ],
+        "line": 239700,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "prior_pending_scope_count": 1,
+        "publisher": "https://dle.rae.es/conmemoraci%C3%B3n",
+        "raw_sha256": "e2ddf8d48eb0f93d52d66985b2092dc97e70662ac6ac3d0568872981e9bca3c2",
+        "recipient_bridge": false,
+        "slot": 0,
+        "source_gloss": "commemoration",
+        "source_pos": "noun"
+      },
+      "word": "conmemoración"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Treccani and Lewis–Short explicitly derive the birth/birthday adjective natalis from the natus participial stem of nasci. This record is the ordinary birth-related adjective, not the proper holiday or a noun.",
+      "development_only": true,
+      "documented_first_component": "-alis:deverbal_adjective",
+      "documented_model": "stage643:model:nasc:it:latin-pivot:natalis",
+      "family": "et11:family:nasc",
+      "frequency_F": null,
+      "gloss": "natalizio",
+      "language": "it",
+      "lexeme": "et11:lexeme:7985",
+      "old_model": "et11:model:12260fb62467cdd978a96b2bb76f77665dc0858b8443711561b4a61c7958bc15",
+      "role": "representative",
+      "scope": "et11:membership:7985",
+      "sense": "et11:sense:7985",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": null,
+        "earlier": [
+          {
+            "hash": "817a044d34e102a41872b2e2a1ed174ef9f989f23d9b28b30c9fe70099034a0a",
+            "head": "nātālis",
+            "node": "n30446"
+          },
+          {
+            "hash": "baffa81f15bcbf977fa11e440755f34c5b0ea166a034a2f36a025363843fe03d",
+            "head": "nātus",
+            "node": "n30482"
+          },
+          {
+            "hash": "25d57ae913f4d3c0491875e2532cf828471238d00b085c1fce6df62667ecbf95",
+            "head": "nascor",
+            "node": "n30423"
+          }
+        ],
+        "line": 94818,
+        "native_edition_sha256": "075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80",
+        "prior_pending_scope_count": 4,
+        "publisher": "https://www.treccani.it/vocabolario/natale/",
+        "raw_sha256": "feefe18c73316f7a638bf3bf68a5f3ff9978729aa1034410217d1b0ef7c3b511",
+        "recipient_bridge": false,
+        "slot": 1,
+        "source_gloss": "natalizio",
+        "source_pos": "adj"
+      },
+      "word": "natale"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "RAE and ASALE give late Latin coordinatio for the action of coordinating and Latin co- plus ordinare for its sectional base. Lewis–Short supplies classical ordino. The transparent co- member of the con- together branch precedes -tio, matching the existing Spanish coordinate family model.",
+      "development_only": true,
+      "documented_first_component": "con-",
+      "documented_model": "stage643:model:ordin:es:prefix:together:con",
+      "family": "et11:family:ordin",
+      "frequency_F": null,
+      "gloss": "coordination",
+      "language": "es",
+      "lexeme": "et11:lexeme:8517",
+      "old_model": "et11:model:35c11b1ca42a9c86a1ec6bc56716b6604bebbf0a02596d04a6d79c7968b0f022",
+      "role": "member",
+      "scope": "et11:membership:8517",
+      "sense": "et11:sense:8517",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "donor_publisher": "https://dle.rae.es/coordinar",
+        "earlier": [
+          {
+            "hash": "517be30d3aa7a1ace8f20bab14c50d0f493e7404408ddb02e0a259e4653d2e6b",
+            "head": "ordĭno",
+            "node": "n32944"
+          }
+        ],
+        "line": 127429,
+        "native_edition_sha256": "b25cd18584e510c516e4c9afac42a87e5acfd6bc1a13ea96a94057899521a427",
+        "prior_pending_scope_count": 1,
+        "publisher": "https://dle.rae.es/coordinaci%C3%B3n",
+        "raw_sha256": "90007bc461767cc9cbdc73a8ac9b2ca198d39f0806fb9439c2f9e34ee63778a6",
+        "recipient_bridge": false,
+        "slot": 0,
+        "source_gloss": "coordination",
+        "source_pos": "noun"
+      },
+      "word": "coordinación"
+    }
+  ],
+  "triage_sha256": "481a7c9a017294233b3b4358902c59b45b3ca34b89c5d56bfea50c0e8bee6c11"
+}

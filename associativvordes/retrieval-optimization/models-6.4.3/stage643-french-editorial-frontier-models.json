@@ -1,0 +1,149 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "dba2dd12c1ed5270b598348831141f0e6763fb44c6d123c920c1e0a5f9e04a2a",
+  "bindings": 3,
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "7611080b6fab777279ef50d2a0cf7c06d3723864",
+  "membership_changed": false,
+  "production_changed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The sole native English gloss description is bound to the exact French archival action/result of describing, explicitly documented by TLFi. It is not the legal inventory sense. The earlier Latin compound describere precedes the nominal descriptio.",
+      "development_only": true,
+      "documented_first_component": "de-",
+      "documented_model": "stage643:model:scrib:fr:prefix:away:de",
+      "family": "et11:family:scrib",
+      "frequency_F": null,
+      "gloss": "Action de décrire, développement par lequel on décrit, on dépeint ; résultat de cette action.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:514",
+      "old_model": "et11:model:28b7bfd45d0268af862fbc79a06b4c71c0cca6a04936df655a0bec1cadae9337",
+      "role": "representative",
+      "scope": "et11:membership:514",
+      "sense": "et11:sense:514",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": {
+          "hash": "f9a567790cbc4da9e78a359b135652cf758c56f4ec793abc2e8d35b2e4deb10d",
+          "head": "dē-scrībo",
+          "node": "n13337"
+        },
+        "editorial_witnesses": [
+          "https://www.cnrtl.fr/etymologie/description",
+          "https://www.cnrtl.fr/definition/description"
+        ],
+        "exact_manually_reviewed_publisher_bridge": {
+          "archive_gloss": "Action de décrire, développement par lequel on décrit, on dépeint ; résultat de cette action.",
+          "native_gloss": "description",
+          "publisher_defines_corresponding_sense": true
+        },
+        "historical_search_locators": [
+          [
+            "la",
+            "dēscriptiō"
+          ]
+        ],
+        "line": 2968,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "publisher": "https://www.cnrtl.fr/etymologie/description",
+        "raw_sha256": "2865b01308fb02dd7cb2a5a4aa7cfd9fda55fb136c9a70910c12bea9677c7e1a",
+        "slot": 0
+      },
+      "word": "description"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The sole native gloss numerology corresponds to the exact belief/practice of attributing properties to numbers as documented by the Academy and Usito. The Academy explicitly analyses the compound as numerus and logos, with no inherited counting-verb pivot.",
+      "development_only": true,
+      "documented_first_component": "-logie:lexical_compound",
+      "documented_model": "stage643:model:numer:fr:native-compound:logie",
+      "family": "et11:family:numer",
+      "frequency_F": null,
+      "gloss": "Ensemble de croyances et de pratiques fondées sur l’attribution de propriétés à des nombres.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:8327",
+      "old_model": "et11:model:67042e95eb9eef12650a870d28df339a5c109e3c2819814b8f3cc7fe926cda70",
+      "role": "representative",
+      "scope": "et11:membership:8327",
+      "sense": "et11:sense:8327",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": {
+          "hash": "2a862646f57961fa0f8f39b4240f8815c726f015b6dd8cac3000541ae6d297e9",
+          "head": "nŭmĕrus",
+          "node": "n31419"
+        },
+        "editorial_witnesses": [
+          "https://www.dictionnaire-academie.fr/article/A9N0821",
+          "https://usito.usherbrooke.ca/d%C3%A9finitions/num%C3%A9rologie"
+        ],
+        "exact_manually_reviewed_publisher_bridge": {
+          "archive_gloss": "Ensemble de croyances et de pratiques fondées sur l’attribution de propriétés à des nombres.",
+          "native_gloss": "numerology",
+          "publisher_defines_corresponding_sense": true
+        },
+        "historical_search_locators": [],
+        "line": 255535,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "publisher": "https://www.dictionnaire-academie.fr/article/A9N0821",
+        "raw_sha256": "d7247da9936288a9ca782b043a3a43088e1accb2b7aca1f533e29d5107e126b0",
+        "slot": 0
+      },
+      "word": "numérologie"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The sole native breakup/rupture reading matches archival Russian разрыв in its break/separation sense. TLFi attests those readings in the French noun and links it to Latin ruptura; the pin attests the Latin fracture noun and its morphological family rumpere (ruptum). Do not use this as a bridge to other specialised senses.",
+      "development_only": true,
+      "documented_first_component": "-ura",
+      "documented_model": "stage643:model:rup:fr:latin-pivot:ruptura",
+      "family": "et11:family:rup",
+      "frequency_F": null,
+      "gloss": "разрыв",
+      "language": "fr",
+      "lexeme": "et11:lexeme:10081",
+      "old_model": "et11:model:15952b32a4c65d7ed897ce5220718f608e278bb48eefc8eab054dc7f60ef6444",
+      "role": "representative",
+      "scope": "et11:membership:10081",
+      "sense": "et11:sense:10081",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": {
+          "hash": "dadf78fbc7d2d29a01c8f7ee45f1120eb180f290e0716b21008246a22282465a",
+          "head": "ruptūra",
+          "node": "n42036"
+        },
+        "editorial_witnesses": [
+          "https://www.cnrtl.fr/etymologie/rupture",
+          "https://www.cnrtl.fr/definition/rupture"
+        ],
+        "exact_manually_reviewed_publisher_bridge": {
+          "archive_gloss": "разрыв",
+          "native_gloss": "breakup, rupture",
+          "publisher_defines_corresponding_sense": true
+        },
+        "historical_search_locators": [
+          [
+            "la",
+            "ruptūra"
+          ]
+        ],
+        "line": 9694,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "publisher": "https://www.cnrtl.fr/etymologie/rupture",
+        "raw_sha256": "9c44f19eea858fab78cc42fe54752afa966cf2840c373d344618f5387188dc19",
+        "slot": 0
+      },
+      "word": "rupture"
+    }
+  ],
+  "route_batch_sha256": "481a7c9a017294233b3b4358902c59b45b3ca34b89c5d56bfea50c0e8bee6c11"
+}

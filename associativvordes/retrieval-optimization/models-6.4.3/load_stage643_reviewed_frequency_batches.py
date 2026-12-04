@@ -12,6 +12,15 @@ LEXIQUE_PIN="637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b"
 BNC="en/bnc-clean2.lemmatized_spacy_ipm6.json"
 BNC_PIN="2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f"
 APPROVED = {
+ "7b90086bc49942163e284ef4df413a4abe3a08e693b73f964886447e2b2ee44d": (
+   "ru_dual_pos", {"7850bc3de8762d7b5483b3c626322fa05b86d88ab658ecdc95b4d0bf958d0a41"},
+   {"et11:membership:9319":"noun"}),
+ "fc45f86a1f61c015765337724009eb0f6b759389108da12992e7aae13a0c4277": (
+   "corpes", {"6e984d6dea4f8328aaa6ee9556d6887f34c7e2b7544d23fcf63779f975450c6c"},
+   {"et11:membership:12023":"noun"}),
+ "0ed2313b9ae1010ba9f69450b40712d564f8f6f8ed120a0cd6126f352b26be36": (
+   "lexique", {"c48839f94c4aa96696ae14aa2c20ce94e41b457a1555a2c861bb1fe91df5e343"},
+   {"et11:membership:382":"adj"}),
  "cbd45708d85ed2054490079915b033b7d7058393e554b9fe4c7508893fc5f033": (
    "ru_dual_pos", {"34f7284a864edc060c8b614ae8b2bc9cf2a72fdb8c5f6e86f292ba1fd731d689"},
    {"et11:membership:9315":"verb"}),

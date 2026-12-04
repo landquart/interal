@@ -1,0 +1,79 @@
+{
+  "applied_to_experimental_registry": false,
+  "global_representative_certified": false,
+  "held": {
+    "audiométrie": "No positive original exact NOM book stratum",
+    "oculomoteur": "No positive original exact ADJ book stratum",
+    "prémonitoire": "General and medical senses share POS"
+  },
+  "model_packet_pins": {
+    "stage643-french-editorial-models-03.json": "c48839f94c4aa96696ae14aa2c20ce94e41b457a1555a2c861bb1fe91df5e343"
+  },
+  "original_sha256": "637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b",
+  "production_changed": false,
+  "raw_original_replayed": true,
+  "rows": [
+    {
+      "F": [
+        0.3951716679438874,
+        9.012256085286271
+      ],
+      "family": "et11:family:inter",
+      "first_component": "culturel:lexical_compound",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "fr",
+      "lexeme": "et11:lexeme:382",
+      "lexical_head_review": [
+        {
+          "dictionary_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+          "edition": "supplement",
+          "line": 101043,
+          "pos": "adj",
+          "raw_sha256": "c8ef55f73524f6efd4e16fac960dd178bce9e4b3533ba86c6ed51a8720a63763",
+          "slots": [
+            [
+              0,
+              [
+                "intercultural"
+              ]
+            ]
+          ],
+          "spelling": "interculturel"
+        },
+        {
+          "dictionary_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+          "edition": "native",
+          "line": 1714187,
+          "pos": "adj",
+          "raw_sha256": "689cc710af990e05912cf7474cc4e34f87cb245219c55118aba2392dd1432310",
+          "slots": [
+            [
+              0,
+              [
+                "Relatif aux cultures entre elles."
+              ]
+            ]
+          ],
+          "spelling": "interculturel"
+        }
+      ],
+      "model": "stage643:model:inter:fr:native-compound:culturel",
+      "original_loci": [
+        [
+          72323,
+          "ADJ",
+          "0.07"
+        ]
+      ],
+      "publisher": "https://usito.usherbrooke.ca/d%C3%A9finitions/interculturel",
+      "scope": "et11:membership:382",
+      "sense": "et11:sense:382",
+      "source": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+      "source_sha256": "637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b",
+      "typed_corpus_ipm": "0.07",
+      "word": "interculturel",
+      "working_only": true
+    }
+  ],
+  "source_url": "https://openlexicon.fr/datasets-info/Lexique383/README-Lexique.html"
+}

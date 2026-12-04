@@ -1,0 +1,623 @@
+{
+  "applied_to_experimental_registry": false,
+  "archival_blocker_input_sha256": "dba2dd12c1ed5270b598348831141f0e6763fb44c6d123c920c1e0a5f9e04a2a",
+  "bindings": 15,
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "head": "7611080b6fab777279ef50d2a0cf7c06d3723864",
+  "membership_changed": false,
+  "production_changed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "TLFi documents the French normalization/reborrowing to Latin interrumpere after historical entre- spellings. Relative to inter, rumpere is the compound partner; this is not the independent rumpere-family rule or an intra/intro reassignment.",
+      "development_only": true,
+      "documented_first_component": "rumpere:lexical_compound",
+      "documented_model": "stage643:model:inter:fr:latin-pivot:interrumpo",
+      "family": "et11:family:inter",
+      "frequency_F": null,
+      "gloss": "to interrupt",
+      "language": "fr",
+      "lexeme": "et11:lexeme:400",
+      "old_model": "et11:model:a216441a1fd9b6f889729fd0c7822ba043860d79d846d8989ffa75096a1ee5ad",
+      "role": "representative",
+      "scope": "et11:membership:400",
+      "sense": "et11:sense:400",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": {
+          "hash": "ccfa874ff57ca566bb3aa5a3c509a0a1b4866686a0dde882dc925e8459d75b38",
+          "head": "inter-rumpo",
+          "node": "n24446"
+        },
+        "editorial_witnesses": [
+          "https://www.cnrtl.fr/etymologie/interrompre"
+        ],
+        "historical_search_locators": [
+          [
+            "frm",
+            "interrompre"
+          ],
+          [
+            "fro",
+            "entrerompre"
+          ],
+          [
+            "la",
+            "interrumpo"
+          ]
+        ],
+        "line": 16185,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "publisher": "https://www.cnrtl.fr/etymologie/interrompre",
+        "raw_sha256": "655b48be84a91cb935b93d10d0484c32973a1b9b69415f51b70dc8a6ae453941",
+        "slot": 0
+      },
+      "word": "interrompre"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "TLFi traces the French false adjective to Latin erroneus. The neighbouring Latin entries trace erroneus to erro, erronis (wanderer), separately derived from errare. The earliest family branch is the agent noun in -on-, not the later adjectival ending.",
+      "development_only": true,
+      "documented_first_component": "-on-:agent_noun",
+      "documented_model": "stage643:model:err:fr:latin-pivot:erron",
+      "family": "et11:family:err",
+      "frequency_F": null,
+      "gloss": "wrong; erroneous",
+      "language": "fr",
+      "lexeme": "et11:lexeme:3947",
+      "old_model": "et11:model:c595efb8a56d0ce2ae9d0d69952be2779de57db1d74764baeefea7bc198287e8",
+      "role": "representative",
+      "scope": "et11:membership:3947",
+      "sense": "et11:sense:3947",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": {
+          "hash": "0d175b6bb0925624e1f87323e8042e8604a3de5c63488e3fe43ea3c80d485786",
+          "head": "erro",
+          "node": "n16182"
+        },
+        "editorial_witnesses": [
+          "https://www.cnrtl.fr/etymologie/erron%C3%A9",
+          "https://www.dictionnaire-academie.fr/article/A9E2510"
+        ],
+        "historical_search_locators": [
+          [
+            "frm",
+            "errone"
+          ],
+          [
+            "la",
+            "errōneus"
+          ]
+        ],
+        "line": 140780,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "publisher": "https://www.cnrtl.fr/etymologie/erron%C3%A9",
+        "raw_sha256": "06df52b1ff547431d772180c1e14a837495bc73060b99312d7003e296bc5dc37",
+        "slot": 0
+      },
+      "word": "erroné"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Usito records the adverb from erroné plus -ment. The earlier Latin agent noun erro, erronis is retained as first formation via erroneus; no merged part of speech or frequency.",
+      "development_only": true,
+      "documented_first_component": "-on-:agent_noun",
+      "documented_model": "stage643:model:err:fr:latin-pivot:erron",
+      "family": "et11:family:err",
+      "frequency_F": null,
+      "gloss": "wrongly; incorrectly; erroneously",
+      "language": "fr",
+      "lexeme": "et11:lexeme:3950",
+      "old_model": "et11:model:c595efb8a56d0ce2ae9d0d69952be2779de57db1d74764baeefea7bc198287e8",
+      "role": "member",
+      "scope": "et11:membership:3950",
+      "sense": "et11:sense:3950",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": {
+          "hash": "0d175b6bb0925624e1f87323e8042e8604a3de5c63488e3fe43ea3c80d485786",
+          "head": "erro",
+          "node": "n16182"
+        },
+        "editorial_witnesses": [
+          "https://usito.usherbrooke.ca/d%C3%A9finitions/erron%C3%A9ment",
+          "https://www.cnrtl.fr/etymologie/erron%C3%A9"
+        ],
+        "historical_search_locators": [],
+        "line": 140779,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "publisher": "https://usito.usherbrooke.ca/d%C3%A9finitions/erron%C3%A9ment",
+        "raw_sha256": "fe3c9fb138d97e5e756751a2c66654cba5a50e428b0aaa1a4eccb6ac3a8d80ef",
+        "slot": 0
+      },
+      "word": "erronément"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The exact adjective, not the liturgical book noun, is from Medieval Latin gradualis, an alteration of the earlier adjective gradalis from gradus. Its adjective-forming suffix predates later transparent analogies.",
+      "development_only": true,
+      "documented_first_component": "-alis",
+      "documented_model": "stage643:model:grad:fr:latin-pivot:gradalis",
+      "family": "et11:family:grad",
+      "frequency_F": null,
+      "gloss": "gradual",
+      "language": "fr",
+      "lexeme": "et11:lexeme:4964",
+      "old_model": "et11:model:8a5b9db50994c9dd9ade77f5b12aa3d394750704badad09655d5a72c2886626a",
+      "role": "member",
+      "scope": "et11:membership:4964",
+      "sense": "et11:sense:4964",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": {
+          "hash": "f269b4d8da8c70b1e8b1ed537f0c5ebadd4a235d6452349e64d8172ec9f7baed",
+          "head": "grădus",
+          "node": "n19801"
+        },
+        "editorial_witnesses": [
+          "https://www.cnrtl.fr/etymologie/graduel"
+        ],
+        "historical_search_locators": [],
+        "line": 164416,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "publisher": "https://www.cnrtl.fr/etymologie/graduel",
+        "raw_sha256": "a79e27e9ee14bedb44b9cf0689f77adcdf9f7e5cfdb1030e7c076fc4449d8c71",
+        "slot": 0
+      },
+      "word": "graduel"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The Academy identifies Latin gratificari from gratus plus facere. Lewis–Short attests the Latin compound, before the French -fier adaptation.",
+      "development_only": true,
+      "documented_first_component": "-fic-:lexical_compound",
+      "documented_model": "stage643:model:grat:fr:latin-pivot:gratifico",
+      "family": "et11:family:grat",
+      "frequency_F": null,
+      "gloss": "to gratify",
+      "language": "fr",
+      "lexeme": "et11:lexeme:5209",
+      "old_model": "et11:model:a273cf677daa1eb26b90dd4c8583b8e1a01063f3c469edd7f0bad7b8650a751f",
+      "role": "representative",
+      "scope": "et11:membership:5209",
+      "sense": "et11:sense:5209",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": {
+          "hash": "a552cca7f5a333f28c8f846c00ed5c85e447614ee9d8190d6662602a95f06b1e",
+          "head": "grātĭfĭcor",
+          "node": "n19903"
+        },
+        "editorial_witnesses": [
+          "https://www.dictionnaire-academie.fr/article/A9G1297"
+        ],
+        "historical_search_locators": [
+          [
+            "la",
+            "grātus"
+          ]
+        ],
+        "line": 100378,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "publisher": "https://www.dictionnaire-academie.fr/article/A9G1297",
+        "raw_sha256": "ea8f4540393a6862e4c6e420ea7b75cef6fec17382b0b2b9efcaa01ff80bceaa",
+        "slot": 0
+      },
+      "word": "gratifier"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The Academy records the precise French remembrance/commemoration borrowing from commemorare. The documented Latin compound's independent memoro verb predates doubled com-.",
+      "development_only": true,
+      "documented_first_component": "-are:denominal_verb",
+      "documented_model": "stage643:model:memor:fr:latin-pivot:memoro",
+      "family": "et11:family:memor",
+      "frequency_F": null,
+      "gloss": "to commemorate",
+      "language": "fr",
+      "lexeme": "et11:lexeme:6962",
+      "old_model": "et11:model:8374a42c08614a865214ea98fae87033f0a717673f3bf7c0fcc349d119b74f5e",
+      "role": "representative",
+      "scope": "et11:membership:6962",
+      "sense": "et11:sense:6962",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": {
+          "hash": "872b26f1454bbcf774d861459369c79f298fae177f1383a9cc268d27ee28b472",
+          "head": "com-mĕmŏro",
+          "node": "n9325"
+        },
+        "editorial_witnesses": [
+          "https://www.dictionnaire-academie.fr/article/A9C3103"
+        ],
+        "historical_search_locators": [],
+        "line": 87598,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "publisher": "https://www.dictionnaire-academie.fr/article/A9C3103",
+        "raw_sha256": "027bc38a958ba41913f2971cddf8c4e70a16eab08b0e6bdb616bf623db3db20d",
+        "slot": 0
+      },
+      "word": "commémorer"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "TLFi documents borrowing of modificare with subsequent French -fier spelling. Lewis–Short explicitly separates modus and facio in the earlier compound.",
+      "development_only": true,
+      "documented_first_component": "-fic-:lexical_compound",
+      "documented_model": "stage643:model:mod:fr:latin-pivot:modifico",
+      "family": "et11:family:mod",
+      "frequency_F": null,
+      "gloss": "to change, modify",
+      "language": "fr",
+      "lexeme": "et11:lexeme:7651",
+      "old_model": "et11:model:0465d9ae895e13b5723032902f327f94d0b642ec15a429918f856b848233253b",
+      "role": "representative",
+      "scope": "et11:membership:7651",
+      "sense": "et11:sense:7651",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": {
+          "hash": "da92d10e90548e6bba92aa32dfc4de632c3fadc11d92bae8fd2d33eed24ebb9c",
+          "head": "mŏdĭfĭco",
+          "node": "n29380"
+        },
+        "editorial_witnesses": [
+          "https://www.cnrtl.fr/etymologie/modifier"
+        ],
+        "historical_search_locators": [],
+        "line": 6817,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "publisher": "https://www.cnrtl.fr/etymologie/modifier",
+        "raw_sha256": "51efd67166108de4151c31375c68b381de170cbd7433126a51969089ac14b74c",
+        "slot": 0
+      },
+      "word": "modifier"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The specific oppose reading is a French adaptation of Latin opponere; the documented historical obp- variant confirms the prior ob- against branch. This is a formation decision on existing admitted membership only.",
+      "development_only": true,
+      "documented_first_component": "ob-",
+      "documented_model": "stage643:model:pon:fr:prefix:against:ob",
+      "family": "et11:family:pon",
+      "frequency_F": null,
+      "gloss": "to oppose",
+      "language": "fr",
+      "lexeme": "et11:lexeme:9173",
+      "old_model": "et11:model:68e8d7186a4c2e4adadbbbdd8051f607681621339ee0e8620707d0f2b3aadd42",
+      "role": "representative",
+      "scope": "et11:membership:9173",
+      "sense": "et11:sense:9173",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": {
+          "hash": "61c7c0b7b65b330e7917040f0b04ca1dc41719c95fdc185f41a3312079c6850b",
+          "head": "oppōno",
+          "node": "n32806"
+        },
+        "editorial_witnesses": [
+          "https://www.cnrtl.fr/etymologie/opposer"
+        ],
+        "historical_search_locators": [],
+        "line": 26811,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "publisher": "https://www.cnrtl.fr/etymologie/opposer",
+        "raw_sha256": "315eb8ebacb9a0b3c46e1497316330e74ac67eb25c94f75920822a63480f8ec5",
+        "slot": 0
+      },
+      "word": "opposer"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "TLFi documents the correcting verb via Latin rectificare from rectus. The pinned Latin rectus is the inherited participle of rego; the separate lexical compound rectificare is the first derivational model, not the French slang homonym.",
+      "development_only": true,
+      "documented_first_component": "-fic-:lexical_compound",
+      "documented_model": "stage643:model:reg:fr:latin-pivot:rectifico",
+      "family": "et11:family:reg",
+      "frequency_F": null,
+      "gloss": "to rectify",
+      "language": "fr",
+      "lexeme": "et11:lexeme:9968",
+      "old_model": "et11:model:8223e37fa7ab43ade337c2a62a7a4e50dc924917225a35789a8cb0a699aa418b",
+      "role": "representative",
+      "scope": "et11:membership:9968",
+      "sense": "et11:sense:9968",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": {
+          "hash": "cde6cfc7ebf7a293ce455b624eb896ba8aad936a1bdd9b3f17ece9409d279ff8",
+          "head": "rectus",
+          "node": "n40667"
+        },
+        "editorial_witnesses": [
+          "https://www.cnrtl.fr/etymologie/rectifier"
+        ],
+        "historical_search_locators": [
+          [
+            "fro",
+            "rectifier"
+          ],
+          [
+            "la-lat",
+            "rectificō"
+          ]
+        ],
+        "line": 10204,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "publisher": "https://www.cnrtl.fr/etymologie/rectifier",
+        "raw_sha256": "273b9f326b7b67af7ba033910b1be87843561545718d9888c4ef13c73aebdd46",
+        "slot": 0
+      },
+      "word": "rectifier"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "TLFi has Late Latin rectificatio from rectificare. The action noun keeps the earlier rectificare model; the action nominal ending occurs on the existing compound.",
+      "development_only": true,
+      "documented_first_component": "-fic-:lexical_compound",
+      "documented_model": "stage643:model:reg:fr:latin-pivot:rectifico",
+      "family": "et11:family:reg",
+      "frequency_F": null,
+      "gloss": "rectification",
+      "language": "fr",
+      "lexeme": "et11:lexeme:9969",
+      "old_model": "et11:model:8223e37fa7ab43ade337c2a62a7a4e50dc924917225a35789a8cb0a699aa418b",
+      "role": "member",
+      "scope": "et11:membership:9969",
+      "sense": "et11:sense:9969",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": {
+          "hash": "cde6cfc7ebf7a293ce455b624eb896ba8aad936a1bdd9b3f17ece9409d279ff8",
+          "head": "rectus",
+          "node": "n40667"
+        },
+        "editorial_witnesses": [
+          "https://www.cnrtl.fr/etymologie/rectification",
+          "https://www.cnrtl.fr/etymologie/rectifier"
+        ],
+        "historical_search_locators": [
+          [
+            "la-lat",
+            "rectificātiō"
+          ]
+        ],
+        "line": 17784,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "publisher": "https://www.cnrtl.fr/etymologie/rectification",
+        "raw_sha256": "8eaddc91188bfd72c44cca55ac1598b6ccc70732c87b9ff051beed7634aa9109",
+        "slot": 0
+      },
+      "word": "rectification"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "Usito identifies the salt adjective as a formation from Latin sal, salis and -in. The Academy distinguishes it from the homographic saltworks noun. Classify the exact adjective without extending the decision to either noun or a production frequency.",
+      "development_only": true,
+      "documented_first_component": "-in",
+      "documented_model": "stage643:model:sal:fr:native-suffix:quality:-in",
+      "family": "et11:family:sal",
+      "frequency_F": null,
+      "gloss": "saline",
+      "language": "fr",
+      "lexeme": "et11:lexeme:10140",
+      "old_model": "et11:model:5b02b701402980cffae6584ba91260e94ed86eb894ff298fe599fabb5f5c60a9",
+      "role": "representative",
+      "scope": "et11:membership:10140",
+      "sense": "et11:sense:10140",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": {
+          "hash": "0e1c683b0c6952235ad0300280946fdf81e7bb3ddf432cda825522561dfed834",
+          "head": "sal",
+          "node": "n42285"
+        },
+        "editorial_witnesses": [
+          "https://usito.usherbrooke.ca/d%C3%A9finitions/salin",
+          "https://www.dictionnaire-academie.fr/article/A9S0251"
+        ],
+        "historical_search_locators": [],
+        "line": 25608,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "publisher": "https://usito.usherbrooke.ca/d%C3%A9finitions/salin",
+        "raw_sha256": "a2397898d82f3b96af542e92002c2d8108f5568bd0f51cf4b175dfb3ddd3129b",
+        "slot": 0
+      },
+      "word": "salin"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "TLFi gives salin plus -ité. The exact salt-concentration noun therefore belongs to the earlier -in adjectival branch; -ité is later.",
+      "development_only": true,
+      "documented_first_component": "-in",
+      "documented_model": "stage643:model:sal:fr:native-suffix:quality:-in",
+      "family": "et11:family:sal",
+      "frequency_F": null,
+      "gloss": "salinity, saltiness",
+      "language": "fr",
+      "lexeme": "et11:lexeme:10141",
+      "old_model": "et11:model:5b02b701402980cffae6584ba91260e94ed86eb894ff298fe599fabb5f5c60a9",
+      "role": "member",
+      "scope": "et11:membership:10141",
+      "sense": "et11:sense:10141",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": {
+          "hash": "0e1c683b0c6952235ad0300280946fdf81e7bb3ddf432cda825522561dfed834",
+          "head": "sal",
+          "node": "n42285"
+        },
+        "editorial_witnesses": [
+          "https://www.cnrtl.fr/etymologie/salinit%C3%A9",
+          "https://usito.usherbrooke.ca/d%C3%A9finitions/salin"
+        ],
+        "historical_search_locators": [],
+        "line": 261181,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "publisher": "https://www.cnrtl.fr/etymologie/salinit%C3%A9",
+        "raw_sha256": "5317653c1fb7a7f025523ff191c44e097fedbb0ebedc9509f8c28c9a9a0f0b12",
+        "slot": 0
+      },
+      "word": "salinité"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "TLFi confirms the exact meaning/indication sense and Latin signum plus facere before French borrowing. The older legal notification sense is not added to the packet.",
+      "development_only": true,
+      "documented_first_component": "-fic-:lexical_compound",
+      "documented_model": "stage643:model:sign:fr:latin-pivot:significo",
+      "family": "et11:family:sign",
+      "frequency_F": null,
+      "gloss": "to signify, mean",
+      "language": "fr",
+      "lexeme": "et11:lexeme:10658",
+      "old_model": "et11:model:d0a87cd812baca9084b9fae3e7686c0e0ada267ab9a947ded665d0873f88bc1b",
+      "role": "representative",
+      "scope": "et11:membership:10658",
+      "sense": "et11:sense:10658",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": {
+          "hash": "3560966bbf8cc08124297868e4e882922494714d104eb4dad8886db777bb2e12",
+          "head": "signĭfĭco",
+          "node": "n44223"
+        },
+        "editorial_witnesses": [
+          "https://www.cnrtl.fr/etymologie/signifier"
+        ],
+        "historical_search_locators": [
+          [
+            "frm",
+            "signifier"
+          ],
+          [
+            "fro",
+            "senefier"
+          ],
+          [
+            "la",
+            "significō"
+          ]
+        ],
+        "line": 9668,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "publisher": "https://www.cnrtl.fr/etymologie/signifier",
+        "raw_sha256": "7f88849f51446fd3d3190e1aa410074acc6dff96cc90c2026edaa01e16c296aa",
+        "slot": 0
+      },
+      "word": "signifier"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "TLFi links the legal noun through Late Latin contractus to contrahere. Classical con-traho already combines the joint-direction prefix with trahere; the legal French noun ending is later.",
+      "development_only": true,
+      "documented_first_component": "con-",
+      "documented_model": "stage643:model:trah:fr:prefix:together:con",
+      "family": "et11:family:trah",
+      "frequency_F": null,
+      "gloss": "contract",
+      "language": "fr",
+      "lexeme": "et11:lexeme:12172",
+      "old_model": "et11:model:fb5a4af2809428d2525c3dc1e4ed376557720942fc2a649a00755316b46dea2d",
+      "role": "representative",
+      "scope": "et11:membership:12172",
+      "sense": "et11:sense:12172",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": {
+          "hash": "2d3a5efa9ba3d8bb8bc4bc017ae91a1f4fc5d0ec9b8c207be9b797fcaa565e02",
+          "head": "con-trăho",
+          "node": "n10877"
+        },
+        "editorial_witnesses": [
+          "https://www.cnrtl.fr/etymologie/contrat",
+          "https://www.cnrtl.fr/etymologie/contracter"
+        ],
+        "historical_search_locators": [
+          [
+            "fro",
+            "contract"
+          ],
+          [
+            "la",
+            "contractus"
+          ]
+        ],
+        "line": 23262,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "publisher": "https://www.cnrtl.fr/etymologie/contrat",
+        "raw_sha256": "af87a9abd25f0329aae831ce97839fb0f2f753151488389a8b8a9a1d111760e3",
+        "slot": 0
+      },
+      "word": "contrat"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The Academy identifies the learned adjective as a derivative of legal Latin contractus; TLFi confirms the earlier con-trahere branch. This does not classify the substantivised employment sense.",
+      "development_only": true,
+      "documented_first_component": "con-",
+      "documented_model": "stage643:model:trah:fr:prefix:together:con",
+      "family": "et11:family:trah",
+      "frequency_F": null,
+      "gloss": "contractual",
+      "language": "fr",
+      "lexeme": "et11:lexeme:12181",
+      "old_model": "et11:model:fb5a4af2809428d2525c3dc1e4ed376557720942fc2a649a00755316b46dea2d",
+      "role": "member",
+      "scope": "et11:membership:12181",
+      "sense": "et11:sense:12181",
+      "source": {
+        "Latin_edition": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls",
+        "Latin_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+        "earlier": {
+          "hash": "2d3a5efa9ba3d8bb8bc4bc017ae91a1f4fc5d0ec9b8c207be9b797fcaa565e02",
+          "head": "con-trăho",
+          "node": "n10877"
+        },
+        "editorial_witnesses": [
+          "https://www.dictionnaire-academie.fr/article/A9C3872",
+          "https://www.cnrtl.fr/etymologie/contrat"
+        ],
+        "historical_search_locators": [],
+        "line": 239400,
+        "native_edition_sha256": "224fce45865bad43c4f43f11d0f6fc84e044ffda8407c549609639cfc7d38cc7",
+        "publisher": "https://www.dictionnaire-academie.fr/article/A9C3872",
+        "raw_sha256": "233fafdecbdf4af340d1005d05e6be8cb4456c7d34091b5ba71bd8d5125a6b2e",
+        "slot": 0
+      },
+      "word": "contractuel"
+    }
+  ],
+  "route_batch_sha256": "481a7c9a017294233b3b4358902c59b45b3ca34b89c5d56bfea50c0e8bee6c11"
+}
