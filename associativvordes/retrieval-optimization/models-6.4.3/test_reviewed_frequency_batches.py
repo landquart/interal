@@ -27,13 +27,13 @@ class ReviewedFrequencyBatchTests(unittest.TestCase):
                 load_frequency_batches([p],self.bindings,set())
 
     def test_multiple_independently_pinned_corpus_lanes(self):
-        extra=[self.packet.with_name(n) for n in ("stage643-admirador-pos-floor.json","stage643-short-latin-en-it-floors.json","stage643-latin04-corpes-floors.json","stage643-altercation-floor.json","stage643-sensoriel-lexique-floor.json","stage643-parvenu-bnc-floor.json")]
+        extra=[self.packet.with_name(n) for n in ("stage643-admirador-pos-floor.json","stage643-short-latin-en-it-floors.json","stage643-latin04-corpes-floors.json","stage643-altercation-floor.json","stage643-sensoriel-lexique-floor.json","stage643-parvenu-bnc-floor.json","stage643-context-guarded-bnc-floors.json")]
         bindings=copy.deepcopy(self.bindings)
         for p in extra:
             for q in json.loads(p.read_text())["rows"]:
                 bindings[q["scope"]]={**q,"documented_model":q["model"],"documented_first_component":q["first_component"],
                     "spelling_upper_F":q["F"][1],"development_only":True}
-        self.assertEqual(len(bindings),14)
+        self.assertEqual(len(bindings),16)
         out=load_frequency_batches([self.packet,*extra],bindings,set())
         self.assertEqual(out.keys(),bindings.keys())
         self.assertEqual(out,load_frequency_batches([*extra,self.packet],bindings,set()))
@@ -72,3 +72,14 @@ class ReviewedFrequencyBatchTests(unittest.TestCase):
         row["original_loci"][0][3]="parvenus"
         with self.assertRaisesRegex(ValueError,"BNC literal token or tag drift"):
             provenance(row,"bnc_literal","noun")
+
+    def test_bnc_context_rejects_repeated_token_and_rounding_up(self):
+        from load_stage643_reviewed_frequency_batches import provenance
+        row=json.loads(self.packet.with_name("stage643-context-guarded-bnc-floors.json").read_text())["rows"][0]
+        self.assertEqual(provenance(row,"bnc_context","noun"),(0.031316,1/3))
+        q={**row,"typed_corpus_ipm":"0.031317"}
+        with self.assertRaisesRegex(ValueError,"BNC context evidence drift"):
+            provenance(q,"bnc_context","noun")
+        q={**row,"original_loci":[row["original_loci"][0]]*3}
+        with self.assertRaisesRegex(ValueError,"BNC context evidence drift"):
+            provenance(q,"bnc_context","noun")

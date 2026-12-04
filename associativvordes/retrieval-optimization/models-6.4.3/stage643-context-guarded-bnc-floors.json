@@ -1,0 +1,191 @@
+{
+  "applied_to_experimental_registry": false,
+  "census_sha256": "df1e2adb187009740a6e75d26dac5c40390070a1b245cf8fa490bf438364a2f1",
+  "global_representative_certified": false,
+  "guard_sha256": "e88f212e3810eb06faa7ecec603e543ccadb358565cda40825ea15e9e540665f",
+  "linked_sha256": "adde3ef7285a97af3856d31d568ecf8ff377345ca3d5066ffed3e302a5698d46",
+  "model_packet_pins": {
+    "stage643-short-romance-reviewed-models-01.json": "2b12187be0e2b34dee56003011ba8d622504e102e4d55fb3686b4d3e9d1b6415"
+  },
+  "normalizer": 95796123,
+  "normative_weight": 0.3333333333333333,
+  "production_changed": false,
+  "rows": [
+    {
+      "F": [
+        0.1801008168664257,
+        18.909422082726103
+      ],
+      "approved_raw_wordform_contributors": [
+        [
+          "provenance",
+          212,
+          "2.213033"
+        ],
+        [
+          "provenances",
+          12,
+          "0.125266"
+        ]
+      ],
+      "archived_reading_guarded_lower_bound_not_frequency": true,
+      "exact_context_guarded_tokens": 3,
+      "family": "et11:family:ven",
+      "first_component": "pro-",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "en",
+      "lexeme": "et11:lexeme:1007",
+      "model": "stage643:model:ven:en:prefix:forward:pro",
+      "original_loci": [
+        {
+          "byte_offset": 958408,
+          "context_sha256": "dacfb2097aec0f8eb677e52d4f96e7a986641bc68dd61c89ccc5f2a66a593ae6",
+          "document": "download/Texts/H/H7/H7K.xml",
+          "exact_legacy_xml_count_in_doc": 1,
+          "literal_form": "provenance",
+          "manual_reason": "geographical direction of sediment origin",
+          "pos": "SUBST",
+          "source_wordform_line": 9133407
+        },
+        {
+          "byte_offset": 57534,
+          "context_sha256": "d23fea10b67c7c880188668a4497726755b7c257d83e617f6a78288956052ac1",
+          "document": "download/Texts/B/BM/BMK.xml",
+          "exact_legacy_xml_count_in_doc": 2,
+          "literal_form": "provenance",
+          "manual_reason": "origin of raw materials distinguished from subsequent manufacturing",
+          "pos": "SUBST",
+          "source_wordform_line": 9133477
+        },
+        {
+          "byte_offset": 239286,
+          "context_sha256": "3e931c6a747ca5066e15f0c5b8617118d94a1ad481b134a48f5fa1dfaec2b86c",
+          "document": "download/Texts/F/FR/FRG.xml",
+          "exact_legacy_xml_count_in_doc": 1,
+          "literal_form": "provenance",
+          "manual_reason": "geographical origin of fieldworker",
+          "pos": "SUBST",
+          "source_wordform_line": 9133422
+        }
+      ],
+      "scope": "et11:membership:1007",
+      "sense": "et11:sense:1007",
+      "source": "en/bnc-clean2.lemmatized_spacy_ipm6.json",
+      "source_sha256": "2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f",
+      "typed_corpus_ipm": "0.031316",
+      "word": "provenance",
+      "working_only": true
+    },
+    {
+      "F": [
+        0.3548193255720315,
+        26.65694807312536
+      ],
+      "approved_raw_wordform_contributors": [
+        [
+          "revoke",
+          123,
+          "1.283977"
+        ],
+        [
+          "revoked",
+          173,
+          "1.805919"
+        ],
+        [
+          "revokes",
+          11,
+          "0.114827"
+        ],
+        [
+          "revoking",
+          38,
+          "0.396676"
+        ]
+      ],
+      "archived_reading_guarded_lower_bound_not_frequency": true,
+      "exact_context_guarded_tokens": 6,
+      "family": "et11:family:voc",
+      "first_component": "re-",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "en",
+      "lexeme": "et11:lexeme:12677",
+      "model": "stage643:model:voc:en:prefix:back:re",
+      "original_loci": [
+        {
+          "byte_offset": 1576929,
+          "context_sha256": "2c06bc2256635528c6aa13a995fadee774f03f25a008eac13962b6982d10e422",
+          "document": "download/Texts/H/HL/HL7.xml",
+          "exact_legacy_xml_count_in_doc": 2,
+          "literal_form": "revoked",
+          "manual_reason": "withdraw publicly conferred powers",
+          "pos": "VERB",
+          "source_wordform_line": 9872208
+        },
+        {
+          "byte_offset": 3566964,
+          "context_sha256": "c7afebe48f7bf0a96408b27ec1adeaba02fd2e1408131e6f48e4041fb04493ab",
+          "document": "download/Texts/H/HL/HL7.xml",
+          "exact_legacy_xml_count_in_doc": 2,
+          "literal_form": "revoked",
+          "manual_reason": "cancel appointments",
+          "pos": "VERB",
+          "source_wordform_line": 9872208
+        },
+        {
+          "byte_offset": 1786609,
+          "context_sha256": "b78abacfdc575535081b8efa3de20eb1d209278ba9b2d7224eee8bfb3f393c62",
+          "document": "download/Texts/H/HL/HL7.xml",
+          "exact_legacy_xml_count_in_doc": 1,
+          "literal_form": "revoke",
+          "manual_reason": "reverse official decision",
+          "pos": "VERB",
+          "source_wordform_line": 9872060
+        },
+        {
+          "byte_offset": 573411,
+          "context_sha256": "3563255f53086edc2680e9e56e390eda6123fb84d0e34567b789d8d1566c42b9",
+          "document": "download/Texts/J/J3/J35.xml",
+          "exact_legacy_xml_count_in_doc": 1,
+          "literal_form": "revoked",
+          "manual_reason": "invalidate export permits",
+          "pos": "VERB",
+          "source_wordform_line": 9872140
+        },
+        {
+          "byte_offset": 25181,
+          "context_sha256": "3b67ab96b67b93acc4ce22e207a5c2730f9e3cac424a49390e42984c2909b693",
+          "document": "download/Texts/A/AL/ALU.xml",
+          "exact_legacy_xml_count_in_doc": 1,
+          "literal_form": "revoke",
+          "manual_reason": "reverse official decision",
+          "pos": "VERB",
+          "source_wordform_line": 9872074
+        },
+        {
+          "byte_offset": 933873,
+          "context_sha256": "f46e38cacc4f3754a9ccb2bca0e432f3d71156c40f0302f8470077f6890c18c8",
+          "document": "download/Texts/K/K9/K92.xml",
+          "exact_legacy_xml_count_in_doc": 1,
+          "literal_form": "revoke",
+          "manual_reason": "invalidate banking licence",
+          "pos": "VERB",
+          "source_wordform_line": 9872084
+        }
+      ],
+      "scope": "et11:membership:12677",
+      "sense": "et11:sense:12677",
+      "source": "en/bnc-clean2.lemmatized_spacy_ipm6.json",
+      "source_sha256": "2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f",
+      "typed_corpus_ipm": "0.062633",
+      "word": "revoke",
+      "working_only": true
+    }
+  ],
+  "source_pins": {
+    "lookup": "8b5c845960584fdf72291e4f70f0a5e4401568492f4e090c013eec00d67bda05",
+    "raw": "5d6e12ca8cb5c298cc2c9fcb20348a3b626b65c3e7f20f5b45d2fb74a40de28e",
+    "xml": "5e803cc76ac2cf89260688ec93f60c6a0389ea08a5aea427057acad0c30901f5"
+  },
+  "source_url": "https://hdl.handle.net/20.500.14106/2554"
+}

@@ -12,6 +12,9 @@ LEXIQUE_PIN="637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b"
 BNC="en/bnc-clean2.lemmatized_spacy_ipm6.json"
 BNC_PIN="2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f"
 APPROVED = {
+ "5d545c50a797a38ede536b1d4172d7ba304f6d1a57bd9c667ac6f82f7575ede5": (
+   "bnc_context", {"2b12187be0e2b34dee56003011ba8d622504e102e4d55fb3686b4d3e9d1b6415"},
+   {"et11:membership:1007":"noun","et11:membership:12677":"verb"}),
  "7e28e5f9f4b592cb7f4f6705b7a929071aa1b1cfc0693e925ff62f209b050b07": (
    "bnc_literal", {"2b12187be0e2b34dee56003011ba8d622504e102e4d55fb3686b4d3e9d1b6415"},
    {"et11:membership:1005":"noun"}),
@@ -72,6 +75,22 @@ def provenance(q, lane, pos):
             or q["exact_raw_bnc_spelling_tokens"]<=0 or (Decimal(loc[0])*1_000_000/95796123).quantize(Decimal(".000001"),rounding=ROUND_HALF_UP)!=ipm):
             raise ValueError("reviewed BNC literal token or tag drift")
         return float(ipm),1/3
+    if lane=="bnc_context":
+        from collections import Counter
+        from decimal import Decimal, ROUND_DOWN
+        ac=q["original_loci"]
+        n=q["exact_context_guarded_tokens"]
+        want_pos={"noun":"SUBST","verb":"VERB"}[pos]
+        raw_counts={w:c for w,c,_ in q["approved_raw_wordform_contributors"]}
+        ipm=Decimal(q["typed_corpus_ipm"])
+        if (q["language"]!="en" or (q["source"],q["source_sha256"])!=(BNC,BNC_PIN)
+            or not q["archived_reading_guarded_lower_bound_not_frequency"]
+            or not 0<n==len(ac)==len({(a["document"],a["byte_offset"]) for a in ac})
+            or any(a["pos"]!=want_pos or a["source_wordform_line"]<1 or a["byte_offset"]<0 or not a["manual_reason"] for a in ac)
+            or not Counter(a["literal_form"] for a in ac)<=Counter(raw_counts)
+            or ipm!=(Decimal(n)*1_000_000/95796123).quantize(Decimal(".000001"),rounding=ROUND_DOWN)):
+            raise ValueError("reviewed BNC context evidence drift")
+        return float(ipm),1/3
     language=q["language"]
     web=WEB.get(language)
     heads=q["lexical_head_review"]
@@ -92,10 +111,12 @@ def load_frequency_batches(paths, formation_bindings, already_bound):
         if lock is None:raise ValueError("reviewed frequency packet not checksum-approved")
         lane,pins,lock=lock
         p=json.loads(raw)
-        proved_pins=set(p["model_packet_pins"].values()) if lane in {"corpes","lexique","bnc_literal"} else {p["model_packet_sha256"]}
+        proved_pins=set(p["model_packet_pins"].values()) if lane in {"corpes","lexique","bnc_literal","bnc_context"} else {p["model_packet_sha256"]}
         if lane=="lexique" and (p["original_sha256"]!=LEXIQUE_PIN or not p["raw_original_replayed"]):raise ValueError("reviewed Lexique source lock drift")
         if lane=="bnc_literal" and (p["normalizer"]!=95796123 or not p["checked_source_token_counts_only"]):
             raise ValueError("reviewed BNC locked normalizer drift")
+        if lane=="bnc_context" and (p["normalizer"]!=95796123 or p["guard_sha256"]!="e88f212e3810eb06faa7ecec603e543ccadb358565cda40825ea15e9e540665f"):
+            raise ValueError("reviewed BNC context receipt drift")
         if lane=="unigram" and p["source_lock_sha256"]!=WEB_LOCK:raise ValueError("reviewed unigram source lock drift")
         if any(p[k] for k in ("production_changed","global_representative_certified","applied_to_experimental_registry")) or proved_pins!=pins:
             raise ValueError("reviewed frequency authority or model packet drift")
