@@ -1,0 +1,278 @@
+{
+  "schema": "stage643-historical-cache-reuse/1",
+  "date": "2026-12-04",
+  "base_sha": "105547ecdcb2106d0b53d4431d5d358942d21cbf",
+  "archive_group_sha256": "9b2beec238d3e23e129943882346f836c3d8f39549a0fac72c7a66816ea066be",
+  "baseline_artifacts": {
+    "post_wave10": 15825031313,
+    "narrow_baseline": 15874144317,
+    "etymdb_context": 15535409950
+  },
+  "archive_groups": 4362,
+  "formation_pending_groups": 2264,
+  "formation_pending_scopes": 3859,
+  "graph": {
+    "exact_recipient_scopes": 382,
+    "edges": 691,
+    "unique_routes": 651,
+    "potential_duplicate_requests": 40,
+    "cross_language_routes": 23,
+    "groups_with_complete_hypothesis_routes": 125
+  },
+  "all_explicit_routes": {
+    "recipient_scopes": 1322,
+    "edges": 2046,
+    "distinct_language_heading_pairs": 1620,
+    "distinct_cached_edition_queries": 391,
+    "cache_served_edges": 649,
+    "cache_served_scopes": 566,
+    "cache_served_groups": 486,
+    "unique_source_record_scopes": 303,
+    "query_results": {
+      "unique": 171,
+      "ambiguous": 50,
+      "negative": 170
+    },
+    "source_entries": 277,
+    "not_in_available_LS_MED_cache_routes": 1164
+  },
+  "priorities": {
+    "reported_comparisons": 35,
+    "explicit_comparisons": 27,
+    "explicit_competitors": 20,
+    "formation_already_documented_scopes": [
+      "12200",
+      "9746",
+      "4966",
+      "686",
+      "10078",
+      "2733",
+      "4477"
+    ],
+    "comparisons_for_these": 14,
+    "formation_pending_scopes": [
+      "957",
+      "9578",
+      "10087",
+      "11461",
+      "2561",
+      "6729",
+      "966",
+      "3577",
+      "4003",
+      "1083",
+      "12340",
+      "12752",
+      "3317"
+    ],
+    "aggregate_only_comparisons": 8
+  },
+  "etymdb_context": {
+    "database_sha256": "609e59fcca89c6b43e6202fa830802ddc4be2066e8e7a65d2719d7aa6e9e9dcf",
+    "values_scanned": 56223,
+    "relations_scanned": 48310,
+    "matched_historical_routes": 271,
+    "matched_historical_scopes": 308,
+    "matched_native_scopes": 389,
+    "explicit_recipient_donor_relations": 114,
+    "explicit_relations_with_literal_recipient_slot": 29,
+    "retained_directed_relations": 565,
+    "retained_non_directional_comparisons": 70,
+    "additional_historical_scopes_beyond_LS_MED_cache": 154
+  },
+  "scope_union_any_cache_or_context": 926,
+  "scope_union_unique_LS_MED_or_etymdb_historical_heading": 532,
+  "output_uncompressed_sha256": {
+    "historical_evidence": "293a2668266bbb60eccdb9b68183f1a57fb7ebcab4a020ed7c3b43a1242e4c34",
+    "historical_facts_and_links": "f087afa214365a331b7882edc9db2a132844a67d5ffdb13c89c3c7a21cc7d66b",
+    "etymdb_context_evidence": "785319a3c1a6c8433ae2fc938c6d3766fed47ab3c5acdf34a43e67c8d8b7e1fe"
+  },
+  "reviewed_historical_facts": [
+    {
+      "family": "alter",
+      "scope": "et11:membership:1716",
+      "word": "alternative",
+      "owner": "en",
+      "historical_path": [
+        [
+          "alterno",
+          "alternus",
+          "n2027",
+          "e6c3686155831b36641b10ace0aa304e822ad05f79d83e35555305fd31dc8893"
+        ],
+        [
+          "alternus",
+          "alter",
+          "n2028",
+          "a305be9fc312451d6eaa0842e717f149be51a91c35d01e5a67b3661b1bb5ac96"
+        ]
+      ],
+      "previous_seed": "et11:membership:1740",
+      "references": [
+        "https://www.etymonline.com/word/alternative",
+        "https://www.dictionnaire-academie.fr/article/A9A1317"
+      ],
+      "remaining": "Confirm the recipient noun's specific historical transmission, including medieval alternativus; do not infer model from shared ancestor alone."
+    },
+    {
+      "family": "flu",
+      "scope": "et11:membership:4371",
+      "word": "fluido",
+      "owner": "es",
+      "stream": 4,
+      "historical_path": [
+        [
+          "fluidus",
+          "fluo",
+          "n18439",
+          "c90b4a1a32251aa609698f5ffd697d07dc970cfe75bd22f4f980494be41eb1e2"
+        ]
+      ],
+      "previous_seed": "et11:membership:4382",
+      "references": [
+        "https://dle.rae.es/fluido",
+        "https://www.treccani.it/vocabolario/fluido/"
+      ],
+      "source_reading": "DLE 24th ed. sense 1a adjective and masculine noun, physical substance in liquid or gaseous state; separate senses 4 and 5.",
+      "remaining": "Bind the actual archived noun reading to DLE sense and then independently authorize the national model."
+    },
+    {
+      "family": "lumin",
+      "scope": "et11:membership:6729",
+      "word": "lumineux",
+      "owner": "fr",
+      "stream": 3,
+      "related_pending_scopes": [
+        "et11:membership:6735",
+        "et11:membership:6749"
+      ],
+      "historical_entry": {
+        "head": "luminosus",
+        "entry": "n27198",
+        "sha256": "038ec90e0336c27782032d935ccb053057cfd09f60aeb0ff0a1f9abeed48ffb9"
+      },
+      "historical_chain": "lumen > luminosus; French lumineux and Italian luminoso independently recorded as borrowings. French luminosité transmission still to verify.",
+      "references": [
+        "https://www.cnrtl.fr/definition/lumineux",
+        "https://www.treccani.it/vocabolario/luminoso/"
+      ],
+      "remaining": "Verify each exact archived sense separately."
+    },
+    {
+      "family": "rup",
+      "scope": "et11:membership:10087",
+      "word": "éruption",
+      "owner": "fr",
+      "stream": 3,
+      "etymdb": {
+        "recipient_id": "922577",
+        "donor_id": "202307",
+        "relation_line": 117918,
+        "relation_sha256": "e836cd830c7ccc42d0da86e9ed0e07f72d2b879c6630c2b9fade6f765e908f33",
+        "source_label": "inh"
+      },
+      "historical_chain": "rumpo > e-rumpo > eruptio > éruption; TLFi describes the French borrowing, unlike EtymDB's inh label.",
+      "references": [
+        "https://www.cnrtl.fr/etymologie/%C3%A9ruption",
+        "https://www.alatius.com/ls/index.php?l=eruptio",
+        "https://www.alatius.com/ls/index.php?l=erumpitur"
+      ],
+      "remaining": "Resolve source relation-label conflict in favor of documentary evidence and map precise archived reading."
+    },
+    {
+      "family": "aper",
+      "scopes": [
+        "et11:membership:957",
+        "et11:membership:966"
+      ],
+      "owners": [
+        "en",
+        "fr"
+      ],
+      "stream_fr": 3,
+      "words": [
+        "aperitif",
+        "apéritif"
+      ],
+      "historical_chain": "aperire > Late Latin apertivus / medieval aperitivus > French apéritif > English aperitif. TLFi distinguishes medical and appetite-stimulating senses and adjective/noun.",
+      "references": [
+        "https://www.cnrtl.fr/etymologie/ap%C3%A9ritif",
+        "https://www.oxfordlearnersdictionaries.com/definition/english/aperitif"
+      ],
+      "remaining": "Check archived senses and earliest suffix interpretation; do not merge with apertura solely by shared verb."
+    },
+    {
+      "family": "pugn",
+      "scope": "et11:membership:9578",
+      "word": "repugnar",
+      "owner": "es",
+      "stream": 4,
+      "historical_chain": "pugno > re-pugno > Spanish repugnar",
+      "references": [
+        "https://dle.rae.es/repugnar",
+        "https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Alat.ls.perseus-eng2-n41266/"
+      ],
+      "remaining": "DLE records different modern and obsolete readings; align archived gloss before binding."
+    },
+    {
+      "family": "cert",
+      "scope": "et11:membership:2561",
+      "word": "certifié",
+      "owner": "fr",
+      "stream": 3,
+      "historical_chain": "certus + -ficare > certificare > certifier; TLFi records distinct adjectival certificate-holding and certified-copy readings.",
+      "references": [
+        "https://www.cnrtl.fr/etymologie/certifier"
+      ],
+      "remaining": "Resolve reading and whether later formation applies to exact recipient."
+    },
+    {
+      "family": "dent",
+      "scope": "et11:membership:3577",
+      "word": "dentina",
+      "owner": "it",
+      "stream": 4,
+      "historical_chain": "dente > dentina, independently documented local derivative, not inferred from Latin dentio.",
+      "references": [
+        "https://www.treccani.it/vocabolario/dentina/"
+      ],
+      "remaining": "Bind archived anatomical reading and first formative."
+    },
+    {
+      "family": "exist",
+      "scope": "et11:membership:4003",
+      "word": "esistenziale",
+      "owner": "it",
+      "stream": 4,
+      "related_pending_scope": "et11:membership:3989",
+      "historical_chain": "Late Latin exsistentialis > Italian esistenziale",
+      "references": [
+        "https://www.treccani.it/vocabolario/esistenziale/"
+      ],
+      "remaining": "Exact historical derivation of exsistentialis must be evidenced; classical Lewis & Short exact-heading cache is negative."
+    }
+  ],
+  "national_model_ownership": {
+    "fr": "stream 3",
+    "es": "stream 4",
+    "it": "stream 4",
+    "en": "English stream",
+    "de": "German stream",
+    "ru": "Russian stream"
+  },
+  "tests": {
+    "targeted_existing_tests": 236,
+    "passed": 236,
+    "source_hashes_checked": true
+  },
+  "limitations": [
+    "Full frozen raw Latin and national dictionary corpora and the baseline stage6.4.3 SQLite catalog were unavailable in this run. The EtymDB context is a restricted prior experimental source subset, not the entire EtymDB corpus.",
+    "The 8 aggregate-only wave10 comparisons cannot be individually recovered from the wave10 priorities file; no updated global ranking asserted.",
+    "The complete locally generated evidence payloads are not embedded in this remote manifest.",
+    "No model, membership, frequency or representative status has been modified."
+  ],
+  "new_model_decisions": 0,
+  "new_memberships": 0,
+  "production_changed": false,
+  "complete": false
+}
