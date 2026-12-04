@@ -1,0 +1,874 @@
+{
+  "schema": "stage642-intake-v6-v7-checkpoint/1",
+  "previous_commit": "74aff93247f89b68bae621fd5c8a1209f657d015",
+  "description": "Receipt and scope-level source-locator index for an externally delivered exact replay packet; not the complete delta or SQLite database. Protected-split records are intentionally absent.",
+  "prior_active": 2000,
+  "active": 2025,
+  "new_memberships": 25,
+  "prior_intake_held": 53,
+  "resolved_pairs": 32,
+  "remaining_pairs": 21,
+  "boundary_held": 4,
+  "base_sha256": "3881c7942966f90615f628b5417b5cf0a948bb21ac6aa5e0a24e7982a464165f",
+  "v6_sha256": "6afe14e75655b75c7b9e46c94a21d46dffd7c8f289fc935a38efda823d9780c7",
+  "output_sqlite_sha256": "293c42781a649ad84c0dc37696f1b20fe8a24ad047a5f9ba9e8d99be9d96f165",
+  "byte_identical_replay": true,
+  "quick_check": "ok",
+  "foreign_key_check": "ok",
+  "prior_payloads_preserved": true,
+  "normative_unchanged": true,
+  "protected_data_included": false,
+  "production": false,
+  "complete": false,
+  "artifacts": {
+    "sqlite": {
+      "filename": "Interal_642_intake_v7_SQLite_20261204.zip",
+      "sha256": "953a544c3de0b43dcf51895cdd2322e76a2df741023f1ca2d7eeb0c82ae52d4b"
+    },
+    "evidence": {
+      "filename": "Interal_642_intake_v7_evidence_20261204.zip",
+      "sha256": "ca7da18a043a9249bf95a214330bb9491a456cc0d29587c76c6e55e17162042f"
+    },
+    "v6_delta_sha256": "2826a7fbac56ed5fbbfcdfbc5eb92028656828b1d40cf99b4bc7048d51acdc26",
+    "v7_delta_sha256": "1cec179e095f68e65670bda4c55dee67aa570e1d2f0f4a444335ab34e9120ab3"
+  },
+  "rows": [
+    {
+      "phase": 6,
+      "query": "et11:element:ag",
+      "language": "es",
+      "word": "reactivo",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:1620",
+      "evidence_id": "s642:intake-v6-evidence:4e1ea9a4ced818436d993e8561e11334ced2bc81070653e38266b801ea1a064f",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          60157,
+          "7fdf11965677cce4ef45855bd711e762c13d523ea76ee1509da915e8bbc501dc",
+          0
+        ]
+      ],
+      "national_correspondence": "act",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:cert",
+      "language": "es",
+      "word": "cierto",
+      "disposition": "linked_base_documentary_reading",
+      "membership_id": null,
+      "evidence_id": "s642:intake-v6-evidence:118ea1a3064672330a229c3b183954c86a4ec6e92063e7273558021620ef04c7",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          90207,
+          "631ead6d55eb938b061d48a9db2aebf6e2edaa2fb28e1d80be823ffaa1c46283",
+          0
+        ],
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          90207,
+          "631ead6d55eb938b061d48a9db2aebf6e2edaa2fb28e1d80be823ffaa1c46283",
+          5
+        ]
+      ],
+      "national_correspondence": "ciert",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:cogn",
+      "language": "es",
+      "word": "conocimiento",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:2880",
+      "evidence_id": "s642:intake-v6-evidence:eaf9d0c0078b4cc95de92979e7c1842d3c01494e241e9bf812e6a0f26bfa093a",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          7816,
+          "37e844e6bdac3670f1cb791efdc93f8c6691c024aa4ef7ec31686f01e5bd59f6",
+          0
+        ],
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          7816,
+          "37e844e6bdac3670f1cb791efdc93f8c6691c024aa4ef7ec31686f01e5bd59f6",
+          2
+        ]
+      ],
+      "national_correspondence": "conoc",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:curr",
+      "language": "de",
+      "word": "Kurswechsel",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:3276",
+      "evidence_id": "s642:intake-v6-evidence:1ebab116524a9c1488eebb88f79d27ad1beea6971b95fe5ea63daa57fc9759d5",
+      "source_loci": [
+        [
+          "de",
+          "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+          204946,
+          "63d49aece090a86b87478dc6db2fb680e15be1fc3908b3690816530085bdff9e",
+          0
+        ]
+      ],
+      "national_correspondence": "Kurs",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:fac",
+      "language": "de",
+      "word": "effektiv",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:1220",
+      "evidence_id": "s642:intake-v6-evidence:8a287b17089971b45f95c59f99aba222894d8426a8889a39cc865c7188db1434",
+      "source_loci": [
+        [
+          "de",
+          "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+          57921,
+          "10b902f405c50f25223d975b7d13b5706e01fb3ade8495fa79dd383f0652f4e1",
+          0
+        ]
+      ],
+      "national_correspondence": "fekt",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:fac",
+      "language": "es",
+      "word": "certificación",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:1316",
+      "evidence_id": "s642:intake-v6-evidence:8a329fd179427144b7b4375dd903b2f9f355cf74a5b8555ef48e9f8ad3beb08e",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          881265,
+          "4bd5d96f99145f8696b778dccf6fd9a49dade52d3ea7dfa366266a757df7e368",
+          0
+        ]
+      ],
+      "national_correspondence": "fic",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:fac",
+      "language": "es",
+      "word": "verificador",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:1332",
+      "evidence_id": "s642:intake-v6-evidence:5515bc5a21ff6706a025a9246bafa7e0820a1f5f016ae670721e496ae89cb7d8",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          959240,
+          "922cb0a2a76de88de0de6a33547d41bc5efdc0d0c31789ad4c1d7b2262fe283f",
+          0
+        ]
+      ],
+      "national_correspondence": "fic",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:fund",
+      "language": "es",
+      "word": "fundamentalista",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:4631",
+      "evidence_id": "s642:intake-v6-evidence:df12d8eac000e25c2f50f4b6e17d55efaec049652b8bbc4b920c85bd2638202f",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          979929,
+          "5843b4872f25da969802e901cb45ce2d54afff584f6e17bef92943cd306c5f90",
+          1
+        ]
+      ],
+      "national_correspondence": "fund",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:grad",
+      "language": "es",
+      "word": "progresivo",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:4989",
+      "evidence_id": "s642:intake-v6-evidence:3c15dc033ebfb338041129d1646c41e82d8316f65d82a06317384bddad027ba6",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          886589,
+          "b778135f799be73d4b7a1ddd5012a28ad7d943b7612f75e8f7d053b782d1351c",
+          0
+        ]
+      ],
+      "national_correspondence": "gres",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:hered",
+      "language": "es",
+      "word": "heredero",
+      "disposition": "linked_base_documentary_reading",
+      "membership_id": null,
+      "evidence_id": "s642:intake-v6-evidence:887b066939508d9a58af2ee13b0b07f0c9e63d7014b0be5677a4195090af4c7f",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          143099,
+          "56d94e79807b9c5d03e6e5fe182deca27f875c369f5c1a9cded1f60287ce39fb",
+          0
+        ]
+      ],
+      "national_correspondence": "hered",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:manu",
+      "language": "es",
+      "word": "manipulación",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:84",
+      "evidence_id": "s642:intake-v6-evidence:e0f4d5db841573b5fd5b067ccf72dd0c4e23f8593332540e0508448338727f57",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          89083,
+          "693d4538a5bb77272780b583fe2a71fd82212045b6e17e31b9829ec360d84ec3",
+          0
+        ],
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          89083,
+          "693d4538a5bb77272780b583fe2a71fd82212045b6e17e31b9829ec360d84ec3",
+          1
+        ]
+      ],
+      "national_correspondence": "mani",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:mir",
+      "language": "es",
+      "word": "maravilloso",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:7484",
+      "evidence_id": "s642:intake-v6-evidence:ea4d5a5589d2923047b8aa5161cdf1a1d93eb7d67330d0bc046a8e30db95c744",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          17570,
+          "37aa6ae5f6365f3190824251e4399cd729b542fa760bcddcad87fd6596582050",
+          0
+        ],
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          17570,
+          "37aa6ae5f6365f3190824251e4399cd729b542fa760bcddcad87fd6596582050",
+          1
+        ]
+      ],
+      "national_correspondence": "marav",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:mor",
+      "language": "es",
+      "word": "amortización",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:941",
+      "evidence_id": "s642:intake-v6-evidence:e15824e8953d39d85ad931ac4e1fa66592bef3c8afc531d3d3bceddad69fb44c",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          1011278,
+          "e69cd45280e74e057eda4a9933943814a4f1a291bbc25d90b1afdf683f1f8408",
+          0
+        ]
+      ],
+      "national_correspondence": "mort",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:mov",
+      "language": "es",
+      "word": "motivación",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:787",
+      "evidence_id": "s642:intake-v6-evidence:1a6d87c56ba55ccd9ee0bc3595b2f574743548e8253f88935b3545670df0f051",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          3484,
+          "3794f445b57dac659f1dcfa8060733abb3b73b44aaadffffce557fc443e6cf44",
+          0
+        ],
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          3484,
+          "3794f445b57dac659f1dcfa8060733abb3b73b44aaadffffce557fc443e6cf44",
+          1
+        ]
+      ],
+      "national_correspondence": "mot",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:numer",
+      "language": "es",
+      "word": "número",
+      "disposition": "linked_base_documentary_reading",
+      "membership_id": null,
+      "evidence_id": "s642:intake-v6-evidence:aaaf160ea316148ad54f6f934ca76ed09c5cd8725aa9d4322ecf1197bc15746a",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          3219,
+          "81ef9f433e2bf7e9524a1250f7f5daa91de5202c026e5768a075c3413ab9c8c3",
+          0
+        ],
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          3219,
+          "81ef9f433e2bf7e9524a1250f7f5daa91de5202c026e5768a075c3413ab9c8c3",
+          1
+        ]
+      ],
+      "national_correspondence": "númer",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:pac",
+      "language": "es",
+      "word": "pacifismo",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:8568",
+      "evidence_id": "s642:intake-v6-evidence:94263ecb089dea1e1fa16dc26dfb1a734874fe8ed475edc11625781f9c313c41",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          137613,
+          "fdb2dcc63b58a2829502db2e72658d45da47912ebbe2e82aea57e7ca8d8336f6",
+          0
+        ]
+      ],
+      "national_correspondence": "pac",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:pon",
+      "language": "de",
+      "word": "oppositionell",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:9163",
+      "evidence_id": "s642:intake-v6-evidence:6e4232e9db52789945ec690509060a417a1d43bc00b0044d5e7a4f6376352ba6",
+      "source_loci": [
+        [
+          "de",
+          "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+          1259587,
+          "7b5bc02cc6180828c3043afb899a60d5b39d76967ca577306bf4f2ff23299295",
+          0
+        ]
+      ],
+      "national_correspondence": "pos",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:pon",
+      "language": "es",
+      "word": "oponente",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:9201",
+      "evidence_id": "s642:intake-v6-evidence:3fce831a94babc158640bed9520c6b212afe89090aef4ac1b243f5196a493922",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          137925,
+          "b88edb83d3e8ebe64154edfa56cde38a5682445d7678a0cc6ddf60fbeb0283e7",
+          0
+        ]
+      ],
+      "national_correspondence": "pon",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:pon",
+      "language": "es",
+      "word": "positividad",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:9199",
+      "evidence_id": "s642:intake-v6-evidence:2bbab38c8c42f03b577a20d14849e6660c36677c16516eacbd4565340581a657",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          994752,
+          "da85a28ec90f6e589029c34a9cecfcb126ed9c6c2ea6eea5453416f2a8a956b4",
+          0
+        ]
+      ],
+      "national_correspondence": "pos",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:pur",
+      "language": "es",
+      "word": "puro",
+      "disposition": "linked_base_documentary_reading",
+      "membership_id": null,
+      "evidence_id": "s642:intake-v6-evidence:e24a9ea5aed5448830400450a103a1af9a2458b2366373292c68d49a542b672a",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          27682,
+          "430548549777c49b325ba7555567bd6910662ed4b0807165a613d7ce99578f48",
+          0
+        ]
+      ],
+      "national_correspondence": "pur",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:scrib",
+      "language": "de",
+      "word": "verschreiben",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:501",
+      "evidence_id": "s642:intake-v6-evidence:c18bf982f93838c67b60b7e07f74bcad1597aa6053a677a8dc759be0e5b92598",
+      "source_loci": [
+        [
+          "de",
+          "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+          103516,
+          "3a62dd25d2bdc5794a6b2d9bf8ff0bc46d109f767fb5c63d2d4e2814dce5d003",
+          0
+        ]
+      ],
+      "national_correspondence": "schreib",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:st",
+      "language": "es",
+      "word": "estabilizar",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:11183",
+      "evidence_id": "s642:intake-v6-evidence:605a7d5f8ae32a0b58075bb7aafdbca8b72695193d30b188dbd2d4e417bcb718",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          150992,
+          "ee0961f7d0f26aa00afd630279f63f80cca9d856864c9a4fa262d7a42cdc919a",
+          0
+        ]
+      ],
+      "national_correspondence": "st",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:volu",
+      "language": "es",
+      "word": "revolucionario",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:12848",
+      "evidence_id": "s642:intake-v6-evidence:3b9941e2e602fbee1fa8a636f5ac9fad38ffa043994d70d043cc41c6e8a0ba27",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          886787,
+          "4d52ddaf68898a1ec16a8eb9a7fb0494d4f33bf90f2f56fc48c8697e04de7f93",
+          0
+        ]
+      ],
+      "national_correspondence": "volu",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:sal",
+      "language": "es",
+      "word": "salar",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:10154",
+      "evidence_id": "s642:intake-v6-evidence:456d7f5023416929b04cdd4adc0be6e17b5e43443c5dff4a40c47aa26cc714b0",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          12614,
+          "f69487348713efd22542944c81e9195cb9b0bac9a64ebbff9225dcec0fb45d22",
+          0
+        ]
+      ],
+      "national_correspondence": "sal",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:aper",
+      "language": "es",
+      "word": "abridor",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:976",
+      "evidence_id": "s642:intake-v6-evidence:3a6a495299b03069a0f8aa411fba773b48bcb7a915d9c15803f5984d235efbde",
+      "source_loci": [
+        [
+          "kaikki_en",
+          "c03a15beaac55c3e748ac7481e9514b8e7019137cdb5069c8d485b483f4706b8",
+          3,
+          "f7dd229384f5ea538b53cb905874b69b0ca2edb2a82544d602ef351fc0e027ec",
+          0
+        ]
+      ],
+      "national_correspondence": "abr",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:lumin",
+      "language": "es",
+      "word": "lumbre",
+      "disposition": "linked_base_documentary_reading",
+      "membership_id": null,
+      "evidence_id": "s642:intake-v6-evidence:4eaf5e0f976de0c9e5a6e3bf7d456122179346ecc5fc57b10806a82d9e84943b",
+      "source_loci": [
+        [
+          "kaikki_en",
+          "9c3a4e0446acf848a1c49d607eac60df9e764ee5163913202cd942129e1f2995",
+          1,
+          "ad69f783de07fc0389e1953024384e2bf14e86bde0c870a092f3eb7cf9321ecd",
+          2
+        ]
+      ],
+      "national_correspondence": "lumb",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 6,
+      "query": "et11:element:pend",
+      "language": "es",
+      "word": "pensativo",
+      "disposition": "documented_role_unresolved",
+      "membership_id": null,
+      "evidence_id": "s642:intake-v6-evidence:be6f8589bfeb901c295deef55a1bdd0e7f94ad23fb8ffe8b9d2bd97af5530b3b",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          144979,
+          "081c12a704eb92eab2e33e941761f429efb74a217df5ce3ca16e30ad8e1e33b2",
+          0
+        ]
+      ],
+      "national_correspondence": "pens",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 7,
+      "query": "et11:element:dic",
+      "language": "es",
+      "word": "judicialmente",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:3724",
+      "evidence_id": "s642:intake-v7-evidence:7f6f52befdc553c08356795a2d1d4b82c2fabdd4075ad342b856892d77a9d882",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          891768,
+          "ddf4da805e7600e45b6fefd9230ae0c2c006b802822c37b038b23c8fd6bbc6bb",
+          0
+        ]
+      ],
+      "national_correspondence": "dic",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 7,
+      "query": "et11:element:mov",
+      "language": "ru",
+      "word": "мобильность",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:809",
+      "evidence_id": "s642:intake-v7-evidence:14e6678eebcd3208469d6e12736b038712e99f8d3becab8600de18ce30cd826e",
+      "source_loci": [
+        [
+          "ru",
+          "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+          229653,
+          "3d69438b0689a3b533c8c0c8408fb24c0c7206a06f55ee7e17e3fb925e6b4899",
+          0
+        ]
+      ],
+      "national_correspondence": "моб",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 7,
+      "query": "et11:element:nasc",
+      "language": "es",
+      "word": "naturalizar",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:7977",
+      "evidence_id": "s642:intake-v7-evidence:609d175370c7f0a2b636ed92f5148506e3d17afdf086569bc25a1cb66af8c6e3",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          860547,
+          "cbc640afe0255ea02a2db614ddf357a50a4f280bb0e03b1106dd22c12352eb50",
+          2
+        ],
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          860547,
+          "cbc640afe0255ea02a2db614ddf357a50a4f280bb0e03b1106dd22c12352eb50",
+          3
+        ]
+      ],
+      "national_correspondence": "nat",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 7,
+      "query": "et11:element:merc",
+      "language": "es",
+      "word": "mercantilismo",
+      "disposition": "linked_exact_development_reading",
+      "membership_id": "et11:membership:7102",
+      "evidence_id": "s642:intake-v7-evidence:59515ca1cb93e6616fe92af8a682567b8ecf1d610737c7eeecad1f921033bcca",
+      "source_loci": [
+        [
+          "kaikki_en",
+          "1ce2074f67d016fd3e404cf07f6d13c22bc240f97a76dc41e52c96c8797c871d",
+          1,
+          "47a599d55499d42e943b339ab45f4a4daf194099e32a8415ce3441bab3bd2459",
+          0
+        ]
+      ],
+      "national_correspondence": "merc",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 7,
+      "query": "et11:element:grat",
+      "language": "es",
+      "word": "graciosísimo",
+      "disposition": "resolved_nonindependent_degree_form",
+      "membership_id": null,
+      "evidence_id": "s642:intake-v7-evidence:7d44f12cec15e4a5b7fa59d9065fc0d980301a7ce60bf88e85e0bfabe60ce049",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          1006485,
+          "ebf3c4bcbcdf4c892c24d009d1c130eba7b189aee068bc140f862323c232bfb5",
+          0
+        ]
+      ],
+      "national_correspondence": "graci",
+      "other_senses_not_certified": true
+    },
+    {
+      "phase": 7,
+      "query": "et11:element:val",
+      "language": "es",
+      "word": "valiosísimo",
+      "disposition": "resolved_nonindependent_degree_form",
+      "membership_id": null,
+      "evidence_id": "s642:intake-v7-evidence:50d3f9248d97bbf4cc42b476e55e9df3a1499e1948b0760abbff6cdff6c7258b",
+      "source_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          157654,
+          "2e7a5e8fbee63517464769a2aabba458c5eb8e8cf2dbd61d1d816dd3634eab87",
+          0
+        ]
+      ],
+      "national_correspondence": "val",
+      "other_senses_not_certified": true
+    }
+  ],
+  "remaining": [
+    [
+      "ag",
+      "es",
+      "actos",
+      "lexicalized plural and prior scope"
+    ],
+    [
+      "anim",
+      "es",
+      "alma",
+      "admissibility and scope"
+    ],
+    [
+      "aud",
+      "es",
+      "oír",
+      "admissibility and scope"
+    ],
+    [
+      "ced",
+      "es",
+      "accesorio",
+      "prior sense scope"
+    ],
+    [
+      "cre",
+      "es",
+      "criarse",
+      "prior sense scope"
+    ],
+    [
+      "cresc",
+      "de",
+      "konkretisieren",
+      "admissibility kret"
+    ],
+    [
+      "cresc",
+      "es",
+      "concretar",
+      "admissibility cret"
+    ],
+    [
+      "curr",
+      "es",
+      "recursos",
+      "lexicalized plural"
+    ],
+    [
+      "curr",
+      "ru",
+      "курсант",
+      "unassigned role"
+    ],
+    [
+      "da",
+      "ru",
+      "донорский",
+      "historical da-donare route/admissibility"
+    ],
+    [
+      "exist",
+      "es",
+      "existencias",
+      "lexicalized plural"
+    ],
+    [
+      "fac",
+      "es",
+      "efectos",
+      "lexicalized plural"
+    ],
+    [
+      "fac",
+      "es",
+      "facilidades",
+      "lexicalized plural"
+    ],
+    [
+      "ferr",
+      "es",
+      "hierro",
+      "admissibility"
+    ],
+    [
+      "inter",
+      "es",
+      "interruptor",
+      "prior sense scope"
+    ],
+    [
+      "merc",
+      "es",
+      "Mercantilismo",
+      "proper-name scope"
+    ],
+    [
+      "numer",
+      "ru",
+      "нумерационный",
+      "unassigned role"
+    ],
+    [
+      "pend",
+      "es",
+      "pensativo",
+      "unassigned role"
+    ],
+    [
+      "ren",
+      "es",
+      "riñón",
+      "admissibility"
+    ],
+    [
+      "san",
+      "es",
+      "saneamiento",
+      "unassigned role"
+    ],
+    [
+      "vac",
+      "es",
+      "vacaciones",
+      "lexical head/specialized plural"
+    ]
+  ]
+}
