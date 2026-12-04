@@ -9,9 +9,10 @@ import base64,gzip,hashlib,sys
 from pathlib import Path
 for name,pin in (
  ('stage643-historical-reuse-integrated-models.json','b6579a7fb33fdfeba2af1e1d72ab92bfd20539fd771d59d562498fb3090ccbbc'),
- ('stage643-historical-priority-integrated-models.json','1f5ba6eea1d6a13f34e4be01ebb107ad4e5092759ff308d5e1eac81fbabfe8bb')):
+ ('stage643-historical-priority-integrated-models.json','1f5ba6eea1d6a13f34e4be01ebb107ad4e5092759ff308d5e1eac81fbabfe8bb'),
+ ('stage643-historical-closeout-models.json','b72b6be36e6a0b3d298c99314c47670585750d61397859e134f813ba6cb77c50')):
     raw=gzip.decompress(base64.b64decode(Path(name+'.gz.b64.txt').read_text()))
     assert hashlib.sha256(raw).hexdigest()==pin
     (Path(sys.argv[1])/name).write_bytes(raw)
 PY
-bash replay_stage643_post_wave10.sh "$out" "$base" --reviewed-model-packet "$packetdir/stage643-historical-reuse-integrated-models.json" --reviewed-model-packet "$packetdir/stage643-historical-priority-integrated-models.json" "$@"
+bash replay_stage643_post_wave10.sh "$out" "$base" --reviewed-model-packet "$packetdir/stage643-historical-reuse-integrated-models.json" --reviewed-model-packet "$packetdir/stage643-historical-priority-integrated-models.json" --reviewed-model-packet "$packetdir/stage643-historical-closeout-models.json" "$@"
