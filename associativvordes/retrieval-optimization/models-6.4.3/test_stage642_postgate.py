@@ -19,8 +19,8 @@ class PostGate(unittest.TestCase):
 
     def test_partial_exact_scope_apply(self):
         receipt = self.delta['receipt']
-        self.assertEqual(receipt['active_experimental_memberships'], 1914)
-        self.assertEqual(receipt['intake_pairs_still_unresolved'], 170)
+        self.assertEqual(receipt['active_experimental_memberships'], 1919)
+        self.assertEqual(receipt['intake_pairs_still_unresolved'], 165)
         self.assertEqual(receipt['independent_scope_results_applied'], 0)
         self.assertFalse(receipt['complete'])
         self.assertFalse(receipt['production'])

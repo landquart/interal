@@ -17,7 +17,7 @@ import replay_restored_packets as restored
 
 
 HERE = Path(__file__).parent
-REVIEW_PIN = '388c60817e0462686acb403dde85f84d8de466aa20ff4c241f545d048e44a13d'
+REVIEW_PIN = '5baba5578651c820c22cea34e709943f39ad8ab129bf86a6fb1158549803179f'
 
 
 def key(row):
@@ -37,12 +37,13 @@ def packets(restored_path, current_path):
     overlap = set(earlier) & set(later)
     require(len(overlap) == 26 and all(identity(earlier[i]) == identity(later[i]) for i in overlap), 'Archive identity conflict')
     new = {m['id']: m for m in current['memberships'] if m['id'] not in overlap}
-    require(set(new) == {'et11:membership:5823', 'et11:membership:13161'}, 'Unexpected combined admissions')
+    expected_new = {f'et11:membership:{n}' for n in (1302, 3042, 3419, 5823, 7671, 7723, 13161)}
+    require(set(new) == expected_new, 'Unexpected combined admissions')
     reviewed = {key(r) for r in previous['prior_gate_crosswalk'] if r['links']}
     bans = {key(r) for r in current['intake_reviews'] if r['status'] == 'owner_excluded_exact_reading'}
     require(not reviewed & bans and len(bans) == 9, 'Owner exclusion conflicts with another packet')
     reviewed_after = reviewed | {key(r) for r in current['intake_reviews'] if r['status'] == 'linked_reviewed_reading'}
-    require(len(reviewed_after) == 306 and not reviewed_after & bans, 'Combined intake review count differs')
+    require(len(reviewed_after) == 311 and not reviewed_after & bans, 'Combined intake review count differs')
     return previous, current, new, reviewed_after, bans
 
 
@@ -97,7 +98,8 @@ def apply(base, out, handoff, restored_path, current_path):
                 THEN 'admitted_owner_authority' ELSE q.status END AS status,q.payload,q.current_correction
                 FROM stage642_before_combined_boundary_queue q LEFT JOIN stage642_combined_boundary_review r USING(id)""")
             after = dict(db.execute('SELECT id,payload FROM stage642_model_frequency_handoff'))
-            require(len(before) == 1974 and len(after) == 1976 and all(after.get(i) == p for i, p in before.items()), 'Published handoff changed')
+            require(len(before) == 1974 and len(after) == len(before) + len(new)
+                    and all(after.get(i) == p for i, p in before.items()), 'Published handoff changed')
             require(list(db.execute('SELECT * FROM effective_decision ORDER BY 1')) == normative, 'Normative layer changed')
             require(db.execute('SELECT COUNT(*) FROM stage642_current_intake_disposition_v4').fetchone() == (1322,), 'Intake population changed')
             require(db.execute('PRAGMA foreign_key_check').fetchall() == [] and db.execute('PRAGMA quick_check').fetchall() == [('ok',)], 'SQLite integrity failure')

@@ -57,6 +57,19 @@ READINGS = {
     12027: (375575, 0, 'Situating something in its context. Contextual + -izar retains tex- through contexto, Latin contextus and contexere.'),
     12728: (958517, 0, 'Adjective meaning evocative. Evocar + -dor preserves voc- through Latin evocare, from vocare.'),
     12727: (502718, 0, 'Adjective meaning provoking or inciting. Provocar + -dor preserves voc- through Latin provocare, from vocare.'),
+    3042: (133571, 0, 'A legal body constituted by its members. Körper + -schaft follows corpus, corporis through documented Middle High German korper/körper, including the collective-body reading.'),
+    3419: (67677, 0, 'The organized computer-database reading. Datum contributes Dat-en-, with the same documented data stem as the already admitted Datensammlung.'),
+    1302: (95340, 0, 'Making something easier. Fácil + -itar keeps the existing Spanish fácil- correspondence, from Latin facilis, linked to facere.'),
+    7671: (182020, 0, 'The action or result of making modern. Modernizar + -ción has the same branch as modernizador through moderno and Latin modernus.'),
+    7723: (60034, 0, 'Action or result of notifying someone of a fault. Amonestar + -ción preserves the same admonition branch and mon- as amonestador.'),
+}
+
+READING_SUPPLEMENTS = {
+    3042: ['https://www.duden.de/rechtschreibung/Koerper'],
+    3419: ['https://www.duden.de/rechtschreibung/Datum'],
+    1302: ['https://dle.rae.es/f%C3%A1cil'],
+    7671: ['https://dle.rae.es/moderno'],
+    7723: ['https://dle.rae.es/amonestar'],
 }
 
 SPANISH_EXCLUSION_SLOTS = {
@@ -192,6 +205,8 @@ def plan(db, inputs, owner, bans_path):
         require(scope['status'] == 'derivative_working_only' and scope['id'] in pending[key]['unmatched_known_scope_ids']
                 and key not in restrictions and scope['id'] not in owners, f'Scope not eligible for review: {n}')
         pos, witness = raw_reading(scope, line, slot, pending[key], articles)
+        if n in READING_SUPPLEMENTS:
+            witness['supplementary_sources'] = READING_SUPPLEMENTS[n]
         m, d, e = member_records(db, scope, pos, {**witness, 'reason': reason}, 'locked_original_dictionary')
         pack.append((m, d, e))
         reviews[key] = {'status': 'linked_reviewed_reading', 'membership_id': m['id'], 'sense_id': m['sense_id'],
