@@ -1,0 +1,27 @@
+name: Verify pinned Spanish dictionary snapshot
+on:
+  push:
+    branches:
+      - audit/interal-642-independent-source-review-20261204
+    paths:
+      - '.github/workflows/stage642-verify-es-native.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch and verify exact original gzip
+        run: |
+          set -eu
+          curl --fail --location --retry 2 --max-time 240 'https://kaikki.org/eswiktionary/raw-wiktextract-data.jsonl.gz' -o "$RUNNER_TEMP/es-native.gz"
+          sha256sum "$RUNNER_TEMP/es-native.gz"
+          printf '%s  %s\n' '206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1' "$RUNNER_TEMP/es-native.gz" | sha256sum --check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pinned-es-native
+          path: ${{ runner.temp }}/es-native.gz
+          if-no-files-found: error
+          retention-days: 7
