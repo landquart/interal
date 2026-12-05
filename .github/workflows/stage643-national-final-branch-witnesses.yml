@@ -1,0 +1,58 @@
+name: Stage 6.4.3 final branch witness capture
+on:
+  push:
+    branches:
+      - audit/interal-643-national-ende-ru-continuation-20261205
+    paths:
+      - '.github/workflows/stage643-national-final-branch-witnesses.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Capture independent sources
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib,urllib.request,datetime,concurrent.futures
+          urls={
+            "archa_academie": "https://www.dictionnaire-academie.fr/article/A9A2394",
+            "archaism_academie": "https://www.dictionnaire-academie.fr/article/A9A2396",
+            "archaism_tlfi": "https://www.cnrtl.fr/etymologie/archa%C3%AFsme",
+            "fine_academie": "https://www.dictionnaire-academie.fr/article/A9F0803",
+            "fine_tlfi": "https://www.cnrtl.fr/etymologie/fin//1",
+            "valuation_etymonline": "https://www.etymonline.com/word/valuation",
+            "evaluate_academie": "https://www.dictionnaire-academie.fr/article/A9E3104",
+            "valuation_merriam": "https://www.merriam-webster.com/dictionary/valuation",
+            "valuation_collins": "https://www.collinsdictionary.com/dictionary/english/valuation",
+            "tendon_tlfi": "https://www.cnrtl.fr/definition/tendon",
+            "paneterie_academie": "https://www.dictionnaire-academie.fr/article/A9P0299",
+            "pantry_ahd": "https://www.ahdictionary.com/word/search.html?q=pantry",
+            "indict_etymonline": "https://www.etymonline.com/word/indict",
+            "existent_etymonline": "https://www.etymonline.com/word/existent",
+            "errant_ahd": "https://www.ahdictionary.com/word/search.html?q=errant",
+            "errant_merriam": "https://www.merriam-webster.com/dictionary/errant",
+            "judikative_duden": "https://www.duden.de/rechtschreibung/Judikative"
+          }
+          p=pathlib.Path('source-capture');p.mkdir()
+          def capture(item):
+              key,url=item;row={'id':key,'requested_url':url}
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Interal lexicographic source verification/1.0'}),timeout=45) as response:
+                      b=response.read(40000001)
+                      if len(b)>40000000:raise ValueError('response exceeds cap')
+                      row.update(status=response.status,final_url=response.url,content_type=response.headers.get('Content-Type'),sha256=hashlib.sha256(b).hexdigest(),bytes=len(b),file=key+('.pdf' if 'application/pdf' in response.headers.get('Content-Type','') else '.html'))
+                      (p/row['file']).write_bytes(b)
+              except Exception as e:row.update(status='unavailable',error=str(e))
+              return row
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: rows=list(pool.map(capture,urls.items()))
+          (p/'manifest.json').write_text(json.dumps({'captured_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'admission_performed':False,'rows':rows},indent=2))
+          print(json.dumps(rows,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage643-national-final-branch-witnesses
+          path: source-capture/
+          if-no-files-found: error
+          retention-days: 7
