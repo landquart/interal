@@ -59,10 +59,10 @@ def etymdb():
     vals={};match=set();n=0
     for n,line in enumerate(src['etymdb_values.csv'].splitlines(keepends=True),1):
         x=line.decode('utf-8').rstrip('\r\n').split('\t')
-        if len(x)<3:x=line.decode('utf-8').rstrip('\r\n').split(' ',3)
-        if len(x)<3:continue
+        if len(x)<4:raise ValueError('unexpected EtymDB value row format')
         vals[x[0]]=(n,x,line)
-        if x[1] in targets and norm(x[2]) in targets[x[1]]:match.add(x[0])
+        if x[1] in targets and norm(x[3]) in targets[x[1]]:match.add(x[0])
+    assert len(match)>0, 'EtymDB head lookup returned no matches'
     groups={}
     for i,line in enumerate(src['etymdb_links_index.csv'].splitlines(keepends=True),1):
         x=line.decode('utf-8').split();groups[x[0]]=(i,x[1:],line)
