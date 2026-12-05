@@ -220,6 +220,68 @@ class NationalContinuation(unittest.TestCase):
                 self.assertEqual(stamp[field], expectation)
         self.assertEqual(current['combined_remaining_by_language'], {'en': 57, 'de': 167, 'ru': 37})
 
+    def test_round21_incremental_evidence_and_current_handoff(self):
+        def read_outputs(stem, receipt_label, labels):
+            receipt = json.loads((W / f'{stem}-{receipt_label}.json').read_bytes())
+            by_label = {}
+            for label, key in labels.items():
+                stamp = receipt['outputs'][label]
+                packed = base64.b64decode((W / f'{stem}-{label}.jsonl.gz.b64.txt').read_bytes())
+                raw = gzip.decompress(packed)
+                self.assertEqual(H(packed), stamp['sha256'])
+                self.assertEqual(H(raw), stamp['uncompressed_sha256'])
+                rows = list(map(json.loads, raw.splitlines()))
+                by_label[label] = {r[key]: r for r in rows}
+                self.assertEqual(len(by_label[label]), len(rows))
+                self.assertEqual(len(rows), stamp['count'])
+            return receipt, by_label
+
+        prior, history = read_outputs('stage643-national-round19', 'integrated-receipt',
+                                      {'stage642-models': 'id', 'stage642-remaining': 'id'})
+        archive, _ = read_outputs('stage643-national-round20', 'integrated-receipt', {})
+        _, earlier = read_outputs('stage643-stage642-incremental-formation', 'receipt', {'models': 'id'})
+        receipt, latest = read_outputs('stage643-national-round21', 'integrated-receipt', {
+            'stage642-models': 'id', 'stage642-remaining': 'id',
+            'stage642-streams5-6-competitors': 'documented_model',
+        })
+        resolved, remaining = latest['stage642-models'], latest['stage642-remaining']
+        self.assertEqual(resolved.keys() | remaining.keys(), history['stage642-remaining'].keys())
+        self.assertFalse(resolved.keys() & remaining.keys())
+        self.assertFalse(resolved.keys() & history['stage642-models'].keys())
+        self.assertFalse(resolved.keys() & earlier['models'].keys())
+        self.assertEqual(receipt['archival_replay'], archive['replay_after'])
+        for uid, item in resolved.items():
+            previous = history['stage642-remaining'][uid]
+            for k in ('lexeme_id', 'lexical_head_id', 'sense_id', 'family', 'decision_id'):
+                self.assertEqual(item[k], previous[k])
+            self.assertIn(item['source_locus'], previous['source_loci'])
+            self.assertTrue(set(item['evidence_ids']) <= set(previous['evidence_ids']))
+            self.assertTrue(item['exact_source_reading'])
+            self.assertTrue(item['source_formation'])
+            self.assertIsNone(item['frequency_F'])
+            if item['language'] == 'de':
+                self.assertEqual(item['source_artifact'], 15495619991)
+                self.assertEqual(item['source_sha256'], prior['german_original']['source_sha256'])
+                self.assertEqual(item['source_locus'][1], item['source_sha256'])
+            elif item['language'] == 'ru':
+                self.assertTrue(item['source_url'].startswith('https://'))
+                self.assertRegex(item['source_sense_sha256'], r'^[0-9a-f]{64}$')
+        cumulative = (earlier['models'] | history['stage642-models']) | resolved
+        seen = set()
+        for model, report in latest['stage642-streams5-6-competitors'].items():
+            self.assertEqual(report['for_streams'], [5, 6])
+            for group in report['candidates']:
+                for uid in group['membership_ids']:
+                    self.assertNotIn(uid, seen)
+                    seen.add(uid)
+                    row = cumulative[uid]
+                    self.assertEqual(row['documented_model'], model)
+                    self.assertEqual(row['lexeme_id'], group['lexeme_id'])
+                    self.assertIn(row['sense_id'], group['sense_ids'])
+        self.assertEqual(seen, cumulative.keys())
+        self.assertEqual(len(seen), receipt['cumulative_incremental_bindings'])
+        self.assertEqual(receipt['combined_remaining_by_language'], {'en': 57, 'de': 137, 'ru': 25})
+
     def test_stage642_incremental_model_proofs_and_competition(self):
         prefix = 'stage643-stage642-incremental-formation'
         receipt = json.loads((W / f'{prefix}-receipt.json').read_text())
