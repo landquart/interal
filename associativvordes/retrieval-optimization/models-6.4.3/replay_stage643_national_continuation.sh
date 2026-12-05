@@ -27,7 +27,8 @@ for n,pin in (
  (16,'3706e557fa5d0f8fa3985c091c0f77b02d639838581ee5cef791f855a8e4e12f'),
  (17,'a0f4e2690cf7e283f9f3908061fee7b31eccdd60d45d1c11b07a9c1ce2f56be0'),
  (18,'98f3d702480f1cb467f62d5c1cd4e8f2dc1446f37d1ef56404890344cd9e7951'),
- (19,'019dafbe75efc8887c9f2d29637662aa649d5e10dd99c5c86cb63bb9e6184e79')):
+ (19,'019dafbe75efc8887c9f2d29637662aa649d5e10dd99c5c86cb63bb9e6184e79'),
+ (20,'82282eb177bd7a451587bd4ab7676a896e797f496420d85545f1329b65185bd3')):
     name=f'stage643-national-ende-ru-round{n}-models.json'
     raw=gzip.decompress(base64.b64decode(Path(name+'.gz.b64.txt').read_text()))
     if hashlib.sha256(raw).hexdigest()!=pin: raise ValueError('national packet checksum drift')
@@ -52,4 +53,5 @@ bash replay_stage643_national_ende_ru.sh "$out" "$base" \
  --reviewed-model-packet "$packetdir/stage643-national-ende-ru-round16-models.json" \
  --reviewed-model-packet "$packetdir/stage643-national-ende-ru-round17-models.json" \
  --reviewed-model-packet "$packetdir/stage643-national-ende-ru-round18-models.json" \
- --reviewed-model-packet "$packetdir/stage643-national-ende-ru-round19-models.json" "$@"
+ --reviewed-model-packet "$packetdir/stage643-national-ende-ru-round19-models.json" \
+ --reviewed-model-packet "$packetdir/stage643-national-ende-ru-round20-models.json" "$@"

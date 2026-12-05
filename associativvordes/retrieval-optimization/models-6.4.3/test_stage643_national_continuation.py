@@ -10,6 +10,8 @@ PINS[18] = ('98f3d702480f1cb467f62d5c1cd4e8f2dc1446f37d1ef56404890344cd9e7951', 
 ARCHIVE_SHA256 = '8bac5bd17fe1ad3e8d7fd7fc6c0b63c99605c871ca771651a1280d2b2f00e5b1'
 PINS[19] = ('019dafbe75efc8887c9f2d29637662aa649d5e10dd99c5c86cb63bb9e6184e79', 251)
 
+PINS[20] = ('82282eb177bd7a451587bd4ab7676a896e797f496420d85545f1329b65185bd3', 25)
+
 def read(n):
     raw=gzip.decompress(base64.b64decode((W/f'stage643-national-ende-ru-round{n}-models.json.gz.b64.txt').read_text()))
     return raw,json.loads(raw)
@@ -28,7 +30,7 @@ class NationalContinuation(unittest.TestCase):
             self.assertEqual(ids,APPROVED[pin])
             self.assertFalse(ids&(used|prior))
             used.update(ids)
-        self.assertEqual(len(used),991)
+        self.assertEqual(len(used),1016)
     def test_original_residual_partition(self):
         rows=list(map(json.loads,gzip.open(W/'stage643-national-ende-ru-remaining-model-scopes.jsonl.gz','rt')))
         ids={r['scope']:r for r in rows}
@@ -44,7 +46,7 @@ class NationalContinuation(unittest.TestCase):
                 for k in ('gloss','role','old_model'):
                     if k in q:self.assertEqual(r[k],q[k])
                 used.add(r['scope'])
-        self.assertEqual(len(set(ids)-used),88)
+        self.assertEqual(len(set(ids)-used),63)
     def test_guards(self):
         ex=set()
         for name in ('owner-exact-model-decisions-20261203-exclusions.jsonl.gz','owner-exact-model-decisions-20261203-derivative-rank-exclusions.jsonl.gz'):
@@ -62,7 +64,7 @@ class NationalContinuation(unittest.TestCase):
                 self.assertTrue(r['documented_model'].startswith('stage643:model:'+r['family'].split(':')[-1]+':'+r['language']+':'))
                 self.assertTrue(r['documented_first_component'])
                 self.assertEqual(r['for_streams'],[5,6])
-                if n == 19:
+                if n in {19, 20}:
                     evidence = r['source']['archive_pinned_source']
                     self.assertTrue(evidence['archive_chain_reviewed'])
                     self.assertEqual(evidence['artifact_id'], 15334035661)
@@ -173,6 +175,50 @@ class NationalContinuation(unittest.TestCase):
                     self.assertIn(item['sense_id'], group['sense_ids'])
         self.assertEqual(candidate_ids, all_incremental.keys())
         self.assertEqual(receipt['combined_remaining_by_language'], {'en': 66, 'de': 172, 'ru': 48})
+
+    def test_round20_continuation_preserves_exact_identities(self):
+        def read_outputs(round_n, labels):
+            prefix = f'stage643-national-round{round_n}-'
+            receipt = json.loads((W / f'{prefix}integrated-receipt.json').read_bytes())
+            by_label = {}
+            for label, key in labels.items():
+                stamp = receipt['outputs'][label]
+                packed = base64.b64decode((W / f'{prefix}{label}.jsonl.gz.b64.txt').read_bytes())
+                raw = gzip.decompress(packed)
+                self.assertEqual(H(packed), stamp['sha256'])
+                self.assertEqual(H(raw), stamp['uncompressed_sha256'])
+                rows = list(map(json.loads, raw.splitlines()))
+                by_label[label] = {r[key]: r for r in rows}
+                self.assertEqual(len(by_label[label]), len(rows))
+                self.assertEqual(len(rows), stamp['count'])
+            return receipt, by_label
+
+        keys = {'remaining-scopes': 'scope', 'streams5-6-integrated-handoff': 'scope',
+                'stage642-streams5-6-competitors': 'documented_model'}
+        previous, before = read_outputs(19, keys)
+        current, after = read_outputs(20, {**keys, 'residual-source-census': 'scope'})
+        new = {r['scope']: r for r in read(20)[1]['records']}
+        self.assertEqual(current['replay_before'], previous['replay_after'])
+        self.assertEqual(before['remaining-scopes'].keys(),
+                         after['remaining-scopes'].keys() | new.keys())
+        self.assertFalse(after['remaining-scopes'].keys() & new.keys())
+        self.assertEqual(after['remaining-scopes'].keys(), after['residual-source-census'].keys())
+        self.assertEqual(after['streams5-6-integrated-handoff'].keys(),
+                         before['streams5-6-integrated-handoff'].keys() | new.keys())
+        for uid, item in new.items():
+            handoff = after['streams5-6-integrated-handoff'][uid]
+            self.assertIn(uid, handoff['current_retained_scopes'])
+            for k in ('lexeme', 'sense', 'family', 'documented_model', 'documented_first_component'):
+                self.assertEqual(item[k], handoff[k])
+        transitions = before['stage642-streams5-6-competitors']
+        self.assertEqual(transitions.keys(), after['stage642-streams5-6-competitors'].keys())
+        for model, previous_handoff in transitions.items():
+            current_handoff = after['stage642-streams5-6-competitors'][model]
+            self.assertEqual(previous_handoff['candidates'], current_handoff['candidates'])
+        for label, stamp in current['incremental_input_outputs'].items():
+            for field, expectation in previous['outputs'][label].items():
+                self.assertEqual(stamp[field], expectation)
+        self.assertEqual(current['combined_remaining_by_language'], {'en': 57, 'de': 167, 'ru': 37})
 
     def test_stage642_incremental_model_proofs_and_competition(self):
         prefix = 'stage643-stage642-incremental-formation'
