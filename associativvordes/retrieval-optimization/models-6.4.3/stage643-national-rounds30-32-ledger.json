@@ -1,0 +1,545 @@
+{
+  "schema": "stage643-national-review-ledger-v1",
+  "base_commit": "b82f98cddb37add79abd545591b51afa2fa40e6f",
+  "initial_remaining": 53,
+  "new_bindings": 13,
+  "remaining_total": 40,
+  "cumulative_model_lexeme_pairs": 701,
+  "protected_remaining": 21,
+  "local_tests_passed": 8,
+  "full_sqlite_replay": false,
+  "production_changed": false,
+  "frequency_changed": false,
+  "source_horizon_exhausted": false,
+  "source_recovery": {
+    "remaining": {
+      "commit": "128c3f5c8d0a852e1fc4167630cc3843bbcd7900",
+      "run": 47576068671,
+      "artifact": 15956038591,
+      "sha256": "aa8b87c11f66800b5c1dc4b2ffa67d8564fd529f135b4134765fab5c529b6caa"
+    },
+    "donor": {
+      "commit": "1db0c0e55b46d07d4db564950e84a514dd7625dc",
+      "run": 47576906632,
+      "artifact": 15956063424,
+      "sha256": "6bccdecf35b4786cb59951327dd772ae23262c332a36d7ae9c7761b90784363f"
+    },
+    "adrenal": {
+      "commit": "04303f000c4d9c1dc83ab69150bab612b6df5054",
+      "run": 47577554185,
+      "artifact": 15957385626,
+      "sha256": "baadcddb9527199fc0cc85ffc81ed23bf90f7222fbec062df2508b033abdbd7a"
+    }
+  },
+  "round32_output_sha256": {
+    "archival-remaining": "5a01f168eec3aba4c2bc93dd03773aa34d645fddc900c19950a0042877537c39",
+    "models": "e800d8f7960c68ac1c14534b26feea6af15e33db06912856537cfa0a2ef0e5ab",
+    "remaining": "3e07976eb80d82ae7914127d0a09a826080bf437fc964e0a18e7e7642ffbbfa6",
+    "residual-review": "28aa057c598374be1ed7be48d44564b905c91933b5bab3a3304388ab17baebdb",
+    "streams5-6-competitors": "cb7ddfb734a102dc724dd63b74c4562dc9c3e9cab222631a695c0d028e036102"
+  },
+  "historical_conflict_review": [
+    {
+      "id": "et11:membership:5823",
+      "word": "Laborant",
+      "existing_model": "stage643:model:labor:de:latin-pivot:laboratorium",
+      "proposed_model": "stage643:model:labor:de:latin-pivot:laborans",
+      "source_artifact": 15956038591,
+      "source_file": "laborant_pfeifer.html",
+      "source_sha256": "39efd44c12a9c8ff96f5f7ed41af925284ec92550e552c761c175a5971c8d589",
+      "reason": "German Laborant attested in sixteenth century from Latin laborans; clipped noun Labor is twentieth century. Preserve membership; separate model correction review.",
+      "automatic_change": false
+    }
+  ],
+  "records": [
+    {
+      "round": 30,
+      "id": "s642:membership:202d07064f6c3a72ddafca8668b8c3c42814df32ce4fd493dc36e8696370bb30",
+      "word": "лаборантская",
+      "language": "ru",
+      "family": "et11:family:labor",
+      "lexeme_id": "s642:lexeme:a877ecb7d099a6bea79cacfe9c9bb9fcc2fd62d72b67c180102bd676f4304e5a",
+      "sense_id": "s642:sense:ed4e8962d25d9d9be1dd7ae901b8362a4c8fab5f63e4d5503a1ef31e70f81dd5",
+      "documented_model": "stage643:model:labor:ru:latin-pivot:laborans",
+      "documented_first_component": "-ans:lexicalized_present_participle",
+      "witness_sha256": "d967fb2da56e0210bab7db4063ea3330732526b7fdd10d9af11c7116fc751f57",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "protected_membership_changed": false,
+      "global_representative_certified": false
+    },
+    {
+      "round": 30,
+      "id": "s642:membership:6c24370baf309d0b46862d615ad3edc09c29ffbbd565fbf46618bcef79aaffaa",
+      "word": "Staatsferne",
+      "language": "de",
+      "family": "et11:family:st",
+      "lexeme_id": "s642:lexeme:c571d725a272d370e60af3d39052ee6bb3d8f1cea632baacf3e91df35455197e",
+      "sense_id": "s642:sense:5b1aa1da4777dbb0867270a3cd032cd46ee289d091f5a6775a62e27684b1b2c6",
+      "documented_model": "stage643:model:st:de:latin-pivot:status",
+      "documented_first_component": "-tus:deverbal_state_noun",
+      "witness_sha256": "3898f5f3a32a3a6c6beb316b40d479a3ae90a3d6c3633a46f85feac8c7fb79cc",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "protected_membership_changed": false,
+      "global_representative_certified": false
+    },
+    {
+      "round": 30,
+      "id": "s642:membership:a4629b3ad844700199bef31461d0202b2522574302f55aa5fd622f52711a0946",
+      "word": "лаборантский",
+      "language": "ru",
+      "family": "et11:family:labor",
+      "lexeme_id": "s642:lexeme:c74573993eaa5cc49b31bf575366a38224d1808eff4ca80afa92af0a12c40121",
+      "sense_id": "s642:sense:decb5fd51b536750b91f48ed74adc09a4effd79c1a8d3dd8fc480ddd69c9c8d8",
+      "documented_model": "stage643:model:labor:ru:latin-pivot:laborans",
+      "documented_first_component": "-ans:lexicalized_present_participle",
+      "witness_sha256": "ee677ed55692c99ea08fbc0f72ea5dc49b5b285450bd4d13c4290bf2ccd4d31b",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "protected_membership_changed": false,
+      "global_representative_certified": false
+    },
+    {
+      "round": 30,
+      "id": "et11:membership:10763",
+      "word": "ассимилировать",
+      "language": "ru",
+      "family": "et11:family:simil",
+      "lexeme_id": "et11:lexeme:10763",
+      "sense_id": "et11:sense:10763",
+      "documented_model": "stage643:model:simil:ru:prefix:direction:ad",
+      "documented_first_component": "ad-",
+      "witness_sha256": "40e443559ad45a7cbfd5214909a49fd81a442c8706b78d75f453ea1f3ff64825",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "protected_membership_changed": false,
+      "global_representative_certified": false
+    },
+    {
+      "round": 30,
+      "id": "et11:membership:7072",
+      "word": "merchandising",
+      "language": "en",
+      "family": "et11:family:merc",
+      "lexeme_id": "et11:lexeme:7072",
+      "sense_id": "et11:sense:7072",
+      "documented_model": "stage643:model:merc:en:latin-pivot:mercor",
+      "documented_first_component": "mercari_denominative_verb_from_merx",
+      "witness_sha256": "7a5524daf0e652ddc1200bacf66e26f61da836dbf1623239ea933c69312e4f87",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "protected_membership_changed": false,
+      "global_representative_certified": false
+    },
+    {
+      "round": 31,
+      "id": "et11:membership:143",
+      "word": "Okulist",
+      "language": "de",
+      "family": "et11:family:ocul",
+      "lexeme_id": "et11:lexeme:143",
+      "sense_id": "et11:sense:143",
+      "documented_model": "stage643:model:ocul:de:native-suffix:agent:-ist",
+      "documented_first_component": "-ist",
+      "witness_sha256": "6ce75aace0428fd23217cc6f99efcdf882cb2b992cc9875e9742002e69824d50",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "protected_membership_changed": false,
+      "global_representative_certified": false
+    },
+    {
+      "round": 31,
+      "id": "et11:membership:1847",
+      "word": "анимист",
+      "language": "ru",
+      "family": "et11:family:anim",
+      "lexeme_id": "et11:lexeme:1847",
+      "sense_id": "et11:sense:1847",
+      "documented_model": "stage643:model:anim:ru:french-pivot:animiste",
+      "documented_first_component": "-iste:agent",
+      "witness_sha256": "146c81c43baa97eec397d4c3b1079db71b2a84a3d9cbfc67280ad66004aceddc",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "protected_membership_changed": false,
+      "global_representative_certified": false
+    },
+    {
+      "round": 31,
+      "id": "et11:membership:8806",
+      "word": "pending",
+      "language": "en",
+      "family": "et11:family:pend",
+      "lexeme_id": "et11:lexeme:8806",
+      "sense_id": "et11:sense:8806",
+      "documented_model": "stage643:model:pend:en:native-suffix:adjectival:-ing",
+      "documented_first_component": "-ing:lexicalized_present_participle",
+      "witness_sha256": "3f7af51eecaa48f002a643661a31f0aef594620dc18492eb32a30b59b6d9eedf",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "protected_membership_changed": false,
+      "global_representative_certified": false
+    },
+    {
+      "round": 32,
+      "id": "et11:membership:13196",
+      "word": "adrenoreceptor",
+      "language": "en",
+      "family": "et11:family:ren",
+      "lexeme_id": "et11:lexeme:13196",
+      "sense_id": "et11:sense:13196",
+      "documented_model": "stage643:model:ren:en:latin-pivot:renalis",
+      "documented_first_component": "-alis",
+      "witness_sha256": "e28d231eb77d7160b973fc39f8770c6aad17c64e54084d75849a0ad867a1161c",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "protected_membership_changed": false,
+      "global_representative_certified": false
+    },
+    {
+      "round": 32,
+      "id": "et11:membership:13235",
+      "word": "адреналин",
+      "language": "ru",
+      "family": "et11:family:ren",
+      "lexeme_id": "et11:lexeme:13235",
+      "sense_id": "et11:sense:13235",
+      "documented_model": "stage643:model:ren:ru:latin-pivot:renalis",
+      "documented_first_component": "-alis",
+      "witness_sha256": "522c3ffa91f3412e6cbcc5783e593947cd4933592ffce96e24f07da186043fea",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "protected_membership_changed": false,
+      "global_representative_certified": false
+    },
+    {
+      "round": 32,
+      "id": "et11:membership:13236",
+      "word": "адреналиновый",
+      "language": "ru",
+      "family": "et11:family:ren",
+      "lexeme_id": "et11:lexeme:13236",
+      "sense_id": "et11:sense:13236",
+      "documented_model": "stage643:model:ren:ru:latin-pivot:renalis",
+      "documented_first_component": "-alis",
+      "witness_sha256": "bdbda6f6ee5237b281431c6bbc27d02d24eb07d19c25740d1f61cc7e57c24eab",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "protected_membership_changed": false,
+      "global_representative_certified": false
+    },
+    {
+      "round": 32,
+      "id": "et11:membership:13202",
+      "word": "Adrenalin",
+      "language": "de",
+      "family": "et11:family:ren",
+      "lexeme_id": "et11:lexeme:13202",
+      "sense_id": "et11:sense:13202",
+      "documented_model": "stage643:model:ren:de:latin-pivot:renalis",
+      "documented_first_component": "-alis",
+      "witness_sha256": "322b4c997278be1fc23bfa136a8029fc8418429dabdd62e2d1924ca802096c17",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "protected_membership_changed": false,
+      "global_representative_certified": false
+    },
+    {
+      "round": 32,
+      "id": "et11:membership:13203",
+      "word": "Adrenalinspiegel",
+      "language": "de",
+      "family": "et11:family:ren",
+      "lexeme_id": "et11:lexeme:13203",
+      "sense_id": "et11:sense:13203",
+      "documented_model": "stage643:model:ren:de:latin-pivot:renalis",
+      "documented_first_component": "-alis",
+      "witness_sha256": "2bcfa67fd4e9f446242f1e7320546a6a8bec6312846f918a89258718f5d04f36",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "protected_membership_changed": false,
+      "global_representative_certified": false
+    }
+  ],
+  "remaining": [
+    {
+      "id": "et11:membership:12987",
+      "word": "pantry",
+      "language": "en",
+      "category": "formation_open"
+    },
+    {
+      "id": "et11:membership:13095",
+      "word": "carnitine",
+      "language": "en",
+      "category": "conflicting_historical_routes"
+    },
+    {
+      "id": "et11:membership:13105",
+      "word": "Carnitin",
+      "language": "de",
+      "category": "conflicting_historical_routes"
+    },
+    {
+      "id": "et11:membership:13160",
+      "word": "карнитин",
+      "language": "ru",
+      "category": "conflicting_historical_routes"
+    },
+    {
+      "id": "et11:membership:13238",
+      "word": "адренергический",
+      "language": "ru",
+      "category": "formation_open"
+    },
+    {
+      "id": "et11:membership:822",
+      "word": "scent",
+      "language": "en",
+      "category": "protected_boundary_release_required"
+    },
+    {
+      "id": "s642:membership:2640bd5b1bf81577d32cb4bebdb57af7aa03f421abc0d498e896bced86cb9e51",
+      "word": "postquestionnaire",
+      "language": "en",
+      "category": "protected_parent_model"
+    },
+    {
+      "id": "s642:membership:82be19fdd02db39396b4e904839418475e2b2b2aea9a2a07ae653ddba37ea6e1",
+      "word": "heteroquestionnaire",
+      "language": "en",
+      "category": "protected_parent_model"
+    },
+    {
+      "id": "s642:membership:98363d7ee178fa44e3118ce8c690f1dd88c9a1cd05c81cc97457649f8888794c",
+      "word": "prequestionnaire",
+      "language": "en",
+      "category": "protected_parent_model"
+    },
+    {
+      "id": "s642:membership:ce359a15cad3dbaa7f26d9c4a5be9333842f3d804f302863be69f7c6c87d2935",
+      "word": "cedural",
+      "language": "en",
+      "category": "formation_open"
+    },
+    {
+      "id": "et11:membership:10119",
+      "word": "банкротство",
+      "language": "ru",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:10137",
+      "word": "salin",
+      "language": "de",
+      "category": "exact_source_not_recovered"
+    },
+    {
+      "id": "et11:membership:11844",
+      "word": "tendon",
+      "language": "en",
+      "category": "formation_open"
+    },
+    {
+      "id": "et11:membership:12356",
+      "word": "valuation",
+      "language": "en",
+      "category": "formation_open"
+    },
+    {
+      "id": "et11:membership:12425",
+      "word": "very",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:1734",
+      "word": "altruistisch",
+      "language": "de",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:1949",
+      "word": "архаический",
+      "language": "ru",
+      "category": "formation_open"
+    },
+    {
+      "id": "et11:membership:1956",
+      "word": "архаичный",
+      "language": "ru",
+      "category": "formation_open"
+    },
+    {
+      "id": "et11:membership:3198",
+      "word": "decrease",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:3205",
+      "word": "decrement",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:3407",
+      "word": "extradition",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:3655",
+      "word": "indict",
+      "language": "en",
+      "category": "formation_open"
+    },
+    {
+      "id": "et11:membership:3932",
+      "word": "errant",
+      "language": "en",
+      "category": "membership_recheck_required"
+    },
+    {
+      "id": "et11:membership:3975",
+      "word": "nonexistent",
+      "language": "en",
+      "category": "formation_open"
+    },
+    {
+      "id": "et11:membership:4210",
+      "word": "refine",
+      "language": "en",
+      "category": "formation_open"
+    },
+    {
+      "id": "et11:membership:4217",
+      "word": "refinement",
+      "language": "en",
+      "category": "formation_open"
+    },
+    {
+      "id": "et11:membership:4225",
+      "word": "Raffinerie",
+      "language": "de",
+      "category": "formation_open"
+    },
+    {
+      "id": "et11:membership:5292",
+      "word": "inheritance",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:5297",
+      "word": "heritable",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:5682",
+      "word": "Judikative",
+      "language": "de",
+      "category": "formation_open"
+    },
+    {
+      "id": "et11:membership:6763",
+      "word": "иллюминатор",
+      "language": "ru",
+      "category": "exact_source_not_recovered"
+    },
+    {
+      "id": "et11:membership:6988",
+      "word": "measurement",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:6989",
+      "word": "measurable",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:6990",
+      "word": "immeasurable",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:6991",
+      "word": "commensurate",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:6994",
+      "word": "incommensurable",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:6998",
+      "word": "inkommensurabel",
+      "language": "de",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:828",
+      "word": "sensory",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:9700",
+      "word": "quest",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:9708",
+      "word": "questionnaire",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    }
+  ]
+}
