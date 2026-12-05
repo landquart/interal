@@ -1,0 +1,56 @@
+{
+  "schema": "stage643-national-combined-handoff-v1",
+  "base_commit": "218d81f75194b53096e4210ff1b10e64136b997b",
+  "archive_sha256": "dc9625a5a1918170fc0a9a540f3be6c48c0cede617cde6131d750d4e278d1676",
+  "supplement_sha256": "8ae8bd19b395a4da81054076e8d764bcfff940794d0fff0aeaa2e014a8fb627c",
+  "archive_rows": 1016,
+  "scope_overlap": 0,
+  "before": {
+    "model": 319,
+    "lexeme": 706,
+    "candidate": 707,
+    "candidate_membership": 800,
+    "candidate_sense": 800,
+    "residual": 36,
+    "experimental_supersession": 2,
+    "conditional_review": 36
+  },
+  "after": {
+    "model": 910,
+    "lexeme": 1722,
+    "candidate": 1723,
+    "candidate_membership": 1816,
+    "candidate_sense": 1816,
+    "residual": 36,
+    "experimental_supersession": 2,
+    "conditional_review": 36
+  },
+  "language_pairs": {
+    "de": 848,
+    "en": 482,
+    "ru": 393
+  },
+  "archive_model_frontier_status": {
+    "no_current_incumbent": 1006,
+    "outside_frontier_not_captured": 6,
+    "archive_frontier_not_captured": 1,
+    "strict_dominance_within_captured_frontier": 3
+  },
+  "archive_previous_working_representatives": 10,
+  "global_certified_representatives": 0,
+  "sqlite_integrity": "ok",
+  "foreign_key_violations": 0,
+  "byte_identical_replay": true,
+  "full_canonical_sqlite_replay": false,
+  "production_changed": false,
+  "output_sha256": {
+    "national-combined-staging.sqlite": "6d47053f8f6dc87ca514befae2d88593847d903d9a036d96ecbce084af3518ce",
+    "combined-competitors.jsonl.gz": "2637a752bc338cb2c353b8fa16323482a23974f472fd0f946e32ac128dcc55a8"
+  },
+  "bundle_sha256": "2ffd32e1fbc245e35be958837bd6ebd7a6c12c7dd9a5661d2db26fa7ce56ce13",
+  "remaining": {
+    "protected": 21,
+    "unprotected": 15
+  },
+  "source_horizon_exhausted": false
+}
