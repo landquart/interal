@@ -1,0 +1,38 @@
+name: Stage643 national rounds 27-29 ledger checks
+on:
+  push:
+    branches:
+      - audit/interal-643-national-ende-ru-continuation-20261205
+    paths:
+      - 'associativvordes/retrieval-optimization/models-6.4.3/stage643-national-rounds27-29-ledger.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-ledger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check exact IDs, model bindings, holds and counts
+        run: |
+          python - <<'PY'
+          import json, pathlib, gzip, base64, collections, re
+          d=pathlib.Path('associativvordes/retrieval-optimization/models-6.4.3')
+          before=json.loads(gzip.decompress(base64.b64decode((d/'stage643-national-rounds24-26-review-manifest.json.gz.b64.txt').read_bytes())))
+          p=json.loads((d/'stage643-national-rounds27-29-ledger.json').read_text())
+          a={r['id']:r for r in p['records']}
+          b={r['id']:r for r in p['remaining']}
+          old={r['id']:r for r in before['remaining']}
+          assert len(old)==76
+          assert len(a)==len(p['records'])==23
+          assert len(b)==len(p['remaining'])==53
+          assert not set(a)&set(b) and set(a)|set(b)==set(old)
+          assert all(old[k]['word']==r['word'] for k,r in (a|b).items())
+          assert all(r['documented_model'].startswith('stage643:model:') and r['for_streams']==[5,6] and r['frequency_F'] is None and re.fullmatch('[a-f0-9]{64}',r['witness_sha256']) for r in a.values())
+          assert sum(r['category'].startswith('protected_') for r in b.values())==21
+          assert all(k in b for k,r in old.items() if r['category'].startswith('protected_'))
+          assert collections.Counter(r['round'] for r in a.values())=={27:11,28:9,29:3}
+          assert collections.Counter(r['language'] for r in b.values())=={'en':31,'de':10,'ru':12}
+          assert p['cumulative_model_lexeme_pairs']==688 and not p['production_changed'] and not p['source_horizon_exhausted'] and not p['full_sqlite_replay']
+          print('PASS: exact 76-scope partition, 23 reviewed model bindings, 53 residual scopes, 21 protected scopes; no production/frequency certification.')
+          PY
