@@ -1,0 +1,22 @@
+"""Input digests for the published historical reuse checkpoint."""
+
+GROUPS = "6f4a7155bd19947fb77a58c0b583c0c932e045e4a4c655bd3a44463b1e496723"
+REGISTRY = "d798ac2e16f71dc7fbce63656d970d4a4f3b0def006501ecb84e4e9845d29aee"
+PRE_WAVE10_GROUPS = "f8b0e35da7cfb608ec683104bf70a4d31b4a03aee76969f99cf25b6646a944c5"
+PRE_WAVE10_REGISTRY = "0518dc957f4833abd160e2c22e242cbf2a62fd3fd3cfe92e4b4380fa5638f119"
+ROUTES = "1e390af0accf855be3ad4d7a006d3463264028e89a25882d1ac393ebc44cbffe"
+EDITIONS = {
+    # Locked compressed source and uncompressed extracted records.
+    "de": ("3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+           "ed42a612b804c4722826b934c638c4c428585973d86f7ecab401e97052c8fd69"),
+    "en": ("5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291",
+           "f0a387358d673d32223a02997357e770a69aa2b1a43915b63f3a72d92835bceb"),
+    "es": ("206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+           "34a2a4a4ca3e3d1a252a531c4ec6d74f75513af2e142d6f093d2cc49867ed20b"),
+    "fr": ("33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+           "09bf7aff6ec61cffacef8b655f555bf83984d9668d8f0daaf1ecdbca5438cb43"),
+    "it": ("075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80",
+           "9fc4b970a8fc01123f29e318222c9ebcd6f9dca0386e29f76ad93717f9d6f284"),
+    "ru": ("98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+           "fc8a7c6a463176ee1256483ed1c32416bbc2118a3f0e0068a2be512e7603e461"),
+}
