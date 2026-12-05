@@ -5,6 +5,7 @@ on:
       - audit/interal-643-national-ende-ru-continuation-20261205
     paths:
       - 'associativvordes/retrieval-optimization/models-6.4.3/stage643-national-rounds27-29-ledger.json'
+      - '.github/workflows/stage643-national-rounds27-29-check.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,7 +23,8 @@ jobs:
           p=json.loads((d/'stage643-national-rounds27-29-ledger.json').read_text())
           a={r['id']:r for r in p['records']}
           b={r['id']:r for r in p['remaining']}
-          old={r['id']:r for r in before['remaining']}
+          old_rows=[dict(zip(before['residual_columns'],r)) for r in before['residual']]
+          old={r['id']:r for r in old_rows}
           assert len(old)==76
           assert len(a)==len(p['records'])==23
           assert len(b)==len(p['remaining'])==53
