@@ -1,0 +1,802 @@
+{
+  "schema": "stage643-national-review-ledger-v2",
+  "base_commit": "c6b94af204598cff5224e8ae938a7e426f238cd8",
+  "initial_remaining": 40,
+  "new_bindings": 2,
+  "experimental_supersessions_count": 2,
+  "remaining_total": 38,
+  "cumulative_supplemental_model_lexeme_pairs": 705,
+  "model_buckets": 318,
+  "protected_remaining": 21,
+  "local_tests_passed": 8,
+  "full_sqlite_replay": false,
+  "production_changed": false,
+  "frequency_changed": false,
+  "source_horizon_exhausted": false,
+  "source_recovery": {
+    "historical": {
+      "commit": "6892fa8bcf18b2b9542847993093c67c872f055e",
+      "run": 47579408221,
+      "artifact": 15957317544,
+      "sha256": "df00bc18664f90a23be074cc52b6b3f457ede8ca9c8355d7269d21abeb6ec908"
+    },
+    "primary": {
+      "commit": "0300f1399a9ffc84ab13ba5b0ca809e4bfef2bf2",
+      "run": 47579927054,
+      "artifact": 15957891560,
+      "sha256": "3f622d466c9c1adc3de5d7a7d77cb482439cec48c40e2322aeec28c1baa40ea0"
+    },
+    "carnitin_1905": {
+      "commit": "bcb6baa15572a0a88b6f40eada543b3f298fa3e6",
+      "run": 47580021989,
+      "artifact": 15957842479,
+      "sha256": "1acc0f5e341188b49e660355a39d6274f8f7200af44c91bc8a33febf990ed819"
+    }
+  },
+  "round33_output_sha256": {
+    "models": "de9ec8acd8d63f3e994518dbf7a21da083dd7af3e73e73edc6bb079b41d59b19",
+    "experimental-supersessions": "c97c27b24c9a1d701d7cdc6627ba1ec7a7d0efc29eb4572fb2b809806fd710b6",
+    "remaining": "46c835b1da64c7e0a508de2ec264b764abb0a3116f80fc93059a1007d0d9ce1c",
+    "archival-remaining": "ecd854d55cf01f4489b9bb134badb2a0d62bf08061fb4104cb709aca33e8a0cf",
+    "residual-review": "afc9890d8e162a70c010ac0347074c4de7ca086ac6b4e7c469964baaefe41d37",
+    "streams5-6-competitors": "11fce19e70c341deac847eba642afadb77c0f2a996c7bc36be87c22343ec8dce"
+  },
+  "local_bundle_sha256": "61c3a1f3ccef89836eb12c24d5d026d6eb4c21b477ce3d2eb324749b984c6dc0",
+  "records": [
+    {
+      "id": "et11:membership:13238",
+      "word": "адренергический",
+      "language": "ru",
+      "family": "et11:family:ren",
+      "lexeme_id": "et11:lexeme:13238",
+      "sense_id": "et11:sense:13238",
+      "documented_model": "stage643:model:ren:ru:latin-pivot:renalis",
+      "documented_first_component": "-alis",
+      "witness_sha256": "d6e9039aa42f673c83dd56d8f40d3fe7460b434f467fd0bf8609b65ae16d80c6",
+      "sources": [
+        {
+          "artifact": 15957317544,
+          "file": "krysin_a.html",
+          "raw_sha256": "46ce76fcb2a79ab301ea95009bfce80926fe3a5aae63e269f06fefecdffc40b7",
+          "locator": "АДРЕНЕРГИЧЕСКИЙ, etymology and medical definition"
+        }
+      ],
+      "reason": "Krysin explicitly derives the Russian adjective from adrenaline; inherits exact confirmed parent 13235.",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false,
+      "membership_changed": false
+    },
+    {
+      "id": "et11:membership:6763",
+      "word": "иллюминатор",
+      "language": "ru",
+      "family": "et11:family:lumin",
+      "lexeme_id": "et11:lexeme:6763",
+      "sense_id": "et11:sense:6763",
+      "documented_model": "stage643:model:lumin:ru:latin-pivot:lumino-denominal-verb",
+      "documented_first_component": "-are",
+      "witness_sha256": "fd9e7abede610181b3ba9c3604d3d78c758940a37b11bb44b6cf947cb067abe8",
+      "sources": [
+        {
+          "artifact": 15957891560,
+          "file": "shansky_illuminator.pdf",
+          "raw_sha256": "3ebae3af72d34f0704e66d02c69098b883d528a2be56c4b24f5d8c03571a8b84",
+          "locator": "printed pp. 50–51, PDF pp. 51–52; Иллюминатор, Иллюминировать"
+        },
+        {
+          "artifact": 15956063424,
+          "file": "illumino_ls.html",
+          "raw_sha256": "af0824a964e73a9f307cc9c9a368d31d9d0ffa4a292d5b3d30c39fc46fea80fa",
+          "locator": "illūmĭno, etymology"
+        },
+        {
+          "artifact": 15956063424,
+          "file": "lumino_ls.html",
+          "raw_sha256": "5c713d942e329370830b3e1ee8352b637c67f5dbfeb26ebb4aa9b17fe9d184de",
+          "locator": "lūmĭno, etymology"
+        }
+      ],
+      "reason": "Shansky documents exact ship-window sense via English illuminator, Latin illuminator ← illuminare ← luminare ← lumen; Lewis and Short corroborates direction.",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false,
+      "membership_changed": false
+    }
+  ],
+  "experimental_supersessions": [
+    {
+      "id": "et11:membership:5823",
+      "word": "Laborant",
+      "language": "de",
+      "family": "et11:family:labor",
+      "lexeme_id": "et11:lexeme:5823",
+      "sense_id": "et11:sense:5823",
+      "documented_model": "stage643:model:labor:de:latin-pivot:laborans",
+      "documented_first_component": "-ans:lexicalized_present_participle",
+      "witness_sha256": "1e26571eee717dd44e6eb3153d12b547a33d77fc6017b50ac3c6ff153acaad50",
+      "sources": [
+        {
+          "artifact": 15956038591,
+          "file": "laborant_pfeifer.html",
+          "raw_sha256": "39efd44c12a9c8ff96f5f7ed41af925284ec92550e552c761c175a5971c8d589",
+          "locator": "Laborant and Labor, etymology"
+        },
+        {
+          "artifact": 15956038591,
+          "file": "laborant_shansky.html",
+          "raw_sha256": "b3efcf0342008b66e27998efa8d4459bf1c2764f582276b302e837b673c0237d",
+          "locator": "Лаборант"
+        }
+      ],
+      "reason": "Sixteenth-century Laborant precedes twentieth-century clipped Labor; explicit donor labōrāns.",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false,
+      "membership_changed": false,
+      "old_model": "stage643:model:labor:de:latin-pivot:laboratorium",
+      "old_component": "laboratorium_place_noun_from_laborare",
+      "old_packet": "stage643-historical-reuse-integrated-models.json.gz.b64.txt",
+      "old_record_sha256": "dc3e0141b79f70fc4e12e9a380b93e40e44e31fe062fac2bae5cb53b4897094c",
+      "canonical_change": false,
+      "consumer_action": "Supersede only exact experimental scope on replay; do not retain both competing models as certified; preserve prior evidence and canonical membership."
+    },
+    {
+      "id": "et11:membership:6724",
+      "word": "illuminieren",
+      "language": "de",
+      "family": "et11:family:lumin",
+      "lexeme_id": "et11:lexeme:6724",
+      "sense_id": "et11:sense:6724",
+      "documented_model": "stage643:model:lumin:de:latin-pivot:lumino-denominal-verb",
+      "documented_first_component": "-are",
+      "witness_sha256": "49901c7e3b0f72408dc20b2036395d106b4fb5ab4fa072242b40fa2d2ebe45bd",
+      "sources": [
+        {
+          "artifact": 15957891560,
+          "file": "shansky_illuminator.pdf",
+          "raw_sha256": "3ebae3af72d34f0704e66d02c69098b883d528a2be56c4b24f5d8c03571a8b84",
+          "locator": "printed pp. 50–51, PDF pp. 51–52; Иллюминатор, Иллюминировать"
+        },
+        {
+          "artifact": 15956063424,
+          "file": "illumino_ls.html",
+          "raw_sha256": "af0824a964e73a9f307cc9c9a368d31d9d0ffa4a292d5b3d30c39fc46fea80fa",
+          "locator": "illūmĭno, etymology"
+        },
+        {
+          "artifact": 15956063424,
+          "file": "lumino_ls.html",
+          "raw_sha256": "5c713d942e329370830b3e1ee8352b637c67f5dbfeb26ebb4aa9b17fe9d184de",
+          "locator": "lūmĭno, etymology"
+        }
+      ],
+      "reason": "Explicit Latin direction plus exact German donor, retain earlier segmentation as alternate evidence.",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false,
+      "membership_changed": false,
+      "old_model": "stage643:model:lumin:de:prefix:direction:in",
+      "old_component": "in-",
+      "old_packet": "stage643-german-original-formation-20261204.json",
+      "old_record_sha256": "2b87a3d728eb4135d87a04527d606a0cf967ae4fcc3a2a66bab2c89997705258",
+      "canonical_change": false,
+      "consumer_action": "Supersede only exact experimental scope on replay; do not retain both competing models as certified; preserve prior evidence and canonical membership."
+    }
+  ],
+  "remaining": [
+    {
+      "id": "et11:membership:12987",
+      "word": "pantry",
+      "language": "en",
+      "category": "conflicting_historical_routes"
+    },
+    {
+      "id": "et11:membership:13095",
+      "word": "carnitine",
+      "language": "en",
+      "category": "conflicting_historical_routes"
+    },
+    {
+      "id": "et11:membership:13105",
+      "word": "Carnitin",
+      "language": "de",
+      "category": "conflicting_historical_routes"
+    },
+    {
+      "id": "et11:membership:13160",
+      "word": "карнитин",
+      "language": "ru",
+      "category": "conflicting_historical_routes"
+    },
+    {
+      "id": "et11:membership:822",
+      "word": "scent",
+      "language": "en",
+      "category": "protected_boundary_release_required"
+    },
+    {
+      "id": "s642:membership:2640bd5b1bf81577d32cb4bebdb57af7aa03f421abc0d498e896bced86cb9e51",
+      "word": "postquestionnaire",
+      "language": "en",
+      "category": "protected_parent_model"
+    },
+    {
+      "id": "s642:membership:82be19fdd02db39396b4e904839418475e2b2b2aea9a2a07ae653ddba37ea6e1",
+      "word": "heteroquestionnaire",
+      "language": "en",
+      "category": "protected_parent_model"
+    },
+    {
+      "id": "s642:membership:98363d7ee178fa44e3118ce8c690f1dd88c9a1cd05c81cc97457649f8888794c",
+      "word": "prequestionnaire",
+      "language": "en",
+      "category": "protected_parent_model"
+    },
+    {
+      "id": "s642:membership:ce359a15cad3dbaa7f26d9c4a5be9333842f3d804f302863be69f7c6c87d2935",
+      "word": "cedural",
+      "language": "en",
+      "category": "formation_open"
+    },
+    {
+      "id": "et11:membership:10119",
+      "word": "банкротство",
+      "language": "ru",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:10137",
+      "word": "salin",
+      "language": "de",
+      "category": "formation_open"
+    },
+    {
+      "id": "et11:membership:11844",
+      "word": "tendon",
+      "language": "en",
+      "category": "conflicting_historical_routes"
+    },
+    {
+      "id": "et11:membership:12356",
+      "word": "valuation",
+      "language": "en",
+      "category": "formation_open"
+    },
+    {
+      "id": "et11:membership:12425",
+      "word": "very",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:1734",
+      "word": "altruistisch",
+      "language": "de",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:1949",
+      "word": "архаический",
+      "language": "ru",
+      "category": "conflicting_historical_routes"
+    },
+    {
+      "id": "et11:membership:1956",
+      "word": "архаичный",
+      "language": "ru",
+      "category": "conflicting_historical_routes"
+    },
+    {
+      "id": "et11:membership:3198",
+      "word": "decrease",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:3205",
+      "word": "decrement",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:3407",
+      "word": "extradition",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:3655",
+      "word": "indict",
+      "language": "en",
+      "category": "conflicting_historical_routes"
+    },
+    {
+      "id": "et11:membership:3932",
+      "word": "errant",
+      "language": "en",
+      "category": "membership_recheck_required"
+    },
+    {
+      "id": "et11:membership:3975",
+      "word": "nonexistent",
+      "language": "en",
+      "category": "conflicting_historical_routes"
+    },
+    {
+      "id": "et11:membership:4210",
+      "word": "refine",
+      "language": "en",
+      "category": "conflicting_historical_routes"
+    },
+    {
+      "id": "et11:membership:4217",
+      "word": "refinement",
+      "language": "en",
+      "category": "conflicting_historical_routes"
+    },
+    {
+      "id": "et11:membership:4225",
+      "word": "Raffinerie",
+      "language": "de",
+      "category": "conflicting_historical_routes"
+    },
+    {
+      "id": "et11:membership:5292",
+      "word": "inheritance",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:5297",
+      "word": "heritable",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:5682",
+      "word": "Judikative",
+      "language": "de",
+      "category": "formation_open"
+    },
+    {
+      "id": "et11:membership:6988",
+      "word": "measurement",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:6989",
+      "word": "measurable",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:6990",
+      "word": "immeasurable",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:6991",
+      "word": "commensurate",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:6994",
+      "word": "incommensurable",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:6998",
+      "word": "inkommensurabel",
+      "language": "de",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:828",
+      "word": "sensory",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:9700",
+      "word": "quest",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    },
+    {
+      "id": "et11:membership:9708",
+      "word": "questionnaire",
+      "language": "en",
+      "category": "protected_owner_or_path_hold"
+    }
+  ],
+  "unprotected_reviews": [
+    {
+      "id": "et11:membership:12987",
+      "status": "reviewed_unresolved",
+      "reason": "Competing -arius / -at- or -etier donor routes.",
+      "sources": [
+        {
+          "artifact": 15957317544,
+          "file": "pantry_oxford.html",
+          "raw_sha256": "804bfdfd6dcd8c717073bd56e312d3a1a806b7ce1195d0139e10defe7a1666fc",
+          "locator": "Word Origin"
+        },
+        {
+          "artifact": 15956063424,
+          "file": "panetier_tlfi.html",
+          "raw_sha256": "ae72c255791743ec696582bfc3e4187c1af732d3e126251b2d4ffaaba4d802c9",
+          "locator": "etymology"
+        },
+        {
+          "artifact": 15956063424,
+          "file": "paneter_and.html",
+          "raw_sha256": "be0e01dd8a26f2b5eb62fcd4477f0c2024c7a20d844dd5f911b3d1a67b1970c1",
+          "locator": "etymology"
+        }
+      ]
+    },
+    {
+      "id": "et11:membership:13095",
+      "status": "reviewed_unresolved",
+      "reason": "Karnin route versus direct carni- + -tin; original publication proposes name but does not explain formative.",
+      "sources": [
+        {
+          "artifact": 15955112668,
+          "file": "carnitine-ahd.html",
+          "raw_sha256": "edafba289c93400f73afa83123ec8f4ed53b589dc762f233df8f62cea5a0505c",
+          "locator": "etymology"
+        },
+        {
+          "artifact": 15955112668,
+          "file": "carnitine-dictionary.html",
+          "raw_sha256": "6a7cc12d92807b4bf0b7e38f675f19783f2020331e48e5de98e1efe9c048afe7",
+          "locator": "Origin of carnitine"
+        },
+        {
+          "artifact": 15957842479,
+          "file": "carnitin_1905_archive.pdf",
+          "raw_sha256": "1cf4fb47f66adca6b9139399637e1765d721ec2f9b5ae740f6c74a2c1688c371",
+          "locator": "pp.326–329; identical Zenodo copy"
+        }
+      ]
+    },
+    {
+      "id": "et11:membership:13105",
+      "status": "reviewed_unresolved",
+      "reason": "Karnin route versus direct carni- + -tin; original publication proposes name but does not explain formative.",
+      "sources": [
+        {
+          "artifact": 15955112668,
+          "file": "carnitine-ahd.html",
+          "raw_sha256": "edafba289c93400f73afa83123ec8f4ed53b589dc762f233df8f62cea5a0505c",
+          "locator": "etymology"
+        },
+        {
+          "artifact": 15955112668,
+          "file": "carnitine-dictionary.html",
+          "raw_sha256": "6a7cc12d92807b4bf0b7e38f675f19783f2020331e48e5de98e1efe9c048afe7",
+          "locator": "Origin of carnitine"
+        },
+        {
+          "artifact": 15957842479,
+          "file": "carnitin_1905_archive.pdf",
+          "raw_sha256": "1cf4fb47f66adca6b9139399637e1765d721ec2f9b5ae740f6c74a2c1688c371",
+          "locator": "pp.326–329; identical Zenodo copy"
+        }
+      ]
+    },
+    {
+      "id": "et11:membership:13160",
+      "status": "reviewed_unresolved",
+      "reason": "Karnin route versus direct carni- + -tin; original publication proposes name but does not explain formative.",
+      "sources": [
+        {
+          "artifact": 15955112668,
+          "file": "carnitine-ahd.html",
+          "raw_sha256": "edafba289c93400f73afa83123ec8f4ed53b589dc762f233df8f62cea5a0505c",
+          "locator": "etymology"
+        },
+        {
+          "artifact": 15955112668,
+          "file": "carnitine-dictionary.html",
+          "raw_sha256": "6a7cc12d92807b4bf0b7e38f675f19783f2020331e48e5de98e1efe9c048afe7",
+          "locator": "Origin of carnitine"
+        },
+        {
+          "artifact": 15957842479,
+          "file": "carnitin_1905_archive.pdf",
+          "raw_sha256": "1cf4fb47f66adca6b9139399637e1765d721ec2f9b5ae740f6c74a2c1688c371",
+          "locator": "pp.326–329; identical Zenodo copy"
+        }
+      ]
+    },
+    {
+      "id": "s642:membership:ce359a15cad3dbaa7f26d9c4a5be9333842f3d804f302863be69f7c6c87d2935",
+      "status": "reviewed_unresolved",
+      "reason": "Single dated source gives cedere + -al but leaves -ur- unexplained.",
+      "sources": [
+        {
+          "artifact": 15957317544,
+          "file": "cedural_revision.html",
+          "raw_sha256": "b581ce1530157e80f3fe86025b5419d7cf0ebc487bfc0e6e4e6ef4c1ff04c09f",
+          "locator": "revision 83013380"
+        }
+      ]
+    },
+    {
+      "id": "et11:membership:10137",
+      "status": "reviewed_unresolved",
+      "reason": "German soil reading corroborated; no directed German borrowing route establishing Latin -inus.",
+      "sources": [
+        {
+          "artifact": 15957891560,
+          "file": "salinus_logeion.html",
+          "raw_sha256": "7066c2e21dbb2023a07f3f2c08487643616cc84386abe6f697503a1cf580e517",
+          "locator": "salinus"
+        }
+      ]
+    },
+    {
+      "id": "et11:membership:11844",
+      "status": "reviewed_unresolved",
+      "reason": "French tendre + -on versus Greek tenon remodeled under Latin tendere.",
+      "sources": [
+        {
+          "artifact": 15955112668,
+          "file": "tendon-ahd.html",
+          "raw_sha256": "6ab816636966155cccc78e97e292a7ad2fa98e4144274af911daeabf7b898234",
+          "locator": "etymology"
+        }
+      ]
+    },
+    {
+      "id": "et11:membership:12356",
+      "status": "reviewed_unresolved",
+      "reason": "French valuer from valoir versus nominal value; aggregate source not independent directed proof.",
+      "sources": [
+        {
+          "artifact": 15957891560,
+          "file": "valuation_history.html",
+          "raw_sha256": "eed121302ae59f90d033978d3f51730fa26a504e23252cc551a5745fe90291bf",
+          "locator": "Etymology, references"
+        },
+        {
+          "artifact": 15957891560,
+          "file": "valuer_dmf.html",
+          "raw_sha256": "2131ccbd8b4631f54456236764d816ae53ee13f6ba3d2b38a0c64186251333e3",
+          "locator": "FEW reference and historical quotations"
+        },
+        {
+          "artifact": 15955112668,
+          "file": "valuation-ahd.html",
+          "raw_sha256": "92e71ae5e3bdc88d4f3eb3ec7a57805569a8edff502f4bee7ed64d9312ffec3c",
+          "locator": "etymology"
+        }
+      ]
+    },
+    {
+      "id": "et11:membership:1949",
+      "status": "reviewed_unresolved",
+      "reason": "French donor documented; Greek -ikos versus French archaïsme-derived route.",
+      "sources": [
+        {
+          "artifact": 15957317544,
+          "file": "shansky_full.pdf",
+          "raw_sha256": "060671eca671fd75f821e8afa8d67334362f058168dab300e0630f1ca0dfc2ff",
+          "locator": "printed p.151, PDF p.152"
+        },
+        {
+          "artifact": 15957317544,
+          "file": "greek_archaikos.html",
+          "raw_sha256": "aa25522afe9207afd07f09625253e3e9febdd46061e87c97e66defb453c67d8d",
+          "locator": "TLFi Étymologie"
+        }
+      ]
+    },
+    {
+      "id": "et11:membership:1956",
+      "status": "reviewed_unresolved",
+      "reason": "French donor documented; Greek -ikos versus French archaïsme-derived route.",
+      "sources": [
+        {
+          "artifact": 15957317544,
+          "file": "shansky_full.pdf",
+          "raw_sha256": "060671eca671fd75f821e8afa8d67334362f058168dab300e0630f1ca0dfc2ff",
+          "locator": "printed p.151, PDF p.152"
+        },
+        {
+          "artifact": 15957317544,
+          "file": "greek_archaikos.html",
+          "raw_sha256": "aa25522afe9207afd07f09625253e3e9febdd46061e87c97e66defb453c67d8d",
+          "locator": "TLFi Étymologie"
+        }
+      ]
+    },
+    {
+      "id": "et11:membership:3655",
+      "status": "reviewed_unresolved",
+      "reason": "Anglo-Norman enditer / Anglo-Latin indictare direction debated; dictare versus archived indicere route.",
+      "sources": [
+        {
+          "artifact": 15957317544,
+          "file": "indict_wordorigins.html",
+          "raw_sha256": "fdfa6591e1301876eaab44916385b5a54871482fefee4e9787c2752f7b4e0233",
+          "locator": "historical legal usage"
+        },
+        {
+          "artifact": 15957317544,
+          "file": "enditer_and.html",
+          "raw_sha256": "5925fe12d343efa8272d1857923631231ef81ac455b472dc9422c4e04fa6dfe1",
+          "locator": "etymology and legal senses"
+        }
+      ]
+    },
+    {
+      "id": "et11:membership:3932",
+      "status": "reviewed_unresolved",
+      "reason": "Roaming sense matches iterare branch; overlap with errare due to historical merger; re-adjudicate exact membership separately.",
+      "sources": [
+        {
+          "artifact": 15956038591,
+          "file": "errant_and.html",
+          "raw_sha256": "e2094a21a87b498de50f6081837372f4c7515de02ed514870ee2f9c447ea14b7",
+          "locator": "etymology"
+        },
+        {
+          "artifact": 15956038591,
+          "file": "errant_academie.html",
+          "raw_sha256": "a540515423666617e2e8a8ae4ab0f97753456a3f2528494c1650c3f4f52fbf7a",
+          "locator": "historical senses"
+        }
+      ]
+    },
+    {
+      "id": "et11:membership:3975",
+      "status": "reviewed_unresolved",
+      "reason": "Existent direct Latin participle versus backformation from existence.",
+      "sources": [
+        {
+          "artifact": 15955112668,
+          "file": "nonexistent-ahd.html",
+          "raw_sha256": "f2cfabf0085ec6f73ed5aa5b577d318f6196d9a50ce9804db8b50d2a5aeef345",
+          "locator": "headword"
+        },
+        {
+          "artifact": 15955112668,
+          "file": "existent-ahd.html",
+          "raw_sha256": "129c704a6154fc2c130f7f4f090c9acb77df7cd4fe52be76c6cbd6e41435f616",
+          "locator": "etymology"
+        }
+      ]
+    },
+    {
+      "id": "et11:membership:4210",
+      "status": "reviewed_unresolved",
+      "reason": "Fin adjective from finis via conversion versus finitus; later formations do not settle first stage.",
+      "sources": [
+        {
+          "artifact": 15957891560,
+          "file": "fine_and.html",
+          "raw_sha256": "96d4f2ebe1691c2ce84a8ef6149fc065e1295e48dc9316ac49e4c30d36b820da",
+          "locator": "fin2"
+        },
+        {
+          "artifact": 15955112668,
+          "file": "fine-ahd.html",
+          "raw_sha256": "30f2a42f8ec206f6d03dc1960544e9c36702ae90cc73009e1b3acb6280c2ec69",
+          "locator": "fine adjective"
+        },
+        {
+          "artifact": 15955112668,
+          "file": "affiner-tlfi.html",
+          "raw_sha256": "95bb8ac0756d226753b837f15d92cdb8674e72972a732d48d89c9d6cb15006bd",
+          "locator": "etymology"
+        },
+        {
+          "artifact": 15955112668,
+          "file": "raffiner-tlfi.html",
+          "raw_sha256": "d369e636d11fe9baeb089bc8169a5f151a7a3b187334fbf46755f99c744987e4",
+          "locator": "etymology"
+        }
+      ]
+    },
+    {
+      "id": "et11:membership:4217",
+      "status": "reviewed_unresolved",
+      "reason": "Fin adjective from finis via conversion versus finitus; later formations do not settle first stage.",
+      "sources": [
+        {
+          "artifact": 15957891560,
+          "file": "fine_and.html",
+          "raw_sha256": "96d4f2ebe1691c2ce84a8ef6149fc065e1295e48dc9316ac49e4c30d36b820da",
+          "locator": "fin2"
+        },
+        {
+          "artifact": 15955112668,
+          "file": "fine-ahd.html",
+          "raw_sha256": "30f2a42f8ec206f6d03dc1960544e9c36702ae90cc73009e1b3acb6280c2ec69",
+          "locator": "fine adjective"
+        },
+        {
+          "artifact": 15955112668,
+          "file": "affiner-tlfi.html",
+          "raw_sha256": "95bb8ac0756d226753b837f15d92cdb8674e72972a732d48d89c9d6cb15006bd",
+          "locator": "etymology"
+        },
+        {
+          "artifact": 15955112668,
+          "file": "raffiner-tlfi.html",
+          "raw_sha256": "d369e636d11fe9baeb089bc8169a5f151a7a3b187334fbf46755f99c744987e4",
+          "locator": "etymology"
+        }
+      ]
+    },
+    {
+      "id": "et11:membership:4225",
+      "status": "reviewed_unresolved",
+      "reason": "Fin adjective from finis via conversion versus finitus; later formations do not settle first stage.",
+      "sources": [
+        {
+          "artifact": 15957891560,
+          "file": "fine_and.html",
+          "raw_sha256": "96d4f2ebe1691c2ce84a8ef6149fc065e1295e48dc9316ac49e4c30d36b820da",
+          "locator": "fin2"
+        },
+        {
+          "artifact": 15955112668,
+          "file": "fine-ahd.html",
+          "raw_sha256": "30f2a42f8ec206f6d03dc1960544e9c36702ae90cc73009e1b3acb6280c2ec69",
+          "locator": "fine adjective"
+        },
+        {
+          "artifact": 15955112668,
+          "file": "affiner-tlfi.html",
+          "raw_sha256": "95bb8ac0756d226753b837f15d92cdb8674e72972a732d48d89c9d6cb15006bd",
+          "locator": "etymology"
+        },
+        {
+          "artifact": 15955112668,
+          "file": "raffiner-tlfi.html",
+          "raw_sha256": "d369e636d11fe9baeb089bc8169a5f151a7a3b187334fbf46755f99c744987e4",
+          "locator": "etymology"
+        }
+      ]
+    },
+    {
+      "id": "et11:membership:5682",
+      "status": "reviewed_unresolved",
+      "reason": "Exact judiciary sense and iudicare relation documented; historical iudicativus versus later substantivization unresolved.",
+      "sources": [
+        {
+          "artifact": 15957317544,
+          "file": "judikative_brockhaus.html",
+          "raw_sha256": "51e6f6604666a579f10330afa842199534ec4b7a1514f3573e89541a4d065507",
+          "locator": "entry"
+        },
+        {
+          "artifact": 15957891560,
+          "file": "judikative_bpb.html",
+          "raw_sha256": "97baebe75aa03493e2683979653b62d3c28eee94b6d3dbee147b1739d66de629",
+          "locator": "definition"
+        }
+      ]
+    }
+  ]
+}
