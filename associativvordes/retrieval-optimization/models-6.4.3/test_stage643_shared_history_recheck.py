@@ -6,6 +6,7 @@ from pathlib import Path
 import unittest
 
 from load_stage643_reviewed_model_batches import APPROVED
+from load_stage643_reviewed_frequency_batches import load_frequency_batches
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "historical-recheck"
@@ -111,3 +112,52 @@ class SharedHistoryRecheckTest(unittest.TestCase):
                          + census["independent_latin_derivation_ruled_out_on_route"]
                          + census["formation_order_still_open"])
         self.assertEqual(receipt["model_replay"]["global_representatives_certified"], 0)
+
+    def test_closeout_frequency_packets_and_owner_handoff(self):
+        receipt = json.loads((HERE / "stage643-shared-history-closeout-receipt.json").read_bytes())
+        cap_by_scope = {
+            row["scope"]: row["F"][1]
+            for i in receipt["owner_handoff"] for row in i["reviewed_recipient_scopes"]
+            if row["F"] is not None
+        }
+        model_bindings = {}
+        frequency_packets = []
+        for name, pin in receipt["packet_sha256"].items():
+            path = HERE / name
+            raw = path.read_bytes()
+            self.assertEqual(sha256(raw).hexdigest(), pin)
+            packet = json.loads(raw)
+            if "records" in packet:
+                self.assertEqual({row["scope"] for row in packet["records"]}, APPROVED[pin])
+                model_bindings.update({
+                    row["scope"]: {
+                        **row, "spelling_upper_F": cap_by_scope.get(row["scope"], 100)
+                    } for row in packet["records"]
+                })
+            else:
+                frequency_packets.append(path)
+        intervals = load_frequency_batches(frequency_packets, model_bindings, set())
+        self.assertEqual(set(intervals), set(cap_by_scope))
+        self.assertEqual(len(intervals), receipt["new_frequency_allocations"])
+        self.assertEqual(len(receipt["archive_transitions"]), 6)
+        working = [r for r in receipt["owner_handoff"] if r["working_representative"]]
+        self.assertEqual({r["working_representative"]["word"] for r in working},
+                         {"gratuito", "gratitud", "gratitudine"})
+        italian = next(r for r in working if r["working_representative"]["word"] == "gratuito")
+        self.assertFalse(italian["current_observed_frontier"]["archive_open"])
+        self.assertTrue(all(not r["global_representative_certified"] for r in working))
+
+    def test_closeout_keeps_historical_scope_separate_from_model(self):
+        receipt = json.loads((HERE / "stage643-shared-history-closeout-receipt.json").read_bytes())
+        intake = receipt["updated_cache_intake"]
+        for name, pin in intake["output_sha256"].items():
+            data = gzip.decompress((DATA / f"{name}.jsonl.gz").read_bytes())
+            self.assertEqual(sha256(data).hexdigest(), pin)
+        held = next(r for r in receipt["final_historical_route_reviews"]
+                    if r["historical_route"] == ["la", "contemporāneus"])
+        self.assertEqual(len(held["component_sequences"]), 2)
+        self.assertTrue(all(r["working_model"] is None for r in held["recipient_links"]))
+        wave10 = [json.loads(row) for row in gzip.decompress(
+            (DATA / "wave10-reconstructed-comparisons.jsonl.gz").read_bytes()).splitlines()]
+        self.assertEqual(len(wave10), 35)
+        self.assertFalse(any(row["still_same_single_rival_comparison"] for row in wave10))

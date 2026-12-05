@@ -1,0 +1,95 @@
+{
+  "applied_to_experimental_registry": false,
+  "global_representative_certified": false,
+  "model_packet_pins": {
+    "stage643-shared-history-thll-models.json": "d9ba5ff63012cdc426f29943d54e21dfc09a16e15ab39a2051b4fe40e910b7e8"
+  },
+  "original_sha256": "637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b",
+  "production_changed": false,
+  "raw_original_replayed": true,
+  "rows": [
+    {
+      "F": [
+        15.459567937056443,
+        61.86630669025878
+      ],
+      "family": "et11:family:grat",
+      "first_component": "-ītus",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "fr",
+      "lexeme": "et11:lexeme:5208",
+      "lexical_head_review": [
+        {
+          "dictionary_sha256": "5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291",
+          "edition": "en",
+          "line": 82,
+          "pos": "adj",
+          "raw_sha256": "4a18f3500f6e980dd1cc256082eecdb05ac0e5276bdea5a83fb7baaf7ea5686e",
+          "role": "supplement",
+          "slots": [
+            [
+              0,
+              [
+                "free of charge"
+              ]
+            ],
+            [
+              1,
+              [
+                "gratuitous, for no reason"
+              ]
+            ]
+          ],
+          "spelling": "gratuit"
+        },
+        {
+          "dictionary_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+          "edition": "fr",
+          "line": 293820,
+          "pos": "adj",
+          "raw_sha256": "710ce5761bce4fd23cda3003a5f0ac0ad3ef45b5d4499e47fd3ead9ffd749605",
+          "role": "native",
+          "slots": [
+            [
+              0,
+              [
+                "Que l’on donne librement sans obligation, ni rétribution ou contrepartie."
+              ]
+            ],
+            [
+              1,
+              [
+                "Qui n’a aucun fondement."
+              ]
+            ],
+            [
+              2,
+              [
+                "Qui n’a aucun motif sérieux."
+              ]
+            ]
+          ],
+          "spelling": "gratuit"
+        }
+      ],
+      "model": "stage643:model:grat:fr:latin-pivot:gratuitus",
+      "original_loci": [
+        [
+          63439,
+          "ADJ",
+          "13.11"
+        ]
+      ],
+      "publisher": "https://www.dictionnaire-academie.fr/article/A9G1321",
+      "scope": "et11:membership:5208",
+      "sense": "et11:sense:5208",
+      "separate_noun_excluded_by_original_pos": "https://www.larousse.fr/dictionnaires/francais/gratuit/38001",
+      "source": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+      "source_sha256": "637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b",
+      "typed_corpus_ipm": "13.11",
+      "word": "gratuit",
+      "working_only": true
+    }
+  ],
+  "source_url": "https://www.lexique.org/databases/Lexique383/Lexique383.tsv"
+}

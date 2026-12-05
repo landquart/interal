@@ -1,0 +1,85 @@
+{
+  "applied_to_experimental_registry": false,
+  "frequency_receipt_pin": "91166ccb68bafe84e21d080d0d0e408781c69fb773f2ef389ca09299dc401ecc",
+  "global_representative_certified": false,
+  "model_packet_pins": {
+    "stage643-shared-history-thll-models.json": "d9ba5ff63012cdc426f29943d54e21dfc09a16e15ab39a2051b4fe40e910b7e8"
+  },
+  "original_sha256": "16203075050080abd4e5eabe35db5723bc74563707ea62244e48d94ba17d38cb",
+  "production_changed": false,
+  "raw_original_replayed": false,
+  "rows": [
+    {
+      "F": [
+        30.23104570261047,
+        81.56001451543729
+      ],
+      "family": "et11:family:grat",
+      "first_component": "-ītus",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "es",
+      "lexeme": "et11:lexeme:5218",
+      "lexical_head": {
+        "dictionary_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+        "edition": "es",
+        "line": 152363,
+        "pos": "adj",
+        "raw_sha256": "35d92ac1d48b1ebba78e63fdd6313e6d513769cec92071914c5c7b843cc62bfb",
+        "slots": [
+          [
+            0,
+            [
+              "Que se da u ofrece sin tener que pagarse por ello; sin costo; sin cargo."
+            ]
+          ],
+          [
+            1,
+            [
+              "Sin base o fundamento lógicos o reales."
+            ]
+          ]
+        ],
+        "spelling": "gratuito"
+      },
+      "model": "stage643:model:grat:es:latin-pivot:gratuitus",
+      "original_loci": [
+        [
+          286240,
+          "A",
+          10130,
+          "55.022007",
+          "1836"
+        ]
+      ],
+      "primary_editorial_head": "https://dle.rae.es/gratuito",
+      "scope": "et11:membership:5218",
+      "sense": "et11:sense:5218",
+      "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "supplemental_head": {
+        "dictionary_sha256": "5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291",
+        "edition": "en",
+        "line": 97105,
+        "pos": "adj",
+        "raw_sha256": "698935a7792a655dbdda73bd095fcf9a19d5b9bf64e90225217c1d094bb0c623",
+        "slots": [
+          [
+            0,
+            [
+              "free, free of charge, gratis"
+            ]
+          ],
+          [
+            1,
+            [
+              "unjustified, unwarranted, gratuitous, uncalled for"
+            ]
+          ]
+        ],
+        "spelling": "gratuito"
+      },
+      "typed_corpus_ipm": "55.022007",
+      "word": "gratuito",
+      "working_only": true
+    }
+  ]
+}

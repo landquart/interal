@@ -1,0 +1,164 @@
+{
+  "applied_to_experimental_registry": false,
+  "bindings": 2,
+  "dictionary_cache_receipts": {
+    "en": {
+      "record_output_sha256": "f0a387358d673d32223a02997357e770a69aa2b1a43915b63f3a72d92835bceb",
+      "source_sha256": "5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291",
+      "source_url": "https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz",
+      "target_pin": "1531f8c4eb38666249242577f1ade082cdcc559e9eda27c96c50980bede21fdc",
+      "unique_language_heads": 16883
+    },
+    "es": {
+      "record_output_sha256": "34a2a4a4ca3e3d1a252a531c4ec6d74f75513af2e142d6f093d2cc49867ed20b",
+      "source_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+      "source_url": "https://kaikki.org/eswiktionary/raw-wiktextract-data.jsonl.gz",
+      "target_pin": "1531f8c4eb38666249242577f1ade082cdcc559e9eda27c96c50980bede21fdc",
+      "unique_language_heads": 5257
+    },
+    "fr": {
+      "record_output_sha256": "09bf7aff6ec61cffacef8b655f555bf83984d9668d8f0daaf1ecdbca5438cb43",
+      "source_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+      "source_url": "https://kaikki.org/frwiktionary/raw-wiktextract-data.jsonl.gz",
+      "target_pin": "1531f8c4eb38666249242577f1ade082cdcc559e9eda27c96c50980bede21fdc",
+      "unique_language_heads": 12587
+    },
+    "it": {
+      "record_output_sha256": "9fc4b970a8fc01123f29e318222c9ebcd6f9dca0386e29f76ad93717f9d6f284",
+      "source_sha256": "075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80",
+      "source_url": "https://kaikki.org/itwiktionary/raw-wiktextract-data.jsonl.gz",
+      "target_pin": "1531f8c4eb38666249242577f1ade082cdcc559e9eda27c96c50980bede21fdc",
+      "unique_language_heads": 5361
+    }
+  },
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "membership_changed": false,
+  "original_base_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+  "production_changed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The published Latin and national etymologies identify grātitūdō as an abstract noun from grātus with -itūdō. This working analysis reflects the stated donor; the cited ancient token was not found by the ThLL editor.",
+      "development_only": true,
+      "documented_first_component": "-itūdō",
+      "documented_model": "stage643:model:grat:es:latin-pivot:gratitudo",
+      "family": "et11:family:grat",
+      "frequency_F": null,
+      "gloss": "благодарность",
+      "language": "es",
+      "lexeme": "et11:lexeme:5214",
+      "old_model": "et11:model:e230c313f86e8f80e00bd51f24e6062b1064917817830ee75025cbadb4e0d5a8",
+      "reviewed_chain": [
+        "grat-",
+        "grātus",
+        "grātitūdō",
+        "gratitud"
+      ],
+      "role": "representative",
+      "scope": "et11:membership:5214",
+      "sense": "et11:sense:5214",
+      "source": {
+        "archive_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 3485,
+            "source_id": "src:docx",
+            "source_record_id": "5214"
+          },
+          "et11:evidence:d33860eeff8705cde848c131d38ad97de404f7e592fa7cd9ca1391649a2d194f",
+          "et11:evidence:813157bd6c43846aa86fab4bd963bb96cfc1ce7b51445e2a2e6c99a0ec685704",
+          "et11:evidence:9720d943384cc877e5f3cac8032e58f25e7fc3c73810ba51af6dfe2cfa91843a",
+          "et11:evidence:258108d62d5d65f38498246f70b3fb6dbb0a175245f6bf838a7be7d101a73dd5"
+        ],
+        "article_references": [
+          {
+            "locator": "gratitud headword and etymology",
+            "url": "https://dle.rae.es/gratitud"
+          },
+          {
+            "locator": "ThLL VI.2, col. 2243, lines 56–57",
+            "pdf_sha256": "94ca3a0fe8b02c92f548b3b2896e0413760a4074f78e234f8c48b47a2af37f5f",
+            "url": "https://publikationen.badw.de/de/000924311/000924311%5BCC%20BY-NC-ND%5D%7BThLL%20vol.%2006%2C2%20col.%201665%E2%80%932388%20%28g%E2%80%93gytus%29%7D.pdf#page=295"
+          }
+        ],
+        "owner_final_national_model_unchanged": true,
+        "recipient_source_locators": [
+          {
+            "edition": "es",
+            "line": 74699,
+            "raw_sha256": "a394dba97201451e003ea8d31eb4ea6fefc2ede71f3d3962de6536433d8efc6d",
+            "sense_slots": [
+              0
+            ],
+            "source_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1"
+          }
+        ]
+      },
+      "word": "gratitud"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The published Latin and national etymologies identify grātitūdō as an abstract noun from grātus with -itūdō. This working analysis reflects the stated donor; the cited ancient token was not found by the ThLL editor.",
+      "development_only": true,
+      "documented_first_component": "-itūdō",
+      "documented_model": "stage643:model:grat:it:latin-pivot:gratitudo",
+      "family": "et11:family:grat",
+      "frequency_F": null,
+      "gloss": "legame emotivo nei confronti di chi ha fatto un favore.",
+      "language": "it",
+      "lexeme": "et11:lexeme:5225",
+      "old_model": "et11:model:8a84b9cec3a8d1eacef1a7aa1b807e3eb6a7a3e9a164f632d5bf212292c76e67",
+      "reviewed_chain": [
+        "grat-",
+        "grātus",
+        "grātitūdō",
+        "gratitudine"
+      ],
+      "role": "representative",
+      "scope": "et11:membership:5225",
+      "sense": "et11:sense:5225",
+      "source": {
+        "archive_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 3496,
+            "source_id": "src:docx",
+            "source_record_id": "5225"
+          },
+          "et11:evidence:20bc4ab31c1fd627995766f0218b3cb35d2bca99cb5d2fbc538ffd502914596a",
+          "et11:evidence:c054d558ba97566dd8e1322f9606998c564fb4362726a4f13dda44e21e26f09b",
+          "et11:evidence:abeda0262ae353ba05180fadc3fd2f4028a7cd95e61201005d1beea7b0d3fb46",
+          "et11:evidence:6d98bedf514dc267a8fb0cf5e21dd4e3604f07497054412cfa68141833a8e622"
+        ],
+        "article_references": [
+          {
+            "locator": "gratitudine headword and etymology",
+            "url": "https://www.treccani.it/vocabolario/gratitudine/"
+          },
+          {
+            "locator": "ThLL VI.2, col. 2243, lines 56–57",
+            "pdf_sha256": "94ca3a0fe8b02c92f548b3b2896e0413760a4074f78e234f8c48b47a2af37f5f",
+            "url": "https://publikationen.badw.de/de/000924311/000924311%5BCC%20BY-NC-ND%5D%7BThLL%20vol.%2006%2C2%20col.%201665%E2%80%932388%20%28g%E2%80%93gytus%29%7D.pdf#page=295"
+          }
+        ],
+        "owner_final_national_model_unchanged": true,
+        "recipient_source_locators": [
+          {
+            "edition": "it",
+            "line": 138623,
+            "raw_sha256": "74d3c18e272b8c9a9ae7884abb0b883a757cb00c271ab40d5e8257892415bdba",
+            "sense_slots": [
+              0
+            ],
+            "source_sha256": "075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80"
+          }
+        ]
+      },
+      "word": "gratitudine"
+    }
+  ],
+  "schema": "stage643-shared-history-thll-model-packet/1"
+}

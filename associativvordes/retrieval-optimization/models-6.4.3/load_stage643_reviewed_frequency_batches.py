@@ -12,6 +12,21 @@ LEXIQUE_PIN="637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b"
 BNC="en/bnc-clean2.lemmatized_spacy_ipm6.json"
 BNC_PIN="2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f"
 APPROVED = {
+ '99cd87d85d0fcbc7a201955d5f2fb9f8496907a40a0059fea93df742e7dce0a5': (
+   'unigram', {'895a309d38d6b7e1e8cdc7ec1fcef888f7fc3cc6189c1e9fe36306bb6cb63132'},
+   {'et11:membership:5225': 'noun'}),
+ '56afae870d7e36e9910964ed0c15c7001b2270e38cb48b8172ee6b0fc2d8ebbf': (
+   'corpes', {'895a309d38d6b7e1e8cdc7ec1fcef888f7fc3cc6189c1e9fe36306bb6cb63132'},
+   {'et11:membership:5214': 'noun'}),
+ '9104589a88d724ef202989615cfde44331b35782af668599d0e8235b1e5ef9e8': (
+   'unigram', {'d9ba5ff63012cdc426f29943d54e21dfc09a16e15ab39a2051b4fe40e910b7e8'},
+   {'et11:membership:5192': 'adj', 'et11:membership:5229': 'adj'}),
+ 'f2a2696e9f3255e0cad1cd83923024e9236eb8f9aff517e43c5c795ce055814b': (
+   'lexique', {'d9ba5ff63012cdc426f29943d54e21dfc09a16e15ab39a2051b4fe40e910b7e8'},
+   {'et11:membership:5208': 'adj'}),
+ 'f25dfa6b58923fa68c9125831298c0349dda06e15a47896ae7a337249c1a0e40': (
+   'corpes', {'d9ba5ff63012cdc426f29943d54e21dfc09a16e15ab39a2051b4fe40e910b7e8'},
+   {'et11:membership:5218': 'adj'}),
  '08988c40dea1c4f6c980920140bf23520433c5c7f53a5b8170e30cb4df43a387': ('corpes', {'5b6886605084a3568cdc81b0bcba6158663ac5610fd6d666bf6021efcf08b398', 'd0e4f284f6cea6bc5c35d3218964a981c28a39d4286647c679d408d907d030cc', 'ffdef7e8973c1129c564db514e83db33c69306c66f52e82715663d7173ffa8ff'}, {'et11:membership:2753': 'noun', 'et11:membership:4252': 'noun', 'et11:membership:91': 'verb', 'et11:membership:92': 'noun'}),
  'c6182e59f25ba89cefb374b2d38a28fca018ed83f679f1bd2df7174091bce840': ('ru_dual_pos', {'1f21e9d999b68a8f09eb59c02a3efe21a6f6f08769f0825189ac902e2e7e8a24', '52baf1cc8c6f996e98ada1817e94cc9cbc61e7e13614e46d872e54ad62e4e349', '6be8f88614adcc17be176ea5d84c61fcc21f8218d196ee8cbf3c04a510577e96', '7850bc3de8762d7b5483b3c626322fa05b86d88ab658ecdc95b4d0bf958d0a41', '8f78f43392aa837607ee1a28c200b75ca6caf2e281e4ea8172ee3d0ab546fdb2'}, {'et11:membership:3250': 'noun', 'et11:membership:4487': 'verb', 'et11:membership:8632': 'noun', 'et11:membership:8633': 'noun', 'et11:membership:9757': 'noun'}),
  'd040995b36935310fe387699cecec3e893c76c8fe4714b5d7c351c828aeb8f35': ('lexique', {'a075bc11c436361de3be705522d9ec1719a7a6cabdcd3d9be6da2a51daadea37'}, {'et11:membership:9279': 'noun'}),
@@ -191,7 +206,7 @@ def provenance(q, lane, pos):
     if lane=="lexique":
         heads=q["lexical_head_review"]
         if (q["language"]!="fr" or (q["source"],q["source_sha256"])!=(LEXIQUE,LEXIQUE_PIN)
-            or len(heads)!=2 or {h["edition"] for h in heads}!={"supplement","native"}
+            or len(heads)!=2 or {h.get("role",h["edition"]) for h in heads}!={"supplement","native"}
             or any(h["pos"]!=pos or h["spelling"]!=q["word"] for h in heads)):
             raise ValueError("reviewed French POS head drift")
         loc=q["original_loci"]
@@ -234,7 +249,7 @@ def provenance(q, lane, pos):
     heads=q["lexical_head_review"]
     editions={"en"} if language=="en" else {"it","it-native"}
     if (not web or (q["source"],q["source_sha256"])!=web[:2]
-        or len(heads)!=len(editions) or {h["edition"] for h in heads}!=editions
+        or len(heads)!=len(editions) or {h.get("role",h["edition"]) for h in heads}!=editions
         or any(h["pos"]!=pos or h["spelling"]!=q["word"] for h in heads)
         or not q["rank"].isdigit() or int(q["rank"])<1):
         raise ValueError("reviewed lexical unigram provenance drift")

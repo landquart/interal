@@ -1,0 +1,130 @@
+{
+  "applied_to_experimental_registry": false,
+  "global_representative_certified": false,
+  "model_packet_sha256": "d9ba5ff63012cdc426f29943d54e21dfc09a16e15ab39a2051b4fe40e910b7e8",
+  "production_changed": false,
+  "rows": [
+    {
+      "F": [
+        4.349415829386809,
+        11.4721096113648
+      ],
+      "editorial": "https://www.merriam-webster.com/dictionary/gratuitous",
+      "family": "et11:family:grat",
+      "first_component": "-ītus",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "en",
+      "lexeme": "et11:lexeme:5192",
+      "lexical_head_review": [
+        {
+          "dictionary_sha256": "5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291",
+          "edition": "en",
+          "line": 7557,
+          "pos": "adj",
+          "raw_sha256": "e5b8082a93f1ae7a39356c547cc93a705c2740f9edaee785a452ea2acb04f9dd",
+          "role": "en",
+          "slots": [
+            [
+              0,
+              [
+                "Given freely; unearned."
+              ]
+            ],
+            [
+              1,
+              [
+                "Unjustified or unnecessary; not called for by the circumstances."
+              ]
+            ],
+            [
+              2,
+              [
+                "Extraneous, interpolated."
+              ]
+            ]
+          ],
+          "spelling": "gratuitous"
+        }
+      ],
+      "lower_ipm": 1.105763,
+      "model": "stage643:model:grat:en:latin-pivot:gratuitus",
+      "rank": "23837",
+      "scope": "et11:membership:5192",
+      "sense": "et11:sense:5192",
+      "source": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "source_sha256": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b",
+      "word": "gratuitous",
+      "working_only": true
+    },
+    {
+      "F": [
+        37.44602413775982,
+        58.177789136741694
+      ],
+      "editorial": "https://www.treccani.it/vocabolario/gratuito/",
+      "family": "et11:family:grat",
+      "first_component": "-ītus",
+      "frequency_is_lemma_not_specific_sense": true,
+      "language": "it",
+      "lexeme": "et11:lexeme:5229",
+      "lexical_head_review": [
+        {
+          "dictionary_sha256": "075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80",
+          "edition": "it",
+          "line": 19723,
+          "pos": "adj",
+          "raw_sha256": "67816ec54b422e2d7f5895ea5710854434ceac74a0f7886adc590f571a94bfc5",
+          "role": "it-native",
+          "slots": [
+            [
+              0,
+              [
+                "che non richiede compenso"
+              ]
+            ],
+            [
+              1,
+              [
+                "senza fondamento"
+              ]
+            ]
+          ],
+          "spelling": "gratuito"
+        },
+        {
+          "dictionary_sha256": "5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291",
+          "edition": "en",
+          "line": 97102,
+          "pos": "adj",
+          "raw_sha256": "a095363b92313826841836e079df6774a0a0eccbd5f92142c67e23d21779e8e0",
+          "role": "it",
+          "slots": [
+            [
+              0,
+              [
+                "free, free of charge, gratis"
+              ]
+            ],
+            [
+              1,
+              [
+                "unjustified, unwarranted, gratuitous, uncalled for"
+              ]
+            ]
+          ],
+          "spelling": "gratuito"
+        }
+      ],
+      "lower_ipm": 70.820631,
+      "model": "stage643:model:grat:it:latin-pivot:gratuitus",
+      "rank": "1666",
+      "scope": "et11:membership:5229",
+      "sense": "et11:sense:5229",
+      "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "source_sha256": "aa1dc78b2bcf1eb34c47c34a47c315933b2ea914e4059281321efdfb531493a1",
+      "word": "gratuito",
+      "working_only": true
+    }
+  ],
+  "source_lock_sha256": "d1a0777c5318b35992b60413cf43de203e3f1b7b709b1f3d5e7c5ca769cdee79"
+}

@@ -1,0 +1,527 @@
+{
+  "applied_to_experimental_registry": false,
+  "bindings": 8,
+  "dictionary_cache_receipts": {
+    "en": {
+      "record_output_sha256": "f0a387358d673d32223a02997357e770a69aa2b1a43915b63f3a72d92835bceb",
+      "source_sha256": "5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291",
+      "source_url": "https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz",
+      "target_pin": "1531f8c4eb38666249242577f1ade082cdcc559e9eda27c96c50980bede21fdc",
+      "unique_language_heads": 16883
+    },
+    "es": {
+      "record_output_sha256": "34a2a4a4ca3e3d1a252a531c4ec6d74f75513af2e142d6f093d2cc49867ed20b",
+      "source_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+      "source_url": "https://kaikki.org/eswiktionary/raw-wiktextract-data.jsonl.gz",
+      "target_pin": "1531f8c4eb38666249242577f1ade082cdcc559e9eda27c96c50980bede21fdc",
+      "unique_language_heads": 5257
+    },
+    "fr": {
+      "record_output_sha256": "09bf7aff6ec61cffacef8b655f555bf83984d9668d8f0daaf1ecdbca5438cb43",
+      "source_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+      "source_url": "https://kaikki.org/frwiktionary/raw-wiktextract-data.jsonl.gz",
+      "target_pin": "1531f8c4eb38666249242577f1ade082cdcc559e9eda27c96c50980bede21fdc",
+      "unique_language_heads": 12587
+    },
+    "it": {
+      "record_output_sha256": "9fc4b970a8fc01123f29e318222c9ebcd6f9dca0386e29f76ad93717f9d6f284",
+      "source_sha256": "075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80",
+      "source_url": "https://kaikki.org/itwiktionary/raw-wiktextract-data.jsonl.gz",
+      "target_pin": "1531f8c4eb38666249242577f1ade082cdcc559e9eda27c96c50980bede21fdc",
+      "unique_language_heads": 5361
+    }
+  },
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "membership_changed": false,
+  "original_base_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+  "production_changed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The exact borrowing or derivation follows the grātuītus adjective. Its later nominal or adverbial formative does not start a new model.",
+      "development_only": true,
+      "documented_first_component": "-ītus",
+      "documented_model": "stage643:model:grat:en:latin-pivot:gratuitus",
+      "family": "et11:family:grat",
+      "frequency_F": null,
+      "gloss": "An additional payment given freely as thanks for service.",
+      "language": "en",
+      "lexeme": "et11:lexeme:5196",
+      "old_model": "et11:model:eddce277f0de3e6969ff0fa4624dfc021882fe8acf7e456013aadfac37d17b9d",
+      "retained_alternative": "Competing borrowing routes for the noun converge through the grātuītus adjective.",
+      "reviewed_chain": [
+        "grat- (family element)",
+        "*grātu- (reconstructed stem)",
+        "grātuītus",
+        "Medieval Latin grātuitās",
+        "Middle French gratuité or direct Latin donor",
+        "gratuity"
+      ],
+      "role": "member",
+      "scope": "et11:membership:5196",
+      "sense": "et11:sense:5196",
+      "source": {
+        "archive_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 3467,
+            "source_id": "src:docx",
+            "source_record_id": "5196"
+          },
+          "et11:evidence:7cd3f94826adcf1b03e16da5398a3c83a69766001723c8d21eae1a6d2f07a2dd",
+          "et11:evidence:b487d57d1c43c3be1df4731d539bcee957cb4c888693801180f6d44151b14f26",
+          "et11:evidence:87a8b3589254e370edb81d26070ff4058f795db61ad41bedee6c31e0b885a54e",
+          "et11:evidence:fe6377f96474fa22e0e135a01aadec8e07b5b643bf04434ce2c53f3b18006cd4"
+        ],
+        "article_references": [
+          {
+            "locator": "gratuity, donor or parent and definition",
+            "url": "https://www.ahdictionary.com/word/search.html?q=gratuity"
+          },
+          {
+            "locator": "TLFi, gratuité, Étymologie et Histoire, derivation of Medieval Latin gratuitas",
+            "url": "https://www.cnrtl.fr/definition/gratuit%C3%A9"
+          }
+        ],
+        "owner_final_national_model_unchanged": true,
+        "parent_packet_sha256": "d9ba5ff63012cdc426f29943d54e21dfc09a16e15ab39a2051b4fe40e910b7e8",
+        "recipient_source_locators": [
+          {
+            "edition": "en",
+            "line": 216747,
+            "raw_sha256": "d8e5c2d07c9d2de42615c988fa20bfca0265d10ba455c7ed81041c5cee673d52",
+            "sense_slots": [
+              0
+            ],
+            "source_sha256": "5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291"
+          }
+        ]
+      },
+      "word": "gratuity"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The exact borrowing or derivation follows the grātuītus adjective. Its later nominal or adverbial formative does not start a new model.",
+      "development_only": true,
+      "documented_first_component": "-ītus",
+      "documented_model": "stage643:model:grat:en:latin-pivot:gratuitus",
+      "family": "et11:family:grat",
+      "frequency_F": null,
+      "gloss": "Freely; in the manner of a gift, without being earned.",
+      "language": "en",
+      "lexeme": "et11:lexeme:5199",
+      "old_model": "et11:model:eddce277f0de3e6969ff0fa4624dfc021882fe8acf7e456013aadfac37d17b9d",
+      "retained_alternative": "See the pivot evidence for the alternative analysis of the Latin stem.",
+      "reviewed_chain": [
+        "grat- (family element)",
+        "*grātu- (reconstructed stem)",
+        "grātuītus",
+        "gratuitous",
+        "gratuitously"
+      ],
+      "role": "member",
+      "scope": "et11:membership:5199",
+      "sense": "et11:sense:5199",
+      "source": {
+        "archive_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 3470,
+            "source_id": "src:docx",
+            "source_record_id": "5199"
+          },
+          "et11:evidence:ee77535b173d7fc6b0dd2ba28e2d036cc7a75e7b242e6d8f3c5b831b2ea567ea",
+          "et11:evidence:ce43fa4fd421eee13a56ceda2ded34eb627926eeac85f7ad0c4c3edd59e9d58f",
+          "et11:evidence:cb1866bf2436db13526343a394c1bc0dfb4d79a94b0355f9331fbfc94e4086a9",
+          "et11:evidence:fb4b7900192eb7fa3b78ef4ebeb7aa795c58d127799bcd164eb3bd4fc24d4ca0"
+        ],
+        "article_references": [
+          {
+            "locator": "gratuitously, donor or parent and definition",
+            "url": "https://www.etymonline.com/word/gratuitously"
+          }
+        ],
+        "owner_final_national_model_unchanged": true,
+        "parent_packet_sha256": "d9ba5ff63012cdc426f29943d54e21dfc09a16e15ab39a2051b4fe40e910b7e8",
+        "recipient_source_locators": [
+          {
+            "edition": "en",
+            "line": 882303,
+            "raw_sha256": "7432c9171bf66d014988471a42f6e4e31932de9dfaf1cc9da922e4aef19f8838",
+            "sense_slots": [
+              0
+            ],
+            "source_sha256": "5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291"
+          }
+        ]
+      },
+      "word": "gratuitously"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The exact borrowing or derivation follows the grātuītus adjective. Its later nominal or adverbial formative does not start a new model.",
+      "development_only": true,
+      "documented_first_component": "-ītus",
+      "documented_model": "stage643:model:grat:fr:latin-pivot:gratuitus",
+      "family": "et11:family:grat",
+      "frequency_F": null,
+      "gloss": "Caractère de ce qui est gratuit.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:5211",
+      "old_model": "et11:model:7126bf384c85cbea3f10583bd4e5919440f5695ec6c30b0d8b40d7484b64dece",
+      "retained_alternative": "Competing borrowing routes for the noun converge through the grātuītus adjective.",
+      "reviewed_chain": [
+        "grat- (family element)",
+        "*grātu- (reconstructed stem)",
+        "grātuītus",
+        "French gratuité (learned formation or via Medieval Latin grātuitās)"
+      ],
+      "role": "member",
+      "scope": "et11:membership:5211",
+      "sense": "et11:sense:5211",
+      "source": {
+        "archive_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 3482,
+            "source_id": "src:docx",
+            "source_record_id": "5211"
+          },
+          "et11:evidence:efeb85f2968b6612d9caa4f643efcdbdf994c88aab404a306803e61a8bb1d8b8",
+          "et11:evidence:e276abbc6d852d2cbdfff941303533709ff9233757340cd812a5e61269691693",
+          "et11:evidence:52f48b0abdeb8912075c94d500bc88c43acaf40ae642d6918b1d3031c1daaab3",
+          "et11:evidence:904bc09c2ca22a4ae0bc22b8362a631f1dcff8158d6dddc9c5e325a07368260f"
+        ],
+        "article_references": [
+          {
+            "locator": "gratuité, donor or parent and definition",
+            "url": "https://www.dictionnaire-academie.fr/article/A9G1322"
+          },
+          {
+            "locator": "TLFi, gratuité, Étymologie et Histoire, derivation of Medieval Latin gratuitas",
+            "url": "https://www.cnrtl.fr/definition/gratuit%C3%A9"
+          }
+        ],
+        "owner_final_national_model_unchanged": true,
+        "parent_packet_sha256": "d9ba5ff63012cdc426f29943d54e21dfc09a16e15ab39a2051b4fe40e910b7e8",
+        "recipient_source_locators": [
+          {
+            "edition": "fr",
+            "line": 293824,
+            "raw_sha256": "428ed9646322a604b5b845dd7c96cc478eb2e31d82bd3f90ed29e2a21a717259",
+            "sense_slots": [
+              0
+            ],
+            "source_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c"
+          }
+        ]
+      },
+      "word": "gratuité"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The exact borrowing or derivation follows the grātuītus adjective. Its later nominal or adverbial formative does not start a new model.",
+      "development_only": true,
+      "documented_first_component": "-ītus",
+      "documented_model": "stage643:model:grat:fr:latin-pivot:gratuitus",
+      "family": "et11:family:grat",
+      "frequency_F": null,
+      "gloss": "D’une manière gratuite, pour rien, sans rétribution.",
+      "language": "fr",
+      "lexeme": "et11:lexeme:5213",
+      "old_model": "et11:model:7126bf384c85cbea3f10583bd4e5919440f5695ec6c30b0d8b40d7484b64dece",
+      "retained_alternative": "See the pivot evidence for the alternative analysis of the Latin stem.",
+      "reviewed_chain": [
+        "grat- (family element)",
+        "*grātu- (reconstructed stem)",
+        "grātuītus",
+        "gratuit",
+        "gratuitement"
+      ],
+      "role": "member",
+      "scope": "et11:membership:5213",
+      "sense": "et11:sense:5213",
+      "source": {
+        "archive_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 3484,
+            "source_id": "src:docx",
+            "source_record_id": "5213"
+          },
+          "et11:evidence:15c6a1fe27e699dd3a0fc0da898fb4c7f4de65fd73fd608d4e9dd605ba72e227",
+          "et11:evidence:1237d55be45d1a6103bbac327b9236dd4bcce1c31787a15730e42c9bce4f37d5",
+          "et11:evidence:564bc3d6c48c84da4cad3bf0bc769c90fea8f961c945360e07e1e00f22bfd1b3",
+          "et11:evidence:0dcfde03915f271b939026b097dd3123481fd301bec85a69c99a146d69a00950"
+        ],
+        "article_references": [
+          {
+            "locator": "gratuitement, donor or parent and definition",
+            "url": "https://www.dictionnaire-academie.fr/article/A9G1323"
+          }
+        ],
+        "owner_final_national_model_unchanged": true,
+        "parent_packet_sha256": "d9ba5ff63012cdc426f29943d54e21dfc09a16e15ab39a2051b4fe40e910b7e8",
+        "recipient_source_locators": [
+          {
+            "edition": "fr",
+            "line": 64397,
+            "raw_sha256": "fc2d2479b47df34b388c8535c3aefe108a8251dff743f483ea3155f4509e1db2",
+            "sense_slots": [
+              0
+            ],
+            "source_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c"
+          }
+        ]
+      },
+      "word": "gratuitement"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The exact borrowing or derivation follows the grātuītus adjective. Its later nominal or adverbial formative does not start a new model.",
+      "development_only": true,
+      "documented_first_component": "-ītus",
+      "documented_model": "stage643:model:grat:es:latin-pivot:gratuitus",
+      "family": "et11:family:grat",
+      "frequency_F": null,
+      "gloss": "Condición o carácter de gratuito (gratis; arbitrario).",
+      "language": "es",
+      "lexeme": "et11:lexeme:5222",
+      "old_model": "et11:model:fa7fdd0472a58d2d65a1e1cbf7a0b794c82a3a8538292a8db74ac17116d5140e",
+      "retained_alternative": "Competing borrowing routes for the noun converge through the grātuītus adjective.",
+      "reviewed_chain": [
+        "grat- (family element)",
+        "*grātu- (reconstructed stem)",
+        "grātuītus",
+        "Medieval Latin grātuitās",
+        "French gratuité",
+        "gratuidad"
+      ],
+      "role": "member",
+      "scope": "et11:membership:5222",
+      "sense": "et11:sense:5222",
+      "source": {
+        "archive_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 3493,
+            "source_id": "src:docx",
+            "source_record_id": "5222"
+          },
+          "et11:evidence:3430d14282ba54f92b757fe0fa758c251bd23407af0009ae80f2215fa3028341",
+          "et11:evidence:8b278b244ea22522e1690edf822a50fd720f8f34dd7f64c5b3bac47cb59137b9",
+          "et11:evidence:7ffcf864fe5e01162d0cf10136e933922336798a7ae83219e498dfb94d1f9dbb",
+          "et11:evidence:b35f846c5d6bf17300044248d114c2fe1be516eb31b99e64d24d2e134ca5498a"
+        ],
+        "article_references": [
+          {
+            "locator": "gratuidad, donor or parent and definition",
+            "url": "https://dle.rae.es/gratuidad"
+          },
+          {
+            "locator": "TLFi, gratuité, Étymologie et Histoire, derivation of Medieval Latin gratuitas",
+            "url": "https://www.cnrtl.fr/definition/gratuit%C3%A9"
+          }
+        ],
+        "owner_final_national_model_unchanged": true,
+        "parent_packet_sha256": "d9ba5ff63012cdc426f29943d54e21dfc09a16e15ab39a2051b4fe40e910b7e8",
+        "recipient_source_locators": [
+          {
+            "edition": "es",
+            "line": 152690,
+            "raw_sha256": "826523e79c281cdc307bced67147a8094792307e75685a4db54dc24bf3d14be3",
+            "sense_slots": [
+              0
+            ],
+            "source_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1"
+          }
+        ]
+      },
+      "word": "gratuidad"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The exact borrowing or derivation follows the grātuītus adjective. Its later nominal or adverbial formative does not start a new model.",
+      "development_only": true,
+      "documented_first_component": "-ītus",
+      "documented_model": "stage643:model:grat:es:latin-pivot:gratuitus",
+      "family": "et11:family:grat",
+      "frequency_F": null,
+      "gloss": "gratuitously; without basis or cause",
+      "language": "es",
+      "lexeme": "et11:lexeme:5224",
+      "old_model": "et11:model:fa7fdd0472a58d2d65a1e1cbf7a0b794c82a3a8538292a8db74ac17116d5140e",
+      "retained_alternative": "See the pivot evidence for the alternative analysis of the Latin stem.",
+      "reviewed_chain": [
+        "grat- (family element)",
+        "*grātu- (reconstructed stem)",
+        "grātuītus",
+        "gratuito",
+        "gratuitamente"
+      ],
+      "role": "member",
+      "scope": "et11:membership:5224",
+      "sense": "et11:sense:5224",
+      "source": {
+        "archive_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 3495,
+            "source_id": "src:docx",
+            "source_record_id": "5224"
+          },
+          "et11:evidence:e59be2a31378419756539afd2e1ab39935a3bf363fb9d2f3f679f85fe5dff8dc",
+          "et11:evidence:3d6c97c1587798c0273e95a0ae09efccd5672e87bb128131f4932b7a85dac312",
+          "et11:evidence:f719317755a1ea60e80ed07a1c8c7b0d01de0ffcc0c6bc38fed12cd897dfea67",
+          "et11:evidence:cda6d9a271f33784b503de00299acf6721b38f397f45a200b15a906b27abf0f0"
+        ],
+        "article_references": [
+          {
+            "locator": "gratuitamente, donor or parent and definition",
+            "url": "https://dle.rae.es/gratuitamente"
+          }
+        ],
+        "owner_final_national_model_unchanged": true,
+        "parent_packet_sha256": "d9ba5ff63012cdc426f29943d54e21dfc09a16e15ab39a2051b4fe40e910b7e8",
+        "recipient_source_locators": [
+          {
+            "edition": "en",
+            "line": 921226,
+            "raw_sha256": "4830685988ed62ca3c580f7db84d4c56826633053156dabbd8d3ae2d2eef14c5",
+            "sense_slots": [
+              0
+            ],
+            "source_sha256": "5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291"
+          }
+        ]
+      },
+      "word": "gratuitamente"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The exact borrowing or derivation follows the grātuītus adjective. Its later nominal or adverbial formative does not start a new model.",
+      "development_only": true,
+      "documented_first_component": "-ītus",
+      "documented_model": "stage643:model:grat:it:latin-pivot:gratuitus",
+      "family": "et11:family:grat",
+      "frequency_F": null,
+      "gloss": "l'essere gratis",
+      "language": "it",
+      "lexeme": "et11:lexeme:5233",
+      "old_model": "et11:model:59ca5f10204991de6e55f0b08cde842cf7a7090d7a6afc25d7ea239c337d1891",
+      "retained_alternative": "See the pivot evidence for the alternative analysis of the Latin stem.",
+      "reviewed_chain": [
+        "grat- (family element)",
+        "*grātu- (reconstructed stem)",
+        "grātuītus",
+        "Italian gratuito",
+        "Italian gratuità"
+      ],
+      "role": "member",
+      "scope": "et11:membership:5233",
+      "sense": "et11:sense:5233",
+      "source": {
+        "archive_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 3504,
+            "source_id": "src:docx",
+            "source_record_id": "5233"
+          },
+          "et11:evidence:324c7e78acb7351c6533129566fc7f7145f04393415e1fc81e746c48229c518e",
+          "et11:evidence:3a211b65418f97ec1599e82fd85697f8a4808d42f0219fffe5e40395e4c89156",
+          "et11:evidence:4c144cbdd45b5bd1d13ad9580ca547c5e2e4fce385d763a305aa411e0373f687",
+          "et11:evidence:2009547588d70f2e5bb9043160d630b5c6cf855110ae9580436a5a99ecf95908"
+        ],
+        "article_references": [
+          {
+            "locator": "gratuità, donor or parent and definition",
+            "url": "https://www.treccani.it/vocabolario/gratuita/"
+          }
+        ],
+        "owner_final_national_model_unchanged": true,
+        "parent_packet_sha256": "d9ba5ff63012cdc426f29943d54e21dfc09a16e15ab39a2051b4fe40e910b7e8",
+        "recipient_source_locators": [
+          {
+            "edition": "it",
+            "line": 413840,
+            "raw_sha256": "8a2f33cb8f2ceb21fbcfda7375cabe3e9e15df96b80ad660acadfafb68f2ed35",
+            "sense_slots": [
+              0
+            ],
+            "source_sha256": "075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80"
+          }
+        ]
+      },
+      "word": "gratuità"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "decision_reason": "The exact borrowing or derivation follows the grātuītus adjective. Its later nominal or adverbial formative does not start a new model.",
+      "development_only": true,
+      "documented_first_component": "-ītus",
+      "documented_model": "stage643:model:grat:it:latin-pivot:gratuitus",
+      "family": "et11:family:grat",
+      "frequency_F": null,
+      "gloss": "in modo gratuito, senza spesa",
+      "language": "it",
+      "lexeme": "et11:lexeme:5235",
+      "old_model": "et11:model:59ca5f10204991de6e55f0b08cde842cf7a7090d7a6afc25d7ea239c337d1891",
+      "retained_alternative": "See the pivot evidence for the alternative analysis of the Latin stem.",
+      "reviewed_chain": [
+        "grat- (family element)",
+        "*grātu- (reconstructed stem)",
+        "grātuītus",
+        "gratuito",
+        "gratuitamente"
+      ],
+      "role": "member",
+      "scope": "et11:membership:5235",
+      "sense": "et11:sense:5235",
+      "source": {
+        "archive_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 3506,
+            "source_id": "src:docx",
+            "source_record_id": "5235"
+          },
+          "et11:evidence:75c7058f379089f27ba99c626d744f03d826518bdc3267dfd368e5d1feb140e1",
+          "et11:evidence:b79ef52775d7b82e760c867dffc35f1b8da8c032375451ae614e449749da6b6c",
+          "et11:evidence:dd2630e9d81818962afd2eb77e421da9822906b58ce4e0feb4c1c03a917ec32d",
+          "et11:evidence:1e82676ea9a34aab5ba3267538d4227181143fb63d8e52d40b72b3738fc0fcb8"
+        ],
+        "article_references": [
+          {
+            "locator": "gratuitamente, donor or parent and definition",
+            "url": "https://www.treccani.it/vocabolario/gratuito/"
+          }
+        ],
+        "owner_final_national_model_unchanged": true,
+        "parent_packet_sha256": "d9ba5ff63012cdc426f29943d54e21dfc09a16e15ab39a2051b4fe40e910b7e8",
+        "recipient_source_locators": [
+          {
+            "edition": "it",
+            "line": 57143,
+            "raw_sha256": "603966c5f224f99a267290d5ba30650279031d2a9057994c8afff69a71c0f2ff",
+            "sense_slots": [
+              0
+            ],
+            "source_sha256": "075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80"
+          }
+        ]
+      },
+      "word": "gratuitamente"
+    }
+  ],
+  "schema": "stage643-shared-history-thll-model-packet/1"
+}

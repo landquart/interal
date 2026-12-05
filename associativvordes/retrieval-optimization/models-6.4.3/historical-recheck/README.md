@@ -63,3 +63,24 @@ bash replay_stage643_historical_reuse.sh "$REPLAY" "$BASE" \
   --reviewed-model-packet stage643-shared-history-priority-models.json \
   --reviewed-model-packet stage643-shared-history-thll-models.json
 ```
+
+## Итоговая проверка моделей и представителей
+
+Первая ступень *-ītus* применена ещё к восьми точным архивным значениям английского, французского, испанского и итальянского языков. Для средневекового *grātuitās* проверена историческая связь с *grātuītus*. Разные версии маршрута заимствования существительных сходятся в этой точке. Частотные границы для четырёх прилагательных подтверждены по закреплённым веб-спискам, Lexique383 и CORPES. Французский книжный источник отделяет прилагательное *gratuit* от одноимённого существительного. [Цепочки и локаторы](../stage643-shared-history-gratuitus-dependent-models.json) · [Частотные границы и передача потокам](../stage643-shared-history-closeout-receipt.json)
+
+Итальянское *gratuito* выбрано рабочим представителем. Его нижняя граница F 37,446 выше верхней границы F 36,474 у сильнейшего соперника из той же документированной модели. *Gratitudine* и испанское *gratitud* образуют отдельные рабочие модели через *grātitūdō* и выбраны их рабочими представителями. В английском и французском сохранены варианты происхождения *gratitude*, включая обратное образование из *ingratitude* для французского. Статьи ThLL, TLFi и национальных словарей закреплены в протоколе. Общая полнота состава конкурентов для окончательного выбора остаётся открытой. [Результаты по языкам](../stage643-shared-history-closeout-receipt.json)
+
+На актуальном воспроизведённом срезе число групп с первичным словообразовательным препятствием снизилось с 1 685 до 1 679. В этот переход внесены 10 дополнительных точных словообразовательных привязок, шесть частотных доказательств и три рабочих представителя. Все 35 сравнений десятой волны сверены с актуальными ID и статусами. Ни одной прежней пары с тем же единственным конкурентом в текущей выборке нет. В актуальном срезе 869 связей «архивная запись — исторический запрос» сведены к 844 маршрутам. Кеш по ним повторно использован без сканирования словарных выгрузок. Из оставшихся межъязыковых маршрутов *stringēns* разобран как причастное словоизменение, а выбор первой ступени для *contemporāneus* приостановлен по документированному расхождению источников. [Актуальный реестр маршрутов](closeout-route-handoff.jsonl.gz) · [Протокол и контрольные суммы](../stage643-shared-history-closeout-receipt.json)
+
+```bash
+bash replay_stage643_historical_reuse.sh "$REPLAY" "$BASE" \
+ --reviewed-model-packet stage643-shared-history-priority-models.json \
+ --reviewed-model-packet stage643-shared-history-thll-models.json \
+ --reviewed-model-packet stage643-shared-history-gratuitus-dependent-models.json \
+ --reviewed-model-packet stage643-shared-history-gratitudo-models.json \
+ --reviewed-frequency-packet stage643-shared-history-gratuitus-web-floors.json \
+ --reviewed-frequency-packet stage643-shared-history-gratuitus-lexique-floor.json \
+ --reviewed-frequency-packet stage643-shared-history-gratuitus-corpes-floor.json \
+ --reviewed-frequency-packet stage643-shared-history-gratitudo-web-floor.json \
+ --reviewed-frequency-packet stage643-shared-history-gratitudo-corpes-floor.json
+```
