@@ -1,0 +1,33 @@
+name: Stage643 pinned continuation handoff
+on:
+  push:
+    branches:
+      - audit/interal-643-national-ende-ru-continuation-20261205
+    paths:
+      - '.github/workflows/stage643-pinned-handoff.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1744f101de8abf35531c5a06627e0e2a5fe1e75d
+      - run: |
+          cd associativvordes/retrieval-optimization/models-6.4.3
+          python - <<'PY'
+          import json, pathlib
+          p=json.loads(pathlib.Path('stage643-national-consolidated-review-ledger.json').read_text())
+          r=json.loads(pathlib.Path('stage643-national-combined-handoff-receipt.json').read_text())
+          assert len(p['remaining']) == len({x['id'] for x in p['remaining']}) == 36
+          assert p['protected'] == 21 and p['unprotected'] == 15
+          assert r['after']['candidate_membership'] == 1816 and r['scope_overlap'] == 0
+          assert not r['production_changed'] and not r['full_canonical_sqlite_replay']
+          PY
+          tar -czf "$RUNNER_TEMP/stage643-pinned-handoff.tar.gz" stage643-national-round22-exact-source-delta.json stage643-national-round23-exact-source-delta.json stage643-national-rounds24-26-review-manifest.json.gz.b64.txt stage643-national-rounds27-29-ledger.json stage643-national-rounds30-32-ledger.json stage643-national-round33-ledger.json stage643-national-consolidated-review-ledger.json stage643-national-combined-handoff-receipt.json merge_national_handoff.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage643-pinned-handoff-1744f10
+          path: ${{ runner.temp }}/stage643-pinned-handoff.tar.gz
