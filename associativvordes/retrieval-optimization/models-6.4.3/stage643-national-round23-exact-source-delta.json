@@ -1,0 +1,260 @@
+{
+  "schema": "stage643-national-round23-exact-source-model-delta-v1",
+  "parent_sha": "d17895f231ecf9d6efb4b5715b8134faf70f6cd6",
+  "source_artifact": 15495619991,
+  "source_member": "german-original.gz",
+  "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+  "archive_artifact": 15334035661,
+  "archive_sha256": "8bac5bd17fe1ad3e8d7fd7fc6c0b63c99605c871ca771651a1280d2b2f00e5b1",
+  "archive_entry": "projections/development/source_rows.jsonl",
+  "prior_remaining": "stage643-national-round21-stage642-remaining.jsonl.gz.b64.txt",
+  "prior_delta": "stage643-national-round22-exact-source-delta.json",
+  "parent_proofs": {
+    "762": "archive exact Möbel source chain, original German line 9873, same mobilis pivot as reviewed scope 758",
+    "1563": "stage643-stage642-incremental-formation-models.jsonl.gz.b64.txt exact aktiv parent",
+    "1566": "stage643-working-representatives-registry-20261203.json exact Reaktion incumbent",
+    "3417": "stage643-working-representatives-registry-20261203.json exact Tradition incumbent",
+    "4962": "stage643-german-original-formation-20261204.json exact progressiv record",
+    "11861": "stage643-national-ende-ru-round12-models.json.gz.b64.txt exact Tendenz record"
+  },
+  "new_bindings": 14,
+  "new_model_lexeme_pairs": 13,
+  "cumulative_model_lexeme_pairs": 584,
+  "remaining_incremental": {
+    "de": 60,
+    "en": 25,
+    "ru": 14
+  },
+  "remaining_archival": {
+    "de": 20,
+    "en": 32,
+    "ru": 11
+  },
+  "remaining_total": 162,
+  "membership_changed": false,
+  "frequency_changed": false,
+  "production_changed": false,
+  "global_representative_certified": false,
+  "local_validation": {
+    "repeat_replay": "byte-identical four outputs and receipt",
+    "full_sqlite_replay": false,
+    "output_sha256": {
+      "models": "54de99ec7cd1207f3e9f92a484bbac42c7cdf6718f053ceaebc24101914eac41",
+      "remaining": "daab9da4316728f658a4242c27a7cb086bcdaa088a48be8bebb3f06605cfcdb4",
+      "competitors": "1bafb395b61e44828ab60e62d215618d4c9540339de3338ee06a5304e55fd247",
+      "verified_open_source_loci": "18f6e46beca46a4234eae0ff347cc1b0e8c5f3bbf657499e1f39fe38f50ebcfb"
+    }
+  },
+  "records": [
+    {
+      "id": "s642:membership:2c8c3c715a1f3466b04df98c04797837e66a2ee31560423b1b59790fb2527388",
+      "documented_model": "stage643:model:grad:de:prefix:forward:pro",
+      "documented_first_component": "pro-",
+      "parent_membership_id": "et11:membership:4962",
+      "parent_word": "progressiv",
+      "source_line": 714856,
+      "source_sense_slot": 1,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:3b86180fe42b366f8fa07f2c7ef546f03fba6006e91083520caebfb1d9a8ccae",
+      "documented_model": "stage643:model:grad:de:prefix:forward:pro",
+      "documented_first_component": "pro-",
+      "parent_membership_id": "et11:membership:4962",
+      "parent_word": "progressiv",
+      "source_line": 714856,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:39660694aea73075bae33fffa0da126d04dc135a87c41e236a223fae3ffe73a5",
+      "documented_model": "stage643:model:mov:de:latin-pivot:mobilis",
+      "documented_first_component": "mobilis_adjective_from_movere",
+      "parent_membership_id": "et11:membership:762",
+      "parent_word": "Möbel",
+      "source_line": 476353,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:a513204fd48474551085dc34a01dd91f9b0dad03887ce79adca3d56fa1f6c6c9",
+      "documented_model": "stage643:model:mov:de:latin-pivot:mobilis",
+      "documented_first_component": "mobilis_adjective_from_movere",
+      "parent_membership_id": "et11:membership:762",
+      "parent_word": "Möbel",
+      "source_line": 64543,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:5495ae76c1c1d6afaf9b80a2fa232646e442b47cbda3c0f12c54895fa7eb50b4",
+      "documented_model": "stage643:model:ag:de:iv",
+      "documented_first_component": "-iv",
+      "parent_membership_id": "et11:membership:1563",
+      "parent_word": "aktiv",
+      "source_line": 1160777,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:6021eeaeb0fb6c87d81222c4b452cafb91a0aa308c63071e06489524648de3d4",
+      "documented_model": "stage643:model:tend:de:native-suffix:inclination:-ance",
+      "documented_first_component": "-ance",
+      "parent_membership_id": "et11:membership:11861",
+      "parent_word": "Tendenz",
+      "source_line": 1198858,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:713927dee8af43b54bf1ca341f270a8efdd6fb9c6c654f361665ec15e9ac0d1e",
+      "documented_model": "stage643:model:da:de:prefix:across:trans",
+      "documented_first_component": "trans-",
+      "parent_membership_id": "et11:membership:3417",
+      "parent_word": "Tradition",
+      "source_line": 746315,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:7ffee0d1bcf05ba2f8c739c2e508b6850aeeff84bba077b55e720d485a6cd7dd",
+      "documented_model": "stage643:model:da:de:prefix:across:trans",
+      "documented_first_component": "trans-",
+      "parent_membership_id": "et11:membership:3417",
+      "parent_word": "Tradition",
+      "source_line": 1187907,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:809c489a43fc70e9c488ac4538576e7fc2b2022dfdc148de929a05cac93b6bb6",
+      "documented_model": "stage643:model:da:de:prefix:across:trans",
+      "documented_first_component": "trans-",
+      "parent_membership_id": "et11:membership:3417",
+      "parent_word": "Tradition",
+      "source_line": 216680,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:875b9934595e9d00c1db93ae395c8779fed473e09a61d67572a4f81b910d2f88",
+      "documented_model": "stage643:model:da:de:prefix:across:trans",
+      "documented_first_component": "trans-",
+      "parent_membership_id": "et11:membership:3417",
+      "parent_word": "Tradition",
+      "source_line": 218703,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:bf71a3853e58b241012885de7381f48492b57adf9645de6a4a438161fd6bb220",
+      "documented_model": "stage643:model:da:de:prefix:across:trans",
+      "documented_first_component": "trans-",
+      "parent_membership_id": "et11:membership:3417",
+      "parent_word": "Tradition",
+      "source_line": 389956,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:f6ef63b51bbc683dd118d53f5f73d4f779224be3c94a6ec71a093f4",
+      "documented_model": "stage643:model:da:de:prefix:across:trans",
+      "documented_first_component": "trans-",
+      "parent_membership_id": "et11:membership:3417",
+      "parent_word": "Tradition",
+      "source_line": 50402,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:fb684a5646923486d6724af7d55cc89fb43224dc12d839225547c4ed1bb8c4a5",
+      "documented_model": "stage643:model:da:de:prefix:across:trans",
+      "documented_first_component": "trans-",
+      "parent_membership_id": "et11:membership:3417",
+      "parent_word": "Tradition",
+      "source_line": 872371,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:77f5d4e7297f8c1369f35bfc8a5228f5e99bcda03083ca60202efc01602afab0",
+      "documented_model": "stage643:model:ag:de:prefix:back:re",
+      "documented_first_component": "re-",
+      "parent_membership_id": "et11:membership:1566",
+      "parent_word": "Reaktion",
+      "source_line": 1247549,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    }
+  ]
+}
