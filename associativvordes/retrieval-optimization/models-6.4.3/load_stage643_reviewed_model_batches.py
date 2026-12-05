@@ -145,6 +145,8 @@ APPROVED = {
  frozenset(f"et11:membership:{n}" for n in (12299,1091,856,7483,12845,10449)),
  "88b8b57519fe3882a8d51a9c84200de9422c78a609c7da885b80dd53441d065c":
  frozenset(f"et11:membership:{n}" for n in (2529,3115,3555,3778,4321,4435,10441,11457,12673,12729)),
+ "765577ed76e196b6d8ca3dc8af6d9aff41745db62c8e29ee387946b7be9afaaf":
+ frozenset(f"et11:membership:{n}" for n in (2543,8021,10580,11434)),
  "781a3671a6e1920850ccf490b62dd8ff2eb40cdd220ceac62d9a3a6e3b520ec6":
  frozenset(f"et11:membership:{n}" for n in (
     124,130,262,270,331,334,335,336,338,339,342,355,357,471,474,

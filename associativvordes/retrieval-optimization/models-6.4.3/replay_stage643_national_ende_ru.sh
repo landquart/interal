@@ -14,4 +14,5 @@ bash replay_stage643_historical_reuse.sh "$out" "$base" \
  --reviewed-frequency-packet stage643-shared-history-gratitudo-corpes-floor.json \
  --reviewed-model-packet stage643-national-ende-ru-en-models.json \
  --reviewed-model-packet stage643-national-ende-ru-de-models.json \
- --reviewed-model-packet stage643-national-ende-ru-ru-models.json "$@"
+ --reviewed-model-packet stage643-national-ende-ru-ru-models.json \
+ --reviewed-model-packet stage643-national-ende-ru-exact-pivot-models.json "$@"
