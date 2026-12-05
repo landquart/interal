@@ -49,7 +49,22 @@ def med():
                          flags=sorted(k for k in ('DUB','DEL') if k in e.attrib),etymology=et,definitions=defs,
                          raw_base64=base64.b64encode(v).decode()))
     assert count==57028, count
-    return dict(status='exact_edition_verified',source_sha256=XML_PIN,entries_scanned=count,target_terms=len(routes),target_scopes=len(set().union(*routes.values())),**dump('med-exact-entries',rows))
+    # Frozen headword XML contains only entry IDs and head/POS. Fetch the
+    # publisher's current full entry independently, pinning every fetched byte
+    # sequence, without pretending that it is the frozen headword edition.
+    def full(r):
+        from urllib.parse import urlsplit
+        u=urlsplit(r['url']);assert u.scheme=='https' and u.hostname=='quod.lib.umich.edu'
+        d=dict(entry=r['entry'],url=r['url'],headword_entry_sha256=r['entry_sha256'],hits=r['hits'],headword_source_sha256=XML_PIN)
+        try:
+            v=get(r['url']);t=html.fromstring(v);text=' '.join(t.text_content().split())
+            d.update(full_article_sha256=H(v),full_article_byte_count=len(v),title=t.xpath('string(//title)'),exact_entry_id_in_page=r['entry'] in v.decode('utf-8','replace'),
+                     sections=[dict(tag=n.tag,cls=n.get('class'),text=' '.join(n.text_content().split())) for n in t.xpath("//*[contains(translate(@class,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'etym') or contains(translate(@class,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'definition') or contains(@class,'sense')]") if len(n.text_content().strip())<3500][:80],
+                     article_text=text[:16000],status='publisher_article_retrieved',raw_base64=base64.b64encode(v).decode())
+        except Exception as e:d.update(status='retrieval_failed',error=repr(e))
+        return d
+    with ThreadPoolExecutor(max_workers=4) as pool:fullrows=list(pool.map(full,rows))
+    return dict(status='exact_edition_verified',source_sha256=XML_PIN,entries_scanned=count,target_terms=len(routes),target_scopes=len(set().union(*routes.values())),full_articles=dict(states=dict(Counter(r['status'] for r in fullrows)),**dump('med-full-entries',fullrows)),**dump('med-exact-entries',rows))
 def pfeifer():
     f=W/'pfeifer-exact-head-priority-articles.expanded.jsonl.gz';b=gzip.decompress(f.read_bytes())
     rec=json.loads((W/'pfeifer-exact-head-priority-articles.expanded-receipt.json').read_text())
