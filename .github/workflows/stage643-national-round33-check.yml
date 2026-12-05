@@ -1,0 +1,45 @@
+name: Stage643 round33 exact review checks
+on:
+  push:
+    branches:
+      - audit/interal-643-national-ende-ru-continuation-20261205
+    paths:
+      - 'associativvordes/retrieval-optimization/models-6.4.3/stage643-national-round33-ledger.json'
+      - '.github/workflows/stage643-national-round33-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-ledger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import json, pathlib, collections, re
+          d=pathlib.Path('associativvordes/retrieval-optimization/models-6.4.3')
+          old=json.loads((d/'stage643-national-rounds30-32-ledger.json').read_text())
+          p=json.loads((d/'stage643-national-round33-ledger.json').read_text())
+          a={r['id']:r for r in p['records']}
+          b={r['id']:r for r in p['remaining']}
+          s={r['id']:r for r in p['experimental_supersessions']}
+          o={r['id']:r for r in old['remaining']}
+          assert len(o)==40 and len(a)==2 and len(b)==38 and len(s)==2
+          assert not set(a)&set(b) and set(a)|set(b)==set(o) and not set(s)&set(o)
+          assert all((o[k]['word'],o[k]['language'])==(r['word'],r['language']) for k,r in (a|b).items())
+          protected={k:v for k,v in o.items() if v['category'].startswith('protected_')}
+          assert len(protected)==21 and protected=={k:v for k,v in b.items() if v['category'].startswith('protected_')}
+          u={r['id']:r for r in p['unprotected_reviews']}
+          assert len(u)==17 and set(u)==set(b)-set(protected)
+          assert all(r['sources'] and r['reason'] for r in u.values())
+          for r in (a|s).values():
+              assert r['documented_model'].startswith('stage643:model:'+r['family'].split(':')[-1]+':'+r['language']+':')
+              assert r['frequency_F'] is None and not r['global_representative_certified'] and not r['membership_changed']
+              assert r['for_streams']==[5,6]
+          assert all(r['old_model']!=r['documented_model'] and not r['canonical_change'] and re.fullmatch('[a-f0-9]{64}',r['old_record_sha256']) for r in s.values())
+          for r in list(a.values())+list(s.values())+list(u.values()):
+              assert all(re.fullmatch('[a-f0-9]{64}',w['raw_sha256']) and w['artifact'] and w['file'] and w['locator'] for w in r['sources'])
+          assert collections.Counter(r['language'] for r in b.values())=={'en':28,'de':6,'ru':4}
+          assert p['cumulative_supplemental_model_lexeme_pairs']==705 and not p['production_changed'] and not p['full_sqlite_replay'] and not p['source_horizon_exhausted']
+          print('PASS: exact 40-scope partition, 2 bindings, 2 experimental supersessions, 17 unresolved reviews and 21 unchanged protected scopes.')
+          PY
