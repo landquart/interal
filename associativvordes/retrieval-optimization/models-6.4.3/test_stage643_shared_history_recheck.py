@@ -50,3 +50,33 @@ class SharedHistoryRecheckTest(unittest.TestCase):
             self.assertIsNone(row["frequency_F"])
             self.assertTrue(row["source"]["reviewed_chain"])
             self.assertTrue(row["source"]["article_references"])
+
+    def test_round18_final_audit_preserves_the_ten_exact_scopes(self):
+        final = json.loads((HERE / "stage643-shared-history-final-evidence.json").read_bytes())
+        handoff = {}
+        with gzip.open(DATA / "historical-owner-review-handoff.jsonl.gz", "rt") as source:
+            for row in map(json.loads, source):
+                handoff[row["scope"]] = row
+        cohort = final["historical_shared_route_cohort"]
+        self.assertEqual(cohort["total_in_round18_chat"],
+                         cohort["uniquely_model_resolved_in_round18_chat"] + len(final["branches"]))
+        self.assertEqual(cohort["unique_model_resolutions_added"], 0)
+        self.assertEqual(final["registry_mutations"], 0)
+        seen = set()
+        for branch in final["branches"]:
+            self.assertTrue(branch["new_evidence"])
+            for row in branch["recipient_links"]:
+                scope = row["scope"]
+                self.assertNotIn(scope, seen)
+                seen.add(scope)
+                reference = handoff[scope]
+                self.assertEqual(reference["historical_route"], branch["historical_route"])
+                for key in ("language", "lexeme", "sense", "archive_group", "national_review_stream"):
+                    self.assertEqual(row[key], reference[key])
+                self.assertEqual(row["national_model_status"], "open")
+                self.assertTrue(row["recipient_source_locators"])
+                self.assertTrue(all(source["sense_slots"] for source in row["recipient_source_locators"]))
+        self.assertEqual(seen, set(handoff))
+        participle = next(row for row in final["branches"] if row["historical_route"] == ["la", "stringens"])
+        self.assertEqual(participle["historical_decision"], "documented_participial_inflection")
+        self.assertEqual(participle["ruled_out_on_this_route"], "independent_latin_ent_suffix")
