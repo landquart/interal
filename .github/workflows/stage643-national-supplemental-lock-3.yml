@@ -1,0 +1,74 @@
+name: Stage 6.4.3 remaining national formative source lock
+on:
+  push:
+    branches:
+      - audit/interal-643-national-ende-ru-continuation-20261205
+    paths:
+      - '.github/workflows/stage643-national-supplemental-lock-3.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Capture independent sources
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib,urllib.request,datetime,concurrent.futures
+          urls={
+            "laborant_duden": "https://www.duden.de/rechtschreibung/Laborant",
+            "laborant_shansky": "https://rus-yaz.niv.ru/doc/school-etymological-dictionary/fc/slovar-203-1.htm",
+            "laborant_pfeifer": "https://www.dwds.de/wb/etymwb/Laborant",
+            "assimilation_treccani": "https://www.treccani.it/vocabolario/assimilare/",
+            "assimilation_tlfi": "https://www.cnrtl.fr/etymologie/assimiler",
+            "valuation_tlfi": "https://www.cnrtl.fr/etymologie/valuation",
+            "valuer_tlfi": "https://www.cnrtl.fr/etymologie/valuer",
+            "value_tlfi": "https://www.cnrtl.fr/etymologie/value",
+            "valoir_academie": "https://www.dictionnaire-academie.fr/article/A9V0113",
+            "merchandise_tlfi": "https://www.cnrtl.fr/etymologie/marchandise",
+            "merchant_tlfi": "https://www.cnrtl.fr/etymologie/marchand",
+            "merx_lewis": "https://www.perseus.tufts.edu/hopper/morph?l=mercor&la=la",
+            "oculist_pfeifer": "https://www.dwds.de/wb/etymwb/Okulist",
+            "oculist_tlfi": "https://www.cnrtl.fr/etymologie/oculiste",
+            "nonexistent_merriam": "https://www.merriam-webster.com/dictionary/nonexistent",
+            "existent_merriam": "https://www.merriam-webster.com/dictionary/existent",
+            "existent_collins": "https://www.collinsdictionary.com/dictionary/english/existent",
+            "pend_merriam": "https://www.merriam-webster.com/dictionary/pending",
+            "pend_collins": "https://www.collinsdictionary.com/dictionary/english/pending",
+            "archaic_ru": "https://ru.wiktionary.org/wiki/архаический",
+            "archaichny_ru": "https://ru.wiktionary.org/wiki/архаичный",
+            "animist_ru": "https://ru.wiktionary.org/wiki/анимист",
+            "illuminator_shansky": "https://djvu.online/file/ancwsbaHM6e3R",
+            "illuminator_foreign": "https://my-dict.ru/dic/slovar-inostrannyh-slov/544496-illuminator/",
+            "illuminator_tamerian": "https://tamertu.narod.ru/Tamerian_slovar.htm",
+            "illuminare_treccani": "https://www.treccani.it/vocabolario/illuminare/",
+            "salin_spektrum": "https://www.spektrum.de/lexikon/geowissenschaften/salin/14028",
+            "salin_duden": "https://www.duden.de/rechtschreibung/salin",
+            "cedural_wikt": "https://en.wiktionary.org/wiki/cedural",
+            "errant_and": "https://anglo-norman.net/entry/errant",
+            "errant_academie": "https://www.dictionnaire-academie.fr/article/A9E2501",
+            "carnitin_original": "https://doi.org/10.1515/bchm2.1905.45.3-4.326",
+            "carnitin_pfeifer": "https://www.dwds.de/wb/etymwb/Karnitin"
+          }
+          p=pathlib.Path('source-capture');p.mkdir()
+          def capture(item):
+              key,url=item;row={'id':key,'requested_url':url}
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Interal lexicographic source verification/1.0'}),timeout=15) as response:
+                      b=response.read(5000001)
+                      if len(b)>5000000:raise ValueError('response exceeds cap')
+                      row.update(status=response.status,final_url=response.url,content_type=response.headers.get('Content-Type'),sha256=hashlib.sha256(b).hexdigest(),bytes=len(b),file=key+'.html')
+                      (p/row['file']).write_bytes(b)
+              except Exception as e:row.update(status='unavailable',error=str(e))
+              return row
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: rows=list(pool.map(capture,urls.items()))
+          (p/'manifest.json').write_text(json.dumps({'captured_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'admission_performed':False,'rows':rows},indent=2))
+          print(json.dumps(rows,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage643-national-remaining-locked-responses
+          path: source-capture/
+          if-no-files-found: error
+          retention-days: 7
