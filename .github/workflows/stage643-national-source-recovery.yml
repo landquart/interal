@@ -1,0 +1,25 @@
+name: Recover locked national residual sources
+on:
+  push:
+    branches:
+      - audit/interal-643-national-ende-ru-continuation-20261205
+    paths:
+      - .github/workflows/stage643-national-source-recovery.yml
+      - associativvordes/retrieval-optimization/models-6.4.3/recover_national_round4_sources.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python associativvordes/retrieval-optimization/models-6.4.3/recover_national_round4_sources.py recovered
+      - uses: actions/upload-artifact@v4
+        with:
+          name: national-locked-source-recovery
+          path: recovered/
