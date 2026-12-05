@@ -80,3 +80,34 @@ class SharedHistoryRecheckTest(unittest.TestCase):
         participle = next(row for row in final["branches"] if row["historical_route"] == ["la", "stringens"])
         self.assertEqual(participle["historical_decision"], "documented_participial_inflection")
         self.assertEqual(participle["ruled_out_on_this_route"], "independent_latin_ent_suffix")
+
+    def test_thll_adjudication_reuses_exact_recipient_scopes(self):
+        raw = (HERE / "stage643-shared-history-thll-models.json").read_bytes()
+        packet = json.loads(raw)
+        receipt = json.loads((HERE / "stage643-shared-history-thll-receipt.json").read_bytes())
+        self.assertEqual(receipt["model_packet_sha256"], sha256(raw).hexdigest())
+        bindings = {r["scope"]: r for r in packet["records"]}
+        self.assertEqual(len(bindings), packet["bindings"])
+        self.assertEqual(set(bindings), APPROVED[sha256(raw).hexdigest()])
+        expected = json.loads((HERE / "stage643-shared-history-final-evidence.json").read_bytes())
+        historical_scopes = {
+            tuple(route["historical_route"]): {r["scope"] for r in route["recipient_links"]}
+            for route in expected["branches"]
+        }
+        for route in receipt["routes"]:
+            scopes = {r["scope"] for r in route["recipient_links"]}
+            self.assertEqual(scopes, historical_scopes[tuple(route["historical_route"])])
+            if route["disposition"] == "working_formation_replayed":
+                self.assertEqual(scopes, set(bindings))
+                for row in route["recipient_links"]:
+                    binding = bindings[row["scope"]]
+                    self.assertEqual(row["working_model"], binding["documented_model"])
+                    self.assertEqual(binding["documented_first_component"], "-ītus")
+                    self.assertIsNone(binding["frequency_F"])
+            else:
+                self.assertTrue(all(r["working_model"] is None for r in route["recipient_links"]))
+        census = receipt["route_census"]
+        self.assertEqual(census["cohort"], census["working_model_routes"]
+                         + census["independent_latin_derivation_ruled_out_on_route"]
+                         + census["formation_order_still_open"])
+        self.assertEqual(receipt["model_replay"]["global_representatives_certified"], 0)
