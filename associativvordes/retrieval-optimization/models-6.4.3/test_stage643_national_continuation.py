@@ -5,6 +5,8 @@ from load_stage643_reviewed_model_batches import APPROVED
 W=Path(__file__).parent
 H=lambda x:hashlib.sha256(x).hexdigest()
 PINS={1:('68e0ac84f8f7a3fcc50038bf48bca529b29808a7616edd2377676d6e0aa6678b',62),2:('051c64557d8d508509ad8e221c6064a8e86f2f7b60ecfd1960b0913f313d1bea',189),3:('93dff061241359a01ffad53ad6ea96b199e26aba9c55171b81bc9294e887118b',67),4:('afbac37457db432af556c74e8de5048047043c62797deb701c477fd25c434dd9',84),5:('8a862f38f5e5755cc0a01b4a110e4b264f0549484aee76a9f332573ebb0ff98f',24),6:('38f98b449bddb7d2eb8f3fbb87b4c3dd611b3ae8d82a78b708ab5f10859cab0c',28),7:('ad88a10eab7a2d566c229c7cea244f9d302e6921ef9151c80b0e6487b4ed53ab',11),8:('58fdc95a61407b5e864913b0c8d3a0c2b1ebcbfed4c803177af99d42d732473e',33),9:('e5529dc62104d1e355bb58885a40ad372de63ef15c914d265c79e84a4fb01015',16),10:('0b7a693c444f14da9166ad21ecfcf3e5f6fb89abe1eeed0c8b3e9d5583ce0bfb',22),11:('0d7720971536361050f0af5da01efec9b05c7b4c8ff584b8f1e05e6312ff9620',20),12:('e360c8f69102b95f3740ccef3f6cedfdba535f7e7974146ff5728a7b08eaf2a3',54),13:('954dd0ccee6330d1ad7a9d2770f1074b764729fa06a82a86a94ff485cc7f94cb',18),14:('3573087d034fc8ef79e1088f9cf57ab48c9c226d542dc63e3608c5184b055775',11),15:('88c209a1795d31aff4315ecd1a229bcfcfb951e1b8f7704729187b9752648099',29),16:('3706e557fa5d0f8fa3985c091c0f77b02d639838581ee5cef791f855a8e4e12f',20),17:('a0f4e2690cf7e283f9f3908061fee7b31eccdd60d45d1c11b07a9c1ce2f56be0',15)}
+PINS[18] = ('98f3d702480f1cb467f62d5c1cd4e8f2dc1446f37d1ef56404890344cd9e7951', 37)
+
 def read(n):
     raw=gzip.decompress(base64.b64decode((W/f'stage643-national-ende-ru-round{n}-models.json.gz.b64.txt').read_text()))
     return raw,json.loads(raw)
@@ -23,7 +25,7 @@ class NationalContinuation(unittest.TestCase):
             self.assertEqual(ids,APPROVED[pin])
             self.assertFalse(ids&(used|prior))
             used.update(ids)
-        self.assertEqual(len(used),703)
+        self.assertEqual(len(used),740)
     def test_original_residual_partition(self):
         rows=list(map(json.loads,gzip.open(W/'stage643-national-ende-ru-remaining-model-scopes.jsonl.gz','rt')))
         ids={r['scope']:r for r in rows}
@@ -39,7 +41,7 @@ class NationalContinuation(unittest.TestCase):
                 for k in ('gloss','role','old_model'):
                     if k in q:self.assertEqual(r[k],q[k])
                 used.add(r['scope'])
-        self.assertEqual(len(set(ids)-used),376)
+        self.assertEqual(len(set(ids)-used),339)
     def test_guards(self):
         ex=set()
         for name in ('owner-exact-model-decisions-20261203-exclusions.jsonl.gz','owner-exact-model-decisions-20261203-derivative-rank-exclusions.jsonl.gz'):
@@ -59,4 +61,39 @@ class NationalContinuation(unittest.TestCase):
                 self.assertEqual(r['for_streams'],[5,6])
                 self.assertTrue(r['source']['literal_or_reviewed_sense_slots'])
                 self.assertEqual(r['source']['dictionary']['word'],r['word'])
+    def test_round18_published_handoff_partition(self):
+        prefix = 'stage643-national-round18-'
+        receipt = json.loads((W / f'{prefix}integrated-receipt.json').read_text())
+        datasets = {}
+        for label, stamp in receipt['outputs'].items():
+            compressed = base64.b64decode((W / f'{prefix}{label}.jsonl.gz.b64.txt').read_text())
+            raw = gzip.decompress(compressed)
+            self.assertEqual(H(compressed), stamp['sha256'])
+            self.assertEqual(H(raw), stamp['uncompressed_sha256'])
+            rows = list(map(json.loads, raw.splitlines()))
+            key = 'id' if label == 'stage642-incremental-intake' else 'scope'
+            datasets[label] = {r[key]: r for r in rows}
+            self.assertEqual(len(datasets[label]), stamp['count'])
+            self.assertEqual(len(rows), stamp['count'])
+        handoff = datasets['streams5-6-integrated-handoff']
+        remaining = datasets['remaining-scopes']
+        original = {r['scope'] for r in map(json.loads, gzip.open(
+            W / 'stage643-national-ende-ru-remaining-model-scopes.jsonl.gz', 'rt'))}
+        self.assertEqual(handoff.keys() | remaining.keys(), original)
+        self.assertFalse(handoff.keys() & remaining.keys())
+        self.assertEqual(remaining.keys(), datasets['residual-source-census'].keys())
+        self.assertTrue(receipt['replay_after']['german_original_source_replayed'])
+        for record in read(18)[1]['records']:
+            assigned = handoff[record['scope']]
+            for field in ('word', 'lexeme', 'sense', 'family', 'language',
+                          'documented_model', 'documented_first_component'):
+                self.assertEqual(assigned[field], record[field])
+            self.assertIn(record['scope'], assigned['current_retained_scopes'])
+            self.assertEqual(assigned['for_streams'], [5, 6])
+        intake = datasets['stage642-incremental-intake']
+        other_pending = {uid for uid, row in intake.items() if row['review_lane']
+                         == 'formation_pending_outside_replayed_national_archival_queue'}
+        self.assertFalse(other_pending & original)
+        self.assertEqual(len(other_pending), 771)
+
 if __name__=='__main__':unittest.main()
