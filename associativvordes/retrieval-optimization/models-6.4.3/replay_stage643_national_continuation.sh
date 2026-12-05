@@ -1,0 +1,23 @@
+#!/bin/bash
+# Additive, locked national formation review packets. No production output.
+set -eu
+cd -- "$(dirname -- "$0")"
+out=$1; base=$2; shift 2
+packetdir=$(mktemp -d)
+trap 'rm -rf "$packetdir"' EXIT
+python - "$packetdir" <<'PY'
+import base64,gzip,hashlib,sys
+from pathlib import Path
+for n,pin in (
+ (1,'68e0ac84f8f7a3fcc50038bf48bca529b29808a7616edd2377676d6e0aa6678b'),
+ (2,'051c64557d8d508509ad8e221c6064a8e86f2f7b60ecfd1960b0913f313d1bea'),
+ (3,'93dff061241359a01ffad53ad6ea96b199e26aba9c55171b81bc9294e887118b')):
+    name=f'stage643-national-ende-ru-round{n}-models.json'
+    raw=gzip.decompress(base64.b64decode(Path(name+'.gz.b64.txt').read_text()))
+    if hashlib.sha256(raw).hexdigest()!=pin: raise ValueError('national packet checksum drift')
+    (Path(sys.argv[1])/name).write_bytes(raw)
+PY
+bash replay_stage643_national_ende_ru.sh "$out" "$base" \
+ --reviewed-model-packet "$packetdir/stage643-national-ende-ru-round1-models.json" \
+ --reviewed-model-packet "$packetdir/stage643-national-ende-ru-round2-models.json" \
+ --reviewed-model-packet "$packetdir/stage643-national-ende-ru-round3-models.json" "$@"
