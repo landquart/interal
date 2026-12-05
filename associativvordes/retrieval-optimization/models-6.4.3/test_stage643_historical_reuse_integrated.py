@@ -131,10 +131,14 @@ import base64,gzip,hashlib,json,unittest,unicodedata
 from pathlib import Path
 from load_stage643_reviewed_model_batches import APPROVED
 
+import base64,gzip,hashlib,json,unittest,unicodedata
+from pathlib import Path
+from load_stage643_reviewed_model_batches import APPROVED
+
 class HistoricalCacheReuseRegression(unittest.TestCase):
  def test_new_source_pinned_packets(self):
   here=Path(__file__).parent
-  packets=(('reading-alignment','84d0fb3f311f440bb11ef9c204b64737a63fb3b7d8d9b0896ed9f4393b906b1d',74),('contextual-priority','c53c82d0f963d690ba85709b24ebb56d9f7eaff919df4d5271341d83b2750e99',2),('shared-prefix','dc2232c5dfe0247e606ca7486e32c50a535473f053450268343be0e2210c4e63',96),('exact-route-reuse','839162bf9e6eb07919ceb84a26050180799f0c5b07013ee399941f80f63f1f08',15),('recovered-witness','3571fadabc0d8101c1caa978ba93c036349ab7c409016705ba43fb06ab2250a7',36),('expanded-pivot','5587303118606e8f3de3aa603d1baf6be5635b2e93658d4655f07276ee4bc9a1',17),('cross-language-route','b71e7ec4e1fff7c8363f6cbbe4472ddaf0e17d87091c301af9f27f6c9b3d2766',31),('independent-branch','4c6c6a695c9681fda83ad960752dc7825b0e07602db6f593e3a16e36e1d75b16',42))
+  packets=(('reading-alignment','84d0fb3f311f440bb11ef9c204b64737a63fb3b7d8d9b0896ed9f4393b906b1d',74),('contextual-priority','c53c82d0f963d690ba85709b24ebb56d9f7eaff919df4d5271341d83b2750e99',2),('shared-prefix','dc2232c5dfe0247e606ca7486e32c50a535473f053450268343be0e2210c4e63',96),('exact-route-reuse','839162bf9e6eb07919ceb84a26050180799f0c5b07013ee399941f80f63f1f08',15),('recovered-witness','3571fadabc0d8101c1caa978ba93c036349ab7c409016705ba43fb06ab2250a7',36),('expanded-pivot','5587303118606e8f3de3aa603d1baf6be5635b2e93658d4655f07276ee4bc9a1',17),('cross-language-route','b71e7ec4e1fff7c8363f6cbbe4472ddaf0e17d87091c301af9f27f6c9b3d2766',31),('independent-branch','4c6c6a695c9681fda83ad960752dc7825b0e07602db6f593e3a16e36e1d75b16',42),('shared-branch-resolution','a690dbf9c878f4b90d0c3e6911bc8d88d689f35cfcfd05a3f239b858e5a73247',29),('specific-branch-proof','d35e8e4d946af3ddc513e4788ac1e4a76249c72ceda02c98210574e23399b29e',37),('direct-compound-proof','519f3cf1bec3c8caedd8e6572a73eb017c441addbe83b5075e040620b2f620fb',22))
   pins={'en':'5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291','de':'3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe','fr':'33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c','es':'206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1','it':'075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80','ru':'98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da'}
   norm=lambda s:unicodedata.normalize('NFC',s.strip()).casefold()
   seen=set();languages=set()
@@ -143,7 +147,7 @@ class HistoricalCacheReuseRegression(unittest.TestCase):
    for k in ('production_changed','membership_changed','frequency_changed','global_representative_certified','applied_to_experimental_registry'):self.assertFalse(p[k])
    for r in rows:
     s=r['source'];languages.add(r['language']);self.assertTrue(r['development_only']);self.assertIsNone(r['frequency_F']);self.assertEqual(r['authority'],'exact_confirmed_archive_scope');self.assertEqual(r['base_status'],'derivative_working_only');self.assertNotEqual(r['role'],'base');self.assertTrue(s['owner_final_national_model_unchanged']);self.assertTrue(s['source_edition_approval_not_inferred']);self.assertTrue(s['archive_formal_chain']);self.assertTrue(s['archive_source_refs']);self.assertTrue(r['decision_reason']);self.assertTrue(r['documented_model'].startswith('stage643:model:'+r['family'].split(':')[-1]+':'+r['language']+':'))
-    if name=='independent-branch':
+    if 'independent_historical_formation' in s:
      proof=s['independent_historical_formation'];self.assertNotIn('historical_witness',s);self.assertEqual(proof['branch'],r['documented_model'].split(':',4)[-1]);self.assertEqual(proof['first_component'],r['documented_first_component']);self.assertTrue(proof['historical_article_locators']);self.assertTrue(proof['reviewed_chain']);self.assertTrue(s['new_national_model']);self.assertTrue(s['historical_routes'])
     else:
      w=s['historical_witness'];self.assertEqual(w['family'],r['family']);self.assertEqual(w['documented_model'].split(':',4)[-1],r['documented_model'].split(':',4)[-1]);self.assertEqual(w['documented_first_component'],r['documented_first_component']);self.assertEqual(len(w['pin']),64)
@@ -153,8 +157,8 @@ class HistoricalCacheReuseRegression(unittest.TestCase):
      for key in ('edition','line','raw_sha256'):self.assertEqual(slot[key],a[key])
      self.assertEqual(slot['slots'],ev['slots']);self.assertEqual(slot['glosses'],[a['senses'][i]['glosses'] for i in ev['slots']]);found|=any(norm(g)==norm(r['gloss']) for i in ev['slots'] for g in a['senses'][i]['glosses'])
     self.assertEqual(al['method'],'literal_exact_slot' if found else 'individually_reviewed_equivalent_reading')
-    if name in ('shared-prefix','exact-route-reuse','recovered-witness','cross-language-route','independent-branch'):
+    if name in ('shared-prefix','exact-route-reuse','recovered-witness','cross-language-route','independent-branch','shared-branch-resolution','specific-branch-proof','direct-compound-proof'):
      self.assertEqual(len(s['historical_route']),2);self.assertTrue(any(a['etymology'] for a in s['historical_articles']))
      for a in s['historical_articles']:
       self.assertEqual(a['source_sha256'],pins[a['edition']]);self.assertGreater(a['line'],0);self.assertEqual(len(a['raw_sha256']),64)
-  self.assertEqual(len(seen),313);self.assertEqual(languages,set(pins))
+  self.assertEqual(len(seen),401);self.assertEqual(languages,set(pins))
