@@ -1,0 +1,391 @@
+{
+  "all_residual_records_reconciled_once": 1269,
+  "baseline_commit": "854783b7873a985f2990515766387b85932de147",
+  "baseline_model_replay": {
+    "additional_documentary_scope_count": 10,
+    "additional_frequency_certificates": 14,
+    "additional_frequency_group_transitions": 8,
+    "additional_rank_proofs_from_development_caps": 0,
+    "archival_groups": 4362,
+    "archive_groups_affected": 85,
+    "archived-group-blockers_sha256": "02cfa9a6d78cc3f4de148f75f0fd1193ac49ce4dff68122600d09b5a04d3f429",
+    "archived_native_head_frequency_certificates": 27,
+    "conditional_representatives": 891,
+    "current_frontier_archive_comparisons": 7122,
+    "current_frontier_archive_strictly_bounded": 642,
+    "current_frontier_outside_compared": 529,
+    "current_frontier_raw_catalog_replayed": true,
+    "current_frontier_status_counts": {
+      "archive_competition_open": 425,
+      "archive_frontier_not_captured": 36,
+      "no_current_incumbent": 1767,
+      "outside_competition_open": 38,
+      "outside_frontier_not_captured": 60,
+      "strict_dominance_within_captured_frontier": 21
+    },
+    "development_cap_conflicts": [],
+    "development_spelling_caps": 7651,
+    "directed_formation_certificates": 16,
+    "documented_scope_count": 3833,
+    "eight_en_es_it_new_bindings": 10,
+    "eight_en_es_it_new_models": 2,
+    "eight_en_it_frequency_allocations": 6,
+    "eight_overlay_freq_allocations": 4,
+    "eight_overlay_new_bindings": 16,
+    "eight_overlay_new_models": 10,
+    "existing_bound_models": 1035,
+    "first_blocker_counts": {
+      "all_archival_admitted_scopes_documented_global_horizon_not_proven": 505,
+      "earliest_model_documentation_needed": 1679,
+      "no_active_archive_member": 7,
+      "no_current_admissibility_proof": 973,
+      "only_retained_scope_excluded_as_derivative_by_owner": 1,
+      "original_lexeme_frequency_unresolved": 1197
+    },
+    "full_archive_formation_blocker_transitions": 28,
+    "full_archive_frequency_blocker_transitions": 32,
+    "german_original_formation_certificates": 114,
+    "german_original_head_frequency_certificates": 41,
+    "german_original_new_bound_models": 66,
+    "german_original_source_replayed": false,
+    "global_representatives_certified": 0,
+    "new_bound_models": 1312,
+    "newly_integrated_documented_scopes": 62,
+    "newly_selected_working_representatives": 130,
+    "previous_editorial_scope_count": 52,
+    "prior_frequency_certificates_applied_to_pending_scope_lists": 44,
+    "production_changed": false,
+    "recovered_formation_certificates": 100,
+    "recovered_native_frequency_certificates": 73,
+    "recovered_new_bound_models": 61,
+    "reviewed_frequency_packet_allocations": 78,
+    "reviewed_model_packet_bindings": 2090,
+    "reviewed_model_packet_new_models": 1138,
+    "single_head_frequency_certificates": 33,
+    "total_bound_models": 2347,
+    "unselected": 1767,
+    "withdrawn_working_representatives": 158,
+    "without_even_conditional_candidate": 876,
+    "working-model-registry_sha256": "e0da9bd5788009356c6cb026310d9008286576255686a4f01aeca435d9579405",
+    "working_representatives": 580
+  },
+  "exact_or_candidate_lexical_heads_in_checked_edition_caches": {
+    "de": 963,
+    "en": 11620,
+    "ru": 5704
+  },
+  "german_original": {
+    "artifact": 15495619991,
+    "completed_research_reopened": false,
+    "original_record_count": 1344153,
+    "prior_exact_reading_census": 364,
+    "prior_formation_locators_revalidated": 114,
+    "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+  },
+  "global_representative_certified": false,
+  "historical_coordination_receipt": "stage643-shared-history-closeout-receipt.json",
+  "integrated_packets": {
+    "stage643-ende-wave10-editorial-models.json": {
+      "scopes_already_removed": 8,
+      "sha256": "aa09632c680aae09350e570aa497c06ad77bc27df3a7bda992e741cdfaa92559"
+    },
+    "stage643-ende-wave10-followup-models.json": {
+      "scopes_already_removed": 9,
+      "sha256": "1ab822341908f0350ed0e89e205ed8a587db4ef2cb067028b6cb5c9789358443"
+    },
+    "stage643-german-original-formation-20261204.json": {
+      "scopes_already_removed": 114,
+      "sha256": "f3a97510a4b4a1079ab0b02940174dc8ee2d7de2a404c49a7eef003c5261493d"
+    },
+    "stage643-russian-editorial-followup-models-10.json": {
+      "scopes_already_removed": 5,
+      "sha256": "63821e6b02695bd2202f4976aed5eb859186d6165c934f68601c418d3e4a75e3"
+    },
+    "stage643-russian-editorial-priority-models-10.json": {
+      "scopes_already_removed": 1,
+      "sha256": "801cb6f4c3ca7d31bfa1e11911a701f73900c6cf6d882f84483679f6dbcebccd"
+    },
+    "stage643-russian-editorial-reviewed-models-10.json": {
+      "scopes_already_removed": 6,
+      "sha256": "9ab290b00db50606f2be55b5310d33927550daf378fdc9317324db328796d5c0"
+    }
+  },
+  "languages": {
+    "de": {
+      "formation_groups_after": 246,
+      "formation_groups_before": 268,
+      "formation_scopes_after": 343,
+      "formation_scopes_before": 375,
+      "newly_documented_scopes": 32,
+      "remaining_by_reason": {
+        "exact_reading_preserved_first_formation_requires_documentary_review": 221,
+        "head_available_exact_archived_reading_unaligned": 62,
+        "no_exact_locator_in_checked_sources": 52,
+        "secondary_source_locators_need_exact_reading": 5,
+        "source_review_hold": 3
+      },
+      "source_coverage": {
+        "EtymDB": 114,
+        "MorphyNet": 60,
+        "Pfeifer": 167,
+        "Wiktextract_exact_sense": 254,
+        "Wiktextract_head": 318
+      }
+    },
+    "en": {
+      "formation_groups_after": 298,
+      "formation_groups_before": 350,
+      "formation_scopes_after": 453,
+      "formation_scopes_before": 524,
+      "newly_documented_scopes": 71,
+      "remaining_by_reason": {
+        "exact_reading_preserved_first_formation_requires_documentary_review": 323,
+        "head_available_exact_archived_reading_unaligned": 128,
+        "source_review_hold": 2
+      },
+      "source_coverage": {
+        "EtymDB": 523,
+        "GCIDE": 460,
+        "GCIDE_original": 472,
+        "MED": 28,
+        "MorphyNet": 281,
+        "Wiktextract_exact_sense": 395,
+        "Wiktextract_head": 524
+      }
+    },
+    "ru": {
+      "formation_groups_after": 185,
+      "formation_groups_before": 246,
+      "formation_scopes_after": 287,
+      "formation_scopes_before": 370,
+      "newly_documented_scopes": 83,
+      "remaining_by_reason": {
+        "exact_reading_preserved_first_formation_requires_documentary_review": 205,
+        "head_available_exact_archived_reading_unaligned": 69,
+        "no_exact_locator_in_checked_sources": 12,
+        "source_review_hold": 1
+      },
+      "source_coverage": {
+        "EtymDB": 72,
+        "MorphyNet": 112,
+        "Vasmer": 29,
+        "Vasmer cache": 29,
+        "Wiktextract_exact_sense": 288,
+        "Wiktextract_head": 358
+      }
+    }
+  },
+  "model_replay": {
+    "additional_documentary_scope_count": 10,
+    "additional_frequency_certificates": 14,
+    "additional_frequency_group_transitions": 8,
+    "additional_rank_proofs_from_development_caps": 0,
+    "archival_groups": 4362,
+    "archive_groups_affected": 85,
+    "archived-group-blockers_sha256": "a8ae23b16e4f5e09d15693ecae897069b2612661b11f2391ad21aca205733b58",
+    "archived_native_head_frequency_certificates": 27,
+    "conditional_representatives": 954,
+    "current_frontier_archive_comparisons": 7079,
+    "current_frontier_archive_strictly_bounded": 586,
+    "current_frontier_outside_compared": 529,
+    "current_frontier_raw_catalog_replayed": true,
+    "current_frontier_status_counts": {
+      "archive_competition_open": 412,
+      "archive_frontier_not_captured": 35,
+      "no_current_incumbent": 1878,
+      "outside_competition_open": 39,
+      "outside_frontier_not_captured": 68,
+      "strict_dominance_within_captured_frontier": 21
+    },
+    "development_cap_conflicts": [],
+    "development_spelling_caps": 7651,
+    "directed_formation_certificates": 16,
+    "documented_scope_count": 4019,
+    "eight_en_es_it_new_bindings": 10,
+    "eight_en_es_it_new_models": 2,
+    "eight_en_it_frequency_allocations": 6,
+    "eight_overlay_freq_allocations": 4,
+    "eight_overlay_new_bindings": 16,
+    "eight_overlay_new_models": 10,
+    "existing_bound_models": 1035,
+    "first_blocker_counts": {
+      "all_archival_admitted_scopes_documented_global_horizon_not_proven": 505,
+      "earliest_model_documentation_needed": 1544,
+      "no_active_archive_member": 7,
+      "no_current_admissibility_proof": 973,
+      "only_retained_scope_excluded_as_derivative_by_owner": 1,
+      "original_lexeme_frequency_unresolved": 1332
+    },
+    "full_archive_formation_blocker_transitions": 28,
+    "full_archive_frequency_blocker_transitions": 32,
+    "german_original_formation_certificates": 114,
+    "german_original_head_frequency_certificates": 41,
+    "german_original_new_bound_models": 66,
+    "german_original_source_replayed": false,
+    "global_representatives_certified": 0,
+    "new_bound_models": 1418,
+    "newly_integrated_documented_scopes": 62,
+    "newly_selected_working_representatives": 128,
+    "previous_editorial_scope_count": 52,
+    "prior_frequency_certificates_applied_to_pending_scope_lists": 44,
+    "production_changed": false,
+    "recovered_formation_certificates": 100,
+    "recovered_native_frequency_certificates": 73,
+    "recovered_new_bound_models": 61,
+    "reviewed_frequency_packet_allocations": 78,
+    "reviewed_model_packet_bindings": 2276,
+    "reviewed_model_packet_new_models": 1244,
+    "single_head_frequency_certificates": 33,
+    "total_bound_models": 2453,
+    "unselected": 1878,
+    "withdrawn_working_representatives": 161,
+    "without_even_conditional_candidate": 924,
+    "working-model-registry_sha256": "1f70c01871bf1d8b39823721647e9a3a6ae7dba9a9fbead40a9ae47d2e995f9e",
+    "working_representatives": 575
+  },
+  "new_model_bindings": 186,
+  "new_packets": {
+    "stage643-national-ende-ru-de-models.json": "a8e54a64e484bb7191090a87e106bb4286e2c392b2898341c06e86ebfd16fc02",
+    "stage643-national-ende-ru-en-models.json": "781a3671a6e1920850ccf490b62dd8ff2eb40cdd220ceac62d9a3a6e3b520ec6",
+    "stage643-national-ende-ru-ru-models.json": "81e9c374d930476dea572cabcf8b5acca52985d4cad4c765713f182cfd8ced49"
+  },
+  "original_english_gcide": {
+    "archive_sha256": "22416f6f36175b160dc388b7547512514d464473cf7d7c898d738efb26c51d42",
+    "entry_count": 131563,
+    "verified_members": 26
+  },
+  "other_original_sha256": {
+    "articles.csv": "1ed5e4c0232d2370597a793cd6f763acd50846d132aecc3058349ba460f127e7",
+    "deu.derivational.v1.tsv": "21a5fb2432e14fd995cc3ce1b44fef0f975c25c2e8368232df006395cf97033c",
+    "deu.inflectional.v1.tsv": "a5715136406aa37e2b8aa7e1ad4e5f228bc4d9885fd0abe4f29950c4aa020c86",
+    "eng.derivational.v1.tsv": "5920edacc1888b14464fc5cd96beea0a721221d56d1dc0e49de22f4c7c537c50",
+    "eng.inflectional.v1.tsv": "6295cd9a0e72e260298d8d80dc1e512e5d37ea44617dd2df6fbeef02f50bcc3f",
+    "english-gcide-exact-historical-cues.jsonl.gz": "9fa364e994769281ae2e33677b493ae1b842b462d92df5f744f6eef4fbbd7407",
+    "etymdb_links_index.csv": "eb8276477487a4134911aa65fff1742544d14659db84d5c0e664098d3f442f3d",
+    "etymdb_links_info.csv": "d7c91df0e4fdc549ad26208ea99a7c881603dcd9cbc6b80d6200b0fed9363c10",
+    "etymdb_values.csv": "cad152fb7d903d2b23a3c462416d7a5177ca1aa337c5f4725bf4ca0538829f54",
+    "pfeifer-exact-head-priority-articles.expanded.jsonl.gz": "6131d12e1e254ea7cc7d2a3cf4924573ce7c598209bdd65a6e70711d896a0b5e",
+    "rus.derivational.v1.tsv": "ad3c778df01ee168cb5fbebc25ef9d02195ce2337feb29e8b70405af4a6419a0",
+    "rus.inflectional.v1.zip": "80b2c608f220a25049d632340377a5c06282c4de1db39e35277591951445f9d9",
+    "russian-vasmer-exact-head-formation-routes.jsonl.gz": "10da822e27183c46872174c7f8a5167dc61467f9ffe253a0de4228e6fae32fe1",
+    "stage643-med-extended-active-routes.jsonl.gz": "77fe52a41843d56d254b0a454a1a09229f7c1f9dd8043577a0105c7298182f83",
+    "stage643-med-short-route-locators.jsonl.gz": "baff097b1105f18606add52d7b8fd4f478290919155882104f95b7cabc0c0140"
+  },
+  "outputs": {
+    "priority-rival-recheck": "49caba06ec753de522dcd075bae92b72bceb8c875e5dfd361e1f486cba1b622b",
+    "remaining-model-scopes": "aab92997b0b81f61fa6941618a658ef2149b4e9fd250ac20d3de496eac53e801",
+    "working-model-handoff": "75aea7b7cc0941b757c878090ad932d196b67c7f37bb3ed70ac9740bc1a1bad7"
+  },
+  "priority_rivals_comparisons_retained": 10,
+  "priority_rivals_demonstrated_separate_model": 12,
+  "priority_rivals_documented_same_model": 1,
+  "priority_single_rival_initial_comparisons": 23,
+  "production_changed": false,
+  "schema": "stage643-national-ende-ru-development-reconciliation/1",
+  "source_horizon_exhausted": false,
+  "whole_national_word_formation_complete": false,
+  "working_representatives_with_new_competition": [
+    {
+      "active_scopes": [
+        "et11:membership:1393",
+        "et11:membership:1394"
+      ],
+      "current_status": "hold_new_documented_competitor",
+      "language": "ru",
+      "model": "stage643:model:fac:ru:prefix:out:ex",
+      "prior_representative": {
+        "F": [
+          53.525765388457145,
+          73.6018111684422
+        ],
+        "first_component": "ex-",
+        "lexeme": "et11:lexeme:1393",
+        "scope": "et11:membership:1393",
+        "sense": "et11:sense:1393",
+        "word": "эффект"
+      }
+    },
+    {
+      "active_scopes": [
+        "et11:membership:4270",
+        "et11:membership:4271"
+      ],
+      "current_status": "unresolved_documented_frequency_or_membership",
+      "language": "ru",
+      "model": "stage643:model:fin:ru:latin-pivot:finire",
+      "prior_representative": {
+        "F": [
+          27.21194184532183,
+          36.6442934819404
+        ],
+        "first_component": "-ire",
+        "lexeme": "et11:lexeme:4270",
+        "scope": "et11:membership:4270",
+        "sense": "et11:sense:4270",
+        "word": "финиш"
+      }
+    },
+    {
+      "active_scopes": [
+        "et11:membership:4330",
+        "et11:membership:4331",
+        "et11:membership:4335"
+      ],
+      "current_status": "hold_new_documented_competitor",
+      "language": "ru",
+      "model": "stage643:model:flex:ru:prefix:back:re",
+      "prior_representative": {
+        "F": [
+          27.424771705015857,
+          37.46265742015591
+        ],
+        "first_component": "re-",
+        "lexeme": "et11:lexeme:4330",
+        "scope": "et11:membership:4330",
+        "sense": "et11:sense:4330",
+        "word": "рефлекс"
+      }
+    },
+    {
+      "active_scopes": [
+        "et11:membership:321",
+        "et11:membership:326",
+        "et11:membership:327"
+      ],
+      "current_status": "hold_new_documented_competitor",
+      "language": "ru",
+      "model": "stage643:model:ped:ru:latin-pivot:pedalis",
+      "prior_representative": {
+        "F": [
+          29.191731338450577,
+          40.1758116069983
+        ],
+        "first_component": "-alis",
+        "lexeme": "et11:lexeme:321",
+        "scope": "et11:membership:321",
+        "sense": "et11:sense:321",
+        "word": "педаль"
+      }
+    },
+    {
+      "active_scopes": [
+        "et11:membership:12569",
+        "et11:membership:12570"
+      ],
+      "current_status": "unresolved_documented_frequency_or_membership",
+      "language": "de",
+      "model": "stage643:model:vest:de:prefix:direction:in",
+      "prior_representative": {
+        "F": [
+          29.71136798831794,
+          58.83070732213785
+        ],
+        "first_component": "in-",
+        "lexeme": "et11:lexeme:12570",
+        "scope": "et11:membership:12570",
+        "sense": "et11:sense:12570",
+        "word": "investieren"
+      }
+    }
+  ]
+}

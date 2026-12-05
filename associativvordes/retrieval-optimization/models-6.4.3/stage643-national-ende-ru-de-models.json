@@ -1,0 +1,2367 @@
+{
+  "applied_to_experimental_registry": false,
+  "baseline": "854783b7873a985f2990515766387b85932de147",
+  "bindings": 32,
+  "frequency_changed": false,
+  "global_representative_certified": false,
+  "membership_changed": false,
+  "original_base_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+  "production_changed": false,
+  "records": [
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "salarius_denominative_adjective_from_sal",
+      "documented_model": "stage643:model:sal:de:latin-pivot:salarius",
+      "family": "et11:family:sal",
+      "frequency_F": null,
+      "gloss": "Vergütung für eine geleistete Arbeit",
+      "language": "de",
+      "lexeme": "et11:lexeme:10135",
+      "old_model": "et11:model:6d0a4979fcb3ca208c09559bebe097bba2c8266c0b7d5ffa20a4f85e69aed2fa",
+      "reviewed_chain": [
+        "sal",
+        "salarius",
+        "salarium",
+        "salaire",
+        "Salär"
+      ],
+      "role": "representative",
+      "scope": "et11:membership:10135",
+      "sense": "et11:sense:10135",
+      "source": {
+        "additional_source_lanes": [
+          "EtymDB",
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 6263,
+            "source_id": "src:docx",
+            "source_record_id": "10135"
+          },
+          "et11:evidence:4825b3c5512f4434701998565a91d8ccb03ac4f892937263e6072bd10e5dbac5",
+          "et11:evidence:e91a93b8e8ce4108d16b3fd87afb6a4b1d43bacccfae13db6f7e5eaaad8ab114",
+          "et11:evidence:34bf3d56791614c00670c281ac595a12f95723213269be78859a26a665a41b30",
+          "et11:evidence:974ddfbba6898f6174a55fbab2bf434ea99c0c262ca7976bf400f4a09a20c13c"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "Der Begriff wurde im 18. Jahrhundert von französisch salaire ^(→ fr) entlehnt und geht letztlich auf lateinisch salarium ^(→ la) = Salzration (von sal = Salz) zurück."
+          ],
+          "line": 24952,
+          "pos": "noun",
+          "raw_sha256": "ee18a2469a743f2a2984665e2ec2d7da4ba79a0a52551eda3fba57ae9369a3df",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [
+          {
+            "component": "salarius_denominative_adjective_from_sal",
+            "packet": "stage643-english-wave05-editorial-models.json",
+            "scope": "et11:membership:10124"
+          },
+          {
+            "component": "salarius_denominative_adjective_from_sal",
+            "packet": "stage643-esit-wave06-editorial-models.json",
+            "scope": "et11:membership:10156"
+          }
+        ],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "Vergütung für eine geleistete Arbeit"
+          ]
+        ]
+      },
+      "word": "Salär"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "-et",
+      "documented_model": "stage643:model:son:de:historical-romance-diminutive:sonet",
+      "family": "et11:family:son",
+      "frequency_F": null,
+      "gloss": "сонет",
+      "language": "de",
+      "lexeme": "et11:lexeme:10910",
+      "old_model": "et11:model:2552aa18b70242ab1828acae0f5109357621223076d7c99c2adda7bb9d9d107f",
+      "reviewed_chain": [
+        "sonus",
+        "Old French son",
+        "sonet",
+        "Old Occitan sonet",
+        "Italian sonetto",
+        "German Sonett"
+      ],
+      "role": "representative",
+      "scope": "et11:membership:10910",
+      "sense": "et11:sense:10910",
+      "source": {
+        "additional_source_lanes": [
+          "EtymDB",
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": "The Russian archive gloss is the fixed term сонет for the 14-line poetic form in the German entry.",
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 6847,
+            "source_id": "src:docx",
+            "source_record_id": "10910"
+          },
+          "et11:evidence:92e57d6b83b3a39b1c01d6968f4d62bb7902e962d306ba43fd368ba598c22e9d",
+          "et11:evidence:ca450b527959d0b0f414fe36492afe7fe538be8751c5f86cd9c4a54678f2c5fd",
+          "et11:evidence:fe7169e13591fa03b0159fc480a68e75177232b700b1db33575e5e5c8b061cc7"
+        ],
+        "article_references": [
+          {
+            "locator": "Sonett, derivation and lexical scope",
+            "url": "https://www.treccani.it/vocabolario/sonetto/"
+          }
+        ],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "im 16. Jahrhundert von italienisch sonetto ^(→ it) „Liedchen“ entlehnt, einem Diminutiv zu sono ^(→ it) „Klang, Ton“"
+          ],
+          "line": 142605,
+          "pos": "noun",
+          "raw_sha256": "4912a4955ad4a922993999dd39795dc76ef9f28cdcec628e9b1edff33d0fff57",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [
+          {
+            "component": "-et",
+            "packet": "stage643-russian-editorial-reviewed-models-08.json",
+            "scope": "et11:membership:10958"
+          }
+        ],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "eine Gedichtform bestehend aus 14 Verszeilen"
+          ]
+        ]
+      },
+      "word": "Sonett"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "re-",
+      "documented_model": "stage643:model:strig:de:prefix:back:re",
+      "family": "et11:family:strig",
+      "frequency_F": null,
+      "gloss": "einschränkend",
+      "language": "de",
+      "lexeme": "et11:lexeme:11237",
+      "old_model": "et11:model:76cead87bc77481128b915d02fa747282dad80f61fab97e7b450786de0d7a50d",
+      "reviewed_chain": [
+        "stringere",
+        "restringere",
+        "restrict-",
+        "restrictif",
+        "restriktiv"
+      ],
+      "role": "representative",
+      "scope": "et11:membership:11237",
+      "sense": "et11:sense:11237",
+      "source": {
+        "additional_source_lanes": [
+          "EtymDB",
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 7163,
+            "source_id": "src:docx",
+            "source_record_id": "11237"
+          },
+          "et11:evidence:dc1b9ad72f85ad6402cfee255cbcb5294b64e48cca47ab426e2bdcd456853d8f",
+          "et11:evidence:8df651f1e896accb3c4ecc05b7a1fb4b91f1bc75ee9517a568fbddd531dbc0dc",
+          "et11:evidence:338416faaad53bf31dc03071bb051962778ab3fd8f146d263981f301dc820347",
+          "et11:evidence:09aec035a79681dad845c80b51363a965bf135633901c4e73e85e916c1d16c88"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "von gleichbedeutend französisch restrictif ^(→ fr) entlehnt"
+          ],
+          "line": 6441,
+          "pos": "adj",
+          "raw_sha256": "faf1f1d7d279bb60c69a8425d0fe0061a1396fbcdfdc1c93e7f956ecd0c11297",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [
+          {
+            "component": "re-",
+            "packet": "stage643-recovered-formation-cohort-20261204.json",
+            "scope": "et11:membership:11236"
+          }
+        ],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "einschränkend"
+          ]
+        ]
+      },
+      "word": "restriktiv"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:struct:de:prefix:direction:in",
+      "family": "et11:family:struct",
+      "frequency_F": null,
+      "gloss": "Anleitung, um jemanden mit etwas ihm Unbekanntem vertraut zu machen",
+      "language": "de",
+      "lexeme": "et11:lexeme:11293",
+      "old_model": "et11:model:a76fd676d7a6d52306968dc188e810e2035cfce75047a693b822d895f2c8772a",
+      "reviewed_chain": [
+        "struere",
+        "instruere",
+        "instructio",
+        "Instruktion"
+      ],
+      "role": "representative",
+      "scope": "et11:membership:11293",
+      "sense": "et11:sense:11293",
+      "source": {
+        "additional_source_lanes": [
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 7204,
+            "source_id": "src:docx",
+            "source_record_id": "11293"
+          },
+          "et11:evidence:79c37e07e8f719d6796719f0f1b97c07c5803ee7af0d13b9afed234fb46e1431",
+          "et11:evidence:a6ca5699cd190b753bc4795d453951d2007edd81500a29e6b2eff09b0d149270",
+          "et11:evidence:1491b0a5b8a57c8a0335a7047f51ca701c28bb2e81a8d80dbb4ea7a2d210b00c",
+          "et11:evidence:87e34e50dffccf0267b20e1090029390ca931079171df22099feeeb419dcfb78"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "von gleichbedeutend lateinisch instructio ^(→ la) entlehnt"
+          ],
+          "line": 1179816,
+          "pos": "noun",
+          "raw_sha256": "227522b42b76449502f494b2779bdd86ddc20c6abfeba7c21770dabf1b474070",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "Anleitung, um jemanden mit etwas ihm Unbekanntem vertraut zu machen"
+          ]
+        ]
+      },
+      "word": "Instruktion"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:tend:de:prefix:direction:in",
+      "family": "et11:family:tend",
+      "frequency_F": null,
+      "gloss": "mit Intention/Absicht",
+      "language": "de",
+      "lexeme": "et11:lexeme:11871",
+      "old_model": "et11:model:c430a91f0884480b8f63de60c029876147ae03398764713f6fcc5cac1a6bc616",
+      "reviewed_chain": [
+        "tendere",
+        "intendere",
+        "intentio",
+        "Intention",
+        "intentional"
+      ],
+      "role": "member",
+      "scope": "et11:membership:11871",
+      "sense": "et11:sense:11871",
+      "source": {
+        "additional_source_lanes": [],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 7558,
+            "source_id": "src:docx",
+            "source_record_id": "11871"
+          },
+          "et11:evidence:ffcd3db3bc77626000355f256b6491ad04617101a2ab6c04ccd7f5ffbb86d948",
+          "et11:evidence:79f4de893a626276e3d662c16f6abb5863e0a9276ccd0701e838174a0e9e21d9",
+          "et11:evidence:ae856d5338347ab76e6293f0fc7a8dc3125088634daedfa49c529e5dd2ab4cae",
+          "et11:evidence:818a11fff1b8652423784e5b319105688d143a1eb1b89bdc450504b1ff01886b"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "Ableitung zu Intention mit dem Derivatem (Ableitungsmorphem) -al"
+          ],
+          "line": 116985,
+          "pos": "adj",
+          "raw_sha256": "09980b8bdd56880d08671d39a32c8997fb9d839d55adba888d362167bef85aaa",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [
+          {
+            "component": "in-",
+            "packet": "stage643-recovered-formation-cohort-20261204.json",
+            "scope": "et11:membership:11918"
+          },
+          {
+            "component": "in-",
+            "packet": "stage643-recovered-formation-cohort-20261204.json",
+            "scope": "et11:membership:11925"
+          }
+        ],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "mit Intention/Absicht"
+          ]
+        ]
+      },
+      "word": "intentional"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "certi-:lexical_compound",
+      "documented_model": "stage643:model:fac:de:latin-pivot:certifico",
+      "family": "et11:family:fac",
+      "frequency_F": null,
+      "gloss": "Befähigungsnachweis",
+      "language": "de",
+      "lexeme": "et11:lexeme:1227",
+      "old_model": "et11:model:809c7fa299f768aff6bb3a257436f980f85c9b7c37c8d935640a8a0ebcfe7a6e",
+      "reviewed_chain": [
+        "certus + facere",
+        "certificare",
+        "certificatus",
+        "Zertifikat"
+      ],
+      "role": "representative",
+      "scope": "et11:membership:1227",
+      "sense": "et11:sense:1227",
+      "source": {
+        "additional_source_lanes": [
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 1064,
+            "source_id": "src:docx",
+            "source_record_id": "1227"
+          },
+          "et11:evidence:de92b790b4dd5eabc07565772add6f3369081639c2016ab4b214448349015019",
+          "et11:evidence:6375135b5bdba7bbb35e63c2c6365a05726d6d2ccb3d514b230b9a1d9862ac42",
+          "et11:evidence:1a70933438a51e77566b1bd55e1033763ce43efcdf98bccf99a99ca6ae107be5",
+          "et11:evidence:90d870809d2860669b4f24f3fdf5d6b3c0296e3099e2e114983183674a9bdce7"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "im 17. Jahrhundert von mittellateinisch certificātus ^(→ la) „versichert“ entlehnt, eventuell unter Einfluss von französisch certificat ^(→ fr); certificātus ist substantiviertes 2. Partizip von certificāre ^(→ la) „gewiss machen, beglaubigen; zertifizieren“, zu certus ^(→ la) „sicher, bestimmt“ und facere ^(→ la) „machen“"
+          ],
+          "line": 59794,
+          "pos": "noun",
+          "raw_sha256": "b5a6cddc218e03c39d1cdfdae3c76c357e1fb16c4a9e3d7fdb634ff8ab9aaae1",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [
+          {
+            "component": "certi-:lexical_compound",
+            "packet": "stage643-french-wave10-editorial-models.json",
+            "scope": "et11:membership:1268"
+          },
+          {
+            "component": "certi-:lexical_compound",
+            "packet": "stage643-french-wave10-editorial-models.json",
+            "scope": "et11:membership:1269"
+          }
+        ],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "Befähigungsnachweis"
+          ]
+        ]
+      },
+      "word": "Zertifikat"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:vest:de:prefix:direction:in",
+      "family": "et11:family:vest",
+      "frequency_F": null,
+      "gloss": "investment (a placement of capital in expectation of deriving income or profit from its use)",
+      "language": "de",
+      "lexeme": "et11:lexeme:12569",
+      "old_model": "et11:model:dccd04072367a8deff1e0a76498a859f596ea9a104ddf5b8ab8290d55418c1ce",
+      "reviewed_chain": [
+        "vestire",
+        "investire",
+        "investieren",
+        "Investition"
+      ],
+      "role": "member",
+      "scope": "et11:membership:12569",
+      "sense": "et11:sense:12569",
+      "source": {
+        "additional_source_lanes": [
+          "EtymDB",
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 8144,
+            "source_id": "src:docx",
+            "source_record_id": "12569"
+          },
+          "et11:evidence:fcb00adcdf325c0142599a3e200843853f3619fc65b723097466ac2bde70686f",
+          "et11:evidence:d985b0ae7a96749954c6ddec7d5b65e1490536d63f071357aad82c3463058b16",
+          "et11:evidence:d219d6d626736d868bda104fc6cf89cc9582a5e480ad3c1c39b1efdb3a6f3054",
+          "et11:evidence:5269763030e96de50464129325781e7b033ee7ec5f994993751ac75b990f6a7b"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "en",
+          "etymology": "From investieren + -tion.",
+          "line": 2385666,
+          "pos": "noun",
+          "raw_sha256": "661390b53c8ca544a76d3551b4673203d3dce573ed70ed632edeab9006aa833f",
+          "source_sha256": "5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291"
+        },
+        "earlier_formation_witness": [
+          {
+            "component": "in-",
+            "packet": "stage643-german-original-formation-20261204.json",
+            "scope": "et11:membership:12570"
+          }
+        ],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "investment (a placement of capital in expectation of deriving income or profit from its use)"
+          ]
+        ]
+      },
+      "word": "Investition"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "-alis",
+      "documented_model": "stage643:model:voc:de:latin-pivot:uocalis",
+      "family": "et11:family:voc",
+      "frequency_F": null,
+      "gloss": "Hervorbringung von Lauten",
+      "language": "de",
+      "lexeme": "et11:lexeme:12685",
+      "old_model": "et11:model:5b87f918856efa8d6811b981a5cdded4ffdc57580e17f1d0b24da19e6e24846f",
+      "reviewed_chain": [
+        "vox, vocis",
+        "vocalis",
+        "Vokal",
+        "vokalisieren",
+        "Vokalisierung"
+      ],
+      "role": "member",
+      "scope": "et11:membership:12685",
+      "sense": "et11:sense:12685",
+      "source": {
+        "additional_source_lanes": [
+          "MorphyNet"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 8252,
+            "source_id": "src:docx",
+            "source_record_id": "12685"
+          },
+          "et11:evidence:019e99a95cdc3053fcbb79516dd682029581d67791ccb5952408f050612ba9f9",
+          "et11:evidence:8b0f2d9c7a5974e5f4a3e880947ee70e23fdc08c7ff1401a8b4f13d86db5bf21",
+          "et11:evidence:e83695447ad85e5354ca340494bf45ece77576cf0224a52b1f12f0a6ba6e77bf",
+          "et11:evidence:f0fcfea264123808462f34e375afad1d3b3146fb63f1b2326fdc4210b5af00a3"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "Ableitung vom Stamm des Verbs vokalisieren mit dem Derivatem (Ableitungsmorphem) -ung"
+          ],
+          "line": 442033,
+          "pos": "noun",
+          "raw_sha256": "6ec6e2dc7da03b42b752357e11748f744373f6ecb69bb47fae5d5fe8807ac620",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "Hervorbringung von Lauten"
+          ]
+        ]
+      },
+      "word": "Vokalisierung"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "-aris",
+      "documented_model": "stage643:model:ocul:de:latin-pivot:ocularis",
+      "family": "et11:family:ocul",
+      "frequency_F": null,
+      "gloss": "bei optischen Geräten jene Linse, die dem Auge zugewandt ist",
+      "language": "de",
+      "lexeme": "et11:lexeme:142",
+      "old_model": "et11:model:25b614177e947a438751149344941bc3b7a99d89608eb4ceaf59d5f97ebba3fd",
+      "reviewed_chain": [
+        "oculus",
+        "ocularis",
+        "oculare (substantivized neuter)",
+        "Okular"
+      ],
+      "role": "representative",
+      "scope": "et11:membership:142",
+      "sense": "et11:sense:142",
+      "source": {
+        "additional_source_lanes": [
+          "EtymDB",
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 132,
+            "source_id": "src:docx",
+            "source_record_id": "142"
+          },
+          "et11:evidence:1de35545dac5794afb630424ebe62a6243ca14249d3ef5b691a1c0c300e14095",
+          "et11:evidence:a56e3856cee2ffa59f4d1d4b61ed0943e6cae9f7d7cdc3e7c6f8798ed3409446",
+          "et11:evidence:49f4271cd9dcf00054f3ef219736576acf6a3e87f58a563cab448947e2c8cf79",
+          "et11:evidence:712f47ac8c997b5a637d97d7d7e8c9f1f6acba12a413e291ac8e0ec82c011c86"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "Mitte des 18. Jahrhunderts vermutlich aus dem Lateinischen entlehnt, und zwar von dem substantivierten Neutrum oculāre ^(→ la) „das zu den Augen Gehörige“, oder als Kürzung von Okularglas entstanden"
+          ],
+          "line": 71826,
+          "pos": "noun",
+          "raw_sha256": "7a701474114f133ece9e66d8050686dc24fa548b3451013a0dfb1b34e8337f32",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [
+          {
+            "component": "-aris",
+            "packet": "stage643-ende-wave10-followup-models.json",
+            "scope": "et11:membership:136"
+          }
+        ],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "bei optischen Geräten jene Linse, die dem Auge zugewandt ist"
+          ]
+        ]
+      },
+      "word": "Okular"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "-are:denominal_verb",
+      "documented_model": "stage643:model:cur:de:latin-pivot:curo",
+      "family": "et11:family:cur",
+      "frequency_F": null,
+      "gloss": "heilende Methoden zur Beseitigung oder Eindämmung einer Krankheit anwendend",
+      "language": "de",
+      "lexeme": "et11:lexeme:3343",
+      "old_model": "et11:model:eeccffd75d832c9cdf120f9e3e6dd55ad6d55d8fcf2bd6d77d317318a458bd07",
+      "reviewed_chain": [
+        "cura",
+        "curare",
+        "curativus",
+        "kurativ"
+      ],
+      "role": "representative",
+      "scope": "et11:membership:3343",
+      "sense": "et11:sense:3343",
+      "source": {
+        "additional_source_lanes": [],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 2373,
+            "source_id": "src:docx",
+            "source_record_id": "3343"
+          },
+          "et11:evidence:f43efd54f7c9c8b02f9db0dc5b8709659ed26c965e1f3f40b9361fd3fa1ced89",
+          "et11:evidence:47ad4c5aa7125e9880a4aed5f8dcd6115a60f196ad793644da93dcccc43ef274",
+          "et11:evidence:1a85bb7eae9e1f6cb55bc317e350f76f2978652b8e42622546a540a7ad54f04f",
+          "et11:evidence:8f22c8c92a1a9d306cfc1cfe355263c2b415a2aa1a30e65aba415a5790261d42"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "Entlehnung aus dem Mittellateinischen vom Adjektiv curativus ^(→ la), einer Ableitung zum lateinischen Verb curare ^(→ la) „heilen, pflegen“"
+          ],
+          "line": 1069055,
+          "pos": "adj",
+          "raw_sha256": "695f2bf3620930c508bcaabae9d3a0bb6632aa15adb33fda1f7e51af897ab5f6",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [
+          {
+            "component": "-are:denominal_verb",
+            "packet": "stage643-french-wave06-editorial-models.json",
+            "scope": "et11:membership:3354"
+          }
+        ],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "heilende Methoden zur Beseitigung oder Eindämmung einer Krankheit anwendend"
+          ]
+        ]
+      },
+      "word": "kurativ"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "kontinental:lexical_compound",
+      "documented_model": "stage643:model:inter:de:native-compound:kontinental",
+      "family": "et11:family:inter",
+      "frequency_F": null,
+      "gloss": "zwischen den Kontinenten befindlich",
+      "language": "de",
+      "lexeme": "et11:lexeme:366",
+      "old_model": "et11:model:b31c0109a19871371369f7d6fa276d84faad5bffbc332af43064a91fe3d915b7",
+      "reviewed_chain": [
+        "inter- + kontinental",
+        "interkontinental"
+      ],
+      "role": "representative",
+      "scope": "et11:membership:366",
+      "sense": "et11:sense:366",
+      "source": {
+        "additional_source_lanes": [
+          "MorphyNet"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 323,
+            "source_id": "src:docx",
+            "source_record_id": "366"
+          },
+          "et11:evidence:812ce0d93087fcc0d2f2815c8bc0a6152c404b8643459f1bc74fab6c4abc0730",
+          "et11:evidence:8402b5c2506fd0922a216367e8ed0624631ff64c488418814b154daa53b0868d",
+          "et11:evidence:d85d6ca82b2f65ea97636c5d49de6e573f4b8839d2961d4b5ec9c4ab51340d95",
+          "et11:evidence:c845424a495d722190273a86bf542b750c4b6193cb9b4212bd6f0a15cd91dfa0"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "Ableitung von kontinental mit dem Präfix inter-"
+          ],
+          "line": 243853,
+          "pos": "adj",
+          "raw_sha256": "faffc565f344f8470699bdb5e876745ec8f1f6d407f1e02255cea7ccbaf73de0",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "zwischen den Kontinenten befindlich"
+          ]
+        ]
+      },
+      "word": "interkontinental"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "national:lexical_compound",
+      "documented_model": "stage643:model:inter:de:native-compound:national",
+      "family": "et11:family:inter",
+      "frequency_F": null,
+      "gloss": "zwischen den Nationen (Staaten sowie Völkern), Nationen-übergreifend",
+      "language": "de",
+      "lexeme": "et11:lexeme:368",
+      "old_model": "et11:model:e59d62c65714e3e26ca64aba70014b1a5c66603d837c61bedb930af76e066fe4",
+      "reviewed_chain": [
+        "inter- + national",
+        "international"
+      ],
+      "role": "representative",
+      "scope": "et11:membership:368",
+      "sense": "et11:sense:368",
+      "source": {
+        "additional_source_lanes": [
+          "EtymDB",
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 325,
+            "source_id": "src:docx",
+            "source_record_id": "368"
+          },
+          "et11:evidence:f7b549b7ea7214872fd93e4dec4d94adb07660163a637717c883a140521b5e70",
+          "et11:evidence:378972e8127990168901f099af043e94dec5cb7236bc823932ccf2f0a16c8cef",
+          "et11:evidence:952c96e791bf1b965e5fb7acff439d7a6f4708681e13e7b3041484c48ce9b2a3",
+          "et11:evidence:49559fdd3359260a98db98cbd3f1cfc03913b86918fa08989d690c825c70f941"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "Ableitung zu national mit dem Präfix (Derivatem) inter-"
+          ],
+          "line": 13498,
+          "pos": "adj",
+          "raw_sha256": "429832bbb5db76c5c1a4382b392d4c1066ba16bb61acf94e247e5240b38317c1",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [
+          {
+            "component": "national:lexical_compound",
+            "packet": "stage643-french-wave10-editorial-models.json",
+            "scope": "et11:membership:385"
+          },
+          {
+            "component": "national:lexical_compound",
+            "packet": "stage643-french-wave10-editorial-models.json",
+            "scope": "et11:membership:397"
+          }
+        ],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "zwischen den Nationen (Staaten sowie Völkern), Nationen-übergreifend"
+          ]
+        ]
+      },
+      "word": "international"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "re-",
+      "documented_model": "stage643:model:flex:de:prefix:back:re",
+      "family": "et11:family:flex",
+      "frequency_F": null,
+      "gloss": "Gerät / Material, das Strahlen zurückwirft oder bündelt",
+      "language": "de",
+      "lexeme": "et11:lexeme:4297",
+      "old_model": "et11:model:32fe425bb68fbca6d9ad21142d2e0a45923074aae6e19776b61cc3aab3459682",
+      "reviewed_chain": [
+        "flectere",
+        "reflectere",
+        "reflektieren",
+        "Reflektor"
+      ],
+      "role": "member",
+      "scope": "et11:membership:4297",
+      "sense": "et11:sense:4297",
+      "source": {
+        "additional_source_lanes": [
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 3086,
+            "source_id": "src:docx",
+            "source_record_id": "4297"
+          },
+          "et11:evidence:cee758e0cde3e9a3e9826a5f9159bb9b2116bd5b480b2c54ff159b833993a368",
+          "et11:evidence:f1861965256a95f5c165fe1cc351bd1602fb09bbf683d08c79a29ead4935a8ce",
+          "et11:evidence:3541c041a128dee9f57519f79e3354cfeaa3217094ad1aaa92ee2c0f9caf2678",
+          "et11:evidence:7758c9acb066c38802d8501b372dc608eb19906d609f836cc450176b0a456a3a"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "Ableitung von reflektieren mit dem Ableitungsmorphem -or"
+          ],
+          "line": 786108,
+          "pos": "noun",
+          "raw_sha256": "3e43b6848415965a9909b58b3b7cd14b5fa1c7576ea153b575b1e7ad221df021",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [
+          {
+            "component": "re-",
+            "packet": "stage643-german-original-formation-20261204.json",
+            "scope": "et11:membership:4293"
+          },
+          {
+            "component": "re-",
+            "packet": "stage643-german-original-formation-20261204.json",
+            "scope": "et11:membership:4294"
+          },
+          {
+            "component": "re-",
+            "packet": "stage643-recovered-formation-cohort-20261204.json",
+            "scope": "et11:membership:4296"
+          }
+        ],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "Gerät / Material, das Strahlen zurückwirft oder bündelt"
+          ],
+          [
+            "Gerät / Material, das Strahlen zurückwirft oder bündelt",
+            "Hohlspiegel, beispielsweise von einem Scheinwerfer"
+          ],
+          [
+            "Gerät / Material, das Strahlen zurückwirft oder bündelt",
+            "Katzenauge, Rückstrahler"
+          ],
+          [
+            "Gerät / Material, das Strahlen zurückwirft oder bündelt",
+            "Parabolspiegel, Spiegelteleskop, Teleskop"
+          ],
+          [
+            "Gerät / Material, das Strahlen zurückwirft oder bündelt",
+            "Richtantenne"
+          ],
+          [
+            "Gerät / Material, das Strahlen zurückwirft oder bündelt",
+            "Umhüllung des spaltbaren Materials in Atomkraftwerken / Atombomben"
+          ]
+        ]
+      },
+      "word": "Reflektor"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "re-",
+      "documented_model": "stage643:model:frag:de:prefix:back:re",
+      "family": "et11:family:frag",
+      "frequency_F": null,
+      "gloss": "физ. рефракция, преломление",
+      "language": "de",
+      "lexeme": "et11:lexeme:4505",
+      "old_model": "et11:model:f1f5931b819c3231c35eff6547bd61054e69a4cdb60344319761893efeac7d81",
+      "reviewed_chain": [
+        "frangere",
+        "refringere",
+        "refractum",
+        "Refraktion (optics)"
+      ],
+      "role": "representative",
+      "scope": "et11:membership:4505",
+      "sense": "et11:sense:4505",
+      "source": {
+        "additional_source_lanes": [],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 3291,
+            "source_id": "src:docx",
+            "source_record_id": "4505"
+          },
+          "et11:evidence:70cdfa475de046d9d04a3b4fdbf7af44e94d951b893a07f4701da9024c57c090",
+          "et11:evidence:6b21a75f04feee9398817968f971df78c49d31f48210c8a170625111ee574631",
+          "et11:evidence:0193c5790742cf2184b705632f3c3531c61b0add202a5a78268388cef077148c",
+          "et11:evidence:4c76810071e17cb68d51bce02dcc933470d2d3d071ab75f8b2b7a8547cee25f8"
+        ],
+        "article_references": [
+          {
+            "locator": "Optical sense and Herkunft, refractum from refringere",
+            "url": "https://www.duden.de/rechtschreibung/Refraktion"
+          }
+        ],
+        "dictionary": {
+          "edition": "ru",
+          "etymology": [
+            "Из ??"
+          ],
+          "line": 1148748,
+          "pos": "noun",
+          "raw_sha256": "6afe634f972409b51077b5d81e701094a567f58d3a45fb1c1c47fb3d3e4e5ed1",
+          "source_sha256": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da"
+        },
+        "earlier_formation_witness": [
+          {
+            "component": "re-",
+            "packet": "stage643-esit-wave06-followup-models.json",
+            "scope": "et11:membership:4523"
+          },
+          {
+            "component": "re-",
+            "packet": "stage643-recovered-formation-cohort-20261204.json",
+            "scope": "et11:membership:4493"
+          },
+          {
+            "component": "re-",
+            "packet": "stage643-recovered-formation-cohort-20261204.json",
+            "scope": "et11:membership:4513"
+          }
+        ],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "физ. рефракция, преломление"
+          ]
+        ]
+      },
+      "word": "Refraktion"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "ver-",
+      "documented_model": "stage643:model:scrib:de:native-prefix:ver-error",
+      "family": "et11:family:scrib",
+      "frequency_F": null,
+      "gloss": "beim Schreiben (aus Versehen) einen Fehler machen",
+      "language": "de",
+      "lexeme": "et11:lexeme:501",
+      "old_model": "et11:model:cef5f2e895655fa57a0cec4cad59e921ee1d995a4411c093504eca852c0f7e16",
+      "reviewed_chain": [
+        "scribere",
+        "scriban",
+        "schreiben",
+        "verschreiben (make a writing mistake)"
+      ],
+      "role": "representative",
+      "scope": "et11:membership:501",
+      "sense": "et11:sense:501",
+      "source": {
+        "additional_source_lanes": [
+          "EtymDB",
+          "MorphyNet",
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 449,
+            "source_id": "src:docx",
+            "source_record_id": "501"
+          },
+          "et11:evidence:f10f5bbd7322c23571d25342b0871b2ac9aeb0bbf502e5e45c4fea5d3978f4d4",
+          "et11:evidence:c8d4490a5c4515db27841edc5972b003662dae55c1718878215255b1194fe3d9",
+          "et11:evidence:e00bec25193301a8618f5da9945735d6ad39c7725ed737e891537dd9c578d305",
+          "et11:evidence:6d4039a75d8a5d2d1719a21c625e2869780d5f4005fd03abe047fea3e30be0f9"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "Ableitung von schreiben mit dem Präfix ver-"
+          ],
+          "line": 103516,
+          "pos": "verb",
+          "raw_sha256": "437de50f2b6cceb45a5de9ca2b8f6e6b968c6266dca29a55517f5fa7b253b1ff",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "beim Schreiben (aus Versehen) einen Fehler machen"
+          ]
+        ]
+      },
+      "word": "verschreiben"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "genos:lexical_compound",
+      "documented_model": "stage643:model:hetero:de:greek-pivot:heterogenes",
+      "family": "et11:family:hetero",
+      "frequency_F": null,
+      "gloss": "heterogeneity",
+      "language": "de",
+      "lexeme": "et11:lexeme:5329",
+      "old_model": "et11:model:be9d11854119ea614ce10a31494d49961e1cfd1cdecc184d4b423afadd2f27bb",
+      "reviewed_chain": [
+        "heteros + genos",
+        "heterogenes",
+        "heterogen",
+        "Heterogenität"
+      ],
+      "role": "member",
+      "scope": "et11:membership:5329",
+      "sense": "et11:sense:5329",
+      "source": {
+        "additional_source_lanes": [
+          "MorphyNet"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 3588,
+            "source_id": "src:docx",
+            "source_record_id": "5329"
+          },
+          "et11:evidence:aaa8d2dae64176d57b8113582ce6ee7501da38909384c59c733e5d47beb5a0af",
+          "et11:evidence:0834a2332e2b0fd6c09e9919507f69bdb015684b64dacbf81a215078cfef9629",
+          "et11:evidence:8863872b9b89d40f0e579a25cbb711b33a3b4c31efa2359d9de43ad21c309cee",
+          "et11:evidence:94f344fc913b1f95f4278df87647bd062a6e6cfb9d1d7f809035ff13d3d75c84"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "en",
+          "etymology": "heterogen + -ität",
+          "line": 7724795,
+          "pos": "noun",
+          "raw_sha256": "c2a90f62ec40d08c2709789eddaf027a47c1b4f0cc3c1fcd8250a18b0abb0330",
+          "source_sha256": "5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291"
+        },
+        "earlier_formation_witness": [],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "heterogeneity"
+          ]
+        ]
+      },
+      "word": "Heterogenität"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "zygote:lexical_compound",
+      "documented_model": "stage643:model:hetero:de:native-compound:zygote",
+      "family": "et11:family:hetero",
+      "frequency_F": null,
+      "gloss": "durch verschiedene mütterliche und väterliche Erbanlagen, den Allelen eines Genpaares, bestimmt",
+      "language": "de",
+      "lexeme": "et11:lexeme:5333",
+      "old_model": "et11:model:eceac646578e562b717cd4f448782ae280776ab375659e99fc803ad252638ad2",
+      "reviewed_chain": [
+        "hetero- + zygot(e)",
+        "heterozygot"
+      ],
+      "role": "representative",
+      "scope": "et11:membership:5333",
+      "sense": "et11:sense:5333",
+      "source": {
+        "additional_source_lanes": [
+          "MorphyNet"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 8807,
+            "source_id": "src:docx",
+            "source_record_id": "5333"
+          },
+          "et11:evidence:644a1f0a6865e12be25348b432990dfbc13e3df72745258e513a9f624ae4678a",
+          "et11:evidence:328ec37c09fb180b1a234e920fb673b9414aec47adb4c213785dd19e69797b4d",
+          "et11:evidence:ec8cd95d573bfae0533583d1eb293579f210b638ea1800e5978d3ba3acecd19c",
+          "et11:evidence:ff97eb5af1f615cb7a79bbfab6bbd12f17defda72ebd39efd3b682c702a0c505"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "Neologismus (Neuwort), gebildet aus dem gebundenen Lexem hetero-, entlehnt von altgriechisch ἑτερος (heteros^☆) ^(→ grc) \"der andere\", und dem Substantiv Zygote (befruchtete Eizelle nach der Kernverschmelzung), von altgriechisch ζυγωτός (zygōtos^☆) ^(→ grc) „wohlbespannt, durch ein Joch verbunden“"
+          ],
+          "line": 74138,
+          "pos": "adj",
+          "raw_sha256": "3da763cf5afc234a4cadd1fa2231fa7c51b2f556381796104d14a5f256f54fa7",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [
+          {
+            "component": "zygote:lexical_compound",
+            "packet": "stage643-french-editorial-models-03.json",
+            "scope": "et11:membership:5342"
+          }
+        ],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "durch verschiedene mütterliche und väterliche Erbanlagen, den Allelen eines Genpaares, bestimmt"
+          ]
+        ]
+      },
+      "word": "heterozygot"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "ob-",
+      "documented_model": "stage643:model:jac:de:prefix:toward:ob",
+      "family": "et11:family:jac",
+      "frequency_F": null,
+      "gloss": "nicht von persönlichen Gefühlen oder Meinungen bestimmt",
+      "language": "de",
+      "lexeme": "et11:lexeme:5603",
+      "old_model": "et11:model:ab4d38178a2fe9a1b80c71d4641b3d25d6e3b132fd4dff36bbd8c23eadc012f1",
+      "reviewed_chain": [
+        "iacere",
+        "obicere",
+        "obiectum",
+        "Objekt",
+        "objektiv"
+      ],
+      "role": "member",
+      "scope": "et11:membership:5603",
+      "sense": "et11:sense:5603",
+      "source": {
+        "additional_source_lanes": [
+          "EtymDB",
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 3711,
+            "source_id": "src:docx",
+            "source_record_id": "5603"
+          },
+          "et11:evidence:8006c806bfc6c3f715521f2a6b9ab2af0f51d90a1d81767087a3344d24b706e3",
+          "et11:evidence:81aaadafc32bf94722eb3c54bc423704397a14dc433b50239e83f842a48387e7",
+          "et11:evidence:e90c92cb1e295d8f2507410a97c9c3f440fed52494bd104e60c9b4d6f4d88f6b",
+          "et11:evidence:de39079cbfca122b52660eead150d60ae5fd545f25ef2c3477f630592148a664"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "Ableitung zum Substantiv Objekt mit dem Derivatem -iv"
+          ],
+          "line": 6518,
+          "pos": "adj",
+          "raw_sha256": "7cc02eafff7af128ae18fdbff8797f85bd99102729af4f58b91b589d53ebfaf2",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [
+          {
+            "component": "ob-",
+            "packet": "stage643-russian-editorial-reviewed-models-07.json",
+            "scope": "et11:membership:5664"
+          },
+          {
+            "component": "ob-",
+            "packet": "stage643-russian-editorial-reviewed-models-07.json",
+            "scope": "et11:membership:5665"
+          }
+        ],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "nicht von persönlichen Gefühlen oder Meinungen bestimmt"
+          ]
+        ]
+      },
+      "word": "objektiv"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "ob-",
+      "documented_model": "stage643:model:jac:de:prefix:toward:ob",
+      "family": "et11:family:jac",
+      "frequency_F": null,
+      "gloss": "Eigenschaft/Haltung/Handlungsweise, die in deutlichem Maße neutrales, unparteiisches (objektives) Verhalten zeigt",
+      "language": "de",
+      "lexeme": "et11:lexeme:5604",
+      "old_model": "et11:model:ab4d38178a2fe9a1b80c71d4641b3d25d6e3b132fd4dff36bbd8c23eadc012f1",
+      "reviewed_chain": [
+        "iacere",
+        "obicere",
+        "obiectum",
+        "Objekt",
+        "objektiv",
+        "Objektivität"
+      ],
+      "role": "member",
+      "scope": "et11:membership:5604",
+      "sense": "et11:sense:5604",
+      "source": {
+        "additional_source_lanes": [
+          "EtymDB",
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 3712,
+            "source_id": "src:docx",
+            "source_record_id": "5604"
+          },
+          "et11:evidence:8d3e3ac4029d2e886952e3ece5e8121ec2405f40e88173264f8a1e639329f8c6",
+          "et11:evidence:343d0d2f9210ef66bd18b77afc0610ca5aad9ad2635790746868acec3e9f2037",
+          "et11:evidence:f8f3ea2c79ee8ff7e93a49620a757ef0933f3639b4c92f49982f523d7e09d6ac",
+          "et11:evidence:09c471993f81e37becca5a1be3b20133a7d5f4f0bb3872f64d684417cad9757e"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "Ableitung (Suffigierung) vom Adjektiv objektiv mit dem Derivatem (Ableitungsmorphem) -ität"
+          ],
+          "line": 693496,
+          "pos": "noun",
+          "raw_sha256": "bfe96e370f1473f44b176e0c199b51bf28fd381a6ed9f3560acaf9f9a3132003",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [
+          {
+            "component": "ob-",
+            "packet": "stage643-russian-editorial-reviewed-models-07.json",
+            "scope": "et11:membership:5664"
+          },
+          {
+            "component": "ob-",
+            "packet": "stage643-russian-editorial-reviewed-models-07.json",
+            "scope": "et11:membership:5665"
+          }
+        ],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "Eigenschaft/Haltung/Handlungsweise, die in deutlichem Maße neutrales, unparteiisches (objektives) Verhalten zeigt"
+          ]
+        ]
+      },
+      "word": "Objektivität"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "prudentia:lexical_compound",
+      "documented_model": "stage643:model:jur:de:latin-pivot:jurisprudentia",
+      "family": "et11:family:jur",
+      "frequency_F": null,
+      "gloss": "Wissenschaft, die sich mit der Auslegung, der systematischen und begrifflichen Durchdringung gegenwärtiger und geschichtlicher juristischer Texte und sonstiger rechtlicher Quellen befasst",
+      "language": "de",
+      "lexeme": "et11:lexeme:5736",
+      "old_model": "et11:model:87b29e0d85880a04577a4d477f1422c29796023cf4d4d737a870695ff9a0eb57",
+      "reviewed_chain": [
+        "ius (genitive iuris) + prudentia",
+        "iuris prudentia",
+        "Jurisprudenz"
+      ],
+      "role": "representative",
+      "scope": "et11:membership:5736",
+      "sense": "et11:sense:5736",
+      "source": {
+        "additional_source_lanes": [
+          "EtymDB",
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 3817,
+            "source_id": "src:docx",
+            "source_record_id": "5736"
+          },
+          "et11:evidence:6d507ce7cfb55f3322c806ae7fc0aa99c809a93161d0c97c6aaa5f0260b51723",
+          "et11:evidence:2a1a2863ef52f5275af7e2c946a88a94b031a6868c6d542cf27ffa4249d65227",
+          "et11:evidence:1265e33996e71e0d29ccac85ec99286226593a26b5e6d484ee1fd7e62a483331",
+          "et11:evidence:b6cb59a67b6fc0de502aecc0a27ffc9cfa38dafe9a3d2a1450f79945dfd70417"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "im 18. Jahrhundert vom gleichbedeutenden lateinisch iūris prūdentia ^(→ la) entlehnt"
+          ],
+          "line": 104479,
+          "pos": "noun",
+          "raw_sha256": "a66189dbcae9c240a4e85854c2abb889e0729749111e081b2d3d86c8246baac9",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [
+          {
+            "component": "prudentia:lexical_compound",
+            "packet": "stage643-russian-editorial-branches-reviewed-models-03.json",
+            "scope": "et11:membership:5806"
+          }
+        ],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "Wissenschaft, die sich mit der Auslegung, der systematischen und begrifflichen Durchdringung gegenwärtiger und geschichtlicher juristischer Texte und sonstiger rechtlicher Quellen befasst"
+          ]
+        ]
+      },
+      "word": "Jurisprudenz"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:jur:de:prefix:negative:in",
+      "family": "et11:family:jur",
+      "frequency_F": null,
+      "gloss": "Beleidigung, üble Nachrede",
+      "language": "de",
+      "lexeme": "et11:lexeme:5738",
+      "old_model": "et11:model:f85abddb6ba0740d6010ba551873afa31aa2d40855c4046d69a738a92f61e6b9",
+      "reviewed_chain": [
+        "ius",
+        "iniuria",
+        "Injurie"
+      ],
+      "role": "representative",
+      "scope": "et11:membership:5738",
+      "sense": "et11:sense:5738",
+      "source": {
+        "additional_source_lanes": [
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 8811,
+            "source_id": "src:docx",
+            "source_record_id": "5738"
+          },
+          "et11:evidence:524f52481e075b6c33b4d07046c734debe3723b87e77f5623832a89b84a53d50",
+          "et11:evidence:8fb7238f1e3c68adc5a06f41238ad0d40263df3278df13bdb6c04279a313182f",
+          "et11:evidence:21078bcbb98d3cd7855e162d8cf80d388b705f972e44aad77f3170488073b216",
+          "et11:evidence:1d53f37ebb3d09736671ab596d0e4d81d8fffa9c74b4105bd9310a3521651e35"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "im 16. Jahrhundert vom gleichbedeutenden lateinischen injūria ^(→ la) „Ungerechtigkeit, Gewalttätigkeit“ entlehnt"
+          ],
+          "line": 61233,
+          "pos": "noun",
+          "raw_sha256": "ffa128358f6411e1ce6866a5332ad6b6835c397f39b90de4256493f3c26cfd0b",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "Beleidigung, üble Nachrede"
+          ]
+        ]
+      },
+      "word": "Injurie"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "-ivus",
+      "documented_model": "stage643:model:mov:de:latin-pivot:motivus",
+      "family": "et11:family:mov",
+      "frequency_F": null,
+      "gloss": "der Wille, ein Ziel zu erreichen",
+      "language": "de",
+      "lexeme": "et11:lexeme:755",
+      "old_model": "et11:model:44e700846bf168fb6852326bfda14c3a78e9b8ccacf96eb8c4e602c2baab5341",
+      "reviewed_chain": [
+        "movere",
+        "motivus",
+        "Motiv",
+        "motivieren",
+        "Motivation"
+      ],
+      "role": "representative",
+      "scope": "et11:membership:755",
+      "sense": "et11:sense:755",
+      "source": {
+        "additional_source_lanes": [
+          "MorphyNet",
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 668,
+            "source_id": "src:docx",
+            "source_record_id": "755"
+          },
+          "et11:evidence:dced6f1978a2fdaec49a9c3be83d177dbf9cd8835a958f2ff073b5b567394806",
+          "et11:evidence:42c939e172010c014481997d0e42d57b6c1ffdb34aeac005d491b04635451e90",
+          "et11:evidence:db5f1596d079fb24ff72926ad5a4fd89b9b3ec2eadb505d5b0189eb7947218ce",
+          "et11:evidence:b52415c1c6d295d3459645e6ae29885b1ad8a9636732fed0b7924e75fd2804b4"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "Ableitung vom Stamm von motivieren mit dem Ableitungsmorphem -ation"
+          ],
+          "line": 77941,
+          "pos": "noun",
+          "raw_sha256": "46401ad06f8b2783440c213d037db56fbfc0bbfb7106da3d128a20df461c2247",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "der Wille, ein Ziel zu erreichen"
+          ]
+        ]
+      },
+      "word": "Motivation"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "motor_deverbal_agent_noun",
+      "documented_model": "stage643:model:mov:de:latin-pivot:motor",
+      "family": "et11:family:mov",
+      "frequency_F": null,
+      "gloss": "Fähigkeit des Körpers eines Tieres, eines Menschen oder deren Organe sich (durch das Gehirn gesteuert) zu bewegen",
+      "language": "de",
+      "lexeme": "et11:lexeme:757",
+      "old_model": "et11:model:8298b3374dc0175a6f4fa266f269ef6b7ef42af41042be7b17d7868ba67196ea",
+      "reviewed_chain": [
+        "movere",
+        "motor",
+        "motorisch",
+        "Motorik"
+      ],
+      "role": "member",
+      "scope": "et11:membership:757",
+      "sense": "et11:sense:757",
+      "source": {
+        "additional_source_lanes": [],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 670,
+            "source_id": "src:docx",
+            "source_record_id": "757"
+          },
+          "et11:evidence:7cf2a2bba55d0f71e1c9fc92cb5f239f579e883c82f8f2240e5b0e62371f80cb",
+          "et11:evidence:32abd4e3f4a2dcf67ab183b730044f1c48f9efdffcf0c217a50fd3a65c869922",
+          "et11:evidence:c742abf55a4407e564c7db9adbb683bb8a308d54741d516744713b2ef9cdb7f0",
+          "et11:evidence:78796d392090d60f994cd25bcd4c80396107b2319c507bb466eea9e9a7052c9e"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "Ableitung vom Stamm des Adjektivs motorisch mit dem Derivatem (Ableitungsmorphem) -ik"
+          ],
+          "line": 108079,
+          "pos": "noun",
+          "raw_sha256": "f77e744b9ca80ad1dd854acb1e26fcf044a3328a6ce6c51123ecf2bf34667905",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [
+          {
+            "component": "motor_deverbal_agent_noun",
+            "packet": "stage643-ende-wave06-editorial-models.json",
+            "scope": "et11:membership:738"
+          }
+        ],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "Fähigkeit des Körpers eines Tieres, eines Menschen oder deren Organe sich (durch das Gehirn gesteuert) zu bewegen"
+          ]
+        ]
+      },
+      "word": "Motorik"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "ex-",
+      "documented_model": "stage643:model:mov:de:prefix:out:ex",
+      "family": "et11:family:mov",
+      "frequency_F": null,
+      "gloss": "эмоция",
+      "language": "de",
+      "lexeme": "et11:lexeme:761",
+      "old_model": "et11:model:80fb3b0c5948c63ada0af4d79f1e4fc4cf5a4211983c2041455010eb001e5968",
+      "reviewed_chain": [
+        "movere",
+        "emovere",
+        "esmovoir",
+        "émotion",
+        "Emotion"
+      ],
+      "role": "representative",
+      "scope": "et11:membership:761",
+      "sense": "et11:sense:761",
+      "source": {
+        "additional_source_lanes": [
+          "EtymDB",
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 674,
+            "source_id": "src:docx",
+            "source_record_id": "761"
+          },
+          "et11:evidence:d17e04f850a4da84acecd404fce1f730b2968cefa8b767d28fc9d2f55416f0be",
+          "et11:evidence:9de12374f53abbb3d597cd8bd90f55930015d674f0827bdf05a0621baad9fd26",
+          "et11:evidence:38f9ade7cb7dd3b22d8e30a7e568d4e88b3ab4b6167b8df74be801865049467d",
+          "et11:evidence:b34655d65c954ba7d311e6011541e7c92ee5c46d53005eb0da47958c09f1eab9"
+        ],
+        "article_references": [
+          {
+            "locator": "German Emotion, psychische Erregung and French borrowing from émotion",
+            "url": "https://de.wiktionary.org/wiki/Emotion"
+          }
+        ],
+        "dictionary": {
+          "edition": "ru",
+          "etymology": [
+            "Происходит от франц. émotion «эмоция», далее из ст.-франц. emouvoir «волновать», далее из лат. emovere «выдвигать; волновать, колебать», далее из ex «из, вне», из праиндоевр. *eghs «вне» + movēre «двигать», из праиндоевр. *meue-."
+          ],
+          "line": 1079032,
+          "pos": "noun",
+          "raw_sha256": "b0e4d0cd2475e5a7c9adacc30d4a1a7104881a93df417f08c24f1a7f9d9e91b1",
+          "source_sha256": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da"
+        },
+        "earlier_formation_witness": [],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "эмоция"
+          ]
+        ]
+      },
+      "word": "Emotion"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "-fic-:lexical_compound",
+      "documented_model": "stage643:model:pac:de:latin-pivot:pacificus",
+      "family": "et11:family:pac",
+      "frequency_F": null,
+      "gloss": "dem Pazifismus anhängend, ihn betreffend, Krieg und die Gewalt ablehnend und sich für den Frieden einsetzend",
+      "language": "de",
+      "lexeme": "et11:lexeme:8558",
+      "old_model": "et11:model:4206842e4a179989fcb456b6a8ff6b87654cda6765f6402976499975119a5eb5",
+      "reviewed_chain": [
+        "pax (pacis) + facere",
+        "pacificus",
+        "Pazifist",
+        "pazifistisch"
+      ],
+      "role": "member",
+      "scope": "et11:membership:8558",
+      "sense": "et11:sense:8558",
+      "source": {
+        "additional_source_lanes": [
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 5214,
+            "source_id": "src:docx",
+            "source_record_id": "8558"
+          },
+          "et11:evidence:f1844e9ea20069a95c55845834515fecd6465c70b23e571c3dad9a6d344f1b74",
+          "et11:evidence:16eff1a8591ca3ff8172fd6e8ad16eb1231d5b733a49e1ba692515036888bc6e",
+          "et11:evidence:350a21901ae818c4e85f369b090ef70beb93981f145c364f35dbfb48a3b08590",
+          "et11:evidence:fb8d4ee3b94ac239608ef7ec4afb7b858d7c27e973ed2c13f0bf27201b5d3cc8"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "Derivation (Ableitung) zum Substantiv Pazifist mit dem Derivatem (Ableitungsmorphem) -isch"
+          ],
+          "line": 682530,
+          "pos": "adj",
+          "raw_sha256": "43b18e7a9d0ee95e9755f59ec5d09a36515e0a26c48b0dc31e3dcc1e4e0e7453",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [
+          {
+            "component": "-fic-:lexical_compound",
+            "packet": "stage643-french-wave06-companion-models.json",
+            "scope": "et11:membership:8561"
+          },
+          {
+            "component": "-fic-:lexical_compound",
+            "packet": "stage643-french-wave06-companion-models.json",
+            "scope": "et11:membership:8562"
+          },
+          {
+            "component": "-fic-:lexical_compound",
+            "packet": "stage643-french-wave06-companion-models.json",
+            "scope": "et11:membership:8564"
+          }
+        ],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "dem Pazifismus anhängend, ihn betreffend, Krieg und die Gewalt ablehnend und sich für den Frieden einsetzend"
+          ]
+        ]
+      },
+      "word": "pazifistisch"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "pensio_deverbal_nominalization",
+      "documented_model": "stage643:model:pend:de:latin-pivot:pensio",
+      "family": "et11:family:pend",
+      "frequency_F": null,
+      "gloss": "kleiner Hotelbetrieb mit meist privater Atmosphäre",
+      "language": "de",
+      "lexeme": "et11:lexeme:8825",
+      "old_model": "et11:model:22df43bbef2301cfe8a2e4c61ef369117f0d827196dab2ad83c2ff0a55dcdbb4",
+      "reviewed_chain": [
+        "pendere",
+        "pensio (payment)",
+        "pension (board and lodging)",
+        "Pension (guesthouse)"
+      ],
+      "role": "representative",
+      "scope": "et11:membership:8825",
+      "sense": "et11:sense:8825",
+      "source": {
+        "additional_source_lanes": [
+          "EtymDB",
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 5307,
+            "source_id": "src:docx",
+            "source_record_id": "8825"
+          },
+          "et11:evidence:4be7e2dba2f568197ee06e058ce90cdd155848a34f971ae3afe368fe98c0847e",
+          "et11:evidence:da72aa5d4a1b1cdebe73706803ef1bafba6e56b9798309e58c53dac9dda6d0bf",
+          "et11:evidence:57ebdce02f1d385d7ba2d4797976c4e6b7a965d6a7ac288ff9991401fbddc8f6",
+          "et11:evidence:9af1eaff30d277c52f5f3a5728381b3b6c7472d04076472d3c07d7ae1d945a82"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "im 15. Jahrhundert von französisch pension ^(→ fr) „Gehalt, Ruhegehalt“ entlehnt, das auf lateinisch pēnsio ^(→ la) „Auszahlung, Zahlung“ zurückgeht"
+          ],
+          "line": 57457,
+          "pos": "noun",
+          "raw_sha256": "5f221516d767395d57fe6457526fa408fbb7e09a0775db63a78fc63f765ded17",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [
+          {
+            "component": "pensio_deverbal_nominalization",
+            "packet": "stage643-russian-editorial-branches-reviewed-models-04.json",
+            "scope": "et11:membership:8875"
+          },
+          {
+            "component": "pensio_deverbal_nominalization",
+            "packet": "stage643-russian-editorial-branches-reviewed-models-04.json",
+            "scope": "et11:membership:8877"
+          }
+        ],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "kleiner Hotelbetrieb mit meist privater Atmosphäre"
+          ]
+        ]
+      },
+      "word": "Pension"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "trans-",
+      "documented_model": "stage643:model:port:de:prefix:across:trans",
+      "family": "et11:family:port",
+      "frequency_F": null,
+      "gloss": "Beförderung, Transportieren von Gütern, Personen, Tieren",
+      "language": "de",
+      "lexeme": "et11:lexeme:9252",
+      "old_model": "et11:model:c531cd08c8ebb9d19d7f5c380e11326d96f4acdb816803382a066527f582fdf5",
+      "reviewed_chain": [
+        "portare",
+        "transportare",
+        "transport",
+        "Transport"
+      ],
+      "role": "representative",
+      "scope": "et11:membership:9252",
+      "sense": "et11:sense:9252",
+      "source": {
+        "additional_source_lanes": [
+          "EtymDB",
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 5564,
+            "source_id": "src:docx",
+            "source_record_id": "9252"
+          },
+          "et11:evidence:441515703cc55b2b5ae7de7905defe1b103e6e8459ae9f42d070e2c981c60917",
+          "et11:evidence:928399b5ea76646a72772d566d834169f609e3617f026a284cef79586f466a96",
+          "et11:evidence:be0ea4f5e152b17ebcf98e0ea7fe1db3b1068e5c653ad1b679d1205e75cf838a",
+          "et11:evidence:80401f53fd81454690f7a23f2a62f30e2c5920010aae516882d8f3aea96ad2b5"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "im 17. Jahrhundert von französisch transport ^(→ fr) entlehnt, unter Einfluss von italienisch trasporto ^(→ it)"
+          ],
+          "line": 25992,
+          "pos": "noun",
+          "raw_sha256": "44f3ab15963beb4e32842ea769c723a93e9980bd63172bb94f55fa5ee3456da0",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [
+          {
+            "component": "trans-",
+            "packet": "stage643-german-original-formation-20261204.json",
+            "scope": "et11:membership:9260"
+          }
+        ],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "Beförderung, Transportieren von Gütern, Personen, Tieren"
+          ]
+        ]
+      },
+      "word": "Transport"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "ex-",
+      "documented_model": "stage643:model:port:de:prefix:out:ex",
+      "family": "et11:family:port",
+      "frequency_F": null,
+      "gloss": "Verkauf oder Transport von Gütern ins Ausland",
+      "language": "de",
+      "lexeme": "et11:lexeme:9255",
+      "old_model": "et11:model:6b4f99fc483bd248a22529cedcde1a96578de681ae4311f9b4b667e80db2e746",
+      "reviewed_chain": [
+        "portare",
+        "exportare",
+        "export",
+        "Export"
+      ],
+      "role": "representative",
+      "scope": "et11:membership:9255",
+      "sense": "et11:sense:9255",
+      "source": {
+        "additional_source_lanes": [
+          "EtymDB",
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 5567,
+            "source_id": "src:docx",
+            "source_record_id": "9255"
+          },
+          "et11:evidence:4891c1f0d6223595bab8bde61bb3b10640da35bc02eca8e6bcc97c5aeeb63582",
+          "et11:evidence:5db353534c36a0f081c0575140fd028d97e93853b083cc03a005e6b161a4e480",
+          "et11:evidence:09225c96dd643a3e6c97aacf2f08a72071918b3521c121ea70d0756be4d174b9",
+          "et11:evidence:089d6c10cfbe518932854db9db3eef564e788658b7d3008ff443a164112aebae"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "im 18. Jahrhundert von dem gleichbedeutenden englischen Substantiv export ^(→ en) entlehnt; und dieses zum englischen Verb to export ^(→ en) „ausführen“"
+          ],
+          "line": 74541,
+          "pos": "noun",
+          "raw_sha256": "28d5c167017680a5a14d3484087e5b2a61d2c732d8c5108fd759d5ec6273d850",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [
+          {
+            "component": "ex-",
+            "packet": "stage643-esit-wave07-followup-models.json",
+            "scope": "et11:membership:9286"
+          },
+          {
+            "component": "ex-",
+            "packet": "stage643-esit-wave07-followup-models.json",
+            "scope": "et11:membership:9295"
+          },
+          {
+            "component": "ex-",
+            "packet": "stage643-french-wave09-followup-models.json",
+            "scope": "et11:membership:9270"
+          }
+        ],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "Verkauf oder Transport von Gütern ins Ausland"
+          ]
+        ]
+      },
+      "word": "Export"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:port:de:prefix:direction:in",
+      "family": "et11:family:port",
+      "frequency_F": null,
+      "gloss": "Händler, der Waren aus dem Ausland einführt",
+      "language": "de",
+      "lexeme": "et11:lexeme:9261",
+      "old_model": "et11:model:31cb7a22d7919a93ccbc23136f8b48a8a963f0f83939418c3be1fcc9cdaac6ff",
+      "reviewed_chain": [
+        "portare",
+        "importare",
+        "importieren",
+        "Importeur"
+      ],
+      "role": "member",
+      "scope": "et11:membership:9261",
+      "sense": "et11:sense:9261",
+      "source": {
+        "additional_source_lanes": [
+          "MorphyNet",
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 5573,
+            "source_id": "src:docx",
+            "source_record_id": "9261"
+          },
+          "et11:evidence:25275f7173eeeac4e08fce3a4b37ec42a250826a77079fcd59149ca93b0879c5",
+          "et11:evidence:b4c65bb7e3f97e31e44bd6fc3af5fc78eb5f0bf69b8aaf1c69261d982af8c40b",
+          "et11:evidence:13118603c65d7f0a765b297ec667a18a7cd00581ad2059cfe4f42a1bdf5322eb",
+          "et11:evidence:a9f15d696a3af0ef9816a66f25861ebee2f2479e8e929e148f52e7d002305af2"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "Ableitung vom Stamm von importieren mit dem Ableitungsmorphem -eur"
+          ],
+          "line": 216286,
+          "pos": "noun",
+          "raw_sha256": "9c5be92a8b69a372de8004d0c89161f796681d80a89a089f6a654ae453850fc1",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [
+          {
+            "component": "in-",
+            "packet": "stage643-esit-wave09-editorial-models.json",
+            "scope": "et11:membership:9285"
+          },
+          {
+            "component": "in-",
+            "packet": "stage643-esit-wave09-editorial-models.json",
+            "scope": "et11:membership:9294"
+          },
+          {
+            "component": "in-",
+            "packet": "stage643-french-wave09-followup-models.json",
+            "scope": "et11:membership:9269"
+          }
+        ],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "Händler, der Waren aus dem Ausland einführt"
+          ]
+        ]
+      },
+      "word": "Importeur"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "ex-",
+      "documented_model": "stage643:model:port:de:prefix:out:ex",
+      "family": "et11:family:port",
+      "frequency_F": null,
+      "gloss": "Händler, der Waren ins Ausland ausführt",
+      "language": "de",
+      "lexeme": "et11:lexeme:9262",
+      "old_model": "et11:model:6b4f99fc483bd248a22529cedcde1a96578de681ae4311f9b4b667e80db2e746",
+      "reviewed_chain": [
+        "portare",
+        "exportare",
+        "exportieren",
+        "Exporteur"
+      ],
+      "role": "member",
+      "scope": "et11:membership:9262",
+      "sense": "et11:sense:9262",
+      "source": {
+        "additional_source_lanes": [
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 5574,
+            "source_id": "src:docx",
+            "source_record_id": "9262"
+          },
+          "et11:evidence:e8dec7d7b2daa68551af2b340aa8a60b669637e7760a03770a56d9d1a0ecf6d2",
+          "et11:evidence:9e6bd0e45d876e7ed08dc8a7f027bda7ffccd2ffeaf1be58a2cc60caa20f0ff5",
+          "et11:evidence:a5d9da67dcef233a1bc2e278a2d94429391c265767f2e090b0ddc6d4c9b9438d",
+          "et11:evidence:d79057de0b6415257d9a727b433d3971a40388e0f7513eb8e1d6fcb4448f43e3"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "Ableitung von exportieren mit dem Ableitungsmorphem -eur"
+          ],
+          "line": 216287,
+          "pos": "noun",
+          "raw_sha256": "538a4d8e3db91e98011950ce54acc2e8868bc38677005560224b605e728445fb",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [
+          {
+            "component": "ex-",
+            "packet": "stage643-esit-wave07-followup-models.json",
+            "scope": "et11:membership:9286"
+          },
+          {
+            "component": "ex-",
+            "packet": "stage643-esit-wave07-followup-models.json",
+            "scope": "et11:membership:9295"
+          },
+          {
+            "component": "ex-",
+            "packet": "stage643-french-wave09-followup-models.json",
+            "scope": "et11:membership:9270"
+          }
+        ],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "Händler, der Waren ins Ausland ausführt"
+          ]
+        ]
+      },
+      "word": "Exporteur"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:quis:de:prefix:direction:in",
+      "family": "et11:family:quis",
+      "frequency_F": null,
+      "gloss": "Gericht der Kirche gegen Abtrünnige und solche, die Glaubenslehren ablehnten",
+      "language": "de",
+      "lexeme": "et11:lexeme:9718",
+      "old_model": "et11:model:e1be9bc942547159edd23eb2f6d2bf693e2c42165ddf2cac1bed02049009d7e8",
+      "reviewed_chain": [
+        "quaerere",
+        "inquirere",
+        "inquisitio",
+        "Inquisition"
+      ],
+      "role": "representative",
+      "scope": "et11:membership:9718",
+      "sense": "et11:sense:9718",
+      "source": {
+        "additional_source_lanes": [
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 5865,
+            "source_id": "src:docx",
+            "source_record_id": "9718"
+          },
+          "et11:evidence:4878cb2bc76ece5e9fd0591f7628257124b19fb5116f2c469affcd23f11e6a84",
+          "et11:evidence:111989e5c3dfcba810a95ccde32f0a428cc6bac36da8db72eac420c941b3ac17",
+          "et11:evidence:a40f0b9273aeb964a4c45d9c97a97e1e2f31cc489c7493d4541abf03ed3c9dd9",
+          "et11:evidence:77d7366f5a6a11d9f46ccc851f3089a12e96f8c37a86aa5503d8c491801443ee"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "im 16. Jahrhundert vom lateinischen inquīsītio ^(→ la) „(gerichtliche) Untersuchung“ entlehnt"
+          ],
+          "line": 68039,
+          "pos": "noun",
+          "raw_sha256": "68795d2c914f77d534952bc7cc9f5ff1211ec5fce2a17034ec9590e0d00b8a9d",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "Gericht der Kirche gegen Abtrünnige und solche, die Glaubenslehren ablehnten"
+          ]
+        ]
+      },
+      "word": "Inquisition"
+    },
+    {
+      "authority": "exact_confirmed_archive_scope",
+      "base_status": "derivative_working_only",
+      "development_only": true,
+      "document_scope_status": "reviewed_exact_archived_reading",
+      "documented_first_component": "in-",
+      "documented_model": "stage643:model:quis:de:prefix:direction:in",
+      "family": "et11:family:quis",
+      "frequency_F": null,
+      "gloss": "Geistlicher, der im Auftrag der Kirche gegen einen Ketzer ermittelt; eine Inquisition durchführt",
+      "language": "de",
+      "lexeme": "et11:lexeme:9719",
+      "old_model": "et11:model:e1be9bc942547159edd23eb2f6d2bf693e2c42165ddf2cac1bed02049009d7e8",
+      "reviewed_chain": [
+        "quaerere",
+        "inquirere",
+        "inquisitor",
+        "Inquisitor"
+      ],
+      "role": "member",
+      "scope": "et11:membership:9719",
+      "sense": "et11:sense:9719",
+      "source": {
+        "additional_source_lanes": [
+          "Pfeifer"
+        ],
+        "archived_gloss_bridge": null,
+        "archived_source_refs": [
+          {
+            "file": "registry_ipm_updated.tsv",
+            "row": 5866,
+            "source_id": "src:docx",
+            "source_record_id": "9719"
+          },
+          "et11:evidence:9816dc6880708dbd1bf680484fd617e75514fb054a6678c9789a172821b8b605",
+          "et11:evidence:98365a303b04b1ffc4486cdd3a69371c8c966681c44cc0ed3df1242cc98a9406",
+          "et11:evidence:b5a91bd6a38206303bfa87d666195e75e4742bf462e1c8b5d36280641e0c0ff8",
+          "et11:evidence:12614e5615b2760b60485fb6e39247735cc77b34f2ad2d82ebf556a9dbae9853"
+        ],
+        "article_references": [],
+        "dictionary": {
+          "edition": "de",
+          "etymology": [
+            "im 16. Jahrhundert von lateinisch inquīsītor ^(→ la) entlehnt"
+          ],
+          "line": 94387,
+          "pos": "noun",
+          "raw_sha256": "47af7f827c216b4b427cbab1a839283bac02a8a93ebf0b5f6e335f804efa629e",
+          "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+        },
+        "earlier_formation_witness": [],
+        "frequency_not_transferred": true,
+        "gcide_exact_head_locators": [],
+        "literal_or_reviewed_sense_slots": [
+          0
+        ],
+        "national_model_owner": "de",
+        "reviewed_dictionary_readings": [
+          [
+            "Geistlicher, der im Auftrag der Kirche gegen einen Ketzer ermittelt; eine Inquisition durchführt"
+          ]
+        ]
+      },
+      "word": "Inquisitor"
+    }
+  ],
+  "schema": "stage643-ende-ru-national-model-review/1"
+}

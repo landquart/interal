@@ -13,6 +13,9 @@ on:
       - 'associativvordes/retrieval-optimization/models-6.4.3/recheck_stage643_shared_history.py'
       - 'associativvordes/retrieval-optimization/models-6.4.3/stage643_historical_replay_locks.py'
       - 'associativvordes/retrieval-optimization/models-6.4.3/stage643-shared-history-*.json'
+      - 'associativvordes/retrieval-optimization/models-6.4.3/stage643-national-ende-ru-*'
+      - 'associativvordes/retrieval-optimization/models-6.4.3/replay_stage643_national_ende_ru.sh'
+      - 'associativvordes/retrieval-optimization/models-6.4.3/test_stage643_national_ende_ru.py'
       - 'associativvordes/retrieval-optimization/models-6.4.3/test_stage643_shared_history_recheck.py'
   workflow_dispatch:
 permissions:
@@ -27,7 +30,7 @@ jobs:
           python-version: '3.12'
       - name: Verify complete evidence and guards
         working-directory: associativvordes/retrieval-optimization/models-6.4.3/
-        run: python -m unittest -q test_stage643_historical_reuse_integrated test_reviewed_model_batches test_model_frequency_643 test_shared_formation_graph test_post_wave10_editorial_packet test_stage643_incremental_preview test_stage643_development_scale_rank_replay test_saved_documentary_route_lookup test_med_short_routes test_stage643_shared_history_recheck
+        run: python -m unittest -q test_stage643_historical_reuse_integrated test_reviewed_model_batches test_model_frequency_643 test_shared_formation_graph test_post_wave10_editorial_packet test_stage643_incremental_preview test_stage643_development_scale_rank_replay test_saved_documentary_route_lookup test_med_short_routes test_stage643_shared_history_recheck test_stage643_national_ende_ru
   npm:
     runs-on: ubuntu-latest
     steps:
