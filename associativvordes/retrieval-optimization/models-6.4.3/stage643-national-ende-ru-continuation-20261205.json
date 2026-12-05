@@ -1,0 +1,1304 @@
+{
+  "schema": "stage643-national-editorial-continuation/1-locator-index",
+  "baseline": "d2b8f27379d2f6ea9c4562f3e15773fbc856809d",
+  "applied_to_experimental_registry": false,
+  "development_only": true,
+  "complete": false,
+  "production_changed": false,
+  "membership_changed": false,
+  "frequency_changed": false,
+  "source_sha256": {
+    "en": "5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291",
+    "de": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+    "ru": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+    "fr": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+    "es": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+    "it": "075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80"
+  },
+  "source_artifacts": {
+    "en": 15888429424,
+    "de": 15495619991,
+    "ru": 15889247612,
+    "fr": 15890127675,
+    "es": 15887999011,
+    "it": 15889828879
+  },
+  "census": {
+    "before": 1079,
+    "new_editorial_proofs": 62,
+    "residual": 1017,
+    "residual_by_language": {
+      "en": 422,
+      "de": 319,
+      "ru": 276
+    },
+    "distinct_model_keys": 40,
+    "archival_pools_all_current_national_formation_scopes_reviewed": 24,
+    "exact_reading_candidates_still_open": 606,
+    "unaligned_or_other_source_review_still_open": 411
+  },
+  "local_validation": "Exact identity, literal gloss, part of speech, noninflectional sense, source locator presence, branch key, disjoint IDs, conservation, frequency and production guard. Full experimental replay and final representative competition not performed.",
+  "full_local_packet_sha256": "e1952a6c2598c58b5816a43b386035303d5b8a1b7c6073d0f25feadf5abe9af8",
+  "records": [
+    {
+      "scope": "et11:membership:1915",
+      "language": "en",
+      "family": "et11:family:archa",
+      "documented_model": "stage643:model:archa:en:greek-pivot:archaiologia",
+      "documented_first_component": "-log-:lexical_compound",
+      "target_locator": "en:155761:0,1,2,3",
+      "formation_witness_locators": [
+        "en:155761",
+        "en:155421",
+        "en:423612"
+      ],
+      "reviewed_chain": "archaios + logos > archaiologia > archaeology; later -ist/-ical/-ly",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:1916",
+      "language": "en",
+      "family": "et11:family:archa",
+      "documented_model": "stage643:model:archa:en:greek-pivot:archaiologia",
+      "documented_first_component": "-log-:lexical_compound",
+      "target_locator": "en:155421:0",
+      "formation_witness_locators": [
+        "en:155761",
+        "en:155421",
+        "en:423612"
+      ],
+      "reviewed_chain": "archaios + logos > archaiologia > archaeology; later -ist/-ical/-ly",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:1917",
+      "language": "en",
+      "family": "et11:family:archa",
+      "documented_model": "stage643:model:archa:en:greek-pivot:archaiologia",
+      "documented_first_component": "-log-:lexical_compound",
+      "target_locator": "en:423612:0",
+      "formation_witness_locators": [
+        "en:155761",
+        "en:155421",
+        "en:423612"
+      ],
+      "reviewed_chain": "archaios + logos > archaiologia > archaeology; later -ist/-ical/-ly",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:1919",
+      "language": "en",
+      "family": "et11:family:archa",
+      "documented_model": "stage643:model:archa:en:greek-pivot:archaiologia",
+      "documented_first_component": "-log-:lexical_compound",
+      "target_locator": "en:777876:0",
+      "formation_witness_locators": [
+        "en:155761",
+        "en:155421",
+        "en:423612"
+      ],
+      "reviewed_chain": "archaios + logos > archaiologia > archaeology; later -ist/-ical/-ly",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:1924",
+      "language": "de",
+      "family": "et11:family:archa",
+      "documented_model": "stage643:model:archa:de:greek-pivot:archaiologia",
+      "documented_first_component": "-log-:lexical_compound",
+      "target_locator": "ru:94729:0",
+      "formation_witness_locators": [
+        "ru:94729",
+        "en:155761"
+      ],
+      "reviewed_chain": "archaios + logos > archaiologia > Archäologie; later -isch",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:1926",
+      "language": "de",
+      "family": "et11:family:archa",
+      "documented_model": "stage643:model:archa:de:greek-pivot:archaiologia",
+      "documented_first_component": "-log-:lexical_compound",
+      "target_locator": "en:1263034:0",
+      "formation_witness_locators": [
+        "ru:94729",
+        "en:155761"
+      ],
+      "reviewed_chain": "archaios + logos > archaiologia > Archäologie; later -isch",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:3338",
+      "language": "en",
+      "family": "et11:family:cur",
+      "documented_model": "stage643:model:cur:en:compound:manu-cure",
+      "documented_first_component": "manu-:lexical_compound",
+      "target_locator": "en:456177:0",
+      "formation_witness_locators": [
+        "en:4091401",
+        "en:456177"
+      ],
+      "reviewed_chain": "manus + cura > French manucure > manicure; later -ist",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:3340",
+      "language": "en",
+      "family": "et11:family:cur",
+      "documented_model": "stage643:model:cur:en:compound:manu-cure",
+      "documented_first_component": "manu-:lexical_compound",
+      "target_locator": "en:851706:0",
+      "formation_witness_locators": [
+        "en:4091401",
+        "en:456177"
+      ],
+      "reviewed_chain": "manus + cura > French manucure > manicure; later -ist",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:3344",
+      "language": "de",
+      "family": "et11:family:cur",
+      "documented_model": "stage643:model:cur:de:latin-pivot:curo",
+      "documented_first_component": "-are:denominal_verb",
+      "target_locator": "de:864484:0",
+      "formation_witness_locators": [
+        "en:634392",
+        "en:355187",
+        "en:355185",
+        "de:864484"
+      ],
+      "reviewed_chain": "cura > curare > curator > Kurator/куратор; kurieren and kuratieren",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:3349",
+      "language": "de",
+      "family": "et11:family:cur",
+      "documented_model": "stage643:model:cur:de:latin-pivot:curo",
+      "documented_first_component": "-are:denominal_verb",
+      "target_locator": "de:60077:0",
+      "formation_witness_locators": [
+        "en:634392",
+        "en:355187",
+        "en:355185",
+        "de:864484"
+      ],
+      "reviewed_chain": "cura > curare > curator > Kurator/куратор; kurieren and kuratieren",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:3389",
+      "language": "ru",
+      "family": "et11:family:cur",
+      "documented_model": "stage643:model:cur:ru:latin-pivot:curo",
+      "documented_first_component": "-are:denominal_verb",
+      "target_locator": "ru:198181:0",
+      "formation_witness_locators": [
+        "en:634392",
+        "en:355187",
+        "en:355185",
+        "de:864484"
+      ],
+      "reviewed_chain": "cura > curare > curator > Kurator/куратор; kurieren and kuratieren",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:3352",
+      "language": "de",
+      "family": "et11:family:cur",
+      "documented_model": "stage643:model:cur:de:compound:pedi-cure",
+      "documented_first_component": "pédi-:lexical_compound",
+      "target_locator": "de:962121:0",
+      "formation_witness_locators": [
+        "en:4099923",
+        "de:962121"
+      ],
+      "reviewed_chain": "pes + cura > French pédicure > Pediküre/педикюр",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:3398",
+      "language": "ru",
+      "family": "et11:family:cur",
+      "documented_model": "stage643:model:cur:ru:compound:pedi-cure",
+      "documented_first_component": "pédi-:lexical_compound",
+      "target_locator": "ru:250866:0",
+      "formation_witness_locators": [
+        "en:4099923",
+        "de:962121"
+      ],
+      "reviewed_chain": "pes + cura > French pédicure > Pediküre/педикюр",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:344",
+      "language": "en",
+      "family": "et11:family:inter",
+      "documented_model": "stage643:model:inter:en:latin-pivot:intervenio",
+      "documented_first_component": "venire:lexical_compound",
+      "target_locator": "en:237609:1",
+      "formation_witness_locators": [
+        "en:163954",
+        "en:1440220",
+        "de:7629"
+      ],
+      "reviewed_chain": "inter + venire > intervenio > interventio > intervene/Intervention; intervenieren",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:372",
+      "language": "de",
+      "family": "et11:family:inter",
+      "documented_model": "stage643:model:inter:de:latin-pivot:intervenio",
+      "documented_first_component": "venire:lexical_compound",
+      "target_locator": "de:100536:0",
+      "formation_witness_locators": [
+        "en:163954",
+        "en:1440220",
+        "de:7629"
+      ],
+      "reviewed_chain": "inter + venire > intervenio > interventio > intervene/Intervention; intervenieren",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:378",
+      "language": "de",
+      "family": "et11:family:inter",
+      "documented_model": "stage643:model:inter:de:latin-pivot:intervenio",
+      "documented_first_component": "venire:lexical_compound",
+      "target_locator": "de:7629:0",
+      "formation_witness_locators": [
+        "en:163954",
+        "en:1440220",
+        "de:7629"
+      ],
+      "reviewed_chain": "inter + venire > intervenio > interventio > intervene/Intervention; intervenieren",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:369",
+      "language": "de",
+      "family": "et11:family:inter",
+      "documented_model": "stage643:model:inter:de:native-compound:network",
+      "documented_first_component": "network:lexical_compound",
+      "target_locator": "de:2350:0",
+      "formation_witness_locators": [
+        "de:2350"
+      ],
+      "reviewed_chain": "inter + network > internetwork > Internet; shortening",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:5320",
+      "language": "en",
+      "family": "et11:family:hetero",
+      "documented_model": "stage643:model:hetero:en:greek-pivot:heterogenes",
+      "documented_first_component": "genos:lexical_compound",
+      "target_locator": "fr:4016794:0",
+      "formation_witness_locators": [
+        "en:184472"
+      ],
+      "reviewed_chain": "Greek heteros + genos > heterogenes > heterogeneous > heterogeneity",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:5374",
+      "language": "en",
+      "family": "et11:family:homo",
+      "documented_model": "stage643:model:homo:en:greek-pivot:homogenes",
+      "documented_first_component": "genos:lexical_compound",
+      "target_locator": "fr:4016827:0",
+      "formation_witness_locators": [
+        "en:149361",
+        "en:397158",
+        "en:612800",
+        "ru:280815"
+      ],
+      "reviewed_chain": "Greek homos + genos > homogenes > homogeneous/homogen/гомогенный; later derivation",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:5375",
+      "language": "en",
+      "family": "et11:family:homo",
+      "documented_model": "stage643:model:homo:en:greek-pivot:homogenes",
+      "documented_first_component": "genos:lexical_compound",
+      "target_locator": "en:612800:0,1,2",
+      "formation_witness_locators": [
+        "en:149361",
+        "en:397158",
+        "en:612800",
+        "ru:280815"
+      ],
+      "reviewed_chain": "Greek homos + genos > homogenes > homogeneous/homogen/гомогенный; later derivation",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:5383",
+      "language": "en",
+      "family": "et11:family:homo",
+      "documented_model": "stage643:model:homo:en:greek-pivot:homogenes",
+      "documented_first_component": "genos:lexical_compound",
+      "target_locator": "en:290927:0",
+      "formation_witness_locators": [
+        "en:149361",
+        "en:397158",
+        "en:612800",
+        "ru:280815"
+      ],
+      "reviewed_chain": "Greek homos + genos > homogenes > homogeneous/homogen/гомогенный; later derivation",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:5384",
+      "language": "de",
+      "family": "et11:family:homo",
+      "documented_model": "stage643:model:homo:de:greek-pivot:homogenes",
+      "documented_first_component": "genos:lexical_compound",
+      "target_locator": "en:397158:0",
+      "formation_witness_locators": [
+        "en:149361",
+        "en:397158",
+        "en:612800",
+        "ru:280815"
+      ],
+      "reviewed_chain": "Greek homos + genos > homogenes > homogeneous/homogen/гомогенный; later derivation",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:5385",
+      "language": "de",
+      "family": "et11:family:homo",
+      "documented_model": "stage643:model:homo:de:greek-pivot:homogenes",
+      "documented_first_component": "genos:lexical_compound",
+      "target_locator": "en:2217859:0",
+      "formation_witness_locators": [
+        "en:149361",
+        "en:397158",
+        "en:612800",
+        "ru:280815"
+      ],
+      "reviewed_chain": "Greek homos + genos > homogenes > homogeneous/homogen/гомогенный; later derivation",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:5428",
+      "language": "ru",
+      "family": "et11:family:homo",
+      "documented_model": "stage643:model:homo:ru:greek-pivot:homogenes",
+      "documented_first_component": "genos:lexical_compound",
+      "target_locator": "ru:280815:0",
+      "formation_witness_locators": [
+        "en:149361",
+        "en:397158",
+        "en:612800",
+        "ru:280815"
+      ],
+      "reviewed_chain": "Greek homos + genos > homogenes > homogeneous/homogen/гомогенный; later derivation",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:5429",
+      "language": "ru",
+      "family": "et11:family:homo",
+      "documented_model": "stage643:model:homo:ru:greek-pivot:homogenes",
+      "documented_first_component": "genos:lexical_compound",
+      "target_locator": "ru:212168:0",
+      "formation_witness_locators": [
+        "en:149361",
+        "en:397158",
+        "en:612800",
+        "ru:280815"
+      ],
+      "reviewed_chain": "Greek homos + genos > homogenes > homogeneous/homogen/гомогенный; later derivation",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:5390",
+      "language": "de",
+      "family": "et11:family:homo",
+      "documented_model": "stage643:model:homo:de:greek-pivot:homophonos",
+      "documented_first_component": "φωνή:lexical_compound",
+      "target_locator": "de:155394:0",
+      "formation_witness_locators": [
+        "de:155394"
+      ],
+      "reviewed_chain": "Greek homo- + phone > Homophon",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:8549",
+      "language": "en",
+      "family": "et11:family:pac",
+      "documented_model": "stage643:model:pac:en:latin-pivot:pacificus",
+      "documented_first_component": "-fic-:lexical_compound",
+      "target_locator": "ru:47817:0",
+      "formation_witness_locators": [
+        "en:987447",
+        "ru:47817"
+      ],
+      "reviewed_chain": "pax + ficus > pacificus > pacifique > pacifisme/pacifism; pazifisch",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:8554",
+      "language": "de",
+      "family": "et11:family:pac",
+      "documented_model": "stage643:model:pac:de:latin-pivot:pacificus",
+      "documented_first_component": "-fic-:lexical_compound",
+      "target_locator": "en:6671720:0",
+      "formation_witness_locators": [
+        "en:987447",
+        "ru:47817"
+      ],
+      "reviewed_chain": "pax + ficus > pacificus > pacifique > pacifisme/pacifism; pazifisch",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:10027",
+      "language": "en",
+      "family": "et11:family:rid",
+      "documented_model": "stage643:model:rid:en:prefix:down:de",
+      "documented_first_component": "de-",
+      "target_locator": "ru:127680:0",
+      "formation_witness_locators": [
+        "ru:127680",
+        "ru:106462"
+      ],
+      "reviewed_chain": "de + ridere > deridere > derisio > derision/derisive",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:10029",
+      "language": "en",
+      "family": "et11:family:rid",
+      "documented_model": "stage643:model:rid:en:prefix:down:de",
+      "documented_first_component": "de-",
+      "target_locator": "ru:106462:0",
+      "formation_witness_locators": [
+        "ru:127680",
+        "ru:106462"
+      ],
+      "reviewed_chain": "de + ridere > deridere > derisio > derision/derisive",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:10032",
+      "language": "de",
+      "family": "et11:family:rid",
+      "documented_model": "stage643:model:rid:de:latin-pivot:ridiculus",
+      "documented_first_component": "ridiculus_deverbal_adjective",
+      "target_locator": "de:101054:0",
+      "formation_witness_locators": [
+        "en:204492",
+        "en:243398"
+      ],
+      "reviewed_chain": "ridere > ridiculus > French ridicule > ridikül",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:10716",
+      "language": "en",
+      "family": "et11:family:simil",
+      "documented_model": "stage643:model:simil:en:latin-pivot:simulo",
+      "documented_first_component": "-ō:deadjectival_verb",
+      "target_locator": "fr:3064878:0",
+      "formation_witness_locators": [
+        "en:746784",
+        "en:813601",
+        "ru:236020"
+      ],
+      "reviewed_chain": "similis > simulare > simulator/simulatio; simulieren/симуляция",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:10721",
+      "language": "de",
+      "family": "et11:family:simil",
+      "documented_model": "stage643:model:simil:de:latin-pivot:simulo",
+      "documented_first_component": "-ō:deadjectival_verb",
+      "target_locator": "de:248410:0",
+      "formation_witness_locators": [
+        "en:746784",
+        "en:813601",
+        "ru:236020"
+      ],
+      "reviewed_chain": "similis > simulare > simulator/simulatio; simulieren/симуляция",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:10757",
+      "language": "ru",
+      "family": "et11:family:simil",
+      "documented_model": "stage643:model:simil:ru:latin-pivot:simulo",
+      "documented_first_component": "-ō:deadjectival_verb",
+      "target_locator": "ru:236020:0",
+      "formation_witness_locators": [
+        "en:746784",
+        "en:813601",
+        "ru:236020"
+      ],
+      "reviewed_chain": "similis > simulare > simulator/simulatio; simulieren/симуляция",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:10964",
+      "language": "en",
+      "family": "et11:family:spec",
+      "documented_model": "stage643:model:spec:en:prefix:direction:in",
+      "documented_first_component": "in-",
+      "target_locator": "en:316355:1",
+      "formation_witness_locators": [
+        "en:316355",
+        "en:255942"
+      ],
+      "reviewed_chain": "in + specere > inspicere > inspectum/inspector > inspect/inspector",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:10976",
+      "language": "en",
+      "family": "et11:family:spec",
+      "documented_model": "stage643:model:spec:en:prefix:direction:in",
+      "documented_first_component": "in-",
+      "target_locator": "en:255942:0",
+      "formation_witness_locators": [
+        "en:316355",
+        "en:255942"
+      ],
+      "reviewed_chain": "in + specere > inspicere > inspectum/inspector > inspect/inspector",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:10968",
+      "language": "en",
+      "family": "et11:family:spec",
+      "documented_model": "stage643:model:spec:en:prefix:forward:pro",
+      "documented_first_component": "pro-",
+      "target_locator": "en:535826:0",
+      "formation_witness_locators": [
+        "en:535826"
+      ],
+      "reviewed_chain": "pro + specere > prospicere > prospectus > prospect",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:10971",
+      "language": "en",
+      "family": "et11:family:spec",
+      "documented_model": "stage643:model:spec:en:prefix:under:sub",
+      "documented_first_component": "sub-",
+      "target_locator": "es:72574:0",
+      "formation_witness_locators": [
+        "en:2620766",
+        "es:72574"
+      ],
+      "reviewed_chain": "sub + specere > suspicere > suspicio > suspicion",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:10989",
+      "language": "de",
+      "family": "et11:family:spec",
+      "documented_model": "stage643:model:spec:de:latin-pivot:spectrum",
+      "documented_first_component": "-trum",
+      "target_locator": "de:23310:0",
+      "formation_witness_locators": [
+        "en:147003",
+        "de:23310",
+        "en:877656"
+      ],
+      "reviewed_chain": "specere + trum > spectrum > Spektrum > Spektrometer",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:10991",
+      "language": "de",
+      "family": "et11:family:spec",
+      "documented_model": "stage643:model:spec:de:prefix:through:per",
+      "documented_first_component": "per-",
+      "target_locator": "de:50389:0",
+      "formation_witness_locators": [
+        "en:158374",
+        "en:158372"
+      ],
+      "reviewed_chain": "per + specere > perspicere > perspectivus > French perspective > Perspektive",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:1160",
+      "language": "en",
+      "family": "et11:family:fac",
+      "documented_model": "stage643:model:fac:en:prefix:under:sub",
+      "documented_first_component": "sub-",
+      "target_locator": "ru:107509:0",
+      "formation_witness_locators": [
+        "ru:107509"
+      ],
+      "reviewed_chain": "sub + facere > sufficere > sufficiens > sufficient",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:1192",
+      "language": "en",
+      "family": "et11:family:fac",
+      "documented_model": "stage643:model:fac:en:latin-pivot:significo",
+      "documented_first_component": "signi-:lexical_compound",
+      "target_locator": "ru:670857:0",
+      "formation_witness_locators": [
+        "ru:670857"
+      ],
+      "reviewed_chain": "signum + facere > significare > significatus > significance",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12476",
+      "language": "en",
+      "family": "et11:family:vert",
+      "documented_model": "stage643:model:vert:en:prefix:direction:in",
+      "documented_first_component": "in-",
+      "target_locator": "ru:43322:2",
+      "formation_witness_locators": [
+        "ru:43322"
+      ],
+      "reviewed_chain": "in + vertere > invertere > invert",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12478",
+      "language": "en",
+      "family": "et11:family:vert",
+      "documented_model": "stage643:model:vert:en:prefix:away:dis",
+      "documented_first_component": "dis-",
+      "target_locator": "en:315259:0",
+      "formation_witness_locators": [
+        "en:315259",
+        "ru:660118",
+        "en:10622293",
+        "en:3022729"
+      ],
+      "reviewed_chain": "dis + vertere > divertere > diversus/diversio/diversitas > divert/diversity/Diversion/Diversität",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12484",
+      "language": "en",
+      "family": "et11:family:vert",
+      "documented_model": "stage643:model:vert:en:prefix:away:dis",
+      "documented_first_component": "dis-",
+      "target_locator": "ru:660118:0",
+      "formation_witness_locators": [
+        "en:315259",
+        "ru:660118",
+        "en:10622293",
+        "en:3022729"
+      ],
+      "reviewed_chain": "dis + vertere > divertere > diversus/diversio/diversitas > divert/diversity/Diversion/Diversität",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12494",
+      "language": "de",
+      "family": "et11:family:vert",
+      "documented_model": "stage643:model:vert:de:prefix:away:dis",
+      "documented_first_component": "dis-",
+      "target_locator": "en:10594656:0",
+      "formation_witness_locators": [
+        "en:315259",
+        "ru:660118",
+        "en:10622293",
+        "en:3022729"
+      ],
+      "reviewed_chain": "dis + vertere > divertere > diversus/diversio/diversitas > divert/diversity/Diversion/Diversität",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12498",
+      "language": "de",
+      "family": "et11:family:vert",
+      "documented_model": "stage643:model:vert:de:prefix:away:dis",
+      "documented_first_component": "dis-",
+      "target_locator": "de:102784:0",
+      "formation_witness_locators": [
+        "en:315259",
+        "ru:660118",
+        "en:10622293",
+        "en:3022729"
+      ],
+      "reviewed_chain": "dis + vertere > divertere > diversus/diversio/diversitas > divert/diversity/Diversion/Diversität",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12492",
+      "language": "de",
+      "family": "et11:family:vert",
+      "documented_model": "stage643:model:vert:de:prefix:together:con",
+      "documented_first_component": "con-",
+      "target_locator": "de:7448:0",
+      "formation_witness_locators": [
+        "de:7448",
+        "en:971302"
+      ],
+      "reviewed_chain": "con + vertere > convertere > conversio > Konversion",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12500",
+      "language": "de",
+      "family": "et11:family:vert",
+      "documented_model": "stage643:model:vert:de:latin-pivot:universus",
+      "documented_first_component": "universus_compound_on_versus",
+      "target_locator": "de:109340:0",
+      "formation_witness_locators": [
+        "en:1807232",
+        "en:2985922"
+      ],
+      "reviewed_chain": "unus + versus > universus > universalis > universel > universell",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12562",
+      "language": "en",
+      "family": "et11:family:vest",
+      "documented_model": "stage643:model:vest:en:prefix:direction:in",
+      "documented_first_component": "in-",
+      "target_locator": "en:14944:0",
+      "formation_witness_locators": [
+        "en:14944",
+        "en:7854",
+        "en:2059011",
+        "en:1081499",
+        "en:2385666",
+        "ru:209909",
+        "ru:209148"
+      ],
+      "reviewed_chain": "in + vestire > investire > invest/investieren/инвестировать; investment/investor/Investition and their descendants",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12563",
+      "language": "en",
+      "family": "et11:family:vest",
+      "documented_model": "stage643:model:vest:en:prefix:direction:in",
+      "documented_first_component": "in-",
+      "target_locator": "it:611940:0",
+      "formation_witness_locators": [
+        "en:14944",
+        "en:7854",
+        "en:2059011",
+        "en:1081499",
+        "en:2385666",
+        "ru:209909",
+        "ru:209148"
+      ],
+      "reviewed_chain": "in + vestire > investire > invest/investieren/инвестировать; investment/investor/Investition and their descendants",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12567",
+      "language": "en",
+      "family": "et11:family:vest",
+      "documented_model": "stage643:model:vest:en:prefix:direction:in",
+      "documented_first_component": "in-",
+      "target_locator": "de:256952:0",
+      "formation_witness_locators": [
+        "en:14944",
+        "en:7854",
+        "en:2059011",
+        "en:1081499",
+        "en:2385666",
+        "ru:209909",
+        "ru:209148"
+      ],
+      "reviewed_chain": "in + vestire > investire > invest/investieren/инвестировать; investment/investor/Investition and their descendants",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12574",
+      "language": "de",
+      "family": "et11:family:vest",
+      "documented_model": "stage643:model:vest:de:prefix:direction:in",
+      "documented_first_component": "in-",
+      "target_locator": "en:8478260:0",
+      "formation_witness_locators": [
+        "en:14944",
+        "en:7854",
+        "en:2059011",
+        "en:1081499",
+        "en:2385666",
+        "ru:209909",
+        "ru:209148"
+      ],
+      "reviewed_chain": "in + vestire > investire > invest/investieren/инвестировать; investment/investor/Investition and their descendants",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12575",
+      "language": "de",
+      "family": "et11:family:vest",
+      "documented_model": "stage643:model:vest:de:prefix:direction:in",
+      "documented_first_component": "in-",
+      "target_locator": "de:112220:0",
+      "formation_witness_locators": [
+        "en:14944",
+        "en:7854",
+        "en:2059011",
+        "en:1081499",
+        "en:2385666",
+        "ru:209909",
+        "ru:209148"
+      ],
+      "reviewed_chain": "in + vestire > investire > invest/investieren/инвестировать; investment/investor/Investition and their descendants",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12599",
+      "language": "ru",
+      "family": "et11:family:vest",
+      "documented_model": "stage643:model:vest:ru:prefix:direction:in",
+      "documented_first_component": "in-",
+      "target_locator": "en:2717801:0",
+      "formation_witness_locators": [
+        "en:14944",
+        "en:7854",
+        "en:2059011",
+        "en:1081499",
+        "en:2385666",
+        "ru:209909",
+        "ru:209148"
+      ],
+      "reviewed_chain": "in + vestire > investire > invest/investieren/инвестировать; investment/investor/Investition and their descendants",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12600",
+      "language": "ru",
+      "family": "et11:family:vest",
+      "documented_model": "stage643:model:vest:ru:prefix:direction:in",
+      "documented_first_component": "in-",
+      "target_locator": "ru:209909:0",
+      "formation_witness_locators": [
+        "en:14944",
+        "en:7854",
+        "en:2059011",
+        "en:1081499",
+        "en:2385666",
+        "ru:209909",
+        "ru:209148"
+      ],
+      "reviewed_chain": "in + vestire > investire > invest/investieren/инвестировать; investment/investor/Investition and their descendants",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12602",
+      "language": "ru",
+      "family": "et11:family:vest",
+      "documented_model": "stage643:model:vest:ru:prefix:direction:in",
+      "documented_first_component": "in-",
+      "target_locator": "ru:209148:0",
+      "formation_witness_locators": [
+        "en:14944",
+        "en:7854",
+        "en:2059011",
+        "en:1081499",
+        "en:2385666",
+        "ru:209909",
+        "ru:209148"
+      ],
+      "reviewed_chain": "in + vestire > investire > invest/investieren/инвестировать; investment/investor/Investition and their descendants",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12603",
+      "language": "ru",
+      "family": "et11:family:vest",
+      "documented_model": "stage643:model:vest:ru:prefix:direction:in",
+      "documented_first_component": "in-",
+      "target_locator": "en:5264106:0",
+      "formation_witness_locators": [
+        "en:14944",
+        "en:7854",
+        "en:2059011",
+        "en:1081499",
+        "en:2385666",
+        "ru:209909",
+        "ru:209148"
+      ],
+      "reviewed_chain": "in + vestire > investire > invest/investieren/инвестировать; investment/investor/Investition and their descendants",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12817",
+      "language": "en",
+      "family": "et11:family:volu",
+      "documented_model": "stage643:model:volu:en:prefix:away:de",
+      "documented_first_component": "de-",
+      "target_locator": "en:778119:0",
+      "formation_witness_locators": [
+        "en:1539866"
+      ],
+      "reviewed_chain": "de + volvere > devolvo > devolutio > devolution",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12822",
+      "language": "de",
+      "family": "et11:family:volu",
+      "documented_model": "stage643:model:volu:de:prefix:out:ex",
+      "documented_first_component": "ex-",
+      "target_locator": "fr:85337:0",
+      "formation_witness_locators": [
+        "en:1052125",
+        "en:3330372",
+        "en:325773",
+        "ru:298789"
+      ],
+      "reviewed_chain": "ex + volvere > evolvo > evolutio > Evolution/эволюция > Evolutionstheorie/эволюционировать",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12828",
+      "language": "de",
+      "family": "et11:family:volu",
+      "documented_model": "stage643:model:volu:de:prefix:out:ex",
+      "documented_first_component": "ex-",
+      "target_locator": "de:29196:0",
+      "formation_witness_locators": [
+        "en:1052125",
+        "en:3330372",
+        "en:325773",
+        "ru:298789"
+      ],
+      "reviewed_chain": "ex + volvere > evolvo > evolutio > Evolution/эволюция > Evolutionstheorie/эволюционировать",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    },
+    {
+      "scope": "et11:membership:12867",
+      "language": "ru",
+      "family": "et11:family:volu",
+      "documented_model": "stage643:model:volu:ru:prefix:out:ex",
+      "documented_first_component": "ex-",
+      "target_locator": "en:7437551:0",
+      "formation_witness_locators": [
+        "en:1052125",
+        "en:3330372",
+        "en:325773",
+        "ru:298789"
+      ],
+      "reviewed_chain": "ex + volvere > evolvo > evolutio > Evolution/эволюция > Evolutionstheorie/эволюционировать",
+      "for_streams": [
+        5,
+        6
+      ],
+      "frequency_F": null,
+      "global_representative_certified": false
+    }
+  ]
+}
