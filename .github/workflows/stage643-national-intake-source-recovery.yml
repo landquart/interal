@@ -1,0 +1,54 @@
+name: Stage 6.4.3 national intake source recovery
+on:
+  push:
+    branches:
+      - audit/interal-643-national-ende-ru-continuation-20261205
+    paths:
+      - '.github/workflows/stage643-national-intake-source-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: edfb2c55858d208c6d3c9fb97accc63f030b8d6d
+          persist-credentials: false
+      - name: Verify published bundle and recover exact evidence
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib,tarfile,io
+          p=pathlib.Path('associativvordes/retrieval-optimization/models-6.4.3/intake-publication')
+          m=json.loads((p/'stage642-intake-bundle-manifest.json').read_text())
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          assert m['archive_sha256']=='a482a05953d4f0688dd47a24575f67dfc1415628a744807fbe9fe140397e6d5d'
+          parts=[]
+          for r in m['parts']:
+              b=(p/r['name']).read_bytes()
+              assert len(b)==r['bytes'] and sha(b)==r['sha256']
+              parts.append(b)
+          b=b''.join(parts)
+          assert len(b)==m['archive_bytes'] and sha(b)==m['archive_sha256']
+          out=pathlib.Path('recovered-intake')
+          out.mkdir()
+          with tarfile.open(fileobj=io.BytesIO(b),mode='r:xz') as t:
+              for n,digest in m['files'].items():
+                  member=t.getmember(n)
+                  assert member.isfile()
+                  data=t.extractfile(member).read()
+                  assert sha(data)==digest
+                  dst=out/n
+                  assert dst.resolve().is_relative_to(out.resolve())
+                  dst.parent.mkdir(parents=True,exist_ok=True)
+                  dst.write_bytes(data)
+          (out/'verified-manifest.json').write_text(json.dumps(m,indent=2))
+          print('Verified bundle and',len(m['files']),'members')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage643-verified-intake-source
+          path: recovered-intake/
+          if-no-files-found: error
+          retention-days: 7
