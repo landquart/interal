@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - audit/interal-643-historical-cache-reuse-20261204
+      - audit/interal-643-national-ende-ru-continuation-20261205
     paths:
       - '.github/workflows/stage643-historical-integrated.yml'
       - 'associativvordes/retrieval-optimization/models-6.4.3/stage643-historical-reuse-integrated-models.json.gz.b64.txt'
@@ -17,6 +18,8 @@ on:
       - 'associativvordes/retrieval-optimization/models-6.4.3/replay_stage643_national_ende_ru.sh'
       - 'associativvordes/retrieval-optimization/models-6.4.3/test_stage643_national_ende_ru.py'
       - 'associativvordes/retrieval-optimization/models-6.4.3/test_stage643_shared_history_recheck.py'
+      - 'associativvordes/retrieval-optimization/models-6.4.3/test_stage643_national_continuation.py'
+      - 'associativvordes/retrieval-optimization/models-6.4.3/replay_stage643_national_continuation.sh'
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,6 +34,19 @@ jobs:
       - name: Verify complete evidence and guards
         working-directory: associativvordes/retrieval-optimization/models-6.4.3/
         run: python -m unittest -q test_stage643_historical_reuse_integrated test_reviewed_model_batches test_model_frequency_643 test_shared_formation_graph test_post_wave10_editorial_packet test_stage643_incremental_preview test_stage643_development_scale_rank_replay test_saved_documentary_route_lookup test_med_short_routes test_stage643_shared_history_recheck test_stage643_national_ende_ru
+      - name: Verify continuation packets
+        if: github.ref_name == 'audit/interal-643-national-ende-ru-continuation-20261205'
+        working-directory: associativvordes/retrieval-optimization/models-6.4.3/
+        run: python -m unittest -q test_stage643_national_continuation
+      - name: Archive replay code and tracked evidence for locked local replay
+        if: github.ref_name == 'audit/interal-643-national-ende-ru-continuation-20261205'
+        run: git archive --format=tar.gz -o stage643-replay-snapshot.tar.gz HEAD associativvordes/retrieval-optimization
+      - uses: actions/upload-artifact@v4
+        if: github.ref_name == 'audit/interal-643-national-ende-ru-continuation-20261205'
+        with:
+          name: stage643-national-replay-snapshot
+          path: stage643-replay-snapshot.tar.gz
+          retention-days: 7
   npm:
     runs-on: ubuntu-latest
     steps:
