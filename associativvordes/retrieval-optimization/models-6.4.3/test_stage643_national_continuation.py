@@ -96,4 +96,55 @@ class NationalContinuation(unittest.TestCase):
         self.assertFalse(other_pending & original)
         self.assertEqual(len(other_pending), 771)
 
+    def test_stage642_incremental_model_proofs_and_competition(self):
+        prefix = 'stage643-stage642-incremental-formation'
+        receipt = json.loads((W / f'{prefix}-receipt.json').read_text())
+        datasets = {}
+        for label, digest in receipt['outputs'].items():
+            compressed = base64.b64decode((W / f'{prefix}-{label}.jsonl.gz.b64.txt').read_text())
+            self.assertEqual(H(compressed), digest['sha256'])
+            raw = gzip.decompress(compressed)
+            self.assertEqual(H(raw), digest['uncompressed_sha256'])
+            datasets[label] = list(map(json.loads, raw.splitlines()))
+            self.assertEqual(len(datasets[label]), digest['count'])
+        national = 'stage643-national-round18-stage642-incremental-intake.jsonl.gz.b64.txt'
+        incoming = {q['id']: q for q in map(json.loads, gzip.decompress(base64.b64decode(
+            (W / national).read_bytes())).splitlines()) if q['review_lane']
+            == 'formation_pending_outside_replayed_national_archival_queue'}
+        resolved = {q['id']: q for q in datasets['models']}
+        held = {q['id'] for q in datasets['remaining']}
+        self.assertEqual(len(resolved), receipt['model_bindings'])
+        self.assertEqual(len(held), len(datasets['remaining']))
+        self.assertEqual(set(resolved) | held, set(incoming))
+        self.assertFalse(set(resolved) & held)
+        for key in ('membership_changed', 'frequency_changed', 'production_changed', 'global_representative_certified'):
+            self.assertIs(receipt[key], False)
+        for uid, row in resolved.items():
+            previous = incoming[uid]
+            for field in ('id', 'lexeme_id', 'lexical_head_id', 'sense_id',
+                          'word', 'language', 'family', 'pos', 'decision_id'):
+                self.assertEqual(row[field], previous[field])
+            self.assertIn(row['source_locus'], previous['source_loci'])
+            self.assertIn(row['evidence_id'], previous['evidence_ids'])
+            self.assertTrue(row['documented_model'].startswith(
+                f"stage643:model:{row['family'].split(':')[-1]}:{row['language']}:"))
+            self.assertIsNone(row['frequency_F'])
+            self.assertIs(row['production'], False)
+        competition = set()
+        for model in datasets['competitor-handoff']:
+            self.assertEqual(model['for_streams'], [5, 6])
+            self.assertEqual(model['representative_status'], 'exact_frequency_comparison_required')
+            lexemes = set()
+            for group in model['candidates']:
+                self.assertNotIn(group['lexeme_id'], lexemes)
+                lexemes.add(group['lexeme_id'])
+                for scope in group['membership_ids']:
+                    self.assertNotIn(scope, competition)
+                    competition.add(scope)
+                    row = resolved[scope]
+                    self.assertEqual(row['documented_model'], model['documented_model'])
+                    self.assertEqual(row['lexeme_id'], group['lexeme_id'])
+                    self.assertIn(row['sense_id'], group['sense_ids'])
+        self.assertEqual(competition, set(resolved))
+
 if __name__=='__main__':unittest.main()

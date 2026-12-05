@@ -1,0 +1,238 @@
+"""Replay documented native formations on exact parent memberships from stage 6.4.2."""
+from argparse import ArgumentParser
+from collections import Counter, defaultdict
+from hashlib import sha256
+from pathlib import Path
+import base64
+import gzip
+import json
+import re
+
+from select_stage643_observed_representatives import ALLOWED, read as read_locked_jsonl
+
+PINS = {
+    'stage642-intake-additional-evidence.jsonl.gz': '34e677053ca115383111e27ea874149a482a6dbeac2f545be64352477c06a11e',
+    'stage642-intake-additional-memberships.jsonl.gz': '0618f07bd82aa28fee5d42606443580119ef8ff007b38781d38c4ea1a1b293ad',
+    'stage642-intake-followup-evidence.jsonl.gz': '06c441af8028441bd7b33b0d3af34d4bc947632ded5971ef69116f56f7f09f0b',
+    'stage642-intake-followup-memberships.jsonl.gz': '5579297c5e319a237c3ebfd13753c41c18c0397816bb3894c708b16fdc197320',
+}
+DIRECT_REVIEW = {
+    'retained_national_base_explicit_native_formation',
+    'editorially reviewed native derivation/compound, exact retained national correspondence and reading-specific attestation',
+}
+IDENTITY = ('id', 'lexeme_id', 'lexical_head_id', 'sense_id', 'family', 'language', 'pos', 'word', 'decision_id')
+LATER_FORMATION = re.compile(r'präfix|präfig|vorsilbe|префикс|пристав|rückbild|rückform|rückableit|обратн', re.I)
+PENDING = 'formation_pending_outside_replayed_national_archival_queue'
+
+
+def jsonl(raw):
+    return [json.loads(line) for line in raw.splitlines()]
+
+
+def read_pinned(path, pin):
+    raw = path.read_bytes()
+    if sha256(raw).hexdigest() != pin:
+        raise ValueError(f'Source hash differs for {path.name}')
+    return jsonl(gzip.decompress(raw))
+
+
+def encode(path, rows):
+    raw = b''.join((json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(',', ':')) + '\n').encode()
+                   for row in rows)
+    packed = gzip.compress(raw, mtime=0)
+    path.write_bytes(base64.encodebytes(packed))
+    return {'count': len(rows), 'sha256': sha256(packed).hexdigest(), 'uncompressed_sha256': sha256(raw).hexdigest()}
+
+
+def same_reading(row, saved, document):
+    return (all(row[k] == saved[k] for k in IDENTITY)
+            and document['id'] in row['evidence_ids']
+            and document['id'] in saved['evidence_ids']
+            and document['record'].get('source_locus') in row['source_loci']
+            and saved['gloss'] in document['record'].get('glosses', [])
+            and all(row[k] == document[k] for k in ('family', 'language', 'word')))
+
+
+def formation(row, saved, document, parent_models, components):
+    if not same_reading(row, saved, document):
+        return None, 'source_identity_unaligned'
+
+    proof = document['record']
+    route = proof['candidate_route']
+    parent = proof.get('prior_confirmed_specific_correspondence') or proof.get('previous_correspondence')
+    if not parent or proof.get('review_rule') not in DIRECT_REVIEW:
+        return None, 'direct_parent_unproven'
+
+    clause = route.get('construction', '')
+    etymology = proof.get('etymology_texts', [])
+    if (route.get('method') not in {'native_compound', 'native_derivation'}
+            or not clause or not any(clause in line for line in etymology)
+            or any(LATER_FORMATION.search(line) for line in etymology)):
+        return None, 'formation_order_or_direction_requires_review'
+
+    original = json.loads(parent['payload'])
+    parent_id = parent['id']
+    if (route.get('anchor') != [row['language'], original['word']]
+            or route.get('language') != row['language'] or route.get('word') != row['word']
+            or route.get('pos') != row['pos']
+            or original['id'] != parent_id or original['lexeme_id'] != parent['lexeme_id']
+            or original['sense_id'] != parent['sense_id']
+            or original['family_id'] != row['family'] or original['language'] != row['language']
+            or original['split'] != 'development' or original['source_status'] != 'confirmed'):
+        return None, 'parent_identity_unaligned'
+    if original['role'] == 'base' or original['effective_state'] != 'derivative_working_only':
+        return None, 'national_base_requires_first_formative_analysis'
+
+    models = parent_models.get(parent_id, [])
+    if len(models) != 1:
+        return None, 'parent_first_formation_requires_review'
+    model, = models
+    labels = components.get(model['model'], set())
+    if (len(labels) != 1 or model['family'] != row['family'] or model['language'] != row['language']):
+        return None, 'parent_formative_not_unique'
+    component, = labels
+
+    return {
+        **{k: row[k] for k in IDENTITY},
+        'source_locus': proof['source_locus'], 'evidence_id':document['id'],
+        'source_reading': saved['gloss'], 'source_formation': etymology,
+        'method': route['method'], 'parent_membership_id': parent_id,
+        'parent_lexeme_id': original['lexeme_id'], 'parent_sense_id':original['sense_id'],
+        'parent_word': original['word'], 'parent_archive_source': original['locator'],
+        'parent_archive_evidence_ids': original['evidence_ids'],
+        'documented_model': model['model'], 'documented_first_component': component,
+        'for_streams': [5, 6], 'frequency_F': None, 'production': False,
+    }, None
+
+
+def source_components(work, registry, known):
+    components = defaultdict(set)
+    for model in registry:
+        for key in ('working_representative', 'conditional_representative'):
+            member = model.get(key)
+            if member and member.get('first_component'):
+                components[model['model']].add(member['first_component'])
+
+    for path in sorted(work.glob('stage643-*')):
+        if path.name.endswith('-models.json.gz.b64.txt'):
+            raw = gzip.decompress(base64.b64decode(path.read_bytes()))
+        elif path.suffix == '.json' and ('models' in path.name or 'formation' in path.name):
+            raw = path.read_bytes()
+        else:
+            continue
+        data = json.loads(raw)
+        for record in data.get('records', []) if isinstance(data, dict) else ():
+            if not isinstance(record, dict):
+                continue
+            uid = record.get('scope')
+            key = record.get('documented_model')
+            if key and (uid, key) in known and record.get('documented_first_component'):
+                components[key].add(record['documented_first_component'])
+    return components
+
+
+def reconcile(input_dir, replay_dir, output_dir):
+    work = Path(__file__).parent
+    receipt = json.loads((work/'stage643-national-round18-integrated-receipt.json').read_bytes())
+    intake_name = 'stage642-incremental-intake'
+    intake_bytes = base64.b64decode((work/f'stage643-national-round18-{intake_name}.jsonl.gz.b64.txt').read_bytes())
+    if sha256(intake_bytes).hexdigest() != receipt['outputs'][intake_name]['sha256']:
+        raise ValueError('Stage 6.4.2 intake identity hash differs')
+    intake = [q for q in jsonl(gzip.decompress(intake_bytes)) if q['review_lane'] == PENDING]
+    registry_bytes = gzip.decompress((replay_dir/'working-model-registry.jsonl.gz').read_bytes())
+    if sha256(registry_bytes).hexdigest() != receipt['replay_after']['working-model-registry_sha256']:
+        raise ValueError('Replayed national registry hash differs')
+    registry = jsonl(registry_bytes)
+    parent_models = defaultdict(list)
+    for model in registry:
+        exact = set(model.get('new_documented_scopes', []))
+        for key in ('working_representative', 'conditional_representative'):
+            if model.get(key):
+                exact.add(model[key]['scope'])
+        for uid in exact:
+            parent_models[uid].append(model)
+    old_registry_receipt = json.loads((work/'stage643-working-representatives-registry-20261203.json').read_bytes())
+    original_pin = old_registry_receipt['source_digests']['reviewed']
+    original_bindings = read_locked_jsonl(work, 'integrated-reviewed-bindings', original_pin)
+    models_by_key = {model['model']: model for model in registry}
+    prior_components = defaultdict(set)
+    for row in original_bindings:
+        key = row.get('documented_model')
+        model = models_by_key.get(key)
+        uid = row['scope']
+        if (model and uid in model.get('archived_scopes_retained', [])
+                and row['authority'] in ALLOWED and row['role'] != 'base'
+                and not row.get('owner_derivative_rank_exclusion') and row.get('documented_first_component')):
+            if model not in parent_models[uid]:
+                parent_models[uid].append(model)
+            prior_components[key].add(row['documented_first_component'])
+    known = {(uid, m['model']) for uid, models in parent_models.items() for m in models}
+    components = source_components(work, registry, known)
+    for key, labels in prior_components.items():
+        components[key].update(labels)
+    editorial = {}
+    saved_rows = {}
+    for name, pin in sorted(PINS.items()):
+        destination = editorial if '-evidence.' in name else saved_rows
+        for row in read_pinned(input_dir/name, pin):
+            if row['id'] in destination and destination[row['id']] != row:
+                raise ValueError(f'Conflicting source records for {row["id"]}')
+            destination[row['id']] = row
+
+    resolved, remaining = [], []
+    for row in intake:
+        docs = [editorial[i] for i in row['evidence_ids'] if i in editorial]
+        saved = saved_rows.get(row['id'])
+        if saved and len(docs) == 1:
+            assignment, reason = formation(row, saved, docs[0], parent_models, components)
+        else:
+            assignment, reason = None, 'exact_saved_formation_proof_unavailable'
+        if assignment:
+            resolved.append(assignment)
+        else:
+            remaining.append({**row, 'model_review_status': reason})
+
+    groups = {r['model']:r for r in registry}
+    by_model = defaultdict(lambda: defaultdict(list))
+    for row in resolved:
+        by_model[row['documented_model']][row['lexeme_id']].append(row)
+    holds = [
+        {'documented_model':key,'existing_working_representative':groups[key].get('working_representative'),
+         'candidates': [
+             {'lexeme_id':lexeme,'word':rows[0]['word'],'membership_ids':sorted(r['id'] for r in rows),
+              'sense_ids': sorted({r['sense_id'] for r in rows})}
+             for lexeme, rows in sorted(lexemes.items())
+         ], 'representative_status':'exact_frequency_comparison_required',
+         'for_streams':[5,6]}
+        for key, lexemes in sorted(by_model.items())
+    ]
+    output_dir.mkdir(parents=True, exist_ok=True)
+    prefix = 'stage643-stage642-incremental-formation'
+    outputs = {}
+    for name, data in [('models',resolved), ('remaining',remaining), ('competitor-handoff',holds)]:
+        outputs[name] = encode(output_dir/f'{prefix}-{name}.jsonl.gz.b64.txt',data)
+    result = {
+        'schema':'stage643-stage642-incremental-formation/1',
+        'archive_replay_sha256':receipt['replay_after']['working-model-registry_sha256'],
+        'intake_count':len(intake), 'model_bindings':len(resolved),
+        'resolved_by_language':dict(Counter(q['language'] for q in resolved)),
+        'remaining_by_language':dict(Counter(q['language'] for q in remaining)),
+        'remaining_by_reason':dict(Counter(q['model_review_status'] for q in remaining)),
+        'prior_models_with_new_competitors':len(by_model),
+        'distinct_model_lexeme_pairs':sum(len(lexemes) for lexemes in by_model.values()),
+        'models_with_an_existing_working_representative':sum(bool(q['existing_working_representative']) for q in holds),
+        'source_inputs':PINS,'prior_exact_bindings_sha256':original_pin,'outputs':outputs,
+        'membership_changed':False,'frequency_changed':False,'production_changed':False,
+        'global_representative_certified':False,
+    }
+    (output_dir/f'{prefix}-receipt.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\n')
+    return result
+
+
+if __name__ == '__main__':
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('source_packets',type=Path)
+    parser.add_argument('national_replay',type=Path)
+    parser.add_argument('output',type=Path)
+    args = parser.parse_args()
+    print(json.dumps(reconcile(args.source_packets,args.national_replay,args.output), sort_keys=True))
