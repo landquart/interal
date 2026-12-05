@@ -1,0 +1,40 @@
+name: Stage643 consolidated national review
+on:
+  push:
+    branches:
+      - audit/interal-643-national-ende-ru-continuation-20261205
+    paths:
+      - '.github/workflows/stage643-national-consolidated-check.yml'
+      - 'associativvordes/retrieval-optimization/models-6.4.3/stage643-national-consolidated-review-ledger.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import json,pathlib,collections
+          d=pathlib.Path('associativvordes/retrieval-optimization/models-6.4.3')
+          o=json.loads((d/'stage643-national-round33-ledger.json').read_text())
+          p=json.loads((d/'stage643-national-consolidated-review-ledger.json').read_text())
+          old={r['id']:r for r in o['remaining']}
+          a={r['id']:r for r in p['records']}
+          b={r['id']:r for r in p['remaining']}
+          c={r['id']:r for r in p['dispositions']}
+          assert len(old)==38 and len(a)==2 and len(b)==len(c)==36
+          assert set(a)=={'et11:membership:1949','et11:membership:1956'}
+          assert not set(a)&set(b) and set(a)|set(b)==set(old)
+          assert set(c)==set(b)
+          assert all(old[k]==v for k,v in b.items())
+          protected={k for k,v in old.items() if v['category'].startswith('protected_')}
+          assert len(protected)==21 and protected=={k for k,v in c.items() if v['disposition']=='protected_hold_unchanged'}
+          assert all(not v['model_certified'] for v in c.values())
+          assert all(v['sources'] and v['hypotheses'] for k,v in c.items() if k not in protected)
+          assert collections.Counter(v['language'] for v in b.values())=={'en':28,'de':6,'ru':2}
+          assert all(v['frequency_F'] is None and not v['membership_changed'] and not v['global_representative_certified'] for v in a.values())
+          assert not p['production_changed'] and not p['full_sqlite_replay'] and not p['source_horizon_exhausted']
+          print('PASS: exact scope partition and all 21 protected scopes retained; 15 conditional records; no false certification.')
+          PY
