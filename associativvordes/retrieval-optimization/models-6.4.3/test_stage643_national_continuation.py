@@ -1,0 +1,58 @@
+"""Guard the opt-in national continuation without inferring frequencies."""
+import base64,gzip,json,hashlib,unittest
+from pathlib import Path
+from load_stage643_reviewed_model_batches import APPROVED
+W=Path(__file__).parent
+H=lambda x:hashlib.sha256(x).hexdigest()
+PINS={1:('68e0ac84f8f7a3fcc50038bf48bca529b29808a7616edd2377676d6e0aa6678b',62),2:('051c64557d8d508509ad8e221c6064a8e86f2f7b60ecfd1960b0913f313d1bea',189),3:('93dff061241359a01ffad53ad6ea96b199e26aba9c55171b81bc9294e887118b',67)}
+def read(n):
+    raw=gzip.decompress(base64.b64decode((W/f'stage643-national-ende-ru-round{n}-models.json.gz.b64.txt').read_text()))
+    return raw,json.loads(raw)
+class NationalContinuation(unittest.TestCase):
+    def test_exact_pins(self):
+        prior=set()
+        for pin,ids in APPROVED.items():
+            if pin not in {p for p,n in PINS.values()}:prior.update(ids)
+        used=set()
+        for n,(pin,count) in PINS.items():
+            raw,p=read(n)
+            self.assertEqual(H(raw),pin)
+            ids={r['scope'] for r in p['records']}
+            self.assertEqual(len(ids),count)
+            self.assertEqual(p['bindings'],count)
+            self.assertEqual(ids,APPROVED[pin])
+            self.assertFalse(ids&(used|prior))
+            used.update(ids)
+        self.assertEqual(len(used),318)
+    def test_original_residual_partition(self):
+        rows=list(map(json.loads,gzip.open(W/'stage643-national-ende-ru-remaining-model-scopes.jsonl.gz','rt')))
+        ids={r['scope']:r for r in rows}
+        self.assertEqual(len(ids),1079)
+        used=set()
+        for n in PINS:
+            for r in read(n)[1]['records']:
+                q=ids[r['scope']]
+                for k in ('scope','sense','lexeme','family','language','word','gloss','role','old_model'):
+                    self.assertEqual(r[k],q[k])
+                used.add(r['scope'])
+        self.assertEqual(len(set(ids)-used),761)
+    def test_guards(self):
+        ex=set()
+        for name in ('owner-exact-model-decisions-20261203-exclusions.jsonl.gz','owner-exact-model-decisions-20261203-derivative-rank-exclusions.jsonl.gz'):
+            for r in map(json.loads,gzip.open(W/name,'rt')):ex.add((r['language'],r['word'].casefold()))
+        for n in PINS:
+            p=read(n)[1]
+            for k in ('membership_changed','frequency_changed','production_changed','applied_to_experimental_registry','global_representative_certified'):self.assertIs(p[k],False)
+            for r in p['records']:
+                self.assertIsNone(r['frequency_F'])
+                self.assertIs(r['development_only'],True)
+                self.assertEqual(r['authority'],'exact_confirmed_archive_scope')
+                self.assertEqual(r['base_status'],'derivative_working_only')
+                self.assertNotEqual(r['role'],'base')
+                self.assertNotIn((r['language'],r['word'].casefold()),ex)
+                self.assertTrue(r['documented_model'].startswith('stage643:model:'+r['family'].split(':')[-1]+':'+r['language']+':'))
+                self.assertTrue(r['documented_first_component'])
+                self.assertEqual(r['for_streams'],[5,6])
+                self.assertTrue(r['source']['literal_or_reviewed_sense_slots'])
+                self.assertEqual(r['source']['dictionary']['word'],r['word'])
+if __name__=='__main__':unittest.main()
