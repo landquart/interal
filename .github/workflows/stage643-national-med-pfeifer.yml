@@ -1,0 +1,26 @@
+name: National residual MED and Pfeifer
+on:
+  push:
+    branches:
+      - audit/interal-643-national-ende-ru-continuation-20261205
+    paths:
+      - .github/workflows/stage643-national-med-pfeifer.yml
+      - associativvordes/retrieval-optimization/models-6.4.3/recover_stage643_med_pfeifer_round8.py
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install lxml
+      - run: python associativvordes/retrieval-optimization/models-6.4.3/recover_stage643_med_pfeifer_round8.py recovered
+      - uses: actions/upload-artifact@v4
+        with:
+          name: national-med-pfeifer-round8
+          path: recovered/
+          retention-days: 7
