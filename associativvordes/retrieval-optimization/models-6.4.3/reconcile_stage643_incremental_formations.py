@@ -203,16 +203,16 @@ def source_components(work, registry, known):
     return components
 
 
-def reconcile(input_dir, replay_dir, output_dir, archive_path):
+def reconcile(input_dir, replay_dir, output_dir, archive_path, replay_receipt=None, pending_ids=None):
     with archive_path.open('rb') as archive_file:
         from hashlib import file_digest
         if file_digest(archive_file, 'sha256').hexdigest() != BASE_SHA256:
             raise ValueError('Original SQLite archive hash differs')
     with sqlite3.connect(archive_path.resolve().as_uri()+'?mode=ro', uri=True) as archive:
-        return reconcile_with_archive(input_dir, replay_dir, output_dir, archive)
+        return reconcile_with_archive(input_dir, replay_dir, output_dir, archive, replay_receipt, pending_ids)
 
 
-def reconcile_with_archive(input_dir, replay_dir, output_dir, archive):
+def reconcile_with_archive(input_dir, replay_dir, output_dir, archive, replay_receipt=None, pending_ids=None):
     work = Path(__file__).parent
     receipt = json.loads((work/'stage643-national-round18-integrated-receipt.json').read_bytes())
     intake_name = 'stage642-incremental-intake'
@@ -220,8 +220,14 @@ def reconcile_with_archive(input_dir, replay_dir, output_dir, archive):
     if sha256(intake_bytes).hexdigest() != receipt['outputs'][intake_name]['sha256']:
         raise ValueError('Stage 6.4.2 intake identity hash differs')
     intake = [q for q in jsonl(gzip.decompress(intake_bytes)) if q['review_lane'] == PENDING]
+    if pending_ids is not None:
+        intake = [q for q in intake if q['id'] in pending_ids]
+        if {q['id'] for q in intake} != pending_ids:
+            raise ValueError('Requested identities are missing from the locked Stage 6.4.2 intake')
+    expected_replay = (json.loads(replay_receipt.read_bytes())
+                       if replay_receipt is not None else receipt['replay_after'])
     registry_bytes = gzip.decompress((replay_dir/'working-model-registry.jsonl.gz').read_bytes())
-    if sha256(registry_bytes).hexdigest() != receipt['replay_after']['working-model-registry_sha256']:
+    if sha256(registry_bytes).hexdigest() != expected_replay['working-model-registry_sha256']:
         raise ValueError('Replayed national registry hash differs')
     registry = jsonl(registry_bytes)
     parent_models = defaultdict(list)
@@ -242,7 +248,7 @@ def reconcile_with_archive(input_dir, replay_dir, output_dir, archive):
             current_keys[uid].add(model['model'])
     blocker_path = replay_dir/'archived-group-blockers.jsonl.gz'
     blocker_bytes = gzip.decompress(blocker_path.read_bytes())
-    if sha256(blocker_bytes).hexdigest() != receipt['replay_after']['archived-group-blockers_sha256']:
+    if sha256(blocker_bytes).hexdigest() != expected_replay['archived-group-blockers_sha256']:
         raise ValueError('Replayed national archive blocker hash differs')
     open_scopes = {uid for group in jsonl(blocker_bytes)
                    for uid in group['scopes_awaiting_current_formative_proof']}
@@ -326,7 +332,7 @@ def reconcile_with_archive(input_dir, replay_dir, output_dir, archive):
         outputs[name] = encode(output_dir/f'{prefix}-{name}.jsonl.gz.b64.txt',data)
     result = {
         'schema':'stage643-stage642-incremental-formation/1',
-        'archive_replay_sha256':receipt['replay_after']['working-model-registry_sha256'],
+        'archive_replay_sha256':expected_replay['working-model-registry_sha256'],
         'intake_count':len(intake), 'model_bindings':len(resolved),
         'resolved_by_language':dict(Counter(q['language'] for q in resolved)),
         'remaining_by_language':dict(Counter(q['language'] for q in remaining)),
@@ -350,5 +356,9 @@ if __name__ == '__main__':
     parser.add_argument('national_replay',type=Path)
     parser.add_argument('output',type=Path)
     parser.add_argument('archive',type=Path)
+    parser.add_argument('--replay-receipt', type=Path)
+    parser.add_argument('--pending-ids', type=Path, help='JSON array of exact membership IDs')
     args = parser.parse_args()
-    print(json.dumps(reconcile(args.source_packets,args.national_replay,args.output,args.archive), sort_keys=True))
+    pending_ids = set(json.loads(args.pending_ids.read_bytes())) if args.pending_ids else None
+    print(json.dumps(reconcile(args.source_packets,args.national_replay,args.output,args.archive,
+                               args.replay_receipt,pending_ids), sort_keys=True))
