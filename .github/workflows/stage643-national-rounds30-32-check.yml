@@ -1,0 +1,40 @@
+name: Stage643 national rounds 30-32 ledger checks
+on:
+  push:
+    branches:
+      - audit/interal-643-national-ende-ru-continuation-20261205
+    paths:
+      - 'associativvordes/retrieval-optimization/models-6.4.3/stage643-national-rounds30-32-ledger.json'
+      - '.github/workflows/stage643-national-rounds30-32-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-ledger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate exact partition and experimental scope
+        run: |
+          python - <<'PY'
+          import json, pathlib, collections, re
+          d=pathlib.Path('associativvordes/retrieval-optimization/models-6.4.3')
+          before=json.loads((d/'stage643-national-rounds27-29-ledger.json').read_text())
+          p=json.loads((d/'stage643-national-rounds30-32-ledger.json').read_text())
+          a={r['id']:r for r in p['records']}
+          b={r['id']:r for r in p['remaining']}
+          old={r['id']:r for r in before['remaining']}
+          assert len(old)==53
+          assert len(a)==len(p['records'])==13
+          assert len(b)==len(p['remaining'])==40
+          assert not set(a)&set(b) and set(a)|set(b)==set(old)
+          assert all((old[k]['word'],old[k]['language'])==(r['word'],r['language']) for k,r in (a|b).items())
+          assert all(r['documented_model'].startswith('stage643:model:'+r['family'].split(':')[-1]+':'+r['language']+':') and r['for_streams']==[5,6] and r['frequency_F'] is None and re.fullmatch('[a-f0-9]{64}',r['witness_sha256']) for r in a.values())
+          protected={k for k,r in old.items() if r['category'].startswith('protected_')}
+          assert len(protected)==21 and protected=={k for k,r in b.items() if r['category'].startswith('protected_')}
+          assert all(b[k]==old[k] for k in protected)
+          assert collections.Counter(r['round'] for r in a.values())=={30:5,31:3,32:5}
+          assert collections.Counter(r['language'] for r in b.values())=={'en':28,'de':6,'ru':6}
+          assert p['cumulative_model_lexeme_pairs']==701 and not p['production_changed'] and not p['source_horizon_exhausted'] and not p['full_sqlite_replay']
+          print('PASS: exact 53-scope partition, 13 new bindings, 40 residual scopes, 21 unchanged protected scopes.')
+          PY
