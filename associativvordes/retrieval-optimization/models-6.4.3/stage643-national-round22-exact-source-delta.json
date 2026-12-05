@@ -1,0 +1,699 @@
+{
+  "schema": "stage643-national-round22-exact-source-model-delta-v1",
+  "parent_sha": "7c5328626f8b04498b117f6a3fa0627bda3fa9d9",
+  "source_artifact": 15495619991,
+  "source_member": "german-original.gz",
+  "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+  "source_rows": 1344153,
+  "prior_remaining": "stage643-national-round21-stage642-remaining.jsonl.gz.b64.txt",
+  "prior_receipt": "stage643-national-round21-integrated-receipt.json",
+  "prior_parent_proofs": "stage643-stage642-incremental-formation-models.jsonl.gz.b64.txt",
+  "parent_extra_loci": {
+    "Kontakt": 17754,
+    "Körper": 6053,
+    "hyperaktiv": 434631
+  },
+  "parent_notes": {
+    "Kontakt": "con- + tangere -> contingere -> contactus -> Kontakt; original source line 17754",
+    "Körper": "corpus -> korper -> Körper; source line 6053; direct compounds use round21 convention",
+    "Hyperaktivität": "aktiv -> hyperaktiv -> Hyperaktivität; inherited first formative -iv; source line 434631",
+    "Direktor": "archive handoff exact parent 9965, same first di- as prior directly documented direkt family model"
+  },
+  "exact_source_loci_verified": 73,
+  "new_bindings": 43,
+  "new_model_lexeme_pairs": 40,
+  "cumulative_model_lexeme_pairs": 571,
+  "remaining_incremental": {
+    "de": 74,
+    "en": 25,
+    "ru": 14
+  },
+  "remaining_archival": {
+    "de": 20,
+    "en": 32,
+    "ru": 11
+  },
+  "remaining_total": 176,
+  "membership_changed": false,
+  "frequency_changed": false,
+  "production_changed": false,
+  "global_representative_certified": false,
+  "local_validation": {
+    "existing_national_tests": "8/8 passed",
+    "repeat_replay": "byte-identical four outputs and receipt",
+    "full_sqlite_replay": false,
+    "output_sha256": {
+      "models": "625a9604617a9b792c12deb5d076c5a2c2bf56d48cce79aef59e291e532683e0",
+      "remaining": "26277e77671ded9aa16dc781907b7874f8938d2b29095cdc483679f15439ec26",
+      "competitors": "52ec3d11df2dbe10e7c49ec3c39a3e7dc0d5c950e3cd362e3d1020cb02f9d6f2",
+      "verified_open_source_loci": "43a34a56976c5094d0b30508cea80617cffff60c50c9325b26bef544128cb9e9"
+    }
+  },
+  "records": [
+    {
+      "id": "s642:membership:03551b520e6bd580bbc830fa1945691cedca71f3975e69723f7d15b4ee19643f",
+      "documented_model": "stage643:model:tag:de:prefix:together:con",
+      "documented_first_component": "con-",
+      "parent_membership_id": "et11:membership:11446",
+      "parent_word": "Kontakt",
+      "source_line": 769472,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:1105d00bede81f1c51a4455478254d35e0a8fd01fed49f01bd3c551b6054bf3b",
+      "documented_model": "stage643:model:tag:de:prefix:together:con",
+      "documented_first_component": "con-",
+      "parent_membership_id": "et11:membership:11446",
+      "parent_word": "Kontakt",
+      "source_line": 247219,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:25b029d7336ccfaa69b1348914c0f451665c491a84697699f41c92e485bdd537",
+      "documented_model": "stage643:model:tag:de:prefix:together:con",
+      "documented_first_component": "con-",
+      "parent_membership_id": "et11:membership:11446",
+      "parent_word": "Kontakt",
+      "source_line": 397623,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:4ce0b9a90e0e7ac1cd62d849c2dbbb86c040dbab4623f909797c473385ffaa2e",
+      "documented_model": "stage643:model:tag:de:prefix:together:con",
+      "documented_first_component": "con-",
+      "parent_membership_id": "et11:membership:11446",
+      "parent_word": "Kontakt",
+      "source_line": 72009,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:c3d02f4873cd3bae0c47e7a646afa6bcabe37c4484c27709277188f40656bbf6",
+      "documented_model": "stage643:model:tag:de:prefix:together:con",
+      "documented_first_component": "con-",
+      "parent_membership_id": "et11:membership:11446",
+      "parent_word": "Kontakt",
+      "source_line": 118679,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:d2f6945ddae75d1fefed47ca291dd320b0ef04215ff00b8b3b34483474e447df",
+      "documented_model": "stage643:model:tag:de:prefix:together:con",
+      "documented_first_component": "con-",
+      "parent_membership_id": "et11:membership:11446",
+      "parent_word": "Kontakt",
+      "source_line": 210352,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:08f143d5727b4c08ea884d98fb869a9b79fed0692952a66d06492ec60cb5c79d",
+      "documented_model": "stage643:model:reg:de:prefix:di",
+      "documented_first_component": "di-",
+      "parent_membership_id": "et11:membership:9965",
+      "parent_word": "Direktor",
+      "source_line": 1199715,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:2c575df0bd3ee63ebbc2c415d75d492f48fc61da251f050a5b6eb1946808b1aa",
+      "documented_model": "stage643:model:reg:de:prefix:di",
+      "documented_first_component": "di-",
+      "parent_membership_id": "et11:membership:9962",
+      "parent_word": "direkt",
+      "source_line": 205901,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:ee17867c89290561785d747350c8f48b223d3eeb80e08e29c12c14f40f76e5b7",
+      "documented_model": "stage643:model:reg:de:prefix:di",
+      "documented_first_component": "di-",
+      "parent_membership_id": "et11:membership:9962",
+      "parent_word": "direkt",
+      "source_line": 274964,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:14ffe55de06ac4c5178cdfb246aafe5c7cc6025160eb967d1c91582bb051e177",
+      "documented_model": "stage643:model:corp:de:native-compound:sprache",
+      "documented_first_component": "Sprache",
+      "parent_membership_id": null,
+      "parent_word": "Körper",
+      "source_line": 21185,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:1c0b2b6325f36ec17e5a04c183080bc0cab497efb9506a9d61ffb9e19dba28b0",
+      "documented_model": "stage643:model:ced:de:prefix:forward:pro",
+      "documented_first_component": "pro-",
+      "parent_membership_id": "et11:membership:2470",
+      "parent_word": "Prozess",
+      "source_line": 2463,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:1e4458d32318aae1c12f40f0a9ebea474754ca03e1cb7da9daa10c23a7bbf4d8",
+      "documented_model": "stage643:model:loc:de:latin-pivot:localis",
+      "documented_first_component": "-alis",
+      "parent_membership_id": "et11:membership:6137",
+      "parent_word": "lokal",
+      "source_line": 840037,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:7ef85fa81525cfdda788655eee36198d2b24247c478331eda4e176ae7cd2de0f",
+      "documented_model": "stage643:model:loc:de:latin-pivot:localis",
+      "documented_first_component": "-alis",
+      "parent_membership_id": "et11:membership:6137",
+      "parent_word": "lokal",
+      "source_line": 1179216,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:201a1450398d79056df04b431aa467cd9a2c92c0dcc540cd7c9ec4c4658a1f3b",
+      "documented_model": "stage643:model:ag:de:iv",
+      "documented_first_component": "-iv",
+      "parent_membership_id": "et11:membership:1563",
+      "parent_word": "aktiv",
+      "source_line": 434631,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:24f85da605a2bea1101c7b58cdc99dd1b44d413a8a7cbba3de112d1062bb0194",
+      "documented_model": "stage643:model:ag:de:iv",
+      "documented_first_component": "-iv",
+      "parent_membership_id": "et11:membership:1563",
+      "parent_word": "aktiv",
+      "source_line": 50946,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:34d17113c45c430b3a8fbc3e01caa2fc988b4799eba75d0dc64db66d9edad10f",
+      "documented_model": "stage643:model:ag:de:iv",
+      "documented_first_component": "-iv",
+      "parent_membership_id": "et11:membership:1563",
+      "parent_word": "aktiv",
+      "source_line": 1160762,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:3cea129e0626116a48af5306c19f88abc5110c58aeac38e0c1014f2b375b3f49",
+      "documented_model": "stage643:model:ag:de:iv",
+      "documented_first_component": "-iv",
+      "parent_membership_id": "et11:membership:1563",
+      "parent_word": "aktiv",
+      "source_line": 694437,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:8d2479a3239b61ba576ffe57764177956da46fe17a0ab5e02106909978b01d4f",
+      "documented_model": "stage643:model:ag:de:iv",
+      "documented_first_component": "-iv",
+      "parent_membership_id": "et11:membership:1563",
+      "parent_word": "aktiv",
+      "source_line": 1160795,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:a2809c88d8344718deab101dc5481a6a23944275e123a3277739918f7fdf2b78",
+      "documented_model": "stage643:model:ag:de:iv",
+      "documented_first_component": "-iv",
+      "parent_membership_id": "et11:membership:1563",
+      "parent_word": "aktiv",
+      "source_line": 1102920,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:e60378ac3207ca29aa7396c0959d344b02ab9a398d33db55282666ba6d7908a8",
+      "documented_model": "stage643:model:ag:de:iv",
+      "documented_first_component": "-iv",
+      "parent_membership_id": "et11:membership:1563",
+      "parent_word": "aktiv",
+      "source_line": 694437,
+      "source_sense_slot": 1,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:f18733e66330667e108d108f8f44e2aa2e3b23c15e916415e1d212f09b7010e7",
+      "documented_model": "stage643:model:ag:de:iv",
+      "documented_first_component": "-iv",
+      "parent_membership_id": "et11:membership:1563",
+      "parent_word": "aktiv",
+      "source_line": 434631,
+      "source_sense_slot": 1,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:fb0f2a96a0d2acb3ac13a7ab24459534d799697f05a85d1b31b53a839a866ea5",
+      "documented_model": "stage643:model:ag:de:iv",
+      "documented_first_component": "-iv",
+      "parent_membership_id": "et11:membership:1563",
+      "parent_word": "aktiv",
+      "source_line": 1160766,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:30f026c9f54492fe51848c9d103791c0888e9d63d71b7544523de8660db3409d",
+      "documented_model": "stage643:model:cred:de:latin-pivot:creditum-nominalization",
+      "documented_first_component": "creditum_nominalization",
+      "parent_membership_id": "et11:membership:3149",
+      "parent_word": "Kredit",
+      "source_line": 239156,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:874ea5bb98765cc15aa85d2bff29df1a82de7b765b654b8546b5b58e44d38ebd",
+      "documented_model": "stage643:model:cred:de:latin-pivot:creditum-nominalization",
+      "documented_first_component": "creditum_nominalization",
+      "parent_membership_id": "et11:membership:3149",
+      "parent_word": "Kredit",
+      "source_line": 983575,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:3472028346cbded7fdaedb55e87b545c68c205ce90ebe8229066bd529c7cd3b6",
+      "documented_model": "stage643:model:scrib:de:german-pivot:schrift",
+      "documented_first_component": "-t",
+      "parent_membership_id": "et11:membership:498",
+      "parent_word": "Schrift",
+      "source_line": 156067,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:63f2974a940f12eed1e4f74176d5b4fdb838b68c92d011b27fe32cfc4768c64c",
+      "documented_model": "stage643:model:scrib:de:german-pivot:schrift",
+      "documented_first_component": "-t",
+      "parent_membership_id": "et11:membership:498",
+      "parent_word": "Schrift",
+      "source_line": 25088,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:6a43dd2c6b24c277dd25f7b40b9ecf545b4fa5f43dbba7e59958a046aff56522",
+      "documented_model": "stage643:model:scrib:de:german-pivot:schrift",
+      "documented_first_component": "-t",
+      "parent_membership_id": "et11:membership:498",
+      "parent_word": "Schrift",
+      "source_line": 102113,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:de96c18572ec6a6470cdb0b1b9ab3e4c34dad26bcd2cc7c55c170be0ab3393d8",
+      "documented_model": "stage643:model:scrib:de:german-pivot:schrift",
+      "documented_first_component": "-t",
+      "parent_membership_id": "et11:membership:498",
+      "parent_word": "Schrift",
+      "source_line": 245673,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:ec6ebf2bff1d236a0aca9006f27c9d7818ae11cfb88c6faadede0f6a5cf6da00",
+      "documented_model": "stage643:model:scrib:de:german-pivot:schrift",
+      "documented_first_component": "-t",
+      "parent_membership_id": "et11:membership:498",
+      "parent_word": "Schrift",
+      "source_line": 249677,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:4622d81d7322ee8317a1afb3a37a9db706e85f76487edf8c662c705f04e439e5",
+      "documented_model": "stage643:model:civ:de:latin-pivot:civilis",
+      "documented_first_component": "-ilis",
+      "parent_membership_id": "et11:membership:2677",
+      "parent_word": "zivil",
+      "source_line": 1141074,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:8933b8d7085e3fd962b3d76011eff38a91d7ba0ed502ab3c67c198ec2f6fd0c9",
+      "documented_model": "stage643:model:civ:de:latin-pivot:civilis",
+      "documented_first_component": "-ilis",
+      "parent_membership_id": "et11:membership:2677",
+      "parent_word": "zivil",
+      "source_line": 1141074,
+      "source_sense_slot": 1,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:ade0f5e07fb38e9fae1900f8689c3219f3aa49d346a2e58afa9318f428e0b4a8",
+      "documented_model": "stage643:model:civ:de:latin-pivot:civilis",
+      "documented_first_component": "-ilis",
+      "parent_membership_id": "et11:membership:2677",
+      "parent_word": "zivil",
+      "source_line": 724257,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:b169034b56eaae3fb6a00c1c8a145eba501407cb2d5f528f53ff5b9ad0d3b87e",
+      "documented_model": "stage643:model:civ:de:latin-pivot:civilis",
+      "documented_first_component": "-ilis",
+      "parent_membership_id": "et11:membership:2677",
+      "parent_word": "zivil",
+      "source_line": 959719,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:f59f65bb4bf1fe359f62293816a969597a9734501a2ef2772ef28715cecc805d",
+      "documented_model": "stage643:model:civ:de:latin-pivot:civilis",
+      "documented_first_component": "-ilis",
+      "parent_membership_id": "et11:membership:2677",
+      "parent_word": "zivil",
+      "source_line": 1089497,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:fe44646700abbc0e61e482663cefe453c4b50a52328ed505fab36018505e8bce",
+      "documented_model": "stage643:model:civ:de:latin-pivot:civilis",
+      "documented_first_component": "-ilis",
+      "parent_membership_id": "et11:membership:2677",
+      "parent_word": "zivil",
+      "source_line": 1275197,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:475cdceadbfee281245602cca3a0b9989729a7530da14e4d4d0538747fc6a234",
+      "documented_model": "stage643:model:vest:de:prefix:direction:in",
+      "documented_first_component": "in-",
+      "parent_membership_id": "et11:membership:12569",
+      "parent_word": "Investition",
+      "source_line": 1226832,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:4e2bfe063576bf52eeb3ab3795ed580c6eb8b2bad9767d0af504f8e21ead428d",
+      "documented_model": "stage643:model:ag:de:latin-pivot:actio",
+      "documented_first_component": "-tio",
+      "parent_membership_id": "et11:membership:1561",
+      "parent_word": "Aktion",
+      "source_line": 897497,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:9c3ea8d9d1fe4fd76ce58d282d72aed891907d613c0930279c61122789577188",
+      "documented_model": "stage643:model:curr:de:prefix:together:con",
+      "documented_first_component": "con-",
+      "parent_membership_id": "et11:membership:3273",
+      "parent_word": "Konkurrenz",
+      "source_line": 694354,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:afc76447196a3111144cb0b2bdf9050941dd701a93cfcbd01739af20917e2831",
+      "documented_model": "stage643:model:corp:de:native-compound:parade",
+      "documented_first_component": "Parade",
+      "parent_membership_id": null,
+      "parent_word": "Körper",
+      "source_line": 597013,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:dd0483cb9d5a22285d97208864535273bebc7f07c00dee5123c9479d3c0c7dea",
+      "documented_model": "stage643:model:mov:de:latin-pivot:mobilis",
+      "documented_first_component": "mobilis_adjective_from_movere",
+      "parent_membership_id": "et11:membership:764",
+      "parent_word": "Automobil",
+      "source_line": 573706,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:ef75ac480aa06d0e3f32cb75543eeed6aa885260fb1b6a0620d161cf547ddbd4",
+      "documented_model": "stage643:model:sec:de:prefix:direction:in",
+      "documented_first_component": "in-",
+      "parent_membership_id": "et11:membership:10413",
+      "parent_word": "Insekt",
+      "source_line": 5743,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:f2dd2e3fd4eea0473c4939a3d460cefb97b2f7e1df42ab18ad4656988dfd47b5",
+      "documented_model": "stage643:model:curr:de:latin-pivot:cursus",
+      "documented_first_component": "cursus_deverbal_action_noun",
+      "parent_membership_id": "et11:membership:3268",
+      "parent_word": "Kurs",
+      "source_line": 474876,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    },
+    {
+      "id": "s642:membership:faa1ea494f92b635d0d7c0616cf2cb6d5a40bd2b10915f63cbdfba487dd02bb2",
+      "documented_model": "stage643:model:fac:de:prefix:out:ex",
+      "documented_first_component": "ex-",
+      "parent_membership_id": "et11:membership:1220",
+      "parent_word": "effektiv",
+      "source_line": 530614,
+      "source_sense_slot": 0,
+      "frequency_F": null,
+      "for_streams": [
+        5,
+        6
+      ],
+      "production": false
+    }
+  ]
+}
