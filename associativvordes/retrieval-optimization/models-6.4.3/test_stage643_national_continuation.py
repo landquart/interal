@@ -130,6 +130,12 @@ class NationalContinuation(unittest.TestCase):
                 f"stage643:model:{row['family'].split(':')[-1]}:{row['language']}:"))
             self.assertIsNone(row['frequency_F'])
             self.assertIs(row['production'], False)
+        textus = [row for row in resolved.values() if row['parent_formation_bridge']]
+        self.assertEqual(len(textus), 36)
+        for row in textus:
+            self.assertEqual(row['family'], 'et11:family:tex')
+            self.assertEqual(row['parent_formation_bridge']['model'], row['documented_model'])
+            self.assertEqual(row['parent_formation_bridge']['earlier_formation'][:2], ['texere', 'textus'])
         competition = set()
         for model in datasets['competitor-handoff']:
             self.assertEqual(model['for_streams'], [5, 6])

@@ -8,6 +8,7 @@ import gzip
 import json
 import re
 
+from load_stage643_reviewed_model_batches import EXCLUSIONS
 from select_stage643_observed_representatives import ALLOWED, read as read_locked_jsonl
 
 PINS = {
@@ -16,6 +17,8 @@ PINS = {
     'stage642-intake-followup-evidence.jsonl.gz': '06c441af8028441bd7b33b0d3af34d4bc947632ded5971ef69116f56f7f09f0b',
     'stage642-intake-followup-memberships.jsonl.gz': '5579297c5e319a237c3ebfd13753c41c18c0397816bb3894c708b16fdc197320',
 }
+GERMAN_BASE_SOURCE = 'stage642-intake-de-original-articles.jsonl.gz'
+GERMAN_BASE_PIN = 'c4ef05bed0a779833a74cd67004f3cc5b7e38ee1dca186f2a3592cd102a1cc82'
 DIRECT_REVIEW = {
     'retained_national_base_explicit_native_formation',
     'editorially reviewed native derivation/compound, exact retained national correspondence and reading-specific attestation',
@@ -53,7 +56,26 @@ def same_reading(row, saved, document):
             and all(row[k] == document[k] for k in ('family', 'language', 'word')))
 
 
-def formation(row, saved, document, parent_models, components):
+def textus_base_bridge(original, proof, german_text):
+    if original['family_id'] != 'et11:family:tex':
+        return None
+    if (original['id'], original['word'], original['language']) == ('et11:membership:11999', 'Text', 'de'):
+        if original['gloss'] not in german_text['article']['senses'][0]['glosses']:
+            raise ValueError('German Text base reading differs')
+        return {'model': 'stage643:model:tex:de:latin-pivot:textus',
+                'earlier_formation': ['texere', 'textus', 'Text'],
+                'source_locus': ['de', german_text['archive_sha256'], german_text['line'], german_text['raw_sha256'], 0],
+                'etymology': german_text['article']['etymology_texts']}
+    if (original['id'], original['word'], original['language']) == ('et11:membership:12038', 'текст', 'ru'):
+        etymology = proof['etymology_texts']
+        if any('От сущ. текст, далее из лат. textus' in line and 'texere' in line for line in etymology):
+            return {'model': 'stage643:model:tex:ru:latin-pivot:textus',
+                    'earlier_formation': ['texere', 'textus', 'текст'],
+                    'source_locus': proof['source_locus'], 'etymology': etymology}
+    return None
+
+
+def formation(row, saved, document, parent_models, components, models_by_key, german_text):
     if not same_reading(row, saved, document):
         return None, 'source_identity_unaligned'
 
@@ -80,10 +102,16 @@ def formation(row, saved, document, parent_models, components):
             or original['family_id'] != row['family'] or original['language'] != row['language']
             or original['split'] != 'development' or original['source_status'] != 'confirmed'):
         return None, 'parent_identity_unaligned'
-    if original['role'] == 'base' or original['effective_state'] != 'derivative_working_only':
-        return None, 'national_base_requires_first_formative_analysis'
-
-    models = parent_models.get(parent_id, [])
+    bridge = None
+    if original['role'] == 'base':
+        bridge = textus_base_bridge(original, proof, german_text)
+        if not bridge or bridge['model'] not in models_by_key:
+            return None, 'national_base_requires_first_formative_analysis'
+        models = [models_by_key[bridge['model']]]
+    elif original['effective_state'] == 'derivative_working_only':
+        models = parent_models.get(parent_id, [])
+    else:
+        return None, 'parent_identity_unaligned'
     if len(models) != 1:
         return None, 'parent_first_formation_requires_review'
     model, = models
@@ -100,6 +128,7 @@ def formation(row, saved, document, parent_models, components):
         'parent_lexeme_id': original['lexeme_id'], 'parent_sense_id':original['sense_id'],
         'parent_word': original['word'], 'parent_archive_source': original['locator'],
         'parent_archive_evidence_ids': original['evidence_ids'],
+        'parent_formation_bridge': bridge,
         'documented_model': model['model'], 'documented_first_component': component,
         'for_streams': [5, 6], 'frequency_F': None, 'production': False,
     }, None
@@ -155,12 +184,26 @@ def reconcile(input_dir, replay_dir, output_dir):
     original_pin = old_registry_receipt['source_digests']['reviewed']
     original_bindings = read_locked_jsonl(work, 'integrated-reviewed-bindings', original_pin)
     models_by_key = {model['model']: model for model in registry}
+    current_keys = defaultdict(set)
+    for model in registry:
+        for uid in model.get('archived_scopes_retained', ()):
+            current_keys[uid].add(model['model'])
+    blocker_path = replay_dir/'archived-group-blockers.jsonl.gz'
+    blocker_bytes = gzip.decompress(blocker_path.read_bytes())
+    if sha256(blocker_bytes).hexdigest() != receipt['replay_after']['archived-group-blockers_sha256']:
+        raise ValueError('Replayed national archive blocker hash differs')
+    open_scopes = {uid for group in jsonl(blocker_bytes)
+                   for uid in group['scopes_awaiting_current_formative_proof']}
+    exclusions = {(row['language'], row['word'].casefold()) for name in EXCLUSIONS
+                  for row in jsonl(gzip.decompress((work/name).read_bytes()))}
     prior_components = defaultdict(set)
     for row in original_bindings:
         key = row.get('documented_model')
         model = models_by_key.get(key)
         uid = row['scope']
-        if (model and uid in model.get('archived_scopes_retained', [])
+        if (model and uid not in open_scopes
+                and not (current_keys[uid] - {key})
+                and (row['language'], row['word'].casefold()) not in exclusions
                 and row['authority'] in ALLOWED and row['role'] != 'base'
                 and not row.get('owner_derivative_rank_exclusion') and row.get('documented_first_component')):
             if model not in parent_models[uid]:
@@ -170,6 +213,11 @@ def reconcile(input_dir, replay_dir, output_dir):
     components = source_components(work, registry, known)
     for key, labels in prior_components.items():
         components[key].update(labels)
+    german_article_rows = read_pinned(input_dir/GERMAN_BASE_SOURCE, GERMAN_BASE_PIN)
+    german_text, = [a for a in german_article_rows
+                    if a['edition'] == 'de' and a['line'] == 2198
+                    and a['article']['word'] == 'Text'
+                    and 'lateinisch textus' in a['article']['etymology_texts'][0]]
     editorial = {}
     saved_rows = {}
     for name, pin in sorted(PINS.items()):
@@ -184,7 +232,7 @@ def reconcile(input_dir, replay_dir, output_dir):
         docs = [editorial[i] for i in row['evidence_ids'] if i in editorial]
         saved = saved_rows.get(row['id'])
         if saved and len(docs) == 1:
-            assignment, reason = formation(row, saved, docs[0], parent_models, components)
+            assignment, reason = formation(row, saved, docs[0], parent_models, components, models_by_key, german_text)
         else:
             assignment, reason = None, 'exact_saved_formation_proof_unavailable'
         if assignment:
@@ -221,7 +269,7 @@ def reconcile(input_dir, replay_dir, output_dir):
         'prior_models_with_new_competitors':len(by_model),
         'distinct_model_lexeme_pairs':sum(len(lexemes) for lexemes in by_model.values()),
         'models_with_an_existing_working_representative':sum(bool(q['existing_working_representative']) for q in holds),
-        'source_inputs':PINS,'prior_exact_bindings_sha256':original_pin,'outputs':outputs,
+        'source_inputs':{**PINS, GERMAN_BASE_SOURCE: GERMAN_BASE_PIN},'prior_exact_bindings_sha256':original_pin,'outputs':outputs,
         'membership_changed':False,'frequency_changed':False,'production_changed':False,
         'global_representative_certified':False,
     }

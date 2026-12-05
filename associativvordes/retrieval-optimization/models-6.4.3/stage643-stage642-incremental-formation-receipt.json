@@ -1,52 +1,53 @@
 {
   "archive_replay_sha256": "181ea7058ed341c783dd658f555380816f8bc8fb31a041ddb556d611b0ab2c83",
-  "distinct_model_lexeme_pairs": 320,
+  "distinct_model_lexeme_pairs": 359,
   "frequency_changed": false,
   "global_representative_certified": false,
   "intake_count": 771,
   "membership_changed": false,
-  "model_bindings": 383,
+  "model_bindings": 432,
   "models_with_an_existing_working_representative": 18,
   "outputs": {
     "competitor-handoff": {
-      "count": 127,
-      "sha256": "15052f589d5d4025682f712f5b629fd1f486a45063ec4799604823f56c719175",
-      "uncompressed_sha256": "580705693046bedb283dae2a3291051f39e846009bbfe79620492ac7b9a2b5ba"
+      "count": 137,
+      "sha256": "c94231bd550c71a7418d86a74d293daacad6e1a22f17c107470de43f391114b8",
+      "uncompressed_sha256": "c95be672a974d5943f078d109b8503e6e75c11e683a6e950a334aca0733cab71"
     },
     "models": {
-      "count": 383,
-      "sha256": "d73fcd5aab9692bd54bd2c7f4f7886a23a9fcffb0e85fc149aca31f56c5913e5",
-      "uncompressed_sha256": "b92b5c172a89f78d82cb2f01a48a97790faa0e9667cba513a6c3ad7c4f6b5a64"
+      "count": 432,
+      "sha256": "34e1029f86482888566cd1055642a09c090521560ea3eae4987ef50761d0f73e",
+      "uncompressed_sha256": "0c7d3d9856b681c29e804539650a0d1110b10cbf0d3d8b2e87265b885fda0651"
     },
     "remaining": {
-      "count": 388,
-      "sha256": "71013ff7e230f6baafec543f9c78e28b6c604e303088075f09f358153902cfe7",
-      "uncompressed_sha256": "e876228ad5af4d365a90977f753c61b880c2d41e7c557d83577354c689e399a6"
+      "count": 339,
+      "sha256": "694fd9cba22697dce0adee70cc1435f34bd753b9fadc502d972b1fddf6674fa5",
+      "uncompressed_sha256": "01f6ef7675927ca28283be0ae38ab0b2fdf58fbb40f717a0eba6b6ec23ca60b1"
     }
   },
   "prior_exact_bindings_sha256": "a16011a066f5888ec24409331ff28a76c371d106a2f3f4e06a247408d8280ff0",
-  "prior_models_with_new_competitors": 127,
+  "prior_models_with_new_competitors": 137,
   "production_changed": false,
   "remaining_by_language": {
-    "de": 255,
+    "de": 212,
     "en": 60,
-    "ru": 73
+    "ru": 67
   },
   "remaining_by_reason": {
     "exact_saved_formation_proof_unavailable": 276,
     "formation_order_or_direction_requires_review": 14,
-    "national_base_requires_first_formative_analysis": 76,
-    "parent_first_formation_requires_review": 18,
+    "national_base_requires_first_formative_analysis": 40,
+    "parent_first_formation_requires_review": 5,
     "parent_formative_not_unique": 4
   },
   "resolved_by_language": {
-    "de": 315,
-    "ru": 68
+    "de": 358,
+    "ru": 74
   },
   "schema": "stage643-stage642-incremental-formation/1",
   "source_inputs": {
     "stage642-intake-additional-evidence.jsonl.gz": "34e677053ca115383111e27ea874149a482a6dbeac2f545be64352477c06a11e",
     "stage642-intake-additional-memberships.jsonl.gz": "0618f07bd82aa28fee5d42606443580119ef8ff007b38781d38c4ea1a1b293ad",
+    "stage642-intake-de-original-articles.jsonl.gz": "c4ef05bed0a779833a74cd67004f3cc5b7e38ee1dca186f2a3592cd102a1cc82",
     "stage642-intake-followup-evidence.jsonl.gz": "06c441af8028441bd7b33b0d3af34d4bc947632ded5971ef69116f56f7f09f0b",
     "stage642-intake-followup-memberships.jsonl.gz": "5579297c5e319a237c3ebfd13753c41c18c0397816bb3894c708b16fdc197320"
   }
