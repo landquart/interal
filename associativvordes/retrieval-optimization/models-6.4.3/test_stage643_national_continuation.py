@@ -136,6 +136,13 @@ class NationalContinuation(unittest.TestCase):
             self.assertEqual(row['family'], 'et11:family:tex')
             self.assertEqual(row['parent_formation_bridge']['model'], row['documented_model'])
             self.assertEqual(row['parent_formation_bridge']['earlier_formation'][:2], ['texere', 'textus'])
+        archived_compounds = [row for row in resolved.values() if 'evidence_reference' in row]
+        self.assertEqual(len(archived_compounds), 35)
+        for row in archived_compounds:
+            self.assertEqual(row['method'], 'native_compound')
+            self.assertEqual(row['pos'], 'noun')
+            self.assertIsInstance(row['component_template_slot'], int)
+            self.assertEqual(len(row['evidence_reference']['row_sha256']), 64)
         competition = set()
         for model in datasets['competitor-handoff']:
             self.assertEqual(model['for_streams'], [5, 6])

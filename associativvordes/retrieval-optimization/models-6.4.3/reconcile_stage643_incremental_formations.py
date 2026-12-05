@@ -7,6 +7,7 @@ import base64
 import gzip
 import json
 import re
+import sqlite3
 
 from load_stage643_reviewed_model_batches import EXCLUSIONS
 from select_stage643_observed_representatives import ALLOWED, read as read_locked_jsonl
@@ -17,6 +18,11 @@ PINS = {
     'stage642-intake-followup-evidence.jsonl.gz': '06c441af8028441bd7b33b0d3af34d4bc947632ded5971ef69116f56f7f09f0b',
     'stage642-intake-followup-memberships.jsonl.gz': '5579297c5e319a237c3ebfd13753c41c18c0397816bb3894c708b16fdc197320',
 }
+LEGACY_EVIDENCE_SOURCE = 'stage642-archive-legacy-evidence.jsonl.gz'
+LEGACY_EVIDENCE_PIN = '7cd12c51e25953bfe64e16e457d020996ba514d3fbdbccc5697e75e0fa1f47c0'
+LEGACY_HANDOFF_SOURCE = 'stage642-full.jsonl.gz'
+LEGACY_HANDOFF_PIN = '4ed42b5eafa747f7a768cf44cd33d34f507bb4e611102ba4b0b2d53f527682b2'
+BASE_SHA256 = 'dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1'
 GERMAN_BASE_SOURCE = 'stage642-intake-de-original-articles.jsonl.gz'
 GERMAN_BASE_PIN = 'c4ef05bed0a779833a74cd67004f3cc5b7e38ee1dca186f2a3592cd102a1cc82'
 DIRECT_REVIEW = {
@@ -134,6 +140,43 @@ def formation(row, saved, document, parent_models, components, models_by_key, ge
     }, None
 
 
+
+def legacy_parent_route(row, saved, document, archive):
+    if (document['kind'] != 'native' or document['original_status'] not in {
+            'confirmed_documentary', 'confirmed_documentary_current_correspondence'}
+            or document.get('locus') not in row['source_loci']):
+        return None
+    record = document['record']
+    query = row['family'].replace(':family:', ':element:')
+    if record.get('query', record.get('source_query')) != query:
+        return None
+    reading = record.get('source_reading', {})
+    glosses = reading.get('glosses', [saved['gloss']])
+    if saved['gloss'] not in glosses:
+        return None
+    if ('archive_anchor' not in record or row['pos'] != 'noun' or not record.get('explicit_component')
+            or reading.get('template_slot') is None or not record.get('documentary_alignment')):
+        return None
+    anchor = record['archive_anchor']
+    archived_identity = {'lexeme_id':anchor['lexeme'],'sense_id':anchor['sense'],'gloss':anchor['archive_gloss']}
+    parent_id = 'et11:membership:' + anchor['archive_id']
+    base = record['explicit_component']
+    construction = f'Documented component {base!r}, template slot {reading["template_slot"]}'
+    found = archive.execute('select payload from archival_diagnostic where id=? and split=?',
+                            (parent_id,'development')).fetchone()
+    if not found or document['locus'][1:4] != [reading.get('archive_sha256'),reading.get('line'),reading.get('raw_sha256')]:
+        return None
+    parent = json.loads(found[0])
+    if parent['word'] != base or any(parent[k] != value for k,value in archived_identity.items()):
+        return None
+    return {**document,'record':{
+        'review_rule':'retained_national_base_explicit_native_formation',
+        'candidate_route':{'method':'native_compound','construction':construction,'anchor':[row['language'],base],
+                           'language':row['language'],'word':row['word'],'pos':row['pos']},
+        'prior_confirmed_specific_correspondence':{**parent,'payload':found[0]},
+        'source_locus':document['locus'],'glosses':glosses,'etymology_texts':[construction],
+    }}
+
 def source_components(work, registry, known):
     components = defaultdict(set)
     for model in registry:
@@ -160,7 +203,16 @@ def source_components(work, registry, known):
     return components
 
 
-def reconcile(input_dir, replay_dir, output_dir):
+def reconcile(input_dir, replay_dir, output_dir, archive_path):
+    with archive_path.open('rb') as archive_file:
+        from hashlib import file_digest
+        if file_digest(archive_file, 'sha256').hexdigest() != BASE_SHA256:
+            raise ValueError('Original SQLite archive hash differs')
+    with sqlite3.connect(archive_path.resolve().as_uri()+'?mode=ro', uri=True) as archive:
+        return reconcile_with_archive(input_dir, replay_dir, output_dir, archive)
+
+
+def reconcile_with_archive(input_dir, replay_dir, output_dir, archive):
     work = Path(__file__).parent
     receipt = json.loads((work/'stage643-national-round18-integrated-receipt.json').read_bytes())
     intake_name = 'stage642-incremental-intake'
@@ -227,6 +279,8 @@ def reconcile(input_dir, replay_dir, output_dir):
                 raise ValueError(f'Conflicting source records for {row["id"]}')
             destination[row['id']] = row
 
+    legacy = {row['id']:row for row in read_pinned(input_dir/LEGACY_EVIDENCE_SOURCE, LEGACY_EVIDENCE_PIN)}
+    legacy_saved = {row['id']:row for row in read_pinned(input_dir/LEGACY_HANDOFF_SOURCE, LEGACY_HANDOFF_PIN)}
     resolved, remaining = [], []
     for row in intake:
         docs = [editorial[i] for i in row['evidence_ids'] if i in editorial]
@@ -235,6 +289,17 @@ def reconcile(input_dir, replay_dir, output_dir):
             assignment, reason = formation(row, saved, docs[0], parent_models, components, models_by_key, german_text)
         else:
             assignment, reason = None, 'exact_saved_formation_proof_unavailable'
+        if not assignment:
+            legacy_docs = [legacy[i] for i in row['evidence_ids'] if i in legacy]
+            saved_legacy = legacy_saved.get(row['id'])
+            if saved_legacy and len(legacy_docs) == 1:
+                adapted = legacy_parent_route(row, saved_legacy, legacy_docs[0], archive)
+                if adapted:
+                    assignment, reason = formation(
+                        row, saved_legacy, adapted, parent_models, components, models_by_key, german_text)
+                    if assignment:
+                        assignment['evidence_reference'] = legacy_docs[0]['ref']
+                        assignment['component_template_slot'] = legacy_docs[0]['record']['source_reading']['template_slot']
         if assignment:
             resolved.append(assignment)
         else:
@@ -269,7 +334,9 @@ def reconcile(input_dir, replay_dir, output_dir):
         'prior_models_with_new_competitors':len(by_model),
         'distinct_model_lexeme_pairs':sum(len(lexemes) for lexemes in by_model.values()),
         'models_with_an_existing_working_representative':sum(bool(q['existing_working_representative']) for q in holds),
-        'source_inputs':{**PINS, GERMAN_BASE_SOURCE: GERMAN_BASE_PIN},'prior_exact_bindings_sha256':original_pin,'outputs':outputs,
+        'source_inputs':{**PINS, GERMAN_BASE_SOURCE: GERMAN_BASE_PIN,
+                         LEGACY_EVIDENCE_SOURCE: LEGACY_EVIDENCE_PIN, LEGACY_HANDOFF_SOURCE: LEGACY_HANDOFF_PIN},
+        'archival_sqlite_sha256':BASE_SHA256,'prior_exact_bindings_sha256':original_pin,'outputs':outputs,
         'membership_changed':False,'frequency_changed':False,'production_changed':False,
         'global_representative_certified':False,
     }
@@ -282,5 +349,6 @@ if __name__ == '__main__':
     parser.add_argument('source_packets',type=Path)
     parser.add_argument('national_replay',type=Path)
     parser.add_argument('output',type=Path)
+    parser.add_argument('archive',type=Path)
     args = parser.parse_args()
-    print(json.dumps(reconcile(args.source_packets,args.national_replay,args.output), sort_keys=True))
+    print(json.dumps(reconcile(args.source_packets,args.national_replay,args.output,args.archive), sort_keys=True))
