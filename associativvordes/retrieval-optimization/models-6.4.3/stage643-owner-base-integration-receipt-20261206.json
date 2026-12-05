@@ -1,0 +1,81 @@
+{
+  "schema": "stage643-owner-base-integration-receipt/1",
+  "source_commit": "1744f101de8abf35531c5a06627e0e2a5fe1e75d",
+  "baseline_replay_commit": "7c5328626f8b04498b117f6a3fa0627bda3fa9d9",
+  "owner_base_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+  "stage642_identity_payload_sha256": "4558e6aa6dd0ef38a0a0fe793eb49eb460861eed3a705ede3b659de20a5a3a2a",
+  "baseline_registry_sha256": "c15674cb3a169cf35a1460e127adbd0ea8a2b9c857eae8829128beafd227797d",
+  "baseline_blockers_sha256": "f715546477b4da5755ef8658302bd0be209746b17255bfcf0f495fb758d4dcbe",
+  "repair": {
+    "packet": "stage643-national-round23-exact-source-delta.json",
+    "packet_sha256": "f0423598504495951951faddc047d78c26b51779742087cc7aa44c49ab9651ff",
+    "old_id": "s642:membership:f6ef63b51bbc683dd118d53f5f73d4f779224be3c94a6ec71a093f4",
+    "new_id": "s642:membership:f6ef63b51bbc683dd118d53f5ef2bf36f5f73d4f779224be3c94a6ec71a093f4",
+    "word": "traditionell",
+    "source_line": 50402,
+    "source_sense_slot": 0,
+    "original_packet_preserved": true
+  },
+  "local_replay": {
+    "archive_handoff": 1016,
+    "supplemental_new": 798,
+    "supersessions": 2,
+    "national_links": 1816,
+    "national_pairs": 1723,
+    "national_models": 910,
+    "language_pairs": {
+      "de": 848,
+      "en": 482,
+      "ru": 393
+    },
+    "baseline_eligible_scopes": 5037,
+    "overlay_eligible_scopes": 5835,
+    "models": 3029,
+    "models_with_active_candidates": 3028,
+    "working_representatives": 527,
+    "conditional_representatives": 1205,
+    "representatives_withdrawn": 23,
+    "representatives_added": 2,
+    "affected_models": 320,
+    "typed_frequency_scopes": 1335,
+    "archive_groups": 4362,
+    "remaining_national_disputed": 15,
+    "remaining_national_protected": 21,
+    "intake_without_active_binding": 1254,
+    "intake_without_active_binding_by_language": {
+      "de": 1,
+      "en": 7,
+      "es": 1109,
+      "fr": 63,
+      "it": 73,
+      "ru": 1
+    },
+    "global_certified": 0,
+    "base_integrity": "ok",
+    "overlay_integrity": "ok",
+    "foreign_key_violations": 0,
+    "byte_identical_outputs": 8,
+    "local_targeted_tests_passed": 240,
+    "owner_tests_passed": 5
+  },
+  "output_sha256": {
+    "archive-group-overlay.jsonl.gz": "db68afe1e43e8f12045a58667ca89a085214eb65cdef65c9e9ef62d7273d498f",
+    "canonical-national-overlay.sqlite": "29f3b5e4d67fee59974bf97d798b247809243d74e06648293c3ca43ab5a1a8d8",
+    "changed-working-representatives.jsonl.gz": "cc356db7fb169e3c8bdf3363694a414ac4dcb0c567b9e967d3506b76e4fbf2f2",
+    "evidence-history.jsonl.gz": "42cf97fefc808c68bbf7d7938c3af104f6c456ae88238d5c00eda86d50341454",
+    "intake-model-residual.jsonl.gz": "f8ae38433abf4ac5b9e8cd97a0f3d4e980a4e72282d8b8f502ca80a2d631e102",
+    "model-competitors.jsonl.gz": "0e43a0447d4c3a18ba73e3361d57b1942c30fa0e61c506fb40563ff0808000b3",
+    "national-binding-evidence.jsonl.gz": "be4e0aec70a4b8002aa30e85c027b56af5667f3147a0c05f102a09de6c0803e7",
+    "national-residual.jsonl.gz": "6c658c55037c031c4698c44635a43bfeb672866b72580df437e0e404a49f3f0c"
+  },
+  "local_script_sha256": "b506419f7c64f9ec1ee0aac48d55ecdcdea46f534796ea5496131af2db2247e0",
+  "limitations": [
+    "Owner-applied SQLite and published identity manifest replayed locally, not the full canonical 6.4.2 DB.",
+    "Raw frequency sources and worldwide candidate horizon not exhausted.",
+    "Group blocker update is an additive partial projection.",
+    "The 15 disputed records and 21 protected records remain unchanged.",
+    "Local output files and full local replay script are distributed as a separate user artifact, not committed to this repository."
+  ],
+  "production_changed": false,
+  "stage643_complete": false
+}
