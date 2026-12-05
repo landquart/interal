@@ -4,7 +4,7 @@ from pathlib import Path
 from load_stage643_reviewed_model_batches import APPROVED
 W=Path(__file__).parent
 H=lambda x:hashlib.sha256(x).hexdigest()
-PINS={1:('68e0ac84f8f7a3fcc50038bf48bca529b29808a7616edd2377676d6e0aa6678b',62),2:('051c64557d8d508509ad8e221c6064a8e86f2f7b60ecfd1960b0913f313d1bea',189),3:('93dff061241359a01ffad53ad6ea96b199e26aba9c55171b81bc9294e887118b',67),4:('afbac37457db432af556c74e8de5048047043c62797deb701c477fd25c434dd9',84),5:('8a862f38f5e5755cc0a01b4a110e4b264f0549484aee76a9f332573ebb0ff98f',24),6:('38f98b449bddb7d2eb8f3fbb87b4c3dd611b3ae8d82a78b708ab5f10859cab0c',28),7:('ad88a10eab7a2d566c229c7cea244f9d302e6921ef9151c80b0e6487b4ed53ab',11),8:('58fdc95a61407b5e864913b0c8d3a0c2b1ebcbfed4c803177af99d42d732473e',33),9:('e5529dc62104d1e355bb58885a40ad372de63ef15c914d265c79e84a4fb01015',16)}
+PINS={1:('68e0ac84f8f7a3fcc50038bf48bca529b29808a7616edd2377676d6e0aa6678b',62),2:('051c64557d8d508509ad8e221c6064a8e86f2f7b60ecfd1960b0913f313d1bea',189),3:('93dff061241359a01ffad53ad6ea96b199e26aba9c55171b81bc9294e887118b',67),4:('afbac37457db432af556c74e8de5048047043c62797deb701c477fd25c434dd9',84),5:('8a862f38f5e5755cc0a01b4a110e4b264f0549484aee76a9f332573ebb0ff98f',24),6:('38f98b449bddb7d2eb8f3fbb87b4c3dd611b3ae8d82a78b708ab5f10859cab0c',28),7:('ad88a10eab7a2d566c229c7cea244f9d302e6921ef9151c80b0e6487b4ed53ab',11),8:('58fdc95a61407b5e864913b0c8d3a0c2b1ebcbfed4c803177af99d42d732473e',33),9:('e5529dc62104d1e355bb58885a40ad372de63ef15c914d265c79e84a4fb01015',16),10:('0b7a693c444f14da9166ad21ecfcf3e5f6fb89abe1eeed0c8b3e9d5583ce0bfb',22)}
 def read(n):
     raw=gzip.decompress(base64.b64decode((W/f'stage643-national-ende-ru-round{n}-models.json.gz.b64.txt').read_text()))
     return raw,json.loads(raw)
@@ -23,7 +23,7 @@ class NationalContinuation(unittest.TestCase):
             self.assertEqual(ids,APPROVED[pin])
             self.assertFalse(ids&(used|prior))
             used.update(ids)
-        self.assertEqual(len(used),514)
+        self.assertEqual(len(used),536)
     def test_original_residual_partition(self):
         rows=list(map(json.loads,gzip.open(W/'stage643-national-ende-ru-remaining-model-scopes.jsonl.gz','rt')))
         ids={r['scope']:r for r in rows}
@@ -39,7 +39,7 @@ class NationalContinuation(unittest.TestCase):
                 for k in ('gloss','role','old_model'):
                     if k in q:self.assertEqual(r[k],q[k])
                 used.add(r['scope'])
-        self.assertEqual(len(set(ids)-used),565)
+        self.assertEqual(len(set(ids)-used),543)
     def test_guards(self):
         ex=set()
         for name in ('owner-exact-model-decisions-20261203-exclusions.jsonl.gz','owner-exact-model-decisions-20261203-derivative-rank-exclusions.jsonl.gz'):
