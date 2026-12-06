@@ -18,14 +18,37 @@ PINS={'approved': '2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49
  'matched_bags': 'b462b93d597c59081ded60dd8a7c7e19b683b2234fd23acaa795b2b7a6d19c39'}
 BASELINE='185d69932568baba02d7d309e8da0b41cda5cbab84337d8d367a40ae8ed56483'
 PACK_REFERENCE='0f5e978693e3d4e02264b0645f70f0a5dc5f17c77ac60b57d9d994a68405c742'
+REVIEWED = {
+    'b213446803422b2f9843c443aa0b5e54a0744e02b83e68d7de0bdac009cd0e7f': (LABELS,PINS,BASELINE,PACK_REFERENCE),
+    'ebb0e39c35425dc9314c20ad09668b8a7409a2011bd4bb00fb8b7446b20b4483': ({'allocation': (6129, 1, 'SUBST'),
+  'alteration': (1715, 1, 'SUBST'),
+  'context': (11990, 4, 'SUBST'),
+  'dormant': (3869, 1, 'ADJ'),
+  'error': (3931, 3, 'SUBST'),
+  'grateful': (5187, 1, 'ADJ'),
+  'interval': (343, 14, 'SUBST'),
+  'manner': (17, 1, 'SUBST'),
+  'promote': (740, 2, 'VERB'),
+  'salad': (10123, 4, 'SUBST')},
+ {'approved': '2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f',
+  'bnc-clean2.num': '5d6e12ca8cb5c298cc2c9fcb20348a3b626b65c3e7f20f5b45d2fb74a40de28e',
+  'bnc-doc.num.xz': 'c1d7352198fdd0fb319b18218ba2796ed57605d2b6142d98a0301d74e6af3040',
+  'document_identity': '6b0cf2a6abbe1f290037483959159a145b8b9272fc4c33d43c8d1969249d4af0',
+  'edition.zip': '5e803cc76ac2cf89260688ec93f60c6a0389ea08a5aea427057acad0c30901f5',
+  'en_lookup.gz': '8b5c845960584fdf72291e4f70f0a5e4401568492f4e090c013eec00d67bda05',
+  'matched_bags': 'b462b93d597c59081ded60dd8a7c7e19b683b2234fd23acaa795b2b7a6d19c39'},
+ 'c827c7efcccaeca749ecbe950286d675c8be111c59a6ae295c046a9b53d4a8a5',
+ 'c827c7efcccaeca749ecbe950286d675c8be111c59a6ae295c046a9b53d4a8a5')
+}
 def apply(p):
+    labels, pins, baseline, reference = REVIEWED[p.delta_sha]
     if digest(p.delta)!=p.delta_sha: raise ValueError("reviewed packet changed")
-    if digest(p.index)!=BASELINE: raise ValueError("model/frequency baseline changed")
+    if digest(p.index)!=baseline: raise ValueError("model/frequency baseline changed")
     x=json.loads(gzip.decompress(p.delta.read_bytes()))
-    assert x["schema"]=="stage643-bnc-linked-doc-lexical-floors-round-before-lookup/1" and x["pins"]==PINS
-    assert x["reference_index"]==PACK_REFERENCE
+    assert x["schema"]=="stage643-bnc-linked-doc-lexical-floors-round-before-lookup/1" and x["pins"]==pins
+    assert x["reference_index"]==reference
     assert x["source_metrics"]=={'complete_approved_spelling_rows': 79804, 'round_after_lookup_exact': 65509, 'round_each_raw_contributor_exact': 69166}
-    assert {q["word"] for q in x["rows"]}==set(LABELS) and len(x["rows"])==len(LABELS)
+    assert {q["word"] for q in x["rows"]}==set(labels) and len(x["rows"])==len(labels)
     if p.out.exists(): raise FileExistsError(p.out)
     old=dbread(p.index)
     sources={i:json.loads(d)["lock"] for i,d in old.execute("select id,payload from ipm_source where language='en'")}
@@ -36,7 +59,7 @@ def apply(p):
         c=sqlite3.connect(scratch); old.backup(c); c.execute("pragma foreign_keys=on")
         with c:
             for r in x["rows"]:
-                w=r["word"]; n,count,pos=LABELS[w]; i=f"et11:lexeme:{n}"; m=f"et11:membership:{n}"; s=f"et11:sense:{n}"
+                w=r["word"]; n,count,pos=labels[w]; i=f"et11:lexeme:{n}"; m=f"et11:membership:{n}"; s=f"et11:sense:{n}"
                 assert (r["lexeme"],r["membership_scope"],r["sense_locator"])==(i,m,s)
                 assert (r["language"],r["source"],r["source_sha256"],r["source_pos"])==("en",SRC,LOCK,pos)
                 assert r["document_ledger_sha256"]=="c1d7352198fdd0fb319b18218ba2796ed57605d2b6142d98a0301d74e6af3040"

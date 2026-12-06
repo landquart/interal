@@ -51,3 +51,15 @@ class ExactFrequencyIncrement(unittest.TestCase):
         self.assertEqual(sum(r['strict_lower_bound_typed_count'] for r in packet['rows']),26)
         self.assertEqual(len({x[0] for r in packet['rows'] for x in r['frozen_xml_offsets']}),13)
         self.assertEqual(packet['pins']['edition.zip'],'5e803cc76ac2cf89260688ec93f60c6a0389ea08a5aea427057acad0c30901f5')
+
+    def test_second_en_batch_preserves_unknown_global_gates(self):
+        r=json.loads((PACK/'exact-bnc-ten-contextual-dual-replay.json').read_text())
+        self.assertEqual((r['new_source_points'],r['new_contextual_lower_bounds']),(0,10))
+        self.assertEqual(r['rank_after']['admitted_finite_winners'],1013)
+        p=json.loads((PACK/'source-search-planning/current-acceptance-after-bnc-ten.json').read_text())
+        self.assertEqual(r['output_sha256']['index.sqlite'],p['checkpoint_index_sha256'])
+        self.assertEqual(p['ranks']['full_scope_certified'],0)
+        self.assertFalse(p['stage_completed'])
+        self.assertEqual(p['frequency_rollup']['source_points'],2951)
+        self.assertEqual(p['frequency_rollup']['contextual_lower_bounds'],149)
+        self.assertEqual(p['top_five']['not_a_unique_top_five_even_within_finite_comparison'],302)

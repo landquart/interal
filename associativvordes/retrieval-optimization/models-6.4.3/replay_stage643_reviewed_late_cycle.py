@@ -25,6 +25,9 @@ FREQUENCY_WAVES = {
     '185d69932568baba02d7d309e8da0b41cda5cbab84337d8d367a40ae8ed56483':
         ('bnc-five-source-contextual', [('b213446803422b2f9843c443aa0b5e54a0744e02b83e68d7de0bdac009cd0e7f',
                                         'bnc-five-exact-original-context-floors.json.gz')]),
+    'c827c7efcccaeca749ecbe950286d675c8be111c59a6ae295c046a9b53d4a8a5':
+        ('bnc-ten-source-contextual', [('ebb0e39c35425dc9314c20ad09668b8a7409a2011bd4bb00fb8b7446b20b4483',
+                                       'bnc-ten-exact-original-context-floors.json.gz')]),
 }
 
 
@@ -72,7 +75,7 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
         while current in by_input:
             name,packets=by_input[current]
             lexical = current in FREQUENCY_WAVES
-            bnc=name=='bnc-five-source-contextual'
+            bnc=name in ('bnc-five-source-contextual','bnc-ten-source-contextual')
             if bnc and not bnc_originals:
                 blocked={'wave':name,'reason':'exact BNC original files required'}
                 break
