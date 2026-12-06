@@ -1,0 +1,17 @@
+{
+  "schema": "stage643-verified-provider-availability-check/1",
+  "checked_date_utc": "2026-12-06",
+  "required_primary_model": "Qwen/Qwen3-235B-A22B-FP8",
+  "documented_exact_weights": "https://huggingface.co/Qwen/Qwen3-235B-A22B-FP8",
+  "candidate_endpoints": [
+    {"provider":"Yandex AI Studio","status":"previously used exact deployment removed on 2026-09-30","source":"https://aistudio.yandex.ru/ru/docs/ai-studio/release-notes/deprecations"},
+    {"provider":"Alibaba Cloud Model Studio","status":"provider retirement notice for legacy aliases","source":"https://www.alibabacloud.com/en/notice/model_studio_notice_on_the_postponed_retirement_of_selected_legacy_models_7d0"},
+    {"provider":"OpenRouter","status":"provider page reports no service since 2026-11-08, public API returns no endpoints","source":"https://openrouter.ai/qwen/qwen3-235b-a22b/providers","direct_api":"https://openrouter.ai/api/v1/models/qwen/qwen3-235b-a22b/endpoints"},
+    {"provider":"Together AI","status":"official exact FP8 Throughput page says unavailable through the serverless API","source":"https://www.together.ai/models/qwen3-235b-a22b-fp8-tput"},
+    {"provider":"Novita","status":"legacy official tutorial mentions exact FP8 alias, no active exact listing was verified in current public catalogue; newer 2507 and VL variants not interchangeable","source":"https://blogs.novita.ai/qwen-3-api/","current_catalogue":"https://novita.ai/models?type=serverless"}
+  ],
+  "no_exact_public_executable_route_verified": true,
+  "candidate_weights_deployable_on_authorized_external_compute": "Possible in principle; no paid provisioning initiated.",
+  "paired_response_count_added": 0,
+  "methodology_or_model_substitution": false
+}

@@ -278,6 +278,31 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
             q=json.loads(gzip.decompress(raw))['proofs']
             self.assertEqual(sum(len(x['raw_typed_rows']) for x in q),255)
             self.assertTrue(all(not x['sense_IPM_certified'] for x in q))
+        if 'fr-mass-strict-and-display.jsonl.gz' in runner:
+            step=json.loads((CONTAINER/'fr-mass-strict-display-applied-receipt.json').read_text())
+            self.assertEqual(step['input_index_sha256'],last)
+            last=step['output_sha256']
+            raw=b''.join(p.read_bytes() for p in sorted(CONTAINER.glob('fr-mass-strict-and-display.jsonl.gz.part-*')))
+            self.assertEqual(step['delta_sha256'],hashlib.sha256(raw).hexdigest())
+            self.assertEqual(step['counts']['lexemes'],38)
+            self.assertEqual(step['counts']['new_lexical_source_points'],65)
+            self.assertEqual(sum(step[k] for k in ('membership_changes','model_binding_changes','protected_changes')),0)
+            q=list(map(json.loads,gzip.decompress(raw).splitlines()))
+            self.assertEqual(len({(x['lexeme'],x['source']) for x in q}),65)
+            self.assertFalse({'monocle','importer','récession','transaction'} & {x['word'] for x in q})
+            self.assertTrue(all(not x['sense_IPM_certified'] for x in q))
+        if 'itwac-replay175-contextual-floors.jsonl.gz' in runner:
+            step=json.loads((CONTAINER/'itwac-19-context-floors-applied-receipt.json').read_text())
+            self.assertEqual(step['input_sha256'],last)
+            last=step['output_sha256']
+            raw=(CONTAINER/'itwac-replay175-contextual-floors.jsonl.gz').read_bytes()
+            self.assertEqual(step['delta_sha256'],hashlib.sha256(raw).hexdigest())
+            self.assertEqual(step['counts']['lexemes'],19)
+            self.assertEqual(step['counts']['raised_F'],19)
+            self.assertEqual(sum(step['counts'][k] for k in ('IPM_points','membership_changes','model_binding_changes','protected_changes')),0)
+            q=list(map(json.loads,gzip.decompress(raw).splitlines()))
+            self.assertEqual(len({x['lexeme'] for x in q}),19)
+            self.assertTrue(all(not x['sense_IPM_certified'] and not x['lexical_IPM_point_certified'] for x in q))
         self.assertEqual(final['inputs']['index'],last)
         census=json.loads((CONTAINER/'integration-census-receipt.json').read_text())
         self.assertEqual(census['index_sha256'],last)
