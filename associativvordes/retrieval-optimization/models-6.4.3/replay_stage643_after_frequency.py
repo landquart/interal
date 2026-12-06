@@ -52,6 +52,9 @@ LATE_WAVES = {
     'es-reglaje-graphic': ('25ebdcfe857efc6ea0f2b2bd72432697b6a37407d4e0e4009b9fd43ec2b8aadb',
                          [('ff414a963d15004cdc9804740caa946f5b4965a560697bba9b476d52671df5ff',
                            'es-reglaje-two-graphic-few-verified.jsonl.gz')]),
+    'es-conversacion-thll': ('95135058cf40f795291324a4831475eacc433c0bbe5014831c2f0c196fbe0562',
+                            [('822cbf02e487cd62f2dc1a1ee90bff7a0638a65709df9fb4f875030c114d23fc',
+                              'es-conversacion-12533-thll-verified.jsonl.gz')]),
 }
 
 

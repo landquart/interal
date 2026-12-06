@@ -205,6 +205,26 @@ class ExactFrequencyIncrement(unittest.TestCase):
         self.assertEqual(receipt['rank_before'], previous_receipt['rank_after'])
         self.assertEqual(receipt['rank_before'], receipt['rank_after'])
 
+    def test_conversacion_social_derivation_closes_only_its_exact_archival_scope(self):
+        from replay_stage643_after_frequency import LATE_WAVES
+        base, ((digest, name),) = LATE_WAVES['es-conversacion-thll']
+        proof = (PACK / name).read_bytes()
+        self.assertEqual(hashlib.sha256(proof).hexdigest(), digest)
+        row, = map(json.loads, gzip.decompress(proof).splitlines())
+        self.assertEqual(row['scope'], 'et11:membership:12533')
+        self.assertEqual(row['documented_model'], 'stage643:model:vert:es:latin-pivot:verso')
+        self.assertEqual(row['documented_first_component'], '-āre:frequentative')
+        self.assertEqual(len(row['proof']['exact_paths']), 2)
+        self.assertFalse(row['frequency_transferred'] or row['membership_changed'])
+        receipt = json.loads((PACK / 'exact-es-conversacion-thll-dual-replay.json').read_text())
+        self.assertEqual(receipt['input_index_sha256'], base)
+        self.assertEqual(receipt['packet_sha256'], digest)
+        self.assertTrue(receipt['outputs_match_independently'])
+        self.assertEqual((receipt['new_bindings'], receipt['new_models']), (1, 0))
+        self.assertEqual(receipt['rank_before']['open_comparisons'] - receipt['rank_after']['open_comparisons'], 11)
+        self.assertEqual(receipt['rank_after']['admitted_finite_winners'] - receipt['rank_before']['admitted_finite_winners'], 2)
+        self.assertEqual(receipt['rank_after']['globally_certified'], 0)
+
     def test_exact_french_points_and_admitted_winners(self):
         from replay_stage643_reviewed_late_cycle import FREQUENCY_WAVES
         (baseline, (_, ((digest,name),))), = [row for row in FREQUENCY_WAVES.items() if row[1][0]=='fr-four-source-lexical']
