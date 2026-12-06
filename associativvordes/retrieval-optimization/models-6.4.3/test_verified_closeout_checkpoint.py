@@ -113,9 +113,11 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
         self.assertEqual(fr4['output_sha256'],it4['input_index_sha256'])
         es3=json.loads((CONTAINER/'es-frequency-applied-receipt-3.json').read_text())
         self.assertEqual(it4['output_sha256'],es3['input_index_sha256'])
-        self.assertEqual(final['inputs']['index'],es3['output_sha256'])
+        es4=json.loads((CONTAINER/'es-frequency-applied-receipt-4.json').read_text())
+        self.assertEqual(es3['output_sha256'],es4['input_index_sha256'])
+        self.assertEqual(final['inputs']['index'],es4['output_sha256'])
         census=json.loads((CONTAINER/'integration-census-receipt.json').read_text())
-        self.assertEqual(census['index_sha256'],es3['output_sha256'])
+        self.assertEqual(census['index_sha256'],es4['output_sha256'])
         self.assertEqual(census['unique_scope_models'],1853)
         self.assertEqual(census['mismatches'],[])
     def test_criar_scope_roles_are_diagnostic_only(self):

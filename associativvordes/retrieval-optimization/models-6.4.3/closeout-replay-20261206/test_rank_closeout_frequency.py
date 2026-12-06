@@ -40,4 +40,18 @@ class RankProofs(unittest.TestCase):
             self.assertTrue(all(bounded==(cap<floor) for _,cap,bounded in rr['residual']))
             self.assertTrue(all(cap<floor for _,cap in rr['outside_bounded']))
             self.assertTrue(all(cap>=floor for _,cap in rr['outside_open']))
+    @unittest.skipUnless(os.environ.get('STAGE643_RANK_OUT'),'pinned audited output not requested')
+    def test_partial_documentary_frontier_cannot_certify_capture(self):
+        root=Path(os.environ['STAGE643_RANK_OUT'])
+        overlay=root.parent/'documentary-outside.jsonl.gz'
+        if not overlay.exists(): self.skipTest('partial frontier absent from this historical replay')
+        input_rows=list(rows(overlay))
+        ids={r['model'] for r in input_rows}
+        self.assertEqual(len(ids),len(input_rows))
+        self.assertTrue(all(r['finite_documentary_only'] and r['global_candidate_inventory_closed'] is False for r in input_rows))
+        out=[r for r in rows(root/'model-audit.jsonl.gz') if r['model'] in ids]
+        self.assertEqual(len(out),len(ids))
+        self.assertFalse(any(r['captured_finite_winner'] or r['global_certified'] for r in out))
+        self.assertEqual(sum(len(r['outside_bounded'])+len(r['outside_open']) for r in out),
+                         676)
 if __name__=='__main__':unittest.main()

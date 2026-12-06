@@ -18,7 +18,7 @@ def dump(path, values):
     data=''.join(json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n' for x in values)
     path.write_bytes(gzip.compress(data.encode(),mtime=0))
 
-def compute(index, queue, frequency, outside, association=None, scenario=None, protected_aliases=None, ordinary_aliases=None, model_aliases=None):
+def compute(index, queue, frequency, outside, association=None, scenario=None, protected_aliases=None, ordinary_aliases=None, model_aliases=None, documentary_outside=None):
     """Compute over the supplied frozen frontier, preserving unknowns and ties."""
     db=read(index); fdb=read(frequency)
     profiles={}
@@ -121,7 +121,17 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
         models.setdefault(mid,(f,l,{}))
         documented[mid].setdefault(scenario['lexeme'],[]).append(scope)
     outside={r['model']:r for r in rows(outside)}
-    outside_fully_captured=set(outside)
+    outside_fully_captured={m for m,x in outside.items() if not x.get('finite_documentary_only')}
+    documentary_models=set()
+    if documentary_outside:
+        if digest(documentary_outside)!='48bd6bc8483c2a1fa02e82d57bce607f613579fe7762f23ed7f78d675ff215bd':
+            raise ValueError('new documentary frontier digest mismatch')
+        for r in rows(documentary_outside):
+            m=r['model']
+            if m in outside or m not in models or not r.get('finite_documentary_only') or r.get('global_candidate_inventory_closed') is not False:
+                raise ValueError('invalid partial documentary candidate model '+m)
+            outside[m]=r
+            documentary_models.add(m)
     for alias,canon in equivalent.items():
         if alias not in outside or canon not in outside:
             outside_fully_captured.discard(canon)
@@ -194,6 +204,14 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
     counts['scopes_without_distinct_existing_comparisons']=sum(x for _,_,x in impacts.values())
     counts['finite_models_excluded_from_top5']=sum(not z['possible_top5'] for z in finite.values())
     counts['scopes']=sum(map(len,pools.values()));counts['models_with_A_evidence']=len(set(associations)&set(models))
+    if documentary_outside:
+        only=[x for x in out if x['model'] in documentary_models]
+        assert not any(x['captured_finite_winner'] for x in only)
+        counts.update(partial_documentary_models=len(only),
+                      partial_documentary_headwords=sum(len(x['outside_open'])+len(x['outside_bounded']) for x in only),
+                      partial_documentary_open=sum(len(x['outside_open']) for x in only),
+                      partial_documentary_bounded=sum(len(x['outside_bounded']) for x in only),
+                      partial_documentary_certified=0)
     db.close();fdb.close()
     return dict(counts),out,[dict(scope=i,bounded=k,open=n,no_comparison=bool(z)) for i,(k,n,z) in sorted(impacts.items())]
 
@@ -201,6 +219,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for x in ('index','queue','frequency','outside','out'):p.add_argument('--'+x,type=Path,required=True)
     p.add_argument('--heritage-delta',type=Path)
+    p.add_argument('--documentary-outside',type=Path)
     p.add_argument('--protected-aliases',type=Path)
     p.add_argument('--ordinary-aliases',type=Path)
     p.add_argument('--model-aliases',type=Path)
@@ -217,11 +236,12 @@ def main():
         if digest(a.model_aliases)!='b31d2ceb2dba9b3a51dac42bd9e342f53385911cf19d9d18ae5e74b414d74ae6':
             raise ValueError('unreviewed model alias input')
         model_docs=json.loads(a.model_aliases.read_text())['canonical_model_aliases']
-    baseline, rr, pending=compute(*args,protected_aliases=alias_docs,ordinary_aliases=ordinary_docs,model_aliases=model_docs)
+    baseline, rr, pending=compute(*args,protected_aliases=alias_docs,ordinary_aliases=ordinary_docs,model_aliases=model_docs,documentary_outside=a.documentary_outside)
     a.out.mkdir(parents=True,exist_ok=False)
     dump(a.out/'model-audit.jsonl.gz',rr);dump(a.out/'pending-ranking-impact.jsonl.gz',pending)
     receipt={'counts':baseline,'inputs':{k:digest(getattr(a,k)) for k in ('index','queue','frequency','outside')},
              'claim':'finite observed and admitted pools only, not complete model or affiliation horizon'}
+    if a.documentary_outside:receipt['inputs']['documentary_outside']=digest(a.documentary_outside)
     if a.protected_aliases:receipt['inputs']['protected_aliases']=digest(a.protected_aliases)
     if a.ordinary_aliases:receipt['inputs']['ordinary_aliases']=digest(a.ordinary_aliases)
     if a.model_aliases:receipt['inputs']['model_aliases']=digest(a.model_aliases)
@@ -236,7 +256,7 @@ def main():
             if name == 'thll_verbal_route':
                 scenario.update(heritage_scenario=name,
                     chain='heres/heredis → hereditas → hereditare → hériter → héritage')
-            _,sc,_=compute(*args,scenario=scenario,protected_aliases=alias_docs,ordinary_aliases=ordinary_docs,model_aliases=model_docs)
+            _,sc,_=compute(*args,scenario=scenario,protected_aliases=alias_docs,ordinary_aliases=ordinary_docs,model_aliases=model_docs,documentary_outside=a.documentary_outside)
             wanted=[x for x in sc if (x['family'],x['language'])==(scenario['family'],scenario['language'])]
             compare[name]=[{k:v for k,v in x.items() if k not in ('residual','outside_open','outside_bounded','prior_open')} for x in wanted]
         (a.out/'heritage-rank-scenarios.json').write_text(json.dumps(compare,ensure_ascii=False,sort_keys=True,indent=2)+'\n')

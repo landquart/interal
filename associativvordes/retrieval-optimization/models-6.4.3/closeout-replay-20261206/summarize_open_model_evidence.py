@@ -13,6 +13,7 @@ proofs=[
  ('fr-remaining-formation-audit.json.gz',doc('fr-remaining-formation-audit.json.gz')['residual_scope_review']),
  ('protected-enderru-review.json.gz',doc('protected-enderru-review.json.gz')['scopes']),
  ('es-critical-holds.jsonl.gz',jl(p/'es-critical-holds.jsonl.gz')),
+ ('es-tail-coverage.jsonl.gz',jl(p/'es-tail-coverage.jsonl.gz')),
  ('superseded-conflicting-model-claims.json.gz',doc('superseded-conflicting-model-claims.json.gz'))]
 review=collections.defaultdict(list); known={}
 for name,rows in proofs:
@@ -32,9 +33,9 @@ for x in jl(src/'plan/work.jsonl.gz'):
         assert r['word']==x['word'] and r.get('family',x['family'])==x['family']
         if r.get('lexeme',r.get('lexical_identity')) is not None:assert r.get('lexeme',r.get('lexical_identity'))==x['lexical_identity']
         if r.get('sense') is not None and x.get('sense') is not None:assert r['sense']==x['sense']
-        reports.append(dict(packet=name,label=r.get('hold_type',r.get('classification',r.get('status'))),
-             reason=r.get('counter_evidence',r.get('reason',r.get('why',r.get('prior_disposition')))),
-             sources=r.get('source_links',r.get('evidence_links',r.get('source_urls',r.get('secondary_source_urls',[]))))))
+        reports.append(dict(packet=name,label=r.get('hold_type',r.get('classification',r.get('status',r.get('residual_review_status')))),
+             reason=r.get('counter_evidence',r.get('reason',r.get('why',r.get('prior_disposition',r.get('residual_review_basis'))))),
+             sources=r.get('source_links',r.get('evidence_links',r.get('source_urls',r.get('secondary_source_urls',r.get('documentary_leads',[])))))))
     if x['blocker']=='base_role_proven_model_gate_not_changed':key='confirmed_base_or_unmarked_formative_no_model_assigned'
     elif x['blocker']=='protected_model_review':key='protected_or_exact_owner_conflict_kept'
     elif any(y['label'] and ('boundary' in y['label'] or 'distinct_owner_root' in y['label'] or 'owner_retained' in y['label']) for y in reports):key='owner_scope_held'

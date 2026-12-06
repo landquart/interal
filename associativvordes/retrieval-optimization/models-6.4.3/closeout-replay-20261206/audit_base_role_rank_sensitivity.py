@@ -22,9 +22,13 @@ def unpack(x):
     for v in x.values():
         if isinstance(v,list):return v
     raise ValueError('alias payload')
+docout=None
+if 'documentary_outside' in baseline['inputs']:
+    docout=db/'documentary-outside.jsonl.gz'
+    assert digest(docout)==baseline['inputs']['documentary_outside']
 orig={r['model']:r for r in rows(db/'rank/model-audit.jsonl.gz')}
 sets={'only_documented_inherited_base_or_plain_participle':{i for i,r in dx.items() if r in (
-       'inherited_base_no_lexical_first_formative','ordinary_grammatical_participle_no_lexical_first_formative')},
+       'inherited_base_no_lexical_first_formative','ordinary_grammatical_participle_no_lexical_first_formative','ordinary_grammatical_active_participle_no_lexical_first_formative','inherited_base_no_overt_lexical_first_formative')},
       'all_diagnostic_roles_including_lexicalized_uses':set(dx)}
 stats={}
 for label,keep in sets.items():
@@ -32,7 +36,7 @@ for label,keep in sets.items():
         temp=Path(scratch)/'queue.jsonl.gz'
         dump(temp,[x for x in qrows if x['id'] not in keep])
         counts,r,_=compute(db/'index.sqlite',temp,freq,root/'cross-source-model-frontier-ranking.jsonl.gz',
-                          protected_aliases=unpack(pbase),ordinary_aliases=oalias,model_aliases=unpack(ma))
+                          protected_aliases=unpack(pbase),ordinary_aliases=oalias,model_aliases=unpack(ma),documentary_outside=docout)
     winners=[dict(model=x['model'],lexeme=x['admitted_finite_winner']) for x in r
              if x['admitted_finite_winner'] and not orig[x['model']]['admitted_finite_winner']]
     assert not any(x['global_certified'] for x in r)

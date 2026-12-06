@@ -2,37 +2,43 @@
   "claim": "finite observed and admitted pools only, not complete model or affiliation horizon",
   "counts": {
     "active_models": 3677,
-    "admitted_finite_winners": 749,
-    "bound_comparisons": 67,
+    "admitted_finite_winners": 760,
+    "bound_comparisons": 68,
     "captured_finite_winners": 186,
-    "documented_winners": 814,
+    "documented_winners": 825,
     "exact_alias_scopes_ignored_in_competition": 30,
     "exact_model_aliases": 1,
     "finite_models_excluded_from_top5": 0,
     "globally_certified": 0,
     "models": 3678,
     "models_with_A_evidence": 0,
-    "open_comparisons": 1041,
+    "open_comparisons": 1017,
+    "partial_documentary_bounded": 34,
+    "partial_documentary_certified": 0,
+    "partial_documentary_headwords": 676,
+    "partial_documentary_models": 279,
+    "partial_documentary_open": 642,
     "physical_model_ids": 3679,
-    "scopes": 179,
+    "scopes": 173,
     "scopes_bounded_in_all_existing_comparisons": 1,
-    "scopes_with_open_comparisons": 177,
+    "scopes_with_open_comparisons": 171,
     "scopes_without_distinct_existing_comparisons": 1
   },
   "heritage_scenarios": "two requested historical routes plus ThLL verbal route; unresolved A/P and global ranking remain uncertified",
   "inputs": {
+    "documentary_outside": "48bd6bc8483c2a1fa02e82d57bce607f613579fe7762f23ed7f78d675ff215bd",
     "frequency": "c224b3acac9768568b956ba8a790904539c9d23286305c58766daaf47150bfbe",
     "heritage_delta": "71023b6ea87fccc79ece143b042411f58de38470ab9911c3ee30d0dec8115e89",
-    "index": "201aae71caef6bbceb3305e93349a47e9894852681fd5aa545bbedb3a75bfee9",
+    "index": "a04b3211f3e7f62376aabd1846efb0e4a5fa777f09dd77e9614522deac9dac52",
     "model_aliases": "b31d2ceb2dba9b3a51dac42bd9e342f53385911cf19d9d18ae5e74b414d74ae6",
     "ordinary_aliases": "01dd7e2b3acd345259145001c7c71d2fc7ab0dfd766b7502a1b45451125d9cc1",
     "outside": "350ffdfc3790b5db9e58b0621b93468089ca5202b6a6b0dd3005f20eb7a6d196",
     "protected_aliases": "1f41ba1542b5358e7848843a88cea13122008ef38c6e5cedc1e27d7e9976fb18",
-    "queue": "1aa4014f6b9b462d4ec95382cf428cf924bc9d973c27aa5e23af066e59c1fe14"
+    "queue": "bf33e6c10f2b36ec759889098c1c3743dcab9861e15a0e4c7a15ef97bb5a0894"
   },
   "output_sha256": {
     "heritage-rank-scenarios.json": "c4423fb2e66fd2b59437d300ffdbfff3474f2a1d96854cef2ccec23190741468",
-    "model-audit.jsonl.gz": "f8c7a58ae7e732b0b16276bbcf99bf9255f5c4f977d5543169561f814551074a",
-    "pending-ranking-impact.jsonl.gz": "e26084d2df9e39208467003e71bb63c53afc5d389ada9b4b2aaa306a114f8d5b"
+    "model-audit.jsonl.gz": "7d5a82f43c51a3608330853d11bf15070cfb1342245a0e2a25a74dab9a656444",
+    "pending-ranking-impact.jsonl.gz": "02d3a206694165ba88fc6eef815fd5140e0a8712d4e2fbf5954b7f27ebaa8666"
   }
 }

@@ -42,6 +42,8 @@ def main(a):
         'es-owner-don-and-plural-base-role.jsonl.gz':'9528673a52b8dbd7bedf2516dffc3291be9642b086186ae466a6cab3355cba39',
         'es-rene-clitic-participle-base-role.jsonl.gz':'0f9854bf558770ee5dc2211d30d66e0d94adc191f1b65dc499f96f057b64b15e',
         'es-simil-unmarked-base-role.jsonl.gz':'8a00ccdafe8a3be1c471b389d4b7b0b4b9094c5f0411a3cbb0207060b80bd17b',
+        'es-four-final-base-role.jsonl.gz':'7cab982819ab67ca84f0cf28fc59175019ae4e81f86501a6e4ad2dd7cb808499',
+        'es-diciente-base-role.jsonl.gz':'87bdcb1da439e607dde96b6717be8ad35a32b9d8a98a8b137b6d3dfdf7541fcf',
     }
     for role_packet in a.base_role or ():
         if digest(role_packet)!=role_pins.get(role_packet.name):
@@ -55,7 +57,7 @@ def main(a):
                 raise ValueError('base role source changed '+i)
             if 'exact_identity_payload_sha256' in d and hashlib.sha256(canon(x).encode()).hexdigest()!=d['exact_identity_payload_sha256']:
                 raise ValueError('base role lexical lock changed '+i)
-            if not d['preserves_membership'] or d['model_assignment'] is not None or d.get('documentary_role',d.get('diagnostic_role'))not in ('inherited_base_no_lexical_first_formative','lexical_reading_on_grammatical_plural_no_lexical_first_formative','ordinary_grammatical_participle_no_lexical_first_formative','idiomatic_enclitic_grammatical_object_no_lexical_first_formative','lexical_reading_on_substantivized_base_no_marked_formative'):
+            if not d['preserves_membership'] or d['model_assignment'] is not None or d.get('documentary_role',d.get('diagnostic_role'))not in ('inherited_base_no_lexical_first_formative','lexical_reading_on_grammatical_plural_no_lexical_first_formative','ordinary_grammatical_participle_no_lexical_first_formative','idiomatic_enclitic_grammatical_object_no_lexical_first_formative','lexical_reading_on_substantivized_base_no_marked_formative','lexical_reading_on_grammatical_gender_no_lexical_first_formative','inherited_base_no_overt_lexical_first_formative','lexical_reading_with_grammatical_reflexive_no_lexical_first_formative','ordinary_grammatical_active_participle_no_lexical_first_formative'):
                 raise ValueError('base role overclaim '+i)
             base_role[i]=d
     work=[];campaigns=collections.defaultdict(list);counts=collections.Counter();sources=collections.defaultdict(list)

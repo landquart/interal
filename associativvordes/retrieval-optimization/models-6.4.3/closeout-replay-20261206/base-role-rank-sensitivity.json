@@ -3,24 +3,29 @@
     "all_diagnostic_roles_including_lexicalized_uses": {
       "counts": {
         "active_models": 3677,
-        "admitted_finite_winners": 758,
-        "bound_comparisons": 56,
+        "admitted_finite_winners": 774,
+        "bound_comparisons": 53,
         "captured_finite_winners": 189,
-        "documented_winners": 814,
+        "documented_winners": 825,
         "exact_alias_scopes_ignored_in_competition": 30,
         "exact_model_aliases": 1,
         "finite_models_excluded_from_top5": 0,
         "globally_certified": 0,
         "models": 3678,
         "models_with_A_evidence": 0,
-        "open_comparisons": 774,
+        "open_comparisons": 709,
+        "partial_documentary_bounded": 34,
+        "partial_documentary_certified": 0,
+        "partial_documentary_headwords": 676,
+        "partial_documentary_models": 279,
+        "partial_documentary_open": 642,
         "physical_model_ids": 3679,
-        "scopes": 135,
+        "scopes": 124,
         "scopes_bounded_in_all_existing_comparisons": 1,
-        "scopes_with_open_comparisons": 133,
+        "scopes_with_open_comparisons": 122,
         "scopes_without_distinct_existing_comparisons": 1
       },
-      "hypothetically_ignored_scopes": 44,
+      "hypothetically_ignored_scopes": 49,
       "new_finite_admitted_leaders": [
         {
           "lexeme": "et11:lexeme:2885",
@@ -35,12 +40,32 @@
           "model": "stage643:model:cre:es:latin-pivot:creator"
         },
         {
+          "lexeme": "et11:lexeme:12450",
+          "model": "stage643:model:dic:es:latin-pivot:veridicus"
+        },
+        {
           "lexeme": "et11:lexeme:1299",
           "model": "stage643:model:fac:es:latin-pivot:manufactura"
         },
         {
           "lexeme": "et11:lexeme:1309",
           "model": "stage643:model:fac:es:prefix:completion:per"
+        },
+        {
+          "lexeme": "et11:lexeme:4982",
+          "model": "stage643:model:grad:es:prefix:back:retro"
+        },
+        {
+          "lexeme": "et11:lexeme:4988",
+          "model": "stage643:model:grad:es:prefix:together:con"
+        },
+        {
+          "lexeme": "et11:lexeme:5214",
+          "model": "stage643:model:grat:es:latin-pivot:gratitudo"
+        },
+        {
+          "lexeme": "et11:lexeme:8086",
+          "model": "stage643:model:neg:es:prefix:intensive:de"
         },
         {
           "lexeme": "et11:lexeme:158",
@@ -63,24 +88,29 @@
     "only_documented_inherited_base_or_plain_participle": {
       "counts": {
         "active_models": 3677,
-        "admitted_finite_winners": 757,
-        "bound_comparisons": 56,
+        "admitted_finite_winners": 770,
+        "bound_comparisons": 53,
         "captured_finite_winners": 189,
-        "documented_winners": 814,
+        "documented_winners": 825,
         "exact_alias_scopes_ignored_in_competition": 30,
         "exact_model_aliases": 1,
         "finite_models_excluded_from_top5": 0,
         "globally_certified": 0,
         "models": 3678,
         "models_with_A_evidence": 0,
-        "open_comparisons": 806,
+        "open_comparisons": 758,
+        "partial_documentary_bounded": 34,
+        "partial_documentary_certified": 0,
+        "partial_documentary_headwords": 676,
+        "partial_documentary_models": 279,
+        "partial_documentary_open": 642,
         "physical_model_ids": 3679,
-        "scopes": 141,
+        "scopes": 132,
         "scopes_bounded_in_all_existing_comparisons": 1,
-        "scopes_with_open_comparisons": 139,
+        "scopes_with_open_comparisons": 130,
         "scopes_without_distinct_existing_comparisons": 1
       },
-      "hypothetically_ignored_scopes": 38,
+      "hypothetically_ignored_scopes": 41,
       "new_finite_admitted_leaders": [
         {
           "lexeme": "et11:lexeme:2885",
@@ -95,12 +125,20 @@
           "model": "stage643:model:cre:es:latin-pivot:creator"
         },
         {
+          "lexeme": "et11:lexeme:12450",
+          "model": "stage643:model:dic:es:latin-pivot:veridicus"
+        },
+        {
           "lexeme": "et11:lexeme:1299",
           "model": "stage643:model:fac:es:latin-pivot:manufactura"
         },
         {
           "lexeme": "et11:lexeme:1309",
           "model": "stage643:model:fac:es:prefix:completion:per"
+        },
+        {
+          "lexeme": "et11:lexeme:5214",
+          "model": "stage643:model:grat:es:latin-pivot:gratitudo"
         },
         {
           "lexeme": "et11:lexeme:158",
@@ -118,27 +156,32 @@
     }
   },
   "hypothetical_only": true,
-  "index_sha256": "201aae71caef6bbceb3305e93349a47e9894852681fd5aa545bbedb3a75bfee9",
+  "index_sha256": "a04b3211f3e7f62376aabd1846efb0e4a5fa777f09dd77e9614522deac9dac52",
   "membership_changes": 0,
   "model_changes": 0,
   "schema": "stage643-base-role-rank-sensitivity/1",
   "unmodified_baseline_ranking_counts": {
     "active_models": 3677,
-    "admitted_finite_winners": 749,
-    "bound_comparisons": 67,
+    "admitted_finite_winners": 760,
+    "bound_comparisons": 68,
     "captured_finite_winners": 186,
-    "documented_winners": 814,
+    "documented_winners": 825,
     "exact_alias_scopes_ignored_in_competition": 30,
     "exact_model_aliases": 1,
     "finite_models_excluded_from_top5": 0,
     "globally_certified": 0,
     "models": 3678,
     "models_with_A_evidence": 0,
-    "open_comparisons": 1041,
+    "open_comparisons": 1017,
+    "partial_documentary_bounded": 34,
+    "partial_documentary_certified": 0,
+    "partial_documentary_headwords": 676,
+    "partial_documentary_models": 279,
+    "partial_documentary_open": 642,
     "physical_model_ids": 3679,
-    "scopes": 179,
+    "scopes": 173,
     "scopes_bounded_in_all_existing_comparisons": 1,
-    "scopes_with_open_comparisons": 177,
+    "scopes_with_open_comparisons": 171,
     "scopes_without_distinct_existing_comparisons": 1
   }
 }
