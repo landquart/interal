@@ -186,6 +186,46 @@ def resume_rank_only_fr_outside_alias(left,right,owner,frequency,checkpoints,fr_
     return final/'first',final/'second','built'
 
 
+ES_NEGARSE_ROLE_GATE = '2d36cd85fed179dcdb00a7be200ff4697fbabb7c7e4b665d9d0819afb39da5ca'
+
+
+def resume_rank_only_es_negarse(left,right,owner,frequency,checkpoints):
+    expected=read(PACK/'exact-es-negarse-role-dual-replay.json')
+    require(expected['role_gate_sha256']==ES_NEGARSE_ROLE_GATE
+            and expected['replay_sha256']['index.sqlite']==FR_OUTSIDE_ALIAS_ANCHOR,
+            'exact NEG pronominal rank receipt anchor drift')
+    baseline=twin_hashes(left,right)
+
+    def verify(a,b):
+        got=twin_hashes(a,b)
+        require(all(got[k]==baseline[k] for k in ('index.sqlite','receipt.json','remaining.jsonl.gz')),
+                'Spanish exact pronominal role mutated the catalogue or a source receipt')
+        require(got==expected['replay_sha256'],'Spanish exact pronominal role outputs differ')
+    p=read(left/'rank/receipt.json')['inputs']
+    require(p.get('outside_grammatical_alias')==FR_OUTSIDE_ALIAS_PIN
+            and p.get('inherited_role_gate') in (IT_DON_ROLE_GATE, ES_NEGARSE_ROLE_GATE),
+            'Spanish exact pronominal phase lost an earlier reviewed rank input')
+    if p.get('inherited_role_gate')==ES_NEGARSE_ROLE_GATE:
+        verify(left,right)
+        return left,right,'input_already_reviewed'
+    final=checkpoints/('es-negarse-role-rank-only-'+ES_NEGARSE_ROLE_GATE[:16])
+    if final.exists():
+        verify(final/'first',final/'second')
+        return final/'first',final/'second','reused'
+    with tempfile.TemporaryDirectory(prefix='.stage643-late-es-negarse-',dir=checkpoints) as tmp:
+        wrapper=Path(tmp)/'twin';wrapper.mkdir()
+        def play(label):
+            args=['bash',str(ROOT/'replay_stage643_exact_es_negarse_role.sh'),
+                  str(left if label=='first' else right),str(owner),str(frequency),str(wrapper/label)]
+            with (checkpoints/('es-negarse-rank-only-'+label+'.log')).open('wb') as log:
+                subprocess.run(args,check=True,stdout=log,stderr=subprocess.STDOUT)
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            list(workers.map(play,('first','second')))
+        verify(wrapper/'first',wrapper/'second')
+        wrapper.rename(final)
+    return final/'first',final/'second','built'
+
+
 def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_originals=None,es_native=None,es_global=None,ru_originals=None,ru_wiki=None,de_native=None,de_global=None,it_originals=None,fr_outside_native=None):
     checkpoints.mkdir(parents=True,exist_ok=True)
     by_input = {base:(name,packets) for name,(base,packets) in LATE_WAVES.items()}
@@ -211,11 +251,14 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
                 left,right,state=resume_rank_only_role(left,right,owner,frequency,checkpoints)
                 rank_only_waves['it-don-role']=state
             if current==FR_OUTSIDE_ALIAS_ANCHOR:
-                left,right,state=resume_rank_only_fr_outside_alias(left,right,owner,frequency,checkpoints,fr_outside_native)
-                rank_only_waves['fr-outside-noun-aliases']=state
-                if state=='requires_frozen_native_dictionary':
-                    blocked={'wave':'fr-outside-noun-aliases','reason':'original French dictionary required for first rank-only validation'}
-                    break
+                if read(left/'rank/receipt.json')['inputs'].get('inherited_role_gate')!=ES_NEGARSE_ROLE_GATE:
+                    left,right,state=resume_rank_only_fr_outside_alias(left,right,owner,frequency,checkpoints,fr_outside_native)
+                    rank_only_waves['fr-outside-noun-aliases']=state
+                    if state=='requires_frozen_native_dictionary':
+                        blocked={'wave':'fr-outside-noun-aliases','reason':'original French dictionary required for first rank-only validation'}
+                        break
+                left,right,state=resume_rank_only_es_negarse(left,right,owner,frequency,checkpoints)
+                rank_only_waves['es-negarse-role']=state
             if current not in by_input:
                 break
             name,packets=by_input[current]

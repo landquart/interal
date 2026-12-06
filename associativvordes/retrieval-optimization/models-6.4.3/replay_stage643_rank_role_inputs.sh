@@ -12,6 +12,11 @@ if [[ -f "$base/rank/receipt.json" ]]; then
       test "$(sha256sum "$role_gate" | cut -d' ' -f1)" = "$predecessor_gate"
       role_plan_args=(--base-role "$pack/it-donare-exact-base-role.jsonl.gz" --rank-role-gate "$role_gate")
       ;;
+    2d36cd85fed179dcdb00a7be200ff4697fbabb7c7e4b665d9d0819afb39da5ca)
+      role_gate="$pack/exact-inherited-role-methodology-review-v5.json.gz"
+      test "$(sha256sum "$role_gate" | cut -d' ' -f1)" = "$predecessor_gate"
+      role_plan_args=(--base-role "$pack/it-donare-exact-base-role.jsonl.gz" --rank-role-gate "$role_gate")
+      ;;
     *) echo "Unsupported inherited-role pin on predecessor" >&2; exit 1 ;;
   esac
 fi

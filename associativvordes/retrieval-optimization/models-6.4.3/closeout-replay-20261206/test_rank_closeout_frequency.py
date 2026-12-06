@@ -119,6 +119,10 @@ class RankProofs(unittest.TestCase):
         if italian in gated:
             self.assertEqual(expected,43)
             expected+=1
+        exact_negarse='s642:membership:bd2a85fb8ab53f3e426e67b13e4c1b33d4da0eda1c4bbe13c119cf0b2aeafc77'
+        if exact_negarse in gated:
+            self.assertEqual(expected,44)
+            expected+=1
         self.assertEqual(len(gated),expected)
         if expected>=43:
             self.assertEqual({x.split(':')[-1][:8] for x in gated if x.split(':')[-1][:8] in

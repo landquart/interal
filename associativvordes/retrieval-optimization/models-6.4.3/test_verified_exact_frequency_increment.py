@@ -224,3 +224,11 @@ class ExactFrequencyIncrement(unittest.TestCase):
         for name,digest in r['review_packets'].items():
             self.assertEqual(hashlib.sha256((PACK/name).read_bytes()).hexdigest(),digest)
         self.assertFalse(r['catalogue_or_membership_mutations'] or r['frequency_mutations'] or r['exhaustion_claim'])
+
+    def test_exact_pronominal_alternation_keeps_full_membership(self):
+        r=json.loads((PACK/'exact-es-negarse-role-dual-replay.json').read_text())
+        self.assertEqual(r['rank_before']['open_comparisons']-r['rank_after']['open_comparisons'],7)
+        self.assertEqual(r['rank_after']['admitted_finite_winners'],1165)
+        self.assertEqual(r['rank_after']['scopes'],91)
+        self.assertTrue(r['retained_membership'])
+        self.assertFalse(r['frequency_mutations'] or r['catalogue_or_membership_mutations'] or r['stage_completed'])
