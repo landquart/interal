@@ -37,3 +37,9 @@ For reviewed itWaC contextual floors, pass `--it-originals` holding the pinned
 unigram archive, corpus metadata and decoded official query capture. The
 absolute checked wordform subtotal is a lower bound, never a point, and the
 approved aggregate upper bound is preserved.
+
+The reviewed memorial increment preserves the exact archived entry. Its
+historical adjective and modern monument noun have independently attested
+paths converging on the same first formation. Excluded petition and written
+memorandum readings are not used in the replay. See the latest open-gate
+receipt for the residual census; a finite rank is not a full-horizon rank.

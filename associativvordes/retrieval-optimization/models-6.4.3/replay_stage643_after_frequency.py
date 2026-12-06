@@ -40,6 +40,9 @@ LATE_WAVES = {
     'es-convergence': ('bf9a18183ec2007ab36f53b7ff7a68ccf631ed27440829340f719939aab872e8',
                   [('f46cdb529e6b90221277ec14a56b5febdb4fa7a9c99c171c9728f768b32186ba',
                     'es-sequito-insolvencia-exact-convergence.jsonl.gz')]),
+    'es-memorial': ('82f19ad19317c2994993d54e066cb66fcbf6352cac6514e3e16126996186849b',
+                    [('6941e848bd2a5e33be9cf9a80cabb9b7da219aa462cafba0297e59818c6d84ff',
+                      'es-memorial-6968-exact-both-roles-review.jsonl.gz')]),
 }
 
 
