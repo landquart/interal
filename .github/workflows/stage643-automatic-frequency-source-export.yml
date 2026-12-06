@@ -1,0 +1,39 @@
+name: Stage 6.4.3 locked frequency source export
+on:
+  push:
+    branches: [audit/interal-643-national-ende-ru-continuation-20261205]
+    paths: ['.github/workflows/stage643-automatic-frequency-source-export.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 75a7c030a2b6846cab99dfe834d1c6398b34410a
+          persist-credentials: false
+      - name: Verify approved source bytes
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib
+          p=pathlib.Path('associativvordes')
+          lock=p/'frequency-stage-4.7/source-lock.json'
+          d=json.loads(lock.read_text())
+          assert len(d['sources'])==23
+          for s in d['sources']:
+              f=p/'frequency lists'/s['id']
+              assert f.stat().st_size==s['bytes']
+              with f.open('rb') as r: assert hashlib.file_digest(r,'sha256').hexdigest()==s['sha256']
+          print('Verified',len(d['sources']),'files')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage643-approved-frequency-sources
+          path: |
+            associativvordes/frequency-stage-4.7/source-lock.json
+            associativvordes/frequency lists/
+          compression-level: 6
+          if-no-files-found: error
+          retention-days: 7
