@@ -1,0 +1,26 @@
+name: Stage 6.4.3 automatic frequency tests
+on:
+  push:
+    branches: [audit/interal-643-national-ende-ru-continuation-20261205]
+    paths:
+      - 'associativvordes/retrieval-optimization/models-6.4.3/automatic_frequency.py'
+      - 'associativvordes/retrieval-optimization/models-6.4.3/recover_legacy_frequency_sources.py'
+      - 'associativvordes/retrieval-optimization/models-6.4.3/test_automatic_frequency.py'
+      - 'associativvordes/retrieval-optimization/models-6.4.3/automatic-frequency-receipt-20261206.json'
+      - '.github/workflows/stage643-automatic-frequency.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Frequency and model regressions
+        working-directory: associativvordes/retrieval-optimization/models-6.4.3
+        run: python -m unittest -v test_automatic_frequency test_stage643_national_continuation test_model_frequency_643 test_reviewed_model_batches test_reviewed_frequency_batches
