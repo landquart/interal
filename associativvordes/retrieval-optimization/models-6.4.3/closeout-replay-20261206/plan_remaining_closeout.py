@@ -39,6 +39,7 @@ def main(a):
         'es-fundo-base-role.jsonl.gz':'344a87a1bdd1eb5b6827f6e4266674f8c66912233ae0367c8243dd01ff9f1502',
         'es-critical-base-role.jsonl.gz':'7e7f7b0e4a821982f37f86ca2b3eb98f02f138569e4c88203ab8bec3fae92fce',
         'fr-tisser-base-role.jsonl.gz':'faba535f238708a1a0ebd1901f958e3c7b7fbab11412b1c8078c42bc40195de1',
+        'es-owner-don-and-plural-base-role.jsonl.gz':'9528673a52b8dbd7bedf2516dffc3291be9642b086186ae466a6cab3355cba39',
     }
     for role_packet in a.base_role or ():
         if digest(role_packet)!=role_pins.get(role_packet.name):
@@ -52,7 +53,7 @@ def main(a):
                 raise ValueError('base role source changed '+i)
             if 'exact_identity_payload_sha256' in d and hashlib.sha256(canon(x).encode()).hexdigest()!=d['exact_identity_payload_sha256']:
                 raise ValueError('base role lexical lock changed '+i)
-            if not d['preserves_membership'] or d['model_assignment'] is not None or d.get('documentary_role',d.get('diagnostic_role'))!='inherited_base_no_lexical_first_formative':
+            if not d['preserves_membership'] or d['model_assignment'] is not None or d.get('documentary_role',d.get('diagnostic_role'))not in ('inherited_base_no_lexical_first_formative','lexical_reading_on_grammatical_plural_no_lexical_first_formative'):
                 raise ValueError('base role overclaim '+i)
             base_role[i]=d
     work=[];campaigns=collections.defaultdict(list);counts=collections.Counter();sources=collections.defaultdict(list)

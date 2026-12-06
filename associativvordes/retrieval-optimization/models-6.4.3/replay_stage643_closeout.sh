@@ -49,11 +49,15 @@ python "$pack/apply_itwac_ipm.py" --index "$stamp/with-de.sqlite" --delta "$pack
 rm -f -- "$stamp/with-de.sqlite"
 python "$pack/stage643_fr_lexical_ipm.py" apply --index "$stamp/with-it-2.sqlite" --delta "$pack/fr-ipm-exact-2.jsonl.gz" --delta-sha 821e0a3c752812f96526fb82c8346626f52acc0cc4e8ef975f75769cb29cb856 --out "$stamp/with-fr-2.sqlite"
 rm -f -- "$stamp/with-it-2.sqlite"
-python "$pack/apply_es_corpus_ipm.py" --index "$stamp/with-fr-2.sqlite" --delta "$pack/es-ipm-exact-2.jsonl.gz" --delta-sha 7e6e17cb972ea580d3c4990e8880afc0e81b0036ae6edf3e89684f1184821de4 --out "$stamp/index.sqlite"
+python "$pack/apply_es_corpus_ipm.py" --index "$stamp/with-fr-2.sqlite" --delta "$pack/es-ipm-exact-2.jsonl.gz" --delta-sha 7e6e17cb972ea580d3c4990e8880afc0e81b0036ae6edf3e89684f1184821de4 --out "$stamp/with-es-2.sqlite"
 rm -f -- "$stamp/with-fr-2.sqlite"
+python "$pack/stage643_fr_lexical_ipm.py" apply --index "$stamp/with-es-2.sqlite" --delta "$pack/fr-ipm-exact-3.jsonl.gz" --delta-sha f5387456bb70bdffb53cbbc8d02a1b0b763ea2cd0f79aa28a639996f37283efe --out "$stamp/with-fr-3.sqlite"
+rm -f -- "$stamp/with-es-2.sqlite"
+python "$pack/apply_itwac_ipm.py" --index "$stamp/with-fr-3.sqlite" --delta "$pack/stage643-itwac-exact-3.jsonl.gz" --delta-sha e4e570d7583fe515666d42cf485d5e4ba309befef02aee4d7d9fb78d6afb00ea --out "$stamp/index.sqlite"
+rm -f -- "$stamp/with-fr-3.sqlite"
 python "$pack/rank_closeout_frequency.py" --index "$stamp/index.sqlite" --queue "$stamp/remaining.jsonl.gz" --frequency "$freq" \
  --outside "$root/cross-source-model-frontier-ranking.jsonl.gz" --heritage-delta "$root/owner-model-review.jsonl.gz" \
  --protected-aliases "$pack/protected-aliases-1.json" --ordinary-aliases "$pack/exact-owner-archive-aliases.jsonl.gz" --model-aliases "$pack/reviewed-latin-model-aliases-1.json" --out "$stamp/rank"
-python "$pack/plan_remaining_closeout.py" --index "$stamp/index.sqlite" --owner "$owner" --queue "$stamp/remaining.jsonl.gz" --rank "$stamp/rank" --base-role "$pack/es-criar-base-role.jsonl.gz" --base-role "$pack/es-anima-base-role.jsonl.gz" --base-role "$pack/es-fierro-base-role.jsonl.gz" --base-role "$pack/es-fundo-base-role.jsonl.gz" --base-role "$pack/es-critical-base-role.jsonl.gz" --base-role "$pack/fr-tisser-base-role.jsonl.gz" --out "$stamp/plan"
+python "$pack/plan_remaining_closeout.py" --index "$stamp/index.sqlite" --owner "$owner" --queue "$stamp/remaining.jsonl.gz" --rank "$stamp/rank" --base-role "$pack/es-criar-base-role.jsonl.gz" --base-role "$pack/es-anima-base-role.jsonl.gz" --base-role "$pack/es-fierro-base-role.jsonl.gz" --base-role "$pack/es-fundo-base-role.jsonl.gz" --base-role "$pack/es-critical-base-role.jsonl.gz" --base-role "$pack/fr-tisser-base-role.jsonl.gz" --base-role "$pack/es-owner-don-and-plural-base-role.jsonl.gz" --out "$stamp/plan"
 mv -T -- "$stamp" "$final"
 trap - EXIT
