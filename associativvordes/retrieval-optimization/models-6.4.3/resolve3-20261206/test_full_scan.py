@@ -56,6 +56,32 @@ class FullScanTest(unittest.TestCase):
             r=f.run(a,self.p/'complete',self.p/'cache',self.root,fetch=False)
         self.assertTrue(r['full_raw_bytes_rescanned']);self.assertEqual(r['audit']['fresh_observation_rows'],10);self.assertEqual(r['audit']['unobserved_pairs'],0);self.assertEqual(r['rank_counts'][names[0]]['unique'],1);self.assertEqual(len(list(f.gzread(self.p/'complete/all-lexeme-source-IPM.jsonl.gz'))),10)
         self.assertFalse(r['stage_completed']);self.assertEqual(r['global_certified'],0)
+    def test_existing_canonical_alias(self):
+        with closing(sqlite3.connect(self.db)) as c:
+            c.execute("insert into model values('alias','f','en')")
+            c.execute("update binding set model_id='alias' where membership_id='sb'")
+            c.commit()
+        a=self.p/'alias.zip'; names=list(f.RANKS);ranks={}
+        with zipfile.ZipFile(a,'w') as z:
+            z.write(self.db,'data/index.sqlite')
+            for name in names:
+                p=self.p/name;f.gzwrite(p,[{'model':'m','family':'f','language':'en','candidates':{'a':[0,100],'b':[0,100],'z':[0,100]}}]);ranks[name]=f.sha(p);z.write(p,name)
+        with patch.object(f,'BASE',f.sha(self.db)),patch.object(f,'RANKS',ranks),patch.object(f,'SOURCE_COUNT',2),patch.object(f,'SOURCE_ROWS',6),patch.object(f,'MODEL_ALIASES',{'alias':'m'}):
+            r=f.run(a,self.p/'complete',self.p/'cache',self.root,fetch=False)
+        self.assertEqual(r['audit']['canonical_model_aliases'],{'alias':'m'})
+        self.assertEqual(r['audit']['bound_candidate_pairs_covered'],3)
+        with closing(sqlite3.connect(self.p/'complete/index.sqlite')) as c:
+            self.assertEqual(c.execute("select model_id from binding where membership_id='sb'").fetchone()[0],'alias')
+    def test_spelling_only_observations(self):
+        with closing(sqlite3.connect(self.db)) as c:
+            c.execute('create table ipm_spelling(language text,word text,source_id text,payload text)')
+            s='en/full.json';obs=f.scan_source(self.roster[s],self.root/s,{'not_a_lexeme'})['not_a_lexeme'];obs.pop('source_sha256')
+            c.execute('insert into ipm_spelling values(?,?,?,?)',('en','not_a_lexeme',s,f.canon(obs)));c.commit()
+        r=f.scan_and_assign(self.db,self.root,self.p/'out',self.roster)
+        self.assertEqual(r['counts']['fresh_spelling_observations'],1)
+        self.assertEqual(r['counts'].get('raw_spelling_disagreements',0),0)
+        with closing(sqlite3.connect(self.p/'out/index.sqlite')) as c:
+            self.assertEqual(c.execute('select count(*) from stage643_spelling_rescan').fetchone()[0],1)
     def test_weights(self):
         cfg={'a':{'category':'subtitles'},'b':{'category':'subtitles'},'c':{'category':'normative'}};v,_=f.recalc(cfg,{'a':[10,10],'b':[30,30],'c':[100,100]});self.assertAlmostEqual(v[0],(f.score(20)+f.score(100))/2)
     def test_duplicate_keys(self):
