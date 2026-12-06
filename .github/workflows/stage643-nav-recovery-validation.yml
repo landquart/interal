@@ -1,0 +1,26 @@
+name: Stage 643 NAV recovery validation
+on:
+  push:
+    branches:
+      - audit/interal-643-recovery-export-20261206
+    paths:
+      - 'associativvordes/retrieval-optimization/models-6.4.3/**'
+      - '.github/workflows/stage643-nav-recovery-validation.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify NAV packet and research regression suite
+        working-directory: associativvordes/retrieval-optimization/models-6.4.3
+        run: |
+          python replay_stage643_nav_exact.py --verify-packet
+          PYTHONPATH=.:closeout-replay-20261206 python -m unittest discover -s . -p 'test*.py'
+          PYTHONPATH=.:closeout-replay-20261206 python -m unittest discover -s closeout-replay-20261206 -p 'test*.py'
