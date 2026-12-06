@@ -1,0 +1,51 @@
+{
+  "bindings": 8147,
+  "exact_scopes": [
+    "et11:membership:6736"
+  ],
+  "heritage_scenarios_unchanged": true,
+  "immutable_tables_verified": [
+    "meta",
+    "residual",
+    "owner_model_resolution",
+    "intake_identity",
+    "archive_group",
+    "ipm_source",
+    "ipm_spelling",
+    "ipm_lexeme",
+    "ipm_lexeme_source",
+    "ipm_replay_meta"
+  ],
+  "input_index_sha256": "28f38343be7febba8e93d619da73264729ad1e8c765da09c6217e6c8d8b06458",
+  "new_bindings": 1,
+  "new_models": 1,
+  "outputs_match_independently": true,
+  "packet_sha256": "2440ac4691bb4fccbccf015a0c67e7999841b928afda3ce809c32c236fb3f199",
+  "rank_after": {
+    "admitted_finite_winners": 1119,
+    "captured_finite_winners": 180,
+    "globally_certified": 0,
+    "open_comparisons": 484
+  },
+  "rank_before": {
+    "admitted_finite_winners": 1117,
+    "captured_finite_winners": 180,
+    "globally_certified": 0,
+    "open_comparisons": 487
+  },
+  "replay_sha256": {
+    "index.sqlite": "b6ad8ff8307cd29a93961b17645651a953fc3c51976603a55e8659183d20425c",
+    "plan/plan.json": "8ea42a05f23653243da2f666f9a28ad27d5877d072eb6e88052e76a2d612c069",
+    "plan/work.jsonl.gz": "2c7cc92caf487d558319c843a7355764168d768c0e17d0970c23d9fb76fa83a6",
+    "rank/heritage-rank-scenarios.json": "c4423fb2e66fd2b59437d300ffdbfff3474f2a1d96854cef2ccec23190741468",
+    "rank/model-audit.jsonl.gz": "a872eabd9d17012802bf183ab7ba52bec748c5599efdadf6818f6f62ecb50f9c",
+    "rank/pending-ranking-impact.jsonl.gz": "b6a529f359dea01267bf7b561e1be89611fb50d54bdbae831d2496eed8a40f79",
+    "rank/receipt.json": "b5d7a65ff69db15c46e1e1c5840e557e140f96490cf973bddb60f3bed9d95941",
+    "receipt.json": "c791481359c24e035fba52d9f8f1e5a18b3631a908fb98094ad1b4f4b588d916",
+    "remaining.jsonl.gz": "c332adbd90c8b2f23b04a309ee1cae3932b380512fe7180dbced7785871a7ea6"
+  },
+  "residual_archive_after": 166,
+  "residual_archive_before": 167,
+  "schema": "stage643-post-frequency-survey/1",
+  "stage_completed": false
+}

@@ -43,6 +43,9 @@ LATE_WAVES = {
     'es-memorial': ('82f19ad19317c2994993d54e066cb66fcbf6352cac6514e3e16126996186849b',
                     [('6941e848bd2a5e33be9cf9a80cabb9b7da219aa462cafba0297e59818c6d84ff',
                       'es-memorial-6968-exact-both-roles-review.jsonl.gz')]),
+    'fr-luminescent': ('28f38343be7febba8e93d619da73264729ad1e8c765da09c6217e6c8d8b06458',
+                       [('2440ac4691bb4fccbccf015a0c67e7999841b928afda3ce809c32c236fb3f199',
+                         'fr-luminescent-6736-exact-recipient-adjective-convergence.jsonl.gz')]),
 }
 
 
