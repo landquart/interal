@@ -15,3 +15,16 @@ if [[ -f "$base/rank/receipt.json" ]]; then
     *) echo "Unsupported inherited-role pin on predecessor" >&2; exit 1 ;;
   esac
 fi
+outside_rank_args=()
+if [[ -f "$base/rank/receipt.json" ]]; then
+  predecessor_alias="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["inputs"].get("outside_grammatical_alias",""))' "$base/rank/receipt.json")"
+  case "$predecessor_alias" in
+    "") ;;
+    6a4295025566bebe1bff1786809c0fdf3c2bc72a81f9eef10420a93bd41c36c0)
+      alias_packet="$pack/fr-habitante-3948-canonical-alias-review.jsonl.gz"
+      test "$(sha256sum "$alias_packet" | cut -d' ' -f1)" = "$predecessor_alias"
+      outside_rank_args=(--outside-grammatical-alias "$alias_packet")
+      ;;
+    *) echo "Unsupported outside grammatical alias pin on predecessor" >&2; exit 1 ;;
+  esac
+fi

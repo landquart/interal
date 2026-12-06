@@ -142,7 +142,50 @@ def resume_rank_only_role(left,right,owner,frequency,checkpoints):
     return final/'first',final/'second','built'
 
 
-def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_originals=None,es_native=None,es_global=None,ru_originals=None,ru_wiki=None,de_native=None,de_global=None,it_originals=None):
+FR_OUTSIDE_ALIAS_ANCHOR = 'a8ad9f9a6ad32dbb66557187ae67063b5690fcd86f07d40fc00535efdb2c9750'
+FR_OUTSIDE_ALIAS_PIN = '6a4295025566bebe1bff1786809c0fdf3c2bc72a81f9eef10420a93bd41c36c0'
+
+
+def resume_rank_only_fr_outside_alias(left,right,owner,frequency,checkpoints,fr_outside_native):
+    expected=read(PACK/'exact-fr-habitante-alias-dual-replay.json')
+    require(expected['alias_packet_sha256']==FR_OUTSIDE_ALIAS_PIN
+            and expected['replay_sha256']['index.sqlite']==FR_OUTSIDE_ALIAS_ANCHOR,
+            'exact outside rank receipt anchor drift')
+    baseline=twin_hashes(left,right)
+
+    def verify(a,b):
+        got=twin_hashes(a,b)
+        require(all(got[k]==baseline[k] for k in ('index.sqlite','receipt.json','remaining.jsonl.gz')),
+                'outside lexical alias mutated the catalogue or a source receipt')
+        require(got==expected['replay_sha256'],'outside alias outputs differ from exact replay')
+
+    prior=read(left/'rank/receipt.json')['inputs'].get('outside_grammatical_alias')
+    if prior==FR_OUTSIDE_ALIAS_PIN:
+        verify(left,right)
+        return left,right,'input_already_reviewed'
+    require(prior is None,'unrecognized prior exterior grammar package')
+    final=checkpoints/('fr-habitante-rank-only-'+FR_OUTSIDE_ALIAS_PIN[:16])
+    if final.exists():
+        verify(final/'first',final/'second')
+        return final/'first',final/'second','reused'
+    if not fr_outside_native:
+        return left,right,'requires_frozen_native_dictionary'
+    with tempfile.TemporaryDirectory(prefix='.stage643-late-alias-',dir=checkpoints) as tmp:
+        wrapper=Path(tmp)/'twin';wrapper.mkdir()
+        def play(label):
+            args=['bash',str(ROOT/'replay_stage643_exact_fr_outside_noun_alias.sh'),
+                  str(left if label=='first' else right),str(owner),str(frequency),
+                  str(fr_outside_native),str(wrapper/label)]
+            with (checkpoints/('fr-habitante-rank-only-'+label+'.log')).open('wb') as log:
+                subprocess.run(args,check=True,stdout=log,stderr=subprocess.STDOUT)
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            list(workers.map(play,('first','second')))
+        verify(wrapper/'first',wrapper/'second')
+        wrapper.rename(final)
+    return final/'first',final/'second','built'
+
+
+def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_originals=None,es_native=None,es_global=None,ru_originals=None,ru_wiki=None,de_native=None,de_global=None,it_originals=None,fr_outside_native=None):
     checkpoints.mkdir(parents=True,exist_ok=True)
     by_input = {base:(name,packets) for name,(base,packets) in LATE_WAVES.items()}
     require(len(by_input)==len(LATE_WAVES), 'ambiguous reviewed waves for input')
@@ -152,7 +195,7 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
         fcntl.flock(lock,fcntl.LOCK_EX)
         def inputs():
             return {'owner':sha(owner),'frequency':sha(frequency)} | {
-                name:sha(path) for name,path in [('books',books),('wiki',wiki),('es_native',es_native),('es_global',es_global),('ru_wiki',ru_wiki),('de_native',de_native),('de_global',de_global)] if path} | (
+                name:sha(path) for name,path in [('books',books),('wiki',wiki),('es_native',es_native),('es_global',es_global),('ru_wiki',ru_wiki),('de_native',de_native),('de_global',de_global),('fr_outside_native',fr_outside_native)] if path} | (
                     {name:sha(bnc_originals/name) for name in ('bnc-clean2.num','bnc-doc.num.xz','en_lookup.gz','edition.zip')}
                     if bnc_originals else {}) | ({name:sha(ru_originals/name) for name in ('rnc.tsv.xz','ruwac.tsv.xz','analyzer/pymorphy3_dicts_ru/data/words.dawg')} if ru_originals else {}) | ({name:sha(it_originals/name) for name in ('unigram.7z','probes.json','corpus.json')} if it_originals else {})
         pins = inputs()
@@ -162,10 +205,16 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
         built,reused = [],[]
         rank_only_waves = {}
         blocked = None
-        while current in by_input or current==IT_DON_ROLE_ANCHOR:
+        while current in by_input or current in (IT_DON_ROLE_ANCHOR,FR_OUTSIDE_ALIAS_ANCHOR):
             if current==IT_DON_ROLE_ANCHOR:
                 left,right,state=resume_rank_only_role(left,right,owner,frequency,checkpoints)
                 rank_only_waves['it-don-role']=state
+            if current==FR_OUTSIDE_ALIAS_ANCHOR:
+                left,right,state=resume_rank_only_fr_outside_alias(left,right,owner,frequency,checkpoints,fr_outside_native)
+                rank_only_waves['fr-habitante-alias']=state
+                if state=='requires_frozen_native_dictionary':
+                    blocked={'wave':'fr-habitante-alias','reason':'original French dictionary required for first rank-only validation'}
+                    break
             if current not in by_input:
                 break
             name,packets=by_input[current]
@@ -263,6 +312,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('left','right','owner','frequency','checkpoints'):
         p.add_argument('--'+name,required=True,type=lambda s:Path(s).resolve())
-    for name in ('books','wiki','bnc-originals','es-native','es-global','ru-originals','ru-wiki','de-native','de-global','it-originals'):
+    for name in ('books','wiki','bnc-originals','es-native','es-global','ru-originals','ru-wiki','de-native','de-global','it-originals','fr-outside-native'):
         p.add_argument('--'+name,type=lambda s:Path(s).resolve())
     print(json.dumps(run(**vars(p.parse_args())),sort_keys=True))

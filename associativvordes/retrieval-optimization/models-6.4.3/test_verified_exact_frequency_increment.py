@@ -190,3 +190,15 @@ class ExactFrequencyIncrement(unittest.TestCase):
         self.assertTrue(exact_manual_editorial_bridge(body,pin))
         self.assertFalse(exact_manual_editorial_bridge(body,'unapproved'))
         self.assertFalse(exact_manual_editorial_bridge(dict(body,archive_gloss='руководящий'),pin))
+
+    def test_exact_outside_noun_alias_only_changes_one_rank_envelope(self):
+        from stage643_exact_outside_grammatical_alias import evidence
+        name=PACK/'fr-habitante-3948-canonical-alias-review.jsonl.gz'
+        q=evidence(name)
+        r=json.loads((PACK/'exact-fr-habitante-alias-dual-replay.json').read_text())
+        self.assertEqual(q['key'],'habitante\tnoun')
+        self.assertEqual(r['models_changed'],[q['model']])
+        self.assertEqual(r['rank_effect']['outside_open_after'],[])
+        self.assertEqual(r['rank_effect']['F_after'],[51.00245481266677,70.43014243511627])
+        self.assertIsNone(r['rank_effect']['captured_finite_winner'])
+        self.assertFalse(r['frequency_mutations'] or r['catalogue_or_membership_mutations'] or r['stage_completed'])

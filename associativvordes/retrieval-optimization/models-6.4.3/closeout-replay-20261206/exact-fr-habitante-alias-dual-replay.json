@@ -1,0 +1,52 @@
+{
+  "alias_packet_sha256": "6a4295025566bebe1bff1786809c0fdf3c2bc72a81f9eef10420a93bd41c36c0",
+  "canonical_scope": "et11:membership:5261",
+  "catalogue_or_membership_mutations": 0,
+  "conservation_verified": true,
+  "exact_independent_outputs_equal": true,
+  "exact_source_lines_reopened_in_both_runs": true,
+  "frequency_mutations": 0,
+  "global_certified": 0,
+  "heritage_rank_scenarios_unchanged": true,
+  "model": "stage643:model:habit:fr:native-pivot:habitant",
+  "model_binding_mutations": 0,
+  "models_changed": [
+    "stage643:model:habit:fr:native-pivot:habitant"
+  ],
+  "rank_effect": {
+    "F_after": [
+      51.00245481266677,
+      70.43014243511627
+    ],
+    "F_before": [
+      51.00245481266677,
+      100
+    ],
+    "admitted_finite_winner_after": "et11:lexeme:5261",
+    "admitted_finite_winner_before": "et11:lexeme:5261",
+    "captured_finite_winner": null,
+    "global_certified": false,
+    "outside_open_after": [],
+    "outside_open_before": [
+      [
+        "habitante\tnoun",
+        100
+      ]
+    ],
+    "prior_open_after": [],
+    "prior_open_before": []
+  },
+  "replay_sha256": {
+    "index.sqlite": "a8ad9f9a6ad32dbb66557187ae67063b5690fcd86f07d40fc00535efdb2c9750",
+    "plan/plan.json": "75efd6cb3fb011725f773699e557b9d66241de9a6efda91d78f6858739844aa2",
+    "plan/work.jsonl.gz": "0a2ddb2959af2c5c511e9c5380c36fb2beacbe1308fc3881f9d6087d72c6cda5",
+    "rank/heritage-rank-scenarios.json": "c4423fb2e66fd2b59437d300ffdbfff3474f2a1d96854cef2ccec23190741468",
+    "rank/model-audit.jsonl.gz": "126dc460ad8a1fb827b808f57ceaa8318fa4ac59cf8282ca8242ccc7019ab32f",
+    "rank/pending-ranking-impact.jsonl.gz": "2810cc9b8a19332d1ddc80a2ec0652233a6eaedf6fc8efa614775e93a6f8bc98",
+    "rank/receipt.json": "2c937a78cdfaf00966d9bd83683ea2dfeac1a5b2ac9da014939b9eb46809d154",
+    "receipt.json": "bbf5078cc0a6c094d5f2692142a07acce81f99a1ee92387654849737711c1b56",
+    "remaining.jsonl.gz": "c332adbd90c8b2f23b04a309ee1cae3932b380512fe7180dbced7785871a7ea6"
+  },
+  "schema": "stage643-exact-outside-grammatical-alias-dual-replay/1",
+  "stage_completed": false
+}
