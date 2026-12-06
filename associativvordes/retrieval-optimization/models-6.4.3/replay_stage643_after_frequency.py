@@ -28,6 +28,9 @@ LATE_WAVES = {
     'grada': ('f379bc9669f8bd66f708a814141109a5fbe947524577cbb75d6d03919997a995',
               [('a4612c168c59948a2b4877c35d7ace9ab6511e1abc6e1d838f3b0c99863b38e0',
                 'es-grada-nautical-exact-slot4.jsonl.gz')]),
+    'sensorial': ('7d522123edd21607be6188f6d7978007925f442dee70fcf6853ff5f3c372ccf6',
+                  [('ce03e1d944c944c61f3af4dbad455f74b9cb910f828206114ff8c3e02c51d06f',
+                    'es-sensorial-exact-868.jsonl.gz')]),
 }
 
 

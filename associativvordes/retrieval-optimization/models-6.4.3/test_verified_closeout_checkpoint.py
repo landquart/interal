@@ -34,6 +34,31 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
         self.assertEqual(bounds['input_index_sha256'],scopes['index_sha256'])
         self.assertEqual(bounds['visible_changes_before_after']['globally_certified'],[0,0])
 
+    def test_sensorial_recipient_routes_converge_without_conflating_sensacion(self):
+        from replay_stage643_after_frequency import LATE_WAVES
+        baseline, ((digest, packet),)=LATE_WAVES['sensorial']
+        prior=json.loads((CONTAINER/'exact-grada-nautical-dual-replay.json').read_text())
+        self.assertEqual(baseline,prior['replay_sha256']['index.sqlite'])
+        raw=(CONTAINER/packet).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),digest)
+        row,=map(json.loads,gzip.decompress(raw).splitlines())
+        self.assertEqual(row['scope'],'et11:membership:868')
+        self.assertEqual(row['documented_model'],'stage643:model:sent:es:latin-pivot:sensus')
+        self.assertTrue(all('sensus' in route['path'][1] for route in row['proof']['historical_routes']))
+        self.assertFalse(row['frequency_transferred'] or row['membership_changed'])
+        receipt=json.loads((CONTAINER/'exact-sensorial-dual-replay.json').read_text())
+        self.assertTrue(receipt['outputs_match_independently'])
+        self.assertEqual(receipt['rank_after']['open_comparisons'],512)
+        self.assertEqual(receipt['rank_after']['globally_certified'],0)
+        plan_root=CONTAINER/'source-search-planning'
+        scopes=json.loads(gzip.decompress((plan_root/'no-rework-campaigns-after-sensorial.json.gz').read_bytes()))
+        active={x['scope'] for x in scopes['active']}
+        self.assertNotIn(row['scope'],active)
+        self.assertIn('et11:membership:866',active)
+        self.assertIn('et11:membership:10741',active)
+        self.assertEqual(scopes['distinct_unresolved_scopes'],99)
+        self.assertEqual(scopes['index_sha256'],receipt['replay_sha256']['index.sqlite'])
+
     def test_exact_manufactura_and_no_repeat_current_queue(self):
         from replay_stage643_after_frequency import LATE_WAVES
         baseline, ((digest, packet),)=LATE_WAVES['manufactura']

@@ -1,0 +1,329 @@
+{
+  "planner_sha256": "01b148b0f7f59771d0951eb5536c5743cfe792b20e5cea8899f95f6bb63ad6d4",
+  "schema": "stage643-exact-documentary-review/1",
+  "scopes": [
+    {
+      "authority": "previous_admitted_archive_scope",
+      "blocker": "first_formation_archive_article_bridge",
+      "disposition": "concrete_documentary_hold",
+      "exact_article_loci": [],
+      "exact_owner_archive": {
+        "correspondence_id": "et11:correspondence:866",
+        "effective_state": "derivative_working_only",
+        "evidence_ids": [
+          "et11:evidence:dc115272b3180908c30ded6fd1b6248e6d8c8b36d22de3ee3d9714e343083475",
+          "et11:evidence:7d90a4fdc92bf37223f6227e3f631e2718859a64cb858011817d1ea492820043",
+          "et11:evidence:188322d7e9ea6b783132719a707dc8755bb14e9c5a710e9fdc56ed466cdbd7d8"
+        ],
+        "family_id": "et11:family:sent",
+        "family_label_id": "et11:family:sent",
+        "gloss": "ощущение",
+        "id": "et11:membership:866",
+        "language": "es",
+        "lexeme_id": "et11:lexeme:866",
+        "locator": {
+          "file": "registry_ipm_updated.tsv",
+          "row": 775,
+          "source_id": "src:docx",
+          "source_record_id": "866"
+        },
+        "model_id": "et11:model:7d8c2bd2dfedc823292d77db7f03e9502f9b580d3c0d1c34ceabf327745a7eb7",
+        "role": "representative",
+        "role_route": "derivative_candidate",
+        "scientific_label": null,
+        "sense_id": "et11:sense:866",
+        "source_status": "confirmed",
+        "split": "development",
+        "status": "working_included",
+        "word": "sensación"
+      },
+      "existing_model_ids": [
+        "stage643:model:sent:es:historical-nominal-pivot:sentiment",
+        "stage643:model:sent:es:latin-pivot:sensibilis",
+        "stage643:model:sent:es:latin-pivot:sensus",
+        "stage643:model:sent:es:prefix:together:con"
+      ],
+      "existing_model_list_complete": false,
+      "family": "et11:family:sent",
+      "finite_comparison": "may_change_finite_winner",
+      "finite_comparison_counts": {
+        "bounded": 0,
+        "no_comparison": false,
+        "open": 8,
+        "scope": "et11:membership:866"
+      },
+      "frequencies": {
+        "F_lexeme": [
+          0.0,
+          83.28449710116251
+        ],
+        "IPM_source_points": 0,
+        "IPM_source_uncertain": 5,
+        "scope_ceiling": 83.28449710116251
+      },
+      "language": "es",
+      "lexical_identity": "et11:lexeme:866",
+      "membership_admitted_to_experiment": true,
+      "model_hypotheses": [
+        "stage643:model:sent:es:latin-pivot:sensus",
+        "counterfactual:es:sent:latin-pivot:sensa-sensatus",
+        "counterfactual:es:sent:direct-supine:sensatio"
+      ],
+      "new_recipient_note": "DLE exact physical sensation from Latin sensatio; Agulló repertory provides French route on nineteenth-century public-impression evidence, not proof for archived physical sensation and not resolution of the Latin first formation.",
+      "new_recipient_source": "https://www.cilengua.es/sites/cilengua.es/files/page/docs/agullo_repertorio_de_galicis_mos_cd_libro_y_glosario.pdf#page=2094",
+      "outcome": "Existing replay yielded no certified global representative or certain finite top five. Alternative direct-supine and lexicalized-sensa routes add distinct possible top-five model targets; no unique earliest Latin first model established.",
+      "possible_top_five_effect": "not_excluded_globally",
+      "prior_ranking": "closeout-replay-20261206/es-sent-joint-sensitivity-169.json.gz",
+      "protected": false,
+      "retained_for_full_index": true,
+      "scope": "et11:membership:866",
+      "sense": "et11:sense:866",
+      "word": "sensación"
+    },
+    {
+      "assigned_model": "stage643:model:sent:es:latin-pivot:sensus",
+      "authority": "previous_admitted_archive_scope",
+      "blocker": "first_formation_archive_article_bridge",
+      "caveat": "Spanish relay uncertainty preserved. No new candidate, frequency, treatment of open competitors, or global certification. Etymonline generic participial gloss concerns English sensory or noun sensorium and is not an authoritative independent primary exact Spanish derivation; modeled route based on convergent explicit lexical relations, not shared ancestor or spelling.",
+      "disposition": "recommend_exact_first_model_binding",
+      "exact_article_loci": [],
+      "exact_owner_archive": {
+        "correspondence_id": "et11:correspondence:868",
+        "effective_state": "derivative_working_only",
+        "evidence_ids": [
+          "et11:evidence:09e2ded926cc35e7ecd7c11265a6e893c6df8031a27ea2c74d8c7f4bf332cd23",
+          "et11:evidence:ddcdb90ea43f88aa27555c8a83e5fbaf87d8fb0e878dcb32d6df0fb55c7189c7",
+          "et11:evidence:c6e19842548614571e6e86f8143996d55039a144e69f90e65e2c44812ccd5311",
+          "et11:evidence:c3542cc6f9510f4fee2e8647609c56cab17422194e7a48903e8db49d6c9007e7"
+        ],
+        "family_id": "et11:family:sent",
+        "family_label_id": "et11:family:sent",
+        "gloss": "Propio de o relativo a los sentidos, a la sensibilidad (facultad de sentir y percibir) o las sensaciones.",
+        "id": "et11:membership:868",
+        "language": "es",
+        "lexeme_id": "et11:lexeme:868",
+        "locator": {
+          "file": "registry_ipm_updated.tsv",
+          "row": 777,
+          "source_id": "src:docx",
+          "source_record_id": "868"
+        },
+        "model_id": "et11:model:3ab87d4abcaa6f46b4f38714a2042a93c215fb05fd3bf0abeea139788afb3b1c",
+        "role": "representative",
+        "role_route": "derivative_candidate",
+        "scientific_label": null,
+        "sense_id": "et11:sense:868",
+        "source_status": "confirmed",
+        "split": "development",
+        "status": "working_included",
+        "word": "sensorial"
+      },
+      "existing_model_ids": [
+        "stage643:model:sent:es:historical-nominal-pivot:sentiment",
+        "stage643:model:sent:es:latin-pivot:sensibilis",
+        "stage643:model:sent:es:latin-pivot:sensus",
+        "stage643:model:sent:es:prefix:together:con"
+      ],
+      "existing_model_list_complete": false,
+      "family": "et11:family:sent",
+      "finite_comparison": "may_change_finite_winner",
+      "finite_comparison_counts": {
+        "bounded": 0,
+        "no_comparison": false,
+        "open": 8,
+        "scope": "et11:membership:868"
+      },
+      "first_component": "sensus_deverbal_perception_noun",
+      "frequencies": {
+        "F_lexeme": [
+          0.0,
+          24.26862732227699
+        ],
+        "IPM_source_points": 0,
+        "IPM_source_uncertain": 5,
+        "scope_ceiling": 24.26862732227699
+      },
+      "historical_routes": [
+        {
+          "path": [
+            "sentire",
+            "sensus (gen. sensus; noun sensation/sense)",
+            "sensorius",
+            "sensorio (adjective)",
+            "sensorial"
+          ],
+          "sources": [
+            {
+              "locus": "DLE 24 etymology and sole sense",
+              "url": "https://dle.rae.es/sensorial"
+            },
+            {
+              "locus": "DLE 24, etymology and adjective sense 1",
+              "url": "https://dle.rae.es/sensorio"
+            },
+            {
+              "locus": "Echegaray exact sensorio historical etymology",
+              "url": "https://lalengua.es/d/echegaray/sensorio"
+            },
+            {
+              "locus": "sensorial and sensory, same facsimile leaf; latter explicitly senses noun",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/The_Century_dictionary_-_an_encyclopedic_lexicon_of_the_English_language-_prepared_under_the_superintendence_of_William_Dwight_Whitney_%28IA_centurydictipt1900whituoft%29.pdf#page=59"
+            }
+          ]
+        },
+        {
+          "path": [
+            "sentire",
+            "sensus (lexical noun)",
+            "sensorium",
+            "French sensoriel",
+            "Spanish sensorial"
+          ],
+          "sources": [
+            {
+              "locus": "DCECH s.v. sentir, derivative list; cited Spanish imitation from French and English",
+              "url": "https://bibliamedieval.es/bibliateca.es/corominas/DATA/HTML/sentir.html"
+            },
+            {
+              "locus": "Académie 9 sensoriel, exact sensory adjective historical formation",
+              "url": "https://www.dictionnaire-academie.fr/article/A9S1239"
+            },
+            {
+              "locus": "TLFi 1839 and formation from sensorium",
+              "url": "https://www.cnrtl.fr/etymologie/sensoriel"
+            },
+            {
+              "locus": "TLFi explicit source sensus noun via cross-reference sens",
+              "url": "https://www.cnrtl.fr/etymologie/sensorium"
+            },
+            {
+              "locus": "AHD sensōrium from sense noun",
+              "url": "https://www.ahdictionary.com/word/search.html?id=S5286300"
+            },
+            {
+              "locus": "Treccani explicit sensus -us “senso”",
+              "url": "https://www.treccani.it/vocabolario/sensorio/"
+            }
+          ]
+        },
+        {
+          "path": [
+            "sentire",
+            "sensus (lexical noun)",
+            "sensorius",
+            "English sensorial",
+            "Spanish sensorial"
+          ],
+          "sources": [
+            {
+              "locus": "Spanish imitation FR/EN",
+              "url": "https://bibliamedieval.es/bibliateca.es/corominas/DATA/HTML/sentir.html"
+            },
+            {
+              "locus": "sensorial and sensory",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/The_Century_dictionary_-_an_encyclopedic_lexicon_of_the_English_language-_prepared_under_the_superintendence_of_William_Dwight_Whitney_%28IA_centurydictipt1900whituoft%29.pdf#page=59"
+            }
+          ]
+        }
+      ],
+      "language": "es",
+      "lexical_identity": "et11:lexeme:868",
+      "membership_admitted_to_experiment": true,
+      "possible_top_five_effect": "not_excluded_globally",
+      "protected": false,
+      "retained_for_full_index": true,
+      "scope": "et11:membership:868",
+      "sense": "et11:sense:868",
+      "word": "sensorial"
+    },
+    {
+      "authority": "fixed_642_intake",
+      "blocker": "first_formation_at_exact_source_locus",
+      "disposition": "concrete_documentary_hold",
+      "exact_article_loci": [
+        [
+          "es",
+          "fb96b21840a4944b04dd8405d1e081e09ffdc4159ef9910efac0d0fd0dca108c",
+          1,
+          "67a4c4d5d2a623fcaaefc2fecf1966e2dd8f82abfd66a0927a768906209f95b6",
+          0
+        ]
+      ],
+      "existing_model_ids": [
+        "stage643:model:sent:es:historical-nominal-pivot:sentiment",
+        "stage643:model:sent:es:latin-pivot:sensibilis",
+        "stage643:model:sent:es:latin-pivot:sensus",
+        "stage643:model:sent:es:prefix:together:con"
+      ],
+      "existing_model_list_complete": false,
+      "family": "et11:family:sent",
+      "finite_comparison": "may_change_finite_winner",
+      "finite_comparison_counts": {
+        "bounded": 0,
+        "no_comparison": false,
+        "open": 8,
+        "scope": "s642:membership:5cd9d18acab36026c2676821b5cbacfa0cf83df3c3ba55f7cb686bb9ced6dc93"
+      },
+      "fixed_intake": {
+        "archive_scope_lineage": null,
+        "canonical_id": null,
+        "decision_id": "s642:intake-decision:8dd81f694b3e022a38e01e72adce2cddbd107736330a830feeeb9e6f97fd3ea2",
+        "evidence_ids": [
+          "s642:intake-evidence:8d7cc345c89b956d474288894d4fa2cbd1372a2d7e97c8f928d5b41100b03c21"
+        ],
+        "family": "et11:family:sent",
+        "frequency_state": "unassessed",
+        "id": "s642:membership:5cd9d18acab36026c2676821b5cbacfa0cf83df3c3ba55f7cb686bb9ced6dc93",
+        "language": "es",
+        "lexeme_id": "s642:lexeme:791f1cc0ef55789811e96fbc9ac8188275467a741c9531cae1cec2593a74d8d2",
+        "lexical_head_id": "s642:head:b80d123b66db588d7e6ca999286de1713697350cbb3a21af5e73cd709f1168d5",
+        "model_state": "unassessed",
+        "pos": "adj",
+        "production": false,
+        "sense_id": "s642:sense:4637dd0b638e25a3ffa67538eb9dc89336022e126acd145197d990d727034c20",
+        "source_aliases": [],
+        "source_loci": [
+          [
+            "es",
+            "fb96b21840a4944b04dd8405d1e081e09ffdc4159ef9910efac0d0fd0dca108c",
+            1,
+            "67a4c4d5d2a623fcaaefc2fecf1966e2dd8f82abfd66a0927a768906209f95b6",
+            0
+          ]
+        ],
+        "word": "sensacional"
+      },
+      "frequencies": {
+        "F_lexeme": [
+          0.0,
+          30.178300346076867
+        ],
+        "IPM_source_points": 0,
+        "IPM_source_uncertain": 5,
+        "scope_ceiling": 100
+      },
+      "language": "es",
+      "lexical_identity": "s642:lexeme:791f1cc0ef55789811e96fbc9ac8188275467a741c9531cae1cec2593a74d8d2",
+      "membership_admitted_to_experiment": true,
+      "model_hypotheses": [
+        "stage643:model:sent:es:latin-pivot:sensus",
+        "counterfactual:es:sent:latin-pivot:sensa-sensatus",
+        "counterfactual:es:sent:direct-supine:sensatio"
+      ],
+      "new_recipient_note": "DLE derives from Spanish sensación plus -al; primary Alemany & Bolufer (1917) printed attribution from French sensationnel; Académie directly derives French sensationnel from sensation. This variation is later than common sensatio, thus does not close its competing first models. No exact frozen line content was reconstructed.",
+      "new_recipient_sources": [
+        "https://dle.rae.es/sensacional",
+        "https://lalengua.es/d/alemany/sensacional",
+        "https://www.dictionnaire-academie.fr/article/A9S1224"
+      ],
+      "outcome": "Existing replay yielded no certified global representative or certain finite top five. Alternative direct-supine and lexicalized-sensa routes add distinct possible top-five model targets; no unique earliest Latin first model established.",
+      "possible_top_five_effect": "not_excluded_globally",
+      "prior_ranking": "closeout-replay-20261206/es-sent-joint-sensitivity-169.json.gz",
+      "protected": false,
+      "retained_for_full_index": true,
+      "scope": "s642:membership:5cd9d18acab36026c2676821b5cbacfa0cf83df3c3ba55f7cb686bb9ced6dc93",
+      "sense": "s642:sense:4637dd0b638e25a3ffa67538eb9dc89336022e126acd145197d990d727034c20",
+      "word": "sensacional"
+    }
+  ]
+}
