@@ -28,6 +28,29 @@ class ExactFrequencyIncrement(unittest.TestCase):
         self.assertGreater(change['after_F'][0], change['before_F'][0])
         self.assertEqual(change['after_F'][1], change['before_F'][1])
 
+    def test_exact_corpus_dignatario_preserves_the_existing_representative(self):
+        from replay_stage643_reviewed_late_cycle import FREQUENCY_WAVES
+        (previous, (_, ((digest, name),))), = [
+            row for row in FREQUENCY_WAVES.items()
+            if row[1][0] == 'corpes-dignatario-source-lexical']
+        proof = (PACK / name).read_bytes()
+        self.assertEqual(hashlib.sha256(proof).hexdigest(), digest)
+        packet, = map(json.loads, gzip.decompress(proof).splitlines())
+        self.assertEqual(packet['raw_loci'], [[196092, 'N', 344, '1.868467', '13964']])
+        self.assertEqual(packet['archived_bindings'][0]['model'], 'stage643:model:dign:es:latin-pivot:dignitas')
+        receipt = json.loads((PACK / 'exact-corpes-dignatario-frequency-dual-replay.json').read_text())
+        previous_receipt = json.loads((PACK / 'exact-corpes-luminiscencia-frequency-dual-replay.json').read_text())
+        self.assertEqual(previous_receipt['output_sha256']['index.sqlite'], previous)
+        self.assertEqual(receipt['evidence_packet_sha256'], digest)
+        self.assertEqual(receipt['rank_before'], receipt['rank_after'])
+        self.assertEqual(receipt['new_source_points'], 1)
+        self.assertEqual(receipt['verified_sense_frequencies'], 0)
+        change, = receipt['frequency_intervals_changed']
+        self.assertEqual(change['after_F'], packet['prospective_F'])
+        self.assertGreater(change['after_F'][0], change['before_F'][0])
+        self.assertEqual(change['after_F'][1], change['before_F'][1])
+        self.assertLess(change['after_F'][1], 25.5218)
+
     def test_exact_french_points_and_admitted_winners(self):
         from replay_stage643_reviewed_late_cycle import FREQUENCY_WAVES
         (baseline, (_, ((digest,name),))), = [row for row in FREQUENCY_WAVES.items() if row[1][0]=='fr-four-source-lexical']

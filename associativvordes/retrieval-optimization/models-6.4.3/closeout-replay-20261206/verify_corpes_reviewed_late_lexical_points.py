@@ -15,7 +15,7 @@ LEDGER='91166ccb68bafe84e21d080d0d0e408781c69fb773f2ef389ca09299dc401ecc'
 def run(index, ledger, native, global_es, packet, owner=None):
     bodies=list(rows(packet))
     from verify_exact_pending_es_lexical_scope import PACKET_PIN,verify_pending
-    expected_points = {PACKET_PIN:1,'347baa38a50732f19ded21c796115afb70312df69e72f2e695af4276377d51b5':9}.get(sha(packet),8)
+    expected_points = {PACKET_PIN:1,'c25074577ace8e9c18cecaa8173a22a91eb743caa3e1061186ac855a922f2fcd':1,'347baa38a50732f19ded21c796115afb70312df69e72f2e695af4276377d51b5':9}.get(sha(packet),8)
     require(len(bodies)==len({r['lexeme'] for r in bodies})==expected_points,'unexpected exact identities')
     archive=gzip.decompress(ledger.read_bytes())
     require(hashlib.sha256(archive).hexdigest()==LEDGER,'reviewed original POS ledger changed')
