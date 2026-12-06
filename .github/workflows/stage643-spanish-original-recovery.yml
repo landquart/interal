@@ -1,0 +1,49 @@
+name: Stage 6.4.3 Spanish original table recovery
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - '.github/workflows/stage643-spanish-original-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        corpus: [lifcach, corpes]
+    steps:
+      - name: Fetch public original (bounded retries)
+        env:
+          CORPUS: ${{ matrix.corpus }}
+        run: |
+          mkdir -p original
+          if [ "$CORPUS" = lifcach ]; then
+            curl -fsSL --max-time 60 'https://www.mediafire.com/file/kjwcjqd0xbpq4bx/Sadowsky_%26_Martinez_-_LIFCACH-1.1_ALL.csv.zip/file' -o /tmp/download.html
+            python - <<'PY'
+          import html,re,urllib.request,zipfile
+          s=open('/tmp/download.html').read()
+          m=re.search(r'<a[^>]*id="downloadButton"[^>]*href="([^"]+)"',s) or re.search(r'href="([^"]+)"[^>]*id="downloadButton"',s)
+          if not m: raise ValueError('no public download button')
+          u=html.unescape(m.group(1))
+          if not u.startswith('https://download') or '.mediafire.com/' not in u: raise ValueError('unexpected host')
+          urllib.request.urlretrieve(u,'original/lifcach-1.1.zip')
+          assert zipfile.is_zipfile('original/lifcach-1.1.zip')
+          PY
+          else
+            for host in www.rae.es temporalraeweb.rae.es; do
+              curl -fsSL --max-time 45 "https://$host/corpes/assets/rae/files/corpes/diccionario_frecuencias_corpes_alfa.tsv" -o original/corpes.tsv && test "$(sha256sum original/corpes.tsv | cut -d' ' -f1)" = 16203075050080abd4e5eabe35db5723bc74563707ea62244e48d94ba17d38cb && break
+              rm -f original/corpes.tsv
+            done
+            test -s original/corpes.tsv
+          fi
+          sha256sum original/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage643-original-${{ matrix.corpus }}-retry
+          path: original/
+          if-no-files-found: error
+          retention-days: 7
