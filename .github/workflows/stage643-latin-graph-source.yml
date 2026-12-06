@@ -1,0 +1,22 @@
+name: Stage 6.4.3 exact Latin graph source
+on:
+  push:
+    branches: [audit/interal-643-national-ende-ru-continuation-20261205]
+    paths: ['.github/workflows/stage643-latin-graph-source.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recover pinned Lewis and Short
+        run: |
+          curl --retry 2 --max-time 120 --fail --location 'https://raw.githubusercontent.com/PerseusDL/lexica/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls/lat.ls.perseus-eng2.xml' -o lewis-short.xml
+          echo '933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32  lewis-short.xml' | sha256sum -c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage643-exact-latin-graph-source
+          path: lewis-short.xml
+          if-no-files-found: error
+          retention-days: 7
