@@ -1,0 +1,22 @@
+{
+  "schema": "stage643-verified-lexical-candidates-source-hold/1",
+  "source": "https://zenodo.org/records/15264903/files/dlex.zip?download=1",
+  "lexical_candidate_ledger_sha256": "4a89359e6bd20a69dd9c5096f2011f83a700285317045734c70a65a289031503",
+  "publisher_ledger_sha256": "85e03df5b820f1bfc42fda0eb64d91424810edb6d3ae895fbf48dde6f26cf131",
+  "eligible_lexical_candidates_awaiting_exact_source_rows": 38,
+  "candidate_held_as_same_spelling_different_adjectives": {
+     "word": "temporal",
+     "scope_lexeme": "et11:lexeme:11711",
+     "source_temporal_time": "https://www.duden.de/rechtschreibung/temporal_zeitlich",
+     "source_temporal_anatomy": "https://www.duden.de/rechtschreibung/temporal_Medizin",
+     "reason": "The original exact-case adjective frequency is a pooled lemma count. The two historically different adjective heads were checked directly and cannot both be attributed to an archive sense."
+  },
+  "fresh_full_typed_release_scan_for_candidate_rows": {
+     "http_status": 500,
+     "failed_span_zero_based": 5,
+     "verified_packed_bytes_before_stop": 480000000,
+     "decoded_bytes_prior_to_stop": 1693749907,
+     "new_frequency_points_from_unfinished_scan": 0
+  },
+  "claim": "No partial observations qualify as source scope proof. The 38 active entries and every earlier approved frequency remain unchanged."
+}

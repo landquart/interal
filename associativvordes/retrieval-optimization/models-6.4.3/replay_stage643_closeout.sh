@@ -89,8 +89,14 @@ rm -f -- "$stamp/with-it-strict-lower.sqlite"
 python "$pack/apply_dlex_typed_subset.py" --index "$stamp/with-fr-fused.sqlite" --delta "$pack/dlexdb-v2-seven-applied-evidence.json.gz" --delta-sha 26095fc057c02614af4bad27967e3e807c9de19ce95cdf53477793400fc55f46 --out "$stamp/with-de-v2-seven.sqlite"
 rm -f -- "$stamp/with-fr-fused.sqlite"
 cat "$pack"/ruwac-exact-adjectives.jsonl.gz.part-* > "$stamp/ruwac-exact-adjectives.jsonl.gz"
-python "$pack/apply_sharoff_ru_ipm.py" --index "$stamp/with-de-v2-seven.sqlite" --delta "$stamp/ruwac-exact-adjectives.jsonl.gz" --delta-sha a7134b95d3b7b8b7ddab642703f0167f07730741abe61bc0e3f616234a41ce5c --out "$stamp/index.sqlite"
+python "$pack/apply_sharoff_ru_ipm.py" --index "$stamp/with-de-v2-seven.sqlite" --delta "$stamp/ruwac-exact-adjectives.jsonl.gz" --delta-sha a7134b95d3b7b8b7ddab642703f0167f07730741abe61bc0e3f616234a41ce5c --out "$stamp/with-ruwac-adj.sqlite"
 rm -f -- "$stamp/with-de-v2-seven.sqlite"
+cat "$pack"/sharoff-exact-remaining-nouns-and-verbs.jsonl.gz.part-* > "$stamp/sharoff-exact-nominal-verbal.jsonl.gz"
+python "$pack/apply_sharoff_ru_ipm.py" --index "$stamp/with-ruwac-adj.sqlite" --delta "$stamp/sharoff-exact-nominal-verbal.jsonl.gz" --delta-sha bb80289ec6ecd2109865cae79e604b81315b6270b87add828062a4092f2ed588 --out "$stamp/with-sharoff-remaining.sqlite"
+rm -f -- "$stamp/with-ruwac-adj.sqlite"
+cat "$pack"/dlexdb-v2-eighteen-broad-evidence.json.gz.part-* > "$stamp/dlexdb-v2-eighteen-broad-evidence.json.gz"
+python "$pack/apply_dlex_typed_subset.py" --index "$stamp/with-sharoff-remaining.sqlite" --delta "$stamp/dlexdb-v2-eighteen-broad-evidence.json.gz" --delta-sha afc1760f77c293bca495bf3d0f2e9a8736157879c34778bbc45f817dd7325241 --out "$stamp/index.sqlite"
+rm -f -- "$stamp/with-sharoff-remaining.sqlite"
 
 
 

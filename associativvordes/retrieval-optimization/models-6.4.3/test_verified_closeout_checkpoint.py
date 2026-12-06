@@ -252,6 +252,32 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
             self.assertEqual(len({x['lexeme'] for x in q}),95)
             self.assertTrue(all(x['source'].startswith('ru/ruwac.') and x['open_corpora']['POS']=='ADJF'
                 and x['raw_lines'][0][2]=='a' and not x['sense_IPM_certified'] for x in q))
+        if 'sharoff-exact-remaining-nouns-and-verbs.jsonl.gz' in runner:
+            step=json.loads((CONTAINER/'sharoff-exact-remaining-applied-receipt.json').read_text())
+            self.assertEqual(step['input_index_sha256'],last)
+            last=step['output_sha256']
+            raw=b''.join(p.read_bytes() for p in sorted(CONTAINER.glob('sharoff-exact-remaining-nouns-and-verbs.jsonl.gz.part-*')))
+            self.assertEqual(step['delta_sha256'],hashlib.sha256(raw).hexdigest())
+            self.assertEqual(step['counts']['lexemes'],159)
+            self.assertEqual(step['counts']['new_lexical_source_points'],281)
+            self.assertEqual(sum(step[k] for k in ('membership_changes','model_binding_changes','protected_changes')),0)
+            q=list(map(json.loads,gzip.decompress(raw).splitlines()))
+            self.assertEqual(len({(x['lexeme'],x['source']) for x in q}),281)
+            self.assertNotIn('проспект',{x['word'] for x in q})
+            self.assertEqual({x['open_corpora']['POS'] for x in q},{'NOUN','INFN'})
+            self.assertTrue(all(not x['sense_IPM_certified'] for x in q))
+        if 'dlexdb-v2-eighteen-broad-evidence.json.gz' in runner:
+            step=json.loads((CONTAINER/'dlexdb-v2-eighteen-applied-receipt.json').read_text())
+            self.assertEqual(step['input_index_sha256'],last)
+            last=step['output_sha256']
+            raw=b''.join(p.read_bytes() for p in sorted(CONTAINER.glob('dlexdb-v2-eighteen-broad-evidence.json.gz.part-*')))
+            self.assertEqual(step['delta_sha256'],hashlib.sha256(raw).hexdigest())
+            self.assertEqual(step['counts']['lexemes'],18)
+            self.assertEqual(step['counts']['new_lexical_points'],18)
+            self.assertEqual(sum(step[k] for k in ('membership_changes','model_binding_changes','protected_changes')),0)
+            q=json.loads(gzip.decompress(raw))['proofs']
+            self.assertEqual(sum(len(x['raw_typed_rows']) for x in q),255)
+            self.assertTrue(all(not x['sense_IPM_certified'] for x in q))
         self.assertEqual(final['inputs']['index'],last)
         census=json.loads((CONTAINER/'integration-census-receipt.json').read_text())
         self.assertEqual(census['index_sha256'],last)

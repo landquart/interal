@@ -1,0 +1,48 @@
+{
+  "independently_matched_opt_in_sources": {
+    "rnc": {
+      "archive_gloss_not_exact": 43,
+      "no_independent_unique_adjective_lemma": 1,
+      "no_unique_frozen_adjective_head": 20,
+      "original_source_candidates": 420,
+      "packet_sha256": "30ee26406d9bc6a8b7177c3c0c7efea0d7dbda99c4980ea87403dd21278b3c65",
+      "reviewed_raw_input_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827",
+      "selected_exact_sharoff_lexemes": 127,
+      "source_rows": 55425,
+      "untyped_exact_archive_candidates": 191
+    },
+    "ruwac": {
+      "archive_gloss_not_exact": 53,
+      "no_exact_case_and_pos_reconciliation": 3,
+      "no_independent_unique_adjective_lemma": 17,
+      "no_unique_frozen_adjective_head": 23,
+      "original_source_candidates": 524,
+      "packet_sha256": "af0010ae95307fcc5009388f19c465ecd195c3caf7683c44e28fa80ba1b31c8c",
+      "reviewed_raw_input_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6",
+      "selected_exact_sharoff_lexemes": 156,
+      "source_rows": 493246,
+      "untyped_exact_archive_candidates": 252
+    }
+  },
+  "lexemes": 159,
+  "no_same_sense_rate_inferred": true,
+  "packet_sha256": "bb80289ec6ecd2109865cae79e604b81315b6270b87add828062a4092f2ed588",
+  "prior_lexical_holds_preserved": [
+    {
+      "lexeme": "et11:lexeme:11042",
+      "reason": "The aggregate cannot allocate the archive avenue reading independently of the brochure or program head. The existing Sharoff review already held both points; do not reinterpret a multi-sense frozen article as evidence of shared branch. No archived membership, model or stored frequency removed.",
+      "scope": "et11:membership:11042",
+      "source_ids": [
+        "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+        "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+      ],
+      "source_points_withheld": 2,
+      "word": "проспект"
+    }
+  ],
+  "source_packet_sha256": {
+    "rnc": "30ee26406d9bc6a8b7177c3c0c7efea0d7dbda99c4980ea87403dd21278b3c65",
+    "ruwac": "af0010ae95307fcc5009388f19c465ecd195c3caf7683c44e28fa80ba1b31c8c"
+  },
+  "total_source_points": 281
+}
