@@ -41,7 +41,9 @@ python "$root/apply_stage643_verified_increment.py" --index "$stamp/base/index.s
  --batch 137156638a8cc14d7d01be0b6312d09eb8e0529fb12680434ea29f9a2f14ef53 "$pack/manu-restored-delta.jsonl.gz" \
  --batch 56dc534efdc89e49a402e01b42bc74ebc16d575725aae2084329c6ead08dfda7 "$pack/son-sign-restored-delta.jsonl.gz" \
  --batch 854447b9c94a7f3cb5ceda3b8effac3aa91db01a69c19130f06e6d7663549139 "$pack/fr-reg-regul-delta.jsonl.gz" \
- --batch 028bb52f07d4be641077e350aee5672718ff10eb2238a9309864dfdda11fc1b9 "$pack/pon-pend-fac-restored-delta.jsonl.gz"
+ --batch 028bb52f07d4be641077e350aee5672718ff10eb2238a9309864dfdda11fc1b9 "$pack/pon-pend-fac-restored-delta.jsonl.gz" \
+ --batch 41ab7531f8483a9c49511dc3feaefa1afccdb216fdcb6072c3beaff355010536 "$pack/es-curr-restored-delta.jsonl.gz" \
+ --batch ca20439565c975825e1db3b273e071d95291524c9aa6eee91844fb83a5f55d38 "$pack/fr-manu-ven-solu-delta.jsonl.gz"
 rm -f -- "$stamp/base/index.sqlite"
 python "$pack/prepare_rank_closeout_queue.py" --index "$stamp/applied/index.sqlite" --frequency "$freq" --out "$stamp/remaining.jsonl.gz"
 python "$pack/bind_hered_lexique.py" --index "$stamp/applied/index.sqlite" --base "$owner" --raw "$lexique" --wiki "$lexik" --out "$stamp/with-hered.sqlite"
@@ -60,6 +62,6 @@ rm -f -- "$stamp/with-it.sqlite"
 python "$pack/rank_closeout_frequency.py" --index "$stamp/index.sqlite" --queue "$stamp/remaining.jsonl.gz" --frequency "$freq" \
  --outside "$root/cross-source-model-frontier-ranking.jsonl.gz" --heritage-delta "$root/owner-model-review.jsonl.gz" \
  --protected-aliases "$pack/protected-aliases-1.json" --ordinary-aliases "$pack/exact-owner-archive-aliases.jsonl.gz" --model-aliases "$pack/reviewed-latin-model-aliases-1.json" --out "$stamp/rank"
-python "$pack/plan_remaining_closeout.py" --index "$stamp/index.sqlite" --owner "$owner" --queue "$stamp/remaining.jsonl.gz" --rank "$stamp/rank" --out "$stamp/plan"
+python "$pack/plan_remaining_closeout.py" --index "$stamp/index.sqlite" --owner "$owner" --queue "$stamp/remaining.jsonl.gz" --rank "$stamp/rank" --base-role "$pack/es-criar-base-role.jsonl.gz" --out "$stamp/plan"
 mv -T -- "$stamp" "$final"
 trap - EXIT

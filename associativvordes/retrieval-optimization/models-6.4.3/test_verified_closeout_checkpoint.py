@@ -97,6 +97,17 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
         self.assertEqual(census['index_sha256'],r['output_sha256'])
         self.assertEqual(census['unique_scope_models'],1853)
         self.assertEqual(census['mismatches'],[])
+    def test_criar_scope_roles_are_diagnostic_only(self):
+        raw=(CONTAINER/'es-criar-base-role.jsonl.gz').read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),'05017a84563633c9fdacb1f3ad9ab59e3e02c5a5b046a7287424652f823c65ac')
+        rows=[json.loads(line) for line in gzip.decompress(raw).splitlines()]
+        self.assertEqual(len({r['scope'] for r in rows}),11)
+        self.assertTrue(all(r['preserves_membership'] and r['model_assignment'] is None for r in rows))
+        plan=json.loads((CONTAINER/'remaining-plan-receipt.json').read_text())
+        self.assertEqual(plan['counts']['base_role_proven_model_gate_not_changed'],11)
+        self.assertEqual(sum(plan['counts'].values()),plan['queue_rows'])
+        self.assertEqual(plan['admission_changes'],0)
+        self.assertFalse(plan['stage_complete'])
     def test_equal_frequency_does_not_close_competition(self):
         def row(i,lo,hi,t):
             return dict(scope=i,lexeme=i,model='m',F=[lo,hi],confirmed_membership=True,

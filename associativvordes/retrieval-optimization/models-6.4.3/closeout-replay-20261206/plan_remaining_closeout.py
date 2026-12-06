@@ -31,6 +31,19 @@ def main(a):
         special={i:(s,json.loads(p)) for i,s,p in db.execute('select scope,status,payload from owner_model_resolution')}
         bound={i:m for i,m in db.execute('select membership_id,model_id from binding')}
         lexical={i:(lo,hi,json.loads(p)) for i,lo,hi,p in db.execute('select id,F_lower,F_upper,payload from ipm_lexeme')}
+    base_role={}
+    if a.base_role:
+        if digest(a.base_role)!='05017a84563633c9fdacb1f3ad9ab59e3e02c5a5b046a7287424652f823c65ac':
+            raise ValueError('base role packet lock mismatch')
+        for d in jsonrows(a.base_role):
+            i=d['scope']; x=intake[i]
+            if i in base_role or i in bound or x['family']!=d['family'] or x['lexeme_id']!=d['lexeme'] or x['sense_id']!=d['sense']:
+                raise ValueError('base role scope changed '+i)
+            if hashlib.sha256(canon(x).encode()).hexdigest()!=d['exact_identity_payload_sha256'] or d['exact_authorized_scope_locus'] not in x['source_loci']:
+                raise ValueError('base role source changed '+i)
+            if not d['preserves_membership'] or d['model_assignment'] is not None or d['documentary_role']!='inherited_base_no_lexical_first_formative':
+                raise ValueError('base role overclaim '+i)
+            base_role[i]=d
     work=[];campaigns=collections.defaultdict(list);counts=collections.Counter();sources=collections.defaultdict(list)
     for r in jsonrows(a.queue):
         i=r['id'];f=r['family'];l=r['language'];lex=r['lexeme'];x=(intake.get(i) or prior.get(i)) if r['authority']=='fixed_642_intake' else (prior.get(i) or intake.get(i));rating=impact.get(i)
@@ -40,6 +53,7 @@ def main(a):
         historical_loci=list(loci(x))
         for z in historical_loci:sources[(z[0],z[1],z[2],z[3])].append(i)
         if r['protected'] or i in special: blocker='protected_model_review'
+        elif i in base_role: blocker='base_role_proven_model_gate_not_changed'
         elif not x: blocker='scope_identity_missing'
         elif historical_loci: blocker='first_formation_at_exact_source_locus'
         else: blocker='first_formation_archive_article_bridge'
@@ -59,7 +73,7 @@ def main(a):
                membership_admitted_to_experiment=True,finite_comparison=state,finite_comparison_counts=rating,
                possible_top_five_effect='not_excluded_globally',frequencies=frequencies,retained_for_full_index=True)
         counts[blocker]+=1;work.append(z)
-        if blocker not in ('protected_model_review','scope_identity_missing'):campaigns[l,f].append(z)
+        if blocker not in ('protected_model_review','scope_identity_missing','base_role_proven_model_gate_not_changed'):campaigns[l,f].append(z)
     result=[]
     for (l,f),rr in campaigns.items():
         ll={(z[0],z[1],z[2],z[3]) for x in rr for z in x['exact_article_loci']}
@@ -83,4 +97,5 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for n in ('index','owner','queue','rank','out'):
         p.add_argument('--'+n,required=True,type=Path)
+    p.add_argument('--base-role',type=Path)
     main(p.parse_args())
