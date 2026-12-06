@@ -54,4 +54,26 @@ class RankProofs(unittest.TestCase):
         self.assertFalse(any(r['captured_finite_winner'] or r['global_certified'] for r in out))
         self.assertEqual(sum(len(r['outside_bounded'])+len(r['outside_open']) for r in out),
                          676)
+    @unittest.skipUnless(os.environ.get('STAGE643_RANK_OUT'),'pinned audited output not requested')
+    def test_exact_partial_ceilings_never_cover_a_missing_reading(self):
+        from copy import deepcopy
+        from rank_closeout_frequency import read, digest
+        from read_conditional_documentary_ceilings import verify_documentary_ceilings
+        rank=Path(os.environ['STAGE643_RANK_OUT'])
+        data=json.loads((rank/'receipt.json').read_text())
+        if 'documentary_ceilings' not in data['inputs']: self.skipTest('new ceiling proof not used in historical replay')
+        packet=Path(__file__).parent/'documentary-exact-spelling-ceilings.jsonl.gz'
+        self.assertEqual(digest(packet),data['inputs']['documentary_ceilings'])
+        outside={x['model']:x for x in rows(rank.parent/'documentary-outside.jsonl.gz')}
+        proofs=list(rows(packet))
+        db=read(rank.parent/'index.sqlite')
+        self.assertEqual(len(verify_documentary_ceilings(db,outside,set(outside),proofs)),len(proofs))
+        bad=deepcopy(proofs[0]); bad['observations'][0]['POS']='unrelated'
+        with self.assertRaises(ValueError): verify_documentary_ceilings(db,outside,set(outside),[bad])
+        bad=deepcopy(proofs[0]); bad['capture_added']=True
+        with self.assertRaises(ValueError): verify_documentary_ceilings(db,outside,set(outside),[bad])
+        db.close()
+        self.assertEqual(data['counts']['partial_documentary_recomputed_ceilings'],len(proofs))
+        self.assertGreaterEqual(data['counts']['partial_documentary_new_strict_bounds'],29)
+        self.assertEqual(data['counts']['globally_certified'],0)
 if __name__=='__main__':unittest.main()

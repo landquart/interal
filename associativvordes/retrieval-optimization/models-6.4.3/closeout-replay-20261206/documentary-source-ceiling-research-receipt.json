@@ -1,0 +1,59 @@
+{
+  "bounds_source_sha256": "b6636ac3b98c50af82d364340561cab6d32732d3667002629ad2e811faf31910",
+  "catalog_mutation": false,
+  "claim": "No new captures; conditional on exact observed documentary spellings and the frozen replayed normalization/lookup. Independent non-equivalent spelling, membership, sense and global horizon remain outside this proof.",
+  "counts": {
+    "inspected_open_headwords_with_typed_incumbent": 44,
+    "narrowed_headword_ceilings": 37,
+    "strict_conditional_dominations": 29
+  },
+  "input_index_sha256": "a04b3211f3e7f62376aabd1846efb0e4a5fa777f09dd77e9614522deac9dac52",
+  "output_sha256": "03a4cd3102f253b7286c777e4dd098334b1787a5564afb39bc1b1e88696d7c18",
+  "source_overlay_sha256": "48bd6bc8483c2a1fa02e82d57bce607f613579fe7762f23ed7f78d675ff215bd",
+  "source_replays": {
+    "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "normalizer": 356348667,
+      "original_rows": 941099,
+      "original_sha256": "01b2329f998c4bbffb34c89ed64ba3d8c6e11dc92d4ce1606b098c10e54399f9",
+      "uncleaned_reproduced": "87652a88eac06c08e842ee1171cf8aceb6f43841009c4f627bde0caae395b36e"
+    },
+    "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "normalizer": 421804322,
+      "original_rows": 1202520,
+      "original_sha256": "b4794c425f3500c21a0ff9367175e36795a978c928a36670e9ad6ae206fb7728",
+      "uncleaned_reproduced": "def119cc338655d18d8eb49c1c1dec919974d670db9325a1fbb8b6da00df731e"
+    },
+    "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "normalizer": 290030131,
+      "original_rows": 834768,
+      "original_sha256": "dda23c3025fc195b3a7996af26371dcf3abd1aa2cd7218dbbb7c92a49780ab0c",
+      "uncleaned_reproduced": "6f8048f04bfe1708f973cbbe05745369958358b7003f780e9b89c402ba96969d"
+    },
+    "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+      "normalizer": 1290197149,
+      "original_body_sha256": "479eccca7d6848a40e3f1e4d95e9a8f9e3bd852099df022a0f76e3a8f30a09f4",
+      "original_rows": 5182078,
+      "original_sha256": "cf58927cf463ba2f8b67a0f2cf21996c0920e1ef9372e8cf592d3ae096aa1b48",
+      "original_total": 1613814648
+    },
+    "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "normalizer": 186145416,
+      "original_rows": 602297,
+      "original_sha256": "bbbbc4596e7c0d9a1192bb0b7ba851f7297bc4cab5da11cc7dbb4ee65631abf7",
+      "uncleaned_reproduced": "eef7f54eac77de87ed6e0ea450678f53496c37f4e23cae0efaee3d6a866aeec7"
+    },
+    "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "normalizer": 241444114,
+      "original_rows": 798017,
+      "original_sha256": "b23b0c6a3f59c1da1c7caa667b9df5699e95323fee20a05f343c7d7dae73c4be",
+      "uncleaned_reproduced": "d2d5193082976801b707a90dda0ae5d35b33d1316cebe332eea8ef2145364ca4"
+    },
+    "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+      "normalizer": 1559249022,
+      "original_body_sha256": "a4e00668355a26380f98b8c5ad12f94ebcbd773e2a6ae6e4e0135a49aacfe138",
+      "original_rows": 4724603,
+      "original_sha256": "3a4e5e52a61898b340edf7d7e16ed46db60ec2ad2ecd288a274b2a43f67ec4bd",
+      "original_total": 1909826324
+    }
+  }
+}
