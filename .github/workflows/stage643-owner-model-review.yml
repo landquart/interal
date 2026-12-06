@@ -21,7 +21,7 @@ jobs:
       - run: pip install lxml
       - working-directory: associativvordes/retrieval-optimization/models-6.4.3
         run: |
-          python -m unittest -v test_owner_model_review test_heritage_adjudication
+          python -m unittest -v test_owner_model_review test_heritage_adjudication test_verified_closeout_checkpoint
           python - <<'PY'
           import hashlib,json
           from pathlib import Path

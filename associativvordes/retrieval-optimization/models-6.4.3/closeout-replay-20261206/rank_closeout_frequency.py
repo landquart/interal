@@ -1,0 +1,198 @@
+"""Read-only, deterministic finite-envelope audit of a stage 6.4.3 SQLite checkpoint.
+
+A model's documented leader, admitted finite leader, and global completeness
+are different gates. No row, binding, or decision is ever changed.
+"""
+import argparse, collections, gzip, hashlib, json, math, sqlite3
+from pathlib import Path
+from model_frequency_proof_gate import bounds, select
+from automatic_frequency import p_bounds, top_five_bounds
+
+def read(path):
+    return sqlite3.connect(path.resolve().as_uri()+'?mode=ro&immutable=1',uri=True)
+def digest(path):
+    with open(path,'rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
+def rows(path):
+    with gzip.open(path,'rt',encoding='utf-8') as f: yield from map(json.loads,f)
+def dump(path, values):
+    data=''.join(json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n' for x in values)
+    path.write_bytes(gzip.compress(data.encode(),mtime=0))
+
+def compute(index, queue, frequency, outside, association=None, scenario=None, protected_aliases=None, ordinary_aliases=None):
+    """Compute over the supplied frozen frontier, preserving unknowns and ties."""
+    db=read(index); fdb=read(frequency)
+    profiles={}
+    for i,lo,hi,p in db.execute('select id,F_lower,F_upper,payload from ipm_lexeme'):
+        p=json.loads(p)
+        profiles[i]=(bounds((lo,hi)),p.get('typed_frequency',False),bool(p.get('conflicts')))
+    models={}
+    pools=collections.defaultdict(dict)
+    for i,f,l,p in db.execute('select id,family,language,payload from model'):
+        models[i]=(f,l,json.loads(p))
+    bound=set()
+    documented=collections.defaultdict(dict)
+    for mid,scope,le in db.execute('select b.model_id,m.id,m.lexeme_id from binding b join membership m on b.membership_id=m.id'):
+        bound.add(scope)
+        documented[mid].setdefault(le,[]).append(scope)
+    for r in rows(queue):
+        scope=r['id'] if 'id' in r else r['scope']
+        if scope in bound: raise ValueError('stale residual queue: '+scope)
+        key=(r['family'],r['language'])
+        if scope in pools[key]: raise ValueError('duplicate residual scope: '+scope)
+        profile=profiles.get(r['lexeme'],((0,100),False,True))
+        hi=profile[0][1]
+        if not profile[2]:hi=min(hi,r.get('F_upper',100))
+        model_options=r.get('alternative_models')
+        model_options=None if not model_options else {x['model'] for x in model_options}
+        pools[key][scope]=(r,hi,model_options)
+    aliases={}
+    for e in protected_aliases or ():
+        arc,target=e['archive_scope'],e['canonical_binding']; mid=e['model']; key=(e['family'],e['language'])
+        if arc in aliases or arc in bound or arc not in pools[key] or target!=e['canonical_owner_scope']:
+            raise ValueError('invalid protected alias')
+        answer=db.execute('select m.family,m.language,m.lexeme_id,m.sense_id,b.model_id from membership m join binding b on b.membership_id=m.id where m.id=?',(target,)).fetchone()
+        if answer!=(*key,e['lexeme'],e['sense'],mid):
+            raise ValueError('protected alias binding identity drift')
+        if not db.execute('select 1 from residual where id=? and protected=1',(arc,)).fetchone() or pools[key][arc][0]['lexeme']!=e['lexeme']:
+            raise ValueError('protected alias archival identity drift')
+        aliases[arc]=target
+        pools[key].pop(arc)
+    for e in ordinary_aliases or ():
+        arc,target=e['scope'],e['canonical_membership']; key=(e['family'],e['language'])
+        if arc in aliases or arc in bound or arc not in pools[key] or e['authoritative_status']!='eligible':
+            raise ValueError('invalid ordinary archive alias')
+        a=pools[key][arc][0]
+        if a['protected'] or a['authority']!='previous_admitted_archive_scope' or (a['lexeme'],a['word'])!=(e['lexeme'],e['word']):
+            raise ValueError('ordinary archive queue identity drift')
+        if any(e[k] for k in ('membership_changed','protection_changed','duplicate_binding_created')) or not e['using_existing_binding']:
+            raise ValueError('ordinary archive alias cannot imply a new decision')
+        answer=db.execute('select m.family,m.language,m.lexeme_id,m.sense_id,b.model_id from membership m join binding b on b.membership_id=m.id where m.id=?',(target,)).fetchone()
+        if answer!=(*key,e['lexeme'],e['sense'],e['documented_model']):
+            raise ValueError('ordinary archive canonical identity drift')
+        aliases[arc]=target
+        pools[key].pop(arc)
+    # A pending owner model and its exact original archival scope are two
+    # records, but not independent competitors. Narrow the archive alias only
+    # when the locked owner evidence identifies the exact scope and lexeme.
+    if 'owner_model_resolution' in {x[0] for x in db.execute("select name from sqlite_master where type='table'")}:
+        for i,pay in db.execute("select scope,payload from owner_model_resolution where status='reviewed_source_disagreement'"):
+            e=json.loads(pay); f,l=e['family'],e['language']
+            if i not in pools[f,l]:raise ValueError('owner conflict not in queue')
+            arc=e['archive_membership_id']
+            if arc in pools[f,l]:
+                r,hi,_=pools[f,l][arc]
+                if r['lexeme']!=e['lexeme'] or r['word']!=e['word']:raise ValueError('archive alias identity drift')
+                conflict=pools[f,l][i]
+                pools[f,l][i]=(conflict[0],max(conflict[1],hi),{v['model'] for v in e['alternative_models']})
+                aliases[arc]=i
+                pools[f,l].pop(arc)
+    if scenario:
+        scope,mid=scenario['scope'],scenario['documented_model']; f,l=scenario['family'],scenario['language']
+        saved=pools[f,l].pop(scope)
+        if saved[0]['lexeme']!=scenario['lexeme'] or not saved[2] or mid not in saved[2]:
+            raise ValueError('scenario scope or model identity drift')
+        archive=scenario['archive_membership_id']
+        if archive in pools[f,l]:
+            original=pools[f,l].pop(archive)
+            if original[0]['lexeme']!=scenario['lexeme'] or original[0]['word']!=scenario['word']:
+                raise ValueError('scenario archive identity drift')
+        if mid in models and models[mid][:2]!=(f,l):raise ValueError('scenario dimensions')
+        models.setdefault(mid,(f,l,{}))
+        documented[mid].setdefault(scenario['lexeme'],[]).append(scope)
+    outside={r['model']:r for r in rows(outside)}
+    spelling={(l,w):json.loads(p)['F_spelling_bound'][1] for l,w,p in fdb.execute('select language,word,payload from spelling')}
+    scores=collections.defaultdict(dict)
+    out=[]; impacts=collections.defaultdict(lambda:[0,0,0]); counts=collections.Counter()
+    associations={} if association is None else association
+    for mid,(f,l,p) in sorted(models.items()):
+        members=documented[mid]; evidence=[]; residual=[]; outside_open=[]; outside_bounded=[]
+        for le,scopes in sorted(members.items()):
+            iv,t,_=profiles.get(le,((0,100),False,True))
+            evidence.append(dict(scope=le,lexeme=le,model=mid,F=list(iv),confirmed_membership=True,
+                                 first_component_proven=True,exact_lexeme_frequency=t,excluded=False))
+        proof=select(mid,evidence,True)
+        floor=max((x['F'][0] for x in evidence if x['exact_lexeme_frequency']),default=0)
+        for scope,(r,hi,options) in sorted(pools[f,l].items()):
+            if (options and mid not in options) or (r['lexeme'] in members):continue
+            bounded=hi<floor
+            impacts[scope][0 if bounded else 1]+=1
+            residual.append([scope,hi,bounded])
+        for r in outside.get(mid,{}).get('observed_outside_candidates',[]):
+            if r['every_observed_reading_is_excluded_from_this_model_only'] or r['every_observed_reading_is_grammatical_or_owner_excluded']:continue
+            hi=min(r['highest_observed_ceiling'],
+                   max((spelling.get((l,x['word']),100) for x in r['observations']),default=100))
+            (outside_bounded if hi<floor else outside_open).append([r['key'],hi])
+        prior_open=[]
+        for tag in ('archive_open','newer_open','outside_open'):
+            for r in (p.get('prior_frontier') or {}).get(tag,[]):
+                if r.get('scope') not in bound and r.get('scope') not in aliases and r.get('scope') not in pools[f,l] and (not scenario or r.get('scope') not in (scenario['scope'],scenario['archive_membership_id'])) and r.get('upper_F',100)>=floor:
+                    prior_open.append([tag,r.get('scope'),r.get('upper_F',100)])
+        winner=proof['representative_lexeme'];admitted=winner if not any(not x[2] for x in residual) else None
+        captured=admitted if mid in outside and not outside_open and not prior_open else None
+        # A model's maximum F in the captured pool: lower is supported by a known
+        # positive typed lexeme; unknown competitors can only widen the upper.
+        high=max([floor]+[x['F'][1] for x in evidence]+[x[1] for x in residual]+[x[1] for x in outside_open+outside_bounded]+[x[2] for x in prior_open])
+        a=bounds(associations.get(mid,(0,100))); score=p_bounds([floor,high],a)
+        if members or residual or outside_open or outside_bounded or prior_open:scores[f,l][mid]=score
+        out.append(dict(model=mid,family=f,language=l,documented_lexemes=sorted(members),
+                        possible_documented_representatives=sorted(x['lexeme'] for x in evidence if x['F'][1]>=floor),
+                        representative_open_scopes=proof['open_competitors'],
+                        documented_winner=winner,admitted_finite_winner=admitted,
+                        captured_finite_winner=captured,finite_F=[floor,high],A=list(a),finite_P=score,
+                        residual=residual,outside_open=outside_open,outside_bounded=outside_bounded,
+                        prior_open=prior_open,global_certified=False))
+        counts.update({'models':1,'active_models':bool(members),'documented_winners':bool(winner),
+                       'admitted_finite_winners':bool(admitted),'captured_finite_winners':bool(captured),
+                       'bound_comparisons':sum(x[2] for x in residual),'open_comparisons':sum(not x[2] for x in residual)})
+    finite={mid:z for _,pool in scores.items() for mid,z in top_five_bounds(pool).items()}
+    for r in out:r['finite_top_five']=finite.get(r['model'])
+    for k,p in pools.items():
+        for scope in p:
+            if not any(impacts[scope]): impacts[scope][2]=1
+    counts['exact_alias_scopes_ignored_in_competition']=len(aliases)
+    counts['globally_certified']=0
+    counts['scopes_bounded_in_all_existing_comparisons']=sum(k>0 and n==0 for k,n,_ in impacts.values())
+    counts['scopes_with_open_comparisons']=sum(n>0 for _,n,_ in impacts.values())
+    counts['scopes_without_distinct_existing_comparisons']=sum(x for _,_,x in impacts.values())
+    counts['finite_models_excluded_from_top5']=sum(not z['possible_top5'] for z in finite.values())
+    counts['scopes']=sum(map(len,pools.values()));counts['models_with_A_evidence']=len(set(associations)&set(models))
+    db.close();fdb.close()
+    return dict(counts),out,[dict(scope=i,bounded=k,open=n,no_comparison=bool(z)) for i,(k,n,z) in sorted(impacts.items())]
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for x in ('index','queue','frequency','outside','out'):p.add_argument('--'+x,type=Path,required=True)
+    p.add_argument('--heritage-delta',type=Path)
+    p.add_argument('--protected-aliases',type=Path)
+    p.add_argument('--ordinary-aliases',type=Path)
+    a=p.parse_args()
+    args=(a.index,a.queue,a.frequency,a.outside)
+    alias_docs=json.loads(a.protected_aliases.read_text())['matched_protected_aliases'] if a.protected_aliases else None
+    ordinary_docs=None
+    if a.ordinary_aliases:
+        if digest(a.ordinary_aliases)!='01dd7e2b3acd345259145001c7c71d2fc7ab0dfd766b7502a1b45451125d9cc1':
+            raise ValueError('unreviewed ordinary alias input')
+        ordinary_docs=list(rows(a.ordinary_aliases))
+    baseline, rr, pending=compute(*args,protected_aliases=alias_docs,ordinary_aliases=ordinary_docs)
+    a.out.mkdir(parents=True,exist_ok=False)
+    dump(a.out/'model-audit.jsonl.gz',rr);dump(a.out/'pending-ranking-impact.jsonl.gz',pending)
+    receipt={'counts':baseline,'inputs':{k:digest(getattr(a,k)) for k in ('index','queue','frequency','outside')},
+             'claim':'finite observed and admitted pools only, not complete model or affiliation horizon'}
+    if a.protected_aliases:receipt['inputs']['protected_aliases']=digest(a.protected_aliases)
+    if a.ordinary_aliases:receipt['inputs']['ordinary_aliases']=digest(a.ordinary_aliases)
+    if a.heritage_delta:
+        receipt['inputs']['heritage_delta']=digest(a.heritage_delta)
+        from heritage_adjudication import load,adjudicate,MODELS,SCOPE
+        src=load(a.heritage_delta)
+        compare={}
+        for name in MODELS:
+            scenario=next(x for x in adjudicate(src,name) if x['scope']==SCOPE)
+            _,sc,_=compute(*args,scenario=scenario,protected_aliases=alias_docs,ordinary_aliases=ordinary_docs)
+            wanted=[x for x in sc if (x['family'],x['language'])==(scenario['family'],scenario['language'])]
+            compare[name]=[{k:v for k,v in x.items() if k not in ('residual','outside_open','outside_bounded','prior_open')} for x in wanted]
+        (a.out/'heritage-rank-scenarios.json').write_text(json.dumps(compare,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
+        receipt['heritage_scenarios']='representative and bounded P audit; unresolved P is not a robust equality'
+    receipt['output_sha256']={x.name:digest(x) for x in sorted(a.out.iterdir())}
+    (a.out/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+    print(json.dumps(receipt,sort_keys=True,indent=2))
+if __name__=='__main__':main()

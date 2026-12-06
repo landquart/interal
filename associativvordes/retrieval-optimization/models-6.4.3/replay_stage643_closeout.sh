@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Rebuild from locked inputs, all arguments are absolute file/directory paths.
+set -euo pipefail
+if [ "$#" != 6 ]; then
+  echo "usage: $0 IPM_INDEX OWNER_INDEX FREQUENCY_SQLITE LEXIQUE_TSV LEXIK_TSV_GZ NEW_OUT" >&2
+  exit 2
+fi
+root="$(cd "$(dirname "$0")" && pwd)"
+pack="$root/closeout-replay-20261206"
+export PYTHONPATH="$root:$pack${PYTHONPATH:+:$PYTHONPATH}"
+original="$1"; owner="$2"; freq="$3"; lexique="$4"; lexik="$5"; final="$6"
+test ! -e "$final"
+mkdir -p "$(dirname "$final")"
+stamp="$(mktemp -d "$(dirname "$final")/.stage643-closeout.XXXXXXXX")"
+trap 'rm -rf -- "$stamp"' EXIT
+python "$root/restore_stage643_locked_projection.py" --base "$original" --owner "$owner" --out "$stamp/base"
+python "$pack/prepare_rank_closeout_queue.py" --index "$stamp/base/index.sqlite" --frequency "$freq" --out "$stamp/base-queue.jsonl.gz"
+python "$root/apply_stage643_verified_increment.py" --index "$stamp/base/index.sqlite" --receipt "$stamp/base/receipt.json" --owner "$owner" --queue "$stamp/base-queue.jsonl.gz" --out "$stamp/applied" \
+ --batch bd14452d344bea94dcceb86a87f9e8ff465a1cc77818ef508a568a2639f7695e "$pack/graph-exact-delta.jsonl.gz" \
+ --batch 5c076f842d7b33e00b301d3fe2b4250e9b3af82e9ddd01902d2be0d50c788de2 "$pack/spanish-exact-recipient-model-delta.jsonl.gz" \
+ --batch 814366d18c081ca130e96f58043c054f822dada358bc64ee18278ce58a3fb2bf "$pack/italian-exact-recipient-model-delta.jsonl.gz" \
+ --batch 29a12fc4b7e581ad92e971e308c5fe7ed5c9c73c142e4dd8c0b2311bcbfa7bb6 "$pack/direct-base-reviewed.jsonl.gz" \
+ --batch f8ee1a3ca2c25654d132dc430ffb783d49882d1b8421a18e135e0eb611f45489 "$pack/exact-graph-parent-model-delta.jsonl.gz" \
+ --batch 4c63f4a07365d2a9118b29dbca943fff787ae2af5888f277464513365b009a6d "$pack/exact-graph-parent2-model-delta.jsonl.gz"
+python "$pack/prepare_rank_closeout_queue.py" --index "$stamp/applied/index.sqlite" --frequency "$freq" --out "$stamp/remaining.jsonl.gz"
+python "$pack/bind_hered_lexique.py" --index "$stamp/applied/index.sqlite" --base "$owner" --raw "$lexique" --wiki "$lexik" --out "$stamp/index.sqlite"
+python "$pack/rank_closeout_frequency.py" --index "$stamp/index.sqlite" --queue "$stamp/remaining.jsonl.gz" --frequency "$freq" \
+ --outside "$root/cross-source-model-frontier-ranking.jsonl.gz" --heritage-delta "$root/owner-model-review.jsonl.gz" \
+ --protected-aliases "$pack/protected-aliases-1.json" --ordinary-aliases "$pack/exact-owner-archive-aliases.jsonl.gz" --out "$stamp/rank"
+mv -T -- "$stamp" "$final"
+trap - EXIT

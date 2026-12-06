@@ -1,0 +1,15 @@
+diff --git a/associativvordes/retrieval-optimization/models-6.4.3/batch_documentary_graph.py b/associativvordes/retrieval-optimization/models-6.4.3/batch_documentary_graph.py
+index 7b6e0e4..dd4b907 100644
+--- a/associativvordes/retrieval-optimization/models-6.4.3/batch_documentary_graph.py
++++ b/associativvordes/retrieval-optimization/models-6.4.3/batch_documentary_graph.py
+@@ -48,2 +48,5 @@ def run(a):
+- for p,h in [(a.index,INDEX),(a.queue,QUEUE),(a.base,BASE_SHA),(a.archive,ARCHIVE),(a.cache,CACHE)]:check(p,h)
+- for n,h in LOCKS.items():check(a.source/n,h)
++ snapshot=getattr(a,'verified_snapshot',None)
++ ih,qh,ch=(INDEX,QUEUE,CACHE) if snapshot is None else (snapshot['index'],snapshot['queue'],snapshot['cache'])
++ source_locks=LOCKS if snapshot is None or a.source is not None else {}
++ for p,h in [(a.index,ih),(a.queue,qh),(a.base,BASE_SHA),(a.archive,ARCHIVE),(a.cache,ch)]:check(p,h)
++ for n,h in source_locks.items():check(a.source/n,h)
+@@ -369 +372 @@ def run(a):
+- receipt=dict(schema='stage643-mass-exact-source-graph/1',input_index_sha256=INDEX,input_queue_sha256=QUEUE,archive_sha256=ARCHIVE,cache_sha256=CACHE,supplement_sha256=digest(a.supplement) if a.supplement else None,stats=dict(stats),match_methods=dict(ways),rounds=rounds,new_bindings=len(new),remaining_ordinary_admitted=len(queue),special_residuals=len(set(q)&protected),owner_model_pending=sum(r['authority']=='owner_model_pending' for r in q.values()),evidence_sha256={str(p.name):digest(p) for p in (a.evidence or [])},remaining_reasons=dict(collections.Counter(r['unresolved_reason'] for r in queue)),languages=dict(collections.Counter(r['language'] for r in new.values())),membership_changes=0,frequency_transfers=0,protected_changes=0,output_hashes={p.name:digest(p) for p in sorted(a.out.iterdir())});(a.out/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n');print(json.dumps(receipt,indent=2),flush=True)
++ receipt=dict(schema='stage643-mass-exact-source-graph/1',input_index_sha256=ih,input_queue_sha256=qh,archive_sha256=ARCHIVE,cache_sha256=ch,fixed_642_journal_bytes_rechecked=bool(source_locks),supplement_sha256=digest(a.supplement) if a.supplement else None,stats=dict(stats),match_methods=dict(ways),rounds=rounds,new_bindings=len(new),remaining_ordinary_admitted=len(queue),special_residuals=len(set(q)&protected),owner_model_pending=sum(r['authority']=='owner_model_pending' for r in q.values()),evidence_sha256={str(p.name):digest(p) for p in (a.evidence or [])},remaining_reasons=dict(collections.Counter(r['unresolved_reason'] for r in queue)),languages=dict(collections.Counter(r['language'] for r in new.values())),membership_changes=0,frequency_transfers=0,protected_changes=0,output_hashes={p.name:digest(p) for p in sorted(a.out.iterdir())});(a.out/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n');print(json.dumps(receipt,indent=2),flush=True)
