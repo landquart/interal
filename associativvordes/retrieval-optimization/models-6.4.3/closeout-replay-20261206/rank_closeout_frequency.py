@@ -107,19 +107,22 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
                 pools[f,l][i]=(conflict[0],max(conflict[1],hi),{equivalent.get(v['model'],v['model']) for v in e['alternative_models']})
                 aliases[arc]=i
                 pools[f,l].pop(arc)
-    if scenario:
-        scope,mid=scenario['scope'],scenario['documented_model']; f,l=scenario['family'],scenario['language']
+    scenario_cases = scenario if isinstance(scenario, (tuple,list)) else ([scenario] if scenario else [])
+    treated_scope_ids = []
+    for case in scenario_cases:
+        scope,mid=case['scope'],case['documented_model']; f,l=case['family'],case['language']
         saved=pools[f,l].pop(scope)
-        if saved[0]['lexeme']!=scenario['lexeme'] or not saved[2] or mid not in saved[2]:
+        if saved[0]['lexeme']!=case['lexeme'] or not saved[2] or mid not in saved[2]:
             raise ValueError('scenario scope or model identity drift')
-        archive=scenario['archive_membership_id']
+        archive=case['archive_membership_id']
+        treated_scope_ids.extend((scope,archive))
         if archive in pools[f,l]:
             original=pools[f,l].pop(archive)
-            if original[0]['lexeme']!=scenario['lexeme'] or original[0]['word']!=scenario['word']:
+            if original[0]['lexeme']!=case['lexeme'] or original[0]['word']!=case['word']:
                 raise ValueError('scenario archive identity drift')
         if mid in models and models[mid][:2]!=(f,l):raise ValueError('scenario dimensions')
         models.setdefault(mid,(f,l,{}))
-        documented[mid].setdefault(scenario['lexeme'],[]).append(scope)
+        documented[mid].setdefault(case['lexeme'],[]).append(scope)
     outside={r['model']:r for r in rows(outside)}
     outside_fully_captured={m for m,x in outside.items() if not x.get('finite_documentary_only')}
     documentary_models=set()
@@ -134,7 +137,7 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
             documentary_models.add(m)
     ceilings={}
     if documentary_ceilings:
-        if digest(documentary_ceilings)!='03a4cd3102f253b7286c777e4dd098334b1787a5564afb39bc1b1e88696d7c18':
+        if digest(documentary_ceilings)!='e511b6af3d22e57a0450be3870b5046c6a8ef1cf9e56210f2da38843b464215b':
             raise ValueError('documentary spelling ceiling digest mismatch')
         from read_conditional_documentary_ceilings import verify_documentary_ceilings
         ceilings=verify_documentary_ceilings(db,outside,documentary_models,list(rows(documentary_ceilings)))
@@ -183,7 +186,7 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
         prior_open=[]
         for tag in ('archive_open','newer_open','outside_open'):
             for r in (p.get('prior_frontier') or {}).get(tag,[]):
-                if r.get('scope') not in bound and r.get('scope') not in aliases and r.get('scope') not in pools[f,l] and (not scenario or r.get('scope') not in (scenario['scope'],scenario['archive_membership_id'])) and r.get('upper_F',100)>=floor:
+                if r.get('scope') not in bound and r.get('scope') not in aliases and r.get('scope') not in pools[f,l] and r.get('scope') not in treated_scope_ids and r.get('upper_F',100)>=floor:
                     prior_open.append([tag,r.get('scope'),r.get('upper_F',100)])
         winner=proof['representative_lexeme'];admitted=winner if not any(not x[2] for x in residual) else None
         captured=admitted if mid in outside_fully_captured and not outside_open and not prior_open else None
