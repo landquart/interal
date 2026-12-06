@@ -1,0 +1,54 @@
+{
+  "alias_packet_sha256": "401a49ff3faac7134789e438909eded57dabda047a318245f9593c727316401c",
+  "canonical_scope": "et11:membership:8080",
+  "catalogue_or_membership_mutations": 0,
+  "conservation_verified": true,
+  "exact_exterior_aliases_noncompeting": 2,
+  "exact_independent_outputs_equal": true,
+  "exact_source_lines_reopened_in_both_runs": true,
+  "frequency_mutations": 0,
+  "global_certified": 0,
+  "heritage_rank_scenarios_unchanged": true,
+  "model": "stage643:model:neg:fr:prefix:back:re",
+  "model_binding_mutations": 0,
+  "rank_effect": {
+    "admitted_finite_leader": "et11:lexeme:8080",
+    "finite_F_unchanged": [
+      8.480144245654067,
+      100
+    ],
+    "outside_open_after": [
+      [
+        "renégation\tnoun",
+        100
+      ]
+    ],
+    "outside_open_before": [
+      [
+        "renégate\tnoun",
+        100
+      ],
+      [
+        "renégation\tnoun",
+        100
+      ]
+    ]
+  },
+  "remaining_genuine_competitor": {
+    "strictly_dominated": false,
+    "word": "renégation"
+  },
+  "replay_sha256": {
+    "index.sqlite": "a8ad9f9a6ad32dbb66557187ae67063b5690fcd86f07d40fc00535efdb2c9750",
+    "plan/plan.json": "75efd6cb3fb011725f773699e557b9d66241de9a6efda91d78f6858739844aa2",
+    "plan/work.jsonl.gz": "0a2ddb2959af2c5c511e9c5380c36fb2beacbe1308fc3881f9d6087d72c6cda5",
+    "rank/heritage-rank-scenarios.json": "c4423fb2e66fd2b59437d300ffdbfff3474f2a1d96854cef2ccec23190741468",
+    "rank/model-audit.jsonl.gz": "a6ae9d2d619ec2a5cc7937f86efa011c3f79949a1948c2fc28e17c55d3f54d5c",
+    "rank/pending-ranking-impact.jsonl.gz": "2810cc9b8a19332d1ddc80a2ec0652233a6eaedf6fc8efa614775e93a6f8bc98",
+    "rank/receipt.json": "3a87109fa8fff6745e667f39858a72a2e0c76439a955c1ec7424564578082894",
+    "receipt.json": "bbf5078cc0a6c094d5f2692142a07acce81f99a1ee92387654849737711c1b56",
+    "remaining.jsonl.gz": "c332adbd90c8b2f23b04a309ee1cae3932b380512fe7180dbced7785871a7ea6"
+  },
+  "schema": "stage643-exact-outside-grammatical-alias-dual-replay/2",
+  "stage_completed": false
+}

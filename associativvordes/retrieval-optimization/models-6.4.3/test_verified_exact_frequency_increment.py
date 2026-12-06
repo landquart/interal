@@ -202,3 +202,13 @@ class ExactFrequencyIncrement(unittest.TestCase):
         self.assertEqual(r['rank_effect']['F_after'],[51.00245481266677,70.43014243511627])
         self.assertIsNone(r['rank_effect']['captured_finite_winner'])
         self.assertFalse(r['frequency_mutations'] or r['catalogue_or_membership_mutations'] or r['stage_completed'])
+
+    def test_second_outside_gender_alias_preserves_real_renegacion_competition(self):
+        from stage643_exact_outside_grammatical_alias import evidence_rows
+        name=PACK/'fr-two-outside-noun-canonical-aliases.jsonl.gz'
+        self.assertEqual({q['key'] for q in evidence_rows(name)},{'habitante\tnoun','renégate\tnoun'})
+        r=json.loads((PACK/'exact-fr-two-outside-aliases-dual-replay.json').read_text())
+        self.assertEqual(r['rank_effect']['outside_open_after'],[['renégation\tnoun',100]])
+        self.assertFalse(r['remaining_genuine_competitor']['strictly_dominated'])
+        self.assertEqual(r['exact_exterior_aliases_noncompeting'],2)
+        self.assertFalse(r['frequency_mutations'] or r['catalogue_or_membership_mutations'] or r['stage_completed'])

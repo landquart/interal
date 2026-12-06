@@ -25,6 +25,11 @@ if [[ -f "$base/rank/receipt.json" ]]; then
       test "$(sha256sum "$alias_packet" | cut -d' ' -f1)" = "$predecessor_alias"
       outside_rank_args=(--outside-grammatical-alias "$alias_packet")
       ;;
+    401a49ff3faac7134789e438909eded57dabda047a318245f9593c727316401c)
+      alias_packet="$pack/fr-two-outside-noun-canonical-aliases.jsonl.gz"
+      test "$(sha256sum "$alias_packet" | cut -d' ' -f1)" = "$predecessor_alias"
+      outside_rank_args=(--outside-grammatical-alias "$alias_packet")
+      ;;
     *) echo "Unsupported outside grammatical alias pin on predecessor" >&2; exit 1 ;;
   esac
 fi

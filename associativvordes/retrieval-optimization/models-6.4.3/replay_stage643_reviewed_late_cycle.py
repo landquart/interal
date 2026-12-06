@@ -143,11 +143,12 @@ def resume_rank_only_role(left,right,owner,frequency,checkpoints):
 
 
 FR_OUTSIDE_ALIAS_ANCHOR = 'a8ad9f9a6ad32dbb66557187ae67063b5690fcd86f07d40fc00535efdb2c9750'
-FR_OUTSIDE_ALIAS_PIN = '6a4295025566bebe1bff1786809c0fdf3c2bc72a81f9eef10420a93bd41c36c0'
+FR_OUTSIDE_ALIAS_PREVIOUS_PIN = '6a4295025566bebe1bff1786809c0fdf3c2bc72a81f9eef10420a93bd41c36c0'
+FR_OUTSIDE_ALIAS_PIN = '401a49ff3faac7134789e438909eded57dabda047a318245f9593c727316401c'
 
 
 def resume_rank_only_fr_outside_alias(left,right,owner,frequency,checkpoints,fr_outside_native):
-    expected=read(PACK/'exact-fr-habitante-alias-dual-replay.json')
+    expected=read(PACK/'exact-fr-two-outside-aliases-dual-replay.json')
     require(expected['alias_packet_sha256']==FR_OUTSIDE_ALIAS_PIN
             and expected['replay_sha256']['index.sqlite']==FR_OUTSIDE_ALIAS_ANCHOR,
             'exact outside rank receipt anchor drift')
@@ -163,8 +164,8 @@ def resume_rank_only_fr_outside_alias(left,right,owner,frequency,checkpoints,fr_
     if prior==FR_OUTSIDE_ALIAS_PIN:
         verify(left,right)
         return left,right,'input_already_reviewed'
-    require(prior is None,'unrecognized prior exterior grammar package')
-    final=checkpoints/('fr-habitante-rank-only-'+FR_OUTSIDE_ALIAS_PIN[:16])
+    require(prior in (None,FR_OUTSIDE_ALIAS_PREVIOUS_PIN),'unrecognized prior exterior grammar package')
+    final=checkpoints/('fr-outside-nouns-rank-only-'+FR_OUTSIDE_ALIAS_PIN[:16])
     if final.exists():
         verify(final/'first',final/'second')
         return final/'first',final/'second','reused'
@@ -175,8 +176,8 @@ def resume_rank_only_fr_outside_alias(left,right,owner,frequency,checkpoints,fr_
         def play(label):
             args=['bash',str(ROOT/'replay_stage643_exact_fr_outside_noun_alias.sh'),
                   str(left if label=='first' else right),str(owner),str(frequency),
-                  str(fr_outside_native),str(wrapper/label)]
-            with (checkpoints/('fr-habitante-rank-only-'+label+'.log')).open('wb') as log:
+                  str(fr_outside_native),str(wrapper/label),str(PACK/'fr-two-outside-noun-canonical-aliases.jsonl.gz')]
+            with (checkpoints/('fr-outside-nouns-rank-only-'+label+'.log')).open('wb') as log:
                 subprocess.run(args,check=True,stdout=log,stderr=subprocess.STDOUT)
         with ThreadPoolExecutor(max_workers=2) as workers:
             list(workers.map(play,('first','second')))
@@ -211,9 +212,9 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
                 rank_only_waves['it-don-role']=state
             if current==FR_OUTSIDE_ALIAS_ANCHOR:
                 left,right,state=resume_rank_only_fr_outside_alias(left,right,owner,frequency,checkpoints,fr_outside_native)
-                rank_only_waves['fr-habitante-alias']=state
+                rank_only_waves['fr-outside-noun-aliases']=state
                 if state=='requires_frozen_native_dictionary':
-                    blocked={'wave':'fr-habitante-alias','reason':'original French dictionary required for first rank-only validation'}
+                    blocked={'wave':'fr-outside-noun-aliases','reason':'original French dictionary required for first rank-only validation'}
                     break
             if current not in by_input:
                 break

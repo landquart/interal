@@ -292,8 +292,8 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
         outside[canon]={'observed_outside_candidates':[seen[k] for k in sorted(seen)]}
     exact_outside_aliases=set()
     if outside_grammatical_alias:
-        from stage643_exact_outside_grammatical_alias import remove_rank_edge
-        exact_outside_aliases.add(remove_rank_edge(db,outside,extended_outside,ext_seen,outside_grammatical_alias))
+        from stage643_exact_outside_grammatical_alias import remove_rank_edges
+        exact_outside_aliases.update(remove_rank_edges(db,outside,extended_outside,ext_seen,outside_grammatical_alias))
     spelling={(l,w):json.loads(p)['F_spelling_bound'][1] for l,w,p in fdb.execute('select language,word,payload from spelling')}
     scores=collections.defaultdict(dict)
     out=[]; impacts=collections.defaultdict(lambda:[0,0,0]); counts=collections.Counter()
