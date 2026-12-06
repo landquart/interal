@@ -1,0 +1,72 @@
+{
+  "schema": "stage643-full-reconstruction-ipm/1",
+  "source_repo_commit": "08794413fd1472efdc4942e1af1e1255db1ef31c",
+  "published_predecessors": [
+    "9db649d577cf054887bcc568864a21a22ecb060a",
+    "94f5abbe6ac4c7b615b87c945bd510903ec5ec9f"
+  ],
+  "input_index_sha256": "9b02805e374844e10344ae7ed82eaf33f84338ad3fd1ceab0e52ab2182427f32",
+  "all_repository_raw_files_sha256_verified": true,
+  "fresh_repository_sources": 23,
+  "fresh_repository_sha256_matched": 23,
+  "verified_raw_source_rows": 8250110,
+  "full_raw_bytes_rescanned_locally": false,
+  "retained_raw_observations_replayed": true,
+  "frequency_counts": {
+    "bound_scope_source_assignments": 32859,
+    "finite_IPM_upper": 43619,
+    "fresh_target_matches_verified": 12,
+    "lexeme_F_recomputed": 14440,
+    "lexeme_source_IPM_replayed": 56650,
+    "lexical_points": 3282,
+    "new_binding_source_assignments": 150,
+    "observed_spelling_points": 45349,
+    "restored_published_bindings": 35,
+    "source_spelling_observations_replayed": 58053,
+    "unknown_IPM_upper": 13031
+  },
+  "sqlite_counts": {
+    "binding": 8189,
+    "membership": 8200,
+    "model": 3716
+  },
+  "rank_counts": {
+    "captured_prior_coverage": 186,
+    "global_certified": 0,
+    "models": 3715,
+    "multiple_possible": 1673,
+    "strict_recorded_pool": 1699,
+    "unique_in_documented_pool": 2041,
+    "with_candidates": 3714
+  },
+  "working_rank_counts": {
+    "captured_prior_coverage": 186,
+    "global_certified": 0,
+    "models": 3716,
+    "multiple_possible": 1673,
+    "strict_recorded_pool": 1699,
+    "unique_in_documented_pool": 2042,
+    "with_candidates": 3715
+  },
+  "output_hashes": {
+    "F-only-representatives.jsonl.gz": "9df510d0f9f6dee8f167d7a2d29800b105bca7bb94c6083ed79f9bca719b5e82",
+    "frequency-assignment.jsonl.gz": "c8d005bbce94b4ed60f6236ab487655174408d846fbc02fa889e200948f76036",
+    "index.sqlite": "f5bab9dcef5df71c7e3a3c35b6b1e808207e9523510de218fa369ed44bb6ddae",
+    "three-working-decisions.json": "8e8ed6cb93b01afa805ef242b48b7676d35472985d17da3d7a47ef66f67f3c5b",
+    "three-working-frequency-scenarios.json": "7e27e843553cff45a4e4700d22424258e20fc055b33374b7a132da681da855d4",
+    "working-F-only-representatives.jsonl.gz": "fbaa9e953279df75caef2785cb422e75dff3f685d6d1ae4b28416d1448a41cb8"
+  },
+  "deterministic_replays": 3,
+  "independent_audit_tests_passed": 7,
+  "previous_auto_tests_passed": 5,
+  "residual_working_dispositions": 58,
+  "remaining_unreviewed_of_58": 0,
+  "unresolved_unique_historical_certification": 3,
+  "source_IPM_values_changed": 0,
+  "owner_base_full_packet_revalidation": false,
+  "original_predecessor_bytes_reproduced": false,
+  "owner_decisions_changed": 0,
+  "production_changed": false,
+  "stage_completed": false,
+  "delivery": "Full rebuilt database, replay code and exports delivered in Interal_643_IPM_and_model_replay_20261206.zip; this commit publishes the receipt, not the database."
+}
