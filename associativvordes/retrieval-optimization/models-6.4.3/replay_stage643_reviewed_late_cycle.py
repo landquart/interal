@@ -100,6 +100,9 @@ FREQUENCY_WAVES = {
     'cfc4be36730782404ed657aaae2d8effc9391f2f2d045adddc7f1e782966c7e3':
         ('fr-bulk-83-source-lexical', [('fed5bc0b6b25257a2f9d83f60662cbf670a92beb3f71cbe076b31fe18bccb277',
                                         'fr-bulk-83-exact-lexical-points.jsonl.gz')]),
+    'a67342064647089a10c76aacc055a491327d201f6ab4604e97fdb01fb2ee5ab7':
+        ('fr-strict-18-source-lexical', [('f18b678cae136229aa7143a480df42d919ca00ebd760782cabbb9e9c5223aa8e',
+                                          'fr-strict-18-exact-lexical-points.jsonl.gz')]),
 }
 
 

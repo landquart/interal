@@ -272,6 +272,32 @@ class ExactFrequencyIncrement(unittest.TestCase):
         self.assertTrue(all(x['upper_F'] < x['lower_F'] for x in rank['strictly_bounded_observed_outside_rows']))
         self.assertEqual(rank['global_certified'], [0, 0])
 
+    def test_french_strict_followup_keeps_the_external_horizon_open(self):
+        from replay_stage643_reviewed_late_cycle import FREQUENCY_WAVES
+        (previous, (_, ((digest, name),))), = [
+            row for row in FREQUENCY_WAVES.items()
+            if row[1][0] == 'fr-strict-18-source-lexical']
+        proof = (PACK / name).read_bytes()
+        self.assertEqual(hashlib.sha256(proof).hexdigest(), digest)
+        rows = list(map(json.loads, gzip.decompress(proof).splitlines()))
+        earlier = list(map(json.loads, gzip.decompress((PACK / 'fr-bulk-83-exact-lexical-points.jsonl.gz').read_bytes()).splitlines()))
+        self.assertEqual((len(rows), len({r['lexeme'] for r in rows})), (18, 10))
+        self.assertFalse({r['lexeme'] for r in rows} & {r['lexeme'] for r in earlier})
+        receipt = json.loads((PACK / 'exact-fr-strict-18-frequency-dual-replay.json').read_text())
+        previous_receipt = json.loads((PACK / 'exact-fr-bulk-83-frequency-dual-replay.json').read_text())
+        self.assertEqual(previous_receipt['output_sha256']['index.sqlite'], previous)
+        self.assertTrue(receipt['same_independent_outputs'])
+        self.assertEqual(receipt['new_source_points'], 18)
+        self.assertEqual(receipt['rank_before'], previous_receipt['rank_after'])
+        rank = json.loads((PACK / 'source-search-planning/fr-strict-18-exact-rank-transition.json').read_text())
+        self.assertEqual(rank['baseline_index_sha256'], previous)
+        self.assertEqual(rank['new_index_sha256'], receipt['output_sha256']['index.sqlite'])
+        self.assertEqual(rank['internal_open_comparisons'], [442, 442])
+        self.assertEqual(len(rank['new_admitted_finite_leaders']), 1)
+        self.assertEqual((len(rank['strictly_bounded_observed_outside_rows']), rank['affected_outside_models']), (18, 10))
+        self.assertTrue(all(x['upper_F'] < x['lower_F'] for x in rank['strictly_bounded_observed_outside_rows']))
+        self.assertEqual(rank['global_certified'], [0, 0])
+
     def test_exact_french_points_and_admitted_winners(self):
         from replay_stage643_reviewed_late_cycle import FREQUENCY_WAVES
         (baseline, (_, ((digest,name),))), = [row for row in FREQUENCY_WAVES.items() if row[1][0]=='fr-four-source-lexical']
