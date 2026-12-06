@@ -18,7 +18,19 @@ def dump(path, values):
     data=''.join(json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n' for x in values)
     path.write_bytes(gzip.compress(data.encode(),mtime=0))
 
-def compute(index, queue, frequency, outside, association=None, scenario=None, protected_aliases=None, ordinary_aliases=None, model_aliases=None, documentary_outside=None, documentary_ceilings=None, extended_outside=None, extended_ceilings=None, inherited_gate=None):
+def legacy_literal_upper(tag, lang, row, caps):
+    """Only reuse a literal same-language bound on an unnamed legacy spelling observation."""
+    hi=row.get('upper_F',100)
+    if caps is None or tag not in ('newer_open','outside_open') or row.get('scope') is not None:
+        return hi
+    cap=caps.get((lang,row.get('word')))
+    if cap is None:
+        return hi
+    _, safe_hi=bounds((0,cap))
+    return min(hi,safe_hi)
+
+
+def compute(index, queue, frequency, outside, association=None, scenario=None, protected_aliases=None, ordinary_aliases=None, model_aliases=None, documentary_outside=None, documentary_ceilings=None, extended_outside=None, extended_ceilings=None, inherited_gate=None, prior_literal_bounds=None, prior_literal_diagnostics=None):
     """Compute over the supplied frozen frontier, preserving unknowns and ties."""
     db=read(index); fdb=read(frequency)
     profiles={}
@@ -307,7 +319,14 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
         for tag in ('archive_open','newer_open','outside_open'):
             for r in (p.get('prior_frontier') or {}).get(tag,[]):
                 if r.get('scope') not in bound and r.get('scope') not in aliases and r.get('scope') not in pools[f,l] and r.get('scope') not in treated_scope_ids and r.get('scope') not in gated_bases and r.get('upper_F',100)>=floor:
-                    prior_open.append([tag,r.get('scope'),r.get('upper_F',100)])
+                    old_hi=r.get('upper_F',100)
+                    hi=legacy_literal_upper(tag,l,r,prior_literal_bounds)
+                    if hi<old_hi and prior_literal_diagnostics is not None:
+                        prior_literal_diagnostics.append({'model':mid,'family':f,'language':l,'legacy_tag':tag,
+                            'word':r['word'],'before_upper_F':old_hi,'after_upper_F':hi,'incumbent_lower_F':floor,
+                            'strictly_dominated':hi<floor})
+                    if hi>=floor:
+                        prior_open.append([tag,r.get('scope'),hi])
         winner=proof['representative_lexeme'];admitted=winner if not any(not x[2] for x in residual) else None
         captured=admitted if mid in outside_fully_captured and not outside_open and not prior_open else None
         # A model's maximum F in the captured pool: lower is supported by a known

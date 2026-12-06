@@ -9,6 +9,18 @@ def item(i,iv,typed=True):
     return dict(scope=i,lexeme=i,model='m',F=iv,confirmed_membership=True,
                 first_component_proven=True,exact_lexeme_frequency=typed,excluded=False)
 
+
+class ApprovedLegacySpellingBounds(unittest.TestCase):
+    def test_exact_spelling_monotone_and_named_scopes_unchanged(self):
+        from rank_closeout_frequency import legacy_literal_upper
+        c={('es','escriturario'):15.5}
+        self.assertEqual(legacy_literal_upper('newer_open','es',{'word':'escriturario'},c),15.5)
+        self.assertEqual(legacy_literal_upper('outside_open','es',{'word':'escriturario','upper_F':9},c),9)
+        self.assertEqual(legacy_literal_upper('archive_open','es',{'word':'escriturario'},c),100)
+        self.assertEqual(legacy_literal_upper('newer_open','es',{'word':'escriturario','scope':'archive:one'},c),100)
+        self.assertEqual(legacy_literal_upper('newer_open','fr',{'word':'escriturario'},c),100)
+        self.assertEqual(legacy_literal_upper('newer_open','es',{'word':'Escriturario'},c),100)
+
 class RankProofs(unittest.TestCase):
     def test_equal_frequency_is_never_pruned(self):
         rows=[item('a',[10,20]),item('b',[0,10],False)]

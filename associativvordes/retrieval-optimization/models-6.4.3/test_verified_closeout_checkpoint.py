@@ -6,6 +6,22 @@ from model_frequency_proof_gate import select
 
 CONTAINER=Path(__file__).parent/'closeout-replay-20261206'
 class VerifiedCloseoutCheckpoint(unittest.TestCase):
+    def test_strict_spelling_bound_batch_reuses_real_documented_sources(self):
+        path=CONTAINER/'source-search-planning/archived-literal-spelling-caps-receipt.json.gz'
+        r=json.loads(gzip.decompress(path.read_bytes()))
+        current=json.loads((CONTAINER/'fr-judiciaire-increment-receipt.json').read_text())
+        self.assertEqual(r['input_index_sha256'],current['replay_sha256']['index.sqlite'])
+        edges=r['proof_edges']
+        unique={(e['language'],e['word']) for e in edges}
+        self.assertEqual(r['unique_proof_requests'],len(unique))
+        self.assertEqual(r['duplicate_research_avoided'],len(edges)-len(unique))
+        strict=[e for e in edges if e['strictly_dominated']]
+        self.assertEqual(len(strict),r['strictly_dominated_edges'])
+        self.assertTrue(all(e['after_upper_F'] < e['incumbent_lower_F'] <= e['before_upper_F'] for e in strict))
+        self.assertEqual(r['visible_changes_before_after']['globally_certified'],[0,0])
+        self.assertEqual(r['visible_changes_before_after']['captured_finite_winners'],[176,177])
+        self.assertEqual(sum(r[k] for k in ('membership_changes','model_binding_changes','frequency_changes')),0)
+
     def test_judiciaire_exact_latin_root_and_heteronym_hold_are_not_conflated(self):
         from replay_stage643_after_frequency import LATE_WAVES
         baseline, ((digest, packet),)=LATE_WAVES['judiciaire']
