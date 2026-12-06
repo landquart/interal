@@ -22,6 +22,9 @@ LATE_WAVES = {
     'judiciaire': ('75294b3cd86da27f24efd566285a9a3475c1c3d42b6c9521e20e777ff4642cf6',
                    [('7b07242b85432501b14fd75c5bb72cd48ccf0c8249ecc6abd02263a3e52b5617',
                      'fr-judiciaire-exact-5685.jsonl.gz')]),
+    'manufactura': ('1692b43667327c0aacf011162cb2e08be9dac79c1cef61fcea2d50a7003f1d30',
+                    [('cc2f610434aed1031ca56622eff5410b7800ac86299cc87fc0b00d6bc29d8115',
+                      'es-manufactura-exact-process-82.jsonl.gz')]),
 }
 
 

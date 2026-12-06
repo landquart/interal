@@ -1,0 +1,318 @@
+{
+  "canonical_changes": 0,
+  "hold": {
+    "tendinitis": {
+      "DLE": "https://dle.rae.es/tendinitis",
+      "Dicciomed": "https://dicciomed.usal.es/palabra/tendinitis",
+      "preexisting_scenario_script": "exact_es_competing_first_formations.py",
+      "why": "Exact Latin anatomical tendinem + Greek -itis composition documented in specialist dictionary, with 1900 English science date. Direct Spanish invention from the modern noun is not established by defining the disease in terms of tendón. Earlier published comparative scenario is conserved; no forced unique donor."
+    },
+    "tendinosis": {
+      "latin_stem_and_greek_suffix_primary_terminology_analysis": "https://spbguvm.ru/wp-content/uploads/2022/11/22-%D0%9C%D0%B0%D1%82%D0%B5%D1%80.-%D0%BA%D0%BE%D0%BD%D1%84.111-%D0%BE%D1%82-%D0%9F%D1%80%D1%83%D1%81.%D0%B1%D0%B8%D0%B1%D0%BB.-%D0%92%D0%93%D0%A3%D0%92%D0%9C.pdf#page=69",
+      "modern_exact_sense_explained_by_Puddu": "https://pubmed.ncbi.nlm.nih.gov/9848596/",
+      "original_1976_english_medicine": "https://pubmed.ncbi.nlm.nih.gov/977317/",
+      "pre_1976_German_bibliographic_metadata": "https://pubmed.ncbi.nlm.nih.gov/18906064/",
+      "why": "Exact degeneration sense of late international loan and Latin tendin- + Greek -osis attested, but earlier German bibliographic evidence prevents claiming 1976 English coinage. The Russian specialist morphology source analyzes international form, not the Spanish borrowing direction. No need to conflate with inflammation or treat as an unambiguous Spanish native derivative."
+    },
+    "tendón": {
+      "DLE": "https://dle.rae.es/tend%C3%B3n",
+      "Dicciomed": "https://dicciomed.usal.es/palabra/tendon",
+      "historical_Corominas": "https://bibliamedieval.es/bibliateca.es/corominas/DATA/HTML/tender.html",
+      "why": "Prefer well-documented medical loan for historical description but do not erase DLE native verbal derivation. Dicciomed cites Latin adaptation 1350 and exact Spanish Cirugia rimada 1493, which predates its chosen first French 1536 date, while Corominas cites earlier French from fourteenth century. Neither direct recipient transfer direction nor first formative unique."
+    }
+  },
+  "schema": "stage643-tend-spanish-exact-documentary-holds/1",
+  "scopes": {
+    "tendinitis": [
+      {
+        "identity": {
+          "archive_group": null,
+          "canonical_id": null,
+          "decision_id": "s642:decision:a98bed9047e787805c2ee885624593b8b5224b253826d087447e6e20e4ef40e9",
+          "evidence_ids": [
+            "s642:evidence:586cb8af2f417e14d20d1016660d3e051cfaabca34269280f8728be209c92e44"
+          ],
+          "family": "et11:family:tend",
+          "frequency_state": "unassessed",
+          "id": "s642:membership:e6f7c7f3b4a9cdcc9d1b1c9682844a60c167f618c78f7f55f890f795460300b0",
+          "language": "es",
+          "lexeme_id": "s642:lexeme:1eb6dd40cff926436f6a9cb957754eb0afbbbf8374c6bf7f7cd7d104932b9fab",
+          "lexical_head_id": "s642:head:ddc6b834f1a82d6b88a697b7dedf4736834d98524241bf2e004645e04c0a3a35",
+          "model_state": "unassessed",
+          "pos": "noun",
+          "production": false,
+          "sense_id": "s642:sense:19211c0f489e867f66faf1d7320a9f0ea4e031880d4082494792278b8bf474c3",
+          "source_loci": [
+            [
+              "es",
+              "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+              86766,
+              "61ac5f9111befbb62b9b31768254392602289620b6fde4c4ad77693e2fa86430",
+              0
+            ]
+          ],
+          "word": "tendinitis"
+        },
+        "lexeme": "s642:lexeme:1eb6dd40cff926436f6a9cb957754eb0afbbbf8374c6bf7f7cd7d104932b9fab",
+        "locked_original_payload_sha256": "8feacaf2f058d5769d7c1a1610c650a7148fd3e79f772768f6d93b464637d851",
+        "scope": "s642:membership:e6f7c7f3b4a9cdcc9d1b1c9682844a60c167f618c78f7f55f890f795460300b0",
+        "scope_receipt": {
+          "authority": "fixed_642_intake",
+          "blocker": "first_formation_at_exact_source_locus",
+          "exact_article_loci": [
+            [
+              "es",
+              "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+              86766,
+              "61ac5f9111befbb62b9b31768254392602289620b6fde4c4ad77693e2fa86430",
+              0
+            ]
+          ],
+          "existing_model_ids": [
+            "stage643:model:tend:es:latin-pivot:tensio",
+            "stage643:model:tend:es:prefix:before:prae",
+            "stage643:model:tend:es:prefix:direction:ad",
+            "stage643:model:tend:es:prefix:direction:in",
+            "stage643:model:tend:es:prefix:outward:ex"
+          ],
+          "existing_model_list_complete": false,
+          "family": "et11:family:tend",
+          "finite_comparison": "may_change_finite_winner",
+          "finite_comparison_counts": {
+            "bounded": 0,
+            "no_comparison": false,
+            "open": 9,
+            "scope": "s642:membership:e6f7c7f3b4a9cdcc9d1b1c9682844a60c167f618c78f7f55f890f795460300b0"
+          },
+          "frequencies": {
+            "F_lexeme": [
+              0.0,
+              52.14504220861165
+            ],
+            "IPM_source_points": 0,
+            "IPM_source_uncertain": 5,
+            "scope_ceiling": 100
+          },
+          "language": "es",
+          "lexical_identity": "s642:lexeme:1eb6dd40cff926436f6a9cb957754eb0afbbbf8374c6bf7f7cd7d104932b9fab",
+          "membership_admitted_to_experiment": true,
+          "possible_top_five_effect": "not_excluded_globally",
+          "protected": false,
+          "retained_for_full_index": true,
+          "scope": "s642:membership:e6f7c7f3b4a9cdcc9d1b1c9682844a60c167f618c78f7f55f890f795460300b0",
+          "sense": "s642:sense:19211c0f489e867f66faf1d7320a9f0ea4e031880d4082494792278b8bf474c3",
+          "word": "tendinitis"
+        },
+        "scope_slot": 0,
+        "sense": "s642:sense:19211c0f489e867f66faf1d7320a9f0ea4e031880d4082494792278b8bf474c3",
+        "source_article_raw_reproduced": {
+          "etymology": [
+            "De tendón y el sufijo -itis."
+          ],
+          "raw_sha256": "61ac5f9111befbb62b9b31768254392602289620b6fde4c4ad77693e2fa86430",
+          "reading": [
+            "Inflamación aguda o de carácter crónico de un tendón"
+          ],
+          "trimmed_sha256": "f273f3d6d97cbf838c8b1f747d30a0382f9c45196c3e60e645e41b0286201858"
+        },
+        "word": "tendinitis"
+      }
+    ],
+    "tendinosis": [
+      {
+        "identity": {
+          "archive_group": null,
+          "canonical_id": null,
+          "decision_id": "s642:decision:051907835078ca86fea718583756bafc8916e66a3bede974183d1cad20b0da63",
+          "evidence_ids": [
+            "s642:evidence:212851e89b3968cd847804ff5b84acf9660383194469a5b4ae359a3bbedcec5d"
+          ],
+          "family": "et11:family:tend",
+          "frequency_state": "unassessed",
+          "id": "s642:membership:29b2824b5bf15b394b07bdf07c703c07e92ce92c7ef0eddb88b8a13cfe0e05d4",
+          "language": "es",
+          "lexeme_id": "s642:lexeme:3d58b1b0aab8e8bda47cb9762c8816eea86f9d271e518f26c381371ed4bdb613",
+          "lexical_head_id": "s642:head:ff88113e2488597cead153f90a8672c8511198727d1ee3674917fe7f8378d0a6",
+          "model_state": "unassessed",
+          "pos": "noun",
+          "production": false,
+          "sense_id": "s642:sense:1bb986bab3b32f770f23afa4f6a2070b6bd92d928adfc67d53aa8c996a0fe4fe",
+          "source_loci": [
+            [
+              "es",
+              "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+              999449,
+              "8db35a38a76f4073327933d6a4d26cebddf5a88da54488abddd79f3e32a9aa02",
+              0
+            ]
+          ],
+          "word": "tendinosis"
+        },
+        "lexeme": "s642:lexeme:3d58b1b0aab8e8bda47cb9762c8816eea86f9d271e518f26c381371ed4bdb613",
+        "locked_original_payload_sha256": "fa90402cd1604da75e63c276be8ca5dabaded6ac5cdfda5fc8bba20f9ef1fa1a",
+        "scope": "s642:membership:29b2824b5bf15b394b07bdf07c703c07e92ce92c7ef0eddb88b8a13cfe0e05d4",
+        "scope_receipt": {
+          "authority": "fixed_642_intake",
+          "blocker": "first_formation_at_exact_source_locus",
+          "exact_article_loci": [
+            [
+              "es",
+              "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+              999449,
+              "8db35a38a76f4073327933d6a4d26cebddf5a88da54488abddd79f3e32a9aa02",
+              0
+            ]
+          ],
+          "existing_model_ids": [
+            "stage643:model:tend:es:latin-pivot:tensio",
+            "stage643:model:tend:es:prefix:before:prae",
+            "stage643:model:tend:es:prefix:direction:ad",
+            "stage643:model:tend:es:prefix:direction:in",
+            "stage643:model:tend:es:prefix:outward:ex"
+          ],
+          "existing_model_list_complete": false,
+          "family": "et11:family:tend",
+          "finite_comparison": "may_change_finite_winner",
+          "finite_comparison_counts": {
+            "bounded": 0,
+            "no_comparison": false,
+            "open": 9,
+            "scope": "s642:membership:29b2824b5bf15b394b07bdf07c703c07e92ce92c7ef0eddb88b8a13cfe0e05d4"
+          },
+          "frequencies": {
+            "F_lexeme": [
+              0.0,
+              100.0
+            ],
+            "IPM_source_points": 0,
+            "IPM_source_uncertain": 5,
+            "scope_ceiling": 100
+          },
+          "language": "es",
+          "lexical_identity": "s642:lexeme:3d58b1b0aab8e8bda47cb9762c8816eea86f9d271e518f26c381371ed4bdb613",
+          "membership_admitted_to_experiment": true,
+          "possible_top_five_effect": "not_excluded_globally",
+          "protected": false,
+          "retained_for_full_index": true,
+          "scope": "s642:membership:29b2824b5bf15b394b07bdf07c703c07e92ce92c7ef0eddb88b8a13cfe0e05d4",
+          "sense": "s642:sense:1bb986bab3b32f770f23afa4f6a2070b6bd92d928adfc67d53aa8c996a0fe4fe",
+          "word": "tendinosis"
+        },
+        "scope_slot": 0,
+        "sense": "s642:sense:1bb986bab3b32f770f23afa4f6a2070b6bd92d928adfc67d53aa8c996a0fe4fe",
+        "source_article_raw_reproduced": {
+          "etymology": [
+            "De tendón y el sufijo -osis."
+          ],
+          "raw_sha256": "8db35a38a76f4073327933d6a4d26cebddf5a88da54488abddd79f3e32a9aa02",
+          "reading": [
+            "Trastorno crónico del tendón que produce dolor, inflamación y deterioro de la función."
+          ],
+          "trimmed_sha256": "1a4d269ca2fd0df238801f06de74ada1d663469cba8542ea7e066bfc0cb272ae"
+        },
+        "word": "tendinosis"
+      }
+    ],
+    "tendón": [
+      {
+        "identity": {
+          "correspondence_id": "et11:correspondence:11894",
+          "effective_state": "derivative_working_only",
+          "evidence_ids": [
+            "et11:evidence:30865219cac7576161fe20782bd1b61589a2238078c0c8c16e249fbf2669275a",
+            "et11:evidence:dd24673f018d5753541ba05ffb6a2654141b828d7eb1082f3a605bb4a9ac59e6",
+            "et11:evidence:4f84896fdff9994295d2c5a7a6ff8854583852ddec21eefe109701722ad7950b",
+            "et11:evidence:d2bc368fc05fbf4d551621a1e8a928b42b684f6b4264443b9519e416700d2015"
+          ],
+          "family_id": "et11:family:tend",
+          "family_label_id": "et11:family:tend",
+          "gloss": "Tendon.",
+          "id": "et11:membership:11894",
+          "language": "es",
+          "lexeme_id": "et11:lexeme:11894",
+          "locator": {
+            "file": "registry_ipm_updated.tsv",
+            "row": 7581,
+            "source_id": "src:docx",
+            "source_record_id": "11894"
+          },
+          "model_id": "et11:model:122b561de09e87e5647baa22a687e8ad2570d86cea4f4ddfc798651d34812ae0",
+          "role": "representative",
+          "role_route": "derivative_candidate",
+          "scientific_label": null,
+          "sense_id": "et11:sense:11894",
+          "source_status": "confirmed",
+          "split": "development",
+          "status": "working_included",
+          "word": "tendón"
+        },
+        "lexeme": "et11:lexeme:11894",
+        "locked_original_payload_sha256": "2d9a561424ee232fde8ebf2d2a84d60632f1738751e9e36f1f6653b5cf9c07f0",
+        "scope": "et11:membership:11894",
+        "scope_receipt": {
+          "authority": "previous_admitted_archive_scope",
+          "blocker": "first_formation_archive_article_bridge",
+          "exact_article_loci": [],
+          "existing_model_ids": [
+            "stage643:model:tend:es:latin-pivot:tensio",
+            "stage643:model:tend:es:prefix:before:prae",
+            "stage643:model:tend:es:prefix:direction:ad",
+            "stage643:model:tend:es:prefix:direction:in",
+            "stage643:model:tend:es:prefix:outward:ex"
+          ],
+          "existing_model_list_complete": false,
+          "family": "et11:family:tend",
+          "finite_comparison": "may_change_finite_winner",
+          "finite_comparison_counts": {
+            "bounded": 0,
+            "no_comparison": false,
+            "open": 9,
+            "scope": "et11:membership:11894"
+          },
+          "frequencies": {
+            "F_lexeme": [
+              0.0,
+              57.354769437929974
+            ],
+            "IPM_source_points": 0,
+            "IPM_source_uncertain": 5,
+            "scope_ceiling": 57.354769437929974
+          },
+          "language": "es",
+          "lexical_identity": "et11:lexeme:11894",
+          "membership_admitted_to_experiment": true,
+          "possible_top_five_effect": "not_excluded_globally",
+          "protected": false,
+          "retained_for_full_index": true,
+          "scope": "et11:membership:11894",
+          "sense": "et11:sense:11894",
+          "word": "tendón"
+        },
+        "scope_slot": null,
+        "sense": "et11:sense:11894",
+        "word": "tendón"
+      }
+    ]
+  },
+  "shared": {
+    "base_index_sha256": "1692b43667327c0aacf011162cb2e08be9dac79c1cef61fcea2d50a7003f1d30",
+    "english_anatomical_scope_untouched": "et11:membership:11844",
+    "french_exact_exclusion_untouched": "et11:membership:11876",
+    "italian_approved_reference": {
+      "component": "tendo, tendinis",
+      "model": "stage643:model:tend:it:latin-pivot:tendo-tendinis",
+      "payload_sha256": "8b802d52a7747466e86d9cb6eabbad92af9977fb35fa34e3bd5b491a7ce37637",
+      "scope": "et11:membership:11913"
+    },
+    "owner_pin": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+    "root_relative_requirement": "The Latin anatomical morphological branch before later suffixes is documented. Classifying whether later ES adjective routed through native tendón versus pre-existing learned Latin adjective is relevant if independent evidence distinguishes them. The historical Latin noun may itself be Greek-correlated or remodeled; this does not alter the accepted IT model’s root-relative pivot, but is not independent proof of an exclusively Latin origin.",
+    "shared_documentary_branches": {
+      "academy_native_tendon_derivation": "https://dle.rae.es/tend%C3%B3n",
+      "anatomical_latin_pivot": "https://dicciomed.usal.es/lexema/tendon_1990",
+      "historical_spanish_latin_donor_citation": "https://bibliamedieval.es/bibliateca.es/corominas/DATA/HTML/tender.html",
+      "historical_spanish_recipient_monograph": "https://www.tremedica.org/wp-content/uploads/n24_tribunahistorica-g.jauregui.pdf#page=3",
+      "medieval_tendonem_as_greek_crossing": "https://dicciomed.usal.es/palabra/tendon"
+    },
+    "spanish_exclusions_reviewed": true
+  }
+}

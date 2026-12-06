@@ -6,6 +6,33 @@ from model_frequency_proof_gate import select
 
 CONTAINER=Path(__file__).parent/'closeout-replay-20261206'
 class VerifiedCloseoutCheckpoint(unittest.TestCase):
+    def test_exact_manufactura_and_no_repeat_current_queue(self):
+        from replay_stage643_after_frequency import LATE_WAVES
+        baseline, ((digest, packet),)=LATE_WAVES['manufactura']
+        prior=json.loads((CONTAINER/'fr-judiciaire-increment-receipt.json').read_text())
+        self.assertEqual(baseline,prior['replay_sha256']['index.sqlite'])
+        path=CONTAINER/packet
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),digest)
+        target,=map(json.loads,gzip.decompress(path.read_bytes()).splitlines())
+        self.assertEqual(target['scope'],'et11:membership:82')
+        self.assertEqual(target['documented_model'],'stage643:model:manu:es:latin-pivot:manufactura')
+        self.assertEqual(target['documented_first_component'],'factura:lexical_compound')
+        receipt=json.loads((CONTAINER/'es-manufactura-increment-receipt.json').read_text())
+        latest=CONTAINER/'source-search-planning'
+        p=json.loads(gzip.decompress((latest/'no-rework-campaigns-receipt.json.gz').read_bytes()))
+        self.assertEqual(p['index_sha256'],receipt['replay_sha256']['index.sqlite'])
+        active={x['scope'] for x in p['active']}
+        aliases=set(p['excluded_from_repeat_search'])
+        bases=set(p['retained_non_derivative_roles'])
+        self.assertFalse((active&aliases) or (active&bases) or (bases&aliases))
+        self.assertEqual(sum(map(len,(active,aliases,bases))),p['raw_archive_rows'])
+        self.assertEqual(p['ordinary_article_search_rows_before']-p['ordinary_article_search_rows_after'],15)
+        self.assertFalse(p['stage_completed'])
+        self.assertNotIn(target['scope'],active)
+        caps=json.loads(gzip.decompress((latest/'archived-literal-spelling-caps-current.json.gz').read_bytes()))
+        self.assertEqual(caps['input_index_sha256'],p['index_sha256'])
+        self.assertEqual(caps['visible_changes_before_after']['captured_finite_winners'],[176,177])
+
     def test_strict_spelling_bound_batch_reuses_real_documented_sources(self):
         path=CONTAINER/'source-search-planning/archived-literal-spelling-caps-receipt.json.gz'
         r=json.loads(gzip.decompress(path.read_bytes()))
