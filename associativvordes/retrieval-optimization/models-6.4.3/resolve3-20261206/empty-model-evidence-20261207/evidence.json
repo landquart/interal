@@ -1,0 +1,127 @@
+{
+  "IPM_assignments": 0,
+  "approved_source_artifact": 16003979756,
+  "base_commit": "b50f1d3b70376d81553eb949570352c273ce9ced",
+  "binding_changes": 0,
+  "candidate_status": "evidence_packet_pending_current_SQLite_identity_and_protection_check",
+  "conditional_F_if_current_lexical_head_gate_passes": [
+    23.92096106771856,
+    49.66473287676087
+  ],
+  "conditional_F_is_not_assigned": true,
+  "documentary_evidence": [
+    {
+      "finding": "Table/toilet linen in 1361; the later portfolio sense derives from the first.",
+      "locator": "Étymol. et Hist., senses 1–2",
+      "short_quote": "Dér. de servir; suff. -iette",
+      "source": "TLFi (ATILF/CNRS)",
+      "url": "https://www.cnrtl.fr/etymologie/serviette"
+    },
+    {
+      "finding": "One feminine noun entry with linen and portfolio senses.",
+      "locator": "Étymologie; definition 1; definition 2",
+      "short_quote": "Dérivé de servir.",
+      "source": "Dictionnaire de l’Académie française, 9e édition",
+      "url": "https://www.dictionnaire-academie.fr/article/A9S1429"
+    }
+  ],
+  "family": "et11:family:serv",
+  "global_certified": false,
+  "language": "fr",
+  "lexeme": "et11:lexeme:10608",
+  "membership_changes": 0,
+  "model": "stage643:model:serv:fr:native-suffix:instrument_or_material:-iette",
+  "original_source_artifact": 15990467196,
+  "original_typed_observations": {
+    "lexik.wikipedia.lemma.cleaned_ipm6.json": {
+      "observation": {
+        "id_lemme": "serviette#NOUN",
+        "ipm": "1.331",
+        "lemma": "serviette",
+        "line": 702116,
+        "pos": "NOUN",
+        "properties": "genre:f;invariable:non;pluriel:serviettes"
+      },
+      "raw_file": "lexik_lemmes.tsv.gz",
+      "raw_sha256": "a4ed2ad413883f1adc116fd99cabc1dc64568deed8e096247dbe749d6e819c23",
+      "raw_url": "https://lexique.lectura.world/telechargements/lexik/lexik_lemmes.tsv.gz"
+    },
+    "lexique383.livres.lemma.cleaned_ipm6.json": {
+      "observation": {
+        "gender": "f",
+        "ipm": "35.07",
+        "islem": "1",
+        "lemma": "serviette",
+        "line": 119993,
+        "nbhomogr": "1",
+        "ortho": "serviette",
+        "pos": "NOM"
+      },
+      "raw_file": "Lexique383.tsv",
+      "raw_sha256": "637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b",
+      "raw_url": "https://www.lexique.org/databases/Lexique383/Lexique383.tsv"
+    }
+  },
+  "prior_formation_documented": true,
+  "schema": "stage643-empty-model-source-evidence/1",
+  "scope": "et11:membership:10608",
+  "sense": "et11:sense:10608",
+  "sense_IPM_certified": false,
+  "source_lock_blob": "a88dfecf4aa2887a0d444bd520769befea99a8f2",
+  "source_observations": {
+    "hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "category": "subtitles",
+      "exact_row": [
+        "2346",
+        "serviette",
+        "25.952476"
+      ],
+      "observed_spelling_ipm": "25.952476",
+      "rows_scanned": 516386,
+      "sha256": "d93b12033496e2db2f89e67277722ecd9d9f3fca90c83e3fa845142a40ddc9b8",
+      "source": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "variants": []
+    },
+    "lexik.wikipedia.lemma.cleaned_ipm6.json": {
+      "category": "web",
+      "exact_row": [
+        "13683",
+        "serviette",
+        "1.331000"
+      ],
+      "observed_spelling_ipm": "1.331000",
+      "rows_scanned": 133902,
+      "sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "source": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "variants": []
+    },
+    "lexique383.livres.lemma.cleaned_ipm6.json": {
+      "category": "normative",
+      "exact_row": [
+        "2134",
+        "serviette",
+        "35.070000"
+      ],
+      "observed_spelling_ipm": "35.070000",
+      "rows_scanned": 39845,
+      "sha256": "c8fde28c6ba2d1c77b85ef58d0a84f0914616e13fea706c080d8a16685464671",
+      "source": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+      "variants": []
+    },
+    "sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+      "category": "web",
+      "exact_row": [
+        "7890",
+        "serviette",
+        "6.812912"
+      ],
+      "observed_spelling_ipm": "6.812912",
+      "rows_scanned": 119708,
+      "sha256": "09de70450141e70237837a9bf4df91b18b4e3e22322c61e96bcdab31e5064f2c",
+      "source": "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "variants": []
+    }
+  },
+  "stage_completed": false,
+  "word": "serviette"
+}
