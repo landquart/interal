@@ -1,0 +1,33 @@
+name: Stage 6.4.3 owner model review
+on:
+  push:
+    branches: [audit/interal-643-national-ende-ru-continuation-20261205]
+    paths:
+      - '.github/workflows/stage643-owner-model-review.yml'
+      - 'associativvordes/retrieval-optimization/models-6.4.3/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install lxml
+      - working-directory: associativvordes/retrieval-optimization/models-6.4.3
+        run: |
+          python -m unittest -v test_owner_model_review
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          r=json.loads(Path('owner-model-review-receipt.json').read_text())
+          assert hashlib.sha256(Path('owner-model-review.jsonl.gz').read_bytes()).hexdigest()==r['graph_delta_sha256']
+          assert r['owner_reviewed']==39 and r['owner_confirmed']==38 and r['owner_reviewed_conflicts']==1
+          assert r['remaining_owner']==0 and r['owner_aliases']==2 and r['new_bindings']==36
+          assert r['global_certified']==r['membership_changes']==r['protected_changes']==0
+          PY

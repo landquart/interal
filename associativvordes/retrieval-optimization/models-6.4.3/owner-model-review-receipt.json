@@ -1,0 +1,122 @@
+{
+  "affected_models": 29,
+  "base_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+  "bindings": 6495,
+  "frequency_sha256": "c224b3acac9768568b956ba8a790904539c9d23286305c58766daaf47150bfbe",
+  "global_certified": 0,
+  "graph_delta_sha256": "71023b6ea87fccc79ece143b042411f58de38470ab9911c3ee30d0dec8115e89",
+  "input_index_sha256": "5bc6a786b0e88cc0c239f9a58ca6629c7e423a19d46fe403e89c6d9def4da5c1",
+  "languages": {
+    "de": {
+      "active_models": 543,
+      "admitted_finite": 53,
+      "bounded_comparisons": 0,
+      "captured_finite": 26,
+      "conditional": 247,
+      "models": 543,
+      "new_working": 0,
+      "withdrawn_working": 0,
+      "working": 54
+    },
+    "en": {
+      "active_models": 753,
+      "admitted_finite": 76,
+      "bounded_comparisons": 2,
+      "captured_finite": 29,
+      "conditional": 277,
+      "models": 753,
+      "new_working": 0,
+      "withdrawn_working": 0,
+      "working": 81
+    },
+    "es": {
+      "active_models": 489,
+      "admitted_finite": 10,
+      "bounded_comparisons": 464,
+      "captured_finite": 2,
+      "conditional": 146,
+      "models": 489,
+      "new_working": 0,
+      "withdrawn_working": 1,
+      "working": 82
+    },
+    "fr": {
+      "active_models": 483,
+      "admitted_finite": 40,
+      "bounded_comparisons": 141,
+      "captured_finite": 13,
+      "conditional": 169,
+      "models": 484,
+      "new_working": 0,
+      "withdrawn_working": 0,
+      "working": 141
+    },
+    "it": {
+      "active_models": 442,
+      "admitted_finite": 36,
+      "bounded_comparisons": 224,
+      "captured_finite": 16,
+      "conditional": 170,
+      "models": 442,
+      "new_working": 0,
+      "withdrawn_working": 0,
+      "working": 113
+    },
+    "ru": {
+      "active_models": 400,
+      "admitted_finite": 39,
+      "bounded_comparisons": 0,
+      "captured_finite": 23,
+      "conditional": 164,
+      "models": 400,
+      "new_working": 0,
+      "withdrawn_working": 0,
+      "working": 39
+    }
+  },
+  "latin_source_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+  "membership_changes": 0,
+  "new_bindings": 36,
+  "new_lexemes": 36,
+  "output_hashes": {
+    "index.sqlite": "d1ed30d8945b064d2f6ce25c4de66bb0a7ab4f3c9294877fdfb6d64fd994bbaf",
+    "model-rank.jsonl.gz": "555cc287ce5b8dd48dc5f5869fc0b7e4ab71e94e49d61b482c506094728f79d4",
+    "remaining-model-scopes.jsonl.gz": "a28ce029e8857a38ecad7c9425994430d682f2beb8d98046fd7672fa431b95d0",
+    "route-delta.jsonl.gz": "28d7626d76aa0d601e060f74d4d4c7c7ccff9ab8320e212a0f3f2240e5a2451b"
+  },
+  "outside_sha256": "350ffdfc3790b5db9e58b0621b93468089ca5202b6a6b0dd3005f20eb7a6d196",
+  "owner_aliases": 2,
+  "owner_confirmed": 38,
+  "owner_reviewed": 39,
+  "owner_reviewed_conflicts": 1,
+  "production_changed": false,
+  "protected_changes": 0,
+  "remaining_admitted": 1817,
+  "remaining_ordinary_admitted": 1781,
+  "remaining_owner": 0,
+  "schema": "stage643-owner-model-review/1",
+  "screen": {
+    "aliases": 2,
+    "confirmed": 38,
+    "documentary_conflicts": 1,
+    "reviewed": 39
+  },
+  "source_commit": "ae34dae7e30d755ac858f8952bb3d6f3e7d0b910",
+  "source_locks": {
+    "stage642-intake-followup-decisions.jsonl.gz": "7aff8045c9b907abafac6f99b4156c247d0dd81a2367a73a5a0baba00ba80e19",
+    "stage642-intake-followup-evidence.jsonl.gz": "06c441af8028441bd7b33b0d3af34d4bc947632ded5971ef69116f56f7f09f0b",
+    "stage642-intake-followup-memberships.jsonl.gz": "5579297c5e319a237c3ebfd13753c41c18c0397816bb3894c708b16fdc197320"
+  },
+  "special_residuals": 36,
+  "totals": {
+    "active_models": 3110,
+    "admitted_finite": 254,
+    "bounded_comparisons": 831,
+    "captured_finite": 109,
+    "conditional": 1173,
+    "models": 3111,
+    "new_working": 0,
+    "withdrawn_working": 1,
+    "working": 510
+  }
+}
