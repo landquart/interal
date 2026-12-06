@@ -117,6 +117,8 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
         self.assertEqual(es3['output_sha256'],es4['input_index_sha256'])
         last=es4['output_sha256']
         runner=(CONTAINER.parent/'replay_stage643_closeout.sh').read_text()
+        if 'frequency-batch-ledger-20261206.json' in runner:
+            runner+='\n'+(CONTAINER/'frequency-batch-ledger-20261206.json').read_text()
         packets=(('fused',84),) if 'stage643-itwac-exact-fused.jsonl.gz' in runner else (
                  (('5',39),('6',14)) if 'stage643-itwac-exact-6.jsonl.gz' in runner else ())
         if 'stage643-itwac-exact-8.jsonl.gz' in runner:packets=packets+(('8',62),)
@@ -447,6 +449,41 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
             fr=json.loads(gzip.decompress((CONTAINER/'fr-exact-reformation-boundary-189.json.gz').read_bytes()))
             self.assertEqual(set(fr['results']),{'solvant','rétrospectif'})
             self.assertEqual((fr['actual_binding_changes'],fr['actual_membership_changes'],fr['global_certifications']),(0,0,0))
+        if 'ru189-exact-final-six.jsonl.gz' in runner:
+            step=json.loads((CONTAINER/'ru189-exact-final-six-applied-receipt.json').read_text())
+            self.assertEqual(step['input_index_sha256'],last)
+            last=step['output_sha256']
+            raw=(CONTAINER/'ru189-exact-final-six.jsonl.gz').read_bytes()
+            self.assertEqual(hashlib.sha256(raw).hexdigest(),step['delta_sha256'])
+            self.assertEqual(step['counts']['new_lexical_source_points'],6)
+            self.assertEqual(step['counts']['lexemes'],4)
+            self.assertEqual(sum(step[k] for k in ('membership_changes','model_binding_changes','protected_changes')),0)
+            r=list(map(json.loads,gzip.decompress(raw).splitlines()))
+            self.assertEqual(len({(q['lexeme'],q['source']) for q in r}),6)
+            self.assertEqual({q['word'] for q in r},{'резолюция','режим','юриспруденция','формат'})
+            self.assertTrue(all(not q['sense_IPM_certified'] and q['IPM'][0]==q['IPM'][1] for q in r))
+        if 'itwac-replay191-math-contextual-floors.jsonl.gz' in runner:
+            step=json.loads((CONTAINER/'itwac-16-context-floors-applied-receipt.json').read_text())
+            self.assertEqual(step['input_sha256'],last)
+            last=step['output_sha256']
+            raw=b''.join(p.read_bytes() for p in sorted(CONTAINER.glob('itwac-replay191-math-contextual-floors.jsonl.gz.part-*')))
+            self.assertEqual(hashlib.sha256(raw).hexdigest(),step['delta_sha256'])
+            self.assertEqual(step['counts'],{'lexemes':16,'raised_F':16,'new_positive_F':16,'membership_changes':0,'model_binding_changes':0,'protected_changes':0,'IPM_points':0})
+            x=list(map(json.loads,gzip.decompress(raw).splitlines()))
+            self.assertTrue(all(not v['sense_IPM_certified'] and not v['lexical_IPM_point_certified'] for v in x))
+            plan=(CONTAINER/'source-search-planning/itwac-minimum-context-action-plan-191.json.gz').read_bytes()
+            self.assertEqual({v['rank_plan_sha256'] for v in x},{hashlib.sha256(plan).hexdigest()})
+        if 'frequency-batch-ledger-20261206.json' in runner:
+            ledger=json.loads((CONTAINER/'frequency-batch-ledger-applied-receipt.json').read_text())
+            manifest=(CONTAINER/'frequency-batch-ledger-20261206.json').read_bytes()
+            self.assertEqual(ledger['manifest_sha256'],hashlib.sha256(manifest).hexdigest())
+            self.assertEqual(ledger['count'],len(json.loads(manifest)['batches']))
+            self.assertEqual(ledger['starting_sqlite_sha256'],ledger['steps'][0]['input_index_sha256'])
+            self.assertEqual(ledger['final_sqlite_sha256'],last)
+            self.assertEqual(ledger['final_sqlite_sha256'],ledger['steps'][-1]['output_index_sha256'])
+            self.assertEqual(sum(ledger[k] for k in ('membership_changes','model_binding_changes','protected_changes')),0)
+            for x,y in zip(ledger['steps'],ledger['steps'][1:]):
+                self.assertEqual(x['output_index_sha256'],y['input_index_sha256'])
         self.assertEqual(final['inputs']['index'],last)
         census=json.loads((CONTAINER/'integration-census-receipt.json').read_text())
         self.assertEqual(census['index_sha256'],last)

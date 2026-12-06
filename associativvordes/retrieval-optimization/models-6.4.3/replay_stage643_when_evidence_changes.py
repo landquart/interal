@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parent
 PACK = ROOT / "closeout-replay-20261206"
 OUTPUTS = ("index.sqlite", "remaining.jsonl.gz", "rank/receipt.json",
            "rank/heritage-rank-scenarios.json", "rank/model-audit.jsonl.gz",
-           "rank/pending-ranking-impact.jsonl.gz", "plan/plan.json", "plan/work.jsonl.gz")
+           "rank/pending-ranking-impact.jsonl.gz", "plan/plan.json", "plan/work.jsonl.gz",
+           "frequency-batch-ledger.json")
 
 def digest(path: Path) -> str:
     with path.open("rb") as stream:
@@ -44,6 +45,17 @@ def fingerprints(inputs: list[Path]) -> dict[str, dict[str, str]]:
         if not parts:
             raise FileNotFoundError(name)
         evidence.update(parts)
+    frequency_manifest = PACK / "frequency-batch-ledger-20261206.json"
+    if frequency_manifest.name in runner.read_text():
+        ledger = json.loads(frequency_manifest.read_text())
+        for batch in ledger['batches']:
+            p = batch['delta']
+            if not re.fullmatch(r'[0-9a-z_-]+(?:\.[0-9a-z_-]+)*\.gz', p):
+                raise ValueError("invalid frequency evidence file")
+            files = [PACK / p] if batch['kind'] == 'single' else sorted(PACK.glob(p + ".part-*"))
+            if not files or not all(f.is_file() for f in files):
+                raise FileNotFoundError(p)
+            evidence.update(files)
     # Include code and compressed recovery dependencies, but not generated checkpoint reports.
     evidence.update(ROOT.glob("*.py"))
     evidence.update(ROOT.glob("*.b64.txt"))
