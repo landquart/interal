@@ -58,6 +58,12 @@ FREQUENCY_WAVES = {
     '2ff5797de13ce6392ff57909c968dfa6dc739451e3326469df8542cf3c60fe57':
         ('bnc-extra-seven-source-contextual', [('0a193be5ad7d528b855b20d73d68bc2ae478b4063b26b5aedc38340dda27aa2d',
                                       'bnc-7-extra-exact-approved-target-context-floors.json.gz')]),
+    '4af00eb2efa0d7d21b934d7a82adf2a3c8ee017caa6abbd44a1f18062833c716':
+        ('fr-late-eight-source-lexical', [('a9beec3991d337bf79462ca41d1249dc2a6f14e014c1ebbf87824a850c6041eb',
+                                      'fr-late-eight-exact-lexical-and-pos-points.jsonl.gz')]),
+    '2bc86303f244698f214414f7176b494b6fc3e3b6c565f6443530ecdf850fe6fc':
+        ('fr-late-sixteen-source-lexical', [('f8dfa993d971f9a179aafd502871be4200a174595f81f6d0298532dd913b6afe',
+                                      'fr-late-sixteen-exact-lexical-and-pos-points.jsonl.gz')]),
 }
 
 
@@ -170,7 +176,7 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
                         elif lexical:
                             args=['bash',str(ROOT/'replay_stage643_exact_fr_frequency_increment.sh'),
                                   str(left if label=='first' else right),str(owner),str(frequency),
-                                  str(books),str(wiki),'combined' if name=='fr-eight-source-lexical' else 'full',str(source),source_sha,current,str(wrapper/label)]
+                                  str(books),str(wiki),'combined' if name in ('fr-eight-source-lexical','fr-late-eight-source-lexical','fr-late-sixteen-source-lexical') else 'full',str(source),source_sha,current,str(wrapper/label)]
                         with (checkpoints/(name+'-'+label+'.log')).open('wb') as log:
                             subprocess.run(args,check=True,stdout=log,stderr=subprocess.STDOUT)
                     with ThreadPoolExecutor(max_workers=2) as workers:

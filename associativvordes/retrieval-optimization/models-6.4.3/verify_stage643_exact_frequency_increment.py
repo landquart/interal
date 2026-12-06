@@ -35,8 +35,19 @@ def join_receipts(first,second,packet,out):
     require(r['output_sha256']==s['input_index_sha256'],'frequency subgroup chain drift')
     for key in ('membership_changes','model_binding_changes','protected_changes'):
         require(r[key]==s[key]==0,'frequency subgroup changed catalogue')
-    a=r['lexeme_changes']+s['lexeme_changes']
-    require(len({x['lexeme'] for x in a})==len(a),'overlapping frequency processors')
+    grouped={}
+    for change in r['lexeme_changes']+s['lexeme_changes']:
+        k=change['lexeme']
+        previous=grouped.get(k)
+        if previous is None:
+            grouped[k]=change
+            continue
+        require(previous['word']==change['word'] and previous['after_F']==change['before_F'],
+                'overlapping lexeme frequency impact does not form an exact chain')
+        require('source_evidence' in previous and 'points' in change and 'points' not in previous,
+                'overlapping lexeme frequency impact is not one full-then-subtotal chain')
+        grouped[k]=dict(previous,after_F=change['after_F'],points=change['points'])
+    a=list(grouped.values())
     out.write_text(canon({'schema':'stage643-fr-combined-exact-lexical-source/1',
                          'input_index_sha256':r['input_index_sha256'],
                          'output_sha256':s['output_sha256'],'delta_sha256':sha(packet),

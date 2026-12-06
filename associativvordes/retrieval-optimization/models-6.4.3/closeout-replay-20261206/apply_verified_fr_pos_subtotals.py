@@ -1,10 +1,12 @@
 """Apply French exact same-lexeme POS subtotals only; preserve separate aggregate and all memberships."""
-import argparse,collections,csv,json,math,os,sqlite3,tempfile
+import argparse,collections,csv,gzip,json,math,os,sqlite3,tempfile
 from decimal import Decimal as D
 from pathlib import Path
 from automatic_frequency import canon,digest,intersect,recalc,dbread
 from stage643_fr_lexical_ipm import BOOK,WEB,POS,PINS,rows
-from recover_corpus_pos_strata import read_fr
+
+def optional_observed_ipm(value):
+    return None if value in ("",None) else D(value)
 
 def verify(index,books,wiki,packet):
     assert [digest(books),digest(wiki)]==[PINS[BOOK][0],PINS[WEB][0]]
@@ -14,21 +16,25 @@ def verify(index,books,wiki,packet):
         for n,r in enumerate(csv.DictReader(p,delimiter='\t',quoting=csv.QUOTE_NONE),2):
             w=r['lemme']
             if w in words and r['ortho']==w and r['islem']=='1':
-                actual[BOOK,w].append((n,None,r['cgram'],D(r['freqlemlivres'])))
-    for n,key,w,tag,ipm in read_fr(wiki,words): actual[WEB,w].append((n,key,tag,ipm))
+                actual[BOOK,w].append((n,None,r['cgram'],optional_observed_ipm(r['freqlemlivres'])))
+    with gzip.open(wiki,'rt',encoding='utf8',newline='') as p:
+        for n,r in enumerate(csv.DictReader(p,delimiter='\t',quoting=csv.QUOTE_NONE),2):
+            w=r['lemme']
+            if w in words:
+                actual[WEB,w].append((n,r['id_lemme'],r['upos'],optional_observed_ipm(r['freq_wikipedia'])))
     c=dbread(index); out=[]; old=[]
     for r in want:
         i,s,w=r['lexeme'],r['source'],r['word']
         tag=POS[r['expected_POS']][0] if s==BOOK else r['expected_POS']
         raw=actual[s,w]
-        assert raw==[(n,k,t,D(v)) for n,k,t,v in r['source_raw_rows']]
+        assert raw==[(n,k,t,optional_observed_ipm(v)) for n,k,t,v in r['source_raw_rows']]
         pool=collections.defaultdict(list)
         for n,k,t,v in raw:
-            if v:pool[t].append(v)
+            if v is not None and v>0:pool[t].append(v)
         assert len(pool)>1 and all(len(l)==1 for l in pool.values()), 'shared same-POS or no distinct part of speech'
         val=sum(x[0] for x in pool.values())
         lo,hi=r['IPM']; assert 0<lo==hi and math.isfinite(lo) and val==D(str(r['reconciled_approved_aggregate']))>D(str(lo))
-        assert [x for x in raw if x[2]==tag and x[3]>0]==[(r['raw_line'],r['raw_id'],r['raw_POS'],D(str(lo)))]
+        assert [x for x in raw if x[2]==tag and x[3] is not None and x[3]>0]==[(r['raw_line'],r['raw_id'],r['raw_POS'],D(str(lo)))]
         assert r['scope']=='verified_lexeme_POS_subtotal_not_sense' and r['sense_IPM_certified'] is False
         assert r['raw_sha256']==PINS[s][0] and c.execute('SELECT sha256 FROM ipm_source WHERE id=? AND language=?',(s,'fr')).fetchone()==(r['source_sha256'],)
         assert c.execute("SELECT id FROM ipm_lexeme WHERE language='fr' AND word=?",(w,)).fetchall()==[(i,)]

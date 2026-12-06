@@ -141,3 +141,33 @@ class ExactFrequencyIncrement(unittest.TestCase):
         self.assertEqual(p['ranks']['captured_under_separate_exact_literal_caps'],180)
         self.assertEqual(p['ordinary_archived_active_scopes']+p['protected_or_conflict_archived_active_scopes'],95)
         self.assertFalse(p['stage_completed'])
+
+    def test_fr_disjoint_sources_can_narrow_one_lexeme_sequentially(self):
+        from tempfile import TemporaryDirectory
+        from verify_stage643_exact_frequency_increment import join_receipts
+        with TemporaryDirectory() as td:
+            a,b,packet,out=(Path(td)/x for x in ('a','b','packet','out'))
+            flags=dict(membership_changes=0,model_binding_changes=0,protected_changes=0)
+            first=dict(flags,input_index_sha256='start',output_sha256='middle',
+                       counts=dict(new_lexical_source_points=1),
+                       lexeme_changes=[dict(lexeme='L',word='numérique',before_F=[0,20],after_F=[1,20],source_evidence=['books'])])
+            second=dict(flags,input_index_sha256='middle',output_sha256='end',
+                        counts=dict(new_lexical_source_points=1),
+                        lexeme_changes=[dict(lexeme='L',word='numérique',before_F=[1,20],after_F=[2,18],points=1)])
+            packet.write_bytes(b'checked elsewhere by split and exact replica verification')
+            a.write_text(json.dumps(first)); b.write_text(json.dumps(second))
+            join_receipts(a,b,packet,out)
+            result=json.loads(out.read_text())
+            self.assertEqual(result['exact_source_points'],2)
+            self.assertEqual(result['lexeme_changes'],[dict(lexeme='L',word='numérique',before_F=[0,20],after_F=[2,18],source_evidence=['books'],points=1)])
+            second['lexeme_changes'][0]['before_F']=[0,20]
+            b.write_text(json.dumps(second))
+            with self.assertRaisesRegex(ValueError,'does not form an exact chain'):
+                join_receipts(a,b,packet,out)
+
+    def test_fr_missing_raw_pos_cell_is_distinct_from_numeric_zero(self):
+        from decimal import Decimal
+        from apply_verified_fr_pos_subtotals import optional_observed_ipm
+        self.assertIsNone(optional_observed_ipm(''))
+        self.assertEqual(optional_observed_ipm('0'),Decimal(0))
+        self.assertEqual(optional_observed_ipm('58.134'),Decimal('58.134'))
