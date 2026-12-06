@@ -31,6 +31,9 @@ LATE_WAVES = {
     'sensorial': ('7d522123edd21607be6188f6d7978007925f442dee70fcf6853ff5f3c372ccf6',
                   [('ce03e1d944c944c61f3af4dbad455f74b9cb910f828206114ff8c3e02c51d06f',
                     'es-sensorial-exact-868.jsonl.gz')]),
+    'fondeo': ('cacf4a39c3a6e7b08c042187a0ed3ff65c012a24d7b85858d1c4a6c36119f102',
+               [('42a134d1c6a8acb9e5e041845762d71a461b0c9d6376103172932603352db21b',
+                 'es-fondeo-anchor-exact-slot0.jsonl.gz')]),
 }
 
 

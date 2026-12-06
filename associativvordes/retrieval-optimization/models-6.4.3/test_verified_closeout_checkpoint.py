@@ -59,6 +59,29 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
         self.assertEqual(scopes['distinct_unresolved_scopes'],99)
         self.assertEqual(scopes['index_sha256'],receipt['replay_sha256']['index.sqlite'])
 
+    def test_fondeo_anchors_exact_maritime_sense_and_reuses_ear(self):
+        from replay_stage643_after_frequency import LATE_WAVES
+        baseline, ((digest, packet),)=LATE_WAVES['fondeo']
+        prior=json.loads((CONTAINER/'exact-sensorial-dual-replay.json').read_text())
+        self.assertEqual(baseline,prior['replay_sha256']['index.sqlite'])
+        raw=(CONTAINER/packet).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),digest)
+        row,=map(json.loads,gzip.decompress(raw).splitlines())
+        self.assertEqual(row['documented_model'],'stage643:model:fund:es:native-suffix:denominal_verb:-ear')
+        self.assertEqual(row['proof']['exact_authorized_scope_locus'][-1],0)
+        self.assertIn('anclas',row['proof']['archive_gloss'])
+        self.assertFalse(row['frequency_transferred'] or row['membership_changed'])
+        receipt=json.loads((CONTAINER/'exact-fondeo-dual-replay.json').read_text())
+        self.assertTrue(receipt['outputs_match_independently'])
+        self.assertEqual((receipt['new_models'],receipt['new_bindings']),(0,1))
+        self.assertEqual(receipt['rank_after']['open_comparisons'],508)
+        self.assertEqual(receipt['rank_after']['globally_certified'],0)
+        root=CONTAINER/'source-search-planning'
+        scopes=json.loads(gzip.decompress((root/'no-rework-campaigns-after-fondeo.json.gz').read_bytes()))
+        self.assertEqual(scopes['distinct_unresolved_scopes'],98)
+        self.assertEqual(scopes['index_sha256'],receipt['replay_sha256']['index.sqlite'])
+        self.assertNotIn(row['scope'],{x['scope'] for x in scopes['active']})
+
     def test_exact_manufactura_and_no_repeat_current_queue(self):
         from replay_stage643_after_frequency import LATE_WAVES
         baseline, ((digest, packet),)=LATE_WAVES['manufactura']
