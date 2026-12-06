@@ -1,0 +1,56 @@
+{
+  "admitted_finite_winners": 991,
+  "baseline_sha256": "ed693d6b573c4cf498de6a72e0c62ed35ad3bc62c7b38e73a9b8a820e8b247ca",
+  "bindings": 8136,
+  "canonical_models": 3691,
+  "captured_finite_winners": 176,
+  "es_regul_possible_finite_top5_post": [
+    "stage643:model:regul:es:french-pivot:regler",
+    "stage643:model:regul:es:latin-pivot:regularis",
+    "stage643:model:regul:es:latin-pivot:regulo",
+    "stage643:model:regul:es:native-suffix:action:-aje",
+    "stage643:model:regul:es:native-suffix:denominal_adjective:-oso"
+  ],
+  "es_regul_possible_finite_top5_prior": [
+    "stage643:model:regul:es:french-pivot:regler",
+    "stage643:model:regul:es:latin-pivot:regularis",
+    "stage643:model:regul:es:latin-pivot:regulo",
+    "stage643:model:regul:es:native-suffix:denominal_adjective:-oso"
+  ],
+  "exact_scope": "s642:membership:6e743ea0b757ae944ffd615c7e03ecb50792167a30af1e665d223b446b7cb201",
+  "globally_certified": 0,
+  "heritage_scenarios_unchanged": true,
+  "immutable_tables_verified": [
+    "residual",
+    "owner_model_resolution",
+    "intake_identity",
+    "archive_group",
+    "ipm_source",
+    "ipm_spelling",
+    "ipm_lexeme",
+    "ipm_lexeme_source"
+  ],
+  "new_binding": 1,
+  "new_model": 1,
+  "open_comparisons_after": 555,
+  "open_comparisons_before": 558,
+  "outputs_match_independently": true,
+  "panero_documentary_hold_sha256": "5aa07ba96251eed2c8d8b488e393d71de078a7aad7ec0ed2406be5c274d925bf",
+  "physical_model_ids": 3692,
+  "replay_sha256": {
+    "index.sqlite": "5af022c98bd8646fdba3f9a103b6d8d9ee62a91b0767cf79bbdc229ad6f5bad3",
+    "plan/plan.json": "a1e6054683947a23abe281f918264cb1fb52ecb0f8bed4342047f61bdfa8c083",
+    "plan/work.jsonl.gz": "970eb2e51c6f4348c275650fb721657e9f8061c3a91479da45d5fdbd01f92598",
+    "rank/heritage-rank-scenarios.json": "c4423fb2e66fd2b59437d300ffdbfff3474f2a1d96854cef2ccec23190741468",
+    "rank/model-audit.jsonl.gz": "af1497fa89215a23d9104d8cc4064814410bf8be2d16defc671fe46008d6979f",
+    "rank/pending-ranking-impact.jsonl.gz": "6d8fcb0a45041544c643491ff659aac56de98475bcfc3f161e0cf4c01bb377ef",
+    "rank/receipt.json": "fbf1b1f53d8c6f1adbbb35e4774361607666084573efa1efb59bf61a805b1c19",
+    "receipt.json": "1568585da8e67c99afda52ebec36722d11aeeadcfdaa6de53988c9fec860434d",
+    "remaining.jsonl.gz": "ef184a8e106b5f2624f7ef64edd477ee3a8bb39d09dd083724b526f01a83bd83"
+  },
+  "residual_archive_after": 177,
+  "residual_archive_before": 178,
+  "schema": "stage643-post-frequency-exact-increment/1",
+  "source_packet_sha256": "29f67031f232feb06e4eef7180b2360c31ae89da692d59d12ab390cfc0193b9e",
+  "stage_completed": false
+}

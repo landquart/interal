@@ -6,6 +6,27 @@ from model_frequency_proof_gate import select
 
 CONTAINER=Path(__file__).parent/'closeout-replay-20261206'
 class VerifiedCloseoutCheckpoint(unittest.TestCase):
+    def test_post_frequency_increment_is_exact_and_preserves_canonical_baseline(self):
+        from replay_stage643_after_frequency import BASELINE, BATCHES
+        proof = json.loads((CONTAINER/'stage643-regional-reglaje-verified-increment.json').read_text())
+        self.assertEqual(len(BATCHES), 1)
+        digest, packet = BATCHES[0]
+        body = (CONTAINER/packet).read_bytes()
+        self.assertEqual(digest, hashlib.sha256(body).hexdigest())
+        only, = gzip.decompress(body).decode().splitlines()
+        row = json.loads(only)
+        self.assertEqual(row['scope'], proof['exact_scope'])
+        self.assertEqual(row['proof']['exact_authorized_scope_locus'][-1], 3)
+        self.assertFalse(any(row[x] for x in ('protected', 'membership_changed', 'frequency_transferred')))
+        self.assertEqual(proof['baseline_sha256'], BASELINE)
+        self.assertEqual(proof['source_packet_sha256'], digest)
+        self.assertEqual(proof['residual_archive_before'] - proof['residual_archive_after'], 1)
+        self.assertEqual(set(proof['es_regul_possible_finite_top5_post'])
+                         - set(proof['es_regul_possible_finite_top5_prior']), {row['documented_model']})
+        self.assertTrue(proof['outputs_match_independently'])
+        self.assertEqual(proof['globally_certified'], 0)
+        self.assertFalse(proof['stage_completed'])
+
     def test_packets_are_pinned_disjoint_scope_specific(self):
         r=json.loads((CONTAINER/'applied-receipt.json').read_text())
         manifest=dict(line.split('\t') for line in (CONTAINER/'model-packets.tsv').read_text().splitlines())
