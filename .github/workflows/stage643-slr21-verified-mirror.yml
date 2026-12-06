@@ -1,0 +1,31 @@
+name: Stage 6.4.3 original SLR21 exact mirror
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - '.github/workflows/stage643-slr21-verified-mirror.yml'
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [openslr.trmal.net, openslr.elda.org, openslr.magicdatatech.com]
+    steps:
+      - name: Fetch exact published source
+        env:
+          HOST: ${{ matrix.host }}
+        run: |
+          mkdir -p original
+          curl -fsSL --max-time 90 --retry 1 "https://$HOST/resources/21/es_wordlist.json.tgz" -o original/es_wordlist.json.tgz
+          echo "505c8211bdbe81d05604af7e9729b71a5e320111bafaaa5b9cd113b48713446d  original/es_wordlist.json.tgz" | sha256sum -c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage643-slr21-${{ matrix.host }}
+          path: original/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
