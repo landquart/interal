@@ -1,0 +1,49 @@
+name: Stage643 locked WaC and dlex lemma sources
+on:
+  push:
+    branches:
+      - audit/interal-643-recovery-export-20261206
+    paths:
+      - .github/workflows/stage643-recover-original-lemma-corpora.yml
+permissions:
+  contents: read
+jobs:
+  wac:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - file: fr.7z
+            lang: fr
+            sha: cf58927cf463ba2f8b67a0f2cf21996c0920e1ef9372e8cf592d3ae096aa1b48
+          - file: it.7z
+            lang: it
+            sha: 3a4e5e52a61898b340edf7d7e16ed46db60ec2ad2ecd288a274b2a43f67ec4bd
+    steps:
+      - run: |
+          curl --fail --location --retry 2 --max-time 120 'https://wacky.sslmit.unibo.it/lib/exe/fetch.php?media=frequency_lists:sorted.${{ matrix.lang }}.lemma.unigrams.7z' -o '${{ matrix.file }}'
+          echo '${{ matrix.sha }}  ${{ matrix.file }}' | sha256sum -c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage643-${{ matrix.file }}
+          path: ${{ matrix.file }}
+          retention-days: 1
+  dlex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e91d9feb0ea5ebfebb5e2e41047e6b679c34d559
+          sparse-checkout: associativvordes/retrieval-optimization/models-6.4.3/extract_stage643_dlex_lemma_member.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: |
+          python associativvordes/retrieval-optimization/models-6.4.3/extract_stage643_dlex_lemma_member.py --out lem.tsv
+          echo '62d06b766e3c7e890fd9d497fdc7b91608846bc86404f5c3eca8da4283d40fe2  lem.tsv' | sha256sum -c
+          gzip -n lem.tsv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage643-dlex-lemma
+          path: lem.tsv.gz
+          retention-days: 1
