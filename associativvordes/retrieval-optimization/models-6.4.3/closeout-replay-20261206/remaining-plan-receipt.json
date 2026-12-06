@@ -1,13 +1,23 @@
 {
   "admission_changes": 0,
-  "campaigns": 195,
+  "campaigns": 153,
   "counts": {
     "base_role_proven_model_gate_not_changed": 24,
-    "first_formation_archive_article_bridge": 246,
-    "first_formation_at_exact_source_locus": 154,
+    "first_formation_archive_article_bridge": 159,
+    "first_formation_at_exact_source_locus": 140,
     "protected_model_review": 37
   },
   "highest_priority_campaigns": [
+    {
+      "family": "et11:family:grad",
+      "known_article_cases": 5,
+      "language": "es",
+      "open_comparisons": 50,
+      "priority": 13.6,
+      "request_cost_estimate": 1,
+      "shared_loci": 1,
+      "unresolved": 5
+    },
     {
       "family": "et11:family:curr",
       "known_article_cases": 3,
@@ -19,14 +29,14 @@
       "unresolved": 3
     },
     {
-      "family": "et11:family:grad",
-      "known_article_cases": 5,
+      "family": "et11:family:regul",
+      "known_article_cases": 4,
       "language": "es",
-      "open_comparisons": 53,
-      "priority": 7.48,
-      "request_cost_estimate": 2,
+      "open_comparisons": 12,
+      "priority": 7.64,
+      "request_cost_estimate": 1,
       "shared_loci": 1,
-      "unresolved": 6
+      "unresolved": 4
     },
     {
       "family": "et11:family:pac",
@@ -97,21 +107,11 @@
       "request_cost_estimate": 3,
       "shared_loci": 0,
       "unresolved": 3
-    },
-    {
-      "family": "et11:family:vert",
-      "known_article_cases": 5,
-      "language": "es",
-      "open_comparisons": 51,
-      "priority": 3.83,
-      "request_cost_estimate": 4,
-      "shared_loci": 2,
-      "unresolved": 6
     }
   ],
-  "index_sha256": "1c3a8bb0c26eeedd3972ec48be8d72c42bb6ed7d93415c93fb993301f4b28e32",
-  "queue_rows": 461,
+  "index_sha256": "14167261db3956fce750197285b62f37648b78a70aa331cb327e4331d442c44f",
+  "queue_rows": 360,
   "shared_article_requests": 26,
   "stage_complete": false,
-  "work_sha256": "8506a1b58a80d89c43039aed6119d67b4911c1633dbe1ba1a02d4a092fa40f38"
+  "work_sha256": "bf85be4f1590bb201105ff65428105d41004b4f547e0b68a47f2c8ced3a72604"
 }

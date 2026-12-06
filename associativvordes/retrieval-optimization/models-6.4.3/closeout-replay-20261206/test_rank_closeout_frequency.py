@@ -32,6 +32,7 @@ class RankProofs(unittest.TestCase):
         good=next(x for x in doc['preferred'] if x['model'].endswith(':hereditare'))
         self.assertEqual(good['admitted_finite_winner'],'et11:lexeme:5304')
         self.assertIsNone(doc['alternative'][0]['admitted_finite_winner'])
+        self.assertEqual(doc['thll_verbal_route'],doc['alternative'])
         self.assertGreater(good['finite_F'][0],30.8)
         self.assertFalse(any(x['global_certified'] for x in rows(root/'model-audit.jsonl.gz')))
         for rr in rows(root/'model-audit.jsonl.gz'):

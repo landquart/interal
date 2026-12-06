@@ -230,13 +230,17 @@ def main():
         from heritage_adjudication import load,adjudicate,MODELS,SCOPE
         src=load(a.heritage_delta)
         compare={}
-        for name in MODELS:
-            scenario=next(x for x in adjudicate(src,name) if x['scope']==SCOPE)
+        for name in (*MODELS, 'thll_verbal_route'):
+            normalized = 'alternative' if name == 'thll_verbal_route' else name
+            scenario=next(x for x in adjudicate(src,normalized) if x['scope']==SCOPE)
+            if name == 'thll_verbal_route':
+                scenario.update(heritage_scenario=name,
+                    chain='heres/heredis → hereditas → hereditare → hériter → héritage')
             _,sc,_=compute(*args,scenario=scenario,protected_aliases=alias_docs,ordinary_aliases=ordinary_docs,model_aliases=model_docs)
             wanted=[x for x in sc if (x['family'],x['language'])==(scenario['family'],scenario['language'])]
             compare[name]=[{k:v for k,v in x.items() if k not in ('residual','outside_open','outside_bounded','prior_open')} for x in wanted]
         (a.out/'heritage-rank-scenarios.json').write_text(json.dumps(compare,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
-        receipt['heritage_scenarios']='representative and bounded P audit; unresolved P is not a robust equality'
+        receipt['heritage_scenarios']='two requested historical routes plus ThLL verbal route; unresolved A/P and global ranking remain uncertified'
     receipt['output_sha256']={x.name:digest(x) for x in sorted(a.out.iterdir())}
     (a.out/'receipt.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
     print(json.dumps(receipt,sort_keys=True,indent=2))
