@@ -1,0 +1,44 @@
+name: Stage 6.4.3 original subtitle corpus transport
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - '.github/workflows/stage643-original-lemma-transport.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [en, de, es, fr, it, ru]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch immutable public source
+        env:
+          LANG_CODE: ${{ matrix.lang }}
+        run: |
+          mkdir -p original
+          case "$LANG_CODE" in en|es|it) years="2016 2018";; *) years="2018";; esac
+          for year in $years; do
+            curl --fail --location --retry 3 "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/$year/$LANG_CODE/${LANG_CODE}_full.txt" -o "original/$year-$LANG_CODE.txt"
+          done
+          if [ "$LANG_CODE" != ru ]; then
+            python -m pip download --no-deps spacy-lookups-data==1.0.5 -d /tmp/lookup
+            python -c 'import glob,zipfile,os,pathlib; l=os.environ["LANG_CODE"]; z=zipfile.ZipFile(glob.glob("/tmp/lookup/*.whl")[0]); pathlib.Path("original",l+".lookup.gz").write_bytes(z.read("spacy_lookups_data/data/"+l+"_lemma_lookup.json.gz"))'
+          else
+            python -m pip download --no-deps pymorphy3==2.0.6 pymorphy3-dicts-ru==2.4.417150.4580142 dawg-python -d original
+          fi
+          sha256sum original/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage643-original-subtitle-${{ matrix.lang }}
+          path: original/
+          compression-level: 6
+          if-no-files-found: error
+          retention-days: 7
