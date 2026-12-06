@@ -6,6 +6,34 @@ from model_frequency_proof_gate import select
 
 CONTAINER=Path(__file__).parent/'closeout-replay-20261206'
 class VerifiedCloseoutCheckpoint(unittest.TestCase):
+    def test_grada_nautical_reuses_existing_model_without_altering_frequency(self):
+        from replay_stage643_after_frequency import LATE_WAVES
+        baseline, ((digest, packet),)=LATE_WAVES['grada']
+        previous=json.loads((CONTAINER/'es-manufactura-increment-receipt.json').read_text())
+        self.assertEqual(baseline,previous['replay_sha256']['index.sqlite'])
+        payload=(CONTAINER/packet).read_bytes()
+        self.assertEqual(hashlib.sha256(payload).hexdigest(),digest)
+        row,=map(json.loads,gzip.decompress(payload).splitlines())
+        self.assertEqual(row['proof']['exact_authorized_scope_locus'][-1],4)
+        self.assertEqual(row['lexeme'],row['parent_lexeme_id'])
+        self.assertNotEqual(row['sense'],row['parent_sense_id'])
+        self.assertFalse(row['membership_changed'] or row['frequency_transferred'] or row['protected'])
+        receipt=json.loads((CONTAINER/'exact-grada-nautical-dual-replay.json').read_text())
+        self.assertEqual(receipt['exact_scopes'],[row['scope']])
+        self.assertTrue(receipt['outputs_match_independently'])
+        self.assertEqual((receipt['new_models'],receipt['new_bindings']),(0,1))
+        self.assertEqual(receipt['rank_after']['open_comparisons'],520)
+        self.assertEqual(receipt['rank_after']['admitted_finite_winners'],995)
+        self.assertEqual(receipt['rank_after']['globally_certified'],0)
+        plan_root=CONTAINER/'source-search-planning'
+        scopes=json.loads(gzip.decompress((plan_root/'no-rework-campaigns-after-grada.json.gz').read_bytes()))
+        self.assertNotIn(row['scope'],{x['scope'] for x in scopes['active']})
+        self.assertEqual(scopes['distinct_unresolved_scopes'],100)
+        self.assertEqual(scopes['index_sha256'],receipt['replay_sha256']['index.sqlite'])
+        bounds=json.loads(gzip.decompress((plan_root/'archived-literal-spelling-caps-after-grada.json.gz').read_bytes()))
+        self.assertEqual(bounds['input_index_sha256'],scopes['index_sha256'])
+        self.assertEqual(bounds['visible_changes_before_after']['globally_certified'],[0,0])
+
     def test_exact_manufactura_and_no_repeat_current_queue(self):
         from replay_stage643_after_frequency import LATE_WAVES
         baseline, ((digest, packet),)=LATE_WAVES['manufactura']

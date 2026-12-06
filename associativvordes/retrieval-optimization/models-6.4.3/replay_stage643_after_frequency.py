@@ -25,6 +25,9 @@ LATE_WAVES = {
     'manufactura': ('1692b43667327c0aacf011162cb2e08be9dac79c1cef61fcea2d50a7003f1d30',
                     [('cc2f610434aed1031ca56622eff5410b7800ac86299cc87fc0b00d6bc29d8115',
                       'es-manufactura-exact-process-82.jsonl.gz')]),
+    'grada': ('f379bc9669f8bd66f708a814141109a5fbe947524577cbb75d6d03919997a995',
+              [('a4612c168c59948a2b4877c35d7ace9ab6511e1abc6e1d838f3b0c99863b38e0',
+                'es-grada-nautical-exact-slot4.jsonl.gz')]),
 }
 
 

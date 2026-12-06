@@ -30,6 +30,7 @@ def main(a):
         intake={i:json.loads(p) for i,p in db.execute('select id,payload from intake_identity')}
         special={i:(s,json.loads(p)) for i,s,p in db.execute('select scope,status,payload from owner_model_resolution')}
         bound={i:m for i,m in db.execute('select membership_id,model_id from binding')}
+        provenance=dict(db.execute('select scope,packet_sha256 from restored_binding_provenance'))
         lexical={i:(lo,hi,json.loads(p)) for i,lo,hi,p in db.execute('select id,F_lower,F_upper,payload from ipm_lexeme')}
     base_role={}
     role_pins={
@@ -50,7 +51,7 @@ def main(a):
             raise ValueError('base role packet lock mismatch')
         for d in jsonrows(role_packet):
             i=d['scope']; x=intake[i]
-            if i in base_role or i in bound or x['family']!=d['family'] or x['lexeme_id']!=d['lexeme'] or x['sense_id']!=d['sense']:
+            if i in base_role or x['family']!=d['family'] or x['lexeme_id']!=d['lexeme'] or x['sense_id']!=d['sense']:
                 raise ValueError('base role scope changed '+i)
             locus=d.get('exact_authorized_scope_locus',d.get('exact_locus'))
             if locus not in x['source_loci']:
@@ -59,6 +60,16 @@ def main(a):
                 raise ValueError('base role lexical lock changed '+i)
             if not d['preserves_membership'] or d['model_assignment'] is not None or d.get('documentary_role',d.get('diagnostic_role'))not in ('inherited_base_no_lexical_first_formative','lexical_reading_on_grammatical_plural_no_lexical_first_formative','ordinary_grammatical_participle_no_lexical_first_formative','idiomatic_enclitic_grammatical_object_no_lexical_first_formative','lexical_reading_on_substantivized_base_no_marked_formative','lexical_reading_on_grammatical_gender_no_lexical_first_formative','inherited_base_no_overt_lexical_first_formative','lexical_reading_with_grammatical_reflexive_no_lexical_first_formative','ordinary_grammatical_active_participle_no_lexical_first_formative'):
                 raise ValueError('base role overclaim '+i)
+            if i in bound:
+                # The older diagnostic was a provisional hold, not an owner decision.
+                # Supersede only that exact scope under the reviewed source packet pin.
+                if (role_packet.name, i, bound[i], provenance.get(i)) != (
+                    'es-four-final-base-role.jsonl.gz',
+                    's642:membership:62e81b19765c37213650f7e5b8c96e72227919e08dd903d13adb9fed92d94211',
+                    'stage643:model:grad:es:native-suffix:denominal_lexical_feminine:-a',
+                    'a4612c168c59948a2b4877c35d7ace9ab6511e1abc6e1d838f3b0c99863b38e0'):
+                    raise ValueError('base role scope changed '+i)
+                continue
             base_role[i]=d
     gated=set(receipt.get('reviewed_inherited_base_non_derivative_scopes',[]))
     archive_base=set()
