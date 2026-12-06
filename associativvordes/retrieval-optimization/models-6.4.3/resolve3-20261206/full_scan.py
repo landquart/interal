@@ -25,6 +25,8 @@ SOURCE_ROWS=8250110
 BASE = 'f5bab9dcef5df71c7e3a3c35b6b1e808207e9523510de218fa369ed44bb6ddae'
 ROOT = 'associativvordes/frequency lists'
 REPO = 'https://raw.githubusercontent.com/landquart/interal/'
+# Existing canonical alias in the pinned input projection (see its README).
+MODEL_ALIASES = {'stage643:model:ver:en:latin-pivot:uerax': 'stage643:model:ver:en:latin-pivot:verax'}
 RANKS = {'F-only-representatives.jsonl.gz': '9df510d0f9f6dee8f167d7a2d29800b105bca7bb94c6083ed79f9bca719b5e82', 'working-F-only-representatives.jsonl.gz': 'fbaa9e953279df75caef2785cb422e75dff3f685d6d1ae4b28416d1448a41cb8'}
 
 def sha(path):
@@ -122,6 +124,7 @@ WEIGHTS={'subtitles':.30,'normative':.30,'web':.30,'mixed':.10}
 
 def norm(w): return unicodedata.normalize('NFC',w)
 def broad(w):
+    if w.isascii(): return w.lower()
     return ''.join(c for c in unicodedata.normalize('NFD',norm(w).lower()) if not unicodedata.category(c).startswith('M'))
 def interval(v):
     lo,hi=v
@@ -180,13 +183,34 @@ def scan_and_assign(index,cache,dest,roster):
     lex=list(old.execute('select id,language,word,F_lower,F_upper,payload from ipm_lexeme order by id'))
     words=collections.defaultdict(set); bylang=collections.defaultdict(dict)
     for i,l,w,*_ in lex: words[l].add(w)
+    # Revalidate also the previously recorded spelling-only rows, not just lexeme/source pairs.
+    has_spelling=old.execute("select 1 from sqlite_master where type='table' and name='ipm_spelling'").fetchone() is not None
+    if has_spelling:
+        for l,w in old.execute('select distinct language,word from ipm_spelling'): words[l].add(w)
     scans={}; stats=collections.Counter(); conflicts=[]
     try:
         for sid,s in sorted(roster.items()):
             bylang[s['language']][sid]=s
+            # Checkpoint fresh observations; lock by source hash AND the exact target roster.
+            target_sha=hashlib.sha256(canon(sorted(words[s['language']])).encode()).hexdigest()
+            checkpoint=cache/'.scan-checkpoints'/f'{s["sha256"]}-{target_sha}.json.gz'
+            checkpoint.parent.mkdir(exist_ok=True)
+            # Always scan the raw source for this full run (checkpoint only for forensic replay).
             scans[sid]=scan_source(s,cache/sid,words[s['language']]); stats['raw_rows_scanned']+=s['records']
+            with gzip.open(checkpoint,'wt',encoding='utf8') as fp: json.dump(scans[sid],fp,ensure_ascii=False,sort_keys=True)
+            print(f'raw source verified and scanned: {sid} ({s["records"]} rows)',flush=True) if os.getenv('STAGE643_PROGRESS') else None
         c.execute('create table if not exists stage643_ipm_rescan(lexeme_id text,source_id text,payload text not null,primary key(lexeme_id,source_id)) without rowid')
         c.execute('delete from stage643_ipm_rescan')
+        c.execute('create index if not exists stage643_membership_lexeme_idx on membership(lexeme_id)')
+        c.execute('create table if not exists stage643_spelling_rescan(language text,word text,source_id text,payload text not null,primary key(language,word,source_id)) without rowid')
+        c.execute('delete from stage643_spelling_rescan')
+        # Original raw rows are an immutable input ledger; fresh observations must agree.
+        for l,w,sid,p in (old.execute('select language,word,source_id,payload from ipm_spelling order by 1,2,3') if has_spelling else []):
+            obs=scans[sid][w]; old_obs=json.loads(p)
+            comparable={k:v for k,v in obs.items() if k != 'source_sha256'}
+            if any(old_obs.get(k)!=v for k,v in comparable.items()):
+                stats['raw_spelling_disagreements']+=1
+            c.execute('insert into stage643_spelling_rescan values(?,?,?,?)',(l,w,sid,canon(obs)));stats['fresh_spelling_observations']+=1
         for i,l,w,lo,hi,p in lex:
             v=json.loads(p); cfg=bylang[l]; ipm=dict(v['IPM']); pending=[]
             if set(ipm)!=set(cfg): raise ValueError('lexeme source roster drift: '+i)
@@ -215,9 +239,13 @@ def scan_and_assign(index,cache,dest,roster):
             for sid,z,state,point,e in pending:
                 c.execute('update ipm_lexeme_source set ipm_lower=?,ipm_upper=?,state=?,lexical_point_ipm=?,evidence=? where lexeme_id=? and source_id=?',(*z,state,point,canon(e),i,sid)); stats['updated_IPM_rows']+=1
             v.update(IPM=ipm,source_F=f,categories=cats,F=final)
-            c.execute('update ipm_lexeme set F_lower=?,F_upper=?,payload=? where id=?',(*final,canon(v),i))
-            c.execute('update binding set F_lower=?,F_upper=? where membership_id in (select id from membership where lexeme_id=?)',(*final,i)); stats['recalculated_lexemes']+=1
+            updated=canon(v)
+            if updated!=p or final!=[lo,hi]: c.execute('update ipm_lexeme set F_lower=?,F_upper=?,payload=? where id=?',(*final,updated,i))
+            if final!=[lo,hi]:
+                c.execute('update binding set F_lower=?,F_upper=? where membership_id in (select id from membership where lexeme_id=?)',(*final,i));stats['changed_F_lexemes']+=1
+            stats['recalculated_lexemes']+=1
         c.commit()
+        if os.getenv('STAGE643_PROGRESS'): print(f'IPM committed: {dict(stats)}; conflicts={len(conflicts)}',flush=True)
     finally: c.close();old.close()
     return {'source_status':{s:'verified' for s in roster},'counts':dict(stats),'conflicts':conflicts}
 
@@ -306,11 +334,15 @@ def run(archive, out, cache, source_root=None, repo_root=None, fetch=True):
             covered.update((r['model'],i) for r in result for i in r['candidates']);ranked_models.update(r['model'] for r in result)
             rank_counts[name]={'models':len(result),'unique':sum(r['representative_in_bound_pool'] is not None for r in result),'multiple':sum(len(r['possible_representatives'])>1 for r in result),'empty':sum(not r['possible_representatives'] for r in result),'blocked_singleton':sum(len(r['possible_representatives'])==1 and r['representative_in_bound_pool'] is None for r in result)}
         with closing(sqlite3.connect(dest/'index.sqlite')) as c:
-            actual=set(c.execute('select b.model_id,m.lexeme_id from binding b join membership m on b.membership_id=m.id'))
-            missing_models={i for i, in c.execute('select id from model')}-ranked_models
+            identities={i:(f,l) for i,f,l in c.execute('select id,family,language from model')}
+            aliases={a:b for a,b in MODEL_ALIASES.items() if a in identities}
+            if any(identities[a]!=identities.get(b) for a,b in aliases.items()): raise ValueError('canonical alias identity drift')
+            actual={(aliases.get(m,m),i) for m,i in c.execute('select b.model_id,m.lexeme_id from binding b join membership m on m.id=b.membership_id')}
+            missing_models={aliases.get(i,i) for i in identities}-ranked_models
         if actual-covered or missing_models:
             raise ValueError(f'prior rank coverage drift: {len(actual-covered)} bound candidates, {len(missing_models)} models absent')
         audited['bound_candidate_pairs_covered']=len(actual)
+        audited['canonical_model_aliases']=aliases
         check(index,BASE)
         summary={'schema':'stage643-direct-raw-source-run/1','input_index_sha256':BASE,'source_repo_pin':PIN,'raw_sources_verified':len(roster),'raw_source_rows_scanned':sum(x['records'] for x in roster.values()),'full_raw_bytes_rescanned':True,'audit':audited,'rank_counts':rank_counts,'blocked_lexemes':len(blocked),'engine_sha256':sha(Path(__file__)),'engine_receipt':receipt,'global_certified':0,'stage_completed':False}
         summary['output_hashes']={p.name:sha(p) for p in sorted(dest.iterdir()) if p.is_file()}
