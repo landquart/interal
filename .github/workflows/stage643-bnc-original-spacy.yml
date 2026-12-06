@@ -1,0 +1,26 @@
+name: Stage 6.4.3 original BNC spaCy reconstruction
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - '.github/workflows/stage643-bnc-original-spacy.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch released models and published SLR21
+        run: |
+          mkdir -p original
+          curl -fsSL --retry 2 --max-time 120 'https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl' -o original/en_core_web_sm-3.8.0-py3-none-any.whl
+          sha256sum original/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage643-original-bnc-spacy
+          path: original/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
