@@ -97,6 +97,9 @@ FREQUENCY_WAVES = {
     '0ae1e30597f4c43e3936e7d892ead9b02f1ed178aacc9ea7a15eb7118f9a9d38':
         ('corpes-conversacion-source-lexical', [('f491b9929c927ff3c2a9c7531136a1c77c6865ab890791ba732c6dd82afb98c4',
                                                 'es-corpes-conversacion-exact-lexical-point.jsonl.gz')]),
+    'cfc4be36730782404ed657aaae2d8effc9391f2f2d045adddc7f1e782966c7e3':
+        ('fr-bulk-83-source-lexical', [('fed5bc0b6b25257a2f9d83f60662cbf670a92beb3f71cbe076b31fe18bccb277',
+                                        'fr-bulk-83-exact-lexical-points.jsonl.gz')]),
 }
 
 

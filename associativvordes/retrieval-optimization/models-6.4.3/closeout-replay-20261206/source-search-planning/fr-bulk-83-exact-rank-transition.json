@@ -1,0 +1,304 @@
+{
+  "affected_outside_models": 16,
+  "after_rank_audit_sha256": "463b2899e8a4a0a56e079cfd5683d2354cef14e09e84909f267060da9d51492a",
+  "baseline_index_sha256": "cfc4be36730782404ed657aaae2d8effc9391f2f2d045adddc7f1e782966c7e3",
+  "before_rank_audit_sha256": "98e8515c3257cf84af50e35ecca5cbffadb6983fd1b9198fbaa85391f49b263b",
+  "do_not_add_internal_and_outside_as_unique_lexemes": true,
+  "global_certified": [
+    0,
+    0
+  ],
+  "internal_open_comparisons": [
+    444,
+    442
+  ],
+  "new_admitted_finite_leaders": [
+    {
+      "language": "fr",
+      "lexeme": "et11:lexeme:9271",
+      "model": "stage643:model:port:fr:prefix:direction:ad"
+    },
+    {
+      "language": "fr",
+      "lexeme": "et11:lexeme:10997",
+      "model": "stage643:model:spec:fr:prefix:back:re"
+    }
+  ],
+  "new_index_sha256": "a67342064647089a10c76aacc055a491327d201f6ab4604e97fdb01fb2ee5ab7",
+  "schema": "stage643-exact-finite-rank-transition/1",
+  "strictly_bounded_observed_outside_rows": [
+    {
+      "key": "actualiser",
+      "language": "fr",
+      "lower_F": 46.331924085196476,
+      "model": "stage643:model:ag:fr:latin-pivot:actualis",
+      "upper_F": 18.666834269049133
+    },
+    {
+      "key": "actualiser\tverb",
+      "language": "fr",
+      "lower_F": 46.331924085196476,
+      "model": "stage643:model:ag:fr:latin-pivot:actualis",
+      "upper_F": 18.666834269049133
+    },
+    {
+      "key": "inactuel",
+      "language": "fr",
+      "lower_F": 46.331924085196476,
+      "model": "stage643:model:ag:fr:latin-pivot:actualis",
+      "upper_F": 1.133293376416982
+    },
+    {
+      "key": "difficilement\tadv",
+      "language": "fr",
+      "lower_F": 42.33097381590835,
+      "model": "stage643:model:fac:fr:latin-pivot:facilis",
+      "upper_F": 40.34914901719551
+    },
+    {
+      "key": "faciliteur\tnoun",
+      "language": "fr",
+      "lower_F": 42.33097381590835,
+      "model": "stage643:model:fac:fr:latin-pivot:facilis",
+      "upper_F": 33.47569067298746
+    },
+    {
+      "key": "fastoche",
+      "language": "fr",
+      "lower_F": 42.33097381590835,
+      "model": "stage643:model:fac:fr:latin-pivot:facilis",
+      "upper_F": 40.02672619747807
+    },
+    {
+      "key": "fastoche\tadj",
+      "language": "fr",
+      "lower_F": 42.33097381590835,
+      "model": "stage643:model:fac:fr:latin-pivot:facilis",
+      "upper_F": 40.02672619747807
+    },
+    {
+      "key": "objectiver\tverb",
+      "language": "fr",
+      "lower_F": 56.58650292487363,
+      "model": "stage643:model:jac:fr:prefix:toward:ob",
+      "upper_F": 5.346313655741469
+    },
+    {
+      "key": "objectivisme\tnoun",
+      "language": "fr",
+      "lower_F": 56.58650292487363,
+      "model": "stage643:model:jac:fr:prefix:toward:ob",
+      "upper_F": 34.16369639457531
+    },
+    {
+      "key": "délivrance\tnoun",
+      "language": "fr",
+      "lower_F": 40.3592847706865,
+      "model": "stage643:model:liber:fr:latin-pivot:libero",
+      "upper_F": 30.584619315005284
+    },
+    {
+      "key": "libératif\tadj",
+      "language": "fr",
+      "lower_F": 40.3592847706865,
+      "model": "stage643:model:liber:fr:latin-pivot:libero",
+      "upper_F": 33.33625293723363
+    },
+    {
+      "key": "indépendantisme\tnoun",
+      "language": "fr",
+      "lower_F": 41.58148847811462,
+      "model": "stage643:model:pend:fr:prefix:away:de",
+      "upper_F": 34.46192976921053
+    },
+    {
+      "key": "opposante\tnoun",
+      "language": "fr",
+      "lower_F": 47.094203624447175,
+      "model": "stage643:model:pon:fr:prefix:against:ob",
+      "upper_F": 42.59939424599886
+    },
+    {
+      "key": "supposable\tadj",
+      "language": "fr",
+      "lower_F": 42.42920240911252,
+      "model": "stage643:model:pon:fr:prefix:under:sub",
+      "upper_F": 33.72850500127722
+    },
+    {
+      "key": "supposition",
+      "language": "fr",
+      "lower_F": 42.42920240911252,
+      "model": "stage643:model:pon:fr:prefix:under:sub",
+      "upper_F": 27.007042096881495
+    },
+    {
+      "key": "directif\tadj",
+      "language": "fr",
+      "lower_F": 55.203201147315355,
+      "model": "stage643:model:reg:fr:prefix:di",
+      "upper_F": 12.644539959229306
+    },
+    {
+      "key": "directos\tadv",
+      "language": "fr",
+      "lower_F": 55.203201147315355,
+      "model": "stage643:model:reg:fr:prefix:di",
+      "upper_F": 35.63464786018973
+    },
+    {
+      "key": "dissemblable",
+      "language": "fr",
+      "lower_F": 46.098885731144804,
+      "model": "stage643:model:simil:fr:latin-pivot:similare",
+      "upper_F": 8.196907150854202
+    },
+    {
+      "key": "ressemblance",
+      "language": "fr",
+      "lower_F": 46.098885731144804,
+      "model": "stage643:model:simil:fr:latin-pivot:similare",
+      "upper_F": 35.97281579266749
+    },
+    {
+      "key": "semblablement",
+      "language": "fr",
+      "lower_F": 46.098885731144804,
+      "model": "stage643:model:simil:fr:latin-pivot:similare",
+      "upper_F": 4.350861943162631
+    },
+    {
+      "key": "irrespect",
+      "language": "fr",
+      "lower_F": 38.120029871342474,
+      "model": "stage643:model:spec:fr:prefix:back:re",
+      "upper_F": 6.487447633710826
+    },
+    {
+      "key": "respectable",
+      "language": "fr",
+      "lower_F": 38.120029871342474,
+      "model": "stage643:model:spec:fr:prefix:back:re",
+      "upper_F": 32.000459966705925
+    },
+    {
+      "key": "respectif",
+      "language": "fr",
+      "lower_F": 38.120029871342474,
+      "model": "stage643:model:spec:fr:prefix:back:re",
+      "upper_F": 36.27622786871278
+    },
+    {
+      "key": "respectueux",
+      "language": "fr",
+      "lower_F": 38.120029871342474,
+      "model": "stage643:model:spec:fr:prefix:back:re",
+      "upper_F": 35.18079274575422
+    },
+    {
+      "key": "distribuable\tadj",
+      "language": "fr",
+      "lower_F": 36.719009791612294,
+      "model": "stage643:model:tribu:fr:prefix:apart:dis",
+      "upper_F": 33.91568532741212
+    },
+    {
+      "key": "distributisme\tnoun",
+      "language": "fr",
+      "lower_F": 36.719009791612294,
+      "model": "stage643:model:tribu:fr:prefix:apart:dis",
+      "upper_F": 33.543361588765656
+    },
+    {
+      "key": "attribuable\tadj",
+      "language": "fr",
+      "lower_F": 42.37224651759974,
+      "model": "stage643:model:tribu:fr:prefix:direction:ad",
+      "upper_F": 38.63843310987467
+    },
+    {
+      "key": "attributaire",
+      "language": "fr",
+      "lower_F": 42.37224651759974,
+      "model": "stage643:model:tribu:fr:prefix:direction:ad",
+      "upper_F": 37.413130867972534
+    },
+    {
+      "key": "contribuable",
+      "language": "fr",
+      "lower_F": 40.416612701861,
+      "model": "stage643:model:tribu:fr:prefix:together:con",
+      "upper_F": 23.32851809627018
+    },
+    {
+      "key": "universaliser\tverb",
+      "language": "fr",
+      "lower_F": 40.46231956204545,
+      "model": "stage643:model:vert:fr:latin-pivot:universus",
+      "upper_F": 1.262101966993185
+    },
+    {
+      "key": "universalisme\tnoun",
+      "language": "fr",
+      "lower_F": 40.46231956204545,
+      "model": "stage643:model:vert:fr:latin-pivot:universus",
+      "upper_F": 38.048596856646526
+    },
+    {
+      "key": "universaliste\tadj",
+      "language": "fr",
+      "lower_F": 40.46231956204545,
+      "model": "stage643:model:vert:fr:latin-pivot:universus",
+      "upper_F": 36.95839126315556
+    },
+    {
+      "key": "universaliste\tnoun",
+      "language": "fr",
+      "lower_F": 40.46231956204545,
+      "model": "stage643:model:vert:fr:latin-pivot:universus",
+      "upper_F": 36.95839126315556
+    },
+    {
+      "key": "inversable\tadj",
+      "language": "fr",
+      "lower_F": 36.62736498677354,
+      "model": "stage643:model:vert:fr:prefix:direction:in",
+      "upper_F": 33.40632753606296
+    },
+    {
+      "key": "renversable\tadj",
+      "language": "fr",
+      "lower_F": 36.62736498677354,
+      "model": "stage643:model:vert:fr:prefix:direction:in",
+      "upper_F": 33.47264359878067
+    },
+    {
+      "key": "renversement\tnoun",
+      "language": "fr",
+      "lower_F": 36.62736498677354,
+      "model": "stage643:model:vert:fr:prefix:direction:in",
+      "upper_F": 20.04403406291205
+    },
+    {
+      "key": "renverseur\tnoun",
+      "language": "fr",
+      "lower_F": 36.62736498677354,
+      "model": "stage643:model:vert:fr:prefix:direction:in",
+      "upper_F": 33.72850500127722
+    },
+    {
+      "key": "survivance",
+      "language": "fr",
+      "lower_F": 37.63333706748398,
+      "model": "stage643:model:viv:fr:prefix:above:super",
+      "upper_F": 9.978502625550112
+    },
+    {
+      "key": "survivance\tnoun",
+      "language": "fr",
+      "lower_F": 37.63333706748398,
+      "model": "stage643:model:viv:fr:prefix:above:super",
+      "upper_F": 9.978502625550112
+    }
+  ]
+}
