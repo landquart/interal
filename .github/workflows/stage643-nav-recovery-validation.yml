@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - name: Install research test dependency
+        run: python -m pip install lxml==6.1.1
       - name: Verify NAV packet and research regression suite
         working-directory: associativvordes/retrieval-optimization/models-6.4.3
         run: |
