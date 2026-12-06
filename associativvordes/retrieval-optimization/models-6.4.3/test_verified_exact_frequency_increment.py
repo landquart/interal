@@ -184,6 +184,27 @@ class ExactFrequencyIncrement(unittest.TestCase):
         self.assertEqual(receipt['rank_before']['open_comparisons'] - receipt['rank_after']['open_comparisons'], 2)
         self.assertEqual(receipt['rank_before']['admitted_finite_winners'], receipt['rank_after']['admitted_finite_winners'])
 
+    def test_late_german_lexical_points_use_the_pinned_whole_lemma_evidence(self):
+        from replay_stage643_reviewed_late_cycle import FREQUENCY_WAVES
+        (previous, (_, ((digest, name),))), = [
+            row for row in FREQUENCY_WAVES.items()
+            if row[1][0] == 'dlex-late-21-source-lexical']
+        proof = (PACK / name).read_bytes()
+        self.assertEqual(hashlib.sha256(proof).hexdigest(), digest)
+        rows = list(map(json.loads, gzip.decompress(proof).splitlines()))
+        first = list(map(json.loads, gzip.decompress((PACK / 'de-dlex-eight-exact-lexical-points.jsonl.gz').read_bytes()).splitlines()))
+        self.assertEqual(len(rows), len({r['lexeme'] for r in rows}))
+        self.assertEqual(len(rows), 21)
+        self.assertFalse({r['lexeme'] for r in rows} & {r['lexeme'] for r in first})
+        self.assertTrue(all(not r['sense_IPM_certified'] and not r['token_POS_certified'] and not r['fresh_exact_lemma_member_verified'] for r in rows))
+        receipt = json.loads((PACK / 'exact-dlex-late-21-frequency-dual-replay.json').read_text())
+        previous_receipt = json.loads((PACK / 'exact-es-reglaje-graphic-dual-replay.json').read_text())
+        self.assertEqual(previous_receipt['replay_sha256']['index.sqlite'], previous)
+        self.assertTrue(receipt['same_independent_outputs'])
+        self.assertEqual(receipt['new_source_points'], 21)
+        self.assertEqual(receipt['rank_before'], previous_receipt['rank_after'])
+        self.assertEqual(receipt['rank_before'], receipt['rank_after'])
+
     def test_exact_french_points_and_admitted_winners(self):
         from replay_stage643_reviewed_late_cycle import FREQUENCY_WAVES
         (baseline, (_, ((digest,name),))), = [row for row in FREQUENCY_WAVES.items() if row[1][0]=='fr-four-source-lexical']

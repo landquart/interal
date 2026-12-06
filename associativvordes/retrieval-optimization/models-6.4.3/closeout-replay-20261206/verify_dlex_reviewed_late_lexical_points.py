@@ -12,7 +12,8 @@ from apply_dlexdb_ipm import RAW_SHA, SOURCE, rows
 def run(index, native, global_de, packet):
     sources=Path(__file__).resolve().parent
     records=list(rows(packet))
-    require(len(records)==len({r['lexeme'] for r in records})==8,'wrong dLex scope count')
+    count={'dfd75cc73d299ec3d445f7625aa0517272ce1f4cb2a6fac06578c243287ddcf7':21}.get(sha(packet),8)
+    require(len(records)==len({r['lexeme'] for r in records})==count,'wrong dLex scope count')
     ledger=b''.join(f.read_bytes() for f in sorted(sources.glob('dlexdb-v2-final-39-lexical-ledger.json.gz.part-*')))
     expected='4a89359e6bd20a69dd9c5096f2011f83a700285317045734c70a65a289031503'
     require(hashlib.sha256(ledger).hexdigest()==expected,'retained lemma source mismatch')
@@ -68,7 +69,7 @@ def run(index, native, global_de, packet):
                         not v.get('etymology_number') and slots==q['slot_glosses'],'exact lexical head or sense layout drift')
                 seen.add(i)
         require(set(d)==seen and all(len(variants[w])==1 for w in words),'missing or multiple German lexical heads')
-    print(json.dumps({'exact_german_lexical_points_checked':len(records),'frozen_lexical_heads_reopened':16,
+    print(json.dumps({'exact_german_lexical_points_checked':len(records),'frozen_lexical_heads_reopened':2*count,
                      'prior_locked_lemma_ledger_sha256':expected,'fresh_original_raw_reopened':False,
                      'no_token_or_sense_frequency_claim':True},sort_keys=True))
 
