@@ -64,6 +64,18 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
         self.assertEqual(r['delta_sha256'],h)
         self.assertEqual(r['membership_changes'],0)
         self.assertEqual(r['model_binding_changes'],0)
+    def test_italian_frequency_locks_exclusive_lexical_points(self):
+        raw=(CONTAINER/'stage643-itwac-exact.jsonl.gz').read_bytes()
+        h=hashlib.sha256(raw).hexdigest()
+        self.assertEqual(h,'96d2517e3210afc4b8fa55b37a87fa50e4065a7d8158c7ca69564b120f4253da')
+        rows=[json.loads(line) for line in gzip.decompress(raw).splitlines()]
+        self.assertEqual(len({(r['lexeme'],r['source']) for r in rows}),8)
+        self.assertTrue(all(not r['sense_IPM_certified'] and r['language']=='it' for r in rows))
+        r=json.loads((CONTAINER/'it-frequency-applied-receipt.json').read_text())
+        self.assertEqual(r['delta_sha256'],h)
+        self.assertEqual(sum(r[k] for k in ('membership_changes','model_binding_changes','protected_changes')),0)
+        final=json.loads((CONTAINER/'rank-receipt.json').read_text())
+        self.assertEqual(final['inputs']['index'],r['output_sha256'])
     def test_equal_frequency_does_not_close_competition(self):
         def row(i,lo,hi,t):
             return dict(scope=i,lexeme=i,model='m',F=[lo,hi],confirmed_membership=True,

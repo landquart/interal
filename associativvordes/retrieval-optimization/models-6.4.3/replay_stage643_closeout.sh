@@ -32,13 +32,16 @@ python "$root/apply_stage643_verified_increment.py" --index "$stamp/base/index.s
  --batch ce044af9690a1d8b1caeb1a6b238dc19409ba7202fa4cc9feb72a394a4e043e8 "$pack/es-restored.jsonl.gz" \
  --batch b65a4927fd6673fb6465901bee1d1457bf5533ed195bb80d9684ca50b4831d89 "$pack/it-restored.jsonl.gz" \
  --batch c33bc75ecf5af537b3c371a5f18499f61cc2c0387ca7bba84753cfa3a0a9b841 "$pack/sentido-restored-delta.jsonl.gz" \
- --batch 40b1a81856596db0b9814e3ab6094ac43b771d7968095624ac2bef374db87c13 "$pack/direct-minor-next4-delta.jsonl.gz"
+ --batch 40b1a81856596db0b9814e3ab6094ac43b771d7968095624ac2bef374db87c13 "$pack/direct-minor-next4-delta.jsonl.gz" \
+ --batch 890c396bbe30e2cb6a41f26500206d50910af0b38785668efe4a44bea0b728a9 "$pack/pane-restored-delta.jsonl.gz" \
+ --batch 839d4bfbc8d195076536c10fb9069ad5963c510377bcd0a43008667eb6af5842 "$pack/prefix-restored-delta.jsonl.gz"
 python "$pack/prepare_rank_closeout_queue.py" --index "$stamp/applied/index.sqlite" --frequency "$freq" --out "$stamp/remaining.jsonl.gz"
 python "$pack/bind_hered_lexique.py" --index "$stamp/applied/index.sqlite" --base "$owner" --raw "$lexique" --wiki "$lexik" --out "$stamp/with-hered.sqlite"
 cat "$pack"/fr-ipm-exact.jsonl.gz.part-* > "$stamp/fr-ipm-exact.jsonl.gz"
 python "$pack/stage643_fr_lexical_ipm.py" apply --index "$stamp/with-hered.sqlite" --delta "$stamp/fr-ipm-exact.jsonl.gz" --delta-sha b9e97a735912503a4edb4e184108a635f1d85fc63150dff91d3535d91ea65684 --out "$stamp/with-fr.sqlite"
 cat "$pack"/es-ipm-exact.jsonl.gz.part-* > "$stamp/es-ipm-exact.jsonl.gz"
-python "$pack/apply_es_corpus_ipm.py" --index "$stamp/with-fr.sqlite" --delta "$stamp/es-ipm-exact.jsonl.gz" --delta-sha 4d88e1037bccd9d0e88dfeca6fd3b5f46cab91ddd980beecd794e5a29eb3fcb4 --out "$stamp/index.sqlite"
+python "$pack/apply_es_corpus_ipm.py" --index "$stamp/with-fr.sqlite" --delta "$stamp/es-ipm-exact.jsonl.gz" --delta-sha 4d88e1037bccd9d0e88dfeca6fd3b5f46cab91ddd980beecd794e5a29eb3fcb4 --out "$stamp/with-es.sqlite"
+python "$pack/apply_itwac_ipm.py" --index "$stamp/with-es.sqlite" --delta "$pack/stage643-itwac-exact.jsonl.gz" --delta-sha 96d2517e3210afc4b8fa55b37a87fa50e4065a7d8158c7ca69564b120f4253da --out "$stamp/index.sqlite"
 python "$pack/rank_closeout_frequency.py" --index "$stamp/index.sqlite" --queue "$stamp/remaining.jsonl.gz" --frequency "$freq" \
  --outside "$root/cross-source-model-frontier-ranking.jsonl.gz" --heritage-delta "$root/owner-model-review.jsonl.gz" \
  --protected-aliases "$pack/protected-aliases-1.json" --ordinary-aliases "$pack/exact-owner-archive-aliases.jsonl.gz" --model-aliases "$pack/reviewed-latin-model-aliases-1.json" --out "$stamp/rank"
