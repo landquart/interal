@@ -496,6 +496,18 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
             plain=list(map(json.loads,gzip.decompress((CONTAINER/'fr-191-fifteen-exact-points.jsonl.gz').read_bytes()).splitlines()))
             self.assertEqual(len({(v['source'],v['lexeme']) for v in x+plain}),22)
             self.assertTrue(all(not v['sense_IPM_certified'] for v in x))
+        if 'itwac-replay195-math-contextual-floors.jsonl.gz' in runner:
+            step=json.loads((CONTAINER/'itwac-8-context-floors-applied-receipt.json').read_text())
+            self.assertEqual(step['input_sha256'],last)
+            last=step['output_sha256']
+            raw=(CONTAINER/'itwac-replay195-math-contextual-floors.jsonl.gz').read_bytes()
+            self.assertEqual(hashlib.sha256(raw).hexdigest(),step['delta_sha256'])
+            self.assertEqual(step['counts'],{'lexemes':8,'raised_F':8,'new_positive_F':8,'membership_changes':0,'model_binding_changes':0,'protected_changes':0,'IPM_points':0})
+            x=list(map(json.loads,gzip.decompress(raw).splitlines()))
+            self.assertTrue(all(not v['sense_IPM_certified'] and not v['lexical_IPM_point_certified'] for v in x))
+            plan=(CONTAINER/'source-search-planning/itwac-minimum-context-action-plan-195.json.gz').read_bytes()
+            self.assertEqual({v['rank_plan_sha256'] for v in x},{hashlib.sha256(plan).hexdigest()})
+            self.assertEqual({v['lemma'] for v in x},{'esclamare','contesto','desolato','salamoia','nutriente','alterco','insegna','secante'})
         if 'frequency-batch-ledger-20261206.json' in runner:
             ledger=json.loads((CONTAINER/'frequency-batch-ledger-applied-receipt.json').read_text())
             manifest=(CONTAINER/'frequency-batch-ledger-20261206.json').read_bytes()

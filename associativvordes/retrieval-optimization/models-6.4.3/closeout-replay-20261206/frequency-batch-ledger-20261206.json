@@ -96,6 +96,13 @@
       "delta": "fr-n52-pos-subtotals-all-191.jsonl.gz",
       "delta_sha256": "013f806ea53c47b1733486a7f17c5a1b1ae622a3be2290bf41c0548492e4c8db",
       "kind": "single",
+      "output": "with-fr-pos-7.sqlite"
+    },
+    {
+      "applier": "apply_replay195_contextual_floors.py",
+      "delta": "itwac-replay195-math-contextual-floors.jsonl.gz",
+      "delta_sha256": "b6b5db1a8f8dfa109b58b6e460b6f9b91ab70540393c8ade2c3f9f89f867b010",
+      "kind": "single",
       "output": "index.sqlite"
     }
   ],

@@ -15,7 +15,7 @@ COMMANDS = {
     'apply_replay175_contextual_floors.py': (), 'apply_replay182_contextual_floors.py': (),
     'apply_replay183_contextual_floors.py': (), 'apply_replay189_contextual_floors.py': (),
     'apply_bnc_round_before_lookup_five.py': (), 'apply_bnc_exact_sole_literal_two.py': (),
-    'apply_sharoff_ru_ipm.py': (), 'apply_replay191_contextual_floors.py': (), 'apply_verified_fr_pos_subtotals.py': (),
+    'apply_sharoff_ru_ipm.py': (), 'apply_replay191_contextual_floors.py': (), 'apply_replay195_contextual_floors.py': (), 'apply_verified_fr_pos_subtotals.py': (),
 }
 HEX=re.compile(r'[a-f0-9]{64}')
 NAME=re.compile(r'[0-9a-z_-]+(?:\.[0-9a-z_-]+)*')
