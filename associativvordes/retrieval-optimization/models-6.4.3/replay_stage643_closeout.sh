@@ -21,7 +21,8 @@ python "$root/apply_stage643_verified_increment.py" --index "$stamp/base/index.s
  --batch 814366d18c081ca130e96f58043c054f822dada358bc64ee18278ce58a3fb2bf "$pack/italian-exact-recipient-model-delta.jsonl.gz" \
  --batch 29a12fc4b7e581ad92e971e308c5fe7ed5c9c73c142e4dd8c0b2311bcbfa7bb6 "$pack/direct-base-reviewed.jsonl.gz" \
  --batch f8ee1a3ca2c25654d132dc430ffb783d49882d1b8421a18e135e0eb611f45489 "$pack/exact-graph-parent-model-delta.jsonl.gz" \
- --batch 4c63f4a07365d2a9118b29dbca943fff787ae2af5888f277464513365b009a6d "$pack/exact-graph-parent2-model-delta.jsonl.gz"
+ --batch 4c63f4a07365d2a9118b29dbca943fff787ae2af5888f277464513365b009a6d "$pack/exact-graph-parent2-model-delta.jsonl.gz" \
+ --batch 8026e2b65260404db1ec1c445e7e93bb57f1891943d86c100606825e03537ac7 "$pack/exact-es-native-article-model-delta.jsonl.gz"
 python "$pack/prepare_rank_closeout_queue.py" --index "$stamp/applied/index.sqlite" --frequency "$freq" --out "$stamp/remaining.jsonl.gz"
 python "$pack/bind_hered_lexique.py" --index "$stamp/applied/index.sqlite" --base "$owner" --raw "$lexique" --wiki "$lexik" --out "$stamp/index.sqlite"
 python "$pack/rank_closeout_frequency.py" --index "$stamp/index.sqlite" --queue "$stamp/remaining.jsonl.gz" --frequency "$freq" \
