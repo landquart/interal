@@ -1,0 +1,38 @@
+name: Stage 6.4.3 recover remaining original corpora
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - '.github/workflows/stage643-original-remaining-corpus-transport.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        corpus: [bnc, corpes, ukwac, dewac]
+    steps:
+      - name: Fetch historically recorded public corpus
+        env:
+          CORPUS: ${{ matrix.corpus }}
+        run: |
+          mkdir -p original
+          case "$CORPUS" in
+            bnc) url="https://raw.githubusercontent.com/ssharoff/robust/0c167487798b804c9128f4bf35558ea8fc1772df/bnc-clean2.num"; file=bnc-clean2.num;;
+            corpes) url="https://www.rae.es/corpes/assets/rae/files/corpes/diccionario_frecuencias_corpes_alfa.tsv"; file=diccionario_frecuencias_corpes_alfa.tsv;;
+            ukwac) url="https://wacky.sslmit.unibo.it/lib/exe/fetch.php?media=frequency_lists:sorted.uk.lemma.unigrams.7z"; file=uk.7z;;
+            dewac) url="https://wacky.sslmit.unibo.it/lib/exe/fetch.php?media=frequency_lists:sorted.de.lemma.unigrams.7z"; file=de.7z;;
+          esac
+          curl --fail --location --retry 2 "$url" -o "original/$file"
+          sha256sum original/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage643-original-${{ matrix.corpus }}
+          path: original/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
