@@ -46,6 +46,9 @@ FREQUENCY_WAVES = {
     'a6f3924aed4eb4eea3d4823400656f2e88e0a3aa0b05530ba3227bc41fbcc3bb':
         ('dlex-eight-source-lexical', [('13d320cdfcb683f674edb3cd23d0d78529921b866be1c548a3c826cfa9166e44',
                                        'de-dlex-eight-exact-lexical-points.jsonl.gz')]),
+    '4c64a5d807a75d3ca6f3cdcc50ff7879d68d4259fc89c85dd63623ce4ac39f48':
+        ('itwac-degnamente-contextual', [('9213eaa2ac330cd32591ddedd3fea30b8a5322e8ea026e07b48c6425b6a5b2dd',
+                                        'it-degnamente-exact-contextual-floor.jsonl.gz')]),
 }
 
 
@@ -71,7 +74,7 @@ def write_json(path, data):
     os.replace(fd.name,path)
 
 
-def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_originals=None,es_native=None,es_global=None,ru_originals=None,ru_wiki=None,de_native=None,de_global=None):
+def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_originals=None,es_native=None,es_global=None,ru_originals=None,ru_wiki=None,de_native=None,de_global=None,it_originals=None):
     checkpoints.mkdir(parents=True,exist_ok=True)
     by_input = {base:(name,packets) for name,(base,packets) in LATE_WAVES.items()}
     require(len(by_input)==len(LATE_WAVES), 'ambiguous reviewed waves for input')
@@ -83,7 +86,7 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
             return {'owner':sha(owner),'frequency':sha(frequency)} | {
                 name:sha(path) for name,path in [('books',books),('wiki',wiki),('es_native',es_native),('es_global',es_global),('ru_wiki',ru_wiki),('de_native',de_native),('de_global',de_global)] if path} | (
                     {name:sha(bnc_originals/name) for name in ('bnc-clean2.num','bnc-doc.num.xz','en_lookup.gz','edition.zip')}
-                    if bnc_originals else {}) | ({name:sha(ru_originals/name) for name in ('rnc.tsv.xz','ruwac.tsv.xz','analyzer/pymorphy3_dicts_ru/data/words.dawg')} if ru_originals else {})
+                    if bnc_originals else {}) | ({name:sha(ru_originals/name) for name in ('rnc.tsv.xz','ruwac.tsv.xz','analyzer/pymorphy3_dicts_ru/data/words.dawg')} if ru_originals else {}) | ({name:sha(it_originals/name) for name in ('unigram.7z','probes.json','corpus.json')} if it_originals else {})
         pins = inputs()
         start = twin_hashes(left,right)['index.sqlite']
         current = start
@@ -97,6 +100,10 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
             corpes=name=='corpes-eight-source-lexical'
             sharoff=name=='sharoff-five-source-lexical'
             dlex=name=='dlex-eight-source-lexical'
+            itwac=name=='itwac-degnamente-contextual'
+            if itwac and not it_originals:
+                blocked={'wave':name,'reason':'exact original itWaC archive and decoded concordance proof required'}
+                break
             if dlex and not (de_native and de_global):
                 blocked={'wave':name,'reason':'exact German dictionary carrier paths required'}
                 break
@@ -109,7 +116,7 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
             if bnc and not bnc_originals:
                 blocked={'wave':name,'reason':'exact BNC original files required'}
                 break
-            if lexical and not bnc and not corpes and not sharoff and not dlex and not (books and wiki):
+            if lexical and not bnc and not corpes and not sharoff and not dlex and not itwac and not (books and wiki):
                 blocked={'wave':name,'reason':'exact original Lexique and Lexik paths required'}
                 break
             (source_sha, source_name),=packets
@@ -135,6 +142,10 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
                             args=['bash',str(ROOT/'replay_stage643_exact_bnc_floor_increment.sh'),
                                   str(left if label=='first' else right),str(owner),str(frequency),
                                   str(bnc_originals),str(source),source_sha,str(wrapper/label)]
+                        elif itwac:
+                            args=['bash',str(ROOT/'replay_stage643_exact_itwac_floor_increment.sh'),
+                                  str(left if label=='first' else right),str(owner),str(frequency),
+                                  str(it_originals),str(source),source_sha,str(wrapper/label)]
                         elif dlex:
                             args=['bash',str(ROOT/'replay_stage643_exact_dlex_frequency_increment.sh'),
                                   str(left if label=='first' else right),str(owner),str(frequency),
@@ -178,6 +189,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('left','right','owner','frequency','checkpoints'):
         p.add_argument('--'+name,required=True,type=lambda s:Path(s).resolve())
-    for name in ('books','wiki','bnc-originals','es-native','es-global','ru-originals','ru-wiki','de-native','de-global'):
+    for name in ('books','wiki','bnc-originals','es-native','es-global','ru-originals','ru-wiki','de-native','de-global','it-originals'):
         p.add_argument('--'+name,type=lambda s:Path(s).resolve())
     print(json.dumps(run(**vars(p.parse_args())),sort_keys=True))

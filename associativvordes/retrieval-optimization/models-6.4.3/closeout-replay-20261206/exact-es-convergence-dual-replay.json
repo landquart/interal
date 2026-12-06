@@ -1,0 +1,52 @@
+{
+  "bindings": 8145,
+  "exact_scopes": [
+    "et11:membership:10866",
+    "s642:membership:6647edfd31c3758a42aa3f4b587b54334ecee7897f0ccb9b4a41adc3cff6af58"
+  ],
+  "heritage_scenarios_unchanged": true,
+  "immutable_tables_verified": [
+    "meta",
+    "residual",
+    "owner_model_resolution",
+    "intake_identity",
+    "archive_group",
+    "ipm_source",
+    "ipm_spelling",
+    "ipm_lexeme",
+    "ipm_lexeme_source",
+    "ipm_replay_meta"
+  ],
+  "input_index_sha256": "bf9a18183ec2007ab36f53b7ff7a68ccf631ed27440829340f719939aab872e8",
+  "new_bindings": 2,
+  "new_models": 0,
+  "outputs_match_independently": true,
+  "packet_sha256": "f46cdb529e6b90221277ec14a56b5febdb4fa7a9c99c171c9728f768b32186ba",
+  "rank_after": {
+    "admitted_finite_winners": 1080,
+    "captured_finite_winners": 179,
+    "globally_certified": 0,
+    "open_comparisons": 490
+  },
+  "rank_before": {
+    "admitted_finite_winners": 1077,
+    "captured_finite_winners": 178,
+    "globally_certified": 0,
+    "open_comparisons": 500
+  },
+  "replay_sha256": {
+    "index.sqlite": "82f19ad19317c2994993d54e066cb66fcbf6352cac6514e3e16126996186849b",
+    "plan/plan.json": "7f48a133f62c6779ed5d9c2fd1106d14d0a43b312eef02eee337249f1206ccd9",
+    "plan/work.jsonl.gz": "9fcb2702dba3f98be8dc43245d36eaae5163e009903225d46f2ead585a870513",
+    "rank/heritage-rank-scenarios.json": "c4423fb2e66fd2b59437d300ffdbfff3474f2a1d96854cef2ccec23190741468",
+    "rank/model-audit.jsonl.gz": "0c228ad8ed6c5a6a113ee14aca0d94901cb766b86b70b0ee587f3ff69c5b875e",
+    "rank/pending-ranking-impact.jsonl.gz": "0265d4347ab331129eaee69418c4b111de5e003a0adc1d5ddc50dee11a61060e",
+    "rank/receipt.json": "16733bebe4ce5a0de34d87b507e72e62289a927014044b290206394a3e0fb7f7",
+    "receipt.json": "a6cac4265a5560e8af0803dc78d046b518291f8c15a6b33d8fb196c77970c2ae",
+    "remaining.jsonl.gz": "dfbde7df0dc41935c0def97c275a483bd0bb4851b5e598aa8561ec1c6a1bd3fa"
+  },
+  "residual_archive_after": 168,
+  "residual_archive_before": 170,
+  "schema": "stage643-post-frequency-survey/1",
+  "stage_completed": false
+}

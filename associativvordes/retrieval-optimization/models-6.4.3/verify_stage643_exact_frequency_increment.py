@@ -72,6 +72,8 @@ def locked_originals(books, wiki, packet):
 def verify(baseline,left,right,packet):
     contextual=packet.name.endswith('.json.gz')
     points=json.loads(gzip.decompress(packet.read_bytes()))['rows'] if contextual else rows(packet)
+    italian=any('proposed_IPM_interval' in r for r in points)
+    contextual=contextual or italian
     lexical={(r['lexeme'],r['source']):r for r in points}
     require(points and len(points)==len(lexical),'duplicate frequency point')
     digests={k:sha(left/k) for k in FILES}
@@ -100,8 +102,9 @@ def verify(baseline,left,right,packet):
             expected_state='verified_exact_contextual_lexical_floor' if contextual else 'verified_point'
             evidence=json.loads(n[3])['proofs']
             matches=(any(p.get('full_packet_sha256')==sha(packet) and p.get('strict_lower_bound_typed_count')==r['strict_lower_bound_typed_count'] and p.get('IPM')==r['IPM'] for p in evidence)
-                     if contextual else r in evidence)
-            require(not r['sense_IPM_certified'] and n[:2]==tuple(r['IPM']) and n[2]==expected_state and matches,
+                     if contextual and not italian else r in evidence)
+            ipm=r['proposed_IPM_interval'] if italian else r['IPM']
+            require(not r['sense_IPM_certified'] and n[:2]==tuple(ipm) and n[2]==expected_state and matches,
                     'source observation not represented exactly')
             require(o[2]!='verified_point' and (o[0] is None or o[0]<=n[0]) and (o[1] is None or n[1]<=o[1]),'verified prior point or interval changed')
         ids={r['lexeme'] for r in points}

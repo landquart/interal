@@ -33,3 +33,7 @@ For reviewed dlexDB German whole-lemma scores, provide `--de-native` and
 `--de-global`. Original source counts are reopened from the retained,
 checksum-pinned lemma ledger; dictionary rows are verified from both original
 frozen carriers. No new raw dlexDB acquisition or token-POS observation is claimed.
+For reviewed itWaC contextual floors, pass `--it-originals` holding the pinned
+unigram archive, corpus metadata and decoded official query capture. The
+absolute checked wordform subtotal is a lower bound, never a point, and the
+approved aggregate upper bound is preserved.

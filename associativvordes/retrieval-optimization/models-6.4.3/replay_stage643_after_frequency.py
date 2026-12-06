@@ -34,6 +34,12 @@ LATE_WAVES = {
     'fondeo': ('cacf4a39c3a6e7b08c042187a0ed3ff65c012a24d7b85858d1c4a6c36119f102',
                [('42a134d1c6a8acb9e5e041845762d71a461b0c9d6376103172932603352db21b',
                  'es-fondeo-anchor-exact-slot0.jsonl.gz')]),
+    'refineria': ('f875a4831f4a74ab65a0deb1759ad58cc0a4c135d4a71f550639f1ee6dee599e',
+                  [('dc63b0a2c6f0340b22c53bd8629fd70bd829bfb2d31ef5dbeb150de24626c9f5',
+                    'es-refineria-exact-slot0.jsonl.gz')]),
+    'es-convergence': ('bf9a18183ec2007ab36f53b7ff7a68ccf631ed27440829340f719939aab872e8',
+                  [('f46cdb529e6b90221277ec14a56b5febdb4fa7a9c99c171c9728f768b32186ba',
+                    'es-sequito-insolvencia-exact-convergence.jsonl.gz')]),
 }
 
 
