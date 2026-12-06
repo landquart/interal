@@ -224,6 +224,21 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
                   for z in map(json.loads,gzip.decompress((CONTAINER/f).read_bytes()).splitlines())]
             self.assertEqual(records,sorted(both,key=lambda a:(a['lexeme'],a['source'])))
             self.assertTrue(all(not q['sense_IPM_certified'] and q['IPM'][0]==q['IPM'][1] for q in records))
+        if 'apply_dlex_typed_subset.py' in runner:
+            step=json.loads((CONTAINER/'dlexdb-v2-seven-applied-receipt.json').read_text())
+            self.assertEqual(step['input_index_sha256'],last)
+            last=step['output_sha256']
+            raw=(CONTAINER/'dlexdb-v2-seven-applied-evidence.json.gz').read_bytes()
+            self.assertEqual(step['delta_sha256'],hashlib.sha256(raw).hexdigest())
+            self.assertEqual(step['counts'],{'lexemes':7,'new_lexical_points':7,'newly_typed_lexemes':7})
+            self.assertEqual(sum(step[k] for k in ('membership_changes','model_binding_changes','protected_changes')),0)
+            source=(CONTAINER/'dlexdb-v2-seven-raw-receipt.json.gz').read_bytes()
+            packet=json.loads(gzip.decompress(raw))
+            self.assertEqual(packet['raw_packet_sha256'],hashlib.sha256(source).hexdigest())
+            proof=json.loads(gzip.decompress(source))
+            self.assertEqual(sum(map(len,proof['selected_rows'].values())),37)
+            self.assertEqual({q['word']:q['raw_typed_rows'] for q in packet['proofs']},proof['selected_rows'])
+            self.assertTrue(all(not q['sense_IPM_certified'] and q['source_IPM'][0]==q['source_IPM'][1] for q in packet['proofs']))
         self.assertEqual(final['inputs']['index'],last)
         census=json.loads((CONTAINER/'integration-census-receipt.json').read_text())
         self.assertEqual(census['index_sha256'],last)

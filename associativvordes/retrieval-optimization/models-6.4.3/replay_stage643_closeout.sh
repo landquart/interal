@@ -84,8 +84,10 @@ python "$pack/apply_itwac_ipm.py" --index "$stamp/with-it-shared.sqlite" --delta
 rm -f -- "$stamp/with-it-shared.sqlite"
 python "$pack/apply_itwac_strict_lower.py" --index "$stamp/with-it-four-extra.sqlite" --delta "$pack/it-dic-strict-contextual-floor-packet.jsonl.gz" --delta-sha 2b3e28e4883fc7950fcb2a05e4a728fd9e2462964a5faf26321d7b02c7242695 --control "$pack/it-dic-strict-contextual-controls.json" --control-sha a4ef7dbd837fe30ff41897bc02a283d62e2ba8cb9969f1271d3cd10184d9bdb3 --extra-control "$pack/it-dic-strict-extra-lower-controls.json" --out "$stamp/with-it-strict-lower.sqlite"
 rm -f -- "$stamp/with-it-four-extra.sqlite"
-python "$pack/stage643_fr_lexical_ipm.py" apply --index "$stamp/with-it-strict-lower.sqlite" --delta "$pack/fr-fourteen-fused-exact-points.jsonl.gz" --delta-sha f2f7fef0dc9abf51b6f2f4a59996bca14e293cfe5bac5e99e4004ef031c63c4f --out "$stamp/index.sqlite"
+python "$pack/stage643_fr_lexical_ipm.py" apply --index "$stamp/with-it-strict-lower.sqlite" --delta "$pack/fr-fourteen-fused-exact-points.jsonl.gz" --delta-sha f2f7fef0dc9abf51b6f2f4a59996bca14e293cfe5bac5e99e4004ef031c63c4f --out "$stamp/with-fr-fused.sqlite"
 rm -f -- "$stamp/with-it-strict-lower.sqlite"
+python "$pack/apply_dlex_typed_subset.py" --index "$stamp/with-fr-fused.sqlite" --delta "$pack/dlexdb-v2-seven-applied-evidence.json.gz" --delta-sha 26095fc057c02614af4bad27967e3e807c9de19ce95cdf53477793400fc55f46 --out "$stamp/index.sqlite"
+rm -f -- "$stamp/with-fr-fused.sqlite"
 
 
 
