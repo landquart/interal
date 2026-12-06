@@ -52,7 +52,7 @@ class RankProofs(unittest.TestCase):
         out=[r for r in rows(root/'model-audit.jsonl.gz') if r['model'] in ids]
         self.assertEqual(len(out),len(ids))
         self.assertFalse(any(r['captured_finite_winner'] or r['global_certified'] for r in out))
-        self.assertEqual(sum(len(r['outside_bounded'])+len(r['outside_open']) for r in out),
+        self.assertEqual(sum('\t' not in k for r in out for k,_ in r['outside_bounded']+r['outside_open']),
                          676)
     @unittest.skipUnless(os.environ.get('STAGE643_RANK_OUT'),'pinned audited output not requested')
     def test_exact_partial_ceilings_never_cover_a_missing_reading(self):
@@ -76,4 +76,18 @@ class RankProofs(unittest.TestCase):
         self.assertEqual(data['counts']['partial_documentary_recomputed_ceilings'],len(proofs))
         self.assertGreaterEqual(data['counts']['partial_documentary_new_strict_bounds'],29)
         self.assertEqual(data['counts']['globally_certified'],0)
+    @unittest.skipUnless(os.environ.get('STAGE643_RANK_OUT'),'pinned audited output not requested')
+    def test_expanded_source_inventories_do_not_reuse_legacy_captures(self):
+        root=Path(os.environ['STAGE643_RANK_OUT'])
+        doc=json.loads((root/'receipt.json').read_text())
+        if 'extended_outside' not in doc['inputs']: self.skipTest('historical replay without four-lane input')
+        ext={r['model'] for r in rows(root.parent/'extended-outside.jsonl.gz')}
+        computed={r['model']:r for r in rows(root/'model-audit.jsonl.gz') if r['model'] in ext}
+        self.assertEqual(len(ext),1155)
+        self.assertEqual(set(computed),ext)
+        self.assertFalse(any(r['captured_finite_winner'] or r['global_certified'] for r in computed.values()))
+        source_rows=list(rows(root.parent/'extended-outside.jsonl.gz'))
+        self.assertEqual(sum(r['invalidate_legacy_captured_finite_claim'] for r in source_rows),426)
+        self.assertEqual(doc['counts']['extended_legacy_capture_inventories_invalidated'],425)
+        self.assertEqual(doc['counts']['extended_documentary_bounded']+doc['counts']['extended_documentary_open'],5438)
 if __name__=='__main__':unittest.main()

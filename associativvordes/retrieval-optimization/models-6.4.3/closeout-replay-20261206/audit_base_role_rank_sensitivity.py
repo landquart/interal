@@ -30,6 +30,10 @@ docceil=None
 if 'documentary_ceilings' in baseline['inputs']:
     docceil=here/'documentary-exact-spelling-ceilings.jsonl.gz'
     assert digest(docceil)==baseline['inputs']['documentary_ceilings']
+extended=None
+if 'extended_outside' in baseline['inputs']:
+    extended=db/'extended-outside.jsonl.gz'
+    assert digest(extended)==baseline['inputs']['extended_outside']
 orig={r['model']:r for r in rows(db/'rank/model-audit.jsonl.gz')}
 sets={'only_documented_inherited_base_or_plain_participle':{i for i,r in dx.items() if r in (
        'inherited_base_no_lexical_first_formative','ordinary_grammatical_participle_no_lexical_first_formative','ordinary_grammatical_active_participle_no_lexical_first_formative','inherited_base_no_overt_lexical_first_formative')},
@@ -40,7 +44,7 @@ for label,keep in sets.items():
         temp=Path(scratch)/'queue.jsonl.gz'
         dump(temp,[x for x in qrows if x['id'] not in keep])
         counts,r,_=compute(db/'index.sqlite',temp,freq,root/'cross-source-model-frontier-ranking.jsonl.gz',
-                          protected_aliases=unpack(pbase),ordinary_aliases=oalias,model_aliases=unpack(ma),documentary_outside=docout,documentary_ceilings=docceil)
+                          protected_aliases=unpack(pbase),ordinary_aliases=oalias,model_aliases=unpack(ma),documentary_outside=docout,documentary_ceilings=docceil,extended_outside=extended)
     winners=[dict(model=x['model'],lexeme=x['admitted_finite_winner']) for x in r
              if x['admitted_finite_winner'] and not orig[x['model']]['admitted_finite_winner']]
     assert not any(x['global_certified'] for x in r)

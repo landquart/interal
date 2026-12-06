@@ -1,0 +1,107 @@
+{
+  "active_models": 3678,
+  "global_inventories_closed": 0,
+  "index_sha256": "a49d7b730e9617d1fb3bd958dddda1a868d5111cfe52ebe261e1d85cfd1a657f",
+  "lanes": [
+    {
+      "compressed_bytes": 99294210,
+      "eligible_lexical_rows_screened": 70120,
+      "language": "de",
+      "no_lexical_reading_rows_skipped": 3997,
+      "route_counts": {
+        "archived_but_not_admitted": 6,
+        "existing_same_model_member_headword": 196,
+        "held_before_adjudication_owner_or_protected": 6,
+        "outside_archive_documentary_lead": 718,
+        "same_family_headword_already_active_other_model": 2
+      },
+      "seed_keys": 1505,
+      "source_lines_all_languages": 371793,
+      "source_pin": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520"
+    },
+    {
+      "compressed_bytes": 534186395,
+      "eligible_lexical_rows_screened": 427664,
+      "language": "en",
+      "no_lexical_reading_rows_skipped": 23871,
+      "route_counts": {
+        "archived_but_not_admitted": 11,
+        "existing_same_model_member_headword": 560,
+        "held_before_adjudication_owner_or_protected": 41,
+        "outside_archive_documentary_lead": 3959,
+        "same_family_headword_already_active_other_model": 16
+      },
+      "seed_keys": 1812,
+      "source_lines_all_languages": 1499161,
+      "source_pin": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99"
+    },
+    {
+      "compressed_bytes": 736596796,
+      "eligible_lexical_rows_screened": 386357,
+      "language": "fr",
+      "no_lexical_reading_rows_skipped": 94053,
+      "route_counts": {
+        "archived_but_not_admitted": 2,
+        "existing_same_model_member_headword": 261,
+        "held_before_adjudication_owner_or_protected": 12,
+        "outside_archive_documentary_lead": 739
+      },
+      "seed_keys": 1376,
+      "source_lines_all_languages": 7497189,
+      "source_pin": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c"
+    },
+    {
+      "compressed_bytes": 90794686,
+      "eligible_lexical_rows_screened": 42011,
+      "language": "ru",
+      "no_lexical_reading_rows_skipped": 2641,
+      "route_counts": {
+        "archived_but_not_admitted": 2,
+        "existing_same_model_member_headword": 48,
+        "outside_archive_documentary_lead": 22
+      },
+      "seed_keys": 960,
+      "source_lines_all_languages": 443260,
+      "source_pin": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e"
+    }
+  ],
+  "limits": [
+    "exact documentary edge predicate only; uncovered ways to find candidates remain open",
+    "headwords/POS, not independently accepted exact senses or membership",
+    "no corpora examined; no frequency floor moved",
+    "EN/DE/RU full approved language-specific editions and alternate French historical all-language dump screened; ES/IT previously screened subset of models, not repeated"
+  ],
+  "model_manifest_sha256": "130c006a0315dfb060d30cff00fafb83599cca91ed6899b10ee83d1d0519dbed",
+  "new_bindings": 0,
+  "outside_models": 1156,
+  "outside_routes_sha256": "23db59a10688d6154d1018332b5fa0d57f31f2770ba7783bfbf9091c06c2a4b9",
+  "outside_rows": 5438,
+  "per_language_per_model_states": {
+    "de": {
+      "scanned_has_outside_leads": 179,
+      "scanned_no_hits_under_documentary_predicate": 322,
+      "scanned_no_outside_under_documentary_predicate": 42
+    },
+    "en": {
+      "scanned_has_outside_leads": 625,
+      "scanned_no_hits_under_documentary_predicate": 106,
+      "scanned_no_outside_under_documentary_predicate": 22
+    },
+    "es": {
+      "not_rescanned_this_run": 735
+    },
+    "fr": {
+      "scanned_has_outside_leads": 336,
+      "scanned_no_hits_under_documentary_predicate": 201,
+      "scanned_no_outside_under_documentary_predicate": 79
+    },
+    "it": {
+      "not_rescanned_this_run": 631
+    },
+    "ru": {
+      "scanned_has_outside_leads": 16,
+      "scanned_no_hits_under_documentary_predicate": 345,
+      "scanned_no_outside_under_documentary_predicate": 39
+    }
+  }
+}

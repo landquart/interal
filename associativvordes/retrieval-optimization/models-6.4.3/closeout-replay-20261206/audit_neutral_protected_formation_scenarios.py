@@ -21,6 +21,10 @@ def run(root, owner, freq, pack, proof):
     assert {k:digest(x) for k,x in {
         "index":index,"queue":before,"documentary_outside":observed,"documentary_ceilings":ceil,"frequency":freq}.items()}=={
         k:rank["inputs"][k] for k in ("index","queue","documentary_outside","documentary_ceilings","frequency")}
+    extended=None
+    if "extended_outside" in rank["inputs"]:
+        extended=root/"extended-outside.jsonl.gz"
+        assert digest(extended)==rank["inputs"]["extended_outside"]
     freeze=read(owner); catalogue=read(index)
     group=defaultdict(list)
     q={x["id"]:x for x in rows(before)}
@@ -57,7 +61,7 @@ def run(root, owner, freq, pack, proof):
                 treatment=[c | {"documented_model":alt[i],"archive_membership_id":""} for i,c in scope_set.items()]
                 _, rr, _=compute(index,queue,freq,pack.parent/"cross-source-model-frontier-ranking.jsonl.gz",
                                  scenario=treatment,protected_aliases=protected,ordinary_aliases=ordinary,
-                                 model_aliases=models,documentary_outside=observed,documentary_ceilings=ceil)
+                                 model_aliases=models,documentary_outside=observed,documentary_ceilings=ceil,extended_outside=extended)
                 branches[f"conditional_{j+1}"]={"proposed_models":alt,"rank":impact(rr)}
         out[name]={"scopes":sorted(scope_set),"branches":branches}
     assert digest(index)==rank["inputs"]["index"] and digest(before)==rank["inputs"]["queue"]

@@ -31,6 +31,11 @@ def run(replay: Path, freq: Path, bundle: Path) -> dict:
         docceil = bundle / "documentary-exact-spelling-ceilings.jsonl.gz"
         if digest(docceil) != prior["inputs"]["documentary_ceilings"]:
             raise ValueError("reviewed spelling ceiling fingerprint drift")
+    extended = None
+    if "extended_outside" in prior["inputs"]:
+        extended = replay / "extended-outside.jsonl.gz"
+        if digest(extended) != prior["inputs"]["extended_outside"]:
+            raise ValueError("extended source fingerprint drift")
     sql = read(ix)
     base = {r["model"]: r for r in rows(replay / "rank/model-audit.jsonl.gz")}
     def aliases(name):
@@ -66,7 +71,7 @@ def run(replay: Path, freq: Path, bundle: Path) -> dict:
                                    protected_aliases=protected,
                                    ordinary_aliases=list(rows(bundle / "exact-owner-archive-aliases.jsonl.gz")),
                                    model_aliases=aliases("reviewed-latin-model-aliases-1.json"),
-                                   documentary_outside=documentation,documentary_ceilings=docceil)
+                                   documentary_outside=documentation,documentary_ceilings=docceil,extended_outside=extended)
                 choices[label] = summarize(rr)
         if any(m["global_certified"] for choice in choices.values() for m in choice.values()):
             raise ValueError("counterfactual cannot certify global selection")
