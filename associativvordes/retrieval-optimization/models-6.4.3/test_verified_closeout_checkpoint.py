@@ -145,13 +145,16 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
         self.assertEqual(rec['counts']['new_lexical_source_points'],8)
     def test_recovered_original_serial_proofs_match_projection(self):
         import tempfile
-        from verify_original_serial_provenance import verify
+        from importlib.util import module_from_spec, spec_from_file_location
+        spec = spec_from_file_location("verify_original_serial_provenance", CONTAINER/"verify_original_serial_provenance.py")
+        proof_verifier = module_from_spec(spec)
+        spec.loader.exec_module(proof_verifier)
         with tempfile.TemporaryDirectory() as d:
             folder=CONTAINER/'original-serial-provenance'
             suffix,graph=Path(d)/'suffix.gz',Path(d)/'graph.gz'
             for path,glob in ((suffix,'exact-suffix-delta.jsonl.gz.part-*'),(graph,'graph-delta.jsonl.gz.part-*')):
                 path.write_bytes(b''.join(p.read_bytes() for p in sorted(folder.glob(glob))))
-            result=verify(CONTAINER.parent/'serial-graph-manifest.json.gz.b64.txt',suffix,graph)
+            result=proof_verifier.verify(CONTAINER.parent/'serial-graph-manifest.json.gz.b64.txt',suffix,graph)
             self.assertEqual((result['suffix_events'],result['graph_events'],result['total_events']),(248,26,274))
             self.assertTrue(result['source_index_unchanged'])
     def test_two_more_frequency_lanes_do_not_overlap_their_first_lanes(self):
@@ -162,6 +165,17 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
             one,two=read(lang+'-ipm-exact.jsonl.gz.part-*'),read(lang+'-ipm-exact-2.jsonl.gz')
             self.assertEqual(len(two),n)
             self.assertFalse(one & two)
+    def test_original_baseline_event_ledger_is_retained(self):
+        import lzma
+        folder=CONTAINER/'original-baseline-ledger'
+        packed=b''.join(p.read_bytes() for p in sorted(folder.glob('baseline-original-evidence-ledger.jsonl.xz.part-*')))
+        self.assertEqual(hashlib.sha256(packed).hexdigest(),'77cca5eabdf5af385c3a0eca95835f5d520a0ce7cdb8c0092649eb4ed7eb7d36')
+        rows=[json.loads(line) for line in lzma.decompress(packed).splitlines()]
+        self.assertEqual(len({r['seq'] for r in rows}),670)
+        self.assertTrue(all(isinstance(r['payload'],str) and isinstance(json.loads(r['payload']),dict) for r in rows))
+        comparison=json.loads((folder/'replay-comparison-summary.json').read_text())
+        self.assertTrue(comparison['passed'])
+        self.assertEqual(comparison['current_sqlite_sha256'],json.loads((CONTAINER/'rank-receipt.json').read_text())['inputs']['index'])
     def test_equal_frequency_does_not_close_competition(self):
         def row(i,lo,hi,t):
             return dict(scope=i,lexeme=i,model='m',F=[lo,hi],confirmed_membership=True,

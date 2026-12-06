@@ -1,0 +1,101 @@
+{
+  "checks": {
+    "binding": {
+      "current": 7640,
+      "exact_retained": 6495,
+      "original": 6495
+    },
+    "lexical_identity": {
+      "current": 7246,
+      "exact_retained": 6221,
+      "original": 6221
+    },
+    "membership": {
+      "current": 7640,
+      "exact_retained": 6495,
+      "original": 6495
+    },
+    "model": {
+      "current": 3499,
+      "exact_retained": 3111,
+      "original": 3111
+    },
+    "owner_model_resolution": {
+      "current": 39,
+      "exact_retained": 39,
+      "original": 39
+    },
+    "residual": {
+      "current": 36,
+      "exact_retained": 36,
+      "original": 36
+    }
+  },
+  "current_sqlite_sha256": "085047ffc50e700900b68cb43cca1648d4cf5104e6bf51f330957fa91f3c343f",
+  "membership_payloads_exact": 6221,
+  "membership_payloads_exact_via_pinned_serial_sidecar": 274,
+  "mismatches": {},
+  "original_evidence_events": {
+    "added": {
+      "verified_stage643_increment": 1145
+    },
+    "exact_retained": {
+      "exact_id_transcription_repair": 1,
+      "experimental_model_supersession": 2,
+      "reopened_model_resolved": 2,
+      "reopened_nonactive_model": 2,
+      "reviewed_native_parent_first_model": 48
+    },
+    "historical_sidecar_required": {
+      "exact_fixed642_later_suffix_reuse": 248,
+      "exact_same_family_serial_graph": 187,
+      "exact_shared_lexical_head_article": 3,
+      "existing_binding_alias": 2,
+      "owner_confirmed_exact_model_review": 36,
+      "reviewed_cross_language_classical_anchor": 18,
+      "reviewed_direct_base_first_suffix": 43,
+      "reviewed_direct_base_lexical_suffix": 22,
+      "reviewed_exact_historical_donor": 10,
+      "reviewed_exact_source_locus_pivot": 2,
+      "reviewed_pinned_historical_anchor": 16,
+      "reviewed_shared_historical_parent": 27,
+      "reviewed_source_disagreement": 1
+    },
+    "original": {
+      "exact_fixed642_later_suffix_reuse": 248,
+      "exact_id_transcription_repair": 1,
+      "exact_same_family_serial_graph": 187,
+      "exact_shared_lexical_head_article": 3,
+      "existing_binding_alias": 2,
+      "experimental_model_supersession": 2,
+      "owner_confirmed_exact_model_review": 36,
+      "reopened_model_resolved": 2,
+      "reopened_nonactive_model": 2,
+      "reviewed_cross_language_classical_anchor": 18,
+      "reviewed_direct_base_first_suffix": 43,
+      "reviewed_direct_base_lexical_suffix": 22,
+      "reviewed_exact_historical_donor": 10,
+      "reviewed_exact_source_locus_pivot": 2,
+      "reviewed_native_parent_first_model": 48,
+      "reviewed_pinned_historical_anchor": 16,
+      "reviewed_shared_historical_parent": 27,
+      "reviewed_source_disagreement": 1
+    }
+  },
+  "original_ledger": null,
+  "original_sqlite_sha256": "d1ed30d8945b064d2f6ce25c4de66bb0a7ab4f3c9294877fdfb6d64fd994bbaf",
+  "passed": true,
+  "ranks_only_changed_fields": {
+    "candidates": 436,
+    "conditional_representative": 1164,
+    "frequency_replay_rank": 3111,
+    "frontier_replay_required": 2758,
+    "proof": 290,
+    "status": 1364,
+    "unassigned_intake_competitors": 160,
+    "working_representative": 526
+  },
+  "supplementary_frequency_changes": {
+    "count": 272
+  }
+}

@@ -1,0 +1,5 @@
+# Experimental scoring transcript gate (no calls made)
+
+The offline adapter seals the exact candidate form, target meaning, derivative reading, language, and both SWOW directions into a single identical provider prompt. It will not accept model/version drift or the Qwen response in the DeepSeek input. It will not round/clamp scores or treat failed/missing evidence as a score of zero. It has no provider credentials, network requests, or production switch. The reported rank still uses A=[0,100] for unscored candidates. Test fixtures assert syntax and fail-closed behavior, not actual association outcomes.
+
+Only after external authorization and an independently captured transcript should the response audit be paired with the exact current representative and candidate pool. The alternative-route proof for **régiment/reggimento** also stays explicit: the Italian exact recipient article (Treccani) and Latin specialist ThLL XI.2 col. 736 support separate `regimentum` from `regere`. French TLFi states the competing route via `regimen`, so the prior speculative French model is not silently reinstated.

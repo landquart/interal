@@ -1,0 +1,122 @@
+{
+  "checks": {
+    "binding": {
+      "current": 7388,
+      "exact_retained": 6495,
+      "original": 6495
+    },
+    "lexical_identity": {
+      "current": 7000,
+      "exact_retained": 6221,
+      "original": 6221
+    },
+    "membership": {
+      "current": 7388,
+      "exact_retained": 6495,
+      "original": 6495
+    },
+    "model": {
+      "current": 3384,
+      "exact_retained": 3111,
+      "original": 3111
+    },
+    "owner_model_resolution": {
+      "current": 39,
+      "exact_retained": 39,
+      "original": 39
+    },
+    "residual": {
+      "current": 36,
+      "exact_retained": 36,
+      "original": 36
+    }
+  },
+  "current_sqlite_sha256": "da0d671a9fdc90216a03fae422b96d0235c2cc7a80524a5216c8ae4ab20c259c",
+  "membership_payloads_exact": 6221,
+  "membership_payloads_exact_via_pinned_serial_sidecar": 274,
+  "mismatches": {},
+  "original_evidence_events": {
+    "added": {
+      "verified_stage643_increment": 893
+    },
+    "exact_retained": {
+      "exact_id_transcription_repair": 1,
+      "experimental_model_supersession": 2,
+      "reopened_model_resolved": 2,
+      "reopened_nonactive_model": 2,
+      "reviewed_native_parent_first_model": 48
+    },
+    "historical_sidecar_required": {
+      "exact_fixed642_later_suffix_reuse": 248,
+      "exact_same_family_serial_graph": 187,
+      "exact_shared_lexical_head_article": 3,
+      "existing_binding_alias": 2,
+      "owner_confirmed_exact_model_review": 36,
+      "reviewed_cross_language_classical_anchor": 18,
+      "reviewed_direct_base_first_suffix": 43,
+      "reviewed_direct_base_lexical_suffix": 22,
+      "reviewed_exact_historical_donor": 10,
+      "reviewed_exact_source_locus_pivot": 2,
+      "reviewed_pinned_historical_anchor": 16,
+      "reviewed_shared_historical_parent": 27,
+      "reviewed_source_disagreement": 1
+    },
+    "original": {
+      "exact_fixed642_later_suffix_reuse": 248,
+      "exact_id_transcription_repair": 1,
+      "exact_same_family_serial_graph": 187,
+      "exact_shared_lexical_head_article": 3,
+      "existing_binding_alias": 2,
+      "experimental_model_supersession": 2,
+      "owner_confirmed_exact_model_review": 36,
+      "reopened_model_resolved": 2,
+      "reopened_nonactive_model": 2,
+      "reviewed_cross_language_classical_anchor": 18,
+      "reviewed_direct_base_first_suffix": 43,
+      "reviewed_direct_base_lexical_suffix": 22,
+      "reviewed_exact_historical_donor": 10,
+      "reviewed_exact_source_locus_pivot": 2,
+      "reviewed_native_parent_first_model": 48,
+      "reviewed_pinned_historical_anchor": 16,
+      "reviewed_shared_historical_parent": 27,
+      "reviewed_source_disagreement": 1
+    }
+  },
+  "original_ledger": {
+    "bytes": 678328,
+    "events": 670,
+    "sha256": "a0e05d5e0fcde1dc61b834745c796b70b31a6faffc5cd4c63e84bf2a08cafe55",
+    "uncompressed_sha256": "a116e2fbe173e59295890be1ad58d3227c70cce1d19d201e9c0973a83f049bf6"
+  },
+  "original_sqlite_sha256": "d1ed30d8945b064d2f6ce25c4de66bb0a7ab4f3c9294877fdfb6d64fd994bbaf",
+  "passed": true,
+  "ranks_only_changed_fields": {
+    "candidates": 436,
+    "conditional_representative": 1164,
+    "frequency_replay_rank": 3111,
+    "frontier_replay_required": 2758,
+    "proof": 290,
+    "status": 1364,
+    "unassigned_intake_competitors": 160,
+    "working_representative": 526
+  },
+  "replay91_full_comparison_sha256": "2c1362b117ab145f5fa2175b6e13ce16832901dcb19f718efbba90ffa70a01a5",
+  "runtime": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1"
+  },
+  "supplementary_frequency_changes": {
+    "all_have_new_typed_source": true,
+    "by_language": {
+      "de": 21,
+      "es": 52,
+      "fr": 75,
+      "it": 13,
+      "ru": 111
+    },
+    "count": 272,
+    "lower_increases": 272,
+    "typed_gains": 271,
+    "upper_decreases": 14
+  }
+}

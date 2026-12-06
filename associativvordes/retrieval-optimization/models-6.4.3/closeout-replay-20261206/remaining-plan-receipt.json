@@ -1,10 +1,10 @@
 {
   "admission_changes": 0,
-  "campaigns": 276,
+  "campaigns": 239,
   "counts": {
     "base_role_proven_model_gate_not_changed": 24,
-    "first_formation_archive_article_bridge": 636,
-    "first_formation_at_exact_source_locus": 228,
+    "first_formation_archive_article_bridge": 425,
+    "first_formation_at_exact_source_locus": 187,
     "protected_model_review": 37
   },
   "highest_priority_campaigns": [
@@ -69,6 +69,16 @@
       "unresolved": 2
     },
     {
+      "family": "et11:family:ver",
+      "known_article_cases": 2,
+      "language": "es",
+      "open_comparisons": 10,
+      "priority": 4.6,
+      "request_cost_estimate": 1,
+      "shared_loci": 1,
+      "unresolved": 2
+    },
+    {
       "family": "et11:family:sal",
       "known_article_cases": 4,
       "language": "es",
@@ -89,29 +99,19 @@
       "unresolved": 3
     },
     {
-      "family": "et11:family:pon",
-      "known_article_cases": 4,
+      "family": "et11:family:vert",
+      "known_article_cases": 5,
       "language": "es",
-      "open_comparisons": 38,
-      "priority": 3.58667,
-      "request_cost_estimate": 3,
-      "shared_loci": 1,
-      "unresolved": 4
-    },
-    {
-      "family": "et11:family:manu",
-      "known_article_cases": 7,
-      "language": "es",
-      "open_comparisons": 96,
-      "priority": 3.36,
-      "request_cost_estimate": 7,
+      "open_comparisons": 51,
+      "priority": 3.83,
+      "request_cost_estimate": 4,
       "shared_loci": 2,
-      "unresolved": 8
+      "unresolved": 6
     }
   ],
-  "index_sha256": "da0d671a9fdc90216a03fae422b96d0235c2cc7a80524a5216c8ae4ab20c259c",
-  "queue_rows": 925,
-  "shared_article_requests": 33,
+  "index_sha256": "085047ffc50e700900b68cb43cca1648d4cf5104e6bf51f330957fa91f3c343f",
+  "queue_rows": 673,
+  "shared_article_requests": 28,
   "stage_complete": false,
-  "work_sha256": "4acb478ad6a55520961f884749b206f94d43aa6c04c5edd38c02edffaff4ea2c"
+  "work_sha256": "793dccf965f62d28b20a8085ae81a1c2c0696ffc9895354bf9778973742611cc"
 }
