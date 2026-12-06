@@ -1,0 +1,22 @@
+# Stage 6.4.3: source-locked frequency continuation and recorded competitor audit
+
+Input: published normalized-frequency closeout at `ad8f591a80716b736ab65d51559b73e5c422bb2d`, index SHA-256 `cf55bb285f91455b39998c05e5abd6a6dd1bdaf51cb3fdb6a01fe66d3991e703`. Output index SHA-256 `430af577718bbcbc6bdc3f3ee26b2b350ce959f04d107e0f560bae3625a8b337`.
+
+This continuation is research-only. The 58 previously reviewed formation scopes are not reopened; membership, formation bindings, owner resolutions and protected residuals remain unchanged. No production switch or change to F methodology. All 23 approved lists remain locked. No missing value is silently replaced with zero; no spelling frequency is assigned to an individual sense.
+
+1. `complete_heads.py` reuses exact archived external authority locators with pinned six-edition dictionary inventories, yielding 641 additional lexical points and 75 new unique documented representatives. Exact shared head identifiers retain a common frequency without summing it multiple times.
+2. `raw_pos_update.py` verifies four original tagged corpus bodies (1,443,423 rows) and reconciles each used stratum with the approved spelling aggregate. It requires exact POS and sense slot evidence (or explicit existing POS for upper bounds); a point requires a unique POS lexical head and absence of conflicting same-spelling index identifiers. It produces 133 new lexical points and 13 upper bounds; 46 incompatible source-level proposals remain unapplied. The stricter final gate excludes four preliminary winners. No token-level sense certification.
+3. `recorded_pool.py` rescans all 8,250,110 rows of the 23 approved lists for 5,897 distinct external spellings and checks documented, internal, external and historical recorded competitors. `integrate_recorded_pool.py` independently recomputes the frequency ceilings and strict rank and integrates its proof table. 451 older strict certificates are not reproduced by the current recorded residual inventory; they are retained as historical values, not presented as current certificates. 302 current strict certificates are newly recorded, for 1,550 overall. Unseen candidates remain outside certification. The 33 non-rank tables were verified unchanged in the integration step.
+
+Final main rank: 3,715 models, 2,444 unique within documented candidates (65.79%), 1,270 with overlapping intervals and 1 without a confirmed candidate. Of the 2,444 documented winners, 1,550 are also strictly above recorded residual bounds, 877 face an overlapping residual competitor and 17 require coverage recheck. The working overlay contains 3,716 models and 2,445 documented winners. No globally complete inventory is certified. All 56,650 lexeme/source rows are accounted for: 9,826 lexical points, 9,834 equal bounds, 5,824 unknown upper endpoints. Among the 1,270 unresolved documented models, 599 include at least one potentially winning lexeme with an unknown IPM upper bound; 671 overlap despite finite bounds. More precise corpus evidence and coverage proof are needed; a further replay alone does not supply them. The 58 formation decisions are preserved. Stage completion is false.
+
+## Replay
+
+Python 3.11+ (stdlib only). Use the exact input SQLite from `Interal_643_normalized_frequency_closeout_20261206.zip`, six pinned dictionary artifact ZIPs (GitHub Actions run 47696232811; artifact IDs 16007895540, 16007615658, 16007462093, 16006554119, 16006538484, 16006054203), approved source files under `<root>/<language>/<filename>` as in the repository frequency lists directory, and exact original files `Lexique383.tsv`, `lexik_lemmes.tsv.gz` (artifact 15990467196), `rnc.tsv.xz` (15992474392), `ruwac.tsv.xz` (15993263622). Verify SHA-256 against receipts, not only artifact names. Downloaded raw corpus bodies are not redistributed in the result archive.
+
+```
+python -m unittest -v test_completion
+python run.py --index /path/to/index.sqlite --dictionary-artifacts /path/to/six-zips --approved-lists /path/to/frequency-lists --raw-corpora /path/to/raw --out /path/to/new-output
+```
+
+All four steps were executed twice on real locked inputs; all 26 named output hashes and receipts matched. 13 new targeted tests passed. `audit-external.json`, `audit-original-pos.json`, `receipt.json`, and `reproducibility.json` report results. Final SQLite includes `stage643_current_recorded_pool` and refreshed rank exports. Earlier reviewed source scopes and identity mappings remain in the database; no new family membership is admitted.
