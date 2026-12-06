@@ -88,6 +88,9 @@ FREQUENCY_WAVES = {
     '81e646ebbc028721f546ba43f5ddd524628625f6ade6dc77d5fdec8aa5ef40eb':
         ('corpes-batch-four-40-source-lexical', [('1de9549c4ab96912da142cfe39a13e98c11efb601021f434051dbcd69460bfac',
                                                  'es-corpes-batch-four-40-exact-lexical-points.jsonl.gz')]),
+    '59e6da170358b8325f713a5ab95cea1a939ca4f2bf92cfd248b60652e0622cb0':
+        ('corpes-batch-five-16-source-lexical', [('f5cfcc87f8cdc6f3cd2c3c57fb0ca3523cb6c639488db4db98111a93fedfaae2',
+                                                 'es-corpes-batch-five-16-exact-lexical-points.jsonl.gz')]),
 }
 
 
@@ -333,7 +336,7 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
             name,packets=by_input[current]
             lexical = current in FREQUENCY_WAVES
             bnc=name in ('bnc-five-source-contextual','bnc-ten-source-contextual','bnc-thirteen-source-contextual','bnc-21-source-contextual','bnc-35-source-contextual','bnc-37-source-contextual','bnc-extra-five-source-contextual','bnc-extra-seven-source-contextual')
-            corpes=name in ('corpes-eight-source-lexical','corpes-late-nine-source-lexical','corpes-luminiscencia-source-lexical','corpes-dignatario-source-lexical','corpes-batch-eleven-source-lexical','corpes-batch-25-source-lexical','corpes-batch-40-source-lexical','corpes-batch-four-40-source-lexical')
+            corpes=name in ('corpes-eight-source-lexical','corpes-late-nine-source-lexical','corpes-luminiscencia-source-lexical','corpes-dignatario-source-lexical','corpes-batch-eleven-source-lexical','corpes-batch-25-source-lexical','corpes-batch-40-source-lexical','corpes-batch-four-40-source-lexical','corpes-batch-five-16-source-lexical')
             sharoff=name in ('sharoff-five-source-lexical','sharoff-late-manual-source-lexical')
             dlex=name=='dlex-eight-source-lexical'
             itwac=name=='itwac-degnamente-contextual'
