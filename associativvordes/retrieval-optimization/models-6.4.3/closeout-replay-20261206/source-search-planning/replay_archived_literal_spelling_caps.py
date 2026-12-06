@@ -11,7 +11,7 @@ from rank_closeout_frequency import compute, read, rows, digest, dump
 TAGS = ('newer_open','outside_open')
 
 
-def execute(current, original, freq, pack, outfile, role_gate=None, alias_packet=None):
+def execute(current, original, freq, pack, outfile, role_gate=None, alias_packet=None, late_ceiling=None):
     rank=json.loads((current/'rank/receipt.json').read_text())
     path={'index':current/'index.sqlite','queue':current/'remaining.jsonl.gz','frequency':freq,
           'outside':pack.parent/'cross-source-model-frontier-ranking.jsonl.gz',
@@ -24,6 +24,7 @@ def execute(current, original, freq, pack, outfile, role_gate=None, alias_packet
           'extended_outside':original/'extended-outside.jsonl.gz',
           'extended_ceilings':original/'extended-ceilings.jsonl.gz'}
     if alias_packet: path['outside_grammatical_alias']=alias_packet
+    if late_ceiling: path['late_outside_source_ceiling']=late_ceiling
     assert all(rank['inputs'][k]==digest(v) for k,v in path.items())
     assert rank['output_sha256']['model-audit.jsonl.gz']==digest(current/'rank/model-audit.jsonl.gz')
     db=read(path['index']); fdb=read(freq)
@@ -62,7 +63,7 @@ def execute(current, original, freq, pack, outfile, role_gate=None, alias_packet
         model_aliases=json.loads(path['model_aliases'].read_text())['canonical_model_aliases'],
         documentary_outside=path['documentary_outside'],documentary_ceilings=path['documentary_ceilings'],
         extended_outside=path['extended_outside'],extended_ceilings=path['extended_ceilings'],
-        inherited_gate=path['inherited_role_gate'],prior_literal_bounds=caps,prior_literal_diagnostics=diag,outside_grammatical_alias=alias_packet)
+        inherited_gate=path['inherited_role_gate'],prior_literal_bounds=caps,prior_literal_diagnostics=diag,outside_grammatical_alias=alias_packet,late_outside_source_ceiling=late_ceiling)
     old={x['model']:x for x in rows(current/'rank/model-audit.jsonl.gz')}
     assert set(old)=={r['model'] for r in result}
     changes=[]

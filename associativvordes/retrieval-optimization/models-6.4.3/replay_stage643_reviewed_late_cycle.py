@@ -226,6 +226,51 @@ def resume_rank_only_es_negarse(left,right,owner,frequency,checkpoints):
     return final/'first',final/'second','built'
 
 
+FR_OUTSIDE_BOOK_PIN = 'bc0a6422b5300a87ccc08f361c39fabee4b07cbd2afb3d84559c9a8fe4caf218'
+
+
+def resume_rank_only_fr_book_ceiling(left,right,owner,frequency,checkpoints,books,fr_outside_native):
+    expected=read(PACK/'exact-fr-puritaine-outside-upper-dual-replay.json')
+    require(expected['proof_packet_sha256']==FR_OUTSIDE_BOOK_PIN
+            and expected['replay_sha256']['index.sqlite']==FR_OUTSIDE_ALIAS_ANCHOR,
+            'exact outside book upper receipt anchor drift')
+    baseline=twin_hashes(left,right)
+
+    def verify(a,b):
+        got=twin_hashes(a,b)
+        require(all(got[k]==baseline[k] for k in ('index.sqlite','receipt.json','remaining.jsonl.gz')),
+                'new exterior book upper mutated catalogue or source records')
+        require(got==expected['replay_sha256'],'outside book upper differs from exact replay')
+    p=read(left/'rank/receipt.json')['inputs']
+    require(p.get('outside_grammatical_alias')==FR_OUTSIDE_ALIAS_PIN
+            and p.get('inherited_role_gate')==ES_NEGARSE_ROLE_GATE,
+            'new exterior book upper lost an earlier reviewed rank input')
+    prior=p.get('late_outside_source_ceiling')
+    if prior==FR_OUTSIDE_BOOK_PIN:
+        verify(left,right)
+        return left,right,'input_already_reviewed'
+    require(prior is None,'unrecognized prior exterior corpus ceiling packet')
+    final=checkpoints/('fr-puritaine-book-upper-rank-only-'+FR_OUTSIDE_BOOK_PIN[:16])
+    if final.exists():
+        verify(final/'first',final/'second')
+        return final/'first',final/'second','reused'
+    if not (books and fr_outside_native):
+        return left,right,'requires_frozen_book_and_native_sources'
+    with tempfile.TemporaryDirectory(prefix='.stage643-late-book-upper-',dir=checkpoints) as tmp:
+        wrapper=Path(tmp)/'twin';wrapper.mkdir()
+        def play(label):
+            args=['bash',str(ROOT/'replay_stage643_exact_fr_outside_book_ceiling.sh'),
+                  str(left if label=='first' else right),str(owner),str(frequency),
+                  str(books),str(fr_outside_native),str(wrapper/label)]
+            with (checkpoints/('fr-puritaine-book-upper-rank-only-'+label+'.log')).open('wb') as log:
+                subprocess.run(args,check=True,stdout=log,stderr=subprocess.STDOUT)
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            list(workers.map(play,('first','second')))
+        verify(wrapper/'first',wrapper/'second')
+        wrapper.rename(final)
+    return final/'first',final/'second','built'
+
+
 def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_originals=None,es_native=None,es_global=None,ru_originals=None,ru_wiki=None,de_native=None,de_global=None,it_originals=None,fr_outside_native=None):
     checkpoints.mkdir(parents=True,exist_ok=True)
     by_input = {base:(name,packets) for name,(base,packets) in LATE_WAVES.items()}
@@ -257,8 +302,14 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
                     if state=='requires_frozen_native_dictionary':
                         blocked={'wave':'fr-outside-noun-aliases','reason':'original French dictionary required for first rank-only validation'}
                         break
-                left,right,state=resume_rank_only_es_negarse(left,right,owner,frequency,checkpoints)
-                rank_only_waves['es-negarse-role']=state
+                if read(left/'rank/receipt.json')['inputs'].get('late_outside_source_ceiling')!=FR_OUTSIDE_BOOK_PIN:
+                    left,right,state=resume_rank_only_es_negarse(left,right,owner,frequency,checkpoints)
+                    rank_only_waves['es-negarse-role']=state
+                left,right,state=resume_rank_only_fr_book_ceiling(left,right,owner,frequency,checkpoints,books,fr_outside_native)
+                rank_only_waves['fr-puritaine-book-upper']=state
+                if state=='requires_frozen_book_and_native_sources':
+                    blocked={'wave':'fr-puritaine-book-upper','reason':'original French book frequencies and dictionary required for first rank-only validation'}
+                    break
             if current not in by_input:
                 break
             name,packets=by_input[current]

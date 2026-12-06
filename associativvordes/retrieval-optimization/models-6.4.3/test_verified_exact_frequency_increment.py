@@ -232,3 +232,15 @@ class ExactFrequencyIncrement(unittest.TestCase):
         self.assertEqual(r['rank_after']['scopes'],91)
         self.assertTrue(r['retained_membership'])
         self.assertFalse(r['frequency_mutations'] or r['catalogue_or_membership_mutations'] or r['stage_completed'])
+
+    def test_strict_book_ceiling_proves_one_outside_edge_only(self):
+        r=json.loads((PACK/'exact-fr-puritaine-outside-upper-dual-replay.json').read_text())
+        s=PACK/'source-search-planning'
+        before=json.loads(gzip.decompress((s/'one-missing-outside-source-thresholds-after-es-negarse.json.gz').read_bytes()))
+        after=json.loads(gzip.decompress((s/'one-missing-outside-source-thresholds-after-fr-puritaine.json.gz').read_bytes()))
+        self.assertEqual(r['new_strict_external_dominance_proofs'],1)
+        self.assertLess(r['candidate_F_upper_after'],r['confirmed_admitted_F_lower'])
+        self.assertIn('puritaine',{q['word'] for q in before['requests']})
+        self.assertNotIn('puritaine',{q['word'] for q in after['requests']})
+        self.assertEqual((before['counts']['strict_conditional_edges'],after['counts']['strict_conditional_edges']),(68,67))
+        self.assertFalse(r['frequency_point_mutations'] or r['catalogue_or_membership_mutations'] or r['stage_completed'])

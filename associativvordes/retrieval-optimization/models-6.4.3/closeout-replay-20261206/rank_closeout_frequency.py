@@ -30,7 +30,7 @@ def legacy_literal_upper(tag, lang, row, caps):
     return min(hi,safe_hi)
 
 
-def compute(index, queue, frequency, outside, association=None, scenario=None, protected_aliases=None, ordinary_aliases=None, model_aliases=None, documentary_outside=None, documentary_ceilings=None, extended_outside=None, extended_ceilings=None, inherited_gate=None, prior_literal_bounds=None, prior_literal_diagnostics=None, outside_grammatical_alias=None):
+def compute(index, queue, frequency, outside, association=None, scenario=None, protected_aliases=None, ordinary_aliases=None, model_aliases=None, documentary_outside=None, documentary_ceilings=None, extended_outside=None, extended_ceilings=None, inherited_gate=None, prior_literal_bounds=None, prior_literal_diagnostics=None, outside_grammatical_alias=None, late_outside_source_ceiling=None):
     """Compute over the supplied frozen frontier, preserving unknowns and ties."""
     db=read(index); fdb=read(frequency)
     profiles={}
@@ -285,6 +285,14 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
             raise ValueError('extended corpus ceilings digest mismatch')
         from read_conditional_documentary_ceilings import verify_extended_documentary_ceilings
         ext_ceiling_values=verify_extended_documentary_ceilings(db,outside,ext_seen,list(rows(extended_ceilings)))
+    if late_outside_source_ceiling:
+        from verify_fr_puritaine_lexique_upper import packet_row
+        supplemental=packet_row(late_outside_source_ceiling)
+        k=(supplemental['model'],supplemental['key'])
+        validated=verify_extended_documentary_ceilings(db,outside,ext_seen,[supplemental])
+        if k not in ext_ceiling_values or validated[k]>=ext_ceiling_values[k]:
+            raise ValueError('supplement does not strictly narrow the existing origin-locked ceiling')
+        ext_ceiling_values.update(validated)
     for alias,canon in equivalent.items():
         if alias not in outside or canon not in outside:
             outside_fully_captured.discard(canon)
@@ -414,6 +422,7 @@ def main():
     p.add_argument('--inherited-role-gate',type=Path)
     p.add_argument('--protected-aliases',type=Path)
     p.add_argument('--outside-grammatical-alias',type=Path)
+    p.add_argument('--late-outside-source-ceiling',type=Path)
     p.add_argument('--ordinary-aliases',type=Path)
     p.add_argument('--model-aliases',type=Path)
     a=p.parse_args()
@@ -429,7 +438,7 @@ def main():
         if digest(a.model_aliases)!='b31d2ceb2dba9b3a51dac42bd9e342f53385911cf19d9d18ae5e74b414d74ae6':
             raise ValueError('unreviewed model alias input')
         model_docs=json.loads(a.model_aliases.read_text())['canonical_model_aliases']
-    baseline, rr, pending=compute(*args,protected_aliases=alias_docs,ordinary_aliases=ordinary_docs,model_aliases=model_docs,documentary_outside=a.documentary_outside,documentary_ceilings=a.documentary_ceilings,extended_outside=a.extended_outside,extended_ceilings=a.extended_ceilings,inherited_gate=a.inherited_role_gate,outside_grammatical_alias=a.outside_grammatical_alias)
+    baseline, rr, pending=compute(*args,protected_aliases=alias_docs,ordinary_aliases=ordinary_docs,model_aliases=model_docs,documentary_outside=a.documentary_outside,documentary_ceilings=a.documentary_ceilings,extended_outside=a.extended_outside,extended_ceilings=a.extended_ceilings,inherited_gate=a.inherited_role_gate,outside_grammatical_alias=a.outside_grammatical_alias,late_outside_source_ceiling=a.late_outside_source_ceiling)
     a.out.mkdir(parents=True,exist_ok=False)
     dump(a.out/'model-audit.jsonl.gz',rr);dump(a.out/'pending-ranking-impact.jsonl.gz',pending)
     receipt={'counts':baseline,'inputs':{k:digest(getattr(a,k)) for k in ('index','queue','frequency','outside')},
@@ -444,6 +453,7 @@ def main():
             x['scope'] for x in json.loads(gzip.decompress(a.inherited_role_gate.read_bytes()))['exact_scope_reviews']
             if x['remove_derivative_competition'])
     if a.outside_grammatical_alias:receipt['inputs']['outside_grammatical_alias']=digest(a.outside_grammatical_alias)
+    if a.late_outside_source_ceiling:receipt['inputs']['late_outside_source_ceiling']=digest(a.late_outside_source_ceiling)
     if a.protected_aliases:receipt['inputs']['protected_aliases']=digest(a.protected_aliases)
     if a.ordinary_aliases:receipt['inputs']['ordinary_aliases']=digest(a.ordinary_aliases)
     if a.model_aliases:receipt['inputs']['model_aliases']=digest(a.model_aliases)
@@ -458,7 +468,7 @@ def main():
             if name == 'thll_verbal_route':
                 scenario.update(heritage_scenario=name,
                     chain='heres/heredis → hereditas → hereditare → hériter → héritage')
-            _,sc,_=compute(*args,scenario=scenario,protected_aliases=alias_docs,ordinary_aliases=ordinary_docs,model_aliases=model_docs,documentary_outside=a.documentary_outside,documentary_ceilings=a.documentary_ceilings,extended_outside=a.extended_outside,extended_ceilings=a.extended_ceilings,inherited_gate=a.inherited_role_gate,outside_grammatical_alias=a.outside_grammatical_alias)
+            _,sc,_=compute(*args,scenario=scenario,protected_aliases=alias_docs,ordinary_aliases=ordinary_docs,model_aliases=model_docs,documentary_outside=a.documentary_outside,documentary_ceilings=a.documentary_ceilings,extended_outside=a.extended_outside,extended_ceilings=a.extended_ceilings,inherited_gate=a.inherited_role_gate,outside_grammatical_alias=a.outside_grammatical_alias,late_outside_source_ceiling=a.late_outside_source_ceiling)
             wanted=[x for x in sc if (x['family'],x['language'])==(scenario['family'],scenario['language'])]
             compare[name]=[{k:v for k,v in x.items() if k not in ('residual','outside_open','outside_bounded','prior_open')} for x in wanted]
         (a.out/'heritage-rank-scenarios.json').write_text(json.dumps(compare,ensure_ascii=False,sort_keys=True,indent=2)+'\n')

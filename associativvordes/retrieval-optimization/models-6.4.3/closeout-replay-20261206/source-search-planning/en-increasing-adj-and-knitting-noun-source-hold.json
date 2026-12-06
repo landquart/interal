@@ -1,0 +1,69 @@
+{
+  "admitted_finite_winner": "et11:lexeme:3197",
+  "admitted_new_memberships": 0,
+  "captured_finite_winner": null,
+  "index_sha256": "a8ad9f9a6ad32dbb66557187ae67063b5690fcd86f07d40fc00535efdb2c9750",
+  "model": "stage643:model:cresc:en:prefix:direction:in",
+  "model_or_repository_mutations": 0,
+  "normal_verbal_form": {
+    "POS": "verb",
+    "authorities": [
+      "https://dictionary.cambridge.org/dictionary/english/increasing",
+      "https://www.oxfordlearnersdictionaries.com/definition/english/increase_1"
+    ],
+    "classification": "ordinary_form_of_increase_not_either_target",
+    "form_of": "increase",
+    "frozen_sense_id": "en-increasing-en-verb-Xesv3geO",
+    "gloss": "present participle and gerund of increase",
+    "line": 89029,
+    "raw_sha256": "fcf2cc2bd8a57713d5419f1f50803c27d1527ac8c0cab48ae438971e2e11e008",
+    "slot": 0,
+    "word": "increasing"
+  },
+  "numeric_IPM_bound": false,
+  "rank_sha256": "7fab492ac2733a6c2201a4de14e2158ed9e216bc4596fa0f6d8f25a43aca9f41",
+  "schema": "stage643-exact-en-increasing-homograph-review/1",
+  "source_dictionary_sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+  "target_adjectival_slot": {
+    "POS": "adj",
+    "authority": "https://www.cambridge.org/core/books/abs/about-language/adjectives-and-adverbs/E64BB7AE14B327ED7F92F1AD016E7C00",
+    "frozen_sense_id": "en-increasing-en-adj-oW5Od23x",
+    "gloss": "On the increase.",
+    "line": 89028,
+    "opposing_lexicalization_witness": "Scott Thornbury, About Language (2nd ed.), ch. 19 Adjectives and Adverbs, task j",
+    "possible_reading": "ordinary transparent participial modifier but defensible adjectival independent usage",
+    "raw_sha256": "e4b47ad06b1f2f96a321e5d9135ecda38123487283d9ff199eb9813bec5a4b95",
+    "reason": "Frozen etymology explicitly participial, exact gloss supplies no specialized noncompositional sense, and Oxford lists “increasing levels” under the verb; attributive syntax alone is not hard proof. Nonetheless independent authored grammar explicitly analyzes increasingly as derived from adjectival increasing of participial origin. Derivational availability is positive evidence for an adjective, not decisive proof of the project-specific noncompetition criterion.",
+    "recommended_action": "retain exact rank edge unless separate morphology policy excludes this exact adjectival role; do not discard mathematics or stem derivatives on this basis",
+    "slot": 0,
+    "word": "increasing"
+  },
+  "target_knitting_slot": {
+    "POS": "noun",
+    "classification": "distinct countable technical noun, not the general productive verbal gerund",
+    "frozen_sense_id": "en-increasing-en-noun-BdBfBnQj",
+    "gloss": "An increase.",
+    "line": 89030,
+    "plural": "increasings",
+    "primary_witnesses": [
+      {
+        "locators": [
+          "printed p.12: the increasings, operations to repeat",
+          "printed p.22: the last increasing was made, a counted and completed increase"
+        ],
+        "source": "Mrs Mee and Miss Austin, The Knitter’s Companion, first series, ninth edition",
+        "url": "https://pdf.library.soton.ac.uk/WSA_open_access/00402925.pdf"
+      },
+      {
+        "locator": "PDF text lines 11104 and 11127, independently observed printed text; possibly reprints the earlier 1864 pattern and should not be counted as independent publication of the innovation",
+        "source": "Demorest’s Family Magazine, April 1881 (knitted jacket directions)",
+        "url": "https://vtext.valdosta.edu/server/api/core/bitstreams/c33459e8-3b4d-4105-8796-97db01e7ad99/content#page=48"
+      }
+    ],
+    "raw_sha256": "83b31cf6e413c01c890bd2796b6aef2aab2e291516a1203dcd18685205088fd9",
+    "recommended_action": "retain exact noun edge; a historical attestation is not a frequency, no independent admission or extension to mathematics",
+    "slot": 0,
+    "word": "increasing"
+  },
+  "untyped_outside_edge_touched": false
+}

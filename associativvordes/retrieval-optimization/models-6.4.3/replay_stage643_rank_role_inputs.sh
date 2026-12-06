@@ -38,3 +38,15 @@ if [[ -f "$base/rank/receipt.json" ]]; then
     *) echo "Unsupported outside grammatical alias pin on predecessor" >&2; exit 1 ;;
   esac
 fi
+if [[ -f "$base/rank/receipt.json" ]]; then
+  predecessor_ceiling="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["inputs"].get("late_outside_source_ceiling",""))' "$base/rank/receipt.json")"
+  case "$predecessor_ceiling" in
+    "") ;;
+    bc0a6422b5300a87ccc08f361c39fabee4b07cbd2afb3d84559c9a8fe4caf218)
+      source_bound="$pack/fr-puritaine-exact-approved-book-upper.jsonl.gz"
+      test "$(sha256sum "$source_bound" | cut -d' ' -f1)" = "$predecessor_ceiling"
+      outside_rank_args+=(--late-outside-source-ceiling "$source_bound")
+      ;;
+    *) echo "Unsupported later source ceiling pin on predecessor" >&2; exit 1 ;;
+  esac
+fi
