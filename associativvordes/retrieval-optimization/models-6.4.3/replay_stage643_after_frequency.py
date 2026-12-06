@@ -49,6 +49,9 @@ LATE_WAVES = {
     'es-dignatario': ('a8ad9f9a6ad32dbb66557187ae67063b5690fcd86f07d40fc00535efdb2c9750',
                       [('5a665e58406f3eddf20a8ca4c175dccf70ff2cd67c6c23537a0d87b3db3c5c52',
                         'es-dignatario-3788-original-1811-parallel-first-convergence.jsonl.gz')]),
+    'es-reglaje-graphic': ('25ebdcfe857efc6ea0f2b2bd72432697b6a37407d4e0e4009b9fd43ec2b8aadb',
+                         [('ff414a963d15004cdc9804740caa946f5b4965a560697bba9b476d52671df5ff',
+                           'es-reglaje-two-graphic-few-verified.jsonl.gz')]),
 }
 
 

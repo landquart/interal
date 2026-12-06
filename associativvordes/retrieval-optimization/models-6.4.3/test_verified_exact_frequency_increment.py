@@ -165,6 +165,25 @@ class ExactFrequencyIncrement(unittest.TestCase):
         self.assertEqual(receipt['rank_before']['open_comparisons'] - receipt['rank_after']['open_comparisons'], 6)
         self.assertEqual(receipt['rank_after']['globally_certified'], 0)
 
+    def test_reglaje_two_graphic_senses_reuse_one_existing_model(self):
+        from replay_stage643_after_frequency import LATE_WAVES
+        base, ((digest, name),) = LATE_WAVES['es-reglaje-graphic']
+        proof = (PACK / name).read_bytes()
+        self.assertEqual(hashlib.sha256(proof).hexdigest(), digest)
+        rows = list(map(json.loads, gzip.decompress(proof).splitlines()))
+        self.assertEqual(len(rows), len({r['sense'] for r in rows}))
+        self.assertEqual(len({r['lexeme'] for r in rows}), 1)
+        self.assertEqual({r['proof']['exact_authorized_scope_locus'][-1] for r in rows}, {0, 1})
+        self.assertEqual({r['documented_model'] for r in rows}, {'stage643:model:regul:es:french-pivot:regler'})
+        self.assertEqual({r['documented_first_component'] for r in rows}, {'-er'})
+        receipt = json.loads((PACK / 'exact-es-reglaje-graphic-dual-replay.json').read_text())
+        self.assertEqual(receipt['input_index_sha256'], base)
+        self.assertEqual(receipt['packet_sha256'], digest)
+        self.assertTrue(receipt['outputs_match_independently'])
+        self.assertEqual((receipt['new_bindings'], receipt['new_models']), (2, 0))
+        self.assertEqual(receipt['rank_before']['open_comparisons'] - receipt['rank_after']['open_comparisons'], 2)
+        self.assertEqual(receipt['rank_before']['admitted_finite_winners'], receipt['rank_after']['admitted_finite_winners'])
+
     def test_exact_french_points_and_admitted_winners(self):
         from replay_stage643_reviewed_late_cycle import FREQUENCY_WAVES
         (baseline, (_, ((digest,name),))), = [row for row in FREQUENCY_WAVES.items() if row[1][0]=='fr-four-source-lexical']

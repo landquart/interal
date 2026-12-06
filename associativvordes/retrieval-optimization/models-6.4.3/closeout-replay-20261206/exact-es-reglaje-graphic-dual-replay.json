@@ -1,0 +1,52 @@
+{
+  "bindings": 8150,
+  "exact_scopes": [
+    "s642:membership:22bd08356114c4277996be179052f59876158ccdf68bcb0a15b2684d3ccb36d8",
+    "s642:membership:e3b1d8692149ef7390123322aab859d394f37ad361694a95e3bac789ba923293"
+  ],
+  "heritage_scenarios_unchanged": true,
+  "immutable_tables_verified": [
+    "meta",
+    "residual",
+    "owner_model_resolution",
+    "intake_identity",
+    "archive_group",
+    "ipm_source",
+    "ipm_spelling",
+    "ipm_lexeme",
+    "ipm_lexeme_source",
+    "ipm_replay_meta"
+  ],
+  "input_index_sha256": "25ebdcfe857efc6ea0f2b2bd72432697b6a37407d4e0e4009b9fd43ec2b8aadb",
+  "new_bindings": 2,
+  "new_models": 0,
+  "outputs_match_independently": true,
+  "packet_sha256": "ff414a963d15004cdc9804740caa946f5b4965a560697bba9b476d52671df5ff",
+  "rank_after": {
+    "admitted_finite_winners": 1174,
+    "captured_finite_winners": 181,
+    "globally_certified": 0,
+    "open_comparisons": 455
+  },
+  "rank_before": {
+    "admitted_finite_winners": 1174,
+    "captured_finite_winners": 181,
+    "globally_certified": 0,
+    "open_comparisons": 457
+  },
+  "replay_sha256": {
+    "index.sqlite": "96d718b6daf3863a138abbff023450bf264da339a200ff7ab98a5fb1cfd1a8c2",
+    "plan/plan.json": "2b1d55a4ac3c7e87bb9f95faa7be6ceca225cb03f1431157abceff148acec7c5",
+    "plan/work.jsonl.gz": "3ae912bb658784c9c00c5004a6ef62facc1a76570a02e544258dad0609226f44",
+    "rank/heritage-rank-scenarios.json": "c4423fb2e66fd2b59437d300ffdbfff3474f2a1d96854cef2ccec23190741468",
+    "rank/model-audit.jsonl.gz": "b6cefca6be63d4a2898fb243481a4dbd8e0280c3fab3994786f8945c0bc187fe",
+    "rank/pending-ranking-impact.jsonl.gz": "703a7c8f15d389975bec967b3e929ff05abf892c32dfaabf0ef4476dd9412eb7",
+    "rank/receipt.json": "225cc46f5324cd5b80600ca6677c2f1ad1f7bdffc9d8f64add22f45ac2c5c2b6",
+    "receipt.json": "29add0df6dfc4c7fe1066d0a0140902e8f0d07f04d8c2ae21e7d07c332758157",
+    "remaining.jsonl.gz": "3ad6b80b4c4d199f02a119d6e541765fcd520f5afd27c992b86c411f42ce3e71"
+  },
+  "residual_archive_after": 163,
+  "residual_archive_before": 165,
+  "schema": "stage643-post-frequency-survey/1",
+  "stage_completed": false
+}
