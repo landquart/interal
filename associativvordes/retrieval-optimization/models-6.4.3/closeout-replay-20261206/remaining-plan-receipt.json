@@ -1,10 +1,10 @@
 {
   "admission_changes": 0,
-  "campaigns": 153,
+  "campaigns": 115,
   "counts": {
-    "base_role_proven_model_gate_not_changed": 24,
-    "first_formation_archive_article_bridge": 159,
-    "first_formation_at_exact_source_locus": 140,
+    "base_role_proven_model_gate_not_changed": 26,
+    "first_formation_archive_article_bridge": 121,
+    "first_formation_at_exact_source_locus": 105,
     "protected_model_review": 37
   },
   "highest_priority_campaigns": [
@@ -39,16 +39,6 @@
       "unresolved": 4
     },
     {
-      "family": "et11:family:pac",
-      "known_article_cases": 9,
-      "language": "es",
-      "open_comparisons": 18,
-      "priority": 5.32,
-      "request_cost_estimate": 3,
-      "shared_loci": 2,
-      "unresolved": 9
-    },
-    {
       "family": "et11:family:ten",
       "known_article_cases": 2,
       "language": "es",
@@ -57,16 +47,6 @@
       "request_cost_estimate": 1,
       "shared_loci": 1,
       "unresolved": 2
-    },
-    {
-      "family": "et11:family:sequ",
-      "known_article_cases": 4,
-      "language": "es",
-      "open_comparisons": 31,
-      "priority": 4.96,
-      "request_cost_estimate": 2,
-      "shared_loci": 1,
-      "unresolved": 4
     },
     {
       "family": "et11:family:son",
@@ -107,11 +87,31 @@
       "request_cost_estimate": 3,
       "shared_loci": 0,
       "unresolved": 3
+    },
+    {
+      "family": "et11:family:vert",
+      "known_article_cases": 5,
+      "language": "es",
+      "open_comparisons": 51,
+      "priority": 3.83,
+      "request_cost_estimate": 4,
+      "shared_loci": 2,
+      "unresolved": 6
+    },
+    {
+      "family": "et11:family:pac",
+      "known_article_cases": 6,
+      "language": "es",
+      "open_comparisons": 15,
+      "priority": 3.8,
+      "request_cost_estimate": 3,
+      "shared_loci": 2,
+      "unresolved": 6
     }
   ],
-  "index_sha256": "14167261db3956fce750197285b62f37648b78a70aa331cb327e4331d442c44f",
-  "queue_rows": 360,
-  "shared_article_requests": 26,
+  "index_sha256": "1199dc914d7a7c8bb49af0fedadfe3aa662268043b9c1e5bbf9ee2c11afc3ff6",
+  "queue_rows": 289,
+  "shared_article_requests": 23,
   "stage_complete": false,
-  "work_sha256": "bf85be4f1590bb201105ff65428105d41004b4f547e0b68a47f2c8ced3a72604"
+  "work_sha256": "5552c36dbf078be48f3dc0e638d0130a5a103ee12d3db204640f3ecc5a4dd75e"
 }

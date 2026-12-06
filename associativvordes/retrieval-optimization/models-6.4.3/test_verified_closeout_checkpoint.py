@@ -115,7 +115,14 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
         self.assertEqual(len({r['scope'] for r in rows}),11)
         self.assertTrue(all(r['preserves_membership'] and r['model_assignment'] is None for r in rows))
         plan=json.loads((CONTAINER/'remaining-plan-receipt.json').read_text())
-        self.assertEqual(plan['counts']['base_role_proven_model_gate_not_changed'],24)
+        import re
+        runner=(CONTAINER.parent/'replay_stage643_closeout.sh').read_text()
+        names=re.findall(r'--base-role "\$pack/([^"]+)"',runner)
+        refs=[json.loads(line) for name in names
+              for line in gzip.decompress((CONTAINER/name).read_bytes()).splitlines()]
+        self.assertTrue(all(r['preserves_membership'] and r['model_assignment'] is None for r in refs))
+        self.assertEqual(len({r['scope'] for r in refs}),len(refs))
+        self.assertEqual(plan['counts']['base_role_proven_model_gate_not_changed'],len(refs))
         self.assertEqual(sum(plan['counts'].values()),plan['queue_rows'])
         self.assertEqual(plan['admission_changes'],0)
         self.assertFalse(plan['stage_complete'])
@@ -176,6 +183,12 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
         comparison=json.loads((folder/'replay-comparison-summary.json').read_text())
         self.assertTrue(comparison['passed'])
         self.assertEqual(comparison['current_sqlite_sha256'],json.loads((CONTAINER/'rank-receipt.json').read_text())['inputs']['index'])
+    def test_authority_conflict_revisions_do_not_apply_disputed_rows(self):
+        rejected=json.loads(gzip.decompress((CONTAINER/'superseded-conflicting-model-claims.json.gz').read_bytes()))
+        self.assertEqual({x['scope'] for x in rejected},{'et11:membership:13117','et11:membership:13045'})
+        applied=set(gzip.decompress((CONTAINER/'applied-scope-ids.txt.gz').read_bytes()).decode().splitlines())
+        self.assertFalse(applied & {x['scope'] for x in rejected})
+        self.assertTrue(all(x['retained_for_full_index'] and not x['changes_membership'] and not x['changes_frequency'] for x in rejected))
     def test_equal_frequency_does_not_close_competition(self):
         def row(i,lo,hi,t):
             return dict(scope=i,lexeme=i,model='m',F=[lo,hi],confirmed_membership=True,
