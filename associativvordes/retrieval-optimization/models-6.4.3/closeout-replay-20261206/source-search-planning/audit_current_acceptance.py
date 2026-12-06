@@ -1,6 +1,6 @@
 """Audit current Stage 6.4.3 bounds and unresolved criteria without approving them."""
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 import gzip
 import json
@@ -10,6 +10,36 @@ from restore_stage643_locked_projection import require, ro, sha
 
 def read(path):
     return json.loads(gzip.decompress(path.read_bytes()) if path.suffix=='.gz' else path.read_bytes())
+
+
+def exact_owner_reviews(db, packet):
+    lock='71023b6ea87fccc79ece143b042411f58de38470ab9911c3ee30d0dec8115e89'
+    require(sha(packet)==lock,'exact owner proposal packet drift')
+    with gzip.open(packet,'rt') as f:
+        reviews={row['id']:row for row in map(json.loads,f)}
+    require(len(reviews)==39,'wrong original review scope count')
+    current={x:(state,json.loads(payload)) for x,state,payload in
+             db.execute('select scope,status,payload from owner_model_resolution')}
+    require(set(reviews)==set(current),'reviewed owner scope lost or duplicated')
+    for ident,row in reviews.items():
+        state,saved=current[ident]
+        require(saved==row and state==row['review_status'],'reviewed owner payload drift')
+        if state=='reviewed_source_disagreement':
+            require(row['word']=='héritage' and len(row['alternative_models'])==2 and
+                    not db.execute('select 1 from binding where membership_id=?',(ident,)).fetchall(),
+                    'conflict has been silently bound')
+            continue
+        target=row['alias_target'] or ident
+        actual=db.execute("""select m.lexeme_id,m.sense_id,m.family,m.language,b.model_id
+                          from membership m join binding b on m.id=b.membership_id
+                          where m.id=?""",(target,)).fetchall()
+        require(actual==[tuple(row[k] for k in ('lexeme','sense','family','language','documented_model'))],
+                'documented protected model or alias target drift')
+        if row['alias_target']:
+            require(not db.execute('select 1 from binding where membership_id=?',(ident,)).fetchall(),
+                    'known alias has been bound twice')
+    return {'packet_sha256':lock,'exact_scopes':len(reviews),
+            'outcomes':dict(Counter(state for state,_ in current.values()))}
 
 
 def execute(root, queue, priority, caps):
@@ -31,6 +61,7 @@ def execute(root, queue, priority, caps):
                       for x in models) for models in c.values())
     A_assigned=sum(x['A']!=[0,100] for models in c.values() for x in models)
     with ro(index) as db:
+        owner_review=exact_owner_reviews(db,Path(__file__).resolve().parents[2]/'owner-model-review.jsonl.gz')
         state_src=defaultdict(dict)
         for l,s,state,n in db.execute('select language,source_id,state,count(*) from ipm_lexeme_source group by 1,2,3'):
             state_src[l].setdefault(s,{})[state]=n
@@ -47,7 +78,7 @@ def execute(root, queue, priority, caps):
     require(counts['globally_certified']==0 and caps['visible_changes_before_after']['globally_certified']==[0,0],
             'acceptance report cannot consume unmatched global certification')
     return {'schema':'stage643-current-verified-open-gates/1','checkpoint_index_sha256':digest,
-        'stage_completed':False,'counts':sizes,'frequency_source_totals_by_language':state_src,'frequency_rollup':risk,
+        'stage_completed':False,'counts':sizes,'initial_39_proposals':owner_review,'frequency_source_totals_by_language':state_src,'frequency_rollup':risk,
         'ordinary_archived_active_scopes':queue['action_classes']['ordinary_review'],
         'protected_or_conflict_archived_active_scopes':queue['action_classes']['protected_review'],
         'active_archived_scopes_with_specific_next_evidence':priority['prior_research_reused'],

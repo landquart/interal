@@ -40,6 +40,9 @@ FREQUENCY_WAVES = {
     'eb360b33f3cf992f6cdf166cc1968f8eec413163172558282717f5971a91a729':
         ('bnc-21-source-contextual', [('c934ad86070802a90e8fa6476a9a5782ed6d25ff248ea168471126b39dcd2c9b',
                                       'bnc-21-exact-approved-target-context-floors.json.gz')]),
+    '0eadb3c03196e7119af04b960a879469b354f39834cc4efd794a6b64a20b2812':
+        ('bnc-35-source-contextual', [('c82c90fcaa736fcd4cbea71e4407e8b140e81f9fe994ec522aec2c08d9efc7dd',
+                                      'bnc-35-exact-approved-target-context-floors.json.gz')]),
 }
 
 
@@ -87,7 +90,7 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
         while current in by_input:
             name,packets=by_input[current]
             lexical = current in FREQUENCY_WAVES
-            bnc=name in ('bnc-five-source-contextual','bnc-ten-source-contextual','bnc-thirteen-source-contextual','bnc-21-source-contextual')
+            bnc=name in ('bnc-five-source-contextual','bnc-ten-source-contextual','bnc-thirteen-source-contextual','bnc-21-source-contextual','bnc-35-source-contextual')
             corpes=name=='corpes-eight-source-lexical'
             sharoff=name=='sharoff-five-source-lexical'
             if sharoff and not (ru_originals and ru_wiki):

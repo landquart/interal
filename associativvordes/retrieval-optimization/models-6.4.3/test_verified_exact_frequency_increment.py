@@ -98,3 +98,15 @@ class ExactFrequencyIncrement(unittest.TestCase):
         self.assertEqual(p['frequency_rollup']['source_points'],2964)
         self.assertEqual(p['frequency_rollup']['contextual_lower_bounds'],183)
         self.assertFalse(p['stage_completed'])
+
+    def test_owner_39_reconciled_without_binding_heritage(self):
+        r=json.loads((PACK/'exact-bnc-35-contextual-dual-replay.json').read_text())
+        self.assertEqual(r['new_contextual_lower_bounds'],35)
+        self.assertEqual(r['rank_after']['admitted_finite_winners'],1076)
+        self.assertEqual(r['rank_after']['captured_finite_winners'],177)
+        q=json.loads((PACK/'source-search-planning/current-acceptance-after-bnc-35.json').read_text())
+        self.assertEqual(q['initial_39_proposals']['outcomes'],
+                         {'documented':36,'existing_binding_alias':2,'reviewed_source_disagreement':1})
+        self.assertFalse(q['stage_completed'])
+        self.assertEqual(q['ranks']['full_scope_certified'],0)
+        self.assertEqual(q['checkpoint_index_sha256'],r['output_sha256']['index.sqlite'])
