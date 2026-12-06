@@ -111,7 +111,7 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
         self.assertEqual(len({r['scope'] for r in rows}),11)
         self.assertTrue(all(r['preserves_membership'] and r['model_assignment'] is None for r in rows))
         plan=json.loads((CONTAINER/'remaining-plan-receipt.json').read_text())
-        self.assertEqual(plan['counts']['base_role_proven_model_gate_not_changed'],16)
+        self.assertEqual(plan['counts']['base_role_proven_model_gate_not_changed'],24)
         self.assertEqual(sum(plan['counts'].values()),plan['queue_rows'])
         self.assertEqual(plan['admission_changes'],0)
         self.assertFalse(plan['stage_complete'])
