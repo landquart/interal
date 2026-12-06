@@ -32,16 +32,23 @@ def main(a):
         bound={i:m for i,m in db.execute('select membership_id,model_id from binding')}
         lexical={i:(lo,hi,json.loads(p)) for i,lo,hi,p in db.execute('select id,F_lower,F_upper,payload from ipm_lexeme')}
     base_role={}
-    if a.base_role:
-        if digest(a.base_role)!='05017a84563633c9fdacb1f3ad9ab59e3e02c5a5b046a7287424652f823c65ac':
+    role_pins={
+        'es-criar-base-role.jsonl.gz':'05017a84563633c9fdacb1f3ad9ab59e3e02c5a5b046a7287424652f823c65ac',
+        'es-anima-base-role.jsonl.gz':'4c79a3d48bd6c0cd0022448bada199275d542da890c173dd702cbb6bf96ca162',
+    }
+    for role_packet in a.base_role or ():
+        if digest(role_packet)!=role_pins.get(role_packet.name):
             raise ValueError('base role packet lock mismatch')
-        for d in jsonrows(a.base_role):
+        for d in jsonrows(role_packet):
             i=d['scope']; x=intake[i]
             if i in base_role or i in bound or x['family']!=d['family'] or x['lexeme_id']!=d['lexeme'] or x['sense_id']!=d['sense']:
                 raise ValueError('base role scope changed '+i)
-            if hashlib.sha256(canon(x).encode()).hexdigest()!=d['exact_identity_payload_sha256'] or d['exact_authorized_scope_locus'] not in x['source_loci']:
+            locus=d.get('exact_authorized_scope_locus',d.get('exact_locus'))
+            if locus not in x['source_loci']:
                 raise ValueError('base role source changed '+i)
-            if not d['preserves_membership'] or d['model_assignment'] is not None or d['documentary_role']!='inherited_base_no_lexical_first_formative':
+            if 'exact_identity_payload_sha256' in d and hashlib.sha256(canon(x).encode()).hexdigest()!=d['exact_identity_payload_sha256']:
+                raise ValueError('base role lexical lock changed '+i)
+            if not d['preserves_membership'] or d['model_assignment'] is not None or d.get('documentary_role',d.get('diagnostic_role'))!='inherited_base_no_lexical_first_formative':
                 raise ValueError('base role overclaim '+i)
             base_role[i]=d
     work=[];campaigns=collections.defaultdict(list);counts=collections.Counter();sources=collections.defaultdict(list)
@@ -97,5 +104,5 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for n in ('index','owner','queue','rank','out'):
         p.add_argument('--'+n,required=True,type=Path)
-    p.add_argument('--base-role',type=Path)
+    p.add_argument('--base-role',type=Path,action='append')
     main(p.parse_args())

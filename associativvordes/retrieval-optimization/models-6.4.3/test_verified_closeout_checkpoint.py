@@ -8,11 +8,14 @@ CONTAINER=Path(__file__).parent/'closeout-replay-20261206'
 class VerifiedCloseoutCheckpoint(unittest.TestCase):
     def test_packets_are_pinned_disjoint_scope_specific(self):
         r=json.loads((CONTAINER/'applied-receipt.json').read_text())
-        paths=sorted(CONTAINER.glob('*delta.jsonl.gz'))+[CONTAINER/name for name in ('direct-base-reviewed.jsonl.gz','es-restored.jsonl.gz','it-restored.jsonl.gz')]
-        split_files=['exact-graph-es-branches-delta.jsonl.gz','exact-es-repeated-source-delta.jsonl.gz']
-        split_paths={name:sorted(CONTAINER.glob(name+'.part-*')) for name in split_files}
-        bodies=[p.read_bytes() for p in paths if not split_paths.get(p.name)]
-        bodies += [b''.join(p.read_bytes() for p in group) for group in split_paths.values() if group]
+        manifest=dict(line.split('\t') for line in (CONTAINER/'model-packets.tsv').read_text().splitlines())
+        self.assertEqual(len(manifest),len(set(manifest.values())))
+        bodies=[]
+        for expected,name in manifest.items():
+            path=CONTAINER/name
+            raw=path.read_bytes() if path.is_file() else b''.join(p.read_bytes() for p in sorted(CONTAINER.glob(name+'.part-*')))
+            self.assertEqual(hashlib.sha256(raw).hexdigest(),expected,name)
+            bodies.append(raw)
         by_scope={}
         hashes=[]
         for raw in bodies:
@@ -92,9 +95,13 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
         self.assertEqual(r['delta_sha256'],h)
         self.assertEqual(sum(r[k] for k in ('membership_changes','model_binding_changes','protected_changes')),0)
         final=json.loads((CONTAINER/'rank-receipt.json').read_text())
-        self.assertEqual(final['inputs']['index'],r['output_sha256'])
+        de=json.loads((CONTAINER/'de-frequency-applied-receipt.json').read_text())
+        self.assertEqual(de['input_index_sha256'],r['output_sha256'])
+        it2=json.loads((CONTAINER/'it-frequency-applied-receipt-2.json').read_text())
+        self.assertEqual(de['output_sha256'],it2['input_index_sha256'])
+        self.assertEqual(final['inputs']['index'],it2['output_sha256'])
         census=json.loads((CONTAINER/'integration-census-receipt.json').read_text())
-        self.assertEqual(census['index_sha256'],r['output_sha256'])
+        self.assertEqual(census['index_sha256'],it2['output_sha256'])
         self.assertEqual(census['unique_scope_models'],1853)
         self.assertEqual(census['mismatches'],[])
     def test_criar_scope_roles_are_diagnostic_only(self):
@@ -104,10 +111,34 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
         self.assertEqual(len({r['scope'] for r in rows}),11)
         self.assertTrue(all(r['preserves_membership'] and r['model_assignment'] is None for r in rows))
         plan=json.loads((CONTAINER/'remaining-plan-receipt.json').read_text())
-        self.assertEqual(plan['counts']['base_role_proven_model_gate_not_changed'],11)
+        self.assertEqual(plan['counts']['base_role_proven_model_gate_not_changed'],16)
         self.assertEqual(sum(plan['counts'].values()),plan['queue_rows'])
         self.assertEqual(plan['admission_changes'],0)
         self.assertFalse(plan['stage_complete'])
+    def test_dlexdb_applied_only_qualified_lexical_points(self):
+        raw=(CONTAINER/'stage643-dlexdb-exact.jsonl.gz').read_bytes()
+        h=hashlib.sha256(raw).hexdigest()
+        self.assertEqual(h,'1f39d7340adb5b8ef6b704725b139ac566a9a66e23e95ffa83774271692ea54a')
+        rows=[json.loads(line) for line in gzip.decompress(raw).splitlines()]
+        self.assertEqual(len({r['lexeme'] for r in rows}),21)
+        self.assertTrue(all(not r['sense_IPM_certified'] and r['language']=='de' for r in rows))
+        r=json.loads((CONTAINER/'de-frequency-applied-receipt.json').read_text())
+        self.assertEqual(r['delta_sha256'],h)
+        self.assertEqual(sum(r[k] for k in ('membership_changes','model_binding_changes','protected_changes')),0)
+    def test_independent_review_does_not_duplicate_inter_act(self):
+        raw=(CONTAINER/'fr-fac-inter-pon-ten-delta.jsonl.gz').read_bytes()
+        rows={r['scope']:r for r in map(json.loads,gzip.decompress(raw).splitlines())}
+        model='stage643:model:inter:fr:native-compound:act'
+        self.assertEqual({rows['et11:membership:'+n]['documented_model'] for n in ('380','391','392')},{model})
+        raw=(CONTAINER/'fr-reg-regul-delta.jsonl.gz').read_bytes()
+        self.assertNotIn('et11:membership:12945',{r['scope'] for r in map(json.loads,gzip.decompress(raw).splitlines())})
+    def test_second_italian_frequency_does_not_recount_first(self):
+        a,b=((CONTAINER/f).read_bytes() for f in ('stage643-itwac-exact.jsonl.gz','stage643-itwac-exact-2.jsonl.gz'))
+        one,two=({(r['source'],r['lexeme']) for r in map(json.loads,gzip.decompress(raw).splitlines())} for raw in (a,b))
+        self.assertEqual((len(one),len(two),len(one&two)),(8,8,0))
+        rec=json.loads((CONTAINER/'it-frequency-applied-receipt-2.json').read_text())
+        self.assertEqual(rec['delta_sha256'],hashlib.sha256(b).hexdigest())
+        self.assertEqual(rec['counts']['new_lexical_source_points'],8)
     def test_equal_frequency_does_not_close_competition(self):
         def row(i,lo,hi,t):
             return dict(scope=i,lexeme=i,model='m',F=[lo,hi],confirmed_membership=True,
