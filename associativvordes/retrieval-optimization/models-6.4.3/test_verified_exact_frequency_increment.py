@@ -225,6 +225,27 @@ class ExactFrequencyIncrement(unittest.TestCase):
         self.assertEqual(receipt['rank_after']['admitted_finite_winners'] - receipt['rank_before']['admitted_finite_winners'], 2)
         self.assertEqual(receipt['rank_after']['globally_certified'], 0)
 
+    def test_exact_conversacion_frequency_keeps_the_lexical_competition_open(self):
+        from replay_stage643_reviewed_late_cycle import FREQUENCY_WAVES
+        (previous, (_, ((digest, name),))), = [
+            row for row in FREQUENCY_WAVES.items()
+            if row[1][0] == 'corpes-conversacion-source-lexical']
+        proof = (PACK / name).read_bytes()
+        self.assertEqual(hashlib.sha256(proof).hexdigest(), digest)
+        row, = map(json.loads, gzip.decompress(proof).splitlines())
+        self.assertEqual(row['raw_loci'], [[147122, 'N', 13726, '74.554004', '1445']])
+        self.assertFalse(row['sense_IPM_certified'])
+        receipt = json.loads((PACK / 'exact-corpes-conversacion-frequency-dual-replay.json').read_text())
+        previous_receipt = json.loads((PACK / 'exact-es-conversacion-thll-dual-replay.json').read_text())
+        self.assertEqual(previous_receipt['replay_sha256']['index.sqlite'], previous)
+        self.assertTrue(receipt['same_independent_outputs'])
+        self.assertEqual(receipt['new_source_points'], 1)
+        self.assertEqual(receipt['rank_before'], previous_receipt['rank_after'])
+        self.assertEqual(receipt['rank_before'], receipt['rank_after'])
+        change, = receipt['frequency_intervals_changed']
+        self.assertEqual(change['lexeme'], 'et11:lexeme:12533')
+        self.assertEqual(change['after_F'], row['prospective_F'])
+
     def test_exact_french_points_and_admitted_winners(self):
         from replay_stage643_reviewed_late_cycle import FREQUENCY_WAVES
         (baseline, (_, ((digest,name),))), = [row for row in FREQUENCY_WAVES.items() if row[1][0]=='fr-four-source-lexical']

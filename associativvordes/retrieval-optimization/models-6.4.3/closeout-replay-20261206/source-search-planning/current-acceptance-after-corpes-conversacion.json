@@ -1,0 +1,170 @@
+{
+  "active_archived_scopes_with_specific_next_evidence": 28,
+  "checkpoint_index_sha256": "cfc4be36730782404ed657aaae2d8effc9391f2f2d045adddc7f1e782966c7e3",
+  "counts": {
+    "binding": 8151,
+    "ipm_source": 23,
+    "membership": 8151,
+    "model": 3695,
+    "residual": 36,
+    "restored_binding_provenance": 2268
+  },
+  "frequency_rollup": {
+    "bounded_intervals": 37883,
+    "contextual_lower_bounds": 268,
+    "source_points": 3179,
+    "unknown_uppers": 15320
+  },
+  "frequency_source_totals_by_language": {
+    "de": {
+      "de/deu_lemma_rank_word_ipm_corrected.json": {
+        "bounded_interval": 339,
+        "unknown_upper": 1848
+      },
+      "de/dlexdb.lemma.cleaned_ipm6.json": {
+        "bounded_interval": 319,
+        "unknown_upper": 1629,
+        "verified_point": 239
+      },
+      "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+        "bounded_interval": 444,
+        "unknown_upper": 1743
+      },
+      "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+        "bounded_interval": 388,
+        "unknown_upper": 1757,
+        "verified_point": 42
+      }
+    },
+    "en": {
+      "en/bnc-clean2.lemmatized_spacy_ipm6.json": {
+        "bounded_interval": 2483,
+        "unknown_upper": 260,
+        "verified_exact_contextual_lexical_floor": 145,
+        "verified_point": 10
+      },
+      "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+        "bounded_interval": 2777,
+        "unknown_upper": 121
+      },
+      "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+        "bounded_interval": 2786,
+        "unknown_upper": 112
+      },
+      "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+        "bounded_interval": 2678,
+        "unknown_upper": 177,
+        "verified_point": 43
+      }
+    },
+    "es": {
+      "es/corpes_xxi.lemma.cleaned_ipm6.json": {
+        "bounded_interval": 2155,
+        "unknown_upper": 242,
+        "verified_point": 555
+      },
+      "es/es_wordlist.lemmatized_stanza_ipm6.json": {
+        "bounded_interval": 2117,
+        "unknown_upper": 835
+      },
+      "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+        "bounded_interval": 1620,
+        "unknown_upper": 1332
+      },
+      "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+        "bounded_interval": 1619,
+        "unknown_upper": 1333
+      },
+      "es/lifcach_1.1_all.lemma.cleaned_ipm6.json": {
+        "bounded_interval": 2683,
+        "unknown_upper": 210,
+        "verified_point": 59
+      }
+    },
+    "fr": {
+      "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+        "bounded_interval": 1590,
+        "unknown_upper": 751
+      },
+      "fr/lexik.wikipedia.lemma.cleaned_ipm6.json": {
+        "bounded_interval": 1707,
+        "unknown_upper": 97,
+        "verified_point": 537
+      },
+      "fr/lexique383.livres.lemma.cleaned_ipm6.json": {
+        "bounded_interval": 1489,
+        "unknown_upper": 349,
+        "verified_point": 503
+      },
+      "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+        "bounded_interval": 1871,
+        "unknown_upper": 463,
+        "verified_point": 7
+      }
+    },
+    "it": {
+      "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+        "bounded_interval": 1914,
+        "unknown_upper": 407,
+        "verified_point": 1
+      },
+      "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+        "bounded_interval": 1920,
+        "unknown_upper": 401,
+        "verified_point": 1
+      },
+      "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+        "bounded_interval": 1642,
+        "unknown_upper": 117,
+        "verified_exact_contextual_lexical_floor": 123,
+        "verified_point": 440
+      }
+    },
+    "ru": {
+      "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": {
+        "bounded_interval": 1489,
+        "unknown_upper": 251
+      },
+      "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": {
+        "bounded_interval": 818,
+        "unknown_upper": 631,
+        "verified_point": 291
+      },
+      "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": {
+        "bounded_interval": 1035,
+        "unknown_upper": 254,
+        "verified_point": 451
+      }
+    }
+  },
+  "gates_remaining": [
+    "catalogue horizon or exhausted source-specific proof for all remaining cases",
+    "extent and impact of incomplete original corpus information",
+    "proven unique top five or verified documented uncertainty under approved bounds",
+    "independent final validation and published acceptance"
+  ],
+  "initial_39_proposals": {
+    "exact_scopes": 39,
+    "outcomes": {
+      "documented": 36,
+      "existing_binding_alias": 2,
+      "reviewed_source_disagreement": 1
+    },
+    "packet_sha256": "71023b6ea87fccc79ece143b042411f58de38470ab9911c3ee30d0dec8115e89"
+  },
+  "ordinary_archived_active_scopes": 65,
+  "protected_or_conflict_archived_active_scopes": 22,
+  "ranks": {
+    "admitted_only": 1176,
+    "captured_under_separate_exact_literal_caps": 182,
+    "full_scope_certified": 0,
+    "internal_open_comparisons_not_added_to_external_lanes": 444
+  },
+  "schema": "stage643-current-verified-open-gates/1",
+  "stage_completed": false,
+  "top_five": {
+    "family_language_cases_with_a_finite_comparison": 672,
+    "models_with_paired_A_evidence_in_comparison": 0,
+    "not_a_unique_top_five_even_within_finite_comparison": 302
+  }
+}

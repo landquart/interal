@@ -94,6 +94,9 @@ FREQUENCY_WAVES = {
     '96d718b6daf3863a138abbff023450bf264da339a200ff7ab98a5fb1cfd1a8c2':
         ('dlex-late-21-source-lexical', [('dfd75cc73d299ec3d445f7625aa0517272ce1f4cb2a6fac06578c243287ddcf7',
                                           'de-dlex-late-21-exact-lexical-points.jsonl.gz')]),
+    '0ae1e30597f4c43e3936e7d892ead9b02f1ed178aacc9ea7a15eb7118f9a9d38':
+        ('corpes-conversacion-source-lexical', [('f491b9929c927ff3c2a9c7531136a1c77c6865ab890791ba732c6dd82afb98c4',
+                                                'es-corpes-conversacion-exact-lexical-point.jsonl.gz')]),
 }
 
 
@@ -339,7 +342,7 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
             name,packets=by_input[current]
             lexical = current in FREQUENCY_WAVES
             bnc=name in ('bnc-five-source-contextual','bnc-ten-source-contextual','bnc-thirteen-source-contextual','bnc-21-source-contextual','bnc-35-source-contextual','bnc-37-source-contextual','bnc-extra-five-source-contextual','bnc-extra-seven-source-contextual')
-            corpes=name in ('corpes-eight-source-lexical','corpes-late-nine-source-lexical','corpes-luminiscencia-source-lexical','corpes-dignatario-source-lexical','corpes-batch-eleven-source-lexical','corpes-batch-25-source-lexical','corpes-batch-40-source-lexical','corpes-batch-four-40-source-lexical','corpes-batch-five-16-source-lexical')
+            corpes=name in ('corpes-eight-source-lexical','corpes-late-nine-source-lexical','corpes-luminiscencia-source-lexical','corpes-dignatario-source-lexical','corpes-batch-eleven-source-lexical','corpes-batch-25-source-lexical','corpes-batch-40-source-lexical','corpes-batch-four-40-source-lexical','corpes-batch-five-16-source-lexical','corpes-conversacion-source-lexical')
             sharoff=name in ('sharoff-five-source-lexical','sharoff-late-manual-source-lexical')
             dlex=name in ('dlex-eight-source-lexical','dlex-late-21-source-lexical')
             itwac=name=='itwac-degnamente-contextual'
