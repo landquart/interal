@@ -9,6 +9,25 @@ PACK=Path(__file__).parent/'closeout-replay-20261206'
 
 
 class ExactFrequencyIncrement(unittest.TestCase):
+    def test_exact_corpus_point_can_precede_model_without_changing_admission(self):
+        from replay_stage643_reviewed_late_cycle import FREQUENCY_WAVES
+        (previous, (_, ((digest, name),))), = [
+            row for row in FREQUENCY_WAVES.items()
+            if row[1][0] == 'corpes-luminiscencia-source-lexical']
+        proof = (PACK / name).read_bytes()
+        self.assertEqual(hashlib.sha256(proof).hexdigest(), digest)
+        receipt = json.loads((PACK / 'exact-corpes-luminiscencia-frequency-dual-replay.json').read_text())
+        self.assertEqual(receipt['evidence_packet_sha256'], digest)
+        self.assertTrue(receipt['same_independent_outputs'])
+        self.assertEqual(receipt['rank_before'], receipt['rank_after'])
+        self.assertEqual(receipt['new_source_points'], 1)
+        self.assertEqual(receipt['verified_sense_frequencies'], 0)
+        self.assertTrue({'membership', 'model', 'residual'} <= set(receipt['immutables_checked']))
+        change, = receipt['frequency_intervals_changed']
+        self.assertEqual(change['lexeme'], 'et11:lexeme:6743')
+        self.assertGreater(change['after_F'][0], change['before_F'][0])
+        self.assertEqual(change['after_F'][1], change['before_F'][1])
+
     def test_exact_french_points_and_admitted_winners(self):
         from replay_stage643_reviewed_late_cycle import FREQUENCY_WAVES
         (baseline, (_, ((digest,name),))), = [row for row in FREQUENCY_WAVES.items() if row[1][0]=='fr-four-source-lexical']

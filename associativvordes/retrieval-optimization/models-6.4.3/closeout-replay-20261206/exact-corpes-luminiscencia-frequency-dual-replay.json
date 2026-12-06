@@ -1,0 +1,67 @@
+{
+  "evidence_packet_sha256": "95dd70f41884667c79eda02560239ab0ef6a62f5865f9a10795ad1c9b7a439e5",
+  "frequency_intervals_changed": [
+    {
+      "after_F": [
+        1.8042113194551557,
+        16.599438540239554
+      ],
+      "before_F": [
+        0.0,
+        16.599438540239554
+      ],
+      "lexeme": "et11:lexeme:6743",
+      "source_evidence": [
+        "stage643-corpes-exact-archived-unbound-lexeme:6743:N:353679"
+      ],
+      "word": "luminiscencia"
+    }
+  ],
+  "immutables_checked": [
+    "meta",
+    "membership",
+    "model",
+    "lexical_identity",
+    "residual",
+    "owner_model_resolution",
+    "intake_identity",
+    "archive_group",
+    "restored_binding_provenance",
+    "ipm_source",
+    "ipm_spelling",
+    "ipm_scope",
+    "ipm_replay_meta"
+  ],
+  "lexemes": 1,
+  "lexical_ids": [
+    "et11:lexeme:6743"
+  ],
+  "new_source_points": 1,
+  "output_sha256": {
+    "index.sqlite": "a04bd1575730bebcbf0519b10e94eb10636cf00a833d22f9726ed16ca3b0a8ad",
+    "plan/plan.json": "e922636d9fe2598278569ba780acbba16db2e04dfbdb9af015cb06ee1f348a05",
+    "plan/work.jsonl.gz": "a249185b910e1149262ebcdf2ca05b8b1a63820bfc451d4c0762c43622516466",
+    "rank/heritage-rank-scenarios.json": "c4423fb2e66fd2b59437d300ffdbfff3474f2a1d96854cef2ccec23190741468",
+    "rank/model-audit.jsonl.gz": "60fb498708a15e40fb47940fd16b68f246c4e366d38b41f1a31ce1caabc0ff37",
+    "rank/pending-ranking-impact.jsonl.gz": "8fd3ba08e5a887194d01689fd3cb22d412edaa5f29eba1db9dcd920731de7c15",
+    "rank/receipt.json": "c95ad9d82dad8994673a19a3a49554319f5b07f16fe708313c83c0ec752dff7b",
+    "receipt.json": "7bd96cd35179c572f6095014731cfd1fbc33eefe68bbc4fef167d740fd351f37",
+    "remaining.jsonl.gz": "b2efba03348df552dad892f312a5599fa0215f54d3e2a674e2649b427575776c"
+  },
+  "rank_after": {
+    "admitted_finite_winners": 1165,
+    "captured_finite_winners": 180,
+    "globally_certified": 0,
+    "open_comparisons": 473
+  },
+  "rank_before": {
+    "admitted_finite_winners": 1165,
+    "captured_finite_winners": 180,
+    "globally_certified": 0,
+    "open_comparisons": 473
+  },
+  "same_independent_outputs": true,
+  "schema": "stage643-verified-exact-frequency-increment/1",
+  "stage_completed": false,
+  "verified_sense_frequencies": 0
+}

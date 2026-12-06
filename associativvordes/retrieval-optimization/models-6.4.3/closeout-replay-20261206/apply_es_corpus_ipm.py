@@ -25,7 +25,10 @@ def apply(a):
         loci=r['raw_loci']
         if not actual or not actual[0] or Decimal(str(actual[0]))<Decimal(str(lo)) or sum(Decimal(p[3]) for p in loci)!=Decimal(str(lo)) or not all(p[0]>0 and p[1]==r['raw_pos'] for p in loci):
             raise ValueError('raw stratum no longer reconciles')
-        for x in r['archived_bindings']:
+        if r.get('pending_morphology_not_changed'):
+            from verify_exact_pending_es_lexical_scope import verify_pending
+            verify_pending(old,getattr(a,'owner',None),a.delta,r)
+        for x in (() if r.get('pending_morphology_not_changed') else r['archived_bindings']):
             m=old.execute('select lexeme_id,sense_id,family from membership where id=?',(x['scope'],)).fetchone()
             if m!=(i,x['sense_locator'],x['family']) or x['scope'] in protected:
                 raise ValueError('original binding is not unchanged: '+x['scope'])
@@ -78,4 +81,5 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description='Apply qualified, source-locked CORPES lexical scores')
     for n in ('index','delta','out'):p.add_argument('--'+n,type=Path,required=True)
     p.add_argument('--delta-sha',required=True)
+    p.add_argument('--owner',type=Path)
     apply(p.parse_args())

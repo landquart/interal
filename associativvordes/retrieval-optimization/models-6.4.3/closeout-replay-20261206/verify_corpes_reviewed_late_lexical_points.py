@@ -12,9 +12,10 @@ from apply_es_corpus_ipm import RAW_SHA, SOURCE, rows
 LEDGER='91166ccb68bafe84e21d080d0d0e408781c69fb773f2ef389ca09299dc401ecc'
 
 
-def run(index, ledger, native, global_es, packet):
+def run(index, ledger, native, global_es, packet, owner=None):
     bodies=list(rows(packet))
-    expected_points = 9 if sha(packet)=='347baa38a50732f19ded21c796115afb70312df69e72f2e695af4276377d51b5' else 8
+    from verify_exact_pending_es_lexical_scope import PACKET_PIN,verify_pending
+    expected_points = {PACKET_PIN:1,'347baa38a50732f19ded21c796115afb70312df69e72f2e695af4276377d51b5':9}.get(sha(packet),8)
     require(len(bodies)==len({r['lexeme'] for r in bodies})==expected_points,'unexpected exact identities')
     archive=gzip.decompress(ledger.read_bytes())
     require(hashlib.sha256(archive).hexdigest()==LEDGER,'reviewed original POS ledger changed')
@@ -38,12 +39,17 @@ def run(index, ledger, native, global_es, packet):
             d[h['line']]=h
         with ro(index) as db:
             x,=r['archived_bindings']
-            result=db.execute('''select m.id,m.sense_id,m.family,b.model_id
-                from membership m join binding b on m.id=b.membership_id where m.lexeme_id=?''',(i,)).fetchall()
-            require(result==[(x['scope'],x['sense_locator'],x['family'],x['model'])] and
-                    (expected['sense_id'],expected['family'])==(x['sense_locator'],x['family']) and
-                    not db.execute('select 1 from owner_model_resolution where scope=?',(x['scope'],)).fetchall(),
-                    'archive lexeme/sense/model or owner state changed '+i)
+            if r.get('pending_morphology_not_changed'):
+                verify_pending(db,owner,packet,r)
+                require((expected['sense_id'],expected['family'])==(x['sense_locator'],x['family']),
+                        'unbound corpus locus does not match the retained sense')
+            else:
+                result=db.execute('''select m.id,m.sense_id,m.family,b.model_id
+                    from membership m join binding b on m.id=b.membership_id where m.lexeme_id=?''',(i,)).fetchall()
+                require(result==[(x['scope'],x['sense_locator'],x['family'],x['model'])] and
+                        (expected['sense_id'],expected['family'])==(x['sense_locator'],x['family']) and
+                        not db.execute('select 1 from owner_model_resolution where scope=?',(x['scope'],)).fetchall(),
+                        'archive lexeme/sense/model or owner state changed '+i)
     for ed,path in (('es',native),('en',global_es)):
         d=wanted[ed]; h=sha(path); seen=set()
         with gzip.open(path,'rb') as f:
