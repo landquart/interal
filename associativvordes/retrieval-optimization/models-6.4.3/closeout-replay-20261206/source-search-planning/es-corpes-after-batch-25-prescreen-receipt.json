@@ -1,0 +1,20 @@
+{
+  "carrier_status": {
+    "blocked_frozen_carrier_absent_or_multiple_same_POS": 117,
+    "both_hold_single_POS_head_editorial_review_required": 412
+  },
+  "checkpoint": "corpes-batch-25-1",
+  "filters": {
+    "already_verified": 458,
+    "non_single_binding": 140,
+    "protected": 2,
+    "same_spelling": 131
+  },
+  "index_sha256": "48af367d0fcb146fe102dde0b79050f95fab169c1ce0e67229c914b8b0850b7c",
+  "ledger": "91166ccb68bafe84e21d080d0d0e408781c69fb773f2ef389ca09299dc401ecc",
+  "output_sha256": "04acf39cfe3b5209015c44d4b1020bb1db20a4a8eb85a33115710fc2c19632ce",
+  "regeneration_requires_exact_pinned_native_and_global_carriers": true,
+  "scanner": "prescreen_corpes_positive_retained_lexemes.py",
+  "state": "machine triage, NOT approval",
+  "total": 529
+}

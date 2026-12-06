@@ -72,6 +72,28 @@ class ExactFrequencyIncrement(unittest.TestCase):
         self.assertEqual(receipt['rank_after']['admitted_finite_winners'] - receipt['rank_before']['admitted_finite_winners'], 4)
         self.assertEqual(receipt['rank_after']['globally_certified'], 0)
 
+    def test_second_corpus_batch_is_disjoint_and_rank_gain_stays_finite(self):
+        from replay_stage643_reviewed_late_cycle import FREQUENCY_WAVES
+        (previous, (_, ((digest, name),))), = [
+            row for row in FREQUENCY_WAVES.items()
+            if row[1][0] == 'corpes-batch-25-source-lexical']
+        proof = (PACK / name).read_bytes()
+        self.assertEqual(hashlib.sha256(proof).hexdigest(), digest)
+        rows = list(map(json.loads, gzip.decompress(proof).splitlines()))
+        earlier = list(map(json.loads, gzip.decompress((PACK / 'es-corpes-batch-eleven-exact-lexical-points.jsonl.gz').read_bytes()).splitlines()))
+        self.assertEqual(len(rows), len({r['lexeme'] for r in rows}))
+        self.assertEqual(len(rows), 25)
+        self.assertFalse({r['lexeme'] for r in rows} & {r['lexeme'] for r in earlier})
+        receipt = json.loads((PACK / 'exact-corpes-batch-25-frequency-dual-replay.json').read_text())
+        previous_receipt = json.loads((PACK / 'exact-corpes-batch-eleven-frequency-dual-replay.json').read_text())
+        self.assertEqual(previous_receipt['output_sha256']['index.sqlite'], previous)
+        self.assertTrue(receipt['same_independent_outputs'])
+        self.assertEqual(receipt['new_source_points'], 25)
+        self.assertEqual(receipt['rank_before'], previous_receipt['rank_after'])
+        self.assertEqual(receipt['rank_before']['open_comparisons'] - receipt['rank_after']['open_comparisons'], 2)
+        self.assertEqual(receipt['rank_after']['admitted_finite_winners'] - receipt['rank_before']['admitted_finite_winners'], 5)
+        self.assertEqual(receipt['rank_after']['globally_certified'], 0)
+
     def test_exact_french_points_and_admitted_winners(self):
         from replay_stage643_reviewed_late_cycle import FREQUENCY_WAVES
         (baseline, (_, ((digest,name),))), = [row for row in FREQUENCY_WAVES.items() if row[1][0]=='fr-four-source-lexical']
