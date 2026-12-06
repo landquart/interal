@@ -34,7 +34,7 @@ def fingerprints(inputs: list[Path]) -> dict[str, dict[str, str]]:
     for name in re.findall(r'["\x27]\$pack/([\w.-]+\.(?:json|gz|py|tsv))["\x27]', runner.read_text()):
         path = PACK / name
         evidence.update([path] if path.exists() else PACK.glob(name + ".part-*"))
-    for pattern in ("bnc-six-document-floors.json.gz.part-*", "fr-mass-strict-and-display.jsonl.gz.part-*", "sharoff-exact-remaining-nouns-and-verbs.jsonl.gz.part-*", "dlexdb-v2-eighteen-broad-evidence.json.gz.part-*", "ruwac-exact-adjectives.jsonl.gz.part-*", "fr-ipm-exact.jsonl.gz.part-*", "es-ipm-exact.jsonl.gz.part-*",
+    for pattern in ("bnc-six-document-floors.json.gz.part-*", "fr-mass-curated-polysemy-and-contextualiser.jsonl.gz.part-*", "fr-mass-strict-and-display.jsonl.gz.part-*", "sharoff-exact-remaining-nouns-and-verbs.jsonl.gz.part-*", "dlexdb-v2-eighteen-broad-evidence.json.gz.part-*", "ruwac-exact-adjectives.jsonl.gz.part-*", "fr-ipm-exact.jsonl.gz.part-*", "es-ipm-exact.jsonl.gz.part-*",
                     "ru-ipm-exact.jsonl.gz.part-*", "newmodel-documentary-frontier-overlay.jsonl.gz.part-*", "four-lane-documentary-overlay.jsonl.gz.part-*", "extended-corpus-ceilings.jsonl.gz.part-*", "stage643-itwac-exact-5.jsonl.gz.part-*", "stage643-itwac-exact-6.jsonl.gz.part-*", "stage643-itwac-exact-fused.jsonl.gz.part-*", "stage643-itwac-exact-8.jsonl.gz.part-*"):
         evidence.update(PACK.glob(pattern))
     for line in (PACK / "model-packets.tsv").read_text().splitlines():
