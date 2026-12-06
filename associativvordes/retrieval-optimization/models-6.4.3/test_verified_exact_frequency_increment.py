@@ -212,3 +212,15 @@ class ExactFrequencyIncrement(unittest.TestCase):
         self.assertFalse(r['remaining_genuine_competitor']['strictly_dominated'])
         self.assertEqual(r['exact_exterior_aliases_noncompeting'],2)
         self.assertFalse(r['frequency_mutations'] or r['catalogue_or_membership_mutations'] or r['stage_completed'])
+
+    def test_exact_history_join_covers_current_tail_without_admitting_anything(self):
+        p=PACK/'source-search-planning'/'exact-history-reuse-census-after-fr-two-outside-aliases.json.gz'
+        r=json.loads(gzip.decompress(p.read_bytes()))
+        self.assertEqual(len({x['identity']['scope'] for x in r['rows']}),92)
+        self.assertEqual(r['exact_previous_review_matches'],70)
+        self.assertEqual(r['counts_by_action'],{'exact_next_evidence_already_defined':29,
+                         'previous_review_reuse_before_search':42,
+                         'protected_or_conflict_use_existing_exact_scope_only':21})
+        for name,digest in r['review_packets'].items():
+            self.assertEqual(hashlib.sha256((PACK/name).read_bytes()).hexdigest(),digest)
+        self.assertFalse(r['catalogue_or_membership_mutations'] or r['frequency_mutations'] or r['exhaustion_claim'])
