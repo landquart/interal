@@ -1,0 +1,35 @@
+name: Stage643 locked CORPES and Sharoff sources
+on:
+  push:
+    branches:
+      - audit/interal-643-recovery-export-20261206
+    paths:
+      - .github/workflows/stage643-recover-original-corpora.yml
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - file: corpes.tsv
+            url: https://www.rae.es/corpes/assets/rae/files/corpes/diccionario_frecuencias_corpes_alfa.tsv
+            sha: 16203075050080abd4e5eabe35db5723bc74563707ea62244e48d94ba17d38cb
+          - file: rnc.tsv.xz
+            url: https://ssharoff.github.io/frqc/ru/rnc-orig.out.lpos-clean2-biwt.tsv.xz
+            sha: 5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827
+          - file: ruwac.tsv.xz
+            url: https://ssharoff.github.io/frqc/ru/ruwac.out.gz.lpos-clean2-biwt.tsv.xz
+            sha: 200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6
+    steps:
+      - run: |
+          curl --fail --location --retry 2 --max-time 120 '${{ matrix.url }}' -o '${{ matrix.file }}'
+          echo '${{ matrix.sha }}  ${{ matrix.file }}' | sha256sum -c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage643-${{ matrix.file }}
+          path: ${{ matrix.file }}
+          retention-days: 1
+          if-no-files-found: error
