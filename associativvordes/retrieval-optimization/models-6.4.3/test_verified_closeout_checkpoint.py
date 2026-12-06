@@ -9,10 +9,13 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
     def test_packets_are_pinned_disjoint_scope_specific(self):
         r=json.loads((CONTAINER/'applied-receipt.json').read_text())
         paths=sorted(CONTAINER.glob('*delta.jsonl.gz'))+[CONTAINER/'direct-base-reviewed.jsonl.gz']
+        split_files=['exact-graph-es-branches-delta.jsonl.gz','exact-es-repeated-source-delta.jsonl.gz']
+        split_paths={name:sorted(CONTAINER.glob(name+'.part-*')) for name in split_files}
+        bodies=[p.read_bytes() for p in paths if not split_paths.get(p.name)]
+        bodies += [b''.join(p.read_bytes() for p in group) for group in split_paths.values() if group]
         by_scope={}
         hashes=[]
-        for p in paths:
-            raw=p.read_bytes()
+        for raw in bodies:
             hashes.append(hashlib.sha256(raw).hexdigest())
             for ln in gzip.decompress(raw).splitlines():
                 x=json.loads(ln)

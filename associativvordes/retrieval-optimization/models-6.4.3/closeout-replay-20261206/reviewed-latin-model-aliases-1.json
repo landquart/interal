@@ -1,0 +1,105 @@
+{
+  "canonical_model_aliases": [
+    {
+      "alias_model": "stage643:model:ver:en:latin-pivot:uerax",
+      "canonical_model": "stage643:model:ver:en:latin-pivot:verax",
+      "classify_existing_witnesses_once": true,
+      "evidence": {
+        "archive_scope_1": "et11:membership:12419",
+        "archive_scope_2": "et11:membership:12420",
+        "first_component_1": "verax_deadjectival_adjective_from_verus",
+        "first_component_2": "-ax",
+        "lexeme_1": "et11:lexeme:12419",
+        "lexeme_2": "et11:lexeme:12420",
+        "witness_1": {
+          "additional_editorial_locator": null,
+          "earlier": [
+            {
+              "head": "vērax",
+              "node": "n50496",
+              "sha256": "39b8814cf1091ff6e20f17af00ea3dacdf56d4649026ed4fa49fdf596c51b9f5"
+            },
+            {
+              "head": "vērus",
+              "node": "n50667",
+              "sha256": "e317fecb260005fc2cb20f04a7bab3ad16f070917d0fdd3d5faeb868ab2ee12f"
+            }
+          ],
+          "identity_bridge": null,
+          "latin_edition_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32",
+          "line": 49063,
+          "native_edition_sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          "native_gloss": "The quality of speaking or stating the truth; truthfulness.",
+          "publisher": "https://www.merriam-webster.com/dictionary/veracity",
+          "publishers": [
+            "https://www.merriam-webster.com/dictionary/veracity"
+          ],
+          "raw_sha256": "5c5285f28bbafb59773f6e660b64b6264525ac923adbe0fb5fede98fb2dad9d6",
+          "slot": 0
+        },
+        "witness_2": {
+          "component": "-ax",
+          "explanation": "Exact dictionary ancestry: uerax uerus. The earliest substantive formation is -ax; later suffixes and transfer do not define it.",
+          "lane": "english-gcide-supplementary-first-models.jsonl.gz",
+          "source": [
+            "https://gcide.gnu.org.ua/",
+            "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/ls"
+          ],
+          "stable_model": "stage643:model:ver:en:latin-pivot:uerax"
+        },
+        "word_1": "veracity",
+        "word_2": "veracious"
+      },
+      "family": "et11:family:ver",
+      "language": "en",
+      "observed_candidate_F": {
+        "et11:lexeme:12419": [
+          0.0,
+          8.028369916148032
+        ],
+        "et11:lexeme:12420": [
+          0.0,
+          66.77400120820687
+        ]
+      },
+      "preserve_original_records": true,
+      "reason": "Both documented lineages have the same earliest independent formation Latin vērus → vērāx (-ax); uerax and verax differ only in consonantal Latin u/v rendering. Later -itas (veracity) and English derivation (veracious) are not separate first components.",
+      "typed_frequency_qualified": {
+        "et11:lexeme:12419": false,
+        "et11:lexeme:12420": false
+      }
+    }
+  ],
+  "index_models": 3131,
+  "index_sha256": "5838e4bc652aee760b7c2b84b4fbfca0ddcc6dcc830e6b47e2df7388b3007079",
+  "input_mutated": false,
+  "latin_pivot_models_tested": 1515,
+  "orthographic_collision_groups": [
+    {
+      "family": "et11:family:ver",
+      "language": "en",
+      "models": [
+        "stage643:model:ver:en:latin-pivot:uerax",
+        "stage643:model:ver:en:latin-pivot:verax"
+      ],
+      "orthographic_probe": "uerax"
+    }
+  ],
+  "orthography_alone_is_not_binding": true,
+  "protected_evidence_not_applied": [
+    {
+      "archive_scope": "et11:membership:12425",
+      "gloss": "Conforming to fact, reality or rule; true.",
+      "note": "Both etymologies derive Anglo-French verai from reconstructed *veracus from Latin verax. Exact adjective only; never transfer any frequency of the adverb.",
+      "sources": [
+        "https://www.ahdictionary.com/word/search.html?q=very",
+        "https://www.merriam-webster.com/dictionary/very"
+      ],
+      "supported_same_earliest_formation": "stage643:model:ver:en:latin-pivot:verax",
+      "unchanged": true,
+      "word": "very"
+    }
+  ],
+  "protected_membership_changed": false,
+  "schema": "stage643-reviewed-model-aliases/1"
+}

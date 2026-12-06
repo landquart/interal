@@ -13,6 +13,8 @@ test ! -e "$final"
 mkdir -p "$(dirname "$final")"
 stamp="$(mktemp -d "$(dirname "$final")/.stage643-closeout.XXXXXXXX")"
 trap 'rm -rf -- "$stamp"' EXIT
+cat "$pack"/exact-graph-es-branches-delta.jsonl.gz.part-* > "$stamp/es-branches-delta.jsonl.gz"
+cat "$pack"/exact-es-repeated-source-delta.jsonl.gz.part-* > "$stamp/es-repeated-source-delta.jsonl.gz"
 python "$root/restore_stage643_locked_projection.py" --base "$original" --owner "$owner" --out "$stamp/base"
 python "$pack/prepare_rank_closeout_queue.py" --index "$stamp/base/index.sqlite" --frequency "$freq" --out "$stamp/base-queue.jsonl.gz"
 python "$root/apply_stage643_verified_increment.py" --index "$stamp/base/index.sqlite" --receipt "$stamp/base/receipt.json" --owner "$owner" --queue "$stamp/base-queue.jsonl.gz" --out "$stamp/applied" \
@@ -24,11 +26,13 @@ python "$root/apply_stage643_verified_increment.py" --index "$stamp/base/index.s
  --batch 4c63f4a07365d2a9118b29dbca943fff787ae2af5888f277464513365b009a6d "$pack/exact-graph-parent2-model-delta.jsonl.gz" \
  --batch 8026e2b65260404db1ec1c445e7e93bb57f1891943d86c100606825e03537ac7 "$pack/exact-es-native-article-model-delta.jsonl.gz" \
  --batch 9895749e996ea45c0b6b85aef8a349d17de6ef2e429e4bc3a960daf543279a66 "$pack/direct-lexical-nominalization-delta.jsonl.gz" \
- --batch 8c238cf9df47edb65730ae5bea671d1e61cd2ced7d00e981ec2932f93e361754 "$pack/exact-graph-fr-it-delta.jsonl.gz"
+ --batch 8c238cf9df47edb65730ae5bea671d1e61cd2ced7d00e981ec2932f93e361754 "$pack/exact-graph-fr-it-delta.jsonl.gz" \
+ --batch fc0cee99d9b171a36550d79de073b6221f85f73803dee0ca47656158ad3a7ab2 "$stamp/es-branches-delta.jsonl.gz" \
+ --batch 354b45f2d529c57110e545122040f81bd77df10f97e639983ee22ad100f038c9 "$stamp/es-repeated-source-delta.jsonl.gz"
 python "$pack/prepare_rank_closeout_queue.py" --index "$stamp/applied/index.sqlite" --frequency "$freq" --out "$stamp/remaining.jsonl.gz"
 python "$pack/bind_hered_lexique.py" --index "$stamp/applied/index.sqlite" --base "$owner" --raw "$lexique" --wiki "$lexik" --out "$stamp/index.sqlite"
 python "$pack/rank_closeout_frequency.py" --index "$stamp/index.sqlite" --queue "$stamp/remaining.jsonl.gz" --frequency "$freq" \
  --outside "$root/cross-source-model-frontier-ranking.jsonl.gz" --heritage-delta "$root/owner-model-review.jsonl.gz" \
- --protected-aliases "$pack/protected-aliases-1.json" --ordinary-aliases "$pack/exact-owner-archive-aliases.jsonl.gz" --out "$stamp/rank"
+ --protected-aliases "$pack/protected-aliases-1.json" --ordinary-aliases "$pack/exact-owner-archive-aliases.jsonl.gz" --model-aliases "$pack/reviewed-latin-model-aliases-1.json" --out "$stamp/rank"
 mv -T -- "$stamp" "$final"
 trap - EXIT

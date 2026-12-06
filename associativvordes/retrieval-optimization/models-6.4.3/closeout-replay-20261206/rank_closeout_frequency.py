@@ -18,7 +18,7 @@ def dump(path, values):
     data=''.join(json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n' for x in values)
     path.write_bytes(gzip.compress(data.encode(),mtime=0))
 
-def compute(index, queue, frequency, outside, association=None, scenario=None, protected_aliases=None, ordinary_aliases=None):
+def compute(index, queue, frequency, outside, association=None, scenario=None, protected_aliases=None, ordinary_aliases=None, model_aliases=None):
     """Compute over the supplied frozen frontier, preserving unknowns and ties."""
     db=read(index); fdb=read(frequency)
     profiles={}
@@ -29,11 +29,32 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
     pools=collections.defaultdict(dict)
     for i,f,l,p in db.execute('select id,family,language,payload from model'):
         models[i]=(f,l,json.loads(p))
+    equivalent={}
+    physical_model_count=len(models)
+    for e in model_aliases or ():
+        alias,canon=e['alias_model'],e['canonical_model']
+        if alias==canon or alias in equivalent or alias not in models or canon not in models or canon in equivalent:
+            raise ValueError('invalid canonical model map')
+        identity=(e['family'],e['language'])
+        if models[alias][:2]!=identity or models[canon][:2]!=identity or not e['preserve_original_records']:
+            raise ValueError('canonical model map identity drift')
+        witness=e['evidence']
+        for n,m in [(1,canon),(2,alias)]:
+            found=db.execute("select m.family,m.language,m.lexeme_id,b.model_id,json_extract(m.payload,'$.documented_first_component') from membership m join binding b on b.membership_id=m.id where m.id=?",(witness[f'archive_scope_{n}'],)).fetchone()
+            expected=(*identity,witness[f'lexeme_{n}'],m,witness[f'first_component_{n}'])
+            if found!=expected:raise ValueError('canonical model witness drift')
+        a=models.pop(alias)[2]; x=models[canon][2]
+        combined=collections.defaultdict(list)
+        for t in (a,x):
+            for k,v in (t.get('prior_frontier') or {}).items():
+                if isinstance(v,list): combined[k].extend(v)
+        x['prior_frontier']=dict(combined)
+        equivalent[alias]=canon
     bound=set()
     documented=collections.defaultdict(dict)
     for mid,scope,le in db.execute('select b.model_id,m.id,m.lexeme_id from binding b join membership m on b.membership_id=m.id'):
         bound.add(scope)
-        documented[mid].setdefault(le,[]).append(scope)
+        documented[equivalent.get(mid,mid)].setdefault(le,[]).append(scope)
     for r in rows(queue):
         scope=r['id'] if 'id' in r else r['scope']
         if scope in bound: raise ValueError('stale residual queue: '+scope)
@@ -43,7 +64,7 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
         hi=profile[0][1]
         if not profile[2]:hi=min(hi,r.get('F_upper',100))
         model_options=r.get('alternative_models')
-        model_options=None if not model_options else {x['model'] for x in model_options}
+        model_options=None if not model_options else {equivalent.get(x['model'],x['model']) for x in model_options}
         pools[key][scope]=(r,hi,model_options)
     aliases={}
     for e in protected_aliases or ():
@@ -83,7 +104,7 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
                 r,hi,_=pools[f,l][arc]
                 if r['lexeme']!=e['lexeme'] or r['word']!=e['word']:raise ValueError('archive alias identity drift')
                 conflict=pools[f,l][i]
-                pools[f,l][i]=(conflict[0],max(conflict[1],hi),{v['model'] for v in e['alternative_models']})
+                pools[f,l][i]=(conflict[0],max(conflict[1],hi),{equivalent.get(v['model'],v['model']) for v in e['alternative_models']})
                 aliases[arc]=i
                 pools[f,l].pop(arc)
     if scenario:
@@ -100,6 +121,21 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
         models.setdefault(mid,(f,l,{}))
         documented[mid].setdefault(scenario['lexeme'],[]).append(scope)
     outside={r['model']:r for r in rows(outside)}
+    outside_fully_captured=set(outside)
+    for alias,canon in equivalent.items():
+        if alias not in outside or canon not in outside:
+            outside_fully_captured.discard(canon)
+        seen={x['key']:x for x in outside.get(canon,{}).get('observed_outside_candidates',[])}
+        for e in outside.get(alias,{}).get('observed_outside_candidates',[]):
+            if e['key'] not in seen:
+                seen[e['key']]=e
+                continue
+            x=seen[e['key']]
+            x['observations']+=e['observations']
+            x['highest_observed_ceiling']=max(x['highest_observed_ceiling'],e['highest_observed_ceiling'])
+            for k in ('every_observed_reading_is_excluded_from_this_model_only','every_observed_reading_is_grammatical_or_owner_excluded'):
+                x[k]=x[k] and e[k]
+        outside[canon]={'observed_outside_candidates':[seen[k] for k in sorted(seen)]}
     spelling={(l,w):json.loads(p)['F_spelling_bound'][1] for l,w,p in fdb.execute('select language,word,payload from spelling')}
     scores=collections.defaultdict(dict)
     out=[]; impacts=collections.defaultdict(lambda:[0,0,0]); counts=collections.Counter()
@@ -128,7 +164,7 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
                 if r.get('scope') not in bound and r.get('scope') not in aliases and r.get('scope') not in pools[f,l] and (not scenario or r.get('scope') not in (scenario['scope'],scenario['archive_membership_id'])) and r.get('upper_F',100)>=floor:
                     prior_open.append([tag,r.get('scope'),r.get('upper_F',100)])
         winner=proof['representative_lexeme'];admitted=winner if not any(not x[2] for x in residual) else None
-        captured=admitted if mid in outside and not outside_open and not prior_open else None
+        captured=admitted if mid in outside_fully_captured and not outside_open and not prior_open else None
         # A model's maximum F in the captured pool: lower is supported by a known
         # positive typed lexeme; unknown competitors can only widen the upper.
         high=max([floor]+[x['F'][1] for x in evidence]+[x[1] for x in residual]+[x[1] for x in outside_open+outside_bounded]+[x[2] for x in prior_open])
@@ -151,6 +187,8 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
             if not any(impacts[scope]): impacts[scope][2]=1
     counts['exact_alias_scopes_ignored_in_competition']=len(aliases)
     counts['globally_certified']=0
+    counts['physical_model_ids']=physical_model_count
+    counts['exact_model_aliases']=len(equivalent)
     counts['scopes_bounded_in_all_existing_comparisons']=sum(k>0 and n==0 for k,n,_ in impacts.values())
     counts['scopes_with_open_comparisons']=sum(n>0 for _,n,_ in impacts.values())
     counts['scopes_without_distinct_existing_comparisons']=sum(x for _,_,x in impacts.values())
@@ -165,6 +203,7 @@ def main():
     p.add_argument('--heritage-delta',type=Path)
     p.add_argument('--protected-aliases',type=Path)
     p.add_argument('--ordinary-aliases',type=Path)
+    p.add_argument('--model-aliases',type=Path)
     a=p.parse_args()
     args=(a.index,a.queue,a.frequency,a.outside)
     alias_docs=json.loads(a.protected_aliases.read_text())['matched_protected_aliases'] if a.protected_aliases else None
@@ -173,13 +212,19 @@ def main():
         if digest(a.ordinary_aliases)!='01dd7e2b3acd345259145001c7c71d2fc7ab0dfd766b7502a1b45451125d9cc1':
             raise ValueError('unreviewed ordinary alias input')
         ordinary_docs=list(rows(a.ordinary_aliases))
-    baseline, rr, pending=compute(*args,protected_aliases=alias_docs,ordinary_aliases=ordinary_docs)
+    model_docs=None
+    if a.model_aliases:
+        if digest(a.model_aliases)!='b31d2ceb2dba9b3a51dac42bd9e342f53385911cf19d9d18ae5e74b414d74ae6':
+            raise ValueError('unreviewed model alias input')
+        model_docs=json.loads(a.model_aliases.read_text())['canonical_model_aliases']
+    baseline, rr, pending=compute(*args,protected_aliases=alias_docs,ordinary_aliases=ordinary_docs,model_aliases=model_docs)
     a.out.mkdir(parents=True,exist_ok=False)
     dump(a.out/'model-audit.jsonl.gz',rr);dump(a.out/'pending-ranking-impact.jsonl.gz',pending)
     receipt={'counts':baseline,'inputs':{k:digest(getattr(a,k)) for k in ('index','queue','frequency','outside')},
              'claim':'finite observed and admitted pools only, not complete model or affiliation horizon'}
     if a.protected_aliases:receipt['inputs']['protected_aliases']=digest(a.protected_aliases)
     if a.ordinary_aliases:receipt['inputs']['ordinary_aliases']=digest(a.ordinary_aliases)
+    if a.model_aliases:receipt['inputs']['model_aliases']=digest(a.model_aliases)
     if a.heritage_delta:
         receipt['inputs']['heritage_delta']=digest(a.heritage_delta)
         from heritage_adjudication import load,adjudicate,MODELS,SCOPE
@@ -187,7 +232,7 @@ def main():
         compare={}
         for name in MODELS:
             scenario=next(x for x in adjudicate(src,name) if x['scope']==SCOPE)
-            _,sc,_=compute(*args,scenario=scenario,protected_aliases=alias_docs,ordinary_aliases=ordinary_docs)
+            _,sc,_=compute(*args,scenario=scenario,protected_aliases=alias_docs,ordinary_aliases=ordinary_docs,model_aliases=model_docs)
             wanted=[x for x in sc if (x['family'],x['language'])==(scenario['family'],scenario['language'])]
             compare[name]=[{k:v for k,v in x.items() if k not in ('residual','outside_open','outside_bounded','prior_open')} for x in wanted]
         (a.out/'heritage-rank-scenarios.json').write_text(json.dumps(compare,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
