@@ -5,3 +5,9 @@ The publishable receipt carries 126 remaining exact model/lexeme jobs plausible 
 The exact next-evidence manifest routes documentary work only. Run
 `prioritize_next_documentary_evidence.py --planner PLANNER --pack THIS_DIR --register exact-documentary-next-evidence-register.json --out RECEIPT`
 with the latest no-repeat planner. A source receipt is reused only with an exact hash and matching scope, lexeme, sense, family, language and protection flag. A route is not an exclusion or completed analysis; it identifies the actual missing evidence. Unregistered scopes remain in the active queue.
+
+Use `../replay_stage643_reviewed_late_cycle.py` with `--left` and `--right` pointing
+to verified replay directories, plus `--owner`, `--frequency`, and `--checkpoints`.
+It finds subsequent checksum-locked waves by input snapshot, builds and validates
+both copies, then makes each checkpoint visible atomically. It reuses already
+verified waves and is not an acceptance or publication gate.

@@ -1,0 +1,467 @@
+{
+  "planner_sha256": "cbb0921bd63c4f67dfb6813b17c0091748bc7a6a96ccef46bb1488810fbc1889",
+  "schema": "stage643-exact-documentary-review/1",
+  "scopes": [
+    {
+      "authority": "previous_admitted_archive_scope",
+      "blocker": "first_formation_archive_article_bridge",
+      "disposition": "exact_archive_family_discrepancy_no_membership_change",
+      "etalon_archive_sha256": "1d6a5c2e73fcf956889428cb0e6e2d5dd1dba59837b3b5a2d172e70d098f5c72",
+      "exact_article_loci": [],
+      "exact_owner_archive": {
+        "correspondence_id": "et11:correspondence:10432",
+        "effective_state": "derivative_working_only",
+        "evidence_ids": [
+          "et11:evidence:02e246b11151bb196ada37201612aed7da8aa49d8c7257d77145de558190a417",
+          "et11:evidence:78fcb97c5fd3d23adbeea0e61c3dc4a88d69426a282778e8fc157fae0e9bbef2",
+          "et11:evidence:56369730bd10e95f080b446ccd3a220e4e5acc55e49bd49a77370badfcd93322",
+          "et11:evidence:ba3c1ef0cecb66ab853e27aa451d4c794c84175d43d290fbdc2733da9e19fbbc"
+        ],
+        "family_id": "et11:family:sec",
+        "family_label_id": "et11:family:sec",
+        "gloss": "Séchant.",
+        "id": "et11:membership:10432",
+        "language": "es",
+        "lexeme_id": "et11:lexeme:10432",
+        "locator": {
+          "file": "registry_ipm_updated.tsv",
+          "row": 6402,
+          "source_id": "src:docx",
+          "source_record_id": "10432"
+        },
+        "model_id": "et11:model:d650edc888594d63cc3af3e96b447e7b8e44329f2e450d1d286a0e1d7aaf2a07",
+        "role": "representative",
+        "role_route": "derivative_candidate",
+        "scientific_label": null,
+        "sense_id": "et11:sense:10432",
+        "source_status": "confirmed",
+        "split": "development",
+        "status": "working_included",
+        "word": "secante"
+      },
+      "exact_owner_checks": {
+        "catalog_decision_es_secante": 0,
+        "effective_record_status": "derivative_working_only",
+        "exact_batch_owner_review": 0,
+        "exact_batch_owner_scope_history": 0,
+        "exact_batch_review_state": 0,
+        "owner_entry_es_secante": 0,
+        "prior_decision_es_secante": 0,
+        "protected": false
+      },
+      "existing_model_ids": [
+        "stage643:model:sec:es:latin-pivot:sectio",
+        "stage643:model:sec:es:latin-pivot:sector",
+        "stage643:model:sec:es:latin-pivot:segmentum",
+        "stage643:model:sec:es:prefix:apart:dis",
+        "stage643:model:sec:es:prefix:between:inter"
+      ],
+      "existing_model_list_complete": false,
+      "family": "et11:family:sec",
+      "finite_comparison": "may_change_finite_winner",
+      "finite_comparison_counts": {
+        "bounded": 2,
+        "no_comparison": false,
+        "open": 5,
+        "scope": "et11:membership:10432"
+      },
+      "frequencies": {
+        "F_lexeme": [
+          0.0,
+          17.470102736579136
+        ],
+        "IPM_source_points": 0,
+        "IPM_source_uncertain": 5,
+        "scope_ceiling": 17.470102736579136
+      },
+      "language": "es",
+      "lexical_identity": "et11:lexeme:10432",
+      "membership_admitted_to_experiment": true,
+      "native_comparison_records": [
+        {
+          "etymology": [
+            "De secar y el sufijo -ante, cf. lat. siccantis."
+          ],
+          "line": 1008605,
+          "pos": "adj",
+          "raw_sha256": "dc32baf15bed807e4576b693f1ce855c56c8fb2dfbcfe4253423df53595027cf",
+          "senses": [
+            {
+              "categories": [
+                "ES:Variantes"
+              ],
+              "glosses": [
+                "Que seca. Variante de secador."
+              ],
+              "sense_index": "1"
+            },
+            {
+              "categories": [
+                "ES:América",
+                "ES:Uruguay"
+              ],
+              "glosses": [
+                "Que trae mala suerte."
+              ],
+              "sense_index": "2",
+              "tags": [
+                "Uruguay"
+              ]
+            }
+          ]
+        },
+        {
+          "etymology": [
+            "De secar y el sufijo -ante, cf. lat. siccantis."
+          ],
+          "line": 1008606,
+          "pos": "noun",
+          "raw_sha256": "135a32b56163cabeb60e7cb3f66cbd6abc8ec89f541face393c200240c20dd75",
+          "senses": [
+            {
+              "glosses": [
+                "Aceite secante."
+              ],
+              "sense_index": "3"
+            },
+            {
+              "glosses": [
+                "Papel secante."
+              ],
+              "sense_index": "4"
+            }
+          ]
+        },
+        {
+          "etymology": [
+            "Del latín secantis, de secare ('cortar')."
+          ],
+          "line": 1008607,
+          "pos": "adj",
+          "raw_sha256": "4866f8b2b27d09bd3cd6760b360a45814bf968f9fad1754357e5d9d5af711c08",
+          "senses": [
+            {
+              "categories": [
+                "ES:Geometría"
+              ],
+              "glosses": [
+                "Aplícase a las líneas o superficies que cortan a otras líneas o superficies."
+              ],
+              "sense_index": "1",
+              "topics": [
+                "geometry"
+              ]
+            }
+          ]
+        },
+        {
+          "etymology": [
+            "Del latín secantis, de secare ('cortar')."
+          ],
+          "line": 1008608,
+          "pos": "noun",
+          "raw_sha256": "5aacd72a1fa6041843235715d8e71786663ca995e1825a0eb9848829b575a40c",
+          "senses": [
+            {
+              "categories": [
+                "ES:Geometría"
+              ],
+              "glosses": [
+                "Por extensión, recta que corta a una circunferencia o círculo sin pasar por el punto central."
+              ],
+              "sense_index": "2",
+              "topics": [
+                "geometry"
+              ]
+            },
+            {
+              "categories": [
+                "ES:Matemáticas",
+                "ES:Términos infrecuentes"
+              ],
+              "glosses": [
+                "Función trigonométrica definida como la inversa del coseno."
+              ],
+              "raw_tags": [
+                "Matemáticas",
+                "trigonometría"
+              ],
+              "sense_index": "3",
+              "tags": [
+                "rare"
+              ]
+            }
+          ]
+        }
+      ],
+      "note": "Frozen archive Séchant exactly drying; not a valid SEC (cutting) first model. Separate mathematical meaning must not be substituted. Retain owner/archive authority; refer exact discrepancy to validation; no automatic deletion, reassignment, representative or frequency claim.",
+      "original_etalon_components": {
+        "lexemes": {
+          "archive_file": "database/lexemes.jsonl",
+          "data": {
+            "canonical_id": null,
+            "id": "et11:lexeme:10432",
+            "identity_status": "provisional_source_record",
+            "language": "es",
+            "lemma_candidate": "secante",
+            "lemma_id": null,
+            "locator": {
+              "file": "registry_ipm_updated.tsv",
+              "row": 6402,
+              "source_id": "src:docx",
+              "source_record_id": "10432"
+            },
+            "lookup_forms": [
+              "secante"
+            ],
+            "original_spelling": "secante",
+            "pos": "adj",
+            "source_record_id": "10432"
+          },
+          "line": 6402,
+          "raw_sha256": "62c57d4c41f2b7c60e2fd7fc97d8dab92ffa79c631c9fe23411a7b22d8e05701"
+        },
+        "memberships": {
+          "archive_file": "database/memberships.jsonl",
+          "data": {
+            "correspondence_id": "et11:correspondence:10432",
+            "evidence_ids": [
+              "et11:evidence:02e246b11151bb196ada37201612aed7da8aa49d8c7257d77145de558190a417",
+              "et11:evidence:78fcb97c5fd3d23adbeea0e61c3dc4a88d69426a282778e8fc157fae0e9bbef2",
+              "et11:evidence:56369730bd10e95f080b446ccd3a220e4e5acc55e49bd49a77370badfcd93322",
+              "et11:evidence:ba3c1ef0cecb66ab853e27aa451d4c794c84175d43d290fbdc2733da9e19fbbc"
+            ],
+            "family_id": "et11:family:sec",
+            "family_label_id": "et11:family:sec",
+            "id": "et11:membership:10432",
+            "lexeme_id": "et11:lexeme:10432",
+            "locator": {
+              "file": "registry_ipm_updated.tsv",
+              "row": 6402,
+              "source_id": "src:docx",
+              "source_record_id": "10432"
+            },
+            "model_id": "et11:model:d650edc888594d63cc3af3e96b447e7b8e44329f2e450d1d286a0e1d7aaf2a07",
+            "role": "representative",
+            "scientific_label": null,
+            "sense_id": "et11:sense:10432",
+            "source_status": "confirmed",
+            "status": "working_included"
+          },
+          "line": 6402,
+          "raw_sha256": "5c45dbe371b61a0badcfdb37d04c44122bd0700c294a33c2f31a8944eb1fe924"
+        },
+        "senses": {
+          "archive_file": "database/senses.jsonl",
+          "data": {
+            "gloss": "Séchant.",
+            "id": "et11:sense:10432",
+            "lexeme_id": "et11:lexeme:10432",
+            "locator": {
+              "file": "registry_ipm_updated.tsv",
+              "row": 6402,
+              "source_id": "src:docx",
+              "source_record_id": "10432"
+            },
+            "status": "source_asserted_not_validated"
+          },
+          "line": 6402,
+          "raw_sha256": "265a4fe431ecbc696faf51066496cec18259714f4d224348769677fd02f45288"
+        }
+      },
+      "possible_top_five_effect": "not_excluded_globally",
+      "protected": false,
+      "retained_for_full_index": true,
+      "scope": "et11:membership:10432",
+      "sense": "et11:sense:10432",
+      "sources": {
+        "https://dle.rae.es/secante": "DLE 24 distinguishes drying secante 1 < secar and cutting secante 2 from secans, -antis, of secare.",
+        "https://dle.rae.es/secar": "DLE secar < Latin siccare.",
+        "https://revistas-filologicas.unam.mx/nouatellus/index.php/nt/article/download/126/122/0#page=6": "Herrera Zapién explicitly distinguishes paper secante in Romance siccare branch from mathematical secante in learned secare branch.",
+        "https://upload.wikimedia.org/wikipedia/commons/b/be/Diccionario_de_autoridades._Tomo_VI.pdf#page=99": "RAE Autoridades VI 1739; distinguishes adjacent drying present participle of secar and mathematical secant."
+      },
+      "word": "secante"
+    },
+    {
+      "authority": "fixed_642_intake",
+      "blocker": "first_formation_at_exact_source_locus",
+      "disposition": "documentary_hold_technical_origin",
+      "exact_article_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          988466,
+          "696f4cc0e6cca410a85680a76bfefe3618fee1f433468b57d4c37ed2e239c8fb",
+          0
+        ]
+      ],
+      "existing_model_ids": [
+        "stage643:model:flex:es:latin-pivot:flexibilis",
+        "stage643:model:flex:es:latin-pivot:flexio",
+        "stage643:model:flex:es:prefix:direction:in"
+      ],
+      "existing_model_list_complete": false,
+      "family": "et11:family:flex",
+      "finite_comparison": "may_change_finite_winner",
+      "finite_comparison_counts": {
+        "bounded": 0,
+        "no_comparison": false,
+        "open": 5,
+        "scope": "s642:membership:e0f5d50dc233aa64ed5ab10ba8c70e692924bcebbcb28a00a59df80fb5eb2cc5"
+      },
+      "frequencies": {
+        "F_lexeme": [
+          0.0,
+          57.69321944307971
+        ],
+        "IPM_source_points": 0,
+        "IPM_source_uncertain": 5,
+        "scope_ceiling": 100
+      },
+      "language": "es",
+      "lexical_identity": "s642:lexeme:6b20eec0b58f6edd4878d759638a1c02ca4d2d306d2d04c6ff81d86299e475ac",
+      "membership_admitted_to_experiment": true,
+      "note": "Frozen explicit Spanish technical etymology supports same native derivational branch, and institutional sources verify exact mechanical synonymy. This is not sufficient to distinguish fresh technical derivation on flexión from technical extension or loan of a learned flect- / flex- form; no transfer merely from historical anatomical flexor, Portuguese or Catalan flector.",
+      "possible_top_five_effect": "not_excluded_globally",
+      "preferred_model_if_exact_native_formation": "stage643:model:flex:es:latin-pivot:flexio",
+      "protected": false,
+      "raw_verified_article_evidence": {
+        "etymology_links": [
+          [
+            "flexión",
+            "flexión#Español"
+          ],
+          [
+            "-or",
+            "-or#Español"
+          ]
+        ],
+        "etymology_texts": [
+          "De flexión y el sufijo -or."
+        ],
+        "senses": [
+          {
+            "categories": [
+              "ES:Mecánica"
+            ],
+            "examples": [
+              {
+                "text": "Momento flector."
+              }
+            ],
+            "glosses": [
+              "Que flexiona."
+            ],
+            "sense_index": "1",
+            "topics": [
+              "mechanics"
+            ]
+          }
+        ],
+        "word": "flector"
+      },
+      "retained_for_full_index": true,
+      "scope": "s642:membership:e0f5d50dc233aa64ed5ab10ba8c70e692924bcebbcb28a00a59df80fb5eb2cc5",
+      "sense": "s642:sense:c9a5ae190d29ef93c07de70e6b8892fdc9b5770dc30ae121eec66837253d0404",
+      "sources": {
+        "https://campusgrado.fi.uba.ar/pluginfile.php/33556/mod_resource/content/2/UTN-FRBA-IC%20-%20EI-U5-SAL-DC%20-%20Esfuerzos%20Caracter%C3%ADsticos%20-%20Ferr%C3%A9-Altieri-Pfeiffer.pdf#page=4": "UTN p.4 defines momento flexor o flector together; exact mechanics use, not historical derivation.",
+        "https://dle.rae.es/flexi%C3%B3n": "DLE immediate Latin donor flexio,-onis.",
+        "https://dle.rae.es/flexor": "DLE 24 broader bending definition, exemplifies anatomy and attributes Latin flexus plus -or; this could transmit semantic extension but no reference to engineering first entry.",
+        "https://es.scribd.com/document/825985491/La-Construccio-n-moderna-30-8-1906-n-%C2%BA-16": "Primary journal facsimile/OCR La Construcción Moderna, 30 Aug 1906 no.16, cement floor slab abacus text says momento flector twice; exact early technical use, no explicit coining.",
+        "https://lalengua.es/palabra/flexor": "Barcia p.778 explicit flexión etymology versus Academy 1884 p.500, Echegaray p.409 and Alemany p.782 direct Latin; exact quoted highlighted examples are anatomical, different from fixed mechanics scopes.",
+        "https://www.piarc.org/es/actividades/Diccionario-Vial-Terminologia-Transporte-Carretera/ficha-termino/82440-es-momento%20de%20flexi%C3%B3n.htm": "PIARC terminology entry uses momento flector as synonym of momento de flexión, guarantees exact mechanics concept only."
+      },
+      "word": "flector"
+    },
+    {
+      "authority": "fixed_642_intake",
+      "blocker": "first_formation_at_exact_source_locus",
+      "disposition": "documentary_hold_technical_origin",
+      "exact_article_loci": [
+        [
+          "es",
+          "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+          988465,
+          "941cce7a6545695277d79ae1b949baaeef6a0c24db1d78d88f2bbf9fdfad4f5e",
+          0
+        ]
+      ],
+      "existing_model_ids": [
+        "stage643:model:flex:es:latin-pivot:flexio",
+        "stage643:model:flex:es:prefix:direction:in"
+      ],
+      "existing_model_list_complete": false,
+      "family": "et11:family:flex",
+      "finite_comparison": "may_change_finite_winner",
+      "finite_comparison_counts": {
+        "bounded": 1,
+        "no_comparison": false,
+        "open": 4,
+        "scope": "s642:membership:ef85dfac2632205025448c86bee09958fb6fd29831f987df63fec4b914d544e2"
+      },
+      "frequencies": {
+        "F_lexeme": [
+          0.0,
+          16.42959819099172
+        ],
+        "IPM_source_points": 0,
+        "IPM_source_uncertain": 5,
+        "scope_ceiling": 100
+      },
+      "language": "es",
+      "lexical_identity": "s642:lexeme:18d17b91f50b5e2529df4ee8e7f11ab2d1f62955e8bed0ff51d66dc66cf615ce",
+      "membership_admitted_to_experiment": true,
+      "note": "Frozen explicit Spanish technical etymology supports same native derivational branch, and institutional sources verify exact mechanical synonymy. This is not sufficient to distinguish fresh technical derivation on flexión from technical extension or loan of a learned flect- / flex- form; no transfer merely from historical anatomical flexor, Portuguese or Catalan flector.",
+      "possible_top_five_effect": "not_excluded_globally",
+      "preferred_model_if_exact_native_formation": "stage643:model:flex:es:latin-pivot:flexio",
+      "protected": false,
+      "raw_verified_article_evidence": {
+        "etymology_links": [
+          [
+            "flexión",
+            "flexión#Español"
+          ],
+          [
+            "-or",
+            "-or#Español"
+          ]
+        ],
+        "etymology_texts": [
+          "De flexión y el sufijo -or."
+        ],
+        "senses": [
+          {
+            "categories": [
+              "ES:Mecánica"
+            ],
+            "examples": [
+              {
+                "text": "Momento flexor."
+              }
+            ],
+            "glosses": [
+              "Que flexiona."
+            ],
+            "sense_index": "1",
+            "topics": [
+              "mechanics"
+            ]
+          }
+        ],
+        "word": "flexor"
+      },
+      "retained_for_full_index": true,
+      "scope": "s642:membership:ef85dfac2632205025448c86bee09958fb6fd29831f987df63fec4b914d544e2",
+      "sense": "s642:sense:3ad1619a9de154a87859dbe7d925eebeae802a6a70f67634dcf551b4762b3b55",
+      "sources": {
+        "https://campusgrado.fi.uba.ar/pluginfile.php/33556/mod_resource/content/2/UTN-FRBA-IC%20-%20EI-U5-SAL-DC%20-%20Esfuerzos%20Caracter%C3%ADsticos%20-%20Ferr%C3%A9-Altieri-Pfeiffer.pdf#page=4": "UTN p.4 defines momento flexor o flector together; exact mechanics use, not historical derivation.",
+        "https://dle.rae.es/flexi%C3%B3n": "DLE immediate Latin donor flexio,-onis.",
+        "https://dle.rae.es/flexor": "DLE 24 broader bending definition, exemplifies anatomy and attributes Latin flexus plus -or; this could transmit semantic extension but no reference to engineering first entry.",
+        "https://es.scribd.com/document/825985491/La-Construccio-n-moderna-30-8-1906-n-%C2%BA-16": "Primary journal facsimile/OCR La Construcción Moderna, 30 Aug 1906 no.16, cement floor slab abacus text says momento flector twice; exact early technical use, no explicit coining.",
+        "https://lalengua.es/palabra/flexor": "Barcia p.778 explicit flexión etymology versus Academy 1884 p.500, Echegaray p.409 and Alemany p.782 direct Latin; exact quoted highlighted examples are anatomical, different from fixed mechanics scopes.",
+        "https://www.piarc.org/es/actividades/Diccionario-Vial-Terminologia-Transporte-Carretera/ficha-termino/82440-es-momento%20de%20flexi%C3%B3n.htm": "PIARC terminology entry uses momento flector as synonym of momento de flexión, guarantees exact mechanics concept only."
+      },
+      "word": "flexor"
+    }
+  ]
+}
