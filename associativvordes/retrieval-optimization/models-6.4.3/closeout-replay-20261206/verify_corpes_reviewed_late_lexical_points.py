@@ -14,7 +14,8 @@ LEDGER='91166ccb68bafe84e21d080d0d0e408781c69fb773f2ef389ca09299dc401ecc'
 
 def run(index, ledger, native, global_es, packet):
     bodies=list(rows(packet))
-    require(len(bodies)==len({r['lexeme'] for r in bodies})==8,'unexpected exact identities')
+    expected_points = 9 if sha(packet)=='347baa38a50732f19ded21c796115afb70312df69e72f2e695af4276377d51b5' else 8
+    require(len(bodies)==len({r['lexeme'] for r in bodies})==expected_points,'unexpected exact identities')
     archive=gzip.decompress(ledger.read_bytes())
     require(hashlib.sha256(archive).hexdigest()==LEDGER,'reviewed original POS ledger changed')
     census={r['lexeme_id']:r for r in map(json.loads,archive.splitlines())}
@@ -58,7 +59,7 @@ def run(index, ledger, native, global_es, packet):
                 require(slots==q['exact_slots'],'source sense layout changed')
                 seen.add(i)
         require(set(d)==seen,'missing source line')
-    print(json.dumps({'exact_dictionary_heads_reopened':16,'exact_corpus_source_points_checked':len(bodies),
+    print(json.dumps({'exact_dictionary_heads_reopened':2*len(bodies),'exact_corpus_source_points_checked':len(bodies),
         'original_corpus_raw_reopened':False,'original_pos_ledger_sha256':LEDGER,
         'no_sense_frequency_claim':True},sort_keys=True))
 

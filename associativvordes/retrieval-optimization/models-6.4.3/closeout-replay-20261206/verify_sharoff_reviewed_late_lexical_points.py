@@ -12,7 +12,8 @@ from apply_sharoff_ru_ipm import SOURCES, WIKI_SHA, rows
 
 def run(index, raw, wiki, packet):
     records=list(rows(packet))
-    require(len(records)==len({(r['lexeme'],r['source']) for r in records})==5,'wrong evidence inventory')
+    expected_points = 1 if sha(packet)=='b3154c4c526b0d07b89b79d6e0c3dd70147039127c64be3f6a6a8f96e1234b67' else 5
+    require(len(records)==len({(r['lexeme'],r['source']) for r in records})==expected_points,'wrong evidence inventory')
     require(sha(wiki)==WIKI_SHA,'frozen dictionary checksum mismatch')
     analyzer=raw/'analyzer'
     words=analyzer/'pymorphy3_dicts_ru/data/words.dawg'

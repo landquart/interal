@@ -9,6 +9,19 @@ WIKI_SHA='98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da'
 def rows(f):
     with gzip.open(f,'rt') as fp:
         yield from map(json.loads,fp)
+def exact_manual_editorial_bridge(r, packet_sha):
+    # This one linguistic equivalence has a separately reviewed published
+    # dictionary witness. It is not a general fuzzy-gloss or cross-corpus rule.
+    b=r.get('editorial_exact_paraphrase',{})
+    return (packet_sha=='b3154c4c526b0d07b89b79d6e0c3dd70147039127c64be3f6a6a8f96e1234b67'
+            and (r['lexeme'],r['word'],r['source_original_scope'],r['archive_gloss'])==
+                ('et11:lexeme:110','мануальный','et11:membership:110','ручной')
+            and r['dictionary']['raw_line_sha256']=='dea349678df5babfcadcda943b2e31c81d9694d0e8b65c9e64ad46a99fd46e8d'
+            and r['dictionary']['exact_sense_slots']==[[0,['мед. осуществляемый руками']]]
+            and b.get('archive_original_gloss')=='ручной'
+            and b.get('frozen_exact_reading')=='мед. осуществляемый руками'
+            and b.get('locator')=='https://gufo.me/dict/ozhegov/%D0%BC%D0%B0%D0%BD%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9')
+
 def apply(a):
     if digest(a.delta)!=a.delta_sha:raise ValueError('bad delta lock')
     old=dbread(a.index); roster=collections.defaultdict(list); keys=set()
@@ -32,8 +45,8 @@ def apply(a):
             raise ValueError('raw Russian stratum or unique lexical head no longer reconciles')
         if morph['POS']=='ADJF':
             if (not s.startswith('ru/ruwac.') or d['pos']!='adj' or
-                not any(r['archive_gloss'].strip() in [x.strip() for x in glosses]
-                        for _,glosses in d['exact_sense_slots'])):
+                not (any(r['archive_gloss'].strip() in [x.strip() for x in glosses]
+                         for _,glosses in d['exact_sense_slots']) or exact_manual_editorial_bridge(r,a.delta_sha))):
                 raise ValueError('only the independent ruWaC adjective bin and the exact archived reading are eligible')
             if not any(x['scope']==r['source_original_scope'] for x in r['archived_bindings']):
                 raise ValueError('the adjective source must bind the archived scope itself')

@@ -182,3 +182,11 @@ class ExactFrequencyIncrement(unittest.TestCase):
         self.assertEqual(r['checkpoint_sha256'],latest['output_sha256']['index.sqlite'])
         self.assertEqual(len(r['reused_confirmed_waves']),3)
         self.assertFalse(r['second_run_new_frequency_builds'] or r['stage_completed'])
+
+    def test_exact_manual_editorial_bridge_is_not_generic_gloss_matching(self):
+        from apply_sharoff_ru_ipm import exact_manual_editorial_bridge
+        packet=(PACK/'ru-sharoff-late-manual-exact-lexical-point.jsonl.gz').read_bytes()
+        body=json.loads(gzip.decompress(packet)); pin=hashlib.sha256(packet).hexdigest()
+        self.assertTrue(exact_manual_editorial_bridge(body,pin))
+        self.assertFalse(exact_manual_editorial_bridge(body,'unapproved'))
+        self.assertFalse(exact_manual_editorial_bridge(dict(body,archive_gloss='руководящий'),pin))
