@@ -113,8 +113,14 @@ rm -f -- "$stamp/with-es-strict.sqlite"
 python "$pack/apply_es_corpus_ipm.py" --index "$stamp/with-es-curated.sqlite" --delta "$pack/es-corpes-curated-poly-c-179.jsonl.gz" --delta-sha 91758989f6878bb11197b3add602078485ef82941ad69b92da1ef2f6f72c09e1 --out "$stamp/with-es-final.sqlite"
 rm -f -- "$stamp/with-es-curated.sqlite"
 cat "$pack"/itwac-replay182-contextual-floors.jsonl.gz.part-* > "$stamp/itwac-replay182-contextual-floors.jsonl.gz"
-python "$pack/apply_replay182_contextual_floors.py" --index "$stamp/with-es-final.sqlite" --delta "$stamp/itwac-replay182-contextual-floors.jsonl.gz" --delta-sha 941b563c4d0fb5c7ccfa5fbef57519ec0fbce1f9632135bdcc0fe2171a493a0e --out "$stamp/index.sqlite"
+python "$pack/apply_replay182_contextual_floors.py" --index "$stamp/with-es-final.sqlite" --delta "$stamp/itwac-replay182-contextual-floors.jsonl.gz" --delta-sha 941b563c4d0fb5c7ccfa5fbef57519ec0fbce1f9632135bdcc0fe2171a493a0e --out "$stamp/with-itwac-29.sqlite"
 rm -f -- "$stamp/with-es-final.sqlite"
+cat "$pack"/itwac-replay187-math-contextual-floors.jsonl.gz.part-* > "$stamp/itwac-replay187-math-contextual-floors.jsonl.gz"
+python "$pack/apply_replay183_contextual_floors.py" --index "$stamp/with-itwac-29.sqlite" --delta "$stamp/itwac-replay187-math-contextual-floors.jsonl.gz" --delta-sha d7682c2dabbd606ae588f380606d303083a3d8d8d4325aaa2418a3449176af68 --out "$stamp/with-itwac-20.sqlite"
+rm -f -- "$stamp/with-itwac-29.sqlite"
+cat "$pack"/bnc-five-round-before-lookup.json.gz.part-* > "$stamp/bnc-five-round-before-lookup.json.gz"
+python "$pack/apply_bnc_round_before_lookup_five.py" --index "$stamp/with-itwac-20.sqlite" --delta "$stamp/bnc-five-round-before-lookup.json.gz" --delta-sha dc021dc374a3cf17e4094783ec7d12135c2cce5983608503673b376477f4e388 --out "$stamp/index.sqlite"
+rm -f -- "$stamp/with-itwac-20.sqlite"
 
 
 

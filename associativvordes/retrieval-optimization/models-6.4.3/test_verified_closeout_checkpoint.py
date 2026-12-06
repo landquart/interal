@@ -386,6 +386,36 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
             self.assertEqual(len({(v['source'],v['lexeme']) for v in x+old}),48)
             self.assertTrue(all(not v['sense_IPM_certified'] and not v['lexical_IPM_point_certified'] for v in x))
             self.assertEqual([v['lemma'] for v in x if v['proposed_IPM_interval'][1] is None],['modalità'])
+        if 'itwac-replay187-math-contextual-floors.jsonl.gz' in runner:
+            step=json.loads((CONTAINER/'itwac-20-context-floors-applied-receipt.json').read_text())
+            self.assertEqual(step['input_sha256'],last)
+            last=step['output_sha256']
+            raw=b''.join(p.read_bytes() for p in sorted(CONTAINER.glob('itwac-replay187-math-contextual-floors.jsonl.gz.part-*')))
+            self.assertEqual(hashlib.sha256(raw).hexdigest(),step['delta_sha256'])
+            self.assertEqual(step['counts'],{'lexemes':20,'raised_F':20,'new_positive_F':20,'membership_changes':0,'model_binding_changes':0,'protected_changes':0,'IPM_points':0})
+            x=list(map(json.loads,gzip.decompress(raw).splitlines()))
+            raw_earlier=b''.join(p.read_bytes() for p in sorted(CONTAINER.glob('itwac-replay182-contextual-floors.jsonl.gz.part-*')))
+            earlier=list(map(json.loads,gzip.decompress(raw_earlier).splitlines()))
+            old=list(map(json.loads,gzip.decompress((CONTAINER/'itwac-replay175-contextual-floors.jsonl.gz').read_bytes()).splitlines()))
+            self.assertEqual(len({(v['source'],v['lexeme']) for v in x+earlier+old}),68)
+            self.assertTrue(all(not v['sense_IPM_certified'] and not v['lexical_IPM_point_certified'] for v in x))
+            plan=(CONTAINER/'source-search-planning/itwac-minimum-context-action-plan.json.gz').read_bytes()
+            self.assertEqual({v['rank_plan_sha256'] for v in x},{hashlib.sha256(plan).hexdigest()})
+        if 'bnc-five-round-before-lookup.json.gz' in runner:
+            step=json.loads((CONTAINER/'bnc-round-before-lookup-five-applied-receipt.json').read_text())
+            self.assertEqual(step['input_index_sha256'],last)
+            last=step['output_sha256']
+            raw=b''.join(p.read_bytes() for p in sorted(CONTAINER.glob('bnc-five-round-before-lookup.json.gz.part-*')))
+            self.assertEqual(hashlib.sha256(raw).hexdigest(),step['delta_sha256'])
+            self.assertEqual(step['counts'],{'new_contextual_lower_bounds':5,'new_typed_profiles':4})
+            self.assertEqual(sum(step[k] for k in ('membership_changes','model_binding_changes','protected_changes','new_positive_points')),0)
+            x=json.loads(gzip.decompress(raw))['rows']
+            self.assertEqual({r['word']:r['strict_lower_bound_typed_count'] for r in x},
+                             {'action':483,'attention':490,'consequence':349,'position':662,'revoke':192})
+            self.assertTrue(all(not r['sense_IPM_certified'] and r['IPM'][1]==r['prior_IPM'][1] and r['IPM'][0]>r['prior_IPM'][0] for r in x))
+            fr=json.loads(gzip.decompress((CONTAINER/'fr-luminescent-sensitivity-187.json.gz').read_bytes()))
+            self.assertEqual(fr['identity'][0]['scope'],'et11:membership:6736')
+            self.assertEqual(len(set(fr['scenario_outcomes'])-{'held'}),2)
         self.assertEqual(final['inputs']['index'],last)
         census=json.loads((CONTAINER/'integration-census-receipt.json').read_text())
         self.assertEqual(census['index_sha256'],last)
