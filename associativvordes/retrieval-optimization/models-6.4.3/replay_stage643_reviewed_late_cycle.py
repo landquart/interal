@@ -43,6 +43,9 @@ FREQUENCY_WAVES = {
     '0eadb3c03196e7119af04b960a879469b354f39834cc4efd794a6b64a20b2812':
         ('bnc-35-source-contextual', [('c82c90fcaa736fcd4cbea71e4407e8b140e81f9fe994ec522aec2c08d9efc7dd',
                                       'bnc-35-exact-approved-target-context-floors.json.gz')]),
+    'a6f3924aed4eb4eea3d4823400656f2e88e0a3aa0b05530ba3227bc41fbcc3bb':
+        ('dlex-eight-source-lexical', [('13d320cdfcb683f674edb3cd23d0d78529921b866be1c548a3c826cfa9166e44',
+                                       'de-dlex-eight-exact-lexical-points.jsonl.gz')]),
 }
 
 
@@ -68,7 +71,7 @@ def write_json(path, data):
     os.replace(fd.name,path)
 
 
-def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_originals=None,es_native=None,es_global=None,ru_originals=None,ru_wiki=None):
+def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_originals=None,es_native=None,es_global=None,ru_originals=None,ru_wiki=None,de_native=None,de_global=None):
     checkpoints.mkdir(parents=True,exist_ok=True)
     by_input = {base:(name,packets) for name,(base,packets) in LATE_WAVES.items()}
     require(len(by_input)==len(LATE_WAVES), 'ambiguous reviewed waves for input')
@@ -78,7 +81,7 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
         fcntl.flock(lock,fcntl.LOCK_EX)
         def inputs():
             return {'owner':sha(owner),'frequency':sha(frequency)} | {
-                name:sha(path) for name,path in [('books',books),('wiki',wiki),('es_native',es_native),('es_global',es_global),('ru_wiki',ru_wiki)] if path} | (
+                name:sha(path) for name,path in [('books',books),('wiki',wiki),('es_native',es_native),('es_global',es_global),('ru_wiki',ru_wiki),('de_native',de_native),('de_global',de_global)] if path} | (
                     {name:sha(bnc_originals/name) for name in ('bnc-clean2.num','bnc-doc.num.xz','en_lookup.gz','edition.zip')}
                     if bnc_originals else {}) | ({name:sha(ru_originals/name) for name in ('rnc.tsv.xz','ruwac.tsv.xz','analyzer/pymorphy3_dicts_ru/data/words.dawg')} if ru_originals else {})
         pins = inputs()
@@ -93,6 +96,10 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
             bnc=name in ('bnc-five-source-contextual','bnc-ten-source-contextual','bnc-thirteen-source-contextual','bnc-21-source-contextual','bnc-35-source-contextual')
             corpes=name=='corpes-eight-source-lexical'
             sharoff=name=='sharoff-five-source-lexical'
+            dlex=name=='dlex-eight-source-lexical'
+            if dlex and not (de_native and de_global):
+                blocked={'wave':name,'reason':'exact German dictionary carrier paths required'}
+                break
             if sharoff and not (ru_originals and ru_wiki):
                 blocked={'wave':name,'reason':'exact Russian tagged originals and dictionary carrier required'}
                 break
@@ -102,7 +109,7 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
             if bnc and not bnc_originals:
                 blocked={'wave':name,'reason':'exact BNC original files required'}
                 break
-            if lexical and not bnc and not corpes and not sharoff and not (books and wiki):
+            if lexical and not bnc and not corpes and not sharoff and not dlex and not (books and wiki):
                 blocked={'wave':name,'reason':'exact original Lexique and Lexik paths required'}
                 break
             (source_sha, source_name),=packets
@@ -128,6 +135,10 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
                             args=['bash',str(ROOT/'replay_stage643_exact_bnc_floor_increment.sh'),
                                   str(left if label=='first' else right),str(owner),str(frequency),
                                   str(bnc_originals),str(source),source_sha,str(wrapper/label)]
+                        elif dlex:
+                            args=['bash',str(ROOT/'replay_stage643_exact_dlex_frequency_increment.sh'),
+                                  str(left if label=='first' else right),str(owner),str(frequency),
+                                  str(de_native),str(de_global),str(source),source_sha,str(wrapper/label)]
                         elif sharoff:
                             args=['bash',str(ROOT/'replay_stage643_exact_sharoff_frequency_increment.sh'),
                                   str(left if label=='first' else right),str(owner),str(frequency),
@@ -167,6 +178,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('left','right','owner','frequency','checkpoints'):
         p.add_argument('--'+name,required=True,type=lambda s:Path(s).resolve())
-    for name in ('books','wiki','bnc-originals','es-native','es-global','ru-originals','ru-wiki'):
+    for name in ('books','wiki','bnc-originals','es-native','es-global','ru-originals','ru-wiki','de-native','de-global'):
         p.add_argument('--'+name,type=lambda s:Path(s).resolve())
     print(json.dumps(run(**vars(p.parse_args())),sort_keys=True))

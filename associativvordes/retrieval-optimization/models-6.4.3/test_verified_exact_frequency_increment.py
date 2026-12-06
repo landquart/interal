@@ -110,3 +110,17 @@ class ExactFrequencyIncrement(unittest.TestCase):
         self.assertFalse(q['stage_completed'])
         self.assertEqual(q['ranks']['full_scope_certified'],0)
         self.assertEqual(q['checkpoint_index_sha256'],r['output_sha256']['index.sqlite'])
+
+    def test_dlex_whole_lemma_does_not_assert_fresh_raw_or_token_pos(self):
+        packet=list(map(json.loads,gzip.decompress((PACK/'de-dlex-eight-exact-lexical-points.jsonl.gz').read_bytes()).splitlines()))
+        self.assertEqual(len(packet),8)
+        self.assertTrue(all(not r['fresh_exact_lemma_member_verified'] and
+                            not r['token_POS_certified'] and not r['sense_IPM_certified'] for r in packet))
+        r=json.loads((PACK/'exact-dlex-eight-frequency-dual-replay.json').read_text())
+        self.assertEqual(r['new_source_points'],8)
+        self.assertEqual(r['rank_after'],r['rank_before'])
+        summary=json.loads((PACK/'source-search-planning/current-acceptance-after-dlex-eight.json').read_text())
+        self.assertEqual(summary['frequency_rollup']['source_points'],2972)
+        self.assertEqual(summary['frequency_rollup']['contextual_lower_bounds'],218)
+        self.assertEqual(summary['initial_39_proposals']['exact_scopes'],39)
+        self.assertFalse(summary['stage_completed'])

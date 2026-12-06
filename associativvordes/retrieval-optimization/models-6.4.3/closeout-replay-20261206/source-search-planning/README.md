@@ -29,3 +29,7 @@ original tagged corpora and the pinned analyzer data, and `--ru-wiki` with
 the frozen Russian dictionary carrier. BNC contextual packets explicitly
 distinguish full normalized word-bag identity from verified independent
 document controls plus exact target wordform counts.
+For reviewed dlexDB German whole-lemma scores, provide `--de-native` and
+`--de-global`. Original source counts are reopened from the retained,
+checksum-pinned lemma ledger; dictionary rows are verified from both original
+frozen carriers. No new raw dlexDB acquisition or token-POS observation is claimed.
