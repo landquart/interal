@@ -51,6 +51,19 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
         self.assertEqual(r['delta_sha256'],h)
         self.assertEqual(r['membership_changes'],0)
         self.assertEqual(r['model_binding_changes'],0)
+    def test_spanish_delta_is_exact_locked_corpus_evidence(self):
+        parts=sorted(CONTAINER.glob('es-ipm-exact.jsonl.gz.part-*'))
+        if not parts:self.skipTest('post-recovery Spanish delta not present')
+        raw=b''.join(p.read_bytes() for p in parts)
+        h=hashlib.sha256(raw).hexdigest()
+        self.assertEqual(h,'4d88e1037bccd9d0e88dfeca6fd3b5f46cab91ddd980beecd794e5a29eb3fcb4')
+        rows=[json.loads(line) for line in gzip.decompress(raw).splitlines()]
+        self.assertEqual(len(rows),46)
+        self.assertTrue(all(not r['sense_IPM_certified'] for r in rows))
+        r=json.loads((CONTAINER/'es-frequency-applied-receipt.json').read_text())
+        self.assertEqual(r['delta_sha256'],h)
+        self.assertEqual(r['membership_changes'],0)
+        self.assertEqual(r['model_binding_changes'],0)
     def test_equal_frequency_does_not_close_competition(self):
         def row(i,lo,hi,t):
             return dict(scope=i,lexeme=i,model='m',F=[lo,hi],confirmed_membership=True,
