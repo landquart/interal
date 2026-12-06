@@ -1,3 +1,7 @@
 The itWaC plan measures the minimum original-corpus context count needed to cross a strict frequency bound, all other observations held fixed, with the approved normalization and existing legacy constraints. It starts with exact known lexical IDs and does not change the database, infer a meaning from spelling, assert corpus absence, or certify any representative. Where an existing frequency lower bound is already sufficient, a new exact positive context is still required to establish typed evidence. The optimistic aggregate count is only a headroom check, never the number of literal tokens or a bound on a sense.
 
 The publishable receipt carries 126 remaining exact model/lexeme jobs plausible via this approved source alone after the 29 new floors. Both independent build directories produce byte-identical plan bytes. The earlier finite-pool result had 148 such jobs; do not interpret this as the size of the full language or sum it with archival holds.
+
+The exact next-evidence manifest routes documentary work only. Run
+`prioritize_next_documentary_evidence.py --planner PLANNER --pack THIS_DIR --register exact-documentary-next-evidence-register.json --out RECEIPT`
+with the latest no-repeat planner. A source receipt is reused only with an exact hash and matching scope, lexeme, sense, family, language and protection flag. A route is not an exclusion or completed analysis; it identifies the actual missing evidence. Unregistered scopes remain in the active queue.

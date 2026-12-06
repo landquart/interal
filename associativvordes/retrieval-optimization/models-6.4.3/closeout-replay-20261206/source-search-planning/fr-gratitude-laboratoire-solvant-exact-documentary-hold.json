@@ -1,0 +1,287 @@
+{
+  "planner_sha256": "346d736c1064c510b06b73b57a66e06d37168bb96865345d92235629788c5d4a",
+  "schema": "stage643-exact-documentary-review/1",
+  "scopes": [
+    {
+      "authority": "previous_admitted_archive_scope",
+      "blocker": "first_formation_archive_article_bridge",
+      "competing_paths": [
+        {
+          "path": "Latin solvere then learned French solvant with dissolvant analogy",
+          "sources": [
+            "https://www.dictionnaire-academie.fr/article/A9S2045",
+            "https://www.larousse.fr/dictionnaires/francais/solvant/73366"
+          ],
+          "target": "counterfactual:fr:solu:learned-deverbal-noun:-ant"
+        },
+        {
+          "path": "Latin solvere to dissolvere then French dissoudre/deverbal dissolvant, then shortening/Latin-stem reformation to solvant",
+          "sources": [
+            "https://www.cnrtl.fr/etymologie/solvant",
+            "https://www.dictionnaire-academie.fr/article/A9D2774",
+            "https://www.cnrtl.fr/etymologie/dissoudre"
+          ],
+          "target": "counterfactual:fr:solu:prefix:separation:dis"
+        }
+      ],
+      "disposition": "documentary_hold_no_binding",
+      "early_locus_leads": [
+        {
+          "locus": "Historical-chemistry Solvant notes 1, 3 and 6 cite Bournon 1808 I pp.83/99, Académie royale (1768 printed 1770) p.215 and Swarts 1887 I p.150; cited loci unverified for spelling/explicit coining.",
+          "url": "https://www.deboecksuperieur.com/system/files/ressources/fichier/2016/67/9782804181758-bibliographie.pdf#page=175"
+        },
+        {
+          "locus": "1890 vol. XVII 2nd supplement, TLFi cited first occurrence; directly visible leaf not recovered.",
+          "url": "https://archive.org/details/LarousGrdictionnXIX17bnf"
+        }
+      ],
+      "exact_article_loci": [],
+      "exact_owner_archive": {
+        "correspondence_id": "et11:correspondence:10843",
+        "effective_state": "derivative_working_only",
+        "evidence_ids": [
+          "et11:evidence:d0bef215f783141c12a1a71445924472d183a4ebdde54ff40b64faaedf74a906",
+          "et11:evidence:c776817d94b44fe0e52c6734234304d3149d0d2b52fa5dc0d4be246f460ae857",
+          "et11:evidence:4426d94be0c067160a45512603c6fd15932b950c0da121658c7f8b266bc5e155",
+          "et11:evidence:94c627c32b03a29d8ff1b404fc75e3f6ba11c5a85472d355a3b1cb3a00300f8a"
+        ],
+        "family_id": "et11:family:solu",
+        "family_label_id": "et11:family:solu",
+        "gloss": "Liquide ou agent qui a la propriété de dissoudre et de diluer d'autres substances (solides, liquides ou gazeuses), c'est-à-dire former une phase homogène avec ce même solvant, sans les modifier chimiquement et sans lui-même se modifier ; l’ensemble formant une solution.",
+        "id": "et11:membership:10843",
+        "language": "fr",
+        "lexeme_id": "et11:lexeme:10843",
+        "locator": {
+          "file": "registry_ipm_updated.tsv",
+          "row": 6789,
+          "source_id": "src:docx",
+          "source_record_id": "10843"
+        },
+        "model_id": "et11:model:f322e0087e965d8e91a5b337be915942954102bd570c94ae01fd312c372799a7",
+        "role": "representative",
+        "role_route": "derivative_candidate",
+        "scientific_label": null,
+        "sense_id": "et11:sense:10843",
+        "source_status": "confirmed",
+        "split": "development",
+        "status": "working_included",
+        "word": "solvant"
+      },
+      "existing_model_ids": [
+        "stage643:model:solu:fr:latin-pivot:solubilis",
+        "stage643:model:solu:fr:latin-pivot:solutio",
+        "stage643:model:solu:fr:prefix:negative:in",
+        "stage643:model:solu:fr:prefix:separation:ab"
+      ],
+      "existing_model_list_complete": false,
+      "family": "et11:family:solu",
+      "finite_comparison": "may_change_finite_winner",
+      "finite_comparison_counts": {
+        "bounded": 2,
+        "no_comparison": false,
+        "open": 5,
+        "scope": "et11:membership:10843"
+      },
+      "frequencies": {
+        "F_lexeme": [
+          0.0,
+          15.71140385874118
+        ],
+        "IPM_source_points": 0,
+        "IPM_source_uncertain": 4,
+        "scope_ceiling": 15.71140385874118
+      },
+      "language": "fr",
+      "lexical_identity": "et11:lexeme:10843",
+      "membership_admitted_to_experiment": true,
+      "note": "Académie and TLFi agree on influence of dissolvant and exact domain, but explicitly differ in direction of formation. Orthography or positive/negative counterpart alone does not distinguish. Do not equate older source availability with explicit formation. Target IDs provisional and not added.",
+      "possible_top_five_effect": "not_excluded_globally",
+      "protected": false,
+      "retained_for_full_index": true,
+      "scope": "et11:membership:10843",
+      "sense": "et11:sense:10843",
+      "word": "solvant"
+    },
+    {
+      "authority": "previous_admitted_archive_scope",
+      "blocker": "first_formation_archive_article_bridge",
+      "competing_paths": [
+        {
+          "path": "Latin ingratitudo, French ingratitude (1279), French gratitude by back-formation",
+          "sources": [
+            "https://www.dictionnaire-academie.fr/article/A9G1303",
+            "https://www.cnrtl.fr/etymologie/gratitude",
+            "https://www.cnrtl.fr/etymologie/ingratitude"
+          ],
+          "target": "stage643:model:grat:fr:prefix:negative:in"
+        },
+        {
+          "path": "Medieval Latin gratitudo then French direct loan",
+          "sources": [
+            "https://www.corpusthomisticum.org/sth3106.html",
+            "https://www.littre.org/definition/gratitude"
+          ],
+          "target": "counterfactual:fr:grat:latin-pivot:gratitudo"
+        }
+      ],
+      "disposition": "documentary_hold_no_binding",
+      "exact_article_loci": [],
+      "exact_owner_archive": {
+        "correspondence_id": "et11:correspondence:5204",
+        "effective_state": "derivative_working_only",
+        "evidence_ids": [
+          "et11:evidence:c2ead69b9010e7f2ba6660d3e40fd4ab9596e98d2e49999a889e58c0c0a39b95",
+          "et11:evidence:b2696a5638b4740a52ce6c73cdf4c1292d7ec364f2572edfd8f71145b73d98a3",
+          "et11:evidence:569df85f5edb90cc1d8d2aecc3e0e662324325e54965e430f4d3ef14e83e6603"
+        ],
+        "family_id": "et11:family:grat",
+        "family_label_id": "et11:family:grat",
+        "gloss": "благодарность",
+        "id": "et11:membership:5204",
+        "language": "fr",
+        "lexeme_id": "et11:lexeme:5204",
+        "locator": {
+          "file": "registry_ipm_updated.tsv",
+          "row": 3475,
+          "source_id": "src:docx",
+          "source_record_id": "5204"
+        },
+        "model_id": "et11:model:7b6ee43952429525da8baaeb5c70c0fa8b142a696b4a546e4b4168e2ab666451",
+        "role": "representative",
+        "role_route": "derivative_candidate",
+        "scientific_label": null,
+        "sense_id": "et11:sense:5204",
+        "source_status": "confirmed",
+        "split": "development",
+        "status": "working_included",
+        "word": "gratitude"
+      },
+      "existing_model_ids": [
+        "stage643:model:grat:fr:latin-pivot:gratia",
+        "stage643:model:grat:fr:latin-pivot:gratifico",
+        "stage643:model:grat:fr:latin-pivot:gratuitus",
+        "stage643:model:grat:fr:prefix:negative:in"
+      ],
+      "existing_model_list_complete": false,
+      "existing_replay": "closeout-replay-20261206/read_fr_gratitude_and_italian_panettone.py",
+      "family": "et11:family:grat",
+      "finite_comparison": "may_change_finite_winner",
+      "finite_comparison_counts": {
+        "bounded": 0,
+        "no_comparison": false,
+        "open": 4,
+        "scope": "et11:membership:5204"
+      },
+      "frequencies": {
+        "F_lexeme": [
+          0.0,
+          32.37436046457448
+        ],
+        "IPM_source_points": 0,
+        "IPM_source_uncertain": 4,
+        "scope_ceiling": 32.37436046457448
+      },
+      "language": "fr",
+      "lexical_identity": "et11:lexeme:5204",
+      "membership_admitted_to_experiment": true,
+      "note": "Authentic medieval Latin positive is established and older than French 1445 in the existing replay. Accordingly a classical Latin scarcity argument cannot establish the back-formation exclusively. Académie/TLFi explicitly favor back-formation from older same-language negative, Littré gives positive Latin. Neither existing scenario is replaced. Italian/English witnesses not visited anew.",
+      "possible_top_five_effect": "not_excluded_globally",
+      "protected": false,
+      "retained_for_full_index": true,
+      "scope": "et11:membership:5204",
+      "sense": "et11:sense:5204",
+      "word": "gratitude"
+    },
+    {
+      "authority": "previous_admitted_archive_scope",
+      "blocker": "first_formation_archive_article_bridge",
+      "competing_paths": [
+        {
+          "path": "Scientific Latin laboratorium then French adoption",
+          "sources": [
+            "https://www.larousse.fr/dictionnaires/francais/laboratoire/45786",
+            "https://echo.mpiwg-berlin.mpg.de/MPIWG:5U48Z045",
+            "https://www.academia.edu/6530313/Greek_Alchemists_at_Work_Alchemical_Laboratory_in_the_Greco_Roman_Egypt_Nuncius_2011",
+            "https://lumieres.unil.ch/fiches/trans/1080/"
+          ],
+          "target": "stage643:model:labor:fr:latin-pivot:laboratorium"
+        },
+        {
+          "path": "Latin laborare supine base then learned French -oire",
+          "sources": [
+            "https://www.dictionnaire-academie.fr/article/A9L0023",
+            "https://www.cnrtl.fr/etymologie/laboratoire"
+          ],
+          "target": "counterfactual:fr:labor:learned-supine-oir"
+        }
+      ],
+      "disposition": "documentary_hold_no_binding",
+      "exact_article_loci": [],
+      "exact_owner_archive": {
+        "correspondence_id": "et11:correspondence:5831",
+        "effective_state": "derivative_working_only",
+        "evidence_ids": [
+          "et11:evidence:b99ed082e08757ef954b8e5b72635e0cc44b7586ece9603f684ac437c521d65b",
+          "et11:evidence:e8816a48451b5c859ad3eb19460462b834f47a950001589909bc997ebfc25582",
+          "et11:evidence:32fd89bdf5bd0efc6e8d4b8fa94575eb34de5441a3814b17e0bdd6736d146895",
+          "et11:evidence:07dccc68e5d18d174329a0d10a7058db6be31db7d71f2b0c555b5580e96ba567"
+        ],
+        "family_id": "et11:family:labor",
+        "family_label_id": "et11:family:labor",
+        "gloss": "лаборатория",
+        "id": "et11:membership:5831",
+        "language": "fr",
+        "lexeme_id": "et11:lexeme:5831",
+        "locator": {
+          "file": "registry_ipm_updated.tsv",
+          "row": 3877,
+          "source_id": "src:docx",
+          "source_record_id": "5831"
+        },
+        "model_id": "et11:model:2928385d3d10bb36183374d9ddecb7dc995614b9972657bea9ff00045d1bcb6e",
+        "role": "representative",
+        "role_route": "derivative_candidate",
+        "scientific_label": null,
+        "sense_id": "et11:sense:5831",
+        "source_status": "confirmed",
+        "split": "development",
+        "status": "working_included",
+        "word": "laboratoire"
+      },
+      "existing_model_ids": [
+        "stage643:model:labor:fr:latin-pivot:laboriosus",
+        "stage643:model:labor:fr:prefix:out:ex",
+        "stage643:model:labor:fr:prefix:together:con"
+      ],
+      "existing_model_list_complete": false,
+      "existing_replay": "closeout-replay-20261206/audit_competing_formation_scenarios.py",
+      "family": "et11:family:labor",
+      "finite_comparison": "may_change_finite_winner",
+      "finite_comparison_counts": {
+        "bounded": 0,
+        "no_comparison": false,
+        "open": 3,
+        "scope": "et11:membership:5831"
+      },
+      "frequencies": {
+        "F_lexeme": [
+          0.0,
+          60.77885715539767
+        ],
+        "IPM_source_points": 0,
+        "IPM_source_uncertain": 4,
+        "scope_ceiling": 60.77885715539767
+      },
+      "language": "fr",
+      "lexical_identity": "et11:lexeme:5831",
+      "membership_admitted_to_experiment": true,
+      "note": "Libavius, Commentarium alchymiae 1606 pars I book 1 chap.8 at pp.92–99, plan and laboratorium locus approximately p.95, is a precise early Latinate technical-use locus as identified by Martelli. Early Latin existence plus the older explicit French Lausanne apparatus gloss of Latin donor supports borrowing, but does not disprove independent formation, and no direct bilingual early makeup/translation was verified. Correct attribution: Académie says learned derivative of laborare; scientific Latin laboratorium is Larousse.",
+      "possible_top_five_effect": "not_excluded_globally",
+      "protected": false,
+      "retained_for_full_index": true,
+      "scope": "et11:membership:5831",
+      "sense": "et11:sense:5831",
+      "word": "laboratoire"
+    }
+  ]
+}
