@@ -75,7 +75,26 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
         self.assertEqual(r['delta_sha256'],h)
         self.assertEqual(sum(r[k] for k in ('membership_changes','model_binding_changes','protected_changes')),0)
         final=json.loads((CONTAINER/'rank-receipt.json').read_text())
+        next_receipt=json.loads((CONTAINER/'ru-frequency-applied-receipt.json').read_text())
+        self.assertEqual(next_receipt['input_index_sha256'],r['output_sha256'])
+    def test_russian_lexical_points_and_national_archive_agreement(self):
+        parts=sorted(CONTAINER.glob('ru-ipm-exact.jsonl.gz.part-*'))
+        raw=b''.join(p.read_bytes() for p in parts)
+        h=hashlib.sha256(raw).hexdigest()
+        self.assertEqual(h,'a65a4d04f22d0d8714495514806d3c2e79251546bffb0cfe257396a0e4a3a8df')
+        rows=[json.loads(line) for line in gzip.decompress(raw).splitlines()]
+        self.assertEqual(len({(r['lexeme'],r['source']) for r in rows}),190)
+        self.assertEqual(len({r['lexeme'] for r in rows}),111)
+        self.assertTrue(all(not r['sense_IPM_certified'] and r['language']=='ru' for r in rows))
+        r=json.loads((CONTAINER/'ru-frequency-applied-receipt.json').read_text())
+        self.assertEqual(r['delta_sha256'],h)
+        self.assertEqual(sum(r[k] for k in ('membership_changes','model_binding_changes','protected_changes')),0)
+        final=json.loads((CONTAINER/'rank-receipt.json').read_text())
         self.assertEqual(final['inputs']['index'],r['output_sha256'])
+        census=json.loads((CONTAINER/'integration-census-receipt.json').read_text())
+        self.assertEqual(census['index_sha256'],r['output_sha256'])
+        self.assertEqual(census['unique_scope_models'],1853)
+        self.assertEqual(census['mismatches'],[])
     def test_equal_frequency_does_not_close_competition(self):
         def row(i,lo,hi,t):
             return dict(scope=i,lexeme=i,model='m',F=[lo,hi],confirmed_membership=True,
