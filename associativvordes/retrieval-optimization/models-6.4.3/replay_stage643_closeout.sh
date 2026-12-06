@@ -103,8 +103,10 @@ rm -f -- "$stamp/with-de-v2-eighteen.sqlite"
 python "$pack/apply_replay175_contextual_floors.py" --index "$stamp/with-fr-mass.sqlite" --delta "$pack/itwac-replay175-contextual-floors.jsonl.gz" --delta-sha abe4dc88451889aee2e5b451c33ac97ddec5e044aa30384a6d3de8bb0cdb89b4 --out "$stamp/with-itwac-19.sqlite"
 rm -f -- "$stamp/with-fr-mass.sqlite"
 cat "$pack"/fr-mass-curated-polysemy-and-contextualiser.jsonl.gz.part-* > "$stamp/fr-mass-curated-polysemy-and-contextualiser.jsonl.gz"
-python "$pack/stage643_fr_lexical_ipm.py" apply --index "$stamp/with-itwac-19.sqlite" --delta "$stamp/fr-mass-curated-polysemy-and-contextualiser.jsonl.gz" --delta-sha d5645a539e40b44e335874af0d58a412dbf5a95953b54a01a50d504810de0335 --out "$stamp/index.sqlite"
+python "$pack/stage643_fr_lexical_ipm.py" apply --index "$stamp/with-itwac-19.sqlite" --delta "$stamp/fr-mass-curated-polysemy-and-contextualiser.jsonl.gz" --delta-sha d5645a539e40b44e335874af0d58a412dbf5a95953b54a01a50d504810de0335 --out "$stamp/with-fr-curated.sqlite"
 rm -f -- "$stamp/with-itwac-19.sqlite"
+python "$pack/apply_es_corpus_ipm.py" --index "$stamp/with-fr-curated.sqlite" --delta "$pack/es-corpes-strict-delta-179.jsonl.gz" --delta-sha 634410b9386201ea4a1dde8c1a380d965a4b50494ae252cb4741d09b91684369 --out "$stamp/index.sqlite"
+rm -f -- "$stamp/with-fr-curated.sqlite"
 
 
 
