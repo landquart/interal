@@ -110,13 +110,13 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
     gated_bases=set()
     if inherited_gate:
         graw=gzip.decompress(inherited_gate.read_bytes())
-        if hashlib.sha256(graw).hexdigest()!='155060d27733f480d96a2898613cc99779a8d67e5c9cf7b1b466c054736c574b':
+        if hashlib.sha256(graw).hexdigest()!='cd8c9ad2eed9b95ebbdf2635c564d0bee542564bc0bde9f8c6106bc46cb12f38':
             raise ValueError('inherited role review digest mismatch')
         gd=json.loads(graw)
-        if (gd['schema']!='stage643-inherited-role-methodology-review/1'
+        if (gd['schema']!='stage643-inherited-role-methodology-review/2'
             or any(gd[k] for k in ('direct_A_bypass_count','membership_changes','model_binding_changes','global_completeness_claim'))):
             raise ValueError('inherited role gate must be read-only and scope-limited')
-        if len(gd['exact_scope_reviews'])!=39 or gd['rank_only_eligible']!=38:
+        if len(gd['exact_scope_reviews'])!=40 or gd['rank_only_eligible']!=39:
             raise ValueError('inherited role review inventory mismatch')
         for q in gd['exact_scope_reviews']:
             scope=q['scope']; family=q['family']; lang=q['language']
@@ -129,6 +129,18 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
                 or scope in bound or scope in aliases or scope in gated_bases or scope not in pools[family,lang]):
                 raise ValueError('overbroad inherited role action '+scope)
             e=pools[family,lang][scope][0]
+            if q.get('authority')=='previous_admitted_archive_scope':
+                if (scope,e['word'],e['lexeme'],family,lang,q['sense'],q.get('reason'))!=(
+                    'et11:membership:8369','nourrir','et11:lexeme:8369','et11:family:nutr','fr','et11:sense:8369','archived_direct_phonological_inheritance'):
+                    raise ValueError('unsupported archival base role')
+                if (e['protected'] or e['authority']!=q['authority']
+                    or db.execute('select 1 from residual where protected=1 and id=?',(scope,)).fetchone()
+                    or db.execute('select 1 from owner_model_resolution where scope=?',(scope,)).fetchone()
+                    or db.execute('select 1 from binding b join membership m on b.membership_id=m.id where m.lexeme_id=?',(q['lexeme'],)).fetchone()):
+                    raise ValueError('archival base role is no longer an unprotected and unbound exact scope')
+                gated_bases.add(scope)
+                pools[family,lang].pop(scope)
+                continue
             if e['protected'] or e['authority']!='fixed_642_intake' or (e['word'],e['lexeme'])!=(q['word'],q['lexeme']):
                 raise ValueError('inherited role rank identity changed '+scope)
             x,=db.execute('select payload from intake_identity where id=?',(scope,)).fetchone()
@@ -140,7 +152,7 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
                 raise ValueError('inherited role intake evidence or alternative member changed '+scope)
             gated_bases.add(scope)
             pools[family,lang].pop(scope)
-        if len(gated_bases)!=38:
+        if len(gated_bases)!=39:
             raise ValueError('unexpected inherited role gate size')
     scenario_cases = scenario if isinstance(scenario, (tuple,list)) else ([scenario] if scenario else [])
     treated_scope_ids = []

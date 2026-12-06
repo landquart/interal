@@ -61,7 +61,21 @@ def main(a):
                 raise ValueError('base role overclaim '+i)
             base_role[i]=d
     gated=set(receipt.get('reviewed_inherited_base_non_derivative_scopes',[]))
-    if gated and (len(gated)!=38 or not gated<=set(base_role) or set(impact)&gated):
+    archive_base=set()
+    if 'et11:membership:8369' in gated:
+        rank_gate=Path(__file__).with_name('exact-inherited-role-methodology-review.json.gz')
+        if digest(rank_gate)!=receipt['inputs']['inherited_role_gate']:raise ValueError('rank archive role gate changed')
+        d,=[x for x in json.loads(gzip.decompress(rank_gate.read_bytes()))['exact_scope_reviews']
+            if x.get('authority')=='previous_admitted_archive_scope']
+        i=d['scope']; x=prior[i]
+        if ((i,x['word'],x['lexeme_id'],x['sense_id'],x['family_id'],x['language'],x['status'],x['source_status'])!=
+            ('et11:membership:8369','nourrir',d['lexeme'],d['sense'],d['family'],'fr','working_included','confirmed')
+            or x['gloss']!=d['archive_gloss'] or x['locator']!=d['archive_locus']
+            or hashlib.sha256(canon(x).encode()).hexdigest()!=d['archive_identity_payload_sha256']
+            or i in special or i in bound or not d['preserve_membership'] or d['model_assignment'] is not None):
+            raise ValueError('archival base role owner or identity changed')
+        archive_base.add(i)
+    if gated and (len(gated)!=38+len(archive_base) or not gated<=set(base_role)|archive_base or set(impact)&gated):
         raise ValueError('rank-only inherited base scope mismatch')
     work=[];campaigns=collections.defaultdict(list);counts=collections.Counter();sources=collections.defaultdict(list)
     for r in jsonrows(a.queue):
@@ -72,7 +86,7 @@ def main(a):
         historical_loci=list(loci(x))
         for z in historical_loci:sources[(z[0],z[1],z[2],z[3])].append(i)
         if r['protected'] or i in special: blocker='protected_model_review'
-        elif i in base_role: blocker='base_role_proven_model_gate_not_changed'
+        elif i in base_role or i in archive_base: blocker='base_role_proven_model_gate_not_changed'
         elif not x: blocker='scope_identity_missing'
         elif historical_loci: blocker='first_formation_at_exact_source_locus'
         else: blocker='first_formation_archive_article_bridge'
@@ -115,6 +129,7 @@ def main(a):
     if gated:
         assert sum(x['finite_comparison']=='reviewed_inherited_base_not_a_derivative_competitor' for x in work)==len(gated)
         plan['reviewed_non_derivative_scopes_kept_in_index']=len(gated)
+        plan['archival_base_roles_kept_in_index']=sorted(archive_base)
     (a.out/'plan.json').write_text(json.dumps(plan,sort_keys=True,ensure_ascii=False,indent=2)+'\n')
     print(canon({'counts':dict(counts),'queue_rows':len(work),'campaigns':result[:12]}))
 if __name__=='__main__':

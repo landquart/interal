@@ -100,7 +100,8 @@ class RankProofs(unittest.TestCase):
         if 'inherited_role_gate' not in doc['inputs']: self.skipTest('historical replay without reviewed inherited-role gate')
         gated=set(doc['reviewed_inherited_base_non_derivative_scopes'])
         hold='s642:membership:7734a089cadf558ca74ada6cebce5d91ecdcb4385a6ba114dc4679a0b2174287'
-        self.assertEqual(len(gated),38)
+        self.assertEqual(len(gated),39)
+        self.assertIn('et11:membership:8369',gated)
         self.assertNotIn(hold,gated)
         self.assertTrue(gated<={r['id'] for r in rows(root.parent/'remaining.jsonl.gz')})
         current={r['scope']:r for r in rows(root.parent/'plan/work.jsonl.gz')}

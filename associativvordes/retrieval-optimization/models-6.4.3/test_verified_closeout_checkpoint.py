@@ -169,6 +169,22 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
             applied=set(gzip.decompress((CONTAINER/'applied-scope-ids.txt.gz').read_bytes()).decode().splitlines())
             self.assertIn('s642:membership:db76b6d21f12a9d5cf9f8941c8c3a6a65b86f5d83a6707c9eb31899444934666',applied)
             self.assertNotIn('s642:membership:bf3e996d32433092812e5c4b3c92f9472c84a9d13b0d0c967160d20e042b0cb0',applied)
+        if 'apply_itwac_linked_profiles.py' in runner:
+            step=json.loads((CONTAINER/'it-dic-benedizione-applied-receipt.json').read_text())
+            self.assertEqual(step['input_index_sha256'],last)
+            last=step['output_sha256']
+            raw=(CONTAINER/'it-dic-benedizione-exact-ipm.jsonl.gz').read_bytes()
+            self.assertEqual(step['delta_sha256'],hashlib.sha256(raw).hexdigest())
+            self.assertEqual(step['counts']['new_lexical_source_points'],1)
+            q=json.loads(gzip.decompress(raw))
+            self.assertEqual((q['word'],q['IPM'],q['sense_IPM_certified']),('benedizione',[8.096847,8.096847],False))
+            step=json.loads((CONTAINER/'it-dic-shared-applied-receipt.json').read_text())
+            self.assertEqual(step['input_index_sha256'],last)
+            last=step['output_sha256']
+            raw=(CONTAINER/'it-dic-shared-source-controls.json').read_bytes()
+            self.assertEqual(step['delta_sha256'],hashlib.sha256(raw).hexdigest())
+            self.assertEqual(step['counts'],{'new_distinct_source_points':2,'lexical_profiles':4,'new_typed_profiles':4})
+            self.assertEqual(sum(step[k] for k in ('membership_changes','model_binding_changes','protected_changes')),0)
         self.assertEqual(final['inputs']['index'],last)
         census=json.loads((CONTAINER/'integration-census-receipt.json').read_text())
         self.assertEqual(census['index_sha256'],last)
@@ -188,7 +204,7 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
               for line in gzip.decompress((CONTAINER/name).read_bytes()).splitlines()]
         self.assertTrue(all(r['preserves_membership'] and r['model_assignment'] is None for r in refs))
         self.assertEqual(len({r['scope'] for r in refs}),len(refs))
-        self.assertEqual(plan['counts']['base_role_proven_model_gate_not_changed'],len(refs))
+        self.assertEqual(plan['counts']['base_role_proven_model_gate_not_changed'],len(refs)+len(plan.get('archival_base_roles_kept_in_index',[])))
         self.assertEqual(sum(plan['counts'].values()),plan['queue_rows'])
         self.assertEqual(plan['admission_changes'],0)
         self.assertFalse(plan['stage_complete'])
