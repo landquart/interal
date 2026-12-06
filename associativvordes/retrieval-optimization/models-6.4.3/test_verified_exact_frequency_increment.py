@@ -324,6 +324,24 @@ class ExactFrequencyIncrement(unittest.TestCase):
         self.assertEqual(receipt['metrics']['admitted_finite_winners'], [1179, 1182])
         self.assertEqual(receipt['metrics']['globally_certified'], [0, 0])
 
+    def test_spanish_specialist_noun_heads_gain_two_admitted_leaders(self):
+        from replay_stage643_reviewed_late_cycle import FREQUENCY_WAVES, PON_ROLE_ANCHOR
+        (previous, (_, ((digest, name),))), = [
+            row for row in FREQUENCY_WAVES.items()
+            if row[1][0] == 'corpes-two-specialist-source-lexical']
+        self.assertEqual(previous, PON_ROLE_ANCHOR)
+        proof = (PACK / name).read_bytes()
+        self.assertEqual(hashlib.sha256(proof).hexdigest(), digest)
+        rows = list(map(json.loads, gzip.decompress(proof).splitlines()))
+        self.assertEqual({r['word'] for r in rows}, {'homocigoto', 'dormancia'})
+        self.assertTrue(all(not r['sense_IPM_certified'] and r['raw_pos'] == 'N' for r in rows))
+        receipt = json.loads((PACK / 'exact-corpes-two-specialist-frequency-dual-replay.json').read_text())
+        self.assertTrue(receipt['same_independent_outputs'])
+        self.assertEqual(receipt['new_source_points'], 2)
+        self.assertEqual(receipt['rank_after']['open_comparisons'], receipt['rank_before']['open_comparisons'])
+        self.assertEqual(receipt['rank_after']['admitted_finite_winners'] - receipt['rank_before']['admitted_finite_winners'], 2)
+        self.assertEqual(receipt['rank_after']['globally_certified'], 0)
+
     def test_exact_french_points_and_admitted_winners(self):
         from replay_stage643_reviewed_late_cycle import FREQUENCY_WAVES
         (baseline, (_, ((digest,name),))), = [row for row in FREQUENCY_WAVES.items() if row[1][0]=='fr-four-source-lexical']

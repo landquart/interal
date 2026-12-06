@@ -1,0 +1,83 @@
+{
+  "evidence_packet_sha256": "6609e6910ce8dcdba8f955c4e87b6f632a880c0fedd529104835966c3233f0e7",
+  "frequency_intervals_changed": [
+    {
+      "after_F": [
+        0.6632286018760964,
+        57.806085744733245
+      ],
+      "before_F": [
+        0.0,
+        57.806085744733245
+      ],
+      "lexeme": "et11:lexeme:3884",
+      "source_evidence": [
+        "stage643-es-corpus-POS:16203075050080abd4e5eabe35db5723bc74563707ea62244e48d94ba17d38cb:et11:lexeme:3884"
+      ],
+      "word": "dormancia"
+    },
+    {
+      "after_F": [
+        0.8111212244099409,
+        15.1549247306891
+      ],
+      "before_F": [
+        0.0,
+        15.406932052811165
+      ],
+      "lexeme": "et11:lexeme:5413",
+      "source_evidence": [
+        "stage643-es-corpus-POS:16203075050080abd4e5eabe35db5723bc74563707ea62244e48d94ba17d38cb:et11:lexeme:5413"
+      ],
+      "word": "homocigoto"
+    }
+  ],
+  "immutables_checked": [
+    "meta",
+    "membership",
+    "model",
+    "lexical_identity",
+    "residual",
+    "owner_model_resolution",
+    "intake_identity",
+    "archive_group",
+    "restored_binding_provenance",
+    "ipm_source",
+    "ipm_spelling",
+    "ipm_scope",
+    "ipm_replay_meta"
+  ],
+  "lexemes": 2,
+  "lexical_ids": [
+    "et11:lexeme:3884",
+    "et11:lexeme:5413"
+  ],
+  "new_source_points": 2,
+  "output_sha256": {
+    "index.sqlite": "2c4f5b86ad297a24e39779874ca494c2c2a267c97fcde2b5e536305cc1edc221",
+    "plan/plan.json": "9a86f6149e4b62477fad10b9a6ffda7492b800fb72e5cc990c431f5a4b55d17f",
+    "plan/work.jsonl.gz": "4b6c031e0d03375b5156b2b9b4913cc2a97a25ae2ddde6268b88a4b905b31b67",
+    "rank/heritage-rank-scenarios.json": "c4423fb2e66fd2b59437d300ffdbfff3474f2a1d96854cef2ccec23190741468",
+    "rank/model-audit.jsonl.gz": "2d16685e9c394a8f47fc2a7c00bca44ca2f5a67b2edd79d5f40d6f3566d1eede",
+    "rank/pending-ranking-impact.jsonl.gz": "c5d9abaa81ea90034a8e75b4f1d192ce291e1e3307a9122ef7ef58c8c0398cab",
+    "rank/receipt.json": "0d985af92deba666888a12716f6f0e22682f90fc968b62298dc621e6b752fce9",
+    "receipt.json": "16e6f41ce6b686e96b46768614d2c0cb3fcec37dff8a577d538904a47e4c02fe",
+    "remaining.jsonl.gz": "e6d0dc79c457fdc555d88ff34477bfbff453a13eda5d59ef71c2f4af345265a0"
+  },
+  "rank_after": {
+    "admitted_finite_winners": 1184,
+    "captured_finite_winners": 181,
+    "globally_certified": 0,
+    "open_comparisons": 430
+  },
+  "rank_before": {
+    "admitted_finite_winners": 1182,
+    "captured_finite_winners": 181,
+    "globally_certified": 0,
+    "open_comparisons": 430
+  },
+  "same_independent_outputs": true,
+  "schema": "stage643-verified-exact-frequency-increment/1",
+  "stage_completed": false,
+  "verified_sense_frequencies": 0
+}

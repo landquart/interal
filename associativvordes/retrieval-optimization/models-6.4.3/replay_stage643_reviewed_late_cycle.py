@@ -103,6 +103,9 @@ FREQUENCY_WAVES = {
     'a67342064647089a10c76aacc055a491327d201f6ab4604e97fdb01fb2ee5ab7':
         ('fr-strict-18-source-lexical', [('f18b678cae136229aa7143a480df42d919ca00ebd760782cabbb9e9c5223aa8e',
                                           'fr-strict-18-exact-lexical-points.jsonl.gz')]),
+    '094c4de1fc8051760528951dbd95028ab560e8db03f0766d886be341003b0416':
+        ('corpes-two-specialist-source-lexical', [('6609e6910ce8dcdba8f955c4e87b6f632a880c0fedd529104835966c3233f0e7',
+                                                   'es-corpes-two-specialist-exact-lexical-points.jsonl.gz')]),
 }
 
 
@@ -394,7 +397,7 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
             name,packets=by_input[current]
             lexical = current in FREQUENCY_WAVES
             bnc=name in ('bnc-five-source-contextual','bnc-ten-source-contextual','bnc-thirteen-source-contextual','bnc-21-source-contextual','bnc-35-source-contextual','bnc-37-source-contextual','bnc-extra-five-source-contextual','bnc-extra-seven-source-contextual')
-            corpes=name in ('corpes-eight-source-lexical','corpes-late-nine-source-lexical','corpes-luminiscencia-source-lexical','corpes-dignatario-source-lexical','corpes-batch-eleven-source-lexical','corpes-batch-25-source-lexical','corpes-batch-40-source-lexical','corpes-batch-four-40-source-lexical','corpes-batch-five-16-source-lexical','corpes-conversacion-source-lexical')
+            corpes=name in ('corpes-eight-source-lexical','corpes-late-nine-source-lexical','corpes-luminiscencia-source-lexical','corpes-dignatario-source-lexical','corpes-batch-eleven-source-lexical','corpes-batch-25-source-lexical','corpes-batch-40-source-lexical','corpes-batch-four-40-source-lexical','corpes-batch-five-16-source-lexical','corpes-conversacion-source-lexical','corpes-two-specialist-source-lexical')
             sharoff=name in ('sharoff-five-source-lexical','sharoff-late-manual-source-lexical')
             dlex=name in ('dlex-eight-source-lexical','dlex-late-21-source-lexical')
             itwac=name=='itwac-degnamente-contextual'
