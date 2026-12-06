@@ -1,0 +1,59 @@
+name: Stage 6.4.3 exact Spanish intake source lines
+on:
+  push:
+    branches: [audit/interal-643-national-ende-ru-continuation-20261205]
+    paths: ['.github/workflows/stage643-intake-exact-lines.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b69005d1bf71cd9a7e6c8a34351158098e21c59c
+          persist-credentials: false
+      - name: Recover pinned Spanish edition for all intake locators
+        run: |
+          curl --retry 2 --max-time 180 --fail --location 'https://kaikki.org/eswiktionary/raw-wiktextract-data.jsonl.gz' -o edition.gz
+          echo '206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1  edition.gz' | sha256sum -c
+          python - <<'PY'
+          import json,gzip,hashlib,base64
+          from pathlib import Path
+          p=Path('associativvordes/retrieval-optimization/models-6.4.3/stage642-final-development-identities.json')
+          d=json.loads(p.read_text())
+          def walk(x):
+              if isinstance(x,dict):
+                  if 'source_loci' in x:yield x
+                  for v in x.values():yield from walk(v)
+              elif isinstance(x,list):
+                  for v in x:yield from walk(v)
+          targets={}
+          pin='206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1'
+          for x in walk(d):
+              for loc in x['source_loci']:
+                  if isinstance(loc,list) and len(loc)==5 and loc[:2]==['es',pin] and isinstance(loc[2],int):
+                      targets.setdefault(loc[2],set()).add(loc[3])
+          assert targets, 'No exact source locators'
+          count=0
+          with gzip.open('edition.gz','rb') as f,open('records.jsonl.gz','wb') as out:
+              with gzip.GzipFile(fileobj=out,mode='wb',mtime=0,filename='') as g:
+                  for n,b in enumerate(f,1):
+                      if n not in targets:continue
+                      sha=hashlib.sha256(b).hexdigest()
+                      if sha not in targets[n]:continue
+                      a=json.loads(b)
+                      g.write((json.dumps(dict(edition='es',source_sha256=pin,line=n,raw_sha256=sha,language=a.get('lang_code'),word=a.get('word'),raw_base64=base64.b64encode(b).decode()),ensure_ascii=False,sort_keys=True)+'\n').encode())
+                      count+=1
+          print('exact verified lines',count,'target lines',len(targets))
+          Path('receipt.json').write_text(json.dumps(dict(pin=pin,target_lines=len(targets),verified_lines=count,records_sha256=hashlib.sha256(Path('records.jsonl.gz').read_bytes()).hexdigest()),indent=2))
+          assert count
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage643-intake-exact-es-lines
+          path: |
+            records.jsonl.gz
+            receipt.json
+          if-no-files-found: error
+          retention-days: 7
