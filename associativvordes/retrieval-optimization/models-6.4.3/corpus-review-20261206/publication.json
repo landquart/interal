@@ -1,0 +1,168 @@
+{
+  "schema": "stage643-corpus-audit-publication/1",
+  "stage_completed": false,
+  "archive": "Interal_643_corpus_audited_20261206.zip",
+  "archive_sha256": "f21083e138994acfc98baa98faacffbc71a2e6a71bdc873d6ffc8b83d9ab89cf",
+  "archive_bytes": 22969611,
+  "base_index_sha256": "66f7befd45ad1d22f3879a4a3b6d2a5a150a08d3ebc6ad6d18f767611556f037",
+  "index_sha256": "a30d438c8be92559da8ca79dfee143c9cc0f3b0074d2223fb1079d52bfef53f9",
+  "rank_sha256": "268f45465f4c3b14a42feabe8ef5c0cfd00c0276da60dee15672e415858e3986",
+  "source_workflows": [
+    {
+      "sha": "9a01a7f573c759f1d4a3145089d347e233a752da",
+      "run": 47663159790,
+      "ru": "success",
+      "corpes": "HTTP 403"
+    },
+    {
+      "sha": "c6c9404c3b6904225896d8d7f15ebf8258b5a2b0",
+      "run": 47663733256,
+      "status": "success"
+    }
+  ],
+  "intervals_added": 2021,
+  "F_narrowed_lexemes": 598,
+  "admitted_winners": 1198,
+  "captured_winners": 186,
+  "ordinary_unresolved": 64,
+  "protected_scopes": 21,
+  "heritage_conflicts": 1,
+  "open_comparisons": 429,
+  "ambiguous_finite_top5": 302,
+  "paired_A": 0,
+  "global_certified": 0,
+  "full_raw_corpus_replay_twice": true,
+  "production_changed": false,
+  "methodology_changed": false,
+  "membership_changes": 0,
+  "files": {
+    "acceptance.json": {
+      "sha256": "08ae8c8f267e85d4198ffd635071e300b8730550d1b57aa61f9c474704b63016",
+      "bytes": 7422
+    },
+    "code/audit_all_current_scopes.py": {
+      "sha256": "4dd4f3240d083566bd909d3be00b6670b902993d01b504752954ab1db3135aa6",
+      "bytes": 5156
+    },
+    "code/build_corpus_delivery.py": {
+      "sha256": "b961db37cfe43f5a794945a647ac63da241dbdbd2da0e92408edc50a67683a93",
+      "bytes": 9185
+    },
+    "code/mass_dlex_folded_upper.py": {
+      "sha256": "0347226b8f8286d91f213b481a29f5ce810d5ca751195f9a49b3805b4ccaae7f",
+      "bytes": 9444
+    },
+    "code/mass_original_lemma_upper.py": {
+      "sha256": "4e2e63e242f06f1283fe56996fd3df31e80ebf3e7f6d51cefa54c0bc80cf0da3",
+      "bytes": 9109
+    },
+    "code/mass_ru_original_upper.py": {
+      "sha256": "2aa6fad9b6e36828bb5e17ea71cacf563c048b16eb9c5c15bbd84f8b4ec02ab8",
+      "bytes": 7059
+    },
+    "code/preserve_contextual_floor_labels.py": {
+      "sha256": "61600ae4d1bd0bb8dd7bf384016625ed2d276f6f7680be8d3a18c423d902dcf0",
+      "bytes": 1800
+    },
+    "code/replay_corpus_chain.py": {
+      "sha256": "cebd56c8d98b25f575ef23e6aa28062bb698f893cf991f2fa267806312078740",
+      "bytes": 4421
+    },
+    "code/replay_final_corpus_audit.py": {
+      "sha256": "1b35b72f94370eb232cfc85a06ba8102e0501f84ea287493739b43d14f104a0e",
+      "bytes": 6903
+    },
+    "code/replay_lemma_original_rank.py": {
+      "sha256": "b7f8cfdca5da4aba40774a262f33ab7cc714268b0a1c0c4ab0481375633018ca",
+      "bytes": 4355
+    },
+    "code/replay_ru_original_rank.py": {
+      "sha256": "dac9f6002d24aa15465b2d9e8058b167a77dce5847cc669f049f6324baa95d9c",
+      "bytes": 4070
+    },
+    "proof/corpus-final-1/index.json": {
+      "sha256": "bb66f5d588f37dde69f559143456a469bae670a3c2d4cb78535d7b1b07dd7d09",
+      "bytes": 525
+    },
+    "proof/dlex-upper-1/collected.jsonl.json": {
+      "sha256": "981115dce6bd8b3287fb5a23bebd7db83486b5698b5891c4cbed718bb3661b71",
+      "bytes": 801
+    },
+    "proof/dlex-upper-1/index.json": {
+      "sha256": "3e97f8e970528a2d7e8f1a9eb9f6e1ef8f37b06bdedb8cb669df1884f5cd0c2b",
+      "bytes": 1203
+    },
+    "proof/dlex-upper-1/index.jsonl.gz": {
+      "sha256": "b4b665a64e1b767f6d18d1815e78a41023192f5de992a8932ced29e913b59f13",
+      "bytes": 82379
+    },
+    "proof/lemma-rank-1/pending-ranking-impact.jsonl.gz": {
+      "sha256": "fc292f351b85d790d37921b01a0ed9f423502927148d062e13213af4364e44b5",
+      "bytes": 1505
+    },
+    "proof/lemma-rank-1/receipt.json": {
+      "sha256": "3bca966cc0cf348befdc7ed34a922ce652b80cb6958c995412f5f1b3ccb736bf",
+      "bytes": 3263
+    },
+    "proof/lemma-upper-1/collected.jsonl.json": {
+      "sha256": "e43c6768ccd7c669c8d517c9cbbd834e45902c83a46a4e8c41776780cce151c6",
+      "bytes": 1763
+    },
+    "proof/lemma-upper-1/index.json": {
+      "sha256": "d17b22296ae5045eeb1795c4f73924307747fb91d58847023b2c7b61132f8321",
+      "bytes": 2252
+    },
+    "proof/lemma-upper-1/index.jsonl.gz": {
+      "sha256": "c3b4c9bb4c97e09c92e04b2ff0e7cf11831d1c4bfa70cd529e744389e02fe738",
+      "bytes": 79916
+    },
+    "proof/ru-rank-1/pending-ranking-impact.jsonl.gz": {
+      "sha256": "fc292f351b85d790d37921b01a0ed9f423502927148d062e13213af4364e44b5",
+      "bytes": 1505
+    },
+    "proof/ru-rank-1/receipt.json": {
+      "sha256": "39aaa9befce86403850067af29d31bc488d089c453f4c5200ffe1b1700f1a036",
+      "bytes": 2741
+    },
+    "proof/ru-upper-1/index.json": {
+      "sha256": "07e56e2280c4a527b1972505aa82e23c27f3000104d97fea46594c690b02ef52",
+      "bytes": 1308
+    },
+    "proof/ru-upper-1/index.jsonl.gz": {
+      "sha256": "28cf2d47a09f741f00981853c82b032c1744e9c2460decfeb0af04aac51efff0",
+      "bytes": 5557
+    },
+    "rank/family-language-top5.jsonl.gz": {
+      "sha256": "793c54965f8e172dd332141773047fc84173d6dfc78fff0999ec43e17a2c01cb",
+      "bytes": 102729
+    },
+    "rank/heritage-rank-scenarios.json": {
+      "sha256": "d0e59d8531b556b80750a32361998cc9c1ce3b589d47cdbe6993826c86e12c2f",
+      "bytes": 2846
+    },
+    "rank/model-audit.jsonl.gz": {
+      "sha256": "268f45465f4c3b14a42feabe8ef5c0cfd00c0276da60dee15672e415858e3986",
+      "bytes": 312681
+    },
+    "rank/nav-boundary-sensitivity.json": {
+      "sha256": "2f5fedbd1b7be39101584530f31d38a8335216da923b1240b20d994a1b377c66",
+      "bytes": 7362
+    },
+    "rank/pending-ranking-impact.jsonl.gz": {
+      "sha256": "fc292f351b85d790d37921b01a0ed9f423502927148d062e13213af4364e44b5",
+      "bytes": 1505
+    },
+    "rank/receipt.json": {
+      "sha256": "8f76e9a18bd999d8117c259f30b187f6a92ff85c924102597c1d62380c8bfa1e",
+      "bytes": 1932
+    },
+    "residual/receipt.json": {
+      "sha256": "7731bae41219c7ba0846ac10d2955fb37092d208c29e8d0248188cb9c33c3338",
+      "bytes": 422
+    },
+    "residual/scope-audit.jsonl.gz": {
+      "sha256": "c9a5479ca9cf8ed5730f656f84c4b77428682c85dd956f2e6d89e56aaf3bffeb",
+      "bytes": 27091
+    }
+  }
+}
