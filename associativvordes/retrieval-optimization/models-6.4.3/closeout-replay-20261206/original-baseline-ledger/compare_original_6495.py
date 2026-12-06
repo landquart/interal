@@ -82,8 +82,21 @@ def compare(base, current, projection, ledger_out=None):
         before_src={(r[0],r[1]):r[2:] for r in db.execute(srcq)}
         after_src={(r[0],r[1]):r[2:] for r in newer.execute(srcq)}
         for (l,s), r in sorted(after_src.items()):
-            if r != before_src.get((l,s)) and r[2] is not None and json.loads(r[-1]).get('proofs'):
+            prior=before_src.get((l,s))
+            if r==prior:
+                continue
+            proofs=json.loads(r[-1]).get('proofs',[])
+            if r[2] is not None and proofs:
                 changed_sources[l].append(s)
+                continue
+            if (r[3]=='verified_exact_contextual_lexical_floor' and proofs and
+                0<r[0] and r[1] is not None and r[0]<r[1] and (prior is None or r[0]>prior[0])):
+                for proof in proofs:
+                    interval=proof.get('proposed_IPM_interval',proof.get('IPM'))
+                    if (proof.get('lexeme')==l and proof.get('source')==s and proof.get('sense_IPM_certified') is False
+                        and isinstance(interval,list) and len(interval)==2 and interval[0]==r[0] and r[1]<=interval[1]):
+                        changed_sources[l].append(s)
+                        break
         freq = []
         for i in sorted(pre.keys() & post.keys()):
             old,new=pre[i],post[i]

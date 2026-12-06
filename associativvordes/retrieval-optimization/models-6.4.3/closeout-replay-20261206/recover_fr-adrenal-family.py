@@ -1,0 +1,15 @@
+from recover import *
+pin='33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c';q=Path(sys.argv[1]);b=Batch(q)
+p={d['scope']:d for d in map(json.loads,gzip.open(q/'plan/work.jsonl.gz','rt'))}
+cases={
+13209:('adrénergique',13207,'https://www.academie-medecine.fr/le-dictionnaire/index.php?q=adr%C3%A9nergique',['https://journals.sagepub.com/doi/pdf/10.1177/003591573502800330#page=8','https://www.dictionnaire-academie.fr/article/A9A0603','https://www.dictionnaire-academie.fr/article/A9R1666','https://www.cnrtl.fr/definition/adr%C3%A9no-','https://goldbook.iupac.org/terms/view/11568'],'Exact adjective relating to adrenaline-mediated function, not an unconstrained agonist or drug noun. Académie nationale de médecine exact transmission adjective and its English equivalent adren- + Greek ergon. Henry Dale’s primary 1935 article explicitly identifies his own 1933 coinage for the adrenaline-like function he was naming. TLFi supplies compound form adréno- tied to adrénaline; Académie générale identifies early Anglo-American adrenalin based on renal and Latin renalis from renes. Original reported technical naming bridge, not procedural pharmacology. This exact -alis survives when the clipped combining form is treated as gland-linked or adrenaline-linked, with later ergon.'),
+13210:('adrénalectomie',13206,'https://sofia.medicalistes.fr/spip/IMG/pdf/Dictionnaire_medical_Avec_Atlas_anatomique-_6e_edition_-_Masson_.pdf#page=31',['https://www.fmh.ch/files/pdf21/chirurgie_version_internet_f.pdf#page=7','https://www.dictionnaire-academie.fr/article/A9R1666','https://new.societechimiquedefrance.fr/wp-content/uploads/2019/12/et-435.pdf#page=1','https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/26552829/surrenalectomie'],'Exact French noun removal of an adrenal gland, independently published as ADRÉNALECTOMIE in original Masson professional dictionary and Swiss recognized medical terminology. Masson gives equivalent English adrenalectomy, matching the formed adjective adrenal. Société Chimique scientific etymology explicitly reports English adrenal, indirectly derived through Latin renalis, and Académie gives French rénal from the same existing root-relative -alis. Whether French is directly borrowing the already formed English clinical term or creating with ad-rénal plus -ectomie, the earlier relational adjective on ren(es) is the same. No transfer from removal of the kidney or frequency transfer.')
+}
+j,h,k=source(T/'fr.gz',{2124154},pin)[2124154]
+assert (j['word'],j['lang_code'],j['pos'])==('adrénergique','fr','adj') and 'adrénaline' in j['senses'][1]['glosses'][0]
+for n,(word,w,web,links,why) in cases.items():
+ assert p[I(n)]['word']==word
+ v=dict(publisher=web,documentary_locators=links,reason=why)
+ if n==13209:v.update(dict(source_edition_sha256=pin,original_line=2124154,raw_sha256=h,trimmed_raw_sha256=k,lemma=word,source_pos=j['pos'],sense_slots={1:j['senses'][1]['glosses']}))
+ b.use(n,'ren:fr:latin-pivot:renalis','-alis:classical_relational_adjective',v,witness=w)
+b.write(sys.argv[2],len(cases))
