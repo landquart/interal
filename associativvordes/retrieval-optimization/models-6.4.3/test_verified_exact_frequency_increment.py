@@ -51,6 +51,27 @@ class ExactFrequencyIncrement(unittest.TestCase):
         self.assertEqual(change['after_F'][1], change['before_F'][1])
         self.assertLess(change['after_F'][1], 25.5218)
 
+    def test_batch_es_corpus_resolves_comparisons_without_certifying_external_horizon(self):
+        from replay_stage643_reviewed_late_cycle import FREQUENCY_WAVES
+        (previous, (_, ((digest, name),))), = [
+            row for row in FREQUENCY_WAVES.items()
+            if row[1][0] == 'corpes-batch-eleven-source-lexical']
+        proof = (PACK / name).read_bytes()
+        self.assertEqual(hashlib.sha256(proof).hexdigest(), digest)
+        rows = list(map(json.loads, gzip.decompress(proof).splitlines()))
+        self.assertEqual(len(rows), len({r['lexeme'] for r in rows}))
+        self.assertEqual(len(rows), 11)
+        self.assertTrue(all(not r['sense_IPM_certified'] and len(r['dictionary_heads']) == 2 for r in rows))
+        receipt = json.loads((PACK / 'exact-corpes-batch-eleven-frequency-dual-replay.json').read_text())
+        previous_receipt = json.loads((PACK / 'exact-corpes-dignatario-frequency-dual-replay.json').read_text())
+        self.assertEqual(previous_receipt['output_sha256']['index.sqlite'], previous)
+        self.assertEqual(receipt['evidence_packet_sha256'], digest)
+        self.assertEqual(receipt['new_source_points'], 11)
+        self.assertEqual(receipt['verified_sense_frequencies'], 0)
+        self.assertEqual(receipt['rank_before']['open_comparisons'] - receipt['rank_after']['open_comparisons'], 4)
+        self.assertEqual(receipt['rank_after']['admitted_finite_winners'] - receipt['rank_before']['admitted_finite_winners'], 4)
+        self.assertEqual(receipt['rank_after']['globally_certified'], 0)
+
     def test_exact_french_points_and_admitted_winners(self):
         from replay_stage643_reviewed_late_cycle import FREQUENCY_WAVES
         (baseline, (_, ((digest,name),))), = [row for row in FREQUENCY_WAVES.items() if row[1][0]=='fr-four-source-lexical']
