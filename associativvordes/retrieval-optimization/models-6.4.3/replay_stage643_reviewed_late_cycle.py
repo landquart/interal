@@ -11,8 +11,15 @@ import tempfile
 from replay_stage643_after_frequency import LATE_WAVES, PACK
 from restore_stage643_locked_projection import require, sha
 from verify_stage643_post_frequency_delta import FILES, verify
+from verify_stage643_exact_frequency_increment import verify as verify_frequency
 
 ROOT = Path(__file__).resolve().parent
+
+FREQUENCY_WAVES = {
+    'cd8ff696ca0dd9c59cb5a356052b0f36a2143bc1c850c24c875c06d5bd1d3fd6':
+        ('fr-four-source-lexical', [('5d7253fb724bf2f05566ab3fa758fb65b4ea6f7ceb5c1f1805db965be32329e7',
+                                    'fr-fondeo-four-lexical-head-source-points.jsonl.gz')]),
+}
 
 
 def read(path):
@@ -37,25 +44,36 @@ def write_json(path, data):
     os.replace(fd.name,path)
 
 
-def run(left,right,owner,frequency,checkpoints):
+def run(left,right,owner,frequency,checkpoints,books=None,wiki=None):
     checkpoints.mkdir(parents=True,exist_ok=True)
     by_input = {base:(name,packets) for name,(base,packets) in LATE_WAVES.items()}
     require(len(by_input)==len(LATE_WAVES), 'ambiguous reviewed waves for input')
+    require(not (set(FREQUENCY_WAVES)&set(by_input)), 'two waves consume the same index')
+    by_input.update(FREQUENCY_WAVES)
     with (checkpoints/'run.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
-        pins = {'owner':sha(owner),'frequency':sha(frequency)}
+        def inputs():
+            return {'owner':sha(owner),'frequency':sha(frequency)} | {
+                name:sha(path) for name,path in [('books',books),('wiki',wiki)] if path}
+        pins = inputs()
         start = twin_hashes(left,right)['index.sqlite']
         current = start
         seen = {current}
         built,reused = [],[]
+        blocked = None
         while current in by_input:
             name,packets=by_input[current]
+            lexical = current in FREQUENCY_WAVES
+            if lexical and not (books and wiki):
+                blocked={'wave':name,'reason':'exact original Lexique and Lexik paths required'}
+                break
             (source_sha, source_name),=packets
             source=PACK/source_name
             require(sha(source)==source_sha,'reviewed packet digest drift')
             final=checkpoints/(name+'-'+source_sha[:16])
             def check(out):
-                return verify(left,out/'first',out/'second',source)
+                checker=verify_frequency if lexical else verify
+                return checker(left,out/'first',out/'second',source)
             if final.exists():
                 receipt=check(final)
                 require(read(final/'validated.json')==receipt,'cached verification changed')
@@ -68,24 +86,29 @@ def run(left,right,owner,frequency,checkpoints):
                         args=['bash',str(ROOT/'replay_stage643_after_frequency.sh'),
                               str(left if label=='first' else right),str(owner),str(frequency),
                               str(wrapper/label),name]
+                        if lexical:
+                            args=['bash',str(ROOT/'replay_stage643_exact_fr_frequency_increment.sh'),
+                                  str(left if label=='first' else right),str(owner),str(frequency),
+                                  str(books),str(wiki),'full',str(source),source_sha,current,str(wrapper/label)]
                         with (checkpoints/(name+'-'+label+'.log')).open('wb') as log:
                             subprocess.run(args,check=True,stdout=log,stderr=subprocess.STDOUT)
                     with ThreadPoolExecutor(max_workers=2) as workers:
                         list(workers.map(play,('first','second')))
                     receipt=check(wrapper)
-                    require(sha(source)==source_sha and pins=={'owner':sha(owner),'frequency':sha(frequency)},
+                    require(sha(source)==source_sha and pins==inputs(),
                             'inputs changed while replaying')
                     write_json(wrapper/'validated.json',receipt)
                     wrapper.rename(final)
                 built.append(name)
             left,right=final/'first',final/'second'
-            current=receipt['replay_sha256']['index.sqlite']
+            current=(receipt['output_sha256'] if lexical else receipt['replay_sha256'])['index.sqlite']
             require(current not in seen,'reviewed replay cycle')
             seen.add(current)
         last={'schema':'stage643-reviewed-late-cycle/1','starting_sha256':start,
               'checkpoint_sha256':current,'checked_inputs':pins,'built_waves':built,
               'reused_waves':reused,'left':str(left),'right':str(right),
-              'awaits_new_verified_evidence':True,'stage_completed':False}
+              'awaits_new_verified_evidence':blocked is None,'blocked_next_wave':blocked,
+              'stage_completed':False}
         write_json(checkpoints/'latest-validated.json',last)
         return last
 
@@ -94,4 +117,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('left','right','owner','frequency','checkpoints'):
         p.add_argument('--'+name,required=True,type=lambda s:Path(s).resolve())
+    for name in ('books','wiki'):
+        p.add_argument('--'+name,type=lambda s:Path(s).resolve())
     print(json.dumps(run(**vars(p.parse_args())),sort_keys=True))

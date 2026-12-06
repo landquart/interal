@@ -11,3 +11,7 @@ to verified replay directories, plus `--owner`, `--frequency`, and `--checkpoint
 It finds subsequent checksum-locked waves by input snapshot, builds and validates
 both copies, then makes each checkpoint visible atomically. It reuses already
 verified waves and is not an acceptance or publication gate.
+For reviewed French frequency waves, also provide the pinned original `--books`
+and `--wiki` files. The cycle validates exact positive lexical POS rows from
+both original corpora and applies only the locked packet. It keeps both the
+documentary queue and already reviewed memberships unchanged.

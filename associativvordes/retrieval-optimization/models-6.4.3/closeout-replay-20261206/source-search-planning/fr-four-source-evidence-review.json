@@ -1,0 +1,304 @@
+{
+  "approved_source_values": [
+    [
+      "intact",
+      "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      [
+        9.237,
+        9.237
+      ]
+    ],
+    [
+      "intact",
+      "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+      [
+        31.89,
+        31.89
+      ]
+    ],
+    [
+      "ferrugineux",
+      "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      [
+        0.936,
+        0.936
+      ]
+    ],
+    [
+      "ferrugineux",
+      "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+      [
+        1.15,
+        1.15
+      ]
+    ],
+    [
+      "habituel",
+      "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      [
+        20.019,
+        20.019
+      ]
+    ],
+    [
+      "habituel",
+      "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+      [
+        39.93,
+        39.93
+      ]
+    ],
+    [
+      "excroissance",
+      "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      [
+        1.268,
+        1.268
+      ]
+    ],
+    [
+      "excroissance",
+      "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+      [
+        1.55,
+        1.55
+      ]
+    ]
+  ],
+  "delta_sha256": "5d7253fb724bf2f05566ab3fa758fb65b4ea6f7ceb5c1f1805db965be32329e7",
+  "index_sha256": "cd8ff696ca0dd9c59cb5a356052b0f36a2143bc1c850c24c875c06d5bd1d3fd6",
+  "points": 8,
+  "withheld": [
+    {
+      "blocked_source_points": [
+        {
+          "raw_rows": [
+            [
+              84352,
+              null,
+              "ADJ",
+              "5.47"
+            ]
+          ],
+          "reason": "Positive raw row has another lexical POS.",
+          "source": "fr/lexique383.livres.lemma.cleaned_ipm6.json"
+        },
+        {
+          "raw_rows": [
+            [
+              630878,
+              "mortuaire#ADJ",
+              "ADJ",
+              "1.758"
+            ]
+          ],
+          "reason": "Positive raw row has another lexical POS.",
+          "source": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json"
+        }
+      ],
+      "dictionary_heads": [
+        {
+          "edition": "fr",
+          "etymology": [
+            "Apparait comme substantif en ancien français avec le sens de « mortalité » granz mortuaires de genz ou « grand nombre de cadavres ». Le latin mortuarum, génitif pluriel de mortuus (« mort ») receptaculum rerum mortuarum, obsoletarum (« réceptacle des choses \"mortes\", abandonnées » → voir main morte, il prend alors le sens de « droit prélevé par l’église sur l'héritage des paroissiens décédés ». L’adjectif est issu d’une forme latine médiévale mortuarius, « relatif au mort » → voir mortuus et -arius où mortuus a la forme substantive (« un mort ») qu'il n'a pas en latin classique."
+          ],
+          "exact_slots": [
+            {
+              "form_of": [],
+              "gloss": [
+                "Relatif aux morts, au service, aux pompes funèbres."
+              ],
+              "slot": 0
+            }
+          ],
+          "line": 300742,
+          "pos": "adj",
+          "raw_line_sha256": "c6d76e271077c7548db2614b23f1fc1b7239606c08e608d8a6d53c04054d9c63",
+          "source_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+          "word": "mortuaire"
+        },
+        {
+          "edition": "fr",
+          "etymology": [
+            "Apparait comme substantif en ancien français avec le sens de « mortalité » granz mortuaires de genz ou « grand nombre de cadavres ». Le latin mortuarum, génitif pluriel de mortuus (« mort ») receptaculum rerum mortuarum, obsoletarum (« réceptacle des choses \"mortes\", abandonnées » → voir main morte, il prend alors le sens de « droit prélevé par l’église sur l'héritage des paroissiens décédés ». L’adjectif est issu d’une forme latine médiévale mortuarius, « relatif au mort » → voir mortuus et -arius où mortuus a la forme substantive (« un mort ») qu'il n'a pas en latin classique."
+          ],
+          "exact_slots": [
+            {
+              "form_of": [],
+              "gloss": [
+                "Registre des décès."
+              ],
+              "slot": 0
+            }
+          ],
+          "line": 300743,
+          "pos": "noun",
+          "raw_line_sha256": "8cdde9e837d33f3eec92aa9f49ed89de0b7d573f3da9c602938ad9bb9b9fe3ff",
+          "source_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+          "word": "mortuaire"
+        }
+      ],
+      "lexeme": "et11:lexeme:926",
+      "reason": "Both source rows are adjectives. No shared POS with the exact lexical noun.",
+      "scope": "et11:membership:926",
+      "sense": "et11:sense:926",
+      "structural_exact_identity": {
+        "canonical_id": null,
+        "id": "et11:lexeme:926",
+        "identity_status": "provisional_source_record",
+        "language": "fr",
+        "lemma_candidate": "mortuaire",
+        "lemma_id": null,
+        "locator": {
+          "file": "registry_ipm_updated.tsv",
+          "row": 832,
+          "source_id": "src:docx",
+          "source_record_id": "926"
+        },
+        "lookup_forms": [
+          "mortuaire"
+        ],
+        "original_spelling": "mortuaire",
+        "pos": "noun",
+        "source_record_id": "926"
+      },
+      "word": "mortuaire"
+    },
+    {
+      "blocked_source_points": [
+        {
+          "raw_rows": [
+            [
+              52000,
+              null,
+              "ADJ",
+              "0.54"
+            ]
+          ],
+          "reason": "Positive raw row has another lexical POS.",
+          "source": "fr/lexique383.livres.lemma.cleaned_ipm6.json"
+        },
+        {
+          "raw_rows": [
+            [
+              563459,
+              "erratique#ADJ",
+              "ADJ",
+              "1.566"
+            ],
+            [
+              563460,
+              "erratique#NOUN",
+              "NOUN",
+              ""
+            ]
+          ],
+          "reason": "Positive raw row has another lexical POS.",
+          "source": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json"
+        }
+      ],
+      "dictionary_heads": [
+        {
+          "edition": "fr",
+          "etymology": [
+            "Du latin erraticus, « errant, vagabond ». Rare avant le XIXᵉ siècle."
+          ],
+          "exact_slots": [
+            {
+              "form_of": [],
+              "gloss": [
+                "Qui n’est pas fixe."
+              ],
+              "slot": 0
+            },
+            {
+              "form_of": [],
+              "gloss": [
+                "Qualifie des roches qui ont été déplacées par l’eau ou la glace."
+              ],
+              "slot": 1
+            },
+            {
+              "form_of": [],
+              "gloss": [
+                "Qualifie une chose, une entité ou une personne n’ayant aucune stabilité ou qui est inconstante."
+              ],
+              "slot": 2
+            },
+            {
+              "form_of": [],
+              "gloss": [
+                "Qui n’a aucun modèle, aucun comportement planifié, prévisible ou discernable."
+              ],
+              "slot": 3
+            },
+            {
+              "form_of": [],
+              "gloss": [
+                "Peut se dire à propos de choses éparses, non rangées."
+              ],
+              "slot": 4
+            },
+            {
+              "form_of": [],
+              "gloss": [
+                "Qualifie un animal, en particulier un oiseau, qui n’a pas d’habitation fixe."
+              ],
+              "slot": 5
+            }
+          ],
+          "line": 36241,
+          "pos": "adj",
+          "raw_line_sha256": "a5f1cec2e4380139b9eb0c86037ac52a22f957aabac644f2cc2d88aa71b8da5c",
+          "source_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+          "word": "erratique"
+        },
+        {
+          "edition": "fr",
+          "etymology": [
+            "Du latin erraticus, « errant, vagabond ». Rare avant le XIXᵉ siècle."
+          ],
+          "exact_slots": [
+            {
+              "form_of": [],
+              "gloss": [
+                "Zone des blocs de roche qui furent transportés par un glacier."
+              ],
+              "slot": 0
+            }
+          ],
+          "line": 36242,
+          "pos": "noun",
+          "raw_line_sha256": "d835939466cf2611a23e7c30a1d4f594f3fc1323f41133f84611b390ae94b297",
+          "source_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+          "word": "erratique"
+        }
+      ],
+      "lexeme": "et11:lexeme:3946",
+      "reason": "Positive source rows adjectival; Wiktextract has a separate exact noun, but Lexik Wikipedia noun is blank (not verified zero) and Lexique no matching noun row.",
+      "scope": "et11:membership:3946",
+      "sense": "et11:sense:3946",
+      "structural_exact_identity": {
+        "canonical_id": null,
+        "id": "et11:lexeme:3946",
+        "identity_status": "provisional_source_record",
+        "language": "fr",
+        "lemma_candidate": "erratique",
+        "lemma_id": null,
+        "locator": {
+          "file": "registry_ipm_updated.tsv",
+          "row": 2893,
+          "source_id": "src:docx",
+          "source_record_id": "3946"
+        },
+        "lookup_forms": [
+          "erratique"
+        ],
+        "original_spelling": "erratique",
+        "pos": "noun",
+        "source_record_id": "3946"
+      },
+      "word": "erratique"
+    }
+  ]
+}
