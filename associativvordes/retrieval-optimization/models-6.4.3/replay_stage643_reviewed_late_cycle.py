@@ -52,6 +52,9 @@ FREQUENCY_WAVES = {
     '6f9665c00a97fff4af8cd85964d0da755ab5dd201e38b2b99b707ca282999933':
         ('bnc-37-source-contextual', [('0892343a449c21e86c2d27038a3d87bcf066789c9ac65deba81c6b276a9ffc29',
                                       'bnc-37-exact-approved-target-context-floors.json.gz')]),
+    'b6ad8ff8307cd29a93961b17645651a953fc3c51976603a55e8659183d20425c':
+        ('bnc-extra-five-source-contextual', [('20dbb78d4ef1efae1a3390e03c98fba735f8b69ab2c319b07da2484dc15b1106',
+                                      'bnc-5-extra-exact-approved-target-context-floors.json.gz')]),
 }
 
 
@@ -99,7 +102,7 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
         while current in by_input:
             name,packets=by_input[current]
             lexical = current in FREQUENCY_WAVES
-            bnc=name in ('bnc-five-source-contextual','bnc-ten-source-contextual','bnc-thirteen-source-contextual','bnc-21-source-contextual','bnc-35-source-contextual','bnc-37-source-contextual')
+            bnc=name in ('bnc-five-source-contextual','bnc-ten-source-contextual','bnc-thirteen-source-contextual','bnc-21-source-contextual','bnc-35-source-contextual','bnc-37-source-contextual','bnc-extra-five-source-contextual')
             corpes=name=='corpes-eight-source-lexical'
             sharoff=name=='sharoff-five-source-lexical'
             dlex=name=='dlex-eight-source-lexical'
