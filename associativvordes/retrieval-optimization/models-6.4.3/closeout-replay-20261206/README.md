@@ -102,3 +102,6 @@ Two exact already-admitted archive readings now follow the independently documen
 
 
 The reviewed post-frequency increment is reproduced with `bash ../replay_stage643_after_frequency.sh BASELINE_REPLAY OWNER_INDEX FREQUENCY_SQLITE NEW_OUT`. Run it against each independent baseline replay. It validates the exact baseline, original admitted locus and owner boundary, applies only the pinned regional *reglaje* scope, then reruns the same representative and model comparisons. The proof receipt records matching hashes, the frozen tables, and one additional possible finite model, not a global certification.
+
+
+For the next exact increment use `bash ../replay_stage643_after_frequency.sh VERIFIED_REGLAJE_REPLAY OWNER_INDEX FREQUENCY_SQLITE NEW_OUT empanizado` on each independent replay. The archived culinary adjective *empanizado* reuses the already proven first component of *empanizar*, not an unrelated same-spelling noun or a new model. Its own unchanged frequency is read from the frozen source rows. `../verify_stage643_post_frequency_delta.py` compares the independent results and protected/frequency tables.

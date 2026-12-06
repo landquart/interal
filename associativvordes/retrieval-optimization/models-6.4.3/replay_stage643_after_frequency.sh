@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
 # Apply and rerank a source-specific verified increment from the exact twin baseline.
 set -euo pipefail
-if [ "$#" != 4 ]; then
-  echo "usage: $0 BASELINE_REPLAY OWNER_INDEX FREQUENCY_SQLITE NEW_OUT" >&2
+if [ "$#" -lt 4 ] || [ "$#" -gt 5 ]; then
+  echo "usage: $0 BASELINE_REPLAY OWNER_INDEX FREQUENCY_SQLITE NEW_OUT [reglaje|empanizado]" >&2
   exit 2
 fi
 root="$(cd "$(dirname "$0")" && pwd)"
 pack="$root/closeout-replay-20261206"
 export PYTHONPATH="$root:$pack${PYTHONPATH:+:$PYTHONPATH}"
-base="$1"; owner="$2"; freq="$3"; final="$4"
+base="$1"; owner="$2"; freq="$3"; final="$4"; wave="${5:-reglaje}"
 test ! -e "$final"
 mkdir -p "$(dirname "$final")"
 stamp="$(mktemp -d "$(dirname "$final")/.stage643-after-frequency.XXXXXXXX")"
 trap 'rm -rf -- "$stamp"' EXIT
-python "$root/replay_stage643_after_frequency.py" --index "$base/index.sqlite" --owner "$owner" --queue "$base/remaining.jsonl.gz" --out "$stamp/increment"
+python "$root/replay_stage643_after_frequency.py" --index "$base/index.sqlite" --owner "$owner" --queue "$base/remaining.jsonl.gz" --out "$stamp/increment" --wave "$wave"
 mv "$stamp/increment/"* "$stamp/"
 rmdir "$stamp/increment"
 cat "$pack"/newmodel-documentary-frontier-overlay.jsonl.gz.part-* > "$stamp/documentary-outside.jsonl.gz"

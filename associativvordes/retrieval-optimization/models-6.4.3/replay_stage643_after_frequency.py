@@ -14,12 +14,20 @@ PACK = Path(__file__).with_name('closeout-replay-20261206')
 BATCHES = [('29f67031f232feb06e4eef7180b2360c31ae89da692d59d12ab390cfc0193b9e',
             'es-reglaje-regional-exact-201.jsonl.gz')]
 
+LATE_WAVES = {
+    'reglaje': (BASELINE, BATCHES),
+    'empanizado': ('5af022c98bd8646fdba3f9a103b6d8d9ee62a91b0767cf79bbdc229ad6f5bad3',
+                   [('9246465dcf20c14caa48002d4d3370a13037fe5f985ab213758fb2e28bdfbdb4',
+                     'es-pan-empanizado-exact-202.jsonl.gz')]),
+}
 
-def apply(index, owner, queue, out):
-    require(sha(index) == BASELINE, 'post-frequency baseline digest mismatch')
+
+def apply(index, owner, queue, out, wave='reglaje'):
+    baseline, batches = LATE_WAVES[wave]
+    require(sha(index) == baseline, 'post-frequency baseline digest mismatch')
     batch = []
     with ro(index) as frozen, ro(owner) as authority:
-        for digest, name in BATCHES:
+        for digest, name in batches:
             path = PACK / name
             require(sha(path) == digest, 'unreviewed late proof packet')
             for item in rows(path):
@@ -33,14 +41,23 @@ def apply(index, owner, queue, out):
                     ('select 1 from batch_owner_review where scope_id=?', (item['scope'],)),
                     ('select 1 from catalog_owner_decision_history where id=?', (item['scope'],)))),
                     'owner boundary for late ordinary scope')
-                require(item['proof']['exact_authorized_scope_locus'] in exact['source_loci'],
-                        'frozen sense locus mismatch')
+                locus = item['proof']['exact_authorized_scope_locus']
+                if isinstance(locus, dict):
+                    original = authority.execute('select status,payload from archival_diagnostic where id=?',
+                                                 (item['scope'],)).fetchone()
+                    require(original and original[0] == 'derivative_working_only', 'late archive scope not admitted')
+                    archive = json.loads(original[1])
+                    require(locus == archive['locator'] and item['proof']['archive_gloss'] == archive['gloss']
+                            and (archive['lexeme_id'], archive['sense_id'], archive['family_id'])
+                            == (item['lexeme'], item['sense'], item['family']), 'frozen archive locus mismatch')
+                else:
+                    require(locus in exact['source_loci'], 'frozen sense locus mismatch')
             batch.append((digest, path))
     require(not out.exists(), 'cannot overwrite existing output')
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         staged = Path(tmp) / 'result'
         input_path = Path(tmp) / 'input.json'
-        input_path.write_text(json.dumps({'sha256': BASELINE}))
+        input_path.write_text(json.dumps({'sha256': baseline}))
         run(index, input_path, owner, queue, batch, staged)
         receipt = json.loads((staged / 'receipt.json').read_text())
         applied = set(receipt['new_scope_ids'])
@@ -56,4 +73,5 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('index', 'owner', 'queue', 'out'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--wave', choices=LATE_WAVES, default='reglaje')
     apply(**vars(parser.parse_args()))

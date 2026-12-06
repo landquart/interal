@@ -6,6 +6,26 @@ from model_frequency_proof_gate import select
 
 CONTAINER=Path(__file__).parent/'closeout-replay-20261206'
 class VerifiedCloseoutCheckpoint(unittest.TestCase):
+    def test_empanizado_reuses_exact_approved_culinary_parent(self):
+        from replay_stage643_after_frequency import LATE_WAVES
+        baseline, ((digest, packet),) = LATE_WAVES['empanizado']
+        old=json.loads((CONTAINER/'stage643-regional-reglaje-verified-increment.json').read_text())
+        self.assertEqual(baseline,old['replay_sha256']['index.sqlite'])
+        proof=json.loads((CONTAINER/'es-pan-empanizado-increment-receipt.json').read_text())
+        data=(CONTAINER/packet).read_bytes()
+        self.assertEqual(digest,hashlib.sha256(data).hexdigest())
+        target,=map(json.loads,gzip.decompress(data).splitlines())
+        self.assertEqual(target['parent_membership_id'],'et11:membership:13042')
+        self.assertEqual(target['documented_model'],'stage643:model:pan:es:prefix:direction:in')
+        self.assertEqual(target['proof']['archive_gloss'],'панированный')
+        self.assertEqual(target['proof']['exact_authorized_scope_locus']['row'],8582)
+        self.assertEqual(proof['exact_scopes'],[target['scope']])
+        self.assertTrue(proof['outputs_match_independently'])
+        self.assertEqual(proof['new_models'],0)
+        self.assertEqual(proof['residual_archive_before']-proof['residual_archive_after'],1)
+        self.assertFalse(any(target[k] for k in ('protected','membership_changed','frequency_transferred')))
+        self.assertFalse(proof['stage_completed'])
+
     def test_post_frequency_increment_is_exact_and_preserves_canonical_baseline(self):
         from replay_stage643_after_frequency import BASELINE, BATCHES
         proof = json.loads((CONTAINER/'stage643-regional-reglaje-verified-increment.json').read_text())
