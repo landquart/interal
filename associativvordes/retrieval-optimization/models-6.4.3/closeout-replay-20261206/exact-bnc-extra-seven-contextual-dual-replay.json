@@ -1,0 +1,178 @@
+{
+  "evidence_packet_sha256": "0a193be5ad7d528b855b20d73d68bc2ae478b4063b26b5aedc38340dda27aa2d",
+  "frequency_intervals_changed": [
+    {
+      "after_F": [
+        0.06064890830923647,
+        79.40035531136826
+      ],
+      "before_F": [
+        0.0,
+        79.40035531136826
+      ],
+      "lexeme": "et11:lexeme:1087",
+      "new_typed_profile": true,
+      "source_IPM": [
+        0.010438,
+        146.884859
+      ],
+      "word": "affect"
+    },
+    {
+      "after_F": [
+        0.12068023243284864,
+        40.66635057202961
+      ],
+      "before_F": [
+        0.0,
+        40.66635057202961
+      ],
+      "lexeme": "et11:lexeme:3267",
+      "new_typed_profile": true,
+      "source_IPM": [
+        0.020877,
+        28.675483
+      ],
+      "word": "discourse"
+    },
+    {
+      "after_F": [
+        0.06064890830923647,
+        23.61667569514682
+      ],
+      "before_F": [
+        0.0,
+        23.61667569514682
+      ],
+      "lexeme": "et11:lexeme:352",
+      "new_typed_profile": true,
+      "source_IPM": [
+        0.010438,
+        4.676599
+      ],
+      "word": "interchange"
+    },
+    {
+      "after_F": [
+        0.12068023243284864,
+        64.79441485469522
+      ],
+      "before_F": [
+        0.0,
+        64.79441485469522
+      ],
+      "lexeme": "et11:lexeme:738",
+      "new_typed_profile": true,
+      "source_IPM": [
+        0.020877,
+        63.092324
+      ],
+      "word": "motor"
+    },
+    {
+      "after_F": [
+        0.1801008168664257,
+        57.99176569268219
+      ],
+      "before_F": [
+        0.0,
+        57.99176569268219
+      ],
+      "lexeme": "et11:lexeme:1157",
+      "new_typed_profile": true,
+      "source_IPM": [
+        0.031316,
+        21.70234
+      ],
+      "word": "sacrifice"
+    },
+    {
+      "after_F": [
+        0.06064890830923647,
+        40.20652160761421
+      ],
+      "before_F": [
+        0.0,
+        40.20652160761421
+      ],
+      "lexeme": "et11:lexeme:11149",
+      "new_typed_profile": true,
+      "source_IPM": [
+        0.010438,
+        19.249213
+      ],
+      "word": "stance"
+    },
+    {
+      "after_F": [
+        0.2389229635040082,
+        55.484399577805725
+      ],
+      "before_F": [
+        0.0,
+        55.484399577805725
+      ],
+      "lexeme": "et11:lexeme:11758",
+      "new_typed_profile": true,
+      "source_IPM": [
+        0.041755,
+        39.991179
+      ],
+      "word": "sustain"
+    }
+  ],
+  "immutables_checked": [
+    "meta",
+    "membership",
+    "model",
+    "lexical_identity",
+    "residual",
+    "owner_model_resolution",
+    "intake_identity",
+    "archive_group",
+    "restored_binding_provenance",
+    "ipm_source",
+    "ipm_spelling",
+    "ipm_scope",
+    "ipm_replay_meta"
+  ],
+  "lexemes": 7,
+  "lexical_ids": [
+    "et11:lexeme:1087",
+    "et11:lexeme:11149",
+    "et11:lexeme:1157",
+    "et11:lexeme:11758",
+    "et11:lexeme:3267",
+    "et11:lexeme:352",
+    "et11:lexeme:738"
+  ],
+  "new_contextual_lower_bounds": 7,
+  "new_source_points": 0,
+  "output_sha256": {
+    "index.sqlite": "4af00eb2efa0d7d21b934d7a82adf2a3c8ee017caa6abbd44a1f18062833c716",
+    "plan/plan.json": "0e6e4cc0127c88ecf0765944e09ea89e3dcef6c38f711a345be2656c8cce9712",
+    "plan/work.jsonl.gz": "13eef422700be99285ff56e8c981e621205d23d25825369865bdbad7af7caa6b",
+    "rank/heritage-rank-scenarios.json": "c4423fb2e66fd2b59437d300ffdbfff3474f2a1d96854cef2ccec23190741468",
+    "rank/model-audit.jsonl.gz": "c91ea9f634e8abfb2b4bdd3f410555cd5a58dce33b51166974909abf15e97d5d",
+    "rank/pending-ranking-impact.jsonl.gz": "53fb884f7db89229d6f73131e7e6a6eb70351dae0ec82c376dd0797d72a82c70",
+    "rank/receipt.json": "f58ff82e1c1055fc89be349f6ff6a342c0dc108760c011b1e8c1926203f50c01",
+    "receipt.json": "118234dbb23bc8b7fa0f72f2a10e8b3b099333888d159f0172523b0ba6bd1ee8",
+    "remaining.jsonl.gz": "c332adbd90c8b2f23b04a309ee1cae3932b380512fe7180dbced7785871a7ea6"
+  },
+  "rank_after": {
+    "admitted_finite_winners": 1131,
+    "captured_finite_winners": 180,
+    "globally_certified": 0,
+    "open_comparisons": 484
+  },
+  "rank_before": {
+    "admitted_finite_winners": 1124,
+    "captured_finite_winners": 180,
+    "globally_certified": 0,
+    "open_comparisons": 484
+  },
+  "same_independent_outputs": true,
+  "schema": "stage643-verified-exact-frequency-increment/1",
+  "stage_completed": false,
+  "verified_sense_frequencies": 0
+}

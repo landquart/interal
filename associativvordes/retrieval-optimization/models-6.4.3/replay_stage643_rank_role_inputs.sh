@@ -1,0 +1,17 @@
+# Choose the exact approved role rules already pinned by a ranked predecessor.
+# Source from another replay after assigning base and pack. No fallback on an
+# unknown receipt or new policy. Old snapshots without an explicit gate use v3.
+role_gate="$pack/exact-inherited-role-methodology-review.json.gz"
+role_plan_args=()
+if [[ -f "$base/rank/receipt.json" ]]; then
+  predecessor_gate="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["inputs"].get("inherited_role_gate",""))' "$base/rank/receipt.json")"
+  case "$predecessor_gate" in
+    ""|"$(sha256sum "$role_gate" | cut -d' ' -f1)") ;;
+    b6c706e93d58517044c9dcac5954a2d457b421493b7d2b0e43c87a2477a15c7c)
+      role_gate="$pack/exact-inherited-role-methodology-review-v4.json.gz"
+      test "$(sha256sum "$role_gate" | cut -d' ' -f1)" = "$predecessor_gate"
+      role_plan_args=(--base-role "$pack/it-donare-exact-base-role.jsonl.gz" --rank-role-gate "$role_gate")
+      ;;
+    *) echo "Unsupported inherited-role pin on predecessor" >&2; exit 1 ;;
+  esac
+fi

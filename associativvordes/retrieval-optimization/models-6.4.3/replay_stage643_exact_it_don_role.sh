@@ -17,6 +17,7 @@ test "$(sha256sum "$base/index.sqlite" | cut -d' ' -f1)" = 2ff5797de13ce6392ff57
 test "$(sha256sum "$base/remaining.jsonl.gz"|cut -d' ' -f1)" = c332adbd90c8b2f23b04a309ee1cae3932b380512fe7180dbced7785871a7ea6
 ln -- "$base/index.sqlite" "$stamp/index.sqlite"
 ln -- "$base/remaining.jsonl.gz" "$stamp/remaining.jsonl.gz"
+ln -- "$base/receipt.json" "$stamp/receipt.json"
 cat "$pack"/newmodel-documentary-frontier-overlay.jsonl.gz.part-* > "$stamp/documentary-outside.jsonl.gz"
 cat "$pack"/four-lane-documentary-overlay.jsonl.gz.part-* > "$stamp/extended-outside.jsonl.gz"
 cat "$pack"/extended-corpus-ceilings.jsonl.gz.part-* > "$stamp/extended-ceilings.jsonl.gz"

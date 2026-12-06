@@ -194,6 +194,21 @@ REVIEWED['20dbb78d4ef1efae1a3390e03c98fba735f8b69ab2c319b07da2484dc15b1106'] = (
     'b6ad8ff8307cd29a93961b17645651a953fc3c51976603a55e8659183d20425c',
 )
 
+# Finalized additional seven approved context mappings on the role-reviewed predecessor.
+REVIEWED['0a193be5ad7d528b855b20d73d68bc2ae478b4063b26b5aedc38340dda27aa2d'] = (
+    {'affect': (1087, 1, 'VERB'),
+     'discourse': (3267, 2, 'SUBST'),
+     'interchange': (352, 1, 'VERB'),
+     'motor': (738, 2, 'VERB'),
+     'sacrifice': (1157, 3, 'SUBST'),
+     'stance': (11149, 1, 'SUBST'),
+     'sustain': (11758, 4, 'VERB')},
+    {**{k:v for k,v in PINS.items() if k != "matched_bags"},
+     "control_tier":"exact_disjoint_original_document_controls_plus_target_count_not_whole_bags"},
+    '2ff5797de13ce6392ff57909c968dfa6dc739451e3326469df8542cf3c60fe57',
+    '2ff5797de13ce6392ff57909c968dfa6dc739451e3326469df8542cf3c60fe57',
+)
+
 def apply(p):
     labels, pins, baseline, reference = REVIEWED[p.delta_sha]
     if digest(p.delta)!=p.delta_sha: raise ValueError("reviewed packet changed")
