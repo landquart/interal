@@ -136,6 +136,51 @@ REVIEWED = {
  '0eadb3c03196e7119af04b960a879469b354f39834cc4efd794a6b64a20b2812',
  '0eadb3c03196e7119af04b960a879469b354f39834cc4efd794a6b64a20b2812')
 }
+# Separately reviewed cached contexts, pinned to the exact post-memorial index.
+REVIEWED['0892343a449c21e86c2d27038a3d87bcf066789c9ac65deba81c6b276a9ffc29'] = (
+    {'aperitif': (957, 2, 'SUBST'),
+     'archaism': (1914, 1, 'SUBST'),
+     'assimilation': (10711, 3, 'SUBST'),
+     'benevolent': (12763, 2, 'ADJ'),
+     'bisect': (10395, 2, 'VERB'),
+     'commemoration': (6951, 1, 'SUBST'),
+     'corporeal': (3025, 1, 'ADJ'),
+     'denture': (3540, 1, 'SUBST'),
+     'desolate': (10768, 1, 'ADJ'),
+     'ferric': (4110, 2, 'ADJ'),
+     'ferromagnetic': (4114, 3, 'ADJ'),
+     'formative': (4413, 1, 'ADJ'),
+     'gradation': (4946, 2, 'SUBST'),
+     'habitation': (5245, 2, 'SUBST'),
+     'indentation': (3548, 1, 'SUBST'),
+     'instant': (11145, 2, 'ADJ'),
+     'interconnect': (331, 1, 'VERB'),
+     'intercontinental': (332, 1, 'ADJ'),
+     'interdependent': (334, 2, 'ADJ'),
+     'interstate': (342, 2, 'ADJ'),
+     'jurisprudence': (5714, 1, 'SUBST'),
+     'malevolent': (12764, 1, 'ADJ'),
+     'numeral': (8303, 1, 'SUBST'),
+     'oculist': (130, 2, 'SUBST'),
+     'orifice': (1142, 1, 'SUBST'),
+     'pedestal': (267, 1, 'SUBST'),
+     'pendant': (8804, 1, 'SUBST'),
+     'postscript': (471, 4, 'SUBST'),
+     'pretext': (11991, 4, 'SUBST'),
+     'proscribe': (473, 1, 'VERB'),
+     'remembrance': (6946, 2, 'SUBST'),
+     'sonic': (10888, 1, 'ADJ'),
+     'statically': (11147, 1, 'ADV'),
+     'tenable': (11747, 3, 'ADJ'),
+     'travesty': (12565, 1, 'SUBST'),
+     'venue': (1014, 4, 'SUBST'),
+     'versatile': (12471, 1, 'ADJ')},
+    {**{k:v for k,v in PINS.items() if k != "matched_bags"},
+     "control_tier":"exact_disjoint_original_document_controls_plus_target_count_not_whole_bags"},
+    '6f9665c00a97fff4af8cd85964d0da755ab5dd201e38b2b99b707ca282999933',
+    '6f9665c00a97fff4af8cd85964d0da755ab5dd201e38b2b99b707ca282999933',
+)
+
 def apply(p):
     labels, pins, baseline, reference = REVIEWED[p.delta_sha]
     if digest(p.delta)!=p.delta_sha: raise ValueError("reviewed packet changed")
