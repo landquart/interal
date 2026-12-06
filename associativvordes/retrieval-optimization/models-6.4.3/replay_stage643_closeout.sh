@@ -86,8 +86,11 @@ python "$pack/apply_itwac_strict_lower.py" --index "$stamp/with-it-four-extra.sq
 rm -f -- "$stamp/with-it-four-extra.sqlite"
 python "$pack/stage643_fr_lexical_ipm.py" apply --index "$stamp/with-it-strict-lower.sqlite" --delta "$pack/fr-fourteen-fused-exact-points.jsonl.gz" --delta-sha f2f7fef0dc9abf51b6f2f4a59996bca14e293cfe5bac5e99e4004ef031c63c4f --out "$stamp/with-fr-fused.sqlite"
 rm -f -- "$stamp/with-it-strict-lower.sqlite"
-python "$pack/apply_dlex_typed_subset.py" --index "$stamp/with-fr-fused.sqlite" --delta "$pack/dlexdb-v2-seven-applied-evidence.json.gz" --delta-sha 26095fc057c02614af4bad27967e3e807c9de19ce95cdf53477793400fc55f46 --out "$stamp/index.sqlite"
+python "$pack/apply_dlex_typed_subset.py" --index "$stamp/with-fr-fused.sqlite" --delta "$pack/dlexdb-v2-seven-applied-evidence.json.gz" --delta-sha 26095fc057c02614af4bad27967e3e807c9de19ce95cdf53477793400fc55f46 --out "$stamp/with-de-v2-seven.sqlite"
 rm -f -- "$stamp/with-fr-fused.sqlite"
+cat "$pack"/ruwac-exact-adjectives.jsonl.gz.part-* > "$stamp/ruwac-exact-adjectives.jsonl.gz"
+python "$pack/apply_sharoff_ru_ipm.py" --index "$stamp/with-de-v2-seven.sqlite" --delta "$stamp/ruwac-exact-adjectives.jsonl.gz" --delta-sha a7134b95d3b7b8b7ddab642703f0167f07730741abe61bc0e3f616234a41ce5c --out "$stamp/index.sqlite"
+rm -f -- "$stamp/with-de-v2-seven.sqlite"
 
 
 

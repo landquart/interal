@@ -3,7 +3,7 @@ from pathlib import Path
 from automatic_frequency import canon, digest, intersect, recalc, dbread
 SOURCES={
  'ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json':('5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827',64241339,{'NOUN':'s','INFN':'v'}),
- 'ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json':('200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6',1464816263,{'NOUN':'n','INFN':'v'}),
+ 'ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json':('200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6',1464816263,{'NOUN':'n','INFN':'v','ADJF':'a'}),
 }
 WIKI_SHA='98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da'
 def rows(f):
@@ -30,6 +30,13 @@ def apply(a):
         reconstructed=(sum(p[3] for p in loci)*Decimal(1000000)/Decimal(den)).quantize(Decimal('0.000001'),rounding=ROUND_HALF_UP)
         if morph['POS'] not in tags or not actual or not actual[0] or Decimal(str(actual[0]))!=Decimal(str(lo)) or reconstructed!=Decimal(str(lo)) or len(loci)!=1 or not all(p[0]>0 and p[1]==r['word'] and p[2]==tags[morph['POS']] for p in loci) or d['source_sha256']!=WIKI_SHA or d['word']!=r['word'] or d['homonym_marker'] or d['etymology_count']!=1 or morph['normal_form']!=r['word']:
             raise ValueError('raw Russian stratum or unique lexical head no longer reconciles')
+        if morph['POS']=='ADJF':
+            if (not s.startswith('ru/ruwac.') or d['pos']!='adj' or
+                not any(r['archive_gloss'].strip() in [x.strip() for x in glosses]
+                        for _,glosses in d['exact_sense_slots'])):
+                raise ValueError('only the independent ruWaC adjective bin and the exact archived reading are eligible')
+            if not any(x['scope']==r['source_original_scope'] for x in r['archived_bindings']):
+                raise ValueError('the adjective source must bind the archived scope itself')
         comparable={j for j,p in old.execute("select id, word from ipm_lexeme where language='ru'") if p.casefold().replace('ё','е')==r['word'].casefold().replace('ё','е')}
         if comparable!={i} or old.execute("select 1 from residual r join membership m on m.id=r.id where r.protected=1 and m.lexeme_id=?",(i,)).fetchone():
             raise ValueError('competing e/yo lexeme or protected scope')

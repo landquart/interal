@@ -239,6 +239,19 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
             self.assertEqual(sum(map(len,proof['selected_rows'].values())),37)
             self.assertEqual({q['word']:q['raw_typed_rows'] for q in packet['proofs']},proof['selected_rows'])
             self.assertTrue(all(not q['sense_IPM_certified'] and q['source_IPM'][0]==q['source_IPM'][1] for q in packet['proofs']))
+        if 'ruwac-exact-adjectives.jsonl.gz' in runner:
+            step=json.loads((CONTAINER/'ruwac-adjective-applied-receipt.json').read_text())
+            self.assertEqual(step['input_index_sha256'],last)
+            last=step['output_sha256']
+            raw=b''.join(p.read_bytes() for p in sorted(CONTAINER.glob('ruwac-exact-adjectives.jsonl.gz.part-*')))
+            self.assertEqual(step['delta_sha256'],hashlib.sha256(raw).hexdigest())
+            self.assertEqual(step['counts']['lexemes'],95)
+            self.assertEqual(step['counts']['new_lexical_source_points'],95)
+            self.assertEqual(sum(step[k] for k in ('membership_changes','model_binding_changes','protected_changes')),0)
+            q=list(map(json.loads,gzip.decompress(raw).splitlines()))
+            self.assertEqual(len({x['lexeme'] for x in q}),95)
+            self.assertTrue(all(x['source'].startswith('ru/ruwac.') and x['open_corpora']['POS']=='ADJF'
+                and x['raw_lines'][0][2]=='a' and not x['sense_IPM_certified'] for x in q))
         self.assertEqual(final['inputs']['index'],last)
         census=json.loads((CONTAINER/'integration-census-receipt.json').read_text())
         self.assertEqual(census['index_sha256'],last)
