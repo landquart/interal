@@ -1,0 +1,86 @@
+{
+  "F_recomputed_and_verified": 14440,
+  "all_checks_passed": true,
+  "by_language": {
+    "de": {
+      "exact_spelling_IPM": 1704,
+      "pairs": 8748,
+      "unknown_upper": 5606,
+      "verified_lexical_points": 281
+    },
+    "en": {
+      "exact_spelling_IPM": 10922,
+      "pairs": 11592,
+      "unknown_upper": 670,
+      "verified_lexical_points": 53
+    },
+    "es": {
+      "exact_spelling_IPM": 13135,
+      "pairs": 14760,
+      "unknown_upper": 3952,
+      "verified_lexical_points": 616
+    },
+    "fr": {
+      "exact_spelling_IPM": 8884,
+      "pairs": 9364,
+      "unknown_upper": 946,
+      "verified_lexical_points": 1148
+    },
+    "it": {
+      "exact_spelling_IPM": 6612,
+      "pairs": 6966,
+      "unknown_upper": 818,
+      "verified_lexical_points": 442
+    },
+    "ru": {
+      "exact_spelling_IPM": 4092,
+      "pairs": 5220,
+      "unknown_upper": 1039,
+      "verified_lexical_points": 742
+    }
+  },
+  "frequency_counts": {
+    "equal_bounds": 3284,
+    "exact_spelling_IPM": 45349,
+    "finite_upper": 43619,
+    "pairs": 56650,
+    "unknown_upper": 13031,
+    "verified_lexical_points": 3282
+  },
+  "global_certified": 0,
+  "index_sha256": "ad5281ef6263540b81ba6278b1f980cae44ae2f9c6d30726d3207fc7ebab5f6a",
+  "membership_IPM_assignments": 32859,
+  "numeric_IPM_rows_changed": 0,
+  "owner_decisions_changed": 0,
+  "production_changed": false,
+  "rank_counts": {
+    "stage643_model_rank": {
+      "captured_prior_coverage": 186,
+      "empty": 1,
+      "models": 3715,
+      "multiple": 1673,
+      "strict_recorded_pool": 1699,
+      "unique": 2041
+    },
+    "stage643_working_rank": {
+      "captured_prior_coverage": 186,
+      "empty": 1,
+      "models": 3716,
+      "multiple": 1673,
+      "strict_recorded_pool": 1699,
+      "unique": 2042
+    }
+  },
+  "raw_rows": 8250110,
+  "raw_sources": 23,
+  "raw_spelling_disagreements": 0,
+  "schema": "stage643-direct-raw-independent-audit/1",
+  "spelling_observations": 58053,
+  "stage_completed": false,
+  "states": {
+    "bounded_interval": 40069,
+    "unknown_upper": 13031,
+    "verified_exact_contextual_lexical_floor": 268,
+    "verified_point": 3282
+  }
+}
