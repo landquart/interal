@@ -1,0 +1,807 @@
+{
+  "by_language": {
+    "de": 174,
+    "en": 3156,
+    "es": 147,
+    "fr": 717,
+    "it": 311,
+    "ru": 15
+  },
+  "by_priority": {
+    "P1_separate_declared_upstream_or_multi_edition_open_research": 107,
+    "P2_exact_POS_outside_overlap_open_bound": 4165,
+    "P3_exact_POS_outside_overlap_already_conditionally_dominated": 241,
+    "P4_held_owner_nav_navig_boundary_no_reclassification": 7
+  },
+  "candidate_memberships_or_positive_IPM_added": 0,
+  "current_morphology_residual_join_present": true,
+  "global_inventory_closed": false,
+  "lineage_classes": {
+    "declared_distinct_UDer_subresource_independence_not_verified": 514,
+    "overlap_same_or_potentially_dependent_resource": 3914,
+    "separately_sourced_WordNet_morphology_witness_not_independent_model_validation": 92
+  },
+  "ordinary_queue_diagnostics": {
+    "model_not_in_existing_comparisons": 2,
+    "queued_model_POS_witness_keys": 13,
+    "unknown_POS": 8
+  },
+  "ordinary_queue_joined_scopes": 11,
+  "ordinary_queue_priority_counts": {
+    "held_existing_confirmed_base_do_not_bind": 3,
+    "held_owner_nav_navig_boundary_no_reclassification": 5,
+    "held_reverse_only_cannot_inherit_model": 3,
+    "review_outward_exact_recipient_requires_direct_source": 2
+  },
+  "ordinary_queue_priority_subset": [
+    {
+      "F_upper": 49.292775276865676,
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "anchor_endpoint_sides": [
+        "source"
+      ],
+      "binding_awarded": false,
+      "captured_finite_leader": null,
+      "existing_model_gate": "candidate_model_listed",
+      "family": "et11:family:fin",
+      "finite_scope_status": "may_change_finite_winner",
+      "global_winner_claimed": false,
+      "has_currently_documented_exact_article_locus": false,
+      "language": "fr",
+      "membership_status_changed": false,
+      "pos": "verb",
+      "possibly_affects_current_family_model_top5": true,
+      "queue_priority": "review_outward_exact_recipient_requires_direct_source",
+      "scope": "et11:membership:4239",
+      "suggested_existing_model": "stage643:model:fin:fr:latin-pivot:finalis",
+      "typed_floor": 40.27645935787013,
+      "word": "finaliser"
+    },
+    {
+      "F_upper": 45.60133849823921,
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "anchor_endpoint_sides": [
+        "source"
+      ],
+      "binding_awarded": false,
+      "captured_finite_leader": null,
+      "existing_model_gate": "candidate_model_listed",
+      "family": "et11:family:hered",
+      "finite_scope_status": "may_change_finite_winner",
+      "global_winner_claimed": false,
+      "has_currently_documented_exact_article_locus": false,
+      "language": "it",
+      "membership_status_changed": false,
+      "pos": "verb",
+      "possibly_affects_current_family_model_top5": true,
+      "queue_priority": "review_outward_exact_recipient_requires_direct_source",
+      "scope": "et11:membership:5313",
+      "suggested_existing_model": "stage643:model:hered:it:latin-pivot:hereditas",
+      "typed_floor": 0,
+      "word": "ereditare"
+    },
+    {
+      "F_upper": 53.124192724677656,
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "anchor_endpoint_sides": [
+        "target"
+      ],
+      "binding_awarded": false,
+      "captured_finite_leader": null,
+      "existing_model_gate": "candidate_model_listed",
+      "family": "et11:family:simil",
+      "finite_scope_status": "may_change_finite_winner",
+      "global_winner_claimed": false,
+      "has_currently_documented_exact_article_locus": true,
+      "language": "es",
+      "membership_status_changed": false,
+      "pos": "adj",
+      "possibly_affects_current_family_model_top5": true,
+      "queue_priority": "held_existing_confirmed_base_do_not_bind",
+      "scope": "s642:membership:aa9d6a2671b37b4d2c6234dab00dd83336a6987238244e08cd9b7b78ce451d25",
+      "suggested_existing_model": "stage643:model:simil:es:latin-pivot:similitudo",
+      "typed_floor": 18.124256867592504,
+      "word": "símil"
+    },
+    {
+      "F_upper": 53.33682048973138,
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "anchor_endpoint_sides": [
+        "target"
+      ],
+      "binding_awarded": false,
+      "captured_finite_leader": null,
+      "existing_model_gate": "candidate_model_not_yet_listed",
+      "family": "stage64:owner-family:don",
+      "finite_scope_status": "may_change_finite_winner",
+      "global_winner_claimed": false,
+      "has_currently_documented_exact_article_locus": true,
+      "language": "es",
+      "membership_status_changed": false,
+      "pos": "verb",
+      "possibly_affects_current_family_model_top5": true,
+      "queue_priority": "held_existing_confirmed_base_do_not_bind",
+      "scope": "s642:membership:aa794bcb790e805d4519246ee3ae22170a82150eb425d43813089040543bb64c",
+      "suggested_existing_model": "stage643:model:don:es:latin-pivot:donatio",
+      "typed_floor": 0,
+      "word": "donar"
+    },
+    {
+      "F_upper": 53.124192724677656,
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "anchor_endpoint_sides": [
+        "target"
+      ],
+      "binding_awarded": false,
+      "captured_finite_leader": null,
+      "existing_model_gate": "candidate_model_not_yet_listed",
+      "family": "et11:family:simil",
+      "finite_scope_status": "may_change_finite_winner",
+      "global_winner_claimed": false,
+      "has_currently_documented_exact_article_locus": true,
+      "language": "es",
+      "membership_status_changed": false,
+      "pos": "adj",
+      "possibly_affects_current_family_model_top5": true,
+      "queue_priority": "held_existing_confirmed_base_do_not_bind",
+      "scope": "s642:membership:aa9d6a2671b37b4d2c6234dab00dd83336a6987238244e08cd9b7b78ce451d25",
+      "suggested_existing_model": "stage643:model:simil:es:latin-pivot:similaris",
+      "typed_floor": 0,
+      "word": "símil"
+    },
+    {
+      "F_upper": 69.09544234622864,
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "anchor_endpoint_sides": [
+        "target"
+      ],
+      "binding_awarded": false,
+      "captured_finite_leader": null,
+      "existing_model_gate": "candidate_model_listed",
+      "family": "et11:family:nutr",
+      "finite_scope_status": "may_change_finite_winner",
+      "global_winner_claimed": false,
+      "has_currently_documented_exact_article_locus": false,
+      "language": "fr",
+      "membership_status_changed": false,
+      "pos": "verb",
+      "possibly_affects_current_family_model_top5": true,
+      "queue_priority": "held_reverse_only_cannot_inherit_model",
+      "scope": "et11:membership:8369",
+      "suggested_existing_model": "stage643:model:nutr:fr:latin-pivot:nutritura",
+      "typed_floor": 36.36692327660275,
+      "word": "nourrir"
+    },
+    {
+      "F_upper": 58.0036963168073,
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "anchor_endpoint_sides": [
+        "target"
+      ],
+      "binding_awarded": false,
+      "captured_finite_leader": null,
+      "existing_model_gate": "candidate_model_listed",
+      "family": "et11:family:memor",
+      "finite_scope_status": "may_change_finite_winner",
+      "global_winner_claimed": false,
+      "has_currently_documented_exact_article_locus": false,
+      "language": "es",
+      "membership_status_changed": false,
+      "pos": "noun",
+      "possibly_affects_current_family_model_top5": true,
+      "queue_priority": "held_reverse_only_cannot_inherit_model",
+      "scope": "et11:membership:6968",
+      "suggested_existing_model": "stage643:model:memor:es:latin-pivot:memoria",
+      "typed_floor": 36.66113209199742,
+      "word": "memorial"
+    },
+    {
+      "F_upper": 51.29505264220021,
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "anchor_endpoint_sides": [
+        "target"
+      ],
+      "binding_awarded": false,
+      "captured_finite_leader": null,
+      "existing_model_gate": "candidate_model_listed",
+      "family": "et11:family:nav",
+      "finite_scope_status": "may_change_finite_winner",
+      "global_winner_claimed": false,
+      "has_currently_documented_exact_article_locus": false,
+      "language": "es",
+      "membership_status_changed": false,
+      "pos": "verb",
+      "possibly_affects_current_family_model_top5": true,
+      "queue_priority": "held_owner_nav_navig_boundary_no_reclassification",
+      "scope": "et11:membership:8044",
+      "suggested_existing_model": "stage643:model:nav:es:latin-pivot:navigo",
+      "typed_floor": 21.057379310485423,
+      "word": "navegar"
+    },
+    {
+      "F_upper": 43.89152398841472,
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "anchor_endpoint_sides": [
+        "target"
+      ],
+      "binding_awarded": false,
+      "captured_finite_leader": null,
+      "existing_model_gate": "candidate_model_listed",
+      "family": "et11:family:nav",
+      "finite_scope_status": "may_change_finite_winner",
+      "global_winner_claimed": false,
+      "has_currently_documented_exact_article_locus": false,
+      "language": "fr",
+      "membership_status_changed": false,
+      "pos": "verb",
+      "possibly_affects_current_family_model_top5": true,
+      "queue_priority": "held_owner_nav_navig_boundary_no_reclassification",
+      "scope": "et11:membership:8036",
+      "suggested_existing_model": "stage643:model:nav:fr:latin-pivot:navigo",
+      "typed_floor": 0,
+      "word": "naviguer"
+    },
+    {
+      "F_upper": 9.606501975183713,
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "anchor_endpoint_sides": [
+        "source"
+      ],
+      "binding_awarded": false,
+      "captured_finite_leader": null,
+      "existing_model_gate": "candidate_model_listed",
+      "family": "et11:family:nav",
+      "finite_scope_status": "may_change_finite_winner",
+      "global_winner_claimed": false,
+      "has_currently_documented_exact_article_locus": false,
+      "language": "it",
+      "membership_status_changed": false,
+      "pos": "adj",
+      "possibly_affects_current_family_model_top5": true,
+      "queue_priority": "held_owner_nav_navig_boundary_no_reclassification",
+      "scope": "et11:membership:8055",
+      "suggested_existing_model": "stage643:model:nav:it:latin-pivot:navigo",
+      "typed_floor": 0,
+      "word": "navigabile"
+    },
+    {
+      "F_upper": 2.8759666975562035,
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "anchor_endpoint_sides": [
+        "source"
+      ],
+      "binding_awarded": false,
+      "captured_finite_leader": null,
+      "existing_model_gate": "candidate_model_listed",
+      "family": "et11:family:nav",
+      "finite_scope_status": "may_change_finite_winner",
+      "global_winner_claimed": false,
+      "has_currently_documented_exact_article_locus": false,
+      "language": "fr",
+      "membership_status_changed": false,
+      "pos": "noun",
+      "possibly_affects_current_family_model_top5": true,
+      "queue_priority": "held_owner_nav_navig_boundary_no_reclassification",
+      "scope": "et11:membership:8041",
+      "suggested_existing_model": "stage643:model:nav:fr:latin-pivot:navigo",
+      "typed_floor": 0,
+      "word": "circumnavigation"
+    },
+    {
+      "F_upper": 1.5907012189150025,
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "anchor_endpoint_sides": [
+        "source"
+      ],
+      "binding_awarded": false,
+      "captured_finite_leader": null,
+      "existing_model_gate": "candidate_model_listed",
+      "family": "et11:family:nav",
+      "finite_scope_status": "may_change_finite_winner",
+      "global_winner_claimed": false,
+      "has_currently_documented_exact_article_locus": false,
+      "language": "it",
+      "membership_status_changed": false,
+      "pos": "noun",
+      "possibly_affects_current_family_model_top5": true,
+      "queue_priority": "held_owner_nav_navig_boundary_no_reclassification",
+      "scope": "et11:membership:8057",
+      "suggested_existing_model": "stage643:model:nav:it:latin-pivot:navigo",
+      "typed_floor": 0,
+      "word": "circumnavigazione"
+    },
+    {
+      "F_upper": 69.09544234622864,
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "anchor_endpoint_sides": [
+        "target"
+      ],
+      "binding_awarded": false,
+      "captured_finite_leader": null,
+      "existing_model_gate": "candidate_model_not_yet_listed",
+      "family": "et11:family:nutr",
+      "finite_scope_status": "may_change_finite_winner",
+      "global_winner_claimed": false,
+      "has_currently_documented_exact_article_locus": false,
+      "language": "fr",
+      "membership_status_changed": false,
+      "pos": "verb",
+      "possibly_affects_current_family_model_top5": true,
+      "queue_priority": "held_reverse_only_cannot_inherit_model",
+      "scope": "et11:membership:8369",
+      "suggested_existing_model": "stage643:model:nutr:fr:latin-pivot:nutritio",
+      "typed_floor": 0,
+      "word": "nourrir"
+    }
+  ],
+  "ordinary_queue_scopes": 159,
+  "ordinary_queue_scopes_losslessly_POS_reconciled": 156,
+  "outside_campaign_sha256": "32107cac1b2f8599223cf8231a4cd2716822a9812ce7bdcda1d7469b3b7ee5e2",
+  "outside_distinct_models": 1222,
+  "outside_exact_candidate_overlap_count": 4520,
+  "queue_campaign_sha256": "661e556a886e556d8d023fee237e1e60816e9d98ef2bd68bc67e868db43ab8d7",
+  "queued_current_witness_open_comparisons": 13,
+  "queued_raw_morphology_input_sha256": "69d340fada4daff222c342cb5d5a4770f879c2c6984a974034835be24a36f179",
+  "replay_index_sha256": "fdc9aea285d402f78126393bdcde4f40d48e4770aad114561b55716ec5d4f56f",
+  "skipped_morphology_routes": {
+    "MorphyNet_or_UDer_publisher/unmapped_POS": 1552
+  },
+  "top_outside_coverage_examples": [
+    {
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "candidate_membership_awarded": false,
+      "candidate_model_assignment_awarded": false,
+      "captured_finite_leader": null,
+      "conditional_spelling_F": [
+        0,
+        100
+      ],
+      "family": "et11:family:mor",
+      "global_winner_claimed": false,
+      "language": "en",
+      "model": "stage643:model:mor:en:anglo-french-pivot:mort-gage",
+      "pos": "noun",
+      "possibly_affects_current_family_model_top5": true,
+      "priority": "P1_separate_declared_upstream_or_multi_edition_open_research",
+      "provenance_classification": {
+        "independent_model_or_sense_validation": false,
+        "lineage_status": "separately_sourced_WordNet_morphology_witness_not_independent_model_validation",
+        "same_source_multiple_records_not_independent": true,
+        "source_families": [
+          "GLeMM",
+          "MorphyNet",
+          "UDer"
+        ]
+      },
+      "typed_floor": 0,
+      "word": "mortgager"
+    },
+    {
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "candidate_membership_awarded": false,
+      "candidate_model_assignment_awarded": false,
+      "captured_finite_leader": null,
+      "conditional_spelling_F": [
+        0,
+        100
+      ],
+      "family": "et11:family:tempor",
+      "global_winner_claimed": false,
+      "language": "en",
+      "model": "stage643:model:tempor:en:latin-pivot:temporare",
+      "pos": "noun",
+      "possibly_affects_current_family_model_top5": true,
+      "priority": "P1_separate_declared_upstream_or_multi_edition_open_research",
+      "provenance_classification": {
+        "independent_model_or_sense_validation": false,
+        "lineage_status": "separately_sourced_WordNet_morphology_witness_not_independent_model_validation",
+        "same_source_multiple_records_not_independent": true,
+        "source_families": [
+          "GLeMM",
+          "MorphyNet",
+          "UDer"
+        ]
+      },
+      "typed_floor": 0,
+      "word": "temporizer"
+    },
+    {
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "candidate_membership_awarded": false,
+      "candidate_model_assignment_awarded": false,
+      "captured_finite_leader": null,
+      "conditional_spelling_F": [
+        0,
+        100
+      ],
+      "family": "et11:family:carn",
+      "global_winner_claimed": false,
+      "language": "fr",
+      "model": "stage643:model:carn:fr:italian-pivot:carnelevare",
+      "pos": "adj",
+      "possibly_affects_current_family_model_top5": true,
+      "priority": "P1_separate_declared_upstream_or_multi_edition_open_research",
+      "provenance_classification": {
+        "independent_model_or_sense_validation": false,
+        "lineage_status": "overlap_same_or_potentially_dependent_resource",
+        "same_source_multiple_records_not_independent": true,
+        "source_families": [
+          "GLeMM",
+          "MorphyNet"
+        ]
+      },
+      "typed_floor": 0,
+      "word": "carnavalier"
+    },
+    {
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "candidate_membership_awarded": false,
+      "candidate_model_assignment_awarded": false,
+      "captured_finite_leader": null,
+      "conditional_spelling_F": [
+        0,
+        100
+      ],
+      "family": "et11:family:pan",
+      "global_winner_claimed": false,
+      "language": "fr",
+      "model": "stage643:model:pan:fr:latin-pivot:appanare",
+      "pos": "noun",
+      "possibly_affects_current_family_model_top5": true,
+      "priority": "P1_separate_declared_upstream_or_multi_edition_open_research",
+      "provenance_classification": {
+        "independent_model_or_sense_validation": false,
+        "lineage_status": "overlap_same_or_potentially_dependent_resource",
+        "same_source_multiple_records_not_independent": true,
+        "source_families": [
+          "GLeMM",
+          "MorphyNet"
+        ]
+      },
+      "typed_floor": 0,
+      "word": "apanagiste"
+    },
+    {
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "candidate_membership_awarded": false,
+      "candidate_model_assignment_awarded": false,
+      "captured_finite_leader": null,
+      "conditional_spelling_F": [
+        0,
+        100
+      ],
+      "family": "et11:family:pon",
+      "global_winner_claimed": false,
+      "language": "fr",
+      "model": "stage643:model:pon:fr:prefix:away:de",
+      "pos": "adj",
+      "possibly_affects_current_family_model_top5": true,
+      "priority": "P1_separate_declared_upstream_or_multi_edition_open_research",
+      "provenance_classification": {
+        "independent_model_or_sense_validation": false,
+        "lineage_status": "overlap_same_or_potentially_dependent_resource",
+        "same_source_multiple_records_not_independent": true,
+        "source_families": [
+          "GLeMM",
+          "MorphyNet"
+        ]
+      },
+      "typed_floor": 0,
+      "word": "déposable"
+    },
+    {
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "candidate_membership_awarded": false,
+      "candidate_model_assignment_awarded": false,
+      "captured_finite_leader": null,
+      "conditional_spelling_F": [
+        0,
+        100
+      ],
+      "family": "et11:family:simil",
+      "global_winner_claimed": false,
+      "language": "fr",
+      "model": "stage643:model:simil:fr:latin-pivot:similare",
+      "pos": "noun",
+      "possibly_affects_current_family_model_top5": true,
+      "priority": "P1_separate_declared_upstream_or_multi_edition_open_research",
+      "provenance_classification": {
+        "independent_model_or_sense_validation": false,
+        "lineage_status": "overlap_same_or_potentially_dependent_resource",
+        "same_source_multiple_records_not_independent": true,
+        "source_families": [
+          "GLeMM",
+          "MorphyNet"
+        ]
+      },
+      "typed_floor": 0,
+      "word": "semblabilité"
+    },
+    {
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "candidate_membership_awarded": false,
+      "candidate_model_assignment_awarded": false,
+      "captured_finite_leader": null,
+      "conditional_spelling_F": [
+        0,
+        100
+      ],
+      "family": "et11:family:cur",
+      "global_winner_claimed": false,
+      "language": "en",
+      "model": "stage643:model:cur:en:prefix:apart:se",
+      "pos": "noun",
+      "possibly_affects_current_family_model_top5": true,
+      "priority": "P1_separate_declared_upstream_or_multi_edition_open_research",
+      "provenance_classification": {
+        "independent_model_or_sense_validation": false,
+        "lineage_status": "separately_sourced_WordNet_morphology_witness_not_independent_model_validation",
+        "same_source_multiple_records_not_independent": true,
+        "source_families": [
+          "GLeMM",
+          "UDer"
+        ]
+      },
+      "typed_floor": 26.372734790676514,
+      "word": "securer"
+    },
+    {
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "candidate_membership_awarded": false,
+      "candidate_model_assignment_awarded": false,
+      "captured_finite_leader": null,
+      "conditional_spelling_F": [
+        0,
+        69.1885641851156
+      ],
+      "family": "et11:family:regul",
+      "global_winner_claimed": false,
+      "language": "fr",
+      "model": "stage643:model:regul:fr:native-suffix:denominal-verb:-er",
+      "pos": "adj",
+      "possibly_affects_current_family_model_top5": true,
+      "priority": "P1_separate_declared_upstream_or_multi_edition_open_research",
+      "provenance_classification": {
+        "independent_model_or_sense_validation": false,
+        "lineage_status": "overlap_same_or_potentially_dependent_resource",
+        "same_source_multiple_records_not_independent": true,
+        "source_families": [
+          "GLeMM",
+          "MorphyNet"
+        ]
+      },
+      "typed_floor": 0,
+      "word": "réglable"
+    },
+    {
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "candidate_membership_awarded": false,
+      "candidate_model_assignment_awarded": false,
+      "captured_finite_leader": null,
+      "conditional_spelling_F": [
+        0,
+        67.31918206285474
+      ],
+      "family": "et11:family:quis",
+      "global_winner_claimed": false,
+      "language": "en",
+      "model": "stage643:model:quis:en:prefix:back:re",
+      "pos": "noun",
+      "possibly_affects_current_family_model_top5": true,
+      "priority": "P1_separate_declared_upstream_or_multi_edition_open_research",
+      "provenance_classification": {
+        "independent_model_or_sense_validation": false,
+        "lineage_status": "separately_sourced_WordNet_morphology_witness_not_independent_model_validation",
+        "same_source_multiple_records_not_independent": true,
+        "source_families": [
+          "GLeMM",
+          "MorphyNet",
+          "UDer"
+        ]
+      },
+      "typed_floor": 0,
+      "word": "requirement"
+    },
+    {
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "candidate_membership_awarded": false,
+      "candidate_model_assignment_awarded": false,
+      "captured_finite_leader": null,
+      "conditional_spelling_F": [
+        0,
+        67.29095809162699
+      ],
+      "family": "et11:family:carn",
+      "global_winner_claimed": false,
+      "language": "fr",
+      "model": "stage643:model:carn:fr:italian-pivot:carnelevare",
+      "pos": "noun",
+      "possibly_affects_current_family_model_top5": true,
+      "priority": "P1_separate_declared_upstream_or_multi_edition_open_research",
+      "provenance_classification": {
+        "independent_model_or_sense_validation": false,
+        "lineage_status": "overlap_same_or_potentially_dependent_resource",
+        "same_source_multiple_records_not_independent": true,
+        "source_families": [
+          "GLeMM",
+          "MorphyNet"
+        ]
+      },
+      "typed_floor": 0,
+      "word": "carnavaleux"
+    },
+    {
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "candidate_membership_awarded": false,
+      "candidate_model_assignment_awarded": false,
+      "captured_finite_leader": null,
+      "conditional_spelling_F": [
+        0,
+        67.04272393862767
+      ],
+      "family": "et11:family:volu",
+      "global_winner_claimed": false,
+      "language": "en",
+      "model": "stage643:model:volu:en:prefix:away:de",
+      "pos": "noun",
+      "possibly_affects_current_family_model_top5": true,
+      "priority": "P1_separate_declared_upstream_or_multi_edition_open_research",
+      "provenance_classification": {
+        "independent_model_or_sense_validation": false,
+        "lineage_status": "separately_sourced_WordNet_morphology_witness_not_independent_model_validation",
+        "same_source_multiple_records_not_independent": true,
+        "source_families": [
+          "GLeMM",
+          "MorphyNet",
+          "UDer"
+        ]
+      },
+      "typed_floor": 0,
+      "word": "devolvement"
+    },
+    {
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "candidate_membership_awarded": false,
+      "candidate_model_assignment_awarded": false,
+      "captured_finite_leader": null,
+      "conditional_spelling_F": [
+        0,
+        66.89416911144176
+      ],
+      "family": "et11:family:sign",
+      "global_winner_claimed": false,
+      "language": "en",
+      "model": "stage643:model:sign:en:latin-pivot:signalis",
+      "pos": "noun",
+      "possibly_affects_current_family_model_top5": true,
+      "priority": "P1_separate_declared_upstream_or_multi_edition_open_research",
+      "provenance_classification": {
+        "independent_model_or_sense_validation": false,
+        "lineage_status": "separately_sourced_WordNet_morphology_witness_not_independent_model_validation",
+        "same_source_multiple_records_not_independent": true,
+        "source_families": [
+          "GLeMM",
+          "MorphyNet",
+          "UDer"
+        ]
+      },
+      "typed_floor": 0,
+      "word": "signaler"
+    },
+    {
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "candidate_membership_awarded": false,
+      "candidate_model_assignment_awarded": false,
+      "captured_finite_leader": null,
+      "conditional_spelling_F": [
+        0,
+        66.86766732157189
+      ],
+      "family": "et11:family:loc",
+      "global_winner_claimed": false,
+      "language": "en",
+      "model": "stage643:model:loc:en:latin-pivot:loco",
+      "pos": "noun",
+      "possibly_affects_current_family_model_top5": true,
+      "priority": "P1_separate_declared_upstream_or_multi_edition_open_research",
+      "provenance_classification": {
+        "independent_model_or_sense_validation": false,
+        "lineage_status": "separately_sourced_WordNet_morphology_witness_not_independent_model_validation",
+        "same_source_multiple_records_not_independent": true,
+        "source_families": [
+          "GLeMM",
+          "MorphyNet",
+          "UDer"
+        ]
+      },
+      "typed_floor": 0,
+      "word": "locater"
+    },
+    {
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "candidate_membership_awarded": false,
+      "candidate_model_assignment_awarded": false,
+      "captured_finite_leader": null,
+      "conditional_spelling_F": [
+        0,
+        66.84260062926624
+      ],
+      "family": "et11:family:salv",
+      "global_winner_claimed": false,
+      "language": "en",
+      "model": "stage643:model:salv:en:latin-pivot:salvo",
+      "pos": "noun",
+      "possibly_affects_current_family_model_top5": true,
+      "priority": "P1_separate_declared_upstream_or_multi_edition_open_research",
+      "provenance_classification": {
+        "independent_model_or_sense_validation": false,
+        "lineage_status": "separately_sourced_WordNet_morphology_witness_not_independent_model_validation",
+        "same_source_multiple_records_not_independent": true,
+        "source_families": [
+          "GLeMM",
+          "MorphyNet",
+          "UDer"
+        ]
+      },
+      "typed_floor": 0,
+      "word": "salvager"
+    },
+    {
+      "F_upper_may_overtake_typed_floor": true,
+      "admitted_finite_leader": null,
+      "candidate_membership_awarded": false,
+      "candidate_model_assignment_awarded": false,
+      "captured_finite_leader": null,
+      "conditional_spelling_F": [
+        0,
+        66.81845317937565
+      ],
+      "family": "et11:family:fac",
+      "global_winner_claimed": false,
+      "language": "en",
+      "model": "stage643:model:fac:en:latin-pivot:sacrifico",
+      "pos": "noun",
+      "possibly_affects_current_family_model_top5": true,
+      "priority": "P1_separate_declared_upstream_or_multi_edition_open_research",
+      "provenance_classification": {
+        "independent_model_or_sense_validation": false,
+        "lineage_status": "separately_sourced_WordNet_morphology_witness_not_independent_model_validation",
+        "same_source_multiple_records_not_independent": true,
+        "source_families": [
+          "GLeMM",
+          "MorphyNet",
+          "UDer"
+        ]
+      },
+      "typed_floor": 0,
+      "word": "sacrificer"
+    }
+  ]
+}

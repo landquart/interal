@@ -90,4 +90,7 @@ class RankProofs(unittest.TestCase):
         self.assertEqual(sum(r['invalidate_legacy_captured_finite_claim'] for r in source_rows),426)
         self.assertEqual(doc['counts']['extended_legacy_capture_inventories_invalidated'],425)
         self.assertEqual(doc['counts']['extended_documentary_bounded']+doc['counts']['extended_documentary_open'],5438)
+        if 'extended_ceilings' in doc['inputs']:
+            self.assertEqual(doc['counts']['extended_corpus_recomputed_ceilings'],1742)
+            self.assertGreaterEqual(doc['counts']['extended_corpus_new_strict_bounds'],94)
 if __name__=='__main__':unittest.main()

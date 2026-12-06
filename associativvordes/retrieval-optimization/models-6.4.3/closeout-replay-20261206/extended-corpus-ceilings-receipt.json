@@ -1,0 +1,64 @@
+{
+  "before_rank_receipt_sha256": "6344e07812a53693f08c127943a71920cc39311a540d28fbc64b2d3d4ebffba7",
+  "bounds_source_sha256": "0a8beb96d17b42c3269ec94a9c8e6a7a84f46cf28c00206ce2558c867891a76f",
+  "catalog_mutation": false,
+  "claim": "No new captures; exact observed documentary spelling and frozen source normalization only.",
+  "counts": {
+    "inspected": 1742,
+    "lost_model_conditional_strict": 8,
+    "lost_model_narrowed": 26,
+    "lost_models_prioritized": 48,
+    "narrowed": 1225,
+    "strict": 94
+  },
+  "input_index_sha256": "fdc9aea285d402f78126393bdcde4f40d48e4770aad114561b55716ec5d4f56f",
+  "old_lost_capture_models": 34,
+  "old_rank_receipt_sha256": "d8b4a290aff4cc48a0f19b1a138b792724a80f760c31697bd29570eccae7f2f5",
+  "output_sha256": "11c64eb56d44ba238729d54afd960704805e2f20504e7e130fcefb536ca0885d",
+  "source_overlay_sha256": "8a522fae47e9648bf26b7b042b5ada6d8e83cc0bac217793f563cf62d247c1ca",
+  "source_replays": {
+    "de/dlexdb.lemma.cleaned_ipm6.json": {
+      "normalizer": 122322977,
+      "original_rows": 1818745,
+      "original_sha256": "62d06b766e3c7e890fd9d497fdc7b91608846bc86404f5c3eca8da4283d40fe2",
+      "original_total": 122322977,
+      "raw_manifest": "https://zenodo.org/records/15264903#dlex/data/lem.tsv"
+    },
+    "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "normalizer": 155349177,
+      "original_rows": 1157685,
+      "original_sha256": "a5fc13f4efaaf70fd9226d11295fd3cd4c2264852ee1fad22c0abaf64acec8dc",
+      "uncleaned_reproduced": "55abda4905e1f1de43ca5e7abf02265684044c0a4e6045c0adc14f90a22bd6d2"
+    },
+    "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "normalizer": 534751689,
+      "original_rows": 955213,
+      "original_sha256": "188448ca157531e54dab4858473eebdd47651eced6da9732444ea3d008e09800",
+      "uncleaned_reproduced": "6d2a32172ebccfca2bd54a1d7ad110d1aa864a5e3ef9aed45398e4c97f521e14"
+    },
+    "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "normalizer": 690871569,
+      "original_rows": 1656996,
+      "original_sha256": "7fea67ab954e2c01df6c608c9826e594cf36f8823b3243554f88245fb75dc506",
+      "uncleaned_reproduced": "3847f8cffbfd93dd1b210138f1605109925d29f731163f2e13c3ef24933bf2bb"
+    },
+    "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "normalizer": 290030131,
+      "original_rows": 834768,
+      "original_sha256": "dda23c3025fc195b3a7996af26371dcf3abd1aa2cd7218dbbb7c92a49780ab0c",
+      "uncleaned_reproduced": "6f8048f04bfe1708f973cbbe05745369958358b7003f780e9b89c402ba96969d"
+    },
+    "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+      "normalizer": 1290197149,
+      "original_body_sha256": "479eccca7d6848a40e3f1e4d95e9a8f9e3bd852099df022a0f76e3a8f30a09f4",
+      "original_rows": 5182078,
+      "original_sha256": "cf58927cf463ba2f8b67a0f2cf21996c0920e1ef9372e8cf592d3ae096aa1b48",
+      "original_total": 1613814648
+    }
+  },
+  "strict_by_language": {
+    "de": 8,
+    "en": 14,
+    "fr": 72
+  }
+}

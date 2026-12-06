@@ -115,9 +115,23 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
         self.assertEqual(it4['output_sha256'],es3['input_index_sha256'])
         es4=json.loads((CONTAINER/'es-frequency-applied-receipt-4.json').read_text())
         self.assertEqual(es3['output_sha256'],es4['input_index_sha256'])
-        self.assertEqual(final['inputs']['index'],es4['output_sha256'])
+        last=es4['output_sha256']
+        runner=(CONTAINER.parent/'replay_stage643_closeout.sh').read_text()
+        packets=(('fused',84),) if 'stage643-itwac-exact-fused.jsonl.gz' in runner else (
+                 (('5',39),('6',14)) if 'stage643-itwac-exact-6.jsonl.gz' in runner else ())
+        for name,count in packets:
+            stage=json.loads((CONTAINER/f'it-frequency-applied-receipt-{name}.json').read_text())
+            self.assertEqual(stage['input_index_sha256'],last)
+            last=stage['output_sha256']
+            raw=b''.join(x.read_bytes() for x in sorted(CONTAINER.glob(f'stage643-itwac-exact-{name}.jsonl.gz.part-*')))
+            self.assertEqual(hashlib.sha256(raw).hexdigest(),stage['delta_sha256'])
+            checks=[json.loads(line) for line in gzip.decompress(raw).splitlines()]
+            self.assertEqual(len({(q['lexeme'],q['source']) for q in checks}),count)
+            self.assertEqual(stage['counts']['new_lexical_source_points'],count)
+            self.assertEqual(sum(stage[k] for k in ('membership_changes','model_binding_changes','protected_changes')),0)
+        self.assertEqual(final['inputs']['index'],last)
         census=json.loads((CONTAINER/'integration-census-receipt.json').read_text())
-        self.assertEqual(census['index_sha256'],es4['output_sha256'])
+        self.assertEqual(census['index_sha256'],last)
         self.assertEqual(census['unique_scope_models'],1853)
         self.assertEqual(census['mismatches'],[])
     def test_criar_scope_roles_are_diagnostic_only(self):

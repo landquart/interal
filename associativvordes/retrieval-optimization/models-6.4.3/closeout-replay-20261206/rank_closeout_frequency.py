@@ -18,7 +18,7 @@ def dump(path, values):
     data=''.join(json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n' for x in values)
     path.write_bytes(gzip.compress(data.encode(),mtime=0))
 
-def compute(index, queue, frequency, outside, association=None, scenario=None, protected_aliases=None, ordinary_aliases=None, model_aliases=None, documentary_outside=None, documentary_ceilings=None, extended_outside=None):
+def compute(index, queue, frequency, outside, association=None, scenario=None, protected_aliases=None, ordinary_aliases=None, model_aliases=None, documentary_outside=None, documentary_ceilings=None, extended_outside=None, extended_ceilings=None):
     """Compute over the supplied frozen frontier, preserving unknowns and ties."""
     db=read(index); fdb=read(frequency)
     profiles={}
@@ -172,6 +172,12 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
                 keys.add(k)
                 ext_seen.add((mid,k))
                 current.append(c)
+    ext_ceiling_values={}
+    if extended_ceilings:
+        if digest(extended_ceilings)!='11c64eb56d44ba238729d54afd960704805e2f20504e7e130fcefb536ca0885d':
+            raise ValueError('extended corpus ceilings digest mismatch')
+        from read_conditional_documentary_ceilings import verify_extended_documentary_ceilings
+        ext_ceiling_values=verify_extended_documentary_ceilings(db,outside,ext_seen,list(rows(extended_ceilings)))
     for alias,canon in equivalent.items():
         if alias not in outside or canon not in outside:
             outside_fully_captured.discard(canon)
@@ -213,6 +219,11 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
                 counts['partial_documentary_recomputed_ceilings']+=1
                 counts['partial_documentary_narrowed_ceilings']+=hi<previous_hi
                 counts['partial_documentary_new_strict_bounds']+=hi<floor<=previous_hi
+            if (mid,r['key']) in ext_ceiling_values:
+                hi=min(hi,ext_ceiling_values[mid,r['key']])
+                counts['extended_corpus_recomputed_ceilings']+=1
+                counts['extended_corpus_narrowed_ceilings']+=hi<previous_hi
+                counts['extended_corpus_new_strict_bounds']+=hi<floor<=previous_hi
             (outside_bounded if hi<floor else outside_open).append([r['key'],hi])
         prior_open=[]
         for tag in ('archive_open','newer_open','outside_open'):
@@ -276,6 +287,7 @@ def main():
     p.add_argument('--documentary-outside',type=Path)
     p.add_argument('--documentary-ceilings',type=Path)
     p.add_argument('--extended-outside',type=Path)
+    p.add_argument('--extended-ceilings',type=Path)
     p.add_argument('--protected-aliases',type=Path)
     p.add_argument('--ordinary-aliases',type=Path)
     p.add_argument('--model-aliases',type=Path)
@@ -292,7 +304,7 @@ def main():
         if digest(a.model_aliases)!='b31d2ceb2dba9b3a51dac42bd9e342f53385911cf19d9d18ae5e74b414d74ae6':
             raise ValueError('unreviewed model alias input')
         model_docs=json.loads(a.model_aliases.read_text())['canonical_model_aliases']
-    baseline, rr, pending=compute(*args,protected_aliases=alias_docs,ordinary_aliases=ordinary_docs,model_aliases=model_docs,documentary_outside=a.documentary_outside,documentary_ceilings=a.documentary_ceilings,extended_outside=a.extended_outside)
+    baseline, rr, pending=compute(*args,protected_aliases=alias_docs,ordinary_aliases=ordinary_docs,model_aliases=model_docs,documentary_outside=a.documentary_outside,documentary_ceilings=a.documentary_ceilings,extended_outside=a.extended_outside,extended_ceilings=a.extended_ceilings)
     a.out.mkdir(parents=True,exist_ok=False)
     dump(a.out/'model-audit.jsonl.gz',rr);dump(a.out/'pending-ranking-impact.jsonl.gz',pending)
     receipt={'counts':baseline,'inputs':{k:digest(getattr(a,k)) for k in ('index','queue','frequency','outside')},
@@ -300,6 +312,7 @@ def main():
     if a.documentary_outside:receipt['inputs']['documentary_outside']=digest(a.documentary_outside)
     if a.documentary_ceilings:receipt['inputs']['documentary_ceilings']=digest(a.documentary_ceilings)
     if a.extended_outside:receipt['inputs']['extended_outside']=digest(a.extended_outside)
+    if a.extended_ceilings:receipt['inputs']['extended_ceilings']=digest(a.extended_ceilings)
     if a.protected_aliases:receipt['inputs']['protected_aliases']=digest(a.protected_aliases)
     if a.ordinary_aliases:receipt['inputs']['ordinary_aliases']=digest(a.ordinary_aliases)
     if a.model_aliases:receipt['inputs']['model_aliases']=digest(a.model_aliases)
@@ -314,7 +327,7 @@ def main():
             if name == 'thll_verbal_route':
                 scenario.update(heritage_scenario=name,
                     chain='heres/heredis → hereditas → hereditare → hériter → héritage')
-            _,sc,_=compute(*args,scenario=scenario,protected_aliases=alias_docs,ordinary_aliases=ordinary_docs,model_aliases=model_docs,documentary_outside=a.documentary_outside,documentary_ceilings=a.documentary_ceilings,extended_outside=a.extended_outside)
+            _,sc,_=compute(*args,scenario=scenario,protected_aliases=alias_docs,ordinary_aliases=ordinary_docs,model_aliases=model_docs,documentary_outside=a.documentary_outside,documentary_ceilings=a.documentary_ceilings,extended_outside=a.extended_outside,extended_ceilings=a.extended_ceilings)
             wanted=[x for x in sc if (x['family'],x['language'])==(scenario['family'],scenario['language'])]
             compare[name]=[{k:v for k,v in x.items() if k not in ('residual','outside_open','outside_bounded','prior_open')} for x in wanted]
         (a.out/'heritage-rank-scenarios.json').write_text(json.dumps(compare,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
