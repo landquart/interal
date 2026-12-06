@@ -8,6 +8,38 @@ def rows(path):
     with gzip.open(path,'rt',encoding='utf-8') as f:
         return [json.loads(x) for x in f]
 
+BRIDGE_REGISTRY=Path(__file__).with_name('closeout-replay-20261206')/'later-admitted-archive-bridges.json.gz'
+BRIDGE_SHA='713fe806f03325661db7ddf76bb4f1de71ca17f702a13d2701246d19edcc802b'
+def payload_sha(x):
+    return hashlib.sha256(canon(x).encode()).hexdigest()
+
+def bridge_registry():
+    require(sha(BRIDGE_REGISTRY)==BRIDGE_SHA,'admitted archive bridge registry lock')
+    with gzip.open(BRIDGE_REGISTRY,'rt',encoding='utf-8') as f:
+        d=json.load(f)
+    require(d['schema']=='stage643-admitted-archive-bridge/1'
+            and d['owner_snapshot_sha256']==LOCK['owner_base']
+            and d['source_handoff_sha256']=='1d4dd4be6ec974066f2e53e61fb59d6c99e4a2caa5e4b61b87294958f25039a2'
+            and len({r['scope'] for r in d['records']})==len(d['records'])==26,'invalid archive bridge registry')
+    return {r['scope']:r for r in d['records']}
+
+def later_bridge_identity(scope, proof, entry, current, old, bridge, owner_blocked):
+    require(not owner_blocked and entry['authority']=='fixed_642_intake'
+            and scope==bridge['scope']==current['id']==old['id']
+            and current['production'] is False
+            and old['status']=='excluded_from_working_register' and old['effective_state']=='role_unresolved'
+            and old['family_id'] is None and old['locator']['file']=='removed_ipm_updated.tsv'
+            and old['gloss']==bridge['archive_gloss']==proof.get('archive_gloss')
+            and old['locator']==bridge['archive_locus']==proof.get('archive_locus',proof.get('exact_authorized_scope_locus'))
+            and payload_sha(old)==bridge['archive_identity_sha256']
+            and payload_sha(current)==bridge['current_intake_identity_sha256']
+            and payload_sha(dict(current,gloss=old['gloss']))==bridge['current_intake_row_sha256']
+            and proof.get('intake_decision_id',proof.get('phase642_decision_id'))==bridge['current_decision_id']==current['decision_id']
+            and proof.get('intake_evidence_ids',proof.get('phase642_evidence_ids'))==bridge['current_evidence_ids']==current['evidence_ids']
+            and (old['lexeme_id'],old['sense_id'],old['language'],old['word'])==(current['lexeme_id'],current['sense_id'],current['language'],current['word']),
+            'invalid later experimental admission bridge '+scope)
+    return (current['lexeme_id'],current['sense_id'],current['family'],current['language'],current['word'])
+
 def run(index, receipt, owner, queue, batch, out):
     state=json.loads(receipt.read_text())
     require(state['sha256']==sha(index) and sha(owner)==LOCK['owner_base'],'input SQLite lock')
@@ -21,6 +53,7 @@ def run(index, receipt, owner, queue, batch, out):
     profiles={i:(language,word,lo,hi,json.loads(p)['typed_frequency'])
               for i,language,word,lo,hi,p in source.execute('select id,language,word,F_lower,F_upper,payload from ipm_lexeme')}
     new={}; packet_by_scope={}; duplicates=[]
+    bridge=None
     for digest, path in batch:
         path=Path(path);require(digest==sha(path),'untrusted batch '+str(path))
         for r in rows(path):
@@ -34,9 +67,20 @@ def run(index, receipt, owner, queue, batch, out):
                 x=json.loads(x[0])
                 exact=(x['lexeme_id'],x['sense_id'],x['family'],x['language'],x['word'])
             else:
-                x=base.execute('select lexeme_id,sense_id,family,language,word,status from archival_diagnostic where id=?',(i,)).fetchone()
-                require(x is not None and x[-1]=='derivative_working_only','archive scope is not a mutable derivative '+i)
-                exact=x[:-1]
+                x=base.execute('select lexeme_id,sense_id,family,language,word,status,payload from archival_diagnostic where id=?',(i,)).fetchone()
+                require(x is not None,'missing archive scope '+i)
+                if x[-2]=='derivative_working_only':
+                    exact=x[:-2]
+                else:
+                    d=source.execute('select payload from intake_identity where id=?',(i,)).fetchone()
+                    if bridge is None:bridge=bridge_registry()
+                    require(d is not None and i in bridge and r.get('exact_identity_payload_sha256')==bridge[i]['current_intake_identity_sha256'],
+                            'archive scope is not a verified derivative or later admitted exact bridge '+i)
+                    blocked=any(base.execute(sql,args).fetchone() for sql,args in (
+                        ("select 1 from owner_decision o join owner_entry e on o.entry_id=e.id where o.status='excluded' and e.language=? and e.word=?",(r['language'],r['word'])),
+                        ('select 1 from batch_owner_review where scope_id=?',(i,)),
+                        ('select 1 from catalog_owner_decision_history where id=?',(i,))))
+                    exact=later_bridge_identity(i,r.get('proof',{}),entry,json.loads(d[0]),json.loads(x[-1]),bridge[i],blocked)
             require(exact==tuple(r[k] for k in ('lexeme','sense','family','language','word')),'lexical or sense identity drift '+i)
             require(profiles[r['lexeme']][:2]==(r['language'],r['word']),'frequency identity drift '+i)
             if i in new:

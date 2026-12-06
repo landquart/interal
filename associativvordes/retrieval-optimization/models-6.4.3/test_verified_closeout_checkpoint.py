@@ -189,6 +189,28 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
         applied=set(gzip.decompress((CONTAINER/'applied-scope-ids.txt.gz').read_bytes()).decode().splitlines())
         self.assertFalse(applied & {x['scope'] for x in rejected})
         self.assertTrue(all(x['retained_for_full_index'] and not x['changes_membership'] and not x['changes_frequency'] for x in rejected))
+    def test_later_archive_bridges_are_authority_locked(self):
+        from apply_stage643_verified_increment import bridge_registry,later_bridge_identity,payload_sha
+        reg=bridge_registry()
+        self.assertEqual(len(reg),26)
+        self.assertIn('et11:membership:12202',reg)
+        i='et11:membership:1'; locus={'file':'removed_ipm_updated.tsv','row':2}
+        common=dict(id=i,lexeme_id='l',sense_id='s',language='fr',word='x')
+        current=dict(common,production=False,family='f',decision_id='d',evidence_ids=['e'])
+        old=dict(common,status='excluded_from_working_register',effective_state='role_unresolved',family_id=None,gloss='g',locator=locus)
+        bridge=dict(scope=i,archive_gloss='g',archive_locus=locus,archive_identity_sha256=payload_sha(old),
+                    current_intake_identity_sha256=payload_sha(current),current_intake_row_sha256=payload_sha(dict(current,gloss='g')),
+                    current_decision_id='d',current_evidence_ids=['e'])
+        proof=dict(archive_gloss='g',archive_locus=locus,intake_decision_id='d',intake_evidence_ids=['e'])
+        entry={'authority':'fixed_642_intake'}
+        self.assertEqual(later_bridge_identity(i,proof,entry,current,old,bridge,False),('l','s','f','fr','x'))
+        for p,q,b in ((dict(proof,archive_gloss='different sense'),entry,False),(proof,entry,True),
+                      (proof,{'authority':'previous_admitted_archive_scope'},False)):
+            with self.assertRaises(ValueError):
+                later_bridge_identity(i,p,q,current,old,bridge,b)
+        applied=set(gzip.decompress((CONTAINER/'applied-scope-ids.txt.gz').read_bytes()).decode().splitlines())
+        self.assertTrue({'et11:membership:12202','et11:membership:10845','et11:membership:12185'}<=applied)
+        self.assertNotIn('et11:membership:822',applied)  # protected scent
     def test_equal_frequency_does_not_close_competition(self):
         def row(i,lo,hi,t):
             return dict(scope=i,lexeme=i,model='m',F=[lo,hi],confirmed_membership=True,

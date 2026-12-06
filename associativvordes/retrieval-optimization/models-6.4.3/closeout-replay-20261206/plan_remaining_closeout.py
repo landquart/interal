@@ -37,6 +37,8 @@ def main(a):
         'es-anima-base-role.jsonl.gz':'4c79a3d48bd6c0cd0022448bada199275d542da890c173dd702cbb6bf96ca162',
         'es-fierro-base-role.jsonl.gz':'d0886a7b8d168a3dbe6cf25769ff9d47671b9c1d38db19b26f73d8b3814cb914',
         'es-fundo-base-role.jsonl.gz':'344a87a1bdd1eb5b6827f6e4266674f8c66912233ae0367c8243dd01ff9f1502',
+        'es-critical-base-role.jsonl.gz':'7e7f7b0e4a821982f37f86ca2b3eb98f02f138569e4c88203ab8bec3fae92fce',
+        'fr-tisser-base-role.jsonl.gz':'faba535f238708a1a0ebd1901f958e3c7b7fbab11412b1c8078c42bc40195de1',
     }
     for role_packet in a.base_role or ():
         if digest(role_packet)!=role_pins.get(role_packet.name):
