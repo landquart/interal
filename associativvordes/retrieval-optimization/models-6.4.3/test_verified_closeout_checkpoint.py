@@ -185,6 +185,16 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
             self.assertEqual(step['delta_sha256'],hashlib.sha256(raw).hexdigest())
             self.assertEqual(step['counts'],{'new_distinct_source_points':2,'lexical_profiles':4,'new_typed_profiles':4})
             self.assertEqual(sum(step[k] for k in ('membership_changes','model_binding_changes','protected_changes')),0)
+        if 'it-four-extra-exact-points.jsonl.gz' in runner:
+            step=json.loads((CONTAINER/'it-four-extra-applied-receipt.json').read_text())
+            self.assertEqual(step['input_index_sha256'],last)
+            last=step['output_sha256']
+            raw=(CONTAINER/'it-four-extra-exact-points.jsonl.gz').read_bytes()
+            self.assertEqual(step['delta_sha256'],hashlib.sha256(raw).hexdigest())
+            self.assertEqual(step['counts'],{'lexemes':4,'new_lexical_source_points':4,'newly_typed_lexemes':4})
+            values={q['word']:q for q in map(json.loads,gzip.decompress(raw).splitlines())}
+            self.assertEqual(set(values),{'abitazione','cognizione','emozione','corporazione'})
+            self.assertTrue(all(not q['sense_IPM_certified'] and q['IPM'][0]==q['IPM'][1] for q in values.values()))
         self.assertEqual(final['inputs']['index'],last)
         census=json.loads((CONTAINER/'integration-census-receipt.json').read_text())
         self.assertEqual(census['index_sha256'],last)

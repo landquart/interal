@@ -78,8 +78,11 @@ python "$pack/apply_bnc_six_document_floors.py" --index "$stamp/with-bnc-provena
 rm -f -- "$stamp/with-bnc-provenance.sqlite"
 python "$pack/apply_itwac_ipm.py" --index "$stamp/with-bnc-six.sqlite" --delta "$pack/it-dic-benedizione-exact-ipm.jsonl.gz" --delta-sha 2e236c1ea32153fbfff119a02f95ce02c50fa6204d6787810d74e8108e2828aa --out "$stamp/with-it-bene.sqlite"
 rm -f -- "$stamp/with-bnc-six.sqlite"
-python "$pack/apply_itwac_linked_profiles.py" --index "$stamp/with-it-bene.sqlite" --owner "$owner" --delta "$pack/it-dic-shared-source-controls.json" --out "$stamp/index.sqlite"
+python "$pack/apply_itwac_linked_profiles.py" --index "$stamp/with-it-bene.sqlite" --owner "$owner" --delta "$pack/it-dic-shared-source-controls.json" --out "$stamp/with-it-shared.sqlite"
 rm -f -- "$stamp/with-it-bene.sqlite"
+python "$pack/apply_itwac_ipm.py" --index "$stamp/with-it-shared.sqlite" --delta "$pack/it-four-extra-exact-points.jsonl.gz" --delta-sha 368e2727220675570933275d3d1c53cfc709d3060259d3657ad13127e0021f47 --out "$stamp/index.sqlite"
+rm -f -- "$stamp/with-it-shared.sqlite"
+
 
 
 cat "$pack"/newmodel-documentary-frontier-overlay.jsonl.gz.part-* > "$stamp/documentary-outside.jsonl.gz"
