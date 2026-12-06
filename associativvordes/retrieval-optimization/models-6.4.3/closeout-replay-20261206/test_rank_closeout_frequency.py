@@ -115,8 +115,12 @@ class RankProofs(unittest.TestCase):
         rolled = 'a7e53170853cc621cbf156b502a3df197b88b50e998907e49457c1d01cf83c5b'
         strict = 's642:membership:'+rolled
         expected = 43 if strict in gated else 39
+        italian='s642:membership:d7accf21b1ace684b995eaa90f6cddb21c0247241c5877cc2f36ee3abf951203'
+        if italian in gated:
+            self.assertEqual(expected,43)
+            expected+=1
         self.assertEqual(len(gated),expected)
-        if expected==43:
+        if expected>=43:
             self.assertEqual({x.split(':')[-1][:8] for x in gated if x.split(':')[-1][:8] in
                               {'a7e53170','882ac5e3','b74ff275','d55d2c38'}},
                              {'a7e53170','882ac5e3','b74ff275','d55d2c38'})

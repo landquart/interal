@@ -45,6 +45,7 @@ def main(a):
         'es-simil-unmarked-base-role.jsonl.gz':'8a00ccdafe8a3be1c471b389d4b7b0b4b9094c5f0411a3cbb0207060b80bd17b',
         'es-four-final-base-role.jsonl.gz':'7cab982819ab67ca84f0cf28fc59175019ae4e81f86501a6e4ad2dd7cb808499',
         'es-diciente-base-role.jsonl.gz':'87bdcb1da439e607dde96b6717be8ad35a32b9d8a98a8b137b6d3dfdf7541fcf',
+        'it-donare-exact-base-role.jsonl.gz':'42a9d0c84e6635439cb6491acb3fee78a4d42b29592583acac385143b4d77993',
     }
     for role_packet in a.base_role or ():
         if digest(role_packet)!=role_pins.get(role_packet.name):
@@ -75,10 +76,11 @@ def main(a):
     archive_base=set()
     reviewed_grammatical_scopes=0
     if 'et11:membership:8369' in gated:
-        rank_gate=Path(__file__).with_name('exact-inherited-role-methodology-review.json.gz')
+        rank_gate=a.rank_role_gate or Path(__file__).with_name('exact-inherited-role-methodology-review.json.gz')
         if digest(rank_gate)!=receipt['inputs']['inherited_role_gate']:raise ValueError('rank archive role gate changed')
         review=json.loads(gzip.decompress(rank_gate.read_bytes()))
-        reviewed_grammatical_scopes=4 if review['schema']=='stage643-inherited-role-methodology-review/3' else 0
+        reviewed_grammatical_scopes={'stage643-inherited-role-methodology-review/3':4,
+                                     'stage643-inherited-role-methodology-review/4':5}.get(review['schema'],0)
         d,=[x for x in review['exact_scope_reviews']
             if x.get('authority')=='previous_admitted_archive_scope']
         i=d['scope']; x=prior[i]
@@ -151,4 +153,5 @@ if __name__=='__main__':
     for n in ('index','owner','queue','rank','out'):
         p.add_argument('--'+n,required=True,type=Path)
     p.add_argument('--base-role',type=Path,action='append')
+    p.add_argument('--rank-role-gate',type=Path)
     main(p.parse_args())

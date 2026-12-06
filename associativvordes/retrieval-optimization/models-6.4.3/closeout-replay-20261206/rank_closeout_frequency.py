@@ -127,6 +127,7 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
         locked_inventory = {
             'cd8c9ad2eed9b95ebbdf2635c564d0bee542564bc0bde9f8c6106bc46cb12f38': (2, 39),
             '9a939127d958a4c0b9ac04c3c73d37d7e4b970cd063f0e9b350fd7af9b264f54': (3, 43),
+            '82c4139dbe9752867517072faa557da1191aff83aba5a275e057b61c7019974f': (4, 44),
         }
         if pin not in locked_inventory:
             raise ValueError('inherited role review digest mismatch')
@@ -153,7 +154,7 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
             rank_role=q['pinned_role']
             if rank_role != 'inherited_base_no_lexical_first_formative':
                 f=q['evidence_packet']
-                if (generation!=3 or lang!='es' or
+                if (generation not in (3,4) or lang!='es' or
                     (q['word'],family,rank_role,q['reason'],f) not in grammatical):
                     raise ValueError('unsupported grammatical ranked role '+scope)
                 if db.execute('select 1 from owner_model_resolution where scope=?',(scope,)).fetchone():
@@ -193,6 +194,13 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
                 or db.execute('select 1 from residual where protected=1 and id=?',(scope,)).fetchone()
                 or db.execute('select 1 from membership m join binding b on m.id=b.membership_id where m.family=? and m.language=? and m.lexeme_id=?',(family,lang,q['lexeme'])).fetchone()):
                 raise ValueError('inherited role intake evidence or alternative member changed '+scope)
+            if q.get('proof_packet'):
+                proof_path=Path(__file__).with_name(q['proof_packet'])
+                if (q['scope']!='s642:membership:d7accf21b1ace684b995eaa90f6cddb21c0247241c5877cc2f36ee3abf951203'
+                    or digest(proof_path)!=q['proof_packet_sha256']
+                    or hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()).hexdigest()!=q['exact_identity_payload_sha256']
+                    or db.execute('select 1 from owner_model_resolution where scope=?',(scope,)).fetchone()):
+                    raise ValueError('exact Italian DON role evidence drift '+scope)
             gated_bases.add(scope)
             pools[family,lang].pop(scope)
         if len(gated_bases)!=eligible:

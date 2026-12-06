@@ -11,14 +11,14 @@ from rank_closeout_frequency import compute, read, rows, digest, dump
 TAGS = ('newer_open','outside_open')
 
 
-def execute(current, original, freq, pack, outfile):
+def execute(current, original, freq, pack, outfile, role_gate=None):
     rank=json.loads((current/'rank/receipt.json').read_text())
     path={'index':current/'index.sqlite','queue':current/'remaining.jsonl.gz','frequency':freq,
           'outside':pack.parent/'cross-source-model-frontier-ranking.jsonl.gz',
           'protected_aliases':pack/'protected-aliases-1.json',
           'ordinary_aliases':pack/'exact-owner-archive-aliases.jsonl.gz',
           'model_aliases':pack/'reviewed-latin-model-aliases-1.json',
-          'inherited_role_gate':pack/'exact-inherited-role-methodology-review.json.gz',
+          'inherited_role_gate':role_gate or pack/'exact-inherited-role-methodology-review.json.gz',
           'documentary_outside':original/'documentary-outside.jsonl.gz',
           'documentary_ceilings':pack/'documentary-exact-spelling-ceilings.jsonl.gz',
           'extended_outside':original/'extended-outside.jsonl.gz',
@@ -86,7 +86,8 @@ def execute(current, original, freq, pack, outfile):
 
 
 if __name__=='__main__':
-    current, original, freq, pack, outfile = map(Path,sys.argv[1:])
-    report=execute(current,original,freq,pack,outfile)
+    args=tuple(map(Path,sys.argv[1:]))
+    outfile=args[4]
+    report=execute(*args)
     outfile.write_bytes(gzip.compress((json.dumps(report,ensure_ascii=False,sort_keys=True,indent=2)+'\n').encode(),mtime=0))
     print({k:v for k,v in report.items() if not isinstance(v,list)})
