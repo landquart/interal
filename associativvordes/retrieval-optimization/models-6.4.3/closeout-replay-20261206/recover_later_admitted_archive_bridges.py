@@ -17,13 +17,16 @@ with db(INDEX) as c,db(OWNER) as o:
     rows=[]
     for i,p in o.execute('select id,payload from archival_diagnostic order by id'):
         a=json.loads(p)
-        if i not in accepted or a['status']!='excluded_from_working_register' or a['effective_state']!='role_unresolved':continue
+        if i not in accepted or a['effective_state']!='role_unresolved':continue
+        if not (a['status']=='excluded_from_working_register'
+                or (a['status']=='working_included' and a['family_id']==accepted[i]['family'] and accepted[i]['source_loci'])):continue
         d=accepted[i]; frozen=sealed[i]
         assert d=={k:v for k,v in frozen.items() if k!='gloss'}
         assert a['gloss']==frozen['gloss'] and d['id']==a['id'] and d['lexeme_id']==a['lexeme_id'] and d['sense_id']==a['sense_id']
         assert d['production'] is False
         rows.append(dict(scope=i,current_intake_identity_sha256=ch(d),current_intake_row_sha256=ch(frozen),current_decision_id=d['decision_id'],
           current_evidence_ids=d['evidence_ids'],archive_identity_sha256=ch(a),archive_locus=a['locator'],archive_gloss=a['gloss'],
+          archive_status=a['status'],archive_family=a['family_id'],current_source_loci=d['source_loci'],
           word=d['word'],language=d['language'],family=d['family'],lexeme=d['lexeme_id'],sense=d['sense_id']))
 doc=dict(schema='stage643-admitted-archive-bridge/1',source_handoff_sha256=zsha,source_member_sha256=hashlib.sha256(raw).hexdigest(),
          owner_snapshot_sha256=dig(OWNER),records=rows)

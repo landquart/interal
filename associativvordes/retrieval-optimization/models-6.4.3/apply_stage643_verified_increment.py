@@ -9,7 +9,7 @@ def rows(path):
         return [json.loads(x) for x in f]
 
 BRIDGE_REGISTRY=Path(__file__).with_name('closeout-replay-20261206')/'later-admitted-archive-bridges.json.gz'
-BRIDGE_SHA='713fe806f03325661db7ddf76bb4f1de71ca17f702a13d2701246d19edcc802b'
+BRIDGE_SHA='2f1cd6f28cbced7783cf0074878916d9d735ae47a19d2096f835e9d89a4dd1e3'
 def payload_sha(x):
     return hashlib.sha256(canon(x).encode()).hexdigest()
 
@@ -20,15 +20,26 @@ def bridge_registry():
     require(d['schema']=='stage643-admitted-archive-bridge/1'
             and d['owner_snapshot_sha256']==LOCK['owner_base']
             and d['source_handoff_sha256']=='1d4dd4be6ec974066f2e53e61fb59d6c99e4a2caa5e4b61b87294958f25039a2'
-            and len({r['scope'] for r in d['records']})==len(d['records'])==26,'invalid archive bridge registry')
+            and len({r['scope'] for r in d['records']})==len(d['records'])==30,'invalid archive bridge registry')
     return {r['scope']:r for r in d['records']}
 
 def later_bridge_identity(scope, proof, entry, current, old, bridge, owner_blocked):
+    native_locus=proof.get('exact_frozen_article_locus')
+    strict_native=(isinstance(native_locus,list) and len(native_locus)==5 and native_locus in current['source_loci']
+        and native_locus[0]==current['language']
+        and native_locus[1]==proof.get('source_edition_sha256')
+        and native_locus[2]==proof.get('original_line')
+        and native_locus[3] in (proof.get('raw_sha256'),proof.get('trimmed_raw_sha256'))
+        and str(native_locus[4]) in proof.get('sense_slots',{}))
+    old_case=(old['status']=='excluded_from_working_register' and old['family_id'] is None and old['locator']['file']=='removed_ipm_updated.tsv'
+              or old['status']=='working_included' and old['family_id']==current['family']
+                 and old['locator']['file']=='registry_ipm_updated.tsv' and strict_native)
     require(not owner_blocked and entry['authority']=='fixed_642_intake'
             and scope==bridge['scope']==current['id']==old['id']
             and current['production'] is False
-            and old['status']=='excluded_from_working_register' and old['effective_state']=='role_unresolved'
-            and old['family_id'] is None and old['locator']['file']=='removed_ipm_updated.tsv'
+            and old_case and old['effective_state']=='role_unresolved'
+            and old['status']==bridge['archive_status'] and old['family_id']==bridge['archive_family']
+            and current['source_loci']==bridge['current_source_loci']
             and old['gloss']==bridge['archive_gloss']==proof.get('archive_gloss')
             and old['locator']==bridge['archive_locus']==proof.get('archive_locus',proof.get('exact_authorized_scope_locus'))
             and payload_sha(old)==bridge['archive_identity_sha256']

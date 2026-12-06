@@ -192,15 +192,15 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
     def test_later_archive_bridges_are_authority_locked(self):
         from apply_stage643_verified_increment import bridge_registry,later_bridge_identity,payload_sha
         reg=bridge_registry()
-        self.assertEqual(len(reg),26)
+        self.assertEqual(len(reg),30)
         self.assertIn('et11:membership:12202',reg)
         i='et11:membership:1'; locus={'file':'removed_ipm_updated.tsv','row':2}
         common=dict(id=i,lexeme_id='l',sense_id='s',language='fr',word='x')
-        current=dict(common,production=False,family='f',decision_id='d',evidence_ids=['e'])
+        current=dict(common,production=False,family='f',decision_id='d',evidence_ids=['e'],source_loci=[])
         old=dict(common,status='excluded_from_working_register',effective_state='role_unresolved',family_id=None,gloss='g',locator=locus)
         bridge=dict(scope=i,archive_gloss='g',archive_locus=locus,archive_identity_sha256=payload_sha(old),
                     current_intake_identity_sha256=payload_sha(current),current_intake_row_sha256=payload_sha(dict(current,gloss='g')),
-                    current_decision_id='d',current_evidence_ids=['e'])
+                    current_decision_id='d',current_evidence_ids=['e'],archive_status=old['status'],archive_family=None,current_source_loci=[])
         proof=dict(archive_gloss='g',archive_locus=locus,intake_decision_id='d',intake_evidence_ids=['e'])
         entry={'authority':'fixed_642_intake'}
         self.assertEqual(later_bridge_identity(i,proof,entry,current,old,bridge,False),('l','s','f','fr','x'))
@@ -211,6 +211,19 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
         applied=set(gzip.decompress((CONTAINER/'applied-scope-ids.txt.gz').read_bytes()).decode().splitlines())
         self.assertTrue({'et11:membership:12202','et11:membership:10845','et11:membership:12185'}<=applied)
         self.assertNotIn('et11:membership:822',applied)  # protected scent
+        self.assertTrue({'et11:membership:10237','et11:membership:8855'}<=applied)
+        loc=['es','edition',17,'digest',0]
+        working=dict(old,status='working_included',family_id='f',locator={'file':'registry_ipm_updated.tsv','row':2})
+        included=dict(current,language='es',source_loci=[loc]); working['language']='es'
+        lock=dict(bridge,archive_status=working['status'],archive_family='f',archive_locus=working['locator'],
+                  current_source_loci=[loc],archive_identity_sha256=payload_sha(working),
+                  current_intake_identity_sha256=payload_sha(included),current_intake_row_sha256=payload_sha(dict(included,gloss='g')))
+        exact=dict(proof,archive_locus=working['locator'],exact_frozen_article_locus=loc,source_edition_sha256='edition',
+                   original_line=17,raw_sha256='digest',sense_slots={'0':['g']})
+        self.assertEqual(later_bridge_identity(i,exact,entry,included,working,lock,False),('l','s','f','es','x'))
+        with self.assertRaises(ValueError):
+            later_bridge_identity(i,dict(exact,original_line=18),entry,included,working,lock,False)
+
     def test_equal_frequency_does_not_close_competition(self):
         def row(i,lo,hi,t):
             return dict(scope=i,lexeme=i,model='m',F=[lo,hi],confirmed_membership=True,
