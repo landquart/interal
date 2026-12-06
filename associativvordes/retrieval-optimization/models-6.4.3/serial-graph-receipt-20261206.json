@@ -1,0 +1,287 @@
+{
+  "graph": {
+    "archive_sha256": "8bac5bd17fe1ad3e8d7fd7fc6c0b63c99605c871ca771651a1280d2b2f00e5b1",
+    "article_cache_sha256": "903025ad6c4126663c007487b19ebbb0ee242d9d063d3c33c1a634f9f9982a5b",
+    "delta_sha256": "c793762c4d62151da9e86a107db7269c55fa76c538fc4928a86839177d7a704d",
+    "frequency_transfers": 0,
+    "languages": {
+      "es": 15,
+      "fr": 7,
+      "it": 4
+    },
+    "membership_changes": 0,
+    "new_bindings": 26,
+    "protected_changes": 0,
+    "queue_sha256": "b1e456eaf2bc79728e8e0f5aa5534078215fd3ec4c1cf9a8a205e24dc2e7c258",
+    "rounds": [
+      25,
+      1
+    ],
+    "source_index_sha256": "0abc979d33abc5fda755842060995c286d425b977ff6c9f7a14973999b11ea42",
+    "source_locks": {
+      "stage642-intake-followup-decisions.jsonl.gz": "7aff8045c9b907abafac6f99b4156c247d0dd81a2367a73a5a0baba00ba80e19",
+      "stage642-intake-followup-evidence.jsonl.gz": "06c441af8028441bd7b33b0d3af34d4bc947632ded5971ef69116f56f7f09f0b",
+      "stage642-intake-followup-memberships.jsonl.gz": "5579297c5e319a237c3ebfd13753c41c18c0397816bb3894c708b16fdc197320"
+    },
+    "stats": {
+      "archival_identity_mismatch_held": 16,
+      "exact_archive_readings": 1049,
+      "graph_targets": 168
+    },
+    "unresolved_edges": 142
+  },
+  "result": {
+    "affected_models": 131,
+    "base_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+    "bindings": 6131,
+    "frequency_sha256": "c224b3acac9768568b956ba8a790904539c9d23286305c58766daaf47150bfbe",
+    "global_certified": 0,
+    "input_index_sha256": "3c06ca8e9b142f756f07040b41b7d246e566ad7e74cf67e06e4c6a29601fd58c",
+    "languages": {
+      "de": {
+        "active_models": 540,
+        "admitted_finite": 53,
+        "bounded_comparisons": 0,
+        "captured_finite": 26,
+        "conditional": 245,
+        "models": 540,
+        "new_working": 0,
+        "withdrawn_working": 0,
+        "working": 54
+      },
+      "en": {
+        "active_models": 750,
+        "admitted_finite": 73,
+        "bounded_comparisons": 4,
+        "captured_finite": 28,
+        "conditional": 277,
+        "models": 750,
+        "new_working": 0,
+        "withdrawn_working": 0,
+        "working": 81
+      },
+      "es": {
+        "active_models": 431,
+        "admitted_finite": 2,
+        "bounded_comparisons": 642,
+        "captured_finite": 0,
+        "conditional": 129,
+        "models": 431,
+        "new_working": 0,
+        "withdrawn_working": 10,
+        "working": 88
+      },
+      "fr": {
+        "active_models": 476,
+        "admitted_finite": 40,
+        "bounded_comparisons": 159,
+        "captured_finite": 13,
+        "conditional": 175,
+        "models": 477,
+        "new_working": 0,
+        "withdrawn_working": 0,
+        "working": 141
+      },
+      "it": {
+        "active_models": 432,
+        "admitted_finite": 36,
+        "bounded_comparisons": 227,
+        "captured_finite": 16,
+        "conditional": 171,
+        "models": 432,
+        "new_working": 0,
+        "withdrawn_working": 0,
+        "working": 114
+      },
+      "ru": {
+        "active_models": 399,
+        "admitted_finite": 39,
+        "bounded_comparisons": 0,
+        "captured_finite": 23,
+        "conditional": 163,
+        "models": 399,
+        "new_working": 0,
+        "withdrawn_working": 0,
+        "working": 39
+      }
+    },
+    "membership_changes": 0,
+    "new_bindings": 248,
+    "new_lexemes": 173,
+    "output_hashes": {
+      "exact-suffix-delta.jsonl.gz": "2cccdc949217e191ceddb5436c3f370a3596d1bdb5967f31a2ae668d5ca76390",
+      "index.sqlite": "0abc979d33abc5fda755842060995c286d425b977ff6c9f7a14973999b11ea42",
+      "model-rank.jsonl.gz": "638f58f4ae0960657e53d9f396515f4d925484a2b2fe30ddb7888bbe6adda59b",
+      "remaining-model-scopes.jsonl.gz": "b1e456eaf2bc79728e8e0f5aa5534078215fd3ec4c1cf9a8a205e24dc2e7c258"
+    },
+    "outside_sha256": "350ffdfc3790b5db9e58b0621b93468089ca5202b6a6b0dd3005f20eb7a6d196",
+    "production_changed": false,
+    "protected_changes": 0,
+    "remaining_admitted": 2145,
+    "remaining_owner": 39,
+    "schema": "stage643-fixed642-serial-suffix-replay/1",
+    "screen": {
+      "exact_spanish_admitted_intake_seen": 647,
+      "no_exact_parent_scope": 20,
+      "not_single_documented_later_suffix": 207,
+      "parent_first_component_not_documented": 172
+    },
+    "source_commit": "edfb2c55858d208c6d3c9fb97accc63f030b8d6d",
+    "source_locks": {
+      "stage642-intake-followup-decisions.jsonl.gz": "7aff8045c9b907abafac6f99b4156c247d0dd81a2367a73a5a0baba00ba80e19",
+      "stage642-intake-followup-evidence.jsonl.gz": "06c441af8028441bd7b33b0d3af34d4bc947632ded5971ef69116f56f7f09f0b",
+      "stage642-intake-followup-memberships.jsonl.gz": "5579297c5e319a237c3ebfd13753c41c18c0397816bb3894c708b16fdc197320"
+    },
+    "totals": {
+      "active_models": 3028,
+      "admitted_finite": 243,
+      "bounded_comparisons": 1032,
+      "captured_finite": 106,
+      "conditional": 1160,
+      "models": 3029,
+      "new_working": 0,
+      "withdrawn_working": 10,
+      "working": 517
+    }
+  },
+  "result2": {
+    "affected_models": 23,
+    "base_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+    "bindings": 6157,
+    "frequency_sha256": "c224b3acac9768568b956ba8a790904539c9d23286305c58766daaf47150bfbe",
+    "global_certified": 0,
+    "graph_delta_sha256": "c793762c4d62151da9e86a107db7269c55fa76c538fc4928a86839177d7a704d",
+    "input_index_sha256": "0abc979d33abc5fda755842060995c286d425b977ff6c9f7a14973999b11ea42",
+    "languages": {
+      "de": {
+        "active_models": 540,
+        "admitted_finite": 53,
+        "bounded_comparisons": 0,
+        "captured_finite": 26,
+        "conditional": 245,
+        "models": 540,
+        "new_working": 0,
+        "withdrawn_working": 0,
+        "working": 54
+      },
+      "en": {
+        "active_models": 750,
+        "admitted_finite": 73,
+        "bounded_comparisons": 4,
+        "captured_finite": 28,
+        "conditional": 277,
+        "models": 750,
+        "new_working": 0,
+        "withdrawn_working": 0,
+        "working": 81
+      },
+      "es": {
+        "active_models": 431,
+        "admitted_finite": 2,
+        "bounded_comparisons": 636,
+        "captured_finite": 0,
+        "conditional": 125,
+        "models": 431,
+        "new_working": 0,
+        "withdrawn_working": 0,
+        "working": 88
+      },
+      "fr": {
+        "active_models": 476,
+        "admitted_finite": 40,
+        "bounded_comparisons": 149,
+        "captured_finite": 13,
+        "conditional": 171,
+        "models": 477,
+        "new_working": 0,
+        "withdrawn_working": 0,
+        "working": 141
+      },
+      "it": {
+        "active_models": 432,
+        "admitted_finite": 36,
+        "bounded_comparisons": 227,
+        "captured_finite": 16,
+        "conditional": 168,
+        "models": 432,
+        "new_working": 0,
+        "withdrawn_working": 0,
+        "working": 114
+      },
+      "ru": {
+        "active_models": 399,
+        "admitted_finite": 39,
+        "bounded_comparisons": 0,
+        "captured_finite": 23,
+        "conditional": 163,
+        "models": 399,
+        "new_working": 0,
+        "withdrawn_working": 0,
+        "working": 39
+      }
+    },
+    "membership_changes": 0,
+    "new_bindings": 26,
+    "new_lexemes": 26,
+    "output_hashes": {
+      "graph-delta.jsonl.gz": "62f7a6dbe9de09b10295bff4c98e184667637bec8a6d3f699c0c62ba8aad4adf",
+      "index.sqlite": "2a7f0d568a234b7088e7cbb91416d7bdbc6dd5f70a11c3669bcb7288633cc1e6",
+      "model-rank.jsonl.gz": "be4d2261bf54e8be99cf24da7018fb48d2309956c4f75c795a0498eb439d54c1",
+      "remaining-model-scopes.jsonl.gz": "5d1c12a049493ab5caa3f4f9ef720624b06400f34c196220ba43a2acaee31bff"
+    },
+    "outside_sha256": "350ffdfc3790b5db9e58b0621b93468089ca5202b6a6b0dd3005f20eb7a6d196",
+    "production_changed": false,
+    "protected_changes": 0,
+    "remaining_admitted": 2119,
+    "remaining_owner": 39,
+    "schema": "stage643-exact-serial-graph-replay/1",
+    "screen": {
+      "verified_graph_scopes": 26
+    },
+    "source_commit": "edfb2c55858d208c6d3c9fb97accc63f030b8d6d",
+    "source_locks": {
+      "stage642-intake-followup-decisions.jsonl.gz": "7aff8045c9b907abafac6f99b4156c247d0dd81a2367a73a5a0baba00ba80e19",
+      "stage642-intake-followup-evidence.jsonl.gz": "06c441af8028441bd7b33b0d3af34d4bc947632ded5971ef69116f56f7f09f0b",
+      "stage642-intake-followup-memberships.jsonl.gz": "5579297c5e319a237c3ebfd13753c41c18c0397816bb3894c708b16fdc197320"
+    },
+    "totals": {
+      "active_models": 3028,
+      "admitted_finite": 243,
+      "bounded_comparisons": 1016,
+      "captured_finite": 106,
+      "conditional": 1149,
+      "models": 3029,
+      "new_working": 0,
+      "withdrawn_working": 0,
+      "working": 517
+    }
+  },
+  "validation": {
+    "deterministic_replay": true,
+    "foreign_key_violations": 0,
+    "ipm_lexeme_source_rows": 56650,
+    "latin_graph": {
+      "anchor_keys": 154,
+      "artifact": 15962957631,
+      "head_keys": 40159,
+      "new_bindings": 0,
+      "seed_scopes": 217,
+      "simple_edges": 9224,
+      "source_sha256": "933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32"
+    },
+    "local_test_counts": {
+      "existing": 240,
+      "frequency": 17,
+      "graph": 8
+    },
+    "remaining_admitted_by_language": {
+      "de": 6,
+      "en": 28,
+      "es": 1195,
+      "fr": 405,
+      "it": 483,
+      "ru": 2
+    },
+    "sqlite_integrity": "ok"
+  }
+}
