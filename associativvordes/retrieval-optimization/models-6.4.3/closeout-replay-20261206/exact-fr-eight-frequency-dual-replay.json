@@ -1,0 +1,113 @@
+{
+  "evidence_packet_sha256": "ec3e1a2100ed89e9599a970bad43262cd9849fa6860a9294ad5e85f50c487c95",
+  "frequency_intervals_changed": [
+    {
+      "after_F": [
+        16.814557045706312,
+        35.151408790179666
+      ],
+      "before_F": [
+        0.0,
+        35.151408790179666
+      ],
+      "lexeme": "et11:lexeme:1600",
+      "source_evidence": [
+        "stage643-fr-four-exact-head:a4ed2ad413883f1adc116fd99cabc1dc64568deed8e096247dbe749d6e819c23:724088",
+        "stage643-fr-four-exact-head:637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b:130501"
+      ],
+      "word": "transaction"
+    },
+    {
+      "after_F": [
+        13.8489834275908,
+        51.223050398127434
+      ],
+      "before_F": [
+        0.0,
+        51.223050398127434
+      ],
+      "lexeme": "et11:lexeme:1737",
+      "source_evidence": [
+        "stage643-fr-four-exact-head:a4ed2ad413883f1adc116fd99cabc1dc64568deed8e096247dbe749d6e819c23:474618",
+        "stage643-fr-four-exact-head:637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b:4916"
+      ],
+      "word": "altération"
+    },
+    {
+      "after_F": [
+        12.97213971092502,
+        23.455182279271227
+      ],
+      "before_F": [
+        0.0,
+        23.819859405276606
+      ],
+      "lexeme": "et11:lexeme:11177",
+      "points": 2,
+      "word": "statique"
+    },
+    {
+      "after_F": [
+        33.082144960413345,
+        44.33362449906744
+      ],
+      "before_F": [
+        0.0,
+        47.982470668608904
+      ],
+      "lexeme": "et11:lexeme:11720",
+      "points": 2,
+      "word": "contemporain"
+    }
+  ],
+  "immutables_checked": [
+    "meta",
+    "membership",
+    "model",
+    "lexical_identity",
+    "residual",
+    "owner_model_resolution",
+    "intake_identity",
+    "archive_group",
+    "restored_binding_provenance",
+    "ipm_source",
+    "ipm_spelling",
+    "ipm_scope",
+    "ipm_replay_meta"
+  ],
+  "lexemes": 4,
+  "lexical_ids": [
+    "et11:lexeme:11177",
+    "et11:lexeme:11720",
+    "et11:lexeme:1600",
+    "et11:lexeme:1737"
+  ],
+  "new_source_points": 8,
+  "output_sha256": {
+    "index.sqlite": "185d69932568baba02d7d309e8da0b41cda5cbab84337d8d367a40ae8ed56483",
+    "plan/plan.json": "d31820af9f94390232a5f10981ccef6e2efd9f3406d4abc4089eb22496882663",
+    "plan/work.jsonl.gz": "cbb0921bd63c4f67dfb6813b17c0091748bc7a6a96ccef46bb1488810fbc1889",
+    "rank/heritage-rank-scenarios.json": "c4423fb2e66fd2b59437d300ffdbfff3474f2a1d96854cef2ccec23190741468",
+    "rank/model-audit.jsonl.gz": "14b99f642381995e113fa9f7cf6af506368256408a3cd3e6e32976db82bbc99b",
+    "rank/pending-ranking-impact.jsonl.gz": "6acbd0e05330f828111cf1095aff548e1e6c4c7c4a965a81e4749fcd2c0e41bc",
+    "rank/receipt.json": "e183498c5f2b16ef69cd240377398bb5aad06404cc2371a5c70c3a69e8399ba4",
+    "receipt.json": "536d88693538c53972805a109bda6f4dfd5f90fda739a2b657db2711e6e7f687",
+    "remaining.jsonl.gz": "24f03a2f793a64cd5290fa2e8ac872dad2fb54198be4c38349aa9383c9022fd8"
+  },
+  "rank_after": {
+    "admitted_finite_winners": 1003,
+    "captured_finite_winners": 176,
+    "globally_certified": 0,
+    "open_comparisons": 508
+  },
+  "rank_before": {
+    "admitted_finite_winners": 999,
+    "captured_finite_winners": 176,
+    "globally_certified": 0,
+    "open_comparisons": 508
+  },
+  "same_independent_outputs": true,
+  "schema": "stage643-verified-exact-frequency-increment/1",
+  "stage_completed": false,
+  "verified_sense_frequencies": 0
+}

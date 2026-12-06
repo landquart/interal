@@ -7,13 +7,41 @@ import gzip
 import json
 from pathlib import Path
 
-from restore_stage643_locked_projection import require, ro, sha
+from restore_stage643_locked_projection import canon, require, ro, sha
 from verify_stage643_post_frequency_delta import FILES
 
 
 def rows(packet):
     with gzip.open(packet,'rt') as f:
         return list(map(json.loads,f))
+
+
+def split_full_and_subtotal(packet, directory):
+    groups={'verified_lexeme_not_sense':[], 'verified_lexeme_POS_subtotal_not_sense':[]}
+    seen=set()
+    for r in rows(packet):
+        k=(r['lexeme'],r['source'])
+        require(k not in seen,'duplicate cross-method control point')
+        seen.add(k)
+        groups[r['scope']].append(r)
+    for (name,group),tag in zip(groups.items(),('full','subtotal')):
+        require(group,'empty reviewed '+name+' portion')
+        (directory/(tag+'.jsonl.gz')).write_bytes(gzip.compress(
+            ''.join(canon(row)+'\n' for row in sorted(group,key=lambda v:(v['lexeme'],v['source']))).encode(),mtime=0))
+
+
+def join_receipts(first,second,packet,out):
+    r,s=(json.loads(p.read_text()) for p in (first,second))
+    require(r['output_sha256']==s['input_index_sha256'],'frequency subgroup chain drift')
+    for key in ('membership_changes','model_binding_changes','protected_changes'):
+        require(r[key]==s[key]==0,'frequency subgroup changed catalogue')
+    a=r['lexeme_changes']+s['lexeme_changes']
+    require(len({x['lexeme'] for x in a})==len(a),'overlapping frequency processors')
+    out.write_text(canon({'schema':'stage643-fr-combined-exact-lexical-source/1',
+                         'input_index_sha256':r['input_index_sha256'],
+                         'output_sha256':s['output_sha256'],'delta_sha256':sha(packet),
+                         'lexeme_changes':a,'exact_source_points':r['counts']['new_lexical_source_points']+s['counts']['new_lexical_source_points'],
+                         'membership_changes':0,'model_binding_changes':0,'protected_changes':0})+'\n')
 
 
 def locked_originals(books, wiki, packet):
@@ -42,7 +70,8 @@ def locked_originals(books, wiki, packet):
 
 
 def verify(baseline,left,right,packet):
-    points=rows(packet)
+    contextual=packet.name.endswith('.json.gz')
+    points=json.loads(gzip.decompress(packet.read_bytes()))['rows'] if contextual else rows(packet)
     lexical={(r['lexeme'],r['source']):r for r in points}
     require(points and len(points)==len(lexical),'duplicate frequency point')
     digests={k:sha(left/k) for k in FILES}
@@ -68,8 +97,12 @@ def verify(baseline,left,right,packet):
         for (i,s),r in lexical.items():
             n=db.execute('select ipm_lower,ipm_upper,state,evidence from main.ipm_lexeme_source where lexeme_id=? and source_id=?',(i,s)).fetchone()
             o=db.execute('select ipm_lower,ipm_upper,state from old.ipm_lexeme_source where lexeme_id=? and source_id=?',(i,s)).fetchone()
-            require(not r['sense_IPM_certified'] and n[:2]==tuple(r['IPM']) and n[2]=='verified_point' and r in json.loads(n[3])['proofs'],
-                    'source point not represented exactly')
+            expected_state='verified_exact_contextual_lexical_floor' if contextual else 'verified_point'
+            evidence=json.loads(n[3])['proofs']
+            matches=(any(p.get('full_packet_sha256')==sha(packet) and p.get('strict_lower_bound_typed_count')==r['strict_lower_bound_typed_count'] and p.get('IPM')==r['IPM'] for p in evidence)
+                     if contextual else r in evidence)
+            require(not r['sense_IPM_certified'] and n[:2]==tuple(r['IPM']) and n[2]==expected_state and matches,
+                    'source observation not represented exactly')
             require(o[2]!='verified_point' and (o[0] is None or o[0]<=n[0]) and (o[1] is None or n[1]<=o[1]),'verified prior point or interval changed')
         ids={r['lexeme'] for r in points}
         require({r[0] for r in db.execute('select * from main.ipm_lexeme except select * from old.ipm_lexeme')}==ids,'unexpected lexical F mutations')
@@ -82,7 +115,8 @@ def verify(baseline,left,right,packet):
         stats=json.loads((d/'rank/receipt.json').read_text())['counts']
         return {k:stats[k] for k in keys}
     return {'schema':'stage643-verified-exact-frequency-increment/1','stage_completed':False,'evidence_packet_sha256':sha(packet),
-            'new_source_points':len(points),'lexemes':len(ids),'lexical_ids':sorted(ids),'frequency_intervals_changed':receipt['lexeme_changes'],
+            'new_source_points':0 if contextual else len(points),
+            **({'new_contextual_lower_bounds':len(points)} if contextual else {}),'lexemes':len(ids),'lexical_ids':sorted(ids),'frequency_intervals_changed':receipt['lexeme_changes'],
             'same_independent_outputs':True,'immutables_checked':list(immutable),'rank_before':rank(baseline),'rank_after':rank(left),
             'output_sha256':digests,'verified_sense_frequencies':0}
 

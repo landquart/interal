@@ -15,3 +15,8 @@ For reviewed French frequency waves, also provide the pinned original `--books`
 and `--wiki` files. The cycle validates exact positive lexical POS rows from
 both original corpora and applies only the locked packet. It keeps both the
 documentary queue and already reviewed memberships unchanged.
+For reviewed British National Corpus lower bounds, pass `--bnc-originals`
+with the original approved predecessor frequency files and Oxford XML edition.
+The validation reopens full normalized document word bags and every accepted
+lexical POS context. Contextual lower bounds are kept separate from exact IPM
+points and are not estimates of frequency by sense.

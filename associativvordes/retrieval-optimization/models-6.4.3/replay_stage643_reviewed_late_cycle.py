@@ -19,6 +19,12 @@ FREQUENCY_WAVES = {
     'cd8ff696ca0dd9c59cb5a356052b0f36a2143bc1c850c24c875c06d5bd1d3fd6':
         ('fr-four-source-lexical', [('5d7253fb724bf2f05566ab3fa758fb65b4ea6f7ceb5c1f1805db965be32329e7',
                                     'fr-fondeo-four-lexical-head-source-points.jsonl.gz')]),
+    '0f5e978693e3d4e02264b0645f70f0a5dc5f17c77ac60b57d9d994a68405c742':
+        ('fr-eight-source-lexical', [('ec3e1a2100ed89e9599a970bad43262cd9849fa6860a9294ad5e85f50c487c95',
+                                     'fr-eight-lexical-frequencies-and-pos-subtotals.jsonl.gz')]),
+    '185d69932568baba02d7d309e8da0b41cda5cbab84337d8d367a40ae8ed56483':
+        ('bnc-five-source-contextual', [('b213446803422b2f9843c443aa0b5e54a0744e02b83e68d7de0bdac009cd0e7f',
+                                        'bnc-five-exact-original-context-floors.json.gz')]),
 }
 
 
@@ -44,7 +50,7 @@ def write_json(path, data):
     os.replace(fd.name,path)
 
 
-def run(left,right,owner,frequency,checkpoints,books=None,wiki=None):
+def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_originals=None):
     checkpoints.mkdir(parents=True,exist_ok=True)
     by_input = {base:(name,packets) for name,(base,packets) in LATE_WAVES.items()}
     require(len(by_input)==len(LATE_WAVES), 'ambiguous reviewed waves for input')
@@ -54,7 +60,9 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None):
         fcntl.flock(lock,fcntl.LOCK_EX)
         def inputs():
             return {'owner':sha(owner),'frequency':sha(frequency)} | {
-                name:sha(path) for name,path in [('books',books),('wiki',wiki)] if path}
+                name:sha(path) for name,path in [('books',books),('wiki',wiki)] if path} | (
+                    {name:sha(bnc_originals/name) for name in ('bnc-clean2.num','bnc-doc.num.xz','en_lookup.gz','edition.zip')}
+                    if bnc_originals else {})
         pins = inputs()
         start = twin_hashes(left,right)['index.sqlite']
         current = start
@@ -64,7 +72,11 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None):
         while current in by_input:
             name,packets=by_input[current]
             lexical = current in FREQUENCY_WAVES
-            if lexical and not (books and wiki):
+            bnc=name=='bnc-five-source-contextual'
+            if bnc and not bnc_originals:
+                blocked={'wave':name,'reason':'exact BNC original files required'}
+                break
+            if lexical and not bnc and not (books and wiki):
                 blocked={'wave':name,'reason':'exact original Lexique and Lexik paths required'}
                 break
             (source_sha, source_name),=packets
@@ -86,10 +98,14 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None):
                         args=['bash',str(ROOT/'replay_stage643_after_frequency.sh'),
                               str(left if label=='first' else right),str(owner),str(frequency),
                               str(wrapper/label),name]
-                        if lexical:
+                        if bnc:
+                            args=['bash',str(ROOT/'replay_stage643_exact_bnc_floor_increment.sh'),
+                                  str(left if label=='first' else right),str(owner),str(frequency),
+                                  str(bnc_originals),str(source),source_sha,str(wrapper/label)]
+                        elif lexical:
                             args=['bash',str(ROOT/'replay_stage643_exact_fr_frequency_increment.sh'),
                                   str(left if label=='first' else right),str(owner),str(frequency),
-                                  str(books),str(wiki),'full',str(source),source_sha,current,str(wrapper/label)]
+                                  str(books),str(wiki),'combined' if name=='fr-eight-source-lexical' else 'full',str(source),source_sha,current,str(wrapper/label)]
                         with (checkpoints/(name+'-'+label+'.log')).open('wb') as log:
                             subprocess.run(args,check=True,stdout=log,stderr=subprocess.STDOUT)
                     with ThreadPoolExecutor(max_workers=2) as workers:
@@ -117,6 +133,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('left','right','owner','frequency','checkpoints'):
         p.add_argument('--'+name,required=True,type=lambda s:Path(s).resolve())
-    for name in ('books','wiki'):
+    for name in ('books','wiki','bnc-originals'):
         p.add_argument('--'+name,type=lambda s:Path(s).resolve())
     print(json.dumps(run(**vars(p.parse_args())),sort_keys=True))

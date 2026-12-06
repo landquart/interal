@@ -1,0 +1,142 @@
+{
+  "evidence_packet_sha256": "b213446803422b2f9843c443aa0b5e54a0744e02b83e68d7de0bdac009cd0e7f",
+  "frequency_intervals_changed": [
+    {
+      "after_F": [
+        0.29715860625419077,
+        88.40728868164341
+      ],
+      "before_F": [
+        0.0,
+        88.40728868164341
+      ],
+      "lexeme": "et11:lexeme:1000",
+      "new_typed_profile": true,
+      "source_IPM": [
+        0.052194,
+        216.271801
+      ],
+      "word": "event"
+    },
+    {
+      "after_F": [
+        0.29715860625419077,
+        71.79708316815218
+      ],
+      "before_F": [
+        0.0,
+        71.79708316815218
+      ],
+      "lexeme": "et11:lexeme:11761",
+      "new_typed_profile": true,
+      "source_IPM": [
+        0.052194,
+        132.928136
+      ],
+      "word": "obtain"
+    },
+    {
+      "after_F": [
+        0.1801008168664257,
+        64.5144956037635
+      ],
+      "before_F": [
+        0.0,
+        64.5144956037635
+      ],
+      "lexeme": "et11:lexeme:8813",
+      "new_typed_profile": true,
+      "source_IPM": [
+        0.031316,
+        67.153031
+      ],
+      "word": "pension"
+    },
+    {
+      "after_F": [
+        0.06064890830923647,
+        49.153988232301074
+      ],
+      "before_F": [
+        0.0,
+        49.153988232301074
+      ],
+      "lexeme": "et11:lexeme:10531",
+      "new_typed_profile": true,
+      "source_IPM": [
+        0.010438,
+        45.742979
+      ],
+      "word": "subsequent"
+    },
+    {
+      "after_F": [
+        0.6893123763014052,
+        87.64606169454542
+      ],
+      "before_F": [
+        0.0,
+        87.64606169454542
+      ],
+      "lexeme": "et11:lexeme:9144",
+      "new_typed_profile": true,
+      "source_IPM": [
+        0.125266,
+        177.919518
+      ],
+      "word": "suppose"
+    }
+  ],
+  "immutables_checked": [
+    "meta",
+    "membership",
+    "model",
+    "lexical_identity",
+    "residual",
+    "owner_model_resolution",
+    "intake_identity",
+    "archive_group",
+    "restored_binding_provenance",
+    "ipm_source",
+    "ipm_spelling",
+    "ipm_scope",
+    "ipm_replay_meta"
+  ],
+  "lexemes": 5,
+  "lexical_ids": [
+    "et11:lexeme:1000",
+    "et11:lexeme:10531",
+    "et11:lexeme:11761",
+    "et11:lexeme:8813",
+    "et11:lexeme:9144"
+  ],
+  "new_contextual_lower_bounds": 5,
+  "new_source_points": 0,
+  "output_sha256": {
+    "index.sqlite": "c827c7efcccaeca749ecbe950286d675c8be111c59a6ae295c046a9b53d4a8a5",
+    "plan/plan.json": "28eab20055b0de0653ec7e98d06e175ed3d0c622f9c17643dcc0d3b3eeea8d32",
+    "plan/work.jsonl.gz": "cbb0921bd63c4f67dfb6813b17c0091748bc7a6a96ccef46bb1488810fbc1889",
+    "rank/heritage-rank-scenarios.json": "c4423fb2e66fd2b59437d300ffdbfff3474f2a1d96854cef2ccec23190741468",
+    "rank/model-audit.jsonl.gz": "f29fec6ed6804c6bee7b108e9218bf94b0bd6fde9b25433f85c8e02aa61db816",
+    "rank/pending-ranking-impact.jsonl.gz": "6acbd0e05330f828111cf1095aff548e1e6c4c7c4a965a81e4749fcd2c0e41bc",
+    "rank/receipt.json": "c482cef4c2ad836c53a1d7268ea1ca8b2a78c7aa283dd05c9b3f67fd74d21b1c",
+    "receipt.json": "84b5cf064e804a52cea2d00e9626599a30bbda03060b51776d8daf421fdf8ec1",
+    "remaining.jsonl.gz": "24f03a2f793a64cd5290fa2e8ac872dad2fb54198be4c38349aa9383c9022fd8"
+  },
+  "rank_after": {
+    "admitted_finite_winners": 1008,
+    "captured_finite_winners": 176,
+    "globally_certified": 0,
+    "open_comparisons": 508
+  },
+  "rank_before": {
+    "admitted_finite_winners": 1003,
+    "captured_finite_winners": 176,
+    "globally_certified": 0,
+    "open_comparisons": 508
+  },
+  "same_independent_outputs": true,
+  "schema": "stage643-verified-exact-frequency-increment/1",
+  "stage_completed": false,
+  "verified_sense_frequencies": 0
+}

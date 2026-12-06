@@ -11,7 +11,7 @@ PACK=Path(__file__).parent/'closeout-replay-20261206'
 class ExactFrequencyIncrement(unittest.TestCase):
     def test_exact_french_points_and_admitted_winners(self):
         from replay_stage643_reviewed_late_cycle import FREQUENCY_WAVES
-        (baseline, (_, ((digest,name),))), = FREQUENCY_WAVES.items()
+        (baseline, (_, ((digest,name),))), = [row for row in FREQUENCY_WAVES.items() if row[1][0]=='fr-four-source-lexical']
         raw=(PACK/name).read_bytes()
         self.assertEqual(hashlib.sha256(raw).hexdigest(),digest)
         rows=list(map(json.loads,gzip.decompress(raw).splitlines()))
@@ -34,3 +34,20 @@ class ExactFrequencyIncrement(unittest.TestCase):
         self.assertEqual(r['checkpoint_sha256'],f['output_sha256']['index.sqlite'])
         self.assertEqual(r['replayed_from_cache'],['sensorial','fondeo','fr-four-source-lexical'])
         self.assertFalse(r['second_run_new_builds'] or r['stage_completed'])
+
+    def test_fr_subtotal_and_bnc_contextual_updates_remain_distinct(self):
+        a=json.loads((PACK/'exact-fr-eight-frequency-dual-replay.json').read_text())
+        b=json.loads((PACK/'exact-bnc-five-contextual-dual-replay.json').read_text())
+        self.assertEqual(a['new_source_points'],8)
+        self.assertNotIn('new_contextual_lower_bounds',a)
+        self.assertEqual(b['new_source_points'],0)
+        self.assertEqual(b['new_contextual_lower_bounds'],5)
+        self.assertEqual(a['output_sha256']['remaining.jsonl.gz'],b['output_sha256']['remaining.jsonl.gz'])
+        self.assertEqual(a['rank_after']['admitted_finite_winners'],1003)
+        self.assertEqual(b['rank_after']['admitted_finite_winners'],1008)
+        self.assertEqual(b['verified_sense_frequencies'],0)
+        raw=gzip.decompress((PACK/'bnc-five-exact-original-context-floors.json.gz').read_bytes())
+        packet=json.loads(raw)
+        self.assertEqual(sum(r['strict_lower_bound_typed_count'] for r in packet['rows']),26)
+        self.assertEqual(len({x[0] for r in packet['rows'] for x in r['frozen_xml_offsets']}),13)
+        self.assertEqual(packet['pins']['edition.zip'],'5e803cc76ac2cf89260688ec93f60c6a0389ea08a5aea427057acad0c30901f5')

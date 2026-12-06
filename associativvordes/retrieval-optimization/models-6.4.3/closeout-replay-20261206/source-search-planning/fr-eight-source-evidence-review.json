@@ -1,0 +1,413 @@
+{
+  "full": {
+    "approved_source_values": [
+      [
+        "transaction",
+        "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+        [
+          13.609,
+          13.609
+        ]
+      ],
+      [
+        "transaction",
+        "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+        [
+          1.28,
+          1.28
+        ]
+      ],
+      [
+        "altération",
+        "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+        [
+          6.602,
+          6.602
+        ]
+      ],
+      [
+        "altération",
+        "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+        [
+          1.49,
+          1.49
+        ]
+      ]
+    ],
+    "delta_sha256": "3fcee57d499be03bb57574dbfe9cab86c68d41feff9754ad074b4c15c909108c",
+    "path": "fr-four-two-full-lexical-source-points.jsonl.gz",
+    "points": 4
+  },
+  "index_sha256": "0f5e978693e3d4e02264b0645f70f0a5dc5f17c77ac60b57d9d994a68405c742",
+  "subtotals": {
+    "approved_source_values": [
+      [
+        "statique",
+        "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+        [
+          5.617,
+          5.617
+        ]
+      ],
+      [
+        "statique",
+        "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+        [
+          1.42,
+          1.42
+        ]
+      ],
+      [
+        "contemporain",
+        "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+        [
+          73.677,
+          73.677
+        ]
+      ],
+      [
+        "contemporain",
+        "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+        [
+          6.62,
+          6.62
+        ]
+      ]
+    ],
+    "delta_sha256": "8c1884e1cdb13a633e1325c1ed9ef49bdfa048329dd43c4e3954d6a53d7c7a43",
+    "path": "fr-four-two-pos-subtotals.jsonl.gz",
+    "points": 4
+  },
+  "withheld": [
+    {
+      "blocked_source_points": [
+        {
+          "raw_rows": [
+            [
+              121327,
+              null,
+              "ADJ",
+              "26.96"
+            ],
+            [
+              121328,
+              null,
+              "NOM",
+              "8.31"
+            ]
+          ],
+          "source": "fr/lexique383.livres.lemma.cleaned_ipm6.json"
+        },
+        {
+          "raw_rows": [
+            [
+              705572,
+              "solitaire#ADJ",
+              "ADJ",
+              "7.739"
+            ],
+            [
+              705573,
+              "solitaire#NOUN",
+              "NOUN",
+              "4.656"
+            ]
+          ],
+          "source": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json"
+        }
+      ],
+      "dictionary_heads": [
+        {
+          "edition": "fr",
+          "etymology": [
+            "Du latin solitarius."
+          ],
+          "exact_slots": [
+            {
+              "form_of": [],
+              "gloss": [
+                "Qui est seul ; qui vit dans la solitude."
+              ],
+              "slot": 0
+            },
+            {
+              "form_of": [],
+              "gloss": [
+                "Qui est seul ; qui vit dans la solitude.",
+                "Qui qualifie celui qui vit reclus dans l’abbaye de Port-Royal."
+              ],
+              "slot": 1
+            },
+            {
+              "form_of": [],
+              "gloss": [
+                "Qualifie un lieu désert, un lieu éloigné du commerce du monde."
+              ],
+              "slot": 2
+            },
+            {
+              "form_of": [],
+              "gloss": [
+                "Relatif à Saint-Jean-aux-Bois, commune française située dans le département de l’Oise, dont l'ancien nom était La Solitude."
+              ],
+              "slot": 3
+            }
+          ],
+          "line": 311373,
+          "pos": "adj",
+          "raw_line_sha256": "749e88e4d99a932df00a48cfd7e6a5e3379bc4103a56c537aeaeca1cc29c203c",
+          "source_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+          "word": "solitaire"
+        },
+        {
+          "edition": "fr",
+          "etymology": [
+            "Du latin solitarius."
+          ],
+          "exact_slots": [
+            {
+              "form_of": [],
+              "gloss": [
+                "Anachorète ou moine qui vit dans la solitude."
+              ],
+              "slot": 0
+            },
+            {
+              "form_of": [],
+              "gloss": [
+                "Tout homme qui vit dans la solitude, qui vit très retiré."
+              ],
+              "slot": 1
+            },
+            {
+              "form_of": [],
+              "gloss": [
+                "Vieux sanglier sorti de la compagnie."
+              ],
+              "slot": 2
+            },
+            {
+              "form_of": [],
+              "gloss": [
+                "Diamant monté seul, sans entourage."
+              ],
+              "slot": 3
+            },
+            {
+              "form_of": [],
+              "gloss": [
+                "Sorte de patience (jeu de cartes se jouant seul)."
+              ],
+              "slot": 4
+            }
+          ],
+          "line": 311374,
+          "pos": "noun",
+          "raw_line_sha256": "0d0ec923e00a48d543741075fa7624b53a328586f8779ff2b54be6aabdc7514f",
+          "source_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+          "word": "solitaire"
+        },
+        {
+          "edition": "fr",
+          "etymology": [
+            "Du latin solitarius."
+          ],
+          "exact_slots": [
+            {
+              "form_of": [],
+              "gloss": [
+                "Espèce de papillon de jour de la famille des piéridés (Pieridae), du centre et nord de l’Europe et d’Amérique du Nord, de couleur jaune pâle, bordé d’une frange rouge, avec un point noir ou blanc au centre de l’aile antérieure, de nom scientifique Colias palaeno’."
+              ],
+              "slot": 0
+            },
+            {
+              "form_of": [],
+              "gloss": [
+                "Dronte."
+              ],
+              "slot": 1
+            },
+            {
+              "form_of": [],
+              "gloss": [
+                "Oiseau du genre Myadestes."
+              ],
+              "slot": 2
+            }
+          ],
+          "line": 311375,
+          "pos": "noun",
+          "raw_line_sha256": "06cd62df721e1a0693d0083775c7ac73997ee23f8671066f89d72b276981ee00",
+          "source_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+          "word": "solitaire"
+        }
+      ],
+      "lexeme": "et11:lexeme:10784",
+      "reason": "Adjective corpus stratum can still include its independent toponymic demonym from Saint-Jean-aux-Bois formerly La Solitude. Withhold absent explicit contextual discrimination.",
+      "scope": "et11:membership:10784",
+      "sense": "et11:sense:10784",
+      "structural_exact_identity": {
+        "canonical_id": null,
+        "id": "et11:lexeme:10784",
+        "identity_status": "provisional_source_record",
+        "language": "fr",
+        "lemma_candidate": "solitaire",
+        "lemma_id": null,
+        "locator": {
+          "file": "registry_ipm_updated.tsv",
+          "row": 6733,
+          "source_id": "src:docx",
+          "source_record_id": "10784"
+        },
+        "lookup_forms": [
+          "solitaire"
+        ],
+        "original_spelling": "solitaire",
+        "pos": "adj",
+        "source_record_id": "10784"
+      },
+      "word": "solitaire"
+    },
+    {
+      "blocked_source_points": [
+        {
+          "raw_rows": [
+            [
+              130176,
+              null,
+              "ADJ",
+              "0.41"
+            ],
+            [
+              130177,
+              null,
+              "NOM",
+              "6.82"
+            ]
+          ],
+          "source": "fr/lexique383.livres.lemma.cleaned_ipm6.json"
+        },
+        {
+          "raw_rows": [
+            [
+              723621,
+              "tracteur#ADJ",
+              "ADJ",
+              "0.140"
+            ],
+            [
+              723622,
+              "tracteur#NOUN",
+              "NOUN",
+              "7.074"
+            ]
+          ],
+          "source": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json"
+        }
+      ],
+      "dictionary_heads": [
+        {
+          "edition": "fr",
+          "etymology": [
+            "(Nom commun 1) Dérivé savant du latin tractum, supin de trahere (« tirer ») → voir tract, tracter et -eur."
+          ],
+          "exact_slots": [
+            {
+              "form_of": [],
+              "gloss": [
+                "Qui tracte ; qui tire."
+              ],
+              "slot": 0
+            }
+          ],
+          "line": 313838,
+          "pos": "adj",
+          "raw_line_sha256": "6b45af9f6d02eca414fd6943d898bb4f126927a5fdbc13ed5d03d9fe26b45092",
+          "source_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+          "word": "tracteur"
+        },
+        {
+          "edition": "fr",
+          "etymology": [
+            "(Nom commun 2)Dérivé de tracter, avec le suffixe -eur."
+          ],
+          "exact_slots": [
+            {
+              "form_of": [],
+              "gloss": [
+                "Qui distribue des tracts."
+              ],
+              "slot": 0
+            }
+          ],
+          "line": 313839,
+          "pos": "adj",
+          "raw_line_sha256": "dcdd184981800c1ccc58c5bd1499da29d146703e1811dc967d809d9183a312c9",
+          "source_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+          "word": "tracteur"
+        },
+        {
+          "edition": "fr",
+          "etymology": [],
+          "exact_slots": [
+            {
+              "form_of": [],
+              "gloss": [
+                "Machine qui sert à tirer ; véhicule qui sert à remorquer."
+              ],
+              "slot": 0
+            }
+          ],
+          "line": 313840,
+          "pos": "noun",
+          "raw_line_sha256": "14785446add23d60b9976754d7475ea8afed39d4e5f60987803e90c51871b708",
+          "source_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+          "word": "tracteur"
+        },
+        {
+          "edition": "fr",
+          "etymology": [],
+          "exact_slots": [
+            {
+              "form_of": [],
+              "gloss": [
+                "Celui qui distribue des tracts."
+              ],
+              "slot": 0
+            }
+          ],
+          "line": 313841,
+          "pos": "noun",
+          "raw_line_sha256": "6388c0cbcb50fbfa934f719e31d547b6f09f2b0bb6c6acc76f501806eb3484c8",
+          "source_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+          "word": "tracteur"
+        }
+      ],
+      "lexeme": "et11:lexeme:12167",
+      "reason": "Independent same-POS noun distributing leaflets exists in the native source, separate from the tractor machine. Corpus POS cannot distinguish.",
+      "scope": "et11:membership:12167",
+      "sense": "et11:sense:12167",
+      "structural_exact_identity": {
+        "canonical_id": null,
+        "id": "et11:lexeme:12167",
+        "identity_status": "provisional_source_record",
+        "language": "fr",
+        "lemma_candidate": "tracteur",
+        "lemma_id": null,
+        "locator": {
+          "file": "registry_ipm_updated.tsv",
+          "row": 7761,
+          "source_id": "src:docx",
+          "source_record_id": "12167"
+        },
+        "lookup_forms": [
+          "tracteur"
+        ],
+        "original_spelling": "tracteur",
+        "pos": "noun",
+        "source_record_id": "12167"
+      },
+      "word": "tracteur"
+    }
+  ]
+}

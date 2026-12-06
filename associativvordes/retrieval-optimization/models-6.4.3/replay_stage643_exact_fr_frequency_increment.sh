@@ -23,6 +23,19 @@ case "$mode" in
   subtotal)
     python "$pack/apply_verified_fr_pos_subtotals.py" --index "$base/index.sqlite" --books "$books" --wiki "$wiki" --packet "$packet" --delta-sha "$delta" --out "$stamp/index.sqlite"
     ;;
+  combined)
+    current="$(sha256sum -- "$packet")"
+    test "${current%% *}" = "$delta"
+    python -c 'from pathlib import Path; import sys; from verify_stage643_exact_frequency_increment import split_full_and_subtotal; split_full_and_subtotal(*map(Path,sys.argv[1:]))' "$packet" "$stamp"
+    full="$stamp/full.jsonl.gz"; subtotal="$stamp/subtotal.jsonl.gz"
+    hf="$(sha256sum -- "$full")"; hs="$(sha256sum -- "$subtotal")"
+    python -c 'from pathlib import Path; import sys; from verify_stage643_exact_frequency_increment import locked_originals; locked_originals(*map(Path,sys.argv[1:]))' "$books" "$wiki" "$full"
+    python "$pack/stage643_fr_lexical_ipm.py" apply --index "$base/index.sqlite" --delta "$full" --delta-sha "${hf%% *}" --out "$stamp/full.sqlite"
+    python "$pack/apply_verified_fr_pos_subtotals.py" --index "$stamp/full.sqlite" --books "$books" --wiki "$wiki" --packet "$subtotal" --delta-sha "${hs%% *}" --out "$stamp/index.sqlite"
+    python -c 'from pathlib import Path; import sys; from verify_stage643_exact_frequency_increment import join_receipts; join_receipts(*map(Path,sys.argv[1:]))' "$stamp/full.json" "$stamp/index.json" "$packet" "$stamp/combined.json"
+    mv -- "$stamp/combined.json" "$stamp/index.json"
+    rm -- "$stamp/full.sqlite" "$stamp/full.json" "$full" "$subtotal"
+    ;;
   *)
     exit 2
     ;;
