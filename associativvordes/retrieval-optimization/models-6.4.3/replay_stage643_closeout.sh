@@ -82,8 +82,11 @@ python "$pack/apply_itwac_linked_profiles.py" --index "$stamp/with-it-bene.sqlit
 rm -f -- "$stamp/with-it-bene.sqlite"
 python "$pack/apply_itwac_ipm.py" --index "$stamp/with-it-shared.sqlite" --delta "$pack/it-four-extra-exact-points.jsonl.gz" --delta-sha 368e2727220675570933275d3d1c53cfc709d3060259d3657ad13127e0021f47 --out "$stamp/with-it-four-extra.sqlite"
 rm -f -- "$stamp/with-it-shared.sqlite"
-python "$pack/apply_itwac_strict_lower.py" --index "$stamp/with-it-four-extra.sqlite" --delta "$pack/it-dic-strict-contextual-floor-packet.jsonl.gz" --delta-sha 2b3e28e4883fc7950fcb2a05e4a728fd9e2462964a5faf26321d7b02c7242695 --control "$pack/it-dic-strict-contextual-controls.json" --control-sha a4ef7dbd837fe30ff41897bc02a283d62e2ba8cb9969f1271d3cd10184d9bdb3 --extra-control "$pack/it-dic-strict-extra-lower-controls.json" --out "$stamp/index.sqlite"
+python "$pack/apply_itwac_strict_lower.py" --index "$stamp/with-it-four-extra.sqlite" --delta "$pack/it-dic-strict-contextual-floor-packet.jsonl.gz" --delta-sha 2b3e28e4883fc7950fcb2a05e4a728fd9e2462964a5faf26321d7b02c7242695 --control "$pack/it-dic-strict-contextual-controls.json" --control-sha a4ef7dbd837fe30ff41897bc02a283d62e2ba8cb9969f1271d3cd10184d9bdb3 --extra-control "$pack/it-dic-strict-extra-lower-controls.json" --out "$stamp/with-it-strict-lower.sqlite"
 rm -f -- "$stamp/with-it-four-extra.sqlite"
+python "$pack/stage643_fr_lexical_ipm.py" apply --index "$stamp/with-it-strict-lower.sqlite" --delta "$pack/fr-fourteen-fused-exact-points.jsonl.gz" --delta-sha f2f7fef0dc9abf51b6f2f4a59996bca14e293cfe5bac5e99e4004ef031c63c4f --out "$stamp/index.sqlite"
+rm -f -- "$stamp/with-it-strict-lower.sqlite"
+
 
 
 

@@ -209,6 +209,21 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
                 self.assertEqual(len(x['original_raw_case_loci']),1)
                 self.assertEqual(x['both_case_accounting_controls'][1]['actual'],0)
                 self.assertFalse(x['sense_IPM_certified'])
+        if 'fr-fourteen-fused-exact-points.jsonl.gz' in runner:
+            step=json.loads((CONTAINER/'fr-fourteen-fused-applied-receipt.json').read_text())
+            self.assertEqual(step['input_index_sha256'],last)
+            last=step['output_sha256']
+            raw=(CONTAINER/'fr-fourteen-fused-exact-points.jsonl.gz').read_bytes()
+            self.assertEqual(step['delta_sha256'],hashlib.sha256(raw).hexdigest())
+            self.assertEqual(step['counts'],{'lexemes':14,'new_lexical_source_points':28,'newly_typed_lexemes':14})
+            records=list(map(json.loads,gzip.decompress(raw).splitlines()))
+            self.assertEqual(len({(q['word'],q['source']) for q in records}),28)
+            self.assertEqual({q['word'] for q in records},{'exporter','confluence','nutritif','inoculer','pédestre','revers',
+                'enquête','assimiler','raffinement','archaïque','sanatorium','consonne','dissection','subséquent'})
+            both=[z for f in ('fr-six-more-exact-points.jsonl.gz','fr-eight-more-exact-points.jsonl.gz')
+                  for z in map(json.loads,gzip.decompress((CONTAINER/f).read_bytes()).splitlines())]
+            self.assertEqual(records,sorted(both,key=lambda a:(a['lexeme'],a['source'])))
+            self.assertTrue(all(not q['sense_IPM_certified'] and q['IPM'][0]==q['IPM'][1] for q in records))
         self.assertEqual(final['inputs']['index'],last)
         census=json.loads((CONTAINER/'integration-census-receipt.json').read_text())
         self.assertEqual(census['index_sha256'],last)
