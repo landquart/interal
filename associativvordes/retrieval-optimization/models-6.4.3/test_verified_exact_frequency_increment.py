@@ -298,6 +298,32 @@ class ExactFrequencyIncrement(unittest.TestCase):
         self.assertTrue(all(x['upper_F'] < x['lower_F'] for x in rank['strictly_bounded_observed_outside_rows']))
         self.assertEqual(rank['global_certified'], [0, 0])
 
+    def test_ponerla_exact_idiom_pins_derivative_rank_only(self):
+        from replay_stage643_reviewed_late_cycle import PON_ROLE_ANCHOR, PON_ROLE_GATE
+        gate = (PACK / 'exact-inherited-role-methodology-review-v6.json.gz').read_bytes()
+        self.assertEqual(hashlib.sha256(gate).hexdigest(), PON_ROLE_GATE)
+        before = json.loads(gzip.decompress((PACK / 'exact-inherited-role-methodology-review-v5.json.gz').read_bytes()))
+        current = json.loads(gzip.decompress(gate))
+        old_records = {r['scope']: r for r in before['exact_scope_reviews']}
+        records = {r['scope']: r for r in current['exact_scope_reviews']}
+        self.assertTrue(all(records[k] == v for k, v in old_records.items()))
+        scope, = set(records) - set(old_records)
+        proof = (PACK / 'es-ponerla-exact-clitic-role-evidence.json.gz').read_bytes()
+        reason = json.loads(gzip.decompress(proof))['case']
+        case = records[scope]
+        self.assertEqual({k:v for k,v in case.items() if k != 'authority'}, reason)
+        self.assertEqual(reason['word'], 'ponerla')
+        self.assertTrue(reason['preserve_membership'])
+        self.assertFalse(reason['direct_A_bypass_asserted'])
+        receipt = json.loads((PACK / 'exact-es-ponerla-role-dual-replay.json').read_text())
+        self.assertEqual(receipt['evidence_packet_sha256'], hashlib.sha256(proof).hexdigest())
+        self.assertEqual(receipt['replay_sha256']['index.sqlite'], PON_ROLE_ANCHOR)
+        self.assertEqual(receipt['exact_scope_excluded_from_derivative_competition'], scope)
+        self.assertTrue(receipt['immutable_catalogue_queue_source_receipt'])
+        self.assertEqual(receipt['metrics']['open_comparisons'], [442, 430])
+        self.assertEqual(receipt['metrics']['admitted_finite_winners'], [1179, 1182])
+        self.assertEqual(receipt['metrics']['globally_certified'], [0, 0])
+
     def test_exact_french_points_and_admitted_winners(self):
         from replay_stage643_reviewed_late_cycle import FREQUENCY_WAVES
         (baseline, (_, ((digest,name),))), = [row for row in FREQUENCY_WAVES.items() if row[1][0]=='fr-four-source-lexical']

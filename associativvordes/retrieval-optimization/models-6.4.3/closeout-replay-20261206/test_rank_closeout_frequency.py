@@ -123,6 +123,13 @@ class RankProofs(unittest.TestCase):
         if exact_negarse in gated:
             self.assertEqual(expected,44)
             expected+=1
+        exact_ponerla='s642:membership:81f1915935c20566412a67eae62e6451066b53dfa87d0be2ff1e0361b99fafff'
+        if doc['inputs']['inherited_role_gate']=='62dc689dff275b9de27a20098af9d549160bd96dc72a80ee52ea6883e5fe2f36':
+            self.assertIn(exact_ponerla,gated)
+            self.assertEqual(expected,45)
+            expected+=1
+        else:
+            self.assertNotIn(exact_ponerla,gated)
         self.assertEqual(len(gated),expected)
         if expected>=43:
             self.assertEqual({x.split(':')[-1][:8] for x in gated if x.split(':')[-1][:8] in

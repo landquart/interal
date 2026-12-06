@@ -129,6 +129,7 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
             '9a939127d958a4c0b9ac04c3c73d37d7e4b970cd063f0e9b350fd7af9b264f54': (3, 43),
             '82c4139dbe9752867517072faa557da1191aff83aba5a275e057b61c7019974f': (4, 44),
             '8637ed10d1c0afef5756e0d5c94c626fd80cbebe178c74a7c39882cc00eac665': (5, 45),
+            'fb411b16388803dd31ca1dfcb0313e7de7bda35653944e1c330bb461f877f892': (6, 46),
         }
         if pin not in locked_inventory:
             raise ValueError('inherited role review digest mismatch')
@@ -145,9 +146,12 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
             ('sales','et11:family:sal','lexical_reading_on_grammatical_plural_no_lexical_first_formative',
              'same_noun_grammatical_plural','es-owner-don-and-plural-base-role.jsonl.gz'),
         }
-        if generation==5:
+        if generation in (5, 6):
             grammatical.add(('negarse','et11:family:neg','lexical_reading_with_grammatical_reflexive_no_lexical_first_formative',
                              'exact_historical_pronominal_alternation','es-four-final-base-role.jsonl.gz'))
+        if generation==6:
+            grammatical.add(('ponerla','et11:family:pon','idiomatic_enclitic_grammatical_object_no_lexical_first_formative',
+                             'exact_idiomatic_preverbal_clitic_alternation','es-rene-clitic-participle-base-role.jsonl.gz'))
         diagnostic_cache = {}
         for q in gd['exact_scope_reviews']:
             scope=q['scope']; family=q['family']; lang=q['language']
@@ -158,7 +162,7 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
             rank_role=q['pinned_role']
             if rank_role != 'inherited_base_no_lexical_first_formative':
                 f=q['evidence_packet']
-                if (generation not in (3,4,5) or lang!='es' or
+                if (generation not in (3,4,5,6) or lang!='es' or
                     (q['word'],family,rank_role,q['reason'],f) not in grammatical):
                     raise ValueError('unsupported grammatical ranked role '+scope)
                 if db.execute('select 1 from owner_model_resolution where scope=?',(scope,)).fetchone():
@@ -203,6 +207,15 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
                     or hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()).hexdigest()!=q['exact_identity_payload_sha256']
                     or not q['literature']):
                     raise ValueError('exact Spanish pronominal alternation evidence drift '+scope)
+            if q.get('reason')=='exact_idiomatic_preverbal_clitic_alternation':
+                disc=Path(__file__).with_name('es-ponerla-exact-clitic-role-evidence.json.gz')
+                stable=hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+                evidence=json.loads(gzip.decompress(disc.read_bytes()))['case']
+                if (q['scope']!='s642:membership:81f1915935c20566412a67eae62e6451066b53dfa87d0be2ff1e0361b99fafff'
+                    or digest(disc)!='a84e78b8982b7fb326ec6460a80d3f1681707fac89b8e76a2042c0cd24de35cd'
+                    or stable!=q['exact_identity_payload_sha256']
+                    or evidence!={k:v for k,v in q.items() if k!='authority'}):
+                    raise ValueError('exact Spanish idiomatic clitic evidence drift '+scope)
             if q.get('proof_packet'):
                 proof_path=Path(__file__).with_name(q['proof_packet'])
                 if (q['scope']!='s642:membership:d7accf21b1ace684b995eaa90f6cddb21c0247241c5877cc2f36ee3abf951203'

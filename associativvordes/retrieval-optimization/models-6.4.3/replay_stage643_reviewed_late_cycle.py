@@ -259,6 +259,49 @@ def resume_rank_only_es_negarse(left,right,owner,frequency,checkpoints):
     return final/'first',final/'second','built'
 
 
+PON_ROLE_ANCHOR = '094c4de1fc8051760528951dbd95028ab560e8db03f0766d886be341003b0416'
+PON_ROLE_GATE = '62dc689dff275b9de27a20098af9d549160bd96dc72a80ee52ea6883e5fe2f36'
+
+
+def resume_rank_only_es_ponerla(left,right,owner,frequency,checkpoints):
+    expected=read(PACK/'exact-es-ponerla-role-dual-replay.json')
+    require(expected['role_gate_sha256']==PON_ROLE_GATE
+            and expected['replay_sha256']['index.sqlite']==PON_ROLE_ANCHOR,
+            'exact PON clitic rank receipt anchor drift')
+    baseline=twin_hashes(left,right)
+
+    def verify(a,b):
+        got=twin_hashes(a,b)
+        require(all(got[k]==baseline[k] for k in ('index.sqlite','receipt.json','remaining.jsonl.gz')),
+                'Spanish exact idiom changed the catalogue or a source receipt')
+        require(got==expected['replay_sha256'],'Spanish exact idiom rank outputs differ')
+    p=read(left/'rank/receipt.json')['inputs']
+    require(p.get('outside_grammatical_alias')==FR_OUTSIDE_ALIAS_PIN
+            and p.get('late_outside_source_ceiling')==FR_OUTSIDE_BOOK_PIN
+            and p.get('inherited_role_gate') in (ES_NEGARSE_ROLE_GATE,PON_ROLE_GATE),
+            'Spanish exact idiom phase lost an earlier reviewed rank input')
+    if p.get('inherited_role_gate')==PON_ROLE_GATE:
+        verify(left,right)
+        return left,right,'input_already_reviewed'
+    require(baseline['rank/receipt.json']==expected['input_rank_receipt_sha256'],'exact PON rank input drift')
+    final=checkpoints/('es-ponerla-role-rank-only-'+PON_ROLE_GATE[:16])
+    if final.exists():
+        verify(final/'first',final/'second')
+        return final/'first',final/'second','reused'
+    with tempfile.TemporaryDirectory(prefix='.stage643-late-es-ponerla-',dir=checkpoints) as tmp:
+        wrapper=Path(tmp)/'twin';wrapper.mkdir()
+        def play(label):
+            args=['bash',str(ROOT/'replay_stage643_exact_es_ponerla_role.sh'),
+                  str(left if label=='first' else right),str(owner),str(frequency),str(wrapper/label)]
+            with (checkpoints/('es-ponerla-rank-only-'+label+'.log')).open('wb') as log:
+                subprocess.run(args,check=True,stdout=log,stderr=subprocess.STDOUT)
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            list(workers.map(play,('first','second')))
+        verify(wrapper/'first',wrapper/'second')
+        wrapper.rename(final)
+    return final/'first',final/'second','built'
+
+
 FR_OUTSIDE_BOOK_PIN = 'bc0a6422b5300a87ccc08f361c39fabee4b07cbd2afb3d84559c9a8fe4caf218'
 
 
@@ -324,7 +367,10 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
         built,reused = [],[]
         rank_only_waves = {}
         blocked = None
-        while current in by_input or current in (IT_DON_ROLE_ANCHOR,FR_OUTSIDE_ALIAS_ANCHOR):
+        while current in by_input or current in (IT_DON_ROLE_ANCHOR,FR_OUTSIDE_ALIAS_ANCHOR,PON_ROLE_ANCHOR):
+            if current==PON_ROLE_ANCHOR:
+                left,right,state=resume_rank_only_es_ponerla(left,right,owner,frequency,checkpoints)
+                rank_only_waves['es-ponerla-role']=state
             if current==IT_DON_ROLE_ANCHOR:
                 left,right,state=resume_rank_only_role(left,right,owner,frequency,checkpoints)
                 rank_only_waves['it-don-role']=state

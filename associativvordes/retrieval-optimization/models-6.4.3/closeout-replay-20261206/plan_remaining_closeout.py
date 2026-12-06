@@ -81,7 +81,8 @@ def main(a):
         review=json.loads(gzip.decompress(rank_gate.read_bytes()))
         reviewed_grammatical_scopes={'stage643-inherited-role-methodology-review/3':4,
                                      'stage643-inherited-role-methodology-review/4':5,
-                                     'stage643-inherited-role-methodology-review/5':6}.get(review['schema'],0)
+                                     'stage643-inherited-role-methodology-review/5':6,
+                                     'stage643-inherited-role-methodology-review/6':7}.get(review['schema'],0)
         d,=[x for x in review['exact_scope_reviews']
             if x.get('authority')=='previous_admitted_archive_scope']
         i=d['scope']; x=prior[i]
