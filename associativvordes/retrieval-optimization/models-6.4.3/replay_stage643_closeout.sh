@@ -37,18 +37,29 @@ python "$root/apply_stage643_verified_increment.py" --index "$stamp/base/index.s
  --batch 839d4bfbc8d195076536c10fb9069ad5963c510377bcd0a43008667eb6af5842 "$pack/prefix-restored-delta.jsonl.gz" \
  --batch 2ae300904285b9a315fdb1aebde322bc2535aabdfeadb511e47254fac5e89f1e "$pack/prefix-english-restored-delta.jsonl.gz" \
  --batch 69031ed4298ee00b578dab7f517a06c4d57fa196b9ec0c5f202cc94cc1e90cf9 "$pack/trah-restored-delta.jsonl.gz" \
- --batch e217922f3a17a1f615fc038e4bce7156d30219a67e767a0fb061a9ead6797bdd "$pack/fr-pan-carn-delta.jsonl.gz"
+ --batch e217922f3a17a1f615fc038e4bce7156d30219a67e767a0fb061a9ead6797bdd "$pack/fr-pan-carn-delta.jsonl.gz" \
+ --batch 137156638a8cc14d7d01be0b6312d09eb8e0529fb12680434ea29f9a2f14ef53 "$pack/manu-restored-delta.jsonl.gz" \
+ --batch 56dc534efdc89e49a402e01b42bc74ebc16d575725aae2084329c6ead08dfda7 "$pack/son-sign-restored-delta.jsonl.gz" \
+ --batch 854447b9c94a7f3cb5ceda3b8effac3aa91db01a69c19130f06e6d7663549139 "$pack/fr-reg-regul-delta.jsonl.gz" \
+ --batch 028bb52f07d4be641077e350aee5672718ff10eb2238a9309864dfdda11fc1b9 "$pack/pon-pend-fac-restored-delta.jsonl.gz"
+rm -f -- "$stamp/base/index.sqlite"
 python "$pack/prepare_rank_closeout_queue.py" --index "$stamp/applied/index.sqlite" --frequency "$freq" --out "$stamp/remaining.jsonl.gz"
 python "$pack/bind_hered_lexique.py" --index "$stamp/applied/index.sqlite" --base "$owner" --raw "$lexique" --wiki "$lexik" --out "$stamp/with-hered.sqlite"
+rm -f -- "$stamp/applied/index.sqlite"
 cat "$pack"/fr-ipm-exact.jsonl.gz.part-* > "$stamp/fr-ipm-exact.jsonl.gz"
 python "$pack/stage643_fr_lexical_ipm.py" apply --index "$stamp/with-hered.sqlite" --delta "$stamp/fr-ipm-exact.jsonl.gz" --delta-sha b9e97a735912503a4edb4e184108a635f1d85fc63150dff91d3535d91ea65684 --out "$stamp/with-fr.sqlite"
+rm -f -- "$stamp/with-hered.sqlite"
 cat "$pack"/es-ipm-exact.jsonl.gz.part-* > "$stamp/es-ipm-exact.jsonl.gz"
 python "$pack/apply_es_corpus_ipm.py" --index "$stamp/with-fr.sqlite" --delta "$stamp/es-ipm-exact.jsonl.gz" --delta-sha 4d88e1037bccd9d0e88dfeca6fd3b5f46cab91ddd980beecd794e5a29eb3fcb4 --out "$stamp/with-es.sqlite"
+rm -f -- "$stamp/with-fr.sqlite"
 python "$pack/apply_itwac_ipm.py" --index "$stamp/with-es.sqlite" --delta "$pack/stage643-itwac-exact.jsonl.gz" --delta-sha 96d2517e3210afc4b8fa55b37a87fa50e4065a7d8158c7ca69564b120f4253da --out "$stamp/with-it.sqlite"
+rm -f -- "$stamp/with-es.sqlite"
 cat "$pack"/ru-ipm-exact.jsonl.gz.part-* > "$stamp/ru-ipm-exact.jsonl.gz"
 python "$pack/apply_sharoff_ru_ipm.py" --index "$stamp/with-it.sqlite" --delta "$stamp/ru-ipm-exact.jsonl.gz" --delta-sha a65a4d04f22d0d8714495514806d3c2e79251546bffb0cfe257396a0e4a3a8df --out "$stamp/index.sqlite"
+rm -f -- "$stamp/with-it.sqlite"
 python "$pack/rank_closeout_frequency.py" --index "$stamp/index.sqlite" --queue "$stamp/remaining.jsonl.gz" --frequency "$freq" \
  --outside "$root/cross-source-model-frontier-ranking.jsonl.gz" --heritage-delta "$root/owner-model-review.jsonl.gz" \
  --protected-aliases "$pack/protected-aliases-1.json" --ordinary-aliases "$pack/exact-owner-archive-aliases.jsonl.gz" --model-aliases "$pack/reviewed-latin-model-aliases-1.json" --out "$stamp/rank"
+python "$pack/plan_remaining_closeout.py" --index "$stamp/index.sqlite" --owner "$owner" --queue "$stamp/remaining.jsonl.gz" --rank "$stamp/rank" --out "$stamp/plan"
 mv -T -- "$stamp" "$final"
 trap - EXIT

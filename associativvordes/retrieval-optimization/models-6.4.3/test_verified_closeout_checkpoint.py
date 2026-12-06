@@ -25,7 +25,9 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
                 self.assertFalse(any(x[k] for k in ('protected','membership_changed','frequency_transferred')))
                 by_scope[x['scope']]=x
         self.assertEqual(sorted(hashes),r['applied_packets'])
-        self.assertEqual(sorted(by_scope),r['new_scope_ids'])
+        index=(CONTAINER/'applied-scope-ids.txt.gz').read_bytes()
+        self.assertEqual(hashlib.sha256(index).hexdigest(),r['new_scope_id_gzip_sha256'])
+        self.assertEqual(sorted(by_scope),gzip.decompress(index).decode().splitlines())
         self.assertEqual(len(by_scope),r['new_bindings'])
     def test_baseline_packets_are_valid(self):
         items=list(LOCK)[2:]

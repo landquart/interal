@@ -1,0 +1,86 @@
+"""Plan the next proof campaigns using a locked checkpoint without modifying it."""
+import argparse, collections, gzip, hashlib, json, sqlite3
+from pathlib import Path
+
+def read(path):
+    return sqlite3.connect(path.resolve().as_uri()+'?mode=ro&immutable=1',uri=True)
+def digest(path):
+    with path.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
+def jsonrows(p):
+    with gzip.open(p,'rt') as f:
+        yield from map(json.loads,f)
+def canon(r):
+    return json.dumps(r,sort_keys=True,ensure_ascii=False,separators=(',',':'),allow_nan=False)
+def loci(x):
+    for z in (x or {}).get('source_loci',[]):
+        if isinstance(z,list) and len(z)>=5:
+            yield z[:5]
+        elif isinstance(z,dict) and z.get('raw_sha256') and z.get('url') and 'slot' in z:
+            yield [z.get('kind','article'),z['url'],z.get('line',0),z['raw_sha256'],z['slot']]
+def main(a):
+    receipt=json.loads((a.rank/'receipt.json').read_text())
+    for k,p in [('index',a.index),('queue',a.queue)]:
+        if digest(p)!=receipt['inputs'][k]:raise ValueError('input lock mismatch: '+k)
+    for k in ('model-audit.jsonl.gz','pending-ranking-impact.jsonl.gz'):
+        if digest(a.rank/k)!=receipt['output_sha256'][k]:raise ValueError('ranking payload lock mismatch: '+k)
+    impact={r['scope']:r for r in jsonrows(a.rank/'pending-ranking-impact.jsonl.gz')}
+    by_model={r['model']:r for r in jsonrows(a.rank/'model-audit.jsonl.gz')}
+    with read(a.index) as db,read(a.owner) as owner:
+        prior={i:json.loads(p) for i,p in owner.execute('select id,payload from archival_diagnostic')}
+        intake={i:json.loads(p) for i,p in db.execute('select id,payload from intake_identity')}
+        special={i:(s,json.loads(p)) for i,s,p in db.execute('select scope,status,payload from owner_model_resolution')}
+        bound={i:m for i,m in db.execute('select membership_id,model_id from binding')}
+        lexical={i:(lo,hi,json.loads(p)) for i,lo,hi,p in db.execute('select id,F_lower,F_upper,payload from ipm_lexeme')}
+    work=[];campaigns=collections.defaultdict(list);counts=collections.Counter();sources=collections.defaultdict(list)
+    for r in jsonrows(a.queue):
+        i=r['id'];f=r['family'];l=r['language'];lex=r['lexeme'];x=(intake.get(i) or prior.get(i)) if r['authority']=='fixed_642_intake' else (prior.get(i) or intake.get(i));rating=impact.get(i)
+        if i in bound:raise ValueError('stale residual scope '+i)
+        if x and (x.get('family_id') or x.get('family'),x['language'],x['word'],x['lexeme_id'])!=(f,l,r['word'],lex):
+            raise ValueError('residual identity mismatch '+i)
+        historical_loci=list(loci(x))
+        for z in historical_loci:sources[(z[0],z[1],z[2],z[3])].append(i)
+        if r['protected'] or i in special: blocker='protected_model_review'
+        elif not x: blocker='scope_identity_missing'
+        elif historical_loci: blocker='first_formation_at_exact_source_locus'
+        else: blocker='first_formation_archive_article_bridge'
+        possible=[] if not rating else [m for m in r['competitive_models'] if m in by_model]
+        state=('alias_or_special' if rating is None else 'may_change_finite_winner' if rating['open'] else
+               'no_comparable_existing_model' if rating['no_comparison'] else 'dominated_within_compared_finite_models')
+        if lex in lexical and not lexical[lex][2].get('conflicts'):
+            lo,hi,payload=lexical[lex]
+        else:
+            lo,hi,payload=0,100,{}
+        frequencies={'F_lexeme':[lo,hi],'scope_ceiling':r['F_upper'],
+                     'IPM_source_points':sum(v[0]==v[1] for v in payload.get('IPM',{}).values()),
+                     'IPM_source_uncertain':sum(v[0]!=v[1] for v in payload.get('IPM',{}).values())}
+        z=dict(scope=i,word=r['word'],family=f,language=l,authority=r['authority'],
+               lexical_identity=lex,sense=x.get('sense_id') if x else None,blocker=blocker,protected=r['protected'],
+               exact_article_loci=historical_loci,existing_model_ids=possible,existing_model_list_complete=False,
+               membership_admitted_to_experiment=True,finite_comparison=state,finite_comparison_counts=rating,
+               possible_top_five_effect='not_excluded_globally',frequencies=frequencies,retained_for_full_index=True)
+        counts[blocker]+=1;work.append(z)
+        if blocker not in ('protected_model_review','scope_identity_missing'):campaigns[l,f].append(z)
+    result=[]
+    for (l,f),rr in campaigns.items():
+        ll={(z[0],z[1],z[2],z[3]) for x in rr for z in x['exact_article_loci']}
+        reused=sum(1 for k in ll if len(set(sources[k]))>1)
+        opened=sum((x['finite_comparison_counts'] or {}).get('open',0) for x in rr)
+        keyed=sum(bool(x['exact_article_loci']) for x in rr)
+        # One exact request per shared source article, or one route discovery per archived head.
+        cost=max(1,len(ll)+len(rr)-keyed)
+        result.append(dict(language=l,family=f,unresolved=len(rr),known_article_cases=keyed,
+                           shared_loci=reused,open_comparisons=opened,request_cost_estimate=cost,
+                           priority=round((len(rr)+0.4*keyed+0.12*opened+0.6*reused)/cost,5)))
+    result.sort(key=lambda t:(-t['priority'],-t['unresolved'],t['language'],t['family']))
+    a.out.mkdir(parents=True,exist_ok=False)
+    (a.out/'work.jsonl.gz').write_bytes(gzip.compress((''.join(canon(x)+'\n' for x in sorted(work,key=lambda z:z['scope']))).encode(),mtime=0))
+    plan={'queue_rows':len(work),'counts':dict(counts),'campaigns':result,'work_sha256':digest(a.out/'work.jsonl.gz'),
+          'shared_article_requests':[list(k)+[sorted(set(v))] for k,v in sorted(sources.items()) if len(set(v))>1],
+          'index_sha256':receipt['inputs']['index'],'stage_complete':False,'admission_changes':0}
+    (a.out/'plan.json').write_text(json.dumps(plan,sort_keys=True,ensure_ascii=False,indent=2)+'\n')
+    print(canon({'counts':dict(counts),'queue_rows':len(work),'campaigns':result[:12]}))
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    for n in ('index','owner','queue','rank','out'):
+        p.add_argument('--'+n,required=True,type=Path)
+    main(p.parse_args())
