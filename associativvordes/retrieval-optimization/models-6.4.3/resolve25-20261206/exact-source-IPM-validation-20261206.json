@@ -1,0 +1,48 @@
+{
+  "schema": "stage643-IPM-recheck-validation/1",
+  "previous_checkpoint": "94f5abbe6ac4c7b615b87c945bd510903ec5ec9f",
+  "validated_commit": "bed90b43e72abf17350bae0d5e241d3a68d2b577",
+  "review_sha256": "d6fbdcfa4455f955a1c78db177449282480693bf88b8efccf0eec81f14854d86",
+  "counts": {
+    "review_spellings": 83,
+    "additional_comparators": 4,
+    "configured_sources": 23,
+    "source_word_lookups": 367,
+    "listed_exact_IPM": 290,
+    "missing_source_rows": 77,
+    "all_sources_exact_spellings": 53,
+    "spellings_with_no_exact_IPM": 9
+  },
+  "assertions_passed": 2443,
+  "scope_rows_in_prior_review": 86,
+  "all_83_review_spellings_covered": true,
+  "source_files": [
+    {
+      "name": "fr-en",
+      "git_blob_sha": "ed582c22b5e66619b8f3f883631d2cf357863dbf"
+    },
+    {
+      "name": "de-es",
+      "git_blob_sha": "d0e43330362756264b7171f820ed60c3060c1ead"
+    },
+    {
+      "name": "it-ru",
+      "git_blob_sha": "6726f3ba0013b6abb1ca67d85b27d5e259c4e6f5"
+    }
+  ],
+  "source_lock_sha_coverage": 23,
+  "frequency_scope": "exact spelling only; separate casefold candidates; absent entries remain null",
+  "remaining_model_conflicts": [
+    "fr:solvant",
+    "en:cedural",
+    "fr:héritage"
+  ],
+  "cumulative_working_outcomes": 55,
+  "denominator": 58,
+  "sqlite_updated": false,
+  "latest_sqlite_sha256_required": "eef0125e48374dd6bcfe14ff7915daf394d1faf4966cb59fbbc5b6d5e1a2181e",
+  "global_representative_recalculation_completed": false,
+  "owner_decisions_changed": 0,
+  "production_changed": false,
+  "stage_completed": false
+}
