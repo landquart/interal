@@ -100,7 +100,7 @@ rm -f -- "$stamp/with-sharoff-remaining.sqlite"
 cat "$pack"/fr-mass-strict-and-display.jsonl.gz.part-* > "$stamp/fr-mass-strict-and-display.jsonl.gz"
 python "$pack/stage643_fr_lexical_ipm.py" apply --index "$stamp/with-de-v2-eighteen.sqlite" --delta "$stamp/fr-mass-strict-and-display.jsonl.gz" --delta-sha 8f366425c39b8cb6432b5b166f4feba0c9fe64f666a1f7dd7efbe6096da120ca --out "$stamp/with-fr-mass.sqlite"
 rm -f -- "$stamp/with-de-v2-eighteen.sqlite"
-python "$pack/apply_stage643_frequency_batch_ledger.py" "$pack" "$pack/frequency-batch-ledger-20261206.json" "$stamp"
+python "$pack/apply_stage643_frequency_batch_ledger.py" "$pack" "$pack/frequency-batch-ledger-20261206.json" "$stamp" "$lexique" "$lexik"
 
 
 

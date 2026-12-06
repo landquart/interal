@@ -473,6 +473,29 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
             self.assertTrue(all(not v['sense_IPM_certified'] and not v['lexical_IPM_point_certified'] for v in x))
             plan=(CONTAINER/'source-search-planning/itwac-minimum-context-action-plan-191.json.gz').read_bytes()
             self.assertEqual({v['rank_plan_sha256'] for v in x},{hashlib.sha256(plan).hexdigest()})
+        if 'fr-191-fifteen-exact-points.jsonl.gz' in runner:
+            step=json.loads((CONTAINER/'fr-191-fifteen-exact-points-applied-receipt.json').read_text())
+            self.assertEqual(step['input_index_sha256'],last)
+            last=step['output_sha256']
+            raw=(CONTAINER/'fr-191-fifteen-exact-points.jsonl.gz').read_bytes()
+            audit=json.loads((CONTAINER/'fr-191-fifteen-exact-points-validation.json').read_text())
+            self.assertEqual(hashlib.sha256(raw).hexdigest(),step['delta_sha256'])
+            self.assertEqual(step['delta_sha256'],audit['sha256'])
+            self.assertEqual(step['counts']['new_lexical_source_points'],15)
+            self.assertEqual(step['counts']['lexemes'],12)
+            self.assertEqual(sum(step[k] for k in ('membership_changes','model_binding_changes','protected_changes')),0)
+        if 'fr-n52-pos-subtotals-all-191.jsonl.gz' in runner:
+            step=json.loads((CONTAINER/'fr-n52-pos-subtotals-applied-receipt.json').read_text())
+            self.assertEqual(step['input_index_sha256'],last)
+            last=step['output_sha256']
+            raw=(CONTAINER/'fr-n52-pos-subtotals-all-191.jsonl.gz').read_bytes()
+            self.assertEqual(hashlib.sha256(raw).hexdigest(),step['delta_sha256'])
+            self.assertEqual(step['counts'],{'new_lexical_source_points':7,'lexemes':6,'already_applied':0})
+            self.assertEqual(sum(step[k] for k in ('membership_changes','model_binding_changes','protected_changes')),0)
+            x=list(map(json.loads,gzip.decompress(raw).splitlines()))
+            plain=list(map(json.loads,gzip.decompress((CONTAINER/'fr-191-fifteen-exact-points.jsonl.gz').read_bytes()).splitlines()))
+            self.assertEqual(len({(v['source'],v['lexeme']) for v in x+plain}),22)
+            self.assertTrue(all(not v['sense_IPM_certified'] for v in x))
         if 'frequency-batch-ledger-20261206.json' in runner:
             ledger=json.loads((CONTAINER/'frequency-batch-ledger-applied-receipt.json').read_text())
             manifest=(CONTAINER/'frequency-batch-ledger-20261206.json').read_bytes()

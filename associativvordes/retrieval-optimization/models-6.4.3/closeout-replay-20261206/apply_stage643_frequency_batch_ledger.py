@@ -15,7 +15,7 @@ COMMANDS = {
     'apply_replay175_contextual_floors.py': (), 'apply_replay182_contextual_floors.py': (),
     'apply_replay183_contextual_floors.py': (), 'apply_replay189_contextual_floors.py': (),
     'apply_bnc_round_before_lookup_five.py': (), 'apply_bnc_exact_sole_literal_two.py': (),
-    'apply_sharoff_ru_ipm.py': (), 'apply_replay191_contextual_floors.py': (),
+    'apply_sharoff_ru_ipm.py': (), 'apply_replay191_contextual_floors.py': (), 'apply_verified_fr_pos_subtotals.py': (),
 }
 HEX=re.compile(r'[a-f0-9]{64}')
 NAME=re.compile(r'[0-9a-z_-]+(?:\.[0-9a-z_-]+)*')
@@ -62,7 +62,7 @@ def require_zero_changes(receipt):
         if not values or any(type(x) is not int or x!=0 for x in values):
             raise ValueError('nonzero or missing immutable frequency counter '+k)
 
-def apply(pack: Path, manifest: Path, stamp: Path):
+def apply(pack: Path, manifest: Path, stamp: Path, books: Path, wiki: Path):
     plan,_=inputs(pack,manifest)
     current=stamp/plan['starting_snapshot']; before=digest(current); start=before
     steps=[]
@@ -81,8 +81,13 @@ def apply(pack: Path, manifest: Path, stamp: Path):
                         with part.open('rb') as src:shutil.copyfileobj(src,out)
             if digest(delta)!=b['delta_sha256']:
                 raise ValueError('unapproved packet bytes '+b['delta'])
-            subprocess.run([sys.executable,str(pack/b['applier']),*COMMANDS[b['applier']],
-                            '--index',str(current),'--delta',str(delta),'--delta-sha',b['delta_sha256'],'--out',str(target)],check=True)
+            tail=['--index',str(current),'--delta-sha',b['delta_sha256'],'--out',str(target)]
+            if b['applier']=='apply_verified_fr_pos_subtotals.py':
+                # The adapter verifies the hashes and literal POS lines of these two
+                # already approved original sources, which are also locked by the outer replay.
+                tail+=['--packet',str(delta),'--books',str(books),'--wiki',str(wiki)]
+            else:tail+=['--delta',str(delta)]
+            subprocess.run([sys.executable,str(pack/b['applier']),*COMMANDS[b['applier']],*tail],check=True)
         receipt=json.loads(target.with_suffix('.json').read_text())
         previous=receipt.get('input_index_sha256',receipt.get('input_sha256'))
         after=receipt['output_sha256']
@@ -106,5 +111,5 @@ def apply(pack: Path, manifest: Path, stamp: Path):
     print(canon({'verified_frequency_batch_ledger':len(steps),'final_sqlite_sha256':before}))
 
 if __name__=='__main__':
-    pack,manifest,stamp=map(Path,sys.argv[1:])
-    apply(pack.resolve(),manifest.resolve(),stamp.resolve())
+    pack,manifest,stamp,books,wiki=map(lambda s:Path(s).resolve(),sys.argv[1:])
+    apply(pack,manifest,stamp,books,wiki)

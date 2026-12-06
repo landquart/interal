@@ -82,6 +82,20 @@
       "delta": "itwac-replay191-math-contextual-floors.jsonl.gz",
       "delta_sha256": "2651fc6e8c44db089e6e92aeccee7c91f8ff3a6431de151bdfd07f45240e02e5",
       "kind": "split",
+      "output": "with-itwac-16.sqlite"
+    },
+    {
+      "applier": "stage643_fr_lexical_ipm.py",
+      "delta": "fr-191-fifteen-exact-points.jsonl.gz",
+      "delta_sha256": "25a4e00f5d3ab7e493b952b4e4eb12acb2fb9bde99d915fef0b2f253da729f4e",
+      "kind": "single",
+      "output": "with-fr-15.sqlite"
+    },
+    {
+      "applier": "apply_verified_fr_pos_subtotals.py",
+      "delta": "fr-n52-pos-subtotals-all-191.jsonl.gz",
+      "delta_sha256": "013f806ea53c47b1733486a7f17c5a1b1ae622a3be2290bf41c0548492e4c8db",
+      "kind": "single",
       "output": "index.sqlite"
     }
   ],
