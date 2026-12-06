@@ -19,6 +19,9 @@ LATE_WAVES = {
     'empanizado': ('5af022c98bd8646fdba3f9a103b6d8d9ee62a91b0767cf79bbdc229ad6f5bad3',
                    [('9246465dcf20c14caa48002d4d3370a13037fe5f985ab213758fb2e28bdfbdb4',
                      'es-pan-empanizado-exact-202.jsonl.gz')]),
+    'judiciaire': ('75294b3cd86da27f24efd566285a9a3475c1c3d42b6c9521e20e777ff4642cf6',
+                   [('7b07242b85432501b14fd75c5bb72cd48ccf0c8249ecc6abd02263a3e52b5617',
+                     'fr-judiciaire-exact-5685.jsonl.gz')]),
 }
 
 
@@ -32,9 +35,9 @@ def apply(index, owner, queue, out, wave='reglaje'):
             require(sha(path) == digest, 'unreviewed late proof packet')
             for item in rows(path):
                 data = frozen.execute('select payload from intake_identity where id=?', (item['scope'],)).fetchone()
-                require(data is not None, 'late arbitrary scope not in frozen intake')
-                exact = json.loads(data[0])
-                require(payload_sha(exact) == item['exact_identity_payload_sha256'], 'late intake digest mismatch')
+                exact = json.loads(data[0]) if data is not None else None
+                if exact is not None:
+                    require(payload_sha(exact) == item['exact_identity_payload_sha256'], 'late intake digest mismatch')
                 require(not any(authority.execute(sql, params).fetchone() for sql, params in (
                     ('select 1 from owner_decision o join owner_entry e on o.entry_id=e.id where o.status=? and e.language=? and e.word=?',
                      ('excluded', item['language'], item['word'])),
@@ -50,8 +53,11 @@ def apply(index, owner, queue, out, wave='reglaje'):
                     require(locus == archive['locator'] and item['proof']['archive_gloss'] == archive['gloss']
                             and (archive['lexeme_id'], archive['sense_id'], archive['family_id'])
                             == (item['lexeme'], item['sense'], item['family']), 'frozen archive locus mismatch')
+                    if exact is None:
+                        require(payload_sha(archive) == item['exact_identity_payload_sha256'],
+                                'late archive identity digest mismatch')
                 else:
-                    require(locus in exact['source_loci'], 'frozen sense locus mismatch')
+                    require(exact is not None and locus in exact['source_loci'], 'frozen sense locus mismatch')
             batch.append((digest, path))
     require(not out.exists(), 'cannot overwrite existing output')
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:

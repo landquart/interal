@@ -6,6 +6,30 @@ from model_frequency_proof_gate import select
 
 CONTAINER=Path(__file__).parent/'closeout-replay-20261206'
 class VerifiedCloseoutCheckpoint(unittest.TestCase):
+    def test_judiciaire_exact_latin_root_and_heteronym_hold_are_not_conflated(self):
+        from replay_stage643_after_frequency import LATE_WAVES
+        baseline, ((digest, packet),)=LATE_WAVES['judiciaire']
+        bread=json.loads((CONTAINER/'es-pan-empanizado-increment-receipt.json').read_text())
+        self.assertEqual(baseline,bread['replay_sha256']['index.sqlite'])
+        receipt=json.loads((CONTAINER/'fr-judiciaire-increment-receipt.json').read_text())
+        path=CONTAINER/packet
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),digest)
+        target,=map(json.loads,gzip.decompress(path.read_bytes()).splitlines())
+        self.assertEqual(target['scope'],'et11:membership:5685')
+        self.assertEqual(target['documented_model'],'stage643:model:judic:fr:latin-pivot:iudicium')
+        self.assertEqual(target['documented_first_component'],'-ium:denominal_act_or_office_noun')
+        self.assertEqual(receipt['exact_scopes'],[target['scope']])
+        self.assertEqual(receipt['new_models'],1)
+        self.assertTrue(receipt['outputs_match_independently'])
+        self.assertFalse(any(target[k] for k in ('protected','membership_changed','frequency_transferred')))
+        hold=json.loads(gzip.decompress((CONTAINER/'source-search-planning/es-heteronym-5350-conditional.json.gz').read_bytes()))
+        self.assertEqual(hold['identity']['id'],'et11:membership:5350')
+        self.assertEqual(hold['replay_inputs']['index'],baseline)
+        self.assertEqual(len(hold['hypotheses']),2)
+        for label,model in hold['hypotheses'].items():
+            self.assertNotIn(model,hold['scenarios']['held'])
+            self.assertIsNone(hold['scenarios'][label][model]['admitted_finite_winner'])
+
     def test_empanizado_reuses_exact_approved_culinary_parent(self):
         from replay_stage643_after_frequency import LATE_WAVES
         baseline, ((digest, packet),) = LATE_WAVES['empanizado']

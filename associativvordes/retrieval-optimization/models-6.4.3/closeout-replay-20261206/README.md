@@ -105,3 +105,6 @@ The reviewed post-frequency increment is reproduced with `bash ../replay_stage64
 
 
 For the next exact increment use `bash ../replay_stage643_after_frequency.sh VERIFIED_REGLAJE_REPLAY OWNER_INDEX FREQUENCY_SQLITE NEW_OUT empanizado` on each independent replay. The archived culinary adjective *empanizado* reuses the already proven first component of *empanizar*, not an unrelated same-spelling noun or a new model. Its own unchanged frequency is read from the frozen source rows. `../verify_stage643_post_frequency_delta.py` compares the independent results and protected/frequency tables.
+
+
+The next locked invocation uses `bash ../replay_stage643_after_frequency.sh VERIFIED_EMPANIZADO_REPLAY OWNER_INDEX FREQUENCY_SQLITE NEW_OUT judiciaire`. It admits the already-approved exact French legal reading to the Latin *iudicium* model after resolving the documented competing first formations. [Buchi and Chauveau's original preprint](https://perso.atilf.fr/ebuchi/wp-content/uploads/sites/7/2015/10/Buchi-Chauveau-2015.pdf#page=4) independently analyzes the exact Latin denominal base. The Spanish *heterónimo* dossier is a separate read-only hold: its exact meaning is attested, but its two historical route scenarios remain provisional, with no row applied.
