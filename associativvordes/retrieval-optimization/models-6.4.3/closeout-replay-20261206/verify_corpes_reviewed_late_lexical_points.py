@@ -15,7 +15,7 @@ LEDGER='91166ccb68bafe84e21d080d0d0e408781c69fb773f2ef389ca09299dc401ecc'
 def run(index, ledger, native, global_es, packet, owner=None):
     bodies=list(rows(packet))
     from verify_exact_pending_es_lexical_scope import PACKET_PIN,verify_pending
-    expected_points = {PACKET_PIN:1,'c25074577ace8e9c18cecaa8173a22a91eb743caa3e1061186ac855a922f2fcd':1,'347baa38a50732f19ded21c796115afb70312df69e72f2e695af4276377d51b5':9,'7bad5e6612145114b68c17ebf82abb16d4d13ecb842a595830e60eb9cfafb031':11,'6c4357e29e6ef4f9ace83fca65208ecfc05ae50706f6510bb01a702269830233':25,'9b2af80661055b5ff5765714a1090df00b1124346d37216dafcf42c7a9b31238':40}.get(sha(packet),8)
+    expected_points = {PACKET_PIN:1,'c25074577ace8e9c18cecaa8173a22a91eb743caa3e1061186ac855a922f2fcd':1,'347baa38a50732f19ded21c796115afb70312df69e72f2e695af4276377d51b5':9,'7bad5e6612145114b68c17ebf82abb16d4d13ecb842a595830e60eb9cfafb031':11,'6c4357e29e6ef4f9ace83fca65208ecfc05ae50706f6510bb01a702269830233':25,'9b2af80661055b5ff5765714a1090df00b1124346d37216dafcf42c7a9b31238':40,'1de9549c4ab96912da142cfe39a13e98c11efb601021f434051dbcd69460bfac':40}.get(sha(packet),8)
     require(len(bodies)==len({r['lexeme'] for r in bodies})==expected_points,'unexpected exact identities')
     archive=gzip.decompress(ledger.read_bytes())
     require(hashlib.sha256(archive).hexdigest()==LEDGER,'reviewed original POS ledger changed')

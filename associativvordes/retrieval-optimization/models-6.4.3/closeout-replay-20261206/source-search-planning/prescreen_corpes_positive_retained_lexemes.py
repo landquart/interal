@@ -42,6 +42,14 @@ def run(b,z,native=None,global_es=None):
     if receipt['inputs']['index']!=index_sha or receipt['output_sha256']['model-audit.jsonl.gz']!=sha(b/'rank/model-audit.jsonl.gz'):
         raise ValueError('rank and checkpoint proof do not match')
     ranking={x['model']:x for x in rows(b/'rank/model-audit.jsonl.gz') if x['language']=='es'}
+    rank_by_lexeme=collections.defaultdict(list)
+    for rr in ranking.values():
+        for lid in rr['documented_lexemes']:
+            rank_by_lexeme[lid].append(rr)
+    current_intervals={
+        lid:(lower,upper,bool(json.loads(data)['typed_frequency']))
+        for lid,lower,upper,data in c.execute("select id,F_lower,F_upper,payload from ipm_lexeme where language='es'")
+    }
     bs=collections.defaultdict(list); mi=collections.defaultdict(list); words=collections.defaultdict(list)
     for t in c.execute('SELECT m.id,m.sense_id,m.family,b.model_id,b.F_lower,b.F_upper,m.lexeme_id FROM membership m JOIN binding b ON m.id=b.membership_id WHERE m.language="es"'):
         bs[t[-1]].append(t[:-1]); mi[t[3]].append((t[-1],t[4],t[5]))
@@ -64,8 +72,30 @@ def run(b,z,native=None,global_es=None):
         if F is None or v['conflicts']:states['freq conflict']+=1;continue
         if F[0]<=l+1e-10 and F[1]>=h-1e-10:states['no interval improvement']+=1;continue
         ra=ranking.get(model,{}); comp=mi[model]; exclmax=max((k[2] for k in comp if k[0]!=i),default=0)
-        out.append(dict(word=w,id=i,scope=scope,sense=sense,family=fam,model=model,old=[l,h],F=F,typed=v['typed_frequency'],ipm=ipm,raw_pos=x['grammatical_code'],loci=x['exact_POS_loci'],competitors=len(comp),rank_open=len(ra.get('representative_open_scopes',[])),prior_open=ra.get('prior_open'),new_strict_inside_model=F[0]>exclmax>=l,old_winner=ra.get('admitted_finite_winner'),old_period=ra.get('finite_F'),source_lock=src[SOURCE]['sha256']))
-    out.sort(key=lambda x:(x['new_strict_inside_model'], x['old_winner'] is None, x['F'][0]-x['old'][0], x['old'][1]-x['F'][1],x['id']),reverse=True)
+        # Counterfactual triage only: evaluate strict comparisons if this
+        # exact lexical point were later approved. Do not treat it as data.
+        strict_inc=collections.Counter()
+        for rr in rank_by_lexeme[i]:
+            from model_frequency_proof_gate import select
+            model_id=rr['model']; old_floor=rr['finite_F'][0]
+            floor=max(old_floor,F[0])
+            strict_inc['archive']+=sum(not proven and hi<floor for _,hi,proven in rr['residual'])
+            strict_inc['named_outside']+=sum(hi<floor for _,hi in rr['outside_open'])
+            strict_inc['other_recorded']+=sum(hi<floor for _,_,hi in rr['prior_open'])
+            evidence=[]
+            for lid in rr['documented_lexemes']:
+                current=current_intervals.get(lid,(0,100,False))
+                lo,hi,typed=(*F,True) if lid==i else current
+                evidence.append(dict(scope=lid,lexeme=lid,model=model_id,F=(lo,hi),confirmed_membership=True,
+                    first_component_proven=True,exact_lexeme_frequency=typed,excluded=False))
+            winner=select(model_id,evidence,True)['representative_lexeme']
+            if winner and not rr['admitted_finite_winner'] and all(hi<floor for _,hi,_ in rr['residual']):
+                strict_inc['admitted_leaders']+=1
+        out.append(dict(strict_counterfactual=dict(strict_inc),word=w,id=i,scope=scope,sense=sense,family=fam,model=model,old=[l,h],F=F,typed=v['typed_frequency'],ipm=ipm,raw_pos=x['grammatical_code'],loci=x['exact_POS_loci'],competitors=len(comp),rank_open=len(ra.get('representative_open_scopes',[])),prior_open=ra.get('prior_open'),new_strict_inside_model=F[0]>exclmax>=l,old_winner=ra.get('admitted_finite_winner'),old_period=ra.get('finite_F'),source_lock=src[SOURCE]['sha256']))
+    out.sort(key=lambda x:(x['strict_counterfactual'].get('admitted_leaders',0),
+      x['strict_counterfactual'].get('archive',0),x['strict_counterfactual'].get('named_outside',0),
+      x['strict_counterfactual'].get('other_recorded',0),x['new_strict_inside_model'],x['old_winner'] is None,
+      x['F'][0]-x['old'][0],x['old'][1]-x['F'][1],x['id']),reverse=True)
     if native and global_es:
         wanted={x['word'] for x in out}
         with concurrent.futures.ThreadPoolExecutor(2) as ex: hh=dict(ex.map(lambda t:scan(*t),[('es',native,wanted),('en',global_es,wanted)]))
