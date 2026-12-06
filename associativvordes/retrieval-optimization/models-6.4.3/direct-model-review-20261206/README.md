@@ -1,0 +1,5 @@
+# Stage 6.4.3 direct model review, 2026-12-06
+
+All 86 previously open exact scopes reviewed. Three active model bindings applied; five conditional preferred models kept separately; historical alternatives and owner restrictions retained. 94 correlated scenario outcomes. F-only representative computation, no A/P/top-five criterion. This is a research projection, not full acceptance. Unique winners are relative to the documented pool; no fabricated point frequencies or catalogue closure. Frozen membership decisions and IPM evidence unchanged. See receipt.json and row-level model-review.jsonl.gz.
+
+The companion archive includes the SQLite, exact source packets, original queue and rank inputs, replay programs and test logs. Replay requires the predecessor SQLite (a30d438c8be92559da8ca79dfee143c9cc0f3b0074d2223fb1079d52bfef53f9) and original owner SQLite (dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1). The predecessor is in Interal_643_corpus_audited_20261206.zip. Production unchanged. Five source identity discrepancies remain open; historical alternatives are conditional, not definitive binding choices.
