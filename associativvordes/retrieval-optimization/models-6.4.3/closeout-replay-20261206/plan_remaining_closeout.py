@@ -62,10 +62,13 @@ def main(a):
             base_role[i]=d
     gated=set(receipt.get('reviewed_inherited_base_non_derivative_scopes',[]))
     archive_base=set()
+    reviewed_grammatical_scopes=0
     if 'et11:membership:8369' in gated:
         rank_gate=Path(__file__).with_name('exact-inherited-role-methodology-review.json.gz')
         if digest(rank_gate)!=receipt['inputs']['inherited_role_gate']:raise ValueError('rank archive role gate changed')
-        d,=[x for x in json.loads(gzip.decompress(rank_gate.read_bytes()))['exact_scope_reviews']
+        review=json.loads(gzip.decompress(rank_gate.read_bytes()))
+        reviewed_grammatical_scopes=4 if review['schema']=='stage643-inherited-role-methodology-review/3' else 0
+        d,=[x for x in review['exact_scope_reviews']
             if x.get('authority')=='previous_admitted_archive_scope']
         i=d['scope']; x=prior[i]
         if ((i,x['word'],x['lexeme_id'],x['sense_id'],x['family_id'],x['language'],x['status'],x['source_status'])!=
@@ -75,7 +78,7 @@ def main(a):
             or i in special or i in bound or not d['preserve_membership'] or d['model_assignment'] is not None):
             raise ValueError('archival base role owner or identity changed')
         archive_base.add(i)
-    if gated and (len(gated)!=38+len(archive_base) or not gated<=set(base_role)|archive_base or set(impact)&gated):
+    if gated and (len(gated)!=38+len(archive_base)+reviewed_grammatical_scopes or not gated<=set(base_role)|archive_base or set(impact)&gated):
         raise ValueError('rank-only inherited base scope mismatch')
     work=[];campaigns=collections.defaultdict(list);counts=collections.Counter();sources=collections.defaultdict(list)
     for r in jsonrows(a.queue):

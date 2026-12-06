@@ -105,8 +105,11 @@ rm -f -- "$stamp/with-fr-mass.sqlite"
 cat "$pack"/fr-mass-curated-polysemy-and-contextualiser.jsonl.gz.part-* > "$stamp/fr-mass-curated-polysemy-and-contextualiser.jsonl.gz"
 python "$pack/stage643_fr_lexical_ipm.py" apply --index "$stamp/with-itwac-19.sqlite" --delta "$stamp/fr-mass-curated-polysemy-and-contextualiser.jsonl.gz" --delta-sha d5645a539e40b44e335874af0d58a412dbf5a95953b54a01a50d504810de0335 --out "$stamp/with-fr-curated.sqlite"
 rm -f -- "$stamp/with-itwac-19.sqlite"
-python "$pack/apply_es_corpus_ipm.py" --index "$stamp/with-fr-curated.sqlite" --delta "$pack/es-corpes-strict-delta-179.jsonl.gz" --delta-sha 634410b9386201ea4a1dde8c1a380d965a4b50494ae252cb4741d09b91684369 --out "$stamp/index.sqlite"
+python "$pack/apply_es_corpus_ipm.py" --index "$stamp/with-fr-curated.sqlite" --delta "$pack/es-corpes-strict-delta-179.jsonl.gz" --delta-sha 634410b9386201ea4a1dde8c1a380d965a4b50494ae252cb4741d09b91684369 --out "$stamp/with-es-strict.sqlite"
 rm -f -- "$stamp/with-fr-curated.sqlite"
+cat "$pack"/es-corpes-curated-combined-179.jsonl.gz.part-* > "$stamp/es-corpes-curated-combined-179.jsonl.gz"
+python "$pack/apply_es_corpus_ipm.py" --index "$stamp/with-es-strict.sqlite" --delta "$stamp/es-corpes-curated-combined-179.jsonl.gz" --delta-sha 98fe8fcec7e090abc26d3ecc6b929d11f23491bbc60e9c8280a51d700d0f99f3 --out "$stamp/index.sqlite"
+rm -f -- "$stamp/with-es-strict.sqlite"
 
 
 

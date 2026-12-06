@@ -110,22 +110,53 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
     gated_bases=set()
     if inherited_gate:
         graw=gzip.decompress(inherited_gate.read_bytes())
-        if hashlib.sha256(graw).hexdigest()!='cd8c9ad2eed9b95ebbdf2635c564d0bee542564bc0bde9f8c6106bc46cb12f38':
+        # Both published packet generations are replayable; no arbitrary role file is accepted.
+        pin = hashlib.sha256(graw).hexdigest()
+        locked_inventory = {
+            'cd8c9ad2eed9b95ebbdf2635c564d0bee542564bc0bde9f8c6106bc46cb12f38': (2, 39),
+            '9a939127d958a4c0b9ac04c3c73d37d7e4b970cd063f0e9b350fd7af9b264f54': (3, 43),
+        }
+        if pin not in locked_inventory:
             raise ValueError('inherited role review digest mismatch')
+        generation, eligible = locked_inventory[pin]
         gd=json.loads(graw)
-        if (gd['schema']!='stage643-inherited-role-methodology-review/2'
+        if (gd['schema']!=f'stage643-inherited-role-methodology-review/{generation}'
             or any(gd[k] for k in ('direct_A_bypass_count','membership_changes','model_binding_changes','global_completeness_claim'))):
             raise ValueError('inherited role gate must be read-only and scope-limited')
-        if len(gd['exact_scope_reviews'])!=40 or gd['rank_only_eligible']!=39:
+        if len(gd['exact_scope_reviews'])!=eligible+1 or gd['rank_only_eligible']!=eligible:
             raise ValueError('inherited role review inventory mismatch')
+        grammatical = {
+            ('conocido','et11:family:cogn','ordinary_grammatical_participle_no_lexical_first_formative',
+             'ordinary_participle','es-rene-clitic-participle-base-role.jsonl.gz'),
+            ('sales','et11:family:sal','lexical_reading_on_grammatical_plural_no_lexical_first_formative',
+             'same_noun_grammatical_plural','es-owner-don-and-plural-base-role.jsonl.gz'),
+        }
+        diagnostic_cache = {}
         for q in gd['exact_scope_reviews']:
             scope=q['scope']; family=q['family']; lang=q['language']
             if not q['remove_derivative_competition']:
                 if q['reason']!='hold_lexical_conversion_not_excluded':
                     raise ValueError('unrecognized inherited conversion hold')
                 continue
+            rank_role=q['pinned_role']
+            if rank_role != 'inherited_base_no_lexical_first_formative':
+                f=q['evidence_packet']
+                if (generation!=3 or lang!='es' or
+                    (q['word'],family,rank_role,q['reason'],f) not in grammatical):
+                    raise ValueError('unsupported grammatical ranked role '+scope)
+                if db.execute('select 1 from owner_model_resolution where scope=?',(scope,)).fetchone():
+                    raise ValueError('rank-only gate overlaps an owner resolution '+scope)
+                packet=Path(__file__).with_name(f)
+                if f not in diagnostic_cache:
+                    diagnostic_cache[f]=(digest(packet),{x['scope']:x for x in rows(packet)})
+                h,packet_scopes=diagnostic_cache[f]
+                original=packet_scopes[scope]
+                if (h!=q['evidence_packet_sha256'] or original['diagnostic_role']!=rank_role
+                    or not original['preserves_membership'] or original['model_assignment'] is not None
+                    or any(original[k]!=q[k] for k in ('scope','lexeme','sense','family'))
+                    or original['exact_locus']!=q['source_locus']):
+                    raise ValueError('grammatical documentary identity drift '+scope)
             if (not q['preserve_membership'] or q['direct_A_bypass_asserted']
-                or q['pinned_role']!='inherited_base_no_lexical_first_formative'
                 or scope in bound or scope in aliases or scope in gated_bases or scope not in pools[family,lang]):
                 raise ValueError('overbroad inherited role action '+scope)
             e=pools[family,lang][scope][0]
@@ -152,7 +183,7 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
                 raise ValueError('inherited role intake evidence or alternative member changed '+scope)
             gated_bases.add(scope)
             pools[family,lang].pop(scope)
-        if len(gated_bases)!=39:
+        if len(gated_bases)!=eligible:
             raise ValueError('unexpected inherited role gate size')
     scenario_cases = scenario if isinstance(scenario, (tuple,list)) else ([scenario] if scenario else [])
     treated_scope_ids = []
