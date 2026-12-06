@@ -1,10 +1,10 @@
 {
   "admission_changes": 0,
-  "campaigns": 94,
+  "campaigns": 87,
   "counts": {
     "base_role_proven_model_gate_not_changed": 38,
-    "first_formation_archive_article_bridge": 86,
-    "first_formation_at_exact_source_locus": 77,
+    "first_formation_archive_article_bridge": 84,
+    "first_formation_at_exact_source_locus": 59,
     "protected_model_review": 37
   },
   "highest_priority_campaigns": [
@@ -29,16 +29,6 @@
       "unresolved": 4
     },
     {
-      "family": "et11:family:ten",
-      "known_article_cases": 2,
-      "language": "es",
-      "open_comparisons": 14,
-      "priority": 5.08,
-      "request_cost_estimate": 1,
-      "shared_loci": 1,
-      "unresolved": 2
-    },
-    {
       "family": "et11:family:manu",
       "known_article_cases": 2,
       "language": "es",
@@ -49,44 +39,14 @@
       "unresolved": 3
     },
     {
-      "family": "et11:family:son",
-      "known_article_cases": 2,
-      "language": "es",
-      "open_comparisons": 12,
-      "priority": 4.84,
-      "request_cost_estimate": 1,
-      "shared_loci": 1,
-      "unresolved": 2
-    },
-    {
-      "family": "et11:family:san",
-      "known_article_cases": 2,
-      "language": "es",
-      "open_comparisons": 10,
-      "priority": 4.6,
-      "request_cost_estimate": 1,
-      "shared_loci": 1,
-      "unresolved": 2
-    },
-    {
       "family": "et11:family:vert",
-      "known_article_cases": 5,
+      "known_article_cases": 2,
       "language": "es",
-      "open_comparisons": 51,
-      "priority": 3.83,
-      "request_cost_estimate": 4,
-      "shared_loci": 2,
-      "unresolved": 6
-    },
-    {
-      "family": "et11:family:pac",
-      "known_article_cases": 6,
-      "language": "es",
-      "open_comparisons": 15,
-      "priority": 3.8,
-      "request_cost_estimate": 3,
-      "shared_loci": 2,
-      "unresolved": 6
+      "open_comparisons": 30,
+      "priority": 4.0,
+      "request_cost_estimate": 2,
+      "shared_loci": 1,
+      "unresolved": 3
     },
     {
       "family": "et11:family:inter",
@@ -107,11 +67,51 @@
       "request_cost_estimate": 1,
       "shared_loci": 0,
       "unresolved": 1
+    },
+    {
+      "family": "et11:family:pac",
+      "known_article_cases": 3,
+      "language": "es",
+      "open_comparisons": 10,
+      "priority": 3.0,
+      "request_cost_estimate": 2,
+      "shared_loci": 1,
+      "unresolved": 3
+    },
+    {
+      "family": "et11:family:fac",
+      "known_article_cases": 0,
+      "language": "it",
+      "open_comparisons": 16,
+      "priority": 2.92,
+      "request_cost_estimate": 1,
+      "shared_loci": 0,
+      "unresolved": 1
+    },
+    {
+      "family": "et11:family:tend",
+      "known_article_cases": 4,
+      "language": "es",
+      "open_comparisons": 37,
+      "priority": 2.91,
+      "request_cost_estimate": 4,
+      "shared_loci": 1,
+      "unresolved": 5
+    },
+    {
+      "family": "et11:family:pon",
+      "known_article_cases": 1,
+      "language": "es",
+      "open_comparisons": 12,
+      "priority": 2.84,
+      "request_cost_estimate": 1,
+      "shared_loci": 0,
+      "unresolved": 1
     }
   ],
-  "index_sha256": "ff40b11888cb134d7434c8575f766ef90e61891085190bb1db6204e0e6e0e8c3",
-  "queue_rows": 238,
-  "shared_article_requests": 21,
+  "index_sha256": "12f4e07e49a2a8f607cfd5f3a1c3b878d1586b88ca7d91d273110865858a0bfb",
+  "queue_rows": 218,
+  "shared_article_requests": 16,
   "stage_complete": false,
-  "work_sha256": "f2d786ccdcc45b1540eac9b32a813d2e793f62d2cfc313a60cab73487e3899a2"
+  "work_sha256": "87ef74896353340532eaa1dd1b382ba1eb0f6c17e39c769a4242523eb5dd8d00"
 }
