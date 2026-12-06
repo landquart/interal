@@ -1,0 +1,66 @@
+{
+  "all_source_lexemes": 14440,
+  "all_sources_processed": 23,
+  "all_three_replays_byte_identical": true,
+  "binding_changes": 0,
+  "complete_dictionary_editions": 6,
+  "computational_pass_completed": true,
+  "dictionary_source_rows": 24524804,
+  "final": {
+    "candidate_eliminations": 249,
+    "captured_prior_coverage": 186,
+    "empty": 1,
+    "multiple": 1355,
+    "strict_recorded_pool": 1699,
+    "unique": 2359
+  },
+  "frequency_counts": {
+    "equal_bounds": 9060,
+    "lexical_points_total": 9052,
+    "pairs": 56650,
+    "unknown_upper": 5824
+  },
+  "global_certified": 0,
+  "held_head_conflicts": 9,
+  "independent_audits_passed": 3,
+  "initial": {
+    "empty": 1,
+    "multiple": 1494,
+    "unique": 2220,
+    "unknown_upper": 13031
+  },
+  "input_sha256": "5e5988aff318081a713d66cc93074a02e1fe3807e18d33bd6e078711e6d1d1ae",
+  "limitations": [
+    "Unknown coverage or truncation cutoff remains unresolved for absent normalized entries.",
+    "Dictionary-supported points are lexical-head aggregates, not individual sense or token POS counts.",
+    "Positive POS upper caps preserve existing point/lower evidence and exact archived scope.",
+    "Overlapping F intervals do not establish unique winners. No global competitor-completeness certification."
+  ],
+  "membership_changes": 0,
+  "new_bounds": 7207,
+  "new_dictionary_supported_points": 1332,
+  "new_pos_caps": 128,
+  "new_unique": 139,
+  "output_sha256": "cf55bb285f91455b39998c05e5abd6a6dd1bdaf51cb3fdb6a01fe66d3991e703",
+  "owner_decisions_changed": 0,
+  "pos_proof_conflicts_or_prior_points": 103,
+  "production_changed": false,
+  "remaining_evidence_sha256": "fa0f92c84ca015ce0f6245266727ca2d5c17adaba04a6d592946023e062ca543",
+  "remaining_reasons": {
+    "at_least_one_unknown_IPM_upper": 615,
+    "finite_F_interval_overlap": 740,
+    "no_confirmed_candidate": 1
+  },
+  "schema": "stage643-normalized-frequency-closeout/1",
+  "shared_head_groups": 42,
+  "stage_completed": false,
+  "tests_passed": 10,
+  "working": {
+    "candidate_eliminations": 249,
+    "captured_prior_coverage": 186,
+    "empty": 1,
+    "multiple": 1355,
+    "strict_recorded_pool": 1699,
+    "unique": 2360
+  }
+}
