@@ -2,7 +2,7 @@
 # Apply and rerank a source-specific verified increment from the exact twin baseline.
 set -euo pipefail
 if [ "$#" -lt 4 ] || [ "$#" -gt 5 ]; then
-  echo "usage: $0 BASELINE_REPLAY OWNER_INDEX FREQUENCY_SQLITE NEW_OUT [reglaje|empanizado|judiciaire|manufactura|grada|sensorial|fondeo|refineria|es-convergence|es-memorial|fr-luminescent]" >&2
+  echo "usage: $0 BASELINE_REPLAY OWNER_INDEX FREQUENCY_SQLITE NEW_OUT [reglaje|empanizado|judiciaire|manufactura|grada|sensorial|fondeo|refineria|es-convergence|es-memorial|fr-luminescent|es-dignatario]" >&2
   exit 2
 fi
 root="$(cd "$(dirname "$0")" && pwd)"

@@ -46,6 +46,9 @@ LATE_WAVES = {
     'fr-luminescent': ('28f38343be7febba8e93d619da73264729ad1e8c765da09c6217e6c8d8b06458',
                        [('2440ac4691bb4fccbccf015a0c67e7999841b928afda3ce809c32c236fb3f199',
                          'fr-luminescent-6736-exact-recipient-adjective-convergence.jsonl.gz')]),
+    'es-dignatario': ('a8ad9f9a6ad32dbb66557187ae67063b5690fcd86f07d40fc00535efdb2c9750',
+                      [('5a665e58406f3eddf20a8ca4c175dccf70ff2cd67c6c23537a0d87b3db3c5c52',
+                        'es-dignatario-3788-original-1811-parallel-first-convergence.jsonl.gz')]),
 }
 
 

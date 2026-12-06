@@ -244,3 +244,11 @@ class ExactFrequencyIncrement(unittest.TestCase):
         self.assertNotIn('puritaine',{q['word'] for q in after['requests']})
         self.assertEqual((before['counts']['strict_conditional_edges'],after['counts']['strict_conditional_edges']),(68,67))
         self.assertFalse(r['frequency_point_mutations'] or r['catalogue_or_membership_mutations'] or r['stage_completed'])
+
+    def test_exact_early_parallel_dignatario_binds_to_existing_model(self):
+        r=json.loads((PACK/'exact-es-dignatario-dual-replay.json').read_text())
+        self.assertEqual((r['new_bindings'],r['new_models']),(1,0))
+        self.assertEqual(r['exact_scopes'],['et11:membership:3788'])
+        self.assertEqual(r['rank_before']['open_comparisons']-r['rank_after']['open_comparisons'],2)
+        self.assertEqual(r['rank_before']['admitted_finite_winners'],r['rank_after']['admitted_finite_winners'])
+        self.assertFalse(r['rank_after']['globally_certified'] or r['stage_completed'])
