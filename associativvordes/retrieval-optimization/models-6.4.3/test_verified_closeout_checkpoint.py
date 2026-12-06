@@ -195,6 +195,20 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
             values={q['word']:q for q in map(json.loads,gzip.decompress(raw).splitlines())}
             self.assertEqual(set(values),{'abitazione','cognizione','emozione','corporazione'})
             self.assertTrue(all(not q['sense_IPM_certified'] and q['IPM'][0]==q['IPM'][1] for q in values.values()))
+        if 'apply_itwac_strict_lower.py' in runner:
+            step=json.loads((CONTAINER/'it-dic-strict-contextual-applied-receipt.json').read_text())
+            self.assertEqual(step['input_index_sha256'],last)
+            last=step['output_sha256']
+            raw=(CONTAINER/'it-dic-strict-contextual-floor-packet.jsonl.gz').read_bytes()
+            ctl=(CONTAINER/'it-dic-strict-contextual-controls.json').read_bytes()
+            self.assertEqual(step['delta_sha256'],hashlib.sha256(raw).hexdigest())
+            self.assertEqual(step['control_sha256'],hashlib.sha256(ctl).hexdigest())
+            self.assertEqual(step['counts'],{'lexemes':2,'new_contextual_lower_bounds':2,'newly_typed_lexemes':2})
+            self.assertEqual(sum(step[k] for k in ('membership_changes','model_binding_changes','protected_changes','new_positive_points')),0)
+            for x in map(json.loads,gzip.decompress(raw).splitlines()):
+                self.assertEqual(len(x['original_raw_case_loci']),1)
+                self.assertEqual(x['both_case_accounting_controls'][1]['actual'],0)
+                self.assertFalse(x['sense_IPM_certified'])
         self.assertEqual(final['inputs']['index'],last)
         census=json.loads((CONTAINER/'integration-census-receipt.json').read_text())
         self.assertEqual(census['index_sha256'],last)
