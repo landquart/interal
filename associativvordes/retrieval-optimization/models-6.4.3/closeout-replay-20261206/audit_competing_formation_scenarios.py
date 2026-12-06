@@ -41,6 +41,11 @@ def run(replay: Path, freq: Path, bundle: Path) -> dict:
         extended_ceil = replay / "extended-ceilings.jsonl.gz"
         if digest(extended_ceil) != prior["inputs"]["extended_ceilings"]:
             raise ValueError("extended corpus ceiling fingerprint drift")
+    inherited = None
+    if "inherited_role_gate" in prior["inputs"]:
+        inherited = bundle / "exact-inherited-role-methodology-review.json.gz"
+        if digest(inherited) != prior["inputs"]["inherited_role_gate"]:
+            raise ValueError("reviewed inherited role fingerprint drift")
     sql = read(ix)
     base = {r["model"]: r for r in rows(replay / "rank/model-audit.jsonl.gz")}
     def aliases(name):
@@ -76,7 +81,7 @@ def run(replay: Path, freq: Path, bundle: Path) -> dict:
                                    protected_aliases=protected,
                                    ordinary_aliases=list(rows(bundle / "exact-owner-archive-aliases.jsonl.gz")),
                                    model_aliases=aliases("reviewed-latin-model-aliases-1.json"),
-                                   documentary_outside=documentation,documentary_ceilings=docceil,extended_outside=extended,extended_ceilings=extended_ceil)
+                                   documentary_outside=documentation,documentary_ceilings=docceil,extended_outside=extended,extended_ceilings=extended_ceil,inherited_gate=inherited)
                 choices[label] = summarize(rr)
         if any(m["global_certified"] for choice in choices.values() for m in choice.values()):
             raise ValueError("counterfactual cannot certify global selection")

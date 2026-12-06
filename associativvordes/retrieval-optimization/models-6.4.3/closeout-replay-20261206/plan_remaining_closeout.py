@@ -60,6 +60,9 @@ def main(a):
             if not d['preserves_membership'] or d['model_assignment'] is not None or d.get('documentary_role',d.get('diagnostic_role'))not in ('inherited_base_no_lexical_first_formative','lexical_reading_on_grammatical_plural_no_lexical_first_formative','ordinary_grammatical_participle_no_lexical_first_formative','idiomatic_enclitic_grammatical_object_no_lexical_first_formative','lexical_reading_on_substantivized_base_no_marked_formative','lexical_reading_on_grammatical_gender_no_lexical_first_formative','inherited_base_no_overt_lexical_first_formative','lexical_reading_with_grammatical_reflexive_no_lexical_first_formative','ordinary_grammatical_active_participle_no_lexical_first_formative'):
                 raise ValueError('base role overclaim '+i)
             base_role[i]=d
+    gated=set(receipt.get('reviewed_inherited_base_non_derivative_scopes',[]))
+    if gated and (len(gated)!=38 or not gated<=set(base_role) or set(impact)&gated):
+        raise ValueError('rank-only inherited base scope mismatch')
     work=[];campaigns=collections.defaultdict(list);counts=collections.Counter();sources=collections.defaultdict(list)
     for r in jsonrows(a.queue):
         i=r['id'];f=r['family'];l=r['language'];lex=r['lexeme'];x=(intake.get(i) or prior.get(i)) if r['authority']=='fixed_642_intake' else (prior.get(i) or intake.get(i));rating=impact.get(i)
@@ -80,6 +83,7 @@ def main(a):
             lo,hi,payload=lexical[lex]
         else:
             lo,hi,payload=0,100,{}
+        if i in gated:state='reviewed_inherited_base_not_a_derivative_competitor'
         frequencies={'F_lexeme':[lo,hi],'scope_ceiling':r['F_upper'],
                      'IPM_source_points':sum(v[0]==v[1] for v in payload.get('IPM',{}).values()),
                      'IPM_source_uncertain':sum(v[0]!=v[1] for v in payload.get('IPM',{}).values())}
@@ -87,7 +91,8 @@ def main(a):
                lexical_identity=lex,sense=x.get('sense_id') if x else None,blocker=blocker,protected=r['protected'],
                exact_article_loci=historical_loci,existing_model_ids=possible,existing_model_list_complete=False,
                membership_admitted_to_experiment=True,finite_comparison=state,finite_comparison_counts=rating,
-               possible_top_five_effect='not_excluded_globally',frequencies=frequencies,retained_for_full_index=True)
+               possible_top_five_effect=('not_a_derivative_competitor' if i in gated else 'not_excluded_globally'),
+               frequencies=frequencies,retained_for_full_index=True)
         counts[blocker]+=1;work.append(z)
         if blocker not in ('protected_model_review','scope_identity_missing','base_role_proven_model_gate_not_changed'):campaigns[l,f].append(z)
     result=[]
@@ -107,6 +112,9 @@ def main(a):
     plan={'queue_rows':len(work),'counts':dict(counts),'campaigns':result,'work_sha256':digest(a.out/'work.jsonl.gz'),
           'shared_article_requests':[list(k)+[sorted(set(v))] for k,v in sorted(sources.items()) if len(set(v))>1],
           'index_sha256':receipt['inputs']['index'],'stage_complete':False,'admission_changes':0}
+    if gated:
+        assert sum(x['finite_comparison']=='reviewed_inherited_base_not_a_derivative_competitor' for x in work)==len(gated)
+        plan['reviewed_non_derivative_scopes_kept_in_index']=len(gated)
     (a.out/'plan.json').write_text(json.dumps(plan,sort_keys=True,ensure_ascii=False,indent=2)+'\n')
     print(canon({'counts':dict(counts),'queue_rows':len(work),'campaigns':result[:12]}))
 if __name__=='__main__':

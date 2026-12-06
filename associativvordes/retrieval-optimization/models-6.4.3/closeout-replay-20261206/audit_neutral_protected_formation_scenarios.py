@@ -29,6 +29,10 @@ def run(root, owner, freq, pack, proof):
     if "extended_ceilings" in rank["inputs"]:
         extended_ceil=root/"extended-ceilings.jsonl.gz"
         assert digest(extended_ceil)==rank["inputs"]["extended_ceilings"]
+    inherited=None
+    if "inherited_role_gate" in rank["inputs"]:
+        inherited=pack/"exact-inherited-role-methodology-review.json.gz"
+        assert digest(inherited)==rank["inputs"]["inherited_role_gate"]
     freeze=read(owner); catalogue=read(index)
     group=defaultdict(list)
     q={x["id"]:x for x in rows(before)}
@@ -65,7 +69,7 @@ def run(root, owner, freq, pack, proof):
                 treatment=[c | {"documented_model":alt[i],"archive_membership_id":""} for i,c in scope_set.items()]
                 _, rr, _=compute(index,queue,freq,pack.parent/"cross-source-model-frontier-ranking.jsonl.gz",
                                  scenario=treatment,protected_aliases=protected,ordinary_aliases=ordinary,
-                                 model_aliases=models,documentary_outside=observed,documentary_ceilings=ceil,extended_outside=extended,extended_ceilings=extended_ceil)
+                                 model_aliases=models,documentary_outside=observed,documentary_ceilings=ceil,extended_outside=extended,extended_ceilings=extended_ceil,inherited_gate=inherited)
                 branches[f"conditional_{j+1}"]={"proposed_models":alt,"rank":impact(rr)}
         out[name]={"scopes":sorted(scope_set),"branches":branches}
     assert digest(index)==rank["inputs"]["index"] and digest(before)==rank["inputs"]["queue"]

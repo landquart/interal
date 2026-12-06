@@ -35,7 +35,7 @@ def fingerprints(inputs: list[Path]) -> dict[str, dict[str, str]]:
         path = PACK / name
         evidence.update([path] if path.exists() else PACK.glob(name + ".part-*"))
     for pattern in ("fr-ipm-exact.jsonl.gz.part-*", "es-ipm-exact.jsonl.gz.part-*",
-                    "ru-ipm-exact.jsonl.gz.part-*", "newmodel-documentary-frontier-overlay.jsonl.gz.part-*", "four-lane-documentary-overlay.jsonl.gz.part-*", "extended-corpus-ceilings.jsonl.gz.part-*", "stage643-itwac-exact-5.jsonl.gz.part-*", "stage643-itwac-exact-6.jsonl.gz.part-*"):
+                    "ru-ipm-exact.jsonl.gz.part-*", "newmodel-documentary-frontier-overlay.jsonl.gz.part-*", "four-lane-documentary-overlay.jsonl.gz.part-*", "extended-corpus-ceilings.jsonl.gz.part-*", "stage643-itwac-exact-5.jsonl.gz.part-*", "stage643-itwac-exact-6.jsonl.gz.part-*", "stage643-itwac-exact-fused.jsonl.gz.part-*"):
         evidence.update(PACK.glob(pattern))
     for line in (PACK / "model-packets.tsv").read_text().splitlines():
         _, name = line.split("\t")

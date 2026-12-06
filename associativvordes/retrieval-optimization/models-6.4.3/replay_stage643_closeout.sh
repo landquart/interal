@@ -63,17 +63,14 @@ python "$pack/apply_es_corpus_ipm.py" --index "$stamp/with-it-4.sqlite" --delta 
 rm -f -- "$stamp/with-it-4.sqlite"
 python "$pack/apply_es_corpus_ipm.py" --index "$stamp/with-es-3.sqlite" --delta "$pack/es-ipm-exact-4.jsonl.gz" --delta-sha 26b9e448a60228f070107346b675d6ad02ee515cf3dc2f93a348947390d5680d --out "$stamp/with-es-4.sqlite"
 rm -f -- "$stamp/with-es-3.sqlite"
-cat "$pack"/stage643-itwac-exact-5.jsonl.gz.part-* > "$stamp/stage643-itwac-exact-5.jsonl.gz"
-python "$pack/apply_itwac_ipm.py" --index "$stamp/with-es-4.sqlite" --delta "$stamp/stage643-itwac-exact-5.jsonl.gz" --delta-sha 6887b19ab62660d3aecfbc0508ca9cebe20bff25c9d218384782847f78afebd4 --out "$stamp/with-it-5.sqlite"
+cat "$pack"/stage643-itwac-exact-fused.jsonl.gz.part-* > "$stamp/stage643-itwac-exact-fused.jsonl.gz"
+python "$pack/apply_itwac_ipm.py" --index "$stamp/with-es-4.sqlite" --delta "$stamp/stage643-itwac-exact-fused.jsonl.gz" --delta-sha 8a9ab8c95465083541803b314ab92d711feda59f557ee53e6b0f459bf9ff05aa --out "$stamp/index.sqlite"
 rm -f -- "$stamp/with-es-4.sqlite"
-cat "$pack"/stage643-itwac-exact-6.jsonl.gz.part-* > "$stamp/stage643-itwac-exact-6.jsonl.gz"
-python "$pack/apply_itwac_ipm.py" --index "$stamp/with-it-5.sqlite" --delta "$stamp/stage643-itwac-exact-6.jsonl.gz" --delta-sha 06210025e9c7741eefdccc7719d532d8262a8c0ecf782d6fc03edb83a13ad12e --out "$stamp/index.sqlite"
-rm -f -- "$stamp/with-it-5.sqlite"
 cat "$pack"/newmodel-documentary-frontier-overlay.jsonl.gz.part-* > "$stamp/documentary-outside.jsonl.gz"
 cat "$pack"/four-lane-documentary-overlay.jsonl.gz.part-* > "$stamp/extended-outside.jsonl.gz"
 cat "$pack"/extended-corpus-ceilings.jsonl.gz.part-* > "$stamp/extended-ceilings.jsonl.gz"
 python "$pack/rank_closeout_frequency.py" --index "$stamp/index.sqlite" --queue "$stamp/remaining.jsonl.gz" --frequency "$freq" \
- --outside "$root/cross-source-model-frontier-ranking.jsonl.gz" --documentary-outside "$stamp/documentary-outside.jsonl.gz" --documentary-ceilings "$pack/documentary-exact-spelling-ceilings.jsonl.gz" --extended-outside "$stamp/extended-outside.jsonl.gz" --extended-ceilings "$stamp/extended-ceilings.jsonl.gz" --heritage-delta "$root/owner-model-review.jsonl.gz" \
+ --outside "$root/cross-source-model-frontier-ranking.jsonl.gz" --documentary-outside "$stamp/documentary-outside.jsonl.gz" --documentary-ceilings "$pack/documentary-exact-spelling-ceilings.jsonl.gz" --extended-outside "$stamp/extended-outside.jsonl.gz" --extended-ceilings "$stamp/extended-ceilings.jsonl.gz" --inherited-role-gate "$pack/exact-inherited-role-methodology-review.json.gz" --heritage-delta "$root/owner-model-review.jsonl.gz" \
  --protected-aliases "$pack/protected-aliases-1.json" --ordinary-aliases "$pack/exact-owner-archive-aliases.jsonl.gz" --model-aliases "$pack/reviewed-latin-model-aliases-1.json" --out "$stamp/rank"
 python "$pack/plan_remaining_closeout.py" --index "$stamp/index.sqlite" --owner "$owner" --queue "$stamp/remaining.jsonl.gz" --rank "$stamp/rank" --base-role "$pack/es-criar-base-role.jsonl.gz" --base-role "$pack/es-anima-base-role.jsonl.gz" --base-role "$pack/es-fierro-base-role.jsonl.gz" --base-role "$pack/es-fundo-base-role.jsonl.gz" --base-role "$pack/es-critical-base-role.jsonl.gz" --base-role "$pack/fr-tisser-base-role.jsonl.gz" --base-role "$pack/es-owner-don-and-plural-base-role.jsonl.gz" --base-role "$pack/es-rene-clitic-participle-base-role.jsonl.gz" --base-role "$pack/es-simil-unmarked-base-role.jsonl.gz" --base-role "$pack/es-four-final-base-role.jsonl.gz" --base-role "$pack/es-diciente-base-role.jsonl.gz" --out "$stamp/plan"
 mv -T -- "$stamp" "$final"

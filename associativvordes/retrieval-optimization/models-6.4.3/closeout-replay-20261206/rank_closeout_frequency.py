@@ -18,7 +18,7 @@ def dump(path, values):
     data=''.join(json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n' for x in values)
     path.write_bytes(gzip.compress(data.encode(),mtime=0))
 
-def compute(index, queue, frequency, outside, association=None, scenario=None, protected_aliases=None, ordinary_aliases=None, model_aliases=None, documentary_outside=None, documentary_ceilings=None, extended_outside=None, extended_ceilings=None):
+def compute(index, queue, frequency, outside, association=None, scenario=None, protected_aliases=None, ordinary_aliases=None, model_aliases=None, documentary_outside=None, documentary_ceilings=None, extended_outside=None, extended_ceilings=None, inherited_gate=None):
     """Compute over the supplied frozen frontier, preserving unknowns and ties."""
     db=read(index); fdb=read(frequency)
     profiles={}
@@ -107,6 +107,41 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
                 pools[f,l][i]=(conflict[0],max(conflict[1],hi),{equivalent.get(v['model'],v['model']) for v in e['alternative_models']})
                 aliases[arc]=i
                 pools[f,l].pop(arc)
+    gated_bases=set()
+    if inherited_gate:
+        graw=gzip.decompress(inherited_gate.read_bytes())
+        if hashlib.sha256(graw).hexdigest()!='155060d27733f480d96a2898613cc99779a8d67e5c9cf7b1b466c054736c574b':
+            raise ValueError('inherited role review digest mismatch')
+        gd=json.loads(graw)
+        if (gd['schema']!='stage643-inherited-role-methodology-review/1'
+            or any(gd[k] for k in ('direct_A_bypass_count','membership_changes','model_binding_changes','global_completeness_claim'))):
+            raise ValueError('inherited role gate must be read-only and scope-limited')
+        if len(gd['exact_scope_reviews'])!=39 or gd['rank_only_eligible']!=38:
+            raise ValueError('inherited role review inventory mismatch')
+        for q in gd['exact_scope_reviews']:
+            scope=q['scope']; family=q['family']; lang=q['language']
+            if not q['remove_derivative_competition']:
+                if q['reason']!='hold_lexical_conversion_not_excluded':
+                    raise ValueError('unrecognized inherited conversion hold')
+                continue
+            if (not q['preserve_membership'] or q['direct_A_bypass_asserted']
+                or q['pinned_role']!='inherited_base_no_lexical_first_formative'
+                or scope in bound or scope in aliases or scope in gated_bases or scope not in pools[family,lang]):
+                raise ValueError('overbroad inherited role action '+scope)
+            e=pools[family,lang][scope][0]
+            if e['protected'] or e['authority']!='fixed_642_intake' or (e['word'],e['lexeme'])!=(q['word'],q['lexeme']):
+                raise ValueError('inherited role rank identity changed '+scope)
+            x,=db.execute('select payload from intake_identity where id=?',(scope,)).fetchone()
+            x=json.loads(x)
+            if ((x['family'],x['language'],x['word'],x['lexeme_id'],x['sense_id'])!=(family,lang,q['word'],q['lexeme'],q['sense'])
+                or q['source_locus'] not in x['source_loci']
+                or db.execute('select 1 from residual where protected=1 and id=?',(scope,)).fetchone()
+                or db.execute('select 1 from membership m join binding b on m.id=b.membership_id where m.family=? and m.language=? and m.lexeme_id=?',(family,lang,q['lexeme'])).fetchone()):
+                raise ValueError('inherited role intake evidence or alternative member changed '+scope)
+            gated_bases.add(scope)
+            pools[family,lang].pop(scope)
+        if len(gated_bases)!=38:
+            raise ValueError('unexpected inherited role gate size')
     scenario_cases = scenario if isinstance(scenario, (tuple,list)) else ([scenario] if scenario else [])
     treated_scope_ids = []
     for case in scenario_cases:
@@ -228,7 +263,7 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
         prior_open=[]
         for tag in ('archive_open','newer_open','outside_open'):
             for r in (p.get('prior_frontier') or {}).get(tag,[]):
-                if r.get('scope') not in bound and r.get('scope') not in aliases and r.get('scope') not in pools[f,l] and r.get('scope') not in treated_scope_ids and r.get('upper_F',100)>=floor:
+                if r.get('scope') not in bound and r.get('scope') not in aliases and r.get('scope') not in pools[f,l] and r.get('scope') not in treated_scope_ids and r.get('scope') not in gated_bases and r.get('upper_F',100)>=floor:
                     prior_open.append([tag,r.get('scope'),r.get('upper_F',100)])
         winner=proof['representative_lexeme'];admitted=winner if not any(not x[2] for x in residual) else None
         captured=admitted if mid in outside_fully_captured and not outside_open and not prior_open else None
@@ -254,6 +289,9 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
             if not any(impacts[scope]): impacts[scope][2]=1
     counts['exact_alias_scopes_ignored_in_competition']=len(aliases)
     counts['globally_certified']=0
+    if inherited_gate:
+        counts['reviewed_inherited_base_scopes_held_out_of_derivative_competition']=len(gated_bases)
+        counts['reviewed_base_membership_mutations']=0
     counts['physical_model_ids']=physical_model_count
     counts['exact_model_aliases']=len(equivalent)
     counts['scopes_bounded_in_all_existing_comparisons']=sum(k>0 and n==0 for k,n,_ in impacts.values())
@@ -288,6 +326,7 @@ def main():
     p.add_argument('--documentary-ceilings',type=Path)
     p.add_argument('--extended-outside',type=Path)
     p.add_argument('--extended-ceilings',type=Path)
+    p.add_argument('--inherited-role-gate',type=Path)
     p.add_argument('--protected-aliases',type=Path)
     p.add_argument('--ordinary-aliases',type=Path)
     p.add_argument('--model-aliases',type=Path)
@@ -304,7 +343,7 @@ def main():
         if digest(a.model_aliases)!='b31d2ceb2dba9b3a51dac42bd9e342f53385911cf19d9d18ae5e74b414d74ae6':
             raise ValueError('unreviewed model alias input')
         model_docs=json.loads(a.model_aliases.read_text())['canonical_model_aliases']
-    baseline, rr, pending=compute(*args,protected_aliases=alias_docs,ordinary_aliases=ordinary_docs,model_aliases=model_docs,documentary_outside=a.documentary_outside,documentary_ceilings=a.documentary_ceilings,extended_outside=a.extended_outside,extended_ceilings=a.extended_ceilings)
+    baseline, rr, pending=compute(*args,protected_aliases=alias_docs,ordinary_aliases=ordinary_docs,model_aliases=model_docs,documentary_outside=a.documentary_outside,documentary_ceilings=a.documentary_ceilings,extended_outside=a.extended_outside,extended_ceilings=a.extended_ceilings,inherited_gate=a.inherited_role_gate)
     a.out.mkdir(parents=True,exist_ok=False)
     dump(a.out/'model-audit.jsonl.gz',rr);dump(a.out/'pending-ranking-impact.jsonl.gz',pending)
     receipt={'counts':baseline,'inputs':{k:digest(getattr(a,k)) for k in ('index','queue','frequency','outside')},
@@ -313,6 +352,11 @@ def main():
     if a.documentary_ceilings:receipt['inputs']['documentary_ceilings']=digest(a.documentary_ceilings)
     if a.extended_outside:receipt['inputs']['extended_outside']=digest(a.extended_outside)
     if a.extended_ceilings:receipt['inputs']['extended_ceilings']=digest(a.extended_ceilings)
+    if a.inherited_role_gate:
+        receipt['inputs']['inherited_role_gate']=digest(a.inherited_role_gate)
+        receipt['reviewed_inherited_base_non_derivative_scopes']=sorted(
+            x['scope'] for x in json.loads(gzip.decompress(a.inherited_role_gate.read_bytes()))['exact_scope_reviews']
+            if x['remove_derivative_competition'])
     if a.protected_aliases:receipt['inputs']['protected_aliases']=digest(a.protected_aliases)
     if a.ordinary_aliases:receipt['inputs']['ordinary_aliases']=digest(a.ordinary_aliases)
     if a.model_aliases:receipt['inputs']['model_aliases']=digest(a.model_aliases)
@@ -327,7 +371,7 @@ def main():
             if name == 'thll_verbal_route':
                 scenario.update(heritage_scenario=name,
                     chain='heres/heredis → hereditas → hereditare → hériter → héritage')
-            _,sc,_=compute(*args,scenario=scenario,protected_aliases=alias_docs,ordinary_aliases=ordinary_docs,model_aliases=model_docs,documentary_outside=a.documentary_outside,documentary_ceilings=a.documentary_ceilings,extended_outside=a.extended_outside,extended_ceilings=a.extended_ceilings)
+            _,sc,_=compute(*args,scenario=scenario,protected_aliases=alias_docs,ordinary_aliases=ordinary_docs,model_aliases=model_docs,documentary_outside=a.documentary_outside,documentary_ceilings=a.documentary_ceilings,extended_outside=a.extended_outside,extended_ceilings=a.extended_ceilings,inherited_gate=a.inherited_role_gate)
             wanted=[x for x in sc if (x['family'],x['language'])==(scenario['family'],scenario['language'])]
             compare[name]=[{k:v for k,v in x.items() if k not in ('residual','outside_open','outside_bounded','prior_open')} for x in wanted]
         (a.out/'heritage-rank-scenarios.json').write_text(json.dumps(compare,ensure_ascii=False,sort_keys=True,indent=2)+'\n')

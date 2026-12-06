@@ -38,17 +38,23 @@ extended_ceil=None
 if 'extended_ceilings' in baseline['inputs']:
     extended_ceil=db/'extended-ceilings.jsonl.gz'
     assert digest(extended_ceil)==baseline['inputs']['extended_ceilings']
+inherited=None
+already_gated=set(baseline.get('reviewed_inherited_base_non_derivative_scopes',[]))
+if 'inherited_role_gate' in baseline['inputs']:
+    inherited=here/'exact-inherited-role-methodology-review.json.gz'
+    assert digest(inherited)==baseline['inputs']['inherited_role_gate']
 orig={r['model']:r for r in rows(db/'rank/model-audit.jsonl.gz')}
 sets={'only_documented_inherited_base_or_plain_participle':{i for i,r in dx.items() if r in (
        'inherited_base_no_lexical_first_formative','ordinary_grammatical_participle_no_lexical_first_formative','ordinary_grammatical_active_participle_no_lexical_first_formative','inherited_base_no_overt_lexical_first_formative')},
       'all_diagnostic_roles_including_lexicalized_uses':set(dx)}
 stats={}
 for label,keep in sets.items():
+    keep=keep-already_gated
     with tempfile.TemporaryDirectory() as scratch:
         temp=Path(scratch)/'queue.jsonl.gz'
         dump(temp,[x for x in qrows if x['id'] not in keep])
         counts,r,_=compute(db/'index.sqlite',temp,freq,root/'cross-source-model-frontier-ranking.jsonl.gz',
-                          protected_aliases=unpack(pbase),ordinary_aliases=oalias,model_aliases=unpack(ma),documentary_outside=docout,documentary_ceilings=docceil,extended_outside=extended,extended_ceilings=extended_ceil)
+                          protected_aliases=unpack(pbase),ordinary_aliases=oalias,model_aliases=unpack(ma),documentary_outside=docout,documentary_ceilings=docceil,extended_outside=extended,extended_ceilings=extended_ceil,inherited_gate=inherited)
     winners=[dict(model=x['model'],lexeme=x['admitted_finite_winner']) for x in r
              if x['admitted_finite_winner'] and not orig[x['model']]['admitted_finite_winner']]
     assert not any(x['global_certified'] for x in r)

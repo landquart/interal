@@ -93,4 +93,20 @@ class RankProofs(unittest.TestCase):
         if 'extended_ceilings' in doc['inputs']:
             self.assertEqual(doc['counts']['extended_corpus_recomputed_ceilings'],1742)
             self.assertGreaterEqual(doc['counts']['extended_corpus_new_strict_bounds'],94)
+    @unittest.skipUnless(os.environ.get('STAGE643_RANK_OUT'),'pinned audited output not requested')
+    def test_inherited_scopes_are_rank_ineligible_but_retained_in_catalog(self):
+        root=Path(os.environ['STAGE643_RANK_OUT'])
+        doc=json.loads((root/'receipt.json').read_text())
+        if 'inherited_role_gate' not in doc['inputs']: self.skipTest('historical replay without reviewed inherited-role gate')
+        gated=set(doc['reviewed_inherited_base_non_derivative_scopes'])
+        hold='s642:membership:7734a089cadf558ca74ada6cebce5d91ecdcb4385a6ba114dc4679a0b2174287'
+        self.assertEqual(len(gated),38)
+        self.assertNotIn(hold,gated)
+        self.assertTrue(gated<={r['id'] for r in rows(root.parent/'remaining.jsonl.gz')})
+        current={r['scope']:r for r in rows(root.parent/'plan/work.jsonl.gz')}
+        self.assertTrue(all(current[i]['retained_for_full_index'] and current[i]['membership_admitted_to_experiment'] for i in gated))
+        self.assertTrue(all(current[i]['possible_top_five_effect']=='not_a_derivative_competitor' for i in gated))
+        self.assertNotEqual(current[hold]['possible_top_five_effect'],'not_a_derivative_competitor')
+        self.assertEqual(doc['counts']['reviewed_base_membership_mutations'],0)
+        self.assertEqual(doc['counts']['globally_certified'],0)
 if __name__=='__main__':unittest.main()
