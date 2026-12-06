@@ -1,0 +1,26 @@
+name: Stage 6.4.3 pinned research export
+on:
+  push:
+    branches:
+      - audit/interal-643-recovery-export-20261206
+    paths:
+      - .github/workflows/stage643-recovery-export.yml
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e91d9feb0ea5ebfebb5e2e41047e6b679c34d559
+          persist-credentials: false
+      - run: |
+          git archive --format=tar.gz --output=/tmp/stage643-pinned-e91d9fe.tar.gz HEAD associativvordes
+          sha256sum /tmp/stage643-pinned-e91d9fe.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage643-pinned-e91d9fe
+          path: /tmp/stage643-pinned-e91d9fe.tar.gz
+          retention-days: 7
+          if-no-files-found: error
