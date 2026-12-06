@@ -1,0 +1,186 @@
+{
+  "affected_models": 86,
+  "base_sha256": "dd9165474dab9b739e35a5e2c6b218dfe456c26ad7457bd24e9b884a03b858a1",
+  "bindings": 6459,
+  "frequency_sha256": "c224b3acac9768568b956ba8a790904539c9d23286305c58766daaf47150bfbe",
+  "global_certified": 0,
+  "graph": {
+    "archive_sha256": "8bac5bd17fe1ad3e8d7fd7fc6c0b63c99605c871ca771651a1280d2b2f00e5b1",
+    "cache_sha256": "903025ad6c4126663c007487b19ebbb0ee242d9d063d3c33c1a634f9f9982a5b",
+    "evidence_sha256": {
+      "stage642-intake-additional-evidence.jsonl.gz": "34e677053ca115383111e27ea874149a482a6dbeac2f545be64352477c06a11e",
+      "stage642-intake-followup-evidence.jsonl.gz": "06c441af8028441bd7b33b0d3af34d4bc947632ded5971ef69116f56f7f09f0b"
+    },
+    "frequency_transfers": 0,
+    "input_index_sha256": "b9e94d47f444c48204da2bb7da03f613e482d1f76d888f59d4c2cb639c02f29b",
+    "input_queue_sha256": "f3c99bc0d36b07829d4167618ab4653969844ffd1ff402a3ba0dfb16ae6ee5ab",
+    "languages": {
+      "es": 201,
+      "fr": 8,
+      "it": 4
+    },
+    "match_methods": {
+      "admitted_exact_article_bytes_and_slot": 754,
+      "admitted_exact_source_locus": 272,
+      "exact_archived_gloss": 304,
+      "pinned_primary_archived_sense_citation": 3664
+    },
+    "membership_changes": 0,
+    "new_bindings": 213,
+    "output_hashes": {
+      "batch-delta.jsonl.gz": "8b1612757efa1459fc9290253fc9a2c37bca0ef5fc1b5ec07e11a2744a093638",
+      "direct-base-leads.jsonl.gz": "a164ae37e7b05807643668289e2978c4dfadbc22b3ef1e8aad85176bdbab421c",
+      "donor-leads.jsonl.gz": "481486e452e9022bb21b88d20569ab45b0151e4c801e6fe91c6037775bab2af3",
+      "pivot-leads.jsonl.gz": "5b0e8616ee7b1a9594b91f48b071cb94b73731b0ea8e7324bfc7c486b5fdccd4",
+      "remaining-audit.jsonl.gz": "048548669e6b1a19a8fb22a521620defb32bd609a2cb3c7f57157824de802fff",
+      "reviewed-parent-holds.jsonl.gz": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "same-article-leads.jsonl.gz": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "unresolved-edges.jsonl.gz": "83878b6d0fae469763d506d1949f1d3713ab0519872b068ec89e0212451cc387"
+    },
+    "owner_model_pending": 39,
+    "protected_changes": 0,
+    "remaining_ordinary_admitted": 1781,
+    "remaining_reasons": {
+      "exact_native_source_reading_unlocated": 361,
+      "historical_review_needed": 1324,
+      "missing_first_component_of_parent": 96
+    },
+    "rounds": [
+      152
+    ],
+    "schema": "stage643-mass-exact-source-graph/1",
+    "special_residuals": 36,
+    "stats": {
+      "direct_base_edges": 12,
+      "exact_latin_reuse_leads": 6,
+      "exact_same_family_serial_graph": 152,
+      "expanded_historical_donor_leads": 11,
+      "extra_source_records": 2195,
+      "historical_donor_seeds": 347,
+      "matched_bound_scopes": 3204,
+      "matched_eligible_scopes": 1633,
+      "reviewed_direct_base_lexical_suffix": 22,
+      "reviewed_exact_historical_donor": 10,
+      "reviewed_exact_source_locus_pivot": 2,
+      "reviewed_parent_holds": 0,
+      "reviewed_shared_historical_parent": 27,
+      "same_exact_article_leads": 0,
+      "source_cited_suffix_edges": 254
+    },
+    "supplement_sha256": "2cde76cea79613b2560f0a121c1b5ea042fe211a534861bb318df06e8e2c6e63"
+  },
+  "graph_delta_sha256": "8b1612757efa1459fc9290253fc9a2c37bca0ef5fc1b5ec07e11a2744a093638",
+  "input_index_sha256": "b9e94d47f444c48204da2bb7da03f613e482d1f76d888f59d4c2cb639c02f29b",
+  "languages": {
+    "de": {
+      "active_models": 540,
+      "admitted_finite": 53,
+      "bounded_comparisons": 0,
+      "captured_finite": 26,
+      "conditional": 245,
+      "models": 540,
+      "new_working": 0,
+      "withdrawn_working": 0,
+      "working": 54
+    },
+    "en": {
+      "active_models": 750,
+      "admitted_finite": 73,
+      "bounded_comparisons": 4,
+      "captured_finite": 28,
+      "conditional": 277,
+      "models": 750,
+      "new_working": 0,
+      "withdrawn_working": 0,
+      "working": 81
+    },
+    "es": {
+      "active_models": 487,
+      "admitted_finite": 10,
+      "bounded_comparisons": 464,
+      "captured_finite": 2,
+      "conditional": 144,
+      "models": 487,
+      "new_working": 0,
+      "withdrawn_working": 4,
+      "working": 83
+    },
+    "fr": {
+      "active_models": 480,
+      "admitted_finite": 40,
+      "bounded_comparisons": 142,
+      "captured_finite": 13,
+      "conditional": 167,
+      "models": 481,
+      "new_working": 0,
+      "withdrawn_working": 0,
+      "working": 141
+    },
+    "it": {
+      "active_models": 438,
+      "admitted_finite": 36,
+      "bounded_comparisons": 227,
+      "captured_finite": 16,
+      "conditional": 168,
+      "models": 438,
+      "new_working": 0,
+      "withdrawn_working": 1,
+      "working": 113
+    },
+    "ru": {
+      "active_models": 399,
+      "admitted_finite": 39,
+      "bounded_comparisons": 0,
+      "captured_finite": 23,
+      "conditional": 163,
+      "models": 399,
+      "new_working": 0,
+      "withdrawn_working": 0,
+      "working": 39
+    }
+  },
+  "membership_changes": 0,
+  "new_bindings": 213,
+  "new_lexemes": 157,
+  "output_hashes": {
+    "index.sqlite": "5bc6a786b0e88cc0c239f9a58ca6629c7e423a19d46fe403e89c6d9def4da5c1",
+    "model-rank.jsonl.gz": "07faa88051f563f7e26bbe633f350b73f26edea0ada72790eea5bac706a41a3c",
+    "remaining-model-scopes.jsonl.gz": "e1a5af2c1aed3e4dac18dac7a30a534d4838beba8c06b67563d1494675c109b1",
+    "route-delta.jsonl.gz": "8b1612757efa1459fc9290253fc9a2c37bca0ef5fc1b5ec07e11a2744a093638"
+  },
+  "outside_sha256": "350ffdfc3790b5db9e58b0621b93468089ca5202b6a6b0dd3005f20eb7a6d196",
+  "production_changed": false,
+  "protected_changes": 0,
+  "remaining_admitted": 1817,
+  "remaining_ordinary_admitted": 1781,
+  "remaining_owner": 39,
+  "schema": "stage643-reviewed-first-route-replay/1",
+  "screen": {
+    "verified_graph_scopes": 213
+  },
+  "source_commit": "edfb2c55858d208c6d3c9fb97accc63f030b8d6d",
+  "source_locks": {
+    "stage642-intake-followup-decisions.jsonl.gz": "7aff8045c9b907abafac6f99b4156c247d0dd81a2367a73a5a0baba00ba80e19",
+    "stage642-intake-followup-evidence.jsonl.gz": "06c441af8028441bd7b33b0d3af34d4bc947632ded5971ef69116f56f7f09f0b",
+    "stage642-intake-followup-memberships.jsonl.gz": "5579297c5e319a237c3ebfd13753c41c18c0397816bb3894c708b16fdc197320"
+  },
+  "special_residuals": 36,
+  "totals": {
+    "active_models": 3094,
+    "admitted_finite": 251,
+    "bounded_comparisons": 837,
+    "captured_finite": 108,
+    "conditional": 1164,
+    "models": 3095,
+    "new_working": 0,
+    "withdrawn_working": 5,
+    "working": 511
+  },
+  "validation": {
+    "full_npm_run": false,
+    "integration_audit_passed": true,
+    "local_regression_tests_passed": 265,
+    "new_unit_tests_passed": 6,
+    "repeat_identical": true
+  }
+}

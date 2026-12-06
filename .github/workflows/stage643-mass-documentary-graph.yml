@@ -1,0 +1,35 @@
+name: Stage 6.4.3 mass documentary graph
+on:
+  push:
+    branches: [audit/interal-643-national-ende-ru-continuation-20261205]
+    paths:
+      - '.github/workflows/stage643-mass-documentary-graph.yml'
+      - 'associativvordes/retrieval-optimization/models-6.4.3/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - working-directory: associativvordes/retrieval-optimization/models-6.4.3
+        run: |
+          python -m unittest -v test_mass_documentary_graph
+          python - <<'PY'
+          import hashlib,gzip,json
+          from pathlib import Path
+          p=Path('mass-documentary-delta.jsonl.gz')
+          receipt=json.loads(Path('mass-documentary-receipt.json').read_text())
+          assert hashlib.sha256(p.read_bytes()).hexdigest()==receipt['graph_delta_sha256']
+          rows=list(map(json.loads,gzip.open(p,'rt')))
+          assert len(rows)==len({r['scope'] for r in rows})==receipt['new_bindings']==213
+          assert all(r['first_component_proven'] and not r['membership_changed'] and not r['frequency_transferred'] for r in rows)
+          assert receipt['protected_changes']==receipt['membership_changes']==receipt['global_certified']==0
+          print('Verified exact 213-scope evidence delta')
+          PY
