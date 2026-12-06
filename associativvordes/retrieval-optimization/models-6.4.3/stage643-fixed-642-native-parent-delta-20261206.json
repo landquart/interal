@@ -1,0 +1,477 @@
+{
+  "schema": "stage643-fixed-642-native-parent-delta/1",
+  "language": "es",
+  "source_commit": "edfb2c55858d208c6d3c9fb97accc63f030b8d6d",
+  "source_artifact_id": 15876405364,
+  "source_artifact_sha256": "4a0f1835710c87488585f7869aa8eeff5f9b2e85946927013313fb4f392d9768",
+  "source_members": {
+    "native-extra-es-readings.jsonl.gz": "99fce4b5a326a213b76fe9a2f9775d1994899acf74522fb373c4fa1fcaf00e04",
+    "native-confirmed-branch-readings.jsonl.gz": "cc01cfa78200aa69460205272634e1005a71a5acb958716d716d2204bb4448ef",
+    "remaining-native-batch-decisions-240.jsonl.gz": "f996846a859acff22d34c5eabb6e56012c13c3ba46dacdc4440460ad55290333"
+  },
+  "source_dictionary_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+  "input_overlay_sha256": "29f3b5e4d67fee59974bf97d798b247809243d74e06648293c3ca43ab5a1a8d8",
+  "output_overlay_sha256": "97fcf304c52117f47c7748cf2538dcf328933a811826d1c079d5b90c309c0923",
+  "full_evidence_delta_sha256": "39c15487991fd4263d037429311e05ab301d463adabf8bf342c6d1a1cbd02217",
+  "membership_changes": 0,
+  "protected_changes": 0,
+  "production_changed": false,
+  "global_certified": 0,
+  "counts": {
+    "new_exact_bindings": 48,
+    "new_lexemes": 40,
+    "affected_models": 33,
+    "total_bindings": 5883,
+    "models": 3029,
+    "active_models": 3028,
+    "working_representatives": 525,
+    "conditional_representatives": 1196,
+    "admitted_finite_winners": 243,
+    "old_captured_frontier_winners_preserved": 13,
+    "admitted_comparisons_bounded": 529,
+    "unbound_admitted_scopes": 2393,
+    "unbound_intake_scopes": 1206,
+    "withdrawn_working_representatives": 2,
+    "local_regression_tests_passed": 240
+  },
+  "finite_selection_sha256": "130dbe1346a57df6085eb3b29afce147cb7818d34a55c077d02d56746e04592a",
+  "unbound_scopes_sha256": "dfd47af6926a43d5b4f2049f33c5bdc607ff0a46f0f92044886f89c3cfc28182",
+  "repeat_outputs_byte_identical": true,
+  "sqlite_integrity": "ok",
+  "foreign_key_violations": 0,
+  "not_global_certificate": true,
+  "rows": [
+    {
+      "id": "s642:membership:00d5b0782e9453f8e57e1515a2b5cf02dc733c490063ba914f9a9b63f0059834",
+      "parent_membership_id": "et11:membership:12525",
+      "line": 991503,
+      "slot": 0,
+      "word": "invertible",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:02f2ad92918e7d1cbcb15940710e6ca67206d704d2cdbecef642882b08c62089",
+      "parent_membership_id": "et11:membership:4977",
+      "line": 1010095,
+      "slot": 0,
+      "word": "gradualista",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:03072d9c9c7c6019cf582a443509619614cffeb3c6aa1d7b71f6db00d69140d5",
+      "parent_membership_id": "et11:membership:3056",
+      "line": 995076,
+      "slot": 0,
+      "word": "corporatocracia",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:04b0dbafc80136c64da98834c5c2655f03e5ea1a1fb5a86489a0999b2b7a71c4",
+      "parent_membership_id": "et11:membership:3369",
+      "line": 1003674,
+      "slot": 0,
+      "word": "curaduría",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:0551b62ea06be01ee3d14984774f23d36bdb7080d6e32b03c19980bca537450e",
+      "parent_membership_id": "et11:membership:8847",
+      "line": 999678,
+      "slot": 0,
+      "word": "suspensor",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:0627ef996e8fa522311a2666d75a55682c3a9e2abcc12af2a4dd7f511a79e6b5",
+      "parent_membership_id": "et11:membership:10091",
+      "line": 993012,
+      "slot": 0,
+      "word": "rupturismo",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:1164d6c167b65631fef1d121af34836e7e6d4748d60a2eab734ed168f19ce344",
+      "parent_membership_id": "et11:membership:2567",
+      "line": 880336,
+      "slot": 0,
+      "word": "inciertamente",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:168c77a54a58d1553c2ab6f8f214ed291675e36a7980cacf5182a81fa2c90687",
+      "parent_membership_id": "et11:membership:12198",
+      "line": 1002358,
+      "slot": 0,
+      "word": "contractualismo",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:1fa5e1afdf2a1d8f384fde0601320331dc8d227433bed9cc121878eaaa53496a",
+      "parent_membership_id": "et11:membership:12183",
+      "line": 782574,
+      "slot": 0,
+      "word": "tractorada",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:20d8ffbb0029fb1019a5b0df0dc5e1b1f14847676900c4b5d6687210a47be0cf",
+      "parent_membership_id": "et11:membership:2498",
+      "line": 886413,
+      "slot": 0,
+      "word": "concesionario",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:2de360612284cf212f69cbaa0870024090bc6d5b068b27d6b93129a598aeae12",
+      "parent_membership_id": "et11:membership:3956",
+      "line": 1017537,
+      "slot": 0,
+      "word": "erroneidad",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:46451cc0437a08aefe71c352a6984bf34d201651e15a5fb6a4f6fc9ba4d172cd",
+      "parent_membership_id": "et11:membership:5629",
+      "line": 1017615,
+      "slot": 0,
+      "word": "objetoteca",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:4945457f7c586b261dbd79f61fae2c5860d3a0aa6f0280419f1634399ff893a0",
+      "parent_membership_id": "et11:membership:10670",
+      "line": 39930,
+      "slot": 1,
+      "word": "señalética",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:4ab21bb4315186ac6ffa5e78b92bd94ddce47bd40d2835b8b580c705f396f9d9",
+      "parent_membership_id": "et11:membership:5346",
+      "line": 1016869,
+      "slot": 0,
+      "word": "heterogeneizar",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:56bd9396ca529ca63fb8c25687951f811918b1148d3b218104675399f5a486bc",
+      "parent_membership_id": "et11:membership:11009",
+      "line": 2994,
+      "slot": 0,
+      "word": "espectroscopio",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:5b8145bc776b176aab077ed5881d27f2da904590dc6d83b9210bea80f23edfe7",
+      "parent_membership_id": "et11:membership:3369",
+      "line": 1003674,
+      "slot": 2,
+      "word": "curaduría",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:5c61067e5ced862742005b51c8dbdd71c350dc01ec41114f9bbf725ad888d332",
+      "parent_membership_id": "et11:membership:88",
+      "line": 995668,
+      "slot": 0,
+      "word": "manerismo",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:77627475de2cd87f78ac8f82639f7300e8b5d20ba6d372c277df0925d325d875",
+      "parent_membership_id": "et11:membership:5629",
+      "line": 1002050,
+      "slot": 0,
+      "word": "objetofilia",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:7a4a8dff6d22af24dac350ac18ce3e605597e7957b11f2867ab3d7987fb2c13b",
+      "parent_membership_id": "et11:membership:2696",
+      "line": 997599,
+      "slot": 0,
+      "word": "civilizatorio",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:823eb879499e2506ad1cf95dca62309de34de56417ec62594dac6005b87d33a7",
+      "parent_membership_id": "et11:membership:3369",
+      "line": 1003673,
+      "slot": 0,
+      "word": "curatorial",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:832d6430c70c1be9cb83e09feaafa3a657b9351d5ef9318f658ea306407152f4",
+      "parent_membership_id": "et11:membership:8849",
+      "line": 1009613,
+      "slot": 0,
+      "word": "compensador",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:8b4b91db3e671abd06b3fe66611b78fd60ea7cd09bdb0a9855e3f8cb2713ba52",
+      "parent_membership_id": "et11:membership:7969",
+      "line": 141763,
+      "slot": 1,
+      "word": "nacionalizar",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:8dfb1a994de6d3b3b2d05deeb9df0b3f9fd747120dde8f9b2315625a27548157",
+      "parent_membership_id": "et11:membership:10936",
+      "line": 1016655,
+      "slot": 0,
+      "word": "resonante",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:8fb59e061e9e373ffc761b1d69845a60552714f6ec747d7ce6f4440363b4f36e",
+      "parent_membership_id": "et11:membership:10670",
+      "line": 39930,
+      "slot": 0,
+      "word": "señalética",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:9019978a692fb065c464619f5a6ff842ed596b15210f753b261fb1611bb8cb6c",
+      "parent_membership_id": "et11:membership:301",
+      "line": 991584,
+      "slot": 0,
+      "word": "pedalera",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:90b44aac25052b63d8c096fd1dff66440c63c9059413b23e027923f26e23426e",
+      "parent_membership_id": "et11:membership:12328",
+      "line": 858350,
+      "slot": 0,
+      "word": "vacacionar",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:912f5e7aee3f8580822376b7c670368f393d171e4afd498b10f993dc22ee3c59",
+      "parent_membership_id": "et11:membership:5346",
+      "line": 1016869,
+      "slot": 1,
+      "word": "heterogeneizar",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:948f046ddee25c3affec74139c20a42fb9734b2b52b3c2db59a22d03d7714152",
+      "parent_membership_id": "et11:membership:3369",
+      "line": 1003674,
+      "slot": 1,
+      "word": "curaduría",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:9f0b9bcdd654678b700ff861de05fb4cd6c9945a03e75323f4513c3da1435ed0",
+      "parent_membership_id": "et11:membership:1300",
+      "line": 974563,
+      "slot": 0,
+      "word": "facilista",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:a19e2ad678f74bcc8d023775c576bf65b6fd03ca9a714b8e5c1874a2896d298c",
+      "parent_membership_id": "et11:membership:4454",
+      "line": 4321,
+      "slot": 1,
+      "word": "formulario",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:a1d1c1f534fce3c6d193306c309f28fcdf5262dd54cf0077c5b80529446a0cb5",
+      "parent_membership_id": "et11:membership:4522",
+      "line": 1009397,
+      "slot": 0,
+      "word": "fragilizar",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:a26289751a915d5a7e4f05c0f706a327a07e502da67ee7d230222e487d8d76a9",
+      "parent_membership_id": "et11:membership:10091",
+      "line": 993466,
+      "slot": 0,
+      "word": "rupturista",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:ad29212e13ac045fc683794c1a6a9ed77510e871ea96e504b459a872718a20d6",
+      "parent_membership_id": "et11:membership:10936",
+      "line": 1016655,
+      "slot": 1,
+      "word": "resonante",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:b03d2fc336998ec1dbbb3e3b58f14fff3c97a30f0cb08de64a05d13250ef2a59",
+      "parent_membership_id": "et11:membership:4454",
+      "line": 992171,
+      "slot": 0,
+      "word": "formulear",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:b0e0c17b88a9fd5b5cda33db281a72680bf6fa0e13e35c4743db3071fab0b9db",
+      "parent_membership_id": "et11:membership:1623",
+      "line": 993609,
+      "slot": 0,
+      "word": "actuador",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:bf0afbd370f21de11dc2efacaedd30d3f607b4f58dd8d22bf60856e2deaaaefd",
+      "parent_membership_id": "et11:membership:7969",
+      "line": 141763,
+      "slot": 0,
+      "word": "nacionalizar",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:c30dc0c713367763a84b251cc9c7ff83a88874a1c7224dfa4975e8a75546529c",
+      "parent_membership_id": "et11:membership:11465",
+      "line": 1000490,
+      "slot": 0,
+      "word": "intangibilidad",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:c7b3b1d2362b3493a717456f70144666ce0501cf3e03fa900b0dce1d5cd00897",
+      "parent_membership_id": "et11:membership:12525",
+      "line": 991503,
+      "slot": 1,
+      "word": "invertible",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:ca2a90dd1dab6ef1db8ef71bbb9d7e36558a9660646e64777f093cc7f00d865c",
+      "parent_membership_id": "et11:membership:10155",
+      "line": 1009719,
+      "slot": 0,
+      "word": "ensaladería",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:ccd25f1dbd7e5db6732eae72198ef7882386e2ebf1b7bcd31d64de4582d05af4",
+      "parent_membership_id": "et11:membership:7484",
+      "line": 107703,
+      "slot": 0,
+      "word": "maravillosamente",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:dd1077eb06a383110b6d4821251b3586357d804a4fc6e0ade5978ba71397db04",
+      "parent_membership_id": "et11:membership:1296",
+      "line": 1009494,
+      "slot": 0,
+      "word": "factorear",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:e07f88c225dd690a2895e2057bd4c49d13484ea48e4005fe69069494ddc3455a",
+      "parent_membership_id": "et11:membership:12525",
+      "line": 991503,
+      "slot": 2,
+      "word": "invertible",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:e19e8b54fef3b15496b949d0e357140dee137a9b7d8cc511fcd67c44b0bcfc86",
+      "parent_membership_id": "et11:membership:2510",
+      "line": 88508,
+      "slot": 0,
+      "word": "excesivamente",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:e435d1d947ec737c0287ff9e5ef14966339ae593ab2c558d1ac1677319b11d73",
+      "parent_membership_id": "et11:membership:11903",
+      "line": 992937,
+      "slot": 0,
+      "word": "pretensor",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:e6bf2b761fcd429c11fdb0bf32603639d32a9b06e3af0e9a22cfdc9c3b1413b0",
+      "parent_membership_id": "et11:membership:12183",
+      "line": 998251,
+      "slot": 0,
+      "word": "tractorista",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:f19f5dbae7fda10f13fe64a0156e9da9ec1f3effaff76522246a2e4c25c47090",
+      "parent_membership_id": "et11:membership:1300",
+      "line": 904017,
+      "slot": 0,
+      "word": "facilismo",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:f631866f811c438a4b3d9d31d3e17ac16e28a4fd32c8878012a20b726a1b9386",
+      "parent_membership_id": "et11:membership:5629",
+      "line": 1002049,
+      "slot": 0,
+      "word": "objetófilo",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    },
+    {
+      "id": "s642:membership:fb4f302a42be8784afafa9f3acc20dafc8f09e4b7e27d09c3bf6e19308e98ea4",
+      "parent_membership_id": "et11:membership:11898",
+      "line": 97135,
+      "slot": 0,
+      "word": "intentona",
+      "rule": "reuse_exact_parent_documented_first_formative",
+      "frequency_transferred": false
+    }
+  ]
+}
