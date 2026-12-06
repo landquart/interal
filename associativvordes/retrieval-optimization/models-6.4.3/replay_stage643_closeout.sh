@@ -28,9 +28,14 @@ python "$root/apply_stage643_verified_increment.py" --index "$stamp/base/index.s
  --batch 9895749e996ea45c0b6b85aef8a349d17de6ef2e429e4bc3a960daf543279a66 "$pack/direct-lexical-nominalization-delta.jsonl.gz" \
  --batch 8c238cf9df47edb65730ae5bea671d1e61cd2ced7d00e981ec2932f93e361754 "$pack/exact-graph-fr-it-delta.jsonl.gz" \
  --batch fc0cee99d9b171a36550d79de073b6221f85f73803dee0ca47656158ad3a7ab2 "$stamp/es-branches-delta.jsonl.gz" \
- --batch 354b45f2d529c57110e545122040f81bd77df10f97e639983ee22ad100f038c9 "$stamp/es-repeated-source-delta.jsonl.gz"
+ --batch 354b45f2d529c57110e545122040f81bd77df10f97e639983ee22ad100f038c9 "$stamp/es-repeated-source-delta.jsonl.gz" \
+ --batch ce044af9690a1d8b1caeb1a6b238dc19409ba7202fa4cc9feb72a394a4e043e8 "$pack/es-restored.jsonl.gz" \
+ --batch b65a4927fd6673fb6465901bee1d1457bf5533ed195bb80d9684ca50b4831d89 "$pack/it-restored.jsonl.gz" \
+ --batch c33bc75ecf5af537b3c371a5f18499f61cc2c0387ca7bba84753cfa3a0a9b841 "$pack/sentido-restored-delta.jsonl.gz"
 python "$pack/prepare_rank_closeout_queue.py" --index "$stamp/applied/index.sqlite" --frequency "$freq" --out "$stamp/remaining.jsonl.gz"
-python "$pack/bind_hered_lexique.py" --index "$stamp/applied/index.sqlite" --base "$owner" --raw "$lexique" --wiki "$lexik" --out "$stamp/index.sqlite"
+python "$pack/bind_hered_lexique.py" --index "$stamp/applied/index.sqlite" --base "$owner" --raw "$lexique" --wiki "$lexik" --out "$stamp/with-hered.sqlite"
+cat "$pack"/fr-ipm-exact.jsonl.gz.part-* > "$stamp/fr-ipm-exact.jsonl.gz"
+python "$pack/stage643_fr_lexical_ipm.py" apply --index "$stamp/with-hered.sqlite" --delta "$stamp/fr-ipm-exact.jsonl.gz" --delta-sha b9e97a735912503a4edb4e184108a635f1d85fc63150dff91d3535d91ea65684 --out "$stamp/index.sqlite"
 python "$pack/rank_closeout_frequency.py" --index "$stamp/index.sqlite" --queue "$stamp/remaining.jsonl.gz" --frequency "$freq" \
  --outside "$root/cross-source-model-frontier-ranking.jsonl.gz" --heritage-delta "$root/owner-model-review.jsonl.gz" \
  --protected-aliases "$pack/protected-aliases-1.json" --ordinary-aliases "$pack/exact-owner-archive-aliases.jsonl.gz" --model-aliases "$pack/reviewed-latin-model-aliases-1.json" --out "$stamp/rank"

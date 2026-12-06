@@ -8,7 +8,7 @@ CONTAINER=Path(__file__).parent/'closeout-replay-20261206'
 class VerifiedCloseoutCheckpoint(unittest.TestCase):
     def test_packets_are_pinned_disjoint_scope_specific(self):
         r=json.loads((CONTAINER/'applied-receipt.json').read_text())
-        paths=sorted(CONTAINER.glob('*delta.jsonl.gz'))+[CONTAINER/'direct-base-reviewed.jsonl.gz']
+        paths=sorted(CONTAINER.glob('*delta.jsonl.gz'))+[CONTAINER/name for name in ('direct-base-reviewed.jsonl.gz','es-restored.jsonl.gz','it-restored.jsonl.gz')]
         split_files=['exact-graph-es-branches-delta.jsonl.gz','exact-es-repeated-source-delta.jsonl.gz']
         split_paths={name:sorted(CONTAINER.glob(name+'.part-*')) for name in split_files}
         bodies=[p.read_bytes() for p in paths if not split_paths.get(p.name)]
@@ -39,6 +39,18 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
         self.assertEqual(c['models_with_A_evidence'],0)
         self.assertEqual(c['finite_models_excluded_from_top5'],0)
         self.assertEqual(hashlib.sha256((CONTAINER/'heritage-scenarios.json').read_bytes()).hexdigest(),r['output_sha256']['heritage-rank-scenarios.json'])
+    def test_french_delta_is_exact_locked_lexical_evidence(self):
+        parts=sorted(CONTAINER.glob('fr-ipm-exact.jsonl.gz.part-*'))
+        if not parts:self.skipTest('post-recovery French delta not present')
+        raw=b''.join(p.read_bytes() for p in parts)
+        h=hashlib.sha256(raw).hexdigest()
+        self.assertEqual(h,'b9e97a735912503a4edb4e184108a635f1d85fc63150dff91d3535d91ea65684')
+        rows=[json.loads(line) for line in gzip.decompress(raw).splitlines()]
+        self.assertEqual(len(rows),125)
+        r=json.loads((CONTAINER/'fr-frequency-applied-receipt.json').read_text())
+        self.assertEqual(r['delta_sha256'],h)
+        self.assertEqual(r['membership_changes'],0)
+        self.assertEqual(r['model_binding_changes'],0)
     def test_equal_frequency_does_not_close_competition(self):
         def row(i,lo,hi,t):
             return dict(scope=i,lexeme=i,model='m',F=[lo,hi],confirmed_membership=True,
