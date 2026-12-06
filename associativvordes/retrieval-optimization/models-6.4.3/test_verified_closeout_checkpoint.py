@@ -99,9 +99,13 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
         self.assertEqual(de['input_index_sha256'],r['output_sha256'])
         it2=json.loads((CONTAINER/'it-frequency-applied-receipt-2.json').read_text())
         self.assertEqual(de['output_sha256'],it2['input_index_sha256'])
-        self.assertEqual(final['inputs']['index'],it2['output_sha256'])
+        fr2=json.loads((CONTAINER/'fr-frequency-applied-receipt-2.json').read_text())
+        es2=json.loads((CONTAINER/'es-frequency-applied-receipt-2.json').read_text())
+        self.assertEqual(it2['output_sha256'],fr2['input_index_sha256'])
+        self.assertEqual(fr2['output_sha256'],es2['input_index_sha256'])
+        self.assertEqual(final['inputs']['index'],es2['output_sha256'])
         census=json.loads((CONTAINER/'integration-census-receipt.json').read_text())
-        self.assertEqual(census['index_sha256'],it2['output_sha256'])
+        self.assertEqual(census['index_sha256'],es2['output_sha256'])
         self.assertEqual(census['unique_scope_models'],1853)
         self.assertEqual(census['mismatches'],[])
     def test_criar_scope_roles_are_diagnostic_only(self):
@@ -139,6 +143,25 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
         rec=json.loads((CONTAINER/'it-frequency-applied-receipt-2.json').read_text())
         self.assertEqual(rec['delta_sha256'],hashlib.sha256(b).hexdigest())
         self.assertEqual(rec['counts']['new_lexical_source_points'],8)
+    def test_recovered_original_serial_proofs_match_projection(self):
+        import tempfile
+        from verify_original_serial_provenance import verify
+        with tempfile.TemporaryDirectory() as d:
+            folder=CONTAINER/'original-serial-provenance'
+            suffix,graph=Path(d)/'suffix.gz',Path(d)/'graph.gz'
+            for path,glob in ((suffix,'exact-suffix-delta.jsonl.gz.part-*'),(graph,'graph-delta.jsonl.gz.part-*')):
+                path.write_bytes(b''.join(p.read_bytes() for p in sorted(folder.glob(glob))))
+            result=verify(CONTAINER.parent/'serial-graph-manifest.json.gz.b64.txt',suffix,graph)
+            self.assertEqual((result['suffix_events'],result['graph_events'],result['total_events']),(248,26,274))
+            self.assertTrue(result['source_index_unchanged'])
+    def test_two_more_frequency_lanes_do_not_overlap_their_first_lanes(self):
+        def read(pattern):
+            return {(r['lexeme'],r['source']) for r in map(json.loads,gzip.decompress(
+                b''.join(p.read_bytes() for p in sorted(CONTAINER.glob(pattern)))).splitlines())}
+        for lang,n in (('fr',23),('es',9)):
+            one,two=read(lang+'-ipm-exact.jsonl.gz.part-*'),read(lang+'-ipm-exact-2.jsonl.gz')
+            self.assertEqual(len(two),n)
+            self.assertFalse(one & two)
     def test_equal_frequency_does_not_close_competition(self):
         def row(i,lo,hi,t):
             return dict(scope=i,lexeme=i,model='m',F=[lo,hi],confirmed_membership=True,
