@@ -1,0 +1,39 @@
+name: Stage 6.4.3 exact serial graph tests
+on:
+  push:
+    branches: [audit/interal-643-national-ende-ru-continuation-20261205]
+    paths:
+      - '.github/workflows/stage643-serial-graph.yml'
+      - 'associativvordes/retrieval-optimization/models-6.4.3/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Graph and existing frequency regressions
+        working-directory: associativvordes/retrieval-optimization/models-6.4.3
+        run: |
+          python -m unittest -v test_exact_serial_graph test_automatic_frequency test_stage643_national_continuation test_model_frequency_643 test_reviewed_model_batches test_reviewed_frequency_batches
+          python - <<'PY'
+          import base64,gzip,hashlib,json
+          from pathlib import Path
+          raw=gzip.decompress(base64.b64decode(Path('serial-graph-manifest.json.gz.b64.txt').read_text()))
+          assert hashlib.sha256(raw).hexdigest()=='2be909f1eed6285a76917b58d0a6d762c18ce3aa06f89ccdb903eaaa68f94d6e'
+          rows=json.loads(raw)
+          assert len(rows)==274
+          assert len({r.get('scope',r.get('id')) for r in rows})==274
+          receipt=json.loads(Path('serial-graph-receipt-20261206.json').read_text())
+          assert receipt['result']['new_bindings']+receipt['result2']['new_bindings']==len(rows)
+          assert receipt['result2']['bindings']==6157
+          assert receipt['result2']['membership_changes']==0
+          assert receipt['result2']['global_certified']==0
+          print('Verified exact 274-scope manifest and receipt')
+          PY
