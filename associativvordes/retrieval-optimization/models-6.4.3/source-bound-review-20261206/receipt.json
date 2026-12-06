@@ -1,0 +1,73 @@
+{
+  "schema": "stage643-source-bound-review-checkpoint/1",
+  "stage_completed": false,
+  "base_commit": "2a3703f6f5af6f6e47bef26d4399887448cca9ea",
+  "archive": {
+    "name": "Interal_643_verified_closeout_review_20261206.zip",
+    "sha256": "e2a3d892dbcf149ecb0030bd30bd6e9271363a99af6d76353410b69e137166e2",
+    "bytes": 21147269,
+    "distribution": "separate downloadable recovery archive, not embedded in repository"
+  },
+  "index_sha256": "66f7befd45ad1d22f3879a4a3b6d2a5a150a08d3ebc6ad6d18f767611556f037",
+  "rank_sha256": "37a51721edb68b5c569c1afc1456943f6f8f38fcc610dfd55724878b606b7062",
+  "rank_code_sha256": "8f0305c273b05ca03fcaa54151554172a15d73994966367499bb80295c84011f",
+  "acceptance_sha256": "c6220906e6e785f482873562bd9e7eb9a8bf47ff6d30d22204f6e7198a7a0100",
+  "nav_hold_sha256": "19d5d64e05331e4ff25f075be88cf94692f364cff14535aa691506479068f1f9",
+  "proofs": {
+    "fr_variant": "baca5c0d426cb521cb08c899af2c875ed00da261fdf80a074b73fd0af6eb317b",
+    "fr_absence": "cf4a63004f8d2de96d47ff9f48ebe4390f592f6acabc9d5522847e9c2b39e4b7",
+    "profile_reuse": "467e884f212b93ba71770bdaef88cd929ac5ddb16721a3a3b8a728de1e7214e5",
+    "fr_outside": "bc68e8c88339e265d7ba83a18d1c4915d4cd3a1a24c84a8b0795312794bc7543",
+    "raw_reuse": "af7106a98c5a3d5791670919ba353b1b1f78ad19f00b4568bd85c92c2da06938"
+  },
+  "counts": {
+    "memberships": 8162,
+    "bindings": 8151,
+    "models": 3694,
+    "physical_models": 3695,
+    "suspended_experimental_bindings": 11,
+    "earlier_bindings_flagged": 22,
+    "ordinary_active_scopes": 64,
+    "protected_or_conflict_scopes": 22,
+    "specific_next_evidence": 39,
+    "admitted_finite_winners": 1192,
+    "captured_finite_winners": 184,
+    "globally_certified": 0,
+    "internal_open_comparisons": 429,
+    "new_bounded_intervals": 270,
+    "additional_outside_narrowed": 394,
+    "additional_outside_strict": 45,
+    "bounded_intervals": 38050,
+    "unknown_uppers": 15050,
+    "verified_points": 3282,
+    "contextual_lower_bounds": 268,
+    "paired_A": 0,
+    "ambiguous_finite_top5": 302,
+    "finite_top5_comparisons": 672
+  },
+  "owner_proposals": {
+    "documented": 36,
+    "existing_alias": 2,
+    "reviewed_disagreement": 1
+  },
+  "validation": {
+    "sqlite_integrity": true,
+    "foreign_keys": true,
+    "independent_database_builds_equal": true,
+    "independent_rank_proof_replay_equal": true,
+    "second_fresh_final_scan_timed_out": true,
+    "main_passed": 451,
+    "extra_passed": 14,
+    "extra_skipped": 5
+  },
+  "production_changed": false,
+  "methodology_changed": false,
+  "owner_decisions_changed": false,
+  "membership_changes": 0,
+  "open_gates": [
+    "catalogue horizon or exhausted source-specific proof",
+    "incomplete original corpus strata",
+    "unique top five or verified documented uncertainty under approved bounds",
+    "independent final acceptance"
+  ]
+}

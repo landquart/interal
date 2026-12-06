@@ -30,7 +30,7 @@ def legacy_literal_upper(tag, lang, row, caps):
     return min(hi,safe_hi)
 
 
-def compute(index, queue, frequency, outside, association=None, scenario=None, protected_aliases=None, ordinary_aliases=None, model_aliases=None, documentary_outside=None, documentary_ceilings=None, extended_outside=None, extended_ceilings=None, inherited_gate=None, prior_literal_bounds=None, prior_literal_diagnostics=None, outside_grammatical_alias=None, late_outside_source_ceiling=None):
+def compute(index, queue, frequency, outside, association=None, scenario=None, protected_aliases=None, ordinary_aliases=None, model_aliases=None, documentary_outside=None, documentary_ceilings=None, extended_outside=None, extended_ceilings=None, inherited_gate=None, prior_literal_bounds=None, prior_literal_diagnostics=None, outside_grammatical_alias=None, late_outside_source_ceiling=None, additional_outside_bounds=None):
     """Compute over the supplied frozen frontier, preserving unknowns and ties."""
     db=read(index); fdb=read(frequency)
     profiles={}
@@ -356,6 +356,13 @@ def compute(index, queue, frequency, outside, association=None, scenario=None, p
                 counts['extended_corpus_recomputed_ceilings']+=1
                 counts['extended_corpus_narrowed_ceilings']+=hi<previous_hi
                 counts['extended_corpus_new_strict_bounds']+=hi<floor<=previous_hi
+            if additional_outside_bounds and (mid,r['key']) in additional_outside_bounds:
+                old_hi=hi
+                cap=additional_outside_bounds[mid,r['key']]
+                if not 0<=cap<=100:raise ValueError('invalid outside upper bound')
+                hi=min(hi,cap)
+                counts['additional_outside_narrowed']+=hi<old_hi
+                counts['additional_outside_strict']+=hi<floor<=old_hi
             (outside_bounded if hi<floor else outside_open).append([r['key'],hi])
         prior_open=[]
         for tag in ('archive_open','newer_open','outside_open'):
