@@ -171,3 +171,14 @@ class ExactFrequencyIncrement(unittest.TestCase):
         self.assertIsNone(optional_observed_ipm(''))
         self.assertEqual(optional_observed_ipm('0'),Decimal(0))
         self.assertEqual(optional_observed_ipm('58.134'),Decimal('58.134'))
+
+    def test_exact_rank_only_replay_does_not_force_frequency_rebuild(self):
+        from replay_stage643_reviewed_late_cycle import IT_DON_ROLE_ANCHOR
+        r=json.loads((PACK/'verified-rank-and-frequency-tail-continuation.json').read_text())
+        latest=json.loads((PACK/'exact-fr-late-sixteen-frequency-dual-replay.json').read_text())
+        self.assertEqual(r['starting_sha256'],IT_DON_ROLE_ANCHOR)
+        self.assertEqual(r['role_build_on_old_rank'],{'it-don-role':'built'})
+        self.assertEqual(r['role_cache_check'],{'it-don-role':'reused'})
+        self.assertEqual(r['checkpoint_sha256'],latest['output_sha256']['index.sqlite'])
+        self.assertEqual(len(r['reused_confirmed_waves']),3)
+        self.assertFalse(r['second_run_new_frequency_builds'] or r['stage_completed'])

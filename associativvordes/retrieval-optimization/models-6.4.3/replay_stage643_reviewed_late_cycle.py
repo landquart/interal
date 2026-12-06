@@ -89,6 +89,53 @@ def write_json(path, data):
     os.replace(fd.name,path)
 
 
+IT_DON_ROLE_ANCHOR = '2ff5797de13ce6392ff57909c968dfa6dc739451e3326469df8542cf3c60fe57'
+IT_DON_ROLE_GATE = 'b6c706e93d58517044c9dcac5954a2d457b421493b7d2b0e43c87a2477a15c7c'
+
+
+def resume_rank_only_role(left,right,owner,frequency,checkpoints):
+    # This approved rank-only step cannot be identified by a new SQLite digest.
+    # Pin its rank and plan separately so the next I/O wave cannot lose the
+    # documented negative result for the precise Italian DON role.
+    expected=read(PACK/'exact-it-don-role-dual-replay.json')
+    require(expected['role_gate_sha256']==IT_DON_ROLE_GATE
+            and expected['replay_sha256']['index.sqlite']==IT_DON_ROLE_ANCHOR,
+            'exact rank-role receipt anchor drift')
+    baseline=twin_hashes(left,right)
+
+    def verify(a,b):
+        got=twin_hashes(a,b)
+        require(got['index.sqlite']==baseline['index.sqlite']
+                and got['remaining.jsonl.gz']==baseline['remaining.jsonl.gz']
+                and got['receipt.json']==baseline['receipt.json'],
+                'rank-only replay changed catalogue bytes or SQLite receipt')
+        require(got==(expected['replay_sha256'] | {'receipt.json':baseline['receipt.json']}),
+                'rank-only validated outputs differ from the approved receipt')
+
+    before=read(left/'rank/receipt.json')['inputs']['inherited_role_gate']
+    if before==IT_DON_ROLE_GATE:
+        verify(left,right)
+        return left,right,'input_already_reviewed'
+    require(before==sha(PACK/'exact-inherited-role-methodology-review.json.gz'),
+            'unknown predecessor for exact Italian rank-only role')
+    final=checkpoints/('it-don-role-rank-only-'+IT_DON_ROLE_GATE[:16])
+    if final.exists():
+        verify(final/'first',final/'second')
+        return final/'first',final/'second','reused'
+    with tempfile.TemporaryDirectory(prefix='.stage643-late-role-',dir=checkpoints) as tmp:
+        wrapper=Path(tmp)/'twin';wrapper.mkdir()
+        def play(label):
+            args=['bash',str(ROOT/'replay_stage643_exact_it_don_role.sh'),
+                  str(left if label=='first' else right),str(owner),str(frequency),str(wrapper/label)]
+            with (checkpoints/('it-don-role-rank-only-'+label+'.log')).open('wb') as log:
+                subprocess.run(args,check=True,stdout=log,stderr=subprocess.STDOUT)
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            list(workers.map(play,('first','second')))
+        verify(wrapper/'first',wrapper/'second')
+        wrapper.rename(final)
+    return final/'first',final/'second','built'
+
+
 def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_originals=None,es_native=None,es_global=None,ru_originals=None,ru_wiki=None,de_native=None,de_global=None,it_originals=None):
     checkpoints.mkdir(parents=True,exist_ok=True)
     by_input = {base:(name,packets) for name,(base,packets) in LATE_WAVES.items()}
@@ -107,8 +154,14 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
         current = start
         seen = {current}
         built,reused = [],[]
+        rank_only_waves = {}
         blocked = None
-        while current in by_input:
+        while current in by_input or current==IT_DON_ROLE_ANCHOR:
+            if current==IT_DON_ROLE_ANCHOR:
+                left,right,state=resume_rank_only_role(left,right,owner,frequency,checkpoints)
+                rank_only_waves['it-don-role']=state
+            if current not in by_input:
+                break
             name,packets=by_input[current]
             lexical = current in FREQUENCY_WAVES
             bnc=name in ('bnc-five-source-contextual','bnc-ten-source-contextual','bnc-thirteen-source-contextual','bnc-21-source-contextual','bnc-35-source-contextual','bnc-37-source-contextual','bnc-extra-five-source-contextual','bnc-extra-seven-source-contextual')
@@ -193,7 +246,7 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
             seen.add(current)
         last={'schema':'stage643-reviewed-late-cycle/1','starting_sha256':start,
               'checkpoint_sha256':current,'checked_inputs':pins,'built_waves':built,
-              'reused_waves':reused,'left':str(left),'right':str(right),
+              'reused_waves':reused,'rank_only_waves':rank_only_waves,'left':str(left),'right':str(right),
               'awaits_new_verified_evidence':blocked is None,'blocked_next_wave':blocked,
               'stage_completed':False}
         write_json(checkpoints/'latest-validated.json',last)
