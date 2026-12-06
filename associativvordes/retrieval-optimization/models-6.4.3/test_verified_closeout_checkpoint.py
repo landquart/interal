@@ -119,6 +119,7 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
         runner=(CONTAINER.parent/'replay_stage643_closeout.sh').read_text()
         packets=(('fused',84),) if 'stage643-itwac-exact-fused.jsonl.gz' in runner else (
                  (('5',39),('6',14)) if 'stage643-itwac-exact-6.jsonl.gz' in runner else ())
+        if 'stage643-itwac-exact-8.jsonl.gz' in runner:packets=packets+(('8',62),)
         for name,count in packets:
             stage=json.loads((CONTAINER/f'it-frequency-applied-receipt-{name}.json').read_text())
             self.assertEqual(stage['input_index_sha256'],last)

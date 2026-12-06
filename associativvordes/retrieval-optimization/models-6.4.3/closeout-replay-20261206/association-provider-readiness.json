@@ -1,0 +1,17 @@
+{
+  "checked_utc": "2026-12-06T06:23:32Z",
+  "actual_scoring_calls": 0,
+  "candidate_data_uploaded": false,
+  "paid_or_account_operation_performed": false,
+  "primary_checkpoint": "Qwen/Qwen3-235B-A22B-FP8",
+  "primary_checkpoint_weight_bytes": 239034937344,
+  "primary_checkpoint_weight_shards": 48,
+  "primary_checkpoint_source": "https://huggingface.co/Qwen/Qwen3-235B-A22B-FP8",
+  "primary_weight_index_source": "https://huggingface.co/Qwen/Qwen3-235B-A22B-FP8/resolve/main/model.safetensors.index.json",
+  "primary_inference_provider_status": "No deployment of the exact checkpoint is published on Hugging Face Inference Providers; this is not a claim about all external services.",
+  "alternate_primary_checkpoints_not_equivalent": ["qwen3-235b-a22b-instruct-2507", "qwen3-235b-a22b-thinking-2507", "qwen3.6-35b-a3b/latest"],
+  "independent_provider_runtime_reference": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "independent_provider_caveat": "The mutable API labels are not run provenance. Record actual served version, blind score and identical prompt when authorized.",
+  "required_next_input": "An authorized verified runtime for the exact primary checkpoint and independently blind comparator, or saved compliant exact transcripts. Do not copy secret API tokens into source artifacts.",
+  "methodology_changed": false
+}
