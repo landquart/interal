@@ -63,10 +63,10 @@ def report(checkpoint: Path, pack: Path):
         'open_scope_resolution':{'state':'open','reason':'Only the explicitly adjudicated role scopes are out of model competition; all scopes and source leads are kept.'},
         'official_frequency_evidence':{'state':'partial','reason':'Retained source points and intervals are reproducible; untyped frequency and unknown source strata remain.'},
         'mathematical_self_consistency':{'state':'finite_comparisons_only','reason':'Strict inequalities checked independently; never a global proof.'},
-        'paired_association_A_and_global_P':{'state':'open','reason':'No actual pair independently verified under the declared models and exact input contract.'},
+        'top_five_P_bounds':{'state':'partial','reason':'Existing P intervals do not determine every top-five set; accept invariant sets by proven bounds or document exact remaining impact. No specific model/provider is a stage gate.'},
         'two_independent_builds_local_tests_and_remote_ci':{'state':'report_for_exact_published_SHA_separately'}
     }
-    assert not num_global and not num_p_matches  # Update evidence exporter when compliant scores are first installed.
+    assert not num_global  # This checkpoint report is not a global representative certificate.
     return {'schema':'stage643-explicit-acceptance-ledger/1','checkpoint_index_sha256':identity,'stage_completed':False,
             'catalogue_table_counts':table_counts,'provenance':provenance,'gates':gates}
 

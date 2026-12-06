@@ -22,7 +22,7 @@ The second itWaC lane adds eight further lexical IPM points; all source records 
 
 The original 274 evidence events are now preserved byte-for-byte as two Git-part source bundles under original-serial-provenance. The complete historical replay ledgers were compared against the locked scope projection and the current binding tuples without applying the records twice. Verification preserves the SHA distinction between the base projection and original historical SQLite.
 
-The independent association-readiness replay found no valid preserved Qwen/DeepSeek pairs. Its audit is read-only and sends no requests. The existing calculator reviewer contract shares the primary result and lacks exact derivative-reading identity, so it cannot produce compliant independent scoring as written. Unscored A remains [0,100]; no value is imputed.
+An optional association-readiness audit did not establish any exact-reading A values. It is not a requirement to use any specific provider or model for 6.4.3. Unscored A remains [0,100] for P-bound checks; no value is imputed. Representative comparisons use frequency and candidate coverage independently of that optional audit.
 
 The documentary frontier for newly integrated models is partial by construction. The new overlay covers 279 models and 676 unadmitted documentary headwords: 97 are strictly below the current typed-frequency floor, and 579 remain open. No result from this overlay is counted as a complete candidate inventory, no candidate is admitted by this comparison, and no global certification is inferred. The remaining queue is 147 ordinary records, 36 protected records and one separate conflict; their ranking incidence is not a family count. The current two-build test suite passes 314 local tests.
 

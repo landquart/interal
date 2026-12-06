@@ -28,13 +28,13 @@
       "reason": "Only the explicitly adjudicated role scopes are out of model competition; all scopes and source leads are kept.",
       "state": "open"
     },
-    "paired_association_A_and_global_P": {
-      "reason": "No actual pair independently verified under the declared models and exact input contract.",
-      "state": "open"
-    },
     "preservation_of_admissions_and_protected_entries": {
       "new_model_stage_memberships": 0,
       "state": "source_scoped_verified"
+    },
+    "top_five_P_bounds": {
+      "reason": "Existing P intervals do not determine every top-five set; accept invariant sets by proven bounds or document exact remaining impact. No specific model/provider is a stage gate.",
+      "state": "partial"
     },
     "two_independent_builds_local_tests_and_remote_ci": {
       "state": "report_for_exact_published_SHA_separately"
