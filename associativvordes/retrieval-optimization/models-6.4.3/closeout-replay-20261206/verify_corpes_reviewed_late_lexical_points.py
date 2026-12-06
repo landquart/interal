@@ -1,0 +1,67 @@
+"""Reopen the original POS ledger and both exact Spanish dictionary carrier lines."""
+from collections import defaultdict
+from decimal import Decimal
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import sys
+from restore_stage643_locked_projection import require, ro, sha
+from apply_es_corpus_ipm import RAW_SHA, SOURCE, rows
+
+LEDGER='91166ccb68bafe84e21d080d0d0e408781c69fb773f2ef389ca09299dc401ecc'
+
+
+def run(index, ledger, native, global_es, packet):
+    bodies=list(rows(packet))
+    require(len(bodies)==len({r['lexeme'] for r in bodies})==8,'unexpected exact identities')
+    archive=gzip.decompress(ledger.read_bytes())
+    require(hashlib.sha256(archive).hexdigest()==LEDGER,'reviewed original POS ledger changed')
+    census={r['lexeme_id']:r for r in map(json.loads,archive.splitlines())}
+    wanted=defaultdict(dict)
+    for r in bodies:
+        i=r['lexeme']
+        expected=census[i]
+        require(r['raw_original_reviewed_via_receipted_ledger_sha256']==LEDGER and r['raw_sha256']==RAW_SHA,
+                'wrong raw source provenance')
+        require(expected['approved_source_id']==r['source']==SOURCE and expected['exact_POS_loci']==r['raw_loci'] and
+                expected['grammatical_code']==r['raw_pos'] and expected['word']==r['word'] and
+                Decimal(expected['positive_lemma_POS_ipm'])==Decimal(str(r['IPM'][0]))==Decimal(str(r['IPM'][1])),
+                'corpus source point drift '+i)
+        require(not r['sense_IPM_certified'] and len(r['dictionary_heads'])==2 and
+                {h['edition'] for h in r['dictionary_heads']}=={'es','en'} and r['editorial_head']['articleUrl'],
+                'incomplete exact lexical evidence '+i)
+        for h in r['dictionary_heads']:
+            d=wanted[h['edition']]
+            require(h['line'] not in d,'duplicate dictionary proof')
+            d[h['line']]=h
+        with ro(index) as db:
+            x,=r['archived_bindings']
+            result=db.execute('''select m.id,m.sense_id,m.family,b.model_id
+                from membership m join binding b on m.id=b.membership_id where m.lexeme_id=?''',(i,)).fetchall()
+            require(result==[(x['scope'],x['sense_locator'],x['family'],x['model'])] and
+                    (expected['sense_id'],expected['family'])==(x['sense_locator'],x['family']) and
+                    not db.execute('select 1 from owner_model_resolution where scope=?',(x['scope'],)).fetchall(),
+                    'archive lexeme/sense/model or owner state changed '+i)
+    for ed,path in (('es',native),('en',global_es)):
+        d=wanted[ed]; h=sha(path); seen=set()
+        with gzip.open(path,'rb') as f:
+            for i,raw in enumerate(f,1):
+                if i>max(d):break
+                if i not in d:continue
+                q=d[i];v=json.loads(raw)
+                require(h==q['source_sha256'] and hashlib.sha256(raw).hexdigest()==q['raw_sha256'],
+                        'frozen dictionary locus changed')
+                require((v['word'],v['pos'],v['lang_code'])==(q['word'],q['pos'],'es'),'lexical source head changed')
+                slots=[{'slot':i,'gloss':s['glosses']} for i,s in enumerate(v['senses'])
+                       if s.get('glosses') and not s.get('form_of') and not s.get('alt_of')]
+                require(slots==q['exact_slots'],'source sense layout changed')
+                seen.add(i)
+        require(set(d)==seen,'missing source line')
+    print(json.dumps({'exact_dictionary_heads_reopened':16,'exact_corpus_source_points_checked':len(bodies),
+        'original_corpus_raw_reopened':False,'original_pos_ledger_sha256':LEDGER,
+        'no_sense_frequency_claim':True},sort_keys=True))
+
+
+if __name__=='__main__':
+    run(*map(Path,sys.argv[1:]))

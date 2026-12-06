@@ -20,3 +20,7 @@ with the original approved predecessor frequency files and Oxford XML edition.
 The validation reopens full normalized document word bags and every accepted
 lexical POS context. Contextual lower bounds are kept separate from exact IPM
 points and are not estimates of frequency by sense.
+For exact CORPES lexical points, supply the two pinned Spanish dictionary
+carriers with `--es-native` and `--es-global`. The current proof reopens the
+received exact POS ledger; it does not claim that the original raw CORPES
+download was freshly recovered.

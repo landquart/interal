@@ -28,6 +28,12 @@ FREQUENCY_WAVES = {
     'c827c7efcccaeca749ecbe950286d675c8be111c59a6ae295c046a9b53d4a8a5':
         ('bnc-ten-source-contextual', [('ebb0e39c35425dc9314c20ad09668b8a7409a2011bd4bb00fb8b7446b20b4483',
                                        'bnc-ten-exact-original-context-floors.json.gz')]),
+    'a15251471474691e0895ae462f7e535266463b3dc31f8d5450dbd90f6b12fe1e':
+        ('corpes-eight-source-lexical', [('8cf4475d64953f04d97a54033935414e0c3c8aaed72fda25889e4daa2899d5d6',
+                                         'es-corpes-eight-exact-lexical-points.jsonl.gz')]),
+    '4ef60a74f30a010a06c89c960b49e0cf9e8cfa4dbcb7fdb4c35a7c15fdfc32a9':
+        ('bnc-thirteen-source-contextual', [('6aaadd445b012da31172675b9b7c795c1da03cd3ea1fa67c93bce17f91f0a804',
+                                            'bnc-thirteen-exact-original-context-floors.json.gz')]),
 }
 
 
@@ -53,7 +59,7 @@ def write_json(path, data):
     os.replace(fd.name,path)
 
 
-def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_originals=None):
+def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_originals=None,es_native=None,es_global=None):
     checkpoints.mkdir(parents=True,exist_ok=True)
     by_input = {base:(name,packets) for name,(base,packets) in LATE_WAVES.items()}
     require(len(by_input)==len(LATE_WAVES), 'ambiguous reviewed waves for input')
@@ -63,7 +69,7 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
         fcntl.flock(lock,fcntl.LOCK_EX)
         def inputs():
             return {'owner':sha(owner),'frequency':sha(frequency)} | {
-                name:sha(path) for name,path in [('books',books),('wiki',wiki)] if path} | (
+                name:sha(path) for name,path in [('books',books),('wiki',wiki),('es_native',es_native),('es_global',es_global)] if path} | (
                     {name:sha(bnc_originals/name) for name in ('bnc-clean2.num','bnc-doc.num.xz','en_lookup.gz','edition.zip')}
                     if bnc_originals else {})
         pins = inputs()
@@ -75,11 +81,15 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
         while current in by_input:
             name,packets=by_input[current]
             lexical = current in FREQUENCY_WAVES
-            bnc=name in ('bnc-five-source-contextual','bnc-ten-source-contextual')
+            bnc=name in ('bnc-five-source-contextual','bnc-ten-source-contextual','bnc-thirteen-source-contextual')
+            corpes=name=='corpes-eight-source-lexical'
+            if corpes and not (es_native and es_global):
+                blocked={'wave':name,'reason':'exact Spanish dictionary carrier paths required'}
+                break
             if bnc and not bnc_originals:
                 blocked={'wave':name,'reason':'exact BNC original files required'}
                 break
-            if lexical and not bnc and not (books and wiki):
+            if lexical and not bnc and not corpes and not (books and wiki):
                 blocked={'wave':name,'reason':'exact original Lexique and Lexik paths required'}
                 break
             (source_sha, source_name),=packets
@@ -105,6 +115,10 @@ def run(left,right,owner,frequency,checkpoints,books=None,wiki=None,bnc_original
                             args=['bash',str(ROOT/'replay_stage643_exact_bnc_floor_increment.sh'),
                                   str(left if label=='first' else right),str(owner),str(frequency),
                                   str(bnc_originals),str(source),source_sha,str(wrapper/label)]
+                        elif corpes:
+                            args=['bash',str(ROOT/'replay_stage643_exact_corpes_frequency_increment.sh'),
+                                  str(left if label=='first' else right),str(owner),str(frequency),
+                                  str(es_native),str(es_global),str(source),source_sha,str(wrapper/label)]
                         elif lexical:
                             args=['bash',str(ROOT/'replay_stage643_exact_fr_frequency_increment.sh'),
                                   str(left if label=='first' else right),str(owner),str(frequency),
@@ -136,6 +150,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('left','right','owner','frequency','checkpoints'):
         p.add_argument('--'+name,required=True,type=lambda s:Path(s).resolve())
-    for name in ('books','wiki','bnc-originals'):
+    for name in ('books','wiki','bnc-originals','es-native','es-global'):
         p.add_argument('--'+name,type=lambda s:Path(s).resolve())
     print(json.dumps(run(**vars(p.parse_args())),sort_keys=True))

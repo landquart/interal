@@ -38,7 +38,29 @@ REVIEWED = {
   'en_lookup.gz': '8b5c845960584fdf72291e4f70f0a5e4401568492f4e090c013eec00d67bda05',
   'matched_bags': 'b462b93d597c59081ded60dd8a7c7e19b683b2234fd23acaa795b2b7a6d19c39'},
  'c827c7efcccaeca749ecbe950286d675c8be111c59a6ae295c046a9b53d4a8a5',
- 'c827c7efcccaeca749ecbe950286d675c8be111c59a6ae295c046a9b53d4a8a5')
+ 'c827c7efcccaeca749ecbe950286d675c8be111c59a6ae295c046a9b53d4a8a5'),
+    '6aaadd445b012da31172675b9b7c795c1da03cd3ea1fa67c93bce17f91f0a804': ({'aspect': (10967, 4, 'SUBST'),
+  'creation': (3078, 3, 'SUBST'),
+  'crescendo': (3199, 4, 'SUBST'),
+  'fact': (1114, 6, 'SUBST'),
+  'incredible': (3143, 2, 'ADJ'),
+  'luminary': (6715, 1, 'SUBST'),
+  'modern': (7628, 2, 'ADJ'),
+  'movement': (743, 1, 'SUBST'),
+  'peaceful': (8546, 1, 'ADJ'),
+  'portable': (9234, 1, 'ADJ'),
+  'section': (10390, 1, 'SUBST'),
+  'sector': (10391, 13, 'SUBST'),
+  'solution': (10818, 1, 'SUBST')},
+ {'approved': '2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f',
+  'bnc-clean2.num': '5d6e12ca8cb5c298cc2c9fcb20348a3b626b65c3e7f20f5b45d2fb74a40de28e',
+  'bnc-doc.num.xz': 'c1d7352198fdd0fb319b18218ba2796ed57605d2b6142d98a0301d74e6af3040',
+  'document_identity': '6b0cf2a6abbe1f290037483959159a145b8b9272fc4c33d43c8d1969249d4af0',
+  'edition.zip': '5e803cc76ac2cf89260688ec93f60c6a0389ea08a5aea427057acad0c30901f5',
+  'en_lookup.gz': '8b5c845960584fdf72291e4f70f0a5e4401568492f4e090c013eec00d67bda05',
+  'matched_bags': 'b462b93d597c59081ded60dd8a7c7e19b683b2234fd23acaa795b2b7a6d19c39'},
+ '4ef60a74f30a010a06c89c960b49e0cf9e8cfa4dbcb7fdb4c35a7c15fdfc32a9',
+ 'a15251471474691e0895ae462f7e535266463b3dc31f8d5450dbd90f6b12fe1e')
 }
 def apply(p):
     labels, pins, baseline, reference = REVIEWED[p.delta_sha]

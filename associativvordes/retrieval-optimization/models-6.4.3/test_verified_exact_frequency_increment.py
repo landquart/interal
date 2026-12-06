@@ -63,3 +63,18 @@ class ExactFrequencyIncrement(unittest.TestCase):
         self.assertEqual(p['frequency_rollup']['source_points'],2951)
         self.assertEqual(p['frequency_rollup']['contextual_lower_bounds'],149)
         self.assertEqual(p['top_five']['not_a_unique_top_five_even_within_finite_comparison'],302)
+
+    def test_spanish_original_pos_ledger_and_third_bnc_batch(self):
+        e=json.loads((PACK/'exact-corpes-eight-frequency-dual-replay.json').read_text())
+        self.assertEqual(e['new_source_points'],8)
+        self.assertEqual(e['rank_after']['admitted_finite_winners'],1021)
+        b=json.loads((PACK/'exact-bnc-thirteen-contextual-dual-replay.json').read_text())
+        self.assertEqual(b['new_contextual_lower_bounds'],13)
+        self.assertEqual(b['rank_after']['admitted_finite_winners'],1028)
+        self.assertEqual(b['rank_after']['globally_certified'],0)
+        self.assertEqual(e['output_sha256']['remaining.jsonl.gz'],b['output_sha256']['remaining.jsonl.gz'])
+        p=json.loads((PACK/'source-search-planning/current-acceptance-after-bnc-thirteen.json').read_text())
+        self.assertEqual(p['checkpoint_index_sha256'],b['output_sha256']['index.sqlite'])
+        self.assertEqual(p['frequency_rollup']['source_points'],2959)
+        self.assertEqual(p['frequency_rollup']['contextual_lower_bounds'],162)
+        self.assertFalse(p['stage_completed'])
