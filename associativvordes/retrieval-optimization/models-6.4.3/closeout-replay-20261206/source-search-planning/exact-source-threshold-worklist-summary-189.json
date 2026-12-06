@@ -1,0 +1,365 @@
+{
+  "can_change_index_or_issue_certificates": false,
+  "counts": {
+    "de": {
+      "admitted_potential_models": 11,
+      "lexemes": 38,
+      "models": 38,
+      "source_actions": 94
+    },
+    "en": {
+      "admitted_potential_models": 303,
+      "lexemes": 304,
+      "models": 304,
+      "source_actions": 1035
+    },
+    "es": {
+      "admitted_potential_models": 123,
+      "lexemes": 232,
+      "models": 232,
+      "source_actions": 890
+    },
+    "fr": {
+      "admitted_potential_models": 124,
+      "lexemes": 202,
+      "models": 202,
+      "source_actions": 515
+    },
+    "it": {
+      "admitted_potential_models": 153,
+      "lexemes": 291,
+      "models": 291,
+      "source_actions": 641
+    },
+    "ru": {
+      "admitted_potential_models": 92,
+      "lexemes": 208,
+      "models": 208,
+      "source_actions": 255
+    }
+  },
+  "full_machine_readable_worklist_sha256": "e1fb976cd38ee1acee8e31b877e0e1735e1b28565491c8e04c250e66785bac4c",
+  "greatest_unpriced_priorities": {
+    "de": [
+      {
+        "model": "stage643:model:scrib:de:native-prefix:unter",
+        "source": "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 5.840664560586428e-06
+        },
+        "word": "unterschreiben"
+      },
+      {
+        "model": "stage643:model:scrib:de:native-prefix:unter",
+        "source": "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 5.840664560586428e-06
+        },
+        "word": "unterschreiben"
+      },
+      {
+        "model": "stage643:model:scrib:de:native-prefix:vor",
+        "source": "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 5.840664560586428e-06
+        },
+        "word": "vorschreiben"
+      },
+      {
+        "model": "stage643:model:scrib:de:native-prefix:unter",
+        "source": "de/dlexdb.lemma.cleaned_ipm6.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 2.920333010375919e-06
+        },
+        "word": "unterschreiben"
+      },
+      {
+        "model": "stage643:model:scrib:de:native-prefix:vor",
+        "source": "de/dlexdb.lemma.cleaned_ipm6.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 2.920333010375919e-06
+        },
+        "word": "vorschreiben"
+      }
+    ],
+    "en": [
+      {
+        "model": "stage643:model:curr:en:latin-pivot:cursus",
+        "source": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 5.840664560586428e-06
+        },
+        "word": "course"
+      },
+      {
+        "model": "stage643:model:curr:en:latin-pivot:cursus",
+        "source": "en/bnc-clean2.lemmatized_spacy_ipm6.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 5.840664560586428e-06
+        },
+        "word": "course"
+      },
+      {
+        "model": "stage643:model:curr:en:latin-pivot:cursus",
+        "source": "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 2.920333010375919e-06
+        },
+        "word": "course"
+      },
+      {
+        "model": "stage643:model:curr:en:latin-pivot:cursus",
+        "source": "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 2.920333010375919e-06
+        },
+        "word": "course"
+      },
+      {
+        "model": "stage643:model:ven:en:prefix:out:ex",
+        "source": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 5.840664560586428e-06
+        },
+        "word": "event"
+      }
+    ],
+    "es": [
+      {
+        "model": "stage643:model:ag:es:latin-pivot:actor",
+        "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 7.5094258636111215e-06
+        },
+        "word": "actor"
+      },
+      {
+        "model": "stage643:model:labor:es:native-suffix:denominal_relation:-al",
+        "source": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 1.2515712901611083e-06
+        },
+        "word": "laboral"
+      },
+      {
+        "model": "stage643:model:salv:es:latin-pivot:salvator",
+        "source": "es/es_wordlist.lemmatized_stanza_ipm6.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 1.2515712901611083e-06
+        },
+        "word": "salvador"
+      },
+      {
+        "model": "stage643:model:cogn:es:native-suffix:deverbal_action:-miento",
+        "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 7.5094258636111215e-06
+        },
+        "word": "conocimiento"
+      },
+      {
+        "model": "stage643:model:voc:es:native-suffix:denominal_agent:-ero",
+        "source": "es/es_wordlist.lemmatized_stanza_ipm6.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 1.2515712901611083e-06
+        },
+        "word": "vocero"
+      }
+    ],
+    "fr": [
+      {
+        "model": "stage643:model:sol:fr:prefix:away:de",
+        "source": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 5.840664560586428e-06
+        },
+        "word": "désolé"
+      },
+      {
+        "model": "stage643:model:salv:fr:latin-pivot:salus",
+        "source": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 5.840664560586428e-06
+        },
+        "word": "salut"
+      },
+      {
+        "model": "stage643:model:ven:fr:prefix:under:sub",
+        "source": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 5.840664560586428e-06
+        },
+        "word": "souvenir"
+      },
+      {
+        "model": "stage643:model:habit:fr:native-pivot:habitant",
+        "source": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 2.920333010375919e-06
+        },
+        "word": "habitant"
+      },
+      {
+        "model": "stage643:model:ven:fr:prefix:under:sub",
+        "source": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 5.840664560586428e-06
+        },
+        "word": "souvenir"
+      }
+    ],
+    "it": [
+      {
+        "model": "stage643:model:spec:it:prefix:back:re",
+        "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 8.760996840879641e-06
+        },
+        "word": "rispetto"
+      },
+      {
+        "model": "stage643:model:inter:it:english-pivot:internet",
+        "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 8.760996840879641e-06
+        },
+        "word": "internet"
+      },
+      {
+        "model": "stage643:model:mov:it:native-suffix:action:-mento",
+        "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 8.760996840879641e-06
+        },
+        "word": "movimento"
+      },
+      {
+        "model": "stage643:model:form:it:prefix:back:re",
+        "source": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 8.760996840879641e-06
+        },
+        "word": "riforma"
+      },
+      {
+        "model": "stage643:model:pat:it:latin-pivot:patiens",
+        "source": "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 4.380499515563878e-06
+        },
+        "word": "paziente"
+      }
+    ],
+    "ru": [
+      {
+        "model": "stage643:model:jur:ru:latin-pivot:iuridicus",
+        "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 5.840664560586428e-06
+        },
+        "word": "юридический"
+      },
+      {
+        "model": "stage643:model:jur:ru:latin-pivot:iuridicus",
+        "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 5.840664560586428e-06
+        },
+        "word": "юридический"
+      },
+      {
+        "model": "stage643:model:manu:ru:latin-pivot:manuarius",
+        "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 5.840664560586428e-06
+        },
+        "word": "манера"
+      },
+      {
+        "model": "stage643:model:manu:ru:latin-pivot:manuarius",
+        "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 5.840664560586428e-06
+        },
+        "word": "манера"
+      },
+      {
+        "model": "stage643:model:jur:ru:latin-pivot:iuridicus",
+        "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json",
+        "threshold": {
+          "competing_upper_F": 0,
+          "minimum_source_IPM_lower": 1e-06,
+          "nominal_F_lower": 5.840664560586428e-06
+        },
+        "word": "юридический"
+      }
+    ]
+  },
+  "index_sha256": "4e2ccab7e2de473d0df198a68b5dce00790d1f7709940f7c439923a99d75397f",
+  "omissions": {
+    "F_upper_cannot_win_with_any_proof": 3918,
+    "identity_or_legacy_rate_hold": 774
+  },
+  "plan_only": true,
+  "record_count": 3430,
+  "schema": "stage643-exact-source-threshold-worklist/1",
+  "scope": "Only exact current documented lexical/model identities and approved source observations. The minimum physically attainable original lexical share is not established by this planning envelope. Different sources or competitors overlap."
+}
