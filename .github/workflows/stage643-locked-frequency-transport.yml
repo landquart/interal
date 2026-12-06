@@ -1,0 +1,36 @@
+name: Stage 6.4.3 locked frequency source transport
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - '.github/workflows/stage643-locked-frequency-transport.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [de, en, es, fr, it, ru]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9d145d12d15f49431fb4a1378826ed3a76df16c6
+          sparse-checkout: |
+            associativvordes/frequency lists/${{ matrix.language }}
+          sparse-checkout-cone-mode: false
+          lfs: true
+      - name: Package immutable original frequency data
+        run: |
+          cd "associativvordes/frequency lists"
+          tar -czf "${RUNNER_TEMP}/locked-ipm-${{ matrix.language }}.tar.gz" "${{ matrix.language }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: locked-ipm-${{ matrix.language }}
+          path: ${{ runner.temp }}/locked-ipm-${{ matrix.language }}.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
