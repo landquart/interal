@@ -1,0 +1,36 @@
+name: Stage 6.4.3 complete competing lexical heads
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - '.github/workflows/stage643-complete-competing-heads.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [en, de, es, fr, it, ru]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/retrieval-optimization/models-6.4.3/resolve3-20261206/normalized-frequency-closeout
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Scan complete dictionary for current unresolved heads
+        working-directory: associativvordes/retrieval-optimization/models-6.4.3/resolve3-20261206/normalized-frequency-closeout
+        run: python scan_dictionary_heads.py --edition ${{ matrix.edition }} --targets targets.json.gz.b64.txt --out "${RUNNER_TEMP}/head-audit"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage643-complete-heads-${{ matrix.edition }}
+          path: ${{ runner.temp }}/head-audit/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
