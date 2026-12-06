@@ -144,6 +144,17 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
                 self.assertFalse(x['sense_IPM_certified'])
                 self.assertFalse(x['lexical_IPM_point_certified'])
                 self.assertLess(x['proposed_IPM_interval'][0],x['proposed_IPM_interval'][1])
+        if 'bnc-provenance-contextual-floor-proof.json' in runner:
+            step=json.loads((CONTAINER/'bnc-frequency-applied-receipt-context.json').read_text())
+            self.assertEqual(step['input_index_sha256'],last)
+            last=step['output_sha256']
+            raw=(CONTAINER/'bnc-provenance-contextual-floor-proof.json').read_bytes()
+            self.assertEqual(step['delta_sha256'],hashlib.sha256(raw).hexdigest())
+            self.assertEqual(step['counts']['new_contextual_lower_bounds'],1)
+            self.assertEqual(step['new_positive_points'],0)
+            x=json.loads(raw)
+            self.assertEqual(x['strict_lower_bound_typed_count'],152)
+            self.assertFalse(x['sense_IPM_certified'])
         self.assertEqual(final['inputs']['index'],last)
         census=json.loads((CONTAINER/'integration-census-receipt.json').read_text())
         self.assertEqual(census['index_sha256'],last)

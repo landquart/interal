@@ -1,0 +1,13 @@
+from recover import *
+pin='33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c';q=Path(sys.argv[1]);b=Batch(q)
+p={d['scope']:d for d in map(json.loads,gzip.open(q/'plan/work.jsonl.gz','rt'))}
+cases={
+926:(300743,0,'mortuaire','mor:fr:latin-pivot:mortuarius','mortuarius_adjective_from_mortuus',909,'https://www.e-rara.ch/download/pdf/31109630.pdf#page=69',['https://gallica.bnf.fr/ark:/12148/bpt6k5460034d','https://dictionnaire.synapx.fr/mot/mortuaire','https://www.dictionnaire-academie.fr/article/A9M2900','https://www.dictionnaire-academie.fr/article/A8R0836','https://www.larousse.fr/dictionnaires/college/mortuaire/26874'],'Exact archaic death register noun, not funeral adjective as a target, church inheritance fee, death incident, or modern morgue. Frozen 300743 is the exact noun (distinct 300742 adjective). Directly read ETH-Bibliothek original print PDF (Émile Littré, Paris 1882, PDF page 69, left lexical heading MORTUAIRE), separately listing the noun for a demographic death register/table and giving Latin mortuarius. Littré unabridged 1873, tome III I–P, article MORTUAIRE no. 7 (BnF Gallica original volume link, inspected via its modern Gannaz transcription; no leaf asserted), quotes Presse scientifique 1861 t. I p. 239, gives mortuarius ← mortuus, and supplementary note cites Journal officiel, 8 August 1875, p.6540 column 3. Exact supplemental usage as noun: Ange Blaize, De la mortalité dans les hôpitaux et hospices de Paris, Encyclographie médicale, ed. A. Lartigue, t. 6, 1844, p.72; source citation reproduced in native source transcription and not claimed directly scanned here. Académie independently links adjective to Latin mortuarius and defines its exact register use, providing bridge for adjectival derivation before nominalization. The frozen general note about unrelated church fee from mortuarum is explicitly not adopted for this sense. Earliest mortuarius retained with same documented EN historical adjective witness, not transferred English noun meaning.')}
+
+a=source(T/'fr.gz',{x[0] for x in cases.values()},pin)
+for n,(i,slot,word,key,comp,w,web,links,why) in cases.items():
+ j,h,k=a[i];assert (j['word'],j['lang_code'])==(word,'fr')
+ s=j['senses'][slot];assert s['glosses'] and not (s.get('form_of') or s.get('alt_of'))
+ d=p[I(n)]; assert d['language']=='fr' and d['word']==word and not d['protected']
+ b.use(n,key,comp,dict(publisher=web,documentary_locators=links,source_edition_sha256=pin,original_line=i,raw_sha256=h,trimmed_raw_sha256=k,lemma=word,source_pos=j['pos'],stated_etymology=j['etymology_texts'],sense_slots={slot:s['glosses']},reason=why),witness=w)
+b.write(sys.argv[2],len(cases))
