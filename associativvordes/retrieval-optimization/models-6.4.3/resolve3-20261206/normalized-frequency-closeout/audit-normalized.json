@@ -1,0 +1,38 @@
+{
+  "counts": {
+    "lexemes": 14440,
+    "new_upper_bounds": 7207,
+    "pairs": 56650,
+    "unknown_upper": 5824
+  },
+  "frequency_scope": "locked normalized upper, exact POS ceiling or dictionary-supported lexical head aggregate; no sense or token POS certification",
+  "global_certified": 0,
+  "ranks": {
+    "stage643_model_rank": {
+      "empty": 1,
+      "multiple": 1419,
+      "new_winners": 75,
+      "unique": 2295
+    },
+    "stage643_working_rank": {
+      "empty": 1,
+      "multiple": 1419,
+      "new_winners": 75,
+      "unique": 2296
+    }
+  },
+  "remaining_by_language": {
+    "de": 229,
+    "en": 333,
+    "es": 330,
+    "fr": 188,
+    "it": 204,
+    "ru": 136
+  },
+  "remaining_reasons": {
+    "at_least_one_unknown_IPM_upper": 626,
+    "finite_F_interval_overlap": 793,
+    "no_confirmed_candidate": 1
+  },
+  "status": "passed"
+}
