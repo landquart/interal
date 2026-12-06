@@ -24,3 +24,8 @@ For exact CORPES lexical points, supply the two pinned Spanish dictionary
 carriers with `--es-native` and `--es-global`. The current proof reopens the
 received exact POS ledger; it does not claim that the original raw CORPES
 download was freshly recovered.
+For reviewed Sharoff Russian points, pass `--ru-originals` with the two
+original tagged corpora and the pinned analyzer data, and `--ru-wiki` with
+the frozen Russian dictionary carrier. BNC contextual packets explicitly
+distinguish full normalized word-bag identity from verified independent
+document controls plus exact target wordform counts.

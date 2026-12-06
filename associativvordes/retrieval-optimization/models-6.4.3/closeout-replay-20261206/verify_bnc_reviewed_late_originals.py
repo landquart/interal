@@ -12,6 +12,7 @@ from zipfile import ZipFile
 
 from restore_stage643_locked_projection import require, sha
 from replay_bnc_identical_document_bags import tokens
+from replay_bnc_document_control_links import CONTROL_1, CONTROL_2
 from read_public_bnc_xml_tagged_profiles import ATTR
 
 HERE=Path(__file__).resolve().parent.parent
@@ -25,9 +26,16 @@ def run(raw,packet):
     pins=d['pins']
     for name in ('bnc-clean2.num','bnc-doc.num.xz','en_lookup.gz','edition.zip'):
         require(sha(raw/name)==pins[name],'original source checksum changed: '+name)
+    partial='control_tier' in pins
+    require(not partial or pins['control_tier']=='exact_disjoint_original_document_controls_plus_target_count_not_whole_bags',
+            'unreviewed document-control tier')
+    require(not partial or all(q['proof_lane']=='paired_original_document_independent_controls_and_exact_target_literal_count_not_full_bag' for q in d['rows']),
+            'old control tier confused with complete bag evidence')
     doc_map={}
     for name,tag in (('bnc-exact-independent-document-control-links','document_identity'),
                      ('bnc-all-lexical-word-identical-document-controls','matched_bags')):
+        if partial and tag=='matched_bags':
+            continue
         original=gzip.decompress((HERE/(name+'.jsonl.gz')).read_bytes())
         require(hashlib.sha256(original).hexdigest()==pins[tag],'identity controls changed')
         xs=map(json.loads,original.splitlines())
@@ -58,11 +66,23 @@ def run(raw,packet):
                     ledger[i]=(di,word,int(n))
     with ZipFile(raw/'edition.zip') as ar:
         xml={name:ar.read(name) for name in docs}
+    groups=[{s.encode() for s in g} for g in (CONTROL_1,CONTROL_2)]
+    ctr=set.union(*groups)
+    cpat=rb'<w\b[^>]*>\s*('+b'|'.join(sorted(ctr))+rb')\s*</w>'
     for name,content in xml.items():
-        require({w:n for w,n in tokens(content).items() if w not in IGNORE}==
-                {w:n for w,n in bags[doc_map[name]].items() if w not in IGNORE},
-                'full document identity failed: '+name)
+        if partial:
+            actual=collections.Counter(w.lower() for w in re.findall(cpat,content,re.I))
+            old=bags[doc_map[name]]
+            require(all(actual[w]==old.get(w,0) for w in ctr),'two literal document control blocks failed: '+name)
+            require(min(sum(actual[w]>0 for w in g) for g in groups)>=10 and sum(actual[w]>0 for w in ctr)>=22,
+                    'independent control count insufficient')
+        else:
+            require({w:n for w,n in tokens(content).items() if w not in IGNORE}==
+                    {w:n for w,n in bags[doc_map[name]].items() if w not in IGNORE},
+                    'full document identity failed: '+name)
     by_doc={x:{m[1].decode():list(TAG.finditer(m[0])) for m in SENT.finditer(content)} for x,content in xml.items()}
+    literal=({doc:collections.Counter(unescape(m['lit'].decode()).strip().casefold()
+                for ss in content.values() for m in ss) for doc,content in by_doc.items()} if partial else {})
     for q in d['rows']:
         require(raw_words[q['word']]==q['raw_contributors'],'approved spelling contributors drift')
         for doc,hh,sent,ordinal,word,c5,lineno,count in q['frozen_xml_offsets']:
@@ -73,7 +93,10 @@ def run(raw,packet):
                     attr.get('pos')==q['source_pos'] and attr.get('c5')==c5 and '-' not in c5 and c5!='NP0',
                     'typed contextual location mismatch')
             require(ledger[lineno]==(doc_map[doc],word.encode(),count),'original ledger location mismatch')
-    print(json.dumps({'whole_document_bags_rechecked':len(docs),
+            if partial:
+                require(literal[doc][word]==count,'exact target wordform count disagrees')
+    print(json.dumps({'whole_document_bags_rechecked':0 if partial else len(docs),
+                     'docs_rechecked_on_exact_disjoint_literal_controls':len(docs) if partial else 0,
                      'strict_source_contexts':sum(len(q['frozen_xml_offsets']) for q in d['rows']),
                      'approved_original_set_reopened':True,'sense_frequency_claimed':False},sort_keys=True))
 
