@@ -1,0 +1,2406 @@
+{
+  "schema": "stage643-exact-source-spelling-IPM-sidecar/1",
+  "source_commit": "94f5abbe6ac4c7b615b87c945bd510903ec5ec9f",
+  "review_sha256": "d6fbdcfa4455f955a1c78db177449282480693bf88b8efccf0eec81f14854d86",
+  "review_scope_rows": 86,
+  "method": "Exact raw keys; no sense or casefold transfer. Missing row is unknown, not zero; zero used only as lower bound, no minimum observed IPM assumed cutoff. Mean IPM within category before F; weights renormalized only for language-absent categories. Sidecar only.",
+  "counts": {
+    "review_spellings": 32,
+    "additional_comparators": 4,
+    "configured_sources": 8,
+    "source_word_lookups": 144,
+    "listed_exact_IPM": 124,
+    "missing_source_rows": 20,
+    "all_sources_exact_spellings": 29,
+    "spellings_with_no_exact_IPM": 4
+  },
+  "weights": {
+    "subtitles": 0.3,
+    "normative": 0.3,
+    "web": 0.3,
+    "mixed": 0.1
+  },
+  "sources": [
+    {
+      "language": "fr",
+      "category": "subtitles",
+      "path": "associativvordes/frequency lists/fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "git_blob_sha": "a0306f406918a8e9c1d4a0b2467ad67f42690a98",
+      "row_count": 516386,
+      "minimum_observed_IPM": 0.003448,
+      "minimum_is_not_assumed_cutoff": true
+    },
+    {
+      "language": "fr",
+      "category": "normative",
+      "path": "associativvordes/frequency lists/fr/lexique383.livres.lemma.cleaned_ipm6.json",
+      "git_blob_sha": "3320b769d387fb80e86c220c4eee246ca7b0a8b1",
+      "row_count": 39845,
+      "minimum_observed_IPM": 0.07,
+      "minimum_is_not_assumed_cutoff": true
+    },
+    {
+      "language": "fr",
+      "category": "web",
+      "path": "associativvordes/frequency lists/fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "git_blob_sha": "b306ba66eccc75565ec178e151caa2560f280341",
+      "row_count": 119708,
+      "minimum_observed_IPM": 0.077508,
+      "minimum_is_not_assumed_cutoff": true
+    },
+    {
+      "language": "fr",
+      "category": "web",
+      "path": "associativvordes/frequency lists/fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "git_blob_sha": "0487e9f3058fe74dedf8b0707ad2962e15a68204",
+      "row_count": 133902,
+      "minimum_observed_IPM": 0.001,
+      "minimum_is_not_assumed_cutoff": true
+    },
+    {
+      "language": "en",
+      "category": "subtitles",
+      "path": "associativvordes/frequency lists/en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "git_blob_sha": "f1366bde7f7849e794009c2c60eeefbc5852f185",
+      "row_count": 868446,
+      "minimum_observed_IPM": 0.00187,
+      "minimum_is_not_assumed_cutoff": true
+    },
+    {
+      "language": "en",
+      "category": "subtitles",
+      "path": "associativvordes/frequency lists/en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "git_blob_sha": "e6663458590925c9cd8eb493b7ab504133b361a4",
+      "row_count": 990949,
+      "minimum_observed_IPM": 0.001447,
+      "minimum_is_not_assumed_cutoff": true
+    },
+    {
+      "language": "en",
+      "category": "normative",
+      "path": "associativvordes/frequency lists/en/bnc-clean2.lemmatized_spacy_ipm6.json",
+      "git_blob_sha": "44e1e3172034a60e1bf352f92d5a820fe29121dd",
+      "row_count": 79804,
+      "minimum_observed_IPM": 0.041755,
+      "minimum_is_not_assumed_cutoff": true
+    },
+    {
+      "language": "en",
+      "category": "web",
+      "path": "associativvordes/frequency lists/en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "git_blob_sha": "3b76e04227ed1ea94eef047058b905cc43b8a2d0",
+      "row_count": 133124,
+      "minimum_observed_IPM": 0.056359,
+      "minimum_is_not_assumed_cutoff": true
+    }
+  ],
+  "records": [
+    {
+      "language": "fr",
+      "word": "carnage",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 4.116814,
+          "rank": 8104,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexique383.livres.lemma.cleaned_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 3.38,
+          "rank": 10129,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 1.975667,
+          "rank": 17275,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 1.047,
+          "rank": 15290,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 4.116814,
+          "IPM_mean_upper": 4.116814,
+          "F_lower": 28.6052293368585,
+          "F_upper": 28.6052293368585
+        },
+        "normative": {
+          "IPM_mean_lower": 3.38,
+          "IPM_mean_upper": 3.38,
+          "F_lower": 25.880851356800413,
+          "F_upper": 25.880851356800413
+        },
+        "web": {
+          "IPM_mean_lower": 1.5113335,
+          "IPM_mean_upper": 1.5113335,
+          "F_lower": 16.13450317676775,
+          "F_upper": 16.13450317676775
+        }
+      },
+      "spelling_F": [
+        23.540194623475557,
+        23.540194623475557
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "fr",
+      "word": "circumnavigation",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 0.013792,
+          "rank": 159698,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexique383.livres.lemma.cleaned_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 0.27,
+          "rank": 26140,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 0.083708,
+          "rank": 113572,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 0.458,
+          "rank": 21576,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 0.013792,
+          "IPM_mean_upper": 0.013792,
+          "F_lower": 0.24001211272896544,
+          "F_upper": 0.24001211272896544
+        },
+        "normative": {
+          "IPM_mean_lower": 0.27,
+          "IPM_mean_upper": 0.27,
+          "F_lower": 4.188054713903748,
+          "F_upper": 4.188054713903748
+        },
+        "web": {
+          "IPM_mean_lower": 0.27085400000000004,
+          "IPM_mean_upper": 0.27085400000000004,
+          "F_lower": 4.1998332660358955,
+          "F_upper": 4.1998332660358955
+        }
+      },
+      "spelling_F": [
+        2.875966697556203,
+        2.875966697556203
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "fr",
+      "word": "dissolvant",
+      "review_scope_spelling": false,
+      "observations": [
+        {
+          "source": "hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 0.393063,
+          "rank": 29005,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexique383.livres.lemma.cleaned_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 1.35,
+          "rank": 15952,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 0.333282,
+          "rank": 50157,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 0.086,
+          "rank": 40324,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 0.393063,
+          "IPM_mean_upper": 0.393063,
+          "F_lower": 5.80863001637201,
+          "F_upper": 5.80863001637201
+        },
+        "normative": {
+          "IPM_mean_lower": 1.35,
+          "IPM_mean_upper": 1.35,
+          "F_lower": 14.971067467077644,
+          "F_upper": 14.971067467077644
+        },
+        "web": {
+          "IPM_mean_lower": 0.20964100000000002,
+          "IPM_mean_upper": 0.20964100000000002,
+          "F_lower": 3.3348509585824875,
+          "F_upper": 3.3348509585824875
+        }
+      },
+      "spelling_F": [
+        8.038182814010714,
+        8.038182814010714
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "fr",
+      "word": "dormant",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 6.19246,
+          "rank": 6398,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexique383.livres.lemma.cleaned_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 4.6,
+          "rank": 8506,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 2.284147,
+          "rank": 15778,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 1.511,
+          "rank": 12896,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 6.19246,
+          "IPM_mean_upper": 6.19246,
+          "F_lower": 34.571493515138734,
+          "F_upper": 34.571493515138734
+        },
+        "normative": {
+          "IPM_mean_lower": 4.6,
+          "IPM_mean_upper": 4.6,
+          "F_lower": 30.186320533915755,
+          "F_upper": 30.186320533915755
+        },
+        "web": {
+          "IPM_mean_lower": 1.8975735,
+          "IPM_mean_upper": 1.8975735,
+          "F_lower": 18.641196914955355,
+          "F_upper": 18.641196914955355
+        }
+      },
+      "spelling_F": [
+        27.799670321336617,
+        27.799670321336617
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "fr",
+      "word": "gratitude",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 7.930211,
+          "rank": 5449,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexique383.livres.lemma.cleaned_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 8.38,
+          "rank": 5898,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 2.172536,
+          "rank": 16255,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 1.926,
+          "rank": 11501,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 7.930211,
+          "IPM_mean_upper": 7.930211,
+          "F_lower": 38.36337342827019,
+          "F_upper": 38.36337342827019
+        },
+        "normative": {
+          "IPM_mean_lower": 8.38,
+          "IPM_mean_upper": 8.38,
+          "F_lower": 39.22440007590489,
+          "F_upper": 39.22440007590489
+        },
+        "web": {
+          "IPM_mean_lower": 2.049268,
+          "IPM_mean_upper": 2.049268,
+          "F_lower": 19.535307889548363,
+          "F_upper": 19.535307889548363
+        }
+      },
+      "spelling_F": [
+        32.37436046457449,
+        32.37436046457449
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "fr",
+      "word": "héritage",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 15.846629,
+          "rank": 3362,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexique383.livres.lemma.cleaned_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 12.03,
+          "rank": 4628,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 19.228844,
+          "rank": 4046,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 28.27,
+          "rank": 2643,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 15.846629,
+          "IPM_mean_upper": 15.846629,
+          "F_lower": 49.48477331655196,
+          "F_upper": 49.48477331655196
+        },
+        "normative": {
+          "IPM_mean_lower": 12.03,
+          "IPM_mean_upper": 12.03,
+          "F_lower": 44.983437712670835,
+          "F_upper": 44.983437712670835
+        },
+        "web": {
+          "IPM_mean_lower": 23.749422,
+          "IPM_mean_upper": 23.749422,
+          "F_lower": 56.224638851407256,
+          "F_upper": 56.224638851407256
+        }
+      },
+      "spelling_F": [
+        50.23094996021002,
+        50.23094996021002
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "fr",
+      "word": "hériter",
+      "review_scope_spelling": false,
+      "observations": [
+        {
+          "source": "hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 13.019337,
+          "rank": 3869,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexique383.livres.lemma.cleaned_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 12.84,
+          "rank": 4409,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 11.98034,
+          "rank": 5543,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 35.435,
+          "rank": 2242,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 13.019337,
+          "IPM_mean_upper": 13.019337,
+          "F_lower": 46.26575391772522,
+          "F_upper": 46.26575391772522
+        },
+        "normative": {
+          "IPM_mean_lower": 12.84,
+          "IPM_mean_upper": 12.84,
+          "F_lower": 46.04016443171248,
+          "F_upper": 46.04016443171248
+        },
+        "web": {
+          "IPM_mean_lower": 23.70767,
+          "IPM_mean_upper": 23.70767,
+          "F_lower": 56.19505446663248,
+          "F_upper": 56.19505446663248
+        }
+      },
+      "spelling_F": [
+        49.5003242720234,
+        49.5003242720234
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "fr",
+      "word": "héritier",
+      "review_scope_spelling": false,
+      "observations": [
+        {
+          "source": "hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 14.0744,
+          "rank": 3634,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexique383.livres.lemma.cleaned_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 13.45,
+          "rank": 4273,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 16.347114,
+          "rank": 4514,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 39.318,
+          "rank": 2096,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 14.0744,
+          "IPM_mean_upper": 14.0744,
+          "F_lower": 47.537156546344065,
+          "F_upper": 47.537156546344065
+        },
+        "normative": {
+          "IPM_mean_lower": 13.45,
+          "IPM_mean_upper": 13.45,
+          "F_lower": 46.795914055744234,
+          "F_upper": 46.795914055744234
+        },
+        "web": {
+          "IPM_mean_lower": 27.832557,
+          "IPM_mean_upper": 27.832557,
+          "F_lower": 58.900302326639306,
+          "F_upper": 58.900302326639306
+        }
+      },
+      "spelling_F": [
+        51.07779097624254,
+        51.07779097624254
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "fr",
+      "word": "hérédité",
+      "review_scope_spelling": false,
+      "observations": [
+        {
+          "source": "hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 0.417198,
+          "rank": 28147,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexique383.livres.lemma.cleaned_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 3.99,
+          "rank": 9239,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 2.303524,
+          "rank": 15698,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 1.604,
+          "rank": 12558,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 0.417198,
+          "IPM_mean_upper": 0.417198,
+          "F_lower": 6.109601297323258,
+          "F_upper": 6.109601297323258
+        },
+        "normative": {
+          "IPM_mean_lower": 3.99,
+          "IPM_mean_upper": 3.99,
+          "F_lower": 28.165495937446337,
+          "F_upper": 28.165495937446337
+        },
+        "web": {
+          "IPM_mean_lower": 1.953762,
+          "IPM_mean_upper": 1.953762,
+          "F_lower": 18.977723609666985,
+          "F_upper": 18.977723609666985
+        }
+      },
+      "spelling_F": [
+        17.75094028147886,
+        17.75094028147886
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "fr",
+      "word": "interpréter",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 10.48167,
+          "rank": 4482,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexique383.livres.lemma.cleaned_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 12.64,
+          "rank": 4458,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 34.480002,
+          "rank": 2740,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 62.206,
+          "rank": 1462,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 10.48167,
+          "IPM_mean_upper": 10.48167,
+          "F_lower": 42.76685989003409,
+          "F_upper": 42.76685989003409
+        },
+        "normative": {
+          "IPM_mean_lower": 12.64,
+          "IPM_mean_upper": 12.64,
+          "F_lower": 45.78510894655535,
+          "F_upper": 45.78510894655535
+        },
+        "web": {
+          "IPM_mean_lower": 48.343001,
+          "IPM_mean_upper": 48.343001,
+          "F_lower": 68.31471184629208,
+          "F_upper": 68.31471184629208
+        }
+      },
+      "spelling_F": [
+        52.28889356096051,
+        52.28889356096051
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "fr",
+      "word": "justice",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 71.613249,
+          "rank": 1072,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexique383.livres.lemma.cleaned_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 46.28,
+          "rank": 1683,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 132.599115,
+          "rank": 848,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 73.281,
+          "rank": 1262,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 71.613249,
+          "IPM_mean_upper": 71.613249,
+          "F_lower": 75.08436318046871,
+          "F_upper": 75.08436318046871
+        },
+        "normative": {
+          "IPM_mean_lower": 46.28,
+          "IPM_mean_upper": 46.28,
+          "F_lower": 67.5663723708958,
+          "F_upper": 67.5663723708958
+        },
+        "web": {
+          "IPM_mean_lower": 102.94005750000001,
+          "IPM_mean_upper": 102.94005750000001,
+          "F_lower": 81.36892660839895,
+          "F_upper": 81.36892660839895
+        }
+      },
+      "spelling_F": [
+        74.67322071992116,
+        74.67322071992116
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "fr",
+      "word": "laboratoire",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 22.490767,
+          "rank": 2595,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexique383.livres.lemma.cleaned_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 13.99,
+          "rank": 4171,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 135.392486,
+          "rank": 830,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 50.394,
+          "rank": 1725,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 22.490767,
+          "IPM_mean_upper": 22.490767,
+          "F_lower": 55.310083455502856,
+          "F_upper": 55.310083455502856
+        },
+        "normative": {
+          "IPM_mean_lower": 13.99,
+          "IPM_mean_upper": 13.99,
+          "F_lower": 47.43877700834359,
+          "F_upper": 47.43877700834359
+        },
+        "web": {
+          "IPM_mean_lower": 92.893243,
+          "IPM_mean_upper": 92.893243,
+          "F_lower": 79.58771100234655,
+          "F_upper": 79.58771100234655
+        }
+      },
+      "spelling_F": [
+        60.77885715539767,
+        60.77885715539767
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "fr",
+      "word": "navigabilité",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 0.020688,
+          "rank": 135835,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexique383.livres.lemma.cleaned_ipm6.json",
+          "category": "normative",
+          "status": "not_listed",
+          "IPM": null,
+          "rank": null,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 0.399164,
+          "rank": 45247,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 0.764,
+          "rank": 17491,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 0.020688,
+          "IPM_mean_upper": 0.020688,
+          "F_lower": 0.3587964621444943,
+          "F_upper": 0.3587964621444943
+        },
+        "normative": {
+          "IPM_mean_lower": 0,
+          "IPM_mean_upper": null,
+          "F_lower": 0,
+          "F_upper": 100
+        },
+        "web": {
+          "IPM_mean_lower": 0.581582,
+          "IPM_mean_upper": 0.581582,
+          "F_lower": 8.032534692048003,
+          "F_upper": 8.032534692048003
+        }
+      },
+      "spelling_F": [
+        2.7971103847308325,
+        36.130443718064164
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "fr",
+      "word": "navigable",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 0.162052,
+          "rank": 45169,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexique383.livres.lemma.cleaned_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 0.27,
+          "rank": 26801,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 2.167111,
+          "rank": 16280,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 7.155,
+          "rank": 5926,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 0.162052,
+          "IPM_mean_upper": 0.162052,
+          "F_lower": 2.63158412737186,
+          "F_upper": 2.63158412737186
+        },
+        "normative": {
+          "IPM_mean_lower": 0.27,
+          "IPM_mean_upper": 0.27,
+          "F_lower": 4.188054713903748,
+          "F_upper": 4.188054713903748
+        },
+        "web": {
+          "IPM_mean_lower": 4.6610555,
+          "IPM_mean_upper": 4.6610555,
+          "F_lower": 30.376324943921787,
+          "F_upper": 30.376324943921787
+        }
+      },
+      "spelling_F": [
+        12.398654595065798,
+        12.398654595065798
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "fr",
+      "word": "naviguer",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 9.002513,
+          "rank": 4986,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexique383.livres.lemma.cleaned_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 11.42,
+          "rank": 4779,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 14.476082,
+          "rank": 4908,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 13.066,
+          "rank": 4213,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 9.002513,
+          "IPM_mean_upper": 9.002513,
+          "F_lower": 40.35030435012665,
+          "F_upper": 40.35030435012665
+        },
+        "normative": {
+          "IPM_mean_lower": 11.42,
+          "IPM_mean_upper": 11.42,
+          "F_lower": 44.14332227057799,
+          "F_upper": 44.14332227057799
+        },
+        "web": {
+          "IPM_mean_lower": 13.771041,
+          "IPM_mean_upper": 13.771041,
+          "F_lower": 47.1809453445395,
+          "F_upper": 47.1809453445395
+        }
+      },
+      "spelling_F": [
+        43.89152398841472,
+        43.89152398841472
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "fr",
+      "word": "panettone",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 0.08275,
+          "rank": 63873,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexique383.livres.lemma.cleaned_ipm6.json",
+          "category": "normative",
+          "status": "not_listed",
+          "IPM": null,
+          "rank": null,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "not_listed",
+          "IPM": null,
+          "rank": null,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 0.06,
+          "rank": 45841,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 0.08275,
+          "IPM_mean_upper": 0.08275,
+          "F_lower": 1.3930710539039748,
+          "F_upper": 1.3930710539039748
+        },
+        "normative": {
+          "IPM_mean_lower": 0,
+          "IPM_mean_upper": null,
+          "F_lower": 0,
+          "F_upper": 100
+        },
+        "web": {
+          "IPM_mean_lower": 0.03,
+          "IPM_mean_upper": null,
+          "F_lower": 0.5179294050812435,
+          "F_upper": 100
+        }
+      },
+      "spelling_F": [
+        0.6370001529950728,
+        67.13102368463466
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "fr",
+      "word": "pendant",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 417.987606,
+          "rank": 229,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexique383.livres.lemma.cleaned_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 464.4,
+          "rank": 201,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 337.00431,
+          "rank": 297,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 476.914,
+          "rank": 141,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 417.987606,
+          "IPM_mean_upper": 417.987606,
+          "F_lower": 100,
+          "F_upper": 100
+        },
+        "normative": {
+          "IPM_mean_lower": 464.4,
+          "IPM_mean_upper": 464.4,
+          "F_lower": 100,
+          "F_upper": 100
+        },
+        "web": {
+          "IPM_mean_lower": 406.959155,
+          "IPM_mean_upper": 406.959155,
+          "F_lower": 100,
+          "F_upper": 100
+        }
+      },
+      "spelling_F": [
+        100,
+        100
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "fr",
+      "word": "rétrospectif",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 0.010344,
+          "rank": 204413,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexique383.livres.lemma.cleaned_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 2.91,
+          "rank": 11131,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 2.383357,
+          "rank": 15374,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 2.633,
+          "rank": 9897,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 0.010344,
+          "IPM_mean_upper": 0.010344,
+          "F_lower": 0.18031659537310277,
+          "F_upper": 0.18031659537310277
+        },
+        "normative": {
+          "IPM_mean_lower": 2.91,
+          "IPM_mean_upper": 2.91,
+          "F_lower": 23.891905197967517,
+          "F_upper": 23.891905197967517
+        },
+        "web": {
+          "IPM_mean_lower": 2.5081785,
+          "IPM_mean_upper": 2.5081785,
+          "F_lower": 21.99181194486778,
+          "F_upper": 21.99181194486778
+        }
+      },
+      "spelling_F": [
+        15.354677912736134,
+        15.354677912736134
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "fr",
+      "word": "salami",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 1.744646,
+          "rank": 13414,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexique383.livres.lemma.cleaned_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 0.47,
+          "rank": 23328,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 0.921565,
+          "rank": 27625,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 0.216,
+          "rank": 28851,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 1.744646,
+          "IPM_mean_upper": 1.744646,
+          "F_lower": 17.69112664833024,
+          "F_upper": 17.69112664833024
+        },
+        "normative": {
+          "IPM_mean_lower": 0.47,
+          "IPM_mean_upper": 0.47,
+          "F_lower": 6.750568727755205,
+          "F_upper": 6.750568727755205
+        },
+        "web": {
+          "IPM_mean_lower": 0.5687825,
+          "IPM_mean_upper": 0.5687825,
+          "F_lower": 7.890154910729561,
+          "F_upper": 7.890154910729561
+        }
+      },
+      "spelling_F": [
+        10.777283428938336,
+        10.777283428938336
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "fr",
+      "word": "solvant",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 0.748198,
+          "rank": 21028,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexique383.livres.lemma.cleaned_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 0.27,
+          "rank": 27136,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 6.793535,
+          "rank": 7906,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "lexik.wikipedia.lemma.cleaned_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 4.477,
+          "rank": 7659,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 0.748198,
+          "IPM_mean_upper": 0.748198,
+          "F_lower": 9.787537251206615,
+          "F_upper": 9.787537251206615
+        },
+        "normative": {
+          "IPM_mean_lower": 0.27,
+          "IPM_mean_upper": 0.27,
+          "F_lower": 4.188054713903748,
+          "F_upper": 4.188054713903748
+        },
+        "web": {
+          "IPM_mean_lower": 5.6352675,
+          "IPM_mean_upper": 5.6352675,
+          "F_lower": 33.15861961111318,
+          "F_upper": 33.15861961111318
+        }
+      },
+      "spelling_F": [
+        15.711403858741182,
+        15.711403858741182
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "en",
+      "word": "carnitine",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 0.00187,
+          "rank": 500022,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 0.00579,
+          "rank": 271169,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "bnc-clean2.lemmatized_spacy_ipm6.json",
+          "category": "normative",
+          "status": "not_listed",
+          "IPM": null,
+          "rank": null,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 0.226,
+          "rank": 58887,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 0.00383,
+          "IPM_mean_upper": 0.00383,
+          "F_lower": 0.06698108230495205,
+          "F_upper": 0.06698108230495205
+        },
+        "normative": {
+          "IPM_mean_lower": 0,
+          "IPM_mean_upper": null,
+          "F_lower": 0,
+          "F_upper": 100
+        },
+        "web": {
+          "IPM_mean_lower": 0.226,
+          "IPM_mean_upper": 0.226,
+          "F_lower": 3.5702278046486167,
+          "F_upper": 3.5702278046486167
+        }
+      },
+      "spelling_F": [
+        1.2124029623178563,
+        34.545736295651196
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "en",
+      "word": "cedural",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "not_listed",
+          "IPM": null,
+          "rank": null,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "not_listed",
+          "IPM": null,
+          "rank": null,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "bnc-clean2.lemmatized_spacy_ipm6.json",
+          "category": "normative",
+          "status": "not_listed",
+          "IPM": null,
+          "rank": null,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "not_listed",
+          "IPM": null,
+          "rank": null,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 0,
+          "IPM_mean_upper": null,
+          "F_lower": 0,
+          "F_upper": 100
+        },
+        "normative": {
+          "IPM_mean_lower": 0,
+          "IPM_mean_upper": null,
+          "F_lower": 0,
+          "F_upper": 100
+        },
+        "web": {
+          "IPM_mean_lower": 0,
+          "IPM_mean_upper": null,
+          "F_lower": 0,
+          "F_upper": 100
+        }
+      },
+      "spelling_F": [
+        0,
+        100
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "en",
+      "word": "errant",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 0.478727,
+          "rank": 24527,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 0.484895,
+          "rank": 24344,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "bnc-clean2.lemmatized_spacy_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 1.064761,
+          "rank": 21821,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 0.758592,
+          "rank": 29605,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 0.481811,
+          "IPM_mean_upper": 0.481811,
+          "F_lower": 6.890790086988775,
+          "F_upper": 6.890790086988775
+        },
+        "normative": {
+          "IPM_mean_lower": 1.064761,
+          "IPM_mean_upper": 1.064761,
+          "F_lower": 12.703705510899075,
+          "F_upper": 12.703705510899075
+        },
+        "web": {
+          "IPM_mean_lower": 0.758592,
+          "IPM_mean_upper": 0.758592,
+          "F_lower": 9.891406731110902,
+          "F_upper": 9.891406731110902
+        }
+      },
+      "spelling_F": [
+        9.82863410966625,
+        9.82863410966625
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "en",
+      "word": "heteroquestionnaire",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "not_listed",
+          "IPM": null,
+          "rank": null,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "not_listed",
+          "IPM": null,
+          "rank": null,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "bnc-clean2.lemmatized_spacy_ipm6.json",
+          "category": "normative",
+          "status": "not_listed",
+          "IPM": null,
+          "rank": null,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "not_listed",
+          "IPM": null,
+          "rank": null,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 0,
+          "IPM_mean_upper": null,
+          "F_lower": 0,
+          "F_upper": 100
+        },
+        "normative": {
+          "IPM_mean_lower": 0,
+          "IPM_mean_upper": null,
+          "F_lower": 0,
+          "F_upper": 100
+        },
+        "web": {
+          "IPM_mean_lower": 0,
+          "IPM_mean_upper": null,
+          "F_lower": 0,
+          "F_upper": 100
+        }
+      },
+      "spelling_F": [
+        0,
+        100
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "en",
+      "word": "indict",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 2.545107,
+          "rank": 9671,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 2.601062,
+          "rank": 9583,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "bnc-clean2.lemmatized_spacy_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 1.847674,
+          "rank": 16245,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 1.204391,
+          "rank": 22662,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 2.5730845,
+          "IPM_mean_upper": 2.5730845,
+          "F_lower": 22.313030049925583,
+          "F_upper": 22.313030049925583
+        },
+        "normative": {
+          "IPM_mean_lower": 1.847674,
+          "IPM_mean_upper": 1.847674,
+          "F_lower": 18.33681972415644,
+          "F_upper": 18.33681972415644
+        },
+        "web": {
+          "IPM_mean_lower": 1.204391,
+          "IPM_mean_upper": 1.204391,
+          "F_lower": 13.850289263857192,
+          "F_upper": 13.850289263857192
+        }
+      },
+      "spelling_F": [
+        18.166713012646404,
+        18.166713012646404
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "en",
+      "word": "nonexistent",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 0.779801,
+          "rank": 18872,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 0.82215,
+          "rank": 18372,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "bnc-clean2.lemmatized_spacy_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 0.407115,
+          "rank": 34888,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 0.534283,
+          "rank": 36193,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 0.8009755000000001,
+          "IPM_mean_upper": 0.8009755000000001,
+          "F_lower": 10.308692757903042,
+          "F_upper": 10.308692757903042
+        },
+        "normative": {
+          "IPM_mean_lower": 0.407115,
+          "IPM_mean_upper": 0.407115,
+          "F_lower": 5.984491154621766,
+          "F_upper": 5.984491154621766
+        },
+        "web": {
+          "IPM_mean_lower": 0.534283,
+          "IPM_mean_upper": 0.534283,
+          "F_lower": 7.500523926799454,
+          "F_upper": 7.500523926799454
+        }
+      },
+      "spelling_F": [
+        7.931235946441422,
+        7.931235946441422
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "en",
+      "word": "pantry",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 2.163621,
+          "rank": 10625,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 2.323152,
+          "rank": 10232,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "bnc-clean2.lemmatized_spacy_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 1.837235,
+          "rank": 16309,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 0.846512,
+          "rank": 27901,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 2.2433864999999997,
+          "IPM_mean_upper": 2.2433864999999997,
+          "F_lower": 20.616703470112924,
+          "F_upper": 20.616703470112924
+        },
+        "normative": {
+          "IPM_mean_lower": 1.837235,
+          "IPM_mean_upper": 1.837235,
+          "F_lower": 18.272469568653275,
+          "F_upper": 18.272469568653275
+        },
+        "web": {
+          "IPM_mean_lower": 0.846512,
+          "IPM_mean_upper": 0.846512,
+          "F_lower": 10.746217010366959,
+          "F_upper": 10.746217010366959
+        }
+      },
+      "spelling_F": [
+        16.54513001637772,
+        16.54513001637772
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "en",
+      "word": "postquestionnaire",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "not_listed",
+          "IPM": null,
+          "rank": null,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "not_listed",
+          "IPM": null,
+          "rank": null,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "bnc-clean2.lemmatized_spacy_ipm6.json",
+          "category": "normative",
+          "status": "not_listed",
+          "IPM": null,
+          "rank": null,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "not_listed",
+          "IPM": null,
+          "rank": null,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 0,
+          "IPM_mean_upper": null,
+          "F_lower": 0,
+          "F_upper": 100
+        },
+        "normative": {
+          "IPM_mean_lower": 0,
+          "IPM_mean_upper": null,
+          "F_lower": 0,
+          "F_upper": 100
+        },
+        "web": {
+          "IPM_mean_lower": 0,
+          "IPM_mean_upper": null,
+          "F_lower": 0,
+          "F_upper": 100
+        }
+      },
+      "spelling_F": [
+        0,
+        100
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "en",
+      "word": "prequestionnaire",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "not_listed",
+          "IPM": null,
+          "rank": null,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "not_listed",
+          "IPM": null,
+          "rank": null,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "bnc-clean2.lemmatized_spacy_ipm6.json",
+          "category": "normative",
+          "status": "not_listed",
+          "IPM": null,
+          "rank": null,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "not_listed",
+          "IPM": null,
+          "rank": null,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 0,
+          "IPM_mean_upper": null,
+          "F_lower": 0,
+          "F_upper": 100
+        },
+        "normative": {
+          "IPM_mean_lower": 0,
+          "IPM_mean_upper": null,
+          "F_lower": 0,
+          "F_upper": 100
+        },
+        "web": {
+          "IPM_mean_lower": 0,
+          "IPM_mean_upper": null,
+          "F_lower": 0,
+          "F_upper": 100
+        }
+      },
+      "spelling_F": [
+        0,
+        100
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "en",
+      "word": "refine",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 4.005597,
+          "rank": 7385,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 3.976137,
+          "rank": 7458,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "bnc-clean2.lemmatized_spacy_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 12.808451,
+          "rank": 5139,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 10.314257,
+          "rank": 6095,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 3.9908669999999997,
+          "IPM_mean_upper": 3.9908669999999997,
+          "F_lower": 28.16854007702982,
+          "F_upper": 28.16854007702982
+        },
+        "normative": {
+          "IPM_mean_lower": 12.808451,
+          "IPM_mean_upper": 12.808451,
+          "F_lower": 46.000176520997854,
+          "F_upper": 46.000176520997854
+        },
+        "web": {
+          "IPM_mean_lower": 10.314257,
+          "IPM_mean_upper": 10.314257,
+          "F_lower": 42.50949253369315,
+          "F_upper": 42.50949253369315
+        }
+      },
+      "spelling_F": [
+        38.892736377240276,
+        38.892736377240276
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "en",
+      "word": "refinement",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 0.69191,
+          "rank": 20171,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 0.733856,
+          "rank": 19525,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "bnc-clean2.lemmatized_spacy_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 5.532583,
+          "rank": 8599,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 5.962216,
+          "rank": 8548,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 0.7128829999999999,
+          "IPM_mean_upper": 0.7128829999999999,
+          "F_lower": 9.429954754993846,
+          "F_upper": 9.429954754993846
+        },
+        "normative": {
+          "IPM_mean_lower": 5.532583,
+          "IPM_mean_upper": 5.532583,
+          "F_lower": 32.88533665849463,
+          "F_upper": 32.88533665849463
+        },
+        "web": {
+          "IPM_mean_lower": 5.962216,
+          "IPM_mean_upper": 5.962216,
+          "F_lower": 34.001407445396815,
+          "F_upper": 34.001407445396815
+        }
+      },
+      "spelling_F": [
+        25.43889961962843,
+        25.43889961962843
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "en",
+      "word": "scent",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 11.033158,
+          "rank": 3952,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 11.201793,
+          "rank": 3926,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "bnc-clean2.lemmatized_spacy_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 12.370021,
+          "rank": 5255,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 7.266363,
+          "rank": 7591,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 11.117475500000001,
+          "IPM_mean_upper": 11.117475500000001,
+          "F_lower": 43.71124003464339,
+          "F_upper": 43.71124003464339
+        },
+        "normative": {
+          "IPM_mean_lower": 12.370021,
+          "IPM_mean_upper": 12.370021,
+          "F_lower": 45.43481449464065,
+          "F_upper": 45.43481449464065
+        },
+        "web": {
+          "IPM_mean_lower": 7.266363,
+          "IPM_mean_upper": 7.266363,
+          "F_lower": 37.00987946568253,
+          "F_upper": 37.00987946568253
+        }
+      },
+      "spelling_F": [
+        42.05197799832219,
+        42.05197799832219
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "en",
+      "word": "sensory",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 1.245438,
+          "rank": 14633,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 1.270858,
+          "rank": 14519,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "bnc-clean2.lemmatized_spacy_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 6.858315,
+          "rank": 7527,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 9.037726,
+          "rank": 6626,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 1.258148,
+          "IPM_mean_upper": 1.258148,
+          "F_lower": 14.272459625330185,
+          "F_upper": 14.272459625330185
+        },
+        "normative": {
+          "IPM_mean_lower": 6.858315,
+          "IPM_mean_upper": 6.858315,
+          "F_lower": 36.12287324467091,
+          "F_upper": 36.12287324467091
+        },
+        "web": {
+          "IPM_mean_lower": 9.037726,
+          "IPM_mean_upper": 9.037726,
+          "F_lower": 40.41188075218515,
+          "F_upper": 40.41188075218515
+        }
+      },
+      "spelling_F": [
+        30.269071207395417,
+        30.269071207395417
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "en",
+      "word": "tendon",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 1.198687,
+          "rank": 14941,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 1.136246,
+          "rank": 15373,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "bnc-clean2.lemmatized_spacy_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 2.922874,
+          "rank": 12572,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 3.231624,
+          "rank": 12422,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 1.1674665000000002,
+          "IPM_mean_upper": 1.1674665000000002,
+          "F_lower": 13.554302231326469,
+          "F_upper": 13.554302231326469
+        },
+        "normative": {
+          "IPM_mean_lower": 2.922874,
+          "IPM_mean_upper": 2.922874,
+          "F_lower": 23.949503076491318,
+          "F_upper": 23.949503076491318
+        },
+        "web": {
+          "IPM_mean_lower": 3.231624,
+          "IPM_mean_upper": 3.231624,
+          "F_lower": 25.276992677684838,
+          "F_upper": 25.276992677684838
+        }
+      },
+      "spelling_F": [
+        20.926932661834204,
+        20.926932661834204
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "en",
+      "word": "valuation",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 0.413276,
+          "rank": 26565,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 0.563057,
+          "rank": 22562,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "bnc-clean2.lemmatized_spacy_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 15.261578,
+          "rank": 4583,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 19.283788,
+          "rank": 4045,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 0.4881665,
+          "IPM_mean_upper": 0.4881665,
+          "F_lower": 6.9657814002282405,
+          "F_upper": 6.9657814002282405
+        },
+        "normative": {
+          "IPM_mean_lower": 15.261578,
+          "IPM_mean_upper": 15.261578,
+          "F_lower": 48.86545060478182,
+          "F_upper": 48.86545060478182
+        },
+        "web": {
+          "IPM_mean_lower": 19.283788,
+          "IPM_mean_upper": 19.283788,
+          "F_lower": 52.73810749516217,
+          "F_upper": 52.73810749516217
+        }
+      },
+      "spelling_F": [
+        36.189779833390745,
+        36.189779833390745
+      ],
+      "sense_F_not_certified": true
+    },
+    {
+      "language": "en",
+      "word": "very",
+      "review_scope_spelling": true,
+      "observations": [
+        {
+          "source": "hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 1359.242084,
+          "rank": 106,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+          "category": "subtitles",
+          "status": "listed_exact_spelling",
+          "IPM": 1368.782625,
+          "rank": 104,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "bnc-clean2.lemmatized_spacy_ipm6.json",
+          "category": "normative",
+          "status": "listed_exact_spelling",
+          "IPM": 1249.079777,
+          "rank": 87,
+          "casefolded_candidates": []
+        },
+        {
+          "source": "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+          "category": "web",
+          "status": "listed_exact_spelling",
+          "IPM": 1061.28972,
+          "rank": 92,
+          "casefolded_candidates": []
+        }
+      ],
+      "category_bounds": {
+        "subtitles": {
+          "IPM_mean_lower": 1364.0123545000001,
+          "IPM_mean_upper": 1364.0123545000001,
+          "F_lower": 100,
+          "F_upper": 100
+        },
+        "normative": {
+          "IPM_mean_lower": 1249.079777,
+          "IPM_mean_upper": 1249.079777,
+          "F_lower": 100,
+          "F_upper": 100
+        },
+        "web": {
+          "IPM_mean_lower": 1061.28972,
+          "IPM_mean_upper": 1061.28972,
+          "F_lower": 100,
+          "F_upper": 100
+        }
+      },
+      "spelling_F": [
+        100,
+        100
+      ],
+      "sense_F_not_certified": true
+    }
+  ],
+  "sqlite_updated": false,
+  "owner_decisions_changed": 0,
+  "stage_completed": false
+}
