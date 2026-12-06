@@ -1,0 +1,23 @@
+# Stage 6.4.3 — efficient native-source envelope replay
+
+Research projection, not acceptance or production. Base: `Interal_643_original_source_closeout_20261207.zip`, commit ee5382a071fdae72d336ff2557611fe5196f3742, index SHA-256 ecca53f4dda0847a79b7c3901b0fa0e3990fe47655bfc35b38a365b181a4c651. The base remains independently available and unchanged. New ceilings are conditional on the specified spelling normalization envelope; they must not be interpreted as uniquely reconstructed historical cleaning or as sense-level frequencies. No methodology formula, approved source values, lexical point IPM, lower bounds, binding identities, owner decisions or memberships changed. The 29 frozen input tables are preserved.
+
+## Source evidence
+
+English and German WaC original archives and decompressed bodies match their historical SHA-256 pins. Integer denominators 1,774,340,186 and 1,146,309,487 are verified by exact reproduction of all 133,124 and 208,732 approved IPM rows from integer counts, and by equality of the recovered integer mass and denominator. Minimum recovered count is 100. Exact historical punctuation cleaning was not reproduced: the exact reconciliation attempt is retained as a held diagnostic in caps2/receipt.json. The alternative envelope groups NFKC alphabetic-only spellings by the existing broad normalizer, with original rows deduplicated per envelope across possible decodings. All 119,637 English and 198,549 German approved alphabetic groups are dominated by the corresponding original count envelope. This validates observed coverage, not an exhaustive proof of the historical transformation for all absent keys. Applied cap is the maximum of the raw envelope sum, approved envelope sum, and upward-rounded IPM of 100 tokens. The latter is a conservative floor, not a proof of the original truncation threshold. No absent WaC key receives zero. Russian native RNC and ruWaC POS originals were reconciled for 52,379 and 161,967 approved rows respectively; only present original groups are bounded. No zero inferred from absent Russian native keys. All original source hashes and row evidence are retained in the packets.
+
+## Results
+
+Raw rows: 10,938,989 + 14,793,403 + 55,425 + 493,246 = 26,281,063 distinct original source rows scanned (not counting diagnostic rescans). 798 narrowed lexical source intervals (701 previously unknown upper bounds); 2,848 narrowed external spelling-source intervals; 788 affected lexemes. 56,650 pairs, 14,440 lexemes, 9,826 lexical points unchanged, 3,359 unknown upper bounds. In the conditional main projection, 2,516 unique documented representatives (+26); 1,726 strict against recorded competitors (+59), 773 with surviving recorded competitors, 17 requiring coverage recheck, 1,198 with overlapping documented intervals (443 unknown upper, 755 finite), one empty. The working projection has 2,517 unique among 3,716 models. Every model in both projections has a disposition, with actual remaining source intervals, competitors and interval-envelope witnesses. These witnesses are not a proof of joint feasible corpus frequencies. No global certification or stage completion asserted. 13 unit tests, independent arithmetic/rank audit, seven identical output hashes in two independent applications of the cap packets. Original source scans were not repeated as part of this reproducibility test.
+
+## Replay
+
+Python 3. Use the existing base SQLite and external spelling ledger from the previous archive. `caps2` and `wac-envelope` contain the full applied/held source packets. Reconstruct the conditional output with:
+
+```
+python -m unittest -v test_final
+python finalize.py --index /path/to/previous/index.sqlite --external /path/to/previous/external-spelling-bounds.jsonl.gz --caps caps2 wac-envelope --out result-replay
+python audit_final.py /path/to/previous/index.sqlite result-replay
+```
+
+To regenerate the source packets, use `recover_caps.py` (original native POS sources and exact historical cleaning diagnostics) and `wac_envelope.py` (conditional alpha envelopes), `--index`, `--external`, `--approved` (locked frequency list root), `--raw` (native POS originals, only recover_caps.py), `--extra` (WaC originals), `--out`. Raw original source artifacts are the pinned corpus recovery artifacts listed in the previous archive; raw full corpus bytes are not duplicated here. All numerical evidence applied is provided. `stage_completed=false`: resolving the remaining models requires frequency evidence that actually distinguishes the competing lexical heads and missing sources, or candidate inventory evidence. Replaying the same data cannot create that evidence.
