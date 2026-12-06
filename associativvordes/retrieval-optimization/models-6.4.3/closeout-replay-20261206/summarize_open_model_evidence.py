@@ -14,6 +14,8 @@ proofs=[
  ('protected-enderru-review.json.gz',doc('protected-enderru-review.json.gz')['scopes']),
  ('es-critical-holds.jsonl.gz',jl(p/'es-critical-holds.jsonl.gz')),
  ('es-tail-coverage.jsonl.gz',jl(p/'es-tail-coverage.jsonl.gz')),
+ ('es-tail-coverage-v2.jsonl.gz',jl(p/'es-tail-coverage-v2.jsonl.gz')),
+ ('exact-late-source-holds.jsonl.gz',jl(p/'exact-late-source-holds.jsonl.gz')),
  ('superseded-conflicting-model-claims.json.gz',doc('superseded-conflicting-model-claims.json.gz'))]
 review=collections.defaultdict(list); known={}
 for name,rows in proofs:

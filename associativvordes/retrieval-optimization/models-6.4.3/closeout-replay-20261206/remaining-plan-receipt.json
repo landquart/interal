@@ -1,23 +1,13 @@
 {
   "admission_changes": 0,
-  "campaigns": 72,
+  "campaigns": 71,
   "counts": {
     "base_role_proven_model_gate_not_changed": 49,
     "first_formation_archive_article_bridge": 78,
-    "first_formation_at_exact_source_locus": 39,
+    "first_formation_at_exact_source_locus": 36,
     "protected_model_review": 37
   },
   "highest_priority_campaigns": [
-    {
-      "family": "et11:family:curr",
-      "known_article_cases": 3,
-      "language": "es",
-      "open_comparisons": 42,
-      "priority": 9.84,
-      "request_cost_estimate": 1,
-      "shared_loci": 1,
-      "unresolved": 3
-    },
     {
       "family": "et11:family:regul",
       "known_article_cases": 4,
@@ -107,11 +97,21 @@
       "request_cost_estimate": 1,
       "shared_loci": 0,
       "unresolved": 1
+    },
+    {
+      "family": "et11:family:carn",
+      "known_article_cases": 2,
+      "language": "fr",
+      "open_comparisons": 16,
+      "priority": 2.36,
+      "request_cost_estimate": 2,
+      "shared_loci": 0,
+      "unresolved": 2
     }
   ],
-  "index_sha256": "a04b3211f3e7f62376aabd1846efb0e4a5fa777f09dd77e9614522deac9dac52",
-  "queue_rows": 203,
-  "shared_article_requests": 13,
+  "index_sha256": "a49d7b730e9617d1fb3bd958dddda1a868d5111cfe52ebe261e1d85cfd1a657f",
+  "queue_rows": 200,
+  "shared_article_requests": 12,
   "stage_complete": false,
-  "work_sha256": "8ee64e66b987b1e46134c1eb5cdce6a14e9893a0145afbc1cb2c965c238594c2"
+  "work_sha256": "3d38abdf1a7855bb06d3fed216434b52dcf894a7ecd70c53e551130bd1cdbbff"
 }
