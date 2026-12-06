@@ -1,17 +1,43 @@
 {
-  "checked_utc": "2026-12-06T06:23:32Z",
   "actual_scoring_calls": 0,
+  "additional_provider_validation": {
+    "Alibaba_Model_Studio": {
+      "service": "published retirement schedule includes April Qwen3-235B-A22B and the 2507 variants, effective 10 October 2026",
+      "source": "https://www.alibabacloud.com/en/notice/model_studio_notice_on_the_postponed_retirement_of_selected_legacy_models_7d0"
+    },
+    "Alibaba_PAI": {
+      "kind": "self-managed paid deployment option, not an available authorized endpoint",
+      "provider_documented_gpu_configuration": "4 x GPU H/GU120, 96 GB each",
+      "source": "https://www.alibabacloud.com/help/en/pai/use-cases/deploy-fine-tune-and-evaluate-qwen3-in-quickstart"
+    },
+    "OpenRouter": {
+      "available_exact_checkpoint": false,
+      "public_metadata": "https://openrouter.ai/api/v1/models/qwen/qwen3-235b-a22b/endpoints",
+      "returned_active_endpoints": 0
+    },
+    "Yandex_AI_Studio": {
+      "exact_previous_uri": "qwen3-235b-a22b-fp8",
+      "source": "https://aistudio.yandex.ru/ru/docs/ai-studio/release-notes/deprecations",
+      "state": "ended 30 September 2026"
+    },
+    "checked_utc": "2026-12-06T06:51:00Z"
+  },
+  "alternate_primary_checkpoints_not_equivalent": [
+    "qwen3-235b-a22b-instruct-2507",
+    "qwen3-235b-a22b-thinking-2507",
+    "qwen3.6-35b-a3b/latest"
+  ],
   "candidate_data_uploaded": false,
+  "checked_utc": "2026-12-06T06:23:32Z",
+  "independent_provider_caveat": "The mutable API labels are not run provenance. Record actual served version, blind score and identical prompt when authorized.",
+  "independent_provider_runtime_reference": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "methodology_changed": false,
   "paid_or_account_operation_performed": false,
   "primary_checkpoint": "Qwen/Qwen3-235B-A22B-FP8",
+  "primary_checkpoint_source": "https://huggingface.co/Qwen/Qwen3-235B-A22B-FP8",
   "primary_checkpoint_weight_bytes": 239034937344,
   "primary_checkpoint_weight_shards": 48,
-  "primary_checkpoint_source": "https://huggingface.co/Qwen/Qwen3-235B-A22B-FP8",
-  "primary_weight_index_source": "https://huggingface.co/Qwen/Qwen3-235B-A22B-FP8/resolve/main/model.safetensors.index.json",
   "primary_inference_provider_status": "No deployment of the exact checkpoint is published on Hugging Face Inference Providers; this is not a claim about all external services.",
-  "alternate_primary_checkpoints_not_equivalent": ["qwen3-235b-a22b-instruct-2507", "qwen3-235b-a22b-thinking-2507", "qwen3.6-35b-a3b/latest"],
-  "independent_provider_runtime_reference": "https://api-docs.deepseek.com/quick_start/pricing/",
-  "independent_provider_caveat": "The mutable API labels are not run provenance. Record actual served version, blind score and identical prompt when authorized.",
-  "required_next_input": "An authorized verified runtime for the exact primary checkpoint and independently blind comparator, or saved compliant exact transcripts. Do not copy secret API tokens into source artifacts.",
-  "methodology_changed": false
+  "primary_weight_index_source": "https://huggingface.co/Qwen/Qwen3-235B-A22B-FP8/resolve/main/model.safetensors.index.json",
+  "required_next_input": "An authorized verified runtime for the exact primary checkpoint and independently blind comparator, or saved compliant exact transcripts. Do not copy secret API tokens into source artifacts."
 }

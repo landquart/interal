@@ -1,0 +1,94 @@
+"""Transactional BNC lexical intervals from an independently checked exact packet."""
+import argparse, gzip, hashlib, json, os, sqlite3, tempfile
+from decimal import Decimal as D, ROUND_DOWN, ROUND_HALF_UP
+from pathlib import Path
+from collections import Counter
+from automatic_frequency import canon, digest, intersect, recalc, dbread
+
+DEN=D(95796123); M=D(1000000); Q=D(".000001")
+SRC="en/bnc-clean2.lemmatized_spacy_ipm6.json"
+LOCK="2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f"
+LABELS={"extension":(11846,259,"SUBST"),"intention":(11849,233,"SUBST"),"local":(6124,2139,"ADJ"),
+        "question":(9699,2472,"SUBST"),"station":(11139,588,"SUBST"),"tradition":(3406,423,"SUBST")}
+PINS={
+    "bnc-gcide-priority-contributor-replay":"341c57d64506aa3c8a3d107ae7d77314b8306c2031b0e572df70be8af19c7459",
+    "bnc-exact-independent-document-control-links":"6b0cf2a6abbe1f290037483959159a145b8b9272fc4c33d43c8d1969249d4af0",
+}
+def apply(p):
+    if digest(p.delta)!=p.delta_sha: raise ValueError("reviewed packet changed")
+    x=json.loads(gzip.decompress(p.delta.read_bytes()))
+    assert x["schema"]=="stage643-bnc-linked-doc-lexical-floors/1" and x["pins"]==PINS
+    assert {q["word"] for q in x["rows"]}==set(LABELS) and len(x["rows"])==len(LABELS)
+    if p.out.exists(): raise FileExistsError(p.out)
+    old=dbread(p.index)
+    sources={i:json.loads(d)["lock"] for i,d in old.execute("select id,payload from ipm_source where language='en'")}
+    assert sources[SRC]["sha256"]==LOCK
+    findings=[]
+    with tempfile.TemporaryDirectory(dir=p.out.parent,prefix=".bnc-pos-six-") as work:
+        scratch=Path(work)/"index.sqlite"
+        c=sqlite3.connect(scratch); old.backup(c); c.execute("pragma foreign_keys=on")
+        with c:
+            for r in x["rows"]:
+                w=r["word"]; n,count,pos=LABELS[w]; i=f"et11:lexeme:{n}"; m=f"et11:membership:{n}"; s=f"et11:sense:{n}"
+                assert (r["lexeme"],r["membership_scope"],r["sense_locator"])==(i,m,s)
+                assert (r["language"],r["source"],r["source_sha256"],r["source_pos"])==("en",SRC,LOCK,pos)
+                assert r["document_ledger_sha256"]=="c1d7352198fdd0fb319b18218ba2796ed57605d2b6142d98a0301d74e6af3040"
+                assert r["official_XML_archive_sha256"]=="5e803cc76ac2cf89260688ec93f60c6a0389ea08a5aea427057acad0c30901f5"
+                assert r["scope"]=="verified_lexeme_not_sense" and not r["sense_IPM_certified"] and not r["outside_horizon_changed"]
+                raw={w:n for _,w,n in r["raw_contributors"]}; assert len(raw)==len(r["raw_contributors"])
+                locs=r["safe_loci"]; assert len({(a,b) for a,b,*_ in locs})==len({z[2] for z in locs})==len(locs)
+                tot=Counter()
+                for _,word,line,literal,tagged in locs:
+                    assert word in raw and line>0 and 0<tagged<=literal
+                    tot[word]+=literal
+                assert all(0<amount<=raw[word] for word,amount in tot.items())
+                excluded=r["global_exclusion_budget"]
+                assert all(q==pos and word.casefold() in raw and (not tag or tag=="NP0" or "-" in tag) and num>0 for q,tag,word,num in excluded)
+                assert sum(z[4] for z in locs)-sum(z[-1] for z in excluded)==r["strict_lower_bound_typed_count"]==count
+                lo,hi=r["IPM"]; assert D(str(lo))==(D(count)*M/DEN).quantize(Q,rounding=ROUND_DOWN)
+                assert D(str(hi))==(D(sum(raw.values()))*M/DEN).quantize(Q,rounding=ROUND_HALF_UP)
+                row=c.execute("select m.id,m.sense_id,m.family,l.word,b.model_id,m.payload from membership m join lexical_identity l on l.id=m.lexeme_id join binding b on b.membership_id=m.id where m.lexeme_id=?",(i,)).fetchall()
+                assert len(row)==1 and row[0][:5]==(m,s,r["family"],w,r["model"])
+                mp=json.loads(row[0][5]); assert mp["gloss"]==r["archive_gloss"] and mp["authority"]=="exact_confirmed_archive_scope"
+                assert any(e.get("lane")=="english-gcide-attested-first-models.jsonl.gz" for e in mp["evidence_locators"])
+                assert not c.execute("select 1 from residual where id=?",(m,)).fetchone()
+                assert c.execute("select id from ipm_lexeme where language='en' and lower(word)=lower(?)",(w,)).fetchall()==[(i,)]
+                f0,f1,v=c.execute("select F_lower,F_upper,payload from ipm_lexeme where id=?",(i,)).fetchone()
+                was=c.execute("select typed_frequency from binding where membership_id=?",(m,)).fetchone()[0]
+                v=json.loads(v); assert not v["conflicts"] and v["IPM"][SRC]==r["prior_IPM"]
+                assert [f0,f1]==r["before_F"] and v["IPM"][SRC][0]<lo<hi==v["IPM"][SRC][1]
+                e,pt=c.execute("select evidence,lexical_point_ipm from ipm_lexeme_source where source_id=? and lexeme_id=?",(SRC,i)).fetchone()
+                e=json.loads(e); assert pt is None and not e["sense_IPM_certified"]
+                evidence={k:y for k,y in r.items() if k not in ("safe_loci","global_exclusion_budget")}
+                evidence["linked_locus_count"]=len(locs)
+                evidence["loci_sha256"]=hashlib.sha256(canon(locs).encode()).hexdigest()
+                evidence["global_excluded_count"]=sum(z[-1] for z in excluded)
+                evidence["full_packet_sha256"]=p.delta_sha
+                v["IPM"][SRC]=[lo,hi]; v["source_evidence"].append(evidence); e["proofs"].append(evidence)
+                v["source_F"],v["categories"]=recalc(sources,v["IPM"]); v["F"]=v["source_F"]
+                for _,lim in v["legacy_F_constraints"]:
+                    v["F"]=intersect(v["F"],lim); assert v["F"] is not None
+                assert v["F"]==r["after_F"] and v["F"][0]>f0 and v["F"][1]<=f1+1e-10
+                v["typed_frequency"]=True
+                c.execute("update ipm_lexeme_source set ipm_lower=?,ipm_upper=?,state='verified_exact_contextual_lexical_floor',evidence=? where source_id=? and lexeme_id=?",(lo,hi,canon(e),SRC,i))
+                c.execute("update ipm_lexeme set F_lower=?,F_upper=?,payload=? where id=?",(*v["F"],canon(v),i))
+                c.execute("update binding set F_lower=?,F_upper=?,typed_frequency=1 where membership_id=?",(*v["F"],m))
+                findings.append(dict(lexeme=i,word=w,before_F=[f0,f1],after_F=v["F"],source_IPM=[lo,hi],new_typed_profile=not bool(was)))
+        assert c.execute("pragma integrity_check").fetchall()==[("ok",)]
+        assert not c.execute("pragma foreign_key_check").fetchall()
+        for table in ("membership","lexical_identity","residual","owner_model_resolution","ipm_spelling","ipm_source"):
+            sql="select * from "+table+" order by 1,2"
+            assert c.execute(sql).fetchall()==old.execute(sql).fetchall()
+        assert c.execute("select membership_id,model_id from binding order by 1,2").fetchall()==old.execute("select membership_id,model_id from binding order by 1,2").fetchall()
+        c.close();old.close();os.replace(scratch,p.out)
+    out={"schema":"stage643-bnc-linked-doc-applied/1","input_index_sha256":digest(p.index),"delta_sha256":p.delta_sha,"output_sha256":digest(p.out),
+         "membership_changes":0,"model_binding_changes":0,"protected_changes":0,"new_positive_points":0,
+         "counts":{"new_contextual_lower_bounds":len(findings),"new_typed_profiles":sum(r["new_typed_profile"] for r in findings)},"lexeme_changes":findings}
+    p.out.with_suffix(".json").write_text(json.dumps(out,ensure_ascii=False,sort_keys=True,indent=2)+"\n")
+    print(json.dumps(out["counts"],sort_keys=True))
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    for a in ("index","delta","out"):p.add_argument("--"+a,type=Path,required=True)
+    p.add_argument("--delta-sha",required=True)
+    apply(p.parse_args())

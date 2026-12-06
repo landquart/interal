@@ -71,8 +71,12 @@ python "$pack/apply_itwac_ipm.py" --index "$stamp/with-it-fused.sqlite" --delta 
 rm -f -- "$stamp/with-it-fused.sqlite"
 python "$pack/apply_itwac_contextual_lexical_floors.py" --index "$stamp/with-it-8.sqlite" --delta "$pack/itwac-contextual-floor-packet.jsonl.gz" --delta-sha 64e1c8005fc15fe7a7a78fa71fe06724a3213eda857bf55ce772ea207e200cc0 --control "$pack/itwac-contextual-floor-corpus-controls.json" --control-sha 8f0cc9d2cfacb82d57175784a2e624aa3670cc97ab13792a70861c8494701966 --out "$stamp/with-it-context.sqlite"
 rm -f -- "$stamp/with-it-8.sqlite"
-python "$pack/apply_bnc_verified_contextual_floor.py" --index "$stamp/with-it-context.sqlite" --delta "$pack/bnc-provenance-contextual-floor-proof.json" --delta-sha 55b86f5ea4e384899cc145c1206a58e21a11aeae03ec963ab6527cd091c323fd --out "$stamp/index.sqlite"
+python "$pack/apply_bnc_verified_contextual_floor.py" --index "$stamp/with-it-context.sqlite" --delta "$pack/bnc-provenance-contextual-floor-proof.json" --delta-sha 55b86f5ea4e384899cc145c1206a58e21a11aeae03ec963ab6527cd091c323fd --out "$stamp/with-bnc-provenance.sqlite"
 rm -f -- "$stamp/with-it-context.sqlite"
+cat "$pack"/bnc-six-document-floors.json.gz.part-* > "$stamp/bnc-six-document-floors.json.gz"
+python "$pack/apply_bnc_six_document_floors.py" --index "$stamp/with-bnc-provenance.sqlite" --delta "$stamp/bnc-six-document-floors.json.gz" --delta-sha 274090b31ede3916406e66806d080b99769847a28b7c44464c5d28330dc88ec1 --out "$stamp/index.sqlite"
+rm -f -- "$stamp/with-bnc-provenance.sqlite"
+
 cat "$pack"/newmodel-documentary-frontier-overlay.jsonl.gz.part-* > "$stamp/documentary-outside.jsonl.gz"
 cat "$pack"/four-lane-documentary-overlay.jsonl.gz.part-* > "$stamp/extended-outside.jsonl.gz"
 cat "$pack"/extended-corpus-ceilings.jsonl.gz.part-* > "$stamp/extended-ceilings.jsonl.gz"

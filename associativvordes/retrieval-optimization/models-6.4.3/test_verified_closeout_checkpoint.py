@@ -155,6 +155,20 @@ class VerifiedCloseoutCheckpoint(unittest.TestCase):
             x=json.loads(raw)
             self.assertEqual(x['strict_lower_bound_typed_count'],152)
             self.assertFalse(x['sense_IPM_certified'])
+        if 'apply_bnc_six_document_floors.py' in runner:
+            step=json.loads((CONTAINER/'bnc-six-frequency-applied-receipt.json').read_text())
+            self.assertEqual(step['input_index_sha256'],last)
+            last=step['output_sha256']
+            raw=b''.join(z.read_bytes() for z in sorted(CONTAINER.glob('bnc-six-document-floors.json.gz.part-*')))
+            self.assertEqual(step['delta_sha256'],hashlib.sha256(raw).hexdigest())
+            self.assertEqual(step['counts'],{'new_contextual_lower_bounds':6,'new_typed_profiles':1})
+            self.assertEqual(sum(step[k] for k in ('membership_changes','model_binding_changes','protected_changes','new_positive_points')),0)
+            rows=json.loads(gzip.decompress(raw))['rows']
+            self.assertEqual([x['strict_lower_bound_typed_count'] for x in rows],[259,233,2139,2472,588,423])
+            self.assertTrue(all(not x['sense_IPM_certified'] and x['IPM'][0]<x['IPM'][1] for x in rows))
+            applied=set(gzip.decompress((CONTAINER/'applied-scope-ids.txt.gz').read_bytes()).decode().splitlines())
+            self.assertIn('s642:membership:db76b6d21f12a9d5cf9f8941c8c3a6a65b86f5d83a6707c9eb31899444934666',applied)
+            self.assertNotIn('s642:membership:bf3e996d32433092812e5c4b3c92f9472c84a9d13b0d0c967160d20e042b0cb0',applied)
         self.assertEqual(final['inputs']['index'],last)
         census=json.loads((CONTAINER/'integration-census-receipt.json').read_text())
         self.assertEqual(census['index_sha256'],last)
