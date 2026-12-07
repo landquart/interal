@@ -1,0 +1,43 @@
+{
+  "version": 169,
+  "lane": "less",
+  "status": "partial_completion_audited",
+  "base_version": 168,
+  "base_sha256": "ca3ce8705fe1df219c9e76cfa2c7c699c973b69488c81bdc643f464409794fb7",
+  "output_sha256": "53e5de7b0bbdeedaf2f11f452e38b0da2a7eb54469f068b21581e3d6cda78584",
+  "delta_sha256": "d2557a26eabb39b16549955ab5f63c2f02b980319e8b88ff65c85a9f14a80819",
+  "replay_zip_sha256": "fee489683f907e01b6ec3fbc151bdc4dc0ece0afc83a932b50a587df20d59e6f",
+  "plan_sha256": "62f64762a98b8e3096fab5f6a532db5dbfb841fa643eea8c8a6c8f03c50ecfb1",
+  "new_source_proofs": 6,
+  "cumulative_since_v163": 243,
+  "remaining": {
+    "en": 676,
+    "de_primary": 227,
+    "de_additional": 190,
+    "ru": 0,
+    "total": 1093
+  },
+  "audit": {
+    "original_tables_checked": 231,
+    "all_original_nonrank_tables_unchanged": true,
+    "independent_plan_equal": true,
+    "changed_rank_models": 0,
+    "membership_changes": 0,
+    "frequency_observations_mutated": 0,
+    "model_binding_changes": 0
+  },
+  "rejected_experiment": {
+    "version": 170,
+    "missing_parent_heads": 152,
+    "recovered_heads": 140,
+    "recovered_articles": 210,
+    "new_source_proofs": 0,
+    "applied": false,
+    "plan_sha256": "422df26536dd3312e2500b280ff595b9719ea5a2c4a7935e92c2385e8b5c97f6"
+  },
+  "limitations": [
+    "Current result is only primary less lane",
+    "This commit publishes receipt, replay archive supplied separately",
+    "Not full task completion"
+  ]
+}
