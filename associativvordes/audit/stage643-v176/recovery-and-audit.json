@@ -1,0 +1,40 @@
+{
+  "version": 176,
+  "lane": "less",
+  "status": "partial_completion_audited",
+  "base_version": 175,
+  "base_sha256": "5e94424481cd9c96c6395127a1d4406ec9b4c5cda74f515a2ca676cc381b2dc6",
+  "output_sha256": "f06ec0e2b61184082dd35a5c9941e001967da7e10b6e21a72f229dace2f11b77",
+  "delta_sha256": "c35a906fbec89f1bf289906ef9c5c97a78572a46802f4a5e607605167e8f6180",
+  "plan_sha256": "53daa3b4a019dcf0e61c3db1fd179926afb1286b65a509e4334fc6a06200bfd0",
+  "replay_zip_sha256": "de87c985b60d5f6c4a2c75843a8c44965e3b3e7c2eb87b8a1e8990f3768d8944",
+  "remaining_queue_sha256": "cea3ec59416793043f89e8d7eb44345ebda14d0aa4e09aaed996b41868086fb4",
+  "new_source_proofs": 6,
+  "cumulative_since_v163": 617,
+  "remaining": {
+    "en": 395,
+    "de_primary": 203,
+    "de_additional": 121,
+    "ru": 0,
+    "total": 719
+  },
+  "audit": {
+    "original_tables_checked": 261,
+    "all_original_nonrank_tables_unchanged": true,
+    "independent_plan_equal": true,
+    "unit_tests_passed": 7,
+    "changed_rank_models": 0,
+    "membership_changes": 0,
+    "frequency_observations_mutated": 0,
+    "model_binding_changes": 0,
+    "strict_recorded_certificates_added": 0,
+    "strict_recorded_certificates_revoked": 0
+  },
+  "limitations": [
+    "Only primary less lane rebuilt",
+    "Scoped grammar does not transfer numbered clauses to other readings",
+    "No automatic acceptance of ambiguous first-event prefix models",
+    "Receipt published; replay archive supplied separately",
+    "Task incomplete"
+  ]
+}
