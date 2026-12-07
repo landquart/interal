@@ -303,3 +303,23 @@ Interal_643_v11_english_dictionary_sources_20261207.zip has SHA-256
 962231d084cc3456b3a1b4dcd756ccfddc3cd373a43fbb341ddaf139c5ec58c4.
 The archived V10 rank payloads pin the exact recorded row, and both
 rebuilds were byte-identical.
+
+## V12: reuse German dictionary loci and quantify protected holds
+
+A shared German source packet linked 11 exact word/POS readings to
+currently recorded comparisons in each projection. This is documentary
+support, not admission, frequency transfer, or a completeness claim.
+Separately, both snapshots preserve all seven exact historical hold
+scopes and their correlated alternatives. The F audit conditionally
+rules out changing the existing documented representatives via the
+preferred valuation and indict assignments; this does not exclude
+effects from an alternative new model, other candidates, or the top
+five by P. All original rows and scores remained byte-for-byte equal at
+the table level. No absent competitor was substituted for a source.
+
+Use V11 SQLite inputs and the same original projected queues. Put the
+hash-named files from Interal_643_v12_german_lexical_loci_20261207.zip
+(SHA-256 4e8c6d33661acc8b5f74cd3cd2fffa88f504ed14e57d1173a5ef0730c58766c6)
+in national/v12-proof. Run attach_v12_documentary_evidence.py with --root,
+--out, --lane and audit_v12_documentary_only.py with the V11 and V12
+databases. The two independent builds reproduce both exact hashes.
