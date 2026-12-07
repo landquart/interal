@@ -475,3 +475,27 @@ with the same two originals, approved corpus JSON, external queue base,
 and the exact proof packet. Use audit_ru_reporter_and_maneuver_bounds.py
 for structural and numerical checks. Independently repeated database and
 receipt hashes are identical in both projections.
+
+## V21: indexed national morphology clusters
+
+The two projections carry 116 and 100 additional documentary rows for
+112 and 96 word/POS research scopes across EN and DE. These are counts
+of evidence, not admissions or completed index membership. Verified
+literal EN derivational templates and exact historical donor routes are
+separate from observed scoped inflections and alternate spellings.
+German proof clusters link precise compound readings to attested base
+words and source loci. Culinary SAL compounds share the documented
+culinary constituent, but are not assigned an exclusive first prefix:
+a description of regional salata using insalata does not prove that the
+latter produced the former. Similarly, a cross-language comparison to
+modifico does not prove the English back-formation chain of modificate.
+Keep exact unresolved cases and spelling variants separate.
+
+Use V20 as previous SQLite snapshot, POS queues, pinned native
+dictionary caches, standard owner exclusions and the five scoped input
+packets. Put the source documents from private pack
+Interal_643_v21_primary_dictionary_loci_20261207.zip (SHA-256
+ac3ea71c07de46a420f39db91cdd4fbe4ed20ad58f4af87d14ce96aed8476227)
+in national/v21-proof. Run apply_indexed_national_morphology_clusters.py
+and audit_indexed_morphology_only.py. Both independent SQLite
+outputs reproduced exactly; all original tables remain unchanged.
