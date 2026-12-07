@@ -406,3 +406,21 @@ the approved corpus root, the two checksummed raw exports, the three
 exact proof JSONs, and apply_ru_importer_frequency_upper.py. Include
 the existing POS replay toolkit in PYTHONPATH for full_scan.recalc.
 Independent reproducibility and all-table audits are included in v16.
+
+## V17: scoped actor and volunteer corpus bounds
+
+Both projections now have актёр as the strict recorded-pool leader
+in the AG actor model. Preserve ambiguous readings but use a conservative
+noun lexical floor of 53.21339586 F from exact pinned originals. The
+two documentary challenger intervals end below that floor, and the
+single typed киноактёр comparison is bounded below 13.793003 F. The
+external word is not admitted or discarded from the index. The same
+calculation tightens волонтёр and related comparator intervals, but
+does not pick a winner there. No global proof or source point inferred.
+
+Use V16 main and V14 conditional inputs and apply_ru_actor_and_related_source_bounds.py
+with the original approved and publisher frequency files, exact proof
+packet, and lane-specific original external pool JSONL. Include the
+predecessor POS replay module full_scan in PYTHONPATH. Independent
+audit_ru_actor_source_bounds.py verifies all unmodified tables and exact
+scoped changes. Snapshot outputs reproduced byte for byte.
