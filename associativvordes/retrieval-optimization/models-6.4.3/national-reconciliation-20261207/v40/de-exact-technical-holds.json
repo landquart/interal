@@ -1,0 +1,36 @@
+{
+  "Intensivstation": {
+    "explanation": "Clinical ward requires a distinct Station sense carrier. No automatic transfer from the archived transport-stop branch.",
+    "status": "documented_hospital_ward_not_archive_transport_stop"
+  },
+  "Klirrfaktor": {
+    "explanation": "Council Directive 76/891/EEC Annex I §1.6 defines dedicated electrical engineering ratio; measure of distortion is not the archived causal Faktor gloss. Do not remove the whole comparator or admit a competing numeric reading without a documented model rule.",
+    "sources": [
+      {
+        "extracted_sha256": "93b249de3dd4816a580912ecf16102a8d2058fcda1e4d68c21db430a8bb10d95",
+        "locator": "PDF p.2, printed L 336/30, §1.6, extracted lines 103–108",
+        "raw_file": "8f91e0842279d3b0ff481f5747f73cf0ef617d42c3b661654239434d79d20e90.pdf",
+        "raw_sha256": "8f91e0842279d3b0ff481f5747f73cf0ef617d42c3b661654239434d79d20e90",
+        "source_text_filename": "93b249de3dd4816a580912ecf16102a8d2058fcda1e4d68c21db430a8bb10d95.txt",
+        "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?uri=CELEX%3A31976L0891"
+      }
+    ],
+    "status": "documented_numeric_ratio_not_exact_causal_base_scope"
+  },
+  "Lichtspektrum": {
+    "explanation": "DWDS original cited uses distinguish visible, continuous, and ultraviolet spectra. The only active database Spektrum gloss is abstract variety of possibilities, so a separate exact physical sense must be documented instead of propagating the abstract one.",
+    "status": "documented_physical_reading_not_archive_abstract_base_scope"
+  },
+  "Messstation": {
+    "explanation": "The Duden and DWDS meaning is a measurement facility. Cannot borrow the exact archive Station transport-stop scope or re-use placement-verb scope as if it were the same identified noun.",
+    "status": "documented_measurement_site_not_archive_transport_stop"
+  },
+  "Sonolumineszenz": {
+    "explanation": "Original discoverers in 1934 write Luminescenz im ultraschallbeschickten Wasser; this is physical conceptual continuity but does not locate the first formation of exact Sonolumineszenz, nor decide international borrowing or native composition.",
+    "status": "strong_semantic_fit_historical_formation_alternative_held"
+  },
+  "quasistationär": {
+    "explanation": "DWDS segmentation and Duden “zeitlich langsam veränderlich” corroborate the technical term, but no independently pinned primary original explicitly bridges which technical sense of static stationär is continued.",
+    "status": "target_technical_usage_documented_lexical_link_not_sealed"
+  }
+}
