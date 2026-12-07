@@ -1,0 +1,172 @@
+{
+  "dictionary_identity_sources": [
+    "https://terminy.info/russian-language/explanatory-dictionary-kuznecova/importer",
+    "https://human.spbstu.ru/userfiles/files/articles/2024/3/15-27.pdf#page=6"
+  ],
+  "methodology": "one exact admitted noun/one tag per source, upper-only outward rounding; no increase of lower bounds, no typed point from normalized spelling, no changes to input snapshots",
+  "scenario": {
+    "cond": {
+      "family": "et11:family:port",
+      "lexeme": "et11:lexeme:9322",
+      "observations": {
+        "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": {
+          "approved_ipm": 4.031672,
+          "approved_rank": "16861",
+          "approved_sha256": "c832651af893bba8ec251af4c18991c2da609850590d66bf8025d077b48911c2",
+          "conservative_new_IPM": [
+            0.0,
+            4.031672
+          ],
+          "denominator": 64241339,
+          "original_complete_scan_rows": 55425,
+          "original_export_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827",
+          "original_row": [
+            17718,
+            "импортер",
+            "s",
+            259
+          ],
+          "prior_IPM": [
+            0.0,
+            4.031672
+          ],
+          "verified_raw_scope": "single all-spelling-normalized noun-tag aggregate, not sense point"
+        },
+        "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": {
+          "approved_ipm": 2.865206,
+          "approved_rank": "19788",
+          "approved_sha256": "3ef3d1d8240c41dd970bc0bbbad4783cfcc29d3ac37ca223223d7418ce988369",
+          "conservative_new_IPM": [
+            0.0,
+            2.865206
+          ],
+          "denominator": 1464816263,
+          "original_complete_scan_rows": 493246,
+          "original_export_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6",
+          "original_row": [
+            22079,
+            "импортер",
+            "n",
+            4197
+          ],
+          "prior_IPM": [
+            0.0,
+            2.865206
+          ],
+          "verified_raw_scope": "single all-spelling-normalized noun-tag aggregate, not sense point"
+        }
+      },
+      "other_comparator_counts": {
+        "open_external_competitors": 0,
+        "open_internal_competitors": 0,
+        "open_prior_competitors": 0
+      },
+      "prior_candidate": {
+        "F": [
+          2.174785449535027,
+          19.508527490754105
+        ],
+        "lexeme": "et11:lexeme:9322",
+        "typed_frequency": true,
+        "word": "импортёр"
+      },
+      "prior_documented_representative": "et11:lexeme:9316",
+      "prior_incumbent_candidate": {
+        "F": [
+          39.39186117507301,
+          39.39186117507301
+        ],
+        "lexeme": "et11:lexeme:9316",
+        "typed_frequency": true,
+        "word": "импорт"
+      },
+      "proposed_candidate_F_upper": 19.50852749075411,
+      "rank_scope": "would establish strict representative in documented candidate subpool only; recorded-outer and global replay required",
+      "scope": "et11:membership:9322",
+      "sense": "et11:sense:9322"
+    },
+    "less": {
+      "family": "et11:family:port",
+      "lexeme": "et11:lexeme:9322",
+      "observations": {
+        "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": {
+          "approved_ipm": 4.031672,
+          "approved_rank": "16861",
+          "approved_sha256": "c832651af893bba8ec251af4c18991c2da609850590d66bf8025d077b48911c2",
+          "conservative_new_IPM": [
+            0.0,
+            4.031672
+          ],
+          "denominator": 64241339,
+          "original_complete_scan_rows": 55425,
+          "original_export_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827",
+          "original_row": [
+            17718,
+            "импортер",
+            "s",
+            259
+          ],
+          "prior_IPM": [
+            0.0,
+            null
+          ],
+          "verified_raw_scope": "single all-spelling-normalized noun-tag aggregate, not sense point"
+        },
+        "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": {
+          "approved_ipm": 2.865206,
+          "approved_rank": "19788",
+          "approved_sha256": "3ef3d1d8240c41dd970bc0bbbad4783cfcc29d3ac37ca223223d7418ce988369",
+          "conservative_new_IPM": [
+            0.0,
+            2.865206
+          ],
+          "denominator": 1464816263,
+          "original_complete_scan_rows": 493246,
+          "original_export_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6",
+          "original_row": [
+            22079,
+            "импортер",
+            "n",
+            4197
+          ],
+          "prior_IPM": [
+            0.0,
+            null
+          ],
+          "verified_raw_scope": "single all-spelling-normalized noun-tag aggregate, not sense point"
+        }
+      },
+      "other_comparator_counts": {
+        "open_external_competitors": 0,
+        "open_internal_competitors": 0,
+        "open_prior_competitors": 0
+      },
+      "prior_candidate": {
+        "F": [
+          2.174785449535027,
+          68.8414521162017
+        ],
+        "lexeme": "et11:lexeme:9322",
+        "typed_frequency": true,
+        "word": "импортёр"
+      },
+      "prior_documented_representative": null,
+      "prior_incumbent_candidate": {
+        "F": [
+          39.39186117507301,
+          39.39186117507301
+        ],
+        "lexeme": "et11:lexeme:9316",
+        "typed_frequency": true,
+        "word": "импорт"
+      },
+      "proposed_candidate_F_upper": 19.50852749075411,
+      "rank_scope": "would establish strict representative in documented candidate subpool only; recorded-outer and global replay required",
+      "scope": "et11:membership:9322",
+      "sense": "et11:sense:9322"
+    }
+  },
+  "source_publisher": "https://ssharoff.github.io/frqc/#russian",
+  "variant": "импортер",
+  "word": "импортёр"
+}

@@ -380,3 +380,29 @@ SHA-256-pinned .7z releases and point to the approved clean JSON files.
 The existing read_public_7z helper comes from the adjacent
 models-6.4.3 directory; use it via PYTHONPATH. Put the small diagnostic
 word lists from v15 beside the input files.
+
+## V16: apply six exact Russian source upper bounds
+
+The main projection now has two strict representatives against the
+currently recorded pool: импорт in the PORT in- model and курьёз in the
+CUR curiosus model. The six IPM upper bounds tighten the scores of
+импортёр, экспортёр and курьёзный using the original pinned Russian
+National Corpus and ruWaC tagged exports. Each exact spelling aggregate
+is scanned in the full published export, tied to the exact approved
+six-decimal row, and rounded outward for a conservative cap. The
+combined RNC A tag is therefore a cap, not an adjective point. No
+individual sense frequency or positive point is assigned. Both exact
+groups of forms are checked against the pinned ET11 archived noun or
+adjective and the existing, unique folded lexical identity.
+
+Экспортёр is now below экспорт; экспортёрский remains a live alternative,
+so no winner was selected for that model. The conditional snapshot is
+unchanged. Neither these results nor the existing strict recorded-pool
+winners certify complete external competition. Existing author decisions,
+memberships, production artifacts, policies, and formulas remain unchanged.
+
+From national use the V14 main input, original archive et11.zip,
+the approved corpus root, the two checksummed raw exports, the three
+exact proof JSONs, and apply_ru_importer_frequency_upper.py. Include
+the existing POS replay toolkit in PYTHONPATH for full_scan.recalc.
+Independent reproducibility and all-table audits are included in v16.

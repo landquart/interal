@@ -1,0 +1,171 @@
+{
+  "dictionary_identity_sources": [
+    "https://gramota.ru/poisk?mode=slovari&query=%D0%BA%D1%83%D1%80%D1%8C%D1%91%D0%B7%D0%BD%D1%8B%D0%B9"
+  ],
+  "methodology": "one exact admitted adjective/one tag per source, upper-only outward rounding; no increase of lower bounds, no typed point from normalized spelling, no changes to input snapshots",
+  "scenario": {
+    "cond": {
+      "family": "et11:family:cur",
+      "lexeme": "et11:lexeme:3395",
+      "observations": {
+        "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": {
+          "approved_ipm": 2.085884,
+          "approved_rank": "25396",
+          "approved_sha256": "c832651af893bba8ec251af4c18991c2da609850590d66bf8025d077b48911c2",
+          "conservative_new_IPM": [
+            0.0,
+            2.085885
+          ],
+          "denominator": 64241339,
+          "original_complete_scan_rows": 55425,
+          "original_export_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827",
+          "original_row": [
+            24450,
+            "курьезный",
+            "a",
+            134
+          ],
+          "prior_IPM": [
+            0.0,
+            2.085885
+          ],
+          "verified_raw_scope": "single all-spelling-normalized A tag aggregate (merged adj/adv in RNC), not sense point"
+        },
+        "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": {
+          "approved_ipm": 1.651402,
+          "approved_rank": "27696",
+          "approved_sha256": "3ef3d1d8240c41dd970bc0bbbad4783cfcc29d3ac37ca223223d7418ce988369",
+          "conservative_new_IPM": [
+            0.0,
+            1.651402
+          ],
+          "denominator": 1464816263,
+          "original_complete_scan_rows": 493246,
+          "original_export_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6",
+          "original_row": [
+            29904,
+            "курьезный",
+            "a",
+            2419
+          ],
+          "prior_IPM": [
+            0.0,
+            1.651402
+          ],
+          "verified_raw_scope": "single all-spelling-normalized A tag aggregate (merged adj/adv in RNC), not sense point"
+        }
+      },
+      "other_comparator_counts": {
+        "open_external_competitors": 0,
+        "open_internal_competitors": 0,
+        "open_prior_competitors": 0
+      },
+      "prior_candidate": {
+        "F": [
+          0.4411533003470692,
+          12.717810238636487
+        ],
+        "lexeme": "et11:lexeme:3395",
+        "typed_frequency": true,
+        "word": "курьёзный"
+      },
+      "prior_documented_representative": "et11:lexeme:3394",
+      "prior_incumbent_candidate": {
+        "F": [
+          17.104174761002646,
+          17.104174761002646
+        ],
+        "lexeme": "et11:lexeme:3394",
+        "typed_frequency": true,
+        "word": "курьёз"
+      },
+      "proposed_candidate_F_upper": 12.717810238636487,
+      "rank_scope": "would establish strict representative in documented candidate subpool only; recorded-outer and global replay required",
+      "scope": "et11:membership:3395",
+      "sense": "et11:sense:3395"
+    },
+    "less": {
+      "family": "et11:family:cur",
+      "lexeme": "et11:lexeme:3395",
+      "observations": {
+        "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": {
+          "approved_ipm": 2.085884,
+          "approved_rank": "25396",
+          "approved_sha256": "c832651af893bba8ec251af4c18991c2da609850590d66bf8025d077b48911c2",
+          "conservative_new_IPM": [
+            0.0,
+            2.085885
+          ],
+          "denominator": 64241339,
+          "original_complete_scan_rows": 55425,
+          "original_export_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827",
+          "original_row": [
+            24450,
+            "курьезный",
+            "a",
+            134
+          ],
+          "prior_IPM": [
+            0.0,
+            null
+          ],
+          "verified_raw_scope": "single all-spelling-normalized A tag aggregate (merged adj/adv in RNC), not sense point"
+        },
+        "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": {
+          "approved_ipm": 1.651402,
+          "approved_rank": "27696",
+          "approved_sha256": "3ef3d1d8240c41dd970bc0bbbad4783cfcc29d3ac37ca223223d7418ce988369",
+          "conservative_new_IPM": [
+            0.0,
+            1.651402
+          ],
+          "denominator": 1464816263,
+          "original_complete_scan_rows": 493246,
+          "original_export_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6",
+          "original_row": [
+            29904,
+            "курьезный",
+            "a",
+            2419
+          ],
+          "prior_IPM": [
+            0.0,
+            null
+          ],
+          "verified_raw_scope": "single all-spelling-normalized A tag aggregate (merged adj/adv in RNC), not sense point"
+        }
+      },
+      "other_comparator_counts": {
+        "open_external_competitors": 0,
+        "open_internal_competitors": 0,
+        "open_prior_competitors": 0
+      },
+      "prior_candidate": {
+        "F": [
+          0.4411533003470692,
+          67.10781996701374
+        ],
+        "lexeme": "et11:lexeme:3395",
+        "typed_frequency": true,
+        "word": "курьёзный"
+      },
+      "prior_documented_representative": null,
+      "prior_incumbent_candidate": {
+        "F": [
+          17.104174761002646,
+          17.104174761002646
+        ],
+        "lexeme": "et11:lexeme:3394",
+        "typed_frequency": true,
+        "word": "курьёз"
+      },
+      "proposed_candidate_F_upper": 12.717810238636487,
+      "rank_scope": "would establish strict representative in documented candidate subpool only; recorded-outer and global replay required",
+      "scope": "et11:membership:3395",
+      "sense": "et11:sense:3395"
+    }
+  },
+  "source_publisher": "https://ssharoff.github.io/frqc/#russian",
+  "variant": "курьезный",
+  "word": "курьёзный"
+}
