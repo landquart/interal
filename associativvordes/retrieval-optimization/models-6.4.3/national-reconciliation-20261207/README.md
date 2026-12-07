@@ -431,3 +431,9 @@ The independent current gate cross-checks both exact SQLite preimages and publis
 Four new positions in less and ten in cond. CORP distinguishes adopting institutional business practices from previously established legal entity conversion, and keeps sectoral corporatism apart from the held corporate-influence scope. VERT separates an exact historical connective use, distinct reverse direction, and four previously uncovered conditional noun readings; civil aviation supplies a documentary use, not a local frequency or winner. German maniküren is a same-sense prior-proof crosslink only; its independent original attestation does not imply a new stored reading or proof count.
 
 Two exact builds per lane and independent table retention passed; all rankings, frequencies and membership decisions remain as in V103. Immediate and cumulative V97→V104 exact page recovery are included.
+
+## V105: exact LUMIN and SENT readings
+
+Three distinct English self-luminous readings per projection tie moral renown, prior-to-reflection experience, and self-knowledge to independent exact text and the LUMIN first event. A separate English insentient figurative reading is documented as a hold per projection; it does not duplicate the previously proven literal sensory reading. The context-specific color threshold remains a hold. German LUMIN crosslinks resolve no new positions and do not certify a historical immediate donor. No comparison, frequency, membership, or first-event evidence outside the four exact projected positions changed.
+
+Four new documentary positions per lane, not eight distinct words or ranks. Both replay outputs are byte-identical across two builds; original source hashes and checkable physical pages are described in the proof packets.
