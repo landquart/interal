@@ -1,0 +1,82 @@
+{
+  "version": 180,
+  "lane": "less",
+  "status": "partial_completion_audited",
+  "base_version": 176,
+  "base_sha256": "f06ec0e2b61184082dd35a5c9941e001967da7e10b6e21a72f229dace2f11b77",
+  "versions": [
+    {
+      "version": 177,
+      "new_proofs": 18,
+      "remaining": 701,
+      "output_sha256": "c25c4d442e9b5bfa3179f0567d156790089ef4f38275a1023854040110e0adb8",
+      "delta_sha256": "f002ac5ffcdfc77ba388ea03b85c6d00da51563357c3a2f95ba964dea7e234be",
+      "plan_sha256": "312e193999a54eacbdd41b3ef992456fa61c5a07b8f28e65e42938d3971a1e9c",
+      "original_tables_checked": 266
+    },
+    {
+      "version": 178,
+      "new_proofs": 16,
+      "remaining": 685,
+      "output_sha256": "d2d882fd745dadf690d2f9c10b5860114d353285fdc3fb85867b982a1b832df1",
+      "delta_sha256": "d9baa412b9c9775ffaa2c9119448a07d91b8355dcddcc229e5c697d5bafefb0e",
+      "plan_sha256": "3c940506fdb180b1bdaf44b532bbcd03dc592d3d207d485ab66437b7c1609c37",
+      "original_tables_checked": 271,
+      "changed_rank_models": 3
+    },
+    {
+      "version": 179,
+      "new_proofs": 58,
+      "remaining": 627,
+      "output_sha256": "4c4da6f2543f4c714123a6f399372627a3271be8f4544f0f72e9809d862f710b",
+      "delta_sha256": "1bc6f197fd7fce1c703be4053a14c62a5f0e7405ec697c2568906b5882b9e485",
+      "plan_sha256": "26ced04940e048d2a96b54b6371283f60db4eee6fb01b7c19eada0ebd352390d",
+      "original_tables_checked": 276
+    },
+    {
+      "version": 180,
+      "new_proofs": 26,
+      "remaining": 601,
+      "output_sha256": "05d2358fef2ec19b24b787b01e0b335d4f2c599a6970b27b4cd4e74d4ad15f52",
+      "delta_sha256": "00f27f84a351eef1e675f769a5123a1e4cd2ea211ff94fce7fae2a6b62e7ab51",
+      "plan_sha256": "0e9d88b82515a1ff15b876cfde9244119e7fcbbb88bcd1126c35873e9b025d57",
+      "original_tables_checked": 281,
+      "unit_tests_passed": 8
+    }
+  ],
+  "replay_archives": [
+    {
+      "name": "Interal_V179_replay.zip",
+      "sha256": "7f5d4c1476a0bd76c17225c41dbe45028fa64a2d61f693bae47dbd99c9e27ca3"
+    },
+    {
+      "name": "Interal_V180_replay.zip",
+      "sha256": "227ef3fbe6ae1632c91ece8e6bd12d1f08acc126982eaca312403db3085adada"
+    }
+  ],
+  "remaining_queue_sha256": "a1e4dd397cbb9e95183c2babdc74d348c59fd53de89c954c928c9f4f9b8a75d0",
+  "new_source_scope_decisions": 118,
+  "cumulative_since_v163": 735,
+  "remaining": {
+    "en": 346,
+    "de_primary": 168,
+    "de_additional": 87,
+    "ru": 0,
+    "total": 601
+  },
+  "audit": {
+    "independent_plan_equal": true,
+    "all_original_nonrank_tables_unchanged": true,
+    "membership_changes": 0,
+    "frequency_observations_mutated": 0,
+    "model_binding_changes": 0
+  },
+  "limitations": [
+    "Only primary less lane rebuilt",
+    "Previously verified exact source decisions restored, not claimed as new independent sources",
+    "No global representative certification",
+    "Archived obsolete model IDs not automatically migrated",
+    "Task incomplete",
+    "Full replay archive supplied separately"
+  ]
+}
