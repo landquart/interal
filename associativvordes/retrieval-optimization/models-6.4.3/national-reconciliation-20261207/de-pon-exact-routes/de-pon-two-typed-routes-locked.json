@@ -1,0 +1,1197 @@
+{
+  "balanced_remaining_role": "dekomponieren and durchkomponieren stay exactly on source model",
+  "eligibility_merits_not_adjudicated": true,
+  "existing_archive_scope_for_candidates": 0,
+  "expected_mutations": {
+    "archived_membership_or_admissions_changes": 0,
+    "comparator_rehomes_per_lane": 2,
+    "global_certification_delta": 0,
+    "other_models_changed": 0,
+    "pool_payloads_per_lane": 3,
+    "rank_payloads_per_lane": 3,
+    "recorded_comparator_total_delta": 0,
+    "scan_priority_or_frequency_changes": 0,
+    "strict_certification_delta": 0
+  },
+  "inputs": {
+    "full-frozen-head-census.json": "cd1c5e52c0ed3f29aa6b308343d785401504f34e2aab7e0f9116e6d415a5b4f6",
+    "v126-rank-guards.json": "07f16a05450b21ad25aa9bc1c75d0e7b8535f68803e774c254db3b7fa0f17d3d"
+  },
+  "lanes": {
+    "cond": {
+      "changed_rank_mirrors": {
+        "stage643_model_rank": {
+          "stage643:model:pon:de:german-pivot:komponist": {
+            "new_pool": {
+              "coverage_complete": false,
+              "documented_representative": "et11:lexeme:9162",
+              "family": "et11:family:pon",
+              "global_certified": false,
+              "language": "de",
+              "model": "stage643:model:pon:de:german-pivot:komponist",
+              "possible_documented_representatives": [
+                "et11:lexeme:9162"
+              ],
+              "prior_strict_representative": null,
+              "recorded_competitors": [
+                [
+                  "external",
+                  "Komponistin\tnoun",
+                  67.06625264734653,
+                  6.440756224644503
+                ]
+              ],
+              "representative_F_lower": 40.31870438408575,
+              "status": "coverage_recheck_required",
+              "strict_recorded_representative": null,
+              "unbounded_or_overlapping_recorded_competitors": []
+            },
+            "new_pool_sha256": "10d9a8e1c55c690c9dc6279a0182c81073d2c0d2ccd004be218f58d6fe93d680",
+            "new_rank": {
+              "captured_representative_with_previous_coverage": null,
+              "coverage_complete": false,
+              "current_recorded_pool_status": "coverage_recheck_required",
+              "documented_candidates": [
+                {
+                  "F": [
+                    40.31870438408575,
+                    40.31870438408575
+                  ],
+                  "lexeme": "et11:lexeme:9162",
+                  "typed_frequency": true,
+                  "word": "Komponist"
+                }
+              ],
+              "documented_representative": "et11:lexeme:9162",
+              "family": "et11:family:pon",
+              "frequency_bounds": [
+                40.31870438408575,
+                40.31870438408575
+              ],
+              "global_certified": false,
+              "historical_strict_representative_before_recorded_pool_recheck": null,
+              "language": "de",
+              "model": "stage643:model:pon:de:german-pivot:komponist",
+              "new_or_changed_model_competitor_coverage_requires_recheck": true,
+              "open_external_competitors": [
+                [
+                  "Komponistin\tnoun",
+                  67.06625264734653
+                ]
+              ],
+              "open_internal_competitors": [],
+              "open_prior_competitors": [],
+              "possible_documented_representatives": [
+                "et11:lexeme:9162"
+              ],
+              "strict_representative_within_documented_and_recorded_residual_pool": null
+            },
+            "new_rank_sha256": "b0b6439552aee35a3f938e8d69e1b833163a0f0134d22e92b6bae82b64e70cb0",
+            "old_pool_sha256": "0c730452b1136cdd5ec9c77e741d096ba113131fb142fbd13b5e555db5f29aeb",
+            "old_rank_sha256": "e170b892168150e3463511aa6f29b33839a9096da3b6921a4d22ac6849494521"
+          },
+          "stage643:model:pon:de:latin-pivot:componens": {
+            "new_pool": {
+              "coverage_complete": false,
+              "documented_representative": "et11:lexeme:9153",
+              "family": "et11:family:pon",
+              "global_certified": false,
+              "language": "de",
+              "model": "stage643:model:pon:de:latin-pivot:componens",
+              "possible_documented_representatives": [
+                "et11:lexeme:9153"
+              ],
+              "prior_strict_representative": null,
+              "recorded_competitors": [
+                [
+                  "external",
+                  "Hauptkomponente\tnoun",
+                  66.74138528493583,
+                  2.492680446479103
+                ]
+              ],
+              "representative_F_lower": 39.35584694955718,
+              "status": "coverage_recheck_required",
+              "strict_recorded_representative": null,
+              "unbounded_or_overlapping_recorded_competitors": []
+            },
+            "new_pool_sha256": "120cd6b583ccfba878dadeaeb1796e525166f6d75009590ae24f25b77a3f8009",
+            "new_rank": {
+              "captured_representative_with_previous_coverage": null,
+              "coverage_complete": false,
+              "current_recorded_pool_status": "coverage_recheck_required",
+              "documented_candidates": [
+                {
+                  "F": [
+                    39.35584694955718,
+                    39.35584694955718
+                  ],
+                  "lexeme": "et11:lexeme:9153",
+                  "typed_frequency": true,
+                  "word": "Komponente"
+                }
+              ],
+              "documented_representative": "et11:lexeme:9153",
+              "family": "et11:family:pon",
+              "frequency_bounds": [
+                39.35584694955718,
+                39.35584694955718
+              ],
+              "global_certified": false,
+              "historical_strict_representative_before_recorded_pool_recheck": null,
+              "language": "de",
+              "model": "stage643:model:pon:de:latin-pivot:componens",
+              "new_or_changed_model_competitor_coverage_requires_recheck": true,
+              "open_external_competitors": [
+                [
+                  "Hauptkomponente\tnoun",
+                  66.74138528493583
+                ]
+              ],
+              "open_internal_competitors": [],
+              "open_prior_competitors": [],
+              "possible_documented_representatives": [
+                "et11:lexeme:9153"
+              ],
+              "strict_representative_within_documented_and_recorded_residual_pool": null
+            },
+            "new_rank_sha256": "64512fa1ab93e502ab6fdc8a1fabb4b94ed4696c64e104569a6510158c2040cf",
+            "old_pool_sha256": "a3e601902283abe0005ed2f93ad6cb3dcf1025ac5a2ac8d21e121e00385ffc0e",
+            "old_rank_sha256": "ea4c54077453103be1742fb9002f483d18ba490ebc1d3b25777c96dbb6b03753"
+          },
+          "stage643:model:pon:de:prefix:together:con": {
+            "new_pool": {
+              "coverage_complete": false,
+              "documented_representative": "et11:lexeme:9154",
+              "family": "et11:family:pon",
+              "global_certified": false,
+              "language": "de",
+              "model": "stage643:model:pon:de:prefix:together:con",
+              "possible_documented_representatives": [
+                "et11:lexeme:9154"
+              ],
+              "prior_strict_representative": null,
+              "recorded_competitors": [
+                [
+                  "external",
+                  "dekomponieren\tverb",
+                  66.66666666666667,
+                  33.821844516591135
+                ],
+                [
+                  "external",
+                  "durchkomponieren\tverb",
+                  33.89171787358712,
+                  33.89171787358712
+                ]
+              ],
+              "representative_F_lower": 31.97575333176676,
+              "status": "coverage_recheck_required",
+              "strict_recorded_representative": null,
+              "unbounded_or_overlapping_recorded_competitors": [
+                [
+                  "external",
+                  "dekomponieren\tverb",
+                  66.66666666666667,
+                  33.821844516591135
+                ],
+                [
+                  "external",
+                  "durchkomponieren\tverb",
+                  33.89171787358712,
+                  33.89171787358712
+                ]
+              ]
+            },
+            "new_pool_sha256": "c33700c79635abd840b13e80a06a7eebfb3a8684f4ac4b820e7fdd6ccfb3e685",
+            "new_rank": {
+              "captured_representative_with_previous_coverage": null,
+              "coverage_complete": false,
+              "current_recorded_pool_status": "coverage_recheck_required",
+              "documented_candidates": [
+                {
+                  "F": [
+                    31.97575333176676,
+                    31.97575333176676
+                  ],
+                  "lexeme": "et11:lexeme:9154",
+                  "typed_frequency": true,
+                  "word": "komponieren"
+                }
+              ],
+              "documented_representative": "et11:lexeme:9154",
+              "family": "et11:family:pon",
+              "frequency_bounds": [
+                31.97575333176676,
+                31.97575333176676
+              ],
+              "global_certified": false,
+              "historical_strict_representative_before_recorded_pool_recheck": null,
+              "language": "de",
+              "model": "stage643:model:pon:de:prefix:together:con",
+              "new_or_changed_model_competitor_coverage_requires_recheck": true,
+              "open_external_competitors": [
+                [
+                  "dekomponieren\tverb",
+                  66.66666666666667
+                ],
+                [
+                  "durchkomponieren\tverb",
+                  33.89171787358712
+                ]
+              ],
+              "open_internal_competitors": [],
+              "open_prior_competitors": [],
+              "possible_documented_representatives": [
+                "et11:lexeme:9154"
+              ],
+              "strict_representative_within_documented_and_recorded_residual_pool": null
+            },
+            "new_rank_sha256": "7c4e0faf143a0a0116256ea02231df42963e7be5feb2ce274c8e5c181648ad85",
+            "old_pool_sha256": "bba7a609bbc20f2f42321df5aa45b9e5911a7323e1bf284c9eb0cd65a4356c39",
+            "old_rank_sha256": "0f805fcc59ce49b9609507c290b91d636c0094c4c677dbe72e3a752399496480"
+          }
+        },
+        "stage643_working_rank": {
+          "stage643:model:pon:de:german-pivot:komponist": {
+            "new_pool": {
+              "coverage_complete": false,
+              "documented_representative": "et11:lexeme:9162",
+              "family": "et11:family:pon",
+              "global_certified": false,
+              "language": "de",
+              "model": "stage643:model:pon:de:german-pivot:komponist",
+              "possible_documented_representatives": [
+                "et11:lexeme:9162"
+              ],
+              "prior_strict_representative": null,
+              "recorded_competitors": [
+                [
+                  "external",
+                  "Komponistin\tnoun",
+                  67.06625264734653,
+                  6.440756224644503
+                ]
+              ],
+              "representative_F_lower": 40.31870438408575,
+              "status": "coverage_recheck_required",
+              "strict_recorded_representative": null,
+              "unbounded_or_overlapping_recorded_competitors": []
+            },
+            "new_pool_sha256": "10d9a8e1c55c690c9dc6279a0182c81073d2c0d2ccd004be218f58d6fe93d680",
+            "new_rank": {
+              "captured_representative_with_previous_coverage": null,
+              "coverage_complete": false,
+              "current_recorded_pool_status": "coverage_recheck_required",
+              "documented_candidates": [
+                {
+                  "F": [
+                    40.31870438408575,
+                    40.31870438408575
+                  ],
+                  "lexeme": "et11:lexeme:9162",
+                  "typed_frequency": true,
+                  "word": "Komponist"
+                }
+              ],
+              "documented_representative": "et11:lexeme:9162",
+              "family": "et11:family:pon",
+              "frequency_bounds": [
+                40.31870438408575,
+                40.31870438408575
+              ],
+              "global_certified": false,
+              "historical_strict_representative_before_recorded_pool_recheck": null,
+              "language": "de",
+              "model": "stage643:model:pon:de:german-pivot:komponist",
+              "new_or_changed_model_competitor_coverage_requires_recheck": true,
+              "open_external_competitors": [
+                [
+                  "Komponistin\tnoun",
+                  67.06625264734653
+                ]
+              ],
+              "open_internal_competitors": [],
+              "open_prior_competitors": [],
+              "possible_documented_representatives": [
+                "et11:lexeme:9162"
+              ],
+              "strict_representative_within_documented_and_recorded_residual_pool": null
+            },
+            "new_rank_sha256": "b0b6439552aee35a3f938e8d69e1b833163a0f0134d22e92b6bae82b64e70cb0",
+            "old_pool_sha256": "0c730452b1136cdd5ec9c77e741d096ba113131fb142fbd13b5e555db5f29aeb",
+            "old_rank_sha256": "e170b892168150e3463511aa6f29b33839a9096da3b6921a4d22ac6849494521"
+          },
+          "stage643:model:pon:de:latin-pivot:componens": {
+            "new_pool": {
+              "coverage_complete": false,
+              "documented_representative": "et11:lexeme:9153",
+              "family": "et11:family:pon",
+              "global_certified": false,
+              "language": "de",
+              "model": "stage643:model:pon:de:latin-pivot:componens",
+              "possible_documented_representatives": [
+                "et11:lexeme:9153"
+              ],
+              "prior_strict_representative": null,
+              "recorded_competitors": [
+                [
+                  "external",
+                  "Hauptkomponente\tnoun",
+                  66.74138528493583,
+                  2.492680446479103
+                ]
+              ],
+              "representative_F_lower": 39.35584694955718,
+              "status": "coverage_recheck_required",
+              "strict_recorded_representative": null,
+              "unbounded_or_overlapping_recorded_competitors": []
+            },
+            "new_pool_sha256": "120cd6b583ccfba878dadeaeb1796e525166f6d75009590ae24f25b77a3f8009",
+            "new_rank": {
+              "captured_representative_with_previous_coverage": null,
+              "coverage_complete": false,
+              "current_recorded_pool_status": "coverage_recheck_required",
+              "documented_candidates": [
+                {
+                  "F": [
+                    39.35584694955718,
+                    39.35584694955718
+                  ],
+                  "lexeme": "et11:lexeme:9153",
+                  "typed_frequency": true,
+                  "word": "Komponente"
+                }
+              ],
+              "documented_representative": "et11:lexeme:9153",
+              "family": "et11:family:pon",
+              "frequency_bounds": [
+                39.35584694955718,
+                39.35584694955718
+              ],
+              "global_certified": false,
+              "historical_strict_representative_before_recorded_pool_recheck": null,
+              "language": "de",
+              "model": "stage643:model:pon:de:latin-pivot:componens",
+              "new_or_changed_model_competitor_coverage_requires_recheck": true,
+              "open_external_competitors": [
+                [
+                  "Hauptkomponente\tnoun",
+                  66.74138528493583
+                ]
+              ],
+              "open_internal_competitors": [],
+              "open_prior_competitors": [],
+              "possible_documented_representatives": [
+                "et11:lexeme:9153"
+              ],
+              "strict_representative_within_documented_and_recorded_residual_pool": null
+            },
+            "new_rank_sha256": "64512fa1ab93e502ab6fdc8a1fabb4b94ed4696c64e104569a6510158c2040cf",
+            "old_pool_sha256": "a3e601902283abe0005ed2f93ad6cb3dcf1025ac5a2ac8d21e121e00385ffc0e",
+            "old_rank_sha256": "ea4c54077453103be1742fb9002f483d18ba490ebc1d3b25777c96dbb6b03753"
+          },
+          "stage643:model:pon:de:prefix:together:con": {
+            "new_pool": {
+              "coverage_complete": false,
+              "documented_representative": "et11:lexeme:9154",
+              "family": "et11:family:pon",
+              "global_certified": false,
+              "language": "de",
+              "model": "stage643:model:pon:de:prefix:together:con",
+              "possible_documented_representatives": [
+                "et11:lexeme:9154"
+              ],
+              "prior_strict_representative": null,
+              "recorded_competitors": [
+                [
+                  "external",
+                  "dekomponieren\tverb",
+                  66.66666666666667,
+                  33.821844516591135
+                ],
+                [
+                  "external",
+                  "durchkomponieren\tverb",
+                  33.89171787358712,
+                  33.89171787358712
+                ]
+              ],
+              "representative_F_lower": 31.97575333176676,
+              "status": "coverage_recheck_required",
+              "strict_recorded_representative": null,
+              "unbounded_or_overlapping_recorded_competitors": [
+                [
+                  "external",
+                  "dekomponieren\tverb",
+                  66.66666666666667,
+                  33.821844516591135
+                ],
+                [
+                  "external",
+                  "durchkomponieren\tverb",
+                  33.89171787358712,
+                  33.89171787358712
+                ]
+              ]
+            },
+            "new_pool_sha256": "c33700c79635abd840b13e80a06a7eebfb3a8684f4ac4b820e7fdd6ccfb3e685",
+            "new_rank": {
+              "captured_representative_with_previous_coverage": null,
+              "coverage_complete": false,
+              "current_recorded_pool_status": "coverage_recheck_required",
+              "documented_candidates": [
+                {
+                  "F": [
+                    31.97575333176676,
+                    31.97575333176676
+                  ],
+                  "lexeme": "et11:lexeme:9154",
+                  "typed_frequency": true,
+                  "word": "komponieren"
+                }
+              ],
+              "documented_representative": "et11:lexeme:9154",
+              "family": "et11:family:pon",
+              "frequency_bounds": [
+                31.97575333176676,
+                31.97575333176676
+              ],
+              "global_certified": false,
+              "historical_strict_representative_before_recorded_pool_recheck": null,
+              "language": "de",
+              "model": "stage643:model:pon:de:prefix:together:con",
+              "new_or_changed_model_competitor_coverage_requires_recheck": true,
+              "open_external_competitors": [
+                [
+                  "dekomponieren\tverb",
+                  66.66666666666667
+                ],
+                [
+                  "durchkomponieren\tverb",
+                  33.89171787358712
+                ]
+              ],
+              "open_internal_competitors": [],
+              "open_prior_competitors": [],
+              "possible_documented_representatives": [
+                "et11:lexeme:9154"
+              ],
+              "strict_representative_within_documented_and_recorded_residual_pool": null
+            },
+            "new_rank_sha256": "7c4e0faf143a0a0116256ea02231df42963e7be5feb2ce274c8e5c181648ad85",
+            "old_pool_sha256": "bba7a609bbc20f2f42321df5aa45b9e5911a7323e1bf284c9eb0cd65a4356c39",
+            "old_rank_sha256": "0f805fcc59ce49b9609507c290b91d636c0094c4c677dbe72e3a752399496480"
+          }
+        }
+      },
+      "expected_models": {
+        "stage643:model:pon:de:german-pivot:komponist": "d68672a50e1a4ea63001cadc16fb959313173ec09c7112dc46527eca3289eee8",
+        "stage643:model:pon:de:latin-pivot:componens": "54caf085dc069cb88e76c2eca421f429fde555b096f131d9fc29447f1db3f540",
+        "stage643:model:pon:de:prefix:together:con": "ff16d886653618ab94edcfef4f94cfb3f6b80a6ee8fa12be7cbf4c35f01de465"
+      },
+      "routes": [
+        {
+          "destination_model": "stage643:model:pon:de:latin-pivot:componens",
+          "exact_old_ordinal": 0,
+          "kind": "external",
+          "owner_postroot_parent_ledger_sha256": "bbf3c7a8207e0f93e711b98a4bc0e5a1ad4cd09cb053044bb7d0aa6491069139",
+          "parent_scope_sha256": "8d73ee2de952a6a55447c9b34c9f43011e0e890b212c73ec4cb17d5316d6c18c",
+          "ref": "Hauptkomponente\tnoun",
+          "retain_cap_row": [
+            "external",
+            "Hauptkomponente\tnoun",
+            66.74138528493583,
+            2.492680446479103
+          ],
+          "source_model": "stage643:model:pon:de:prefix:together:con"
+        },
+        {
+          "destination_model": "stage643:model:pon:de:german-pivot:komponist",
+          "exact_old_ordinal": 1,
+          "kind": "external",
+          "owner_postroot_parent_ledger_sha256": "534b647b90b41b292cf99985e51aa64d27243287c83e17c889ee5f3f873a21bd",
+          "parent_scope_sha256": "44b049ca4d851e04d2a821e5574bff5a655a3ed10519bb55a82549e004669e41",
+          "ref": "Komponistin\tnoun",
+          "retain_cap_row": [
+            "external",
+            "Komponistin\tnoun",
+            67.06625264734653,
+            6.440756224644503
+          ],
+          "source_model": "stage643:model:pon:de:prefix:together:con"
+        }
+      ]
+    },
+    "less": {
+      "changed_rank_mirrors": {
+        "stage643_model_rank": {
+          "stage643:model:pon:de:german-pivot:komponist": {
+            "new_pool": {
+              "coverage_complete": false,
+              "documented_representative": "et11:lexeme:9162",
+              "family": "et11:family:pon",
+              "global_certified": false,
+              "language": "de",
+              "model": "stage643:model:pon:de:german-pivot:komponist",
+              "possible_documented_representatives": [
+                "et11:lexeme:9162"
+              ],
+              "prior_strict_representative": null,
+              "recorded_competitors": [
+                [
+                  "external",
+                  "Komponistin\tnoun",
+                  67.06625264734653,
+                  6.440756224644503
+                ]
+              ],
+              "representative_F_lower": 40.31870438408575,
+              "status": "coverage_recheck_required",
+              "strict_recorded_representative": null,
+              "unbounded_or_overlapping_recorded_competitors": []
+            },
+            "new_pool_sha256": "10d9a8e1c55c690c9dc6279a0182c81073d2c0d2ccd004be218f58d6fe93d680",
+            "new_rank": {
+              "captured_representative_with_previous_coverage": null,
+              "coverage_complete": false,
+              "current_recorded_pool_status": "coverage_recheck_required",
+              "documented_candidates": [
+                {
+                  "F": [
+                    40.31870438408575,
+                    40.31870438408575
+                  ],
+                  "lexeme": "et11:lexeme:9162",
+                  "typed_frequency": true,
+                  "word": "Komponist"
+                }
+              ],
+              "documented_representative": "et11:lexeme:9162",
+              "family": "et11:family:pon",
+              "frequency_bounds": [
+                40.31870438408575,
+                40.31870438408575
+              ],
+              "global_certified": false,
+              "historical_strict_representative_before_recorded_pool_recheck": null,
+              "language": "de",
+              "model": "stage643:model:pon:de:german-pivot:komponist",
+              "new_or_changed_model_competitor_coverage_requires_recheck": true,
+              "open_external_competitors": [
+                [
+                  "Komponistin\tnoun",
+                  67.06625264734653
+                ]
+              ],
+              "open_internal_competitors": [],
+              "open_prior_competitors": [],
+              "possible_documented_representatives": [
+                "et11:lexeme:9162"
+              ],
+              "strict_representative_within_documented_and_recorded_residual_pool": null
+            },
+            "new_rank_sha256": "b0b6439552aee35a3f938e8d69e1b833163a0f0134d22e92b6bae82b64e70cb0",
+            "old_pool_sha256": "0c730452b1136cdd5ec9c77e741d096ba113131fb142fbd13b5e555db5f29aeb",
+            "old_rank_sha256": "e170b892168150e3463511aa6f29b33839a9096da3b6921a4d22ac6849494521"
+          },
+          "stage643:model:pon:de:latin-pivot:componens": {
+            "new_pool": {
+              "coverage_complete": false,
+              "documented_representative": "et11:lexeme:9153",
+              "family": "et11:family:pon",
+              "global_certified": false,
+              "language": "de",
+              "model": "stage643:model:pon:de:latin-pivot:componens",
+              "possible_documented_representatives": [
+                "et11:lexeme:9153"
+              ],
+              "prior_strict_representative": null,
+              "recorded_competitors": [
+                [
+                  "external",
+                  "Hauptkomponente\tnoun",
+                  66.74138528493583,
+                  2.492680446479103
+                ]
+              ],
+              "representative_F_lower": 39.35584694955718,
+              "status": "coverage_recheck_required",
+              "strict_recorded_representative": null,
+              "unbounded_or_overlapping_recorded_competitors": []
+            },
+            "new_pool_sha256": "120cd6b583ccfba878dadeaeb1796e525166f6d75009590ae24f25b77a3f8009",
+            "new_rank": {
+              "captured_representative_with_previous_coverage": null,
+              "coverage_complete": false,
+              "current_recorded_pool_status": "coverage_recheck_required",
+              "documented_candidates": [
+                {
+                  "F": [
+                    39.35584694955718,
+                    39.35584694955718
+                  ],
+                  "lexeme": "et11:lexeme:9153",
+                  "typed_frequency": true,
+                  "word": "Komponente"
+                }
+              ],
+              "documented_representative": "et11:lexeme:9153",
+              "family": "et11:family:pon",
+              "frequency_bounds": [
+                39.35584694955718,
+                39.35584694955718
+              ],
+              "global_certified": false,
+              "historical_strict_representative_before_recorded_pool_recheck": null,
+              "language": "de",
+              "model": "stage643:model:pon:de:latin-pivot:componens",
+              "new_or_changed_model_competitor_coverage_requires_recheck": true,
+              "open_external_competitors": [
+                [
+                  "Hauptkomponente\tnoun",
+                  66.74138528493583
+                ]
+              ],
+              "open_internal_competitors": [],
+              "open_prior_competitors": [],
+              "possible_documented_representatives": [
+                "et11:lexeme:9153"
+              ],
+              "strict_representative_within_documented_and_recorded_residual_pool": null
+            },
+            "new_rank_sha256": "64512fa1ab93e502ab6fdc8a1fabb4b94ed4696c64e104569a6510158c2040cf",
+            "old_pool_sha256": "a3e601902283abe0005ed2f93ad6cb3dcf1025ac5a2ac8d21e121e00385ffc0e",
+            "old_rank_sha256": "ea4c54077453103be1742fb9002f483d18ba490ebc1d3b25777c96dbb6b03753"
+          },
+          "stage643:model:pon:de:prefix:together:con": {
+            "new_pool": {
+              "coverage_complete": false,
+              "documented_representative": "et11:lexeme:9154",
+              "family": "et11:family:pon",
+              "global_certified": false,
+              "language": "de",
+              "model": "stage643:model:pon:de:prefix:together:con",
+              "possible_documented_representatives": [
+                "et11:lexeme:9154"
+              ],
+              "prior_strict_representative": null,
+              "recorded_competitors": [
+                [
+                  "external",
+                  "dekomponieren\tverb",
+                  66.66666666666667,
+                  66.66666666666667
+                ],
+                [
+                  "external",
+                  "durchkomponieren\tverb",
+                  33.89171787358712,
+                  33.89171787358712
+                ]
+              ],
+              "representative_F_lower": 31.97575333176676,
+              "status": "coverage_recheck_required",
+              "strict_recorded_representative": null,
+              "unbounded_or_overlapping_recorded_competitors": [
+                [
+                  "external",
+                  "dekomponieren\tverb",
+                  66.66666666666667,
+                  66.66666666666667
+                ],
+                [
+                  "external",
+                  "durchkomponieren\tverb",
+                  33.89171787358712,
+                  33.89171787358712
+                ]
+              ]
+            },
+            "new_pool_sha256": "bf121edd396895d02e45f59525d6434608cdbe0bc52faf670a3b0b3f369524ff",
+            "new_rank": {
+              "captured_representative_with_previous_coverage": null,
+              "coverage_complete": false,
+              "current_recorded_pool_status": "coverage_recheck_required",
+              "documented_candidates": [
+                {
+                  "F": [
+                    31.97575333176676,
+                    31.97575333176676
+                  ],
+                  "lexeme": "et11:lexeme:9154",
+                  "typed_frequency": true,
+                  "word": "komponieren"
+                }
+              ],
+              "documented_representative": "et11:lexeme:9154",
+              "family": "et11:family:pon",
+              "frequency_bounds": [
+                31.97575333176676,
+                31.97575333176676
+              ],
+              "global_certified": false,
+              "historical_strict_representative_before_recorded_pool_recheck": null,
+              "language": "de",
+              "model": "stage643:model:pon:de:prefix:together:con",
+              "new_or_changed_model_competitor_coverage_requires_recheck": true,
+              "open_external_competitors": [
+                [
+                  "dekomponieren\tverb",
+                  66.66666666666667
+                ],
+                [
+                  "durchkomponieren\tverb",
+                  33.89171787358712
+                ]
+              ],
+              "open_internal_competitors": [],
+              "open_prior_competitors": [],
+              "possible_documented_representatives": [
+                "et11:lexeme:9154"
+              ],
+              "strict_representative_within_documented_and_recorded_residual_pool": null
+            },
+            "new_rank_sha256": "7c4e0faf143a0a0116256ea02231df42963e7be5feb2ce274c8e5c181648ad85",
+            "old_pool_sha256": "8048a0d2f53a39ec8c6bca5202f732b60f8a6c227482ef0821832d3773d7ac4f",
+            "old_rank_sha256": "0f805fcc59ce49b9609507c290b91d636c0094c4c677dbe72e3a752399496480"
+          }
+        },
+        "stage643_working_rank": {
+          "stage643:model:pon:de:german-pivot:komponist": {
+            "new_pool": {
+              "coverage_complete": false,
+              "documented_representative": "et11:lexeme:9162",
+              "family": "et11:family:pon",
+              "global_certified": false,
+              "language": "de",
+              "model": "stage643:model:pon:de:german-pivot:komponist",
+              "possible_documented_representatives": [
+                "et11:lexeme:9162"
+              ],
+              "prior_strict_representative": null,
+              "recorded_competitors": [
+                [
+                  "external",
+                  "Komponistin\tnoun",
+                  67.06625264734653,
+                  6.440756224644503
+                ]
+              ],
+              "representative_F_lower": 40.31870438408575,
+              "status": "coverage_recheck_required",
+              "strict_recorded_representative": null,
+              "unbounded_or_overlapping_recorded_competitors": []
+            },
+            "new_pool_sha256": "10d9a8e1c55c690c9dc6279a0182c81073d2c0d2ccd004be218f58d6fe93d680",
+            "new_rank": {
+              "captured_representative_with_previous_coverage": null,
+              "coverage_complete": false,
+              "current_recorded_pool_status": "coverage_recheck_required",
+              "documented_candidates": [
+                {
+                  "F": [
+                    40.31870438408575,
+                    40.31870438408575
+                  ],
+                  "lexeme": "et11:lexeme:9162",
+                  "typed_frequency": true,
+                  "word": "Komponist"
+                }
+              ],
+              "documented_representative": "et11:lexeme:9162",
+              "family": "et11:family:pon",
+              "frequency_bounds": [
+                40.31870438408575,
+                40.31870438408575
+              ],
+              "global_certified": false,
+              "historical_strict_representative_before_recorded_pool_recheck": null,
+              "language": "de",
+              "model": "stage643:model:pon:de:german-pivot:komponist",
+              "new_or_changed_model_competitor_coverage_requires_recheck": true,
+              "open_external_competitors": [
+                [
+                  "Komponistin\tnoun",
+                  67.06625264734653
+                ]
+              ],
+              "open_internal_competitors": [],
+              "open_prior_competitors": [],
+              "possible_documented_representatives": [
+                "et11:lexeme:9162"
+              ],
+              "strict_representative_within_documented_and_recorded_residual_pool": null
+            },
+            "new_rank_sha256": "b0b6439552aee35a3f938e8d69e1b833163a0f0134d22e92b6bae82b64e70cb0",
+            "old_pool_sha256": "0c730452b1136cdd5ec9c77e741d096ba113131fb142fbd13b5e555db5f29aeb",
+            "old_rank_sha256": "e170b892168150e3463511aa6f29b33839a9096da3b6921a4d22ac6849494521"
+          },
+          "stage643:model:pon:de:latin-pivot:componens": {
+            "new_pool": {
+              "coverage_complete": false,
+              "documented_representative": "et11:lexeme:9153",
+              "family": "et11:family:pon",
+              "global_certified": false,
+              "language": "de",
+              "model": "stage643:model:pon:de:latin-pivot:componens",
+              "possible_documented_representatives": [
+                "et11:lexeme:9153"
+              ],
+              "prior_strict_representative": null,
+              "recorded_competitors": [
+                [
+                  "external",
+                  "Hauptkomponente\tnoun",
+                  66.74138528493583,
+                  2.492680446479103
+                ]
+              ],
+              "representative_F_lower": 39.35584694955718,
+              "status": "coverage_recheck_required",
+              "strict_recorded_representative": null,
+              "unbounded_or_overlapping_recorded_competitors": []
+            },
+            "new_pool_sha256": "120cd6b583ccfba878dadeaeb1796e525166f6d75009590ae24f25b77a3f8009",
+            "new_rank": {
+              "captured_representative_with_previous_coverage": null,
+              "coverage_complete": false,
+              "current_recorded_pool_status": "coverage_recheck_required",
+              "documented_candidates": [
+                {
+                  "F": [
+                    39.35584694955718,
+                    39.35584694955718
+                  ],
+                  "lexeme": "et11:lexeme:9153",
+                  "typed_frequency": true,
+                  "word": "Komponente"
+                }
+              ],
+              "documented_representative": "et11:lexeme:9153",
+              "family": "et11:family:pon",
+              "frequency_bounds": [
+                39.35584694955718,
+                39.35584694955718
+              ],
+              "global_certified": false,
+              "historical_strict_representative_before_recorded_pool_recheck": null,
+              "language": "de",
+              "model": "stage643:model:pon:de:latin-pivot:componens",
+              "new_or_changed_model_competitor_coverage_requires_recheck": true,
+              "open_external_competitors": [
+                [
+                  "Hauptkomponente\tnoun",
+                  66.74138528493583
+                ]
+              ],
+              "open_internal_competitors": [],
+              "open_prior_competitors": [],
+              "possible_documented_representatives": [
+                "et11:lexeme:9153"
+              ],
+              "strict_representative_within_documented_and_recorded_residual_pool": null
+            },
+            "new_rank_sha256": "64512fa1ab93e502ab6fdc8a1fabb4b94ed4696c64e104569a6510158c2040cf",
+            "old_pool_sha256": "a3e601902283abe0005ed2f93ad6cb3dcf1025ac5a2ac8d21e121e00385ffc0e",
+            "old_rank_sha256": "ea4c54077453103be1742fb9002f483d18ba490ebc1d3b25777c96dbb6b03753"
+          },
+          "stage643:model:pon:de:prefix:together:con": {
+            "new_pool": {
+              "coverage_complete": false,
+              "documented_representative": "et11:lexeme:9154",
+              "family": "et11:family:pon",
+              "global_certified": false,
+              "language": "de",
+              "model": "stage643:model:pon:de:prefix:together:con",
+              "possible_documented_representatives": [
+                "et11:lexeme:9154"
+              ],
+              "prior_strict_representative": null,
+              "recorded_competitors": [
+                [
+                  "external",
+                  "dekomponieren\tverb",
+                  66.66666666666667,
+                  66.66666666666667
+                ],
+                [
+                  "external",
+                  "durchkomponieren\tverb",
+                  33.89171787358712,
+                  33.89171787358712
+                ]
+              ],
+              "representative_F_lower": 31.97575333176676,
+              "status": "coverage_recheck_required",
+              "strict_recorded_representative": null,
+              "unbounded_or_overlapping_recorded_competitors": [
+                [
+                  "external",
+                  "dekomponieren\tverb",
+                  66.66666666666667,
+                  66.66666666666667
+                ],
+                [
+                  "external",
+                  "durchkomponieren\tverb",
+                  33.89171787358712,
+                  33.89171787358712
+                ]
+              ]
+            },
+            "new_pool_sha256": "bf121edd396895d02e45f59525d6434608cdbe0bc52faf670a3b0b3f369524ff",
+            "new_rank": {
+              "captured_representative_with_previous_coverage": null,
+              "coverage_complete": false,
+              "current_recorded_pool_status": "coverage_recheck_required",
+              "documented_candidates": [
+                {
+                  "F": [
+                    31.97575333176676,
+                    31.97575333176676
+                  ],
+                  "lexeme": "et11:lexeme:9154",
+                  "typed_frequency": true,
+                  "word": "komponieren"
+                }
+              ],
+              "documented_representative": "et11:lexeme:9154",
+              "family": "et11:family:pon",
+              "frequency_bounds": [
+                31.97575333176676,
+                31.97575333176676
+              ],
+              "global_certified": false,
+              "historical_strict_representative_before_recorded_pool_recheck": null,
+              "language": "de",
+              "model": "stage643:model:pon:de:prefix:together:con",
+              "new_or_changed_model_competitor_coverage_requires_recheck": true,
+              "open_external_competitors": [
+                [
+                  "dekomponieren\tverb",
+                  66.66666666666667
+                ],
+                [
+                  "durchkomponieren\tverb",
+                  33.89171787358712
+                ]
+              ],
+              "open_internal_competitors": [],
+              "open_prior_competitors": [],
+              "possible_documented_representatives": [
+                "et11:lexeme:9154"
+              ],
+              "strict_representative_within_documented_and_recorded_residual_pool": null
+            },
+            "new_rank_sha256": "7c4e0faf143a0a0116256ea02231df42963e7be5feb2ce274c8e5c181648ad85",
+            "old_pool_sha256": "8048a0d2f53a39ec8c6bca5202f732b60f8a6c227482ef0821832d3773d7ac4f",
+            "old_rank_sha256": "0f805fcc59ce49b9609507c290b91d636c0094c4c677dbe72e3a752399496480"
+          }
+        }
+      },
+      "expected_models": {
+        "stage643:model:pon:de:german-pivot:komponist": "d68672a50e1a4ea63001cadc16fb959313173ec09c7112dc46527eca3289eee8",
+        "stage643:model:pon:de:latin-pivot:componens": "54caf085dc069cb88e76c2eca421f429fde555b096f131d9fc29447f1db3f540",
+        "stage643:model:pon:de:prefix:together:con": "8309a0132325b578ad9bafc715ee76d2af030c85c9788f08e9967f3b3a456645"
+      },
+      "routes": [
+        {
+          "destination_model": "stage643:model:pon:de:latin-pivot:componens",
+          "exact_old_ordinal": 0,
+          "kind": "external",
+          "owner_postroot_parent_ledger_sha256": "2447368215afcafe783f8465c864536b7d8af0df81ea3751971c2ae4b8696719",
+          "parent_scope_sha256": "c5069608a8027385708e696a6547458febc52b98b5b00975e0ca9d9495438996",
+          "ref": "Hauptkomponente\tnoun",
+          "retain_cap_row": [
+            "external",
+            "Hauptkomponente\tnoun",
+            66.74138528493583,
+            2.492680446479103
+          ],
+          "source_model": "stage643:model:pon:de:prefix:together:con"
+        },
+        {
+          "destination_model": "stage643:model:pon:de:german-pivot:komponist",
+          "exact_old_ordinal": 1,
+          "kind": "external",
+          "owner_postroot_parent_ledger_sha256": "7eb32079e993a649d490be1a962144c820c9ce2b975d1d3cbb4b3ebd893ec5ea",
+          "parent_scope_sha256": "8bf4d738da81b67cc0cfdd5eaf8c7a1ec1f4f59dfdc24abae843df3206327a3a",
+          "ref": "Komponistin\tnoun",
+          "retain_cap_row": [
+            "external",
+            "Komponistin\tnoun",
+            67.06625264734653,
+            6.440756224644503
+          ],
+          "source_model": "stage643:model:pon:de:prefix:together:con"
+        }
+      ]
+    }
+  },
+  "native_prefix_suffix_application": "use exact already approved parent’s first post-root formative; no untyped routing or expansion by spelling",
+  "prior_sidecar_sha256": "f1599a6e9cc5a3df6415c4097b93fd1abafe0a7bbaaf72b90494305fd8ef88bd",
+  "schema": "stage643-v126-de-pon-two-typed-competitor-routes/1",
+  "scope_paths": {
+    "Hauptkomponente": {
+      "archive_slot": 0,
+      "branch": "participle:-nt",
+      "dest": "stage643:model:pon:de:latin-pivot:componens",
+      "eline": 97891,
+      "exact_formative_path": "ponere → componere → componens (active participial -nt) → Komponente → Hauptkomponente; modifier Haupt- is later and not first root-adjacent formative",
+      "expected_current_U": 2.492680446479103,
+      "expected_legacy_U": 66.74138528493583,
+      "full_frozen_exact_word_and_pos_all_lanes": true,
+      "fully_censused_exact_source_heads": {
+        "EN-ed": {
+          "edition_sha256": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520",
+          "etymology": "haupt- + Komponente",
+          "line": 97891,
+          "raw_sha256": "e5ad9e7fc49b32b94f5a17d0e5a7f547c9a978c6cdedbe247ea33c74531b7356",
+          "senses": [
+            {
+              "glosses": [
+                "main / chief component"
+              ],
+              "slot": 0
+            }
+          ]
+        },
+        "native": {
+          "edition_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+          "etymology": null,
+          "line": 1343939,
+          "raw_sha256": "d1cdb74a7a17414dee185326318bd9203f6d2da870c99228524900af8b772394",
+          "senses": [
+            {
+              "glosses": [
+                "größte, wichtigste Komponente"
+              ],
+              "slot": 0
+            }
+          ]
+        }
+      },
+      "independent_exact_scope": {
+        "corroboration": "ordinary most important constituent, not the parent’s separate phonology/semantics slot or an independently certified statistical PCA scope",
+        "download_sha256": "6e64de0e29705b452a34a878c1239f6e6c7d331e1bf9ae7c0f126ee6cbe366e0",
+        "locator": "Tenside, Hauptkomponente der Waschaktivsubstanzen",
+        "url": "https://www.umweltbundesamt.de/themen/chemikalien/wasch-reinigungsmittel/inhaltsstoffe"
+      },
+      "inherited_exact_approved_parent_frozen_scope": {
+        "etymology": [
+          "fachsprachliche Wortbildung zu lateinisch componens ^(→ la) ‚zusammensetzend‘ im 19. Jahrhundert; Partizip Präsens von dem Verb: componere ^(→ la) ‚zusammensetzen, zusammenstellen‘; aus dem Präfix: con- ^(→ la), com- ^(→ la) ‚zusammen‘ und dem Verb ponere ^(→ la) ‚setzen, stellen‘; vergleiche komponieren und Kompott"
+        ],
+        "gloss": "Element und Bestandteil eines Ganzen",
+        "line": 101943,
+        "raw_sha256": "657a41ab6f716b14e8d9c2f6ee7f0ae953341fd8c621804d245a27f9010f865a"
+      },
+      "new_admission": false,
+      "nline": 1343939,
+      "parent": "Komponente",
+      "parent_source_pins": [
+        {
+          "file": "raw/Komponente.html",
+          "id": "Komponente",
+          "marker": "lateinisch componens",
+          "sha256": "71a406bf774fa8a9d85446eb3588f125c7a3829545e3071408997ee6cf57a17d",
+          "source": "Duden",
+          "url": "https://www.duden.de/rechtschreibung/Komponente"
+        },
+        {
+          "file": "raw/komponieren.html",
+          "id": "komponieren",
+          "marker": "lateinisch componere",
+          "sha256": "aac3234c4d607af90b58046df0015f02e1703247804c14fc043ce2cf56a09b65",
+          "source": "Duden",
+          "url": "https://www.duden.de/rechtschreibung/komponieren"
+        }
+      ],
+      "rank_only_reroute": true,
+      "scope": "et11:membership:9153",
+      "sense": "et11:sense:9153"
+    },
+    "Komponistin": {
+      "archive_slot": 0,
+      "branch": "agent:-ist",
+      "dest": "stage643:model:pon:de:german-pivot:komponist",
+      "eline": 81613,
+      "exact_formative_path": "ponere → componere → komponieren → Komponist (-ist) → Komponistin (-in), feminine suffix is subsequent",
+      "expected_current_U": 6.440756224644503,
+      "expected_legacy_U": 67.06625264734653,
+      "full_frozen_exact_word_and_pos_all_lanes": true,
+      "fully_censused_exact_source_heads": {
+        "EN-ed": {
+          "edition_sha256": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520",
+          "etymology": "From Komponist + -in.",
+          "line": 81613,
+          "raw_sha256": "a564f6c27d6bc0e905ca060f412c44bd37280b68aa86db7eae4d087ac00abbd0",
+          "senses": [
+            {
+              "glosses": [
+                "composer (female)"
+              ],
+              "slot": 0
+            }
+          ]
+        },
+        "native": {
+          "edition_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+          "etymology": [
+            "Ableitung (Motion, Movierung) des Femininums aus der männlichen Form Komponist mit dem Derivatem (Ableitungsmorphem) -in"
+          ],
+          "line": 384454,
+          "raw_sha256": "7acf50f5403cddf502589b43db82c80caaddf3b923cfb3a8f9022af4b18cb7e4",
+          "senses": [
+            {
+              "glosses": [
+                "Künstlerin, die musikalische Werke schafft"
+              ],
+              "slot": 0
+            }
+          ]
+        }
+      },
+      "independent_exact_scope": {
+        "corroboration": "same exact musical creator, not an independent French compositeur loan or other noun",
+        "download_sha256": "625c84791a5a086cbdc5953ed4190020dff68febc845d8cf324fbc2f44bb5e3c",
+        "locator": "Bedeutung: female person composing a musical work",
+        "url": "https://www.duden.de/rechtschreibung/Komponistin"
+      },
+      "inherited_exact_approved_parent_frozen_scope": {
+        "etymology": [
+          "fachsprachliche Wortbildung, seit dem 16. Jahrhundert bezeugt; Ableitung vom Stamm des Verbs komponieren mit dem Derivatem -ist"
+        ],
+        "gloss": "Künstler, der musikalische Werke schafft",
+        "line": 3330,
+        "raw_sha256": "8032a014f55335a59764666e07d4e41ccffb49e7a7bea99f014ee0ea535d4b94"
+      },
+      "new_admission": false,
+      "nline": 384454,
+      "parent": "Komponist",
+      "parent_source_pins": [
+        {
+          "file": "raw/sanders-pon.html",
+          "id": "Sanders-PON",
+          "marker": "Komponist",
+          "sha256": "1303e60c9067beb12fd9ed927aa1514dd7bf7d46a361c3bdf3e2d31ed1ff7975",
+          "source": "BBAW",
+          "url": "https://sanders.bbaw.de/woerterbuch/artikel/DE-20__Sanders_Band-1__0989__0981__2__073"
+        },
+        {
+          "file": "raw/komponieren.html",
+          "id": "komponieren",
+          "marker": "lateinisch componere",
+          "sha256": "aac3234c4d607af90b58046df0015f02e1703247804c14fc043ce2cf56a09b65",
+          "source": "Duden",
+          "url": "https://www.duden.de/rechtschreibung/komponieren"
+        }
+      ],
+      "rank_only_reroute": true,
+      "scope": "et11:membership:9162",
+      "sense": "et11:sense:9162"
+    }
+  },
+  "source_model": "stage643:model:pon:de:prefix:together:con",
+  "version": "126"
+}
