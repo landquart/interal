@@ -12,6 +12,7 @@ def export(path,out,lane):
  d=sqlite3.connect(path.resolve().as_uri()+'?mode=ro&immutable=1',uri=True)
  tables={x[0]for x in d.execute("select name from sqlite_schema where type='table'")}
  latest={};moves={};evt=collections.Counter();delta=collections.Counter()
+ granted_new_children={};observed_new_child_parents={}
  for t in (ONE,FIRST,HISTORY):
   if t not in tables: continue
   for old,p0 in d.execute('select legacy_model,payload from '+t+(' order by revision,legacy_model' if t==HISTORY else ' order by legacy_model')):
@@ -23,7 +24,18 @@ def export(path,out,lane):
     if m==old: continue
     require(k not in moves and m.startswith(':'.join(old.split(':')[:4])+':'),'split double-counted or escaped family')
     moves[k]=m
-   evt[lg]+=1;delta[lg]+=(0 if p.get('continuing_into_existing_children')else len(kids))-int(not keep);latest[old]=keep
+   evt[lg]+=1;delta[lg]-=int(not keep);latest[old]=keep
+   shared=p.get('new_shared_child_source_models')
+   if shared is not None:
+    require(t==HISTORY and set(shared)==kids and not p.get('continuing_into_existing_children'),'shared new branch layout not exact')
+    for child,src in shared.items():
+     key=(p['revision'],child);require(old in src and len(src)==len(set(src)),'invalid shared-child origin')
+     if key not in granted_new_children:delta[lg]+=1
+     require(granted_new_children.setdefault(key,tuple(src))==tuple(src),'shared-child origins disagree')
+     observed_new_child_parents.setdefault(key,set()).add(old)
+   elif not p.get('continuing_into_existing_children'):delta[lg]+=len(kids)
+ for key,owners in granted_new_children.items():
+  require(set(owners)==observed_new_child_parents[key],'missing source event for retained exact shared target')
  for s,m in sorted(moves.items()):
   exact=d.execute('select b.model_id,m.payload from binding b join membership m on m.id=b.membership_id where m.id=?',(s,)).fetchall()
   require(len(exact)==1 and exact[0][0]==m and json.loads(exact[0][1])['documented_model']==m,'correction reverted '+s)

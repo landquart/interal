@@ -52,6 +52,8 @@ def native(db,lane):
                     'live scopes do not match exact owner post-root batch')
             delta+=len(children)-int(not alive)
     hx=batch+'_history'
+    shared_created={}
+    shared_actual={}
     if db.execute("select 1 from main.sqlite_schema where name=?",(hx,)).fetchone():
         for rev,old,payload in db.execute('select revision,legacy_model,payload from '+hx+' order by revision,legacy_model'):
             rec=json.loads(payload)
@@ -60,7 +62,19 @@ def native(db,lane):
             latest_legacy_states[old]=alive
             require(bool(children) and children<=set(found) and rec['lane']==lane and rec['revision']==rev,
                     'live scopes do not match exact later owner post-root batch')
-            delta+=(0 if rec.get('continuing_into_existing_children')else len(children))-int(not alive)
+            shared=rec.get('new_shared_child_source_models')
+            if shared is None:
+                delta+=(0 if rec.get('continuing_into_existing_children')else len(children))-int(not alive)
+            else:
+                require(set(shared)==children and not rec.get('continuing_into_existing_children'),'unreconciled shared new-child create roles')
+                delta-=int(not alive)
+                for child,owners in shared.items():
+                    key=(rev,child); owners=tuple(owners)
+                    require(owners==tuple(sorted(set(owners))) and old in owners,'invalid shared creation owner roster')
+                    if key not in shared_created:delta+=1
+                    require(shared_created.setdefault(key,owners)==owners,'incompatible child creation scopes')
+                    shared_actual.setdefault(key,set()).add(old)
+    require(all(set(v)==shared_actual[k] for k,v in shared_created.items()),'incomplete shared creation lineage on national check')
     require(all((old in found)==alive for old,alive in latest_legacy_states.items()),'latest legacy state differs')
     require(len(found)==1695+delta,'current canonical national ranking count altered without an exact split')
     checks={}
