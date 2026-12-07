@@ -25,7 +25,7 @@ def priority(args):
             tables={n for n, in db.execute("select name from sqlite_schema")}
             exact_exclusions=collections.defaultdict(list)
             for g in ('stage643_v34_exact_deformation_rank_guard','stage643_v36_verified_typed_deformation_rank_guards',
-                      'stage643_v39_verified_exact_typed_root_guards','stage643_v58_exact_wrong_latin_donor_rank_guards','stage643_v60_exact_sonderkurs_prior_rank_guards','stage643_v62_exact_german_successor_prior_rank_guards','stage643_v64_interim_exact_prior_origin_rank_guards'):
+                      'stage643_v39_verified_exact_typed_root_guards','stage643_v58_exact_wrong_latin_donor_rank_guards','stage643_v60_exact_sonderkurs_prior_rank_guards','stage643_v62_exact_german_successor_prior_rank_guards','stage643_v64_interim_exact_prior_origin_rank_guards','stage643_v66_exact_typed_formative_rank_guards'):
                 if g not in tables:continue
                 for m, z in db.execute('select model,payload from '+g+" where rank_table='stage643_model_rank'"):
                     exact_exclusions[m].extend(json.loads(z)['exact_removed_comparison_rows'])
