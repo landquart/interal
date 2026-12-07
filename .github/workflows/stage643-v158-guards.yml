@@ -1,0 +1,22 @@
+name: Stage643 V158 serial and source scope guards
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - 'associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v158/replay_package.py'
+permissions:
+  contents: read
+jobs:
+  guard-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python 'associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v158/replay_package.py' /tmp/interal-v158
+          cd /tmp/interal-v158
+          python -m unittest -v test_recover test_reconcile test_recover157
+          python -m py_compile *.py
