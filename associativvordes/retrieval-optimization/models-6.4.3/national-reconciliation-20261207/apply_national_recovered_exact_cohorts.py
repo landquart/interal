@@ -283,6 +283,15 @@ def go(root,prev,out,lane,config,expected_pin):
       img=op.with_suffix('.png');require(digest(img)==x['rendered_page_sha256'],'original scanned page render drift')
       b=subprocess.run(['tesseract',str(img),'stdout','-l','eng','--psm','3'],check=True,capture_output=True).stdout
       require(sha(b)==x['layout_sha256'],'original scanned page OCR drift')
+    elif audit:=x.get('ocr_replay'):
+     require(audit['page']==1 and audit['dpi']==150 and audit['ocr']=='tesseract PAGE.png stdout (default eng)',
+             'unexpected OCR provenance')
+     with tempfile.TemporaryDirectory() as o:
+      op=Path(o)/'p'
+      subprocess.run(['pdftoppm','-f','1','-l','1','-r','150','-singlefile','-png',str(f),str(op)],check=True,capture_output=True)
+      img=op.with_suffix('.png'); require(digest(img)==audit['png_sha256'],'published scan pixel check drift')
+      b=subprocess.run(['tesseract',str(img),'stdout'],check=True,capture_output=True).stdout
+      require(sha(b)==x['layout_sha256'],'original scan OCR drift')
     elif x.get('layout_sha256'):
      b=subprocess.run(['pdftotext','-layout',str(f),'-'],check=True,capture_output=True).stdout
      require(sha(b)==x['layout_sha256'],'German PDF layout drift')
