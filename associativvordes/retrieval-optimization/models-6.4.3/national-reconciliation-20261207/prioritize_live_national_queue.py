@@ -15,15 +15,22 @@ def priority(args):
                     done.add((link['projection'],x['language'],x['family'],link['model'],
                               link['reference'],x['word']))
     targets=collections.defaultdict(list)
-    no_literal=[]
+    no_literal=[]; retired=[]
     for l in ['less','cond']:
-        with sqlite3.connect((args.root/'current'/l/'index.sqlite').resolve().as_uri()+'?mode=ro',uri=True) as db:
+        chosen=getattr(args,'live_'+l) or args.root/'current'/l/'index.sqlite'
+        with sqlite3.connect(chosen.resolve().as_uri()+'?mode=ro',uri=True) as db:
             ranks={m:json.loads(p) for m,p in db.execute("select model,payload from stage643_current_recorded_pool where rank_table='stage643_model_rank'")}
             for q in load(args.root/'pos'/f'queue-{l}'/'remaining-recorded-competitors.jsonl.gz'):
                 lang=q['language']
                 if lang not in ('en','de','ru') or q['kind']=='internal': continue
                 rank=ranks[q['model']]
                 floor=rank.get('representative_F_lower')
+                ref=q['reference']
+                if q['kind'].startswith('prior:') and ref is not None and not any(
+                   x[:2]==[q['kind'],ref] for x in rank['recorded_competitors']):
+                    retired.append(dict(lane=l,model=q['model'],reference=ref,kind=q['kind'],
+                                        historical_row=q,no_new_membership_decision=True))
+                    continue
                 for i,o in enumerate(q.get('possible_origins',[])):
                     w=o.get('word'); ref=q['reference']
                     k=(l,lang,q['family'],q['model'],ref,w)
@@ -59,6 +66,8 @@ def priority(args):
     summary=dict(all_literal_lookup_targets=dict(collections.Counter(v['language'] for v in result)),
                  remaining_without_current_locus=dict(collections.Counter(v['language'] for v in result if v['needs_first_locus'])),
                  any_wordless_source_ordinals=len(no_literal),target_file_sha256=digest(fn),
+                 retired_comparison_source_rows=retired,
+                 rank_snapshots={l:digest(getattr(args,'live_'+l) or args.root/'current'/l/'index.sqlite') for l in ['less','cond']},
                  proof_packet_sha256={f.name:digest(f) for f in sorted(paths)},source_queues={l:digest(
                     args.root/'pos'/f'queue-{l}'/'remaining-recorded-competitors.jsonl.gz') for l in ['less','cond']},
                  no_scope_elided_from_index=True)
@@ -67,5 +76,6 @@ def priority(args):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--root',type=Path,required=True);p.add_argument('--reviewed',nargs='+',type=Path,required=True)
+    p.add_argument('--live-less',type=Path);p.add_argument('--live-cond',type=Path)
     p.add_argument('--output',type=Path,required=True);p.add_argument('--receipt',type=Path,required=True)
     priority(p.parse_args())

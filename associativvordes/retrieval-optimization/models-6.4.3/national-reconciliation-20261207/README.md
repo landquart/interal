@@ -210,3 +210,33 @@ are exact attestations without historical direction; for others recent
 archive ordinal rows lack sense identity. No German null-scope legacy
 candidate was cleared purely by spelling. The separate verifier pins
 all available raw native rows and the exact projected references.
+
+## V8: further model-specific archival corrections
+
+Four exact archival readings were matched to the pinned ET11 rows with
+their original source checksums: *pantry*, *indict*, *sonar* and *nonsense*.
+Only disproved model competitors were removed: 14 exact comparisons
+per projection, in both the main and working rank tables. Live
+alternatives were retained (including *panarium* or *dicto* where
+appropriate). No lexical identity, protected decision, original F, or
+normative index changed. Six main and seven conditional models gained
+a strict leader over the currently recorded pool, not over an
+unknown exhaustive inventory. The v8 folder contains exact checksums
+and independent unchanged-table audits.
+
+Rehydrate v7 in national/live-v7/{less,cond}/1.sqlite, retain the pinned
+original rank snapshots under current/, and run
+prune_verified_prior_and_internal_english.py --root WORKROOT --out OUT.
+The unchanged AHD and NOAA source bytes are in the private evidence
+archive Interal_643_scoped_english_rank_sources_20261207.zip, SHA-256
+09d11e8e90146d0cf3e9931919c2b5196709da87fd008a2635c21b8332f0a0e2.
+Place the four HTML files in national/priority-dossiers/.
+The optional --lane switch permits sequential per-projection second
+builds on a constrained disk. The candidate rank-only provenance
+record preserves the exact removed association and calculation boundary.
+
+The recovery scan located 30 exact old ET11 scope IDs in a single
+pinned archive traversal. It retains all null or alternate-family
+original links when they lack exact equivalence. Eight additional
+untyped-reference English readings are documented separately and are
+not treated as exact identities or ranking removals.
