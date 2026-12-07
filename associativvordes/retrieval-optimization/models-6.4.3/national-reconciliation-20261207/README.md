@@ -187,3 +187,11 @@ The V66 pair gains 79 exact positions: 32 documentary roles and 47 held or alter
 The separate NASC diagnosis physically verified all compatible origins of five anonymous comparison rows per projection. Neither a historically attested serf sense of neif/nief nor an existing protected exact naive decision may be dropped or expanded by a same-spelling inference. All five anonymous rows remain open under the current evidence and ranking.
 
 Replay `apply_national_recovered_exact_cohorts.py` from the exact V66 pair and pinned V67 manifest SHA-256 `0c15ed27f0ed61cba986d2b1a2508eaad8d2cf4f78629183ec05e25b103c5fda`. The two independent repeated builds had identical hashes; all-table, six-language and targeted checks passed. No frequencies, memberships, ranks, or production changed.
+
+## V68: exact Russian projection handoff and lexical-lineage hold
+
+Two previously validated source readings of манёвренный were missing from the conditional documentary handoff despite a matching exact pre-existing typed comparison. This stage replays both immutable physical slots from the original Russian dictionary, verifies the same active манёвр anchor by exact member and sense, and attaches only the two documentary source readings to the independently verified conditional role. Main's existing two proof links and both projections' frequency bounds are unchanged, including the separately excluded military sense of манёвр.
+
+For мебель the precise frozen furniture noun and published Vasmer / Saxon Academy lineage support a historical link to Latin mōbilis via meuble, not identity with the physically movable adjective. Form correspondence, admission and exact comparative selection remain open. No raw candidate frequency was filled or re-estimated.
+
+Replay `apply_v68_exact_ru_source_handoff.py` from the exact V67 pair and the original pinned Russian gzip. The all-table audit proves one new lineage note in the main projection and three notes in conditional (same lineage plus two transferred exact source readings). Both full replays reproduced, and six-language and targeted checks passed.
