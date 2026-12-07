@@ -263,8 +263,17 @@ def go(root,prev,out,lane,config,expected_pin):
    if q['lane']!=lane:continue
    m=q['model'];ref=q['exact_typed_reference'];j=q['rank_recorded_ordinal']
    y=loc(q['exact_recorded_source_locus'],lane);v=q['active_exact_model_scope']; w=loc(v['locus'],lane)
+   allow=q.get('accepted_prior_structural_hold_exact_scope')
+   if allow:
+    require(q['word']=='intervallisch' and allow['table']=='stage643_v33_exact_national_native_scoped_population'
+       and allow['classification']=='documentary_role_hold:structural_role_confirmed_only'
+       and q['earliest_possible_attestation_or_exclusive_direction_not_inferred'] and q['no_approved_candidate_F_receipt_in_current_export'],
+       'existing owner, positive, or unresolved scope may not be overridden')
+    p0,=db.execute('select payload from stage643_v33_exact_national_native_scoped_population where model=? and reference=? and reading=?',
+                  (m,ref,allow['reading_key'])).fetchone()
+    require(sha(p0.encode())==allow['source_proof_sha256'],'original structural hold changed')
    require((y['model'],y['ref'],y['kind'],y['rank_ordinal'],y['pool_sha256'])==(m,ref,'external',j,q['exact_recorded_pool_sha256'])
-           and not y['proof_links'] and ref==q['word']+'\t'+q['pos'] and w['word']==v['word'] and
+           and y['proof_links']==([allow] if allow else []) and ref==q['word']+'\t'+q['pos'] and w['word']==v['word'] and
            any(z=={k:v[k] for k in ('scope','sense','model')} for z in w['live_scopes']),'German rank/active export mismatch')
    pool(q,j,q['exact_recorded_pool_sha256'],ref)
    anchor(m,v['scope'],v['sense'],v['word'])
