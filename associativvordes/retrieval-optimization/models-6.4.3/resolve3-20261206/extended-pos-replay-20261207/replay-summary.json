@@ -1,0 +1,74 @@
+{
+  "input_proof_sha256": "ee49e476e192bf6208daad61551d8935e52e76436bb14a41d086d89436ae77c5",
+  "applied_proof_sha256": "3c10cb9b0d0e3a10c26bc7c6423f3c1627ba5e9c4c6d01bc16d94557d9c34c12",
+  "test_count": 22,
+  "reproducible_outputs_each_projection": 7,
+  "local_audit": {
+    "less": {
+      "projection": "less",
+      "input_sha256": "fb7e06545cf0577a1c149f9a56215edfc302762bb0a6dcb9cadede5348b7dd3f",
+      "result_sha256": "f13d43845ffe6731f05ebcf99a3c334d8279a28df091bfadbb14b7a4363793e8",
+      "pairs": 56650,
+      "lexemes": 14440,
+      "rank_records": 7431,
+      "changed_pairs": 86,
+      "additional_lexical_points": 82,
+      "stats": {
+        "stage643_model_rank": {
+          "unique": 2499,
+          "strict_recorded": 1671,
+          "overlap": 1215,
+          "empty": 1
+        },
+        "stage643_working_rank": {
+          "unique": 2500,
+          "strict_recorded": 1671,
+          "overlap": 1215,
+          "empty": 1
+        }
+      },
+      "diagnostic_witness_counts": {
+        "repeated_spelling_joint_allocation_unresolved": 36,
+        "two_distinct_unique_maxima": 1179
+      },
+      "ambiguity_witness_sha256": "c52f0442d677d56844abf7a0b2f4a478f87ea6361029b8d60e1fc345698ac05a",
+      "witness_scope": "continuous stored intervals only; not new IPM observations and not proof of joint original corpus realizability",
+      "production_changed": false,
+      "global_certified": 0,
+      "stage_completed": false
+    },
+    "cond": {
+      "projection": "cond",
+      "input_sha256": "d95f3ed35ccd66ee630855cd90b44ff81397d238dfdd1c3295595d7bd2dcf7b1",
+      "result_sha256": "8a5a5e373e59daa2fd034d9c3cc315bb9628769fae0f1d650cb7f9e4df10c222",
+      "pairs": 56650,
+      "lexemes": 14440,
+      "rank_records": 7431,
+      "changed_pairs": 86,
+      "additional_lexical_points": 82,
+      "stats": {
+        "stage643_model_rank": {
+          "unique": 2638,
+          "strict_recorded": 1847,
+          "overlap": 1076,
+          "empty": 1
+        },
+        "stage643_working_rank": {
+          "unique": 2639,
+          "strict_recorded": 1848,
+          "overlap": 1076,
+          "empty": 1
+        }
+      },
+      "diagnostic_witness_counts": {
+        "repeated_spelling_joint_allocation_unresolved": 32,
+        "two_distinct_unique_maxima": 1044
+      },
+      "ambiguity_witness_sha256": "fd6d59ce78d3c7d0e7d2b797cc5d8c22e63daaca694fc27796adf8cca4bd4ef4",
+      "witness_scope": "continuous stored intervals only; not new IPM observations and not proof of joint original corpus realizability",
+      "production_changed": false,
+      "global_certified": 0,
+      "stage_completed": false
+    }
+  }
+}

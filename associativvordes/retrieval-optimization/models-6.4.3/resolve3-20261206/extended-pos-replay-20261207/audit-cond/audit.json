@@ -1,0 +1,33 @@
+{
+  "projection": "cond",
+  "input_sha256": "d95f3ed35ccd66ee630855cd90b44ff81397d238dfdd1c3295595d7bd2dcf7b1",
+  "result_sha256": "8a5a5e373e59daa2fd034d9c3cc315bb9628769fae0f1d650cb7f9e4df10c222",
+  "pairs": 56650,
+  "lexemes": 14440,
+  "rank_records": 7431,
+  "changed_pairs": 86,
+  "additional_lexical_points": 82,
+  "stats": {
+    "stage643_model_rank": {
+      "unique": 2638,
+      "strict_recorded": 1847,
+      "overlap": 1076,
+      "empty": 1
+    },
+    "stage643_working_rank": {
+      "unique": 2639,
+      "strict_recorded": 1848,
+      "overlap": 1076,
+      "empty": 1
+    }
+  },
+  "diagnostic_witness_counts": {
+    "repeated_spelling_joint_allocation_unresolved": 32,
+    "two_distinct_unique_maxima": 1044
+  },
+  "ambiguity_witness_sha256": "fd6d59ce78d3c7d0e7d2b797cc5d8c22e63daaca694fc27796adf8cca4bd4ef4",
+  "witness_scope": "continuous stored intervals only; not new IPM observations and not proof of joint original corpus realizability",
+  "production_changed": false,
+  "global_certified": 0,
+  "stage_completed": false
+}
