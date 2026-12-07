@@ -147,3 +147,11 @@ The V60 pair gains 200 exact lane/model/reading positions: 85 documentary roles 
 The streaming GCIDE reader is byte-equivalent to the prior random-access reader over all 11 requested test members. The retrieval substep measured 2.027 s versus 0.638 s (3.18x in that run), not a whole-project speedup. Whole-pinned-lexicon diagnostics found no pure inflection-only examples among 2,897 consequential typed English targets in the checked cohort; four exact spelling-only variant heads were documented without merging lexical senses or transferring F.
 
 Replay `apply_national_recovered_exact_cohorts.py` from the exact V60 pair and corresponding source pin V61 SHA-256 `fd9929f043fb44a8e82bc50b774a8526fc31df575d994e1e194c304e7d7f1ebc`. Coordinates in the prior V59 handoff are pinned individually. Both outputs matched and passed all-table and six-language guard audits.
+
+## V62: exact existing German successors and recorded representative updates
+
+Seven German model scopes in each projection had old anonymous envelopes whose original validated origins point only to three words. The independently verified live active scope for each word belongs to a different documented model: Effektivstand via effektiv (FAC ex-/effectivus), Direktträger via direkt/directus (REG di-), and Höllenspektakel via Spektakel/spectare (SPEC specto). The prior frontier rows are not assigned POS or senses by spelling; only their exact old model comparison is retired after current source corroboration.
+
+Both projections retire 13 prior comparison positions (recorded-pool evidence duplicated across the two rank tables is not double counted). Five additional representatives are strict in the main recorded pool and six in the conditional pool. Conditional factor differs from main factor; both projections retain the remaining competitors and no global certification is inferred. Interim remains as a documented hold because the active counterpart gate was not satisfied. No memberships or frequency intervals changed.
+
+Replay `apply_v62_certify_exact_de_successor_rank.py` from V61 with the pinned exact guard proof and source files identified by hash in each guard. Each projection reproduced twice; all-table, six-language and targeted audits passed. Production and methodology were not modified.
