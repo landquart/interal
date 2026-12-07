@@ -1,0 +1,19 @@
+test_1_child_prior_siblings_and_caps_affirmatively_preserved (test_apply.Existing.test_1_child_prior_siblings_and_caps_affirmatively_preserved) ... ok
+test_2_vacate_old_only_preserves_target_caps (test_apply.Existing.test_2_vacate_old_only_preserves_target_caps) ... ok
+test_3_target_anchor_guard (test_apply.Existing.test_3_target_anchor_guard) ... ok
+test_4_old_owner_scope_move_guard (test_apply.Existing.test_4_old_owner_scope_move_guard) ... ok
+test_5_original_child_cap_guard (test_apply.Existing.test_5_original_child_cap_guard) ... <frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f804c3be7a0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f804b64c9a0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f804b64d5d0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:784: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f804b64d7b0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_6_dont_change_target_suspension (test_apply.Existing.test_6_dont_change_target_suspension) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.028s
+
+OK
