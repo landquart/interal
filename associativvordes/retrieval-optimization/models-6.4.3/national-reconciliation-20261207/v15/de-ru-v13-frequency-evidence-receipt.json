@@ -1,0 +1,340 @@
+{
+  "artifact_sha256": "d70b0e4826e6efb741963e893b898e032c7e9c7cec5cf25b2abb30132cff5fb9",
+  "cond": {
+    "db": "cond.sqlite",
+    "pinned_source_tables": [
+      {
+        "category": "normative",
+        "id": "de/deu_lemma_rank_word_ipm_corrected.json",
+        "sha256": "ff4cc4c96a64f4b66496b028c723527b6d54f749be30c46b8370af3425f7632a"
+      },
+      {
+        "category": "normative",
+        "id": "de/dlexdb.lemma.cleaned_ipm6.json",
+        "sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4"
+      },
+      {
+        "category": "subtitles",
+        "id": "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        "sha256": "9a316d6dbba603f5765ff05f088a553aad4a15bd68a9fb70191290ff6e3278d2"
+      },
+      {
+        "category": "web",
+        "id": "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+        "sha256": "3f2ff24991667137c9b7b656d1572c435e236b15e900b9bd3aefbf36265bd289"
+      },
+      {
+        "category": "normative",
+        "id": "en/bnc-clean2.lemmatized_spacy_ipm6.json",
+        "sha256": "2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f"
+      },
+      {
+        "category": "subtitles",
+        "id": "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        "sha256": "e196731638caafd1dc26c1cdfc14b7042204ba7b9bbf075a99c9b1c05679b89d"
+      },
+      {
+        "category": "subtitles",
+        "id": "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        "sha256": "f2457a009c364a82bc6e43b30d591e5fd99f43ef8a763ed7fdba5a9eab7abc50"
+      },
+      {
+        "category": "web",
+        "id": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+        "sha256": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b"
+      },
+      {
+        "category": "normative",
+        "id": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+        "sha256": "75b69c18208199fb3a390abb448c06482311c06ce7b360d036af8dae6b464d34"
+      },
+      {
+        "category": "mixed",
+        "id": "es/es_wordlist.lemmatized_stanza_ipm6.json",
+        "sha256": "dadd74f3d1f788a594ba92d304445f1ee0ddec1b04f0cdd882f4cdda7afa95e2"
+      },
+      {
+        "category": "subtitles",
+        "id": "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        "sha256": "b017fcceac5f7eaac6f58ddb765414cbf31ab75e42f2501f8ceb4d8b24a2832d"
+      },
+      {
+        "category": "subtitles",
+        "id": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        "sha256": "81cce70f6e084a18e5501ccfd49f558e1320932964e528c66843d62e198b0fca"
+      },
+      {
+        "category": "mixed",
+        "id": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+        "sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01"
+      },
+      {
+        "category": "subtitles",
+        "id": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        "sha256": "d93b12033496e2db2f89e67277722ecd9d9f3fca90c83e3fa845142a40ddc9b8"
+      },
+      {
+        "category": "web",
+        "id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+        "sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f"
+      },
+      {
+        "category": "normative",
+        "id": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+        "sha256": "c8fde28c6ba2d1c77b85ef58d0a84f0914616e13fea706c080d8a16685464671"
+      },
+      {
+        "category": "web",
+        "id": "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+        "sha256": "09de70450141e70237837a9bf4df91b18b4e3e22322c61e96bcdab31e5064f2c"
+      },
+      {
+        "category": "subtitles",
+        "id": "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        "sha256": "17f53a140d7a59ba3352122437d64e0cef6d009c6ea59d6c246340a957c193f1"
+      },
+      {
+        "category": "subtitles",
+        "id": "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        "sha256": "0f651600bb46ec9a86fea54cdbc5bd661d1077bb6b75197f70990db059557418"
+      },
+      {
+        "category": "web",
+        "id": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+        "sha256": "aa1dc78b2bcf1eb34c47c34a47c315933b2ea914e4059281321efdfb531493a1"
+      },
+      {
+        "category": "subtitles",
+        "id": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json",
+        "sha256": "2a63796590a682ec3effa86f8e56b811253fa1a907a4e01fa3796337ebd67733"
+      },
+      {
+        "category": "normative",
+        "id": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+        "sha256": "c832651af893bba8ec251af4c18991c2da609850590d66bf8025d077b48911c2"
+      },
+      {
+        "category": "web",
+        "id": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+        "sha256": "3ef3d1d8240c41dd970bc0bbbad4783cfcc29d3ac37ca223223d7418ce988369"
+      }
+    ],
+    "taxonomy": [
+      {
+        "language": "de",
+        "n": 34,
+        "status": "documentary_typed_reading_has_no_admitted_target_identity"
+      },
+      {
+        "language": "de",
+        "n": 65,
+        "status": "no_scope_linked_legacy_comparator_identity"
+      },
+      {
+        "language": "de",
+        "n": 19,
+        "status": "same_spelling_and_family_not_exact_admitted_target_scope"
+      },
+      {
+        "language": "de",
+        "n": 188,
+        "status": "typed_comparator_only_no_exact_admitted_identity"
+      },
+      {
+        "language": "de",
+        "n": 58,
+        "status": "untyped_wordform_comparator_no_exact_admitted_identity"
+      },
+      {
+        "language": "ru",
+        "n": 3,
+        "status": "documentary_typed_reading_has_no_admitted_target_identity"
+      },
+      {
+        "language": "ru",
+        "n": 3,
+        "status": "no_scope_linked_legacy_comparator_identity"
+      },
+      {
+        "language": "ru",
+        "n": 8,
+        "status": "typed_comparator_only_no_exact_admitted_identity"
+      },
+      {
+        "language": "ru",
+        "n": 4,
+        "status": "untyped_wordform_comparator_no_exact_admitted_identity"
+      }
+    ],
+    "worklist_items": 382
+  },
+  "input_worklist_sha256": "342494724597606fe1e0aa0b5d538db4f8ec39a134ad1ea92017bd1478164a39",
+  "less": {
+    "db": "less.sqlite",
+    "pinned_source_tables": [
+      {
+        "category": "normative",
+        "id": "de/deu_lemma_rank_word_ipm_corrected.json",
+        "sha256": "ff4cc4c96a64f4b66496b028c723527b6d54f749be30c46b8370af3425f7632a"
+      },
+      {
+        "category": "normative",
+        "id": "de/dlexdb.lemma.cleaned_ipm6.json",
+        "sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4"
+      },
+      {
+        "category": "subtitles",
+        "id": "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        "sha256": "9a316d6dbba603f5765ff05f088a553aad4a15bd68a9fb70191290ff6e3278d2"
+      },
+      {
+        "category": "web",
+        "id": "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+        "sha256": "3f2ff24991667137c9b7b656d1572c435e236b15e900b9bd3aefbf36265bd289"
+      },
+      {
+        "category": "normative",
+        "id": "en/bnc-clean2.lemmatized_spacy_ipm6.json",
+        "sha256": "2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f"
+      },
+      {
+        "category": "subtitles",
+        "id": "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        "sha256": "e196731638caafd1dc26c1cdfc14b7042204ba7b9bbf075a99c9b1c05679b89d"
+      },
+      {
+        "category": "subtitles",
+        "id": "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        "sha256": "f2457a009c364a82bc6e43b30d591e5fd99f43ef8a763ed7fdba5a9eab7abc50"
+      },
+      {
+        "category": "web",
+        "id": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+        "sha256": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b"
+      },
+      {
+        "category": "normative",
+        "id": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+        "sha256": "75b69c18208199fb3a390abb448c06482311c06ce7b360d036af8dae6b464d34"
+      },
+      {
+        "category": "mixed",
+        "id": "es/es_wordlist.lemmatized_stanza_ipm6.json",
+        "sha256": "dadd74f3d1f788a594ba92d304445f1ee0ddec1b04f0cdd882f4cdda7afa95e2"
+      },
+      {
+        "category": "subtitles",
+        "id": "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        "sha256": "b017fcceac5f7eaac6f58ddb765414cbf31ab75e42f2501f8ceb4d8b24a2832d"
+      },
+      {
+        "category": "subtitles",
+        "id": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        "sha256": "81cce70f6e084a18e5501ccfd49f558e1320932964e528c66843d62e198b0fca"
+      },
+      {
+        "category": "mixed",
+        "id": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+        "sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01"
+      },
+      {
+        "category": "subtitles",
+        "id": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        "sha256": "d93b12033496e2db2f89e67277722ecd9d9f3fca90c83e3fa845142a40ddc9b8"
+      },
+      {
+        "category": "web",
+        "id": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+        "sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f"
+      },
+      {
+        "category": "normative",
+        "id": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+        "sha256": "c8fde28c6ba2d1c77b85ef58d0a84f0914616e13fea706c080d8a16685464671"
+      },
+      {
+        "category": "web",
+        "id": "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+        "sha256": "09de70450141e70237837a9bf4df91b18b4e3e22322c61e96bcdab31e5064f2c"
+      },
+      {
+        "category": "subtitles",
+        "id": "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        "sha256": "17f53a140d7a59ba3352122437d64e0cef6d009c6ea59d6c246340a957c193f1"
+      },
+      {
+        "category": "subtitles",
+        "id": "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+        "sha256": "0f651600bb46ec9a86fea54cdbc5bd661d1077bb6b75197f70990db059557418"
+      },
+      {
+        "category": "web",
+        "id": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+        "sha256": "aa1dc78b2bcf1eb34c47c34a47c315933b2ea914e4059281321efdfb531493a1"
+      },
+      {
+        "category": "subtitles",
+        "id": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json",
+        "sha256": "2a63796590a682ec3effa86f8e56b811253fa1a907a4e01fa3796337ebd67733"
+      },
+      {
+        "category": "normative",
+        "id": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+        "sha256": "c832651af893bba8ec251af4c18991c2da609850590d66bf8025d077b48911c2"
+      },
+      {
+        "category": "web",
+        "id": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+        "sha256": "3ef3d1d8240c41dd970bc0bbbad4783cfcc29d3ac37ca223223d7418ce988369"
+      }
+    ],
+    "taxonomy": [
+      {
+        "language": "de",
+        "n": 61,
+        "status": "documentary_typed_reading_has_no_admitted_target_identity"
+      },
+      {
+        "language": "de",
+        "n": 90,
+        "status": "no_scope_linked_legacy_comparator_identity"
+      },
+      {
+        "language": "de",
+        "n": 19,
+        "status": "same_spelling_and_family_not_exact_admitted_target_scope"
+      },
+      {
+        "language": "de",
+        "n": 270,
+        "status": "typed_comparator_only_no_exact_admitted_identity"
+      },
+      {
+        "language": "de",
+        "n": 99,
+        "status": "untyped_wordform_comparator_no_exact_admitted_identity"
+      },
+      {
+        "language": "ru",
+        "n": 4,
+        "status": "documentary_typed_reading_has_no_admitted_target_identity"
+      },
+      {
+        "language": "ru",
+        "n": 3,
+        "status": "no_scope_linked_legacy_comparator_identity"
+      },
+      {
+        "language": "ru",
+        "n": 8,
+        "status": "typed_comparator_only_no_exact_admitted_identity"
+      },
+      {
+        "language": "ru",
+        "n": 4,
+        "status": "untyped_wordform_comparator_no_exact_admitted_identity"
+      }
+    ],
+    "worklist_items": 558
+  }
+}

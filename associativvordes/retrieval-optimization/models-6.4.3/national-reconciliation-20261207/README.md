@@ -363,3 +363,20 @@ the named proof sources in national/v14-proof. The private evidence
 pack Interal_643_v14_native_lexical_loci_20261207.zip has SHA-256
 a4816b894c4428ac9a13ec0c816a78eddb239f8fbaee4a9465ccad18ead81ae2.
 Its receipts contain independent exact-byte repeats and untouched-table audits.
+
+## V15: pinned frequency source reconciliation and explicit proof holds
+
+The exact integer-rounding controls constrain a single denominator under
+the best tested hypotheses for both original WaCky assets: 1,774,340,186
+for EN and 1,146,309,487 for DE. Edge stripping still reproduces only
+95,821 of 133,124 EN and 176,799 of 208,732 DE approved rows. This is
+evidence of an incomplete transformation, not permission to substitute
+raw aggregates or treat missed lemmas as zero. See v15/BOUNDARIES.md.
+No database or rank mutation resulted from these source diagnostics.
+
+For repeatability run scan_wac_source_match.py and
+reconstruct_wac_normalization.py from a directory with the two
+SHA-256-pinned .7z releases and point to the approved clean JSON files.
+The existing read_public_7z helper comes from the adjacent
+models-6.4.3 directory; use it via PYTHONPATH. Put the small diagnostic
+word lists from v15 beside the input files.

@@ -1,0 +1,148 @@
+{
+  "conclusion": "Current 0.087237 is only a conservative conditional spelling/normalization envelope; raw scan shows also some differently spelled inflected variants, so never reclassify the 94 exact-bucket counts as complete typed lexeme. Both cleaned files omit target. Leipzig source version, denominator history, cleanup, cutoff and complete lemma/POS coverage not established. Rounded retained mass near 1e6 is compatible with renormalization and does not bound omitted frequency. Exact Leipzig IPM remains unbounded; neither projection certifies Kontakt dominates kontaktscheu. No external or untyped link changes.",
+  "incumbent_candidate": "Kontakt",
+  "incumbent_lower": 17.281536910801233,
+  "independent_source_archive": {
+    "body_sha256": "0c18eca29f31c1999fbfb84995ae32c925bc26b064862c79242b779791780a3d",
+    "case_insensitive_contiguous_substring_raw_hits": [
+      [
+        284109,
+        "74\tkontaktscheu"
+      ],
+      [
+        771210,
+        "19\tKontaktscheu"
+      ],
+      [
+        3306884,
+        "3\tkontaktscheuer"
+      ],
+      [
+        4841933,
+        "2\tkontaktscheues"
+      ],
+      [
+        10353578,
+        "1\tKontaktscheuheit"
+      ],
+      [
+        10353579,
+        "1\tkontaktscheu\"-fred"
+      ],
+      [
+        10353580,
+        "1\t-Kontaktscheue"
+      ],
+      [
+        10353581,
+        "1\tkontaktscheu..."
+      ]
+    ],
+    "not_mapped_to_same_lexeme_automatically": true,
+    "physical_rows": 14793403,
+    "sha256": "1618a9b61e78e191000fa4fdca96416ff9df5dbd8086a28a34ce035eb018f60c",
+    "url": "https://wacky.sslmit.unibo.it/lib/exe/fetch.php?media=frequency_lists:sorted.de.lemma.unigrams.7z"
+  },
+  "lexeme": "s642:lexeme:43c2b97d0d989282c209b9d9ad4dadc02af56dee8da595867d5004194ec30aec",
+  "pinned_tables": {
+    "de/deu_lemma_rank_word_ipm_corrected.json": {
+      "lock": {
+        "bytes": 17320320,
+        "category": "normative",
+        "coverage": "unknown",
+        "cutoffIpm": null,
+        "homepage": "https://wortschatz.uni-leipzig.de/",
+        "id": "de/deu_lemma_rank_word_ipm_corrected.json",
+        "language": "de",
+        "lemmatization": "lemma-ranked adaptation",
+        "origin": "Wortschatz Leipzig / German corpus",
+        "rawDuplicateKeys": 0,
+        "records": 356443,
+        "sha256": "ff4cc4c96a64f4b66496b028c723527b6d54f749be30c46b8370af3425f7632a",
+        "sourceVersion": null
+      },
+      "min_positive_IPM": 0.155407,
+      "normalized_exact_hits": [],
+      "rounded_IPM_total": 1000000.085672,
+      "rows": 356443,
+      "sha256": "ff4cc4c96a64f4b66496b028c723527b6d54f749be30c46b8370af3425f7632a"
+    },
+    "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+      "lock": {
+        "bytes": 9734856,
+        "category": "web",
+        "coverage": "truncated",
+        "cutoffIpm": null,
+        "homepage": "https://wacky.sslmit.unibo.it/",
+        "id": "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+        "language": "de",
+        "lemmatization": "native lemma unigrams",
+        "origin": "WaCky deWaC",
+        "rawDuplicateKeys": 0,
+        "records": 208732,
+        "sha256": "3f2ff24991667137c9b7b656d1572c435e236b15e900b9bd3aefbf36265bd289",
+        "sourceVersion": null
+      },
+      "min_positive_IPM": 0.087236,
+      "normalized_exact_hits": [],
+      "rounded_IPM_total": 1000000.000174,
+      "rows": 208732,
+      "sha256": "3f2ff24991667137c9b7b656d1572c435e236b15e900b9bd3aefbf36265bd289"
+    }
+  },
+  "recorded_dewac_conditional_evidence": {
+    "IPM": [
+      0,
+      0.087237
+    ],
+    "language": "de",
+    "lexeme": "s642:lexeme:43c2b97d0d989282c209b9d9ad4dadc02af56dee8da595867d5004194ec30aec",
+    "prior_IPM": [
+      0,
+      null
+    ],
+    "raw_envelope": {
+      "IPM_upper": 0.087237,
+      "approved_broad_rows": [],
+      "approved_sha256": "3f2ff24991667137c9b7b656d1572c435e236b15e900b9bd3aefbf36265bd289",
+      "cutoff_floor_on_upper": 0.087237,
+      "language": "de",
+      "normalization_key": "kontaktscheu",
+      "original_absent": false,
+      "raw_buckets": [
+        [
+          284109,
+          "kontaktscheu",
+          74,
+          0.064555
+        ],
+        [
+          771210,
+          "Kontaktscheu",
+          19,
+          0.016575
+        ],
+        [
+          10353581,
+          "kontaktscheu...",
+          1,
+          0.000873
+        ]
+      ],
+      "scope": "conditional native lemma alpha normalization envelope; min100 floor on upper bound; not a token-level lexical point",
+      "source": "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "word": "kontaktscheu"
+    },
+    "scope": "conditional bound for frozen recorded spelling/normalization, not a lexical point or sense",
+    "sense_IPM_certified": false,
+    "source": "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+    "source_proof_sha256": "0f940aa195ef1bbfff097fc0de1c6a0a2bfa48378ae372bb8a94805833ff9d43",
+    "word": "kontaktscheu"
+  },
+  "thresholds": {
+    "max_Leipzig_IPM_strict_if_deWaC_cap_0_082003": 33.159877305803555,
+    "max_Leipzig_IPM_strict_if_deWaC_cap_0_087237": 32.99053761839541,
+    "max_Leipzig_IPM_strict_if_deWaC_upper_unknown": null
+  },
+  "word": "kontaktscheu"
+}

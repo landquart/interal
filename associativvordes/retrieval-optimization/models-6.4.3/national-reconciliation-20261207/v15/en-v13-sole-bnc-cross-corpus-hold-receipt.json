@@ -1,0 +1,35 @@
+{
+  "approved_bnc_upper_bound_issued": 0,
+  "counts": {
+    "approved_exact_normalized_row": 0,
+    "false_raw_zero_demonstrated_by_doc": 33,
+    "false_raw_zero_demonstrated_by_xml": 44,
+    "links": 170,
+    "positives_raw": 5,
+    "raw_positive_head_count_differs_from_xml": 3,
+    "raw_positive_literal_count_differs_from_xml": 2,
+    "xml_targets": 160
+  },
+  "exact_no_rework_handoff": "8f4fcbef9450d1367105fae8bbb2896a3fb5f96c035440bb593767c7c35a1ae5",
+  "full_XML_edition": {
+    "download_sha256": "5e803cc76ac2cf89260688ec93f60c6a0389ea08a5aea427057acad0c30901f5",
+    "full_BNC_documents": 4049,
+    "numerical_comparisons": [
+      [
+        "False",
+        "False",
+        89
+      ],
+      [
+        "False",
+        "True",
+        2
+      ]
+    ],
+    "original_tagged_record_loci_sha256": "4069d49674bfd0288075086cbaf6fc44cd17d3eed2a19a34b9db64cecc88e3dd",
+    "production_changed": false,
+    "publisher_resource": "https://hdl.handle.net/20.500.14106/2554",
+    "selected_heads": 91
+  },
+  "reason": "No positive exact approved normalized lemma row. Complete numeric document ledger and separate full XML edition are useful censuses; one does not bound the full compatible lemma inventory of the other by a globally replayed transformation. Missing cleaned/raw/list rows are not typed zeros."
+}
