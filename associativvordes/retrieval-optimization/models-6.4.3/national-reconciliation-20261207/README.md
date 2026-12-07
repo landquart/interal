@@ -31,3 +31,11 @@ python3 replay_national_sqlite_page_delta.py restore ORIGINAL_COND.sqlite RESTOR
 ```
 
 The operation refuses existing output paths or mismatched inputs and applies changes atomically. Both restored databases were compared byte-for-byte to the independent V44 build and each passed SQLite quick and foreign-key checks. Delta reconstruction never calls a network source.
+
+## V46: exact legal, technical and German specialist source positions
+
+On the exact V44 paired databases (V45 published only a recovery kit), V46 records 129 checked model-comparator scopes across both projections: 19 English legal, 63 English science/technology, 16 German specialist, and 31 explicitly held technical reading contrasts. Counts are scoped positions, not unique words: held records are not accepted as proofs. Neither prior tables (105/114) nor memberships, ranks, IPM, validation partition or languages outside EN/DE/RU changed. The new table is a documentary ledger only.
+
+Apply `apply_v46_technical_and_legal_source_roles.py` using the pinned baseline, validated V42 handoff, archived original queues/ET11, the existing sealed EN corpus and GNU GCIDE. Stage the `v46` evidence JSONL.gz files in `national/v46-proof`, original physical files from `primary-source-recovery-list.json` in its `source` child, and use GNU Poppler `pdftotext` for explicitly cited original official PDF pages. English technical external URLs not present in the physical-file manifest are contextual references; the replayable record here is frozen lexicography, exact bound anchor and the checked original Webster contrasts, not a claim that every URL has an independently archived copy. The fresh archival report cross-checks the same 36 residual IDs and 23 archived IDs, retaining exact current ranking links and documenting model versus eligibility/frequency limits without mutating any ranking row.
+
+This checkpoint is not national or global acceptance.
