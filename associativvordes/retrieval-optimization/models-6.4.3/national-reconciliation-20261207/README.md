@@ -574,3 +574,25 @@ Apply from V23 with apply_shared_historical_wrong_model_guards.py.
 Use the pinned ET11 archive and dictionary sources at the exact URLs
 and checksums in SOURCES. Independent all-table audit and both
 byte-exact repeats are recorded in v24.
+
+## V25: shared English source cohorts and original German luminescence evidence
+
+New exact evidence rows: 93 main and 69 conditional; the English cohort
+contains 86 and 62, and seven German scoped historical comparisons
+are present in each projection. For English, bases are inherited only
+from an exact currently documented native reading and literal derivation.
+The German historical evidence comes from Wiedemann's named scientific
+classes and exact printed page images. He explicitly proposed
+Luminescenz in 1888; that does not make the modern recipient-side donor
+unambiguous or establish a prior Latin verb. The elliptical Tribo-
+naming does not claim that a spelled-out form is printed. The
+lumineszieren historical participle observation is not a modern
+borrowing or membership decision.
+
+The original V24 dictionary pages and the V25 primary documents
+are preserved in Interal_643_v24_v25_primary_sources_20261207.zip
+(SHA-256 2a37ecf65429a534e43d67fe8e31aaf87bf53082fad4c7f182c6f799ce09166b).
+Use V24 inputs, the pinned native caches and original queues,
+apply_next_shared_en_de_cohorts.py and audit_next_shared_en_de_cohorts.py.
+Both SQLite replays agree exactly. No existing table, ranking,
+IPM, membership or protected decision changed in V25.
