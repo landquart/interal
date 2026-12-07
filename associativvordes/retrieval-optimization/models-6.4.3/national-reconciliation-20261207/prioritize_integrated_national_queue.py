@@ -4,7 +4,7 @@ import argparse, collections, gzip, hashlib, json, sqlite3, unicodedata
 from pathlib import Path
 from integrate_national_competitor_evidence import load
 from reconcile_national_formation import canon, digest, require
-from national_model_frequency_handoff import TABLES
+from national_model_frequency_handoff import TABLES,RU29
 
 def priority(args):
     packets=[(f,load(f)) for f in args.reviewed]
@@ -30,6 +30,11 @@ def priority(args):
                     if not ref or (not ref.startswith('et11:membership:') and '\t' not in ref):continue
                     fam=x.get('family') or 'et11:family:'+m.split(':')[2]
                     done.add((l,x['language'],fam,m,ref,x['word']))
+            if RU29 in tables:
+                for m,pp in db.execute('select model,payload from '+RU29):
+                    q=json.loads(pp); cat, ref, *_=q['rank_context']
+                    if cat in ('external','prior:outside_open'):
+                        done.add((l,'ru',q['family'],m,ref,q['word']))
             ranks={m:json.loads(p) for m,p in db.execute("select model,payload from stage643_current_recorded_pool where rank_table='stage643_model_rank'")}
             for q in load(args.root/'pos'/f'queue-{l}'/'remaining-recorded-competitors.jsonl.gz'):
                 lang=q['language']

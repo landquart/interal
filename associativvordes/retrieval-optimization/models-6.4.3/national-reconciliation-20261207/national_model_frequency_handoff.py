@@ -9,7 +9,10 @@ LANG=('en','de','ru')
 TABLES=('stage643_national_competitor_evidence','stage643_v12_documented_de_comparisons',
         'stage643_v14_documented_national_comparisons','stage643_v21_indexed_national_morphology','stage643_v22_native_specific_formation',
         'stage643_v23_shared_exact_morphology_cohorts','stage643_v25_shared_native_and_historical_technical_cohorts',
-        'stage643_v26_exact_national_morphology_roles')
+        'stage643_v26_exact_national_morphology_roles','stage643_v27_exact_graph_and_technical_native_roles',
+        'stage643_v28_exact_native_cross_family_roles')
+RU29='stage643_v29_russian_scoped_literal_evidence'
+RANK29='stage643_v29_documented_exact_archived_comparison_reassignment'
 POLS=('stage643_exact_prior_rank_exclusion','stage643_v8_exact_scope_rank_pruning',
       'stage643_v9_internal_documented_rank_pruning','stage643_v10_exact_scope_rank_pruning','stage643_v11_exact_scope_rank_pruning')
 KEY='strict_representative_within_documented_and_recorded_residual_pool'
@@ -31,6 +34,18 @@ def export(index,queue,out,lane):
                 proofs[m,ref].append(dict(table=t,reading_key=r,source_proof_sha256=hashval(p),
                                           classification=v.get('classification') or v.get('status') or 'typed_specific_source_proof',
                                           scope_only=True))
+        if RU29 in ledgers:
+            for m,_,line,slot,p in db.execute('select * from '+RU29+' order by 1,2,3,4'):
+                v=json.loads(p); cat,ref,*_=v['rank_context']
+                proofs[m,ref].append(dict(table=RU29,reading_key=f'{line}:{slot}',source_proof_sha256=hashval(p),
+                                       classification=v['classification'],scope_only=True,rank_category=cat))
+        if RANK29 in ledgers:
+            for m,p in db.execute("select model,payload from "+RANK29+" where rank_table='stage643_model_rank' order by model"):
+                v=json.loads(p)
+                if v['action']!='exact_true_archived_comparison_routed_to_existing_tactus':continue
+                proofs[m,v['scope']].append(dict(table=RANK29,reading_key=v['sense'],source_proof_sha256=hashval(p),
+                                                classification='genuine_same_model_archived_competitor_no_development_promotion',
+                                                scope_only=True))
         evidence=list(load(queue)); origin=collections.defaultdict(list)
         for q in evidence:
             if q['language'] not in LANG:continue
@@ -50,7 +65,7 @@ def export(index,queue,out,lane):
             if p['global_certified']:counts['global_certified']+=1
             archived=[]
             for i,(category,ref,u0,u) in enumerate(current):
-                pz=proofs.get((m,ref),[])
+                pz=[v for v in proofs.get((m,ref),[]) if v.get('rank_category',category)==category]
                 o=origin.get((m,category,ref),[])
                 # Unproven identities must never be merged across projections,
                 # POS or historically posited donor routes.
