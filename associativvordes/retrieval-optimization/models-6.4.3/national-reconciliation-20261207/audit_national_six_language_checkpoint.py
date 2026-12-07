@@ -60,7 +60,7 @@ def native(db,lane):
             latest_legacy_states[old]=alive
             require(bool(children) and children<=set(found) and rec['lane']==lane and rec['revision']==rev,
                     'live scopes do not match exact later owner post-root batch')
-            delta+=len(children)-int(not alive)
+            delta+=(0 if rec.get('continuing_into_existing_children')else len(children))-int(not alive)
     require(all((old in found)==alive for old,alive in latest_legacy_states.items()),'latest legacy state differs')
     require(len(found)==1695+delta,'current canonical national ranking count altered without an exact split')
     checks={}

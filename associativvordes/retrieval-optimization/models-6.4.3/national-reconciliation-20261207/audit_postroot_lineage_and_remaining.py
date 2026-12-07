@@ -23,7 +23,7 @@ def export(path,out,lane):
     if m==old: continue
     require(k not in moves and m.startswith(':'.join(old.split(':')[:4])+':'),'split double-counted or escaped family')
     moves[k]=m
-   evt[lg]+=1;delta[lg]+=len(kids)-int(not keep);latest[old]=keep
+   evt[lg]+=1;delta[lg]+=(0 if p.get('continuing_into_existing_children')else len(kids))-int(not keep);latest[old]=keep
  for s,m in sorted(moves.items()):
   exact=d.execute('select b.model_id,m.payload from binding b join membership m on m.id=b.membership_id where m.id=?',(s,)).fetchall()
   require(len(exact)==1 and exact[0][0]==m and json.loads(exact[0][1])['documented_model']==m,'correction reverted '+s)
