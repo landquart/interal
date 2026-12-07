@@ -42,14 +42,27 @@ def run(export,dbs,out):
     p0,=db.execute("select payload from stage643_current_recorded_pool where model=? and rank_table='stage643_model_rank'",(m,)).fetchone()
     p=json.loads(p0);a=p['recorded_competitors'][row['rank_ordinal']]
     assert sha(p0.encode())==row['pool_sha256'] and a==[row['kind'],row['ref'],row['old_F_upper'],current]
-    if a in p['unbounded_or_overlapping_recorded_competitors']:
-     stats[lang]['already_stored_overlap_even_with_strict_witness_needs_review']+=1
-     continue
+    original_overlap=a in p['unbounded_or_overlapping_recorded_competitors']
+    if original_overlap:
+     # Some full conservative null-incumbent envelopes explicitly retain
+     # every row. Audit the stored lower bound itself, not just stored flags.
+     # Do not mutate those envelopes or apply this to archive / bare rows.
+     rp0,=db.execute('select payload from stage643_model_rank where model=?',(m,)).fetchone()
+     r0=json.loads(rp0); bound=r0.get('frequency_bounds')
+     if not (p['status']=='documented_intervals_overlap' and p['representative_F_lower'] is None
+         and p['unbounded_or_overlapping_recorded_competitors']==p['recorded_competitors']
+         and p.get('documented_representative') is None and r0.get('documented_representative') is None
+         and isinstance(bound,list) and bound and bound[0]==best and row['kind']=='external' and
+         isinstance(row['ref'],str) and '\t' in row['ref'] and '\n' not in row['ref']):
+      stats[lang]['already_stored_overlap_even_with_strict_witness_needs_review']+=1
+      continue
+     stats[lang]['conservative_all_held_typed_comparison_validated_against_stored_lower']+=1
+    else:
+     stats[lang]['existing_recorded_pool_already_knows_strict_domination']+=1
     stats[lang]['safe_to_deprioritize_for_representative_search_only']+=1
-    stats[lang]['existing_recorded_pool_already_knows_strict_domination']+=1
     x=dict(lane=l,model=m,language=lang,kind=row['kind'],reference=row['ref'],rank_ordinal=row['rank_ordinal'],exact_pool_sha256=row['pool_sha256'],
        exact_export_row_sha256=sha(canon(row).encode()),documented_witness=src,witness_F_lower=best,comparison_F_upper=current,
-       strict_gap=best-current,no_sole_representative_certified=True,no_membership_omitted=True,comparison_record_kept=True,
+       strict_gap=best-current,stored_null_incumbent_holds_preserved=original_overlap,no_sole_representative_certified=True,no_membership_omitted=True,comparison_record_kept=True,
        original_names=sorted({v['word'] for q in row['prior_occurrences'] for v in q.get('possible_origins',[]) if v.get('word')}))
     rows.append(x)
     names[m,row['kind'],row['ref']].add(row['rank_ordinal'])
