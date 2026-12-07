@@ -133,3 +133,9 @@ Replay `apply_v58_exact_fluxus_rank_guard.py` from the exact V57 pair and origin
 The V58 national pair gains 289 exact lane/model/reading positions: 131 source-backed roles, and 158 alternative or held readings. Distinguishes English actual sources for moderation, signatures, transcription, technical and institutional uses, and German exact chemical reactions, model forms and readings of Natur. The conditional rank evidence for unsubscription is attached to its real narrower immutable typed comparison; no source frequency was changed. No form identity, automatic membership, global rank, or threshold inference.
 
 Replay `apply_national_recovered_exact_cohorts.py` from the exact V58 pair, paired V57 exports (coordinate witnesses), and V59 manifest SHA-256 `4b4f0d08641abdd7aab1c2936cb31f68e05f8c6a0495e58f04df37cab3eafff8`. The two independent outputs per projection matched byte for byte; the all-table and six-language validation reports are included.
+
+## V60: retire two exact Sonderkurs historical comparison rows
+
+The recorded CURR German ex-/excursio model had two ancient null-reference comparison envelopes. The original immutable candidate queue and each stored frontier row resolve both envelopes only to Sonderkurs, including the two original source ordinals. The complete pinned original article identifies its only reading and documents Sonder- + Kurs; Duden explicitly traces Kurs to cursus, not excursio. The existing active cursus-model binding to that original head, POS and reading matches and is unchanged. No general bare-reference-to-POS assignment is made.
+
+Exkursion is now strict within the documented and recorded comparison pool in both projections; global candidate coverage is still not established. No membership, IPM, F interval, other rank, production or complete-stage declaration. Both replays matched and the independent all-table and six-language guard audits passed.
