@@ -1,0 +1,69 @@
+{
+  "additional_manevrennyy": {
+    "condition": "Exact Russian base per reading survives; no transfer of French historical subtype or admitted family proof until exact base sense is adjudicated, never touch excluded noun archive 12878 from shared historical base.",
+    "fixture_sha256": "8717cd8006ffd12b2825102ba8c5f109a0ac2694947add723e8585327b3c9be1",
+    "frozen_native_line": 953699,
+    "model_candidate": "stage643:model:manu:ru:latin-pivot:manuopera",
+    "native_0": "new explicit direct adjective-to-noun sense-1 morphology in Gramota Kuznetsov; genre use distinct from documented mobility",
+    "native_1": "already covered by exact EN-ed 352333 mobility slots; preserve",
+    "native_2": "new explicit direct adjective-to-noun sense-3 morphology in Gramota Kuznetsov; specialized transit-yard use distinct from documented mobility",
+    "url": "https://gramota.ru/poisk?mode=slovari&query=%D0%BC%D0%B0%D0%BD%D1%91%D0%B2%D1%80%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9",
+    "word": "манёвренный"
+  },
+  "frequency_changes": 0,
+  "membership_changes": 0,
+  "new_evidence": [
+    {
+      "caveats": [
+        "Preserve V29 mechanics. Generic use evidenced, but frozen bilingual “static” is broad and not a replacement exact gloss or new model.",
+        "No transfer to exact native specialized computing slot 295303:2 or to a spelling aggregate. No scope/lexeme registry IDs inferred.",
+        "Current competitor U=28.159655699574245 remains above current admitted F=10.872450682476888; no rank closure."
+      ],
+      "classification": "documented_same_greek_pivot_root_for_exact_generic_non_dynamical_adjective_scope_admission_open",
+      "existing_model_candidate": "stage643:model:st:ru:greek-pivot:statikos",
+      "native_raw_line_sha256": "227356e4012d530bfb3fd08ef5a1b88e49ca04df3f8577d8e208539fe5989c5a",
+      "native_reading_key": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da:295303:1",
+      "pos": "adj",
+      "prior_mechanics_key": "233061:0",
+      "prior_mechanics_sha256": "9d0cf4ccdead735a52804160fe21d0956d6023effcb9d24db79165b8e15e275e",
+      "scope_proof": {
+        "argument": "Dal documents recipient head directly under Greek-derived noun in the historic mechanics sense. Ushakov reads the non-mechanical adjective as figurative from the second (non-development) reading of the same noun, rather than as an unrelated homonym. Kuznetsov and MAS independently delimit the generic immobile/without development use via crossreference to статичный. Andronikov provides an original art-context use. The Russian spelling preserves ст from the documented Greek pivot; no additional cross-family inference.",
+        "publication_witnesses": [
+          {
+            "method": "Greek стат- noun tag and explicit adjective under that head; historical mechanics only",
+            "name": "Даль, Толковый словарь, 2-е изд., т.4 (1882), печ. с.327 (скан 335)",
+            "url": "https://ru.wikisource.org/wiki/Страница:Толковый_словарь_Даля_(2-е_издание)._Том_4_(1882).pdf/335"
+          },
+          {
+            "method": "explicit figurative §2 linked to base noun §2; publisher dictionary text as reproduced, not a scan",
+            "name": "Ушаков, Толковый словарь, т.4 (1940), статьи СТАТИКА §§1–2 и СТАТИЧЕСКИЙ §§1–2",
+            "url": "https://rus-yaz.niv.ru/doc/dictionary-ushakov/fc/slovar-209-42.htm"
+          },
+          {
+            "fixture_sha256": "e592a98fe0909c9ca73ac003b42a66d65cd6171a360934dd098071046e019610",
+            "method": "дословно «=Статичный», with artistic image/pose examples",
+            "name": "Кузнецов, Большой толковый словарь, Грамота; СТАТИЧЕСКИЙ §2",
+            "url": "https://gramota.ru/poisk?mode=slovari&query=%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9"
+          },
+          {
+            "method": "author-text contrast of still life without a plot with Pimenov’s dynamic introduction",
+            "name": "И. Андроников, Письмо к Юрию Пименову",
+            "url": "https://biography.wikireading.ru/147040"
+          },
+          {
+            "method": "Greek στατικός specifically from ἵστημι, semantic branches distinguish science of statics versus bringing to a standstill",
+            "name": "Greek–German lexicon facsimile, p.366, e-rara scan 39",
+            "url": "https://www.e-rara.ch/download/pdf/25167573.pdf#page=39"
+          }
+        ]
+      },
+      "word": "статический"
+    }
+  ],
+  "pinned_input_file": "frozen-and-guard-rows.json",
+  "pinned_input_sha256": "b884c220d6c50b2d67508ea7c59740ca4b662632c4914e3774228ad65e81acdf",
+  "production_changes": 0,
+  "rank_changes": 0,
+  "schema": "stage643-independent-ru-native-scope-handoff/1",
+  "scope_only": true
+}

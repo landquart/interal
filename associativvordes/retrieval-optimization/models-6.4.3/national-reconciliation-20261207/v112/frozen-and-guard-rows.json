@@ -1,0 +1,538 @@
+{
+  "cache": {
+    "манёвренный": {
+      "etymology_text": "манёвр (manjóvr) + -енный (-ennyj)",
+      "line": 352333,
+      "pos": "adj",
+      "raw_line_sha256": "3376ed337a7eb1b8cf0b9965579cc85aeaf15a8155aaed1c5a316732e0853a2e",
+      "senses": [
+        {
+          "glosses": [
+            "maneuverable"
+          ],
+          "id": "en-манёвренный-ru-adj-Kd9v52Ee"
+        },
+        {
+          "glosses": [
+            "mobile"
+          ],
+          "id": "en-манёвренный-ru-adj-1STBoIEd"
+        }
+      ]
+    },
+    "статика": {
+      "etymology_text": null,
+      "line": 13476,
+      "pos": "noun",
+      "raw_line_sha256": "fd29be59ba3b6790bbdb5b852b21d9c8e8993ae8c751491e6dbc0e56616e7aa5",
+      "senses": [
+        {
+          "glosses": [
+            "statics"
+          ],
+          "id": "en-статика-ru-noun-lWfG8Nht"
+        }
+      ]
+    },
+    "статический": {
+      "etymology_text": "ста́т(ика) (stát(ika)) + -и́ческий (-íčeskij)",
+      "line": 233061,
+      "pos": "adj",
+      "raw_line_sha256": "1722f9255a6e152293cb264832066deec0aa6a0969a847088bfaa6a61be0f0de",
+      "senses": [
+        {
+          "glosses": [
+            "static"
+          ],
+          "id": "en-статический-ru-adj-IFPbv27H"
+        }
+      ]
+    }
+  },
+  "cache_meta": {
+    "edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e"
+  },
+  "model_guards": {
+    "stage643:model:manu:ru:latin-pivot:manuopera": [
+      "манёвренный",
+      {
+        "cond": {
+          "exact-recorded-competition": {
+            "admissibility_not_inferred": true,
+            "comparator_can_affect_representative": true,
+            "confirmed_F_floor": null,
+            "current_F_upper": 18.242537668787307,
+            "family": "et11:family:manu",
+            "kind": "external",
+            "lane": "cond",
+            "language": "ru",
+            "model": "stage643:model:manu:ru:latin-pivot:manuopera",
+            "next_verified_scope": "source_proof_available_check_exact_admitted_reading_and_scope",
+            "old_F_upper": 68.51679440587633,
+            "pool_sha256": "a276b0879c17cd3a9bedd48ce5eb6ec6e226f66fde16e835aaddce7f11b4b47f",
+            "prior_occurrences": [],
+            "proof_links": [
+              {
+                "classification": "same_first_event_documented_exact_source_reuse_conditional",
+                "reading_key": "en-манёвренный-ru-adj-1STBoIEd",
+                "scope_only": true,
+                "source_proof_sha256": "943ff63ba2a1368b9bd555d195020be8f29019473f06b2bdd92541eadbfa0731",
+                "table": "stage643_v68_exact_russian_source_handoff"
+              },
+              {
+                "classification": "same_first_event_documented_exact_source_reuse_conditional",
+                "reading_key": "en-манёвренный-ru-adj-Kd9v52Ee",
+                "scope_only": true,
+                "source_proof_sha256": "093fe8294f04ade44ec7ea2f2829afb7bc6c5748a4b5193f8cdf3feb0750cd9a",
+                "table": "stage643_v68_exact_russian_source_handoff"
+              }
+            ],
+            "rank_ordinal": 0,
+            "ref": "манёвренный\tadj",
+            "unmerged_rank_identity": true
+          },
+          "model-census": {
+            "archive_contexts": [],
+            "associative_strength_not_recalculated": true,
+            "coverage_complete": false,
+            "current_documented_F_intervals": {
+              "et11:lexeme:113": [
+                0.0,
+                45.20082841170982
+              ],
+              "et11:lexeme:117": [
+                18.528582320881213,
+                18.659863016578036
+              ],
+              "s642:lexeme:7bb33cbeaba3f30688e3f3643d71a4fb9ba6efec844ed1b02f87fa2124d3a963": [
+                0.0,
+                11.336353251852355
+              ]
+            },
+            "current_status": "documented_intervals_overlap",
+            "documented_candidates": [
+              {
+                "F": [
+                  0.0,
+                  45.20082841170982
+                ],
+                "lexeme": "et11:lexeme:113",
+                "typed_frequency": false,
+                "word": "манёвр"
+              },
+              {
+                "F": [
+                  18.528582320881213,
+                  18.659863016578036
+                ],
+                "lexeme": "et11:lexeme:117",
+                "typed_frequency": true,
+                "word": "маневрировать"
+              },
+              {
+                "F": [
+                  0.0,
+                  11.336353251852355
+                ],
+                "lexeme": "s642:lexeme:7bb33cbeaba3f30688e3f3643d71a4fb9ba6efec844ed1b02f87fa2124d3a963",
+                "typed_frequency": false,
+                "word": "маневровый"
+              }
+            ],
+            "documented_possible": [
+              "et11:lexeme:113",
+              "et11:lexeme:117"
+            ],
+            "documented_representative": null,
+            "family": "et11:family:manu",
+            "frequency_proofs_transferred_without_formative_admission": true,
+            "global_certified": false,
+            "lane": "cond",
+            "language": "ru",
+            "model": "stage643:model:manu:ru:latin-pivot:manuopera",
+            "records_still_open": 0,
+            "strict_recorded_pool_representative": null
+          }
+        },
+        "less": {
+          "exact-recorded-competition": {
+            "admissibility_not_inferred": true,
+            "comparator_can_affect_representative": true,
+            "confirmed_F_floor": null,
+            "current_F_upper": 18.242537668787307,
+            "family": "et11:family:manu",
+            "kind": "external",
+            "lane": "less",
+            "language": "ru",
+            "model": "stage643:model:manu:ru:latin-pivot:manuopera",
+            "next_verified_scope": "source_proof_available_check_exact_admitted_reading_and_scope",
+            "old_F_upper": 68.51679440587633,
+            "pool_sha256": "586dca935dc8aa01841c5ca9e7a87e497b94f9b799528423000097d57eb39a93",
+            "prior_occurrences": [
+              {
+                "F_upper": 68.51679440587633,
+                "family": "et11:family:manu",
+                "kind": "external",
+                "language": "ru",
+                "model": "stage643:model:manu:ru:latin-pivot:manuopera",
+                "possible_origins": [
+                  {
+                    "has_ledger": true,
+                    "word": "манёвренный"
+                  }
+                ],
+                "reference": "манёвренный\tadj",
+                "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+              }
+            ],
+            "proof_links": [
+              {
+                "classification": "documented_same_first_event_for_exact_dictionary_reading",
+                "reading_key": "en-манёвренный-ru-adj-1STBoIEd",
+                "scope_only": true,
+                "source_proof_sha256": "5361a1b6972ef6f695126e409cd98d58978cdf154b1b90b2fb2773d935a3acb2",
+                "table": "stage643_national_competitor_evidence"
+              },
+              {
+                "classification": "documented_same_first_event_for_exact_dictionary_reading",
+                "reading_key": "en-манёвренный-ru-adj-Kd9v52Ee",
+                "scope_only": true,
+                "source_proof_sha256": "564d7e8cb1fb98ff215e319288c3d98d8f732152214ffe5b51b57447f2d522d5",
+                "table": "stage643_national_competitor_evidence"
+              }
+            ],
+            "rank_ordinal": 0,
+            "ref": "манёвренный\tadj",
+            "unmerged_rank_identity": true
+          },
+          "model-census": {
+            "archive_contexts": [],
+            "associative_strength_not_recalculated": true,
+            "coverage_complete": false,
+            "current_documented_F_intervals": {
+              "et11:lexeme:113": [
+                0.0,
+                45.20082841170982
+              ],
+              "et11:lexeme:117": [
+                15.341540010975312,
+                18.659863016578036
+              ],
+              "s642:lexeme:7bb33cbeaba3f30688e3f3643d71a4fb9ba6efec844ed1b02f87fa2124d3a963": [
+                0.0,
+                11.336353251852355
+              ]
+            },
+            "current_status": "documented_intervals_overlap",
+            "documented_candidates": [
+              {
+                "F": [
+                  0.0,
+                  45.20082841170982
+                ],
+                "lexeme": "et11:lexeme:113",
+                "typed_frequency": false,
+                "word": "манёвр"
+              },
+              {
+                "F": [
+                  15.341540010975312,
+                  18.659863016578036
+                ],
+                "lexeme": "et11:lexeme:117",
+                "typed_frequency": true,
+                "word": "маневрировать"
+              },
+              {
+                "F": [
+                  0.0,
+                  11.336353251852355
+                ],
+                "lexeme": "s642:lexeme:7bb33cbeaba3f30688e3f3643d71a4fb9ba6efec844ed1b02f87fa2124d3a963",
+                "typed_frequency": false,
+                "word": "маневровый"
+              }
+            ],
+            "documented_possible": [
+              "et11:lexeme:113",
+              "et11:lexeme:117"
+            ],
+            "documented_representative": null,
+            "family": "et11:family:manu",
+            "frequency_proofs_transferred_without_formative_admission": true,
+            "global_certified": false,
+            "lane": "less",
+            "language": "ru",
+            "model": "stage643:model:manu:ru:latin-pivot:manuopera",
+            "records_still_open": 1,
+            "strict_recorded_pool_representative": null
+          }
+        }
+      }
+    ],
+    "stage643:model:st:ru:greek-pivot:statikos": [
+      "статический",
+      {
+        "cond": {
+          "exact-recorded-competition": {
+            "admissibility_not_inferred": true,
+            "comparator_can_affect_representative": true,
+            "confirmed_F_floor": 10.872450682476888,
+            "current_F_upper": 28.159655699574245,
+            "family": "et11:family:st",
+            "kind": "external",
+            "lane": "cond",
+            "language": "ru",
+            "model": "stage643:model:st:ru:greek-pivot:statikos",
+            "next_verified_scope": "source_proof_available_check_exact_admitted_reading_and_scope",
+            "old_F_upper": 28.159655699574245,
+            "pool_sha256": "e7632eee48efcbb448c0e1dd51e65605eaa72888c2102a438793876447728230",
+            "prior_occurrences": [
+              {
+                "F_upper": 28.159655699574245,
+                "family": "et11:family:st",
+                "kind": "external",
+                "language": "ru",
+                "model": "stage643:model:st:ru:greek-pivot:statikos",
+                "possible_origins": [
+                  {
+                    "has_ledger": true,
+                    "word": "статический"
+                  }
+                ],
+                "reference": "статический\tadj",
+                "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+              }
+            ],
+            "proof_links": [
+              {
+                "classification": "static_mechanics_recipient_suffix_greek_pivot_not_other_modern_domains",
+                "rank_category": "external",
+                "reading_key": "233061:0",
+                "scope_only": true,
+                "source_proof_sha256": "bfa17ef8a7ba1b39b728fd26f9ce23eddcb6c60633fb15f5cec04fed36e8eee9",
+                "table": "stage643_v29_russian_scoped_literal_evidence"
+              }
+            ],
+            "rank_ordinal": 0,
+            "ref": "статический\tadj",
+            "unmerged_rank_identity": true
+          },
+          "model-census": {
+            "archive_contexts": [],
+            "associative_strength_not_recalculated": true,
+            "coverage_complete": false,
+            "current_documented_F_intervals": {
+              "et11:lexeme:11219": [
+                10.872450682476888,
+                10.872450682476888
+              ]
+            },
+            "current_status": "recorded_competitor_not_strictly_bounded",
+            "documented_candidates": [
+              {
+                "F": [
+                  10.872450682476888,
+                  10.872450682476888
+                ],
+                "lexeme": "et11:lexeme:11219",
+                "typed_frequency": true,
+                "word": "статика"
+              }
+            ],
+            "documented_possible": [
+              "et11:lexeme:11219"
+            ],
+            "documented_representative": "et11:lexeme:11219",
+            "family": "et11:family:st",
+            "frequency_proofs_transferred_without_formative_admission": true,
+            "global_certified": false,
+            "lane": "cond",
+            "language": "ru",
+            "model": "stage643:model:st:ru:greek-pivot:statikos",
+            "records_still_open": 1,
+            "strict_recorded_pool_representative": null
+          }
+        },
+        "less": {
+          "exact-recorded-competition": {
+            "admissibility_not_inferred": true,
+            "comparator_can_affect_representative": true,
+            "confirmed_F_floor": 10.872450682476888,
+            "current_F_upper": 28.159655699574245,
+            "family": "et11:family:st",
+            "kind": "external",
+            "lane": "less",
+            "language": "ru",
+            "model": "stage643:model:st:ru:greek-pivot:statikos",
+            "next_verified_scope": "source_proof_available_check_exact_admitted_reading_and_scope",
+            "old_F_upper": 28.159655699574245,
+            "pool_sha256": "e7632eee48efcbb448c0e1dd51e65605eaa72888c2102a438793876447728230",
+            "prior_occurrences": [
+              {
+                "F_upper": 28.159655699574245,
+                "family": "et11:family:st",
+                "kind": "external",
+                "language": "ru",
+                "model": "stage643:model:st:ru:greek-pivot:statikos",
+                "possible_origins": [
+                  {
+                    "has_ledger": true,
+                    "word": "статический"
+                  }
+                ],
+                "reference": "статический\tadj",
+                "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+              }
+            ],
+            "proof_links": [
+              {
+                "classification": "static_mechanics_recipient_suffix_greek_pivot_not_other_modern_domains",
+                "rank_category": "external",
+                "reading_key": "233061:0",
+                "scope_only": true,
+                "source_proof_sha256": "9d0cf4ccdead735a52804160fe21d0956d6023effcb9d24db79165b8e15e275e",
+                "table": "stage643_v29_russian_scoped_literal_evidence"
+              }
+            ],
+            "rank_ordinal": 0,
+            "ref": "статический\tadj",
+            "unmerged_rank_identity": true
+          },
+          "model-census": {
+            "archive_contexts": [],
+            "associative_strength_not_recalculated": true,
+            "coverage_complete": false,
+            "current_documented_F_intervals": {
+              "et11:lexeme:11219": [
+                10.872450682476888,
+                10.872450682476888
+              ]
+            },
+            "current_status": "recorded_competitor_not_strictly_bounded",
+            "documented_candidates": [
+              {
+                "F": [
+                  10.872450682476888,
+                  10.872450682476888
+                ],
+                "lexeme": "et11:lexeme:11219",
+                "typed_frequency": true,
+                "word": "статика"
+              }
+            ],
+            "documented_possible": [
+              "et11:lexeme:11219"
+            ],
+            "documented_representative": "et11:lexeme:11219",
+            "family": "et11:family:st",
+            "frequency_proofs_transferred_without_formative_admission": true,
+            "global_certified": false,
+            "lane": "less",
+            "language": "ru",
+            "model": "stage643:model:st:ru:greek-pivot:statikos",
+            "records_still_open": 1,
+            "strict_recorded_pool_representative": null
+          }
+        }
+      }
+    ]
+  },
+  "native": {
+    "манёвренный": {
+      "line": 953699,
+      "pos": "adj",
+      "raw_line_sha256": "af006e9bcaae88d76ee1929e66feb459efe940284860334c5c2adf1642c91273",
+      "slots": [
+        {
+          "glosses": [
+            "воен. ведущийся с применением манёвров, без долговременных укреплений"
+          ],
+          "slot": 0
+        },
+        {
+          "glosses": [
+            "обладающий способностью маневрировать"
+          ],
+          "slot": 1
+        },
+        {
+          "glosses": [
+            "предназначенный для манёвров; маневровый"
+          ],
+          "slot": 2
+        }
+      ]
+    },
+    "статика": {
+      "line": 208963,
+      "pos": "noun",
+      "raw_line_sha256": "d1954b9fd9f435c02c518378f470b5a6f3c67f4765ff3219e1716191ca4a2bf6",
+      "slots": [
+        {
+          "glosses": [
+            "физ. раздел механики, посвящённый изучению условий равновесия материальных тел под воздействием сил"
+          ],
+          "slot": 0
+        },
+        {
+          "glosses": [
+            "книжн. состояние покоя в какой-либо определенный момент"
+          ],
+          "slot": 1
+        },
+        {
+          "glosses": [
+            "техн. жарг. то же, что статическое электричество; электрический заряд, накопившийся на каком-то предмете; в отличие от заряда, который поддерживается источником тока"
+          ],
+          "slot": 2
+        },
+        {
+          "glosses": [
+            "интернет. статичное содержимое HTML-страницы"
+          ],
+          "slot": 3
+        }
+      ]
+    },
+    "статический": {
+      "line": 295303,
+      "pos": "adj",
+      "raw_line_sha256": "227356e4012d530bfb3fd08ef5a1b88e49ca04df3f8577d8e208539fe5989c5a",
+      "slots": [
+        {
+          "glosses": [
+            "связанный, соотносящийся по значению с существительным статика; свойственный, характерный для него"
+          ],
+          "slot": 0
+        },
+        {
+          "glosses": [
+            "то же, что статичный"
+          ],
+          "slot": 1
+        },
+        {
+          "glosses": [
+            "информ. вычисленный, созданный, записанный или выделенный до запуска программы и, как правило, неизменяемый на стадии исполнения программы"
+          ],
+          "slot": 2
+        }
+      ]
+    },
+    "статичный": {
+      "line": 295304,
+      "pos": "adj",
+      "raw_line_sha256": "d2accf481b6da752c408d03ba4cfed6846b046e89e15769771af06cd67f68c0e",
+      "slots": [
+        {
+          "glosses": [
+            "лишённый движения, действия, развития"
+          ],
+          "slot": 0
+        }
+      ]
+    }
+  },
+  "native_sha256": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da"
+}
