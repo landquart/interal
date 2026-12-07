@@ -260,3 +260,27 @@ national/live-v8. The package pins the two v8 checksums. The v9/
 receipts include exact equivalent reruns and independent scope-only
 audits. Model and family acceptance still require the unresolved
 candidate and dictionary evidence.
+
+## V10: grouped archival comparison corrections
+
+Eight pinned ET11 senses have 13 explicitly disproved links to candidate
+models per projection. Both rank tables are updated, 26 links across
+20 rank rows. Where two wrong scopes were attached to the same rank,
+the candidate interval comparison was run once after both removals.
+This preserves all original lexical evidence, decisions, protected
+memberships and frequency observations, and yields five more strict
+leaders per projection, only against the recorded competition. Neither
+the remaining FIN/VAL routes nor the word senses were excluded. Global
+coverage and national phase acceptance remain open.
+
+Rehydrate V9 in national/live-v9/{less,cond}.sqlite and original
+projections in current/{less,cond}/index.sqlite. Run
+prune_national_v10_wrong_model_links.py --root WORKROOT --out OUT
+and audit_v10_scope_only.py separately for both projections. Place the
+eight dictionary HTML files from the private source pack
+Interal_643_v10_archival_dictionary_sources_20261207.zip in
+national/v10-proof. The pack's SHA-256 is
+4cb98005be6dc3b18803ba54fe4d60d058e832ce0c419857f1d59e00ce90abef.
+It also preserves the original FEW scans. The other three signposted
+dictionary loci are cited in the reviewed packet; no unpinned corpus
+frequency data are imported. Both independent rebuilds are byte-identical.
