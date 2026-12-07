@@ -142,6 +142,16 @@ def export(index,queue,out,lane):
         write_jsonl(out/f'{lane}-approved-lexeme-frequency-intervals.jsonl.gz',freq),
         write_jsonl(out/f'{lane}-residual-scope-coverage.jsonl.gz',rs),
         write_jsonl(out/f'{lane}-archived-set-coverage.jsonl.gz',ar)]
+    # The former mixed model's bare outside comparator must remain visible for
+    # later identity/admissibility review, not transferred to either child by name.
+    with sqlite3.connect(index.resolve().as_uri()+'?mode=ro&immutable=1',uri=True) as db:
+        if db.execute("select 1 from sqlite_schema where name='stage643_owner_postroot_model_split'").fetchone():
+            displaced=[]
+            for legacy,raw in db.execute('select legacy_model,payload from stage643_owner_postroot_model_split order by 1'):
+                js=json.loads(raw);require(js['lane']==lane and js['no_broad_prefix_alias'],'split crossed projection or did not protect branch')
+                displaced.append(dict(legacy_model=legacy,exact_scope_lookup=js['exact_scope_lookup'],
+                    proof=js['proof_sha256'],underlying_provenance=js['unassigned_old_external'],not_an_admission=True))
+            outfiles.append(write_jsonl(out/f'{lane}-model-split-unassigned-comparators.jsonl.gz',displaced))
     r=dict(lane=lane,database_sha256=digest(index),original_raw_queue_sha256=digest(queue),
            national_model_states={k:dict(v) for k,v in sorted(lane_stats.items())},outputs=outfiles,
            strict_rule='candidate ceiling strictly below incumbent floor; no equality clearance',no_frequency_assumption=True,

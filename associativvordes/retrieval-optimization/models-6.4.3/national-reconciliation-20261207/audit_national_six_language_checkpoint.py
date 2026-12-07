@@ -31,7 +31,16 @@ def native(db,lane):
             f=p['representative_F_lower']
             require(f is not None and all(x[3]<f for x in p['recorded_competitors']), 'non-strict interval certification: '+m)
         found[m]=(r,p)
-    require(len(found)==1695,'current canonical national ranking count altered')
+    correction='stage643_owner_postroot_model_split'
+    delta=0
+    if db.execute("select 1 from main.sqlite_schema where name=?",(correction,)).fetchone():
+        for old,payload in db.execute('select legacy_model,payload from '+correction):
+            rec=json.loads(payload)
+            children=set(rec['exact_scope_lookup'].values())
+            require(rec['no_broad_prefix_alias'] and old not in found and children<=set(found) and len(children)>1,
+                    'owner split targets not canonical or legacy aggregate kept')
+            delta+=len(children)-1
+    require(len(found)==1695+delta,'current canonical national ranking count altered without an exact split')
     checks={}
     for model,word,expect_strict in [
            ('stage643:model:tag:de:latin-pivot:tactilis','taktil',True),
