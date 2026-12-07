@@ -444,3 +444,17 @@ file, legacy document ledger and lookup data. As in earlier replays the
 POS toolkit full_scan module is imported through PYTHONPATH. Verify
 unchanged tables and rank effects using audit_bnc_five_floor_changes.py.
 Both independent SQLite builds match their checksums exactly.
+
+## V19: exact original BNC salvation floor
+
+Forty-six individually anchored noun hits give a deliberately conservative
+source lower of 0.480186 IPM for the existing lexical head. The higher F
+floor for salvation (2.29052146) strictly outranks salvageable's upper.
+Salvation and salvage still remain possible; we do not pick a winner.
+The original corpus totals exactly reproduce the approved head total;
+names and ambiguous tokens were not counted toward the floor. No point
+frequency, protected decision, lexical scope or production data changed.
+
+Use the V18 base, pinned approved BNC and original corpus artifacts with
+apply_bnc_salvation_context_floor.py and audit_bnc_salvation_context_floor.py.
+The independent SQLite builds match exactly in both projections.
