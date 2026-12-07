@@ -1,0 +1,63 @@
+{
+  "decision": "retain_previous_protected_preference_and_both_first_formative_hypotheses",
+  "documentary_confirmed_tail": [
+    "Old French valüer",
+    "Old French valuacion",
+    "English valuation"
+  ],
+  "exact_future_need": "Directional Old French derivation of the attested transitive valuer/valuere lexeme (not its noun or English namesake); or independently proved morphological convergence in the two admissible models.",
+  "forbidden_substitution": "Do not use the history of the separate English value verb or French évaluer to assert a route for Old French valuer.",
+  "hypotheses_retained": [
+    "valere > valoir > nominal value > valuer > valuacion > valuation",
+    "valere > valoir > valuer > valuacion > valuation"
+  ],
+  "language": "en",
+  "previous_payloads": {
+    "direct_model_review": "c08d87bda4bf7676475a3bebc98bf64870ca3a01deda4ca020b6a52670fca760",
+    "residual": "32c49ee696f1ea9f7cf20368e3e0d7a967dc33400719e0ecda8ea542e7eff4b9",
+    "stage643_national_residual_reconciliation": "7499c35f5f74d5331e0b7bfa533c253145a789ec1f31e31e5b7c9e7423e7065f"
+  },
+  "proof_settings": "NED first edition valuation prints OF valuacion/valuation from valuer; its separate English value verb says from its noun. DEAF transitive OF valüer attested independently with valuere, but the article gives placement, gloss and parallels rather than a directed choice between the two upstream possible bases.",
+  "scope": "et11:membership:12356",
+  "sense": "et11:sense:12356",
+  "source_loci": [
+    {
+      "body_mode": "bytes 0-3999999; original scanned 1928 volume OCR; printed pp.27 and 29",
+      "footprints": [
+        {
+          "lines": [
+            12902,
+            12912
+          ],
+          "sha256": "6c9194deb36dc5c2686eea748033dd213ff5373d81aa358de9a38016811ffd00"
+        },
+        {
+          "lines": [
+            13449,
+            13455
+          ],
+          "sha256": "014ca62eefbb8f631ebeca3b30b391eb5b52f2e2675b99477b93406c739daf5f"
+        }
+      ],
+      "name": "ned-vz-fragment.ocr",
+      "sha256": "5b963c57a12eb0a9c7ab6cc1f5041e1075d1e77e82ec195a106fa6412c48a773",
+      "url": "https://archive.org/download/newenglishdictio102murruoft/newenglishdictio102murruoft_djvu.txt"
+    },
+    {
+      "body_mode": "original DEAF HTML",
+      "footprints": [
+        {
+          "lines": [
+            756,
+            764
+          ],
+          "sha256": "6ba62906c12a092524101ad02af319ba708efafd5d3f5f8ff6a3d7e0dd8ea8e4"
+        }
+      ],
+      "name": "deaf-valoir.html",
+      "sha256": "a7741e663dc9129a484e0173b4ffd8e0163cba0aef0fbebb01723904fe2e7c05",
+      "url": "https://deaf.hadw-bw.de/lemme/valoir#valüer"
+    }
+  ],
+  "word": "valuation"
+}

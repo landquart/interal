@@ -24,8 +24,8 @@ def priority(args):
             # rank entries may still have alternate or untyped origins.
             tables={n for n, in db.execute("select name from sqlite_schema")}
             exact_exclusions=collections.defaultdict(list)
-            g='stage643_v34_exact_deformation_rank_guard'
-            if g in tables:
+            for g in ('stage643_v34_exact_deformation_rank_guard','stage643_v36_verified_typed_deformation_rank_guards'):
+                if g not in tables:continue
                 for m, z in db.execute('select model,payload from '+g+" where rank_table='stage643_model_rank'"):
                     exact_exclusions[m].extend(json.loads(z)['exact_removed_comparison_rows'])
             for t in TABLES:
