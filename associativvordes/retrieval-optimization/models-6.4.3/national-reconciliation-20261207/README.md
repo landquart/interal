@@ -57,3 +57,9 @@ python3 apply_national_pinned_typed_evidence.py --root DIR --prev ORIGINAL.sqlit
 ```
 
 Replay the conditional projection separately. For the scanned witness use Poppler 170 DPI and Tesseract English page segmentation mode 3, verified by the replay code. Check original exact source body hashes before extracting or rendering. No final acceptance is implied by these documentary additions.
+
+## V49: manifest-driven conceptual, model, comparative terminology and specialist cohorts
+
+Added 70 documentary positions and retained 133 contrasts across 203 typed lane/model/reading positions against V48. Separate V49 proof tables cover shared conceptual and action families, model construction versus abstract patterns and shapes, the noun result of a cause versus the verb to bring about, and German specialized food, scientific and naturalized loanword terminology. The clinical phrase is retained as a contrast because the frozen gloss and the primary lexical usage are not identical; this is not guidance on health. No admission, ranking, frequency or transfer of another meaning is performed for any of the additions.
+
+Replay code now selects exact schemas and input file groups from the hash-pinned manifest without copying a new pipeline per cohort. As before, stage immutable original physical sources and validate exact PDF layout and text encoding before joining them. V49 uses `apply_national_pinned_typed_cohorts.py`, previous exact V48 DBs, previous tested exports, staged `national/v49-proof` including `source`, and reviewed V49 manifest SHA-256 `5379e034d1053d06b756c51f2c425e64dd46cc93ecdccc2dfa9bfd90b0884630`. The two independent output hashes and regression receipts are in `v49`. All previous database tables remain byte-equivalent at the row level. No national or global acceptance is implied.
