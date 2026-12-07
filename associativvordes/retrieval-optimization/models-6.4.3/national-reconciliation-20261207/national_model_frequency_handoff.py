@@ -10,7 +10,9 @@ TABLES=('stage643_national_competitor_evidence','stage643_v12_documented_de_comp
         'stage643_v14_documented_national_comparisons','stage643_v21_indexed_national_morphology','stage643_v22_native_specific_formation',
         'stage643_v23_shared_exact_morphology_cohorts','stage643_v25_shared_native_and_historical_technical_cohorts',
         'stage643_v26_exact_national_morphology_roles','stage643_v27_exact_graph_and_technical_native_roles',
-        'stage643_v28_exact_native_cross_family_roles')
+        'stage643_v28_exact_native_cross_family_roles','stage643_v30_english_primary_exact_historical_word_roles',
+        'stage643_v31_de_verified_historical_technical_readings')
+CONFLICT30='stage643_v30_english_attested_first_event_conflicts'
 RU29='stage643_v29_russian_scoped_literal_evidence'
 RANK29='stage643_v29_documented_exact_archived_comparison_reassignment'
 POLS=('stage643_exact_prior_rank_exclusion','stage643_v8_exact_scope_rank_pruning',
@@ -34,6 +36,12 @@ def export(index,queue,out,lane):
                 proofs[m,ref].append(dict(table=t,reading_key=r,source_proof_sha256=hashval(p),
                                           classification=v.get('classification') or v.get('status') or 'typed_specific_source_proof',
                                           scope_only=True))
+        if CONFLICT30 in ledgers:
+            for m,ref,p in db.execute('select * from '+CONFLICT30+' order by 1,2'):
+                v=json.loads(p)
+                proofs[m,ref].append(dict(table=CONFLICT30,reading_key=v['word']+':'+v['pos'],source_proof_sha256=hashval(p),
+                                           classification=v['classification'],scope_only=True,rank_category='external',
+                                           difference_remains_with_other_reading_or_first_event=True))
         if RU29 in ledgers:
             for m,_,line,slot,p in db.execute('select * from '+RU29+' order by 1,2,3,4'):
                 v=json.loads(p); cat,ref,*_=v['rank_context']
@@ -70,7 +78,12 @@ def export(index,queue,out,lane):
                 # Unproven identities must never be merged across projections,
                 # POS or historically posited donor routes.
                 outstanding = f is None or u>=f
-                if category=='external' and pz:
+                unresolved_forms=[v for v in pz if 'conflict' in v['classification'] or 'hold' in v['classification']
+                                  or 'partial' in v['classification'] or 'not_prove' in v['classification']
+                                  or v.get('difference_remains_with_other_reading_or_first_event')]
+                if category=='external' and unresolved_forms:
+                    next_scope='documented_incomplete_or_conflicting_first_event_resolve_exact_scope'
+                elif category=='external' and pz:
                     next_scope='source_proof_available_check_exact_admitted_reading_and_scope'
                 elif category=='prior:archive_open' and any(v['classification']=='genuine_same_model_archived_competitor_no_development_promotion' for v in pz):
                     next_scope='archive_morphology_confirmed_keep_eligibility_and_frequency_work_separate'
@@ -84,6 +97,7 @@ def export(index,queue,out,lane):
                 if outstanding:
                     counts['open_rank_comparisons']+=1
                     counts['open_rank_comparisons_with_scoped_proof']+=bool(pz)
+                    counts['open_rank_comparisons_with_documented_morphology_limit']+=bool(unresolved_forms)
                 comparisons.append(dict(lane=lane,model=m,language=k,family=r['family'],ref=ref,kind=category,
                      pool_sha256=hashval(p0[0]),rank_ordinal=i,old_F_upper=u0,current_F_upper=u,
                      comparator_can_affect_representative=outstanding,confirmed_F_floor=f,

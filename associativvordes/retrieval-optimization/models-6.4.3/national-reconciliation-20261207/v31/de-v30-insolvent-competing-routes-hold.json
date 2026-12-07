@@ -1,0 +1,41 @@
+{
+  "Duden_competing_evidence": "Duden explicit German solvent lexical adjective plus in-; German solvent entry derives Italian solvente < Latin solvens. Donor exact sense and formation retained pending source-dated positive and negative original instances.",
+  "Pfeifer_chronology": {
+    "German_Insolvenz": "early 18th century",
+    "German_negative": "17th century",
+    "Middle_Dutch_and_Flemish_French_negative": "16th century",
+    "interpretation": "grammatical Latin present participle solvens + negative in-, Dutch/Flemish medieval loan chain; does not by itself prove affirmative technical adjective never lexicalized earlier in source tradition"
+  },
+  "do_not_apply_original_unconditional_packet": true,
+  "frozen_scope": {
+    "gloss": [
+      "unfähig sein, wegen fehlender Liquidität (=Geldmangel) oder Überschuldung seinen laufenden Zahlungsverpflichtungen (=Verbindlichkeiten, Schulden) gegenüber den Gläubigern nachkommen zu können"
+    ],
+    "line": 442867,
+    "raw_sha256": "6770d77c99ac61f02ee796294f447fded94ad7b23f24b425e52701f024e36763",
+    "sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+    "slot": 0
+  },
+  "pinned_sources": [
+    {
+      "local": "duden-insolvent.html",
+      "sha256": "8ee991e962d192a77c34cd7b298075088bcd827d5269b9d3e589ac0b23e66f53",
+      "url": "https://www.duden.de/rechtschreibung/insolvent"
+    },
+    {
+      "local": "duden-solvent.html",
+      "sha256": "d83e019b3f05f8533a476890dce587892c6f2a2b3613836c8f22e038fadf4308",
+      "url": "https://www.duden.de/rechtschreibung/solvent"
+    },
+    {
+      "local": "pfeifer-insolvent.html",
+      "sha256": "864b553e9d59ceaaf1ee6e073159f3944b393059d237fe57317c8959c93d438c",
+      "url": "https://lautwandel.de/lemma/insolvent/pfeifer_etym?formid=PF_insolvent"
+    }
+  ],
+  "precedent_limit": "Active scoped #10840 Insolvenz and later Insolvenzverfahren support negative root-relative class, but cannot independently settle prior formative of the adjective loan; not a backwards proof.",
+  "remaining_status": "No model, comparator, membership, frequency, protected decision, or global coverage mutation authorized by this review.",
+  "safe_effect": "Retain existing typed old-model comparator. Record potential negative model as separately justified conditional route only; same bound 14.370712643099123 is below target floor 31.764829643605417, so no additional overlap there. Same lexical identity in either branch, never count twice per scenario.",
+  "supersedes_for_evidence_only": "de-v29-insolvent-exact-ranked-reroute.jsonl",
+  "withdrawn_claim": "unconditional comparator reroute and new strict representative"
+}
