@@ -1,0 +1,62 @@
+name: Stage643 pinned native source recovery
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - '.github/workflows/stage643-pinned-native-source-recovery.yml'
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lang: en
+            url: https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz
+            sha: 4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99
+            bytes: 534186395
+          - lang: ru
+            url: https://kaikki.org/dictionary/Russian/kaikki.org-dictionary-Russian.jsonl.gz
+            sha: 86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e
+            bytes: 90794686
+    steps:
+      - name: Recover source bytes only if identical to locked edition
+        env:
+          URL: ${{ matrix.url }}
+          EXPECTED: ${{ matrix.sha }}
+          BYTES: ${{ matrix.bytes }}
+          LANG_ID: ${{ matrix.lang }}
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          curl --fail --location --retry 2 --connect-timeout 30 --max-time 360 --output original.gz "$URL"
+          actual="$(sha256sum original.gz | cut -d' ' -f1)"
+          size="$(stat -c '%s' original.gz)"
+          printf 'language=%s\nurl=%s\nexpected_sha256=%s\nactual_sha256=%s\nexpected_bytes=%s\nactual_bytes=%s\n' "$LANG_ID" "$URL" "$EXPECTED" "$actual" "$BYTES" "$size" > result/receipt.txt
+          cat result/receipt.txt
+          if [ "$actual" = "$EXPECTED" ] && [ "$size" = "$BYTES" ]; then
+            printf 'status=exact_pinned_edition\n' >> result/receipt.txt
+            split -b 180M -d -a 2 original.gz result/original.gz.part-
+          else
+            printf 'status=edition_mismatch_no_source_used\n' >> result/receipt.txt
+          fi
+      - name: Upload source recovery receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage643-source-receipt-${{ matrix.lang }}
+          path: result/receipt.txt
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Upload verified source parts
+        if: ${{ hashFiles('result/original.gz.part-*') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage643-locked-source-${{ matrix.lang }}
+          path: result/original.gz.part-*
+          compression-level: 0
+          retention-days: 7
