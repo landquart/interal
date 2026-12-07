@@ -1,0 +1,177 @@
+{
+  "approved_exact_pins": {
+    "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": "2a63796590a682ec3effa86f8e56b811253fa1a907a4e01fa3796337ebd67733",
+    "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": "c832651af893bba8ec251af4c18991c2da609850590d66bf8025d077b48911c2",
+    "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": "3ef3d1d8240c41dd970bc0bbbad4783cfcc29d3ac37ca223223d7418ce988369"
+  },
+  "approved_source_rank_values": {
+    "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": {
+      "статус": [
+        2317,
+        33.803128
+      ],
+      "штат": [
+        885,
+        102.128597
+      ]
+    },
+    "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": {
+      "статус": [
+        1879,
+        69.659196
+      ],
+      "штат": [
+        1832,
+        71.791779
+      ]
+    },
+    "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": {
+      "статус": [
+        1555,
+        86.320041
+      ],
+      "штат": [
+        1802,
+        73.944428
+      ]
+    }
+  },
+  "comparison_ref": "штат\tnoun",
+  "confirmed_F": 71.70678307656635,
+  "confirmed_lexeme": "et11:lexeme:11213",
+  "exact_result": "blocked; no approved context or sense data capable of bounding exact membership scope; complete whole-noun proportions leave published comparison open",
+  "membership_changes": 0,
+  "model": "stage643:model:st:ru:latin-pivot:status",
+  "new_ranks": 0,
+  "original_source_examination": {
+    "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": {
+      "historically_reported_candidate_divisor_not_exact": 152944432,
+      "hypothetical_local_divisor_integers_reproducing_rounded_approval": [
+        152944429,
+        152944430
+      ],
+      "literal_noun_paradigm_count": 15620,
+      "literal_noun_paradigm_rows": [
+        [
+          2847,
+          "штата",
+          4335
+        ],
+        [
+          3381,
+          "штат",
+          3591
+        ],
+        [
+          4542,
+          "штатов",
+          2617
+        ],
+        [
+          7381,
+          "штате",
+          1528
+        ],
+        [
+          7836,
+          "штаты",
+          1435
+        ],
+        [
+          8081,
+          "штатах",
+          1386
+        ],
+        [
+          33992,
+          "штату",
+          235
+        ],
+        [
+          39012,
+          "штатом",
+          195
+        ],
+        [
+          41424,
+          "штатам",
+          179
+        ],
+        [
+          55198,
+          "штатами",
+          119
+        ]
+      ],
+      "publisher_asset": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/ru/ru_full.txt",
+      "publisher_sha256": "32dfd94138aea2667ec455dcc8512029e39bd4b8ea70b09410d569b69d511a30",
+      "raw_tokens": 154661944,
+      "scanned_rows": 1423050,
+      "scope": "noncontextual surface counts, no POS or sense row and no proof of exact lemmatization pipeline"
+    },
+    "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": {
+      "denominator": 64241339,
+      "exact_full_tsv_rows": [
+        [
+          1885,
+          "штат_s",
+          "4612",
+          "4213",
+          "280",
+          "2240"
+        ]
+      ],
+      "noun_aggregate_ipm": 71.791779,
+      "publisher_asset": "https://ssharoff.github.io/frqc/ru/rnc-orig.out.lpos-clean2-biwt.tsv.xz",
+      "publisher_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827",
+      "raw_noun_count": 4612,
+      "scanned_rows": 55425,
+      "scope": "whole noun aggregate across senses, not a component sense"
+    },
+    "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": {
+      "denominator": 1464816263,
+      "exact_full_tsv_rows": [
+        [
+          1928,
+          "штат_n",
+          "108315",
+          "96092",
+          "9884",
+          "64929"
+        ]
+      ],
+      "noun_aggregate_ipm": 73.944428,
+      "publisher_asset": "https://ssharoff.github.io/frqc/ru/ruwac.out.gz.lpos-clean2-biwt.tsv.xz",
+      "publisher_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6",
+      "raw_noun_count": 108315,
+      "scanned_rows": 493246,
+      "scope": "whole noun aggregate across senses, not a component sense"
+    }
+  },
+  "pools": {
+    "cond": {
+      "file_sha256": "1cb1ebcb3ad07cde8049f62609fd6cb128922e4423644d81076967851503065c",
+      "pool_sha256": "408ac4b473220fcc24b1fe5b6580049396af0b036725a26608ed8aefcd7f40f4"
+    },
+    "less": {
+      "file_sha256": "c7e8f775a0245a78917d481d6ba40b3581b71869c9f7510f7b528fb49d0fd6fe",
+      "pool_sha256": "408ac4b473220fcc24b1fe5b6580049396af0b036725a26608ed8aefcd7f40f4"
+    }
+  },
+  "source_method_changes": 0,
+  "strict_single_source_thresholds": {
+    "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": {
+      "largest_working_rounded_IPM_ceiling": 38.362186,
+      "strict_IPM_upper_must_be_less_than": 38.36218683843107
+    },
+    "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": {
+      "largest_working_rounded_IPM_ceiling": 26.783211,
+      "strict_IPM_upper_must_be_less_than": 26.783211336616766
+    },
+    "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": {
+      "largest_working_rounded_IPM_ceiling": 27.604835,
+      "strict_IPM_upper_must_be_less_than": 27.604835741490287
+    }
+  },
+  "unchanged_competitor_F_upper": 77.33234516085284
+}
