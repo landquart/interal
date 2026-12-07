@@ -424,3 +424,23 @@ packet, and lane-specific original external pool JSONL. Include the
 predecessor POS replay module full_scan in PYTHONPATH. Independent
 audit_ru_actor_source_bounds.py verifies all unmodified tables and exact
 scoped changes. Snapshot outputs reproduced byte for byte.
+
+## V18: apply checked original BNC context floors
+
+Five exact lexical-head floors were increased in each experimental
+projection after rechecking 63 distinct original BNC XML documents
+with exact sentence, token, tag and SHA-256 linkage. The stronger lower
+bound for purgatory excludes purgation from the possible documented
+leaders of the main purgo model. Purge and purgatory still overlap.
+We did not treat any uncertain document as zero, count an old lower
+bound twice, use another release as a substitute, or assign a point
+frequency to any word or sense. Neither global coverage nor stage
+acceptance is claimed.
+
+Use V17 both outputs with apply_bnc_scoped_five_floors.py, the checked
+context packet, approved BNC cleaned JSON, and the original source
+directory containing the pinned BNC XML archive, filtered raw frequency
+file, legacy document ledger and lookup data. As in earlier replays the
+POS toolkit full_scan module is imported through PYTHONPATH. Verify
+unchanged tables and rank effects using audit_bnc_five_floor_changes.py.
+Both independent SQLite builds match their checksums exactly.
