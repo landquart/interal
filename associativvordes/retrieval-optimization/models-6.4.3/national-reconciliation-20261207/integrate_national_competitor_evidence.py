@@ -19,8 +19,15 @@ def aligned_source(entry,r):
     expected_form={'adv':('-ly',),'adj':('-ist',),'noun':('-ness','-er','-ity','-ism','-ist')}
     if entry.get('lang_code')!='en' or entry.get('word')!=r['word'] or entry.get('pos')!=r['pos']:
         return False
-    if len(entry.get('senses',[]))!=1: return False
-    s=entry['senses'][0]
+    senses=entry.get('senses',[])
+    if 'dictionary_sense_slot' in r:
+        slot=r['dictionary_sense_slot']
+        if type(slot) is not int or not (0<=slot<len(senses)) or sum(s.get('id')==r['dictionary_sense'] for s in senses)!=1:
+            return False
+    else:
+        if len(senses)!=1: return False
+        slot=0
+    s=senses[slot]
     if s.get('id')!=r['dictionary_sense'] or s.get('glosses')!=r['dictionary_glosses'] or s.get('form_of') or s.get('alt_of'):
         return False
     et=(entry.get('etymology_text') or '').rsplit('\n',1)[-1]
@@ -104,8 +111,17 @@ def main():
     p.add_argument('packet',type=Path);p.add_argument('queue',type=Path)
     p.add_argument('dictionary',type=Path);p.add_argument('receipt',type=Path)
     p.add_argument('--exclusions',type=Path,nargs='+',required=True)
-    p.add_argument('--apply',type=Path);p.add_argument('--append',action='store_true');a=p.parse_args()
-    records=list(load(a.packet)); src=prove_source(a.dictionary,records)
+    p.add_argument('--apply',type=Path);p.add_argument('--append',action='store_true')
+    p.add_argument('--pinned-english-cache',type=Path);p.add_argument('--cache-sha');a=p.parse_args()
+    records=list(load(a.packet))
+    cache=None
+    if a.pinned_english_cache:
+        require(a.cache_sha,'cache hash required')
+        from verify_pinned_national_cache import verify_cache
+        cache=verify_cache(a.pinned_english_cache,a.cache_sha,records,'en',aligned_source)
+        src=cache['source_sha256']
+    else:
+        src=prove_source(a.dictionary,records)
     exclusions={(q['family'],q['language'],q['word'].casefold()) for f in a.exclusions for q in load(f)}
     queues=list(load(a.queue))
     with sqlite3.connect(a.database.resolve().as_uri()+'?mode=ro',uri=True) as db:
@@ -115,6 +131,7 @@ def main():
             'exact_evidence_links':len(rows),'unique_heads':len({v['word'] for v in rows.values()}),
             'unique_senses':len({v['dictionary_sense'] for v in rows.values()}),
             'memberships_changed':0,'ranks_changed':0,'frequencies_changed':0}
+    if cache: result['pinned_documentary_cache']=cache
     if a.apply:
         require(not a.apply.exists(),'output exists')
         with tempfile.TemporaryDirectory(dir=a.apply.parent) as tmp:

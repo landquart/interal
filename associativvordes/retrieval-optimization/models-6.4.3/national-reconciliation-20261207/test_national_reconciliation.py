@@ -21,6 +21,11 @@ class Validation(unittest.TestCase):
         self.assertFalse(aligned_source(entry|{'word':'quickley'},r))
         self.assertFalse(aligned_source(entry|{'etymology_text':'From quack + -ly.'},r))
         self.assertFalse(aligned_source(entry|{'senses':entry['senses']*2},r))
+        multi=entry|{'senses':entry['senses']+[{'id':'s2','glosses':['Other meaning.']}]}
+        self.assertFalse(aligned_source(multi,r))
+        self.assertTrue(aligned_source(multi,r|{'dictionary_sense_slot':0}))
+        self.assertFalse(aligned_source(multi,r|{'dictionary_sense_slot':1}))
+        self.assertFalse(aligned_source(entry|{'senses':entry['senses']*2},r|{'dictionary_sense_slot':0}))
         self.assertFalse(aligned_source(entry|{'senses':[entry['senses'][0]|{'id':'s2'}]},r))
         self.assertFalse(aligned_source(entry|{'senses':[entry['senses'][0]|{'form_of':[{}]}]},r))
         self.assertFalse(aligned_source(entry|{'senses':[entry['senses'][0]|{'alt_of':[{}]}]},r))

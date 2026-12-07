@@ -185,3 +185,28 @@ This updates only 11/10 rank-model comparisons, each replayed in main
 and working tables; both SQLite builds were independently reproduced.
 Three main and four conditional models gained a strict leader within
 the recorded candidates in this increment, not a global representative.
+
+## Exact slots in polysemous source entries
+
+The v7 extension admits documentary proof records, not candidate
+membership. The proof now permits an explicit nonnegative source sense
+slot only when the exact sense ID is unique in the pinned article and
+its gloss still matches. Other senses are never cleared. This gives 12
+main and 11 conditional extra model/sense links, including separate
+noun/adjective *verdictive* records for *dic* and *ver*, and literal
+*intersectional* (inter- + sectional) without transferring the social
+sense. Both output databases were replayed byte-for-byte; all previous
+ranks, exclusions and frequencies are preserved.
+
+Rehydrate v6, then rerun the integrate_national_competitor_evidence.py
+CLI with --append --pinned-english-cache CACHE/en-physical-rows.jsonl.gz
+--cache-sha c01bad09b1abb91fcaf065cef9355fdc0d3187fa9471cbac8e23cf55a289d0ac;
+supply v6 as the input database, the corresponding pinned original
+queue and first-cycle/reviewed-en-exact-sense-multi.jsonl, and write to
+a distinct destination with --apply. Output checksums are in v7/.
+
+The native priority dossier gives 26 scoped DE/RU evidence notes. Some
+are exact attestations without historical direction; for others recent
+archive ordinal rows lack sense identity. No German null-scope legacy
+candidate was cleared purely by spelling. The separate verifier pins
+all available raw native rows and the exact projected references.
