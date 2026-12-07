@@ -8,7 +8,7 @@ from national_model_frequency_handoff import TABLES,RU29
 
 def priority(args):
     packets=[(f,load(f)) for f in args.reviewed]
-    done=set()
+    done=set(); done_exact_live_model=set()
     for path,rows in packets:
         for x in rows:
             for link in x['exact_competitor_links']:
@@ -36,6 +36,10 @@ def priority(args):
                     if not ref or (not ref.startswith('et11:membership:') and '\t' not in ref):continue
                     fam=x.get('family') or 'et11:family:'+m.split(':')[2]
                     done.add((l,x['language'],fam,m,ref,x['word']))
+                    # The immutable model ID already encodes the exact family
+                    # scope. An old display ID (et11 versus owner-family alias)
+                    # is not a reason to fetch a documented typed row again.
+                    done_exact_live_model.add((l,x['language'],m,ref,x['word']))
             if RU29 in tables:
                 for m,pp in db.execute('select model,payload from '+RU29):
                     q=json.loads(pp); cat, ref, *_=q['rank_context']
@@ -71,7 +75,8 @@ def priority(args):
                     if not effective:
                         status='legacy_origin_no_exact_current_rank_slot_review_separately'
                     else:
-                        status='exact_word_POS_reading_already_has_documentary_work' if k in done else 'needs_exact_documentary_work'
+                        known=k in done or (l,lang,q['model'],ref,w) in done_exact_live_model
+                        status='exact_word_POS_reading_already_has_documentary_work' if known else 'needs_exact_documentary_work'
                     row=dict(lane=l,model=q['model'],family=q['family'],reference=ref,kind=q['kind'],
                              origin_index=i,origin=o,ceiling=ceiling,representative_floor=floor,
                              status=status,record_sha256=hashlib.sha256(canon(q).encode()).hexdigest())
