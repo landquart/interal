@@ -1,0 +1,64 @@
+{
+  "version": 173,
+  "lane": "less",
+  "status": "partial_completion_audited",
+  "base_version": 169,
+  "base_sha256": "53e5de7b0bbdeedaf2f11f452e38b0da2a7eb54469f068b21581e3d6cda78584",
+  "versions": [
+    {
+      "version": 171,
+      "new_proofs": 71,
+      "remaining": 1022,
+      "output_sha256": "5cdda8834827f9317b5cbb09e2e58237391f7c3564cd165103e6c2c57a99abd7",
+      "delta_sha256": "2b96bdd092c56e1946aa963c93519a4eedbc5b87e8ec8590727cf63ef13ffbf2",
+      "plan_sha256": "3171d0b69ad4368b8b149b8b583e241dcaa4cf34be37e2b8b873d62a10d60239"
+    },
+    {
+      "version": 172,
+      "new_proofs": 6,
+      "remaining": 1016,
+      "output_sha256": "164cc0cfba6bd91fd4b3a18283f587144c468b493f276c8bc131a6a3aede0897",
+      "delta_sha256": "77d3c1af125eacef85c051bd833fd68efcff739358ccd18be2b8f93a7d10c08e",
+      "plan_sha256": "1692a0349772c1e68b743b88973aac823222c21f701457bde134ad4dfbf28657"
+    },
+    {
+      "version": 173,
+      "new_proofs": 15,
+      "remaining": 1001,
+      "output_sha256": "a59d2b75ed8b2600ccaca0cdb9d1ab667a893933037f7e4b73d0f3b73d5145d1",
+      "delta_sha256": "80e6d53509c60aa0c17557900a1a694b0c0a14c095069c08aff70532fd4e264c",
+      "plan_sha256": "e982dd5af340cd095f999b750c303506d5de1f0057f5855f71a85b8bbee06971"
+    }
+  ],
+  "replay_zip_sha256": "267b641991d7d930955fd7147315aabcdbf5f7047a3a89d56ad0c5a62373037d",
+  "remaining_queue_sha256": "dab369f16571d406f8336f01b7cd2e73a1fdc85834cdbd6fc8869528dd3af460",
+  "new_source_proofs": 92,
+  "cumulative_since_v163": 335,
+  "remaining": {
+    "en": 599,
+    "de_primary": 224,
+    "de_additional": 178,
+    "ru": 0,
+    "total": 1001
+  },
+  "audit": {
+    "original_tables_checked": 246,
+    "all_original_nonrank_tables_unchanged": true,
+    "independent_plan_equal": true,
+    "changed_rank_models_since_v169": 12,
+    "membership_changes": 0,
+    "frequency_observations_mutated": 0,
+    "model_binding_changes": 0
+  },
+  "rejected_translation_experiment": {
+    "physical_native_articles": 182,
+    "exact_translation_matches": 0,
+    "applied": false
+  },
+  "limitations": [
+    "Only primary less lane rebuilt",
+    "No claim of new family admissions or globally certified representatives",
+    "Receipt published; complete replay archive provided separately",
+    "Task incomplete"
+  ]
+}
