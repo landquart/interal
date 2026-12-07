@@ -40,6 +40,15 @@ def native(db,lane):
             require(rec['no_broad_prefix_alias'] and old not in found and children<=set(found) and len(children)>1,
                     'owner split targets not canonical or legacy aggregate kept')
             delta+=len(children)-1
+    batch='stage643_owner_postroot_batch_model_split'
+    if db.execute("select 1 from main.sqlite_schema where name=?",(batch,)).fetchone():
+        for old,payload in db.execute('select legacy_model,payload from '+batch):
+            rec=json.loads(payload)
+            children=set(rec['exact_scope_routing'].values())-{old}
+            alive=rec['legacy_model_survives']
+            require(bool(children) and children<=set(found) and (old in found)==alive and rec['lane']==lane,
+                    'live scopes do not match exact owner post-root batch')
+            delta+=len(children)-int(not alive)
     require(len(found)==1695+delta,'current canonical national ranking count altered without an exact split')
     checks={}
     for model,word,expect_strict in [

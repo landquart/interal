@@ -151,6 +151,15 @@ def export(index,queue,out,lane):
                 js=json.loads(raw);require(js['lane']==lane and js['no_broad_prefix_alias'],'split crossed projection or did not protect branch')
                 displaced.append(dict(legacy_model=legacy,exact_scope_lookup=js['exact_scope_lookup'],
                     proof=js['proof_sha256'],underlying_provenance=js['unassigned_old_external'],not_an_admission=True))
+            if db.execute("select 1 from sqlite_schema where name='stage643_owner_postroot_batch_model_split'").fetchone():
+                for legacy,raw in db.execute('select legacy_model,payload from stage643_owner_postroot_batch_model_split order by 1'):
+                    js=json.loads(raw);require(js['lane']==lane and not js['comparator_arrays_copied_to_children'],'batch split escaped current exact lane')
+                    if js['legacy_model_survives']:continue
+                    p0=json.loads(js['original_rank']['stage643_model_rank'][1])
+                    if not p0['recorded_competitors']:continue
+                    displaced.append(dict(legacy_model=legacy,exact_scope_lookup=js['exact_scope_routing'],
+                        proof=js['packet_sha256'],underlying_provenance=p0['recorded_competitors'],
+                        rank_mirrors_preserved_in_sqlite=True,identity_routing_held=True,not_an_admission=True))
             outfiles.append(write_jsonl(out/f'{lane}-model-split-unassigned-comparators.jsonl.gz',displaced))
     r=dict(lane=lane,database_sha256=digest(index),original_raw_queue_sha256=digest(queue),
            national_model_states={k:dict(v) for k,v in sorted(lane_stats.items())},outputs=outfiles,
