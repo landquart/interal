@@ -1,0 +1,34 @@
+name: Stage643 V157 alternate locked source census
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - '.github/workflows/stage643-v157-alternate-source-scan.yml'
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - edition: en
+            url: https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz
+          - edition: ru
+            url: https://kaikki.org/ruwiktionary/raw-wiktextract-data.jsonl.gz
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          curl --fail --location --retry 2 --connect-timeout 30 --max-time 700 --output source.gz '${{ matrix.url }}'
+          python 'associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v157/scan_alternate.py' '${{ matrix.edition }}' source.gz 'associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v157/alternate-targets.json' result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage643-v157-locked-alternate-${{ matrix.edition }}
+          path: result
+          retention-days: 7
