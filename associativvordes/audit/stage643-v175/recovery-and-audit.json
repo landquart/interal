@@ -1,0 +1,60 @@
+{
+  "version": 175,
+  "lane": "less",
+  "status": "partial_completion_audited",
+  "base_version": 173,
+  "base_sha256": "a59d2b75ed8b2600ccaca0cdb9d1ab667a893933037f7e4b73d0f3b73d5145d1",
+  "versions": [
+    {
+      "version": 174,
+      "new_proofs": 76,
+      "editorial_proofs": 60,
+      "graph_proofs": 16,
+      "remaining": 925,
+      "output_sha256": "ad6ca73dcd807d249fa81c6211802dfdd5861465a2951f29a2f6e348bd94b241",
+      "delta_sha256": "41d860ac5e460219d64525b3cd95bba25db82c674e5e2d375f09c1d768668901",
+      "plan_sha256": "d3961522909091ee604cee625d6566c5683c8e39e7f2aabbccfff6a9d464531a",
+      "original_tables_checked": 251,
+      "changed_rank_models": 7
+    },
+    {
+      "version": 175,
+      "new_proofs": 200,
+      "editorial_proofs": 189,
+      "graph_proofs": 11,
+      "remaining": 725,
+      "output_sha256": "5e94424481cd9c96c6395127a1d4406ec9b4c5cda74f515a2ca676cc381b2dc6",
+      "delta_sha256": "85cfb5314876e11bee20f60f21fe44a7ef4b907dd6daafe3a9fcdcec75fc7565",
+      "plan_sha256": "ce8a5035f2abe7a323ce976ac689357083a61e3958ea7168c505862e64311e19",
+      "original_tables_checked": 256,
+      "changed_rank_models": 32
+    }
+  ],
+  "replay_zip_sha256": "f1cdeee4a56f7efd6a9e0d6e195c335a9aa06460bf2734323e8df21a4958907f",
+  "remaining_queue_sha256": "2bf0483f1b35de9eb9825aa5ad30ec234f95d0d6794d151926e1f015ed806b31",
+  "new_source_proofs": 276,
+  "cumulative_since_v163": 611,
+  "remaining": {
+    "en": 395,
+    "de_primary": 209,
+    "de_additional": 121,
+    "ru": 0,
+    "total": 725
+  },
+  "audit": {
+    "all_original_nonrank_tables_unchanged": true,
+    "independent_plan_equal": true,
+    "membership_changes": 0,
+    "frequency_observations_mutated": 0,
+    "model_binding_changes": 0,
+    "strict_recorded_certificates_added": 0,
+    "strict_recorded_certificates_revoked": 0
+  },
+  "limitations": [
+    "Only primary less lane rebuilt",
+    "Source editorial semantic comparison does not imply membership admission",
+    "No globally certified representatives",
+    "Receipt published; complete replay archive provided separately",
+    "Task incomplete"
+  ]
+}
