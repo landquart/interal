@@ -323,3 +323,20 @@ hash-named files from Interal_643_v12_german_lexical_loci_20261207.zip
 in national/v12-proof. Run attach_v12_documentary_evidence.py with --root,
 --out, --lane and audit_v12_documentary_only.py with the V11 and V12
 databases. The two independent builds reproduce both exact hashes.
+
+## V13: shared-source English derivation evidence
+
+The locked native snapshot supplies 30 main and nine conditional exact
+comparison links (29 main and nine conditional heads). Each independently
+replayed row joins the explicit lexical formation template, dictionary
+sense, admitted base membership, and exact rank row and ordinal. The work
+did not merge other readings of a homograph or change any frequency
+observation, binding, admission or ranking. Original spelling-only
+evidence and protected holds remain in place.
+
+Reproduce with integrate_national_competitor_evidence.py against the two
+V12 snapshots, original queues, reviewed-en-v13-normalized.jsonl,
+the two pinned owner exclusion files, and sealed EN cache
+c01bad09b1abb91fcaf065cef9355fdc0d3187fa9471cbac8e23cf55a289d0ac.
+Use --apply NEW_DB --append and audit_v13_evidence_only.py to compare.
+Both receipts match exact independent SQLite replays.
