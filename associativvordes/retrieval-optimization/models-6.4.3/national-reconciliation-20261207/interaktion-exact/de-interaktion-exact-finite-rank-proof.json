@@ -1,0 +1,218 @@
+{
+  "F_before": [
+    0.0,
+    30.757981176986345
+  ],
+  "F_proposed": [
+    4.004110169485863,
+    30.757981176986345
+  ],
+  "all_actual_mapped_interaktion_rows": [
+    {
+      "count": 153,
+      "line": 27996,
+      "normalized_lemma": "interaktion",
+      "raw_sha256": "d659e480b431a3fcf24ee4cb3297ec7af30b8003b238dd1bfc7b9d81580e68c9",
+      "word": "interaktion"
+    },
+    {
+      "count": 56,
+      "line": 53466,
+      "normalized_lemma": "interaktionen",
+      "raw_sha256": "2f47e3ca96a16da790751ac8ff9365c994b9aca02d6c4c589ea5610f1b0a4ff9",
+      "word": "interaktionen"
+    }
+  ],
+  "approved_exact_row": [
+    "22655",
+    "interaktion",
+    "0.984878"
+  ],
+  "approved_source_forms_no_addition": {
+    "interaktion": [
+      [
+        "22655",
+        "interaktion",
+        "0.984878"
+      ]
+    ],
+    "interaktionen": [
+      [
+        "42869",
+        "interaktionen",
+        "0.360478"
+      ]
+    ]
+  },
+  "archive": {
+    "et11:membership:1579": {
+      "file": "database/memberships.jsonl",
+      "line": 1351,
+      "raw_sha256": "b00f933bdb7200dc23af39723f911d9efbd3cbc2e5ca6eaa0f595bbef17ef046",
+      "row": {
+        "correspondence_id": "et11:correspondence:1579",
+        "evidence_ids": [
+          "et11:evidence:0d15e9f4a614da0d897e178cbfcd9eddb7344cac145e21c82597cf8e120c3c1a",
+          "et11:evidence:189625e418a880cb05ed70c062b1f060371b5836ef8be93cd0abf27dbd03014d",
+          "et11:evidence:061459846a99c330ab31a6ee07bd32ce56fadc0fbffd9190be3271705e9ecd1a",
+          "et11:evidence:67645a6cb3368ab65d20456cc698a0823881cd2859fffdfff32588727decc599"
+        ],
+        "family_id": "et11:family:ag",
+        "family_label_id": "et11:family:ag",
+        "id": "et11:membership:1579",
+        "lexeme_id": "et11:lexeme:1579",
+        "locator": {
+          "file": "registry_ipm_updated.tsv",
+          "row": 1351,
+          "source_id": "src:docx",
+          "source_record_id": "1579"
+        },
+        "model_id": "et11:model:c6c82b633596e2109306c4e92cf6f6d382241aa673d3981be6372109990c4445",
+        "role": "representative",
+        "scientific_label": null,
+        "sense_id": "et11:sense:1579",
+        "source_status": "confirmed",
+        "status": "working_included"
+      }
+    },
+    "et11:membership:373": {
+      "file": "database/memberships.jsonl",
+      "line": 330,
+      "raw_sha256": "271df07ab14ca6cc6e8d75e939b3ea4e3b4bdc14386902650d07ab351505efcc",
+      "row": {
+        "correspondence_id": "et11:correspondence:373",
+        "evidence_ids": [
+          "et11:evidence:6020fafa0305d6112688b0cf7f9d577033f445bcd5dd3ed3e4148db57a16c6df",
+          "et11:evidence:6f7bb8e57cb6134b505ee54535c59b838f56e1825bd05aa78298250b0cb91141",
+          "et11:evidence:4827bb31872715cbc7f9ac9171fd5df8bf26dbadf718f4a65afa8422e50faccb",
+          "et11:evidence:c84047d6503a178d5a18056e2402492e1e3226086c3f1b32639f1703bbb295c4"
+        ],
+        "family_id": "et11:family:inter",
+        "family_label_id": "et11:family:inter",
+        "id": "et11:membership:373",
+        "lexeme_id": "et11:lexeme:373",
+        "locator": {
+          "file": "registry_ipm_updated.tsv",
+          "row": 330,
+          "source_id": "src:docx",
+          "source_record_id": "373"
+        },
+        "model_id": "et11:model:a25a5fde8030bf1609e97c878536fa4324d45f19ea6af17c687c3ab40ff37d83",
+        "role": "member",
+        "scientific_label": null,
+        "sense_id": "et11:sense:373",
+        "source_status": "confirmed",
+        "status": "working_included"
+      }
+    },
+    "et11:sense:1579": {
+      "file": "database/senses.jsonl",
+      "line": 1351,
+      "raw_sha256": "a862ffb3dc8e19438025b8b19f7c75fbd66da6d97ca7964c89346df3216bd626",
+      "row": {
+        "gloss": "wechselseitiges aufeinander Einwirken von Akteuren oder Systemen",
+        "id": "et11:sense:1579",
+        "lexeme_id": "et11:lexeme:1579",
+        "locator": {
+          "file": "registry_ipm_updated.tsv",
+          "row": 1351,
+          "source_id": "src:docx",
+          "source_record_id": "1579"
+        },
+        "status": "source_asserted_not_validated"
+      }
+    },
+    "et11:sense:373": {
+      "file": "database/senses.jsonl",
+      "line": 330,
+      "raw_sha256": "293b7213f14c797bf2cdd90e17fab36b829b0d8ec6ed88b1fab4ccabb9a328ae",
+      "row": {
+        "gloss": "wechselseitiges aufeinander Einwirken von Akteuren oder Systemen",
+        "id": "et11:sense:373",
+        "lexeme_id": "et11:lexeme:373",
+        "locator": {
+          "file": "registry_ipm_updated.tsv",
+          "row": 330,
+          "source_id": "src:docx",
+          "source_record_id": "373"
+        },
+        "status": "source_asserted_not_validated"
+      }
+    }
+  },
+  "changes": 0,
+  "deWaC_forensics": "Raw title-case source count 16864 not exact approved aggregate 14.726390, no deWaC binding or missing-data cutoff asserted.",
+  "duplicate_scope_note": "Exclusively target archived INTER 373 in this replay. AG 1579 has identical frozen exact gloss in its independent archive/model slot: do not infer alternate noun/homonym or add the frequency samples across roles, do not merge/change either membership. No rank change claimed in AG.",
+  "evidence_scope": "unambiguous exact German noun lexical token count; no independent sense allocation or lexical point certified, preserve all spellings/senses and approved source observations",
+  "exact_expected_effect": "recorded comparator retained but strictly below verified floor; 1 new strict recorded-pool representative per lane for this single model, no global certification",
+  "lexeme": "et11:lexeme:373",
+  "lexical_authority": [
+    "https://www.duden.de/rechtschreibung/Interaktion"
+  ],
+  "model": "stage643:model:inter:de:compound:inter-actio",
+  "original_frozen_exact": {
+    "edition_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+    "gloss": "wechselseitiges aufeinander Einwirken von Akteuren oder Systemen",
+    "language": "de",
+    "line": 76173,
+    "pos": "noun",
+    "raw_sha256": "cc11479c6039a484f1d40ec7d7260860c0043e9468a3eac8e26cbfc98ffc1a23",
+    "word": "Interaktion"
+  },
+  "prepared_denominator": 155349177,
+  "proved_lower_ipm": 0.984877,
+  "rank_guards": {
+    "cond": {
+      "distinct_known_exact_duplicate_lexeme_sha256": "1db3fcee0882755a4326b442daf48117892c74452492a264ee7722e1b02c59a9",
+      "distinct_known_exact_duplicate_scope_sha256": "3b9d0af1002dd54570c94043341c052e66fd749c4cc6e755a40dac4dcf782d2d",
+      "lexeme_sha256": "243bc3af76b7d30670d1f3e548b2b69a665fce5b9a3c0f4a9a1cf919e80cc2a9",
+      "membership_sha256": "67ed0f19ca1662e39a569a2ace0f3401cfe2ceb7ce91748f217632d4fb12bb3e",
+      "mirrors": {
+        "stage643_model_rank": {
+          "pool_sha256": "06a9cd437088954576bd6042819aa72f8c7c7c72daf07ab7568d60189a6c2c5d",
+          "rank_sha256": "878a6700c8053f0ed6c88b6259279c98357f8174e5e2e7d88606b08f2194358e"
+        },
+        "stage643_working_rank": {
+          "pool_sha256": "06a9cd437088954576bd6042819aa72f8c7c7c72daf07ab7568d60189a6c2c5d",
+          "rank_sha256": "4f6ec84c1c89885f7d73f743f2b822aa3a3c15d92da79e06830e2f6d34cb048c"
+        }
+      }
+    },
+    "less": {
+      "distinct_known_exact_duplicate_lexeme_sha256": "1db3fcee0882755a4326b442daf48117892c74452492a264ee7722e1b02c59a9",
+      "distinct_known_exact_duplicate_scope_sha256": "3b9d0af1002dd54570c94043341c052e66fd749c4cc6e755a40dac4dcf782d2d",
+      "lexeme_sha256": "243bc3af76b7d30670d1f3e548b2b69a665fce5b9a3c0f4a9a1cf919e80cc2a9",
+      "membership_sha256": "67ed0f19ca1662e39a569a2ace0f3401cfe2ceb7ce91748f217632d4fb12bb3e",
+      "mirrors": {
+        "stage643_model_rank": {
+          "pool_sha256": "06a9cd437088954576bd6042819aa72f8c7c7c72daf07ab7568d60189a6c2c5d",
+          "rank_sha256": "878a6700c8053f0ed6c88b6259279c98357f8174e5e2e7d88606b08f2194358e"
+        },
+        "stage643_working_rank": {
+          "pool_sha256": "06a9cd437088954576bd6042819aa72f8c7c7c72daf07ab7568d60189a6c2c5d",
+          "rank_sha256": "4f6ec84c1c89885f7d73f743f2b822aa3a3c15d92da79e06830e2f6d34cb048c"
+        }
+      }
+    }
+  },
+  "raw_exact_singular_count": 153,
+  "raw_singular_ipm": "0.9848780853213017021647948608",
+  "raw_source": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/de/de_full.txt",
+  "schema": "stage643-v121-de-interaktion-exact-subtitle-lexical-floor/1",
+  "scope": "et11:membership:373",
+  "sense": "et11:sense:373",
+  "sole_outside": {
+    "F_upper": 2.6883722719287735,
+    "kept_in_index_and_inventory": true,
+    "ref": "Interaktionismus\tnoun"
+  },
+  "source": "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+  "source_pins": {
+    "approved_sha256": "9a316d6dbba603f5765ff05f088a553aad4a15bd68a9fb70191290ff6e3278d2",
+    "lookup_german_sha256": "0c0f5dac443205e90e0a38538b012b04333d88f8982cb82785caa8d1d0637884",
+    "lookup_wheel_sha256": "466f21f087e4144bc93800679437ec5a17be7d0888734b1ba880b3ecb0978bc6",
+    "raw_sha256": "a5fc13f4efaaf70fd9226d11295fd3cd4c2264852ee1fad22c0abaf64acec8dc"
+  },
+  "version": "121",
+  "word": "Interaktion"
+}

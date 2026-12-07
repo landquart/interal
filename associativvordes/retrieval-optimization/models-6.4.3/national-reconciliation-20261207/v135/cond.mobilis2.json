@@ -1,0 +1,51 @@
+{
+  "audit": {
+    "all_changed_rows_by_table": {
+      "binding": 1,
+      "ipm_lexeme": 1,
+      "ipm_lexeme_source": 3,
+      "stage643_current_recorded_pool": 2,
+      "stage643_frequency_replay": 1,
+      "stage643_membership_ipm": 3,
+      "stage643_model_rank": 1,
+      "stage643_working_rank": 1
+    },
+    "documented_only_representative": "et11:lexeme:815",
+    "exhaustive_base_rows_checked": 482248,
+    "external_unchanged": "мебель",
+    "global_certified": false,
+    "represented_model": "stage643:model:mov:ru:latin-pivot:mobilis"
+  },
+  "idempotent": true,
+  "input_sha256": "11f1110be8b81fd258333e92ed1988f8ad7df8c93673e69b460716f440340538",
+  "lane": "cond",
+  "output_sha256": "466f6d8730edcb21678cae8d6871310e10d4dffcad9947b88a22ac4ea0d105b6",
+  "rank_formula_reused": true,
+  "replay": {
+    "F": [
+      82.45823068538445,
+      85.96649271047245
+    ],
+    "IPM": {
+      "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": [
+        27.493648,
+        50.953149
+      ],
+      "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": [
+        205.677531,
+        205.677531
+      ],
+      "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": [
+        228.776133,
+        228.776133
+      ]
+    },
+    "already_applied": false,
+    "applied_rank_mirrors": 2,
+    "archive_membership_protection_changes": 0,
+    "global_certifications": 0,
+    "new_documented_representative": "et11:lexeme:815",
+    "new_strict_recorded_representatives": 1,
+    "unchanged_external": "мебель"
+  }
+}

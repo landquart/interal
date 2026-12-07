@@ -1,0 +1,656 @@
+{
+  "F": [
+    0,
+    85.96649271047245
+  ],
+  "F_proposed": [
+    82.45823068538445,
+    85.96649271047245
+  ],
+  "admitted_incumbent_upper": 65.67649720220649,
+  "archived_scope": {
+    "database/lexemes.jsonl": {
+      "line": 727,
+      "raw_sha256": "55541b180ad26f71641a1c84b57c58c89de160a19b74647e582f9a84ee0f33ae",
+      "row": {
+        "canonical_id": null,
+        "id": "et11:lexeme:815",
+        "identity_status": "provisional_source_record",
+        "language": "ru",
+        "lemma_candidate": "автомобиль",
+        "lemma_id": null,
+        "locator": {
+          "file": "registry_ipm_updated.tsv",
+          "row": 727,
+          "source_id": "src:docx",
+          "source_record_id": "815"
+        },
+        "lookup_forms": [
+          "автомобиль"
+        ],
+        "original_spelling": "автомобиль",
+        "pos": "noun",
+        "source_record_id": "815"
+      }
+    },
+    "database/lexemes.jsonl#excluded-2078": {
+      "line": 9244,
+      "raw_sha256": "02a50b9e2c51ab37bc1c8cf70f7fb773c34cc6830e83ba9e7e8e3e289e9df2e3",
+      "row": {
+        "canonical_id": null,
+        "id": "et11:lexeme:2078",
+        "identity_status": "provisional_source_record",
+        "language": "ru",
+        "lemma_candidate": "автомобиль",
+        "lemma_id": null,
+        "locator": {
+          "file": "removed_ipm_updated.tsv",
+          "row": 402,
+          "source_id": "src:docx",
+          "source_record_id": "2078"
+        },
+        "lookup_forms": [],
+        "original_spelling": "автомобиль",
+        "pos": "noun",
+        "source_record_id": "2078"
+      }
+    },
+    "database/memberships.jsonl": {
+      "line": 727,
+      "raw_sha256": "4d461d5b372de8bbce9b52d4de65bb3f527127bc218e039ce7575b84c0862586",
+      "row": {
+        "correspondence_id": "et11:correspondence:815",
+        "evidence_ids": [
+          "et11:evidence:027852f767a34ac38bd8ec17f531fc227941a8f558ba4e3e5b6bfc7934826764",
+          "et11:evidence:88d2793207f478a19c2fd8ae12219bd10a4fdb919b8ccd0e2a58321c7abb25ea",
+          "et11:evidence:f532ceb1a66dfd8b6a72c193097583753607dfc857df55ceca6a4d552a5da8f2"
+        ],
+        "family_id": "et11:family:mov",
+        "family_label_id": "et11:family:mov",
+        "id": "et11:membership:815",
+        "lexeme_id": "et11:lexeme:815",
+        "locator": {
+          "file": "registry_ipm_updated.tsv",
+          "row": 727,
+          "source_id": "src:docx",
+          "source_record_id": "815"
+        },
+        "model_id": "et11:model:cb64c23e31adba53beb0fb1d0c2046184675b06601e63b9af4e5cfc7772e3714",
+        "role": "representative",
+        "scientific_label": null,
+        "sense_id": "et11:sense:815",
+        "source_status": "confirmed",
+        "status": "working_included"
+      }
+    },
+    "database/memberships.jsonl#excluded-2078": {
+      "line": 9244,
+      "raw_sha256": "351cd27ab3e88545b11964a7ffa3c1e937bdc67496a4d6e7865b73b106d998a9",
+      "row": {
+        "correspondence_id": null,
+        "evidence_ids": [
+          "et11:evidence:165c53845c008ccbd5a9dafcaee6b7adaa5a82b0e662d90a11ff2171f60ca32c",
+          "et11:evidence:fec12d1b6cd9799d8e3bc63af0b9d8ab2866c08572e0832c8a3fba2e99faccbf",
+          "et11:evidence:a34b050b3713299b13d27a9675724ece1f484cef84705ff6069232dbca67595c",
+          "et11:evidence:7af4abadbc1b4723c54521a1b9950d91f5c58d239794797fe192900cc205c34f"
+        ],
+        "family_id": null,
+        "family_label_id": "et11:archive-family:auto",
+        "id": "et11:membership:2078",
+        "lexeme_id": "et11:lexeme:2078",
+        "locator": {
+          "file": "removed_ipm_updated.tsv",
+          "row": 402,
+          "source_id": "src:docx",
+          "source_record_id": "2078"
+        },
+        "model_id": null,
+        "role": null,
+        "scientific_label": null,
+        "sense_id": "et11:sense:2078",
+        "source_status": "confirmed",
+        "status": "excluded_from_working_register"
+      }
+    },
+    "database/senses.jsonl": {
+      "line": 727,
+      "raw_sha256": "1f22e26b4060d4877bcedbda872616a95de9c9b64e2cadf0457b907b6eb64aa6",
+      "row": {
+        "gloss": "автомобиль",
+        "id": "et11:sense:815",
+        "lexeme_id": "et11:lexeme:815",
+        "locator": {
+          "file": "registry_ipm_updated.tsv",
+          "row": 727,
+          "source_id": "src:docx",
+          "source_record_id": "815"
+        },
+        "status": "source_asserted_not_validated"
+      }
+    },
+    "database/senses.jsonl#excluded-2078": {
+      "line": 9244,
+      "raw_sha256": "24ecee3c46cc7580b447aae9d32884af8793554e38d3832bad68509a09c3046b",
+      "row": {
+        "gloss": "самоходное автономное безрельсовое колёсное транспортное средство с приводом от бензинового, дизельного или электрического двигателя; машина",
+        "id": "et11:sense:2078",
+        "lexeme_id": "et11:lexeme:2078",
+        "locator": {
+          "file": "removed_ipm_updated.tsv",
+          "row": 402,
+          "source_id": "src:docx",
+          "source_record_id": "2078"
+        },
+        "status": "source_asserted_not_validated"
+      }
+    }
+  },
+  "cross_family_archive_duplicate_2078_is_quarantined_not_live_and_forbidden_to_modify": true,
+  "historical_subtitle_proof_sha256": "c8655ef4f332a9029ff84858dbcca1e73681cc8ed1fd717620caba9c3f3cb2bb",
+  "insufficiency_of_partial_routes": {
+    "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": 19.564373970079604,
+    "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json+ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": 50.70190540037943,
+    "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json+ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": 51.32069925508461,
+    "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": 31.13753143029983,
+    "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json+ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": 62.893856715304835,
+    "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": 31.75632528500501
+  },
+  "language": "ru",
+  "lexeme": "et11:lexeme:815",
+  "model": "stage643:model:mov:ru:latin-pivot:mobilis",
+  "no_global_certification": true,
+  "no_new_membership": true,
+  "no_sense_IPM": true,
+  "original_frozen_lexical_authority": {
+    "POS": "noun",
+    "etymology": [
+      "От франц. automobile «самоходный»; образовано из др.-греч. αὐτός «сам, он», далее из неустановленной формы. + mobilis «подвижной, лёгкий; преходящий», далее из movēre «двигать», из праиндоевр. *meue- Франц. слово употребляется с 1860-х."
+    ],
+    "line": 3874,
+    "sha256": "21b2eda8b1bdd9800908089330427079230c8454d90aa5b25e9c65586b9d3b10",
+    "slots": [
+      {
+        "alt_of": null,
+        "form_of": null,
+        "gloss": [
+          "самоходное автономное безрельсовое колёсное транспортное средство с приводом от бензинового, дизельного или электрического двигателя; машина"
+        ],
+        "slot": 0,
+        "tags": null
+      }
+    ]
+  },
+  "owner_archive_role_scope": {
+    "et11:membership:2078": {
+      "payload_sha256": "6d10c1cb807446a4282cf8db81b71c76a30a8955f7d8bcdbfa77c314e35454cd",
+      "split": "archive_quarantine",
+      "status": "role_unresolved"
+    },
+    "et11:membership:815": {
+      "payload_sha256": "f6e5a666141e63ac2372d15c6e95fecdec1e580487aadb2d857f2009fa9d0463",
+      "split": "development",
+      "status": "derivative_working_only"
+    }
+  },
+  "rank_guards": {
+    "cond": {
+      "lexeme": "9b552ad586bfbe0c0c4988171e63ff4f6ac7172bc69afca2ab43b53c07adc3ad",
+      "membership": "f18d9b12e2bea560bf07e4e713398d406bf84cc04f1c3bc9474529cfbc3fab46",
+      "mirrors": {
+        "stage643_model_rank": {
+          "before_status": "documented_intervals_overlap",
+          "coverage_recheck": false,
+          "literal_recorded_competitors": [
+            [
+              "external",
+              "мебель\tnoun",
+              64.37077673380253,
+              64.37077673380253
+            ]
+          ],
+          "pool": "bd2bbed5e3684847f7ff31ae08f5c4cbd6c1770119f7acc868dac0804d29d5fc",
+          "rank": "17412116f29707159304ca95ea9686319acc1a590916f444791f14cebf7e3d80"
+        },
+        "stage643_working_rank": {
+          "before_status": "documented_intervals_overlap",
+          "coverage_recheck": false,
+          "literal_recorded_competitors": [
+            [
+              "external",
+              "мебель\tnoun",
+              64.37077673380253,
+              64.37077673380253
+            ]
+          ],
+          "pool": "bd2bbed5e3684847f7ff31ae08f5c4cbd6c1770119f7acc868dac0804d29d5fc",
+          "rank": "b41fbc2a0f91cbae617fef87a4a7fc76cb23a633bc83db92e268e83a2c031196"
+        }
+      },
+      "pinned_index_sha256": "740c3a44d5ec20d330b60dbe48b7a6b49eb2f017dd16c910e94cd8802ed7e08c",
+      "quarantined_historical_IPM_row_unchanged_sha256": "0a77906774c2cc694ca04a195733516aec40b601f89fb2839f130f90e81d9336"
+    },
+    "less": {
+      "lexeme": "9b552ad586bfbe0c0c4988171e63ff4f6ac7172bc69afca2ab43b53c07adc3ad",
+      "membership": "f18d9b12e2bea560bf07e4e713398d406bf84cc04f1c3bc9474529cfbc3fab46",
+      "mirrors": {
+        "stage643_model_rank": {
+          "before_status": "documented_intervals_overlap",
+          "coverage_recheck": false,
+          "literal_recorded_competitors": [
+            [
+              "external",
+              "мебель\tnoun",
+              64.37077673380253,
+              64.37077673380253
+            ]
+          ],
+          "pool": "bd2bbed5e3684847f7ff31ae08f5c4cbd6c1770119f7acc868dac0804d29d5fc",
+          "rank": "17412116f29707159304ca95ea9686319acc1a590916f444791f14cebf7e3d80"
+        },
+        "stage643_working_rank": {
+          "before_status": "documented_intervals_overlap",
+          "coverage_recheck": false,
+          "literal_recorded_competitors": [
+            [
+              "external",
+              "мебель\tnoun",
+              64.37077673380253,
+              64.37077673380253
+            ]
+          ],
+          "pool": "bd2bbed5e3684847f7ff31ae08f5c4cbd6c1770119f7acc868dac0804d29d5fc",
+          "rank": "b41fbc2a0f91cbae617fef87a4a7fc76cb23a633bc83db92e268e83a2c031196"
+        }
+      },
+      "pinned_index_sha256": "73f0f12e6d6af5de27dd38fb92a9dce36d7c82a0d9048ce3f54267bc7081e0bf",
+      "quarantined_historical_IPM_row_unchanged_sha256": "0a77906774c2cc694ca04a195733516aec40b601f89fb2839f130f90e81d9336"
+    }
+  },
+  "schema": "stage643-v121-ru-auto-mobilis-approved-three-source-lexical-frequency/1",
+  "scope": "et11:membership:815",
+  "sense": "et11:sense:815",
+  "source_evidence": [
+    {
+      "IPM": [
+        27.493648,
+        50.953149
+      ],
+      "approved_rank": 1652,
+      "approved_sha256": "2a63796590a682ec3effa86f8e56b811253fa1a907a4e01fa3796337ebd67733",
+      "before_IPM": [
+        0,
+        50.953149
+      ],
+      "denominator": 152944432,
+      "point": false,
+      "raw_full_same_lemma_rows": [
+        {
+          "count": 3588,
+          "deterministic_project_normal_form": "автомобиль",
+          "form": "автомобиль",
+          "historical_per_form_integer_micro_IPM": 23459501,
+          "line": 3384,
+          "parsed": [
+            [
+              "автомобиль",
+              "NOUN"
+            ]
+          ],
+          "raw_sha256": "659a78d4bb110336a56ca725681dad3314c80464232a02161a1640aa12fc736b"
+        },
+        {
+          "count": 1466,
+          "deterministic_project_normal_form": "автомобиль",
+          "form": "автомобиля",
+          "historical_per_form_integer_micro_IPM": 9585181,
+          "line": 7679,
+          "parsed": [
+            [
+              "автомобиль",
+              "NOUN"
+            ]
+          ],
+          "raw_sha256": "8e8156acdad8bc4ab5b43a7895c231f221dd4bf1c6ad2c71424577c89028f322"
+        },
+        {
+          "count": 771,
+          "deterministic_project_normal_form": "автомобиль",
+          "form": "автомобилей",
+          "historical_per_form_integer_micro_IPM": 5041047,
+          "line": 13366,
+          "parsed": [
+            [
+              "автомобиль",
+              "NOUN"
+            ]
+          ],
+          "raw_sha256": "f3cbc0dc3ae6b4695a019f2bb83cf963f6c1a68d4f1add38e569eee53b56eb3e"
+        },
+        {
+          "count": 663,
+          "deterministic_project_normal_form": "автомобиль",
+          "form": "автомобили",
+          "historical_per_form_integer_micro_IPM": 4334908,
+          "line": 15178,
+          "parsed": [
+            [
+              "автомобиль",
+              "NOUN"
+            ]
+          ],
+          "raw_sha256": "63f4c12fd80f66f3f03e97f776551036123ea805829328b6ffefeacb629b5875"
+        },
+        {
+          "count": 623,
+          "deterministic_project_normal_form": "автомобиль",
+          "form": "автомобиле",
+          "historical_per_form_integer_micro_IPM": 4073375,
+          "line": 15939,
+          "parsed": [
+            [
+              "автомобиль",
+              "NOUN"
+            ]
+          ],
+          "raw_sha256": "669af0b8d629dc8674f28841721f4d2e06d8cfa710f76d96c3f0a538cbdb1c42"
+        },
+        {
+          "count": 326,
+          "deterministic_project_normal_form": "автомобиль",
+          "form": "автомобилем",
+          "historical_per_form_integer_micro_IPM": 2131493,
+          "line": 26612,
+          "parsed": [
+            [
+              "автомобиль",
+              "NOUN"
+            ]
+          ],
+          "raw_sha256": "87c6c6617ec12ae69d3a462d0181c4b66f182ea80360ee7ef33822e4861ffeb3"
+        },
+        {
+          "count": 132,
+          "deterministic_project_normal_form": "автомобиль",
+          "form": "автомобилях",
+          "historical_per_form_integer_micro_IPM": 863059,
+          "line": 51574,
+          "parsed": [
+            [
+              "автомобиль",
+              "NOUN"
+            ]
+          ],
+          "raw_sha256": "50e1f611cf307c2acc279eafad63b14a4e4e4441041b0d6d38c5caa20a21218e"
+        },
+        {
+          "count": 104,
+          "deterministic_project_normal_form": "автомобиль",
+          "form": "автомобилями",
+          "historical_per_form_integer_micro_IPM": 679986,
+          "line": 60446,
+          "parsed": [
+            [
+              "автомобиль",
+              "NOUN"
+            ]
+          ],
+          "raw_sha256": "bd9f4669fcc559d242ca65bb728b88dae6d8cab4ee72903c508971092666f2c9"
+        },
+        {
+          "count": 83,
+          "deterministic_project_normal_form": "автомобиль",
+          "form": "автомобилю",
+          "historical_per_form_integer_micro_IPM": 542681,
+          "line": 70106,
+          "parsed": [
+            [
+              "автомобиль",
+              "NOUN"
+            ]
+          ],
+          "raw_sha256": "9085356acd6d1a48b425a9fafe798033eded1022481f8bc197ce12ce0da784a4"
+        },
+        {
+          "count": 37,
+          "deterministic_project_normal_form": "автомобиль",
+          "form": "автомобилям",
+          "historical_per_form_integer_micro_IPM": 241918,
+          "line": 117575,
+          "parsed": [
+            [
+              "автомобиль",
+              "NOUN"
+            ]
+          ],
+          "raw_sha256": "216a6c081aa03f48a6b0f06dcfb99956bb6c502a8d1e99c175e50312000dcdb8"
+        }
+      ],
+      "raw_rows": [
+        {
+          "count": 1466,
+          "deterministic_project_normal_form": "автомобиль",
+          "form": "автомобиля",
+          "historical_per_form_integer_micro_IPM": 9585181,
+          "line": 7679,
+          "parsed": [
+            [
+              "автомобиль",
+              "NOUN"
+            ]
+          ],
+          "raw_sha256": "8e8156acdad8bc4ab5b43a7895c231f221dd4bf1c6ad2c71424577c89028f322"
+        },
+        {
+          "count": 771,
+          "deterministic_project_normal_form": "автомобиль",
+          "form": "автомобилей",
+          "historical_per_form_integer_micro_IPM": 5041047,
+          "line": 13366,
+          "parsed": [
+            [
+              "автомобиль",
+              "NOUN"
+            ]
+          ],
+          "raw_sha256": "f3cbc0dc3ae6b4695a019f2bb83cf963f6c1a68d4f1add38e569eee53b56eb3e"
+        },
+        {
+          "count": 663,
+          "deterministic_project_normal_form": "автомобиль",
+          "form": "автомобили",
+          "historical_per_form_integer_micro_IPM": 4334908,
+          "line": 15178,
+          "parsed": [
+            [
+              "автомобиль",
+              "NOUN"
+            ]
+          ],
+          "raw_sha256": "63f4c12fd80f66f3f03e97f776551036123ea805829328b6ffefeacb629b5875"
+        },
+        {
+          "count": 623,
+          "deterministic_project_normal_form": "автомобиль",
+          "form": "автомобиле",
+          "historical_per_form_integer_micro_IPM": 4073375,
+          "line": 15939,
+          "parsed": [
+            [
+              "автомобиль",
+              "NOUN"
+            ]
+          ],
+          "raw_sha256": "669af0b8d629dc8674f28841721f4d2e06d8cfa710f76d96c3f0a538cbdb1c42"
+        },
+        {
+          "count": 326,
+          "deterministic_project_normal_form": "автомобиль",
+          "form": "автомобилем",
+          "historical_per_form_integer_micro_IPM": 2131493,
+          "line": 26612,
+          "parsed": [
+            [
+              "автомобиль",
+              "NOUN"
+            ]
+          ],
+          "raw_sha256": "87c6c6617ec12ae69d3a462d0181c4b66f182ea80360ee7ef33822e4861ffeb3"
+        },
+        {
+          "count": 132,
+          "deterministic_project_normal_form": "автомобиль",
+          "form": "автомобилях",
+          "historical_per_form_integer_micro_IPM": 863059,
+          "line": 51574,
+          "parsed": [
+            [
+              "автомобиль",
+              "NOUN"
+            ]
+          ],
+          "raw_sha256": "50e1f611cf307c2acc279eafad63b14a4e4e4441041b0d6d38c5caa20a21218e"
+        },
+        {
+          "count": 104,
+          "deterministic_project_normal_form": "автомобиль",
+          "form": "автомобилями",
+          "historical_per_form_integer_micro_IPM": 679986,
+          "line": 60446,
+          "parsed": [
+            [
+              "автомобиль",
+              "NOUN"
+            ]
+          ],
+          "raw_sha256": "bd9f4669fcc559d242ca65bb728b88dae6d8cab4ee72903c508971092666f2c9"
+        },
+        {
+          "count": 83,
+          "deterministic_project_normal_form": "автомобиль",
+          "form": "автомобилю",
+          "historical_per_form_integer_micro_IPM": 542681,
+          "line": 70106,
+          "parsed": [
+            [
+              "автомобиль",
+              "NOUN"
+            ]
+          ],
+          "raw_sha256": "9085356acd6d1a48b425a9fafe798033eded1022481f8bc197ce12ce0da784a4"
+        },
+        {
+          "count": 37,
+          "deterministic_project_normal_form": "автомобиль",
+          "form": "автомобилям",
+          "historical_per_form_integer_micro_IPM": 241918,
+          "line": 117575,
+          "parsed": [
+            [
+              "автомобиль",
+              "NOUN"
+            ]
+          ],
+          "raw_sha256": "216a6c081aa03f48a6b0f06dcfb99956bb6c502a8d1e99c175e50312000dcdb8"
+        }
+      ],
+      "raw_sha256": "32dfd94138aea2667ec455dcc8512029e39bd4b8ea70b09410d569b69d511a30",
+      "scope": "verified_exact_inflected_lexeme_lower_not_sense",
+      "sense_IPM_certified": false,
+      "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json",
+      "source_pos_scope": "strict known noun-only inflections, omit literal автомобиль bucket conservatively"
+    },
+    {
+      "IPM": [
+        205.677531,
+        205.677531
+      ],
+      "approved_rank": 579,
+      "approved_sha256": "c832651af893bba8ec251af4c18991c2da609850590d66bf8025d077b48911c2",
+      "before_IPM": [
+        0,
+        205.677531
+      ],
+      "denominator": 64241339,
+      "excluded_form_rows": [],
+      "original_asset": "https://ssharoff.github.io/frqc/ru/rnc-orig.out.lpos-clean2-biwt.tsv.xz",
+      "point": true,
+      "raw_full_same_case_and_folded_roster": [
+        [
+          684,
+          "автомобиль",
+          "s",
+          13213
+        ]
+      ],
+      "raw_rows": [
+        [
+          684,
+          "автомобиль",
+          "s",
+          13213
+        ]
+      ],
+      "raw_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827",
+      "scope": "verified_lexeme_not_sense",
+      "sense_IPM_certified": false,
+      "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+      "source_pos_scope": "single whole noun lemma aggregate with publisher original and installed head identity, never an individual sense"
+    },
+    {
+      "IPM": [
+        228.776133,
+        228.776133
+      ],
+      "approved_rank": 524,
+      "approved_sha256": "3ef3d1d8240c41dd970bc0bbbad4783cfcc29d3ac37ca223223d7418ce988369",
+      "before_IPM": [
+        0,
+        228.776133
+      ],
+      "denominator": 1464816263,
+      "excluded_form_rows": [
+        [
+          148926,
+          "автомобилей",
+          "n",
+          167
+        ]
+      ],
+      "original_asset": "https://ssharoff.github.io/frqc/ru/ruwac.out.gz.lpos-clean2-biwt.tsv.xz",
+      "point": true,
+      "raw_full_same_case_and_folded_roster": [
+        [
+          655,
+          "автомобиль",
+          "n",
+          335115
+        ]
+      ],
+      "raw_rows": [
+        [
+          655,
+          "автомобиль",
+          "n",
+          335115
+        ]
+      ],
+      "raw_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6",
+      "scope": "verified_lexeme_not_sense",
+      "sense_IPM_certified": false,
+      "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+      "source_pos_scope": "single whole noun lemma aggregate with publisher original and installed head identity, never an individual sense"
+    }
+  ],
+  "source_frozen_census_sha256": "0f4f5ce9c6b6ba907cec34b64d2ac58d4c4f020359492afa81540ba9064bc8e6",
+  "status_no_raise": {
+    "comparator_upper": 77.33234516085285,
+    "gap": 5.625562084286486,
+    "incumbent_F_upper": 71.70678307656637,
+    "incumbent_all_source_intervals_points": [
+      33.803128,
+      69.659196,
+      86.320041
+    ]
+  },
+  "word": "автомобиль"
+}
