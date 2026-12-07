@@ -115,3 +115,9 @@ Stage the V55 manifest and JSONL files under `national/v55-proof` and stage the 
 The V55 pair gains a scoped documentary table with 138 positions (79 supported roles, 59 held alternatives). English roles distinguish a formally attested process, an associated object or participant, historic form versus recent specialist usage, and different senses that happen to share a spelling. German exact original articles and source-corroborated present readings are recorded separately. No inferred shared F, stable lexical identity, family admission or rank direction. Both pairs reproduce byte for byte and all original-state/regression checks passed.
 
 For reproduction stage `national/v56-proof` and individual original evidence captures, use the already-published `apply_national_recovered_exact_cohorts.py`, exact previous V55 databases and paired V55 export, and reviewed manifest SHA-256 `cf49c634549d181355a8461850a291cbc37306ae1bb34338474897d670676730`. Scope is EN/DE/RU national work; no production or final acceptance.
+
+## V57: exact classical, form/flux, geographical and German roles
+
+The V56 pair gains 140 exact positions, 72 documentary and 68 retained alternatives. The classical evidence includes exact scoped Latin source ranges alongside independent archaeological, geographic, and published domain English uses. English lexical senses and German documentary roles remain tied to individual model/reference/lane; orthographic or historical proximity does not extend them. No rank, frequency, membership or baseline changed.
+
+Replay with `apply_national_recovered_exact_cohorts.py`, exact V56 inputs and handoffs, and V57 manifest SHA-256 `e651677d72787303ecefc1eeb16487a686d7d63f384af37abe4000a3ae9bc674`. Original evidence locators and their byte checksums are listed separately. Both projections reproduced and original-table and six-language guard checks passed. Not final acceptance.
