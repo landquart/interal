@@ -1,0 +1,53 @@
+{
+  "status": "blocked_exact_current_data_unavailable",
+  "base_commit": "f1bc475c1c812a054bbf6ac29ea5fd6a35634033",
+  "new_v163_records_closed": 0,
+  "unresolved_main": {
+    "en": 885,
+    "de_primary": 251,
+    "de_additional": 200,
+    "ru": 0,
+    "total": 1336
+  },
+  "lanes": {
+    "less": {
+      "v163_index_sha256": "7321e94b3fde4f70f58798777cc3f34ad309986a44558f676e31bfbbb7f5e448",
+      "v161_index_sha256": "6895dd7ad3808c5895cae4a5f6c954bcdabc13277501b52b113a5f93e4166630",
+      "v163_delta_sha256": "734a53437ab0c171f12a54990e66a712d5e69ec0f0c7b2768b79ca277a54c3ba",
+      "queue": {
+        "file": "less-v163-remaining.jsonl.gz",
+        "records": 1336,
+        "sha256": "d06c2bf861089f698119ae6af38e291589ad51b45c99e097afa0fb9255c7a14d"
+      }
+    },
+    "cond": {
+      "v163_index_sha256": "c6755fea1ede439b0e4890c8353ecd66a04d5c5f2f6777ca70e884908226b10c",
+      "v161_index_sha256": "fc3319d09b62683e093a14215ba3fb5cbf13f01e73a38461c06132d7a9fd9eeb",
+      "v163_delta_sha256": "a6a068faf1e7bcc0df9c5dccdec36d9053dd79afa485a0349fa04e85d0faaa49",
+      "queue": {
+        "file": "cond-v163-remaining.jsonl.gz",
+        "records": 1727,
+        "sha256": "79c954add51feb14836f23ce5167abbd1607c994febd2b2c99da98e6e2d24be3"
+      }
+    }
+  },
+  "preview_only": true,
+  "preview_archive_sha256": "9f81e1cc09fe93b8848511a44530e8ac99e271afa57f9432cc8c12b1c1db8b05",
+  "historical_preview": {
+    "less": {
+      "examined": 2948,
+      "proposals": 3
+    },
+    "cond": {
+      "examined": 3318,
+      "proposals": 3
+    },
+    "new_current_decisions": 0
+  },
+  "tests": {
+    "unit": 5,
+    "deterministic_main": true,
+    "wrong_base_rejected": true
+  },
+  "note": "Historical preview is not current queue closure. No membership, frequency, model or rank mutation."
+}
