@@ -49,7 +49,7 @@ def aliases(index):
     if k.startswith('root-form-review:'):
      w[m,r,k].add(k.removeprefix('root-form-review:'))
  return w,g
-def run(base,census,witness_receipt,out,dbs,coordinate_reuse):
+def run(base,census,witness_receipt,out,dbs,coordinate_reuse,semantic_reuse=None):
  inherited=json.loads(witness_receipt.read_bytes())
  typed={}
  for b in lines(census):
@@ -59,6 +59,12 @@ def run(base,census,witness_receipt,out,dbs,coordinate_reuse):
  for z in map(json.loads,lines(coordinate_reuse)):
   if z['do_not_repeat_same_review'] and z['no_rank_membership_frequency_or_identification_change']:
    joined[z['lane'],z['model'],z['reference']].append(z)
+ semantic_pinned=collections.defaultdict(list);semantic_pin=None
+ if semantic_reuse:
+  data=semantic_reuse.read_bytes();semantic_pin=sha(data)
+  for z in map(json.loads,data.splitlines()):
+   if z['status']=='exact_semantic_cross_reference_only_not_new':
+    semantic_pinned[z['lane'],z['model'],z['ref']].append(z)
  lanes={}; work=collections.defaultdict(list);exact_changed=0
  for lane in ('less','cond'):
   ali,glo=aliases(dbs[lane])
@@ -93,6 +99,12 @@ def run(base,census,witness_receipt,out,dbs,coordinate_reuse):
     sig=c['source_sha256'],c['raw_sha256'],c['physical_line'],c['slot'],c['source_sense']
     if sig in native and any((v['table'],v['payload_sha256'])in approved_links for v in c['previous_exact_provenance']):
      reviewed.add(native[sig]);previous_exact_coordinates.append(native[sig])
+   previous_semantic_coordinates=[]
+   for b0 in semantic_pinned[lane,m,r]:
+    s=b0['physical_source_reading'];z=s['slot'];h=b0['prior_exact_source_anchor']
+    sig=s['source_edition'],s['raw_sha256'],s['physical_line'],z['slot'],z.get('id')
+    if sig in native and (h['table'],h['source_proof_sha256']) in approved_links and native[sig] not in reviewed:
+     reviewed.add(native[sig]);previous_semantic_coordinates.append(native[sig])
    from_gloss=set(); all_exact=collections.defaultdict(list)
    for rk,s in old_proofs.items():
     text0=gloss_tuple(s['slot']['glosses'])
@@ -120,12 +132,12 @@ def run(base,census,witness_receipt,out,dbs,coordinate_reuse):
    if not q['comparator_can_affect_representative']:rank='already_outside_recorded_representative_priority'
    elif w and isinstance(u,(int,float)) and u<w['F'][0] and kind=='external':rank='math_witness_candidate_for_independent_priority_audit'
    else:rank='recorded_model_overlap_still_requires_work'
-   c=st[lang];c['available_current_exact_comparisons']+=1;c[gate]+=1;c[rank]+=1;c['exact_gloss_retrieval_candidate_preexisting_proof_slots']+=len(from_gloss);c['existing_independently_reused_physical_slots']+=len(previous_exact_coordinates)
+   c=st[lang];c['available_current_exact_comparisons']+=1;c[gate]+=1;c[rank]+=1;c['exact_gloss_retrieval_candidate_preexisting_proof_slots']+=len(from_gloss);c['existing_independently_reused_physical_slots']+=len(previous_exact_coordinates);c['independently_checked_earlier_semantic_cross_reference_slots']+=len(previous_semantic_coordinates)
    work[lang,m,kind,r].append(dict(lane=lane,exact_rank_ordinal=kk,exact_current_rank_export_line=i,exact_current_rank_export_line_sha256=sha(b),
        exact_current_model_pool_sha256=q['pool_sha256'],kind=kind,current_F_upper=u,representative_F_floor=floor,
        highest_confirmed_typed_lower=([w['lexeme'],w['F'][0]]if w else None),
        next_documentary_gate=gate,priority_candidate=rank,unlinked_physical_slots=unmatched,
-       proof_count=len(q['proof_links']),exact_prior_ledger_coordinates_reused=sorted(previous_exact_coordinates),gloss_matched_prior_review_locators_not_identity=sorted(from_gloss),may_automatically_remove_or_admit=False,continue_morphology_independently=True))
+       proof_count=len(q['proof_links']),exact_prior_ledger_coordinates_reused=sorted(previous_exact_coordinates),earlier_semantic_coordinate_cross_refs_reused=sorted(previous_semantic_coordinates),gloss_matched_prior_review_locators_not_identity=sorted(from_gloss),may_automatically_remove_or_admit=False,continue_morphology_independently=True))
   lanes[lane]=dict(input_exact_database_sha256=di,proof_aliases_pinned_by_exact_database=True,counts={k:dict(v)for k,v in sorted(st.items())},input_model_census_sha256=mp,input_active_frequency_sha256=fp,
                    input_exact_rank_export_sha256=pp,comparisons=n)
  result=[]
@@ -141,11 +153,12 @@ def run(base,census,witness_receipt,out,dbs,coordinate_reuse):
  out.mkdir(parents=True,exist_ok=True)
  (out/'model-scoped-exact-comparator-dependency-worklist.jsonl.gz').write_bytes(d)
  receipt=dict(version=1,rows=len(result),lanes=lanes,old_physical_lookup_coordinates_with_changed_rank_context=exact_changed,
-     original_lexical_census_sha256=sha(census.read_bytes()),previous_proof_coordinate_join_sha256=coord_hash,separate_rank_priority_witness_receipt_sha256=sha(witness_receipt.read_bytes()),
+     original_lexical_census_sha256=sha(census.read_bytes()),previous_proof_coordinate_join_sha256=coord_hash,semantic_reuse_receipt_sha256=semantic_pin,separate_rank_priority_witness_receipt_sha256=sha(witness_receipt.read_bytes()),
      nonranking_witness_latest_snapshot_requires_independent_review=True,never_treat_grouping_as_lexeme_or_project_acceptance=True,
      worklist_sha256=sha(d),no_rank_admission_or_frequency_changes=True)
  (out/'model-scoped-exact-comparator-dependency-receipt.json').write_text(canon(receipt)+'\n');print(canon(receipt))
 if __name__=='__main__':
  p=argparse.ArgumentParser()
  for k in ('export','census','witness-receipt','out','less','cond','coordinate-reuse'):p.add_argument('--'+k,type=Path,required=True)
- a=p.parse_args();run(a.export,a.census,a.witness_receipt,a.out,{'less':a.less,'cond':a.cond},a.coordinate_reuse)
+ p.add_argument('--semantic-reuse',type=Path)
+ a=p.parse_args();run(a.export,a.census,a.witness_receipt,a.out,{'less':a.less,'cond':a.cond},a.coordinate_reuse,a.semantic_reuse)

@@ -413,3 +413,9 @@ The new replayable V100 dependency schedule indexes 5,360 language/model/exact-r
 Both V101 exact builds are byte-identical per lane, with the old model rankings and all membership/frequency data unchanged. The V100 registry remains recoverable from the existing checkpoint.
 
 The applied current scheduling receipt independently rejoined 53 less and 58 cond German physical positions to their pre-existing proof records using matching model, exact reference, original edition and line/slot hashes, and the same current proof ledger checksum. These are legacy proof reuse, not new accepted readings or modifications. Relative to the older head-level queue, the bulk coordinate join avoids reviewing already documented positions again while preserving unresolved neighbor meanings.
+
+## V102: precise PED source roles and German stem-vowel distinction
+
+Three newly documented positions in each working projection: the exact longitudinal walking-lane term and the purchasing/logistics position in the English word expediter, separately from previously reviewed homonymous readings, and the German Bindevokal alternating lexical stem-vowel sense. The Bindevokal supplementary specialist sources are indexed original text captures (not original-HTML digests); the editorial root-word source has raw pinned bytes. The two already documented Bindevokal physical slots and the other VOC exact old links are linked for routing without counting another research result. Tested preview: the older 53 less/58 cond physical proof reuses remain; two additional same-sense source cross-references per lane prevent reprocessing of the older two Bindevokal readings.
+
+Both exact byte-identical replays, an independent all-table audit and six-language guard passed. No rank, F, eligibility, or global coverage changed.
