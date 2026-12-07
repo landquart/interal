@@ -284,3 +284,22 @@ national/v10-proof. The pack's SHA-256 is
 It also preserves the original FEW scans. The other three signposted
 dictionary loci are cited in the reviewed packet; no unpinned corpus
 frequency data are imported. Both independent rebuilds are byte-identical.
+
+## V11: exact English model exclusions without cancelling holds
+
+Seven archived senses rule out 14 exact comparisons per projection across
+the two rank tables. Keep the anatomical *tendon* hold, do not transfer the
+French exclusion for *transvestite*, and do not clear *sensory* from the
+*sensus* alternative. *Nonexistent* supplies evidence against the recorded
+*exsistentia* and *co-* comparisons while the original protected
+counterfactual and its provenance remain unchanged. No new strict
+representative emerged. The independently audited original membership,
+frequency and other ranking data are unchanged.
+
+Run prune_national_v11_wrong_model_links.py with V10's SQLite files in
+national/live-v10/{less,cond}.sqlite and official source HTML in
+national/v11-proof. The private evidence pack
+Interal_643_v11_english_dictionary_sources_20261207.zip has SHA-256
+962231d084cc3456b3a1b4dcd756ccfddc3cd373a43fbb341ddaf139c5ec58c4.
+The archived V10 rank payloads pin the exact recorded row, and both
+rebuilds were byte-identical.
