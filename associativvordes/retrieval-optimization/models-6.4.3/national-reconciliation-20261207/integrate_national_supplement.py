@@ -4,6 +4,7 @@ import argparse, collections, gzip, hashlib, json, os, re, shutil, sqlite3, temp
 from pathlib import Path
 from integrate_national_competitor_evidence import load, proof_rows, prove_source, STATUS
 from reconcile_national_formation import canon, digest, require
+from apply_exact_prior_exclusion import derive as prior_rank_exclusion, apply_in_transaction
 
 WRONG='wrong_model_for_exact_dictionary_reading'
 def source_check(dictionary,records,lang):
@@ -115,6 +116,9 @@ def main():
     p.add_argument('--few-pages',type=Path,required=True)
     p.add_argument('--expanded',action='store_true')
     p.add_argument('--en-dump',type=Path)
+    p.add_argument('--extra-en',type=Path,nargs='*',default=[])
+    p.add_argument('--tag',default=None)
+    p.add_argument('--apply-prior-exclusion',action='store_true')
     p.add_argument('--keep',type=Path,help='optional output directory for complete SQLite copies')
     p.add_argument('--replay',action='store_true',help='check hashes of existing primary outputs; sequential disposable copies')
     a=p.parse_args()
@@ -128,9 +132,10 @@ def main():
     if a.expanded:
         require(a.en_dump is not None,'--en-dump required for expanded')
         en_path=a.packet_dir/'reviewed-en-other.jsonl'
-        en_other=list(load(en_path))
+        used=[en_path,*a.extra_en]
+        en_other=[r for p in used for r in load(p)]
         h['en']=prove_source(a.en_dump,en_other)
-        roots.append(en_path)
+        roots.extend(used)
     exclusions={(q['family'],q['language'],q['word'].casefold()) for f in a.exclusions for q in load(f)}
     history_path=a.packet_dir/'few-fin-val-source-review.json'
     history=json.loads(history_path.read_text())
@@ -144,6 +149,7 @@ def main():
         q=a.root/'pos'/f'queue-{lane}'/'remaining-recorded-competitors.jsonl.gz'
         with sqlite3.connect(predecessor.resolve().as_uri()+'?mode=ro',uri=True) as db:
             raw=list(load(q))
+            rank_diff=prior_rank_exclusion(db) if a.apply_prior_exclusion else {}
             rows=proof(db,raw,packets,lane,exclusions)
             english=proof_rows(db,en_other,raw,lane,exclusions)
             require(not (rows.keys() & english.keys()),'secondary proof collisions')
@@ -162,7 +168,7 @@ def main():
                         'previous_preference':j['preferred'],'historical_models_preserved':j['models'],
                         'admission_or_binding_change':False,'decisive_for_all_alternatives':False}
             require(len(history_rows)==4,'missing exact reviewed historical scope')
-        receipt_path=a.packet_dir/f'{"expanded" if a.expanded else "supplement"}-{lane}.json'
+        receipt_path=a.packet_dir/f'{a.tag or ("expanded" if a.expanded else "supplement")}-{lane}.json'
         counts=collections.Counter((v['language'],v['status']) for v in rows.values())
         with tempfile.TemporaryDirectory(dir=a.root) as d:
             dst=Path(d)/'index.sqlite'
@@ -174,13 +180,18 @@ def main():
                 c.execute('create table stage643_national_history_evidence(id text primary key,payload text not null) without rowid')
                 c.executemany('insert into stage643_national_history_evidence values(?,?)',
                               [(k,canon(v)) for k,v in sorted(history_rows.items())])
+                if rank_diff: apply_in_transaction(c,rank_diff)
                 c.commit()
                 require(c.execute('pragma quick_check').fetchall()==[('ok',)],'invalid output')
             result={'source_sha256':h,'input_sha256':digest(predecessor),'output_sha256':digest(dst),
                     'packet_sha256':{p.name:digest(p) for p in [*roots,history_path]},'queue_sha256':digest(q),
                     'historical_reviewed_scopes':len(history_rows),
                     'links':{l:{s:v for (ll,s),v in sorted(counts.items()) if l==ll} for l in ['en','de','ru'] if any(ll==l for ll,_ in counts)},
-                    'memberships_changed':0,'ranks_changed':0,'frequencies_changed':0}
+                    'memberships_changed':0,'ranks_changed':len(rank_diff),'frequencies_changed':0}
+            if rank_diff:
+                result['exact_prior_exclusion_scope']='et11:membership:822'
+                result['new_recorded_representatives']={t:sum(not v['previous_status'].startswith('unique_') and v['pool']['strict_recorded_representative'] is not None
+                    for (tab,_),v in rank_diff.items() if tab==t) for t in ('stage643_model_rank','stage643_working_rank')}
             if a.replay:
                 require(json.loads(receipt_path.read_text())==result,'supplement replay drift '+lane)
             else:

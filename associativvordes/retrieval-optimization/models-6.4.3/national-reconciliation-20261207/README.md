@@ -32,7 +32,7 @@ increment.
   exact wrong-model links. These certify the cited readings only. They are
   neither authorized admissions nor proof that unresolved homonyms do not
   exist. The four exact FEW historical reviews are separate immutable notes.
-- All 58 original tables were independently compared record by record after
+- All original tables (51 main, 61 conditional) were independently compared after
   reconciliation, including the partition and all 56,650 source pairs.
   Source observations retain the pinned 23 lists / 8,250,110 rows.
   No corpus scans for IPM were repeated, and no new membership required
@@ -68,3 +68,42 @@ competitors or selecting winners wholesale. Another required step is to
 distinguish exact admissible lexical identities from unresolved readings
 before transferring new cases to frequency/rank. Never use corpus absence
 from an incomplete source as a rejection.
+
+## Expanded exact-role replay
+
+The expanded evidence replay supports `--expanded --extra-en FILES --tag
+national-v2 --apply-prior-exclusion`. Its source verification checks the
+stored Wikt revision bytes, POS/sense identity, explicit constituent text
+and (for the new compound packets) the matching structured template.
+The native-DE links retain origin ordinals separately; neither a null
+historical reference nor a wordform is a licence to prune unrelated
+meanings.
+
+The old archive exclusion on EN **scent**, exact scope 822 only, had still
+been blocking recorded rankings in nine models. The replay removes that
+scope from candidates (main/working × both lanes) but keeps its
+memberships, evidence and source observations intact. The conditional
+lane gets two leaders, **sentiment** and **sensor**, within the recorded
+pool. The main lane gets no new leader. No global proof is claimed.
+**tendon** remains on hold: the exact language scope of the earlier
+negative decision is not proven. It must not be interpreted as a fresh
+rank exclusion. See the independent rank audits and separate receipts.
+
+To produce the expanded snapshot after step 3 above, use the same
+supplement command from step 4, with `--expanded --en-dump EN_DUMP
+--extra-en national/first-cycle/reviewed-en-compounds.jsonl
+national/first-cycle/reviewed-en-transparent.jsonl
+national/first-cycle/reviewed-en-relational.jsonl --tag national-v2
+--apply-prior-exclusion`. Keep both output lanes independently. The
+first-cycle observation and earlier exact replay remain reproducible
+without these flags.
+
+Use `frequency_handoff_exact_scope.py` with the five EN proof files.
+Its output deliberately retains separate exact source-reading and
+spelling IPM records. Across 517 EN main and 349 conditional scoped
+observations there was no exact approved lexical frequency identity
+that could establish a positive lower bound. No frequencies were
+filled with estimates or counted as zero. The unresolved major groups
+are external candidate lexical identities and ambiguity between readings
+or grammatical roles; natural-language source evidence is necessary
+before the next admissibility and frequency transfer.

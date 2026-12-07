@@ -16,17 +16,27 @@ def load(p):
         yield from map(json.loads,f)
 
 def aligned_source(entry,r):
-    expected_form={'adv':('-ly',),'noun':('-ness','-er','-ity','-ism','-ist')}
-    needs=expected_form.get(r['pos'])
-    if not needs or entry.get('lang_code')!='en' or entry.get('word')!=r['word'] or entry.get('pos')!=r['pos']:
+    expected_form={'adv':('-ly',),'adj':('-ist',),'noun':('-ness','-er','-ity','-ism','-ist')}
+    if entry.get('lang_code')!='en' or entry.get('word')!=r['word'] or entry.get('pos')!=r['pos']:
         return False
     if len(entry.get('senses',[]))!=1: return False
     s=entry['senses'][0]
     if s.get('id')!=r['dictionary_sense'] or s.get('glosses')!=r['dictionary_glosses'] or s.get('form_of') or s.get('alt_of'):
         return False
     et=(entry.get('etymology_text') or '').rsplit('\n',1)[-1]
-    return (et==r['national_edge'] and
-            any(re.fullmatch(r'(?:[Ff]rom )?'+re.escape(r['base']['word'])+r' \+ '+re.escape(need)+r'\.?',et) is not None for need in needs))
+    if et!=r['national_edge']: return False
+    base=r['base']['word']
+    local=r.get('published_template_local_analysis')
+    if local is not None:
+        if len(local)!=2 or local.count(base)!=1 or not all(local): return False
+        if not re.fullmatch(r'(?:[Ff]rom )?'+re.escape(local[0])+r' \+ '+re.escape(local[1])+r'\.?',et): return False
+        for t in entry.get('etymology_templates',[]):
+            a=t.get('args',{})
+            if t.get('name') in {'compound','affix','af','suffix','suf','prefix','pre','ety'} and a.get('1')=='en' and list(local) in [[a.get('2'),a.get('3')],[a.get('3'),a.get('4')]]:
+                return True
+        return False
+    return any(re.fullmatch(r'(?:[Ff]rom )?'+re.escape(base)+r' \+ '+re.escape(need)+r'\.?',et) is not None
+               for need in expected_form.get(r['pos'],()))
 
 def prove_source(dictionary,records):
     h=digest(dictionary)
