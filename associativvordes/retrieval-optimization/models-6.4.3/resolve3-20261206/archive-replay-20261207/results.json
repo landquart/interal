@@ -1,0 +1,71 @@
+{
+  "base_commit": "74ef9a96300647cccf68bc0d317ff9f159b78d83",
+  "archive": {
+    "name": "Interal_643_archive_replay_20261207.zip",
+    "bytes": 118695569,
+    "sha256": "b85df52a2f0b2ce6d570f07056696e3660b1bca96348fea1f526bbbdd4e226ae",
+    "manifest_sha256": "a4e13c96401796fe4d104d841c568fb782ada90e7cae39c267b24bae63ee5fc2",
+    "entries": 99
+  },
+  "source_count": 23,
+  "models": 3715,
+  "lexemes": 14440,
+  "pairs_per_lane": 56650,
+  "rank_records_per_lane": 7431,
+  "less": {
+    "unique": 2647,
+    "strict_recorded": 1771,
+    "overlap": 1067,
+    "empty": 1,
+    "lexical_points": 12170,
+    "added_points": 2249,
+    "applied_proofs": 2315,
+    "held_lexeme_conflicts": 8,
+    "unresolved_recorded_pool": 1944,
+    "frozen_tables": 34,
+    "result_sha256": "c5c248460ac57e3800c083f721891b44325757fab201208836f99666de50c8e7",
+    "ambiguity": {
+      "distinct_maxima": 1034,
+      "repeated_spelling": 33,
+      "sha256": "f312863360bbdc90444070059dd51e3342405223f90d14d4c6a5e0f76c6a168c"
+    },
+    "exports": {
+      "IPM": "7bc339adef97112dca443f75da59ea9329e5c9424bd907da43070008f1a136c3",
+      "F": "88fce23e6cbc919f832948cad106af51255cd9763e602f00415ea5f952567eae",
+      "remaining": "1f16bee6d8af9e44b1c4bc10840268d2635293f9c4e3876aeeeaafaec7fa08eb"
+    }
+  },
+  "cond": {
+    "unique": 2781,
+    "strict_recorded": 1964,
+    "overlap": 933,
+    "empty": 1,
+    "lexical_points": 11959,
+    "added_points": 2038,
+    "applied_proofs": 2248,
+    "held_lexeme_conflicts": 8,
+    "unresolved_recorded_pool": 1751,
+    "frozen_tables": 42,
+    "result_sha256": "280689aaece1758ecff248c6aa3e4801487665aeef1aa0d9f7072511ccedec76",
+    "ambiguity": {
+      "distinct_maxima": 904,
+      "repeated_spelling": 29,
+      "sha256": "dab398bd7d2b263500836f5723de31dbdb2e8389131a35446849b19ab9bebdc4"
+    },
+    "exports": {
+      "IPM": "d6b3e91ab62cd79480e152e7671b45317dbed0299583b5c2e4595e0c2aa0a2",
+      "F": "3dcdce95dead791f0108abf72af28d809854eed6177e988b000d6ab008eaa4d5",
+      "remaining": "618a2857abbb448bfa2dcad15e004ba275e55e7845a454b1e35377447489d172"
+    }
+  },
+  "local_tests": {
+    "passed": 35,
+    "total": 35
+  },
+  "repeated_applications": 5,
+  "identical_output_hashes": 35,
+  "membership_changes": 0,
+  "production_changed": false,
+  "global_certified": 0,
+  "stage_completed": false
+}
