@@ -254,7 +254,7 @@ def go(root,prev,out,lane,config,expected_pin):
       y,t=bases[z['line']];u=t['senses'][z['slot']]
       require((t['word'],t['pos'],u.get('id'),u.get('glosses'),y['raw_sha256'])==
               (z['word'],z['pos'],z['id'],z['glosses'],z['raw_sha256']),'exact change frozen parent sense drift')
-     if z:=q.get('printed_witness'):
+     for z in [*q.get('printed_base_inventory',[]),*([q['printed_witness']] if q.get('printed_witness') else [])]:
       require(pW[z['record_sha256']]==(z['member'],z['member_sha256'],z['start_line'],z['end_line']),
              'chosen printed lexical branch no longer exact')
      status=cl

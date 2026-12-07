@@ -195,3 +195,11 @@ Two previously validated source readings of манёвренный were missing 
 For мебель the precise frozen furniture noun and published Vasmer / Saxon Academy lineage support a historical link to Latin mōbilis via meuble, not identity with the physically movable adjective. Form correspondence, admission and exact comparative selection remain open. No raw candidate frequency was filled or re-estimated.
 
 Replay `apply_v68_exact_ru_source_handoff.py` from the exact V67 pair and the original pinned Russian gzip. The all-table audit proves one new lineage note in the main projection and three notes in conditional (same lineage plus two transferred exact source readings). Both full replays reproduced, and six-language and targeted checks passed.
+
+## V69: documented family source roles and old anonymous origin packets
+
+The V68 pair gains 160 exact lane/model/reading positions: 62 documentary roles and 98 alternate or held positions. The English distinctions include source-specific root-relative events, among them cursive manuscript or type, original claims and recapture, creative vs creature, geometric tangency and acoustic vs electric use. German exact models verify seven written form or historic paths with previously edited source provenance. The two independent replays matched; original-table, six-language and targeted checks passed.
+
+Two separate applied, nonmutating diagnostics distinguish the older problem from current typed research. Exact legacy pool origins resolve to a single literal for 52 anonymous positions per projection (26 EN, 23 DE, 3 RU); other groups may have several viable origins. Existing physical-source recovery gives first-location context for 276 of 446 bare English spelling targets and 103 of 114 German targets. These counts do not assign a part of speech, establish lexical identity, or make a valid exclusion.
+
+Reproduce the exact annotation cycle with `apply_national_recovered_exact_cohorts.py`, V68 inputs, and V69 manifest SHA-256 `3f3a69cea74b78f6f4758a6630f9395465bdd71dfe0a3d4830321ac6a77d5cdb`. No frequencies, ranks, protected memberships, underlying production or completeness assumptions were changed.
