@@ -1,0 +1,305 @@
+{
+  "archived_distinct_heads": [
+    "et11:lexeme:8875",
+    "et11:lexeme:8877"
+  ],
+  "archived_exact_head_found": false,
+  "changes": {
+    "db": 0,
+    "frequency": 0,
+    "membership": 0,
+    "rank": 0
+  },
+  "edition_guards": {
+    "EN-ed": {
+      "edition_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+      "gloss": [
+        "pensioner, retiree"
+      ],
+      "id": "en-пенсионер-ru-noun-eGWIzrz1",
+      "line": 12424,
+      "raw_line_sha256": "7fefcc17129660e46f44525e79952fe78ce13def0a669780850962a1d682aca5"
+    },
+    "RU-native": {
+      "edition_sha256": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+      "etymology": null,
+      "line": 201012,
+      "pos": "noun",
+      "raw_sha256": "34d8c6b1ccff2ce25983998350819f239860b1cd89d8df7e67cdb4149be619f5",
+      "senses": [
+        {
+          "gloss": [
+            "человек, получающий пенсию"
+          ],
+          "slot": 0
+        },
+        {
+          "gloss": [
+            "перен., разг. пожилой человек"
+          ],
+          "slot": 1
+        },
+        {
+          "gloss": [
+            "истор. выпускник Императорской академии художеств, получавший денежное пособие (пенсион) для дополнительного совершенствования мастерства"
+          ],
+          "slot": 2
+        }
+      ],
+      "word": "пенсионер"
+    }
+  },
+  "family": "et11:family:pend",
+  "family_method_caveat": "Only an exact existing model/first-event handoff: the Latin pendo→pensio relationship is documented and the existing model already handles this reflex. Membership, homonym extent, root admissibility policy and frequency are not inferred from etymology or previous noun identity.",
+  "latest_version": "v114",
+  "lexical_branch": "pendo/pendere (weigh out/pay) → Latin pensio, pensionis → French pension → French pensionnaire; documented Russian scope; direct French as recipient scholarly analysis, compatible secondary German Pensionär mediation not excluded by donor data",
+  "model": "stage643:model:pend:ru:latin-pivot:pensio",
+  "other_forensics": {
+    "Nordstet_1782": "Report only secondary reference to this witness; the original specific page was not verified and does not participate in proof."
+  },
+  "ranking": {
+    "cond": {
+      "all_spelling_U": 46.96677979769137,
+      "confirmed_L": 64.26205693060967,
+      "global_certified": false,
+      "pool": "8a1963ed9173966d2a8d66a7e9092c687b9078692941e01eeff3e5b62a30099c",
+      "priority_is_already_reduced": true,
+      "rank_rows": {
+        "exact-recorded-competition": {
+          "admissibility_not_inferred": true,
+          "comparator_can_affect_representative": false,
+          "confirmed_F_floor": 64.26205693060967,
+          "current_F_upper": 46.96677979769137,
+          "family": "et11:family:pend",
+          "kind": "external",
+          "lane": "cond",
+          "language": "ru",
+          "model": "stage643:model:pend:ru:latin-pivot:pensio",
+          "next_verified_scope": "obtain_first_formative_and_exact_reading_evidence_not_necessary_for_current_representative_but_retain_in_inventory",
+          "old_F_upper": 46.96677979769137,
+          "pool_sha256": "8a1963ed9173966d2a8d66a7e9092c687b9078692941e01eeff3e5b62a30099c",
+          "prior_occurrences": [],
+          "proof_links": [],
+          "rank_ordinal": 0,
+          "ref": "пенсионер\tnoun",
+          "unmerged_rank_identity": true
+        },
+        "exact-recorded-competition_file_sha256": "b6a07228942972db43977b7634fb0fd09e9802176f65355add433efed0bc241d",
+        "model-census": {
+          "archive_contexts": [],
+          "associative_strength_not_recalculated": true,
+          "coverage_complete": false,
+          "current_documented_F_intervals": {
+            "et11:lexeme:8875": [
+              64.26205693060967,
+              64.26205693060967
+            ],
+            "et11:lexeme:8877": [
+              51.37483461720902,
+              51.37483461720902
+            ]
+          },
+          "current_status": "unique_in_documented_and_current_recorded_pool",
+          "documented_candidates": [
+            {
+              "F": [
+                64.26205693060967,
+                64.26205693060967
+              ],
+              "lexeme": "et11:lexeme:8875",
+              "typed_frequency": true,
+              "word": "пенсия"
+            },
+            {
+              "F": [
+                51.37483461720902,
+                51.37483461720902
+              ],
+              "lexeme": "et11:lexeme:8877",
+              "typed_frequency": true,
+              "word": "пенсионный"
+            }
+          ],
+          "documented_possible": [
+            "et11:lexeme:8875"
+          ],
+          "documented_representative": "et11:lexeme:8875",
+          "family": "et11:family:pend",
+          "frequency_proofs_transferred_without_formative_admission": true,
+          "global_certified": false,
+          "lane": "cond",
+          "language": "ru",
+          "model": "stage643:model:pend:ru:latin-pivot:pensio",
+          "records_still_open": 0,
+          "strict_recorded_pool_representative": "et11:lexeme:8875"
+        },
+        "model-census_file_sha256": "0500367cdb25abf90768bdc205107bd9e5f6b286de8c3a14a7fdefe30c02829e"
+      },
+      "strict_gap": 17.2952771329183
+    },
+    "less": {
+      "all_spelling_U": 46.96677979769137,
+      "confirmed_L": 64.26205693060967,
+      "global_certified": false,
+      "pool": "8a1963ed9173966d2a8d66a7e9092c687b9078692941e01eeff3e5b62a30099c",
+      "priority_is_already_reduced": true,
+      "rank_rows": {
+        "exact-recorded-competition": {
+          "admissibility_not_inferred": true,
+          "comparator_can_affect_representative": false,
+          "confirmed_F_floor": 64.26205693060967,
+          "current_F_upper": 46.96677979769137,
+          "family": "et11:family:pend",
+          "kind": "external",
+          "lane": "less",
+          "language": "ru",
+          "model": "stage643:model:pend:ru:latin-pivot:pensio",
+          "next_verified_scope": "obtain_first_formative_and_exact_reading_evidence_not_necessary_for_current_representative_but_retain_in_inventory",
+          "old_F_upper": 46.96677979769137,
+          "pool_sha256": "8a1963ed9173966d2a8d66a7e9092c687b9078692941e01eeff3e5b62a30099c",
+          "prior_occurrences": [],
+          "proof_links": [],
+          "rank_ordinal": 0,
+          "ref": "пенсионер\tnoun",
+          "unmerged_rank_identity": true
+        },
+        "exact-recorded-competition_file_sha256": "1781f3b3f549cde36b9d1ba24ad453f2cd8b65883339b42be49528810cf4285a",
+        "model-census": {
+          "archive_contexts": [],
+          "associative_strength_not_recalculated": true,
+          "coverage_complete": false,
+          "current_documented_F_intervals": {
+            "et11:lexeme:8875": [
+              64.26205693060967,
+              64.26205693060967
+            ],
+            "et11:lexeme:8877": [
+              51.37483461720902,
+              51.37483461720902
+            ]
+          },
+          "current_status": "unique_in_documented_and_current_recorded_pool",
+          "documented_candidates": [
+            {
+              "F": [
+                64.26205693060967,
+                64.26205693060967
+              ],
+              "lexeme": "et11:lexeme:8875",
+              "typed_frequency": true,
+              "word": "пенсия"
+            },
+            {
+              "F": [
+                51.37483461720902,
+                51.37483461720902
+              ],
+              "lexeme": "et11:lexeme:8877",
+              "typed_frequency": true,
+              "word": "пенсионный"
+            }
+          ],
+          "documented_possible": [
+            "et11:lexeme:8875"
+          ],
+          "documented_representative": "et11:lexeme:8875",
+          "family": "et11:family:pend",
+          "frequency_proofs_transferred_without_formative_admission": true,
+          "global_certified": false,
+          "lane": "less",
+          "language": "ru",
+          "model": "stage643:model:pend:ru:latin-pivot:pensio",
+          "records_still_open": 0,
+          "strict_recorded_pool_representative": "et11:lexeme:8875"
+        },
+        "model-census_file_sha256": "f1d9c287084f5ef549eb4fd3177650383180fba4536aac32a199c775eaea1860"
+      },
+      "strict_gap": 17.2952771329183
+    }
+  },
+  "reading_results": [
+    {
+      "decision": "documented_same_first_event_for_exact_dictionary_reading",
+      "keys": [
+        "en:12424:0",
+        "ru:201012:0"
+      ],
+      "sources": [
+        "shaposhnikov",
+        "mas",
+        "acad_n",
+        "acad_base",
+        "latin",
+        "de"
+      ]
+    },
+    {
+      "decision": "documented_same_first_event_for_exact_dictionary_reading_separate_historical_Academy_subscope",
+      "keys": [
+        "ru:201012:2"
+      ],
+      "sources": [
+        "mas",
+        "acad_n",
+        "acad_base",
+        "latin",
+        "art"
+      ]
+    },
+    {
+      "decision": "keep_held_no_independently_verified_colloquial_non_pension_scope",
+      "keys": [
+        "ru:201012:1"
+      ],
+      "sources": [
+        "age"
+      ]
+    }
+  ],
+  "reference": "пенсионер\tnoun",
+  "related_policy": "No new companion in the exact recorded PENSIO pool; пенсия and пенсионный already exact admitted, no repeats. The distinct пансионер was neither a current comparator nor an approved cohort addition and is not projected.",
+  "schema": "stage643-ru-independent-exact-pend-pensio-receipt/1",
+  "sources": {
+    "acad_base": {
+      "name": "Académie française, PENSION (9e ed.)",
+      "url": "https://www.dictionnaire-academie.fr/article/A9P1379",
+      "value": "Explicit French borrowing from Latin pensio, in turn derived from pendere «peser, peser le métal pour payer»."
+    },
+    "acad_n": {
+      "name": "Académie française, PENSIONNAIRE (9e ed.)",
+      "url": "https://www.dictionnaire-academie.fr/article/A9P1380",
+      "value": "14th-c. pension recipient; explicitly a derivative of pension. No. 1 specifically attests institutional grants/Academy awards; No. 2 payer/internal pupil is separate and not transplanted."
+    },
+    "age": {
+      "name": "В. Н. Денисенко и др., «Семантическая динамика лексемы пенсионер в русской лингвокультуре»",
+      "url": "https://journals.rudn.ru/russian-language-studies/article/view/39387",
+      "value": "Age-related association alone does not establish a sense that can denote any older person without pension, and no independent lexical scope for the exact informal native slot was locked."
+    },
+    "art": {
+      "name": "В. М. Гаршин, Художники, гл. XI «Дедов»",
+      "url": "https://ilibrary.ru/text/4449/p.11/index.html",
+      "value": "Original text attests the distinct Academy grant holder improving craft abroad. Not a retiree. Historical art meaning separately supported by Russian recipient and French donor dictionary scope."
+    },
+    "de": {
+      "name": "Duden, Pensionär",
+      "url": "https://www.duden.de/rechtschreibung/Pensionaer",
+      "value": "German Pensionär, person retired on pension, is explicitly traced to French pensionnaire, so potential recipient mediation cannot change the prior first formative. Does not itself prove the Russian German relay."
+    },
+    "latin": {
+      "name": "Lewis & Short, pensio",
+      "url": "https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Alat.ls.perseus-eng2-n34536/",
+      "value": "Classical Latin pensio directly from transitive pendo «weigh out/pay»; includes payment as an ancient attested sense."
+    },
+    "mas": {
+      "name": "А. П. Евгеньева (ред.) МАС, пенсионер",
+      "url": "https://lexicography.online/explanatory/mas/%D0%BF/%D0%BF%D0%B5%D0%BD%D1%81%D0%B8%D0%BE%D0%BD%D0%B5%D1%80",
+      "value": "Defines the ordinary person receiving a pension, separately historic subsidized Academy artist, and names French pensionnaire."
+    },
+    "shaposhnikov": {
+      "asset_sha256": "36ff2a2479d713c2709cc8807df92b10c79d7bc41e22851216646c1438c59d96",
+      "name": "А. К. Шапошников, Этимологический словарь современного русского языка, т. II, печ. с.117–118",
+      "url": "https://slovorod.ru/etym-shaposhnikov/_pdf/russ-etym-shaposhnikov-2.pdf#page=118",
+      "value": "Russian пенсионе́р exact pension recipient traced to French pensionnaire, French derived from pension and the noun ultimately from Latin pensio. His French gloss cites adjacent boarding meanings, not evidence to conflate them with the Russian recipient."
+    }
+  }
+}

@@ -1,0 +1,810 @@
+{
+  "approved_bnc_raw_sha256": "5d6e12ca8cb5c298cc2c9fcb20348a3b626b65c3e7f20f5b45d2fb74a40de28e",
+  "approved_lists": {
+    "bnc-clean2.lemmatized_spacy_ipm6.json": {
+      "retained_raw_approved_rows": [
+        [
+          "17624",
+          "pretender",
+          1.597142
+        ],
+        [
+          "38950",
+          "bipedal",
+          0.313165
+        ]
+      ],
+      "sha256": "2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f"
+    },
+    "hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "retained_raw_approved_rows": [
+        [
+          "15635",
+          "pretender",
+          1.097706
+        ],
+        [
+          "42342",
+          "bipedal",
+          0.164562
+        ]
+      ],
+      "sha256": "e196731638caafd1dc26c1cdfc14b7042204ba7b9bbf075a99c9b1c05679b89d"
+    },
+    "hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "retained_raw_approved_rows": [
+        [
+          "15897",
+          "pretender",
+          1.066768
+        ],
+        [
+          "43145",
+          "bipedal",
+          0.157772
+        ]
+      ],
+      "sha256": "f2457a009c364a82bc6e43b30d591e5fd99f43ef8a763ed7fdba5a9eab7abc50"
+    },
+    "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+      "retained_raw_approved_rows": [
+        [
+          "27376",
+          "pretender",
+          0.875255
+        ],
+        [
+          "65739",
+          "non-vocational",
+          0.185985
+        ],
+        [
+          "75147",
+          "pretenders",
+          0.147097
+        ],
+        [
+          "76840",
+          "bipedal",
+          0.140897
+        ]
+      ],
+      "sha256": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b"
+    }
+  },
+  "new_strict_bounds": 0,
+  "no_index_rank_or_membership_edits": true,
+  "no_not_observed_as_zero": true,
+  "raw_bnc_normalization_denominator": 95796123,
+  "schema": "stage643-v114-three-original-en-corpus-scope-holds/1",
+  "targets": {
+    "bipedal": {
+      "approved_BNC_raw_rows": [
+        [
+          70332,
+          "bipedal",
+          "30",
+          "12",
+          "3",
+          "12"
+        ]
+      ],
+      "blocker": "BNC already has literal 30/0.313165. Target needs at most 7 tokens with other categories fixed; full alternate XML contains 29 plainly adjective occurrences among 30 literal tokens with one noun and one plural noun separate, not evidence that >22 approved rows are unrelated. Exact approved POS exclusion not established; no guard.",
+      "forms": [
+        "bipedal",
+        "bipedals"
+      ],
+      "lanes": {
+        "cond": {
+          "baseline": [
+            {
+              "admissibility_not_inferred": true,
+              "comparator_can_affect_representative": true,
+              "confirmed_F_floor": 2.1044262469239543,
+              "current_F_upper": 3.233864175005275,
+              "family": "et11:family:ped",
+              "kind": "external",
+              "lane": "cond",
+              "language": "en",
+              "model": "stage643:model:ped:en:prefix:two:bi",
+              "next_verified_scope": "source_proof_available_check_exact_admitted_reading_and_scope",
+              "old_F_upper": 3.233864175005275,
+              "pool_sha256": "94347f90c5a7475241ad44d8cf0702fddc788458736f00b964e31ceca8814d24",
+              "prior_occurrences": [
+                {
+                  "F_upper": 3.233864175005275,
+                  "family": "et11:family:ped",
+                  "kind": "external",
+                  "language": "en",
+                  "model": "stage643:model:ped:en:prefix:two:bi",
+                  "possible_origins": [
+                    {
+                      "has_ledger": true,
+                      "word": "bipedal"
+                    }
+                  ],
+                  "reference": "bipedal\tadj",
+                  "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+                }
+              ],
+              "proof_links": [
+                {
+                  "classification": "verified_exact_historical_donor_for_single_documentary_reading",
+                  "reading_key": "en-bipedal-en-adj-D-0pGBWP",
+                  "scope_only": true,
+                  "source_proof_sha256": "0102a985221aa064c3188f4ad2b45c75ffbb5aa7bed5d9c0230ba86447172bfd",
+                  "table": "stage643_v30_english_primary_exact_historical_word_roles"
+                },
+                {
+                  "classification": "verified_exact_historical_donor_for_single_documentary_reading",
+                  "reading_key": "en-bipedal-en-adj-ak6HYWD6",
+                  "scope_only": true,
+                  "source_proof_sha256": "341b7cfe9a477a023d6430668be4a180240a2d34f51cb7b14a14f464484c05bb",
+                  "table": "stage643_v30_english_primary_exact_historical_word_roles"
+                },
+                {
+                  "classification": "exact_base_continuation",
+                  "reading_key": "en-bipedal-en-adj-D-0pGBWP",
+                  "scope_only": true,
+                  "source_proof_sha256": "69c36d9bdb39def33d64f570a303e4a76ef44e139f7a4e8c036585222d7e700c",
+                  "table": "stage643_v35_exact_donor_and_technical_native_readings"
+                }
+              ],
+              "rank_ordinal": 0,
+              "ref": "bipedal\tadj",
+              "unmerged_rank_identity": true
+            }
+          ],
+          "pinned_competition_report_sha256": "b6a07228942972db43977b7634fb0fd09e9802176f65355add433efed0bc241d",
+          "pinned_threshold_report_sha256": "11839196fc4200ae90af1fad9d22741ed57c769ad7190825cf6ea086fb0359d1",
+          "proof_threshold": [
+            {
+              "additional_membership_or_coverage_review_may_be_required": true,
+              "best_lower_bound_lexemes": [
+                "et11:lexeme:258"
+              ],
+              "current_F_upper": 3.233864175005275,
+              "family": "et11:family:ped",
+              "kind": "external",
+              "language": "en",
+              "model": "stage643:model:ped:en:prefix:two:bi",
+              "reference": "bipedal\tadj",
+              "strict_F_target": 2.1044262469239543,
+              "sufficient_category_routes": [
+                {
+                  "category": "normative",
+                  "other_category_F_upper_contribution": 1.642631243920025,
+                  "proof_scope": "sufficient_with_other_category_upper_bounds_fixed_no_equality",
+                  "source_intervals": {
+                    "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                      0,
+                      0.313165
+                    ]
+                  },
+                  "sources_requiring_evidence": [
+                    "en/bnc-clean2.lemmatized_spacy_ipm6.json"
+                  ],
+                  "strict_max_integral_count_at_BNC_approved_denominator": 7,
+                  "strict_sum_IPM_below": 0.08227515472134415,
+                  "strict_sum_variable_IPM_below": 0.08227515472134415
+                }
+              ],
+              "word": "bipedal"
+            }
+          ]
+        },
+        "less": {
+          "baseline": [
+            {
+              "admissibility_not_inferred": true,
+              "comparator_can_affect_representative": true,
+              "confirmed_F_floor": 2.1044262469239543,
+              "current_F_upper": 3.233864175005275,
+              "family": "et11:family:ped",
+              "kind": "external",
+              "lane": "less",
+              "language": "en",
+              "model": "stage643:model:ped:en:prefix:two:bi",
+              "next_verified_scope": "source_proof_available_check_exact_admitted_reading_and_scope",
+              "old_F_upper": 3.233864175005275,
+              "pool_sha256": "94347f90c5a7475241ad44d8cf0702fddc788458736f00b964e31ceca8814d24",
+              "prior_occurrences": [
+                {
+                  "F_upper": 3.233864175005275,
+                  "family": "et11:family:ped",
+                  "kind": "external",
+                  "language": "en",
+                  "model": "stage643:model:ped:en:prefix:two:bi",
+                  "possible_origins": [
+                    {
+                      "has_ledger": true,
+                      "word": "bipedal"
+                    }
+                  ],
+                  "reference": "bipedal\tadj",
+                  "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+                }
+              ],
+              "proof_links": [
+                {
+                  "classification": "verified_exact_historical_donor_for_single_documentary_reading",
+                  "reading_key": "en-bipedal-en-adj-D-0pGBWP",
+                  "scope_only": true,
+                  "source_proof_sha256": "0102a985221aa064c3188f4ad2b45c75ffbb5aa7bed5d9c0230ba86447172bfd",
+                  "table": "stage643_v30_english_primary_exact_historical_word_roles"
+                },
+                {
+                  "classification": "verified_exact_historical_donor_for_single_documentary_reading",
+                  "reading_key": "en-bipedal-en-adj-ak6HYWD6",
+                  "scope_only": true,
+                  "source_proof_sha256": "341b7cfe9a477a023d6430668be4a180240a2d34f51cb7b14a14f464484c05bb",
+                  "table": "stage643_v30_english_primary_exact_historical_word_roles"
+                },
+                {
+                  "classification": "exact_base_continuation",
+                  "reading_key": "en-bipedal-en-adj-D-0pGBWP",
+                  "scope_only": true,
+                  "source_proof_sha256": "dfa598c7d4fd21c14d2827036f2df4720793bfff8e3861032b671e691ffb396c",
+                  "table": "stage643_v35_exact_donor_and_technical_native_readings"
+                }
+              ],
+              "rank_ordinal": 0,
+              "ref": "bipedal\tadj",
+              "unmerged_rank_identity": true
+            }
+          ],
+          "pinned_competition_report_sha256": "1781f3b3f549cde36b9d1ba24ad453f2cd8b65883339b42be49528810cf4285a",
+          "pinned_threshold_report_sha256": "b7116fb800d17789f3bb5a5f1046b21a7fdff21bdc5ade535d03d2994a5bf91e",
+          "proof_threshold": [
+            {
+              "additional_membership_or_coverage_review_may_be_required": true,
+              "best_lower_bound_lexemes": [
+                "et11:lexeme:258"
+              ],
+              "current_F_upper": 3.233864175005275,
+              "family": "et11:family:ped",
+              "kind": "external",
+              "language": "en",
+              "model": "stage643:model:ped:en:prefix:two:bi",
+              "reference": "bipedal\tadj",
+              "strict_F_target": 2.1044262469239543,
+              "sufficient_category_routes": [
+                {
+                  "category": "normative",
+                  "other_category_F_upper_contribution": 1.642631243920025,
+                  "proof_scope": "sufficient_with_other_category_upper_bounds_fixed_no_equality",
+                  "source_intervals": {
+                    "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                      0,
+                      0.313165
+                    ]
+                  },
+                  "sources_requiring_evidence": [
+                    "en/bnc-clean2.lemmatized_spacy_ipm6.json"
+                  ],
+                  "strict_max_integral_count_at_BNC_approved_denominator": 7,
+                  "strict_sum_IPM_below": 0.08227515472134415,
+                  "strict_sum_variable_IPM_below": 0.08227515472134415
+                }
+              ],
+              "word": "bipedal"
+            }
+          ]
+        }
+      },
+      "model": "stage643:model:ped:en:prefix:two:bi",
+      "publisher_XML_tags": [
+        [
+          [
+            "bipedal",
+            "ADJ",
+            "bipedal"
+          ],
+          29
+        ],
+        [
+          [
+            "bipedal",
+            "SUBST",
+            "bipedal"
+          ],
+          1
+        ],
+        [
+          [
+            "bipedals",
+            "SUBST",
+            "bipedal"
+          ],
+          1
+        ]
+      ]
+    },
+    "nonvocational": {
+      "approved_BNC_raw_rows": [],
+      "blocker": "Hyphenated ukWaC aggregate 0.185985 is an observed spelling and above 0.151319 web-only threshold; cannot replace manually with conditional unhyphenated cap or merge aliases. Whole published BNC XML has 25 hyphenated ADJ tokens but none in preserved untyped BNC list for either spelling; no complete matching approved normalization cluster; exact finite BNC cap remains required.",
+      "forms": [
+        "nonvocational",
+        "non-vocational"
+      ],
+      "lanes": {
+        "cond": {
+          "baseline": [
+            {
+              "admissibility_not_inferred": true,
+              "comparator_can_affect_representative": true,
+              "confirmed_F_floor": 34.15633268781913,
+              "current_F_upper": 34.33792896025859,
+              "family": "et11:family:voc",
+              "kind": "external",
+              "lane": "cond",
+              "language": "en",
+              "model": "stage643:model:voc:en:latin-pivot:uocatio",
+              "next_verified_scope": "source_proof_available_check_exact_admitted_reading_and_scope",
+              "old_F_upper": 66.66666666666667,
+              "pool_sha256": "c4d59266a7899e801495b50bfa838da0e21099182634a9d4393d083c89558246",
+              "prior_occurrences": [
+                {
+                  "F_upper": 34.33792896025859,
+                  "family": "et11:family:voc",
+                  "kind": "external",
+                  "language": "en",
+                  "model": "stage643:model:voc:en:latin-pivot:uocatio",
+                  "possible_origins": [
+                    {
+                      "has_ledger": true,
+                      "word": "nonvocational"
+                    }
+                  ],
+                  "reference": "nonvocational\tadj",
+                  "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+                }
+              ],
+              "proof_links": [
+                {
+                  "classification": "same_first_event_routed_through_confirmed_native_base",
+                  "reading_key": "en-nonvocational-en-adj-TAy55RVx",
+                  "scope_only": true,
+                  "source_proof_sha256": "328f01516b78e434ed1de668de0b9815ed5b1709f66302a4725c7897fb44514c",
+                  "table": "stage643_v31_de_verified_historical_technical_readings"
+                }
+              ],
+              "rank_ordinal": 0,
+              "ref": "nonvocational\tadj",
+              "unmerged_rank_identity": true
+            }
+          ],
+          "pinned_competition_report_sha256": "b6a07228942972db43977b7634fb0fd09e9802176f65355add433efed0bc241d",
+          "pinned_threshold_report_sha256": "11839196fc4200ae90af1fad9d22741ed57c769ad7190825cf6ea086fb0359d1",
+          "proof_threshold": [
+            {
+              "additional_membership_or_coverage_review_may_be_required": true,
+              "best_lower_bound_lexemes": [
+                "et11:lexeme:12679"
+              ],
+              "current_F_upper": 34.33792896025859,
+              "family": "et11:family:voc",
+              "kind": "external",
+              "language": "en",
+              "model": "stage643:model:voc:en:latin-pivot:uocatio",
+              "reference": "nonvocational\tadj",
+              "strict_F_target": 34.15633268781913,
+              "sufficient_category_routes": [
+                {
+                  "category": "normative",
+                  "other_category_F_upper_contribution": 1.00459562692525,
+                  "proof_scope": "sufficient_with_other_category_upper_bounds_fixed_no_equality",
+                  "source_intervals": {
+                    "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                      0,
+                      null
+                    ]
+                  },
+                  "sources_requiring_evidence": [
+                    "en/bnc-clean2.lemmatized_spacy_ipm6.json"
+                  ],
+                  "strict_max_integral_count_at_BNC_approved_denominator": 27856,
+                  "strict_sum_IPM_below": 290.78538998231073,
+                  "strict_sum_variable_IPM_below": 290.78538998231073
+                },
+                {
+                  "category": "web",
+                  "other_category_F_upper_contribution": 33.333333333333336,
+                  "proof_scope": "sufficient_with_other_category_upper_bounds_fixed_no_equality",
+                  "source_intervals": {
+                    "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                      0,
+                      0.187678
+                    ]
+                  },
+                  "sources_requiring_evidence": [
+                    "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+                  ],
+                  "strict_sum_IPM_below": 0.15131923057611735,
+                  "strict_sum_variable_IPM_below": 0.15131923057611735
+                }
+              ],
+              "word": "nonvocational"
+            }
+          ]
+        },
+        "less": {
+          "baseline": [
+            {
+              "admissibility_not_inferred": true,
+              "comparator_can_affect_representative": true,
+              "confirmed_F_floor": 34.15633268781913,
+              "current_F_upper": 66.66666666666667,
+              "family": "et11:family:voc",
+              "kind": "external",
+              "lane": "less",
+              "language": "en",
+              "model": "stage643:model:voc:en:latin-pivot:uocatio",
+              "next_verified_scope": "source_proof_available_check_exact_admitted_reading_and_scope",
+              "old_F_upper": 66.66666666666667,
+              "pool_sha256": "16813ba308ec8ffa4f8ed125933ad8a2f10eb5acc52e59d12f55f16d03088d33",
+              "prior_occurrences": [
+                {
+                  "F_upper": 66.66666666666667,
+                  "family": "et11:family:voc",
+                  "kind": "external",
+                  "language": "en",
+                  "model": "stage643:model:voc:en:latin-pivot:uocatio",
+                  "possible_origins": [
+                    {
+                      "has_ledger": true,
+                      "word": "nonvocational"
+                    }
+                  ],
+                  "reference": "nonvocational\tadj",
+                  "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+                }
+              ],
+              "proof_links": [
+                {
+                  "classification": "same_first_event_routed_through_confirmed_native_base",
+                  "reading_key": "en-nonvocational-en-adj-TAy55RVx",
+                  "scope_only": true,
+                  "source_proof_sha256": "328f01516b78e434ed1de668de0b9815ed5b1709f66302a4725c7897fb44514c",
+                  "table": "stage643_v31_de_verified_historical_technical_readings"
+                }
+              ],
+              "rank_ordinal": 0,
+              "ref": "nonvocational\tadj",
+              "unmerged_rank_identity": true
+            }
+          ],
+          "pinned_competition_report_sha256": "1781f3b3f549cde36b9d1ba24ad453f2cd8b65883339b42be49528810cf4285a",
+          "pinned_threshold_report_sha256": "b7116fb800d17789f3bb5a5f1046b21a7fdff21bdc5ade535d03d2994a5bf91e",
+          "proof_threshold": [
+            {
+              "additional_membership_or_coverage_review_may_be_required": true,
+              "best_lower_bound_lexemes": [
+                "et11:lexeme:12679"
+              ],
+              "current_F_upper": 66.66666666666667,
+              "family": "et11:family:voc",
+              "kind": "external",
+              "language": "en",
+              "model": "stage643:model:voc:en:latin-pivot:uocatio",
+              "reference": "nonvocational\tadj",
+              "strict_F_target": 34.15633268781913,
+              "sufficient_category_routes": [
+                {
+                  "category": "normative",
+                  "other_category_F_upper_contribution": 33.333333333333336,
+                  "proof_scope": "sufficient_with_other_category_upper_bounds_fixed_no_equality",
+                  "source_intervals": {
+                    "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                      0,
+                      null
+                    ]
+                  },
+                  "sources_requiring_evidence": [
+                    "en/bnc-clean2.lemmatized_spacy_ipm6.json"
+                  ],
+                  "strict_max_integral_count_at_BNC_approved_denominator": 14,
+                  "strict_sum_IPM_below": 0.15131923057611735,
+                  "strict_sum_variable_IPM_below": 0.15131923057611735
+                },
+                {
+                  "category": "web",
+                  "other_category_F_upper_contribution": 33.333333333333336,
+                  "proof_scope": "sufficient_with_other_category_upper_bounds_fixed_no_equality",
+                  "source_intervals": {
+                    "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                      0,
+                      null
+                    ]
+                  },
+                  "sources_requiring_evidence": [
+                    "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+                  ],
+                  "strict_sum_IPM_below": 0.15131923057611735,
+                  "strict_sum_variable_IPM_below": 0.15131923057611735
+                }
+              ],
+              "word": "nonvocational"
+            }
+          ]
+        }
+      },
+      "model": "stage643:model:voc:en:latin-pivot:uocatio",
+      "publisher_XML_tags": [
+        [
+          [
+            "non-vocational",
+            "ADJ",
+            "non-vocational"
+          ],
+          25
+        ]
+      ]
+    },
+    "pretender": {
+      "approved_BNC_raw_rows": [
+        [
+          29992,
+          "pretender",
+          "116",
+          "74",
+          "8",
+          "53"
+        ],
+        [
+          43433,
+          "pretenders",
+          "37",
+          "36",
+          "2",
+          "34"
+        ]
+      ],
+      "blocker": "BNC normalized 153 approx via literal 116+37, need at most 105. Full alternate XML has 152 matching noun hw=pretender tokens under the singular+plural spellings plus one plural hw=pretenders and one adjective hw=pretend; without exact whole approved corpus semantic attribution cannot subtract >48 counted occurrences. Two documented readings cannot label the ranked aggregate. Hermit and ukWaC existing spellings exceed source-only thresholds and no original stratified upper proved.",
+      "forms": [
+        "pretender",
+        "pretenders"
+      ],
+      "lanes": {
+        "cond": {
+          "baseline": [
+            {
+              "admissibility_not_inferred": true,
+              "comparator_can_affect_representative": true,
+              "confirmed_F_floor": 12.279184253804125,
+              "current_F_upper": 13.530484775061817,
+              "family": "et11:family:tend",
+              "kind": "external",
+              "lane": "cond",
+              "language": "en",
+              "model": "stage643:model:tend:en:prefix:before:prae",
+              "next_verified_scope": "source_proof_available_check_exact_admitted_reading_and_scope",
+              "old_F_upper": 13.530484775061817,
+              "pool_sha256": "c72f0c127ba6ca8d158c3eed8765113dfeae295c475fb510dfcf81af1ba9d185",
+              "prior_occurrences": [
+                {
+                  "F_upper": 13.530484775061817,
+                  "family": "et11:family:tend",
+                  "kind": "external",
+                  "language": "en",
+                  "model": "stage643:model:tend:en:prefix:before:prae",
+                  "possible_origins": [
+                    {
+                      "has_ledger": true,
+                      "word": "pretender"
+                    }
+                  ],
+                  "reference": "pretender\tnoun",
+                  "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+                }
+              ],
+              "proof_links": [
+                {
+                  "classification": "documented_exact_legal_source_scope",
+                  "reading_key": "en-pretender-en-noun-AWbpGwLC",
+                  "scope_only": true,
+                  "source_proof_sha256": "2ea19af969ea2261091b4db7d120082dee9aec1217a5aaf06122932becdcd339",
+                  "table": "stage643_v46_exact_specialist_legal_and_german_source_roles"
+                },
+                {
+                  "classification": "documented_exact_legal_source_scope",
+                  "reading_key": "en-pretender-en-noun-moRNAMFS",
+                  "scope_only": true,
+                  "source_proof_sha256": "53a648052dcff2400b6f1582554dafa63b9471d41d23172d82c43af2d7d4310f",
+                  "table": "stage643_v46_exact_specialist_legal_and_german_source_roles"
+                }
+              ],
+              "rank_ordinal": 0,
+              "ref": "pretender\tnoun",
+              "unmerged_rank_identity": true
+            }
+          ],
+          "pinned_competition_report_sha256": "b6a07228942972db43977b7634fb0fd09e9802176f65355add433efed0bc241d",
+          "pinned_threshold_report_sha256": "11839196fc4200ae90af1fad9d22741ed57c769ad7190825cf6ea086fb0359d1",
+          "proof_threshold": [
+            {
+              "additional_membership_or_coverage_review_may_be_required": true,
+              "best_lower_bound_lexemes": [
+                "et11:lexeme:11853"
+              ],
+              "current_F_upper": 13.530484775061817,
+              "family": "et11:family:tend",
+              "kind": "external",
+              "language": "en",
+              "model": "stage643:model:tend:en:prefix:before:prae",
+              "reference": "pretender\tnoun",
+              "strict_F_target": 12.279184253804125,
+              "sufficient_category_routes": [
+                {
+                  "category": "normative",
+                  "other_category_F_upper_contribution": 7.956083923104222,
+                  "proof_scope": "sufficient_with_other_category_upper_bounds_fixed_no_equality",
+                  "source_intervals": {
+                    "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                      0,
+                      1.597142
+                    ]
+                  },
+                  "sources_requiring_evidence": [
+                    "en/bnc-clean2.lemmatized_spacy_ipm6.json"
+                  ],
+                  "strict_max_integral_count_at_BNC_approved_denominator": 105,
+                  "strict_sum_IPM_below": 1.0962966924575355,
+                  "strict_sum_variable_IPM_below": 1.0962966924575355
+                },
+                {
+                  "category": "subtitles",
+                  "other_category_F_upper_contribution": 9.246689284037261,
+                  "proof_scope": "sufficient_with_other_category_upper_bounds_fixed_no_equality",
+                  "source_intervals": {
+                    "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                      0,
+                      1.097706
+                    ],
+                    "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                      0,
+                      1.066768
+                    ]
+                  },
+                  "sources_requiring_evidence": [
+                    "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+                    "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json"
+                  ],
+                  "strict_sum_IPM_below": 1.3613768796721173,
+                  "strict_sum_variable_IPM_below": 1.3613768796721173
+                },
+                {
+                  "category": "web",
+                  "other_category_F_upper_contribution": 9.85819634298215,
+                  "proof_scope": "sufficient_with_other_category_upper_bounds_fixed_no_equality",
+                  "source_intervals": {
+                    "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                      0,
+                      0.875255
+                    ]
+                  },
+                  "sources_requiring_evidence": [
+                    "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+                  ],
+                  "strict_sum_IPM_below": 0.5136218404748198,
+                  "strict_sum_variable_IPM_below": 0.5136218404748198
+                }
+              ],
+              "word": "pretender"
+            }
+          ]
+        },
+        "less": {
+          "baseline": [
+            {
+              "admissibility_not_inferred": true,
+              "comparator_can_affect_representative": true,
+              "confirmed_F_floor": 0.0,
+              "current_F_upper": 13.530484775061817,
+              "family": "et11:family:tend",
+              "kind": "external",
+              "lane": "less",
+              "language": "en",
+              "model": "stage643:model:tend:en:prefix:before:prae",
+              "next_verified_scope": "source_proof_available_check_exact_admitted_reading_and_scope",
+              "old_F_upper": 13.530484775061817,
+              "pool_sha256": "74c01ce9198891187793475c4472eb01fdf8a2044208967b9ea100ed4e204805",
+              "prior_occurrences": [
+                {
+                  "F_upper": 13.530484775061817,
+                  "family": "et11:family:tend",
+                  "kind": "external",
+                  "language": "en",
+                  "model": "stage643:model:tend:en:prefix:before:prae",
+                  "possible_origins": [
+                    {
+                      "has_ledger": true,
+                      "word": "pretender"
+                    }
+                  ],
+                  "reference": "pretender\tnoun",
+                  "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+                }
+              ],
+              "proof_links": [
+                {
+                  "classification": "documented_exact_legal_source_scope",
+                  "reading_key": "en-pretender-en-noun-AWbpGwLC",
+                  "scope_only": true,
+                  "source_proof_sha256": "8fe03c5ba134972cad5a76d496fda5da156678caa4e2d593142232e99ffe3926",
+                  "table": "stage643_v46_exact_specialist_legal_and_german_source_roles"
+                },
+                {
+                  "classification": "documented_exact_legal_source_scope",
+                  "reading_key": "en-pretender-en-noun-moRNAMFS",
+                  "scope_only": true,
+                  "source_proof_sha256": "bb27946eb2761fda37e39c01822d00fad0955253d3effaee55aabae904d46cd2",
+                  "table": "stage643_v46_exact_specialist_legal_and_german_source_roles"
+                }
+              ],
+              "rank_ordinal": 0,
+              "ref": "pretender\tnoun",
+              "unmerged_rank_identity": true
+            }
+          ],
+          "pinned_competition_report_sha256": "1781f3b3f549cde36b9d1ba24ad453f2cd8b65883339b42be49528810cf4285a",
+          "pinned_threshold_report_sha256": "b7116fb800d17789f3bb5a5f1046b21a7fdff21bdc5ade535d03d2994a5bf91e",
+          "proof_threshold": [
+            {
+              "additional_membership_or_coverage_review_may_be_required": true,
+              "best_lower_bound_lexemes": [
+                "et11:lexeme:11853"
+              ],
+              "current_F_upper": 13.530484775061817,
+              "family": "et11:family:tend",
+              "kind": "external",
+              "language": "en",
+              "model": "stage643:model:tend:en:prefix:before:prae",
+              "reference": "pretender\tnoun",
+              "strict_F_target": 0.0,
+              "sufficient_category_routes": [],
+              "word": "pretender"
+            }
+          ]
+        }
+      },
+      "model": "stage643:model:tend:en:prefix:before:prae",
+      "publisher_XML_tags": [
+        [
+          [
+            "pretender",
+            "ADJ",
+            "pretend"
+          ],
+          1
+        ],
+        [
+          [
+            "pretender",
+            "SUBST",
+            "pretender"
+          ],
+          114
+        ],
+        [
+          [
+            "pretenders",
+            "SUBST",
+            "pretender"
+          ],
+          38
+        ],
+        [
+          [
+            "pretenders",
+            "SUBST",
+            "pretenders"
+          ],
+          1
+        ]
+      ]
+    }
+  },
+  "xml_counts_are_not_approved_transfer": true,
+  "xml_diagnostic_sha256": "a6a8fbbc1b39142f2a4792a8bede307757a096efa6a22692e2e5f6a46c38a07a"
+}

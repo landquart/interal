@@ -501,3 +501,9 @@ The independent historical impact sidecar checks only existing exact model IDs a
 Two actual diagnostic runs, not assumptions: 152 less / 141 cond model contexts have exactly one recorded competitor whose bound matters to the current incumbent; 172 retrieval-routing groups share some tasks across lanes, without promoting any global winner. German case-sensitive original source scans found 129 lookup candidates among 669 exact cache misses; 126 spelling requests overlap 256 live lane cases. Capitalization can recover a dictionary article and its actual original POS, not rename a historical competitor. Each current lower-case row, prior proof, frequency and rank is preserved.
 
 Both output databases replayed twice independently, retained all prior tables and passed six-language checks.
+
+## V116: exact SIGN/FAC, German native and Russian PENSIO documentary work
+
+9 less / 11 cond new exact documentary positions. Independent original scopes support the SIGN/FAC relative first-formative distinction and technical linguistic signifier, with ordinary or specialist alternatives held rather than merged. German MANIP partial exact native readings are kept as holds for active branch identity, not treated as original publisher raw evidence. The German sports compound has an independently exact uppercase typed row; the separate legacy lowercase comparison, source provenance and frequency remain unchanged. Russian PENSIO distinguishes a pension recipient and a historical Academy stipend recipient, holding the colloquial age-only reading. Independent original Russian head, frozen physical scope and printed etymology were verified.
+
+The original-recorded-pool numerically near EN and DE cases were actually rechecked against available approved source evidence. None met a strict, source- and identity-bound frequency upper; no new rank is certified. All prior tables and six language checks passed and both outputs were replayed twice.
