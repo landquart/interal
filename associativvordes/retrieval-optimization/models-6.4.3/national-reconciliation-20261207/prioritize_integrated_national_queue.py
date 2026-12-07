@@ -25,7 +25,7 @@ def priority(args):
             tables={n for n, in db.execute("select name from sqlite_schema")}
             exact_exclusions=collections.defaultdict(list)
             for g in ('stage643_v34_exact_deformation_rank_guard','stage643_v36_verified_typed_deformation_rank_guards',
-                      'stage643_v39_verified_exact_typed_root_guards','stage643_v58_exact_wrong_latin_donor_rank_guards','stage643_v60_exact_sonderkurs_prior_rank_guards','stage643_v62_exact_german_successor_prior_rank_guards','stage643_v64_interim_exact_prior_origin_rank_guards','stage643_v66_exact_typed_formative_rank_guards','stage643_v76_exact_bakwit_rank_guards','stage643_v78_exact_time_branch_rank_guards'):
+                      'stage643_v39_verified_exact_typed_root_guards','stage643_v58_exact_wrong_latin_donor_rank_guards','stage643_v60_exact_sonderkurs_prior_rank_guards','stage643_v62_exact_german_successor_prior_rank_guards','stage643_v64_interim_exact_prior_origin_rank_guards','stage643_v66_exact_typed_formative_rank_guards','stage643_v76_exact_bakwit_rank_guards','stage643_v78_exact_time_branch_rank_guards','stage643_v81_exact_extrapolate_rank_guards'):
                 if g not in tables:continue
                 for m, z in db.execute('select model,payload from '+g+" where rank_table='stage643_model_rank'"):
                     exact_exclusions[m].extend(json.loads(z)['exact_removed_comparison_rows'])
@@ -64,7 +64,14 @@ def priority(args):
                 for i,o in enumerate(q.get('possible_origins',[])):
                     w=o.get('word'); ref=q['reference']
                     k=(l,lang,q['family'],q['model'],ref,w)
-                    status='exact_word_POS_reading_already_has_documentary_work' if k in done else 'needs_exact_documentary_work'
+                    # Preserve the raw history even when an unmatched legacy
+                    # envelope is not a current comparator. Do not send it back
+                    # through the live first-locus queue, or assume its reason
+                    # for absence is a proved lexical/membership exclusion.
+                    if not effective:
+                        status='legacy_origin_no_exact_current_rank_slot_review_separately'
+                    else:
+                        status='exact_word_POS_reading_already_has_documentary_work' if k in done else 'needs_exact_documentary_work'
                     row=dict(lane=l,model=q['model'],family=q['family'],reference=ref,kind=q['kind'],
                              origin_index=i,origin=o,ceiling=ceiling,representative_floor=floor,
                              status=status,record_sha256=hashlib.sha256(canon(q).encode()).hexdigest())
@@ -95,6 +102,9 @@ def priority(args):
     fn.write_bytes(gzip.compress(''.join(canon(v)+'\n' for v in result).encode(),mtime=0))
     summary=dict(all_literal_lookup_targets=dict(collections.Counter(v['language'] for v in result)),
                  remaining_without_current_locus=dict(collections.Counter(v['language'] for v in result if v['needs_first_locus'])),
+                 historical_lookup_targets_without_current_rank_slot=dict(collections.Counter(v['language'] for v in result
+                     if any(r['status']=='legacy_origin_no_exact_current_rank_slot_review_separately' for r in v['links']))),
+                 historical_no_exact_current_slot_not_lexical_exclusion=True,
                  any_wordless_source_ordinals=len(no_literal),target_file_sha256=digest(fn),
                  retired_comparison_source_rows=retired,
                  rank_snapshots={l:digest(getattr(args,'live_'+l) or args.root/'current'/l/'index.sqlite') for l in ['less','cond']},

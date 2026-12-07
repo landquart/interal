@@ -1,0 +1,8 @@
+test_equal_frequency_bound_is_not_strict (test_exact_witness_search_priority.PriorityChecks.test_equal_frequency_bound_is_not_strict) ... ok
+test_never_defer_ambiguous_envelope_if_one_slot_is_open (test_exact_witness_search_priority.PriorityChecks.test_never_defer_ambiguous_envelope_if_one_slot_is_open) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+OK
+{"counts":[[["en","cond","defer_for_representative_only"],1],[["en","cond","keep_for_representative_work"],1],[["en","less","defer_for_representative_only"],1],[["en","less","keep_for_representative_work"],1]],"exact_original_first_locus_and_all_rank_rows_preserved":true,"files":{"rank-only-work-queue.jsonl.gz":{"n":4,"sha256":"096071877783d60afc6734149ef6011de0026cfacef7d7036137b72674bd586f"},"search-priority-with-full-inventory.jsonl.gz":{"n":1,"sha256":"537408bb3acc9c908e4bd1ccaa1e9603badfe2add387a6487a8b70694692131f"}},"no_index_or_model_edits":true,"proof_receipt_sha256":"ffca866ec1055a0e33a64ef2401d6aaa99194308ff94c2d3ab15038bf511db89"}
