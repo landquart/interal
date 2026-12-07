@@ -1,0 +1,2275 @@
+{
+  "archive": {
+    "database/archived_family_labels.jsonl": [],
+    "database/correspondences.jsonl": [],
+    "database/decisions.jsonl": [],
+    "database/elements.jsonl": [],
+    "database/evidence.jsonl": [
+      {
+        "body": {
+          "formal_chain": "фундировать ← fundieren ← fundare ← fundus.",
+          "id": "et11:evidence:6c1c5db33947e260c40cc31dc5eba3953b767f27c900b6deba962348c716b322",
+          "kind": "documented_chain",
+          "locator": {
+            "file": "registry_ipm_updated.tsv",
+            "row": 3376,
+            "source_id": "src:docx",
+            "source_record_id": "4643"
+          },
+          "membership_id": "et11:membership:4643",
+          "semantic_chain": "Делать устойчивым, обеспечивать основанием.",
+          "verification": "source_assertion_not_scientific_validation"
+        },
+        "line": 12991,
+        "raw_sha256": "e9aac30eb124b76bef076ccb6012854ba3247d4ca74f23e61bab480b12f0c383"
+      }
+    ],
+    "database/families.jsonl": [],
+    "database/form_assertions.jsonl": [],
+    "database/frequency_aggregates.jsonl": [],
+    "database/frequency_records.jsonl": [
+      {
+        "body": {
+          "category": "subtitles",
+          "id": "et11:frequency:2f43c80d0d1eef8c2f5243432ceb86611851b31a8c6a45710456ea2ab4371588",
+          "included_in_source_registry": "да",
+          "ipm": "0",
+          "ipm_max": "0",
+          "ipm_min": "0",
+          "lexeme_id": "et11:lexeme:4643",
+          "locator": {
+            "file": "ipm_per_source_updated.tsv",
+            "row": 24257,
+            "source_id": "src:docx",
+            "source_record_id": "4643"
+          },
+          "lookup_form": "фундировать",
+          "lookup_method": "document_record_id; reported_lookup_form; original lookup algorithm not independently verified",
+          "membership_id": "et11:membership:4643",
+          "raw": {
+            "blob_sha": "5b687ee60758ed06d509c61b454f89495cb31822",
+            "category": "subtitles",
+            "corpus_file": "hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json",
+            "family": "fund",
+            "id": "4643",
+            "included": "да",
+            "ipm": "0",
+            "ipm_max": "0",
+            "ipm_min": "0",
+            "language": "ru",
+            "lookup_form": "фундировать",
+            "scope": "lemma / spelling; sense not disambiguated",
+            "status": "нулевая наблюдаемая частота в полном списке",
+            "word": "фундировать"
+          },
+          "scope": "lemma_spelling_not_sense_disambiguated",
+          "source_id": "src:frequency:5b687ee60758ed06d509c61b454f89495cb31822",
+          "status": "observed_zero"
+        },
+        "line": 13113,
+        "raw_sha256": "11d7ec91e9ec5261a3387000f3f47e384c140ec31c7068f560820d5e0b857996"
+      },
+      {
+        "body": {
+          "category": "normative",
+          "id": "et11:frequency:ef903e0d097635f2fa28f29c02f82b747b85baa5e6e3654105f5856a701e3739",
+          "included_in_source_registry": "да",
+          "ipm": "0",
+          "ipm_max": "0",
+          "ipm_min": "0",
+          "lexeme_id": "et11:lexeme:4643",
+          "locator": {
+            "file": "ipm_per_source_updated.tsv",
+            "row": 24258,
+            "source_id": "src:docx",
+            "source_record_id": "4643"
+          },
+          "lookup_form": "фундировать",
+          "lookup_method": "document_record_id; reported_lookup_form; original lookup algorithm not independently verified",
+          "membership_id": "et11:membership:4643",
+          "raw": {
+            "blob_sha": "a82fc72b9f4f04a93f7ab112e033a5c624bd4804",
+            "category": "normative",
+            "corpus_file": "rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+            "family": "fund",
+            "id": "4643",
+            "included": "да",
+            "ipm": "0",
+            "ipm_max": "0",
+            "ipm_min": "0",
+            "language": "ru",
+            "lookup_form": "фундировать",
+            "scope": "lemma / spelling; sense not disambiguated",
+            "status": "нулевая наблюдаемая частота в полном списке",
+            "word": "фундировать"
+          },
+          "scope": "lemma_spelling_not_sense_disambiguated",
+          "source_id": "src:frequency:a82fc72b9f4f04a93f7ab112e033a5c624bd4804",
+          "status": "observed_zero"
+        },
+        "line": 13114,
+        "raw_sha256": "799e2fca98d1c2f19760e6a97203cc9fd16cfac934adcc650691b2ee4c2b7136"
+      },
+      {
+        "body": {
+          "category": "web",
+          "id": "et11:frequency:a8176ef99f2666ddf6cb735a0e8825272c7e3e286812f9a1ecf73a8028d32db3",
+          "included_in_source_registry": "да",
+          "ipm": "0.161795",
+          "ipm_max": "0.161795",
+          "ipm_min": "0.161795",
+          "lexeme_id": "et11:lexeme:4643",
+          "locator": {
+            "file": "ipm_per_source_updated.tsv",
+            "row": 24259,
+            "source_id": "src:docx",
+            "source_record_id": "4643"
+          },
+          "lookup_form": "фундировать",
+          "lookup_method": "document_record_id; reported_lookup_form; original lookup algorithm not independently verified",
+          "membership_id": "et11:membership:4643",
+          "raw": {
+            "blob_sha": "7226c5bd8c077fcacc5986572e29fda79fb623f9",
+            "category": "web",
+            "corpus_file": "ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+            "family": "fund",
+            "id": "4643",
+            "included": "да",
+            "ipm": "0.161795",
+            "ipm_max": "0.161795",
+            "ipm_min": "0.161795",
+            "language": "ru",
+            "lookup_form": "фундировать",
+            "scope": "lemma / spelling; sense not disambiguated",
+            "status": "наблюдаемое IPM",
+            "word": "фундировать"
+          },
+          "scope": "lemma_spelling_not_sense_disambiguated",
+          "source_id": "src:frequency:7226c5bd8c077fcacc5986572e29fda79fb623f9",
+          "status": "observed"
+        },
+        "line": 13115,
+        "raw_sha256": "7544177a5a001e6b2cddc16e61058baabe3be59fadd76ed83be6b6adb56b8d84"
+      }
+    ],
+    "database/identifier_registry.jsonl": [],
+    "database/issues.jsonl": [],
+    "database/lexemes.jsonl": [
+      {
+        "body": {
+          "canonical_id": null,
+          "id": "et11:lexeme:4643",
+          "identity_status": "provisional_source_record",
+          "language": "ru",
+          "lemma_candidate": "фундировать",
+          "lemma_id": null,
+          "locator": {
+            "file": "registry_ipm_updated.tsv",
+            "row": 3376,
+            "source_id": "src:docx",
+            "source_record_id": "4643"
+          },
+          "lookup_forms": [
+            "фундировать"
+          ],
+          "original_spelling": "фундировать",
+          "pos": "verb",
+          "source_record_id": "4643"
+        },
+        "line": 3376,
+        "raw_sha256": "f1ad6064c462aa4c2349e3161814c5958fd39364b0a5e0c427ca0522ae6cc5d4"
+      }
+    ],
+    "database/memberships.jsonl": [],
+    "database/models.jsonl": [],
+    "database/representatives.jsonl": [],
+    "database/senses.jsonl": [],
+    "database/source_rows.jsonl": [
+      {
+        "body": {
+          "id": "et11:row:a008645359bf9a847c3c4af952d32bc73407b626d3b826154625f8e088a27bd4",
+          "locator": {
+            "file": "registry_ipm_updated.tsv",
+            "row": 3376,
+            "source_id": "src:docx",
+            "source_record_id": "4643"
+          },
+          "membership_id": "et11:membership:4643",
+          "raw": {
+            "F_max": "0.87590284133",
+            "F_min": "0.87590284133",
+            "archived_model": "",
+            "archived_role": "базовая форма (кандидат)",
+            "archived_status": "confirmed",
+            "audit_exact_gloss": "exact_and_cited",
+            "audit_identity": "matching_headword_and_pos",
+            "correction_reason": "формальный фильтр; прежнее членство сохранено",
+            "correction_status": "retained",
+            "current_model": "",
+            "current_role": "base",
+            "current_status": "confirmed",
+            "family": "fund",
+            "formal_chain": "фундировать ← fundieren ← fundare ← fundus.",
+            "id": "4643",
+            "ipm": "0.0539316666667",
+            "ipm_original": "0.0539316666667",
+            "ipm_scope": "исходный сопоставимый IPM",
+            "language": "ru",
+            "matching_gloss_refs": "ruwiktionary@98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da:312090",
+            "old_family": "fund",
+            "pos": "verb",
+            "representative_basis": "",
+            "review11_historical_note": "",
+            "review11_source_comparison": "",
+            "review11_status": "",
+            "review12_note": "",
+            "review12_status": "",
+            "review13_note": "",
+            "review13_sources": "",
+            "review13_status": "",
+            "root_match": "fund",
+            "same_pos_refs": "ruwiktionary@98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da:312090",
+            "semantic_chain": "Делать устойчивым, обеспечивать основанием.",
+            "sense": "экон. делать прочным, устойчивым, постоянным, фиксированным",
+            "sources": "ruwiktionary@98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da:312090#sense-1; stage02/model_finish_formal_review.psv#4643; ID 4610: dewiktionary@3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe:5271#sense-1; этимология 1",
+            "target_model": "",
+            "target_model_reason": "",
+            "target_model_status": "",
+            "target_sources": "",
+            "word": "фундировать"
+          }
+        },
+        "line": 3376,
+        "raw_sha256": "f4baad0ca50226bf530fbe88c0c5ad1c4a4081e4ff3f7422abf87d3f67ed036e"
+      }
+    ],
+    "database/sources.jsonl": [],
+    "database/spelling_index.jsonl": [
+      {
+        "body": {
+          "language": "ru",
+          "lexeme_ids": [
+            "et11:lexeme:4643"
+          ],
+          "spelling": "фундировать"
+        },
+        "line": 12042,
+        "raw_sha256": "4c49116213a6ce2dadf4bed36aab9038fe2d1beeef90abbb9d4554ae6b25c198"
+      }
+    ],
+    "database/visible_entries.jsonl": [
+      {
+        "body": {
+          "id": "et11:visible:a008645359bf9a847c3c4af952d32bc73407b626d3b826154625f8e088a27bd4",
+          "ipm": "0.0539316666667",
+          "locator": {
+            "file": "word/document.xml",
+            "row": 411,
+            "source_id": "src:docx",
+            "unit": "paragraph"
+          },
+          "membership_id": "et11:membership:4643",
+          "partial": false,
+          "role": "base",
+          "text": "фундировать (0.0539316666667)"
+        },
+        "line": 2027,
+        "raw_sha256": "0aa489987e600769f456332219d2cd729fcfac6d25c93ffb50d85ecd61c4de68"
+      }
+    ]
+  },
+  "raw-wiktextract-data.jsonl(1)(3).gz": {
+    "rows": [
+      {
+        "head": {
+          "categories": [
+            "Мужской род/ru",
+            "Неловкость/ru",
+            "Неодушевлённые/ru",
+            "Русские лексемы",
+            "Русские слова с нулевым окончанием",
+            "Русские слова, тип морфемного строения R-f",
+            "Русские существительные",
+            "Русские существительные, склонение 1a",
+            "Русский язык",
+            "Ситуации/ru",
+            "Слова из 6 букв/ru",
+            "Слова латинского происхождения/ru",
+            "Эмоциональные состояния/ru"
+          ],
+          "etymology_links": [
+            [
+              "лат.",
+              "латинский язык"
+            ],
+            [
+              "confusus",
+              "confusus#Латинский"
+            ],
+            [
+              "беспорядочный",
+              "беспорядочный"
+            ],
+            [
+              "запутанный",
+              "запутанный"
+            ],
+            [
+              "смущённый",
+              "смущённый"
+            ],
+            [
+              "confundere",
+              "confundo#Латинский"
+            ],
+            [
+              "вливать",
+              "вливать"
+            ],
+            [
+              "смешивать",
+              "смешивать"
+            ],
+            [
+              "запутывать",
+              "запутывать"
+            ],
+            [
+              "cum",
+              "cum"
+            ],
+            [
+              "co-",
+              "co-"
+            ],
+            [
+              "com-",
+              "com-"
+            ],
+            [
+              "con-",
+              "con-"
+            ],
+            [
+              "с",
+              "с"
+            ],
+            [
+              "вместе",
+              "вместе"
+            ],
+            [
+              "fundere",
+              "fundo#Латинский"
+            ],
+            [
+              "лить",
+              "лить"
+            ],
+            [
+              "сыпать",
+              "сыпать"
+            ],
+            [
+              "праиндоевр.",
+              "праиндоевропейский язык"
+            ]
+          ],
+          "etymology_texts": [
+            "Происходит от лат. confusus «беспорядочный, запутанный; смущённый», от гл. confundere «вливать, смешивать; запутывать», далее из cum (варианты co-, com-, con-) «с, вместе» + fundere «лить, сыпать», далее из праиндоевр. *gheud- «лить». Русск. конфуз — с XVIII века, заимств., вероятно, через нем. konfus «смятенный, сконфуженный» (ХVI в.), из франц. confus. Использованы данные словаря М. Фасмера. См. Список литературы."
+          ],
+          "forms": [
+            {
+              "form": "конфу́з",
+              "tags": [
+                "singular",
+                "nominative"
+              ]
+            },
+            {
+              "form": "конфу́зы",
+              "tags": [
+                "plural",
+                "nominative"
+              ]
+            },
+            {
+              "form": "конфу́за",
+              "tags": [
+                "singular",
+                "genitive"
+              ]
+            },
+            {
+              "form": "конфу́зов",
+              "tags": [
+                "plural",
+                "genitive"
+              ]
+            },
+            {
+              "form": "конфу́зу",
+              "tags": [
+                "singular",
+                "dative"
+              ]
+            },
+            {
+              "form": "конфу́зам",
+              "tags": [
+                "plural",
+                "dative"
+              ]
+            },
+            {
+              "form": "конфу́з",
+              "tags": [
+                "singular",
+                "accusative"
+              ]
+            },
+            {
+              "form": "конфу́зы",
+              "tags": [
+                "plural",
+                "accusative"
+              ]
+            },
+            {
+              "form": "конфу́зом",
+              "tags": [
+                "singular",
+                "instrumental"
+              ]
+            },
+            {
+              "form": "конфу́зами",
+              "tags": [
+                "plural",
+                "instrumental"
+              ]
+            },
+            {
+              "form": "конфу́зе",
+              "tags": [
+                "singular",
+                "prepositional"
+              ]
+            },
+            {
+              "form": "конфу́зах",
+              "tags": [
+                "plural",
+                "prepositional"
+              ]
+            }
+          ],
+          "hyphenations": [
+            {
+              "parts": [
+                "кон",
+                "фу́з"
+              ]
+            }
+          ],
+          "lang": "Русский",
+          "lang_code": "ru",
+          "pos": "noun",
+          "related": [
+            {
+              "raw_tags": [
+                "Ближайшее родство",
+                "существительные"
+              ],
+              "word": "конфузливость"
+            },
+            {
+              "raw_tags": [
+                "Ближайшее родство",
+                "прилагательные"
+              ],
+              "word": "конфузливый"
+            },
+            {
+              "raw_tags": [
+                "Ближайшее родство",
+                "глаголы"
+              ],
+              "word": "конфузить"
+            },
+            {
+              "raw_tags": [
+                "Ближайшее родство",
+                "глаголы"
+              ],
+              "word": "конфузиться"
+            },
+            {
+              "raw_tags": [
+                "Ближайшее родство"
+              ],
+              "tags": [
+                "adverb"
+              ],
+              "word": "конфузливо"
+            }
+          ],
+          "senses": [
+            {
+              "glosses": [
+                "неловкое, смешное положение"
+              ]
+            },
+            {
+              "glosses": [
+                "состояние смущения, неловкости"
+              ]
+            }
+          ],
+          "sounds": [
+            {
+              "ipa": "[kɐnˈfus]"
+            }
+          ],
+          "synonyms": [
+            {
+              "sense_index": 1,
+              "word": "конфузия"
+            }
+          ],
+          "tags": [
+            "declension-2",
+            "inanimate",
+            "masculine"
+          ],
+          "word": "конфуз"
+        },
+        "line": 246775,
+        "raw_sha256": "ab139869f303209176e1e242bc7f91edf85359c2ff9fec89a8b651741ee970b2"
+      },
+      {
+        "head": {
+          "categories": [
+            "Викисловарь:Статьи с межъязыковой омонимией/2",
+            "Мужской род/uk",
+            "Неловкость/uk",
+            "Неодушевлённые/uk",
+            "Нужна этимология",
+            "Ситуации/uk",
+            "Слова из 6 букв/uk",
+            "Требуется категоризация/uk",
+            "Украинские слова, тип морфемного строения R",
+            "Украинские существительные",
+            "Украинские существительные, склонение 1a",
+            "Украинский язык",
+            "Эмоциональные состояния/uk"
+          ],
+          "etymology_texts": [
+            "Происходит от ??"
+          ],
+          "forms": [
+            {
+              "form": "конфу́з",
+              "tags": [
+                "singular",
+                "nominative"
+              ]
+            },
+            {
+              "form": "конфу́зи",
+              "tags": [
+                "plural",
+                "nominative"
+              ]
+            },
+            {
+              "form": "конфу́за",
+              "tags": [
+                "singular",
+                "genitive"
+              ]
+            },
+            {
+              "form": "конфу́зів",
+              "tags": [
+                "plural",
+                "genitive"
+              ]
+            },
+            {
+              "form": "конфу́зові",
+              "tags": [
+                "singular",
+                "dative"
+              ]
+            },
+            {
+              "form": "конфу́зу",
+              "tags": [
+                "singular",
+                "dative"
+              ]
+            },
+            {
+              "form": "конфу́зам",
+              "tags": [
+                "plural",
+                "dative"
+              ]
+            },
+            {
+              "form": "конфу́з",
+              "tags": [
+                "singular",
+                "accusative"
+              ]
+            },
+            {
+              "form": "конфу́зи",
+              "tags": [
+                "plural",
+                "accusative"
+              ]
+            },
+            {
+              "form": "конфу́зом",
+              "tags": [
+                "singular",
+                "instrumental"
+              ]
+            },
+            {
+              "form": "конфу́зами",
+              "tags": [
+                "plural",
+                "instrumental"
+              ]
+            },
+            {
+              "form": "конфу́зі",
+              "tags": [
+                "singular",
+                "locative"
+              ]
+            },
+            {
+              "form": "конфу́зах",
+              "tags": [
+                "plural",
+                "locative"
+              ]
+            },
+            {
+              "form": "конфу́зу*",
+              "tags": [
+                "singular",
+                "vocative"
+              ]
+            },
+            {
+              "form": "конфу́зи*",
+              "tags": [
+                "plural",
+                "vocative"
+              ]
+            }
+          ],
+          "hyphenations": [
+            {
+              "parts": [
+                "кон",
+                "фу́з"
+              ]
+            }
+          ],
+          "lang": "Украинский",
+          "lang_code": "uk",
+          "pos": "noun",
+          "senses": [
+            {
+              "glosses": [
+                "конфуз (аналогично русскому слову)."
+              ]
+            }
+          ],
+          "tags": [
+            "inanimate",
+            "masculine"
+          ],
+          "word": "конфуз"
+        },
+        "line": 246776,
+        "raw_sha256": "e7cc39582a4120dddec668ce09c76c9409737eba62d2aab122476e598c0e21d9"
+      },
+      {
+        "head": {
+          "categories": [
+            "Блюда/ru",
+            "Неодушевлённые/ru",
+            "Несклоняемые существительные/ru",
+            "Нет сведений о составе слова/ru",
+            "Русские лексемы",
+            "Русские существительные",
+            "Русский язык",
+            "Слова из 5 букв/ru",
+            "Средний род/ru"
+          ],
+          "derived": [
+            {
+              "word": "сырное фондю"
+            },
+            {
+              "word": "шоколадное фондю"
+            },
+            {
+              "word": "мясное фондю"
+            },
+            {
+              "word": "фондю по-китайски"
+            }
+          ],
+          "etymology_links": [
+            [
+              "fondue",
+              "fondue"
+            ],
+            [
+              "fondre",
+              "fondre"
+            ],
+            [
+              "fondre",
+              "fondre"
+            ],
+            [
+              "fundere",
+              "fundere"
+            ],
+            [
+              "fundō",
+              "fundō"
+            ],
+            [
+              "*hundō",
+              "*hundō"
+            ],
+            [
+              "*ǵʰewd-",
+              "*ǵʰewd-"
+            ]
+          ],
+          "etymology_texts": [
+            "Происходит от фр. fondue, далее от фр. fondre, от старофранцузкого fondre, от латинского fundere, от действительной формы изъявительного наклонения настоящего времени латинского fundō, от праиталийского *hundō, от праиндоевропейского *ǵʰewd-."
+          ],
+          "forms": [
+            {
+              "form": "фондю́",
+              "tags": [
+                "singular",
+                "nominative"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "plural",
+                "nominative"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "singular",
+                "genitive"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "plural",
+                "genitive"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "singular",
+                "dative"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "plural",
+                "dative"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "singular",
+                "accusative"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "plural",
+                "accusative"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "singular",
+                "instrumental"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "plural",
+                "instrumental"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "singular",
+                "prepositional"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "plural",
+                "prepositional"
+              ]
+            }
+          ],
+          "hypernyms": [
+            {
+              "sense_index": 1,
+              "word": "блюдо"
+            },
+            {
+              "sense_index": 2,
+              "word": "блюдо"
+            }
+          ],
+          "hyphenations": [
+            {
+              "parts": [
+                "фон",
+                "дю́"
+              ]
+            }
+          ],
+          "hyponyms": [
+            {
+              "sense_index": 2,
+              "word": "сырное фондю"
+            },
+            {
+              "sense_index": 2,
+              "word": "шоколадное фондю"
+            },
+            {
+              "sense_index": 2,
+              "word": "мясное фондю"
+            },
+            {
+              "sense_index": 2,
+              "word": "фондю по-китайски"
+            }
+          ],
+          "lang": "Русский",
+          "lang_code": "ru",
+          "pos": "noun",
+          "related": [
+            {
+              "raw_tags": [
+                "Ближайшее родство",
+                "существительные"
+              ],
+              "word": "фондюшница"
+            }
+          ],
+          "senses": [
+            {
+              "examples": [
+                {
+                  "bold_text_offsets": [
+                    [
+                      71,
+                      76
+                    ]
+                  ],
+                  "ref": "Т. Ю. Соломатина, «Большая собака, или „Эклектичная живописная вавилонская повесть о зарытом“», 2009 г. [НКРЯ]",
+                  "text": "На бегу можно перехватить бутерброд, но отнюдь не насладиться изысками фондю, требующими живого огня, хорошего вина и пристального внимания."
+                },
+                {
+                  "bold_text_offsets": [
+                    [
+                      40,
+                      45
+                    ],
+                    [
+                      53,
+                      58
+                    ]
+                  ],
+                  "ref": "Рецепты национальных кухонь: Франция, 2000-2005 гг. [НКРЯ]",
+                  "text": "Не забудьте время от времени помешивать фондю. Когда фондю останется совсем мало (~ 3/ 4 стакана), разбить сырое яйцо в кастрюльку и быстро перемешать с сыром."
+                }
+              ],
+              "glosses": [
+                "блюдо швейцарской кухни, при употреблении которого нарезанный кубиками хлеб или другие продукты, насаженные на специальные длинные вилочки, макают в смесь из расплавленных сыров и прочих ингредиентов"
+              ]
+            },
+            {
+              "examples": [
+                {
+                  "bold_text_offsets": [
+                    [
+                      2,
+                      7
+                    ],
+                    [
+                      164,
+                      169
+                    ]
+                  ],
+                  "ref": ", 2008 г. [источник — Если вы решили дома организовать мясное фондю...(блог)]",
+                  "text": "Я фондю мясное делала впервые, никакого предыдущего опыта в его приготовлении у меня не было. А попробовала однажды в Париже, но, как выяснилось, настоящие знатоки фондю - это швейцарцы, не только сырного, но и мясного."
+                }
+              ],
+              "glosses": [
+                "блюдо, при употреблении которого нарезанные небольшими кусочками продукты твёрдой консистенции макаются в сильно разогретую густую смесь из жидких или расплавленных ингредиентов"
+              ],
+              "raw_tags": [
+                "в более широком смысле"
+              ]
+            }
+          ],
+          "sounds": [
+            {
+              "ipa": "[fɐnʲˈdʲu]"
+            }
+          ],
+          "synonyms": [
+            {
+              "sense_index": 1,
+              "word": "сырное фондю"
+            }
+          ],
+          "tags": [
+            "inanimate",
+            "neuter"
+          ],
+          "translations": [
+            {
+              "lang": "干酪火锅",
+              "raw_tags": [
+                ",",
+                "gānlào huǒguō);"
+              ],
+              "word": "сырное фондю"
+            },
+            {
+              "lang": "巧克力火锅",
+              "raw_tags": [
+                ",",
+                "qiǎokèlì huǒguō)</span>"
+              ],
+              "word": "шоколадное фондю"
+            }
+          ],
+          "word": "фондю"
+        },
+        "line": 276645,
+        "raw_sha256": "1ce2b2f69058efef641c5b3f2e114becb36de1d72deb9bdbc79c6032ba50b243"
+      },
+      {
+        "head": {
+          "categories": [
+            "Блюда/uk",
+            "Неодушевлённые/uk",
+            "Несклоняемые существительные/uk",
+            "Нет сведений о составе слова",
+            "Слова из 5 букв/uk",
+            "Средний род/uk",
+            "Украинские существительные",
+            "Украинский язык"
+          ],
+          "etymology_links": [
+            [
+              "fondue",
+              "fondue"
+            ],
+            [
+              "fondre",
+              "fondre"
+            ],
+            [
+              "fondre",
+              "fondre"
+            ],
+            [
+              "fundere",
+              "fundere"
+            ],
+            [
+              "fundō",
+              "fundō"
+            ],
+            [
+              "*hundō",
+              "*hundō"
+            ],
+            [
+              "*ǵʰewd-",
+              "*ǵʰewd-"
+            ]
+          ],
+          "etymology_texts": [
+            "Происходит от фр. fondue, далее от фр. fondre, от старофранцузкого fondre, от латинского fundere, от действительной формы изъявительного наклонения настоящего времени латинского fundō, от праиталийского *hundō, от праиндоевропейского *ǵʰewd-."
+          ],
+          "forms": [
+            {
+              "form": "фондю́",
+              "tags": [
+                "singular",
+                "nominative"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "plural",
+                "nominative"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "singular",
+                "genitive"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "plural",
+                "genitive"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "singular",
+                "dative"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "plural",
+                "dative"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "singular",
+                "accusative"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "plural",
+                "accusative"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "singular",
+                "instrumental"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "plural",
+                "instrumental"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "singular",
+                "locative"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "plural",
+                "locative"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "singular",
+                "vocative"
+              ]
+            },
+            {
+              "form": "фондю́",
+              "tags": [
+                "plural",
+                "vocative"
+              ]
+            }
+          ],
+          "hypernyms": [
+            {
+              "sense_index": 1,
+              "word": "страва"
+            },
+            {
+              "sense_index": 2,
+              "word": "страва"
+            }
+          ],
+          "hyphenations": [
+            {
+              "parts": [
+                "фон",
+                "дю́"
+              ]
+            }
+          ],
+          "hyponyms": [
+            {
+              "sense_index": 2,
+              "word": "сирне фондю"
+            },
+            {
+              "sense_index": 2,
+              "word": "шоколадне фондю"
+            },
+            {
+              "sense_index": 2,
+              "word": "м'ясне фондю"
+            },
+            {
+              "sense_index": 2,
+              "word": "рибне фондю"
+            },
+            {
+              "sense_index": 2,
+              "word": "фондю по-китайськи"
+            }
+          ],
+          "lang": "Украинский",
+          "lang_code": "uk",
+          "pos": "noun",
+          "related": [
+            {
+              "raw_tags": [
+                "Ближайшее родство",
+                "существительные"
+              ],
+              "word": "фондюшниця"
+            }
+          ],
+          "senses": [
+            {
+              "examples": [
+                {
+                  "bold_text_offsets": [
+                    [
+                      34,
+                      39
+                    ],
+                    [
+                      160,
+                      165
+                    ]
+                  ],
+                  "ref": ", 2014 г. [источник — Що таке фондю? Як приготувати фондю в домашніх умовах? (статья)]",
+                  "text": "У класичному рецепті приготування фондю два інгредієнти - сир і вино, а подається до нього хліб. Але сьогодні набагато більше рецептів цієї страви. Крім сирних фондю є також шоколадні, м'ясні і навіть овочеві."
+                }
+              ],
+              "glosses": [
+                "блюдо швейцарской кухни, при употреблении которого нарезанный кубиками хлеб или другие продукты, насаженные на специальные длинные вилочки, макают в смесь из расплавленных сыров и прочих ингредиентов"
+              ]
+            },
+            {
+              "examples": [
+                {
+                  "bold_text_offsets": [
+                    [
+                      43,
+                      48
+                    ]
+                  ],
+                  "ref": "Володимир Чопенко, «Агровиставковий джек-пот», 2012 г. [КТУЯ]",
+                  "text": "Особливою популярністю користувалися сирне фондю та чорний аппенцеллер із дещо різкуватим запахом."
+                },
+                {
+                  "bold_text_offsets": [
+                    [
+                      34,
+                      39
+                    ],
+                    [
+                      160,
+                      165
+                    ]
+                  ],
+                  "ref": ", 2014 г. [источник — Що таке фондю? Як приготувати фондю в домашніх умовах? (статья)]",
+                  "text": "У класичному рецепті приготування фондю два інгредієнти - сир і вино, а подається до нього хліб. Але сьогодні набагато більше рецептів цієї страви. Крім сирних фондю є також шоколадні, м'ясні і навіть овочеві."
+                }
+              ],
+              "glosses": [
+                "блюдо, при употреблении которого нарезанные небольшими кусочками продукты твёрдой консистенции макаются в сильно разогретую густую смесь из жидких или расплавленных ингредиентов"
+              ],
+              "raw_tags": [
+                "в более широком смысле"
+              ]
+            }
+          ],
+          "synonyms": [
+            {
+              "sense_index": 1,
+              "word": "сирне фондю"
+            }
+          ],
+          "tags": [
+            "inanimate",
+            "neuter"
+          ],
+          "word": "фондю"
+        },
+        "line": 276646,
+        "raw_sha256": "d7b8744079967deb9349be0f4241dedad11a4034b054fde1f0a03f8fc1b049ad"
+      },
+      {
+        "head": {
+          "categories": [
+            "Неодушевлённые/ru",
+            "Русские лексемы",
+            "Русские слова с суффиксом -ниj",
+            "Русские слова с суффиксом -ова",
+            "Русские слова, тип морфемного строения R-i-s-s-f",
+            "Русские существительные",
+            "Русские существительные, склонение 7a",
+            "Русский язык",
+            "Слова из 12 букв/ru",
+            "Слова немецкого происхождения/ru",
+            "Средний род/ru",
+            "Требуется категоризация/ru"
+          ],
+          "etymology_links": [
+            [
+              "фундировать",
+              "фундировать"
+            ],
+            [
+              "нем.",
+              "немецкий язык"
+            ],
+            [
+              "fundieren",
+              "fundieren#Немецкий"
+            ],
+            [
+              "основывать",
+              "основывать"
+            ],
+            [
+              "лат.",
+              "латинский язык"
+            ],
+            [
+              "fundāre",
+              "fundo"
+            ],
+            [
+              "основывать",
+              "основывать"
+            ],
+            [
+              "fundus",
+              "fundus#Латинский"
+            ],
+            [
+              "дно",
+              "дно"
+            ],
+            [
+              "основание",
+              "основание"
+            ],
+            [
+              "праиндоевр.",
+              "праиндоевропейский язык"
+            ]
+          ],
+          "etymology_texts": [
+            "От гл. фундировать, далее из нем. fundieren «основывать», далее из лат. fundāre «снабжать основанием или дном; основывать», далее из fundus «дно, основание», далее из праиндоевр. *bhu(n)d- «дно»."
+          ],
+          "forms": [
+            {
+              "form": "фунди́рование",
+              "tags": [
+                "singular",
+                "nominative"
+              ]
+            },
+            {
+              "form": "фунди́рования",
+              "tags": [
+                "plural",
+                "nominative"
+              ]
+            },
+            {
+              "form": "фунди́рования",
+              "tags": [
+                "singular",
+                "genitive"
+              ]
+            },
+            {
+              "form": "фунди́рований",
+              "tags": [
+                "plural",
+                "genitive"
+              ]
+            },
+            {
+              "form": "фунди́рованию",
+              "tags": [
+                "singular",
+                "dative"
+              ]
+            },
+            {
+              "form": "фунди́рованиям",
+              "tags": [
+                "plural",
+                "dative"
+              ]
+            },
+            {
+              "form": "фунди́рование",
+              "tags": [
+                "singular",
+                "accusative"
+              ]
+            },
+            {
+              "form": "фунди́рования",
+              "tags": [
+                "plural",
+                "accusative"
+              ]
+            },
+            {
+              "form": "фунди́рованием",
+              "tags": [
+                "singular",
+                "instrumental"
+              ]
+            },
+            {
+              "form": "фунди́рованиями",
+              "tags": [
+                "plural",
+                "instrumental"
+              ]
+            },
+            {
+              "form": "фунди́ровании",
+              "tags": [
+                "singular",
+                "prepositional"
+              ]
+            },
+            {
+              "form": "фунди́рованиях",
+              "tags": [
+                "plural",
+                "prepositional"
+              ]
+            }
+          ],
+          "hyphenations": [
+            {
+              "parts": [
+                "фунди́рование"
+              ]
+            }
+          ],
+          "lang": "Русский",
+          "lang_code": "ru",
+          "pos": "noun",
+          "related": [
+            {
+              "raw_tags": [
+                "Ближайшее родство",
+                "глаголы"
+              ],
+              "word": "фундировать"
+            }
+          ],
+          "senses": [
+            {
+              "categories": [
+                "Действия",
+                "Специальные термины/ru"
+              ],
+              "glosses": [
+                "спец. действие по значению гл. фундировать"
+              ]
+            },
+            {
+              "categories": [
+                "Специальные термины/ru"
+              ],
+              "glosses": [
+                "спец. результат такого действия; прочный, устойчивый, постоянный, фиксированный доход, получаемый из устойчивых источников"
+              ]
+            }
+          ],
+          "sounds": [
+            {
+              "ipa": "[fʊnʲˈdʲirəvənʲɪɪ̯ə]"
+            }
+          ],
+          "tags": [
+            "declension-2",
+            "inanimate",
+            "neuter"
+          ],
+          "word": "фундирование"
+        },
+        "line": 276719,
+        "raw_sha256": "f48ef02704cb57060faaf3d514d16671823f394caf29e22d18add629695e204a"
+      },
+      {
+        "head": {
+          "categories": [
+            "Глаголы, спряжение 2a",
+            "Двувидовые глаголы",
+            "Нужна этимология",
+            "Переходные глаголы",
+            "Русские глаголы",
+            "Русские лексемы",
+            "Русские слова с суффиксом -ова",
+            "Русские слова, тип морфемного строения R-i-s-f",
+            "Русский язык",
+            "Слова из 11 букв/ru",
+            "Требуется категоризация/ru"
+          ],
+          "etymology_texts": [
+            "Происходит от ??"
+          ],
+          "forms": [
+            {
+              "form": "фунди́рую",
+              "raw_tags": [
+                "Настоящее/будущее время"
+              ],
+              "tags": [
+                "singular",
+                "first-person"
+              ]
+            },
+            {
+              "form": "фунди́руем",
+              "raw_tags": [
+                "Настоящее/будущее время"
+              ],
+              "tags": [
+                "plural",
+                "first-person"
+              ]
+            },
+            {
+              "form": "фунди́руешь",
+              "raw_tags": [
+                "Настоящее/будущее время"
+              ],
+              "tags": [
+                "singular",
+                "second-person"
+              ]
+            },
+            {
+              "form": "фунди́руете",
+              "raw_tags": [
+                "Настоящее/будущее время"
+              ],
+              "tags": [
+                "plural",
+                "second-person"
+              ]
+            },
+            {
+              "form": "фунди́рует",
+              "raw_tags": [
+                "Настоящее/будущее время"
+              ],
+              "tags": [
+                "singular",
+                "third-person"
+              ]
+            },
+            {
+              "form": "фунди́руют",
+              "raw_tags": [
+                "Настоящее/будущее время"
+              ],
+              "tags": [
+                "plural",
+                "third-person"
+              ]
+            },
+            {
+              "form": "фунди́ровал",
+              "tags": [
+                "past",
+                "masculine"
+              ]
+            },
+            {
+              "form": "фунди́ровали",
+              "tags": [
+                "past",
+                "masculine",
+                "feminine",
+                "neuter"
+              ]
+            },
+            {
+              "form": "фунди́ровала",
+              "tags": [
+                "past",
+                "feminine"
+              ]
+            },
+            {
+              "form": "фунди́ровало",
+              "tags": [
+                "past",
+                "neuter"
+              ]
+            },
+            {
+              "form": "фунди́руй",
+              "tags": [
+                "imperative",
+                "second-person"
+              ]
+            },
+            {
+              "form": "фунди́руйте",
+              "tags": [
+                "imperative",
+                "second-person"
+              ]
+            },
+            {
+              "form": "фунди́рующий",
+              "tags": [
+                "participle",
+                "active",
+                "present"
+              ]
+            },
+            {
+              "form": "фунди́ровавший",
+              "tags": [
+                "participle",
+                "active",
+                "past"
+              ]
+            },
+            {
+              "form": "фунди́руемый",
+              "tags": [
+                "participle",
+                "passive",
+                "present"
+              ]
+            },
+            {
+              "form": "фунди́рованный",
+              "tags": [
+                "participle",
+                "passive",
+                "past"
+              ]
+            },
+            {
+              "form": "фунди́руя",
+              "tags": [
+                "adverbial",
+                "participle",
+                "present"
+              ]
+            },
+            {
+              "form": "фунди́ровав",
+              "tags": [
+                "adverbial",
+                "participle",
+                "past"
+              ]
+            },
+            {
+              "form": "фунди́ровавши",
+              "tags": [
+                "adverbial",
+                "participle",
+                "past"
+              ]
+            },
+            {
+              "form": "бу́ду/бу́дешь… фунди́ровать",
+              "tags": [
+                "future"
+              ]
+            }
+          ],
+          "hyphenations": [
+            {
+              "parts": [
+                "фун",
+                "ди́",
+                "ро",
+                "вать"
+              ]
+            }
+          ],
+          "lang": "Русский",
+          "lang_code": "ru",
+          "pos": "verb",
+          "senses": [
+            {
+              "categories": [
+                "Экономические термины/ru"
+              ],
+              "glosses": [
+                "экон. делать прочным, устойчивым, постоянным, фиксированным"
+              ],
+              "raw_tags": [
+                "о доходе, получаемом из устойчивых источников"
+              ]
+            },
+            {
+              "categories": [
+                "Финансовые термины/ru"
+              ],
+              "glosses": [
+                "фин. превращать текущие краткосрочные государственные долговые обязательства в долгосрочные или бессрочные; консолидировать"
+              ]
+            }
+          ],
+          "sounds": [
+            {
+              "ipa": "[fʊnʲˈdʲirəvətʲ]"
+            }
+          ],
+          "tags": [
+            "biaspectual",
+            "transitive"
+          ],
+          "word": "фундировать"
+        },
+        "line": 312090,
+        "raw_sha256": "e26417c50d731edcde1e304c8602dc3e9b501d57f85baf22cb1a1a79b1bc83a4"
+      }
+    ],
+    "sha256": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da"
+  },
+  "ru.gz": {
+    "rows": [
+      {
+        "head": {
+          "etymology_links": [
+            [
+              "fondue",
+              "fondue#French"
+            ],
+            [
+              "fundō",
+              "fundo#Latin"
+            ],
+            [
+              "*ǵʰewd-",
+              "Reconstruction:Proto-Indo-European/ǵʰewd-"
+            ],
+            [
+              "*ǵʰew-",
+              "Reconstruction:Proto-Indo-European/ǵʰew-"
+            ]
+          ],
+          "etymology_templates": [
+            {
+              "args": {
+                "1": "ru",
+                "2": "ine-pro",
+                "3": "*ǵʰew-"
+              },
+              "expansion": "",
+              "name": "root"
+            },
+            {
+              "args": {
+                "1": "ru",
+                "2": "fr",
+                "3": "fondue"
+              },
+              "expansion": "Borrowed from French fondue",
+              "name": "bor+"
+            },
+            {
+              "args": {
+                "1": "ru",
+                "2": "la",
+                "3": "fundō"
+              },
+              "expansion": "Latin fundō",
+              "name": "der"
+            },
+            {
+              "args": {
+                "1": "ru",
+                "2": "ine-pro",
+                "3": "*ǵʰewd-"
+              },
+              "expansion": "Proto-Indo-European *ǵʰewd-",
+              "name": "der"
+            },
+            {
+              "args": {
+                "1": "ru",
+                "2": "ine-pro",
+                "3": "*ǵʰew-"
+              },
+              "expansion": "Proto-Indo-European *ǵʰew-",
+              "name": "der"
+            }
+          ],
+          "etymology_text": "Borrowed from French fondue. Omitting several steps, from Latin fundō, from Proto-Indo-European *ǵʰewd-, extended from Proto-Indo-European *ǵʰew-.",
+          "forms": [
+            {
+              "form": "фондю́",
+              "tags": [
+                "canonical",
+                "inanimate",
+                "neuter"
+              ]
+            },
+            {
+              "form": "fondjú",
+              "tags": [
+                "romanization"
+              ]
+            }
+          ],
+          "head_templates": [
+            {
+              "args": {
+                "1": "фондю́",
+                "2": "n-in",
+                "3": "-"
+              },
+              "expansion": "фондю́ • (fondjú) n inan (indeclinable)",
+              "name": "ru-noun"
+            }
+          ],
+          "lang": "Russian",
+          "lang_code": "ru",
+          "pos": "noun",
+          "senses": [
+            {
+              "categories": [
+                {
+                  "kind": "other",
+                  "name": "Pages with 1 entry",
+                  "parents": [],
+                  "source": "w"
+                },
+                {
+                  "kind": "other",
+                  "name": "Pages with entries",
+                  "parents": [],
+                  "source": "w"
+                },
+                {
+                  "kind": "other",
+                  "name": "Russian entries with incorrect language header",
+                  "parents": [],
+                  "source": "w"
+                },
+                {
+                  "kind": "other",
+                  "langcode": "ru",
+                  "name": "Food and drink",
+                  "orig": "ru:Food and drink",
+                  "parents": [],
+                  "source": "w"
+                }
+              ],
+              "glosses": [
+                "fondue"
+              ],
+              "id": "en-фондю-ru-noun-qpdZBCW3",
+              "links": [
+                [
+                  "fondue",
+                  "fondue"
+                ]
+              ],
+              "tags": [
+                "indeclinable"
+              ]
+            }
+          ],
+          "sounds": [
+            {
+              "ipa": "[fɐnʲˈdʲu]"
+            }
+          ],
+          "word": "фондю"
+        },
+        "line": 15943,
+        "raw_sha256": "0f925bbe2eea1136c96b4630b4310b2599d812e265459025c62b9e9fc9d163a4"
+      },
+      {
+        "head": {
+          "etymology_links": [
+            [
+              "cōnfūsus",
+              "confusus#Latin"
+            ],
+            [
+              "cōnfundō",
+              "confundo#Latin"
+            ],
+            [
+              "confound",
+              "confound#English"
+            ],
+            [
+              "con-",
+              "con-#Latin"
+            ],
+            [
+              "fundō",
+              "fundo#Latin"
+            ]
+          ],
+          "etymology_templates": [
+            {
+              "args": {
+                "1": "ru",
+                "2": "la",
+                "3": "cōnfūsus"
+              },
+              "expansion": "Latin cōnfūsus",
+              "name": "der"
+            },
+            {
+              "args": {
+                "1": "ru",
+                "2": "la",
+                "3": "cōnfundō"
+              },
+              "expansion": "Latin cōnfundō",
+              "name": "der"
+            },
+            {
+              "args": {
+                "1": "en",
+                "2": "confound"
+              },
+              "expansion": "English confound",
+              "name": "m+"
+            },
+            {
+              "args": {
+                "1": "la",
+                "2": "con-"
+              },
+              "expansion": "Latin con-",
+              "name": "m+"
+            },
+            {
+              "args": {
+                "1": "ru",
+                "2": "la",
+                "3": "fundō"
+              },
+              "expansion": "Latin fundō",
+              "name": "der"
+            }
+          ],
+          "etymology_text": "Omitting several steps, from Latin cōnfūsus, from Latin cōnfundō (whence also English confound), from Latin con- + Latin fundō.",
+          "forms": [
+            {
+              "form": "конфу́з",
+              "tags": [
+                "canonical",
+                "inanimate",
+                "masculine"
+              ]
+            },
+            {
+              "form": "konfúz",
+              "tags": [
+                "romanization"
+              ]
+            },
+            {
+              "form": "конфу́за",
+              "links": [
+                [
+                  "конфу́за",
+                  "конфуза"
+                ]
+              ],
+              "tags": [
+                "genitive"
+              ]
+            },
+            {
+              "form": "конфу́зы",
+              "links": [
+                [
+                  "конфу́зы",
+                  "конфузы"
+                ]
+              ],
+              "tags": [
+                "nominative",
+                "plural"
+              ]
+            },
+            {
+              "form": "конфу́зов",
+              "links": [
+                [
+                  "конфу́зов",
+                  "конфузов"
+                ]
+              ],
+              "tags": [
+                "genitive",
+                "plural"
+              ]
+            },
+            {
+              "form": "no-table-tags",
+              "source": "declension",
+              "tags": [
+                "table-tags"
+              ]
+            },
+            {
+              "form": "ru-noun-table",
+              "source": "declension",
+              "tags": [
+                "inflection-template"
+              ]
+            },
+            {
+              "form": "hard-stem",
+              "source": "declension",
+              "tags": [
+                "class"
+              ]
+            },
+            {
+              "form": "accent-a",
+              "source": "declension",
+              "tags": [
+                "class"
+              ]
+            },
+            {
+              "form": "конфу́з",
+              "links": [
+                [
+                  "конфу́з",
+                  "конфуз#Russian"
+                ]
+              ],
+              "roman": "konfúz",
+              "source": "declension",
+              "tags": [
+                "nominative",
+                "singular"
+              ]
+            },
+            {
+              "form": "конфу́зы",
+              "links": [
+                [
+                  "конфу́зы",
+                  "конфузы#Russian"
+                ]
+              ],
+              "roman": "konfúzy",
+              "source": "declension",
+              "tags": [
+                "nominative",
+                "plural"
+              ]
+            },
+            {
+              "form": "конфу́за",
+              "links": [
+                [
+                  "конфу́за",
+                  "конфуза#Russian"
+                ]
+              ],
+              "roman": "konfúza",
+              "source": "declension",
+              "tags": [
+                "genitive",
+                "singular"
+              ]
+            },
+            {
+              "form": "конфу́зов",
+              "links": [
+                [
+                  "конфу́зов",
+                  "конфузов#Russian"
+                ]
+              ],
+              "roman": "konfúzov",
+              "source": "declension",
+              "tags": [
+                "genitive",
+                "plural"
+              ]
+            },
+            {
+              "form": "конфу́зу",
+              "links": [
+                [
+                  "конфу́зу",
+                  "конфузу#Russian"
+                ]
+              ],
+              "roman": "konfúzu",
+              "source": "declension",
+              "tags": [
+                "dative",
+                "singular"
+              ]
+            },
+            {
+              "form": "конфу́зам",
+              "links": [
+                [
+                  "конфу́зам",
+                  "конфузам#Russian"
+                ]
+              ],
+              "roman": "konfúzam",
+              "source": "declension",
+              "tags": [
+                "dative",
+                "plural"
+              ]
+            },
+            {
+              "form": "конфу́з",
+              "links": [
+                [
+                  "конфу́з",
+                  "конфуз#Russian"
+                ]
+              ],
+              "roman": "konfúz",
+              "source": "declension",
+              "tags": [
+                "accusative",
+                "singular"
+              ]
+            },
+            {
+              "form": "конфу́зы",
+              "links": [
+                [
+                  "конфу́зы",
+                  "конфузы#Russian"
+                ]
+              ],
+              "roman": "konfúzy",
+              "source": "declension",
+              "tags": [
+                "accusative",
+                "plural"
+              ]
+            },
+            {
+              "form": "конфу́зом",
+              "links": [
+                [
+                  "конфу́зом",
+                  "конфузом#Russian"
+                ]
+              ],
+              "roman": "konfúzom",
+              "source": "declension",
+              "tags": [
+                "instrumental",
+                "singular"
+              ]
+            },
+            {
+              "form": "конфу́зами",
+              "links": [
+                [
+                  "конфу́зами",
+                  "конфузами#Russian"
+                ]
+              ],
+              "roman": "konfúzami",
+              "source": "declension",
+              "tags": [
+                "instrumental",
+                "plural"
+              ]
+            },
+            {
+              "form": "конфу́зе",
+              "links": [
+                [
+                  "конфу́зе",
+                  "конфузе#Russian"
+                ]
+              ],
+              "roman": "konfúze",
+              "source": "declension",
+              "tags": [
+                "prepositional",
+                "singular"
+              ]
+            },
+            {
+              "form": "конфу́зах",
+              "links": [
+                [
+                  "конфу́зах",
+                  "конфузах#Russian"
+                ]
+              ],
+              "roman": "konfúzax",
+              "source": "declension",
+              "tags": [
+                "plural",
+                "prepositional"
+              ]
+            }
+          ],
+          "head_templates": [
+            {
+              "args": {
+                "1": "конфу́з"
+              },
+              "expansion": "конфу́з • (konfúz) m inan (genitive конфу́за, nominative plural конфу́зы, genitive plural конфу́зов)",
+              "name": "ru-noun+"
+            }
+          ],
+          "lang": "Russian",
+          "lang_code": "ru",
+          "pos": "noun",
+          "senses": [
+            {
+              "categories": [
+                {
+                  "kind": "other",
+                  "name": "Pages with 1 entry",
+                  "parents": [],
+                  "source": "w"
+                },
+                {
+                  "kind": "other",
+                  "name": "Pages with entries",
+                  "parents": [],
+                  "source": "w"
+                },
+                {
+                  "kind": "other",
+                  "name": "Russian entries with incorrect language header",
+                  "parents": [],
+                  "source": "w"
+                },
+                {
+                  "kind": "other",
+                  "name": "Russian links with redundant alt parameters",
+                  "parents": [],
+                  "source": "w"
+                },
+                {
+                  "kind": "other",
+                  "name": "Russian links with redundant wikilinks",
+                  "parents": [],
+                  "source": "w"
+                },
+                {
+                  "kind": "other",
+                  "name": "Russian nouns with accent pattern a",
+                  "parents": [],
+                  "source": "w"
+                }
+              ],
+              "glosses": [
+                "discomfiture; embarrassing situation"
+              ],
+              "id": "en-конфуз-ru-noun-CPhY1WUA",
+              "links": [
+                [
+                  "discomfiture",
+                  "discomfiture"
+                ]
+              ]
+            }
+          ],
+          "sounds": [
+            {
+              "ipa": "[kɐnˈfus]"
+            },
+            {
+              "audio": "LL-Q7737 (rus)-Lvova-конфуз.wav",
+              "mp3_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6d/LL-Q7737_%28rus%29-Lvova-%D0%BA%D0%BE%D0%BD%D1%84%D1%83%D0%B7.wav/LL-Q7737_%28rus%29-Lvova-%D0%BA%D0%BE%D0%BD%D1%84%D1%83%D0%B7.wav.mp3",
+              "ogg_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6d/LL-Q7737_%28rus%29-Lvova-%D0%BA%D0%BE%D0%BD%D1%84%D1%83%D0%B7.wav/LL-Q7737_%28rus%29-Lvova-%D0%BA%D0%BE%D0%BD%D1%84%D1%83%D0%B7.wav.ogg",
+              "tags": [
+                "Saint-Petersburg"
+              ]
+            }
+          ],
+          "word": "конфуз"
+        },
+        "line": 30064,
+        "raw_sha256": "5fd4efd5a98e2568982afd97794564f5610f80140c9017032215155bce711826"
+      }
+    ],
+    "sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e"
+  }
+}
