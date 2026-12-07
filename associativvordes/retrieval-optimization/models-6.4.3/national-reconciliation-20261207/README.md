@@ -139,3 +139,11 @@ Replay `apply_national_recovered_exact_cohorts.py` from the exact V58 pair, pair
 The recorded CURR German ex-/excursio model had two ancient null-reference comparison envelopes. The original immutable candidate queue and each stored frontier row resolve both envelopes only to Sonderkurs, including the two original source ordinals. The complete pinned original article identifies its only reading and documents Sonder- + Kurs; Duden explicitly traces Kurs to cursus, not excursio. The existing active cursus-model binding to that original head, POS and reading matches and is unchanged. No general bare-reference-to-POS assignment is made.
 
 Exkursion is now strict within the documented and recorded comparison pool in both projections; global candidate coverage is still not established. No membership, IPM, F interval, other rank, production or complete-stage declaration. Both replays matched and the independent all-table and six-language guard audits passed.
+
+## V61: written marks and national SOL–VOC exact evidence
+
+The V60 pair gains 200 exact lane/model/reading positions: 85 documentary roles and 115 alternate or unresolved readings. German Schrift-type roles have two independently validated projection paths; English distinctions include soliloquy spoken on stage, field-specific usages of solution, and movement/action roles of the lexical term. Older captured source bytes are checked separately from the independently typed live rank records. No broader membership or frequency conclusion has been inferred.
+
+The streaming GCIDE reader is byte-equivalent to the prior random-access reader over all 11 requested test members. The retrieval substep measured 2.027 s versus 0.638 s (3.18x in that run), not a whole-project speedup. Whole-pinned-lexicon diagnostics found no pure inflection-only examples among 2,897 consequential typed English targets in the checked cohort; four exact spelling-only variant heads were documented without merging lexical senses or transferring F.
+
+Replay `apply_national_recovered_exact_cohorts.py` from the exact V60 pair and corresponding source pin V61 SHA-256 `fd9929f043fb44a8e82bc50b774a8526fc31df575d994e1e194c304e7d7f1ebc`. Coordinates in the prior V59 handoff are pinned individually. Both outputs matched and passed all-table and six-language guard audits.

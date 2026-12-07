@@ -35,6 +35,22 @@ def checked_manifest(root,config,expected_pin):
   require(used==set(v['inputs']),'unconsumed review packet')
  return v
 def flat(s):return ' '.join(s.split())
+def load_printed_members(g,names):
+ # The immutable xz tar can serve all requested members in one forward pass.
+ require(all(re.fullmatch(r'gcide-0[.]54/CIDE[.][A-Z]',k) for k in names),'invalid GCIDE witness path')
+ left=set(names); found={}
+ if not left:return found
+ with tarfile.open(g,'r|xz') as ar:
+  for t in ar:
+   if t.name not in left:continue
+   require(t.isfile() and 0<t.size<15_000_000,'invalid pinned dictionary member')
+   b=ar.extractfile(t).read()
+   require(len(b)==t.size,'truncated dictionary member')
+   found[t.name]=(sha(b),b)
+   left.remove(t.name)
+   if not left:break
+ require(not left,'missing pinned dictionary members')
+ return found
 def go(root,prev,out,lane,config,expected_pin):
  v=checked_manifest(root,config,expected_pin); T=v['table']; BASE=v['base']; load_export=v['export']
  h=root/'national'; p=h/v['folder']; c=h/'sealed-source-cache/en-physical-rows.jsonl.gz'; g=h/'v44-proof/gcide-0.54.tar.xz'
@@ -42,8 +58,15 @@ def go(root,prev,out,lane,config,expected_pin):
  en={x['line']:x for x in load(c)}
  origin={sha(canon(x).encode()):x for x in load(root/'pos'/f'queue-{lane}'/'remaining-recorded-competitors.jsonl.gz') if x['language']=='en'}
  outrows={}; seen=Counter()
- links={}; members={}; files={}
- with sqlite3.connect(prev.resolve().as_uri()+'?mode=ro',uri=True) as db,tarfile.open(g,'r:xz') as ar:
+ packets={n:list(load(p/n)) for n in v['inputs']}
+ requests=set()
+ for rows in packets.values():
+  for q in rows:
+   if 'member' in q and 'records' in q:requests.add(q['member'])
+   if q.get('lane')!=lane:continue
+   requests.update(w['member'] for w in q.get('independent_base_proof',[]) if 'member' in w)
+ links={}; members=load_printed_members(g,requests); files={}
+ with sqlite3.connect(prev.resolve().as_uri()+'?mode=ro',uri=True) as db:
   tab={t for t, in db.execute('select name from sqlite_schema')}
   cols={t:[r[1] for r in db.execute('pragma table_info('+t+')')] for t in TABLES if t in tab}
   def pool(q,n,ph,ref,original=None):
@@ -68,8 +91,7 @@ def go(root,prev,out,lane,config,expected_pin):
    return d
   def member(q):
    k=q['member']
-   if k not in members:
-    b=ar.extractfile(k).read();members[k]=(sha(b),b)
+   require(k in members,'dictionary member not requested by exact evidence')
    s,b=members[k];require(s==q['member_sha256'],'GCIDE edition entry drift');return b
   def doc(n,hsh):
    f=p/'source'/n
@@ -85,7 +107,7 @@ def go(root,prev,out,lane,config,expected_pin):
   def declared(k,fallback):
    return v.get(k) if 'cohorts' in v else fallback
   def optional(f):
-   return load(p/f) if f is not None else []
+   return packets[f] if f is not None else []
   for z in optional(declared('printed_bases','change-printed-bases.jsonl.gz')):
    mb=member(z)
    for q in z['records']:
@@ -161,13 +183,23 @@ def go(root,prev,out,lane,config,expected_pin):
   for n in spec:
    fn,cl,tag,k=(n[x] for x in ('name','class','tag','schema'))
    if k=='de-typed':continue
-   for q in load(p/fn):
+   for q in packets[fn]:
     if q['lane']!=lane:continue
     if k in {'legacy-en','legacy-context'}:
      a,s=apply_legacy_article('en',q['source_line'],q['source_slot'],q['source_row_sha256'],q['source_edition'],
           q['word'],q['pos'],q['source_sense'],q['source_glosses'])
      stable=(q.get('does_not_join_bare_POS_or_sense_to_typed') and not q.get('bare_row_changed')) if k=='legacy-en' else q['original_typed_rank_link']['does_not_join_bare_POS_or_sense_to_typed']
      require(stable and flat(q['literal_formation']) in flat(a.get('etymology_text','')),'legacy bare and typed rank identities were conflated')
+    elif k=='material' and q.get('recovered_material_must_use_original'):
+     u=q['recovered_carrier_check']; z=q['typed_rank_attachment']
+     require(u['not_joined_bare'] and not q['bare_row_changed'] and
+        (u['rank_ordinal'],u['rank_pool_sha256'],u['old_source_record_sha256'])==(z['rank_ordinal'],z['pool_sha256'],q['physical_hash']),
+        'recovered physical and independent typed rank boundaries diverged')
+     a,s=apply_legacy_article('en',q['source_line'],q['source_slot'],q['physical_hash'],q['source_edition'],
+          q['word'],q['pos'],q['source_sense'],q['source_glosses'])
+     require(flat(q['literal_formation']) in flat(a.get('etymology_text','')) and u['numbered_template_positions'],
+       'exact recovered source contains no numbered formation')
+     numbered_components(a,u['numbered_template_positions'])
     else:
      z=en[q['source_line']]; b=base64.b64decode(z['raw_base64'],validate=True);a=json.loads(b);s=a['senses'][q['source_slot']]
      require(sha(b)==z['raw_sha256']==q.get('source_row_sha256',q.get('physical_hash')) and z['source_sha256']==q['source_edition'] and
@@ -207,7 +239,7 @@ def go(root,prev,out,lane,config,expected_pin):
       v0=db.execute("select payload from stage643_current_recorded_pool where model=? and rank_table='stage643_model_rank'",(m,)).fetchone()[0]
       p0=json.loads(v0); matches=[row for row in p0['recorded_competitors'] if row[:2]==[q['affected_rank'],ref]]
       require(len(matches)==1 and [p0['representative_F_lower'],matches[0][-1]]==q['guarded_current_F'],'exact normalized rank bound drift')
-      if z:=q.get('v56_typed_rank_attachment'):
+      if z:=q.get('typed_rank_attachment',q.get('v56_typed_rank_attachment')):
        require(q['no_whole_word_or_POS_change'] and not q['bare_row_changed'],'historical bare/typed identities must remain separate')
        pool(q,z['rank_ordinal'],z['pool_sha256'],ref,z['exact_typed_rank_row'])
       for y in q.get('primary_specialist_locators',[]):independent(y)
@@ -227,7 +259,7 @@ def go(root,prev,out,lane,config,expected_pin):
              'chosen printed lexical branch no longer exact')
      status=cl
     put(q,q['source_sense'] or f'line:{q["source_line"]}:slot:{q["source_slot"]}',status,tag)
-  for q,tag in ((q,n['tag']) for n in spec if n['schema']=='de-typed' for q in load(p/n['name'])):
+  for q,tag in ((q,n['tag']) for n in spec if n['schema']=='de-typed' for q in packets[n['name']]):
    if q['lane']!=lane:continue
    m=q['model'];ref=q['exact_typed_reference'];j=q['rank_recorded_ordinal']
    y=loc(q['exact_recorded_source_locus'],lane);v=q['active_exact_model_scope']; w=loc(v['locus'],lane)
