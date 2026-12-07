@@ -107,3 +107,29 @@ filled with estimates or counted as zero. The unresolved major groups
 are external candidate lexical identities and ambiguity between readings
 or grammatical roles; natural-language source evidence is necessary
 before the next admissibility and frequency transfer.
+
+## Exact archived owner exclusion (EN *fetish*, scope 1127)
+
+A narrower owner-scope audit found the historical explicitly rejected
+`fet-` correspondence still active under `fac` / `facticius`. The
+authoritative original decision E:2405:83044 cites the exact same pinned
+original dictionary line and amulet/talisman reading as the working
+archived scope. No later exact positive owner decision was found. This
+is not a new linguistic or normative decision.
+
+The explicit replay moves only the experimental binding to the existing
+suspension table, saves original model/rank payloads for rollback, and
+adds an exact protected guard. Membership, lexeme, sense, original
+source evidence and all IPM values are retained. The next documented
+comparison is *factitious*, but six recorded upper bounds still reach
+its frequency, so the model has no selected strict representative.
+Other readings, descendant forms and languages were not blanketed by
+the exclusion. Separate preservation audits and repeated SQLite builds
+are in `owner-recheck`.
+
+Use the expanded supplement command with `--tag national-v3
+--owner-binding-audit national/first-cycle/fetish-exact-owner-correspondence-audit.json
+--owner-audit-sha 7df401ae502a1b033bade3b3b6b8cfff6687d354d18ff46a878ca3c1ab3f6df4`
+in addition to `--apply-prior-exclusion`. Without these flags the earlier
+reports remain reproducible. Source article, authority and supersession
+guards reject deviations.

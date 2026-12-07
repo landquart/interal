@@ -5,6 +5,7 @@ from pathlib import Path
 from integrate_national_competitor_evidence import load, proof_rows, prove_source, STATUS
 from reconcile_national_formation import canon, digest, require
 from apply_exact_prior_exclusion import derive as prior_rank_exclusion, apply_in_transaction
+from suspend_stale_owner_excluded_binding import changes as owner_binding_changes, apply as apply_owner_binding
 
 WRONG='wrong_model_for_exact_dictionary_reading'
 def source_check(dictionary,records,lang):
@@ -119,6 +120,8 @@ def main():
     p.add_argument('--extra-en',type=Path,nargs='*',default=[])
     p.add_argument('--tag',default=None)
     p.add_argument('--apply-prior-exclusion',action='store_true')
+    p.add_argument('--owner-binding-audit',type=Path)
+    p.add_argument('--owner-audit-sha')
     p.add_argument('--keep',type=Path,help='optional output directory for complete SQLite copies')
     p.add_argument('--replay',action='store_true',help='check hashes of existing primary outputs; sequential disposable copies')
     a=p.parse_args()
@@ -144,12 +147,23 @@ def main():
         require(digest(path)==proof_record['sha256'],'FEW scan checksum')
     history_model={'4210':('en','refine','FINIS'),'4217':('en','refinement','FINIS'),
                    '4225':('de','Raffinerie','FINIS'),'12356':('en','valuation','VALERE')}
+    owner_guard=None
+    if a.owner_binding_audit:
+        gsha=digest(a.owner_binding_audit)
+        require(gsha==a.owner_audit_sha,'pinned exact owner scope audit required')
+        owner_guard=json.loads(a.owner_binding_audit.read_text())
+        require(owner_guard.get('current_owner_store_no_positive_supersession_verified') is True
+                and owner_guard['scope']=='et11:membership:1127'
+                and owner_guard['owner_source_sha256']=='f879ee6b5b8aaf402a18cf26460bf46e3677a2dfd84b5bab78017a460cb273bf'
+                and owner_guard['decision']['decision']=='excluded'
+                and owner_guard['decision']['authority']=='owner_explicit','exact owner scope not verified')
     for lane in ['less','cond']:
         predecessor=a.root/'national'/'first-cycle'/lane/'index.sqlite'
         q=a.root/'pos'/f'queue-{lane}'/'remaining-recorded-competitors.jsonl.gz'
         with sqlite3.connect(predecessor.resolve().as_uri()+'?mode=ro',uri=True) as db:
             raw=list(load(q))
             rank_diff=prior_rank_exclusion(db) if a.apply_prior_exclusion else {}
+            owner_diff=owner_binding_changes(db,owner_guard,lane) if owner_guard else None
             rows=proof(db,raw,packets,lane,exclusions)
             english=proof_rows(db,en_other,raw,lane,exclusions)
             require(not (rows.keys() & english.keys()),'secondary proof collisions')
@@ -182,12 +196,18 @@ def main():
                               [(k,canon(v)) for k,v in sorted(history_rows.items())])
                 if rank_diff: apply_in_transaction(c,rank_diff)
                 c.commit()
+                if owner_diff: apply_owner_binding(c,owner_diff,gsha)
                 require(c.execute('pragma quick_check').fetchall()==[('ok',)],'invalid output')
             result={'source_sha256':h,'input_sha256':digest(predecessor),'output_sha256':digest(dst),
                     'packet_sha256':{p.name:digest(p) for p in [*roots,history_path]},'queue_sha256':digest(q),
                     'historical_reviewed_scopes':len(history_rows),
                     'links':{l:{s:v for (ll,s),v in sorted(counts.items()) if l==ll} for l in ['en','de','ru'] if any(ll==l for ll,_ in counts)},
                     'memberships_changed':0,'ranks_changed':len(rank_diff),'frequencies_changed':0}
+            if owner_diff:
+                result['suspended_exact_owner_scope']='et11:membership:1127'
+                result['owner_binding_audit_sha256']=gsha
+                result['active_bindings_delta']=-1
+                result['rank_update_for_owner_scope']=2
             if rank_diff:
                 result['exact_prior_exclusion_scope']='et11:membership:822'
                 result['new_recorded_representatives']={t:sum(not v['previous_status'].startswith('unique_') and v['pool']['strict_recorded_representative'] is not None
