@@ -1,0 +1,35 @@
+{
+  "version": 168,
+  "lane": "less",
+  "status": "partial_completion_audited",
+  "base_version": 163,
+  "base_sha256": "7321e94b3fde4f70f58798777cc3f34ad309986a44558f676e31bfbbb7f5e448",
+  "output_sha256": "ca3ce8705fe1df219c9e76cfa2c7c699c973b69488c81bdc643f464409794fb7",
+  "delta_sha256": "87547214b145580a1400b26267e8e19ced34d613c8288e2f5fd01e8c2252caf2",
+  "replay_zip_sha256": "1190b97652e6d203152efa36fa0db6d6c07c995e008c53951d634a5d74177d31",
+  "plan_sha256": "32a7859025c5b7bf8d01a691072e2d52cb03e8b45c7d6ed144b99b655a479974",
+  "new_source_proofs": 237,
+  "remaining": {
+    "en": 682,
+    "de_primary": 227,
+    "de_additional": 190,
+    "ru": 0,
+    "total": 1099
+  },
+  "audit": {
+    "original_tables_checked": 226,
+    "all_original_nonrank_tables_unchanged": true,
+    "independent_plan_equal": true,
+    "changed_rank_models": 37,
+    "membership_changes": 0,
+    "frequency_observations_mutated": 0,
+    "model_binding_changes": 0,
+    "strict_recorded_certificates_added": 0,
+    "strict_recorded_certificates_revoked": 0
+  },
+  "limitations": [
+    "Consolidated rebuild from exact V163, not an asserted byte-identical continuation of transient V167",
+    "Conditional lane not rebuilt in this run",
+    "Replay archive supplied separately; this commit publishes the receipt only"
+  ]
+}
