@@ -15,3 +15,19 @@ On the exact V43 SQLite pair, independently checked 73 typed comparator roles ac
 Reproduce: stage `v44/*.jsonl.gz` in the `national/v44-proof/` directory, fetch the exact original headers/editions specified in `primary-source-recovery-list.json` into `national/v44-proof/source`, and stage GNU GCIDE 0.54 (`https://ftp.gnu.org/gnu/gcide/gcide-0.54.tar.xz`, pinned inside the script) at `national/v44-proof/gcide-0.54.tar.xz`. Use the original V43 databases and existing original ET11, sealed English source and queues, then run `apply_v44_parent_reading_disambiguation.py --root DIR --prev ORIGINAL.sqlite --out RESULT.sqlite --lane less` and independently for `cond`. If a mutable original published web page no longer matches the original hash, do not claim independent proof reconstruction from new bytes; verify against a retained original source image or apply the separate exact checkpoint delta when available.
 
 These are continuation checkpoints; none constitutes national or global acceptance.
+
+## Exact SQLite checkpoint recovery from the initial pair (no renewed research)
+
+The 2,951,082-byte combined checkpoint delta restores both complete V44 databases exactly from the two SHA-256-pinned starting files used at revision `d0f591c4af9229902e38e119c0b2849d6386dd5c`. Do not substitute a database from another revision. Confirm both initial file hashes against the respective JSON receipts. This is a byte-exact checkpoint, not a substitute for independent checking of the evidence or proof of task completion.
+
+From this directory, place the initial files elsewhere and use a separate writable restoration directory:
+
+```sh
+(cd v44-recovery && sha256sum -c SHA256SUMS)
+cat v44-recovery/less.page-delta.gz.part* > less.delta.gz
+cat v44-recovery/cond.page-delta.gz.part* > cond.delta.gz
+python3 replay_national_sqlite_page_delta.py restore ORIGINAL_LESS.sqlite RESTORED_LESS.sqlite less.delta.gz --expected-delta-sha256 964dd048b9707ed07296477010759e660275a42377572f1c5bb001166301208b
+python3 replay_national_sqlite_page_delta.py restore ORIGINAL_COND.sqlite RESTORED_COND.sqlite cond.delta.gz --expected-delta-sha256 5dc3a1eb79c255ad263a1e14f5fa808e0dd61af5b93e0d1b9fae80e878290da5
+```
+
+The operation refuses existing output paths or mismatched inputs and applies changes atomically. Both restored databases were compared byte-for-byte to the independent V44 build and each passed SQLite quick and foreign-key checks. Delta reconstruction never calls a network source.
