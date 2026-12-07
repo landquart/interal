@@ -1,0 +1,43 @@
+test_audit_catches_stale_predecessor_remerge (test_apply.Split.test_audit_catches_stale_predecessor_remerge) ... ok
+test_bad_packet_is_atomic (test_apply.Split.test_bad_packet_is_atomic) ... ok
+test_cannot_move_same_suspended_exact_scope (test_apply.Split.test_cannot_move_same_suspended_exact_scope) ... ok
+test_cannot_vacate_parent_with_suspended_scope (test_apply.Split.test_cannot_vacate_parent_with_suspended_scope) ... ok
+test_collision_atomic (test_apply.Split.test_collision_atomic) ... ok
+test_new_revisions_keep_previous_scope_and_old_ledger_immutable (test_apply.Split.test_new_revisions_keep_previous_scope_and_old_ledger_immutable) ... ok
+test_sql_failure_rolls_back_after_writes (test_apply.Split.test_sql_failure_rolls_back_after_writes) ... ok
+test_survivor (test_apply.Split.test_survivor) ... ok
+test_suspended_rows_stay_on_survivor (test_apply.Split.test_suspended_rows_stay_on_survivor) ... ok
+test_v2_scope_replay_and_existing_child_fail_closed (test_apply.Split.test_v2_scope_replay_and_existing_child_fail_closed) ... /usr/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f813c0d8a90>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f813c0d89a0>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f813c0d9210>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f813c0d95d0>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f813c0d96c0>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f813c0d97b0>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f813c0d9990>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f813c0d9a80>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/encoder.py:252: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f813c0d9b70>
+  _iterencode = c_make_encoder(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_vacated_and_equal (test_apply.Split.test_vacated_and_equal) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.028s
+
+OK
