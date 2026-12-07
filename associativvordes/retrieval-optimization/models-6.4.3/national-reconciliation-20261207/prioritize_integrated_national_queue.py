@@ -22,7 +22,7 @@ def priority(args):
             # Use only actually integrated documentary proofs. Existing
             # rank entries may still have alternate or untyped origins.
             tables={n for n, in db.execute("select name from sqlite_schema")}
-            for t in ('stage643_national_competitor_evidence','stage643_v12_documented_de_comparisons','stage643_v14_documented_national_comparisons'):
+            for t in ('stage643_national_competitor_evidence','stage643_v12_documented_de_comparisons','stage643_v14_documented_national_comparisons','stage643_v21_indexed_national_morphology','stage643_v22_native_specific_formation'):
                 if t not in tables: continue
                 for m,ref,_,p0 in db.execute('select * from '+t):
                     x=json.loads(p0)

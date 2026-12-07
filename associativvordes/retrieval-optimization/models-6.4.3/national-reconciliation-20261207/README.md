@@ -499,3 +499,32 @@ ac3ea71c07de46a420f39db91cdd4fbe4ed20ad58f4af87d14ce96aed8476227)
 in national/v21-proof. Run apply_indexed_national_morphology_clusters.py
 and audit_indexed_morphology_only.py. Both independent SQLite
 outputs reproduced exactly; all original tables remain unchanged.
+
+## V22: exact national donor and compound evidence and scoped handoff
+
+The follow-up captures 33 main and 43 conditional independent scoped
+proof rows, including exact historical donor, constituent and current
+model links. Four incompatible English readings are recorded separately
+and do not clear a homographic comparator. Earlier SAL uncertainty
+remains documented with independent historical references. The extra
+German frozen physical lines and alternative Lewis & Short TEI loci
+recover source proofs without using a loosely similar word.
+
+Both independently replayed snapshots preserve all original tables.
+The next-step handoff contains separate lanes and original raw queues
+for 1,695 national rank models apiece, their exact recorded comparisons
+and interval bounds, proof links, 3,619 live lexeme interval profiles,
+the original 36 residual scopes and 23 archived sets. A lookup target
+or recorded-pool proof is not a new identity, permission or coverage
+claim. Unresolved lexical candidates and frequency source needs remain.
+
+Use checked V21 SQLite inputs, the pinned Lewis & Short TEI source
+(933ba8fde0ef06823f69a130c95ba6f345ece3cb1603514b17972d1edd421d32),
+the original owner exclusions, and the compact evidence and handoff
+pack Interal_643_v22_scoped_national_handoff_20261207.zip (SHA-256
+2e569f15263ca705dea6ff0c5440d56486f4df83784bc377ca58f87e2f4847b3).
+The pack is internal; no source corpus text or repeated SQLite archives
+are needed in the repository. Use apply_next_native_exact_formation.py,
+audit_next_native_exact_formation.py, national_model_frequency_handoff.py,
+and prioritize_integrated_national_queue.py. Do not equate this handoff
+with closure of the complete national stage.
