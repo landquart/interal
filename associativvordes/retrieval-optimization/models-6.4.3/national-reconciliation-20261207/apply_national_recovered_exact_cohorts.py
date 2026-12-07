@@ -207,6 +207,10 @@ def go(root,prev,out,lane,config,expected_pin):
       v0=db.execute("select payload from stage643_current_recorded_pool where model=? and rank_table='stage643_model_rank'",(m,)).fetchone()[0]
       p0=json.loads(v0); matches=[row for row in p0['recorded_competitors'] if row[:2]==[q['affected_rank'],ref]]
       require(len(matches)==1 and [p0['representative_F_lower'],matches[0][-1]]==q['guarded_current_F'],'exact normalized rank bound drift')
+      if z:=q.get('v56_typed_rank_attachment'):
+       require(q['no_whole_word_or_POS_change'] and not q['bare_row_changed'],'historical bare/typed identities must remain separate')
+       pool(q,z['rank_ordinal'],z['pool_sha256'],ref,z['exact_typed_rank_row'])
+      for y in q.get('primary_specialist_locators',[]):independent(y)
      for z in q['base_anchors']:
       anchor(m,z['id'],z['sense'],z['word'],z['sha256'],z['first'],z['gloss'])
      for z in q.get('frozen_base_head_inventory',[]):

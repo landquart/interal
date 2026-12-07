@@ -127,3 +127,9 @@ Replay with `apply_national_recovered_exact_cohorts.py`, exact V56 inputs and ha
 The complete pinned English word/POS inventory, primary usage, lexical donor statements, and exact prior pool rows independently support removing three typed nouns from the **FLU / English / Latin fluctus** comparison only: fluxbrane, fluxonium, and fluxtube. The attested technical donor is English flux (via fluxon for fluxonium), from Latin fluxus, not fluctus. Five unresolved comparisons in each projection still overlap; no newly certified representative. Chemiflux, existing membership, frequency, and unrelated reading/model data are unchanged.
 
 Replay `apply_v58_exact_fluxus_rank_guard.py` from the exact V57 pair and original pinned EN lexicon and archive with V58 proof SHA-256 `7204c3e9f1e1d62d17444a8d4bc5ae7c6ef769dd4bd6e74ddf2582094324b235`. The two independent outputs per projection were byte-identical. Independent all-table audit checked exact rank-only deltas and the general six-language guards.
+
+## V59: national moderation, writing, reaction, and model cohorts
+
+The V58 national pair gains 289 exact lane/model/reading positions: 131 source-backed roles, and 158 alternative or held readings. Distinguishes English actual sources for moderation, signatures, transcription, technical and institutional uses, and German exact chemical reactions, model forms and readings of Natur. The conditional rank evidence for unsubscription is attached to its real narrower immutable typed comparison; no source frequency was changed. No form identity, automatic membership, global rank, or threshold inference.
+
+Replay `apply_national_recovered_exact_cohorts.py` from the exact V58 pair, paired V57 exports (coordinate witnesses), and V59 manifest SHA-256 `4b4f0d08641abdd7aab1c2936cb31f68e05f8c6a0495e58f04df37cab3eafff8`. The two independent outputs per projection matched byte for byte; the all-table and six-language validation reports are included.
