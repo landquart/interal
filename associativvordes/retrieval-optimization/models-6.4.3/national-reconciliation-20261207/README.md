@@ -558,3 +558,19 @@ Interal_643_v23_exact_primary_cohort_sources_20261207.zip (checksum
 32fd7342167db7bf0eebcc470ee0f973725b231cd49af3a986fbb1072cb74234).
 Run apply_remaining_shared_morphology_cohorts.py and independent
 audit_remaining_morphology_cohorts.py. Both repeats were byte-identical.
+
+## V24: exact archived FIN/VAL comparison repair
+
+Five incorrect candidate-to-model comparisons per projection were
+removed from both rank tables. Original Académie, TLFi, Oxford, Duden,
+American Heritage and Anglo-Norman Dictionary evidence keeps the
+specific refining and worth-estimation readings separate from the
+wrong finalis, validus, and prae- model comparisons. The positive
+preferred routes and their genuine historical alternatives remain
+untouched, including FIN finio and the VAL nominal versus valuer route.
+No new recorded strict leader, IPM change, admission, or coverage claim.
+
+Apply from V23 with apply_shared_historical_wrong_model_guards.py.
+Use the pinned ET11 archive and dictionary sources at the exact URLs
+and checksums in SOURCES. Independent all-table audit and both
+byte-exact repeats are recorded in v24.
