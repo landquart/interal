@@ -1,0 +1,262 @@
+{
+  "complete_locked_BNC_POS_scope": false,
+  "earlier_control_hold_sha256": "1c19964b0fe85f06bf8d240e3c9ff8b13c77acff43b9432a18626e606dff85d3",
+  "frozen_dictionary_rows_scanned": 1499161,
+  "model": "stage643:model:cred:en:prefix:negative:in",
+  "native_BNC_carrier_rows": 109083,
+  "no_conditional_lane_bound_transferred": true,
+  "no_membership_or_POS_promotion": true,
+  "no_missing_as_zero": true,
+  "no_new_source_observation_admitted": true,
+  "records": [
+    {
+      "active_competition_identity": "incredibility\tnoun",
+      "approved_agg_rows": {
+        "bnc-clean2.lemmatized_spacy_ipm6.json": {},
+        "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {}
+      },
+      "audited_lookup_preimages": [
+        "incredibilities",
+        "incredibility"
+      ],
+      "blocker": "Both approved BNC and ukWaC carry [0,null]. Retained BNC spelling/count list is truncated/untyped and cannot establish exhaustive lexical POS upper; UK public contextual edition has no locked concordance to approved cleaned source. Exact head documentary presence, if any, does not change frequency or promote bare comparator.",
+      "current_strict_F_upper": 66.724508549189,
+      "native_frozen_dictionary_heads": [
+        {
+          "POS": "noun",
+          "etymology": "From Latin incredibilitas, equivalent to incredible + -ity.",
+          "line": 120217,
+          "raw_sha256": "f034d47322cd0bac9c9b231a8d833b76488ff74caa6ea0ce885550ea9b92fbd5",
+          "slots": [
+            {
+              "alt_of": null,
+              "form_of": null,
+              "gloss": [
+                "The quality of being incredible; incredibleness."
+              ],
+              "slot": 0
+            },
+            {
+              "alt_of": null,
+              "form_of": null,
+              "gloss": [
+                "That which is incredible."
+              ],
+              "slot": 1
+            }
+          ],
+          "word": "incredibility"
+        },
+        {
+          "POS": "noun",
+          "etymology": null,
+          "line": 634161,
+          "raw_sha256": "fa77530a3180e5ae2d59a581d2eaf0944a9d8a00dda00af83e164911d6e7b70c",
+          "slots": [
+            {
+              "alt_of": null,
+              "form_of": [
+                {
+                  "word": "incredibility"
+                }
+              ],
+              "gloss": [
+                "plural of incredibility"
+              ],
+              "slot": 0
+            }
+          ],
+          "word": "incredibilities"
+        }
+      ],
+      "prior_conditional_F_upper": 33.71140785600579,
+      "retained_BNC_literal_plural_lookup_rows": [],
+      "safe_numeric_upper": null,
+      "strict_incumbent_F": 55.31032132680324,
+      "sufficient_independent_one_source_caps": [
+        {
+          "category": "normative",
+          "other_category_F_upper_contribution": 33.39117521585566,
+          "proof_scope": "sufficient_with_other_category_upper_bounds_fixed_no_equality",
+          "source_intervals": {
+            "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+              0,
+              null
+            ]
+          },
+          "sources_requiring_evidence": [
+            "en/bnc-clean2.lemmatized_spacy_ipm6.json"
+          ],
+          "strict_sum_IPM_below": 41.642419166812374,
+          "strict_sum_variable_IPM_below": 41.642419166812374
+        },
+        {
+          "category": "web",
+          "other_category_F_upper_contribution": 33.39117521585566,
+          "proof_scope": "sufficient_with_other_category_upper_bounds_fixed_no_equality",
+          "source_intervals": {
+            "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+              0,
+              null
+            ]
+          },
+          "sources_requiring_evidence": [
+            "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+          ],
+          "strict_sum_IPM_below": 41.642419166812374,
+          "strict_sum_variable_IPM_below": 41.642419166812374
+        }
+      ],
+      "word": "incredibility"
+    },
+    {
+      "active_competition_identity": "incredibleness\tnoun",
+      "approved_agg_rows": {
+        "bnc-clean2.lemmatized_spacy_ipm6.json": {},
+        "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {}
+      },
+      "audited_lookup_preimages": [
+        "incredibleness",
+        "incrediblenesses"
+      ],
+      "blocker": "Both approved BNC and ukWaC carry [0,null]. Retained BNC spelling/count list is truncated/untyped and cannot establish exhaustive lexical POS upper; UK public contextual edition has no locked concordance to approved cleaned source. Exact head documentary presence, if any, does not change frequency or promote bare comparator.",
+      "current_strict_F_upper": 66.6763453898193,
+      "native_frozen_dictionary_heads": [
+        {
+          "POS": "noun",
+          "etymology": "Etymology tree\nEnglish incredible\nProto-Germanic *-inōną\nProto-Indo-European *-dyé-\nProto-Germanic *-atjaną\nProto-Indo-European *-tus\nProto-Germanic *-þuz\nProto-Germanic *-assuz\nProto-Germanic *-inassuz\nProto-West Germanic *-nassī\nOld English -nes\nMiddle English -nesse\nEnglish -ness\nEnglish incredibleness\nFrom incredible + -ness.",
+          "line": 120218,
+          "raw_sha256": "8bbb1121441c9fd3512b3894a993cde68ca296c17cfa5949dd92b3760bb57871",
+          "slots": [
+            {
+              "alt_of": null,
+              "form_of": null,
+              "gloss": [
+                "Incredibility."
+              ],
+              "slot": 0
+            }
+          ],
+          "word": "incredibleness"
+        }
+      ],
+      "prior_conditional_F_upper": 33.6632446966361,
+      "retained_BNC_literal_plural_lookup_rows": [],
+      "safe_numeric_upper": null,
+      "strict_incumbent_F": 55.31032132680324,
+      "sufficient_independent_one_source_caps": [
+        {
+          "category": "normative",
+          "other_category_F_upper_contribution": 33.34301205648597,
+          "proof_scope": "sufficient_with_other_category_upper_bounds_fixed_no_equality",
+          "source_intervals": {
+            "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+              0,
+              null
+            ]
+          },
+          "sources_requiring_evidence": [
+            "en/bnc-clean2.lemmatized_spacy_ipm6.json"
+          ],
+          "strict_sum_IPM_below": 41.9955097905824,
+          "strict_sum_variable_IPM_below": 41.9955097905824
+        },
+        {
+          "category": "web",
+          "other_category_F_upper_contribution": 33.34301205648597,
+          "proof_scope": "sufficient_with_other_category_upper_bounds_fixed_no_equality",
+          "source_intervals": {
+            "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+              0,
+              null
+            ]
+          },
+          "sources_requiring_evidence": [
+            "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+          ],
+          "strict_sum_IPM_below": 41.9955097905824,
+          "strict_sum_variable_IPM_below": 41.9955097905824
+        }
+      ],
+      "word": "incredibleness"
+    },
+    {
+      "active_competition_identity": "incredulosity",
+      "approved_agg_rows": {
+        "bnc-clean2.lemmatized_spacy_ipm6.json": {},
+        "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {}
+      },
+      "audited_lookup_preimages": [
+        "incredulosities",
+        "incredulosity"
+      ],
+      "blocker": "Both approved BNC and ukWaC carry [0,null]. Retained BNC spelling/count list is truncated/untyped and cannot establish exhaustive lexical POS upper; UK public contextual edition has no locked concordance to approved cleaned source. Exact head documentary presence, if any, does not change frequency or promote bare comparator.",
+      "current_strict_F_upper": 66.66666666666667,
+      "native_frozen_dictionary_heads": [
+        {
+          "POS": "noun",
+          "etymology": "From incredulous + -ity on the model of formations such as curiosity.",
+          "line": 1189042,
+          "raw_sha256": "d7a0330e927c7c563118addb347a9dad73cf26a67aa1ea19b6505f6e40380202",
+          "slots": [
+            {
+              "alt_of": null,
+              "form_of": null,
+              "gloss": [
+                "incredulity, incredulousness"
+              ],
+              "slot": 0
+            }
+          ],
+          "word": "incredulosity"
+        }
+      ],
+      "prior_conditional_F_upper": 33.65356597348347,
+      "retained_BNC_literal_plural_lookup_rows": [],
+      "safe_numeric_upper": null,
+      "strict_incumbent_F": 55.31032132680324,
+      "sufficient_independent_one_source_caps": [
+        {
+          "category": "normative",
+          "other_category_F_upper_contribution": 33.333333333333336,
+          "proof_scope": "sufficient_with_other_category_upper_bounds_fixed_no_equality",
+          "source_intervals": {
+            "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+              0,
+              null
+            ]
+          },
+          "sources_requiring_evidence": [
+            "en/bnc-clean2.lemmatized_spacy_ipm6.json"
+          ],
+          "strict_sum_IPM_below": 42.06681784357008,
+          "strict_sum_variable_IPM_below": 42.06681784357008
+        },
+        {
+          "category": "web",
+          "other_category_F_upper_contribution": 33.333333333333336,
+          "proof_scope": "sufficient_with_other_category_upper_bounds_fixed_no_equality",
+          "source_intervals": {
+            "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+              0,
+              null
+            ]
+          },
+          "sources_requiring_evidence": [
+            "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+          ],
+          "strict_sum_IPM_below": 42.06681784357008,
+          "strict_sum_variable_IPM_below": 42.06681784357008
+        }
+      ],
+      "word": "incredulosity"
+    }
+  ],
+  "source_pins": {
+    "bnc-clean2.lemmatized_spacy_ipm6.json": "2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f",
+    "bnc-clean2.num": "5d6e12ca8cb5c298cc2c9fcb20348a3b626b65c3e7f20f5b45d2fb74a40de28e",
+    "en_lookup.gz": "8b5c845960584fdf72291e4f70f0a5e4401568492f4e090c013eec00d67bda05",
+    "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b"
+  },
+  "ukwac_edition_provenance_receipt_sha256": "9532b52edc28cad79de9c51db5739da1c5caab80608d2f6d29edc84e8c9cef61"
+}
