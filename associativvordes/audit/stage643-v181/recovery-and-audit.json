@@ -1,0 +1,41 @@
+{
+  "version": 181,
+  "lane": "less",
+  "status": "partial_completion_audited",
+  "base_version": 180,
+  "base_sha256": "05d2358fef2ec19b24b787b01e0b335d4f2c599a6970b27b4cd4e74d4ad15f52",
+  "output_sha256": "79d722a6206626f1e1b0ede9cea15f09fe8540ab27a557366f1b5e65b088a0ff",
+  "delta_sha256": "84f132356f5518ecffd935ffbff11503668888a083e082f4ee205740c0c8b6bf",
+  "plan_sha256": "cf9b82495548cf1851b0332b242c66c6b78af9635a2e9d38999b91947d79ac65",
+  "replay_zip_sha256": "85f9bfb4a0e7180c2e6cfd1daf3b543bf8326b39923f526ed79e30e7c0c649e7",
+  "remaining_queue_sha256": "b6ed6ea3ababfe366abef6a1e14aab7e399151af0972e683d98bd8e00ce380ae",
+  "new_source_scope_decisions": 50,
+  "cumulative_since_v176": 168,
+  "cumulative_since_v163": 785,
+  "remaining": {
+    "en": 334,
+    "de_primary": 140,
+    "de_additional": 77,
+    "ru": 0,
+    "total": 551
+  },
+  "audit": {
+    "original_tables_checked": 286,
+    "all_original_nonrank_tables_unchanged": true,
+    "independent_plan_equal": true,
+    "changed_rank_models": 4,
+    "archived_comparisons_restored": 6,
+    "membership_changes": 0,
+    "frequency_observations_mutated": 0,
+    "model_binding_changes": 0,
+    "strict_recorded_certificates_added": 0,
+    "strict_recorded_certificates_revoked": 0
+  },
+  "limitations": [
+    "Only primary less lane rebuilt",
+    "Two partial historical splits excluded from automatic routing",
+    "No new membership admission or global representative certification",
+    "Report published; full replay archive provided separately",
+    "Task incomplete"
+  ]
+}
