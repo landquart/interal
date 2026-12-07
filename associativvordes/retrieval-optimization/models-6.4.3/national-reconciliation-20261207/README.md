@@ -89,3 +89,17 @@ V53 adds 71 documentary positions and retains 108 distinct or unresolved contras
 The separate protected-branch sensitivity audit tests eight exact archival cases in both projections without overriding owner's authorization or filling new frequencies. Three incumbent comparisons are strictly unaffected under the indicated existing-model branch: valuation in both projections and indict in the conditional projection. Seven other current-model comparisons can still affect the recorded order or lack a verified incumbent floor. Hypothetical/unmapped branches are kept explicitly unmapped. This is not a representative certificate or a conclusion about the rest of the model space.
 
 Stage the V53 manifest and JSONL files under `national/v53-proof`, restore original evidence according to its physical-byte and source manifests, and replay with `apply_national_recovered_exact_cohorts.py` from the exact V52 broad snapshots and lane exports. Expected reviewed manifest SHA-256 `60c5b1613e380ae7c659750c5e9d30a4712ab87b4d4ecf8bd32d85d3eec96f6b`. Both projections reproduced and original six-language regression guards passed. No change to prior memberships, frequency, ranking, or production.
+
+## Second byte-exact compact checkpoint: V52
+
+The last published recovery bundle reconstructed V44. The new bundle carries all intervening verified SQLite changes through V52 (the first physically recovered national cohort) from the very same two starting databases. For each lane, see `v52-recovery/*restore.json` for preimage and result SHA-256. Total delta size is 3,705,596 bytes. Verify all shards, concatenate each projection in order, and reconstruct into separately named SQLite outputs:
+
+```sh
+(cd v52-recovery && sha256sum -c SHA256SUMS)
+cat v52-recovery/less.page-delta.gz.part* > less.delta.gz
+cat v52-recovery/cond.page-delta.gz.part* > cond.delta.gz
+python3 replay_national_sqlite_page_delta.py restore ORIGINAL_LESS.sqlite RESTORED_LESS.sqlite less.delta.gz --expected-delta-sha256 87ffeb9d4435d44c6a34f9ea35cfc8ed869b09dd32a846cf227ce74f8ecc586c
+python3 replay_national_sqlite_page_delta.py restore ORIGINAL_COND.sqlite RESTORED_COND.sqlite cond.delta.gz --expected-delta-sha256 ec75de989e4ad794e3e13a5acc9fcf6580ac0b381820f74d968dba763b7f2c57
+```
+
+Verified byte-for-byte against both independent V52 builds plus SQLite structure and foreign-key checks. The new regression suite verifies that corrupt deltas, different preimages and existing output paths are rejected. V53 is a subsequent documentary operation and is not included in this V52 checkpoint. No production changes, no final stage acceptance, and no new method.

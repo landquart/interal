@@ -2,6 +2,7 @@
 """Compact byte-exact SQLite checkpoint delta. Immutable input and footer verified."""
 import argparse,gzip,hashlib,io,json,mmap,os,shutil,sqlite3,struct,tempfile,zlib
 from pathlib import Path
+from contextlib import closing
 M=b'INTERAL643\x00PAGEDELTA\x01'
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
@@ -45,7 +46,7 @@ def restore(old,delta,out,expected):
                     f.seek(i*ps);f.write(b);prior=i
                 f.flush();os.fsync(f.fileno())
             fail(not z.read(1) and sha(work)==r['output_sha256'] and sha(old)==r['base_sha256'],'restored SQLite output hash drift')
-            with sqlite3.connect(work.as_uri()+'?mode=ro',uri=True) as db:
+            with closing(sqlite3.connect(work.as_uri()+'?mode=ro',uri=True)) as db:
                 fail(db.execute('pragma quick_check').fetchall()==[('ok',)] and not db.execute('pragma foreign_key_check').fetchall(),'restored SQLite is not valid')
             os.replace(work,out)
     return r|dict(delta_sha256=expected,delta_bytes=delta.stat().st_size,exact_restore_verified=True)
