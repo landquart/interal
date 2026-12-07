@@ -13,6 +13,19 @@ def export(path,out,lane):
  tables={x[0]for x in d.execute("select name from sqlite_schema where type='table'")}
  latest={};moves={};evt=collections.Counter();delta=collections.Counter()
  granted_new_children={};observed_new_child_parents={}
+ correction_table='stage643_owner_postroot_scope_route_supersessions'
+ supersessions={}
+ applied_supersessions=set()
+ if correction_table in tables:
+  for rev,scope,old,new,prior,p0 in d.execute('select revision,scope,old_model,new_model,prior_route_sha256,payload from '+correction_table):
+   event=json.loads(p0)
+   require(event['lane']==lane and event['revision']==rev and event['scope']==scope and event['old_model']==old and event['new_model']==new and
+     event['authority']=='explicit_owner_distinguishes_models','owner correction provenance does not identify exact current route')
+   require(__import__('hashlib').sha256(event['prior_owner_route_payload'].encode()).hexdigest()==prior,'original exact prior owner bytes not reproduced')
+   require(d.execute('select payload from stage643_owner_postroot_batch_scope_route_history where scope=?',(scope,)).fetchall()==
+     [(event['prior_owner_route_payload'],)],'historical exact event not retained verbatim')
+   require((rev,scope)not in supersessions,'duplicate exact later owner override')
+   supersessions[rev,scope]=(old,new)
  for t in (ONE,FIRST,HISTORY):
   if t not in tables: continue
   for old,p0 in d.execute('select legacy_model,payload from '+t+(' order by revision,legacy_model' if t==HISTORY else ' order by legacy_model')):
@@ -22,7 +35,12 @@ def export(path,out,lane):
    require(kids and (old not in latest or latest[old]),'archived legacy resurrected')
    for k,m in a.items():
     if m==old: continue
-    require(k not in moves and m.startswith(':'.join(old.split(':')[:4])+':'),'split double-counted or escaped family')
+    require(m.startswith(':'.join(old.split(':')[:4])+':'),'exact owner route escaped family')
+    if k in moves:
+     q=(p.get('revision'),k)
+     require(t==HISTORY and supersessions.get(q)==(old,m) and moves[k]==old and q not in applied_supersessions,
+         'unapproved duplicate scope model route')
+     applied_supersessions.add(q)
     moves[k]=m
    evt[lg]+=1;delta[lg]-=int(not keep);latest[old]=keep
    shared=p.get('new_shared_child_source_models')
@@ -34,6 +52,7 @@ def export(path,out,lane):
      require(granted_new_children.setdefault(key,tuple(src))==tuple(src),'shared-child origins disagree')
      observed_new_child_parents.setdefault(key,set()).add(old)
    elif not p.get('continuing_into_existing_children'):delta[lg]+=len(kids)
+ require(applied_supersessions==set(supersessions),'some exact current owner correction missing from lineage audit')
  for key,owners in granted_new_children.items():
   require(set(owners)==observed_new_child_parents[key],'missing source event for retained exact shared target')
  for s,m in sorted(moves.items()):
