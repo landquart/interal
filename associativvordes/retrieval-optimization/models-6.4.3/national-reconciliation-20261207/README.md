@@ -528,3 +528,33 @@ are needed in the repository. Use apply_next_native_exact_formation.py,
 audit_next_native_exact_formation.py, national_model_frequency_handoff.py,
 and prioritize_integrated_national_queue.py. Do not equate this handoff
 with closure of the complete national stage.
+
+## V23: apply shared morphological cohorts and remove exact model contamination
+
+New records: 107 main and 88 conditional proofs of exact native
+compound scopes. The independent EN proof requires the identical word,
+POS, gloss, source offset and model constituent. An etymon or ety tree
+is recognized only when the exact original affix arguments and word
+direction agree; the labels are equivalent for this comparison. The
+micronation record lacks an accepted literal-template link and remains
+open. German unresolved luminescence records are held with their
+missing recipient-formation evidence. No word was admitted by these
+documentary packets.
+
+Twelve incorrect model comparisons were removed per projection, in
+both rank tables. For the three protected questionnaire derivatives
+the previously approved questionnaire parent already fixes -tio.
+A later English post-, pre- or hetero- does not put those exact
+readings in the quaesta, ad-, re- or in- models. Keep their true
+quaestio model competition and every original protection in place.
+Require leads the corresponding recorded pool in both projections;
+acquire and inquiry also lead their corresponding conditional pools.
+These are not global certificates. No membership, IPM or protected
+decision was changed.
+
+Use V22 SQLite inputs, the original rank queues and reviewed cohort
+packets, pinned English/German dictionaries, and the private source pack
+Interal_643_v23_exact_primary_cohort_sources_20261207.zip (checksum
+32fd7342167db7bf0eebcc470ee0f973725b231cd49af3a986fbb1072cb74234).
+Run apply_remaining_shared_morphology_cohorts.py and independent
+audit_remaining_morphology_cohorts.py. Both repeats were byte-identical.
