@@ -458,3 +458,20 @@ frequency, protected decision, lexical scope or production data changed.
 Use the V18 base, pinned approved BNC and original corpus artifacts with
 apply_bnc_salvation_context_floor.py and audit_bnc_salvation_context_floor.py.
 The independent SQLite builds match exactly in both projections.
+
+## V20: reporter and manoeuvre corpus constraints
+
+The proved lower for репортёр now excludes репорт from its documented
+model competition. Neither unsourced diminutive was excluded or assigned
+frequency zero. A conservative aggregate upper for манёвр is not a
+lower: the independently excluded military OPER meaning cannot be used to
+raise the MANU scope. The one external typed adjective манёвренный is
+bounded separately, with no membership admission or removal. Neither
+model gets a new strict leader. The approved POS interval for another
+lexeme remains unchanged by the adjective comparison.
+
+Reproduce from V19 using apply_ru_reporter_and_maneuver_bounds.py
+with the same two originals, approved corpus JSON, external queue base,
+and the exact proof packet. Use audit_ru_reporter_and_maneuver_bounds.py
+for structural and numerical checks. Independently repeated database and
+receipt hashes are identical in both projections.
