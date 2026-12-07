@@ -1,0 +1,458 @@
+{
+  "approved_exact_or_near_rows": {
+    "de/deu_lemma_rank_word_ipm_corrected.json": [],
+    "de/dlexdb.lemma.cleaned_ipm6.json": [],
+    "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+      [
+        "70443",
+        "laborassistent",
+        0.160928
+      ],
+      [
+        "100318",
+        "laborunfall",
+        0.09012
+      ],
+      [
+        "131219",
+        "laborassistenten",
+        0.057934
+      ],
+      [
+        "596121",
+        "laborfleisch",
+        0.006437
+      ]
+    ],
+    "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": []
+  },
+  "approved_source_lock_sha256": "d1a0777c5318b35992b60413cf43de203e3f1b7b709b1f3d5e7c5ca769cdee79",
+  "approved_sources": {
+    "de/deu_lemma_rank_word_ipm_corrected.json": {
+      "category": "normative",
+      "coverage": "unknown",
+      "cutoffIpm": null,
+      "records": 356443,
+      "sha256": "ff4cc4c96a64f4b66496b028c723527b6d54f749be30c46b8370af3425f7632a"
+    },
+    "de/dlexdb.lemma.cleaned_ipm6.json": {
+      "category": "normative",
+      "coverage": "unknown",
+      "cutoffIpm": null,
+      "records": 276672,
+      "sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4"
+    },
+    "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "category": "subtitles",
+      "coverage": "unknown",
+      "cutoffIpm": null,
+      "records": 817871,
+      "sha256": "9a316d6dbba603f5765ff05f088a553aad4a15bd68a9fb70191290ff6e3278d2"
+    },
+    "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+      "category": "web",
+      "coverage": "truncated",
+      "cutoffIpm": null,
+      "records": 208732,
+      "sha256": "3f2ff24991667137c9b7b656d1572c435e236b15e900b9bd3aefbf36265bd289"
+    }
+  },
+  "baseline_manifest_sha256": "c3cb18b5ac0a41b309219fdde703fb38b622c7999f251722d0c81d61cda00e89",
+  "diagnostic_assumed_normalization_denominators": [
+    [
+      1146310963,
+      8605
+    ],
+    [
+      1146308666,
+      2688
+    ],
+    [
+      1146306981,
+      2360
+    ],
+    [
+      1146308049,
+      2265
+    ],
+    [
+      1146309067,
+      1889
+    ],
+    [
+      1146304676,
+      1690
+    ],
+    [
+      1146309846,
+      1681
+    ],
+    [
+      1146307415,
+      1658
+    ],
+    [
+      1146309951,
+      1401
+    ],
+    [
+      1146308885,
+      1391
+    ],
+    [
+      1146309349,
+      1388
+    ],
+    [
+      1146307763,
+      1372
+    ],
+    [
+      1146312134,
+      1368
+    ],
+    [
+      1146313023,
+      1347
+    ],
+    [
+      1146306579,
+      1241
+    ],
+    [
+      1146312020,
+      1234
+    ],
+    [
+      1146310037,
+      1233
+    ],
+    [
+      1146315741,
+      1233
+    ],
+    [
+      1146304004,
+      1129
+    ],
+    [
+      1146313238,
+      1114
+    ]
+  ],
+  "head_count_ratios": [
+    [
+      "und",
+      33437.516164,
+      38316189,
+      1145904163.8162272
+    ],
+    [
+      "sein",
+      27246.491767,
+      31216203,
+      1145696233.7370706
+    ],
+    [
+      "ein",
+      26607.270851,
+      30249611,
+      1136892662.513078
+    ],
+    [
+      "in",
+      20263.362786,
+      23225214,
+      1146167802.7127042
+    ],
+    [
+      "werden",
+      14208.759663,
+      16236893,
+      1142738239.3046815
+    ],
+    [
+      "zu",
+      12829.840603,
+      14700848,
+      1145832474.0653834
+    ],
+    [
+      "von",
+      12365.031574,
+      14172871,
+      1146205807.496792
+    ],
+    [
+      "mit",
+      10169.823361,
+      11654172,
+      1145956186.8785539
+    ],
+    [
+      "haben",
+      10161.017711,
+      11631953,
+      1144762594.7357233
+    ],
+    [
+      "für",
+      9318.207797,
+      10680225,
+      1146167292.3240135
+    ],
+    [
+      "nicht",
+      9219.065287,
+      10551137,
+      1144490972.9491105
+    ],
+    [
+      "im",
+      8694.325671,
+      9964937,
+      1146142596.5717082
+    ],
+    [
+      "auf",
+      8597.165174,
+      9847979,
+      1145491426.6138306
+    ],
+    [
+      "sie",
+      8341.078137,
+      9557197,
+      1145798761.6259637
+    ],
+    [
+      "sich",
+      8122.815091,
+      9308555,
+      1145976474.376942
+    ],
+    [
+      "ich",
+      7893.783575,
+      9040044,
+      1145210520.9256387
+    ],
+    [
+      "es",
+      7783.297706,
+      8917995,
+      1145786186.8916156
+    ],
+    [
+      "dies",
+      7634.142524,
+      8750225,
+      1146196180.1854355
+    ],
+    [
+      "auch",
+      7235.084499,
+      8289996,
+      1145805000.7772274
+    ],
+    [
+      "können",
+      6089.999323,
+      6966636,
+      1143946925.1973839
+    ],
+    [
+      "als",
+      6035.452972,
+      6917442,
+      1146134686.5084975
+    ],
+    [
+      "er",
+      5883.872616,
+      6740470,
+      1145583944.436638
+    ],
+    [
+      "ihr",
+      5508.971243,
+      6314131,
+      1146154285.706806
+    ],
+    [
+      "an",
+      5411.144259,
+      6190500,
+      1144027899.4047792
+    ],
+    [
+      "wir",
+      4663.865266,
+      5344187,
+      1145870794.973347
+    ]
+  ],
+  "original_case_and_punctuation_search_rows": [
+    [
+      647448,
+      "Laborunfall",
+      24
+    ],
+    [
+      837339,
+      "Laborassistent",
+      17
+    ],
+    [
+      2583084,
+      "Laborinstrumente",
+      4
+    ],
+    [
+      3288898,
+      "Laborunfalls",
+      3
+    ],
+    [
+      3289030,
+      "Labor-Assistent",
+      3
+    ],
+    [
+      4799202,
+      "Laborinstrumenten",
+      2
+    ],
+    [
+      10185083,
+      "Laborinstrument",
+      1
+    ],
+    [
+      10185698,
+      "LABOR-AssistentInnen",
+      1
+    ],
+    [
+      10185699,
+      "LaborassistentInnen",
+      1
+    ],
+    [
+      10185700,
+      "Laborassistent(innen",
+      1
+    ]
+  ],
+  "original_dewac_body_sha256": "0c18eca29f31c1999fbfb84995ae32c925bc26b064862c79242b779791780a3d",
+  "original_dewac_rows": 14793403,
+  "original_dewac_sha256": "1618a9b61e78e191000fa4fdca96416ff9df5dbd8086a28a34ce035eb018f60c",
+  "original_dewac_total": 1627169557,
+  "proof_admitted": false,
+  "rank_replay": [
+    {
+      "baseline_F": [
+        0.0,
+        66.66666666666667
+      ],
+      "incumbent_floor": 52.899032091765136,
+      "lexeme": "s642:lexeme:0c316a92505c37474979411297b148bfcd34caf1b73f2d6abc275becf8caafa7",
+      "required_discriminator": {
+        "de/deu_lemma_rank_word_ipm_corrected.json": {
+          "diagnostic_F_at_IPM_1_not_applied": 35.70152020490768,
+          "strict_cap_requires_IPM_below": 55.00022340408938
+        },
+        "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+          "diagnostic_F_at_IPM_1_not_applied": 37.381775530319956,
+          "strict_cap_requires_IPM_below": 27.50011170204469
+        }
+      },
+      "scopes": [
+        {
+          "model": "stage643:model:labor:de:latin-pivot:laboratorium",
+          "scope": "s642:membership:3bfcb54cde1bcbc898417e71752a033ec4a7c0ff1e17c09759b74b01075e8640",
+          "sense": "s642:sense:3e61deee8b75bf040205d40ac076dda73233c3adc516364b9274a06fae474194"
+        }
+      ],
+      "word": "Laborinstrument"
+    },
+    {
+      "baseline_F": [
+        0.0,
+        66.70414255607751
+      ],
+      "incumbent_floor": 52.899032091765136,
+      "lexeme": "s642:lexeme:36819b265589d930b6523d37eb5478e0028eaf538d48b007387385be8e4fb192",
+      "required_discriminator": {
+        "de/deu_lemma_rank_word_ipm_corrected.json": {
+          "diagnostic_F_at_IPM_1_not_applied": 35.73899609431852,
+          "strict_cap_requires_IPM_below": 54.63565966283969
+        },
+        "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+          "diagnostic_F_at_IPM_1_not_applied": 37.4192514197308,
+          "strict_cap_requires_IPM_below": 27.317829831419846
+        }
+      },
+      "scopes": [
+        {
+          "model": "stage643:model:labor:de:latin-pivot:laboratorium",
+          "scope": "s642:membership:6714743acfc0f62b58b4364411acc267d9e3e7e46d0a03f2e63ef2abd4c29da7",
+          "sense": "s642:sense:2490f57db688d10a71aeb7ef1578884a09ca8d9552f16c9ca035bd4f286260ee"
+        }
+      ],
+      "word": "Laborfleisch"
+    },
+    {
+      "baseline_F": [
+        0.0,
+        67.17064490855378
+      ],
+      "incumbent_floor": 52.899032091765136,
+      "lexeme": "s642:lexeme:672c15fac0cb4d25d2a1dba3006a4bbb0537038f138ebfc956f21ae8c4f72247",
+      "required_discriminator": {
+        "de/deu_lemma_rank_word_ipm_corrected.json": {
+          "diagnostic_F_at_IPM_1_not_applied": 36.20549844679479,
+          "strict_cap_requires_IPM_below": 50.28802645955436
+        },
+        "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+          "diagnostic_F_at_IPM_1_not_applied": 37.88575377220707,
+          "strict_cap_requires_IPM_below": 25.14401322977718
+        }
+      },
+      "scopes": [
+        {
+          "model": "stage643:model:labor:de:latin-pivot:laboratorium",
+          "scope": "s642:membership:033adb26a3303c0c8df6cee50944328088378bad357170e34a9f343eb48d1e58",
+          "sense": "s642:sense:06111d5567840573410e640f87cf0adcbb9460e0d6e715566aa9fbdffea66ba1"
+        }
+      ],
+      "word": "Laborunfall"
+    },
+    {
+      "baseline_F": [
+        0.0,
+        67.53820923004604
+      ],
+      "incumbent_floor": 52.899032091765136,
+      "lexeme": "s642:lexeme:76ea5cb41554fc1af60705ac17a72b7fbcccc32f65138a203f219d2e1ca612eb",
+      "required_discriminator": {
+        "de/deu_lemma_rank_word_ipm_corrected.json": {
+          "diagnostic_F_at_IPM_1_not_applied": 36.573062768287045,
+          "strict_cap_requires_IPM_below": 47.098844548576146
+        },
+        "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+          "diagnostic_F_at_IPM_1_not_applied": 38.25331809369932,
+          "strict_cap_requires_IPM_below": 23.549422274288073
+        }
+      },
+      "scopes": [
+        {
+          "model": "stage643:model:labor:de:latin-pivot:laboratorium",
+          "scope": "s642:membership:90125d69c13a132d36f29df3ab4bf8fce0dade4ad5e5e869d3c37bee07e9d121",
+          "sense": "s642:sense:9111f14ed8646b97057fdae1b52851116bcee259007612f87b6775584611e2d2"
+        }
+      ],
+      "word": "Laborassistent"
+    }
+  ]
+}
