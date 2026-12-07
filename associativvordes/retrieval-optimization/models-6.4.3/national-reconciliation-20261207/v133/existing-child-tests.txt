@@ -1,0 +1,17 @@
+test_1_child_prior_siblings_and_caps_affirmatively_preserved (__main__.Existing.test_1_child_prior_siblings_and_caps_affirmatively_preserved) ... ok
+test_2_vacate_old_only_preserves_target_caps (__main__.Existing.test_2_vacate_old_only_preserves_target_caps) ... ok
+test_3_target_anchor_guard (__main__.Existing.test_3_target_anchor_guard) ... /usr/lib/python3.13/json/decoder.py:345: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f85554f14e0>
+  obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/decoder.py:345: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f85554f17b0>
+  obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_4_old_owner_scope_move_guard (__main__.Existing.test_4_old_owner_scope_move_guard) ... ok
+test_5_original_child_cap_guard (__main__.Existing.test_5_original_child_cap_guard) ... ok
+test_6_dont_change_target_suspension (__main__.Existing.test_6_dont_change_target_suspension) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.041s
+
+OK
