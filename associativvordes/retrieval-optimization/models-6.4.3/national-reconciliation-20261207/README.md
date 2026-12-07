@@ -340,3 +340,26 @@ the two pinned owner exclusion files, and sealed EN cache
 c01bad09b1abb91fcaf065cef9355fdc0d3187fa9471cbac8e23cf55a289d0ac.
 Use --apply NEW_DB --append and audit_v13_evidence_only.py to compare.
 Both receipts match exact independent SQLite replays.
+
+## V14: technical compounds and grammatical word formation
+
+Ten typed documentary links in the main projection and seven in the
+conditional projection are tied to pinned native dictionary lines or
+primary technical sources, the original competitor key and current rank
+payload, and the reviewed formative. The VAC and FLU constituents in
+Vakuumfluktuation are separate family proofs, not duplicated membership.
+For kursikha (курсиха), the script uses the academic Kurs route via
+Vasmer, not the nautical etymological base scope 3317 proposed in the
+research packet. The raw reviewed packets preserve research provenance;
+only the application receipts determine which claims were accepted.
+No wordform, protected hold, existing comparison, membership or frequency
+changed. The German adjective evidence does not substitute the source
+adjective for the grammatical noun meaning.
+
+Reproduce with attach_v14_native_dictionary_loci.py --root WORKROOT
+--out OUT --lane less (then cond) and audit_v14_documentary_only.py.
+Keep V13 SQLite, pinned original queues and native caches, pdftotext and
+the named proof sources in national/v14-proof. The private evidence
+pack Interal_643_v14_native_lexical_loci_20261207.zip has SHA-256
+a4816b894c4428ac9a13ec0c816a78eddb239f8fbaee4a9465ccad18ead81ae2.
+Its receipts contain independent exact-byte repeats and untouched-table audits.

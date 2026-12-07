@@ -1,0 +1,751 @@
+{
+  "records": [
+    {
+      "frozen_head": [],
+      "frozen_source": {
+        "sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+        "size": 312173123,
+        "url": "https://github.com/landquart/interal/actions/runs/15495619991"
+      },
+      "impact": "evidence-only; source head/POS is not complete sense inventory, no rank or membership/IPM mutation",
+      "language": "de",
+      "reason": "HHU p.82 classifies Hochvakuum as a defined pressure band of physical Vakuum, not metaphorical emptiness. Hoch qualifies the attested Vakuum; Duden explicitly traces physical noun to substantivized vacuum < vacuus.",
+      "source_anchors": [
+        "https://www.ak-schmitt.hhu.de/fileadmin/redaktion/Fakultaeten/Mathematisch-Naturwissenschaftliche_Fakultaet/Chemie/Phys_Chem1/AK_Schmitt/_GPC-P/Skript_Gesamt_BC_2014-05-07.pdf#page=82",
+        "https://www.duden.de/rechtschreibung/Vakuum"
+      ],
+      "status": "exact_scientific_compound_first_formative",
+      "typed_exact_comparison_links": [
+        {
+          "ceiling": 34.00913745537497,
+          "family": "et11:family:vac",
+          "kind": "external",
+          "lane": "less",
+          "model": "stage643:model:vac:de:latin-pivot:vacuus",
+          "origin": {
+            "has_ledger": true,
+            "word": "Hochvakuum"
+          },
+          "origin_index": 0,
+          "record_sha256": "b3e12f1b45b2d08ea8b85710c139d1f642421646212f892b15fa514c05dff0f5",
+          "reference": "Hochvakuum\tnoun",
+          "representative_floor": 25.02655271897973,
+          "status": "needs_exact_documentary_work"
+        }
+      ],
+      "verified_archive_base": [
+        {
+          "first_component": "-uus",
+          "gloss": "вакуум, почти безвоздушное пространство",
+          "id": "et11:membership:12307",
+          "membership_payload_sha256": {
+            "cond": "5dca408ed716ae3d96f1495e5bdfb04003a8e89efda2461ae64581fc9972f6b1",
+            "less": "5dca408ed716ae3d96f1495e5bdfb04003a8e89efda2461ae64581fc9972f6b1"
+          },
+          "model": "stage643:model:vac:de:latin-pivot:vacuus",
+          "sense": "et11:sense:12307",
+          "word": "Vakuum"
+        }
+      ],
+      "word": "Hochvakuum"
+    },
+    {
+      "frozen_head": [
+        {
+          "etymology": [
+            "Determinativkompositum aus den Substantiven Vakuum und Kammer"
+          ],
+          "etymology_links": [
+            [
+              "Determinativkompositum",
+              "Determinativkompositum"
+            ],
+            [
+              "Vakuum",
+              "Vakuum"
+            ],
+            [
+              "Kammer",
+              "Kammer"
+            ]
+          ],
+          "etymology_templates": [],
+          "line": 1309212,
+          "pos": "noun",
+          "senses": [
+            {
+              "glosses": [
+                "hermetisches Behältnis, aus dem Luft oder andere Gas(gemisch)e mittels einer Vakuumpumpe entfernt werden können"
+              ]
+            }
+          ],
+          "sha256": "33cf2e27a24237fb8951c138b60037cdfde3121517aaec7165058272881a54d6",
+          "word": "Vakuumkammer"
+        }
+      ],
+      "frozen_source": {
+        "sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+        "size": 312173123,
+        "url": "https://github.com/landquart/interal/actions/runs/15495619991"
+      },
+      "impact": "evidence-only; source head/POS is not complete sense inventory, no rank or membership/IPM mutation",
+      "language": "de",
+      "reason": "Frozen explicit Vakuum + Kammer, chamber evacuated by a pump, additionally JGU researcher publication exact physical chamber with high-vacuum operation. Preserve only this physical noun scope.",
+      "source_anchors": [
+        "https://presse.uni-mainz.de/tonnenschwere-vakuumkammer-fuer-den-teilchenbeschleuniger-mesa-angeliefert/",
+        "https://www.duden.de/rechtschreibung/Vakuum"
+      ],
+      "status": "exact_frozen_compound_first_formative",
+      "typed_exact_comparison_links": [
+        {
+          "ceiling": 33.970062546008634,
+          "family": "et11:family:vac",
+          "kind": "external",
+          "lane": "less",
+          "model": "stage643:model:vac:de:latin-pivot:vacuus",
+          "origin": {
+            "has_ledger": true,
+            "word": "Vakuumkammer"
+          },
+          "origin_index": 0,
+          "record_sha256": "b4c943feb48e8032e4c05c20fd6024d2a9fe68c587edba4f6fab4f28dc1af167",
+          "reference": "Vakuumkammer\tnoun",
+          "representative_floor": 25.02655271897973,
+          "status": "exact_word_POS_reading_already_has_documentary_work"
+        }
+      ],
+      "verified_archive_base": [
+        {
+          "first_component": "-uus",
+          "gloss": "вакуум, почти безвоздушное пространство",
+          "id": "et11:membership:12307",
+          "membership_payload_sha256": {
+            "cond": "5dca408ed716ae3d96f1495e5bdfb04003a8e89efda2461ae64581fc9972f6b1",
+            "less": "5dca408ed716ae3d96f1495e5bdfb04003a8e89efda2461ae64581fc9972f6b1"
+          },
+          "model": "stage643:model:vac:de:latin-pivot:vacuus",
+          "sense": "et11:sense:12307",
+          "word": "Vakuum"
+        }
+      ],
+      "word": "Vakuumkammer"
+    },
+    {
+      "frozen_head": [
+        {
+          "etymology": [
+            "Determinativkompositum aus den Substantiven Vakuum und Fluktuation"
+          ],
+          "etymology_links": [
+            [
+              "Determinativkompositum",
+              "Determinativkompositum"
+            ],
+            [
+              "Substantiv",
+              "Substantiv"
+            ],
+            [
+              "Vakuum",
+              "Vakuum"
+            ],
+            [
+              "Fluktuation",
+              "Fluktuation"
+            ]
+          ],
+          "etymology_templates": [],
+          "line": 486978,
+          "pos": "noun",
+          "senses": [
+            {
+              "glosses": [
+                "Teilchen-Antiteilchen-Paare, welche nach der Quantenfeldtheorie im Vakuum entstehen und sofort wieder zerfallen"
+              ]
+            }
+          ],
+          "sha256": "235821a25f7dd9a6333a3c608429ec7088822859b6974d162597d7ebe098b189",
+          "word": "Vakuumfluktuation"
+        }
+      ],
+      "frozen_source": {
+        "sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+        "size": 312173123,
+        "url": "https://github.com/landquart/interal/actions/runs/15495619991"
+      },
+      "impact": "evidence-only; source head/POS is not complete sense inventory, no rank or membership/IPM mutation",
+      "language": "de",
+      "reason": "Frozen explicit Vakuum + Fluktuation, exact physical quantum-vacuum interpretation independently at MPSD. VAC constituent first vacuus; FLU constituent first fluctus per locked exact base et11:4353 (Duden fluctuation < fluctuatio, Latin fluctuatio < fluctuo < fluctus). Assign within each respective family only; untyped lowercased entries remain separate.",
+      "source_anchors": [
+        "https://www.mpsd.mpg.de/1048973/2025-06-grunwald-cavity-spectroscopy",
+        "https://www.duden.de/rechtschreibung/Vakuum",
+        "https://www.duden.de/rechtschreibung/Fluktuation",
+        "https://logeion.org/fluctuo"
+      ],
+      "status": "exact_frozen_two_constituents_split_by_family",
+      "typed_exact_comparison_links": [
+        {
+          "ceiling": 66.66666666666667,
+          "family": "et11:family:flu",
+          "kind": "external",
+          "lane": "less",
+          "model": "stage643:model:flu:de:latin-pivot:fluctus",
+          "origin": {
+            "has_ledger": true,
+            "word": "Vakuumfluktuation"
+          },
+          "origin_index": 0,
+          "record_sha256": "37717709b02a5ecfe670474f99f43be249663a57a4d307d0538a5daf2356ccb7",
+          "reference": "Vakuumfluktuation\tnoun",
+          "representative_floor": null,
+          "status": "needs_exact_documentary_work"
+        },
+        {
+          "ceiling": 66.66666666666667,
+          "family": "et11:family:vac",
+          "kind": "external",
+          "lane": "less",
+          "model": "stage643:model:vac:de:latin-pivot:vacuus",
+          "origin": {
+            "has_ledger": true,
+            "word": "Vakuumfluktuation"
+          },
+          "origin_index": 0,
+          "record_sha256": "69ca51dba924667509f743eb54cd358ca290b79487dd45fc0ee4a5b8d5ef1893",
+          "reference": "Vakuumfluktuation\tnoun",
+          "representative_floor": 25.02655271897973,
+          "status": "exact_word_POS_reading_already_has_documentary_work"
+        },
+        {
+          "ceiling": 33.821844516591135,
+          "family": "et11:family:flu",
+          "kind": "external",
+          "lane": "cond",
+          "model": "stage643:model:flu:de:latin-pivot:fluctus",
+          "origin": {
+            "has_ledger": true,
+            "word": "Vakuumfluktuation"
+          },
+          "origin_index": 0,
+          "record_sha256": "40146130847d09a5371aee70f7e5cae5ce893dd8cdbe1629aa26e825cad6452b",
+          "reference": "Vakuumfluktuation\tnoun",
+          "representative_floor": null,
+          "status": "needs_exact_documentary_work"
+        },
+        {
+          "ceiling": 33.821844516591135,
+          "family": "et11:family:vac",
+          "kind": "external",
+          "lane": "cond",
+          "model": "stage643:model:vac:de:latin-pivot:vacuus",
+          "origin": {
+            "has_ledger": true,
+            "word": "Vakuumfluktuation"
+          },
+          "origin_index": 0,
+          "record_sha256": "61f3024c3d5ff4469dc7d43744516beea8263ae30154e03cbb517e57c060a496",
+          "reference": "Vakuumfluktuation\tnoun",
+          "representative_floor": 25.02655271897973,
+          "status": "exact_word_POS_reading_already_has_documentary_work"
+        }
+      ],
+      "verified_archive_base": [
+        {
+          "first_component": "-tus:deverbal_motion_noun",
+          "gloss": "unregelmäßige, zufällige Veränderung, Schwankung; zum Beispiel die Fluktuation um einen Mittelwert oder zwischen zwei Extremen",
+          "id": "et11:membership:4353",
+          "membership_payload_sha256": {
+            "cond": "10bb3b0139e36baa53b75780fd711d766704265a4f3bbb421018d64dfd1f8bf8",
+            "less": "10bb3b0139e36baa53b75780fd711d766704265a4f3bbb421018d64dfd1f8bf8"
+          },
+          "model": "stage643:model:flu:de:latin-pivot:fluctus",
+          "sense": "et11:sense:4353",
+          "word": "Fluktuation"
+        },
+        {
+          "first_component": "-uus",
+          "gloss": "вакуум, почти безвоздушное пространство",
+          "id": "et11:membership:12307",
+          "membership_payload_sha256": {
+            "cond": "5dca408ed716ae3d96f1495e5bdfb04003a8e89efda2461ae64581fc9972f6b1",
+            "less": "5dca408ed716ae3d96f1495e5bdfb04003a8e89efda2461ae64581fc9972f6b1"
+          },
+          "model": "stage643:model:vac:de:latin-pivot:vacuus",
+          "sense": "et11:sense:12307",
+          "word": "Vakuum"
+        }
+      ],
+      "word": "Vakuumfluktuation"
+    },
+    {
+      "frozen_head": [],
+      "frozen_source": {
+        "sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+        "size": 312173123,
+        "url": "https://github.com/landquart/interal/actions/runs/15495619991"
+      },
+      "impact": "evidence-only; source head/POS is not complete sense inventory, no rank or membership/IPM mutation",
+      "language": "de",
+      "reason": "Linde parallel technical headings list insulation method Vakuum then exact adjectival predicate for its tank. Constituent is physical Vakuum (vacuus), not Isolierung for VAC family.",
+      "source_anchors": [
+        "https://assets.linde.com/-/media/global/engineering/engineering/home/products-and-services/plant-components/cryogenic-tanks/lits-technical-data.pdf#page=4",
+        "https://www.duden.de/rechtschreibung/Vakuum"
+      ],
+      "status": "exact_scientific_compound_first_formative",
+      "typed_exact_comparison_links": [
+        {
+          "ceiling": 66.66666666666667,
+          "family": "et11:family:vac",
+          "kind": "external",
+          "lane": "less",
+          "model": "stage643:model:vac:de:latin-pivot:vacuus",
+          "origin": {
+            "has_ledger": true,
+            "word": "vakuumisoliert"
+          },
+          "origin_index": 0,
+          "record_sha256": "5e18cde3b37abb8116809004a183ad5ba75a72a5ffd4293c622d1894907c3864",
+          "reference": "vakuumisoliert\tadj",
+          "representative_floor": 25.02655271897973,
+          "status": "needs_exact_documentary_work"
+        },
+        {
+          "ceiling": 33.821844516591135,
+          "family": "et11:family:vac",
+          "kind": "external",
+          "lane": "cond",
+          "model": "stage643:model:vac:de:latin-pivot:vacuus",
+          "origin": {
+            "has_ledger": true,
+            "word": "vakuumisoliert"
+          },
+          "origin_index": 0,
+          "record_sha256": "aabe96d6d84fdbd0507d3dc8691d7fdb0189ebade6d8b27f7cbb74e46c92a3e4",
+          "reference": "vakuumisoliert\tadj",
+          "representative_floor": 25.02655271897973,
+          "status": "needs_exact_documentary_work"
+        }
+      ],
+      "verified_archive_base": [
+        {
+          "first_component": "-uus",
+          "gloss": "вакуум, почти безвоздушное пространство",
+          "id": "et11:membership:12307",
+          "membership_payload_sha256": {
+            "cond": "5dca408ed716ae3d96f1495e5bdfb04003a8e89efda2461ae64581fc9972f6b1",
+            "less": "5dca408ed716ae3d96f1495e5bdfb04003a8e89efda2461ae64581fc9972f6b1"
+          },
+          "model": "stage643:model:vac:de:latin-pivot:vacuus",
+          "sense": "et11:sense:12307",
+          "word": "Vakuum"
+        }
+      ],
+      "word": "vakuumisoliert"
+    },
+    {
+      "frozen_head": [],
+      "frozen_source": {
+        "sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+        "size": 312173123,
+        "url": "https://github.com/landquart/interal/actions/runs/15495619991"
+      },
+      "impact": "evidence-only; source head/POS is not complete sense inventory, no rank or membership/IPM mutation",
+      "language": "de",
+      "reason": "Fraunhofer test report p.49 uses exact predicate meaning tight under vacuum, verified by pressure rise. Vakuum is the pressure condition, not metaphorical.",
+      "source_anchors": [
+        "https://opac.dbu.de/ab/DBU-Abschlussbericht-AZ-32537-01.pdf#page=49",
+        "https://www.duden.de/rechtschreibung/Vakuum"
+      ],
+      "status": "exact_scientific_compound_first_formative",
+      "typed_exact_comparison_links": [
+        {
+          "ceiling": 66.70414255607751,
+          "family": "et11:family:vac",
+          "kind": "external",
+          "lane": "less",
+          "model": "stage643:model:vac:de:latin-pivot:vacuus",
+          "origin": {
+            "has_ledger": true,
+            "word": "vakuumdicht"
+          },
+          "origin_index": 0,
+          "record_sha256": "ea0af6ce56124b20a6c0107a8a23c5cc2d7bd675294e7a70b691c71987bc23f2",
+          "reference": "vakuumdicht\tadj",
+          "representative_floor": 25.02655271897973,
+          "status": "needs_exact_documentary_work"
+        },
+        {
+          "ceiling": 33.85932040600198,
+          "family": "et11:family:vac",
+          "kind": "external",
+          "lane": "cond",
+          "model": "stage643:model:vac:de:latin-pivot:vacuus",
+          "origin": {
+            "has_ledger": true,
+            "word": "vakuumdicht"
+          },
+          "origin_index": 0,
+          "record_sha256": "2da8be1c044c36223661969d11eba60dd8a7360ce4154049da4754c0fa107a09",
+          "reference": "vakuumdicht\tadj",
+          "representative_floor": 25.02655271897973,
+          "status": "needs_exact_documentary_work"
+        }
+      ],
+      "verified_archive_base": [
+        {
+          "first_component": "-uus",
+          "gloss": "вакуум, почти безвоздушное пространство",
+          "id": "et11:membership:12307",
+          "membership_payload_sha256": {
+            "cond": "5dca408ed716ae3d96f1495e5bdfb04003a8e89efda2461ae64581fc9972f6b1",
+            "less": "5dca408ed716ae3d96f1495e5bdfb04003a8e89efda2461ae64581fc9972f6b1"
+          },
+          "model": "stage643:model:vac:de:latin-pivot:vacuus",
+          "sense": "et11:sense:12307",
+          "word": "Vakuum"
+        }
+      ],
+      "word": "vakuumdicht"
+    },
+    {
+      "frozen_head": [
+        {
+          "etymology": [
+            "Derivation (Ableitung) zum Substantiv Aktiv mit dem Derivatem (Ableitungsmorphem) -isch"
+          ],
+          "etymology_links": [
+            [
+              "Derivation",
+              "Derivation"
+            ],
+            [
+              "Ableitung",
+              "Ableitung"
+            ],
+            [
+              "Aktiv",
+              "Aktiv"
+            ],
+            [
+              "Derivatem",
+              "Derivatem"
+            ],
+            [
+              "Ableitungsmorphem",
+              "Ableitungsmorphem"
+            ],
+            [
+              "-isch",
+              "-isch"
+            ]
+          ],
+          "etymology_templates": [],
+          "line": 422551,
+          "pos": "adj",
+          "senses": [
+            {
+              "glosses": [
+                "das Aktiv betreffend, im Aktiv stehend"
+              ]
+            }
+          ],
+          "sha256": "08fca3d162c4f7708f05b1c7a176f76745455ebbae2f670901cd97b764f8fc9e",
+          "word": "aktivisch"
+        }
+      ],
+      "frozen_source": {
+        "sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+        "size": 312173123,
+        "url": "https://github.com/landquart/interal/actions/runs/15495619991"
+      },
+      "impact": "evidence-only; source head/POS is not complete sense inventory, no rank or membership/IPM mutation",
+      "language": "de",
+      "reason": "The frozen base is grammatical noun Aktiv, not the general adjective in scope 1563. Duden etymological print p.45 explicitly documents German grammatical nominalization Aktiv from adjective aktiv < Latin activus. Frozen -isch follows the same first activus adjectival -iv; indexed adjective marks first event, not equality of sense.",
+      "source_anchors": [
+        "https://shop.duden.de/media/f5/f2/a9/1687341809/Leseprobe_9783411912919_Duden_%E2%80%93_Das_Herkunftsw%C3%B6rterbuch.pdf#page=45",
+        "https://www.duden.de/rechtschreibung/aktivisch"
+      ],
+      "status": "exact_frozen_derivative_first_formative",
+      "typed_exact_comparison_links": [
+        {
+          "ceiling": 66.66666666666667,
+          "family": "et11:family:ag",
+          "kind": "external",
+          "lane": "less",
+          "model": "stage643:model:ag:de:iv",
+          "origin": {
+            "has_ledger": true,
+            "word": "aktivisch"
+          },
+          "origin_index": 0,
+          "record_sha256": "15f6d1fd4ae6746b6705f8988582d0e748aea4ef4f5e2971f14b7c6f759643ca",
+          "reference": "aktivisch\tadj",
+          "representative_floor": null,
+          "status": "needs_exact_documentary_work"
+        }
+      ],
+      "verified_archive_base": [
+        {
+          "first_component": "-iv",
+          "gloss": "активный, деятельный",
+          "id": "et11:membership:1563",
+          "membership_payload_sha256": {
+            "cond": "996d457dc96786e946bd237d3bda97718278b1ff3d1ac99f37ada127e098197c",
+            "less": "996d457dc96786e946bd237d3bda97718278b1ff3d1ac99f37ada127e098197c"
+          },
+          "model": "stage643:model:ag:de:iv",
+          "sense": "et11:sense:1563",
+          "word": "aktiv"
+        }
+      ],
+      "word": "aktivisch"
+    },
+    {
+      "frozen_head": [
+        {
+          "etymology": [
+            "Derivation (Ableitung) zum Substantiv Passiv mit dem Derivatem (Ableitungsmorphem) -isch"
+          ],
+          "etymology_links": [
+            [
+              "Derivation",
+              "Derivation"
+            ],
+            [
+              "Ableitung",
+              "Ableitung"
+            ],
+            [
+              "Passiv",
+              "Passiv"
+            ],
+            [
+              "Derivatem",
+              "Derivatem"
+            ],
+            [
+              "Ableitungsmorphem",
+              "Ableitungsmorphem"
+            ],
+            [
+              "-isch",
+              "-isch"
+            ]
+          ],
+          "etymology_templates": [],
+          "line": 622538,
+          "pos": "adj",
+          "senses": [
+            {
+              "glosses": [
+                "das Passiv betreffend, im Passiv stehend"
+              ]
+            }
+          ],
+          "sha256": "219c1e6f3d3e8dc85119d9e91254d13240a6ee9622aeb5a9089efa9b69355ff2",
+          "word": "passivisch"
+        }
+      ],
+      "frozen_source": {
+        "sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+        "size": 312173123,
+        "url": "https://github.com/landquart/interal/actions/runs/15495619991"
+      },
+      "impact": "evidence-only; source head/POS is not complete sense inventory, no rank or membership/IPM mutation",
+      "language": "de",
+      "reason": "Frozen Passiv + -isch grammatical adjective, separately Duden grammatical Passiv directly from Latin genus passivum (not nominalization of contemporary German adjective). Direct nominal donor preserves earlier passivus -ivus. Scope 8595 indexes first event only, not equality of base sense.",
+      "source_anchors": [
+        "https://www.duden.de/rechtschreibung/Passiv",
+        "https://www.duden.de/rechtschreibung/passivisch",
+        "https://www.duden.de/sprachwissen/sprachratgeber/Passiv-Passiva-und-Passivit%C3%A4t"
+      ],
+      "status": "exact_frozen_derivative_first_formative",
+      "typed_exact_comparison_links": [
+        {
+          "ceiling": 66.66666666666667,
+          "family": "et11:family:pat",
+          "kind": "external",
+          "lane": "less",
+          "model": "stage643:model:pat:de:latin-pivot:passivus",
+          "origin": {
+            "has_ledger": true,
+            "word": "passivisch"
+          },
+          "origin_index": 0,
+          "record_sha256": "e992116a8f999ecc5a1fbe2c9673f79bbb6515d0387662e3593535f7d02fbf01",
+          "reference": "passivisch\tadj",
+          "representative_floor": null,
+          "status": "needs_exact_documentary_work"
+        },
+        {
+          "ceiling": 33.821844516591135,
+          "family": "et11:family:pat",
+          "kind": "external",
+          "lane": "cond",
+          "model": "stage643:model:pat:de:latin-pivot:passivus",
+          "origin": {
+            "has_ledger": true,
+            "word": "passivisch"
+          },
+          "origin_index": 0,
+          "record_sha256": "ffba40524c3c762681c7563960e2ec2be7152f1d3756e117e39dc90b3e9f8086",
+          "reference": "passivisch\tadj",
+          "representative_floor": null,
+          "status": "needs_exact_documentary_work"
+        }
+      ],
+      "verified_archive_base": [
+        {
+          "first_component": "-ivus",
+          "gloss": "im Zustand, nichts zu tun",
+          "id": "et11:membership:8595",
+          "membership_payload_sha256": {
+            "cond": "78ce3847bcdde29a44e16ab253dfe8ac5c89d79b70d25c22e71fb2b5c3d19ae3",
+            "less": "78ce3847bcdde29a44e16ab253dfe8ac5c89d79b70d25c22e71fb2b5c3d19ae3"
+          },
+          "model": "stage643:model:pat:de:latin-pivot:passivus",
+          "sense": "et11:sense:8595",
+          "word": "passiv"
+        }
+      ],
+      "word": "passivisch"
+    },
+    {
+      "frozen_head": [
+        {
+          "etymology": null,
+          "etymology_links": null,
+          "etymology_templates": [],
+          "line": 25959,
+          "pos": "adj",
+          "senses": [
+            {
+              "glosses": [
+                "den Merkantilismus betreffend"
+              ]
+            }
+          ],
+          "sha256": "a353c70eb4b91f43f7084101c274202cc23f7d44d1934378c7701753317b4532",
+          "word": "merkantilistisch"
+        }
+      ],
+      "frozen_source": {
+        "sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+        "size": 312173123,
+        "url": "https://github.com/landquart/interal/actions/runs/15495619991"
+      },
+      "impact": "evidence-only; source head/POS is not complete sense inventory, no rank or membership/IPM mutation",
+      "language": "de",
+      "reason": "Duden exact political-economy adjective explicitly relates to Merkantilismus; frozen same sense. Duden noun explicitly from French mercantilisme. Preserve possible direct borrowing/parallel coinage of adjective; don’t infer German -istisch from semantic paraphrase itself.",
+      "source_anchors": [
+        "https://www.duden.de/rechtschreibung/merkantilistisch",
+        "https://www.duden.de/rechtschreibung/Merkantilismus",
+        "https://www.duden.de/rechtschreibung/merkantil"
+      ],
+      "status": "exact_structural_model_with_recipient_diachrony_hold",
+      "typed_exact_comparison_links": [
+        {
+          "ceiling": 66.66666666666667,
+          "family": "et11:family:merc",
+          "kind": "external",
+          "lane": "less",
+          "model": "stage643:model:merc:de:latin-pivot:mercor",
+          "origin": {
+            "has_ledger": true,
+            "word": "merkantilistisch"
+          },
+          "origin_index": 0,
+          "record_sha256": "200e1f9d32af99e488fd2f25e81e36616135ca8e4166e2585403f253cb5c924f",
+          "reference": "merkantilistisch\tadj",
+          "representative_floor": null,
+          "status": "needs_exact_documentary_work"
+        },
+        {
+          "ceiling": 33.821844516591135,
+          "family": "et11:family:merc",
+          "kind": "external",
+          "lane": "cond",
+          "model": "stage643:model:merc:de:latin-pivot:mercor",
+          "origin": {
+            "has_ledger": true,
+            "word": "merkantilistisch"
+          },
+          "origin_index": 0,
+          "record_sha256": "f94ae7d11af85631c8a4c5484aec36b04ab9f6359f761cda1da171a0ee8d0f74",
+          "reference": "merkantilistisch\tadj",
+          "representative_floor": null,
+          "status": "needs_exact_documentary_work"
+        }
+      ],
+      "verified_archive_base": [
+        {
+          "first_component": "mercari_denominative_verb_from_merx",
+          "gloss": "eine Form der Wirtschaftspolitik (hauptsächlich zu Zeiten des Absolutismus), in der der Handel staatlich gelenkt wird",
+          "id": "et11:membership:7076",
+          "membership_payload_sha256": {
+            "cond": "865475cc80d353a4d326ae06843bee89c4147142bc8712fb05ebbe230b78162b",
+            "less": "865475cc80d353a4d326ae06843bee89c4147142bc8712fb05ebbe230b78162b"
+          },
+          "model": "stage643:model:merc:de:latin-pivot:mercor",
+          "sense": "et11:sense:7076",
+          "word": "Merkantilismus"
+        }
+      ],
+      "word": "merkantilistisch"
+    },
+    {
+      "frozen_head": [],
+      "frozen_source": {
+        "sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+        "size": 312173123,
+        "url": "https://github.com/landquart/interal/actions/runs/15495619991"
+      },
+      "impact": "evidence-only; source head/POS is not complete sense inventory, no rank or membership/IPM mutation",
+      "language": "de",
+      "reason": "Duden sense 1 about Konformismus differs from sense 2 compliant/adapting. No pinned head, morphological alternatives need independently scoped evidence; no blanket model closure.",
+      "source_anchors": [
+        "https://www.duden.de/rechtschreibung/konformistisch",
+        "https://www.duden.de/rechtschreibung/Konformismus"
+      ],
+      "status": "hold_scope_and_first_formative",
+      "typed_exact_comparison_links": [
+        {
+          "ceiling": 66.81514871430029,
+          "family": "et11:family:form",
+          "kind": "external",
+          "lane": "less",
+          "model": "stage643:model:form:de:prefix:agreement:con",
+          "origin": {
+            "has_ledger": true,
+            "word": "konformistisch"
+          },
+          "origin_index": 0,
+          "record_sha256": "0411b2e9658635147148ad2222faee63b3918dd76ffb491853abd48e55b937f0",
+          "reference": "konformistisch\tadj",
+          "representative_floor": null,
+          "status": "needs_exact_documentary_work"
+        },
+        {
+          "ceiling": 33.970326564224756,
+          "family": "et11:family:form",
+          "kind": "external",
+          "lane": "cond",
+          "model": "stage643:model:form:de:prefix:agreement:con",
+          "origin": {
+            "has_ledger": true,
+            "word": "konformistisch"
+          },
+          "origin_index": 0,
+          "record_sha256": "d379d1b0ee4cb11848a20cc37924742f9b84744597931b0243c8c3375eba5613",
+          "reference": "konformistisch\tadj",
+          "representative_floor": null,
+          "status": "needs_exact_documentary_work"
+        }
+      ],
+      "verified_archive_base": [],
+      "word": "konformistisch"
+    }
+  ],
+  "scope_disposition": "only exact typed occurrence, intersect with current branch worklist before use",
+  "worklist_reference": "prioritized-national-worklist-v7.jsonl.gz"
+}
