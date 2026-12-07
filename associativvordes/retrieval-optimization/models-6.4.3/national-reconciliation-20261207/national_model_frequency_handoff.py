@@ -14,7 +14,8 @@ TABLES=('stage643_national_competitor_evidence','stage643_v12_documented_de_comp
         'stage643_v31_de_verified_historical_technical_readings','stage643_v32_remaining_native_source_roles_and_limits','stage643_v33_exact_national_native_scoped_population',
         'stage643_v34_verified_national_scoped_compound_readings',
         'stage643_v35_exact_donor_and_technical_native_readings','stage643_v36_exact_specialist_morphology_readings',
-        'stage643_v37_exact_primary_and_relational_national_readings')
+        'stage643_v37_exact_primary_and_relational_national_readings','stage643_v38_exact_variant_and_compound_scope',
+        'stage643_v39_exact_english_family_graph_readings')
 CONFLICT30='stage643_v30_english_attested_first_event_conflicts'
 RU29='stage643_v29_russian_scoped_literal_evidence'
 RANK29='stage643_v29_documented_exact_archived_comparison_reassignment'
