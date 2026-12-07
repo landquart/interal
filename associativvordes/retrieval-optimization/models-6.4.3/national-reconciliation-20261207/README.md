@@ -437,3 +437,9 @@ Two exact builds per lane and independent table retention passed; all rankings, 
 Three distinct English self-luminous readings per projection tie moral renown, prior-to-reflection experience, and self-knowledge to independent exact text and the LUMIN first event. A separate English insentient figurative reading is documented as a hold per projection; it does not duplicate the previously proven literal sensory reading. The context-specific color threshold remains a hold. German LUMIN crosslinks resolve no new positions and do not certify a historical immediate donor. No comparison, frequency, membership, or first-event evidence outside the four exact projected positions changed.
 
 Four new documentary positions per lane, not eight distinct words or ranks. Both replay outputs are byte-identical across two builds; original source hashes and checkable physical pages are described in the proof packets.
+
+## V106: FINE and idiomatic ACTION scope boundaries
+
+Three exact documentary positions per lane. The English verb fine 'impose a penalty' is explicitly denominative from the FINIS penalty noun and not an attestation of the FINIO completion branch. The historical verb 'pay a fine/fee' retains competing routes. Conventional rearguard action is a distinct idiomatic scope, not a basis for a typed frequency or for treating the literal and idiomatic archive scopes as identical. German FORM rank audit is separate: the missing DEU head-by-lexeme upper is not replaced by a single inflected spelling. None of these proofs overwrites prior decisions or changes any ranking.
+
+Both SQLite variants replayed twice, verified all pre-existing tables, and passed independent six-language regression. The attached audit pins that all 3,713 active EN/DE/RU indexed memberships have their exact binding; one archived owner-protected exclusion remains inactive. External-case completion remains open.
