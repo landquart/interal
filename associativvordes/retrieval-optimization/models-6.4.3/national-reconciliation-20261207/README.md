@@ -443,3 +443,9 @@ Four new documentary positions per lane, not eight distinct words or ranks. Both
 Three exact documentary positions per lane. The English verb fine 'impose a penalty' is explicitly denominative from the FINIS penalty noun and not an attestation of the FINIO completion branch. The historical verb 'pay a fine/fee' retains competing routes. Conventional rearguard action is a distinct idiomatic scope, not a basis for a typed frequency or for treating the literal and idiomatic archive scopes as identical. German FORM rank audit is separate: the missing DEU head-by-lexeme upper is not replaced by a single inflected spelling. None of these proofs overwrites prior decisions or changes any ranking.
 
 Both SQLite variants replayed twice, verified all pre-existing tables, and passed independent six-language regression. The attached audit pins that all 3,713 active EN/DE/RU indexed memberships have their exact binding; one archived owner-protected exclusion remains inactive. External-case completion remains open.
+
+## V107: DATE cohort and narrow cross-lane evidence reuse
+
+The English results are 13 distinct calendar DATE readings, one separately evidenced botanical UNDA reading retained outside that historical branch, and one INTER degree-adverb reading distinct from manner. The botanical reading does not remove the typed calendar competitor. The conditional lane additionally receives five already documented German exact physical-scope crosslinks and one independently matched literal-scope crosslink. These six do not count as new lexical discoveries or automatically prove eligibility. Legal Hexenprozess stays distinct from a technical process scope.
+
+15 less / 21 cond exact supplementary positions. No resets, new frequency values, membership decisions or rankings. Both SQLite outputs reproduced twice and all pre-existing tables were retained. German source locations are rejoined to the previous pinned documentary proof hash, not reacquired.
