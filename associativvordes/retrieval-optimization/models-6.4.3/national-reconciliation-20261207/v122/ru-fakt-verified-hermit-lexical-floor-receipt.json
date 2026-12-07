@@ -1,0 +1,420 @@
+{
+  "ambiguous_rows": [
+    {
+      "count": 7731,
+      "definitely_inflected_exact_noun": false,
+      "deterministic_project_normal_form": "факт",
+      "form": "факт",
+      "historical_per_form_integer_micro_IPM": 50547770,
+      "line": 1673,
+      "parsed": [
+        [
+          "факт",
+          "NOUN"
+        ]
+      ],
+      "raw_sha256": "1d711c493d695e3b5069058b3a6c0cc9e8201652f92787571092990f65eadccc"
+    }
+  ],
+  "archived_scope": {
+    "database/lexemes.jsonl": {
+      "line": 1187,
+      "raw_sha256": "420cac120e478ce8b3f82211ed25befd4a3b1a3b7b12545e8745261b5cc92a6f",
+      "row": {
+        "canonical_id": null,
+        "id": "et11:lexeme:1390",
+        "identity_status": "provisional_source_record",
+        "language": "ru",
+        "lemma_candidate": "факт",
+        "lemma_id": null,
+        "locator": {
+          "file": "registry_ipm_updated.tsv",
+          "row": 1187,
+          "source_id": "src:docx",
+          "source_record_id": "1390"
+        },
+        "lookup_forms": [
+          "факт"
+        ],
+        "original_spelling": "факт",
+        "pos": "noun",
+        "source_record_id": "1390"
+      }
+    },
+    "database/memberships.jsonl": {
+      "line": 1187,
+      "raw_sha256": "0cd644bf325724ee5441218de4b5b2ef43f0ea262e179b788940773876eb4337",
+      "row": {
+        "correspondence_id": "et11:correspondence:1390",
+        "evidence_ids": [
+          "et11:evidence:90373a22e0e9d7d511c49b0d85833854b0b0f912a4d4d3ba139114839aaff65a",
+          "et11:evidence:05250b8599ce7a69a3b915dab0b453372beb476c2883ba8e61e99936404a31fb",
+          "et11:evidence:b94bce8274eb9efee3265709346c916f0f3dd5e511d40096b64633ae85f617c3",
+          "et11:evidence:42666feb016deb8184a2057e2070bbc35e400d7f2aa6d4323a4e14c920ac1d67"
+        ],
+        "family_id": "et11:family:fac",
+        "family_label_id": "et11:family:fac",
+        "id": "et11:membership:1390",
+        "lexeme_id": "et11:lexeme:1390",
+        "locator": {
+          "file": "registry_ipm_updated.tsv",
+          "row": 1187,
+          "source_id": "src:docx",
+          "source_record_id": "1390"
+        },
+        "model_id": "et11:model:e80e364f5b598dc04fb4c9af686257181207a2eda7bbc18d30d19e6abbc260c0",
+        "role": "representative",
+        "scientific_label": null,
+        "sense_id": "et11:sense:1390",
+        "source_status": "confirmed",
+        "status": "working_included"
+      }
+    },
+    "database/senses.jsonl": {
+      "line": 1187,
+      "raw_sha256": "a73aeefd0668dc3c07f23a3756490da74fbfbed4515ffcb8f396ee11193131f0",
+      "row": {
+        "gloss": "истинное событие, происшествие, явление, то, что действительно было, имело место",
+        "id": "et11:sense:1390",
+        "lexeme_id": "et11:lexeme:1390",
+        "locator": {
+          "file": "registry_ipm_updated.tsv",
+          "row": 1187,
+          "source_id": "src:docx",
+          "source_record_id": "1390"
+        },
+        "status": "source_asserted_not_validated"
+      }
+    }
+  },
+  "before_after": {
+    "F": [
+      62.71659108533409,
+      89.41321000160539
+    ],
+    "F_proposed": [
+      85.08795205080557,
+      89.41321000160539
+    ],
+    "IPM": [
+      0,
+      95.622964
+    ],
+    "IPM_proposed": [
+      45.075194,
+      95.622964
+    ]
+  },
+  "changes": 0,
+  "language": "ru",
+  "lexeme": "et11:lexeme:1390",
+  "lexical_authority": {
+    "frozen_locus": {
+      "POS": "noun",
+      "etymology": [
+        "Происходит от лат. factum «сделанное, деяние, действие, поступок», далее из facere «делать, производить» (восходит к праиндоевр. *dhe- «девать, делать»)."
+      ],
+      "line": 163919,
+      "sha256": "f127c7ee49c2f5e1e9361b9e6b28d2df406b677fa16f9d3b9d5f0bc559e0cfb3",
+      "slots": [
+        {
+          "alt_of": null,
+          "form_of": null,
+          "gloss": [
+            "истинное событие, происшествие, явление, то, что действительно было, имело место"
+          ],
+          "slot": 0,
+          "tags": null
+        },
+        {
+          "alt_of": null,
+          "form_of": null,
+          "gloss": [
+            "прост. верно, несомненно, действительно, конечно"
+          ],
+          "slot": 1,
+          "tags": null
+        }
+      ]
+    },
+    "full_frozen_native_census_sha256": "c7680ae53d0579774530853e4e15bb0a45d1ad696a437b5aa670cc982f477d35"
+  },
+  "model": "stage643:model:fac:ru:latin-pivot:factum-nominalization",
+  "rank_guards": {
+    "cond": {
+      "index_sha256": "d07f08a3ed56f8bc9093f8625842676aec7fd05391d30ea476d149be93a488b8",
+      "lexeme": "599caf924c727c5fe49378be64119f52fcb59319babc84c139f9e699740227b8",
+      "membership": "a30502a264dc94c4d9ca1e5e7dc8aa387b42b4cf7035b7ff0e4e672367fffb6d",
+      "mirrors": {
+        "stage643_model_rank": {
+          "before_status": "documented_intervals_overlap",
+          "literal_recorded_competitors": [
+            [
+              "external",
+              "фактить",
+              100,
+              100
+            ],
+            [
+              "external",
+              "фактить\tverb",
+              100,
+              100
+            ],
+            [
+              "prior:outside_open",
+              null,
+              100,
+              100
+            ]
+          ],
+          "pool": "e4388a10aea9a79112ea9f973dc5c67c1a8e03a18728c2de0d3cfb41d65b88f5",
+          "rank": "339e1075e20344e43be80ee34b6761a76493273b021185b6eb2b13bef6cb3aae"
+        },
+        "stage643_working_rank": {
+          "before_status": "documented_intervals_overlap",
+          "literal_recorded_competitors": [
+            [
+              "external",
+              "фактить",
+              100,
+              100
+            ],
+            [
+              "external",
+              "фактить\tverb",
+              100,
+              100
+            ],
+            [
+              "prior:outside_open",
+              null,
+              100,
+              100
+            ]
+          ],
+          "pool": "e4388a10aea9a79112ea9f973dc5c67c1a8e03a18728c2de0d3cfb41d65b88f5",
+          "rank": "577abae10ba6bc12623022c317090e1f44bb6745a4a43480002cf2c879eaf64e"
+        }
+      }
+    },
+    "less": {
+      "index_sha256": "7326cb8152136354bb41d7a18904a214ebabeb4811b3ec168996a18ab8920d95",
+      "lexeme": "599caf924c727c5fe49378be64119f52fcb59319babc84c139f9e699740227b8",
+      "membership": "a30502a264dc94c4d9ca1e5e7dc8aa387b42b4cf7035b7ff0e4e672367fffb6d",
+      "mirrors": {
+        "stage643_model_rank": {
+          "before_status": "documented_intervals_overlap",
+          "literal_recorded_competitors": [
+            [
+              "external",
+              "фактить",
+              100,
+              100
+            ],
+            [
+              "external",
+              "фактить\tverb",
+              100,
+              100
+            ],
+            [
+              "prior:outside_open",
+              null,
+              100,
+              100
+            ]
+          ],
+          "pool": "e4388a10aea9a79112ea9f973dc5c67c1a8e03a18728c2de0d3cfb41d65b88f5",
+          "rank": "339e1075e20344e43be80ee34b6761a76493273b021185b6eb2b13bef6cb3aae"
+        },
+        "stage643_working_rank": {
+          "before_status": "documented_intervals_overlap",
+          "literal_recorded_competitors": [
+            [
+              "external",
+              "фактить",
+              100,
+              100
+            ],
+            [
+              "external",
+              "фактить\tverb",
+              100,
+              100
+            ],
+            [
+              "prior:outside_open",
+              null,
+              100,
+              100
+            ]
+          ],
+          "pool": "e4388a10aea9a79112ea9f973dc5c67c1a8e03a18728c2de0d3cfb41d65b88f5",
+          "rank": "577abae10ba6bc12623022c317090e1f44bb6745a4a43480002cf2c879eaf64e"
+        }
+      }
+    }
+  },
+  "replayed_spelling_micro_IPM": 95622964,
+  "schema": "stage643-v120-ru-fakt-exact-verified-subtitle-lexical-floor/1",
+  "scope": "et11:membership:1390",
+  "sense": "et11:sense:1390",
+  "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json",
+  "source_guards": {
+    "approved_sha256": "2a63796590a682ec3effa86f8e56b811253fa1a907a4e01fa3796337ebd67733",
+    "dictionary_sha256": "ae4381a9d6e4e636309ac1a242e480a9470a05723f6673d5fcc3fcf293aa8a9e",
+    "historic_selection_proof_sha256": "c8655ef4f332a9029ff84858dbcca1e73681cc8ed1fd717620caba9c3f3cb2bb",
+    "rank_in_approved": 935,
+    "raw_locator": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/ru/ru_full.txt",
+    "raw_sha256": "32dfd94138aea2667ec455dcc8512029e39bd4b8ea70b09410d569b69d511a30"
+  },
+  "source_subtotal_denominator": 152944432,
+  "strict_verified_rows": [
+    {
+      "count": 3040,
+      "definitely_inflected_exact_noun": true,
+      "deterministic_project_normal_form": "факт",
+      "form": "факты",
+      "historical_per_form_integer_micro_IPM": 19876500,
+      "line": 3940,
+      "parsed": [
+        [
+          "факт",
+          "NOUN"
+        ]
+      ],
+      "raw_sha256": "7bf094de12c8dd6fe2e8111334e1a0388b5fefdf19bfd0f06e9d185e12fee429"
+    },
+    {
+      "count": 967,
+      "definitely_inflected_exact_noun": true,
+      "deterministic_project_normal_form": "факт",
+      "form": "фактов",
+      "historical_per_form_integer_micro_IPM": 6322558,
+      "line": 11068,
+      "parsed": [
+        [
+          "факт",
+          "NOUN"
+        ]
+      ],
+      "raw_sha256": "e06945a9197d428de214513e0e45348511f2ec7f94ffb653ec374ed42f60f199"
+    },
+    {
+      "count": 780,
+      "definitely_inflected_exact_noun": true,
+      "deterministic_project_normal_form": "факт",
+      "form": "факта",
+      "historical_per_form_integer_micro_IPM": 5099891,
+      "line": 13238,
+      "parsed": [
+        [
+          "факт",
+          "NOUN"
+        ]
+      ],
+      "raw_sha256": "f7df2975390f0544faa9cb8e1d4e906b6db07ea5f9e891230b8ac7fc4c40bdd4"
+    },
+    {
+      "count": 723,
+      "definitely_inflected_exact_noun": true,
+      "deterministic_project_normal_form": "факт",
+      "form": "фактом",
+      "historical_per_form_integer_micro_IPM": 4727207,
+      "line": 14150,
+      "parsed": [
+        [
+          "факт",
+          "NOUN"
+        ]
+      ],
+      "raw_sha256": "1fad340f92face1734b9ee062ff4ef4d8dcbf66377b69e67c6f1f337d4cad5e4"
+    },
+    {
+      "count": 340,
+      "definitely_inflected_exact_noun": true,
+      "deterministic_project_normal_form": "факт",
+      "form": "факту",
+      "historical_per_form_integer_micro_IPM": 2223030,
+      "line": 25772,
+      "parsed": [
+        [
+          "факт",
+          "NOUN"
+        ]
+      ],
+      "raw_sha256": "8ea327302795386cc8c06d8209b3216cdc9ae9a4f81b71ebe17f231002eb04a1"
+    },
+    {
+      "count": 310,
+      "definitely_inflected_exact_noun": true,
+      "deterministic_project_normal_form": "факт",
+      "form": "фактами",
+      "historical_per_form_integer_micro_IPM": 2026880,
+      "line": 27678,
+      "parsed": [
+        [
+          "факт",
+          "NOUN"
+        ]
+      ],
+      "raw_sha256": "df18108e9ccd86f70702e56666a456b9a5fe5764420e28178d830cf2e03217e5"
+    },
+    {
+      "count": 298,
+      "definitely_inflected_exact_noun": true,
+      "deterministic_project_normal_form": "факт",
+      "form": "фактам",
+      "historical_per_form_integer_micro_IPM": 1948420,
+      "line": 28503,
+      "parsed": [
+        [
+          "факт",
+          "NOUN"
+        ]
+      ],
+      "raw_sha256": "ebe4dc88e9779586feeae8f25f7d888c55cf9030a9c2ea65526e674458ae9ab0"
+    },
+    {
+      "count": 236,
+      "definitely_inflected_exact_noun": true,
+      "deterministic_project_normal_form": "факт",
+      "form": "фактах",
+      "historical_per_form_integer_micro_IPM": 1543044,
+      "line": 33953,
+      "parsed": [
+        [
+          "факт",
+          "NOUN"
+        ]
+      ],
+      "raw_sha256": "6ebd3355e6345ca2ed822085a63a27540bb470e5e194021d7e09ffa4d67f236a"
+    },
+    {
+      "count": 200,
+      "definitely_inflected_exact_noun": true,
+      "deterministic_project_normal_form": "факт",
+      "form": "факте",
+      "historical_per_form_integer_micro_IPM": 1307664,
+      "line": 38396,
+      "parsed": [
+        [
+          "факт",
+          "NOUN"
+        ]
+      ],
+      "raw_sha256": "4d4c66863fa7efd4404150ebe206ac7d7374026dcbf8ef762770d8dfcca66496"
+    }
+  ],
+  "verdict": {
+    "admitted_candidate_comparison": "факт dominates фактаж",
+    "admitted_max_competitor_F_upper": 67.15962956407748,
+    "current_recorded_pool_stays_open": true,
+    "external_still_live": "фактить all 3 lanes unchanged",
+    "global_certified": false,
+    "proof_type": "Verified lower bound from exact inflected noun forms; deliberately exclude standalone literal факт (possible particle). No whole headword or separate sense assignment.",
+    "strict_recorded_leader": false
+  },
+  "word": "факт"
+}

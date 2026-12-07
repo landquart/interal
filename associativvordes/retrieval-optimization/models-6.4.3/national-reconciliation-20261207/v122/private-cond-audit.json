@@ -1,0 +1,43 @@
+{
+  "audit": {
+    "all_changed_rows_by_table": {
+      "binding": 1,
+      "ipm_lexeme": 1,
+      "ipm_lexeme_source": 1,
+      "stage643_current_recorded_pool": 2,
+      "stage643_frequency_replay": 1,
+      "stage643_membership_ipm": 1,
+      "stage643_model_rank": 1,
+      "stage643_working_rank": 1
+    },
+    "documented_only_representative": "et11:lexeme:1390",
+    "exhaustive_base_rows_checked": 480266,
+    "external_unchanged": "фактить",
+    "global_certified": false,
+    "represented_model": "stage643:model:fac:ru:latin-pivot:factum-nominalization"
+  },
+  "idempotent": true,
+  "independent_repeat": true,
+  "input_sha256": "d07f08a3ed56f8bc9093f8625842676aec7fd05391d30ea476d149be93a488b8",
+  "lane": "cond",
+  "output_sha256": "7dd880157b4d745d1e645d1d26408e94ea68ac417e160358155a641d99d6f6f8",
+  "rank_formula_reused": true,
+  "replay": {
+    "F": [
+      85.08795205080557,
+      89.41321000160539
+    ],
+    "IPM": [
+      45.075194,
+      95.622964
+    ],
+    "already_applied": false,
+    "applied_rank_mirrors": 2,
+    "archive_membership_protection_changes": 0,
+    "global_certifications": 0,
+    "new_documented_representative": "et11:lexeme:1390",
+    "new_strict_recorded_representatives": 0,
+    "unchanged_external": "фактить"
+  },
+  "tampered_pool_rejected_without_writes": true
+}
