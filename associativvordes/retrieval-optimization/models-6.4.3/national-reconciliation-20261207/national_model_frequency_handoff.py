@@ -7,7 +7,9 @@ from reconcile_national_formation import canon,digest,require
 
 LANG=('en','de','ru')
 TABLES=('stage643_national_competitor_evidence','stage643_v12_documented_de_comparisons',
-        'stage643_v14_documented_national_comparisons','stage643_v21_indexed_national_morphology','stage643_v22_native_specific_formation')
+        'stage643_v14_documented_national_comparisons','stage643_v21_indexed_national_morphology','stage643_v22_native_specific_formation',
+        'stage643_v23_shared_exact_morphology_cohorts','stage643_v25_shared_native_and_historical_technical_cohorts',
+        'stage643_v26_exact_national_morphology_roles')
 POLS=('stage643_exact_prior_rank_exclusion','stage643_v8_exact_scope_rank_pruning',
       'stage643_v9_internal_documented_rank_pruning','stage643_v10_exact_scope_rank_pruning','stage643_v11_exact_scope_rank_pruning')
 KEY='strict_representative_within_documented_and_recorded_residual_pool'
@@ -55,6 +57,8 @@ def export(index,queue,out,lane):
                 outstanding = f is None or u>=f
                 if category=='external' and pz:
                     next_scope='source_proof_available_check_exact_admitted_reading_and_scope'
+                elif category=='prior:archive_open' and any(v['classification']=='genuine_same_model_archived_competitor_no_development_promotion' for v in pz):
+                    next_scope='archive_morphology_confirmed_keep_eligibility_and_frequency_work_separate'
                 elif category=='external' and '\t' not in (ref or ''):
                     next_scope='establish_exact_pos_and_lexical_identity_before_historical_transfer'
                 elif category=='external':

@@ -4,6 +4,7 @@ import argparse, collections, gzip, hashlib, json, sqlite3, unicodedata
 from pathlib import Path
 from integrate_national_competitor_evidence import load
 from reconcile_national_formation import canon, digest, require
+from national_model_frequency_handoff import TABLES
 
 def priority(args):
     packets=[(f,load(f)) for f in args.reviewed]
@@ -22,11 +23,11 @@ def priority(args):
             # Use only actually integrated documentary proofs. Existing
             # rank entries may still have alternate or untyped origins.
             tables={n for n, in db.execute("select name from sqlite_schema")}
-            for t in ('stage643_national_competitor_evidence','stage643_v12_documented_de_comparisons','stage643_v14_documented_national_comparisons','stage643_v21_indexed_national_morphology','stage643_v22_native_specific_formation'):
+            for t in TABLES:
                 if t not in tables: continue
                 for m,ref,_,p0 in db.execute('select * from '+t):
                     x=json.loads(p0)
-                    if not ref or '\t' not in ref:continue
+                    if not ref or (not ref.startswith('et11:membership:') and '\t' not in ref):continue
                     fam=x.get('family') or 'et11:family:'+m.split(':')[2]
                     done.add((l,x['language'],fam,m,ref,x['word']))
             ranks={m:json.loads(p) for m,p in db.execute("select model,payload from stage643_current_recorded_pool where rank_table='stage643_model_rank'")}
@@ -36,6 +37,8 @@ def priority(args):
                 rank=ranks[q['model']]
                 floor=rank.get('representative_F_lower')
                 ref=q['reference']
+                effective=[r[3] for r in rank['recorded_competitors'] if r[:2]==[q['kind'],ref]]
+                ceiling=max(effective,default=q['F_upper'])
                 if q['kind'].startswith('prior:') and ref is not None and not any(
                    x[:2]==[q['kind'],ref] for x in rank['recorded_competitors']):
                     retired.append(dict(lane=l,model=q['model'],reference=ref,kind=q['kind'],
@@ -46,7 +49,7 @@ def priority(args):
                     k=(l,lang,q['family'],q['model'],ref,w)
                     status='exact_word_POS_reading_already_has_documentary_work' if k in done else 'needs_exact_documentary_work'
                     row=dict(lane=l,model=q['model'],family=q['family'],reference=ref,kind=q['kind'],
-                             origin_index=i,origin=o,ceiling=q['F_upper'],representative_floor=floor,
+                             origin_index=i,origin=o,ceiling=ceiling,representative_floor=floor,
                              status=status,record_sha256=hashlib.sha256(canon(q).encode()).hexdigest())
                     if not w:
                         no_literal.append(row)
