@@ -7,6 +7,7 @@ from reconcile_national_formation import canon, digest, require
 from apply_exact_prior_exclusion import derive as prior_rank_exclusion, apply_in_transaction
 from suspend_stale_owner_excluded_binding import changes as owner_binding_changes, apply as apply_owner_binding
 from verify_pinned_national_cache import verify_cache
+from prune_exact_wrong_archive_model_links import build_removals, apply_archive_rejections
 from integrate_national_competitor_evidence import aligned_source
 
 WRONG='wrong_model_for_exact_dictionary_reading'
@@ -132,6 +133,10 @@ def main():
     p.add_argument('--apply-prior-exclusion',action='store_true')
     p.add_argument('--owner-binding-audit',type=Path)
     p.add_argument('--owner-audit-sha')
+    p.add_argument('--archive-proof',type=Path)
+    p.add_argument('--archive-proof-sha')
+    p.add_argument('--et11-archive',type=Path)
+    p.add_argument('--archive-source-html',type=Path)
     p.add_argument('--keep',type=Path,help='optional output directory for complete SQLite copies')
     p.add_argument('--replay',action='store_true',help='check hashes of existing primary outputs; sequential disposable copies')
     a=p.parse_args()
@@ -177,6 +182,8 @@ def main():
                 and owner_guard['decision']['decision']=='excluded'
                 and owner_guard['decision']['authority']=='owner_explicit','exact owner scope not verified')
     for lane in ['less','cond']:
+        removals=build_removals(a.et11_archive,a.archive_proof,a.archive_proof_sha,
+                               a.archive_source_html,lane) if a.archive_proof else {}
         predecessor=a.root/'national'/'first-cycle'/lane/'index.sqlite'
         q=a.root/'pos'/f'queue-{lane}'/'remaining-recorded-competitors.jsonl.gz'
         with sqlite3.connect(predecessor.resolve().as_uri()+'?mode=ro',uri=True) as db:
@@ -216,6 +223,7 @@ def main():
                 if rank_diff: apply_in_transaction(c,rank_diff)
                 c.commit()
                 if owner_diff: apply_owner_binding(c,owner_diff,gsha)
+                archive_changes=apply_archive_rejections(c,removals) if removals else []
                 require(c.execute('pragma quick_check').fetchall()==[('ok',)],'invalid output')
             result={'source_sha256':h,'input_sha256':digest(predecessor),'output_sha256':digest(dst),
                     'packet_sha256':{p.name:digest(p) for p in [*roots,history_path]},'queue_sha256':digest(q),
@@ -223,6 +231,10 @@ def main():
                     'links':{l:{s:v for (ll,s),v in sorted(counts.items()) if l==ll} for l in ['en','de','ru'] if any(ll==l for ll,_ in counts)},
                     'memberships_changed':0,'ranks_changed':len(rank_diff),'frequencies_changed':0}
             if cached: result['pinned_documentary_cache']=cached
+            if archive_changes:
+                result['exact_archive_pruning']=archive_changes
+                result['et11_zip_sha256']=digest(a.et11_archive)
+                result['archive_proof_sha256']=digest(a.archive_proof)
             if owner_diff:
                 result['suspended_exact_owner_scope']='et11:membership:1127'
                 result['owner_binding_audit_sha256']=gsha

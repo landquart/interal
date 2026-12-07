@@ -1,0 +1,827 @@
+[
+  {
+    "archive_zip_sha256": "1d6a5c2e73fcf956889428cb0e6e2d5dd1dba59837b3b5a2d172e70d098f5c72",
+    "exact_archival_identity": {
+      "lexeme": {
+        "file_sha256": "907101149a49b3c885461a1aac9db9cf79eb04bcc01453084771007e14e3019e",
+        "line": 1010,
+        "raw_sha256": "f186489d27e2ca9781797a2fca80a91b716aa7b449418cf8ad25d43323a44b70",
+        "record": {
+          "canonical_id": null,
+          "id": "et11:lexeme:1129",
+          "identity_status": "provisional_source_record",
+          "language": "en",
+          "lemma_candidate": "hacienda",
+          "lemma_id": null,
+          "locator": {
+            "file": "registry_ipm_updated.tsv",
+            "row": 1010,
+            "source_id": "src:docx",
+            "source_record_id": "1129"
+          },
+          "lookup_forms": [
+            "hacienda"
+          ],
+          "original_spelling": "hacienda",
+          "pos": "noun",
+          "source_record_id": "1129"
+        }
+      },
+      "membership": {
+        "file_sha256": "2d23e5bf2aadc83240248dc689456af4aaa3b89ddb562d07a3f4c2af89c780a9",
+        "line": 1010,
+        "raw_sha256": "c6ba00548bb41a7042cabb257de4675578c9fd5f6e41b1d74a2cd29c0e57ca7d",
+        "record": {
+          "correspondence_id": "et11:correspondence:1129",
+          "evidence_ids": [
+            "et11:evidence:80095b49d29dbf254f47b750276e7b05b3ea2354dc307f3a5f07946453c1b8d0",
+            "et11:evidence:97e2de50367d532fea8e32ba76116279f759730067866373d12137c77587e446",
+            "et11:evidence:1ecce1a503131ebdfb2548595623a3b5927df168f788a8d160787534137b906b",
+            "et11:evidence:e1f90d566e11d8b1578df31ccafc681cd5c219584b35d08ef9abe7b1bff740fd"
+          ],
+          "family_id": "et11:family:fac",
+          "family_label_id": "et11:family:fac",
+          "id": "et11:membership:1129",
+          "lexeme_id": "et11:lexeme:1129",
+          "locator": {
+            "file": "registry_ipm_updated.tsv",
+            "row": 1010,
+            "source_id": "src:docx",
+            "source_record_id": "1129"
+          },
+          "model_id": null,
+          "role": "unassigned",
+          "scientific_label": null,
+          "sense_id": "et11:sense:1129",
+          "source_status": "confirmed",
+          "status": "working_included"
+        }
+      },
+      "sense": {
+        "file_sha256": "7a2dcf3e231757dae14f7881e2728d28240a8d3176634de7737dfd86125561b5",
+        "line": 1010,
+        "raw_sha256": "7e6fbd09c68f069ca7aa3ee9341dfcf8f7be1634be0f16b0116303c4c5ddcb03",
+        "record": {
+          "gloss": "A large homestead in a ranch or estate, usually in places where Colonial Spanish culture has had architectural influence.",
+          "id": "et11:sense:1129",
+          "lexeme_id": "et11:lexeme:1129",
+          "locator": {
+            "file": "registry_ipm_updated.tsv",
+            "row": 1010,
+            "source_id": "src:docx",
+            "source_record_id": "1129"
+          },
+          "status": "source_asserted_not_validated"
+        }
+      }
+    },
+    "exact_lexical_hypotheses_inconsistent_with_attested_reading": [
+      {
+        "projection": "less",
+        "queue_record": {
+          "F_upper": 10.52892061076242,
+          "family": "et11:family:fac",
+          "kind": "prior:archive_open",
+          "language": "en",
+          "model": "stage643:model:fac:en:latin-pivot:aedifico",
+          "possible_origins": [
+            {
+              "has_ledger": false,
+              "ordinal": 0,
+              "origin_model": "stage643:model:fac:en:latin-pivot:aedifico",
+              "scope": "et11:membership:1129",
+              "word": "hacienda"
+            }
+          ],
+          "reference": "et11:membership:1129",
+          "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+        }
+      },
+      {
+        "projection": "less",
+        "queue_record": {
+          "F_upper": 10.52892061076242,
+          "family": "et11:family:fac",
+          "kind": "prior:archive_open",
+          "language": "en",
+          "model": "stage643:model:fac:en:latin-pivot:beatificus",
+          "possible_origins": [
+            {
+              "has_ledger": false,
+              "ordinal": 0,
+              "origin_model": "stage643:model:fac:en:latin-pivot:beatificus",
+              "scope": "et11:membership:1129",
+              "word": "hacienda"
+            }
+          ],
+          "reference": "et11:membership:1129",
+          "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+        }
+      },
+      {
+        "projection": "less",
+        "queue_record": {
+          "F_upper": 10.52892061076242,
+          "family": "et11:family:fac",
+          "kind": "prior:archive_open",
+          "language": "en",
+          "model": "stage643:model:fac:en:latin-pivot:gratifico",
+          "possible_origins": [
+            {
+              "has_ledger": false,
+              "ordinal": 0,
+              "origin_model": "stage643:model:fac:en:latin-pivot:gratifico",
+              "scope": "et11:membership:1129",
+              "word": "hacienda"
+            }
+          ],
+          "reference": "et11:membership:1129",
+          "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+        }
+      },
+      {
+        "projection": "less",
+        "queue_record": {
+          "F_upper": 10.52892061076242,
+          "family": "et11:family:fac",
+          "kind": "prior:archive_open",
+          "language": "en",
+          "model": "stage643:model:fac:en:latin-pivot:mortifico",
+          "possible_origins": [
+            {
+              "has_ledger": false,
+              "ordinal": 0,
+              "origin_model": "stage643:model:fac:en:latin-pivot:mortifico",
+              "scope": "et11:membership:1129",
+              "word": "hacienda"
+            }
+          ],
+          "reference": "et11:membership:1129",
+          "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+        }
+      },
+      {
+        "projection": "less",
+        "queue_record": {
+          "F_upper": 10.52892061076242,
+          "family": "et11:family:fac",
+          "kind": "prior:archive_open",
+          "language": "en",
+          "model": "stage643:model:fac:en:latin-pivot:rectifico",
+          "possible_origins": [
+            {
+              "has_ledger": false,
+              "ordinal": 0,
+              "origin_model": "stage643:model:fac:en:latin-pivot:rectifico",
+              "scope": "et11:membership:1129",
+              "word": "hacienda"
+            }
+          ],
+          "reference": "et11:membership:1129",
+          "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+        }
+      },
+      {
+        "projection": "cond",
+        "queue_record": {
+          "F_upper": 10.52892061076242,
+          "family": "et11:family:fac",
+          "kind": "prior:archive_open",
+          "language": "en",
+          "model": "stage643:model:fac:en:latin-pivot:beatificus",
+          "possible_origins": [
+            {
+              "has_ledger": false,
+              "ordinal": 0,
+              "origin_model": "stage643:model:fac:en:latin-pivot:beatificus",
+              "scope": "et11:membership:1129",
+              "word": "hacienda"
+            }
+          ],
+          "reference": "et11:membership:1129",
+          "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+        }
+      },
+      {
+        "projection": "cond",
+        "queue_record": {
+          "F_upper": 10.52892061076242,
+          "family": "et11:family:fac",
+          "kind": "prior:archive_open",
+          "language": "en",
+          "model": "stage643:model:fac:en:latin-pivot:gratifico",
+          "possible_origins": [
+            {
+              "has_ledger": false,
+              "ordinal": 0,
+              "origin_model": "stage643:model:fac:en:latin-pivot:gratifico",
+              "scope": "et11:membership:1129",
+              "word": "hacienda"
+            }
+          ],
+          "reference": "et11:membership:1129",
+          "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+        }
+      },
+      {
+        "projection": "cond",
+        "queue_record": {
+          "F_upper": 10.52892061076242,
+          "family": "et11:family:fac",
+          "kind": "prior:archive_open",
+          "language": "en",
+          "model": "stage643:model:fac:en:latin-pivot:mortifico",
+          "possible_origins": [
+            {
+              "has_ledger": false,
+              "ordinal": 0,
+              "origin_model": "stage643:model:fac:en:latin-pivot:mortifico",
+              "scope": "et11:membership:1129",
+              "word": "hacienda"
+            }
+          ],
+          "reference": "et11:membership:1129",
+          "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+        }
+      },
+      {
+        "projection": "cond",
+        "queue_record": {
+          "F_upper": 10.52892061076242,
+          "family": "et11:family:fac",
+          "kind": "prior:archive_open",
+          "language": "en",
+          "model": "stage643:model:fac:en:latin-pivot:rectifico",
+          "possible_origins": [
+            {
+              "has_ledger": false,
+              "ordinal": 0,
+              "origin_model": "stage643:model:fac:en:latin-pivot:rectifico",
+              "scope": "et11:membership:1129",
+              "word": "hacienda"
+            }
+          ],
+          "reference": "et11:membership:1129",
+          "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+        }
+      }
+    ],
+    "membership_changed": false,
+    "next_gate": "Only exact disproved archive model links may leave the working competition; preserve full archive and other readings",
+    "note": "English hacienda estate/house is a loan from Spanish hacienda from facienda, the substantivized neuter plural gerundive of facere. Neither architectural nor related meanings supply any of the five proposed first elements. Preserve the undeformed-correspondence admission gate and archive identity.",
+    "proof": [
+      {
+        "html_sha256": "0b479ebdd0288f10ee1c58914d4f291fed4f15eabba2fc295e1b857c8f07dd76",
+        "locator": "Etymology beneath the noun definition; Latin facienda from facere",
+        "url": "https://ahdictionary.com/word/search.html?q=hacienda"
+      }
+    ],
+    "rank_changed": false,
+    "scoped_queue_relation": "et11:membership:1129",
+    "word": "hacienda"
+  },
+  {
+    "archive_zip_sha256": "1d6a5c2e73fcf956889428cb0e6e2d5dd1dba59837b3b5a2d172e70d098f5c72",
+    "exact_archival_identity": {
+      "lexeme": {
+        "file_sha256": "907101149a49b3c885461a1aac9db9cf79eb04bcc01453084771007e14e3019e",
+        "line": 418,
+        "raw_sha256": "6158897755504876d706c524a8e61c1465f5cb5a5129257c9ab04120569291af",
+        "record": {
+          "canonical_id": null,
+          "id": "et11:lexeme:468",
+          "identity_status": "provisional_source_record",
+          "language": "en",
+          "lemma_candidate": "festschrift",
+          "lemma_id": null,
+          "locator": {
+            "file": "registry_ipm_updated.tsv",
+            "row": 418,
+            "source_id": "src:docx",
+            "source_record_id": "468"
+          },
+          "lookup_forms": [
+            "festschrift"
+          ],
+          "original_spelling": "festschrift",
+          "pos": "noun",
+          "source_record_id": "468"
+        }
+      },
+      "membership": {
+        "file_sha256": "2d23e5bf2aadc83240248dc689456af4aaa3b89ddb562d07a3f4c2af89c780a9",
+        "line": 418,
+        "raw_sha256": "fe4b80f5e1e9f6430eca8294e2972572395bb11d628d046e1b4e83802326c43e",
+        "record": {
+          "correspondence_id": "et11:correspondence:468",
+          "evidence_ids": [
+            "et11:evidence:87492f2a41796b4e9c7852594e0c68e190d6ac979d6b6b06adb86458996db9a7",
+            "et11:evidence:14d73b6a954b7333b70f20152371ac41d0abcd26302edbe77e2136a7d3537912",
+            "et11:evidence:c1ff9c4f43349a600fc0c92c5c09f7efa484ce306af30b9e0aae5dd30b879355",
+            "et11:evidence:8e46141e9435e98f606b752482a389195ce679c4970d1a04f0098bd17e0e6952"
+          ],
+          "family_id": "et11:family:scrib",
+          "family_label_id": "et11:family:scrib",
+          "id": "et11:membership:468",
+          "lexeme_id": "et11:lexeme:468",
+          "locator": {
+            "file": "registry_ipm_updated.tsv",
+            "row": 418,
+            "source_id": "src:docx",
+            "source_record_id": "468"
+          },
+          "model_id": null,
+          "role": "unassigned",
+          "scientific_label": null,
+          "sense_id": "et11:sense:468",
+          "source_status": "confirmed",
+          "status": "working_included"
+        }
+      },
+      "sense": {
+        "file_sha256": "7a2dcf3e231757dae14f7881e2728d28240a8d3176634de7737dfd86125561b5",
+        "line": 418,
+        "raw_sha256": "b45871d61f489897e2f01927b90229103cf9a66c8100b20480fc9cb40931bcfe",
+        "record": {
+          "gloss": "A collection of articles, essays, etc., published together as a memorial or tribute to an academic or some other respected person (often on their birthday).",
+          "id": "et11:sense:468",
+          "lexeme_id": "et11:lexeme:468",
+          "locator": {
+            "file": "registry_ipm_updated.tsv",
+            "row": 418,
+            "source_id": "src:docx",
+            "source_record_id": "468"
+          },
+          "status": "source_asserted_not_validated"
+        }
+      }
+    },
+    "exact_lexical_hypotheses_inconsistent_with_attested_reading": [
+      {
+        "projection": "less",
+        "queue_record": {
+          "F_upper": 35.05279551407221,
+          "family": "et11:family:scrib",
+          "kind": "prior:archive_open",
+          "language": "en",
+          "model": "stage643:model:scrib:en:prefix:direction:ad",
+          "possible_origins": [
+            {
+              "has_ledger": false,
+              "ordinal": 0,
+              "origin_model": "stage643:model:scrib:en:prefix:direction:ad",
+              "scope": "et11:membership:468",
+              "word": "festschrift"
+            }
+          ],
+          "reference": "et11:membership:468",
+          "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+        }
+      },
+      {
+        "projection": "less",
+        "queue_record": {
+          "F_upper": 35.05279551407221,
+          "family": "et11:family:scrib",
+          "kind": "prior:archive_open",
+          "language": "en",
+          "model": "stage643:model:scrib:en:prefix:together:con",
+          "possible_origins": [
+            {
+              "has_ledger": false,
+              "ordinal": 0,
+              "origin_model": "stage643:model:scrib:en:prefix:together:con",
+              "scope": "et11:membership:468",
+              "word": "festschrift"
+            }
+          ],
+          "reference": "et11:membership:468",
+          "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+        }
+      },
+      {
+        "projection": "cond",
+        "queue_record": {
+          "F_upper": 35.05279551407221,
+          "family": "et11:family:scrib",
+          "kind": "prior:archive_open",
+          "language": "en",
+          "model": "stage643:model:scrib:en:prefix:direction:ad",
+          "possible_origins": [
+            {
+              "has_ledger": false,
+              "ordinal": 0,
+              "origin_model": "stage643:model:scrib:en:prefix:direction:ad",
+              "scope": "et11:membership:468",
+              "word": "festschrift"
+            }
+          ],
+          "reference": "et11:membership:468",
+          "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+        }
+      },
+      {
+        "projection": "cond",
+        "queue_record": {
+          "F_upper": 35.05279551407221,
+          "family": "et11:family:scrib",
+          "kind": "prior:archive_open",
+          "language": "en",
+          "model": "stage643:model:scrib:en:prefix:together:con",
+          "possible_origins": [
+            {
+              "has_ledger": false,
+              "ordinal": 0,
+              "origin_model": "stage643:model:scrib:en:prefix:together:con",
+              "scope": "et11:membership:468",
+              "word": "festschrift"
+            }
+          ],
+          "reference": "et11:membership:468",
+          "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+        }
+      }
+    ],
+    "membership_changed": false,
+    "next_gate": "Only exact disproved archive model links may leave the working competition; preserve full archive and other readings",
+    "note": "English festschrift borrowing matches Fest+Schrift. Documentary sources for this reading exclude ad-/con- at the first event; leave scriptura separately unresolved given different analyses of earlier Schrift. Do not equate literary genre with stem preservation.",
+    "proof": [
+      {
+        "html_sha256": "fb4238de70d5e5db1a430ed5f7ffe0c521cd2f3832e7e1c8d084fc699d9da2f4",
+        "locator": "Etymology beneath noun: German Fest plus Schrift",
+        "url": "https://www.ahdictionary.com/word/search.html?q=festschrift"
+      },
+      {
+        "html_sha256": "33536aa5c60ac298910dcc408c7a1809d5c5e877a62e95cd7f185f2eebea7bd3",
+        "locator": "Herkunft; old High German scrift related to schreiben with influence of Latin scriptum",
+        "url": "https://www.duden.de/rechtschreibung/Schrift"
+      }
+    ],
+    "rank_changed": false,
+    "scoped_queue_relation": "et11:membership:468",
+    "word": "festschrift"
+  },
+  {
+    "archive_zip_sha256": "1d6a5c2e73fcf956889428cb0e6e2d5dd1dba59837b3b5a2d172e70d098f5c72",
+    "exact_archival_identity": {
+      "lexeme": {
+        "file_sha256": "907101149a49b3c885461a1aac9db9cf79eb04bcc01453084771007e14e3019e",
+        "line": 4889,
+        "raw_sha256": "a51645cbe7039ac119a9d286e5739bc6c0a75c7a42be99900efde7525f79e9e3",
+        "record": {
+          "canonical_id": null,
+          "id": "et11:lexeme:8069",
+          "identity_status": "provisional_source_record",
+          "language": "en",
+          "lemma_candidate": "negator",
+          "lemma_id": null,
+          "locator": {
+            "file": "registry_ipm_updated.tsv",
+            "row": 4889,
+            "source_id": "src:docx",
+            "source_record_id": "8069"
+          },
+          "lookup_forms": [
+            "negator"
+          ],
+          "original_spelling": "negator",
+          "pos": "noun",
+          "source_record_id": "8069"
+        }
+      },
+      "membership": {
+        "file_sha256": "2d23e5bf2aadc83240248dc689456af4aaa3b89ddb562d07a3f4c2af89c780a9",
+        "line": 4889,
+        "raw_sha256": "ffadd5383878e943af316fb214d56798ac638eeabc6bffc8138134bb9350014a",
+        "record": {
+          "correspondence_id": "et11:correspondence:8069",
+          "evidence_ids": [
+            "et11:evidence:3fa4895038724a41ec7e97d7ade51d39fa50c286fe6b0dcb1bd4af6252ebd3d9",
+            "et11:evidence:255f51d0e3a9b4e29ce2324b47042ebd22a6f650dde4655608d31b29d3ac919c",
+            "et11:evidence:9f7cb6804ba100e2d6d134ec880dbf3e74d26c42da993d4b32da89a3165fd8f6",
+            "et11:evidence:fa13c1a4299e1abacc437d65926e48fa7e6c02ce44213061e6bd119f64447b1b"
+          ],
+          "family_id": "et11:family:neg",
+          "family_label_id": "et11:family:neg",
+          "id": "et11:membership:8069",
+          "lexeme_id": "et11:lexeme:8069",
+          "locator": {
+            "file": "registry_ipm_updated.tsv",
+            "row": 4889,
+            "source_id": "src:docx",
+            "source_record_id": "8069"
+          },
+          "model_id": null,
+          "role": "unassigned",
+          "scientific_label": null,
+          "sense_id": "et11:sense:8069",
+          "source_status": "confirmed",
+          "status": "working_included"
+        }
+      },
+      "sense": {
+        "file_sha256": "7a2dcf3e231757dae14f7881e2728d28240a8d3176634de7737dfd86125561b5",
+        "line": 4889,
+        "raw_sha256": "5bf0097a0ecd3d147b902d65ad1e2172db3bd048dc67c45abd3756cbfeb96139",
+        "record": {
+          "gloss": "One who, or that which, negates.",
+          "id": "et11:sense:8069",
+          "lexeme_id": "et11:lexeme:8069",
+          "locator": {
+            "file": "registry_ipm_updated.tsv",
+            "row": 4889,
+            "source_id": "src:docx",
+            "source_record_id": "8069"
+          },
+          "status": "source_asserted_not_validated"
+        }
+      }
+    },
+    "exact_lexical_hypotheses_inconsistent_with_attested_reading": [
+      {
+        "projection": "less",
+        "queue_record": {
+          "F_upper": 66.68601101131524,
+          "family": "et11:family:neg",
+          "kind": "prior:archive_open",
+          "language": "en",
+          "model": "stage643:model:neg:en:latin-pivot:negatio",
+          "possible_origins": [
+            {
+              "has_ledger": false,
+              "ordinal": 0,
+              "origin_model": "stage643:model:neg:en:latin-pivot:negatio",
+              "scope": "et11:membership:8069",
+              "word": "negator"
+            }
+          ],
+          "reference": "et11:membership:8069",
+          "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+        }
+      },
+      {
+        "projection": "less",
+        "queue_record": {
+          "F_upper": 66.68601101131524,
+          "family": "et11:family:neg",
+          "kind": "prior:archive_open",
+          "language": "en",
+          "model": "stage643:model:neg:en:prefix:back:re",
+          "possible_origins": [
+            {
+              "has_ledger": false,
+              "ordinal": 0,
+              "origin_model": "stage643:model:neg:en:prefix:back:re",
+              "scope": "et11:membership:8069",
+              "word": "negator"
+            }
+          ],
+          "reference": "et11:membership:8069",
+          "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+        }
+      },
+      {
+        "projection": "cond",
+        "queue_record": {
+          "F_upper": 66.68601101131524,
+          "family": "et11:family:neg",
+          "kind": "prior:archive_open",
+          "language": "en",
+          "model": "stage643:model:neg:en:latin-pivot:negatio",
+          "possible_origins": [
+            {
+              "has_ledger": false,
+              "ordinal": 0,
+              "origin_model": "stage643:model:neg:en:latin-pivot:negatio",
+              "scope": "et11:membership:8069",
+              "word": "negator"
+            }
+          ],
+          "reference": "et11:membership:8069",
+          "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+        }
+      },
+      {
+        "projection": "cond",
+        "queue_record": {
+          "F_upper": 66.68601101131524,
+          "family": "et11:family:neg",
+          "kind": "prior:archive_open",
+          "language": "en",
+          "model": "stage643:model:neg:en:prefix:back:re",
+          "possible_origins": [
+            {
+              "has_ledger": false,
+              "ordinal": 0,
+              "origin_model": "stage643:model:neg:en:prefix:back:re",
+              "scope": "et11:membership:8069",
+              "word": "negator"
+            }
+          ],
+          "reference": "et11:membership:8069",
+          "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+        }
+      }
+    ],
+    "membership_changed": false,
+    "next_gate": "Only wrong archive model links removed; all archive data preserved",
+    "note": "Exact archived agent/instrument, not limited to the grammatical sense. Direct English suffixation and borrowing options may remain, but neither proves formation from negatio or re- negation.",
+    "proof": [
+      {
+        "html_sha256": "862546f844bc7344f30b9c881e10558a6b712293e53c766579994e9ff815e109",
+        "locator": "Matching agent noun, expressly negate + -or or Latin negator",
+        "url": "https://en.wiktionary.org/wiki/negator"
+      },
+      {
+        "html_sha256": "8bf2265b29d6d4e8cfca1711301601f0b91fb2424c6e6e0201b73dce6ea2d4f4",
+        "locator": "Historical Latin agent noun negator; nucleus one who denies",
+        "url": "https://logeion.org/negator"
+      }
+    ],
+    "rank_changed": false,
+    "scoped_queue_relation": "et11:membership:8069",
+    "word": "negator"
+  },
+  {
+    "archive_zip_sha256": "1d6a5c2e73fcf956889428cb0e6e2d5dd1dba59837b3b5a2d172e70d098f5c72",
+    "exact_archival_identity": {
+      "lexeme": {
+        "file_sha256": "907101149a49b3c885461a1aac9db9cf79eb04bcc01453084771007e14e3019e",
+        "line": 6893,
+        "raw_sha256": "2fee767b0d68806aee20b04e8e54e6a04b6f8dc52f9f197a584cb54c8c63fb0b",
+        "record": {
+          "canonical_id": null,
+          "id": "et11:lexeme:10957",
+          "identity_status": "provisional_source_record",
+          "language": "ru",
+          "lemma_candidate": "сонар",
+          "lemma_id": null,
+          "locator": {
+            "file": "registry_ipm_updated.tsv",
+            "row": 6893,
+            "source_id": "src:docx",
+            "source_record_id": "10957"
+          },
+          "lookup_forms": [
+            "сонар"
+          ],
+          "original_spelling": "сонар",
+          "pos": "noun",
+          "source_record_id": "10957"
+        }
+      },
+      "membership": {
+        "file_sha256": "2d23e5bf2aadc83240248dc689456af4aaa3b89ddb562d07a3f4c2af89c780a9",
+        "line": 6893,
+        "raw_sha256": "3d88ff6126e3fbf101cfcdf08129f4294a675f984fff87bf9a7e7bc83bf9cfc9",
+        "record": {
+          "correspondence_id": "et11:correspondence:10957",
+          "evidence_ids": [
+            "et11:evidence:2014d89e6a03e5e151e12659187dbd481e49e05ca4ca515523b668c47e5f64b4",
+            "et11:evidence:c3299b063eda52f58049a76eb4105401201fcb0d05a822e204c4f260ceea4309",
+            "et11:evidence:0445b2f1db826d212c25ae27696c09c1e99bc90cb73e763271b902fc46414096",
+            "et11:evidence:68a1e5eb7524eb3cbd8ac9fc585c2546adcd86b51175e6cdb70bbb769cb41d96",
+            "et11:evidence:589fd18cb4fddf95337fa35c60bd09b59a14717ad6cc58959a3fe18273f38f22"
+          ],
+          "family_id": "et11:family:son",
+          "family_label_id": "et11:family:son",
+          "id": "et11:membership:10957",
+          "lexeme_id": "et11:lexeme:10957",
+          "locator": {
+            "file": "registry_ipm_updated.tsv",
+            "row": 6893,
+            "source_id": "src:docx",
+            "source_record_id": "10957"
+          },
+          "model_id": null,
+          "role": "unassigned",
+          "scientific_label": null,
+          "sense_id": "et11:sense:10957",
+          "source_status": "confirmed",
+          "status": "working_included"
+        }
+      },
+      "sense": {
+        "file_sha256": "7a2dcf3e231757dae14f7881e2728d28240a8d3176634de7737dfd86125561b5",
+        "line": 6893,
+        "raw_sha256": "0b966f836fd8baded13c47f8787da0377e03c92b7f08afdb81fc26c73d5a0fc9",
+        "record": {
+          "gloss": "гидролокатор",
+          "id": "et11:sense:10957",
+          "lexeme_id": "et11:lexeme:10957",
+          "locator": {
+            "file": "registry_ipm_updated.tsv",
+            "row": 6893,
+            "source_id": "src:docx",
+            "source_record_id": "10957"
+          },
+          "status": "source_asserted_not_validated"
+        }
+      }
+    },
+    "exact_lexical_hypotheses_inconsistent_with_attested_reading": [
+      {
+        "projection": "less",
+        "queue_record": {
+          "F_upper": 38.250441819906996,
+          "family": "et11:family:son",
+          "kind": "prior:archive_open",
+          "language": "ru",
+          "model": "stage643:model:son:ru:historical-romance-diminutive:sonet",
+          "possible_origins": [
+            {
+              "has_ledger": false,
+              "ordinal": 0,
+              "origin_model": "stage643:model:son:ru:historical-romance-diminutive:sonet",
+              "scope": "et11:membership:10957",
+              "word": "сонар"
+            }
+          ],
+          "reference": "et11:membership:10957",
+          "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+        }
+      },
+      {
+        "projection": "less",
+        "queue_record": {
+          "F_upper": 38.250441819906996,
+          "family": "et11:family:son",
+          "kind": "prior:archive_open",
+          "language": "ru",
+          "model": "stage643:model:son:ru:latin-pivot:sonare",
+          "possible_origins": [
+            {
+              "has_ledger": false,
+              "ordinal": 0,
+              "origin_model": "stage643:model:son:ru:latin-pivot:sonare",
+              "scope": "et11:membership:10957",
+              "word": "сонар"
+            }
+          ],
+          "reference": "et11:membership:10957",
+          "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+        }
+      },
+      {
+        "projection": "cond",
+        "queue_record": {
+          "F_upper": 38.250441819906996,
+          "family": "et11:family:son",
+          "kind": "prior:archive_open",
+          "language": "ru",
+          "model": "stage643:model:son:ru:historical-romance-diminutive:sonet",
+          "possible_origins": [
+            {
+              "has_ledger": false,
+              "ordinal": 0,
+              "origin_model": "stage643:model:son:ru:historical-romance-diminutive:sonet",
+              "scope": "et11:membership:10957",
+              "word": "сонар"
+            }
+          ],
+          "reference": "et11:membership:10957",
+          "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+        }
+      },
+      {
+        "projection": "cond",
+        "queue_record": {
+          "F_upper": 38.250441819906996,
+          "family": "et11:family:son",
+          "kind": "prior:archive_open",
+          "language": "ru",
+          "model": "stage643:model:son:ru:latin-pivot:sonare",
+          "possible_origins": [
+            {
+              "has_ledger": false,
+              "ordinal": 0,
+              "origin_model": "stage643:model:son:ru:latin-pivot:sonare",
+              "scope": "et11:membership:10957",
+              "word": "сонар"
+            }
+          ],
+          "reference": "et11:membership:10957",
+          "required_review": "family_membership_model_eligibility_or_strict_frequency_bound"
+        }
+      }
+    ],
+    "membership_changed": false,
+    "next_gate": "Only wrong archive model links removed; all archive data preserved",
+    "note": "Exact archived Russian hydro-locator, loan of the English acoustic acronym; neither Latin sonare nor Romance diminutive sonet was a producing stem of the acronym. No associated root, admission, or alternative spelling is inferred.",
+    "proof": [
+      {
+        "html_sha256": "521fd6c0fe87fbf3a42fa87d399dc19fec8701adf0c1e16d903c920cd908404f",
+        "locator": "Opening description: technical English acronym sonar",
+        "url": "https://oceanservice.noaa.gov/facts/sonar.html"
+      },
+      {
+        "html_sha256": "da94f859992126bcfa73c286c10370d5c0e6a25f0cb9ff9c8f7376ca8fd15b1a",
+        "locator": "Acoustics 801-32-01: Russian equivalent hydro-locator; note acronym not derivation from sonare or sonet",
+        "url": "https://rags.ru/documents/prod/pnst_predvaritelnyj-nacionalnyj-standart/2/pnst_19714.html"
+      }
+    ],
+    "rank_changed": false,
+    "scoped_queue_relation": "et11:membership:10957",
+    "word": "сонар"
+  }
+]

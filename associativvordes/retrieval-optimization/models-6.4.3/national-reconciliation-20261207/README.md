@@ -160,3 +160,28 @@ the conditional lane (364 EN, 38 DE, 1 RU). Counts of links must not be
 treated as counts of globally admitted or fully resolved lexemes. The
 frequency handoff continues to show no new exact matches to approved
 lexical frequency identities. All existing IPM is unchanged.
+
+## Exact disproved archival comparisons
+
+The pinned ET11 package `Interal_etalon_stage_1_1.zip` (SHA-256
+`1d6a5c2e73fcf956889428cb0e6e2d5dd1dba59837b3b5a2d172e70d098f5c72`)
+provided exact archived noun senses. The verbatim archive rows, dictionary
+entry locations and checksums, and both-lane comparison keys are tied
+together in the proof packets. Seven main and six conditional wrong
+edges were removed for *hacienda* and *festschrift*. A further four
+edges per lane were removed for *negator* and *сонар*. Nothing was
+removed by mere spelling, from the archived lexemes, or from national
+source frequency observations. The live *scriptura* alternative was
+not cleared as part of the *festschrift* case.
+
+For v6 keep the v4 invocation and pass `--tag national-v6
+--archive-proof national/first-cycle/priority-exact-archive-model-proofs-expanded.json
+--archive-proof-sha e6ace101c9240aefb7beb9e2cf74d96cfb8887dd0f91008a33c73be0cf94eadb
+--et11-archive PATH_TO_ET11_ZIP --archive-source-html HTML_DIRECTORY`.
+The original source HTML bytes are preserved in the private evidence
+archive `Interal_643_exact_archival_model_sources_20261207.zip`,
+SHA-256 `f4d13da6831b2f88ff487508c21895598fec5d94e82220aad949ef51413bec2b`.
+This updates only 11/10 rank-model comparisons, each replayed in main
+and working tables; both SQLite builds were independently reproduced.
+Three main and four conditional models gained a strict leader within
+the recorded candidates in this increment, not a global representative.
