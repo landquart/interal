@@ -121,3 +121,9 @@ For reproduction stage `national/v56-proof` and individual original evidence cap
 The V56 pair gains 140 exact positions, 72 documentary and 68 retained alternatives. The classical evidence includes exact scoped Latin source ranges alongside independent archaeological, geographic, and published domain English uses. English lexical senses and German documentary roles remain tied to individual model/reference/lane; orthographic or historical proximity does not extend them. No rank, frequency, membership or baseline changed.
 
 Replay with `apply_national_recovered_exact_cohorts.py`, exact V56 inputs and handoffs, and V57 manifest SHA-256 `e651677d72787303ecefc1eeb16487a686d7d63f384af37abe4000a3ae9bc674`. Original evidence locators and their byte checksums are listed separately. Both projections reproduced and original-table and six-language guard checks passed. Not final acceptance.
+
+## V58: exact `fluxus` versus `fluctus` comparison
+
+The complete pinned English word/POS inventory, primary usage, lexical donor statements, and exact prior pool rows independently support removing three typed nouns from the **FLU / English / Latin fluctus** comparison only: fluxbrane, fluxonium, and fluxtube. The attested technical donor is English flux (via fluxon for fluxonium), from Latin fluxus, not fluctus. Five unresolved comparisons in each projection still overlap; no newly certified representative. Chemiflux, existing membership, frequency, and unrelated reading/model data are unchanged.
+
+Replay `apply_v58_exact_fluxus_rank_guard.py` from the exact V57 pair and original pinned EN lexicon and archive with V58 proof SHA-256 `7204c3e9f1e1d62d17444a8d4bc5ae7c6ef769dd4bd6e74ddf2582094324b235`. The two independent outputs per projection were byte-identical. Independent all-table audit checked exact rank-only deltas and the general six-language guards.
