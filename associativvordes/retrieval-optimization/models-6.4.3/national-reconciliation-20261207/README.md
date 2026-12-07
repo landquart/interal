@@ -133,3 +133,30 @@ Use the expanded supplement command with `--tag national-v3
 in addition to `--apply-prior-exclusion`. Without these flags the earlier
 reports remain reproducible. Source article, authority and supersession
 guards reject deviations.
+
+## Pinned cache and extended national replay
+
+No repeated full-corpus dictionary scan is required for subsequent scoped
+candidate reviews. The cache locks the original dump hash, physical row
+number and exact raw row SHA. The approved private source cache is
+`Interal_643_pinned_national_source_cache_20261207.tar.zst`, SHA-256
+`abedc33b0e29c679f9c341afc561419d3ff7358066803482a2e8867b48c060e5`.
+Unpack it, verify the three cache manifests against the copies in this
+folder, then add `--cache-directory CACHE --cache-sha EN_SHA DE_SHA RU_SHA`
+to the expanded command. A new locked line outside the cache requires the
+actual dump scan rather than inferred evidence. The archives retain
+Wiktionary contributor and Wiktextract snapshot provenance.
+
+The v4 invocation adds `reviewed-en-literal-extra.jsonl` and
+`reviewed-en-operators-extra.jsonl` to `--extra-en`, adds
+`--extra-native national/first-cycle/reviewed-de-second-normalized.jsonl`,
+and uses `--tag national-v4` (keep both scoped exclusion arguments). The
+English verification of 539 document-linked proof records took about
+1.7 seconds through the locked cache on the local run; this is a source
+validation time, not total stage throughput. The separately rerun
+v4 snapshot reproduced exactly in both lanes. It carries 607 exact
+same-formation links in the main lane (539 EN, 65 DE, 3 RU), and 403 in
+the conditional lane (364 EN, 38 DE, 1 RU). Counts of links must not be
+treated as counts of globally admitted or fully resolved lexemes. The
+frequency handoff continues to show no new exact matches to approved
+lexical frequency identities. All existing IPM is unchanged.

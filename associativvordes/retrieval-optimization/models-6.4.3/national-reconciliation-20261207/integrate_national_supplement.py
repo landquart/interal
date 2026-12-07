@@ -6,8 +6,36 @@ from integrate_national_competitor_evidence import load, proof_rows, prove_sourc
 from reconcile_national_formation import canon, digest, require
 from apply_exact_prior_exclusion import derive as prior_rank_exclusion, apply_in_transaction
 from suspend_stale_owner_excluded_binding import changes as owner_binding_changes, apply as apply_owner_binding
+from verify_pinned_national_cache import verify_cache
+from integrate_national_competitor_evidence import aligned_source
 
 WRONG='wrong_model_for_exact_dictionary_reading'
+def source_row(doc,r,lang):
+    require(doc['lang_code']==lang and
+            doc['word']==r['word'] and doc['pos']==r['pos'],'source identity mismatch')
+    if 'dictionary_sense_slot' in r:
+        s=doc['senses'][r['dictionary_sense_slot']]
+        require(s.get('id')==r.get('dictionary_sense'),'source id and slot differ')
+    else:
+        ss=[s for s in doc['senses'] if s.get('id')==r['dictionary_sense']]
+        require(r['dictionary_sense'] and len(ss)==1,'sense ID not unique')
+        s=ss[0]
+    require(s.get('glosses')==r['dictionary_glosses'] and not any(s.get(k) for k in ('form_of','alt_of')),'sense drift')
+    et=doc.get('etymology_text') or doc.get('etymology_texts')
+    et='\n'.join(et) if isinstance(et,list) else et
+    if r['status']==STATUS:
+        require(et==r['national_edge'] and
+                re.search(r'(?<!\w)'+re.escape(r['base']['word'])+r'(?!\w)',et),'direction evidence drift '+lang+' '+r['word']+' '+repr(et))
+        if lang=='de':
+            require(re.search(r'kompositum|komposition|zusammengesetzt|bildung|ableitung|fremdpräfix',et,re.I),'not explicit native formation')
+    elif r['status']==WRONG:
+        require(r['pos']=='noun' and (lang=='de' or r.get('source_locators')) and et,'unverified wrong-model evidence')
+        if lang=='de':
+            require(et==r['national_edge'],'wrong-model German source text drift')
+    else:
+        raise ValueError('unsupported nat. review claim')
+    return True
+
 def source_check(dictionary,records,lang):
     h=digest(dictionary)
     grouped=collections.defaultdict(list)
@@ -21,29 +49,8 @@ def source_check(dictionary,records,lang):
             if i not in remaining: continue
             doc=json.loads(b); dh=hashlib.sha256(b.rstrip(b'\r\n')).hexdigest()
             for r in grouped[i]:
-                require(r['source']['raw_sha256']==dh and doc['lang_code']==lang and
-                        doc['word']==r['word'] and doc['pos']==r['pos'],'source identity mismatch')
-                if 'dictionary_sense_slot' in r:
-                    s=doc['senses'][r['dictionary_sense_slot']]
-                    require(s.get('id')==r.get('dictionary_sense'),'source id and slot differ')
-                else:
-                    ss=[s for s in doc['senses'] if s.get('id')==r['dictionary_sense']]
-                    require(r['dictionary_sense'] and len(ss)==1,'sense ID not unique')
-                    s=ss[0]
-                require(s.get('glosses')==r['dictionary_glosses'] and not any(s.get(k) for k in ('form_of','alt_of')),'sense drift')
-                et=doc.get('etymology_text') or doc.get('etymology_texts')
-                et='\n'.join(et) if isinstance(et,list) else et
-                if r['status']==STATUS:
-                    require(et==r['national_edge'] and
-                            re.search(r'(?<!\w)'+re.escape(r['base']['word'])+r'(?!\w)',et),'direction evidence drift '+lang+' '+r['word']+' '+repr(et))
-                    if lang=='de':
-                        require(re.search(r'kompositum|bildung|ableitung',et,re.I),'not explicit native formation')
-                elif r['status']==WRONG:
-                    require(r['pos']=='noun' and (lang=='de' or r.get('source_locators')) and et,'unverified wrong-model evidence')
-                    if lang=='de':
-                        require(et==r['national_edge'],'wrong-model German source text drift')
-                else:
-                    raise ValueError('unsupported nat. review claim')
+                require(r['source']['raw_sha256']==dh,'source digest mismatch')
+                source_row(doc,r,lang)
             remaining.remove(i)
             if not remaining: break
     require(not remaining,'source offsets past EOF')
@@ -119,6 +126,9 @@ def main():
     p.add_argument('--en-dump',type=Path)
     p.add_argument('--extra-en',type=Path,nargs='*',default=[])
     p.add_argument('--tag',default=None)
+    p.add_argument('--extra-native',type=Path,nargs='*',default=[])
+    p.add_argument('--cache-directory',type=Path)
+    p.add_argument('--cache-sha',nargs=3,metavar=('EN_SHA','DE_SHA','RU_SHA'))
     p.add_argument('--apply-prior-exclusion',action='store_true')
     p.add_argument('--owner-binding-audit',type=Path)
     p.add_argument('--owner-audit-sha')
@@ -128,8 +138,17 @@ def main():
     roots=[a.packet_dir/'reviewed-de-ru.jsonl',a.packet_dir/'reviewed-ru-wrong.jsonl']
     if a.expanded:
         roots.extend(a.packet_dir/name for name in ('reviewed-de-direct.jsonl','reviewed-de-wrong.jsonl'))
+    roots.extend(a.extra_native)
     packets=[r for p in roots for r in load(p)]
-    h={l:source_check(d,[r for r in packets if r['language']==l],l)
+    cache_lock=dict(zip(('en','de','ru'),a.cache_sha or []))
+    cached={}
+    def verify(l, f, rows, validator):
+        if a.cache_directory:
+            require(l in cache_lock,'pinned cache hash required')
+            cached[l]=verify_cache(a.cache_directory/f'{l}-physical-rows.jsonl.gz',cache_lock[l],rows,l,validator)
+            return cached[l]['source_sha256']
+        return prove_source(f,rows) if l=='en' else source_check(f,rows,l)
+    h={l:verify(l,d,[r for r in packets if r['language']==l],lambda doc,r,l=l:source_row(doc,r,l))
        for l,d in [('de',a.de_dump),('ru',a.ru_dump)]}
     en_other=[]
     if a.expanded:
@@ -137,7 +156,7 @@ def main():
         en_path=a.packet_dir/'reviewed-en-other.jsonl'
         used=[en_path,*a.extra_en]
         en_other=[r for p in used for r in load(p)]
-        h['en']=prove_source(a.en_dump,en_other)
+        h['en']=verify('en',a.en_dump,en_other,aligned_source)
         roots.extend(used)
     exclusions={(q['family'],q['language'],q['word'].casefold()) for f in a.exclusions for q in load(f)}
     history_path=a.packet_dir/'few-fin-val-source-review.json'
@@ -203,6 +222,7 @@ def main():
                     'historical_reviewed_scopes':len(history_rows),
                     'links':{l:{s:v for (ll,s),v in sorted(counts.items()) if l==ll} for l in ['en','de','ru'] if any(ll==l for ll,_ in counts)},
                     'memberships_changed':0,'ranks_changed':len(rank_diff),'frequencies_changed':0}
+            if cached: result['pinned_documentary_cache']=cached
             if owner_diff:
                 result['suspended_exact_owner_scope']='et11:membership:1127'
                 result['owner_binding_audit_sha256']=gsha

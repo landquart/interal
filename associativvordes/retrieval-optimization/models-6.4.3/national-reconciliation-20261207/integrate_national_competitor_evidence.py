@@ -104,7 +104,7 @@ def main():
     p.add_argument('packet',type=Path);p.add_argument('queue',type=Path)
     p.add_argument('dictionary',type=Path);p.add_argument('receipt',type=Path)
     p.add_argument('--exclusions',type=Path,nargs='+',required=True)
-    p.add_argument('--apply',type=Path);a=p.parse_args()
+    p.add_argument('--apply',type=Path);p.add_argument('--append',action='store_true');a=p.parse_args()
     records=list(load(a.packet)); src=prove_source(a.dictionary,records)
     exclusions={(q['family'],q['language'],q['word'].casefold()) for f in a.exclusions for q in load(f)}
     queues=list(load(a.queue))
@@ -122,7 +122,10 @@ def main():
             shutil.copyfile(a.database,dst)
             with sqlite3.connect(dst) as c:
                 c.execute('begin immediate')
-                c.execute('create table stage643_national_competitor_evidence(model text,reference text,sense text,payload text not null,primary key(model,reference,sense)) without rowid')
+                existing=c.execute("select 1 from sqlite_schema where name='stage643_national_competitor_evidence'").fetchone()
+                require((existing is not None)==a.append,'explicit append mode required for pre-existing evidence')
+                if not a.append:
+                    c.execute('create table stage643_national_competitor_evidence(model text,reference text,sense text,payload text not null,primary key(model,reference,sense)) without rowid')
                 c.executemany('insert into stage643_national_competitor_evidence values(?,?,?,?)',
                               [(*k,canon(rows[k])) for k in sorted(rows)])
                 c.commit()
