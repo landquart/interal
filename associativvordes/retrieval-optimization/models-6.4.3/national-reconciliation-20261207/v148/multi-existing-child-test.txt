@@ -1,0 +1,24 @@
+test_10_source_target_overlap_fail_before_writes (test_apply.Existing.test_10_source_target_overlap_fail_before_writes) ... ok
+test_1_child_prior_siblings_and_caps_affirmatively_preserved (test_apply.Existing.test_1_child_prior_siblings_and_caps_affirmatively_preserved) ... ok
+test_2_vacate_old_only_preserves_target_caps (test_apply.Existing.test_2_vacate_old_only_preserves_target_caps) ... ok
+test_3_target_anchor_guard (test_apply.Existing.test_3_target_anchor_guard) ... /tmp/interal-recover-0800/national/v141-existing-child-multi/apply.py:24: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f888026a7a0>
+  def candidates(rows):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/interal-recover-0800/national/v141-existing-child-multi/apply.py:24: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f887f4f8a90>
+  def candidates(rows):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/interal-recover-0800/national/v141-existing-child-multi/apply.py:24: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f887f4f9300>
+  def candidates(rows):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_4_old_owner_scope_move_guard (test_apply.Existing.test_4_old_owner_scope_move_guard) ... ok
+test_5_original_child_cap_guard (test_apply.Existing.test_5_original_child_cap_guard) ... ok
+test_6_dont_change_target_suspension (test_apply.Existing.test_6_dont_change_target_suspension) ... ok
+test_7_two_distinct_old_parents_one_target_and_distinct_caps (test_apply.Existing.test_7_two_distinct_old_parents_one_target_and_distinct_caps) ... ok
+test_8_multi_invalid_second_old_no_partial (test_apply.Existing.test_8_multi_invalid_second_old_no_partial) ... ok
+test_9_multi_target_anchor_must_be_identical (test_apply.Existing.test_9_multi_target_anchor_must_be_identical) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.040s
+
+OK
