@@ -240,3 +240,23 @@ pinned archive traversal. It retains all null or alternate-family
 original links when they lack exact equivalence. Eight additional
 untyped-reference English readings are documented separately and are
 not treated as exact identities or ranking removals.
+
+## V9: reuse proved morphology for protected scopes
+
+No protected membership or disposition was changed. Seven already
+documented exact scopes supply evidence against 25 mismatched internal
+model competitors per lane, all in the development ranking only. This
+uses the direct reviewed evidence, not the presence of a default model
+or a nearest spelling. The preference-only FIN and valuation routes
+and the historic tendon hold were not changed. The captured decision
+preserves the full source review and exact removed computed comparison.
+Five additional recorded-pool leaders were found independently in each
+lane. The original source tables, candidate lexical identities, frequency
+bounds and all global-certification flags were retained.
+
+Run prune_internal_reviewed_model_alternatives.py --root WORKROOT
+--out OUT --lane less (then cond), with v8 verified copies in
+national/live-v8. The package pins the two v8 checksums. The v9/
+receipts include exact equivalent reruns and independent scope-only
+audits. Model and family acceptance still require the unresolved
+candidate and dictionary evidence.
