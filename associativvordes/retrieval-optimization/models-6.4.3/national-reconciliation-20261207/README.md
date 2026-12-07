@@ -219,3 +219,9 @@ The V69 checkpoint (unchanged by documentary recovery V70) gains 57 exact source
 A separate live acceptance audit found 3,713 already admitted model-bound scopes per projection (1,509 EN, 1,358 DE, 846 RU). The only retained member-table row without a binding is an explicit protected archival exclusion, not an active admitted scope. The audit separately records 36 original residual scopes and 23 archival groups (12 bound, five historically alternative holds, six open only as held or mismatched archives). This verifies live member binding coverage, not external competitor completion, frequency completion, or global acceptance.
 
 Replay `apply_v71_independently_typed_frozen_source_roles.py` from the exact V69 inputs and original signed V70 source archive. Both replays matched and passed all-table, six-language and targeted checks. No change to membership, ranking, frequency or production.
+
+## V72: original literary, specialist and physical source roles
+
+The V71 pair gains 115 exact positions: 35 documented roles (31 English, four German) and 80 held readings. Original English sources clarify aperturate pollen, nonparametric terminologies, exact memorialize senses, temporal readings, and the ferruginous naming scope. German exact typed references and archived reading bytes independently corroborate Siegerjustiz and Signalprotein only in their documented lexical senses. Separate German sources with donor or gloss mismatch remain held, not excluded.
+
+Replay `apply_national_recovered_exact_cohorts.py` from the exact V71 pair, pinned former V69 handoffs and V72 manifest SHA-256 `7b737574de865404fdc62a93681b205e9c228d1c3712e1fc7132d8b6f9b4e38d`. The two independent data rebuilds matched and passed all-table, six-language and targeted checks. No change to member, frequency or rank data.

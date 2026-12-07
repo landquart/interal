@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Replay SHA-pinned national documentary cohorts without widening identity."""
-import argparse,base64,gzip,json,re,os,shutil,sqlite3,subprocess,tarfile,tempfile
+import argparse,base64,gzip,json,re,os,shutil,sqlite3,subprocess,tarfile,tempfile,zipfile
 from collections import Counter
 from pathlib import Path
 from html import unescape
@@ -277,6 +277,13 @@ def go(root,prev,out,lane,config,expected_pin):
            any(z=={k:v[k] for k in ('scope','sense','model')} for z in w['live_scopes']),'German rank/active export mismatch')
    pool(q,j,q['exact_recorded_pool_sha256'],ref)
    anchor(m,v['scope'],v['sense'],v['word'])
+   if z:=q.get('archived_sense_witness'):
+    require(z['file_in_archive']=='database/senses.jsonl' and z['sense']==v['sense'] and z['word']==v['word'],'archival sense source scope drift')
+    with zipfile.ZipFile(root/'et11.zip') as ar:
+     raw=next(x for i,x in enumerate(ar.open('database/senses.jsonl'),1) if i==z['row'])
+    jj=json.loads(raw)
+    require(sha(raw)==z['row_sha256'] and jj['id']==z['sense'] and z['gloss'] in canon(jj),
+            'archival physical exact reference did not replay')
    for z in q.get('physical_legacy_article_witnesses',[]):
     a0,t0=apply_legacy_article('de',z['archive_line'],z['dictionary_slot'],z['raw_sha256'],z['archive_sha256'],
                         q['word'],q['pos'],z['exact_dictionary_scope'],z['glosses'])
