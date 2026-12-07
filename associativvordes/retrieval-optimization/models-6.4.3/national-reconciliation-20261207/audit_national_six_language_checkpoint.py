@@ -49,6 +49,15 @@ def native(db,lane):
             require(bool(children) and children<=set(found) and (old in found)==alive and rec['lane']==lane,
                     'live scopes do not match exact owner post-root batch')
             delta+=len(children)-int(not alive)
+    hx=batch+'_history'
+    if db.execute("select 1 from main.sqlite_schema where name=?",(hx,)).fetchone():
+        for rev,old,payload in db.execute('select revision,legacy_model,payload from '+hx+' order by revision,legacy_model'):
+            rec=json.loads(payload)
+            children=set(rec['exact_scope_routing'].values())-{old}
+            alive=rec['legacy_model_survives']
+            require(bool(children) and children<=set(found) and (old in found)==alive and rec['lane']==lane and rec['revision']==rev,
+                    'live scopes do not match exact later owner post-root batch')
+            delta+=len(children)-int(not alive)
     require(len(found)==1695+delta,'current canonical national ranking count altered without an exact split')
     checks={}
     for model,word,expect_strict in [
