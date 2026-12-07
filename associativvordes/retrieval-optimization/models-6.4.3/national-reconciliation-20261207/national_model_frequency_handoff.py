@@ -11,7 +11,8 @@ TABLES=('stage643_national_competitor_evidence','stage643_v12_documented_de_comp
         'stage643_v23_shared_exact_morphology_cohorts','stage643_v25_shared_native_and_historical_technical_cohorts',
         'stage643_v26_exact_national_morphology_roles','stage643_v27_exact_graph_and_technical_native_roles',
         'stage643_v28_exact_native_cross_family_roles','stage643_v30_english_primary_exact_historical_word_roles',
-        'stage643_v31_de_verified_historical_technical_readings')
+        'stage643_v31_de_verified_historical_technical_readings','stage643_v32_remaining_native_source_roles_and_limits','stage643_v33_exact_national_native_scoped_population',
+        'stage643_v34_verified_national_scoped_compound_readings')
 CONFLICT30='stage643_v30_english_attested_first_event_conflicts'
 RU29='stage643_v29_russian_scoped_literal_evidence'
 RANK29='stage643_v29_documented_exact_archived_comparison_reassignment'
@@ -78,7 +79,8 @@ def export(index,queue,out,lane):
                 # Unproven identities must never be merged across projections,
                 # POS or historically posited donor routes.
                 outstanding = f is None or u>=f
-                unresolved_forms=[v for v in pz if 'conflict' in v['classification'] or 'hold' in v['classification']
+                limits={'mixed_native_routes','typed_homograph_outside_frozen_slots','valid_component_not_exact_archived_reading'}
+                unresolved_forms=[v for v in pz if v['classification'] in limits or 'conflict' in v['classification'] or 'hold' in v['classification']
                                   or 'partial' in v['classification'] or 'not_prove' in v['classification']
                                   or v.get('difference_remains_with_other_reading_or_first_event')]
                 if category=='external' and unresolved_forms:

@@ -23,6 +23,11 @@ def priority(args):
             # Use only actually integrated documentary proofs. Existing
             # rank entries may still have alternate or untyped origins.
             tables={n for n, in db.execute("select name from sqlite_schema")}
+            exact_exclusions=collections.defaultdict(list)
+            g='stage643_v34_exact_deformation_rank_guard'
+            if g in tables:
+                for m, z in db.execute('select model,payload from '+g+" where rank_table='stage643_model_rank'"):
+                    exact_exclusions[m].extend(json.loads(z)['exact_removed_comparison_rows'])
             for t in TABLES:
                 if t not in tables: continue
                 for m,ref,_,p0 in db.execute('select * from '+t):
@@ -46,6 +51,12 @@ def priority(args):
                 ceiling=max(effective,default=q['F_upper'])
                 if q['kind'].startswith('prior:') and ref is not None and not any(
                    x[:2]==[q['kind'],ref] for x in rank['recorded_competitors']):
+                    retired.append(dict(lane=l,model=q['model'],reference=ref,kind=q['kind'],
+                                        historical_row=q,no_new_membership_decision=True))
+                    continue
+                deleted=exact_exclusions[q['model']]
+                if not effective and any(r[:2]==[q['kind'],ref] and (ref is not None or r[3]==q['F_upper'])
+                                         for r in deleted):
                     retired.append(dict(lane=l,model=q['model'],reference=ref,kind=q['kind'],
                                         historical_row=q,no_new_membership_decision=True))
                     continue
