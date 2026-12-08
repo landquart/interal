@@ -1,0 +1,33 @@
+name: Stage 04 pinned reconstruction tool transport
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - '.github/workflows/lemma-reconstruction-04-toolkit.yml'
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0d13a6af51105f1b5680a71ea3a3b16db4415bcf
+          sparse-checkout: |
+            /associativvordes/frequency-stage-4.7/
+            /associativvordes/semantic-stage-4.6/
+            /associativvordes/lexical-identity-stage-4.2/
+            /associativvordes/historical-analysis-stage-4.3/
+            /associativvordes/js/config-frequency-sources.js
+            /shared/
+            /package.json
+          sparse-checkout-cone-mode: false
+      - run: |
+          tar -czf "$RUNNER_TEMP/toolkit.tar.gz" associativvordes shared package.json
+          sha256sum "$RUNNER_TEMP/toolkit.tar.gz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage04-pinned-toolkit
+          path: ${{ runner.temp }}/toolkit.tar.gz
+          retention-days: 7
