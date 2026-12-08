@@ -1,0 +1,26 @@
+{
+  "revision": "9efedf6fd0a7a3c7ba0df5b83eda169e67894336",
+  "checks": {
+    "all_23_mapped_once": true,
+    "six_languages": true,
+    "source_manifest_entries": 24,
+    "rare_replay": true,
+    "missing_replay": true,
+    "russian_primary_replay": true,
+    "russian_cross_replay": true,
+    "source_lock_unchanged": true,
+    "correct_runbook_path": true,
+    "fetcher_has_blob_hash": true
+  },
+  "files": {
+    "benchmark": "bebe0daa20ff0e1f503688a1928da400354bfc1b",
+    "acceptance": "916dffb526fd8aaf819da142d76eb4cb8a72a5e1",
+    "spec": "f3799bd16941db6fa6784b19e896e5bbac17f1c8",
+    "rare": "90f5b6e8c59ef36b3a1f165cea6ff4636352bbed",
+    "missing": "12cebda316da454b3d00468122044d37a2d8c513",
+    "benchmark_code": "4a416a7df3170453c13e7abd58ca2730abb93cd2",
+    "source_lock": "a88dfecf4aa2887a0d444bd520769befea99a8f2",
+    "fetcher": "a30780e1e47945ad98c9fe99739413ee48cde08b"
+  },
+  "gate": "not certified on original corpora"
+}
