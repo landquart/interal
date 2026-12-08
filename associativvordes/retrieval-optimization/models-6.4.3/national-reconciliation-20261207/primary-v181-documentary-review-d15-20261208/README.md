@@ -1,0 +1,3 @@
+# V181 documentary review, D15
+
+Five additional exact English source scopes: misreport as a verb and as a separate noun, two explicitly separated senses of spectacled, and the remaining uniformity source record. This last source record contains both a general and a geological explanation; it is counted once. Established formation anchors are retained without copying historic senses or frequencies. The working audit reaches 199 of 551, with 352 remaining (249 English, 103 German). No accepted membership, frequency, ranking, or canonical index is changed. Two D11-validator replays matched on the pinned original queue, D1 and D2 inputs and the cumulative D3–D15 proof extensions.
