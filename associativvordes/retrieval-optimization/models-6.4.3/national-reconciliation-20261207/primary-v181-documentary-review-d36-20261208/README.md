@@ -1,0 +1,3 @@
+# V181 documentary review, D36
+
+Five English exact scope dispositions validated: three attested grammatical contexts for absolute state, the old material-form reading of informed, and documentary separation of the willow-like tree sense of sally from salvare. The negative finding does not apply to other sally senses or change canonical membership. The working audit reaches 342 of 551, with 209 remaining (152 English, 57 German). No accepted membership, frequency, ranking, or canonical index is changed. The D11 validator independently reproduced the cumulative D3–D36 receipt twice on the pinned original queue and the D1 and D2 inputs.
