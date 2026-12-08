@@ -1,0 +1,131 @@
+{
+  "base_sha256": "cd705096279de35f4f9d423a49bbddfed88c2d6d4f63ba307c33951f5071f964",
+  "no_production_or_frequency_change": true,
+  "ranking_kernel_sha256": "fb41b120afbbdb59329ea7ae6c98a6636704b91b1e969751e6d36ea462503e1f",
+  "statistics": {
+    "assigner\tnoun": {
+      "model": "stage643:model:sign:en:prefix:direction:ad",
+      "not_removal_or_global_proof": true,
+      "rank_mirrors": {
+        "stage643_model_rank": {
+          "hypothetical_only_omit_comparison": {
+            "coverage_complete": false,
+            "documented_representative": "et11:lexeme:10633",
+            "global_certified": false,
+            "lower_F": 9.466420236150213,
+            "overlap_count": 0,
+            "status": "coverage_recheck_required",
+            "strict_recorded_representative": null
+          },
+          "observed_exact_comparison": [
+            "external",
+            "assigner\tnoun",
+            66.68601101131524,
+            33.67291031813204
+          ],
+          "rank_pool_original_sha256": "d09452dc9b4afce960ed276d7670d7898d05829e14b896c84e666c48971a9cd9",
+          "unchanged_scenario": {
+            "coverage_complete": false,
+            "documented_representative": "et11:lexeme:10633",
+            "global_certified": false,
+            "lower_F": 9.466420236150213,
+            "overlap_count": 1,
+            "status": "coverage_recheck_required",
+            "strict_recorded_representative": null
+          }
+        },
+        "stage643_working_rank": {
+          "hypothetical_only_omit_comparison": {
+            "coverage_complete": false,
+            "documented_representative": "et11:lexeme:10633",
+            "global_certified": false,
+            "lower_F": 9.466420236150213,
+            "overlap_count": 0,
+            "status": "coverage_recheck_required",
+            "strict_recorded_representative": null
+          },
+          "observed_exact_comparison": [
+            "external",
+            "assigner\tnoun",
+            66.68601101131524,
+            33.67291031813204
+          ],
+          "rank_pool_original_sha256": "d09452dc9b4afce960ed276d7670d7898d05829e14b896c84e666c48971a9cd9",
+          "unchanged_scenario": {
+            "coverage_complete": false,
+            "documented_representative": "et11:lexeme:10633",
+            "global_certified": false,
+            "lower_F": 9.466420236150213,
+            "overlap_count": 1,
+            "status": "coverage_recheck_required",
+            "strict_recorded_representative": null
+          }
+        }
+      },
+      "scenario_interpretation": "Keep observed comparison in the parent model, or omit it there solely to model a separately reviewed agent model. A separate model has no established confirmed contender set.",
+      "writes": 0
+    },
+    "seroconvert\tverb": {
+      "model": "stage643:model:vert:en:prefix:together:con",
+      "not_removal_or_global_proof": true,
+      "rank_mirrors": {
+        "stage643_model_rank": {
+          "hypothetical_only_omit_comparison": {
+            "coverage_complete": false,
+            "documented_representative": "et11:lexeme:12474",
+            "global_certified": false,
+            "lower_F": 4.044190103809246,
+            "overlap_count": 6,
+            "status": "coverage_recheck_required",
+            "strict_recorded_representative": null
+          },
+          "observed_exact_comparison": [
+            "external",
+            "seroconvert\tverb",
+            66.66666666666667,
+            33.65356597348347
+          ],
+          "rank_pool_original_sha256": "e428ae7c15c676193890bd4951b2ab7af6feeff0d53a07ab07d0abc454b5b099",
+          "unchanged_scenario": {
+            "coverage_complete": false,
+            "documented_representative": "et11:lexeme:12474",
+            "global_certified": false,
+            "lower_F": 4.044190103809246,
+            "overlap_count": 7,
+            "status": "coverage_recheck_required",
+            "strict_recorded_representative": null
+          }
+        },
+        "stage643_working_rank": {
+          "hypothetical_only_omit_comparison": {
+            "coverage_complete": false,
+            "documented_representative": "et11:lexeme:12474",
+            "global_certified": false,
+            "lower_F": 4.044190103809246,
+            "overlap_count": 6,
+            "status": "coverage_recheck_required",
+            "strict_recorded_representative": null
+          },
+          "observed_exact_comparison": [
+            "external",
+            "seroconvert\tverb",
+            66.66666666666667,
+            33.65356597348347
+          ],
+          "rank_pool_original_sha256": "e428ae7c15c676193890bd4951b2ab7af6feeff0d53a07ab07d0abc454b5b099",
+          "unchanged_scenario": {
+            "coverage_complete": false,
+            "documented_representative": "et11:lexeme:12474",
+            "global_certified": false,
+            "lower_F": 4.044190103809246,
+            "overlap_count": 7,
+            "status": "coverage_recheck_required",
+            "strict_recorded_representative": null
+          }
+        }
+      },
+      "scenario_interpretation": "Keep the existing compound comparison, or omit it solely to model unconfirmed lexical scope. This does not deny the certain positive-direction use.",
+      "writes": 0
+    }
+  }
+}

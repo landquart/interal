@@ -1,0 +1,6 @@
+# Stage 6.4.3: conditional English recipient and scope checks
+Nine exact readings were proved: physiological and psychological decompensation, decompensate, preprocess, overprocess, reincorporate, disinvent, adventual, and nonautomotive. The actual grammatical recipient and domain are distinguished from homographs and other inherited senses. Two recorded process comparisons were redirected and two exact archived comparisons restored in the two rank mirrors. Original numeric observations, representative leads, prior memberships and production data were preserved.
+
+A separate read-only scenario check updates nothing. With each of the two remaining finite-impact comparisons (assigner and seroconvert) either retained or omitted from its current model, that model still requires a competitor coverage check and has no strict recorded representative in either rank mirror. This is not a global closure proof and does not determine the new model/sense, frequency, or admissibility.
+
+These are conditional data only, not primary V181. Reproduce with `reconcile.py --base BASE --queue QUEUE --v163-script integrate163.py --output OUTPUT --remainder REMAINDER`. The two independent output builds and byte replay share the hashes in the supplied receipts. `--audit OUTPUT` verifies every old table and the whitelisted rank changes.
