@@ -1,0 +1,14 @@
+import * as core from '../reconstruction.mjs';
+import * as adapters from '../original-adapters.mjs';
+import {prepareFrequency} from '../engine.mjs';
+import {readSourceLock,makeRowLookup} from '../sources.mjs';
+import {scoreSources} from '../scoring.mjs';
+import {applyFrequencyReceipt,STATUS} from '../../semantic-stage-4.6/engine.mjs';
+import {stable} from '../../lexical-identity-stage-4.2/identity.mjs';
+import {runTests} from './reconstruction-tests.mjs';
+import {runIntegrationTests} from './integration-tests.mjs';
+const lock=await readSourceLock();
+const integration=await runIntegrationTests({core,adapters,prepareFrequency,applyFrequencyReceipt,STATUS,lock,stable,makeRowLookup});
+const result=runTests(core,lock,makeRowLookup,scoreSources);
+console.log(JSON.stringify({integration,core:result,memory:process.memoryUsage(),node:process.version},null,2));
+if(integration.failed||result.failed)process.exitCode=1;
