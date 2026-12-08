@@ -96,7 +96,7 @@ export async function prepareFrequency({ lock, queries, attestations = [], direc
   for (const query of queries) {
     const scope = scopeKey(query);
     const rows = observations.get(scope);
-    const evidence = reconstructionLoader ? rows.filter(row => row.positiveProven).map(row => ({sourceId:row.sourceId, ipm:row.ipm, reconstructionStatus:row.reconstructionStatus, evidence:row.evidence, completenessProof:row.completenessProof ?? null})) : rows.flatMap(row => row.evidence.filter(item => item.ipm[0] > 0));
+    const evidence = reconstructionLoader ? rows.filter(row => row.positiveProven).map(row => ({sourceId:row.sourceId, sourceSHA256:row.sourceSHA256, lexemeId:query.lexemeId, language:query.language, senseId:null, ipm:row.ipm, reconstructionStatus:row.reconstructionStatus, evidence:row.evidence, completenessProof:row.completenessProof ?? null})) : rows.flatMap(row => row.evidence.filter(item => item.ipm[0] > 0));
     const status = evidence.length ? 'confirmed' : rows.length && rows.every(row => row.ipm[1] === 0) ?
       'unconfirmed' : 'unknown';
     const receipt = { verifier: 'stage4.7', ...(reconstructionLoader ? { reconstruction: 'lemma-reconstruction/1', scoreIntervalKind: 'logical' } : {}), scope, status, evidence, observations: rows,
