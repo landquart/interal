@@ -1,0 +1,1058 @@
+{
+  "revision": "0d13a6af51105f1b5680a71ea3a3b16db4415bcf",
+  "source_lock_sha256": "d1a0777c5318b35992b60413cf43de203e3f1b7b709b1f3d5e7c5ca769cdee79",
+  "sources": [
+    {
+      "sourceId": "de/deu_lemma_rank_word_ipm_corrected.json",
+      "language": "de",
+      "category": "normative",
+      "locked_sha256": "ff4cc4c96a64f4b66496b028c723527b6d54f749be30c46b8370af3425f7632a",
+      "locked_records": 356443,
+      "adapted_verified": true,
+      "adapted_records": 356443,
+      "adapted_nfc_duplicates": 0,
+      "adapted_list_ipm_sum": 1000000.0856659106,
+      "adapted_sum_not_denominator": true,
+      "cases": []
+    },
+    {
+      "sourceId": "de/dlexdb.lemma.cleaned_ipm6.json",
+      "language": "de",
+      "category": "normative",
+      "locked_sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+      "locked_records": 276672,
+      "adapted_verified": true,
+      "adapted_records": 276672,
+      "adapted_nfc_duplicates": 0,
+      "adapted_list_ipm_sum": 625061.753262378,
+      "adapted_sum_not_denominator": true,
+      "cases": []
+    },
+    {
+      "sourceId": "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "language": "de",
+      "category": "subtitles",
+      "locked_sha256": "9a316d6dbba603f5765ff05f088a553aad4a15bd68a9fb70191290ff6e3278d2",
+      "locked_records": 817871,
+      "adapted_verified": true,
+      "adapted_records": 817871,
+      "adapted_nfc_duplicates": 0,
+      "adapted_list_ipm_sum": 999462.9082350052,
+      "adapted_sum_not_denominator": true,
+      "cases": [
+        {
+          "rank": "59810",
+          "word": "sale",
+          "adapted_ipm": 0.212425
+        },
+        {
+          "rank": "673142",
+          "word": "pugna",
+          "adapted_ipm": 0.006437
+        }
+      ]
+    },
+    {
+      "sourceId": "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "language": "de",
+      "category": "web",
+      "locked_sha256": "3f2ff24991667137c9b7b656d1572c435e236b15e900b9bd3aefbf36265bd289",
+      "locked_records": 208732,
+      "adapted_verified": true,
+      "adapted_records": 208732,
+      "adapted_nfc_duplicates": 0,
+      "adapted_list_ipm_sum": 1000000.0001740205,
+      "adapted_sum_not_denominator": true,
+      "cases": [
+        {
+          "rank": "37622",
+          "word": "sale",
+          "adapted_ipm": 1.073881
+        }
+      ]
+    },
+    {
+      "sourceId": "en/bnc-clean2.lemmatized_spacy_ipm6.json",
+      "language": "en",
+      "category": "normative",
+      "locked_sha256": "2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f",
+      "locked_records": 79804,
+      "adapted_verified": true,
+      "adapted_records": 79804,
+      "adapted_nfc_duplicates": 0,
+      "adapted_list_ipm_sum": 1000000.0004101652,
+      "adapted_sum_not_denominator": true,
+      "cases": [
+        {
+          "rank": "588",
+          "word": "sale",
+          "adapted_ipm": 206.480173
+        }
+      ]
+    },
+    {
+      "sourceId": "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "language": "en",
+      "category": "subtitles",
+      "locked_sha256": "e196731638caafd1dc26c1cdfc14b7042204ba7b9bbf075a99c9b1c05679b89d",
+      "locked_records": 868446,
+      "adapted_verified": true,
+      "adapted_records": 868446,
+      "adapted_nfc_duplicates": 0,
+      "adapted_list_ipm_sum": 999262.693098236,
+      "adapted_sum_not_denominator": true,
+      "cases": [
+        {
+          "rank": "1540",
+          "word": "sale",
+          "adapted_ipm": 40.927407
+        }
+      ]
+    },
+    {
+      "sourceId": "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "language": "en",
+      "category": "subtitles",
+      "locked_sha256": "f2457a009c364a82bc6e43b30d591e5fd99f43ef8a763ed7fdba5a9eab7abc50",
+      "locked_records": 990949,
+      "adapted_verified": true,
+      "adapted_records": 990949,
+      "adapted_nfc_duplicates": 0,
+      "adapted_list_ipm_sum": 999455.2870495259,
+      "adapted_sum_not_denominator": true,
+      "cases": [
+        {
+          "rank": "1511",
+          "word": "sale",
+          "adapted_ipm": 41.923856
+        }
+      ]
+    },
+    {
+      "sourceId": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "language": "en",
+      "category": "web",
+      "locked_sha256": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b",
+      "locked_records": 133124,
+      "adapted_verified": true,
+      "adapted_records": 133124,
+      "adapted_nfc_duplicates": 0,
+      "adapted_list_ipm_sum": 1000000.0001731406,
+      "adapted_sum_not_denominator": true,
+      "cases": [
+        {
+          "rank": "554",
+          "word": "sale",
+          "adapted_ipm": 235.102041
+        }
+      ]
+    },
+    {
+      "sourceId": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "language": "es",
+      "category": "normative",
+      "locked_sha256": "75b69c18208199fb3a390abb448c06482311c06ce7b360d036af8dae6b464d34",
+      "locked_records": 101459,
+      "adapted_verified": true,
+      "adapted_records": 101459,
+      "adapted_nfc_duplicates": 0,
+      "adapted_list_ipm_sum": 991203.3593792099,
+      "adapted_sum_not_denominator": true,
+      "cases": [
+        {
+          "rank": "6741",
+          "word": "pugna",
+          "adapted_ipm": 6.930709
+        },
+        {
+          "rank": "9559",
+          "word": "signar",
+          "adapted_ipm": 3.633734
+        },
+        {
+          "rank": "10247",
+          "word": "pugnar",
+          "adapted_ipm": 3.155754
+        }
+      ]
+    },
+    {
+      "sourceId": "es/es_wordlist.lemmatized_stanza_ipm6.json",
+      "language": "es",
+      "category": "mixed",
+      "locked_sha256": "dadd74f3d1f788a594ba92d304445f1ee0ddec1b04f0cdd882f4cdda7afa95e2",
+      "locked_records": 64322,
+      "adapted_verified": true,
+      "adapted_records": 64322,
+      "adapted_nfc_duplicates": 0,
+      "adapted_list_ipm_sum": 999999.999981986,
+      "adapted_sum_not_denominator": true,
+      "cases": [
+        {
+          "rank": "5468",
+          "word": "pugna",
+          "adapted_ipm": 11.593344
+        },
+        {
+          "rank": "14341",
+          "word": "pugnar",
+          "adapted_ipm": 2.10078
+        },
+        {
+          "rank": "25260",
+          "word": "signar",
+          "adapted_ipm": 0.701973
+        }
+      ]
+    },
+    {
+      "sourceId": "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "language": "es",
+      "category": "subtitles",
+      "locked_sha256": "b017fcceac5f7eaac6f58ddb765414cbf31ab75e42f2501f8ceb4d8b24a2832d",
+      "locked_records": 777613,
+      "adapted_verified": true,
+      "adapted_records": 777613,
+      "adapted_nfc_duplicates": 0,
+      "adapted_list_ipm_sum": 999631.0087242916,
+      "adapted_sum_not_denominator": true,
+      "cases": [
+        {
+          "rank": "3899",
+          "word": "signar",
+          "adapted_ipm": 12.257658
+        },
+        {
+          "rank": "39496",
+          "word": "pugnar",
+          "adapted_ipm": 0.272205
+        }
+      ]
+    },
+    {
+      "sourceId": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "language": "es",
+      "category": "subtitles",
+      "locked_sha256": "81cce70f6e084a18e5501ccfd49f558e1320932964e528c66843d62e198b0fca",
+      "locked_records": 849305,
+      "adapted_verified": true,
+      "adapted_records": 849305,
+      "adapted_nfc_duplicates": 0,
+      "adapted_list_ipm_sum": 999678.204732576,
+      "adapted_sum_not_denominator": true,
+      "cases": [
+        {
+          "rank": "3947",
+          "word": "signar",
+          "adapted_ipm": 11.988972
+        },
+        {
+          "rank": "38000",
+          "word": "pugnar",
+          "adapted_ipm": 0.289234
+        }
+      ]
+    },
+    {
+      "sourceId": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "language": "es",
+      "category": "mixed",
+      "locked_sha256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "locked_records": 73069,
+      "adapted_verified": true,
+      "adapted_records": 73069,
+      "adapted_nfc_duplicates": 0,
+      "adapted_list_ipm_sum": 917905.3025186851,
+      "adapted_sum_not_denominator": true,
+      "cases": [
+        {
+          "rank": "5068",
+          "word": "pugna",
+          "adapted_ipm": 10.945188
+        },
+        {
+          "rank": "17154",
+          "word": "pugnar",
+          "adapted_ipm": 0.828644
+        }
+      ]
+    },
+    {
+      "sourceId": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "language": "fr",
+      "category": "subtitles",
+      "locked_sha256": "d93b12033496e2db2f89e67277722ecd9d9f3fca90c83e3fa845142a40ddc9b8",
+      "locked_records": 516386,
+      "adapted_verified": true,
+      "adapted_records": 516386,
+      "adapted_nfc_duplicates": 0,
+      "adapted_list_ipm_sum": 999762.2589263933,
+      "adapted_sum_not_denominator": true,
+      "cases": [
+        {
+          "rank": "610",
+          "word": "sale",
+          "adapted_ipm": 131.910432
+        }
+      ]
+    },
+    {
+      "sourceId": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "language": "fr",
+      "category": "web",
+      "locked_sha256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "locked_records": 133902,
+      "adapted_verified": true,
+      "adapted_records": 133902,
+      "adapted_nfc_duplicates": 0,
+      "adapted_list_ipm_sum": 812685.3230008928,
+      "adapted_sum_not_denominator": true,
+      "cases": [
+        {
+          "rank": "10663",
+          "word": "sale",
+          "adapted_ipm": 2.262
+        }
+      ]
+    },
+    {
+      "sourceId": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+      "language": "fr",
+      "category": "normative",
+      "locked_sha256": "c8fde28c6ba2d1c77b85ef58d0a84f0914616e13fea706c080d8a16685464671",
+      "locked_records": 39845,
+      "adapted_verified": true,
+      "adapted_records": 39845,
+      "adapted_nfc_duplicates": 0,
+      "adapted_list_ipm_sum": 877790.7999996307,
+      "adapted_sum_not_denominator": true,
+      "cases": [
+        {
+          "rank": "822",
+          "word": "sale",
+          "adapted_ipm": 102.03
+        }
+      ]
+    },
+    {
+      "sourceId": "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "language": "fr",
+      "category": "web",
+      "locked_sha256": "09de70450141e70237837a9bf4df91b18b4e3e22322c61e96bcdab31e5064f2c",
+      "locked_records": 119708,
+      "adapted_verified": true,
+      "adapted_records": 119708,
+      "adapted_nfc_duplicates": 0,
+      "adapted_list_ipm_sum": 1000000.0011929601,
+      "adapted_sum_not_denominator": true,
+      "cases": [
+        {
+          "rank": "5018",
+          "word": "sale",
+          "adapted_ipm": 13.942055
+        }
+      ]
+    },
+    {
+      "sourceId": "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "language": "it",
+      "category": "subtitles",
+      "locked_sha256": "17f53a140d7a59ba3352122437d64e0cef6d009c6ea59d6c246340a957c193f1",
+      "locked_records": 475849,
+      "adapted_verified": true,
+      "adapted_records": 475849,
+      "adapted_nfc_duplicates": 0,
+      "adapted_list_ipm_sum": 999521.9663818431,
+      "adapted_sum_not_denominator": true,
+      "cases": []
+    },
+    {
+      "sourceId": "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "language": "it",
+      "category": "subtitles",
+      "locked_sha256": "0f651600bb46ec9a86fea54cdbc5bd661d1077bb6b75197f70990db059557418",
+      "locked_records": 538755,
+      "adapted_verified": true,
+      "adapted_records": 538755,
+      "adapted_nfc_duplicates": 0,
+      "adapted_list_ipm_sum": 999627.2987656972,
+      "adapted_sum_not_denominator": true,
+      "cases": []
+    },
+    {
+      "sourceId": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "language": "it",
+      "category": "web",
+      "locked_sha256": "aa1dc78b2bcf1eb34c47c34a47c315933b2ea914e4059281321efdfb531493a1",
+      "locked_records": 116014,
+      "adapted_verified": true,
+      "adapted_records": 116014,
+      "adapted_nfc_duplicates": 0,
+      "adapted_list_ipm_sum": 999999.9989379916,
+      "adapted_sum_not_denominator": true,
+      "cases": [
+        {
+          "rank": "10070",
+          "word": "sale",
+          "adapted_ipm": 4.995995
+        }
+      ]
+    },
+    {
+      "sourceId": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json",
+      "language": "ru",
+      "category": "subtitles",
+      "locked_sha256": "2a63796590a682ec3effa86f8e56b811253fa1a907a4e01fa3796337ebd67733",
+      "locked_records": 496976,
+      "adapted_verified": true,
+      "adapted_records": 496976,
+      "adapted_nfc_duplicates": 0,
+      "adapted_list_ipm_sum": 990606.3954383057,
+      "adapted_sum_not_denominator": true,
+      "cases": []
+    },
+    {
+      "sourceId": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+      "language": "ru",
+      "category": "normative",
+      "locked_sha256": "c832651af893bba8ec251af4c18991c2da609850590d66bf8025d077b48911c2",
+      "locked_records": 52379,
+      "adapted_verified": true,
+      "adapted_records": 52379,
+      "adapted_nfc_duplicates": 0,
+      "adapted_list_ipm_sum": 1000000.0002870605,
+      "adapted_sum_not_denominator": true,
+      "cases": []
+    },
+    {
+      "sourceId": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+      "language": "ru",
+      "category": "web",
+      "locked_sha256": "3ef3d1d8240c41dd970bc0bbbad4783cfcc29d3ac37ca223223d7418ce988369",
+      "locked_records": 162487,
+      "adapted_verified": true,
+      "adapted_records": 162487,
+      "adapted_nfc_duplicates": 0,
+      "adapted_list_ipm_sum": 999999.9992449188,
+      "adapted_sum_not_denominator": true,
+      "cases": []
+    }
+  ],
+  "originals": [
+    {
+      "sourceId": "de/deu_lemma_rank_word_ipm_corrected.json",
+      "language": "de",
+      "original_status": "unavailable",
+      "original_rows": null,
+      "original_count_mass": null,
+      "denominator": null,
+      "certified": false,
+      "attempts": [],
+      "reason": "no proven downloadable exact edition in prior registry; licensed/large or version unresolved"
+    },
+    {
+      "sourceId": "de/dlexdb.lemma.cleaned_ipm6.json",
+      "language": "de",
+      "original_status": "unavailable",
+      "original_rows": null,
+      "original_count_mass": null,
+      "denominator": null,
+      "certified": false,
+      "attempts": [],
+      "reason": "no proven downloadable exact edition in prior registry; licensed/large or version unresolved"
+    },
+    {
+      "sourceId": "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "language": "de",
+      "original_status": "full_surface_list_read",
+      "original_rows": 1157685,
+      "original_count_mass": 156169536,
+      "denominator": null,
+      "certified": false,
+      "attempts": [],
+      "duplicate_surface_rows": 0,
+      "case_surface_counts": {
+        "sale": 33,
+        "pugna": 1
+      },
+      "reason": "complete list mass observed; original corpus denominator and same-source context/lexeme allocation not established",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/de/de_full.txt",
+      "bytes": 17479451,
+      "sha256": "a5fc13f4efaaf70fd9226d11295fd3cd4c2264852ee1fad22c0abaf64acec8dc"
+    },
+    {
+      "sourceId": "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "language": "de",
+      "original_status": "unavailable",
+      "original_rows": null,
+      "original_count_mass": null,
+      "denominator": null,
+      "certified": false,
+      "attempts": [
+        {
+          "url": "https://wacky.sslmit.unibo.it/lib/exe/fetch.php?media=frequency_lists:sorted.de.lemma.unigrams.7z",
+          "error": "<HTTPError 402: 'Payment Required'>"
+        }
+      ],
+      "reason": "download/format/version check failed; see attempts"
+    },
+    {
+      "sourceId": "en/bnc-clean2.lemmatized_spacy_ipm6.json",
+      "language": "en",
+      "original_status": "original_table_recovered",
+      "original_rows": null,
+      "original_count_mass": null,
+      "denominator": null,
+      "certified": false,
+      "attempts": [],
+      "first_lines": [
+        "the\t6057853\t6053186\t41\t4050",
+        "of\t3052832\t3049100\t50\t4040",
+        "and\t2627787\t2620195\t153\t4050",
+        "to\t2605453\t2603574\t89\t4049"
+      ],
+      "reason": "original table retrieved; exact columns, denominator and lexical identities require proof",
+      "url": "https://raw.githubusercontent.com/ssharoff/robust/0c167487798b804c9128f4bf35558ea8fc1772df/bnc-clean2.num",
+      "bytes": 2171259,
+      "sha256": "5d6e12ca8cb5c298cc2c9fcb20348a3b626b65c3e7f20f5b45d2fb74a40de28e"
+    },
+    {
+      "sourceId": "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "language": "en",
+      "original_status": "full_surface_list_read",
+      "original_rows": 955213,
+      "original_count_mass": 534751778,
+      "denominator": null,
+      "certified": false,
+      "attempts": [],
+      "duplicate_surface_rows": 0,
+      "case_surface_counts": {
+        "sale": 13698
+      },
+      "reason": "complete list mass observed; original corpus denominator and same-source context/lexeme allocation not established",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2016/en/en_full.txt",
+      "bytes": 10802909,
+      "sha256": "188448ca157531e54dab4858473eebdd47651eced6da9732444ea3d008e09800"
+    },
+    {
+      "sourceId": "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "language": "en",
+      "original_status": "full_surface_list_read",
+      "original_rows": 1656996,
+      "original_count_mass": 734777659,
+      "denominator": null,
+      "certified": false,
+      "attempts": [],
+      "duplicate_surface_rows": 0,
+      "case_surface_counts": {
+        "sale": 18014
+      },
+      "reason": "complete list mass observed; original corpus denominator and same-source context/lexeme allocation not established",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/en/en_full.txt",
+      "bytes": 19977552,
+      "sha256": "7fea67ab954e2c01df6c608c9826e594cf36f8823b3243554f88245fb75dc506"
+    },
+    {
+      "sourceId": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "language": "en",
+      "original_status": "unavailable",
+      "original_rows": null,
+      "original_count_mass": null,
+      "denominator": null,
+      "certified": false,
+      "attempts": [
+        {
+          "url": "https://wacky.sslmit.unibo.it/lib/exe/fetch.php?media=frequency_lists:sorted.uk.lemma.unigrams.7z",
+          "error": "<HTTPError 402: 'Payment Required'>"
+        }
+      ],
+      "reason": "download/format/version check failed; see attempts"
+    },
+    {
+      "sourceId": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "language": "es",
+      "original_status": "original_table_recovered",
+      "original_rows": null,
+      "original_count_mass": null,
+      "denominator": null,
+      "certified": false,
+      "attempts": [],
+      "first_lines": [
+        "Este contenido está licenciado bajo CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+        "",
+        "Orden\tRango frec.\tLema\tForma\tEtiqueta\tFrec.\tFrec. norm.\tDP\tNúm. países",
+        "         1. \t      1342\ta\t\tN\t     14870\t        80.767743\t 0.07896584\t21"
+      ],
+      "reason": "original table retrieved; exact columns, denominator and lexical identities require proof",
+      "url": "https://www.rae.es/corpes/assets/rae/files/corpes/diccionario_frecuencias_corpes_alfa.tsv",
+      "bytes": 34995792,
+      "sha256": "16203075050080abd4e5eabe35db5723bc74563707ea62244e48d94ba17d38cb"
+    },
+    {
+      "sourceId": "es/es_wordlist.lemmatized_stanza_ipm6.json",
+      "language": "es",
+      "original_status": "original_archive_recovered",
+      "original_rows": null,
+      "original_count_mass": null,
+      "denominator": null,
+      "certified": false,
+      "attempts": [],
+      "archive_members": [
+        "es_wordlist.json"
+      ],
+      "reason": "original archive recovered; full lexical allocation and denominator not verified",
+      "url": "https://openslr.trmal.net/resources/21/es_wordlist.json.tgz",
+      "bytes": 22716268,
+      "sha256": "505c8211bdbe81d05604af7e9729b71a5e320111bafaaa5b9cd113b48713446d"
+    },
+    {
+      "sourceId": "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "language": "es",
+      "original_status": "full_surface_list_read",
+      "original_rows": 941099,
+      "original_count_mass": 356348682,
+      "denominator": null,
+      "certified": false,
+      "attempts": [],
+      "duplicate_surface_rows": 0,
+      "case_surface_counts": {
+        "sale": 32266,
+        "pugna": 61,
+        "pugnar": 2,
+        "signar": 2
+      },
+      "reason": "complete list mass observed; original corpus denominator and same-source context/lexeme allocation not established",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2016/es/es_full.txt",
+      "bytes": 11220821,
+      "sha256": "01b2329f998c4bbffb34c89ed64ba3d8c6e11dc92d4ce1606b098c10e54399f9"
+    },
+    {
+      "sourceId": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "language": "es",
+      "original_status": "full_surface_list_read",
+      "original_rows": 1202520,
+      "original_count_mass": 423290924,
+      "denominator": null,
+      "certified": false,
+      "attempts": [],
+      "duplicate_surface_rows": 0,
+      "case_surface_counts": {
+        "sale": 38407,
+        "pugna": 78,
+        "signar": 3,
+        "pugnar": 3
+      },
+      "reason": "complete list mass observed; original corpus denominator and same-source context/lexeme allocation not established",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/es/es_full.txt",
+      "bytes": 14547688,
+      "sha256": "b4794c425f3500c21a0ff9367175e36795a978c928a36670e9ad6ae206fb7728"
+    },
+    {
+      "sourceId": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "language": "es",
+      "original_status": "original_archive_recovered",
+      "original_rows": null,
+      "original_count_mass": null,
+      "denominator": null,
+      "certified": false,
+      "attempts": [],
+      "archive_members": [
+        "Sadowsky_&_Martinez_-_LIFCACH-1.1_ALL.csv"
+      ],
+      "reason": "original archive recovered; full lexical allocation and denominator not verified",
+      "url": "https://download1655.mediafire.com/q97e3qt17u0gBOLoYr7j7inSK8wQl-9jsBagTPeGQjpSl8NyNkGZ9ACrGb9vFK7DK7hae8U7d3tfSK3pzMS4j9EywAZ8VOTvBTasBhytMLYe3Wirtjfe5DYs-n6GuQHVJvMxYBdyZmKP-0oFbathmEDBlCw3UgColBJZveVVw9JI/kjwcjqd0xbpq4bx/Sadowsky_%26_Martinez_-_LIFCACH-1.1_ALL.csv.zip",
+      "bytes": 10248499,
+      "sha256": "552d7503593f077397defa2114f1f3898a07ee76e86b2d54d7471014dc5c7ee2"
+    },
+    {
+      "sourceId": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "language": "fr",
+      "original_status": "full_surface_list_read",
+      "original_rows": 834768,
+      "original_count_mass": 318214450,
+      "denominator": null,
+      "certified": false,
+      "attempts": [],
+      "duplicate_surface_rows": 0,
+      "case_surface_counts": {
+        "sale": 31573
+      },
+      "reason": "complete list mass observed; original corpus denominator and same-source context/lexeme allocation not established",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/fr/fr_full.txt",
+      "bytes": 10161151,
+      "sha256": "dda23c3025fc195b3a7996af26371dcf3abd1aa2cd7218dbbb7c92a49780ab0c"
+    },
+    {
+      "sourceId": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "language": "fr",
+      "original_status": "unavailable",
+      "original_rows": null,
+      "original_count_mass": null,
+      "denominator": null,
+      "certified": false,
+      "attempts": [],
+      "reason": "no proven downloadable exact edition in prior registry; licensed/large or version unresolved"
+    },
+    {
+      "sourceId": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+      "language": "fr",
+      "original_status": "full_native_table_read",
+      "original_rows": 142694,
+      "original_count_mass": null,
+      "denominator": null,
+      "certified": false,
+      "attempts": [],
+      "distinct_lemma_pos": 51126,
+      "conflicting_repeated_lemma_pos": 0,
+      "fields": [
+        "ortho",
+        "phon",
+        "lemme",
+        "cgram",
+        "genre",
+        "nombre",
+        "freqlemfilms2",
+        "freqlemlivres",
+        "freqfilms2",
+        "freqlivres",
+        "infover",
+        "nbhomogr",
+        "nbhomoph",
+        "islem",
+        "nblettres",
+        "nbphons",
+        "cvcv",
+        "p_cvcv",
+        "voisorth",
+        "voisphon",
+        "puorth",
+        "puphon",
+        "syll",
+        "nbsyll",
+        "cv-cv",
+        "orthrenv",
+        "phonrenv",
+        "orthosyll",
+        "cgramortho",
+        "deflem",
+        "defobs",
+        "old20",
+        "pld20",
+        "morphoder",
+        "nbmorph"
+      ],
+      "reason": "source lemma+POS count/normalized fields recovered; separate lexical homonyms and exact adaptation lineage unverified",
+      "url": "https://www.lexique.org/databases/Lexique383/Lexique383.tsv",
+      "bytes": 25850780,
+      "sha256": "637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b"
+    },
+    {
+      "sourceId": "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "language": "fr",
+      "original_status": "unavailable",
+      "original_rows": null,
+      "original_count_mass": null,
+      "denominator": null,
+      "certified": false,
+      "attempts": [
+        {
+          "url": "https://wacky.sslmit.unibo.it/lib/exe/fetch.php?media=frequency_lists:sorted.fr.lemma.unigrams.7z",
+          "error": "<HTTPError 402: 'Payment Required'>"
+        }
+      ],
+      "reason": "download/format/version check failed; see attempts"
+    },
+    {
+      "sourceId": "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "language": "it",
+      "original_status": "full_surface_list_read",
+      "original_rows": 602297,
+      "original_count_mass": 186145420,
+      "denominator": null,
+      "certified": false,
+      "attempts": [],
+      "duplicate_surface_rows": 0,
+      "case_surface_counts": {
+        "sale": 5383,
+        "pugnar": 11,
+        "pugna": 7
+      },
+      "reason": "complete list mass observed; original corpus denominator and same-source context/lexeme allocation not established",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2016/it/it_full.txt",
+      "bytes": 7219120,
+      "sha256": "bbbbc4596e7c0d9a1192bb0b7ba851f7297bc4cab5da11cc7dbb4ee65631abf7"
+    },
+    {
+      "sourceId": "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "language": "it",
+      "original_status": "full_surface_list_read",
+      "original_rows": 798017,
+      "original_count_mass": 247073874,
+      "denominator": null,
+      "certified": false,
+      "attempts": [],
+      "duplicate_surface_rows": 0,
+      "case_surface_counts": {
+        "sale": 7023,
+        "pugna": 22,
+        "pugnar": 17
+      },
+      "reason": "complete list mass observed; original corpus denominator and same-source context/lexeme allocation not established",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/it/it_full.txt",
+      "bytes": 9677728,
+      "sha256": "b23b0c6a3f59c1da1c7caa667b9df5699e95323fee20a05f343c7d7dae73c4be"
+    },
+    {
+      "sourceId": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "language": "it",
+      "original_status": "unavailable",
+      "original_rows": null,
+      "original_count_mass": null,
+      "denominator": null,
+      "certified": false,
+      "attempts": [
+        {
+          "url": "https://wacky.sslmit.unibo.it/lib/exe/fetch.php?media=frequency_lists:sorted.it.lemma.unigrams.7z",
+          "error": "<HTTPError 402: 'Payment Required'>"
+        }
+      ],
+      "reason": "download/format/version check failed; see attempts"
+    },
+    {
+      "sourceId": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json",
+      "language": "ru",
+      "original_status": "full_surface_list_read",
+      "original_rows": 1423050,
+      "original_count_mass": 154661944,
+      "denominator": null,
+      "certified": false,
+      "attempts": [],
+      "duplicate_surface_rows": 0,
+      "case_surface_counts": {
+        "sale": 14
+      },
+      "reason": "complete list mass observed; original corpus denominator and same-source context/lexeme allocation not established",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/ru/ru_full.txt",
+      "bytes": 28999417,
+      "sha256": "32dfd94138aea2667ec455dcc8512029e39bd4b8ea70b09410d569b69d511a30"
+    },
+    {
+      "sourceId": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+      "language": "ru",
+      "original_status": "unavailable",
+      "original_rows": null,
+      "original_count_mass": null,
+      "denominator": null,
+      "certified": false,
+      "attempts": [
+        {
+          "url": "https://corpus.leeds.ac.uk/frqc/rnc-orig.out.lpos-clean2-biwt",
+          "error": "URLError(TimeoutError('timed out'))"
+        }
+      ],
+      "reason": "download/format/version check failed; see attempts"
+    },
+    {
+      "sourceId": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+      "language": "ru",
+      "original_status": "unavailable",
+      "original_rows": null,
+      "original_count_mass": null,
+      "denominator": null,
+      "certified": false,
+      "attempts": [
+        {
+          "url": "https://corpus.leeds.ac.uk/frqc/ruwac.out.gz.lpos-clean2-biwt",
+          "error": "URLError(TimeoutError('timed out'))"
+        }
+      ],
+      "reason": "download/format/version check failed; see attempts"
+    }
+  ],
+  "source_count": 23,
+  "production_certified": 0,
+  "workflow": 48153815031,
+  "job": 147787671805,
+  "tree_candidates": [
+    "associativvordes/candidate_search/index_pilot.py",
+    "associativvordes/candidate_search/mass_registry.py",
+    "associativvordes/evaluation-stage-3.4/results/registry.json",
+    "associativvordes/evidence_graph/prepare_registry.py",
+    "associativvordes/family-index-v5/manifest.json",
+    "associativvordes/frequency-stage-4.7/lemma-reconstruction-03-20261208/source-manifest.schema.json",
+    "associativvordes/importers/index_watch.py",
+    "associativvordes/importers/scale_index.py",
+    "associativvordes/index.html",
+    "associativvordes/integration-stage-4.9/index.mjs",
+    "associativvordes/js/affix-boundary-index.js",
+    "associativvordes/js/associative-family-registry.js",
+    "associativvordes/js/candidate-index-loader.js",
+    "associativvordes/js/candidate-task-registry.js",
+    "associativvordes/js/family-index-loader.js",
+    "associativvordes/js/morphology/languages/index.js",
+    "associativvordes/js/morphology/lexical-root-index.js",
+    "associativvordes/lexical-identity-stage-4.2/legacy-registry.mjs",
+    "associativvordes/lexical-identity-stage-4.2/morph-index.mjs",
+    "associativvordes/lexical-identity-stage-4.2/stream-index.mjs",
+    "associativvordes/model-stage-4.8/registry.mjs",
+    "associativvordes/national-correspondence-stage-4.4/complete-registry.mjs",
+    "associativvordes/national-correspondence-stage-4.4/complete-registry.test.mjs",
+    "associativvordes/national-correspondence-stage-4.4/glemm-locator-index.mjs",
+    "associativvordes/national-correspondence-stage-4.4/glemm-locator-index.test.mjs",
+    "associativvordes/national-correspondence-stage-4.4/registry.mjs",
+    "associativvordes/national-correspondence-stage-4.4/registry.test.mjs",
+    "associativvordes/national-correspondence-stage-4.4/status-registry.json",
+    "associativvordes/national-correspondence-stage-4.4/unified-registry.mjs",
+    "associativvordes/national-correspondence-stage-4.4/unified-registry.test.mjs",
+    "associativvordes/release_control/registry_view.py",
+    "associativvordes/retrieval-optimization/models-6.4.3/bound-more-outside-working-scopes.jsonl.gz",
+    "associativvordes/retrieval-optimization/models-6.4.3/cached_direct_neighbor_queries.py",
+    "associativvordes/retrieval-optimization/models-6.4.3/compare_owner_registry_snapshot_to_verified_models.py",
+    "associativvordes/retrieval-optimization/models-6.4.3/compile_registry_extension_donor_batches.py",
+    "associativvordes/retrieval-optimization/models-6.4.3/corpes-original-lemma-pos-scopes.jsonl.gz",
+    "associativvordes/retrieval-optimization/models-6.4.3/development-alias-current-owner-registry-corroboration.jsonl.gz",
+    "associativvordes/retrieval-optimization/models-6.4.3/gcide-checkpoint41-already-documented-scopes.json",
+    "associativvordes/retrieval-optimization/models-6.4.3/inventory_model_frequency_scopes.py",
+    "associativvordes/retrieval-optimization/models-6.4.3/italian-registry-extension-treccani-working-bridges.jsonl.gz",
+    "associativvordes/retrieval-optimization/models-6.4.3/italian-strig-exact-existing-model-scopes.jsonl.gz",
+    "associativvordes/retrieval-optimization/models-6.4.3/italian-treccani-primary-canonical-slug-branches-original-frequencies.jsonl.gz",
+    "associativvordes/retrieval-optimization/models-6.4.3/known-classical-prefix-direct-archived-scopes.jsonl.gz",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/all-national-handoff-v4/frequency-handoff-cond.jsonl.gz",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/all-national-handoff-v4/frequency-handoff-less.jsonl.gz",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/all-national-handoff/frequency-handoff-cond.jsonl.gz",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/all-national-handoff/frequency-handoff-less.jsonl.gz",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/apply_indexed_national_morphology_clusters.py",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/apply_national_archived_roles_and_russian_scopes.py",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/apply_v112_exact_russian_native_scopes.py",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/apply_v36_exact_clippings_and_specialist_scopes.py",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/apply_v37_primary_and_relational_national_scopes.py",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/apply_v68_exact_ru_source_handoff.py",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/apply_v99_exact_russian_functional_root_handoffs.py",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/build_recovered_typed_handoff.py",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/first-cycle/et11-legacy-scopes.jsonl.gz",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/first-cycle/frequency-handoff-cond.jsonl.gz",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/first-cycle/frequency-handoff-less.jsonl.gz",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/first-cycle/specialist-handoff-verified.json",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/frequency_handoff_all_national.py",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/frequency_handoff_exact_scope.py",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/match_et11_priority_scopes.py",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/national_model_frequency_handoff.py",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/primary-v181-verified-archive-intake-20261208/index_received_deltas.py",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/sealed-source-cache/de-manifest.json",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/sealed-source-cache/en-manifest.json",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/sealed-source-cache/ru-manifest.json",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v100/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v100/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v100/ru-manualis-two-native-reading-handoff.json",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v101/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v101/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v102/bindevokal-specialist-indexed.json",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v102/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v102/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v103/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v103/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v104/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v104/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v105/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v105/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v106/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v106/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v107/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v107/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v108/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v108/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v109/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v109/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v110/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v110/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v111/anim-original-source-manifest.json",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v111/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v111/en-anim-v111-exact-scopes.jsonl",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v111/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v112/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v112/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v112/ru-static-generic-native-source-handoff.json",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v113/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v113/en-conform-v112-new-exact-scopes.jsonl",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v113/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v114/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v114/en-cresc-v114-new-exact-scopes.jsonl",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v114/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v115/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v115/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v116/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v116/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v117/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v117/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v118/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v118/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v119/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v119/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v120/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v120/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v121/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v121/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v122/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v122/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v123/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v123/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v124/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v124/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v125/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v125/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v126/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v126/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v127/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v127/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v128/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v128/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v129/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v129/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v130/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v130/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v131/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v131/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v132/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v132/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v133/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v133/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v133/transferred-exact-child-scopes.json",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v134/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v134/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v135/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v135/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v136/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v136/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v137/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v137/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v138/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v138/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v139/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v139/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v140/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v140/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v141/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v141/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v142/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v142/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v143/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v143/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v144/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v144/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v145/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v145/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v146/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v146/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v147/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v147/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v148/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v148/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v149/cond.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v149/less.handoff.log",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v27/de-v25-technical-source-byte-manifest.json",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v30/en-primary-extra-source-pin-manifest-original.json",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v30/en-primary-extra-source-pin-manifest.json",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v31/de-fac-perfect-cohort-pinned-head-manifest.json",
+    "associativvordes/retrieval-optimization/models-6.4.3/national-reconciliation-20261207/v31/v30-direct-pinned-manifest.txt"
+  ]
+}
