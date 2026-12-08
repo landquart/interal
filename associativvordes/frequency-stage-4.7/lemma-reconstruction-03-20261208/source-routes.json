@@ -1,0 +1,364 @@
+{
+  "schema": "interal-original-source-routes/1",
+  "stage02Blob": "916dffb526fd8aaf819da142d76eb4cb8a72a5e1",
+  "methodVersion": "lemma-reconstruction/1",
+  "sources": [
+    {
+      "sourceId": "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "sourceSHA256": "e196731638caafd1dc26c1cdfc14b7042204ba7b9bbf075a99c9b1c05679b89d",
+      "language": "en",
+      "route": "surface_counts",
+      "sourceURL": "https://github.com/hermitdave/FrequencyWords",
+      "originalFormat": "space-separated surface form and absolute count (prefix checked)",
+      "originalPath": "https://github.com/hermitdave/FrequencyWords/blob/master/content/2016/en/en_full.txt",
+      "recipe": {
+        "format": "table",
+        "kind": "surface_count",
+        "separator": "space",
+        "header": false,
+        "keyColumns": [
+          0
+        ],
+        "valueColumn": 1
+      },
+      "requiredProof": "exact subtitle collection, preprocessing and total count; same-corpus indexed contexts and form inventory",
+      "productionStatus": "not_certified"
+    },
+    {
+      "sourceId": "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "sourceSHA256": "f2457a009c364a82bc6e43b30d591e5fd99f43ef8a763ed7fdba5a9eab7abc50",
+      "language": "en",
+      "route": "surface_counts",
+      "sourceURL": "https://github.com/hermitdave/FrequencyWords",
+      "originalFormat": "space-separated surface form and absolute count (prefix checked)",
+      "originalPath": "https://github.com/hermitdave/FrequencyWords/blob/master/content/2018/en/en_full.txt",
+      "recipe": {
+        "format": "table",
+        "kind": "surface_count",
+        "separator": "space",
+        "header": false,
+        "keyColumns": [
+          0
+        ],
+        "valueColumn": 1
+      },
+      "requiredProof": "exact subtitle collection, preprocessing and total count; same-corpus indexed contexts and form inventory",
+      "productionStatus": "not_certified"
+    },
+    {
+      "sourceId": "en/bnc-clean2.lemmatized_spacy_ipm6.json",
+      "sourceSHA256": "2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f",
+      "language": "en",
+      "route": "relemmatized_native_candidate",
+      "sourceURL": "https://corpus.leeds.ac.uk/list.html",
+      "originalFormat": "explicit table or contextual format; exact version/columns must be verified before import",
+      "originalPath": null,
+      "recipe": null,
+      "requiredProof": "exact BNC list edition, original rows and denominator",
+      "productionStatus": "not_certified"
+    },
+    {
+      "sourceId": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "sourceSHA256": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b",
+      "language": "en",
+      "route": "truncated_native_lemma",
+      "sourceURL": "https://wacky.sslmit.unibo.it/",
+      "originalFormat": "explicit table or contextual format; exact version/columns must be verified before import",
+      "originalPath": null,
+      "recipe": null,
+      "requiredProof": "original release and total denominator; original cutoff; missing POS and homonym split",
+      "productionStatus": "not_certified"
+    },
+    {
+      "sourceId": "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "sourceSHA256": "9a316d6dbba603f5765ff05f088a553aad4a15bd68a9fb70191290ff6e3278d2",
+      "language": "de",
+      "route": "surface_counts",
+      "sourceURL": "https://github.com/hermitdave/FrequencyWords",
+      "originalFormat": "space-separated surface form and absolute count (prefix checked)",
+      "originalPath": "https://github.com/hermitdave/FrequencyWords/blob/master/content/2018/de/de_full.txt",
+      "recipe": {
+        "format": "table",
+        "kind": "surface_count",
+        "separator": "space",
+        "header": false,
+        "keyColumns": [
+          0
+        ],
+        "valueColumn": 1
+      },
+      "requiredProof": "exact subtitle collection, preprocessing and total count; same-corpus indexed contexts and form inventory",
+      "productionStatus": "not_certified"
+    },
+    {
+      "sourceId": "de/deu_lemma_rank_word_ipm_corrected.json",
+      "sourceSHA256": "ff4cc4c96a64f4b66496b028c723527b6d54f749be30c46b8370af3425f7632a",
+      "language": "de",
+      "route": "unknown_lemma_adaptation",
+      "sourceURL": "https://wortschatz.uni-leipzig.de/",
+      "originalFormat": "explicit table or contextual format; exact version/columns must be verified before import",
+      "originalPath": null,
+      "recipe": null,
+      "requiredProof": "corpus edition and original conversion evidence",
+      "productionStatus": "not_certified"
+    },
+    {
+      "sourceId": "de/dlexdb.lemma.cleaned_ipm6.json",
+      "sourceSHA256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+      "language": "de",
+      "route": "native_lemma_candidate",
+      "sourceURL": "https://www.dlexdb.de/",
+      "originalFormat": "explicit table or contextual format; exact version/columns must be verified before import",
+      "originalPath": null,
+      "recipe": null,
+      "requiredProof": "original table, corpus version, disambiguation and counts",
+      "productionStatus": "not_certified"
+    },
+    {
+      "sourceId": "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "sourceSHA256": "3f2ff24991667137c9b7b656d1572c435e236b15e900b9bd3aefbf36265bd289",
+      "language": "de",
+      "route": "truncated_native_lemma",
+      "sourceURL": "https://wacky.sslmit.unibo.it/",
+      "originalFormat": "explicit table or contextual format; exact version/columns must be verified before import",
+      "originalPath": null,
+      "recipe": null,
+      "requiredProof": "original release and total denominator; original cutoff; missing POS and homonym split",
+      "productionStatus": "not_certified"
+    },
+    {
+      "sourceId": "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "sourceSHA256": "b017fcceac5f7eaac6f58ddb765414cbf31ab75e42f2501f8ceb4d8b24a2832d",
+      "language": "es",
+      "route": "surface_counts",
+      "sourceURL": "https://github.com/hermitdave/FrequencyWords",
+      "originalFormat": "space-separated surface form and absolute count (prefix checked)",
+      "originalPath": "https://github.com/hermitdave/FrequencyWords/blob/master/content/2016/es/es_full.txt",
+      "recipe": {
+        "format": "table",
+        "kind": "surface_count",
+        "separator": "space",
+        "header": false,
+        "keyColumns": [
+          0
+        ],
+        "valueColumn": 1
+      },
+      "requiredProof": "exact subtitle collection, preprocessing and total count; same-corpus indexed contexts and form inventory",
+      "productionStatus": "not_certified"
+    },
+    {
+      "sourceId": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "sourceSHA256": "81cce70f6e084a18e5501ccfd49f558e1320932964e528c66843d62e198b0fca",
+      "language": "es",
+      "route": "surface_counts",
+      "sourceURL": "https://github.com/hermitdave/FrequencyWords",
+      "originalFormat": "space-separated surface form and absolute count (prefix checked)",
+      "originalPath": "https://github.com/hermitdave/FrequencyWords/blob/master/content/2018/es/es_full.txt",
+      "recipe": {
+        "format": "table",
+        "kind": "surface_count",
+        "separator": "space",
+        "header": false,
+        "keyColumns": [
+          0
+        ],
+        "valueColumn": 1
+      },
+      "requiredProof": "exact subtitle collection, preprocessing and total count; same-corpus indexed contexts and form inventory",
+      "productionStatus": "not_certified"
+    },
+    {
+      "sourceId": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "sourceSHA256": "75b69c18208199fb3a390abb448c06482311c06ce7b360d036af8dae6b464d34",
+      "language": "es",
+      "route": "native_lemma_POS",
+      "sourceURL": "https://www.rae.es/corpes/",
+      "originalFormat": "explicit table or contextual format; exact version/columns must be verified before import",
+      "originalPath": null,
+      "recipe": null,
+      "requiredProof": "original edition, denominators, raw per-POS counts and concordance access",
+      "productionStatus": "not_certified"
+    },
+    {
+      "sourceId": "es/es_wordlist.lemmatized_stanza_ipm6.json",
+      "sourceSHA256": "dadd74f3d1f788a594ba92d304445f1ee0ddec1b04f0cdd882f4cdda7afa95e2",
+      "language": "es",
+      "route": "surface_counts",
+      "sourceURL": "https://www.openslr.org/21/",
+      "originalFormat": "explicit table or contextual format; exact version/columns must be verified before import",
+      "originalPath": null,
+      "recipe": null,
+      "requiredProof": "licensed LDC2011T12 text, tokenization and exact list provenance",
+      "productionStatus": "not_certified"
+    },
+    {
+      "sourceId": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "sourceSHA256": "a5d47cefb29d1a2b7ecbf909bbb32cc0528829fc9bcce5a33a942917e5f64d01",
+      "language": "es",
+      "route": "isolated_type_tagging",
+      "sourceURL": "https://www.sadowsky.cl/lifcach-es.html",
+      "originalFormat": "explicit table or contextual format; exact version/columns must be verified before import",
+      "originalPath": null,
+      "recipe": null,
+      "requiredProof": "1.1 original and contexts; authors describe tagging type lists, not context tagging",
+      "productionStatus": "not_certified"
+    },
+    {
+      "sourceId": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "sourceSHA256": "d93b12033496e2db2f89e67277722ecd9d9f3fca90c83e3fa845142a40ddc9b8",
+      "language": "fr",
+      "route": "surface_counts",
+      "sourceURL": "https://github.com/hermitdave/FrequencyWords",
+      "originalFormat": "space-separated surface form and absolute count (prefix checked)",
+      "originalPath": "https://github.com/hermitdave/FrequencyWords/blob/master/content/2018/fr/fr_full.txt",
+      "recipe": {
+        "format": "table",
+        "kind": "surface_count",
+        "separator": "space",
+        "header": false,
+        "keyColumns": [
+          0
+        ],
+        "valueColumn": 1
+      },
+      "requiredProof": "exact subtitle collection, preprocessing and total count; same-corpus indexed contexts and form inventory",
+      "productionStatus": "not_certified"
+    },
+    {
+      "sourceId": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+      "sourceSHA256": "c8fde28c6ba2d1c77b85ef58d0a84f0914616e13fea706c080d8a16685464671",
+      "language": "fr",
+      "route": "native_lemma_POS",
+      "sourceURL": "https://openlexicon.fr/datasets-info/Lexique383/README-Lexique.html",
+      "originalFormat": "explicit table or contextual format; exact version/columns must be verified before import",
+      "originalPath": null,
+      "recipe": null,
+      "requiredProof": "exact release, count/denominator and homonym grouping",
+      "productionStatus": "not_certified"
+    },
+    {
+      "sourceId": "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "sourceSHA256": "09de70450141e70237837a9bf4df91b18b4e3e22322c61e96bcdab31e5064f2c",
+      "language": "fr",
+      "route": "truncated_native_lemma",
+      "sourceURL": "https://wacky.sslmit.unibo.it/",
+      "originalFormat": "explicit table or contextual format; exact version/columns must be verified before import",
+      "originalPath": null,
+      "recipe": null,
+      "requiredProof": "original release and total denominator; original cutoff; missing POS and homonym split",
+      "productionStatus": "not_certified"
+    },
+    {
+      "sourceId": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "sourceSHA256": "9418db4eb0bcd40d51b72bca600e126c6ceccdccf009f5c12e87485f97f2cc3f",
+      "language": "fr",
+      "route": "native_estimated",
+      "sourceURL": "https://hdl.handle.net/11403/lexik/v1.0",
+      "originalFormat": "explicit table or contextual format; exact version/columns must be verified before import",
+      "originalPath": null,
+      "recipe": null,
+      "requiredProof": "v1.0 files, sample design, frequency fields, identity mapping; some LeXiK estimates already model-based",
+      "productionStatus": "not_certified"
+    },
+    {
+      "sourceId": "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "sourceSHA256": "17f53a140d7a59ba3352122437d64e0cef6d009c6ea59d6c246340a957c193f1",
+      "language": "it",
+      "route": "surface_counts",
+      "sourceURL": "https://github.com/hermitdave/FrequencyWords",
+      "originalFormat": "space-separated surface form and absolute count (prefix checked)",
+      "originalPath": "https://github.com/hermitdave/FrequencyWords/blob/master/content/2016/it/it_full.txt",
+      "recipe": {
+        "format": "table",
+        "kind": "surface_count",
+        "separator": "space",
+        "header": false,
+        "keyColumns": [
+          0
+        ],
+        "valueColumn": 1
+      },
+      "requiredProof": "exact subtitle collection, preprocessing and total count; same-corpus indexed contexts and form inventory",
+      "productionStatus": "not_certified"
+    },
+    {
+      "sourceId": "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "sourceSHA256": "0f651600bb46ec9a86fea54cdbc5bd661d1077bb6b75197f70990db059557418",
+      "language": "it",
+      "route": "surface_counts",
+      "sourceURL": "https://github.com/hermitdave/FrequencyWords",
+      "originalFormat": "space-separated surface form and absolute count (prefix checked)",
+      "originalPath": "https://github.com/hermitdave/FrequencyWords/blob/master/content/2018/it/it_full.txt",
+      "recipe": {
+        "format": "table",
+        "kind": "surface_count",
+        "separator": "space",
+        "header": false,
+        "keyColumns": [
+          0
+        ],
+        "valueColumn": 1
+      },
+      "requiredProof": "exact subtitle collection, preprocessing and total count; same-corpus indexed contexts and form inventory",
+      "productionStatus": "not_certified"
+    },
+    {
+      "sourceId": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "sourceSHA256": "aa1dc78b2bcf1eb34c47c34a47c315933b2ea914e4059281321efdfb531493a1",
+      "language": "it",
+      "route": "truncated_native_lemma",
+      "sourceURL": "https://wacky.sslmit.unibo.it/",
+      "originalFormat": "explicit table or contextual format; exact version/columns must be verified before import",
+      "originalPath": null,
+      "recipe": null,
+      "requiredProof": "original release and total denominator; original cutoff; missing POS and homonym split",
+      "productionStatus": "not_certified"
+    },
+    {
+      "sourceId": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json",
+      "sourceSHA256": "2a63796590a682ec3effa86f8e56b811253fa1a907a4e01fa3796337ebd67733",
+      "language": "ru",
+      "route": "surface_counts",
+      "sourceURL": "https://github.com/hermitdave/FrequencyWords",
+      "originalFormat": "space-separated surface form and absolute count (prefix checked)",
+      "originalPath": "https://github.com/hermitdave/FrequencyWords/blob/master/content/2018/ru/ru_full.txt",
+      "recipe": {
+        "format": "table",
+        "kind": "surface_count",
+        "separator": "space",
+        "header": false,
+        "keyColumns": [
+          0
+        ],
+        "valueColumn": 1
+      },
+      "requiredProof": "exact subtitle collection, preprocessing and total count; same-corpus indexed contexts and form inventory",
+      "productionStatus": "not_certified"
+    },
+    {
+      "sourceId": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+      "sourceSHA256": "c832651af893bba8ec251af4c18991c2da609850590d66bf8025d077b48911c2",
+      "language": "ru",
+      "route": "native_lemma_POS",
+      "sourceURL": "https://corpus.leeds.ac.uk/list.html",
+      "originalFormat": "explicit table or contextual format; exact version/columns must be verified before import",
+      "originalPath": null,
+      "recipe": null,
+      "requiredProof": "original RNC version, normalization convention and homonym data",
+      "productionStatus": "not_certified"
+    },
+    {
+      "sourceId": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+      "sourceSHA256": "3ef3d1d8240c41dd970bc0bbbad4783cfcc29d3ac37ca223223d7418ce988369",
+      "language": "ru",
+      "route": "truncated_native_lemma",
+      "sourceURL": "https://corpus.leeds.ac.uk/list.html",
+      "originalFormat": "explicit table or contextual format; exact version/columns must be verified before import",
+      "originalPath": null,
+      "recipe": null,
+      "requiredProof": "original release and total denominator; original cutoff; missing POS and homonym split",
+      "productionStatus": "not_certified"
+    }
+  ]
+}
