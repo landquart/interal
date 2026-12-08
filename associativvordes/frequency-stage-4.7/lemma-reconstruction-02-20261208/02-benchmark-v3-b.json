@@ -1,0 +1,2181 @@
+{
+  "schema": "interal-lemma-reconstruction-benchmark/3",
+  "revision": "6a631ba8da093b27fe06842cfad5e447e83ef50b",
+  "scope": "external UD 2.17 prefixes; lexical identity proxy lemma+UPOS; punctuation/symbols excluded; incomplete final sentence discarded; primary test and alternative treebanks are held out; not the source corpora of Interal; 10 reproducible pseudorandom within-form sampling trials",
+  "inputs": {
+    "fr-alternate": {
+      "lang": "fr",
+      "tb": "Sequoia",
+      "repo": "UniversalDependencies/UD_French-Sequoia",
+      "path": "fr_sequoia-ud-test.conllu",
+      "split": "alternate",
+      "ref": "r2.17",
+      "start": 1,
+      "end": 6000,
+      "sha": "b3488f4b2592397201de4fc5f2e74801c92ed9ab",
+      "returned_lines": 6000,
+      "characters": 348127
+    },
+    "fr-test": {
+      "lang": "fr",
+      "tb": "GSD",
+      "repo": "UniversalDependencies/UD_French-GSD",
+      "path": "fr_gsd-ud-test.conllu",
+      "split": "test",
+      "ref": "r2.17",
+      "start": 1,
+      "end": 6000,
+      "sha": "a2b47a89fdbe37feb7aeb09c67302969a0346090",
+      "returned_lines": 6000,
+      "characters": 349876
+    },
+    "fr-dev": {
+      "lang": "fr",
+      "tb": "GSD",
+      "repo": "UniversalDependencies/UD_French-GSD",
+      "path": "fr_gsd-ud-dev.conllu",
+      "split": "dev",
+      "ref": "r2.17",
+      "start": 1,
+      "end": 6000,
+      "sha": "1b19b1a046d7abcc47176fc61405aecdb7aa378c",
+      "returned_lines": 6000,
+      "characters": 349674
+    },
+    "es-dev": {
+      "lang": "es",
+      "tb": "AnCora",
+      "repo": "UniversalDependencies/UD_Spanish-AnCora",
+      "path": "es_ancora-ud-dev.conllu",
+      "split": "dev",
+      "ref": "r2.17",
+      "start": 1,
+      "end": 6000,
+      "sha": "cf4e14605b6e8ccf7ee52626ed1c3d5b228cd334",
+      "returned_lines": 6000,
+      "characters": 419891
+    },
+    "fr-train": {
+      "lang": "fr",
+      "tb": "GSD",
+      "repo": "UniversalDependencies/UD_French-GSD",
+      "path": "fr_gsd-ud-train.conllu",
+      "split": "train",
+      "ref": "r2.17",
+      "start": 1,
+      "end": 10000,
+      "sha": "a423721aa41dc89ee2c43f874230a2827cbf6166",
+      "returned_lines": 10000,
+      "characters": 583702
+    },
+    "es-train": {
+      "lang": "es",
+      "tb": "AnCora",
+      "repo": "UniversalDependencies/UD_Spanish-AnCora",
+      "path": "es_ancora-ud-train.conllu",
+      "split": "train",
+      "ref": "r2.17",
+      "start": 1,
+      "end": 10000,
+      "sha": "8e973eb7c18f2cb6c58295884f4613db71a48a91",
+      "returned_lines": 10000,
+      "characters": 743574
+    },
+    "es-alternate": {
+      "lang": "es",
+      "tb": "GSD",
+      "repo": "UniversalDependencies/UD_Spanish-GSD",
+      "path": "es_gsd-ud-test.conllu",
+      "split": "alternate",
+      "ref": "r2.17",
+      "start": 1,
+      "end": 6000,
+      "sha": "6a363930d0243b4b2b511c8df942731a55d8e318",
+      "returned_lines": 6000,
+      "characters": 329879
+    },
+    "it-test": {
+      "lang": "it",
+      "tb": "ISDT",
+      "repo": "UniversalDependencies/UD_Italian-ISDT",
+      "path": "it_isdt-ud-test.conllu",
+      "split": "test",
+      "ref": "r2.17",
+      "start": 1,
+      "end": 6000,
+      "sha": "f2e46173809822a4705d65e45394414c98e8a62c",
+      "returned_lines": 6000,
+      "characters": 351609
+    },
+    "it-dev": {
+      "lang": "it",
+      "tb": "ISDT",
+      "repo": "UniversalDependencies/UD_Italian-ISDT",
+      "path": "it_isdt-ud-dev.conllu",
+      "split": "dev",
+      "ref": "r2.17",
+      "start": 1,
+      "end": 6000,
+      "sha": "f26d7a56825fce02099deb6e6204689d8ab83807",
+      "returned_lines": 6000,
+      "characters": 346543
+    },
+    "it-alternate": {
+      "lang": "it",
+      "tb": "VIT",
+      "repo": "UniversalDependencies/UD_Italian-VIT",
+      "path": "it_vit-ud-test.conllu",
+      "split": "alternate",
+      "ref": "r2.17",
+      "start": 1,
+      "end": 6000,
+      "sha": "e3ee877a7854291b4e84845f238200b3fc44405a",
+      "returned_lines": 6000,
+      "characters": 323185
+    },
+    "es-test": {
+      "lang": "es",
+      "tb": "AnCora",
+      "repo": "UniversalDependencies/UD_Spanish-AnCora",
+      "path": "es_ancora-ud-test.conllu",
+      "split": "test",
+      "ref": "r2.17",
+      "start": 1,
+      "end": 6000,
+      "sha": "3d259ae9ed3658237cdf8763db3e86d479ea0012",
+      "returned_lines": 6000,
+      "characters": 423763
+    },
+    "it-train": {
+      "lang": "it",
+      "tb": "ISDT",
+      "repo": "UniversalDependencies/UD_Italian-ISDT",
+      "path": "it_isdt-ud-train.conllu",
+      "split": "train",
+      "ref": "r2.17",
+      "start": 1,
+      "end": 10000,
+      "sha": "e42cb82a082e2f272209585712f932cf3dedf645",
+      "returned_lines": 10000,
+      "characters": 577667
+    }
+  },
+  "failures": [],
+  "primary": {
+    "fr": {
+      "N": 4572,
+      "training_model_entries": 26715,
+      "train": 7750,
+      "dev": 4633,
+      "test_sentences": 197,
+      "dev_scores": [
+        {
+          "w": 1,
+          "accuracy": 0.7265270882797323
+        },
+        {
+          "w": 0.5,
+          "accuracy": 0.725447873947766
+        },
+        {
+          "w": 2,
+          "accuracy": 0.7250161882149795
+        },
+        {
+          "w": 0.25,
+          "accuracy": 0.724584502482193
+        },
+        {
+          "w": 0,
+          "accuracy": 0.7228577595510468
+        }
+      ],
+      "chosen_context_weight": 1,
+      "unique_gold": 1608,
+      "ambiguous_forms": 61,
+      "cross_POS_ambiguous_forms": 61,
+      "same_POS_distinct_lemma_forms": 0,
+      "case_variants": true,
+      "diacritic_fold_collisions": 19,
+      "unseen_test_forms": 1186,
+      "methods": {
+        "native": {
+          "keys": 1608,
+          "MAE_IPM": 0,
+          "mean_relative_error_gold": 0,
+          "signed_mean_IPM": 0,
+          "excess_count": 0,
+          "missing_count": 0,
+          "wrong_threshold": 0,
+          "near_threshold_gold": 0,
+          "one_token_verbs": 191,
+          "missing_gold_keys": 0,
+          "total": 4572,
+          "mass_error": 0,
+          "token_error": 0,
+          "note": "oracle relative to UD annotations, not independent linguistic truth"
+        },
+        "isolated": {
+          "keys": 2591,
+          "MAE_IPM": 207.8329556547616,
+          "mean_relative_error_gold": 0.5786121949535913,
+          "signed_mean_IPM": 0,
+          "excess_count": 1231,
+          "missing_count": 1231,
+          "wrong_threshold": 955,
+          "near_threshold_gold": 0,
+          "one_token_verbs": 191,
+          "missing_gold_keys": 855,
+          "total": 4572,
+          "mass_error": 0,
+          "token_error": 0.2753718285214348,
+          "token_error_CI_sentence_cluster": [
+            0.26195891280758654,
+            0.2887847442352831
+          ],
+          "ambiguous_token_error": 0.09784735812133072,
+          "runtime_ms": 21
+        },
+        "context": {
+          "keys": 2590,
+          "MAE_IPM": 200.65059435138176,
+          "mean_relative_error_gold": 0.5692089721756781,
+          "signed_mean_IPM": 0,
+          "excess_count": 1188,
+          "missing_count": 1188,
+          "wrong_threshold": 949,
+          "near_threshold_gold": 0,
+          "one_token_verbs": 191,
+          "missing_gold_keys": 841,
+          "total": 4572,
+          "mass_error": 0,
+          "token_error": 0.26968503937007876,
+          "token_error_CI_sentence_cluster": [
+            0.25622154315751494,
+            0.2831485355826426
+          ],
+          "ambiguous_token_error": 0.08414872798434442,
+          "runtime_ms": 20
+        },
+        "sample_0.1": {
+          "keys": {
+            "mean": 1608,
+            "min": 1608,
+            "max": 1608
+          },
+          "MAE_IPM": {
+            "mean": 32.53319695224345,
+            "min": 29.23556611808267,
+            "max": 36.426572300353
+          },
+          "mean_relative_error_gold": {
+            "mean": 0.049011216289235646,
+            "min": 0.04394059320812645,
+            "max": 0.05882754220326886
+          },
+          "signed_mean_IPM": {
+            "mean": -2.440390468635406e-15,
+            "min": -5.7989476482425486e-15,
+            "max": 7.248684560303186e-16
+          },
+          "excess_count": {
+            "mean": 119.58838827838827,
+            "min": 107.46666666666667,
+            "max": 133.89999999999998
+          },
+          "missing_count": {
+            "mean": 119.5883882783883,
+            "min": 107.46666666666668,
+            "max": 133.90000000000003
+          },
+          "wrong_threshold": {
+            "mean": 16.1,
+            "min": 13,
+            "max": 21
+          },
+          "near_threshold_gold": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "one_token_verbs": {
+            "mean": 191,
+            "min": 191,
+            "max": 191
+          },
+          "missing_gold_keys": {
+            "mean": 32.7,
+            "min": 29,
+            "max": 39
+          },
+          "total": {
+            "mean": 4572,
+            "min": 4572,
+            "max": 4572
+          },
+          "mass_error": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "sample": {
+            "mean": 2086,
+            "min": 2086,
+            "max": 2086
+          },
+          "unseen_gold_tokens": {
+            "mean": 111.2,
+            "min": 100,
+            "max": 120
+          },
+          "runtime_ms": {
+            "mean": 8,
+            "min": 7,
+            "max": 11
+          }
+        },
+        "sample_0.25": {
+          "keys": {
+            "mean": 1608,
+            "min": 1608,
+            "max": 1608
+          },
+          "MAE_IPM": {
+            "mean": 23.488399108695354,
+            "min": 20.692487984515655,
+            "max": 24.80070842678924
+          },
+          "mean_relative_error_gold": {
+            "mean": 0.04276088633531473,
+            "min": 0.04050446134334064,
+            "max": 0.04685486674780434
+          },
+          "signed_mean_IPM": {
+            "mean": -4.228399326843527e-16,
+            "min": -9.906535565747687e-15,
+            "max": 1.1356272477808324e-14
+          },
+          "excess_count": {
+            "mean": 86.34072442286394,
+            "min": 76.06326827242525,
+            "max": 91.16462649753348
+          },
+          "missing_count": {
+            "mean": 86.34072442286396,
+            "min": 76.0632682724253,
+            "max": 91.16462649753339
+          },
+          "wrong_threshold": {
+            "mean": 14.3,
+            "min": 11,
+            "max": 17
+          },
+          "near_threshold_gold": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "one_token_verbs": {
+            "mean": 191,
+            "min": 191,
+            "max": 191
+          },
+          "missing_gold_keys": {
+            "mean": 27.1,
+            "min": 21,
+            "max": 30
+          },
+          "total": {
+            "mean": 4572,
+            "min": 4572,
+            "max": 4572
+          },
+          "mass_error": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "sample": {
+            "mean": 2438,
+            "min": 2438,
+            "max": 2438
+          },
+          "unseen_gold_tokens": {
+            "mean": 70.3,
+            "min": 61,
+            "max": 78
+          },
+          "runtime_ms": {
+            "mean": 8.8,
+            "min": 6,
+            "max": 16
+          }
+        },
+        "sample_0.5": {
+          "keys": {
+            "mean": 1608,
+            "min": 1608,
+            "max": 1608
+          },
+          "MAE_IPM": {
+            "mean": 15.413537046420979,
+            "min": 13.778399844516445,
+            "max": 16.99117127136582
+          },
+          "mean_relative_error_gold": {
+            "mean": 0.03057333965234358,
+            "min": 0.029286532767639744,
+            "max": 0.03188938908468101
+          },
+          "signed_mean_IPM": {
+            "mean": -1.7004205864377893e-15,
+            "min": -9.060855700378982e-15,
+            "max": 3.2619080521364335e-15
+          },
+          "excess_count": {
+            "mean": 56.6584358664943,
+            "min": 50.64785464765987,
+            "max": 62.45764258235836
+          },
+          "missing_count": {
+            "mean": 56.65843586649432,
+            "min": 50.647854647659855,
+            "max": 62.45764258235834
+          },
+          "wrong_threshold": {
+            "mean": 10.3,
+            "min": 7,
+            "max": 12
+          },
+          "near_threshold_gold": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "one_token_verbs": {
+            "mean": 191,
+            "min": 191,
+            "max": 191
+          },
+          "missing_gold_keys": {
+            "mean": 19.3,
+            "min": 16,
+            "max": 23
+          },
+          "total": {
+            "mean": 4572,
+            "min": 4572,
+            "max": 4572
+          },
+          "mass_error": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "sample": {
+            "mean": 3103,
+            "min": 3103,
+            "max": 3103
+          },
+          "unseen_gold_tokens": {
+            "mean": 37.4,
+            "min": 25,
+            "max": 44
+          },
+          "runtime_ms": {
+            "mean": 8.6,
+            "min": 7,
+            "max": 11
+          }
+        },
+        "aggregate_interval": {
+          "coverage_gold_keys": 1,
+          "mean_width_IPM": 858.4320305732501,
+          "threshold_unresolved": 955,
+          "keys_with_other_POS_mass": 88,
+          "note": "[0, exact aggregate lemma count] only if aggregate is a complete correctly lemmatized partition; same-POS lexical homonyms absent from gold identity"
+        }
+      }
+    },
+    "es": {
+      "N": 4558,
+      "training_model_entries": 21961,
+      "train": 7940,
+      "dev": 4498,
+      "test_sentences": 170,
+      "dev_scores": [
+        {
+          "w": 0.25,
+          "accuracy": 0.684971098265896
+        },
+        {
+          "w": 0.5,
+          "accuracy": 0.6840818141396177
+        },
+        {
+          "w": 1,
+          "accuracy": 0.6834148510449088
+        },
+        {
+          "w": 2,
+          "accuracy": 0.6829702089817696
+        },
+        {
+          "w": 0,
+          "accuracy": 0.6798577145397955
+        }
+      ],
+      "chosen_context_weight": 0.25,
+      "unique_gold": 1556,
+      "ambiguous_forms": 47,
+      "cross_POS_ambiguous_forms": 45,
+      "same_POS_distinct_lemma_forms": 2,
+      "case_variants": true,
+      "diacritic_fold_collisions": 14,
+      "unseen_test_forms": 1317,
+      "methods": {
+        "native": {
+          "keys": 1556,
+          "MAE_IPM": 0,
+          "mean_relative_error_gold": 0,
+          "signed_mean_IPM": 0,
+          "excess_count": 0,
+          "missing_count": 0,
+          "wrong_threshold": 0,
+          "near_threshold_gold": 0,
+          "one_token_verbs": 189,
+          "missing_gold_keys": 0,
+          "total": 4558,
+          "mass_error": 0,
+          "token_error": 0,
+          "note": "oracle relative to UD annotations, not independent linguistic truth"
+        },
+        "isolated": {
+          "keys": 2584,
+          "MAE_IPM": 241.2999563928017,
+          "mean_relative_error_gold": 0.5993621688365214,
+          "signed_mean_IPM": 0,
+          "excess_count": 1421,
+          "missing_count": 1421,
+          "wrong_threshold": 950,
+          "near_threshold_gold": 0,
+          "one_token_verbs": 189,
+          "missing_gold_keys": 860,
+          "total": 4558,
+          "mass_error": 0,
+          "token_error": 0.3225098727512067,
+          "token_error_CI_sentence_cluster": [
+            0.30670078869380824,
+            0.33831895680860513
+          ],
+          "ambiguous_token_error": 0.2523117569352708,
+          "runtime_ms": 17
+        },
+        "context": {
+          "keys": 2585,
+          "MAE_IPM": 228.64553407064588,
+          "mean_relative_error_gold": 0.5957860149856428,
+          "signed_mean_IPM": 0,
+          "excess_count": 1347,
+          "missing_count": 1347,
+          "wrong_threshold": 946,
+          "near_threshold_gold": 0,
+          "one_token_verbs": 189,
+          "missing_gold_keys": 855,
+          "total": 4558,
+          "mass_error": 0,
+          "token_error": 0.3154892496709083,
+          "token_error_CI_sentence_cluster": [
+            0.2996143819889367,
+            0.3313641173528799
+          ],
+          "ambiguous_token_error": 0.20607661822985468,
+          "runtime_ms": 15
+        },
+        "sample_0.1": {
+          "keys": {
+            "mean": 1556,
+            "min": 1556,
+            "max": 1556
+          },
+          "MAE_IPM": {
+            "mean": 26.65689509509111,
+            "min": 22.334244374985193,
+            "max": 31.088506064365376
+          },
+          "mean_relative_error_gold": {
+            "mean": 0.04227663386078216,
+            "min": 0.03543932566795895,
+            "max": 0.04904026791173474
+          },
+          "signed_mean_IPM": {
+            "mean": 4.0074331058930826e-16,
+            "min": -1.2523228455915884e-15,
+            "max": 3.506503967656448e-15
+          },
+          "excess_count": {
+            "mean": 94.52865546218489,
+            "min": 79.19999999999999,
+            "max": 110.24369747899159
+          },
+          "missing_count": {
+            "mean": 94.52865546218487,
+            "min": 79.19999999999999,
+            "max": 110.24369747899158
+          },
+          "wrong_threshold": {
+            "mean": 14,
+            "min": 11,
+            "max": 16
+          },
+          "near_threshold_gold": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "one_token_verbs": {
+            "mean": 189,
+            "min": 189,
+            "max": 189
+          },
+          "missing_gold_keys": {
+            "mean": 27.4,
+            "min": 24,
+            "max": 30
+          },
+          "total": {
+            "mean": 4558,
+            "min": 4558,
+            "max": 4558
+          },
+          "mass_error": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "sample": {
+            "mean": 2041,
+            "min": 2041,
+            "max": 2041
+          },
+          "unseen_gold_tokens": {
+            "mean": 79.4,
+            "min": 65,
+            "max": 88
+          },
+          "runtime_ms": {
+            "mean": 8.6,
+            "min": 6,
+            "max": 12
+          }
+        },
+        "sample_0.25": {
+          "keys": {
+            "mean": 1556,
+            "min": 1556,
+            "max": 1556
+          },
+          "MAE_IPM": {
+            "mean": 18.98862019099,
+            "min": 16.555991612604398,
+            "max": 22.32051552327941
+          },
+          "mean_relative_error_gold": {
+            "mean": 0.03650260813199217,
+            "min": 0.03379686580031519,
+            "max": 0.03884675248507174
+          },
+          "signed_mean_IPM": {
+            "mean": -2.9680051440520645e-15,
+            "min": -8.265330780904485e-15,
+            "max": 1.502787414709906e-15
+          },
+          "excess_count": {
+            "mean": 67.3360017861542,
+            "min": 58.70959920125513,
+            "max": 79.1513157894737
+          },
+          "missing_count": {
+            "mean": 67.33600178615423,
+            "min": 58.70959920125519,
+            "max": 79.15131578947368
+          },
+          "wrong_threshold": {
+            "mean": 12.1,
+            "min": 9,
+            "max": 15
+          },
+          "near_threshold_gold": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "one_token_verbs": {
+            "mean": 189,
+            "min": 189,
+            "max": 189
+          },
+          "missing_gold_keys": {
+            "mean": 23,
+            "min": 20,
+            "max": 26
+          },
+          "total": {
+            "mean": 4558,
+            "min": 4558,
+            "max": 4558
+          },
+          "mass_error": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "sample": {
+            "mean": 2383,
+            "min": 2383,
+            "max": 2383
+          },
+          "unseen_gold_tokens": {
+            "mean": 53.8,
+            "min": 44,
+            "max": 61
+          },
+          "runtime_ms": {
+            "mean": 9.6,
+            "min": 6,
+            "max": 11
+          }
+        },
+        "sample_0.5": {
+          "keys": {
+            "mean": 1556,
+            "min": 1556,
+            "max": 1556
+          },
+          "MAE_IPM": {
+            "mean": 11.842977478132932,
+            "min": 10.072939489176992,
+            "max": 14.903292928048428
+          },
+          "mean_relative_error_gold": {
+            "mean": 0.024332972494157862,
+            "min": 0.023462463744823712,
+            "max": 0.02570712754340189
+          },
+          "signed_mean_IPM": {
+            "mean": 1.0206431191571445e-15,
+            "min": 3.756968536774765e-16,
+            "max": 1.502787414709906e-15
+          },
+          "excess_count": {
+            "mean": 41.99666666666666,
+            "min": 35.71989247311828,
+            "max": 52.8489247311828
+          },
+          "missing_count": {
+            "mean": 41.99666666666666,
+            "min": 35.719892473118264,
+            "max": 52.84892473118279
+          },
+          "wrong_threshold": {
+            "mean": 7.4,
+            "min": 6,
+            "max": 10
+          },
+          "near_threshold_gold": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "one_token_verbs": {
+            "mean": 189,
+            "min": 189,
+            "max": 189
+          },
+          "missing_gold_keys": {
+            "mean": 14.4,
+            "min": 12,
+            "max": 18
+          },
+          "total": {
+            "mean": 4558,
+            "min": 4558,
+            "max": 4558
+          },
+          "mass_error": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "sample": {
+            "mean": 3065,
+            "min": 3065,
+            "max": 3065
+          },
+          "unseen_gold_tokens": {
+            "mean": 25,
+            "min": 19,
+            "max": 29
+          },
+          "runtime_ms": {
+            "mean": 10.8,
+            "min": 10,
+            "max": 12
+          }
+        },
+        "aggregate_interval": {
+          "coverage_gold_keys": 1,
+          "mean_width_IPM": 768.5856444952253,
+          "threshold_unresolved": 904,
+          "keys_with_other_POS_mass": 109,
+          "note": "[0, exact aggregate lemma count] only if aggregate is a complete correctly lemmatized partition; same-POS lexical homonyms absent from gold identity"
+        }
+      }
+    },
+    "it": {
+      "N": 4337,
+      "training_model_entries": 21515,
+      "train": 7174,
+      "dev": 4285,
+      "test_sentences": 217,
+      "dev_scores": [
+        {
+          "w": 1,
+          "accuracy": 0.6849474912485414
+        },
+        {
+          "w": 2,
+          "accuracy": 0.6842473745624271
+        },
+        {
+          "w": 0.5,
+          "accuracy": 0.6840140023337223
+        },
+        {
+          "w": 0.25,
+          "accuracy": 0.6830805134189032
+        },
+        {
+          "w": 0,
+          "accuracy": 0.6805134189031505
+        }
+      ],
+      "chosen_context_weight": 1,
+      "unique_gold": 1526,
+      "ambiguous_forms": 71,
+      "cross_POS_ambiguous_forms": 67,
+      "same_POS_distinct_lemma_forms": 8,
+      "case_variants": true,
+      "diacritic_fold_collisions": 4,
+      "unseen_test_forms": 1196,
+      "methods": {
+        "native": {
+          "keys": 1526,
+          "MAE_IPM": 0,
+          "mean_relative_error_gold": 0,
+          "signed_mean_IPM": 0,
+          "excess_count": 0,
+          "missing_count": 0,
+          "wrong_threshold": 0,
+          "near_threshold_gold": 0,
+          "one_token_verbs": 182,
+          "missing_gold_keys": 0,
+          "total": 4337,
+          "mass_error": 0,
+          "token_error": 0,
+          "note": "oracle relative to UD annotations, not independent linguistic truth"
+        },
+        "isolated": {
+          "keys": 2435,
+          "MAE_IPM": 221.3890410530846,
+          "mean_relative_error_gold": 0.5706351305985927,
+          "signed_mean_IPM": 0,
+          "excess_count": 1169,
+          "missing_count": 1169,
+          "wrong_threshold": 933,
+          "near_threshold_gold": 0,
+          "one_token_verbs": 182,
+          "missing_gold_keys": 783,
+          "total": 4337,
+          "mass_error": 0,
+          "token_error": 0.27576665898086233,
+          "token_error_CI_sentence_cluster": [
+            0.26106195571197977,
+            0.2904713622497449
+          ],
+          "ambiguous_token_error": 0.18256772673733804,
+          "runtime_ms": 14
+        },
+        "context": {
+          "keys": 2435,
+          "MAE_IPM": 216.46507606815717,
+          "mean_relative_error_gold": 0.5663874421544276,
+          "signed_mean_IPM": 0,
+          "excess_count": 1143,
+          "missing_count": 1143,
+          "wrong_threshold": 928,
+          "near_threshold_gold": 0,
+          "one_token_verbs": 182,
+          "missing_gold_keys": 772,
+          "total": 4337,
+          "mass_error": 0,
+          "token_error": 0.27276919529628774,
+          "token_error_CI_sentence_cluster": [
+            0.2582225092157598,
+            0.2873158813768157
+          ],
+          "ambiguous_token_error": 0.1625441696113074,
+          "runtime_ms": 15
+        },
+        "sample_0.1": {
+          "keys": {
+            "mean": 1526,
+            "min": 1526,
+            "max": 1526
+          },
+          "MAE_IPM": {
+            "mean": 35.66126503273748,
+            "min": 30.71299786358815,
+            "max": 42.206448359604586
+          },
+          "mean_relative_error_gold": {
+            "mean": 0.06177970675159074,
+            "min": 0.053570391617316256,
+            "max": 0.07554789770070616
+          },
+          "signed_mean_IPM": {
+            "mean": -1.6104138875737318e-16,
+            "min": -3.757632404338708e-15,
+            "max": 7.246862494081794e-15
+          },
+          "excess_count": {
+            "mean": 118.00779761904762,
+            "min": 101.63333333333334,
+            "max": 139.66666666666669
+          },
+          "missing_count": {
+            "mean": 118.00779761904764,
+            "min": 101.6333333333333,
+            "max": 139.66666666666669
+          },
+          "wrong_threshold": {
+            "mean": 9.8,
+            "min": 8,
+            "max": 11
+          },
+          "near_threshold_gold": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "one_token_verbs": {
+            "mean": 182,
+            "min": 182,
+            "max": 182
+          },
+          "missing_gold_keys": {
+            "mean": 40,
+            "min": 37,
+            "max": 45
+          },
+          "total": {
+            "mean": 4337,
+            "min": 4337,
+            "max": 4337
+          },
+          "mass_error": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "sample": {
+            "mean": 1959,
+            "min": 1959,
+            "max": 1959
+          },
+          "unseen_gold_tokens": {
+            "mean": 122.6,
+            "min": 103,
+            "max": 147
+          },
+          "runtime_ms": {
+            "mean": 7.8,
+            "min": 6,
+            "max": 11
+          }
+        },
+        "sample_0.25": {
+          "keys": {
+            "mean": 1526,
+            "min": 1526,
+            "max": 1526
+          },
+          "MAE_IPM": {
+            "mean": 28.438339068122854,
+            "min": 23.958239302388556,
+            "max": 31.24023254988152
+          },
+          "mean_relative_error_gold": {
+            "mean": 0.05433816893174124,
+            "min": 0.04966716137204254,
+            "max": 0.058827576641413894
+          },
+          "signed_mean_IPM": {
+            "mean": -1.717774813411981e-15,
+            "min": -8.588874067059903e-15,
+            "max": 2.1472185167649758e-15
+          },
+          "excess_count": {
+            "mean": 94.10618939883645,
+            "min": 79.28095238095233,
+            "max": 103.37802197802193
+          },
+          "missing_count": {
+            "mean": 94.10618939883645,
+            "min": 79.28095238095239,
+            "max": 103.37802197802198
+          },
+          "wrong_threshold": {
+            "mean": 9.4,
+            "min": 7,
+            "max": 11
+          },
+          "near_threshold_gold": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "one_token_verbs": {
+            "mean": 182,
+            "min": 182,
+            "max": 182
+          },
+          "missing_gold_keys": {
+            "mean": 34.7,
+            "min": 30,
+            "max": 40
+          },
+          "total": {
+            "mean": 4337,
+            "min": 4337,
+            "max": 4337
+          },
+          "mass_error": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "sample": {
+            "mean": 2291,
+            "min": 2291,
+            "max": 2291
+          },
+          "unseen_gold_tokens": {
+            "mean": 83,
+            "min": 76,
+            "max": 89
+          },
+          "runtime_ms": {
+            "mean": 7.7,
+            "min": 6,
+            "max": 9
+          }
+        },
+        "sample_0.5": {
+          "keys": {
+            "mean": 1526,
+            "min": 1526,
+            "max": 1526
+          },
+          "MAE_IPM": {
+            "mean": 17.938987009783173,
+            "min": 15.527280661560285,
+            "max": 20.327592551236762
+          },
+          "mean_relative_error_gold": {
+            "mean": 0.03890677922070766,
+            "min": 0.03768524378634131,
+            "max": 0.04036330160158241
+          },
+          "signed_mean_IPM": {
+            "mean": -4.22733645488105e-16,
+            "min": -9.863785061389109e-15,
+            "max": 5.36804629191244e-15
+          },
+          "excess_count": {
+            "mean": 59.36245802267079,
+            "min": 51.381805782869606,
+            "max": 67.26666666666667
+          },
+          "missing_count": {
+            "mean": 59.36245802267079,
+            "min": 51.38180578286968,
+            "max": 67.26666666666668
+          },
+          "wrong_threshold": {
+            "mean": 6.7,
+            "min": 5,
+            "max": 8
+          },
+          "near_threshold_gold": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "one_token_verbs": {
+            "mean": 182,
+            "min": 182,
+            "max": 182
+          },
+          "missing_gold_keys": {
+            "mean": 23,
+            "min": 18,
+            "max": 24
+          },
+          "total": {
+            "mean": 4337,
+            "min": 4337,
+            "max": 4337
+          },
+          "mass_error": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "sample": {
+            "mean": 2927,
+            "min": 2927,
+            "max": 2927
+          },
+          "unseen_gold_tokens": {
+            "mean": 42.7,
+            "min": 37,
+            "max": 49
+          },
+          "runtime_ms": {
+            "mean": 8.5,
+            "min": 8,
+            "max": 10
+          }
+        },
+        "aggregate_interval": {
+          "coverage_gold_keys": 1,
+          "mean_width_IPM": 828.3141404797526,
+          "threshold_unresolved": 922,
+          "keys_with_other_POS_mass": 113,
+          "note": "[0, exact aggregate lemma count] only if aggregate is a complete correctly lemmatized partition; same-POS lexical homonyms absent from gold identity"
+        }
+      }
+    }
+  },
+  "cross_treebank": {
+    "fr": {
+      "N": 4655,
+      "training_model_entries": 26715,
+      "train": 7750,
+      "dev": 4633,
+      "test_sentences": 232,
+      "dev_scores": [
+        {
+          "w": 1,
+          "accuracy": 0.7265270882797323
+        },
+        {
+          "w": 0.5,
+          "accuracy": 0.725447873947766
+        },
+        {
+          "w": 2,
+          "accuracy": 0.7250161882149795
+        },
+        {
+          "w": 0.25,
+          "accuracy": 0.724584502482193
+        },
+        {
+          "w": 0,
+          "accuracy": 0.7228577595510468
+        }
+      ],
+      "chosen_context_weight": 1,
+      "unique_gold": 1461,
+      "ambiguous_forms": 50,
+      "cross_POS_ambiguous_forms": 50,
+      "same_POS_distinct_lemma_forms": 0,
+      "case_variants": true,
+      "diacritic_fold_collisions": 12,
+      "unseen_test_forms": 1183,
+      "methods": {
+        "native": {
+          "keys": 1461,
+          "MAE_IPM": 0,
+          "mean_relative_error_gold": 0,
+          "signed_mean_IPM": 0,
+          "excess_count": 0,
+          "missing_count": 0,
+          "wrong_threshold": 0,
+          "near_threshold_gold": 0,
+          "one_token_verbs": 175,
+          "missing_gold_keys": 0,
+          "total": 4655,
+          "mass_error": 0,
+          "token_error": 0,
+          "note": "oracle relative to UD annotations, not independent linguistic truth"
+        },
+        "isolated": {
+          "keys": 2383,
+          "MAE_IPM": 225.18979542255315,
+          "mean_relative_error_gold": 0.5587399839209112,
+          "signed_mean_IPM": 0,
+          "excess_count": 1249,
+          "missing_count": 1249,
+          "wrong_threshold": 970,
+          "near_threshold_gold": 0,
+          "one_token_verbs": 175,
+          "missing_gold_keys": 751,
+          "total": 4655,
+          "mass_error": 0,
+          "token_error": 0.2741138560687433,
+          "token_error_CI_sentence_cluster": [
+            0.26105204794992853,
+            0.287175664187558
+          ],
+          "ambiguous_token_error": 0.10114068441064639,
+          "runtime_ms": 20
+        },
+        "context": {
+          "keys": 2388,
+          "MAE_IPM": 219.32073543514204,
+          "mean_relative_error_gold": 0.5518293963225227,
+          "signed_mean_IPM": 0,
+          "excess_count": 1219,
+          "missing_count": 1219,
+          "wrong_threshold": 971,
+          "near_threshold_gold": 0,
+          "one_token_verbs": 175,
+          "missing_gold_keys": 743,
+          "total": 4655,
+          "mass_error": 0,
+          "token_error": 0.2706766917293233,
+          "token_error_CI_sentence_cluster": [
+            0.25760348505805103,
+            0.28374989840059556
+          ],
+          "ambiguous_token_error": 0.08593155893536121,
+          "runtime_ms": 15
+        },
+        "sample_0.1": {
+          "keys": {
+            "mean": 1461,
+            "min": 1461,
+            "max": 1461
+          },
+          "MAE_IPM": {
+            "mean": 25.926076252831837,
+            "min": 19.574281777163584,
+            "max": 31.823898325000012
+          },
+          "mean_relative_error_gold": {
+            "mean": 0.034936743770076696,
+            "min": 0.030133238912068813,
+            "max": 0.0377141351502033
+          },
+          "signed_mean_IPM": {
+            "mean": 5.223845296433371e-16,
+            "min": -5.746229826076706e-15,
+            "max": 6.007422090898375e-15
+          },
+          "excess_count": {
+            "mean": 88.16103896103897,
+            "min": 66.56190476190478,
+            "max": 108.21645021645023
+          },
+          "missing_count": {
+            "mean": 88.16103896103897,
+            "min": 66.56190476190477,
+            "max": 108.21645021645021
+          },
+          "wrong_threshold": {
+            "mean": 11,
+            "min": 9,
+            "max": 13
+          },
+          "near_threshold_gold": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "one_token_verbs": {
+            "mean": 175,
+            "min": 175,
+            "max": 175
+          },
+          "missing_gold_keys": {
+            "mean": 21.1,
+            "min": 18,
+            "max": 24
+          },
+          "total": {
+            "mean": 4655,
+            "min": 4655,
+            "max": 4655
+          },
+          "mass_error": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "sample": {
+            "mean": 1984,
+            "min": 1984,
+            "max": 1984
+          },
+          "unseen_gold_tokens": {
+            "mean": 92,
+            "min": 82,
+            "max": 102
+          },
+          "runtime_ms": {
+            "mean": 7.2,
+            "min": 6,
+            "max": 8
+          }
+        },
+        "sample_0.25": {
+          "keys": {
+            "mean": 1461,
+            "min": 1461,
+            "max": 1461
+          },
+          "MAE_IPM": {
+            "mean": 19.090931063789313,
+            "min": 14.428704937438422,
+            "max": 24.657671296180823
+          },
+          "mean_relative_error_gold": {
+            "mean": 0.029592675445679072,
+            "min": 0.02673152670354322,
+            "max": 0.03136564338688202
+          },
+          "signed_mean_IPM": {
+            "mean": 1.3581997770726763e-15,
+            "min": -1.0055902195634237e-14,
+            "max": 1.4626766830013436e-14
+          },
+          "excess_count": {
+            "mean": 64.91828153646662,
+            "min": 49.06448649389826,
+            "max": 83.84785644505875
+          },
+          "missing_count": {
+            "mean": 64.91828153646662,
+            "min": 49.06448649389826,
+            "max": 83.8478564450587
+          },
+          "wrong_threshold": {
+            "mean": 10.6,
+            "min": 9,
+            "max": 12
+          },
+          "near_threshold_gold": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "one_token_verbs": {
+            "mean": 175,
+            "min": 175,
+            "max": 175
+          },
+          "missing_gold_keys": {
+            "mean": 18.7,
+            "min": 15,
+            "max": 23
+          },
+          "total": {
+            "mean": 4655,
+            "min": 4655,
+            "max": 4655
+          },
+          "mass_error": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "sample": {
+            "mean": 2351,
+            "min": 2351,
+            "max": 2351
+          },
+          "unseen_gold_tokens": {
+            "mean": 56.2,
+            "min": 47,
+            "max": 69
+          },
+          "runtime_ms": {
+            "mean": 7.7,
+            "min": 7,
+            "max": 9
+          }
+        },
+        "sample_0.5": {
+          "keys": {
+            "mean": 1461,
+            "min": 1461,
+            "max": 1461
+          },
+          "MAE_IPM": {
+            "mean": 12.786478423953193,
+            "min": 10.00695651079311,
+            "max": 14.759205639195223
+          },
+          "mean_relative_error_gold": {
+            "mean": 0.022357460715182874,
+            "min": 0.020942979314422856,
+            "max": 0.023825900733105317
+          },
+          "signed_mean_IPM": {
+            "mean": -1.0382392526661322e-15,
+            "min": -4.048480104735862e-15,
+            "max": 2.4160284496004335e-15
+          },
+          "excess_count": {
+            "mean": 43.480132184888284,
+            "min": 34.028430458430456,
+            "max": 50.188346693956454
+          },
+          "missing_count": {
+            "mean": 43.48013218488829,
+            "min": 34.02843045843048,
+            "max": 50.188346693956476
+          },
+          "wrong_threshold": {
+            "mean": 6.3,
+            "min": 4,
+            "max": 8
+          },
+          "near_threshold_gold": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "one_token_verbs": {
+            "mean": 175,
+            "min": 175,
+            "max": 175
+          },
+          "missing_gold_keys": {
+            "mean": 11.9,
+            "min": 9,
+            "max": 16
+          },
+          "total": {
+            "mean": 4655,
+            "min": 4655,
+            "max": 4655
+          },
+          "mass_error": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "sample": {
+            "mean": 3058,
+            "min": 3058,
+            "max": 3058
+          },
+          "unseen_gold_tokens": {
+            "mean": 28.7,
+            "min": 20,
+            "max": 37
+          },
+          "runtime_ms": {
+            "mean": 7.8,
+            "min": 7,
+            "max": 9
+          }
+        },
+        "aggregate_interval": {
+          "coverage_gold_keys": 1,
+          "mean_width_IPM": 900.755849729907,
+          "threshold_unresolved": 933,
+          "keys_with_other_POS_mass": 65,
+          "note": "[0, exact aggregate lemma count] only if aggregate is a complete correctly lemmatized partition; same-POS lexical homonyms absent from gold identity"
+        }
+      }
+    },
+    "es": {
+      "N": 4730,
+      "training_model_entries": 21961,
+      "train": 7940,
+      "dev": 4498,
+      "test_sentences": 195,
+      "dev_scores": [
+        {
+          "w": 0.25,
+          "accuracy": 0.684971098265896
+        },
+        {
+          "w": 0.5,
+          "accuracy": 0.6840818141396177
+        },
+        {
+          "w": 1,
+          "accuracy": 0.6834148510449088
+        },
+        {
+          "w": 2,
+          "accuracy": 0.6829702089817696
+        },
+        {
+          "w": 0,
+          "accuracy": 0.6798577145397955
+        }
+      ],
+      "chosen_context_weight": 0.25,
+      "unique_gold": 1774,
+      "ambiguous_forms": 57,
+      "cross_POS_ambiguous_forms": 56,
+      "same_POS_distinct_lemma_forms": 1,
+      "case_variants": true,
+      "diacritic_fold_collisions": 14,
+      "unseen_test_forms": 1477,
+      "methods": {
+        "native": {
+          "keys": 1774,
+          "MAE_IPM": 0,
+          "mean_relative_error_gold": 0,
+          "signed_mean_IPM": 0,
+          "excess_count": 0,
+          "missing_count": 0,
+          "wrong_threshold": 0,
+          "near_threshold_gold": 0,
+          "one_token_verbs": 185,
+          "missing_gold_keys": 0,
+          "total": 4730,
+          "mass_error": 0,
+          "token_error": 0,
+          "note": "oracle relative to UD annotations, not independent linguistic truth"
+        },
+        "isolated": {
+          "keys": 3065,
+          "MAE_IPM": 223.07371296331425,
+          "mean_relative_error_gold": 0.6824577083340359,
+          "signed_mean_IPM": 0,
+          "excess_count": 1617,
+          "missing_count": 1617,
+          "wrong_threshold": 1010,
+          "near_threshold_gold": 0,
+          "one_token_verbs": 185,
+          "missing_gold_keys": 1138,
+          "total": 4730,
+          "mass_error": 0,
+          "token_error": 0.3490486257928118,
+          "token_error_CI_sentence_cluster": [
+            0.33394472633091726,
+            0.36415252525470637
+          ],
+          "ambiguous_token_error": 0.20680272108843537,
+          "runtime_ms": 15
+        },
+        "context": {
+          "keys": 3066,
+          "MAE_IPM": 226.72453382870714,
+          "mean_relative_error_gold": 0.6841855694185397,
+          "signed_mean_IPM": 0,
+          "excess_count": 1644,
+          "missing_count": 1644,
+          "wrong_threshold": 1009,
+          "near_threshold_gold": 0,
+          "one_token_verbs": 185,
+          "missing_gold_keys": 1134,
+          "total": 4730,
+          "mass_error": 0,
+          "token_error": 0.3585623678646934,
+          "token_error_CI_sentence_cluster": [
+            0.3435650760944793,
+            0.37355965963490756
+          ],
+          "ambiguous_token_error": 0.2707482993197279,
+          "runtime_ms": 14
+        },
+        "sample_0.1": {
+          "keys": {
+            "mean": 1774,
+            "min": 1774,
+            "max": 1774
+          },
+          "MAE_IPM": {
+            "mean": 21.469380361386342,
+            "min": 16.04890307336494,
+            "max": 27.98473997446232
+          },
+          "mean_relative_error_gold": {
+            "mean": 0.03493873942298581,
+            "min": 0.031821156536108564,
+            "max": 0.038980353509427544
+          },
+          "signed_mean_IPM": {
+            "mean": -4.445644704386982e-16,
+            "min": -6.880164423456045e-15,
+            "max": 6.77431574001826e-15
+          },
+          "excess_count": {
+            "mean": 90.07500000000002,
+            "min": 67.33333333333333,
+            "max": 117.41025641025645
+          },
+          "missing_count": {
+            "mean": 90.07500000000002,
+            "min": 67.33333333333333,
+            "max": 117.4102564102564
+          },
+          "wrong_threshold": {
+            "mean": 8.7,
+            "min": 6,
+            "max": 11
+          },
+          "near_threshold_gold": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "one_token_verbs": {
+            "mean": 185,
+            "min": 185,
+            "max": 185
+          },
+          "missing_gold_keys": {
+            "mean": 27.2,
+            "min": 24,
+            "max": 30
+          },
+          "total": {
+            "mean": 4730,
+            "min": 4730,
+            "max": 4730
+          },
+          "mass_error": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "sample": {
+            "mean": 2277,
+            "min": 2277,
+            "max": 2277
+          },
+          "unseen_gold_tokens": {
+            "mean": 96.6,
+            "min": 87,
+            "max": 119
+          },
+          "runtime_ms": {
+            "mean": 8.5,
+            "min": 6,
+            "max": 11
+          }
+        },
+        "sample_0.25": {
+          "keys": {
+            "mean": 1774,
+            "min": 1774,
+            "max": 1774
+          },
+          "MAE_IPM": {
+            "mean": 17.409364635029693,
+            "min": 14.383715879481597,
+            "max": 23.40952135792334
+          },
+          "mean_relative_error_gold": {
+            "mean": 0.03318938339962711,
+            "min": 0.03064464265422036,
+            "max": 0.034917705438675645
+          },
+          "signed_mean_IPM": {
+            "mean": 1.899983867708246e-15,
+            "min": -3.5459308951658078e-15,
+            "max": 6.721391398299367e-15
+          },
+          "excess_count": {
+            "mean": 73.04116341991343,
+            "min": 60.34702380952385,
+            "max": 98.21488095238095
+          },
+          "missing_count": {
+            "mean": 73.04116341991342,
+            "min": 60.3470238095238,
+            "max": 98.21488095238098
+          },
+          "wrong_threshold": {
+            "mean": 8.3,
+            "min": 6,
+            "max": 10
+          },
+          "near_threshold_gold": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "one_token_verbs": {
+            "mean": 185,
+            "min": 185,
+            "max": 185
+          },
+          "missing_gold_keys": {
+            "mean": 23.9,
+            "min": 22,
+            "max": 26
+          },
+          "total": {
+            "mean": 4730,
+            "min": 4730,
+            "max": 4730
+          },
+          "mass_error": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "sample": {
+            "mean": 2609,
+            "min": 2609,
+            "max": 2609
+          },
+          "unseen_gold_tokens": {
+            "mean": 62.7,
+            "min": 55,
+            "max": 78
+          },
+          "runtime_ms": {
+            "mean": 8.7,
+            "min": 7,
+            "max": 10
+          }
+        },
+        "sample_0.5": {
+          "keys": {
+            "mean": 1774,
+            "min": 1774,
+            "max": 1774
+          },
+          "MAE_IPM": {
+            "mean": 11.567387967271104,
+            "min": 10.517935477563372,
+            "max": 12.5677164890389
+          },
+          "mean_relative_error_gold": {
+            "mean": 0.025861632793343397,
+            "min": 0.023937185209948312,
+            "max": 0.02707156908797625
+          },
+          "signed_mean_IPM": {
+            "mean": 1.2860615037690914e-15,
+            "min": -2.1169736687557062e-16,
+            "max": 2.3286710356312767e-15
+          },
+          "excess_count": {
+            "mean": 48.531091890565584,
+            "min": 44.128103475471896,
+            "max": 52.72798020692758
+          },
+          "missing_count": {
+            "mean": 48.53109189056558,
+            "min": 44.12810347547188,
+            "max": 52.72798020692757
+          },
+          "wrong_threshold": {
+            "mean": 6.3,
+            "min": 5,
+            "max": 9
+          },
+          "near_threshold_gold": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "one_token_verbs": {
+            "mean": 185,
+            "min": 185,
+            "max": 185
+          },
+          "missing_gold_keys": {
+            "mean": 18.3,
+            "min": 16,
+            "max": 21
+          },
+          "total": {
+            "mean": 4730,
+            "min": 4730,
+            "max": 4730
+          },
+          "mass_error": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "sample": {
+            "mean": 3251,
+            "min": 3251,
+            "max": 3251
+          },
+          "unseen_gold_tokens": {
+            "mean": 35,
+            "min": 31,
+            "max": 44
+          },
+          "runtime_ms": {
+            "mean": 11,
+            "min": 8,
+            "max": 13
+          }
+        },
+        "aggregate_interval": {
+          "coverage_gold_keys": 1,
+          "mean_width_IPM": 684.8988561581439,
+          "threshold_unresolved": 941,
+          "keys_with_other_POS_mass": 153,
+          "note": "[0, exact aggregate lemma count] only if aggregate is a complete correctly lemmatized partition; same-POS lexical homonyms absent from gold identity"
+        }
+      }
+    },
+    "it": {
+      "N": 4601,
+      "training_model_entries": 21515,
+      "train": 7174,
+      "dev": 4285,
+      "test_sentences": 177,
+      "dev_scores": [
+        {
+          "w": 1,
+          "accuracy": 0.6849474912485414
+        },
+        {
+          "w": 2,
+          "accuracy": 0.6842473745624271
+        },
+        {
+          "w": 0.5,
+          "accuracy": 0.6840140023337223
+        },
+        {
+          "w": 0.25,
+          "accuracy": 0.6830805134189032
+        },
+        {
+          "w": 0,
+          "accuracy": 0.6805134189031505
+        }
+      ],
+      "chosen_context_weight": 1,
+      "unique_gold": 1113,
+      "ambiguous_forms": 62,
+      "cross_POS_ambiguous_forms": 58,
+      "same_POS_distinct_lemma_forms": 5,
+      "case_variants": true,
+      "diacritic_fold_collisions": 4,
+      "unseen_test_forms": 932,
+      "methods": {
+        "native": {
+          "keys": 1113,
+          "MAE_IPM": 0,
+          "mean_relative_error_gold": 0,
+          "signed_mean_IPM": 0,
+          "excess_count": 0,
+          "missing_count": 0,
+          "wrong_threshold": 0,
+          "near_threshold_gold": 0,
+          "one_token_verbs": 124,
+          "missing_gold_keys": 0,
+          "total": 4601,
+          "mass_error": 0,
+          "token_error": 0,
+          "note": "oracle relative to UD annotations, not independent linguistic truth"
+        },
+        "isolated": {
+          "keys": 1877,
+          "MAE_IPM": 342.97980437182304,
+          "mean_relative_error_gold": 0.6326027503885213,
+          "signed_mean_IPM": 0,
+          "excess_count": 1481,
+          "missing_count": 1481,
+          "wrong_threshold": 730,
+          "near_threshold_gold": 0,
+          "one_token_verbs": 124,
+          "missing_gold_keys": 628,
+          "total": 4601,
+          "mass_error": 0,
+          "token_error": 0.330580308628559,
+          "token_error_CI_sentence_cluster": [
+            0.3169580466243147,
+            0.34420257063280335
+          ],
+          "ambiguous_token_error": 0.18278427205100956,
+          "runtime_ms": 12
+        },
+        "context": {
+          "keys": 1880,
+          "MAE_IPM": 340.81397661008015,
+          "mean_relative_error_gold": 0.6283584047712861,
+          "signed_mean_IPM": 0,
+          "excess_count": 1474,
+          "missing_count": 1474,
+          "wrong_threshold": 726,
+          "near_threshold_gold": 0,
+          "one_token_verbs": 124,
+          "missing_gold_keys": 621,
+          "total": 4601,
+          "mass_error": 0,
+          "token_error": 0.3275374918495979,
+          "token_error_CI_sentence_cluster": [
+            0.31369489222805075,
+            0.34138009147114506
+          ],
+          "ambiguous_token_error": 0.17534537725823593,
+          "runtime_ms": 14
+        },
+        "sample_0.1": {
+          "keys": {
+            "mean": 1113,
+            "min": 1113,
+            "max": 1113
+          },
+          "MAE_IPM": {
+            "mean": 45.531501344166,
+            "min": 39.13922603812473,
+            "max": 50.660609041507136
+          },
+          "mean_relative_error_gold": {
+            "mean": 0.08606074913138266,
+            "min": 0.07687678772034841,
+            "max": 0.09149474168562376
+          },
+          "signed_mean_IPM": {
+            "mean": -1.873167330271253e-15,
+            "min": -7.978305295599781e-15,
+            "max": 2.0812970336347254e-15
+          },
+          "excess_count": {
+            "mean": 116.58142857142855,
+            "min": 100.21428571428572,
+            "max": 129.71428571428572
+          },
+          "missing_count": {
+            "mean": 116.58142857142859,
+            "min": 100.21428571428572,
+            "max": 129.71428571428572
+          },
+          "wrong_threshold": {
+            "mean": 12.4,
+            "min": 8,
+            "max": 15
+          },
+          "near_threshold_gold": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "one_token_verbs": {
+            "mean": 124,
+            "min": 124,
+            "max": 124
+          },
+          "missing_gold_keys": {
+            "mean": 43.6,
+            "min": 40,
+            "max": 47
+          },
+          "total": {
+            "mean": 4601,
+            "min": 4601,
+            "max": 4601
+          },
+          "mass_error": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "sample": {
+            "mean": 1553,
+            "min": 1553,
+            "max": 1553
+          },
+          "unseen_gold_tokens": {
+            "mean": 108.6,
+            "min": 101,
+            "max": 122
+          },
+          "runtime_ms": {
+            "mean": 6.7,
+            "min": 5,
+            "max": 8
+          }
+        },
+        "sample_0.25": {
+          "keys": {
+            "mean": 1113,
+            "min": 1113,
+            "max": 1113
+          },
+          "MAE_IPM": {
+            "mean": 32.91656583019919,
+            "min": 28.382792492606967,
+            "max": 41.29750435444248
+          },
+          "mean_relative_error_gold": {
+            "mean": 0.07318291203669722,
+            "min": 0.06723163093087604,
+            "max": 0.0794061449989717
+          },
+          "signed_mean_IPM": {
+            "mean": -3.867743654171199e-15,
+            "min": -1.1100250846051868e-14,
+            "max": 3.989152647799891e-15
+          },
+          "excess_count": {
+            "mean": 84.2814349376114,
+            "min": 72.6729055258467,
+            "max": 105.74046345811051
+          },
+          "missing_count": {
+            "mean": 84.28143493761141,
+            "min": 72.6729055258467,
+            "max": 105.74046345811057
+          },
+          "wrong_threshold": {
+            "mean": 10.4,
+            "min": 6,
+            "max": 13
+          },
+          "near_threshold_gold": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "one_token_verbs": {
+            "mean": 124,
+            "min": 124,
+            "max": 124
+          },
+          "missing_gold_keys": {
+            "mean": 36.2,
+            "min": 32,
+            "max": 40
+          },
+          "total": {
+            "mean": 4601,
+            "min": 4601,
+            "max": 4601.000000000001
+          },
+          "mass_error": {
+            "mean": 9.094947017729283e-14,
+            "min": 0,
+            "max": 9.094947017729282e-13
+          },
+          "sample": {
+            "mean": 1988,
+            "min": 1988,
+            "max": 1988
+          },
+          "unseen_gold_tokens": {
+            "mean": 69.1,
+            "min": 63,
+            "max": 73
+          },
+          "runtime_ms": {
+            "mean": 6.3,
+            "min": 5,
+            "max": 9
+          }
+        },
+        "sample_0.5": {
+          "keys": {
+            "mean": 1113,
+            "min": 1113,
+            "max": 1113
+          },
+          "MAE_IPM": {
+            "mean": 22.18314972310207,
+            "min": 19.021623840920707,
+            "max": 26.98776960319775
+          },
+          "mean_relative_error_gold": {
+            "mean": 0.05441191371562295,
+            "min": 0.05208605951693321,
+            "max": 0.05866819507295691
+          },
+          "signed_mean_IPM": {
+            "mean": -2.775062711512967e-16,
+            "min": -1.3875313557564835e-15,
+            "max": 2.0812970336347254e-15
+          },
+          "excess_count": {
+            "mean": 56.798989898989895,
+            "min": 48.7040404040404,
+            "max": 69.1010101010101
+          },
+          "missing_count": {
+            "mean": 56.798989898989895,
+            "min": 48.704040404040406,
+            "max": 69.1010101010101
+          },
+          "wrong_threshold": {
+            "mean": 7.5,
+            "min": 4,
+            "max": 11
+          },
+          "near_threshold_gold": {
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "one_token_verbs": {
+            "mean": 124,
+            "min": 124,
+            "max": 124
+          },
+          "missing_gold_keys": {
+            "mean": 24.8,
+            "min": 21,
+            "max": 27
+          },
+          "total": {
+            "mean": 4601,
+            "min": 4601,
+            "max": 4601.000000000001
+          },
+          "mass_error": {
+            "mean": 1.8189894035458566e-13,
+            "min": 0,
+            "max": 9.094947017729282e-13
+          },
+          "sample": {
+            "mean": 2811,
+            "min": 2811,
+            "max": 2811
+          },
+          "unseen_gold_tokens": {
+            "mean": 41.3,
+            "min": 36,
+            "max": 48
+          },
+          "runtime_ms": {
+            "mean": 6.2,
+            "min": 5,
+            "max": 7
+          }
+        },
+        "aggregate_interval": {
+          "coverage_gold_keys": 1,
+          "mean_width_IPM": 1086.5250005223509,
+          "threshold_unresolved": 590,
+          "keys_with_other_POS_mass": 94,
+          "note": "[0, exact aggregate lemma count] only if aggregate is a complete correctly lemmatized partition; same-POS lexical homonyms absent from gold identity"
+        }
+      }
+    }
+  },
+  "limits": [
+    "No lexical homonym IDs for same lemma+POS in UD; no near 0.5 or 3 IPM observations expected at this corpus size; no independent annotation audit; treebank prefixes not probability samples of genres; timing is execution-only, excludes manual annotation, parsing and fetch; model entries is memory proxy, actual peak RSS only in local replay."
+  ]
+}
