@@ -2,6 +2,7 @@ import { scopeKey } from '../semantic-stage-4.6/engine.mjs';
 import { stable } from '../lexical-identity-stage-4.2/identity.mjs';
 import { makeRowLookup, loadSource, nfc, sha256 } from './sources.mjs';
 import { scoreSources, validIpm } from './scoring.mjs';
+import { normalizeSourceObservation } from './reconstruction.mjs';
 
 const keyFor = (sourceId, lexemeId) => JSON.stringify([sourceId, lexemeId]);
 const acceptedRelation = new Set(['canonical', 'reviewed_spelling_variant']);
@@ -64,7 +65,9 @@ function observe(source, loaded, query, attestations, find) {
     ipm: [0, source.cutoffIpm], matches, evidence };
 }
 
-export async function prepareFrequency({ lock, queries, attestations = [], directory, matchMode = 'scan', lookupStats = {}, sourceLoader = loadSource }) {
+export async function prepareFrequency({ lock, queries, attestations = [], directory, matchMode = 'scan', lookupStats = {}, sourceLoader = loadSource, reconstructionLoader = null }) {
+  if (reconstructionLoader !== null && typeof reconstructionLoader !== 'function') throw Error('Invalid reconstruction loader');
+  if (reconstructionLoader && attestations.length) throw Error('Legacy attestations must be explicitly migrated; reconstruction mode does not silently reinterpret them');
   const indexed = indexAttestations(attestations, lock);
   const receipts = [];
   const profiles = new Map();
@@ -72,6 +75,15 @@ export async function prepareFrequency({ lock, queries, attestations = [], direc
   if (observations.size !== queries.length) throw new Error('Duplicate membership scope');
   for (const source of lock.sources) {
     const local = queries.filter(query => query.language === source.language);
+    if (reconstructionLoader) {
+      const loaded = await reconstructionLoader(source, local, lookupStats);
+      if (!loaded || loaded.receipt?.sourceId !== source.id || typeof loaded.lookup !== 'function') throw Error('Invalid reconstruction source receipt');
+      receipts.push(loaded.receipt);
+      for (const query of local) {
+        observations.get(scopeKey(query)).push(normalizeSourceObservation(source, loaded.lookup(query)));
+      }
+      continue;
+    }
     const reviews = query => indexed.get(keyFor(source.id, query.lexemeId)) ?? [];
     const forms = local.flatMap(query => [query.lemma, ...reviews(query).map(row => row.spelling)]);
     const loaded = await sourceLoader(source, forms, directory);
@@ -84,10 +96,10 @@ export async function prepareFrequency({ lock, queries, attestations = [], direc
   for (const query of queries) {
     const scope = scopeKey(query);
     const rows = observations.get(scope);
-    const evidence = rows.flatMap(row => row.evidence.filter(item => item.ipm[0] > 0));
+    const evidence = reconstructionLoader ? rows.filter(row => row.positiveProven).map(row => ({sourceId:row.sourceId, ipm:row.ipm, reconstructionStatus:row.reconstructionStatus, evidence:row.evidence, completenessProof:row.completenessProof ?? null})) : rows.flatMap(row => row.evidence.filter(item => item.ipm[0] > 0));
     const status = evidence.length ? 'confirmed' : rows.length && rows.every(row => row.ipm[1] === 0) ?
       'unconfirmed' : 'unknown';
-    const receipt = { verifier: 'stage4.7', scope, status, evidence, observations: rows,
+    const receipt = { verifier: 'stage4.7', ...(reconstructionLoader ? { reconstruction: 'lemma-reconstruction/1', scoreIntervalKind: 'logical' } : {}), scope, status, evidence, observations: rows,
       frequencyScope: 'lexeme', ...scoreSources(lock.sources.filter(row => row.language === query.language), rows) };
     profiles.set(scope, { ...receipt, receiptSHA256: sha256(stable(receipt)) });
   }
