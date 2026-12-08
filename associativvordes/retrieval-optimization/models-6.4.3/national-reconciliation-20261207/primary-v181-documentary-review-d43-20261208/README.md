@@ -1,0 +1,3 @@
+# V181 documentary review, D43
+
+Three English documentary scopes: technical depender, historical substantive dependable, and the legal action noun detainer distinct from the agent noun. A second bulk join checked the original V181 historical corpus and EN/DE parent expansions against the 172 then-open exact scopes: seven historical headword hits with no matching source coordinates, so an article for a homograph was never accepted by name alone. Two D11 replays on the pinned original census and D1/D2 inputs produce identical receipts. Working documentary review only: 382 of 551, 169 unresolved (123 EN, 46 DE). No accepted membership, frequency, representative or canonical index is changed.
