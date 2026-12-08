@@ -1,0 +1,30 @@
+name: Stage 04 verified original byte transfer
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - '.github/workflows/lemma-reconstruction-04-originals.yml'
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [en, de, es, fr, it, ru]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /associativvordes/frequency-stage-4.7/
+          sparse-checkout-cone-mode: false
+      - run: python3 associativvordes/frequency-stage-4.7/lemma-reconstruction-04-20261208/transfer-originals.py --lang ${{ matrix.lang }} --out "$RUNNER_TEMP/originals"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage04-originals-${{ matrix.lang }}
+          path: ${{ runner.temp }}/originals
+          compression-level: 6
+          retention-days: 7
