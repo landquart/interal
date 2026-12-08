@@ -1,0 +1,7 @@
+# Stage 6.4.3: V181 documentary review D66
+
+The nominal English *subsonic* scope for a civil aircraft is documented in separate original civil-aviation texts. Its working formative is the existing sonic model. Six residual scope records have precise held readings, including companionate marriage, modern modificate in two families, commercial aftermarket, expositional and effective. No canonical index, memberships, frequencies, rankings, or production changed.
+
+V181: 466 of 551 archival scopes have documentary dispositions, 72 EN and 13 DE remain. The complete 85-scope residual was grouped by exact source and family into 65 research batches. Eight residual scopes have a matching conditional anchor to check first; 71 require documentary research or anchor reconciliation; six precise holds from this pass are separate. A conditional anchor is not an admission or a ranking proof. Grouping by an anchor or word is a research convenience, not a model assignment or an instruction to merge senses.
+
+Two independent validation runs, SQLite evidence projections and triage runs matched. To reproduce triage, copy the earlier `extend_review_with_etymon.py` validator as `validator.py` beside `triage_residual_documentary.py`, then pass V181 original queue, D1, D2, cumulative D3–D66, this pass's exact held ledger, and an empty destination directory. A receipt records source checksums and output checksum.
