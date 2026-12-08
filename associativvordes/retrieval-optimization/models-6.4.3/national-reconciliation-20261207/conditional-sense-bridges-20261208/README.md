@@ -1,0 +1,6 @@
+# Stage 6.4.3: conditional English exact sense bridges
+Nine primary source readings have a verified parent sense and first-formative history: overcorrect (steering), prerecession (economic), preresolve (determine beforehand), redissolve (physical solution), hyperextend (the limb-straightening verb), superextensive (ordinary magnitude and thermodynamic inequality), and resolutionist (decision maker and problem solver). The small evidence receipts distinguish what a linked authority actually shows from the historical conclusion drawn using the pinned source.
+
+Both source meanings had to support the same destination before either shared rank comparison could move. Four exact typed rows were rerouted in both mirrors; their quantitative bounds were conserved. No rank leader, frequency observation, approved membership, model binding or production setting was edited. This is the experimental conditional projection only, not primary V181.
+
+Run `reconcile.py --base BASE --queue QUEUE --v163-script integrate163.py --output OUTPUT --remainder REMAINDER`. The original V163 ranking function and both inputs are pinned by SHA. The two independent output builds and the separate byte-exact page replay are verified by the accompanying receipts; `--audit OUTPUT` checks the prior tables and exact rank changes.
