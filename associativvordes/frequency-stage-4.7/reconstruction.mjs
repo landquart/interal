@@ -9,9 +9,7 @@ const hash=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
 export const nfc=s=>{ok(str(s),'empty identity');return s.normalize('NFC')};
 export const lexemeKey=x=>JSON.stringify([nfc(x.language),nfc(x.lemma),nfc(x.pos),nfc(x.lexemeId)]);
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
-const add=(a,b)=>a===null||b===null?null:a+b;
 const scale=(v,N)=>v===null?null:v*1e6/N;
-const close=(a,b)=>Math.abs(a-b)<=1e-8;
 export function thresholdDecision([lo,hi],t){ok(num(t)&&t>0,'threshold');return lo>=t?'pass':hi!==null&&hi<t?'fail':'undetermined'}
 export function logChoose(N,k){if(k<0||k>N)return -Infinity;k=Math.min(k,N-k);let s=0;for(let j=1;j<=k;j++)s+=Math.log(N-k+j)-Math.log(j);return s}
 function hyperTail(N,K,m,x,right){let l=Math.max(0,m-(N-K)),h=Math.min(m,K);let a=right?Math.max(l,x):l,b=right?h:Math.min(h,x);if(a>b)return 0;let lp=logChoose(K,a)+logChoose(N-K,m-a)-logChoose(N,m),max=lp,sum=1;for(let j=a;j<b;j++){lp+=Math.log(K-j)+Math.log(m-j)-Math.log(j+1)-Math.log(N-K-m+j+1);if(lp>max){sum=sum*Math.exp(max-lp)+1;max=lp}else sum+=Math.exp(lp-max)}return Math.min(1,Math.exp(max)*sum)}
@@ -24,16 +22,16 @@ export function buildReconstruction(source,pkg,stats={}){
   if(!pkg)return {receipt:{sourceId:source.id,availability:'unavailable',reason:'original_evidence_package_missing',methodVersion:METHOD_VERSION},lookup:()=>unknown('original_evidence_package_missing')};
   ok(pkg.schema===METHOD_VERSION&&pkg.sourceId===source.id&&pkg.sourceSHA256===source.sha256&&pkg.language===source.language,'stale/mismatched package');
   ok(hash(pkg.originalSHA256)&&str(pkg.originalVersion)&&str(pkg.originalURL),'original provenance');
-  proof(pkg.denominatorProof);proof(pkg.tokenizationProof);
+  proof(pkg.denominatorProof);proof(pkg.tokenizationProof); // denominatorProof may document published normalization when denominator is unknown
   const N=pkg.denominator;
-  ok(int(N)&&N>0,'invalid original denominator');
+  ok((int(N)&&N>0)||(N===null&&pkg.partitionUnit==='ipm'),'invalid original denominator');
   const ids=new Map(),idByStable=new Map();
   for(let x of pkg.identities??[]){let k=checkIdentity(x,source.language);ok(!ids.has(k)&&!idByStable.has(x.lexemeId),'duplicate identity');ids.set(k,x);idByStable.set(x.lexemeId,k)}
   const complete=new Map();
   for(let item of pkg.completeLexemes??[]){ok(idByStable.has(item.lexemeId)&&!complete.has(item.lexemeId),'bad completeness claim');complete.set(item.lexemeId,proof(item.proof))}
   const cutoff=new Map();
-  for(let item of pkg.censoredLexemes??[]){ok(idByStable.has(item.lexemeId)&&!cutoff.has(item.lexemeId)&&!complete.has(item.lexemeId)&&num(item.upperCount)&&item.upperCount<=N,'bad censorship claim');cutoff.set(item.lexemeId,{upperCount:item.upperCount,proof:proof(item.proof)})}
-  const index=new Map(),mass=new Set(),origRows=new Set();let total=0,unknownMass=0,alphaUsed=0,normalizedMass=0,roundedMass=0;let rows=0;
+  for(let item of pkg.censoredLexemes??[]){ok(idByStable.has(item.lexemeId)&&!cutoff.has(item.lexemeId)&&!complete.has(item.lexemeId)&&int(N)&&num(item.upperCount)&&item.upperCount<=N,'bad censorship claim');cutoff.set(item.lexemeId,{upperCount:item.upperCount,proof:proof(item.proof)})}
+  const index=new Map(),mass=new Set(),origRows=new Set(),globalSampleOccurrences=new Set();let total=0,unknownMass=0,alphaUsed=0,normalizedMass=0,roundedMass=0;let rows=0;
   const put=(id,v)=>{if(!index.has(id))index.set(id,[]);index.get(id).push(v)};
   for(let row of normalizedRows(pkg.rows??[])){
     ok(!mass.has(row.massId),'duplicate mass');mass.add(row.massId);rows++;proof(row.proof);
@@ -66,7 +64,7 @@ export function buildReconstruction(source,pkg,stats={}){
       // Sampling is on the unallocated remainder only, not the entire pool.
       ok(sample.population===row.count-allocated&&sample.originalSHA256===pkg.originalSHA256&&sample.design==='srs_without_replacement','invalid sampling frame');proof(sample.proof);
       ok(Array.isArray(sample.observations),'invalid observations');let seen=new Set();
-      for(let ob of sample.observations){ok(str(ob.occurrenceId)&&!seen.has(ob.occurrenceId),'duplicate sampled occurrence');seen.add(ob.occurrenceId);ok(ob.lexemeId===null||candidates.includes(ob.lexemeId),'unknown sampled identity');proof(ob.proof);samples.set(ob.lexemeId,(samples.get(ob.lexemeId)??0)+1)}
+      for(let ob of sample.observations){ok(str(ob.occurrenceId)&&!seen.has(ob.occurrenceId),'duplicate sampled occurrence');seen.add(ob.occurrenceId);ok(!globalSampleOccurrences.has(ob.occurrenceId),'sample occurrence assigned across multiple pools');globalSampleOccurrences.add(ob.occurrenceId);ok(ob.lexemeId===null||candidates.includes(ob.lexemeId),'unknown sampled identity');proof(ob.proof);samples.set(ob.lexemeId,(samples.get(ob.lexemeId)??0)+1)}
       m=seen.size;ok(m>0&&m<=sample.population,'sample size');
       ok(sample.alpha>0&&sample.alpha<1,'invalid sample alpha');alphaUsed+=sample.alpha;
     }
@@ -98,15 +96,15 @@ export function buildReconstruction(source,pkg,stats={}){
     const all=complete.has(id),cens=cutoff.get(id);
     if(cens)return record('bounded',[0,scale(cens.upperCount,N)],{reason:'documented_censoring',completeness:'censored',evidence:[cens.proof],denominator:N});
     if(!entries.length&&!all)return unknown('form_inventory_or_coverage_unknown');
-    let lo=0,hi=0,point=0,cl=0,ch=0,hasStat=false,pointValid=true,ciValid=true,alpha=0;
-    for(let e of entries){let f=e.unit==='count'?v=>scale(v,N):v=>v;lo+=f(e.logical[0]);hi+=f(e.logical[1]);if(e.logical[0]===e.logical[1]){point+=f(e.logical[0]);cl+=f(e.logical[0]);ch+=f(e.logical[1])}else if(e.ci){hasStat=true;point+=f(e.point);cl+=f(e.ci.bounds[0]);ch+=f(e.ci.bounds[1]);alpha+=e.ci.alpha}else{pointValid=false;ciValid=false}}
+    let lo=0,hi=0,rawLo=0,rawHi=0,point=0,cl=0,ch=0,hasStat=false,pointValid=true,ciValid=true,alpha=0;
+    for(let e of entries){let f=e.unit==='count'?v=>scale(v,N):v=>v;lo+=f(e.logical[0]);hi+=f(e.logical[1]);if(e.unit==='count'){rawLo+=e.logical[0];rawHi+=e.logical[1]}if(e.logical[0]===e.logical[1]){point+=f(e.logical[0]);cl+=f(e.logical[0]);ch+=f(e.logical[1])}else if(e.ci){hasStat=true;point+=f(e.point);cl+=f(e.ci.bounds[0]);ch+=f(e.ci.bounds[1]);alpha+=e.ci.alpha}else{pointValid=false;ciValid=false}}
     hi=all?Math.min(1e6,hi):null;
-    const logical=[lo,hi];ok(hi===null||lo<=hi+1e-8,'invalid total range');
+    if(pkg.partitionUnit==='count'){lo=scale(rawLo,N);hi=all?scale(Math.min(N,rawHi),N):null}const logical=[lo,hi];ok(hi===null||lo<=hi+1e-8,'invalid total range');
     const exact=all&&entries.every(e=>e.logical[0]===e.logical[1]);
     // Statistical estimates are research candidates; logical interval alone goes to scoreSources.
     const estimate=all&&hasStat&&pointValid&&ciValid?{pointIpm:point,confidenceIntervalIpm:[Math.max(lo,cl),Math.min(hi,ch)],confidenceAtLeast:1-alpha,acceptedForProduction:false}:null;
     const status=exact?'exact':estimate?'estimated':hi!==null||lo>0?'bounded':'unknown';
-    return record(status,logical,{denominator:N,countBounds:pkg.partitionUnit==='count'?[lo*N/1e6,hi===null?null:hi*N/1e6]:null,completeness:all?'verified_target_inventory':'unknown',reason:all?'documented_target_inventory':'missing_target_completeness',estimate,evidence:entries,completenessProof:complete.get(id)??null,positiveProven:lo>0,originalSHA256:pkg.originalSHA256,originalVersion:pkg.originalVersion,originalURL:pkg.originalURL,identityKey:k});
+    return record(status,logical,{denominator:N,countBounds:pkg.partitionUnit==='count'?[rawLo,hi===null?null:Math.min(N,rawHi)]:null,completeness:all?'verified_target_inventory':'unknown',reason:all?'documented_target_inventory':'missing_target_completeness',estimate,evidence:entries,completenessProof:complete.get(id)??null,positiveProven:lo>0,originalSHA256:pkg.originalSHA256,originalVersion:pkg.originalVersion,originalURL:pkg.originalURL,identityKey:k});
   }
   return {receipt:{sourceId:source.id,sourceSHA256:source.sha256,availability:'verified_package',originalSHA256:pkg.originalSHA256,methodVersion:METHOD_VERSION,denominator:N,rows,partitionUnit:pkg.partitionUnit,observedCount:pkg.partitionUnit==='count'?total:null,unallocatedObservedCount:pkg.partitionUnit==='count'?unknownMass:null,unobservedCount:pkg.partitionUnit==='count'?N-total:null,alphaUsed,completeTargets:complete.size,censoredTargets:cutoff.size},lookup}
 }
