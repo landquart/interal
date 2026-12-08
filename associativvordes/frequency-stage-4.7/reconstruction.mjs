@@ -91,7 +91,7 @@ export function buildReconstruction(source,pkg,stats={}){
   stats.rows=(stats.rows??0)+rows;stats.indexedLexemes=(stats.indexedLexemes??0)+index.size;
   function lookup(query){
     stats.queries=(stats.queries??0)+1;
-    const k=checkIdentity(query,source.language),id=query.lexemeId;if(!ids.has(k))return unknown('identity_not_mapped');
+    ok(query&&query.language===source.language&&str(query.lexemeId)&&str(query.lemma),'invalid query identity');const id=query.lexemeId;const mapped=idByStable.get(id);if(!mapped)return unknown('identity_not_mapped');const knownIdentity=ids.get(mapped);const k=checkIdentity({...query,pos:query.pos??knownIdentity.pos},source.language);if(k!==mapped)return unknown('identity_not_mapped');
     const entries=index.get(id)??[];stats.visited=(stats.visited??0)+entries.length;
     const all=complete.has(id),cens=cutoff.get(id);
     if(cens)return record('bounded',[0,scale(cens.upperCount,N)],{reason:'documented_censoring',completeness:'censored',evidence:[cens.proof],denominator:N});
