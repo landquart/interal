@@ -1,0 +1,13 @@
+function missingExperiment(sources,weights){
+let s=20261208;function rnd(){s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}
+let result={};for(let lang of ["en","de","fr","es","it","ru"]){let group=sources.filter(x=>x.language===lang),cats=[...new Set(group.map(x=>x.category))],W=cats.reduce((a,c)=>a+weights[c],0),ww=group.map(x=>weights[x.category]/W/group.filter(y=>y.category===x.category).length);let rows={};
+for(let scenario of ["MCAR_30pct","high_frequency_missing","low_frequency_missing","known_censoring"]){let n=0,allMissing=0;let m=Object.fromEntries(["zero","renormalize","interval"].map(x=>[x,{n:0,wrong:0,unknown:0,sum_error:0,sum_abs:0,covered:0}]));
+for(let i=0;i<2000;i++){let t=i%2===0?3:.5;let anchor=t*2**(4*rnd()-2);let vals=group.map(()=>anchor*2**(4*rnd()-2));let truth=vals.reduce((a,v,j)=>a+v*ww[j],0);let obs=vals.map(v=>scenario==="known_censoring"?v>=t*.5:rnd()<(scenario==="MCAR_30pct"?.7:scenario==="high_frequency_missing"?(v>t?.35:.85):(v<t?.35:.85)));if(obs.every(Boolean))continue;n++;let known=vals.reduce((a,v,j)=>a+(obs[j]?v*ww[j]:0),0),hi=known+ww.reduce((a,w,j)=>a+(obs[j]?0:w*(scenario==="known_censoring"?t*.5:1e6)),0);let val=0,den=0;for(let c of cats){let ids=group.map((x,j)=>[x,j]).filter(([x,j])=>x.category===c&&obs[j]).map(x=>x[1]);if(ids.length){den+=weights[c];val+=weights[c]*ids.reduce((a,j)=>a+vals[j],0)/ids.length}}if(!den)allMissing++;
+for(let [name,v] of [["zero",known],["renormalize",den?val/den:null]]){let o=m[name];if(v===null){o.unknown++;continue;}o.n++;o.wrong+=+((v>=t)!==(truth>=t));o.sum_error+=v-truth;o.sum_abs+=Math.abs(v-truth)}
+let o=m.interval;o.n++;o.covered+=+(known<=truth+1e-10&&hi>=truth-1e-10);let decision=known>=t?true:hi<t?false:null;if(decision===null)o.unknown++;else o.wrong+=+(decision!==(truth>=t));}
+rows[scenario]={cases_with_missing:n,all_missing:allMissing,zero:{wrong_rate:m.zero.wrong/m.zero.n,bias:m.zero.sum_error/m.zero.n,MAE:m.zero.sum_abs/m.zero.n},renormalize:{wrong_rate:m.renormalize.n?m.renormalize.wrong/m.renormalize.n:null,bias:m.renormalize.n?m.renormalize.sum_error/m.renormalize.n:null,MAE:m.renormalize.n?m.renormalize.sum_abs/m.renormalize.n:null,unknown:m.renormalize.unknown},interval:{coverage:m.interval.covered/n,wrong:m.interval.wrong,unresolved:m.interval.unknown/n}}}
+result[lang]={source_weights:group.map((x,i)=>({id:x.id,weight:ww[i]})),rows};}
+return result}
+import {readFileSync} from "node:fs";
+const lock=JSON.parse(readFileSync(process.argv[2],"utf8"));
+console.log(JSON.stringify(missingExperiment(lock.sources,{"subtitles":0.3,"normative":0.3,"web":0.3,"mixed":0.1}),null,2));
