@@ -1,0 +1,3 @@
+# V181 documentary review, D16
+
+Four German grammatical scopes are independently attested and anchored to the earlier Perfekt formative, without equating the tense, the corresponding verbal forms, or the doubled construction. Superperfekt remains open because examined academic use can refer to a particular interpretation rather than the entire doubled perfect. The working audit reaches 203 of 551, with 348 remaining (249 English, 99 German). No accepted membership, frequency, ranking, or canonical index is changed. The D11 validator independently reproduced the cumulative D3–D16 receipt twice on the pinned original queue and the D1 and D2 inputs.
