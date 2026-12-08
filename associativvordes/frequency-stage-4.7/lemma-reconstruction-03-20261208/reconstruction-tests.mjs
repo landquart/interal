@@ -19,6 +19,7 @@ test('proven exhaustive zero',()=>{let x=buildReconstruction(s,mkPkg(s,[a],[]));
 test('partial inventory positive but no finite upper',()=>{let x=buildReconstruction(s,mkPkg(s,[a],[native('r','a',10)],{completeLexemes:[]}));eq(x.lookup(a).ipm,[1,null])});
 test('documented censorship',()=>{let x=buildReconstruction(s,mkPkg(s,[a],[],{completeLexemes:[],censoredLexemes:[{lexemeId:'a',upperCount:4,proof:P}]}));eq(x.lookup(a).ipm,[0,.4])});
 test('source unavailable',()=>eq(buildReconstruction(s,null).lookup(a).ipm,[0,null]));
+test('semantic query without POS resolves only by authoritative stable identity',()=>{let x=buildReconstruction(s,mkPkg(s,[a],[native('r','a',5)]));let {pos,...q}=a;eq(x.lookup(q).ipm,[.5,.5]);eq(x.lookup({...q,lexemeId:'missing'}).ipm,[0,null]);eq(x.lookup({...q,lemma:'wrong'}).ipm,[0,null])});
 test('wrong lexeme identity',()=>eq(buildReconstruction(s,mkPkg(s,[a],[native('r','a',5)])).lookup({...a,pos:'VERB'}).ipm,[0,null]));
 test('orthographic case not merged',()=>eq(buildReconstruction(s,mkPkg(s,[a],[native('r','a',5)])).lookup({...a,lemma:'Lead'}).ipm,[0,null]));
 test('accent not merged',()=>eq(buildReconstruction(s,mkPkg(s,[a],[native('r','a',5)])).lookup({...a,lemma:'léad'}).ipm,[0,null]));
