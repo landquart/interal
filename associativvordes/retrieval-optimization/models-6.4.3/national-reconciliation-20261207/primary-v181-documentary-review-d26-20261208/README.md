@@ -1,0 +1,3 @@
+# V181 documentary review, D26
+
+Five exact English usage scopes documented and validated. Separately, stable-based horse-related formations are held together for a different model anchor: [Merriam-Webster separates the Latin stabulum noun from the stabilis adjective](https://www.merriam-webster.com/dictionary/stable). Their shared deeper stare is not a reason to map either homograph to the other. The working audit reaches 269 of 551, with 282 remaining (208 English, 74 German). No accepted membership, frequency, ranking, or canonical index is changed. The D11 validator independently reproduced the cumulative D3–D26 receipt twice on the pinned original queue and the D1 and D2 inputs.
