@@ -1,0 +1,93 @@
+{
+  "admission": false,
+  "census_key": "3f966e232998f17630a4a1df378744ff29a16698f0ac87c43f7d8ab242aa7d7f",
+  "disposition": "remain_open",
+  "family": "et11:family:anim",
+  "frequency_changed": false,
+  "ranking_changed": false,
+  "reference": "disanimation\tnoun",
+  "route_comparison": {
+    "family": "et11:family:anim",
+    "reference": "disanimation\tnoun",
+    "routes": [
+      {
+        "documented_representative": "et11:lexeme:1780",
+        "lower_F": 35.06339013005876,
+        "margin_F": 1.40982415657529,
+        "model": "stage643:model:anim:en:-ation:process",
+        "strict_below": true,
+        "typed_upper_F": 33.65356597348347
+      },
+      {
+        "documented_representative": null,
+        "lower_F": null,
+        "margin_F": null,
+        "model": "stage643:model:anim:en:latin-pivot:animare",
+        "strict_below": false,
+        "typed_upper_F": 33.65356597348347
+      }
+    ],
+    "source_slot": 0,
+    "sources": [
+      "https://johnsonsdictionaryonline.com/views/search.php?term=disanimation"
+    ],
+    "stable_sense_id": "en-disanimation-en-noun-~DveSs3w",
+    "strict_below_all_named": false
+  },
+  "source": [
+    "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+    217544,
+    0,
+    "d2392ab4972c194162d2ab7474d1966f43fa8424f573eeeea3c96c7d9dda8f27",
+    "en-disanimation-en-noun-~DveSs3w"
+  ],
+  "source_gloss": [
+    "loss of animation; loss of vigor, courage, or zeal."
+  ],
+  "source_slot_sha256": "d9f9cca890d3d15b20f840e92f70e89a09cda0be2f1fdb3503d845feb22c3643",
+  "sources": {
+    "alternative_editorial_analysis": {
+      "limit": "The other earlier historical noun privation-of-life and later Italianizing artistic use are not evidence of origin of this exact discouragement reading.",
+      "simple_segmentation": "dis- + animation",
+      "source": "the frozen dictionary entry"
+    },
+    "dictionary_1828": {
+      "sense": "depression of spirits",
+      "separate_early_sense": "privation of life",
+      "source": "Noah Webster, American Dictionary (1828)",
+      "url": "https://1828.mshaffer.com/d/word/disanimation"
+    },
+    "historical_chain": [
+      "English disanimation (discouragement)",
+      "English disanimate (discourage)",
+      "English animate",
+      "Latin animare",
+      "Latin anima"
+    ],
+    "limit": "Documentary formation only. The exact older process model comparison is not used to certify a leader on the verbal route, and the original frequency observation is not shared or changed.",
+    "ned": {
+      "column": 3,
+      "direct_parent": "disanimate v.",
+      "minimal_quote": "n. of action f. DISANIMATE v.: see -ATION.",
+      "page_sha256": "2fe1dc6ed8e1bd642380ac6c7d326ad80f396e09a30e72bbf928cf69e14f27b9",
+      "printed_page": 402,
+      "sense": "discouragement, disheartening",
+      "source": "A New English Dictionary, vol. III D, Clarendon Press 1897",
+      "url": "https://iiif.archive.org/iiif/oed03arch$418/full/1500,/0/default.jpg",
+      "visually_verified": true,
+      "year": 1897
+    },
+    "only_verified_discouragement_route": true,
+    "stubbes": {
+      "leaf": "tcp:12936:46",
+      "limit": "Early exact verb, not a purported 1583 noun attestation.",
+      "minimum_witness": "animate, than disanimate them",
+      "sha256": "f511eb1ba493431ed70b748678273bb7c449e6b955c08f0b23f03c8a11ce46d4",
+      "source": "Phillip Stubbes, Second Part of the Anatomie of Abuses (1583)",
+      "tcp_id": "A13091",
+      "url": "https://github.com/textcreationpartnership/A13091/blob/ead34733a9aa73d1a4844761911e66ea52459306/A13091.xml#L1123-L1135",
+      "verb_scope": "loss of courage"
+    },
+    "type_of_ned_evidence": "explicit_historical_derivation"
+  }
+}
