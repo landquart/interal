@@ -35,15 +35,15 @@ export function buildReconstruction(source,pkg,stats={}){
   const put=(id,v)=>{if(!index.has(id))index.set(id,[]);index.get(id).push(v)};
   for(let row of normalizedRows(pkg.rows??[])){
     ok(!mass.has(row.massId),'duplicate mass');mass.add(row.massId);rows++;proof(row.proof);
-    ok(['native_count','native_ipm','surface_count','aggregate_count'].includes(row.kind),'invalid row type');
+    ok(['native_count','native_ipm','aggregate_ipm','surface_count','aggregate_count'].includes(row.kind),'invalid row type');
     ok(str(row.originalRowId)&&!origRows.has(row.originalRowId),'duplicate original row');origRows.add(row.originalRowId);
-    if(row.kind==='native_ipm'){
-      ok(num(row.ipm)&&row.ipm<=1e6&&num(row.roundingHalfWidth)&&row.roundingHalfWidth<=1e6,'invalid normalized frequency');ok(idByStable.has(row.lexemeId),'unmapped native identity');proof(row.identityProof);
+    if(row.kind==='native_ipm'||row.kind==='aggregate_ipm'){
+      ok(num(row.ipm)&&row.ipm<=1e6&&num(row.roundingHalfWidth)&&row.roundingHalfWidth<=1e6,'invalid normalized frequency');if(row.kind==='native_ipm'){ok(idByStable.has(row.lexemeId),'unmapped native identity');proof(row.identityProof)}else{ok(Array.isArray(row.candidates)&&new Set(row.candidates).size===row.candidates.length&&row.candidates.every(id=>idByStable.has(id)),'invalid candidates');if(row.candidates.length)proof(row.candidateProof)}
       ok(pkg.partitionUnit==='ipm','mixed partition units');
       let lo=Math.max(0,row.ipm-row.roundingHalfWidth),hi=Math.min(1e6,row.ipm+row.roundingHalfWidth);
       normalizedMass+=row.ipm;roundedMass+=row.roundingHalfWidth;
       // Even published zero/rounded numbers retain original precision; no invented count.
-      put(row.lexemeId,{massId:row.massId,logical:[lo,hi],point:null,ci:null,unit:'ipm',proof:row.proof,kind:row.kind,rawIpm:row.ipm,roundingHalfWidth:row.roundingHalfWidth});
+      for(let id of row.kind==='native_ipm'?[row.lexemeId]:row.candidates)put(id,{massId:row.massId,logical:[row.kind==='native_ipm'?lo:0,hi],point:null,ci:null,unit:'ipm',proof:row.proof,kind:row.kind,rawIpm:row.ipm,roundingHalfWidth:row.roundingHalfWidth});
       continue;
     }
     ok(pkg.partitionUnit==='count','mixed partition units');ok(int(row.count)&&row.count<=N,'invalid original count');total+=row.count;
