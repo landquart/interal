@@ -1,0 +1,31 @@
+name: Stage 04 original source and adapted corpus mass audit
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - '.github/workflows/lemma-reconstruction-04.yml'
+      - 'associativvordes/frequency-stage-4.7/lemma-reconstruction-04-20261208/mass-source-audit.py'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout: |
+            /associativvordes/frequency lists/
+            /associativvordes/frequency-stage-4.7/
+          sparse-checkout-cone-mode: false
+          lfs: true
+      - name: Audit full lists and recover originals
+        run: python3 associativvordes/frequency-stage-4.7/lemma-reconstruction-04-20261208/mass-source-audit.py --out "$RUNNER_TEMP/stage04"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage04-source-audit
+          path: ${{ runner.temp }}/stage04
+          retention-days: 7
