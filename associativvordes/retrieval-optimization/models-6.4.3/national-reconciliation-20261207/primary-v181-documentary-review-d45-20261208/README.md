@@ -1,0 +1,5 @@
+# V181 documentary review, D45
+
+Three exact German scopes: equipment passport Datenblatt in independent bilingual product document titles; stand-alone Salatbar, not the counter; and historical placement lozieren, not its lease sense. Documentary review only: 389 of 551, 162 unresolved (121 EN, 41 DE). The D11 replays on the pinned original census and D1/D2 inputs agree.
+
+The read-only bridge audit also checked the accumulated 389 exact source positions against two available earlier experimental SQLite projections. Neither contains the exact membership keys; spelling alone never admits a new member or permits frequency transfer. This finding applies to the two SHA-pinned projections, not a byte-for-byte reconstruction of the later V181 databases or the separate conditional queue. Repeated bridge receipts are identical. In the V180 and V181 owner archive manifests the explicit change counters independently distinguish admission, binding and frequency writes from documentary processing; verified V180 output equals the V181 delta's required base. No registry, frequency, representative or production mutation is claimed.
