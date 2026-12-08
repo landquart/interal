@@ -1,0 +1,6 @@
+# Stage 6.4.3: conditional English later prefix attachment
+Ten exact source readings were assigned to the documented model of the full existing head: supramental, amortal (two senses), impredictable, rededicate, extrasensitive, countertransport (noun), magnetotransport, and the same exact nonmanufacturing adjective evaluated independently against the two existing MANU and FAC family anchors. Later prefixes are not substituted for the first formative already attested in the head.
+
+This is conditional evidence only, not primary V181. No membership, binding, frequency, recorded comparison or representative was modified. Exact source glosses were validated against the previously pinned archive and source slots. Productive explicit derivations stay out of any prior or protected role. The production/industry distinction and the noun/verb distinction of transport are explicitly recorded.
+
+Run `apply.py --base BASE --queue QUEUE --input input.json --out OUTPUT --remainder REMAINDER`. To verify every old table and the new table call the same program with `--audit OUTPUT`. The inputs can be regenerated from the preceding approved English source scan plus the cited original slot excerpts using `prepare.py`.
