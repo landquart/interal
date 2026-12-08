@@ -1,0 +1,3 @@
+# V181 documentary review, D14
+
+Fifteen additional exact source scopes (five English and ten German) are supported by independently attested meanings and preserved first formatives. The three Rektorat meanings are separately documented; they are not three distinct words or frequency observations. The same applies to the two hypersensitivity meanings. The working audit reaches 194 of 551, with 357 remaining (254 English, 103 German). No accepted membership, frequency, ranking, or canonical index is changed. The D11 validator reproduced the receipt twice on the pinned original queue, D1 and D2 inputs and the cumulative D3–D14 proof extensions.
