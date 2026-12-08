@@ -1,0 +1,3 @@
+# V181 documentary review, D42
+
+Three exact technical or historical scopes, distinct from earlier homographic evidence: German Action in legal usage, English resuspend in ordinary particulate context, and adlocation in spatial grammar. A local bulk cross-check of six prior evidence ledgers on D41 covered all 175 then-open scopes; 30 had a matching family/language/headword, but none had an exact source hash, line, and sense slot that also matched. These are lookup leads only, not propagated proof. Two D11 replays on the pinned original census and D1/D2 inputs produce identical receipts. Working documentary review only: 379 of 551, 172 unresolved (126 EN, 46 DE). No accepted membership, frequency, representative or canonical index is changed.
