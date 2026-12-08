@@ -1,0 +1,33 @@
+"""One pass over the exact pinned source, recording the exact original article and sense hashes."""
+import argparse, gzip, hashlib, json
+from collections import defaultdict
+from pathlib import Path
+EDITION='4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99'
+def source_bundle(p,q,parents):
+ wanted=defaultdict(list)
+ with gzip.open(q,'rt')as f:
+  for a in map(json.loads,f):wanted[a['source'][1]].append(a)
+ assert sum(map(len,wanted.values()))==339
+ with p.open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==EDITION
+ out={'parents':defaultdict(list),'children':{}}
+ with gzip.open(p,'rb') as f:
+  for i,s in enumerate(f,1):
+   a=json.loads(s)
+   name=a.get('word')
+   if not(i in wanted or (name in parents and a.get('lang_code')=='en' and a.get('pos')=='noun')):continue
+   h=hashlib.sha256(s.rstrip(b'\r\n')).hexdigest()
+   e={'edition':EDITION,'line':i,'raw_sha256':h,'word':name,'pos':a['pos'],'etymology':a.get('etymology_text'),'templates':a.get('etymology_templates')}
+   if name in parents and a.get('lang_code')=='en' and a.get('pos')=='noun':
+    out['parents'][name].append(e | {'senses':[{k:b.get(k) for k in ('id','glosses','form_of','alt_of')}for b in a['senses']]})
+   for w in wanted.get(i,[]):
+    s=w['source']; j=a['senses'][s[2]]
+    assert s[0]==EDITION and h==s[3] and j.get('id')==s[4] and j['glosses']==w['slot']['glosses'] and name+'\t'+a['pos']==w['reference']
+    out['children'][w['census_key']+':'+str(s[2])]=e | {'slot':s[2],'source_sense_id':s[4],'glosses':j['glosses']}
+ assert len(out['children'])==339
+ return out
+if __name__=='__main__':
+ p=argparse.ArgumentParser()
+ for n in ('archive','queue','plan','output'):p.add_argument('--'+n,type=Path,required=True)
+ a=p.parse_args()
+ targets={s.split('\t',1)[0] for s in a.plan.read_text().splitlines() if s.strip()}
+ a.output.write_text(json.dumps(source_bundle(a.archive,a.queue,targets),ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n')
