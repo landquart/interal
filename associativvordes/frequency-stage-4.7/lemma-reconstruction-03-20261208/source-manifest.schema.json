@@ -1,0 +1,308 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Interal original source manifest 03",
+  "type": "object",
+  "required": [
+    "schema",
+    "originalPath",
+    "package",
+    "recipe",
+    "evidenceFiles"
+  ],
+  "properties": {
+    "schema": {
+      "const": "interal-original-source-manifest/1"
+    },
+    "originalPath": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidenceFiles": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "package": {
+      "type": "object",
+      "required": [
+        "schema",
+        "sourceId",
+        "sourceSHA256",
+        "language",
+        "originalSHA256",
+        "originalVersion",
+        "originalURL",
+        "denominator",
+        "denominatorProof",
+        "tokenizationProof",
+        "partitionUnit",
+        "identities",
+        "completeLexemes"
+      ],
+      "properties": {
+        "schema": {
+          "const": "lemma-reconstruction/1"
+        },
+        "sourceId": {
+          "type": "string"
+        },
+        "sourceSHA256": {
+          "$ref": "#/$defs/hash"
+        },
+        "originalSHA256": {
+          "$ref": "#/$defs/hash"
+        },
+        "language": {
+          "enum": [
+            "en",
+            "de",
+            "fr",
+            "es",
+            "it",
+            "ru"
+          ]
+        },
+        "originalVersion": {
+          "type": "string"
+        },
+        "originalURL": {
+          "type": "string"
+        },
+        "denominator": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "denominatorProof": {
+          "$ref": "#/$defs/proof"
+        },
+        "tokenizationProof": {
+          "$ref": "#/$defs/proof"
+        },
+        "partitionUnit": {
+          "enum": [
+            "count",
+            "ipm"
+          ]
+        },
+        "identities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identity"
+          }
+        },
+        "completeLexemes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "lexemeId",
+              "proof"
+            ],
+            "properties": {
+              "lexemeId": {
+                "type": "string"
+              },
+              "proof": {
+                "$ref": "#/$defs/proof"
+              }
+            }
+          }
+        },
+        "censoredLexemes": {
+          "type": "array"
+        },
+        "partitionComplete": {
+          "type": "boolean"
+        },
+        "partitionProof": {
+          "$ref": "#/$defs/proof"
+        }
+      },
+      "not": {
+        "required": [
+          "rows"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "partitionUnit": {
+                "const": "count"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "denominator": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "partitionComplete": {
+                "const": true
+              }
+            },
+            "required": [
+              "partitionComplete"
+            ]
+          },
+          "then": {
+            "required": [
+              "partitionProof"
+            ]
+          }
+        }
+      ]
+    },
+    "recipe": {
+      "type": "object",
+      "required": [
+        "format",
+        "keyColumns",
+        "formatProof",
+        "mappings"
+      ],
+      "properties": {
+        "format": {
+          "enum": [
+            "table",
+            "conllu"
+          ]
+        },
+        "formatProof": {
+          "$ref": "#/$defs/proof"
+        },
+        "keyColumns": {
+          "type": "array",
+          "minItems": 1
+        },
+        "mappings": {
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "native_count",
+            "native_ipm",
+            "surface_count",
+            "aggregate_count",
+            "aggregate_ipm"
+          ]
+        },
+        "separator": {
+          "type": "string"
+        },
+        "header": {
+          "type": "boolean"
+        },
+        "valueColumn": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "roundingHalfWidth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "excludedUPOS": {
+          "type": "array"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "table"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "kind",
+              "separator",
+              "valueColumn"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "conllu"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "excludedUPOS"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "proof": {
+      "type": "object",
+      "required": [
+        "sha256",
+        "locator",
+        "description"
+      ],
+      "properties": {
+        "sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "required": [
+        "language",
+        "lemma",
+        "pos",
+        "lexemeId"
+      ],
+      "properties": {
+        "language": {
+          "type": "string"
+        },
+        "lemma": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pos": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lexemeId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
