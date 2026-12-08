@@ -4966,5 +4966,103 @@
     "web": 0.3,
     "mixed": 0.1
   },
-  "previous_receipt": "bc037e836112935a9c6b8cd0046200e992cdcf00"
+  "previous_receipt": "bc037e836112935a9c6b8cd0046200e992cdcf00",
+  "synthetic_rare_threshold": {
+    "schema": "interal-rare-threshold-synthetic/1",
+    "scope": "controlled synthetic finite populations, not actual corpus frequencies; complete candidate form inventory assumed; two target lexeme IDs and competing identities including same-POS possible; gold truth exactly known",
+    "N": 10000000,
+    "form_counts": [
+      21,
+      91,
+      401,
+      1601
+    ],
+    "rates": [
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.8,
+      1
+    ],
+    "alpha_spending": "0.05/(j*(j+1)), j begins at 1, divided by number of strata, two-sided exact hypergeometric tails; complete sample deterministic",
+    "exact_coverage_check": {
+      "cases": 726,
+      "min_coverage": 0.9523809523809496
+    },
+    "results": {
+      "VERB": {
+        "cases": 300,
+        "wrong": 0,
+        "unresolved_final": 0,
+        "all_look_noncoverage": 0,
+        "early_stop": 112,
+        "sampled_occurrences": 582716,
+        "total_candidate_occurrences": 634200,
+        "looks": [
+          {
+            "stops": 0,
+            "wrong": 0
+          },
+          {
+            "stops": 0,
+            "wrong": 0
+          },
+          {
+            "stops": 0,
+            "wrong": 0
+          },
+          {
+            "stops": 5,
+            "wrong": 0
+          },
+          {
+            "stops": 107,
+            "wrong": 0
+          },
+          {
+            "stops": 188,
+            "wrong": 0
+          }
+        ],
+        "sample_fraction": 0.9188205613371176
+      },
+      "NOUN": {
+        "cases": 300,
+        "wrong": 0,
+        "unresolved_final": 0,
+        "all_look_noncoverage": 0,
+        "early_stop": 3,
+        "sampled_occurrences": 632934,
+        "total_candidate_occurrences": 634200,
+        "looks": [
+          {
+            "stops": 0,
+            "wrong": 0
+          },
+          {
+            "stops": 0,
+            "wrong": 0
+          },
+          {
+            "stops": 0,
+            "wrong": 0
+          },
+          {
+            "stops": 0,
+            "wrong": 0
+          },
+          {
+            "stops": 3,
+            "wrong": 0
+          },
+          {
+            "stops": 297,
+            "wrong": 0
+          }
+        ],
+        "sample_fraction": 0.998003784295175
+      }
+    }
+  }
 }
