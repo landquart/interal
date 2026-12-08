@@ -1,0 +1,3 @@
+# V181 documentary review, D32
+
+Seven independently attested exact English scopes were validated. The general and technical degradable readings remain distinct. The donor evidence for expositive and accounting and diplomatic attestations of derecognition establish formation only, not membership or frequency. The working audit reaches 322 of 551, with 229 remaining (163 English, 66 German). No accepted membership, frequency, ranking, or canonical index is changed. The D11 validator independently reproduced the cumulative D3–D32 receipt twice on the pinned original queue and the D1 and D2 inputs.
