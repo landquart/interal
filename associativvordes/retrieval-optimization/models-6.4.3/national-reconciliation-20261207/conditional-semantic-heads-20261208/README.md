@@ -1,0 +1,11 @@
+# Stage 6.4.3: exact English later modifiers and comparison reconciliation
+
+This package is limited to the separate conditional development projection. It does not update the main V181 snapshot or its 551 pending records, change membership or source frequency, modify production, or certify any representative.
+
+On the exact conditional input the queue fell from 288 to 274 scope records. Four additional documented formations needed no rank edit. Eight comparison rows went to the documented model and two previously retired scope comparisons were restored without changing their original bounds. Both rank mirrors were updated consistently; 12 models were reconciled and there was no change in a strict recorded-pool representative. For example, microcomponent and biocomponent stay in the component/componens model, not composition or an undifferentiated con- model.
+
+The reviewed selection in selection.tsv names the precise family, part of speech, parent article and sense. Evidence excerpts trace to the pinned English Wiktionary extraction by Kaikki; the original article links are https://en.wiktionary.org/wiki/ plus the headword. The evidence records preserve exact edition, article hashes, source IDs and protected prior roles. The methodology is the November 29 version, SHA-256 2870f54af9ace3200707fa967fe99b040da825e9eb5dbbeeb6db15b5022a3d4c, first significant formative rule. A documented formation does not imply admissibility.
+
+Two independent output builds were byte-identical. The audit checked 253 pre-existing tables, allowing only the recorded rank/pool changes, then checked SQLite and foreign keys. A byte-delta replay reproduced the output. See audit.json, queue-result.json, page-check.json and tests.log.
+
+The optional replay_chain.py preserves every intermediate published checksum but writes into one private staging copy and runs one final integrity/foreign-key check. It matched the previous replay byte-for-byte on the three most recent pinned deltas before this package. In that small local comparison it took 3.708 s, versus 10.570 s for individual audited restores. This measures SQLite restoration only, not linguistic research or the entire stage. The input three-link manifest and SHA are in chain-comparison.json.
