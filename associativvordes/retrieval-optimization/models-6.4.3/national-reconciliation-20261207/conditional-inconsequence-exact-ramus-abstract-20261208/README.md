@@ -1,0 +1,7 @@
+# Exact abstract SEQU scope: inconsequence in the Ramist logical tradition
+
+Ramus's Paris 1572 first-hand Latin logical text and Abraham Fraunce's 1588 English exposition have the same unusual three-part analytical sequence: the axiom judges truth versus falsehood, the syllogism consequence versus inconsequence, and method order versus confusion. The aligned use supports the inherited Latin *inconsequentia* route for the exact abstract logical reading. The 1901 New English Dictionary independently derives that head from Latin *inconsequentia*, formed on *inconsequens*. Use the existing English *consequens* pivot, not a merge based on shared *con-*.
+
+This is evidence for one external documentary scope, not an assertion that all later uses have the same derivational history. The independently sourced countable reading stays open. Both previously computed spelling-bound counterfactuals are retained; they describe the named comparisons, not the completeness of either model. No accepted membership, frequency, incumbent, comparison or normative index changes.
+
+Reproduce against the exact conditional B82 database and queue using apply.py --base … --queue … --input input.json --out … --remainder …; then repeat and run --audit. Existing page-delta replay reconstructs the changed bytes. The separately tested replay_recent.py permits resuming a previously fully verified historical prefix using its verified SQLite checksum, while still verifying every delta file and every new SQLite checkpoint. Do not select an unverified prefix.
