@@ -1,0 +1,566 @@
+{
+  "tests": [
+    {
+      "name": "NFC only",
+      "pass": true
+    },
+    {
+      "name": "native exact count; full denominator not cleaned total",
+      "pass": true
+    },
+    {
+      "name": "same-POS homonyms not duplicated",
+      "pass": true
+    },
+    {
+      "name": "unresolved aggregate never exact for each homonym",
+      "pass": true
+    },
+    {
+      "name": "absence with incomplete inventory unknown",
+      "pass": true
+    },
+    {
+      "name": "proven exhaustive zero",
+      "pass": true
+    },
+    {
+      "name": "partial inventory positive but no finite upper",
+      "pass": true
+    },
+    {
+      "name": "documented censorship",
+      "pass": true
+    },
+    {
+      "name": "source unavailable",
+      "pass": true
+    },
+    {
+      "name": "wrong lexeme identity",
+      "pass": true
+    },
+    {
+      "name": "orthographic case not merged",
+      "pass": true
+    },
+    {
+      "name": "accent not merged",
+      "pass": true
+    },
+    {
+      "name": "overallocated form rejected",
+      "pass": true
+    },
+    {
+      "name": "repeated identical native mass deduplicated",
+      "pass": true
+    },
+    {
+      "name": "conflicting duplicate mass rejected",
+      "pass": true
+    },
+    {
+      "name": "duplicated original row rejected",
+      "pass": true
+    },
+    {
+      "name": "negative count rejected",
+      "pass": true
+    },
+    {
+      "name": "count exceeds N rejected",
+      "pass": true
+    },
+    {
+      "name": "missing denominator rejected",
+      "pass": true
+    },
+    {
+      "name": "stale source rejected",
+      "pass": true
+    },
+    {
+      "name": "unproved candidate mapping rejected",
+      "pass": true
+    },
+    {
+      "name": "normalized original rounded frequency",
+      "pass": true
+    },
+    {
+      "name": "normalized totals excessive rejected",
+      "pass": true
+    },
+    {
+      "name": "sample estimate separate from logical bounds",
+      "pass": true
+    },
+    {
+      "name": "sample unknown labels not reassigned",
+      "pass": true
+    },
+    {
+      "name": "sample census exact",
+      "pass": true
+    },
+    {
+      "name": "cross-corpus sample rejected",
+      "pass": true
+    },
+    {
+      "name": "duplicate sample occurrence rejected",
+      "pass": true
+    },
+    {
+      "name": "alpha budget rejected",
+      "pass": true
+    },
+    {
+      "name": "hypergeometric census and zero sample",
+      "pass": true
+    },
+    {
+      "name": "hypergeom exhaustive finite coverage",
+      "pass": true
+    },
+    {
+      "name": "large samples bounded fallback",
+      "pass": true
+    },
+    {
+      "name": "invalid sample rejected",
+      "pass": true
+    },
+    {
+      "name": "threshold equality and unknown",
+      "pass": true
+    },
+    {
+      "name": "deterministic row reorder",
+      "pass": true
+    },
+    {
+      "name": "censored observed contradiction",
+      "pass": true
+    },
+    {
+      "name": "partition complete declaration checked",
+      "pass": true
+    },
+    {
+      "name": "source fixture en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "pass": true
+    },
+    {
+      "name": "source fixture en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "pass": true
+    },
+    {
+      "name": "source fixture en/bnc-clean2.lemmatized_spacy_ipm6.json",
+      "pass": true
+    },
+    {
+      "name": "source fixture en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "pass": true
+    },
+    {
+      "name": "source fixture de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "pass": true
+    },
+    {
+      "name": "source fixture de/deu_lemma_rank_word_ipm_corrected.json",
+      "pass": true
+    },
+    {
+      "name": "source fixture de/dlexdb.lemma.cleaned_ipm6.json",
+      "pass": true
+    },
+    {
+      "name": "source fixture de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "pass": true
+    },
+    {
+      "name": "source fixture es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "pass": true
+    },
+    {
+      "name": "source fixture es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "pass": true
+    },
+    {
+      "name": "source fixture es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "pass": true
+    },
+    {
+      "name": "source fixture es/es_wordlist.lemmatized_stanza_ipm6.json",
+      "pass": true
+    },
+    {
+      "name": "source fixture es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "pass": true
+    },
+    {
+      "name": "source fixture fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "pass": true
+    },
+    {
+      "name": "source fixture fr/lexique383.livres.lemma.cleaned_ipm6.json",
+      "pass": true
+    },
+    {
+      "name": "source fixture fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "pass": true
+    },
+    {
+      "name": "source fixture fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "pass": true
+    },
+    {
+      "name": "source fixture it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "pass": true
+    },
+    {
+      "name": "source fixture it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "pass": true
+    },
+    {
+      "name": "source fixture it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "pass": true
+    },
+    {
+      "name": "source fixture ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json",
+      "pass": true
+    },
+    {
+      "name": "source fixture ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+      "pass": true
+    },
+    {
+      "name": "source fixture ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+      "pass": true
+    },
+    {
+      "name": "real case missing evidence signar",
+      "pass": true
+    },
+    {
+      "name": "real case missing evidence pugna",
+      "pass": true
+    },
+    {
+      "name": "real case missing evidence pugnar",
+      "pass": true
+    },
+    {
+      "name": "real case missing evidence sale",
+      "pass": true
+    },
+    {
+      "name": "actual scoring integration en",
+      "pass": true
+    },
+    {
+      "name": "actual scoring integration de",
+      "pass": true
+    },
+    {
+      "name": "actual scoring integration fr",
+      "pass": true
+    },
+    {
+      "name": "actual scoring integration es",
+      "pass": true
+    },
+    {
+      "name": "actual scoring integration it",
+      "pass": true
+    },
+    {
+      "name": "actual scoring integration ru",
+      "pass": true
+    },
+    {
+      "name": "batch indexed lookup visits only requested rows",
+      "pass": true
+    }
+  ],
+  "pilots": [
+    {
+      "sourceId": "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "fixture": [
+        0.5,
+        0.5
+      ],
+      "originalWithoutEvidence": [
+        0,
+        null
+      ]
+    },
+    {
+      "sourceId": "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "fixture": [
+        0.5,
+        0.5
+      ],
+      "originalWithoutEvidence": [
+        0,
+        null
+      ]
+    },
+    {
+      "sourceId": "en/bnc-clean2.lemmatized_spacy_ipm6.json",
+      "fixture": [
+        0.5,
+        0.5
+      ],
+      "originalWithoutEvidence": [
+        0,
+        null
+      ]
+    },
+    {
+      "sourceId": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "fixture": [
+        0.5,
+        0.5
+      ],
+      "originalWithoutEvidence": [
+        0,
+        null
+      ]
+    },
+    {
+      "sourceId": "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "fixture": [
+        0.5,
+        0.5
+      ],
+      "originalWithoutEvidence": [
+        0,
+        null
+      ]
+    },
+    {
+      "sourceId": "de/deu_lemma_rank_word_ipm_corrected.json",
+      "fixture": [
+        0.5,
+        0.5
+      ],
+      "originalWithoutEvidence": [
+        0,
+        null
+      ]
+    },
+    {
+      "sourceId": "de/dlexdb.lemma.cleaned_ipm6.json",
+      "fixture": [
+        0.5,
+        0.5
+      ],
+      "originalWithoutEvidence": [
+        0,
+        null
+      ]
+    },
+    {
+      "sourceId": "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "fixture": [
+        0.5,
+        0.5
+      ],
+      "originalWithoutEvidence": [
+        0,
+        null
+      ]
+    },
+    {
+      "sourceId": "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "fixture": [
+        0.5,
+        0.5
+      ],
+      "originalWithoutEvidence": [
+        0,
+        null
+      ]
+    },
+    {
+      "sourceId": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "fixture": [
+        0.5,
+        0.5
+      ],
+      "originalWithoutEvidence": [
+        0,
+        null
+      ]
+    },
+    {
+      "sourceId": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "fixture": [
+        0.5,
+        0.5
+      ],
+      "originalWithoutEvidence": [
+        0,
+        null
+      ]
+    },
+    {
+      "sourceId": "es/es_wordlist.lemmatized_stanza_ipm6.json",
+      "fixture": [
+        0.5,
+        0.5
+      ],
+      "originalWithoutEvidence": [
+        0,
+        null
+      ]
+    },
+    {
+      "sourceId": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "fixture": [
+        0.5,
+        0.5
+      ],
+      "originalWithoutEvidence": [
+        0,
+        null
+      ]
+    },
+    {
+      "sourceId": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "fixture": [
+        0.5,
+        0.5
+      ],
+      "originalWithoutEvidence": [
+        0,
+        null
+      ]
+    },
+    {
+      "sourceId": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+      "fixture": [
+        0.5,
+        0.5
+      ],
+      "originalWithoutEvidence": [
+        0,
+        null
+      ]
+    },
+    {
+      "sourceId": "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "fixture": [
+        0.5,
+        0.5
+      ],
+      "originalWithoutEvidence": [
+        0,
+        null
+      ]
+    },
+    {
+      "sourceId": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "fixture": [
+        0.5,
+        0.5
+      ],
+      "originalWithoutEvidence": [
+        0,
+        null
+      ]
+    },
+    {
+      "sourceId": "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "fixture": [
+        0.5,
+        0.5
+      ],
+      "originalWithoutEvidence": [
+        0,
+        null
+      ]
+    },
+    {
+      "sourceId": "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "fixture": [
+        0.5,
+        0.5
+      ],
+      "originalWithoutEvidence": [
+        0,
+        null
+      ]
+    },
+    {
+      "sourceId": "it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "fixture": [
+        0.5,
+        0.5
+      ],
+      "originalWithoutEvidence": [
+        0,
+        null
+      ]
+    },
+    {
+      "sourceId": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json",
+      "fixture": [
+        0.5,
+        0.5
+      ],
+      "originalWithoutEvidence": [
+        0,
+        null
+      ]
+    },
+    {
+      "sourceId": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+      "fixture": [
+        0.5,
+        0.5
+      ],
+      "originalWithoutEvidence": [
+        0,
+        null
+      ]
+    },
+    {
+      "sourceId": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+      "fixture": [
+        0.5,
+        0.5
+      ],
+      "originalWithoutEvidence": [
+        0,
+        null
+      ]
+    }
+  ],
+  "performance": {
+    "rows": 20000,
+    "queries": 2000,
+    "buildMs": 290,
+    "indexedMs": 10,
+    "legacyScanMs": 17026,
+    "legacyStats": {
+      "indexRows": 0,
+      "queries": 2000,
+      "comparisons": 40000000
+    },
+    "indexStats": {
+      "rows": 20000,
+      "indexedLexemes": 20000,
+      "queries": 2000,
+      "visited": 2000
+    },
+    "scope": "synthetic 20000 source records, 2000 unique lookups; prior legacy scan path; not end-to-end import benchmark"
+  },
+  "passed": 71,
+  "failed": 0,
+  "baseRevision": "350adec43d094249cec2b1ee597bd3d56b056649",
+  "runtime": "V8 isolated execution of actual pure module source; actual legacy scan and scoreSources function bodies; no Node filesystem tests yet"
+}
