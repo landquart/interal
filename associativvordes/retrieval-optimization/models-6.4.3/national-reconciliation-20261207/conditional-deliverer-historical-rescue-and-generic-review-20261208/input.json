@@ -1,0 +1,114 @@
+{
+  "3558167f528de5f6104ff6507863d1205d3ac0ee5ed24248d9044188043be612": {
+    "family": "et11:family:liber",
+    "generic_agent_payload_sha256": "3401ce9e77d63bdf6fc0987c22b89d24787d4c2394e6649bb25849b61258ea96",
+    "membership": "et11:membership:6008",
+    "membership_payload_sha256": "e1cf0e0f830ad525fd2acf52bd9f4329f1eca5eb38389f4bcb56f7107e0c237f",
+    "reference": "deliverer\tnoun",
+    "restored_generic": {
+      "census_key": "3558167f528de5f6104ff6507863d1205d3ac0ee5ed24248d9044188043be612",
+      "family": "et11:family:liber",
+      "language": "en",
+      "prior_roles": [],
+      "reference": "deliverer\tnoun",
+      "slot": {
+        "alt_of": null,
+        "form_of": null,
+        "glosses": [
+          "One who delivers."
+        ],
+        "holds": [],
+        "proofs": [],
+        "source": [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          158187,
+          0,
+          "20bd1a5db1c6f4cfcca2379072ba975993050c15eba9043a36a765bbe3432566",
+          "en-deliverer-en-noun-KpzN5g2V"
+        ],
+        "status": "undecided"
+      },
+      "source": [
+        "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        158187,
+        0,
+        "20bd1a5db1c6f4cfcca2379072ba975993050c15eba9043a36a765bbe3432566",
+        "en-deliverer-en-noun-KpzN5g2V"
+      ],
+      "source_kind": "primary"
+    },
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      158187,
+      1,
+      "20bd1a5db1c6f4cfcca2379072ba975993050c15eba9043a36a765bbe3432566",
+      "en-deliverer-en-noun-m8FJXrBr"
+    ],
+    "source_gloss": [
+      "One who brings deliverance."
+    ],
+    "source_slot_sha256": "dcf86e731e3d4c1e2466c7f5bed122b015992c41a453096f7fe2710a85f5b923",
+    "sources": {
+      "analytical_limit": "The current generic English -er parsing and 1612 alternative spellings are compatible with later reanalysis. The historical rescue slot has explicit earlier nominal loan analysis and matches independently verified donor and English forms. NED also records the early transfer uses under that same loan-based head, so the exact broad generic slot is restored to the queue with its original source bytes. Its earlier productive English attachment proof remains valid evidence, not proof of a distinct historical direction. The shared spelling comparison is unchanged, and there is no global winner guarantee.",
+      "anglo_norman": {
+        "earliest_dated_context": "Oxford Psalter 50.17.1, text s.xii1, manuscript c.1145",
+        "exact_variant": "delivrere",
+        "head": "deliverour",
+        "reference_meaning": "saviour or deliverer",
+        "scope": "rescue",
+        "url": "https://www.anglo-norman.net/entry/deliverour"
+      },
+      "generic_slot_proof_preserved_but_certainty_reopened": true,
+      "generic_slot_unchanged": true,
+      "historical_first_formative": "de-",
+      "middle_english": {
+        "artifact": "University of Michigan Corpus of Middle English, Bramley 1884 transcription of Rolle",
+        "exact_word": "delyuerere",
+        "historical_scope": "rescue and deliverance, not modern transfer or delivery",
+        "sites": [
+          "Psalm LXIX §7, p.247, PB 00000269.tif",
+          "Psalm XVII, p.58, matching Latin Psalm phrase; independent response to Latin may explain the same locus"
+        ],
+        "url": "https://www.medictionary.info/texts/ajf7399.xml",
+        "xml_sha256": "ad961f82c3310b9ffd9c6bf7fcc73cbf06516bd8604907feeb6bb074c3542418"
+      },
+      "ned": {
+        "contrast": "The distinct later technical English deliveror is analyzed separately as an English formation, not transferred to the older rescue noun.",
+        "exact_older_nominal_forms": [
+          "delivrere",
+          "delivreor",
+          "delivrerre",
+          "deliverour"
+        ],
+        "explicit_route": "Old French nominal borrowing",
+        "image_sha256": "7059e0d080d9909492deeabdc330ccf67b803db896c449cdd18f5f08b27b2ae2",
+        "image_url": "https://iiif.archive.org/iiif/newenglishdictio03murruoft%24188/full/1450,/0/default.jpg",
+        "latin_limit": "Old French is the explicit direct donor. The older Latin form deliberator is the lexicographer's stated historical type, not a reconstruction from the spelling or a claim that the earliest English witness borrowed directly from Latin.",
+        "printed_page": 168,
+        "scan_leaf": 188,
+        "scope": "rescue",
+        "source": "James A. H. Murray, A New English Dictionary on Historical Principles, III, D, 1897",
+        "transfer_scope_same_head": true,
+        "transfer_witnesses": [
+          {
+            "date": "1531–1532",
+            "locator": "23 Hen. VIII, c.16",
+            "minimal_quote": "The seller, exchaunger or deliuerer"
+          },
+          {
+            "date": "1534",
+            "locator": "26 Hen. VIII, c.6 §8",
+            "operand": "deliuerour contrasted with receiuour"
+          }
+        ],
+        "url": "https://archive.org/details/newenglishdictio03murruoft/page/n188/mode/1up"
+      },
+      "stem_chain": [
+        "Old French delivrere",
+        "Late Latin type deliberator (nominal agent of deliverance)",
+        "Latin deliberare (set free)",
+        "LIBER"
+      ]
+    }
+  }
+}
