@@ -1,0 +1,108 @@
+{
+  "et11:family:sent|multisensor\tadj": {
+    "target": "stage643:model:sent:en:latin-pivot:sensor",
+    "live": [
+      "stage643:model:sent:en:latin-pivot:sensor"
+    ],
+    "secondary": [
+      "stage643:model:sent:en:latin-pivot:sensor"
+    ],
+    "archived": []
+  },
+  "et11:family:da|postdonation\tadj": {
+    "target": "stage643:model:da:en:latin-pivot:donum",
+    "live": [
+      "stage643:model:da:en:latin-pivot:donum"
+    ],
+    "secondary": [
+      "stage643:model:da:en:latin-pivot:donum"
+    ],
+    "archived": []
+  },
+  "et11:family:scrib|nonprescription\tadj": {
+    "target": "stage643:model:scrib:en:latin-pivot:praescriptio",
+    "live": [
+      "stage643:model:scrib:en:prefix:before:prae"
+    ],
+    "secondary": [
+      "stage643:model:scrib:en:prefix:before:prae"
+    ],
+    "archived": []
+  },
+  "et11:family:rup|prebankruptcy\tadj": {
+    "target": "stage643:model:rup:en:italian-pivot:bancarotta",
+    "live": [
+      "stage643:model:rup:en:italian-pivot:bancarotta"
+    ],
+    "secondary": [
+      "stage643:model:rup:en:italian-pivot:bancarotta"
+    ],
+    "archived": []
+  },
+  "et11:family:jac|interproject\tadj": {
+    "target": "stage643:model:jac:en:latin-pivot:proiectum",
+    "live": [],
+    "secondary": [],
+    "archived": [
+      "stage643:model:jac:en:prefix:forward:pro"
+    ]
+  },
+  "et11:family:ced|multiprocess\tadj": {
+    "target": "stage643:model:ced:en:latin-pivot:processus",
+    "live": [
+      "stage643:model:ced:en:prefix:forward:pro"
+    ],
+    "secondary": [
+      "stage643:model:ced:en:prefix:forward:pro"
+    ],
+    "archived": []
+  },
+  "et11:family:pan|intracompany\tadj": {
+    "target": "stage643:model:pan:en:latin-pivot:companio",
+    "live": [],
+    "secondary": [],
+    "archived": [
+      "stage643:model:pan:en:prefix:together:con"
+    ]
+  },
+  "et11:family:jac|antirejection\tadj": {
+    "target": "stage643:model:jac:en:latin-pivot:rejectio",
+    "live": [
+      "stage643:model:jac:en:prefix:back:re"
+    ],
+    "secondary": [
+      "stage643:model:jac:en:prefix:back:re"
+    ],
+    "archived": []
+  },
+  "et11:family:regul|regioregular\tadj": {
+    "target": "stage643:model:regul:en:latin-pivot:regularis",
+    "live": [
+      "stage643:model:regul:en:latin-pivot:regularis"
+    ],
+    "secondary": [
+      "stage643:model:regul:en:latin-pivot:regularis"
+    ],
+    "archived": []
+  },
+  "et11:family:regul|stereoregular\tadj": {
+    "target": "stage643:model:regul:en:latin-pivot:regularis",
+    "live": [
+      "stage643:model:regul:en:latin-pivot:regularis"
+    ],
+    "secondary": [
+      "stage643:model:regul:en:latin-pivot:regularis"
+    ],
+    "archived": []
+  },
+  "et11:family:curr|petrocurrency\tnoun": {
+    "target": "stage643:model:curr:en:latin-pivot:currentia",
+    "live": [
+      "stage643:model:curr:en:latin-pivot:currentia"
+    ],
+    "secondary": [
+      "stage643:model:curr:en:latin-pivot:currentia"
+    ],
+    "archived": []
+  }
+}
