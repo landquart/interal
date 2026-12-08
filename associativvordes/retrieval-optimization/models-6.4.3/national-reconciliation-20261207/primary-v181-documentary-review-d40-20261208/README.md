@@ -1,0 +1,3 @@
+# V181 documentary review, D40
+
+Fourteen English documentary scopes from parallel review. The mensura group preserves the upstream noun pivot through mensurabilis; distinct literal measurement and noticeable degree slots are recorded individually. The term constructed is recorded only in the adjectival scope, and reversive unconvert readings remain separate. Two D11 replays on the pinned original census and D1/D2 inputs produced identical receipts. Working documentary review only: 374 of 551, 177 unresolved (128 EN, 49 DE). No accepted membership, frequency, representative or canonical index is changed.
