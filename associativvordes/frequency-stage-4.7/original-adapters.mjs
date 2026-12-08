@@ -18,7 +18,7 @@ function mappingIndex(mappings){const m=new Map();for(let x of mappings??[]){ok(
 export function makeTableAdapter(recipe){
   ok(['surface_count','native_count','native_ipm','aggregate_count','aggregate_ipm'].includes(recipe.kind),'invalid recipe kind');
   ok(Array.isArray(recipe.keyColumns)&&recipe.keyColumns.length>0&&recipe.valueColumn!==undefined,'explicit column mapping required');proof(recipe.formatProof);
-  const isIpm=recipe.kind.endsWith('_ipm'),map=mappingIndex(recipe.mappings),seenGroups=new Map(),rows=[];
+  const isIpm=recipe.kind.endsWith('_ipm');let generated=recipe.formInventory?compileFormInventory(recipe.formInventory,recipe.inventoryProof):[];if(generated.length)ok(recipe.kind==='surface_count'&&recipe.keyColumns.length===1,'form inventory requires single exact form key');const map=mappingIndex(generated);for(let [key,m] of mappingIndex(recipe.mappings)){if(map.has(key)){let prior=map.get(key);ok((m.candidates??[]).every(x=>prior.candidates.includes(x))&&prior.candidates.every(x=>(m.candidates??[]).includes(x)),'explicit mapping conflicts with generated competition');map.set(key,{...prior,...m})}else map.set(key,m)}const seenGroups=new Map(),rows=[];
   if(isIpm)ok(Number.isFinite(recipe.roundingHalfWidth)&&recipe.roundingHalfWidth>=0,'rounding precision required');
   let headers=null,unknown=0,unknownWidth=0,accepted=0,rawRows=0,duplicates=0,mapped=0;
   function accept(raw,lineNumber){
@@ -41,7 +41,7 @@ export function makeTableAdapter(recipe){
     const id=repeat?'group:'+repeat:'line:'+lineNumber;
     let base={massId:id,originalRowId:id,proof:m.proof,kind:recipe.kind};
     if(isIpm){base.ipm=value;base.roundingHalfWidth=recipe.roundingHalfWidth;if(m.lexemeId){base.kind='native_ipm';base.lexemeId=m.lexemeId;base.identityProof=proof(m.identityProof)}else{base.kind='aggregate_ipm';base.candidates=m.candidates??[];base.candidateProof=m.proof}}
-    else{base.count=value;if(recipe.kind==='native_count'&&m.lexemeId){base.lexemeId=m.lexemeId;base.identityProof=proof(m.identityProof)}else{base.kind=recipe.kind==='surface_count'?'surface_count':'aggregate_count';if(base.kind==='surface_count')base.form=norm(String(fields[recipe.keyColumns[0]]));base.candidates=m.candidates??[];base.candidateProof=m.proof;base.allocations=m.allocations??[];if(m.samplesByOriginalRow?.[id])base.sample=m.samplesByOriginalRow[id]}}
+    else{base.count=value;if(recipe.kind==='native_count'&&m.lexemeId){base.lexemeId=m.lexemeId;base.identityProof=proof(m.identityProof)}else{base.kind=recipe.kind==='surface_count'?'surface_count':'aggregate_count';if(base.kind==='surface_count')base.form=norm(String(fields[recipe.keyColumns[0]]));base.candidates=m.candidates??[];base.candidateProof=m.proof;base.candidateProofs=m.candidateProofs??[];base.allocations=m.allocations??[];if(m.samplesByOriginalRow?.[id])base.sample=m.samplesByOriginalRow[id]}}
     rows.push(base);
   }
   function finish(){if(recipe.header)ok(headers,'missing header');if(unknown>0||unknownWidth>0)rows.push(isIpm?{massId:'unmapped',originalRowId:'unmapped',kind:'aggregate_ipm',ipm:unknown,roundingHalfWidth:unknownWidth,candidates:[],proof:recipe.formatProof}:{massId:'unmapped',originalRowId:'unmapped',kind:'aggregate_count',count:unknown,candidates:[],proof:recipe.formatProof});
@@ -59,3 +59,27 @@ export function makeConlluAdapter(recipe){
   return {accept,finish};
 }
 export function makeOriginalAdapter(recipe){return recipe.format==='conllu'?makeConlluAdapter(recipe):recipe.format==='table'?makeTableAdapter(recipe):(()=>{throw Error('unsupported/unverified original format')})()}
+
+// Forms are expanded only from an explicitly documented paradigm or form list.
+// The caller supplies all competing dictionary identities, not just target lexemes.
+export function compileFormInventory(entries,inventoryProof){
+  proof(inventoryProof);const forms=new Map(),seen=new Set();
+  for(let entry of entries){ok(typeof entry.lexemeId==='string'&&entry.lexemeId.length&&!seen.has(entry.lexemeId),'duplicate/missing form inventory lexeme');seen.add(entry.lexemeId);proof(entry.proof);
+    let list=(entry.forms??[]).map(norm);
+    for(let paradigm of entry.paradigms??[]){proof(paradigm.proof);ok(typeof paradigm.stem==='string'&&Array.isArray(paradigm.affixes),'invalid paradigm');for(let affix of paradigm.affixes){ok(typeof affix.prefix==='string'&&typeof affix.suffix==='string','invalid affix');list.push(norm(affix.prefix+paradigm.stem+affix.suffix))}}
+    for(let variant of entry.variants??[]){proof(variant.proof);list.push(norm(variant.form))}
+    for(let f of new Set(list)){ok(f.length>0,'empty form');let e=forms.get(f)??{key:[f],candidates:[],proof:inventoryProof,candidateProofs:[]};e.candidates.push(entry.lexemeId);e.candidateProofs.push(entry.proof);forms.set(f,e)}
+  }
+  return [...forms.values()].sort((a,b)=>a.key[0]<b.key[0]?-1:a.key[0]>b.key[0]?1:0).map(e=>({...e,candidates:e.candidates.sort()}))
+}
+export function makeContextSampler({sourceSHA256,seed,requests,frameProof}){
+  proof(frameProof);ok(/^[a-f0-9]{64}$/.test(sourceSHA256)&&Number.isSafeInteger(seed)&&seed>=0&&seed<=4294967295,'invalid source or seed');
+  let state=seed>>>0;
+  function random(){state=(state+0x9e3779b9)>>>0;let z=state;z=Math.imul(z^(z>>>16),0x21f0aaad);z=Math.imul(z^(z>>>15),0x735a2d97);return (z^(z>>>15))>>>0}
+  function uniform(n){ok(n>0&&n<=4294967296,'sampling population exceeds PRNG range');let r,limit=Math.floor(4294967296/n)*n;do{r=random()}while(r>=limit);return r%n}
+  let map=new Map(),occurrences=new Set();
+  for(let r of requests){let f=norm(r.form);ok(!map.has(f)&&Number.isSafeInteger(r.population)&&r.population>=0&&Number.isSafeInteger(r.sampleSize)&&r.sampleSize>=0&&r.sampleSize<=r.population,'invalid sample request');map.set(f,{...r,form:f,seen:0,records:[]})}
+  function accept(ob){ok(ob.sourceSHA256===sourceSHA256&&typeof ob.occurrenceId==='string'&&ob.occurrenceId.length,'invalid occurrence provenance');let r=map.get(norm(ob.form));if(!r)return;ok(!occurrences.has(ob.occurrenceId),'duplicate candidate occurrence');occurrences.add(ob.occurrenceId);r.seen++;if(r.records.length<r.sampleSize)r.records.push(ob);else{let j=uniform(r.seen);if(j<r.sampleSize)r.records[j]=ob}}
+  function finish(){return [...map.values()].map(r=>{ok(r.seen===r.population,'context frame count mismatch for '+r.form);return {form:r.form,population:r.population,sampleSize:r.records.length,sourceSHA256,seed,design:'srs_without_replacement',frameProof,selected:r.records.sort((a,b)=>a.occurrenceId<b.occurrenceId?-1:a.occurrenceId>b.occurrenceId?1:0),annotationRequired:true}})}
+  return {accept,finish};
+}
