@@ -1,0 +1,73 @@
+name: Stage 04 recover missing pinned Russian and WaC originals
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - '.github/workflows/lemma-reconstruction-04-recover-missing.yml'
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: rnc
+            url: https://ssharoff.github.io/frqc/ru/rnc-orig.out.lpos-clean2-biwt.tsv.xz
+            sha: 5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827
+          - id: ruwac
+            url: https://ssharoff.github.io/frqc/ru/ruwac.out.gz.lpos-clean2-biwt.tsv.xz
+            sha: 200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6
+          - id: frwac
+            url: https://wacky.sslmit.unibo.it/lib/exe/fetch.php?media=frequency_lists:sorted.fr.lemma.unigrams.7z
+            sha: cf58927cf463ba2f8b67a0f2cf21996c0920e1ef9372e8cf592d3ae096aa1b48
+          - id: itwac
+            url: https://wacky.sslmit.unibo.it/lib/exe/fetch.php?media=frequency_lists:sorted.it.lemma.unigrams.7z
+            sha: 3a4e5e52a61898b340edf7d7e16ed46db60ec2ad2ecd288a274b2a43f67ec4bd
+    steps:
+      - name: Fetch and verify exact archived release
+        env:
+          URL: ${{ matrix.url }}
+          SHA: ${{ matrix.sha }}
+        run: |
+          mkdir -p result
+          curl --fail --location --retry 1 --max-time 60 "$URL" -o result/original.raw
+          echo "$SHA  result/original.raw" | sha256sum -c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage04-extra-${{ matrix.id }}
+          path: result/original.raw
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+  dlex:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retrieve documented exact ZIP member from Zenodo
+        run: |
+          python - <<'PY'
+          import urllib.request, concurrent.futures,hashlib,struct,zlib,pathlib
+          URL='https://zenodo.org/records/15264903/files/dlex.zip?download=1'
+          START,STOP,TOTAL=193373,12716050,2164015221
+          def fetch(a):
+           b=min(a+4499999,STOP); req=urllib.request.Request(URL+f'&lemma_member_range={a}-{b}',headers={'Range':f'bytes={a}-{b}'})
+           with urllib.request.urlopen(req,timeout=60) as r:
+            assert r.status==206 and r.headers['Content-Range']==f'bytes {a}-{b}/{TOTAL}'
+            d=r.read();assert len(d)==b-a+1;return d
+          with concurrent.futures.ThreadPoolExecutor(3) as ex: data=b''.join(ex.map(fetch,range(START,STOP+1,4500000)))
+          magic,ver,flags,method,_,_,crc,cs,us,nl,el=struct.unpack('<IHHHHHIIIHH',data[:30])
+          assert (magic,flags,method,crc,cs,us,nl,el)==(0x04034b50,0,8,0xe7b13cf0,12522065,139625093,17,28)
+          assert data[30:30+nl]==b'dlex/data/lem.tsv'
+          raw=zlib.decompress(data[30+nl+el:30+nl+el+cs],-15)
+          assert len(raw)==us and zlib.crc32(raw)==crc and hashlib.sha256(raw).hexdigest()=='62d06b766e3c7e890fd9d497fdc7b91608846bc86404f5c3eca8da4283d40fe2'
+          pathlib.Path('result').mkdir();pathlib.Path('result/lem.tsv').write_bytes(raw)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage04-extra-dlex
+          path: result/lem.tsv
+          retention-days: 7
