@@ -1,0 +1,6 @@
+# Stage 6.4.3: conditional monetary and value evidence
+Seven exact readings of the nominal value and monetary currency branches were proved: hypervalue and valueness (two noun readings each), the adjective unvaluable in the specific “beyond price” sense, noncurrency and the oil-dollar sense of petrocurrency. The disputed English value verb history was not inferred from nominal evidence. Neither previously resolved neighboring sense nor old model was changed.
+
+The separate read-only BNC priority scan compared the approved simplified list’s original token table and lemmatizer with all 4,049 documents of the pinned tagged edition. It found 42 directly tagged seroconvert tokens and one directly tagged assigner token, despite no matches in the normalized list or exact projection of its input wordforms. This establishes distinct source results and a documented lexical context, not a way to write a numeric IPM to the unchanged approved list. Both priority entries remain open; see priority-findings.json.
+
+This is conditional evidence only, not primary V181. All 268 predecessor tables are unchanged. Reproduce with `apply.py --base BASE --queue QUEUE --input input.json --out OUTPUT --remainder REMAINDER` and use `--audit OUTPUT` for the whole-table comparison. `check_priority_bnc.py` reproduces the separate read-only check.
