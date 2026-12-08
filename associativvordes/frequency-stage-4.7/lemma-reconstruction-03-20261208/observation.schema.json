@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Interal reconstructed source observation",
+  "type": "object",
+  "required": [
+    "sourceId",
+    "sourceSHA256",
+    "methodVersion",
+    "reconstructionStatus",
+    "ipm",
+    "estimate",
+    "evidence",
+    "positiveProven",
+    "completeness",
+    "reason"
+  ],
+  "properties": {
+    "sourceId": {
+      "type": "string"
+    },
+    "sourceSHA256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "methodVersion": {
+      "const": "lemma-reconstruction/1"
+    },
+    "reconstructionStatus": {
+      "enum": [
+        "exact",
+        "estimated",
+        "bounded",
+        "unknown"
+      ]
+    },
+    "ipm": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      ]
+    },
+    "estimate": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "evidence": {
+      "type": "array"
+    },
+    "positiveProven": {
+      "type": "boolean"
+    },
+    "completeness": {
+      "enum": [
+        "verified_target_inventory",
+        "censored",
+        "unknown"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "countBounds": {
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "denominator": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "originalSHA256": {
+      "type": "string"
+    },
+    "originalVersion": {
+      "type": "string"
+    },
+    "originalURL": {
+      "type": "string"
+    },
+    "identityKey": {
+      "type": "string"
+    }
+  }
+}
