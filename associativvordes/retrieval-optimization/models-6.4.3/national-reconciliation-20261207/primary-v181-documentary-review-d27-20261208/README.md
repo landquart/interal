@@ -1,0 +1,3 @@
+# V181 documentary review, D27
+
+Five exact English usage scopes of projective were documented and validated. Specialist mathematical and assessment publications establish the separate meanings without using a common dictionary headword as evidence for all senses. The previously accepted scopes are not repeated. The propositional noun remains open. The working audit reaches 274 of 551, with 277 remaining (203 English, 74 German). No accepted membership, frequency, ranking, or canonical index is changed. The D11 validator independently reproduced the cumulative D3–D27 receipt twice on the pinned original queue and the D1 and D2 inputs.
