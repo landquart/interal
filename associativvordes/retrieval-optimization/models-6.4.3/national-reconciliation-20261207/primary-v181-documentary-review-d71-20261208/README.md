@@ -1,0 +1,3 @@
+# V181 documentary continuation D71
+Exact English myoactivity noun in sports usage and oncopromoting adjective resolved to existing activity and promote model references. Three exact-source holds remain separate and do not count as decisions. 
+476 of 551 documentary dispositions; 75 open (62 English, 13 German, 0 Russian). Two byte-identical validator/projection results and review-pointer refreshes. The deterministic cumulative D3–D71 gzip replaces separate checkpoints for replay, not the underlying archived evidence; it still depends on D1, D2 and the pinned V181 queue. Review pointers preserve known held scopes only. No canonical membership, frequency, ranking, representative, or production writes. D70 exact CI passed. This is not stage acceptance.
