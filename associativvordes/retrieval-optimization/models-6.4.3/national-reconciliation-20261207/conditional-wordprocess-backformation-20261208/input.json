@@ -1,0 +1,85 @@
+{
+  "9d72b0f0e7c9e513b7daa81e5489f13e24b27fbb85cd9cdd1972d2d2a728ba9e:0": {
+    "child": {
+      "citation": {
+        "semantic_witness": "Collins records the exact verb reading. The frozen compound is a back-formation from wordprocessor. The documented processor noun follows the earlier technical process verb, which independently derives from the existing processus noun reading. This preserves the first component and does not use either the legal homograph or the unrelated procession verb.",
+        "url": "https://www.collinsdictionary.com/de/worterbuch/englisch-deutsch/word-process"
+      },
+      "edition": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      "equation": "From word + process, back-formation from wordprocessor.",
+      "glosses": [
+        "To write or reformat using a wordprocessor."
+      ],
+      "line": 548923,
+      "pos": "verb",
+      "raw_sha256": "806841cd4a4cab5ac9510e70ac7a96bbf8237e664717b0ecb6b3c140c3dcd220",
+      "slot": 0,
+      "source_sense_id": "en-wordprocess-en-verb-7w1I9gXJ",
+      "word": "wordprocess"
+    },
+    "family": "et11:family:ced",
+    "interpretation": "Collins records the exact verb reading. The frozen compound is a back-formation from wordprocessor. The documented processor noun follows the earlier technical process verb, which independently derives from the existing processus noun reading. This preserves the first component and does not use either the legal homograph or the unrelated procession verb.",
+    "model": "stage643:model:ced:en:latin-pivot:processus",
+    "parent": {
+      "attested_gloss": [
+        "To retrieve, store, classify, manipulate, transmit etc. (data, signals, etc.), especially using computer techniques."
+      ],
+      "bridge": {
+        "attested_gloss": [
+          "A series of events leading to a result or product."
+        ],
+        "backformation_chain": {
+          "chain": [
+            "process:noun",
+            "process:verb",
+            "processor:noun",
+            "word processor:noun",
+            "wordprocess:verb"
+          ],
+          "compound": {
+            "line": 46584,
+            "sense": "en-word_processor-en-noun-ALCCRau1",
+            "sha": "7dcd3527f2e5a74cea4b0901af921bfdcb5cad89dc50866af3b025638e929964"
+          },
+          "processor": {
+            "line": 120568,
+            "sense": "en-processor-en-noun-Fxpu7iVZ",
+            "sha": "a2902d50b0313ab805fbbef135e6b5723dc3dedf2a5771e908cbc2fc790411ba"
+          },
+          "urls": [
+            "https://www.etymonline.com/word/process",
+            "https://www.etymonline.com/word/processor",
+            "https://www.etymonline.com/word/word-processor"
+          ],
+          "variant": {
+            "line": 273482,
+            "points_to": "word processor",
+            "sha": "6b63ab818b69f64987d7cfb410cc6d9bfa75851c3dd26439e83ee644ada8bab8"
+          }
+        },
+        "edition": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        "historical_quote": "from Latin prōcessus",
+        "line": 16168,
+        "pos": "noun",
+        "raw_sha256": "5921162cd4430f92cc110e2087ba654a1409469c0364408fe899aa66cf160e1d",
+        "sense_id": "en-process-en-noun-en:Q10843872",
+        "source_pos_slot": 0,
+        "word": "process"
+      },
+      "edition": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      "first_component": "pro-",
+      "historical_quote": "from Latin prōcessus",
+      "line": 16169,
+      "membership": "et11:membership:2453",
+      "membership_pos": "verb",
+      "membership_sha256": "6964b54932d7cee2c61a894c65cb7f256b849917ebf4c07bb2c592f92685233a",
+      "pos": "verb",
+      "raw_sha256": "14d4badcd4601a5ed2cc52a43f5a99f7b6668d1f5f464a2425c7831d30097bc4",
+      "sense_id": "en-process-en-verb-iAIBQBlt",
+      "source_pos_slot": 1,
+      "word": "process"
+    },
+    "prefix": "word-",
+    "reference": "wordprocess\tverb"
+  }
+}
