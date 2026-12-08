@@ -1,0 +1,49 @@
+name: Stage 03 lemma reconstruction validation
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - 'associativvordes/frequency-stage-4.7/reconstruction*.mjs'
+      - 'associativvordes/frequency-stage-4.7/original-adapters.mjs'
+      - 'associativvordes/frequency-stage-4.7/engine.mjs'
+      - 'associativvordes/frequency-stage-4.7/lemma-reconstruction-03-20261208/*tests.mjs'
+      - '.github/workflows/lemma-reconstruction-03.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /associativvordes/frequency-stage-4.7/
+            /associativvordes/semantic-stage-4.6/
+            /associativvordes/lexical-identity-stage-4.2/
+            /associativvordes/historical-analysis-stage-4.3/
+            /associativvordes/js/config-frequency-sources.js
+            /shared/
+            /package.json
+          sparse-checkout-cone-mode: false
+          lfs: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Node integration and filesystem validation
+        working-directory: associativvordes/frequency-stage-4.7/lemma-reconstruction-03-20261208
+        shell: bash
+        run: |
+          set -o pipefail
+          node run-node-tests.mjs | tee "${RUNNER_TEMP}/node-tests.json"
+          node io-tests.mjs | tee "${RUNNER_TEMP}/io-tests.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage03-node-test-receipts
+          path: |
+            ${{ runner.temp }}/node-tests.json
+            ${{ runner.temp }}/io-tests.json
+          retention-days: 7
