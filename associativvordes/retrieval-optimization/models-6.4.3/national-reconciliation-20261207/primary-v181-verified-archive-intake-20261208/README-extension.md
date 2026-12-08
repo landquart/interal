@@ -1,0 +1,7 @@
+# Additional V181 scope evidence and exact recovery chain
+
+Adds 12 English LOC/ST and six German scope records to the 69-record documentary dossier. Identity was independently matched to 87 unique physical source slots on the same V181 queue, comprising 48 candidate formative bindings, 19 distinct-etymon candidate dispositions, and 20 explicitly open checks. Canonical membership/representative state, frequency data, ranks and the primary queue have not been edited.
+
+Use the checker and first three evidence files from the original audit dossier, then add `en-loc-st.json.gz` and `de-addendum.json.gz`. The updated receipt reproduces byte-for-byte.
+
+Separately, original V163 less snapshot was replayed from approved source inputs to SHA-256 `7321e94b3fde4f70f58798777cc3f34ad309986a44558f676e31bfbbb7f5e448`. `authorized-chain.json` contains exact successive digests from published primary reports to V181. The safe ZIP indexer verified the available V181 link without executing any code from the owner archive; predecessor links are still missing. A read-only check on V163 (not evidence of current V181 anchors) located the existing LOC localis/localize, TEX con-/Kontext and PAT passivus/passiv groups. The ST stabulum noun route is not substituted with the documented stabilis group, and PON praepositio model ID remains open. Do not copy model identities into V181 until exact current model membership has been audited.
