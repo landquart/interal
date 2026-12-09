@@ -1,0 +1,9 @@
+# D144: independent commercial near-witness for *aftermarket* (verb)
+
+Exact V181 EN MERC source row 133145, sense 0. D121 rejected transfer from the nominal and attributive uses; D123 found two ambiguous BNC POS tags but their sentences both use the noun. The exact archived verb describes selling goods or services in the aftermarket.
+
+- The original [APS seller product description hosted by Walmart](https://business.walmart.com/ip/Kohler-14-050-33-S-Filter-Oil/2640863579) uses the **inflected form** *Aftermarketed* in a negative predicate, then paraphrases it using *Aftermarket Parts*. This is independent commercial-context evidence for the surface form, not a dictionary mirror. The immediate contrast with genuine parts does not isolate a selling event from an adjectival class or manufacturing origin. It cannot alone certify the archived transitive reading.
+- The [Southcentral Outboards replacement gear page](https://www.southcentraloutboards.com/mercruiser-1998-2005-forward-reverse-pinion-gears-alpha-i-gen-ii-250-300-hp-70235-bcg-r) now describes the item with nominal/attributive *aftermarket*. An indexed older snippet appeared to contain an agentive participle but is not present in the retrieved original HTML. Do not count the snippet as a second independently verified verbal example.
+- The similarly spelled product headline *Morning After* followed by *marketed by* is a spacing/control issue, not this lexeme. This gate still requires an unambiguous original verbal sale-event witness. Dated dictionary revisions and corpus analyses in D121/D123 are retained rather than repeated.
+
+The patch advances the triage condition for one exact row; no model, membership, frequency, ranking or closed-record count changes. Replay on the D143 output; two runs agree and the exact input hash rejects changes.
