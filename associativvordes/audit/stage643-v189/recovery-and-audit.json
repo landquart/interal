@@ -1,0 +1,44 @@
+{
+  "version": 189,
+  "lane": "less",
+  "status": "partial_completion_audited",
+  "base_version": 188,
+  "base_sha256": "9e4b7959ce3cf3f69c5f5e9108517581d7e5eec96499ecc1768739a0e2aa2859",
+  "output_sha256": "cb33c8849cd2d1baf19ab58ae85c12703e1f31ee8c00af59049e491a9cbfa8d6",
+  "delta_sha256": "30da879e7b28adace8682822a6ff3364fb3e62be41c1ddf43f522d5669c888c3",
+  "plan_sha256": "4d9cf116e737a39bde551651708cfbee4532a9d320c0f4a60f1c0ee8a9400f58",
+  "replay_zip_sha256": "d7e9b23b48ecd7111343c4570cff2beb11a7d6542c16d308b69ce01de4174b9f",
+  "remaining_queue_sha256": "dfdc488d664fc8ef96b6932660df82ec9da1abc7c20d75d7b112ebf0cc5ed9e7",
+  "new_source_scope_decisions": 26,
+  "cumulative_since_v163": 1027,
+  "remaining": {
+    "en": 150,
+    "de_primary": 96,
+    "de_additional": 63,
+    "ru": 0,
+    "total": 309
+  },
+  "conditional_recovery": {
+    "version": 154,
+    "sha256": "1fd5011b2897dbebc36b03e0d7d577af2254c823df2e6e1b1a4c9d10b20cd920",
+    "verified_delta_transitions": 16,
+    "sqlite_ok": true,
+    "current_recalculated": false
+  },
+  "audit": {
+    "original_tables_checked": 326,
+    "independent_plan_equal": true,
+    "all_original_nonrank_tables_unchanged": true,
+    "membership_changes": 0,
+    "frequency_observations_mutated": 0,
+    "model_binding_changes": 0,
+    "changed_rank_models": 0
+  },
+  "limitations": [
+    "Ten reviewed proposals lack verified raw parent records; not applied",
+    "No independent linguistic peer review or global representative certification",
+    "Conditional lane restored only to V154",
+    "Full replay archive supplied separately",
+    "Task incomplete"
+  ]
+}
