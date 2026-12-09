@@ -1,0 +1,86 @@
+{
+  "status": "partial_completion_audited",
+  "primary": {
+    "version": 190,
+    "base_version": 189,
+    "base_sha256": "cb33c8849cd2d1baf19ab58ae85c12703e1f31ee8c00af59049e491a9cbfa8d6",
+    "output_sha256": "477a1228b0392e7aa5e516636b094ec633ef008e8b627d035b3efe7186c099d8",
+    "delta_sha256": "71f6e184d81aaa5758e2635d086813de3cbe83ca41e8e757d2342495023273ff",
+    "plan_sha256": "6696182fe98ef7f2910318a8bf22df6c2bba2ae3fe299c1960db25c47e1ad035",
+    "new_proofs": 15,
+    "remaining": {
+      "en": 138,
+      "de_primary": 96,
+      "de_additional": 60,
+      "ru": 0,
+      "total": 294
+    },
+    "original_tables_checked": 331,
+    "changed_rank_models": 7,
+    "queue_sha256": "512b3dc8e9e603bb1a8d708dd4efa6a192d8b69591a8ec78197fd055f57ee093"
+  },
+  "conditional": {
+    "base_v163_sha256": "c6755fea1ede439b0e4890c8353ecd66a04d5c5f2f6777ca70e884908226b10c",
+    "base_v154_sha256": "1fd5011b2897dbebc36b03e0d7d577af2254c823df2e6e1b1a4c9d10b20cd920",
+    "versions": [
+      {
+        "version": 191,
+        "new_proofs": 439,
+        "remaining": 1288,
+        "output_sha256": "daf84190490ed0e0a152c58cf579bdd37e3990e37370daca6fbd1d23eb071a94",
+        "delta_sha256": "93ff901b68690c7c8215301ab9b22abd5b71bc70e672eda537fe784e0a4f6e81",
+        "plan_sha256": "d52f5e51adb773f05cbbb27acf4800023390ff1dfa5cd13d1bdcc96c5fc9d231",
+        "original_tables_checked": 234,
+        "changed_rank_models": 0
+      },
+      {
+        "version": 192,
+        "new_proofs": 139,
+        "remaining": 1149,
+        "output_sha256": "2bf461ca86e078f5be839ea9e032a1bc0e60b4f2f0b2186a52184bb46de1c7e6",
+        "delta_sha256": "82cd4ddc669a14bef4be4293a7362a9190ba6d53b33fe3b167527ae025a7e136",
+        "plan_sha256": "c945b72af267a430c0ff1a862943076feb49a5c76b28bb7e0de1b82dc4b18c24",
+        "original_tables_checked": 239,
+        "changed_rank_models": 60
+      },
+      {
+        "version": 193,
+        "new_proofs": 149,
+        "remaining": 1000,
+        "output_sha256": "ce75072971b75104f8b3f5413f0e0d52c775985f85b303b442df1c7bd52232f5",
+        "delta_sha256": "ff0f9015f1ac7220f1a631136217701d19917dccf358e0313ce1299178393012",
+        "plan_sha256": "9cfe0c65ec953c72d1b0fa22533f9c5ef0603bd5afa27d9e3ebff7223fdbe40b",
+        "original_tables_checked": 244,
+        "changed_rank_models": 35
+      }
+    ],
+    "remaining": {
+      "en": 580,
+      "de_primary": 237,
+      "de_additional": 183,
+      "ru": 0,
+      "total": 1000
+    },
+    "queue_sha256": "39f6a8f4bd4aa86b6f47a8153d984e2f71bdb878f7a9edd2c55e37202902e8e6",
+    "cumulative_delta_v154_v193_sha256": "83ee3cdd90714a13bb7a4d3179fbc7ce5a8d64ac100972d0d11ff423185bab67",
+    "exact_restore_verified": true
+  },
+  "audit": {
+    "independent_computational_plan_equal": true,
+    "original_nonrank_tables_unchanged": true,
+    "frequency_observations_mutated": 0,
+    "membership_changes": 0,
+    "model_binding_changes": 0
+  },
+  "archive": {
+    "name": "Interal_V190_V193_replay.zip",
+    "sha256": "1a5b2c328109bd9353f171cb87cfc1e2b13d6f35d9cbd5929aa5234eaf089b4d",
+    "bytes": 96353773
+  },
+  "limitations": [
+    "Remaining queues not complete",
+    "Computational audit does not establish independent linguistic peer review",
+    "No global representative certification",
+    "Archive supplied separately; this commit publishes audit manifest"
+  ]
+}
