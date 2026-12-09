@@ -1,0 +1,48 @@
+{
+  "version": 188,
+  "lane": "less",
+  "status": "partial_completion_audited",
+  "base_version": 187,
+  "base_sha256": "8ca6e9f27a6bd4f8eabfdf3a779b834bf9514b8433728c20293cbaf841cc201a",
+  "output_sha256": "9e4b7959ce3cf3f69c5f5e9108517581d7e5eec96499ecc1768739a0e2aa2859",
+  "delta_sha256": "a8e4fc8b7605218e2c689a8c6838927d37b28ec4ea0055f3cdda278a076f4a2c",
+  "plan_sha256": "5bf33cd3f46b7c1f70ddee1e8d17a7393f784a5fe42ed0708b62dd02ff57c056",
+  "replay_zip_sha256": "2f6bf588a270b09de207c1ad230e593eea2417d4c98633e7fb1f0db006691811",
+  "remaining_queue_sha256": "250facd0c8baa3f9bc5696855db8a53540c8026cda0d951ee04ae6444ec23368",
+  "blocker_map_sha256": "bf7219f27e335587df30d9eecf8b2a981294ca2be4f908d907e074277384b5f0",
+  "new_source_scope_decisions": 19,
+  "cumulative_since_v163": 1001,
+  "remaining": {
+    "en": 166,
+    "de_primary": 105,
+    "de_additional": 64,
+    "ru": 0,
+    "total": 335
+  },
+  "diagnostic_categories": {
+    "explicit_formation_or_historical_clause": 151,
+    "no_printed_formation": 68,
+    "exact_or_unlocalized_prior_hold": 57,
+    "prior_positive_scope_requires_reconciliation": 39,
+    "conditional_parent_not_confirmed": 20
+  },
+  "audit": {
+    "original_tables_checked": 321,
+    "independent_plan_equal": true,
+    "all_original_nonrank_tables_unchanged": true,
+    "membership_changes": 0,
+    "frequency_observations_mutated": 0,
+    "model_binding_changes": 0,
+    "changed_rank_models": 2,
+    "strict_recorded_certificates_added": 0,
+    "strict_recorded_certificates_revoked": 0
+  },
+  "limitations": [
+    "Only main less lane",
+    "Diagnostic blocker map is not a resolution",
+    "Editorial semantic judgments not independently peer reviewed",
+    "No global representative certification",
+    "Report published; replay archive supplied separately",
+    "Task incomplete"
+  ]
+}
