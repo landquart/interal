@@ -1,0 +1,10 @@
+# V181 native lemma cutoff envelopes
+
+Development-only second correction on the exact native-corrected V181 parent.
+The complete historical approved ukWaC and deWaC lists were independently reproduced byte-for-byte in D129/D130. Those receipts prove a 100-count cutoff for eligible normalized lemma buckets. The two full original files were rescanned (25,732,392 records); the original archive and decompressed stream hashes and token mass were checked. Each corrected row was previously unknown, absent from the pinned adapted list, without variant rows or known conflicting proof, and has an eligible simple recorded lemma spelling. The upper bound includes all matching case/diacritic/punctuation-normalized raw rows, with a conservative minimum count ceiling of 99. These are frozen recorded spelling envelopes; neither a sense-level count nor an exhaustive count of unverified lexical aliases is asserted.
+
+678 canonical source intervals (518 de, 160 en) receive finite upper bounds. No new lexical points. Recompute weighted category means, F and all recorded-pool ranks using the existing method; preserve the historical evidence, membership, model identity and existing recheck flags. No production change.
+
+Replay the prior `ipm-correction-20261210` first; then use `apply_bounds.py` with `--base corrected.sqlite --patch bounds.jsonl.gz --audit source-audit.json --manifest <models-6.4.3>/ipm-reconstruction/source-manifest.json --output cutoff-corrected.sqlite --receipt replay.json`. If the parent differs physically due to SQLite version, provide the validated `--parent-receipt`. The CI verifies both logical deltas. `build_bounds.py` can rebuild the source-specific patch using the pinned original GitHub artifacts and existing `read_public_7z.py` (models directory on PYTHONPATH).
+
+Remaining unknown upper intervals: 3,368. RNC and other document-frequency-filtered lists cannot be treated as token-count-cutoff lists. An exact parent spelling envelope does not automatically resolve homonyms, unverified aliases or earlier coverage holds. This is not a completion certificate for stage 6.4.3.

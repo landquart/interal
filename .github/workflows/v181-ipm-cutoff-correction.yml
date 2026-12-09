@@ -1,0 +1,51 @@
+name: V181 native lemma cutoff correction replay
+on:
+  push:
+    paths:
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/**'
+      - '.github/workflows/v181-ipm-cutoff-correction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/stage643-v181
+            associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
+            associativvordes/retrieval-optimization/models-6.4.3/d129-exact-ukwac-and-fanac-rank-proof-20261209
+            associativvordes/retrieval-optimization/models-6.4.3/d130-exact-dewac-and-ruwac-replays-20261209
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Replay both source-locked deltas and verify logical hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=associativvordes/audit/stage643-v181/exact-backup
+          D=associativvordes/audit/stage643-v181/ipm-correction-20261210
+          C=associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+          M=associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
+          (cd "$D"; python -m unittest -v test_correction)
+          (cd "$C"; python -m unittest -v test_bounds)
+          (cd "$BASE"; sha256sum -c SHA256SUMS)
+          cat "$BASE"/V181.sqlite.zst.part-{00,01,02} | zstd -d -o "$RUNNER_TEMP/V181.sqlite"
+          python "$D/apply_correction.py" --base "$RUNNER_TEMP/V181.sqlite" --patch "$D/corrections.jsonl.gz" --audit "$D/source-audit.json" --manifest "$M/source-manifest.json" --output "$RUNNER_TEMP/corrected.sqlite" --receipt "$RUNNER_TEMP/parent.json"
+          python - "$D/integration-receipt.json" "$RUNNER_TEMP/parent.json" <<'PY'
+          import json,sys
+          a,b=[json.load(open(p)) for p in sys.argv[1:]]
+          for x in (a,b):x.pop("output_sha256")
+          assert a==b
+          PY
+          python "$C/apply_bounds.py" --base "$RUNNER_TEMP/corrected.sqlite" --parent-receipt "$RUNNER_TEMP/parent.json" --patch "$C/bounds.jsonl.gz" --audit "$C/source-audit.json" --manifest "$M/source-manifest.json" --output "$RUNNER_TEMP/cutoff.sqlite" --receipt "$RUNNER_TEMP/cutoff.json"
+          python - "$C/integration-receipt.json" "$RUNNER_TEMP/cutoff.json" <<'PY'
+          import json,sys
+          a,b=[json.load(open(p)) for p in sys.argv[1:]]
+          for x in (a,b):x.pop("output_sha256")
+          assert a==b,(a,b)
+          print("Both logical replays verified")
+          PY
