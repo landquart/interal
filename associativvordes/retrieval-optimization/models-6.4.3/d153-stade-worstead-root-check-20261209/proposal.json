@@ -1,0 +1,73 @@
+{
+  "schema": "interal.stage643.exact-root-model-proposal.v1",
+  "worklist_sha256": "b69f404f1654ba6546c42507e1fa65c6e17c3fc26e10e2dbdbdcd913b45f7015",
+  "candidate": {
+    "scope_key": [
+      "et11:family:st",
+      "0d29993266caddd6705593e52e3982157a42990e161a2f5355178cc3ec20e39b",
+      [
+        "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        126072,
+        0,
+        "44af1a17956db6e762df10d5e31d916928dde3013264c6c2984059460cdeec23",
+        "en-stade-en-noun-nWUWBn0d"
+      ]
+    ],
+    "reference": "stade\tnoun",
+    "reported_root_correspondence": "ST retained as st in Worthstede, worsted, ostade, and Stades; the lost word-initial material belongs to the other component of the English place-name, not to the preserved st of stede.",
+    "documentary_route": [
+      "Germanic stadi- (place or standing)",
+      "Old English stede (place)",
+      "Norfolk Worthstede / Worstead (place-name)",
+      "worsted (cloth)",
+      "French ostade (cloth)",
+      "English Stades (1714 tariff term)"
+    ],
+    "first_significant_model_hypothesis": "Germanic locative noun stadi-; retain intervening place-name and loans in evidence, but do not assign a canonical model or choose a more precise formative without the applicable registry rule.",
+    "canonical_model_id": null,
+    "canonical_membership_id": null,
+    "frequency_interval_unchanged": true
+  },
+  "scans": [
+    {
+      "label": "Close Rolls, 24 Edward I, 24 April 1296, membrane 9d, official 1904 edition p.511",
+      "url": "https://archive.org/details/calendarclosero01changoog/page/n542/mode/1up",
+      "download": "https://archive.org/download/calendarclosero01changoog/page/n542",
+      "sha256": "daabc914976ad5a372f64c6f460d4ecf71c4960777e82cc4421f10f26b5af579",
+      "supports": "Pannum de Worthstede as a textile in an official dated record; verified from the printed calendar, not the manuscript."
+    },
+    {
+      "label": "New English Dictionary, 1928, W section p.324, s.v. Worsted",
+      "url": "https://archive.org/details/newenglishdictio102murruoft/page/n1019/mode/1up",
+      "download": "https://archive.org/download/newenglishdictio102murruoft/page/n1019",
+      "sha256": "e9c62ff455ca0248613474b87647995b511712b5bd7cb42353f1777994060e57",
+      "supports": "Explicit etymology from Norfolk Worstead, Old English Wurðestede, with separate fabric sense and dated earlier citations."
+    },
+    {
+      "label": "Falk and Torp, Wortschatz der germanischen Spracheinheit, electronic edition PDF p.239, §478:4–5",
+      "url": "https://www.germanic-lexicon-project.org/pdf/pgmc_torp/pgmc_torp_20061216.pdf#page=239",
+      "sha256": "6b6f88576c1d73e83573a2f77a69db95a5eb7958c4d573a96d5c6ab29e565743",
+      "supports": "Gmc stadi- lists OE stede and compares Latin statio; separate entry treats OE stæþ for coast or landing place. The Latin comparative is not the donor."
+    }
+  ],
+  "further_primary_sources": [
+    {
+      "url": "https://doi.org/10.1515/zrp-2026-0051",
+      "scope": "Authors' abstract explicitly identifies French ostade as a borrowing of worsted with initial delabialization. Full study was not available from the opened page."
+    },
+    {
+      "url": "https://anglo-norman.net/entry/wosted",
+      "scope": "Norwich 1315 worthstedes and 1348 worstedes cloth, through scholarly transcriptions."
+    },
+    {
+      "url": "https://www.north-norfolk.gov.uk/media/CONA_DOC/CONA_122_1_A.pdf#page=5",
+      "scope": "Explicit worth + stede toponymic segmentation, precise identity of the first component is not necessary to identify stede."
+    },
+    {
+      "url": "https://github.com/landquart/interal/commit/740e017e05be8554e6d39a1c95369f4e600c138a",
+      "scope": "Original parallel tariff scans, no direct claim that 1725 printing was exemplar of the 1714 translation."
+    }
+  ],
+  "gate": "The documentary branch is Germanic stadi-, not Latin status, statio, stabulum, or coastal Old English stæþ. The form keeps st; whether the documented placename-mediated derivative qualifies for the existing national family/model policy must be checked against exact registry authority. No promotion or rejection solely due to the place-name. Do not mix other stade senses or use lexical frequencies as proof.",
+  "canonical_changes": false
+}
