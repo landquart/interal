@@ -14,6 +14,10 @@ jobs:
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/frequency lists
+            associativvordes/retrieval-optimization/models-6.4.3
       - uses: actions/checkout@v4
         with:
           ref: f31c799cc43341cc7f977df8677549de8db79504
