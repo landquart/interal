@@ -1,0 +1,75 @@
+name: Archive identity and source IPM recovery
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - .github/workflows/ipm-archive-identity-recovery-20261209.yml
+permissions:
+  actions: read
+  contents: write
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: f31c799cc43341cc7f977df8677549de8db79504
+          path: etalon-pinned
+          sparse-checkout: associativvordes/etalon-stage-1.1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore exact archived identities
+        run: |
+          set -euo pipefail
+          python etalon-pinned/associativvordes/etalon-stage-1.1/assemble.py etalon-pinned/associativvordes/etalon-stage-1.1 "$RUNNER_TEMP/etalon"
+          ls -l "$RUNNER_TEMP/etalon/database/"{lexemes,memberships,frequency_records,sources}.jsonl
+      - name: Restore pinned original corpus and dictionary artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ipm-artifacts"
+          for id in 15887999011 15888429424 15888987561 15889247612 15889828879 15890127675 16010188686 16010219617 16211084174 16211429288 16211484345 16211554042 16211773835 16212591108 16213616679 16214387374 16214432421 16214582088 16214612033; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/ipm-artifacts/github-actions-artifact-$id.zip"
+          done
+      - name: Recover archive and source observations
+        run: |
+          set -euo pipefail
+          d=associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
+          python "$d/archive-identity-recovery-20261209/recover_archive.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/etalon/database" "$RUNNER_TEMP/ipm-artifacts" "$d/independent-recovery-20261209/results" "$RUNNER_TEMP/recovery"
+          python - "$RUNNER_TEMP/recovery" <<'PY'
+          import json,hashlib,gzip,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]);r=json.loads((p/'receipt.json').read_text())
+          assert r['archive_lexemes']==r['archive_memberships']==13240 and r['development_memberships']==2133
+          assert len(r['approved_sources'])==23 and len(r['original_sources'])==22
+          assert r['membership_changes']==r['model_changes']==0 and not r['production_changed']
+          for f,h in r['outputs'].items():
+              assert hashlib.sha256((p/f).read_bytes()).hexdigest()==h,f
+              if f.endswith('.gz'):
+                  with gzip.open(p/f,'rb') as g:
+                      for line in g:json.loads(line)
+          print(json.dumps(r,ensure_ascii=False,indent=2))
+          PY
+          (cd "$d" && python -m unittest -v test_reconstruction)
+      - name: Publish independently checked outputs
+        run: |
+          set -euo pipefail
+          p=associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction/archive-identity-recovery-20261209/results
+          mkdir -p "$p"
+          cp "$RUNNER_TEMP/recovery/"*.json "$RUNNER_TEMP/recovery/"*.gz "$p/"
+          git add -- "$p"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish exact archival identities and recovered 23-source frequency observations"
+          git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: archive-identity-ipm-recovery
+          path: ${{ runner.temp }}/recovery
