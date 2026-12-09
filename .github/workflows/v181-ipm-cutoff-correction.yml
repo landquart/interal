@@ -59,3 +59,11 @@ jobs:
           assert a==b,(a,b)
           print("SLR21 source and logical replay verified")
           PY
+          python "$C/rank-recheck/recheck_ranks.py" --base "$RUNNER_TEMP/slr.sqlite" --parent-receipt "$RUNNER_TEMP/slr.json" --original "$RUNNER_TEMP/V181.sqlite" --proof "$C/rank-recheck/native-itwac.json" --roster "$C/rank-recheck/targets.json" --output "$RUNNER_TEMP/rechecked.sqlite" --receipt "$RUNNER_TEMP/rechecked.json"
+          python - "$C/rank-recheck/integration-receipt.json" "$RUNNER_TEMP/rechecked.json" <<'PY'
+          import json,sys
+          a,b=[json.load(open(p)) for p in sys.argv[1:]]
+          for x in (a,b):x.pop("output_sha256")
+          assert a==b,(a,b)
+          print("Historical recorded-pool recheck verified")
+          PY
