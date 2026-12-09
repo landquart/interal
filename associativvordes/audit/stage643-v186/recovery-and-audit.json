@@ -1,0 +1,48 @@
+{
+  "version": 186,
+  "lane": "less",
+  "status": "partial_completion_audited",
+  "base_version": 185,
+  "base_sha256": "237c1d3fc9c9400ffb93b8cdf176ccab155832d6abd2f67f5968164dcf5df74c",
+  "output_sha256": "174f7bb828d4b680336ef30996ee6a6fe2228b56a7c947bd6cabee70de20d871",
+  "delta_sha256": "32ba91cdc02d953a1128555944b5f21021d6e4036e7ca83189bb2a0c249584c9",
+  "plan_sha256": "761347a0c3906e4866b17464bf8d88aa944932f89d858cb9a43c96b7dfe566bd",
+  "replay_zip_sha256": "b431e29b4a1736ef4abb0682eb80315380dee046961014cb2b29c353cc3e296c",
+  "remaining_queue_sha256": "a4741e671bea1b32bfcfe31751776d1aa0a41ffaf6c9f72ab21de77fc0e39b47",
+  "new_source_scope_decisions": 42,
+  "cumulative_since_v163": 964,
+  "remaining": {
+    "en": 198,
+    "de_primary": 108,
+    "de_additional": 66,
+    "ru": 0,
+    "total": 372
+  },
+  "source_recovery": {
+    "german_original_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+    "scanned_lines": 1344153,
+    "captured_articles": 174,
+    "multilingual_cache_uncompressed_sha256": "f0a387358d673d32223a02997357e770a69aa2b1a43915b63f3a72d92835bceb",
+    "reviewed_proposals": 45,
+    "rejected": 3
+  },
+  "audit": {
+    "original_tables_checked": 311,
+    "independent_plan_equal": true,
+    "all_original_nonrank_tables_unchanged": true,
+    "membership_changes": 0,
+    "frequency_observations_mutated": 0,
+    "model_binding_changes": 0,
+    "changed_rank_models": 1,
+    "strict_recorded_certificates_added": 0,
+    "strict_recorded_certificates_revoked": 0
+  },
+  "limitations": [
+    "Only main less lane",
+    "Editorial semantic judgments checked separately; no blanket sense transfer",
+    "Prior holds preserved",
+    "No global representative certification",
+    "Report published; replay archive supplied separately",
+    "Task incomplete"
+  ]
+}
