@@ -101,7 +101,7 @@ def compute(orig,finaldb,itraw,target_words):
        if kind.startswith('prior:'):ordprior+=1
        if x==y:continue
        if y[3]!=100.:reasons.append((ordinal,'unexpected_current_bound'));continue
-       proof=None;cap=None
+       proof=None;cap=None;ord_evidence=ordprior
        if ref in scope and kind.startswith('prior:'):
         i=scope[ref]
         if freq[i][0]==l:cap=freq[i][3];proof={'kind':'exact_canonical_scope','scope':ref,'lexeme':i,'F_upper':cap}
@@ -115,13 +115,30 @@ def compute(orig,finaldb,itraw,target_words):
          proof={'kind':'old_total_bounds_unchanged_subtitles_plus_new_web','historic_scope':disp['proof_scope'],'old_total_upper':oldcap,'word':w,'new_itwac_IPM_upper':rr[0],'raw_rows':rr[1]}
        elif kind.startswith('prior:'):
         p0=orig.execute("select payload from stage643_prior_frontier_bound where rank_table=? and model=? and ordinal=?",(tab,mid,ordprior)).fetchone()
+        if mid=='stage643:model:reg:de:latin-pivot:rector' and ordprior in (0,1,2):
+         # Recorded prior competitors are a projection: two leading historical
+         # rows were removed. Prove the exact three-row crosswalk before use.
+         archived=r['prior_frontier_original_competitors']
+         projected=r['open_prior_competitors']
+         proofrows=[json.loads(z[0]) for z in orig.execute(
+             "select payload from stage643_prior_frontier_bound where rank_table=? and model=? order by ordinal",(tab,mid))]
+         key=[kind.split(':',1)[1],ref,original]
+         if (archived==[['newer_open',None,100]]*2+[['outside_open',None,100]]*3
+             and projected==[key]*3
+             and [z['ordinal'] for z in proofrows]==[2,3,4]
+             and all(z['prior']==archived[z['ordinal']] and z['reconciled']==key
+                     and z['reason']=='compatible_origin_envelope' for z in proofrows)
+             and len({canon(z['origin_candidates']) for z in proofrows})==1):
+          p0=(canon(proofrows[ordprior]),)
+          ord_evidence=proofrows[ordprior]['ordinal']
+         else:p0=None
         if p0:
          pr=json.loads(p0[0])
          if pr.get('reason')=='compatible_origin_envelope' and pr.get('reconciled')==[kind.split(':',1)[1],ref,original]:
           v=prior_vector(l,pr)
           if v and max(x['old_upper'] for x in v)<=oldcap+1e-8:
            cap=max(x['upper'] for x in v)
-           proof={'kind':'recalculated_exact_prior_origin_vectors','ordinal':ordprior,'origins':v}
+           proof={'kind':'recalculated_exact_prior_origin_vectors','ordinal':ord_evidence,'origins':v}
        if cap is None:reasons.append((ordinal,'no_complete_revalidated_competitor_proof'));continue
        changes.append({'ordinal':ordinal,'prior':y,'new_upper':cap,'historic':x,'proof':proof})
       updated=[list(x) for x in nq['recorded_competitors']]
