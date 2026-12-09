@@ -87,8 +87,11 @@ def main():
         l=r['language'];w=norm(r['lemma_candidate']);targets[l].add(w);ids[l,w].add(i)
         targets[l].update(norm(a) for a in r['lookup_forms'] if a)
     dev_file=repo/'stage642-final-development-identities.json'
-    d=json.loads(dev_file.read_text());raw=gzip.decompress(base64.b64decode(d['data'],validate=True))
-    require(hashlib.sha256(raw).hexdigest()==d['sha256']=='4558e6aa6dd0ef38a0a0fe793eb49eb460861eed3a705ede3b659de20a5a3a2a','development lock')
+    require(sha(dev_file)=='dee24a64efce104eb7b54b5b389f5f1b5c5b5e2d0ec049177ba8a5b0f4f9097c','development envelope lock')
+    d=json.loads(dev_file.read_text());compressed=base64.b64decode(d['data'],validate=True)
+    require(hashlib.sha256(compressed).hexdigest()==d['sha256']=='4558e6aa6dd0ef38a0a0fe793eb49eb460861eed3a705ede3b659de20a5a3a2a','development compressed lock')
+    raw=gzip.decompress(compressed)
+    require(hashlib.sha256(raw).hexdigest()=='cbf0fd19773413e3e1ee8c44d5a84d29a2a842b372dc8cc80b345bfb3e5b2bde','development uncompressed lock')
     development=list(map(json.loads,raw.splitlines()));require(len(development)==2133,'development dimensions')
     dev=collections.defaultdict(list)
     for r in development:
