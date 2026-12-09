@@ -1,0 +1,39 @@
+{
+  "approved_and_replayed_lemma_file_bytes": 3376821,
+  "approved_and_replayed_lemma_sha256": "2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f",
+  "approved_lemma_rows": 79804,
+  "canonical_freq_writes": 0,
+  "canonical_rank_changes": 0,
+  "existing_sense_allocation_validated": false,
+  "lemma_file_replays_identical_and_match_approved": true,
+  "original_cleaning": {
+    "byte_parity": true,
+    "cleaned_denominator": 95796123,
+    "cleaned_rows": 105936,
+    "historic_intermediate_sha256": "f50463023d1105ae3db30e6c20d95a762ab0d38812353b3a36582bd79c40075c",
+    "known_cleaning_classes": {
+      "contains_digit": 3052,
+      "contraction_fragment": 9,
+      "html_entity_word": 11,
+      "one_char_noise": 19,
+      "placeholder_x_noise": 17,
+      "stretched_vowel_noise": 39
+    },
+    "raw_rows": 109083,
+    "raw_sha256": "5d6e12ca8cb5c298cc2c9fcb20348a3b626b65c3e7f20f5b45d2fb74a40de28e",
+    "raw_tokens": 104104424,
+    "wordform_IPM_is_not_annotated_lemma_or_sense": true
+  },
+  "original_cleaning_replays_identical": true,
+  "producer": {
+    "historical_producer_sha256": "9b7b634c30654a71ee6b5f18426c011dff0ce536881df8555f69de0a44169ac1",
+    "model_version": "en_core_web_sm 3.8.0",
+    "not_running_contextual_lemma_tagging_on_original_corpus_sentences": true,
+    "official_model_release": "https://github.com/explosion/spacy-models/releases/tag/en_core_web_sm-3.8.0",
+    "official_wheel_sha256": "1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85",
+    "parser_and_ner_active": false,
+    "processing_unit": "each listed wordform is a standalone spaCy document; take token zero lemma; lower and strip; sum displayed six-decimal input IPM as float; round on output",
+    "spacy_version": "3.8.11"
+  },
+  "schema": "stage643-bnc-original-lemma-file-byte-replay/1"
+}
