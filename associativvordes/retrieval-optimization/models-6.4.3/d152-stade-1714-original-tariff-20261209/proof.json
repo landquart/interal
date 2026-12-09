@@ -1,0 +1,56 @@
+{
+  "schema": "interal.stage643.documentary-annotation.v1",
+  "base_worklist_sha256": "b69f404f1654ba6546c42507e1fa65c6e17c3fc26e10e2dbdbdcd913b45f7015",
+  "exact_scope_key": [
+    "et11:family:st",
+    "0d29993266caddd6705593e52e3982157a42990e161a2f5355178cc3ec20e39b",
+    [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      126072,
+      0,
+      "44af1a17956db6e762df10d5e31d916928dde3013264c6c2984059460cdeec23",
+      "en-stade-en-noun-nWUWBn0d"
+    ]
+  ],
+  "language": "en",
+  "reference": "stade\tnoun",
+  "archive_gate": "resolve_exact_textile_gloss_and_donor_from_original_tariff",
+  "next_gate": "assess_root_admissibility_of_attested_french_tariff_correspondence_no_st_model_binding",
+  "proofs": [
+    {
+      "id": "FrenchBookOfRates-1714-p82",
+      "url": "https://archive.org/details/bim_eighteenth-century_the-french-book-of-rates_france_1714/page/n89/mode/1up",
+      "image_url": "https://archive.org/download/bim_eighteenth-century_the-french-book-of-rates_france_1714/page/n89",
+      "printed_page": 82,
+      "leaf": 89,
+      "sha256": "397cd997dac95b1dde7ba92dfa70affd80ac751931cc6afcbecb20be3c783e66",
+      "reading": "Stuffs Stades per Piece of 18 Ells",
+      "tariff": {
+        "unit_count": 18,
+        "units": "ells",
+        "livres": 8,
+        "sols": 0
+      },
+      "verified": "Visually read original digitized page including currency column heads; French-to-English translation identified on title page."
+    },
+    {
+      "id": "Recueil-1725-1-p115",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Recueil_des_tarifs_des_droits_d%27entr%C3%A9es_et_sorties_%28microforme%29_-_qui_se_per%C3%A7oivent_presentement_sur_toutes_sortes_de_marchandises_%26_denr%C3%A9_es%2C_dans_toutes_les_do%C3%BCanes_%28IA_cihm_18788%29.pdf#page=151",
+      "printed_page": 115,
+      "pdf_page": 151,
+      "sha256": "f95e6ad5dd06f32c39bf1abf58a1bcc341dc35b70bf9c782f516eba24aae0100",
+      "reading": "Ostades & demies ostades, qui est une espèce de serge",
+      "tariff": {
+        "unit_count": 18,
+        "units": "aunes",
+        "livres": 8,
+        "sols": 0
+      },
+      "verified": "Visually read original digitized page. French annotation cites 3 July 1692 and 6 September 1701, both before the 1714 English publication."
+    }
+  ],
+  "interpretation": "The original English citation is now verified. Same commodity, length, duty and cognate label provide strong contextual evidence for English Stades rendering the French commodity name ostades in a shared tariff tradition. The surviving 1725 printing postdates the translation and is a witness to the tariff, not its literal exemplar. D151 separately documents French forms in 1573 and 1592. Do not equate older geographic manufacture, earlier ultimate etymology, or a lexical English reference to the port Stade. The ultimate etymology/test of undeformed relation to family ST remains open; no automatic exclusion or admission from this evidence alone.",
+  "canonical_changes": false,
+  "counted_as_resolved": false,
+  "rank_changes": 0
+}
