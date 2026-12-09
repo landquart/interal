@@ -1,0 +1,58 @@
+{
+  "schema": "stage643-v181-d150-recovery/1",
+  "baseline": "1d619a90023e3ce9c1de9d7d7fa3bb2917bb827c",
+  "replay_commit": "6b0b3f768bed717f1b86ec3824c024f96500bcc5",
+  "scopes": 46,
+  "recovered_exact_source_records": 44,
+  "by_language": {
+    "en": 39,
+    "de": 5
+  },
+  "unrecovered": [
+    {
+      "reference": "extraordinär\tadj",
+      "source_line": 6536627
+    },
+    {
+      "reference": "Absolutzahlung\tnoun",
+      "source_line": 9402983
+    }
+  ],
+  "unrecovered_source_sha256": "5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291",
+  "archive_artifacts": {
+    "en": 16067239172,
+    "de": 15495619991
+  },
+  "archive_source_locks": {
+    "en": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+    "de": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+  },
+  "tests": {
+    "frequency_byte_replay": true,
+    "exact_source_identity_replay": true,
+    "wrong_input_rejected": true,
+    "no_scope_merges": true,
+    "no_semantic_ipm_inferred": true
+  },
+  "local_checkpoint": {
+    "file": "Interal_D150_verified_recovery.zip",
+    "sha256": "9b4f05c8d98ae56b3515ab76295ad891969649ef1e394b47c516e0a9e00b0026",
+    "files": {
+      "replay.py": "0ee9156a55ccbcf851913cfe841160fb49d5a7ba42516be2188a7e19aab2ad02",
+      "receipt.json": "0c417c45f3a412c5f9124e80d2908a1d6eb84d560426a2a715c8396fbb688dd3",
+      "recover_scopes.py": "2eb277b79e465ea957f13fca1179ffc289871f130b382b3e1ae8c28e2d6117ae",
+      "scopes-replayed.json": "41e1a5ae791453c4f10274fa4c0a13cdd97483084dec3a105d1840753c4c4a1e",
+      "archive-receipt.json": "18dee8cbb640d0921d529a744ecf8598db36dfd095a8029465e93536f0e79813",
+      "read_public_7z.py": "f860bd80b7b639a1fc26c67bae310a8547bae82348e26e426a741336e6ed9988",
+      "residual-worklist.jsonl": "b69f404f1654ba6546c42507e1fa65c6e17c3fc26e10e2dbdbdcd913b45f7015"
+    }
+  },
+  "canonical_writes": 0,
+  "closed_scopes": 0,
+  "blockers": [
+    "missing exact V181 full replay SQLite package",
+    "missing V196/V197 replay package",
+    "remaining two frozen source records",
+    "scope-specific semantic frequency and model authority not established"
+  ]
+}
