@@ -1,0 +1,173 @@
+{
+  "status": "exact_original_recovered",
+  "lane": "less",
+  "base": "V154 -> V156-V163 -> V168-V181",
+  "original_sqlite_sha256": "79d722a6206626f1e1b0ede9cea15f09fe8540ab27a557366f1b5e65b088a0ff",
+  "sqlite_bytes": 1252339712,
+  "archive": {
+    "name": "Interal_V181_exact_20261210.sqlite.zst",
+    "sha256": "e1cc60e569562e0bc552bef8739fde2e2a6d91a23f6a7ec46e31ecab8f0cd309",
+    "bytes": 87985489,
+    "format": "zstd",
+    "decompressed_sha256": "79d722a6206626f1e1b0ede9cea15f09fe8540ab27a557366f1b5e65b088a0ff",
+    "private_drive_readback_sha256": "e1cc60e569562e0bc552bef8739fde2e2a6d91a23f6a7ec46e31ecab8f0cd309"
+  },
+  "v163": {
+    "sha256": "7321e94b3fde4f70f58798777cc3f34ad309986a44558f676e31bfbbb7f5e448",
+    "bytes": 840720384,
+    "archive_sha256": "c21f4b07640e20baaf719744b63568977973f1c87a15355764f82515c652e4a3"
+  },
+  "checks": {
+    "sqlite_integrity_check": "ok",
+    "foreign_key_check": "zero rows",
+    "final_appendices_original_btrees": 5,
+    "historical_scopes": 6179,
+    "recovered_decisions": 785,
+    "remaining_readings": 551,
+    "same_core_rows_v163_v181_bidirectional_except": true,
+    "exact_verified_transitions": 53
+  },
+  "counts": {
+    "ipm_source": 23,
+    "ipm_spelling": 58053,
+    "ipm_lexeme": 14440,
+    "ipm_lexeme_source": 56650,
+    "ipm_scope": 26043,
+    "membership": 8200,
+    "binding": 8188,
+    "model": 4009,
+    "stage643_model_rank": 4008,
+    "stage643_working_rank": 4009
+  },
+  "tables": 291,
+  "input_artifacts": {
+    "national_original_en": {
+      "id": 16067239172,
+      "sha256": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99"
+    },
+    "national_original_de": {
+      "id": 15495619991,
+      "sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+    },
+    "national_original_ru": {
+      "id": 16068444968,
+      "sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e"
+    },
+    "alternate_en": {
+      "id": 16079637767,
+      "sha256": "8611a3e051dc2720349a77385cd619e018a780fcc6761ce8e44f7183ea579733"
+    },
+    "alternate_ru": {
+      "id": 16077702810,
+      "sha256": "2a63a4bfc953fd3ff5428576c71a72310ced74ab1aa2d4a3120152e0fd3770b1"
+    },
+    "V180_replay_archive": {
+      "sha256": "227ef3fbe6ae1632c91ece8e6bd12d1f08acc126982eaca312403db3085adada"
+    },
+    "V181_replay_archive": {
+      "sha256": "85f9bfb4a0e7180c2e6cfd1daf3b543bf8326b39923f526ed79e30e7c0c649e7"
+    }
+  },
+  "v156_v163": [
+    {
+      "version": 156,
+      "sha256": "4de27c11af51236ccbfc136175e74d00fc911c4c613f0b341e415150cfa1c59e"
+    },
+    {
+      "version": 157,
+      "sha256": "e96db9974e012701c2e0404d16fb300924735b991cd83c282d00292e1b5422af"
+    },
+    {
+      "version": 158,
+      "sha256": "d9b09dd7416c06e198493b13db2f8dd358a1f5949fdffb9b643622b934664aa6"
+    },
+    {
+      "version": 159,
+      "sha256": "5ed9dd9f75e1c5b9fc0325e20461e7c46119e79c3f6b4f7755b0f0a0b2b3eeba"
+    },
+    {
+      "version": 160,
+      "sha256": "a2b6071df114903e4c63789076122c625f7a7b1102e0445627563ae2cbff61ba"
+    },
+    {
+      "version": 161,
+      "sha256": "6895dd7ad3808c5895cae4a5f6c954bcdabc13277501b52b113a5f93e4166630"
+    },
+    {
+      "version": 162,
+      "sha256": "7c0510feb0457c9bdfff8fde26439a42a62ec47c2693a66a994cd17965578cbe"
+    },
+    {
+      "version": 163,
+      "sha256": "7321e94b3fde4f70f58798777cc3f34ad309986a44558f676e31bfbbb7f5e448"
+    }
+  ],
+  "v168_v181": [
+    {
+      "proofs": 237,
+      "sha256": "ca3ce8705fe1df219c9e76cfa2c7c699c973b69488c81bdc643f464409794fb7",
+      "version": 168
+    },
+    {
+      "proofs": 6,
+      "sha256": "53e5de7b0bbdeedaf2f11f452e38b0da2a7eb54469f068b21581e3d6cda78584",
+      "version": 169
+    },
+    {
+      "proofs": 71,
+      "sha256": "5cdda8834827f9317b5cbb09e2e58237391f7c3564cd165103e6c2c57a99abd7",
+      "version": 171
+    },
+    {
+      "proofs": 6,
+      "sha256": "164cc0cfba6bd91fd4b3a18283f587144c468b493f276c8bc131a6a3aede0897",
+      "version": 172
+    },
+    {
+      "proofs": 15,
+      "sha256": "a59d2b75ed8b2600ccaca0cdb9d1ab667a893933037f7e4b73d0f3b73d5145d1",
+      "version": 173
+    },
+    {
+      "proofs": 76,
+      "sha256": "ad6ca73dcd807d249fa81c6211802dfdd5861465a2951f29a2f6e348bd94b241",
+      "version": 174
+    },
+    {
+      "proofs": 200,
+      "sha256": "5e94424481cd9c96c6395127a1d4406ec9b4c5cda74f515a2ca676cc381b2dc6",
+      "version": 175
+    },
+    {
+      "proofs": 6,
+      "sha256": "f06ec0e2b61184082dd35a5c9941e001967da7e10b6e21a72f229dace2f11b77",
+      "version": 176
+    },
+    {
+      "proofs": 18,
+      "sha256": "c25c4d442e9b5bfa3179f0567d156790089ef4f38275a1023854040110e0adb8",
+      "version": 177
+    },
+    {
+      "proofs": 16,
+      "sha256": "d2d882fd745dadf690d2f9c10b5860114d353285fdc3fb85867b982a1b832df1",
+      "version": 178
+    },
+    {
+      "proofs": 58,
+      "sha256": "4c4da6f2543f4c714123a6f399372627a3271be8f4544f0f72e9809d862f710b",
+      "version": 179
+    },
+    {
+      "proofs": 26,
+      "sha256": "05d2358fef2ec19b24b787b01e0b335d4f2c599a6970b27b4cd4e74d4ad15f52",
+      "version": 180
+    },
+    {
+      "proofs": 50,
+      "sha256": "79d722a6206626f1e1b0ede9cea15f09fe8540ab27a557366f1b5e65b088a0ff",
+      "version": 181
+    }
+  ],
+  "scope": "Recovery of historical database only. No newly inferred lexemes, model changes, corpus frequencies, ranking methodology changes, or production switch. Original 551 unresolved readings retained. IPM correction remains a separate next task."
+}
