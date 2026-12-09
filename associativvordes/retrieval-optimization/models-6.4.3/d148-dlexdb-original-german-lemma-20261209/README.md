@@ -1,0 +1,7 @@
+# D148 — reconcile the original German lemma source, not a normalized alias
+
+The checked range extractor from the repository (extract_stage643_dlex_lemma_member.py) recovered the complete 139,625,093-byte lem.tsv member of [dlexDB v2](https://zenodo.org/records/15264903). The locale did not affect lookup: read the publisher bytes, retain their exact orthography, and compare the reported IPM to the original integer numerator and pinned denominator. The two joins were byte-identical.
+
+All four retained positive D146 dlexDB rows reconcile uniquely to the publisher source. In particular *Kontext* really is uppercase in the original (985 occurrences), despite lowercase in the cleaned list. The original form *kontextsensitiv* has 9 occurrences, *extraordinär* 11, and *Präposition* 73 across the entire lemma. The 73 cannot be allocated separately to both residual *Präposition* senses. The missing exact heads do not establish numeric zero. These observations remove the spelling-provenance ambiguity for this source only; part-of-speech and sense allocation are not proved by the lemma member. No canonical IPM or rank was applied and the V181 queue is unchanged.
+
+Run python3 join_raw.py ORIGINAL_LEM_TSV D146_GERMAN_AGGREGATES_JSON. It refuses wrong original or D146 artifact bytes, insists that each retained positive row reconciles uniquely, and records the exact source line and line digest.
