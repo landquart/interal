@@ -1,0 +1,50 @@
+{
+  "schema": "interal.stage643.documentary-annotation.v1",
+  "base_worklist_sha256": "b69f404f1654ba6546c42507e1fa65c6e17c3fc26e10e2dbdbdcd913b45f7015",
+  "exact_scope_key": [
+    "et11:family:st",
+    "0d29993266caddd6705593e52e3982157a42990e161a2f5355178cc3ec20e39b",
+    [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      126072,
+      0,
+      "44af1a17956db6e762df10d5e31d916928dde3013264c6c2984059460cdeec23",
+      "en-stade-en-noun-nWUWBn0d"
+    ]
+  ],
+  "language": "en",
+  "reference": "stade\tnoun",
+  "archive_gate": "resolve_exact_textile_gloss_and_donor_from_original_tariff",
+  "next_gate": "textile_donor_supported_by_independent_earlier_witnesses_confirm_1714_translation_and_root_before_admission",
+  "proofs": [
+    {
+      "id": "Nicolay-1573-165",
+      "url": "https://www.exvibris.fr/MBN/2-Stockage/2_REGIONS_REGIONALISME/25_Centre/25.8_Loire_-_Rhone/25.8_Description_generale_Lyon_et_anciennes_provinces_du_lyonnai-De_Nicolay.pdf#page=180",
+      "source": "Nicolas de Nicolay, description from 1573, printed edition 1881",
+      "printed_page": 165,
+      "pdf_page": 180,
+      "pdf_sha256": "7aebb3f5243cfb34223d4166399c5f75807d01d917c7a18b59de844d0d308c2c",
+      "reading": "Demies ostades d’Amiens & d’Abeville; Ostades & ostadins d’Abeville.",
+      "finding": "French ostade was an ordinary textile name separately specified by place of production, not simply the name of the port Stade."
+    },
+    {
+      "id": "Nicolay-1573-176",
+      "url": "https://www.exvibris.fr/MBN/2-Stockage/2_REGIONS_REGIONALISME/25_Centre/25.8_Loire_-_Rhone/25.8_Description_generale_Lyon_et_anciennes_provinces_du_lyonnai-De_Nicolay.pdf#page=191",
+      "printed_page": 176,
+      "pdf_page": 191,
+      "reading": "Demies ostades, Ostadines.",
+      "finding": "Same source independently lists both forms in a goods list; this is a second locus, not an independent source."
+    },
+    {
+      "id": "Saint-Malo-1592-CC19-f274r",
+      "url": "https://journals.openedition.org/abpo/pdf/3914#page=23",
+      "locator": "Saint-Malo municipal archives, CC 19, Impositions, f. 274r, Jean Guillaudeu, 27 June 1592, as transcribed in note 94",
+      "reading": "douze pieczes ostades",
+      "finding": "An independent archival document records textile pieces traded under the name; verification was through the published transcription, not the manuscript."
+    }
+  ],
+  "interpretation": "The older witnesses support the French commodity name behind the 1725 ostades tariff parallel identified in D140. Multiple places of manufacture under separately specified provenance weaken a simple town-of-origin inference but do not disprove a remote place-name etymology. The exact English entry on p. 82 (1714, ESTC T107098) and its textual relationship to the French tariff remain unverified. Neither compatible gloss nor spelling authorizes a link to the ST family.",
+  "canonical_changes": false,
+  "counted_as_resolved": false,
+  "rank_changes": 0
+}
