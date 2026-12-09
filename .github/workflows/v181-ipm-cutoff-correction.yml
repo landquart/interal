@@ -16,7 +16,8 @@ jobs:
         with:
           sparse-checkout: |
             associativvordes/audit/stage643-v181
-            associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
+            associativvordes/frequency lists/es
+            associativvordes/retrieval-optimization/models-6.4.3
             associativvordes/retrieval-optimization/models-6.4.3/d129-exact-ukwac-and-fanac-rank-proof-20261209
             associativvordes/retrieval-optimization/models-6.4.3/d130-exact-dewac-and-ruwac-replays-20261209
       - uses: actions/setup-python@v5
@@ -32,6 +33,7 @@ jobs:
           M=associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
           (cd "$D"; python -m unittest -v test_correction)
           (cd "$C"; python -m unittest -v test_bounds)
+          (cd "$C/slr"; python -m unittest -v test_slr)
           (cd "$BASE"; sha256sum -c SHA256SUMS)
           cat "$BASE"/V181.sqlite.zst.part-{00,01,02} | zstd -d -o "$RUNNER_TEMP/V181.sqlite"
           python "$D/apply_correction.py" --base "$RUNNER_TEMP/V181.sqlite" --patch "$D/corrections.jsonl.gz" --audit "$D/source-audit.json" --manifest "$M/source-manifest.json" --output "$RUNNER_TEMP/corrected.sqlite" --receipt "$RUNNER_TEMP/parent.json"
@@ -48,4 +50,12 @@ jobs:
           for x in (a,b):x.pop("output_sha256")
           assert a==b,(a,b)
           print("Both logical replays verified")
+          PY
+          python "$C/slr/apply_slr.py" --base "$RUNNER_TEMP/cutoff.sqlite" --parent-receipt "$RUNNER_TEMP/cutoff.json" --patch "$C/slr/bounds.jsonl.gz" --audit "$C/slr/source-audit.json" --manifest "$M/source-manifest.json" --approved "associativvordes/frequency lists/es/es_wordlist.lemmatized_stanza_ipm6.json" --output "$RUNNER_TEMP/slr.sqlite" --receipt "$RUNNER_TEMP/slr.json"
+          python - "$C/slr/integration-receipt.json" "$RUNNER_TEMP/slr.json" <<'PY'
+          import json,sys
+          a,b=[json.load(open(p)) for p in sys.argv[1:]]
+          for x in (a,b):x.pop("output_sha256")
+          assert a==b,(a,b)
+          print("SLR21 source and logical replay verified")
           PY

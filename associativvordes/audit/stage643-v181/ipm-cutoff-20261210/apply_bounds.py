@@ -61,24 +61,42 @@ def logical_hash(c,tables):
         for row in c.execute(f'SELECT * FROM "{t}" ORDER BY '+",".join(map(str,range(1,columns+1)))):
             h.update((J(row)+"\n").encode())
     return h.hexdigest()
-def apply(base,patch,audit,manifest_path,output,receipt_path,parent_receipt=None):
-    if sha(base)!=BASE:
-        need(parent_receipt is not None,"base lock")
-        parent=json.loads(parent_receipt.read_text())
-        need(parent["output_sha256"]==sha(base) and parent["base_sha256"]=="79d722a6206626f1e1b0ede9cea15f09fe8540ab27a557366f1b5e65b088a0ff","parent byte lock")
-        tables={"ipm_lexeme","ipm_lexeme_source","binding","stage643_frequency_replay","stage643_membership_ipm","direct_preferred_model","stage643_current_recorded_pool",*RANKS,"stage643_ipm_native_correction"}
-        with sqlite3.connect(base.resolve().as_uri()+"?mode=ro&immutable=1",uri=True) as db:
-            need(logical_hash(db,tables)=="d24ebcf313eb97d52bde2c56a949cc93bbee00e27535883ef3d94bc5e64e4333","parent logical lock")
-    base_bytes=sha(base)
-    need(not output.exists(),"output exists")
-    a=json.loads(audit.read_text())
-    need(a["base_sha256"]==BASE and sha(patch)==a["correction_sha256"] and sha(manifest_path)==a["source_manifest_sha256"],"patch lock")
-    manifest=json.loads(manifest_path.read_text())
+def cutoff_audit(a,manifest,manifest_path):
     from cutoff_rules import SPECS
     models=manifest_path.parent.parent
     for l,(source,receipt,den,nrows,mass,bodysha) in SPECS.items():
         f=models/receipt; pr=json.loads(f.read_text())
         need(sha(f)==a["sources"][source]["receipt_sha256"] and pr["full_original_approved_json_byte_parity"] and pr["eligibility_complete"] and pr["approved_denominator"]==den and pr["raw_rows"]==nrows and pr["raw_total_tokens"]==mass and pr["approved_sha256"]==manifest[source]["adapted_sha256"],"historical cutoff receipt")
+
+def cutoff_row(p,r,cfg,manifest,a,old):
+    i,s=p["lexeme"],p["source"]
+    validate(p,r,cfg[s],manifest)
+    need(p["proof"]["receipt_sha256"]==a["sources"][s]["receipt_sha256"],"receipt lock")
+    obs=json.loads(old.execute("select payload from stage643_ipm_rescan where lexeme_id=? and source_id=?",(i,s)).fetchone()[0])
+    need(obs["state"]=="truncated_absent" and not obs["exact_rows"] and not obs["variant_rows"] and obs["source_sha256"]==cfg[s]["sha256"],"cutoff observation")
+    need(not json.loads(r[-1]).get("conflicts"),"scope conflict")
+
+def apply(base,patch,audit,manifest_path,output,receipt_path,parent_receipt=None,policy=None):
+    if policy is None:
+        policy=dict(base=BASE,parent_base="79d722a6206626f1e1b0ede9cea15f09fe8540ab27a557366f1b5e65b088a0ff",
+                    parent_hash="d24ebcf313eb97d52bde2c56a949cc93bbee00e27535883ef3d94bc5e64e4333",
+                    parent_table="stage643_ipm_native_correction",ledger="stage643_ipm_cutoff_correction",
+                    revision="native-cutoff-envelope-v1",audit=cutoff_audit,row=cutoff_row)
+    locked_base=policy["base"];ledger=policy["ledger"];revision=policy["revision"]
+    need(ledger.isidentifier(),"ledger identifier")
+    if sha(base)!=locked_base:
+        need(parent_receipt is not None,"base lock")
+        parent=json.loads(parent_receipt.read_text())
+        need(parent["output_sha256"]==sha(base) and parent["base_sha256"]==policy["parent_base"],"parent byte lock")
+        tables={"ipm_lexeme","ipm_lexeme_source","binding","stage643_frequency_replay","stage643_membership_ipm","direct_preferred_model","stage643_current_recorded_pool",*RANKS,policy["parent_table"]}
+        with sqlite3.connect(base.resolve().as_uri()+"?mode=ro&immutable=1",uri=True) as db:
+            need(logical_hash(db,tables)==policy["parent_hash"],"parent logical lock")
+    base_bytes=sha(base)
+    need(not output.exists(),"output exists")
+    a=json.loads(audit.read_text())
+    need(a["base_sha256"]==locked_base and sha(patch)==a["correction_sha256"] and sha(manifest_path)==a["source_manifest_sha256"],"patch lock")
+    manifest=json.loads(manifest_path.read_text())
+    policy["audit"](a,manifest,manifest_path)
     old=sqlite3.connect(base.resolve().as_uri()+"?mode=ro&immutable=1",uri=True)
     cfg={s:{"language":l,"category":k,"sha256":h} for s,l,k,h in old.execute("select id,language,category,sha256 from ipm_source")}
     need(len(cfg)==23 and len(manifest)==22,"source census")
@@ -90,23 +108,19 @@ def apply(base,patch,audit,manifest_path,output,receipt_path,parent_receipt=None
         shutil.copyfile(base,target)
         c=sqlite3.connect(target)
         c.execute("PRAGMA foreign_keys=ON")
-        c.execute("CREATE TABLE stage643_ipm_cutoff_correction(lexeme_id text not null,source_id text not null,payload text not null,primary key(lexeme_id,source_id),foreign key(lexeme_id,source_id) references ipm_lexeme_source(lexeme_id,source_id)) without rowid")
+        c.execute(f"CREATE TABLE {ledger}(lexeme_id text not null,source_id text not null,payload text not null,primary key(lexeme_id,source_id),foreign key(lexeme_id,source_id) references ipm_lexeme_source(lexeme_id,source_id)) without rowid")
         applied=collections.defaultdict(list);langs=set();seen=set();counts=collections.Counter()
         with gzip.open(patch,"rt",encoding="utf-8") as f:
             for line in f:
                 p=json.loads(line);i,s=p["lexeme"],p["source"]
                 need((i,s) not in seen,"duplicate patch key");seen.add((i,s))
                 r=old.execute("select ipm_lower,ipm_upper,lexical_point_ipm,state,language,word,evidence from ipm_lexeme_source where lexeme_id=? and source_id=?",(i,s)).fetchone()
-                validate(p,r,cfg[s],manifest)
-                need(p["proof"]["receipt_sha256"]==a["sources"][s]["receipt_sha256"],"receipt lock")
-                obs=json.loads(old.execute("select payload from stage643_ipm_rescan where lexeme_id=? and source_id=?",(i,s)).fetchone()[0])
-                need(obs["state"]=="truncated_absent" and not obs["exact_rows"] and not obs["variant_rows"] and obs["source_sha256"]==cfg[s]["sha256"],"cutoff observation")
-                need(not json.loads(r[-1]).get("conflicts"),"scope conflict")
+                policy["row"](p,r,cfg,manifest,a,old)
                 lo,hi,pt=p["new"];ev=json.loads(r[-1])
-                ev.setdefault("proofs",[]).append({"evidence_id":f"native-cutoff-envelope-v1:{i}:{s}","lexeme":i,"source":s,"IPM":[lo,hi],"prior_IPM":p["prior"][:2],"scope":p["state"],"source_sha256":p["approved_sha256"],"original_sha256":p["original_sha256"],"source_native_proof":p["proof"],"sense_IPM_certified":False})
+                ev.setdefault("proofs",[]).append({"evidence_id":f"{revision}:{i}:{s}","lexeme":i,"source":s,"IPM":[lo,hi],"prior_IPM":p["prior"][:2],"scope":p["state"],"source_sha256":p["approved_sha256"],"original_sha256":p["original_sha256"],"source_native_proof":p["proof"],"sense_IPM_certified":False})
                 ev.update(IPM=[lo,hi],frequency_revision=p["revision"])
                 c.execute("update ipm_lexeme_source set ipm_lower=?,ipm_upper=?,lexical_point_ipm=?,state=?,evidence=? where lexeme_id=? and source_id=?",(lo,hi,pt,p["state"],J(ev),i,s))
-                c.execute("insert into stage643_ipm_cutoff_correction values(?,?,?)",(i,s,J(p)))
+                c.execute(f"insert into {ledger} values(?,?,?)",(i,s,J(p)))
                 applied[i].append(p);langs.add(p["language"]);counts[s]+=1
         need(len(seen)==a["corrections"] and counts=={s:v["changed"] for s,v in a["sources"].items() if v.get("changed")},"patch census")
         srcs=collections.defaultdict(dict)
@@ -125,7 +139,7 @@ def apply(base,patch,audit,manifest_path,output,receipt_path,parent_receipt=None
                 y=json.loads(old.execute("select payload from stage643_frequency_replay where lexeme_id=?",(i,)).fetchone()[0])
                 for z in (x,y):
                     z.update(F=F,source_F=F,IPM=srcs[i],categories=cats,typed_frequency=typed,
-                        source_bounds_complete=all(v[1] is not None for v in srcs[i].values()),frequency_revision="native-cutoff-envelope-v1")
+                        source_bounds_complete=all(v[1] is not None for v in srcs[i].values()),frequency_revision=revision)
                 # The original evidence is retained in the base and the source-specific ledger.
                 c.execute("update ipm_lexeme set F_lower=?,F_upper=?,payload=? where id=?",(*F,J(x),i))
                 c.execute("update stage643_frequency_replay set payload=? where lexeme_id=?",(J(y),i))
@@ -146,9 +160,9 @@ def apply(base,patch,audit,manifest_path,output,receipt_path,parent_receipt=None
             if i in changed:
                 F,typed=freq[i];x=json.loads(p);x.update(F=F,F_upper=F[1],updated_F_upper=F[1])
                 c.execute("update direct_preferred_model set F_lower=?,F_upper=?,payload=? where scope=?",(*F,J(x),s));ndirect+=1
-        c.execute("""update stage643_membership_ipm as m set (ipm_lower,ipm_upper,lexical_point_ipm,state)=
+        c.execute(f"""update stage643_membership_ipm as m set (ipm_lower,ipm_upper,lexical_point_ipm,state)=
         (select a.ipm_lower,a.ipm_upper,a.lexical_point_ipm,a.state from ipm_lexeme_source a where a.lexeme_id=m.lexeme_id and a.source_id=m.source_id)
-        where exists(select 1 from stage643_ipm_cutoff_correction a where a.lexeme_id=m.lexeme_id and a.source_id=m.source_id)""")
+        where exists(select 1 from {ledger} a where a.lexeme_id=m.lexeme_id and a.source_id=m.source_id)""")
         nm=c.execute("select changes()").fetchone()[0]
         # All existing external competitors are kept. A cap derived with an
         # invalid Italian normalization is historical, not a current certificate.
@@ -217,9 +231,9 @@ def apply(base,patch,audit,manifest_path,output,receipt_path,parent_receipt=None
         points=c.execute("select count(*) from ipm_lexeme_source where lexical_point_ipm is not null").fetchone()[0]
         unknown=c.execute("select count(*) from ipm_lexeme_source where ipm_upper is null").fetchone()[0]
         exact=c.execute("select count(*) from ipm_lexeme where F_lower=F_upper").fetchone()[0]
-        receipt={"base_sha256":BASE,"patch_sha256":sha(patch),"source_pairs":56650,"lexemes":len(freq),"corrected_pairs":len(seen),"corrected_lexemes":len(applied),"frequency_profiles_updated":len(changed),"legacy_F_recomputed_without_source_changes":legacy,
+        receipt={"base_sha256":locked_base,"patch_sha256":sha(patch),"source_pairs":56650,"lexemes":len(freq),"corrected_pairs":len(seen),"corrected_lexemes":len(applied),"frequency_profiles_updated":len(changed),"legacy_F_recomputed_without_source_changes":legacy,
                  "binding_frequency_updates":nbind,"preferred_model_frequency_updates":ndirect,"membership_frequency_updates":nm,"source_points":points,"unknown_upper":unknown,"exact_F":exact,"rank_status":stats,"unchanged_original_tables":untouched,
-                 "logical_delta_sha256":logical_hash(c,mutable|{"stage643_ipm_cutoff_correction"}),"integrity_check":"ok","foreign_key_check":"ok","production_changed":False,"global_certified":False,"complete":False}
+                 "logical_delta_sha256":logical_hash(c,mutable|{ledger}),"integrity_check":"ok","foreign_key_check":"ok","production_changed":False,"global_certified":False,"complete":False}
         c.close();old.close()
         need(sha(base)==base_bytes,"base mutated")
         receipt["output_sha256"]=sha(target)
