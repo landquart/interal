@@ -1,0 +1,74 @@
+{
+  "candidate_guard": {
+    "archived_payload_sha256": "c3781d81a25c0d00f0af319c025e61e6449656b4892b2007fcd814d8e82436d2",
+    "candidates": [
+      [
+        "effect",
+        [
+          "et11:membership:1108"
+        ]
+      ],
+      [
+        "efficacious",
+        [
+          "et11:membership:1109"
+        ]
+      ],
+      [
+        "efficient",
+        [
+          "et11:membership:1110"
+        ]
+      ]
+    ],
+    "id": "stage643:model:fac:en:prefix:out:ex",
+    "relation": "ancestor_control_not_binding"
+  },
+  "canonical_writes": 0,
+  "exact_scope": [
+    "et11:family:fac",
+    "dd27b706231354a36a3629dcfd5cce66824c0cc217951294196aa3c3405c8058",
+    [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      44349,
+      5,
+      "e66a73d81e44171a094caa69b1f6c7f3070c2cd6f88878330623a4e709ab7055",
+      "en-effective-en-adj-rdwLHI5r"
+    ]
+  ],
+  "faithful_counterexample_kernel": [
+    0
+  ],
+  "frequency_writes": 0,
+  "n_open": 46,
+  "queue_sha256": "b69f404f1654ba6546c42507e1fa65c6e17c3fc26e10e2dbdbdcd913b45f7015",
+  "schema": "stage643-national-source-addendum/1",
+  "scope": "English effective, adjective, effective group action",
+  "disposition": "upstream_gloss_error_verified_correction_proposed_not_applied",
+  "upstream": {
+    "url": "https://en.wiktionary.org/w/index.php?title=effective&oldid=93744693#Adjective",
+    "revision": "2026-10-19T19:07:31Z",
+    "finding": "Pinned source uses the literal no-group-element formulation; it is not an ingestion truncation."
+  },
+  "semantic_witness": {
+    "url": "https://kconrad.math.uconn.edu/blurbs/grouptheory/gpaction.pdf#page=9",
+    "locator": "Keith Conrad, Group Actions, Definition 2.17",
+    "corrected_gloss": "Of a group action: such that only the identity element acts trivially on every point.",
+    "counterexample_to_archived_gloss": "C2 acting on itself by addition mod 2 is effective but has the identity acting trivially."
+  },
+  "word_formation": {
+    "urls": [
+      "https://www.oxfordlearnersdictionaries.com/definition/english/effective",
+      "https://www.alatius.com/ls/index.php?l=effectivus"
+    ],
+    "finding": "The headword's route goes through the distinct Latin adjective effectivus and efficere. The archived ex- candidate set confirms related forms only. The prefix does not by itself settle the effectivus suffix boundary. Neither ordinary senses nor frequency transfer to this scoped sense."
+  },
+  "admission": null,
+  "frequency_interval": null,
+  "certified_representative": null,
+  "open_by_language": {
+    "en": 39,
+    "de": 7,
+    "ru": 0
+  }
+}
