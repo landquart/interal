@@ -1,0 +1,55 @@
+{
+  "version": 184,
+  "lane": "less",
+  "status": "partial_completion_audited",
+  "base_version": 182,
+  "base_sha256": "302c7b698ae8b3d6751537845973b008207848a572fd15e9cefffc72396a0649",
+  "versions": [
+    {
+      "version": 183,
+      "new_proofs": 18,
+      "remaining": 449,
+      "output_sha256": "78fa18c54e50a7b755f20c73fb20e1724a41f6f0f7ab75b8a2244f7279feef3c",
+      "delta_sha256": "b94c9372fe1977339aa4b369ac9e1f8184eb341aaf11f2b33e91e1a213d55581",
+      "plan_sha256": "a2c50f5c251ab4e662149273981a44614a2e4df647662036471265a811f8d21d",
+      "original_tables_checked": 296,
+      "changed_rank_models": 0
+    },
+    {
+      "version": 184,
+      "new_proofs": 11,
+      "remaining": 438,
+      "output_sha256": "c440f76d83ec297bac7baa541878e6d7785e3c042ba0ae91b2c7a5fbac36b12e",
+      "delta_sha256": "d3d19648f6eea75f645926e34c3f0cc33874b34cf2d6acb9b959cdf7acf2afc1",
+      "plan_sha256": "5fac10c71514d3933fb579f92795dc87344a7ebef8368d1577015d2a3668bdd6",
+      "original_tables_checked": 301,
+      "changed_rank_models": 2
+    }
+  ],
+  "replay_zip_sha256": "7d37dc488c31e9f4b42b5cf130405388b34969f2eb881d9cf8356534a76fe3ff",
+  "new_source_scope_decisions": 29,
+  "cumulative_since_v163": 898,
+  "remaining": {
+    "en": 236,
+    "de_primary": 129,
+    "de_additional": 73,
+    "ru": 0,
+    "total": 438
+  },
+  "audit": {
+    "independent_plan_equal": true,
+    "all_original_nonrank_tables_unchanged": true,
+    "membership_changes": 0,
+    "frequency_observations_mutated": 0,
+    "model_binding_changes": 0,
+    "strict_recorded_certificates_added": 0,
+    "strict_recorded_certificates_revoked": 0
+  },
+  "limitations": [
+    "Only main less lane",
+    "Editorial judgments separately attached to target readings, not blanket sense transfer",
+    "No global representative certification",
+    "Receipt published; replay archive supplied separately",
+    "Task incomplete"
+  ]
+}
