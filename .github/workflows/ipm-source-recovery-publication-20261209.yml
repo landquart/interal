@@ -1,0 +1,58 @@
+name: IPM source recovery publication 20261209
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - .github/workflows/ipm-source-recovery-publication-20261209.yml
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download the exact retained source inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ipm-artifacts"
+          for id in 15887999011 15888429424 15888987561 15889247612 15889828879 15890127675 16010188686 16010219617 16211084174 16211429288 16211484345 16211554042 16211773835 16212591108 16213616679 16214387374 16214432421 16214582088 16214612033; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/ipm-artifacts/github-actions-artifact-$id.zip"
+          done
+      - name: Reproduce and verify before publishing
+        run: |
+          set -euo pipefail
+          d=associativvordes/retrieval-optimization/models-6.4.3
+          p="$d/ipm-reconstruction/independent-recovery-20261209"
+          python "$p/recover.py" "$d" "$RUNNER_TEMP/ipm-artifacts" "$p/results"
+          python "$p/export_native_ipm.py" "$p/results"
+          python - "$p" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          actual=json.loads((p/'results/receipt.json').read_text())
+          expected=json.loads((p/'verified-receipt.json').read_text())
+          assert actual==expected
+          assert hashlib.sha256((p/'results/source-native-ipm.tsv').read_bytes()).hexdigest()=='3cfc48fe73eca91365e22490e71a5dd8f9ba62eadbac5a575dff4ad7cb37548a'
+          for s,m in actual['sources'].items():
+              f=p/'results'/(s.replace('/','__')+'.json')
+              assert hashlib.sha256(f.read_bytes()).hexdigest()==m['sha256']
+          PY
+          (cd "$d/ipm-reconstruction" && python -m unittest -v test_reconstruction)
+      - name: Commit only independently reproduced results
+        run: |
+          set -euo pipefail
+          p=associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction/independent-recovery-20261209/results
+          git add -- "$p"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish independently reproduced 22-source IPM recovery data"
+          git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
