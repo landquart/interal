@@ -1,0 +1,97 @@
+{
+  "status": "partial_completion_audited",
+  "base_commit": "07b8c85ef02c5a93cafd016d72cf6926f3ef3e8f",
+  "primary": {
+    "version": 196,
+    "base_version": 190,
+    "base_sha256": "477a1228b0392e7aa5e516636b094ec633ef008e8b627d035b3efe7186c099d8",
+    "output_sha256": "fb1179bfdfd3f4872472dea143ea522bc929eaeefe2ce9f8bd7449a51c3ded29",
+    "delta_sha256": "26743b427a5666df99564d1f4cbfaa5b89945b8fa3a80f313ddf22311322181b",
+    "plan_sha256": "38c42337d7e46037fd24597b13f36baa40b8d56830976a186a6e4129012b7ae1",
+    "queue_sha256": "08e8cf8472026e6ba4d21fa8c8f00dd3f5ae87e76dd62da1462d501db9e334f0",
+    "new_source_proofs": 12,
+    "original_tables_checked": 336,
+    "changed_rank_models": 4,
+    "exact_restore_verified": true,
+    "remaining": {
+      "en": 126,
+      "de_primary": 96,
+      "de_additional": 60,
+      "ru": 0,
+      "total": 282
+    }
+  },
+  "conditional": {
+    "base_version": 193,
+    "base_sha256": "ce75072971b75104f8b3f5413f0e0d52c775985f85b303b442df1c7bd52232f5",
+    "versions": [
+      {
+        "version": 194,
+        "new_source_proofs": 57,
+        "remaining": 943,
+        "original_tables_checked": 249,
+        "output_sha256": "9d4a3d326eb129e7fde218c2ba5102c87d0aa982fd8a725e3898d26ccd7008c3",
+        "delta_sha256": "b0e33a21cfa64b564716d9a7489fed94fea11982acb50f3bd9edf5f1ca00bb55",
+        "plan_sha256": "faeb43baedd57c82a1929c05f31235cca44f4ae833cde87fa2263562dc667772"
+      },
+      {
+        "version": 195,
+        "new_source_proofs": 66,
+        "positive": 45,
+        "incompatible_exact_readings": 21,
+        "remaining": 877,
+        "original_tables_checked": 254,
+        "output_sha256": "624686ac55229ce1a7ec27690df8231562f3c77e309dd7e5849c919a30003cae",
+        "delta_sha256": "7c24aa1c87188f9537bbd428fd7e318ecdc1bffd600355ac9579dbd73d949bc8",
+        "plan_sha256": "c81f5e2e093f5a9559e3fc277d1ebc54e8ab3add6fab51d78ce129083e5e3006"
+      },
+      {
+        "version": 197,
+        "new_source_proofs": 82,
+        "remaining": 795,
+        "original_tables_checked": 259,
+        "changed_rank_models": 12,
+        "output_sha256": "484990edb4df2d30ce38b4e89653c6231f8efbccbe278f25793e280eedd41b21",
+        "delta_sha256": "3b76c9530b54c2e14bc61a4a4a93fbffb5eee6ec9dce844d906f0cfc0e84d0f7",
+        "plan_sha256": "5608146733e4573b2df66db6448547a3678ba14b68612df84651bc75cbcc4340"
+      }
+    ],
+    "cumulative_delta_v193_v197_sha256": "ef9b4d32c39f02171f1d935943fbc341c1ecff7e5857da6bda972de5daca1935",
+    "exact_restore_verified": true,
+    "queue_sha256": "0e224644d2e576ae76f0f9d0bf79334b3f30949ba2cbd2837f9d997a9904e35c",
+    "remaining": {
+      "en": 464,
+      "de_primary": 187,
+      "de_additional": 144,
+      "ru": 0,
+      "total": 795
+    }
+  },
+  "tests": {
+    "status": "pass",
+    "exact_changed_conditional_slots": 205,
+    "negative_scopes_preserved": 21,
+    "graph_dependency_receipts": 82,
+    "independent_plan_equal": true,
+    "original_nonrank_tables_unchanged": true,
+    "frequency_observations_mutated": 0,
+    "membership_changes": 0,
+    "model_binding_changes": 0
+  },
+  "v198_dry_run": {
+    "new_source_proofs": 0,
+    "applied": false,
+    "plan_sha256": "3086d69af405c7d00833b6ae3e5bf01e339b6e05ca4fb3ae135344367014da8c"
+  },
+  "archive": {
+    "name": "Interal_V194_V197_replay.zip",
+    "bytes": 49814792,
+    "sha256": "fb33dccb26bb291483c8a5d6190868bf1eeb0f8756309b3cabdeea41bd3f3d60"
+  },
+  "limitations": [
+    "Only documentary source-scope decisions, not new membership admissions",
+    "No independent linguistic peer review or global representative certification",
+    "Queues incomplete",
+    "Full replay archive provided separately; this commit publishes audit manifest"
+  ]
+}
