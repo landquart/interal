@@ -67,7 +67,7 @@ def main():
     from scan_sources import scan
     from integrate_corrected_ipm import scores,annotated_native_route
     out.mkdir(parents=True,exist_ok=False)
-    locks={'lexemes.jsonl':'907101149a49b3c885461a1aac9db9cf79eb04bcc01453084771007e14e3019e','memberships.jsonl':'2d23e5bf2aadc83240248dc689456af4aaa3b3b89ddb562d07a3f4c2af89c780a9','senses.jsonl':'7a2dcf3e231757dae14f7881e2728d28240a8d3176634de7737dfd86125561b5','frequency_records.jsonl':'e50b9eb6626cdf46bb756f276e9c7ae39be6bdee5dba14506a759892edae7561','sources.jsonl':'a1cffd5742bb29322d0e98076d4b6db1e45d903d9afd2aff8d8285c9a6a992af'}
+    locks={"lexemes.jsonl":"907101149a49b3c885461a1aac9db9cf79eb04bcc01453084771007e14e3019e","memberships.jsonl":"2d23e5bf2aadc83240248dc689456af4aaa3b89ddb562d07a3f4c2af89c780a9","senses.jsonl":"7a2dcf3e231757dae14f7881e2728d28240a8d3176634de7737dfd86125561b5","frequency_records.jsonl":"e50b9eb6626cdf46bb756f276e9c7ae39be6bdee5dba14506a759892edae7561","sources.jsonl":"a1cffd5742bb29322d0e98076d4b6db1e45d903d9afd2aff8d8285c9a6a992af"}
     for f,h in locks.items():require(sha(db/f)==h,'archive lock '+f)
     lex={x['id']:x for x in read_jsonl(db/'lexemes.jsonl')}
     mem={x['id']:x for x in read_jsonl(db/'memberships.jsonl')}
