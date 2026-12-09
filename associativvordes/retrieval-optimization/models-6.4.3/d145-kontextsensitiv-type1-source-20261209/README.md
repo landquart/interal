@@ -1,0 +1,7 @@
+# D145 — independent resolution of the formal-language referent
+
+D121 located an apparent editorial error in V181 DE *kontextsensitiv* [110454,3]. The pinned live revision retains it, and its own cross-reference points to the correct type of grammar in sense [3]. The erroneous rendering is duplicated under the translations field, so neither the duplication nor derivative dictionary mirrors are independent evidence. The article's example [2] supports the corrected reading internally.
+
+Chomsky's original paper makes the distinction decisive: Restriction 1 allows empty context; Restriction 2 requires empty context. A type-2 grammar therefore meets Restriction 1, but the reverse does not hold for the language classes (Theorem 4). An elementary witness separating them is {a^n b^n c^n | n≥1}: context-sensitive, not context-free. The German Bremen source independently verifies the terminology for rules and grammars. This is a true class distinction, not a choice between interchangeable synonyms or two different etymologies.
+
+The accompanying JSON preserves the original exact source identity and gives a corrected gloss proposal for the same intended scope, not a second language sense or a duplicate member. No frozen gloss, membership, model, observed frequency, or rank was rewritten. No control slot was entered or touched. V181 remains 505 documented and 46 open. The next step for this row is to authorize the exact scope correction and validate the model anchor, not repeat formal-language research.
