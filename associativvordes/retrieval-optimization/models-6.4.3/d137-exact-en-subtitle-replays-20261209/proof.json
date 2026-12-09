@@ -1,0 +1,55 @@
+{
+  "open_source": {
+    "approved_rows": 356443,
+    "approved_sha256": "ff4cc4c96a64f4b66496b028c723527b6d54f749be30c46b8370af3425f7632a",
+    "decision": "None of the tested downloads matches the unchanged count basis. This does not rule out an unidentified adaptation. No replacement source or coverage bound adopted.",
+    "inferred_denominator": 6434732,
+    "source": "German Leipzig Wortschatz",
+    "status": "original producer and corpus edition unverified",
+    "tested_direct_full_corpus_token_totals": {
+      "deu_news_2008_300K": 6168215,
+      "deu_news_2009_300K": 6120652,
+      "deu_news_2010_300K": 5608013
+    }
+  },
+  "replay_script_sha256": "6abb1f82d71babdf2fcc8820edf70c38e801ca130ee11cba86f3cdf8ffe1bf5e",
+  "representative_writes": 0,
+  "runs_equal": true,
+  "runs_per_source": 2,
+  "schema": "stage643-d137-source-producer-audit/1",
+  "sources": [
+    {
+      "approved_rows": 868446,
+      "byte_parity_with_approved": true,
+      "exact_lexeme_points_inferred": 0,
+      "historical_exclusion_IPMs_verified": 2614,
+      "original_denominator": 534751689,
+      "pins": {
+        "approved": "e196731638caafd1dc26c1cdfc14b7042204ba7b9bbf075a99c9b1c05679b89d",
+        "historic_exclusion_ledger": "ca36f2002bbf00550de4b5330e508fc1e654bb8d763396404a51315e502017c4",
+        "lookup": "8b5c845960584fdf72291e4f70f0a5e4401568492f4e090c013eec00d67bda05",
+        "original": "188448ca157531e54dab4858473eebdd47651eced6da9732444ea3d008e09800"
+      },
+      "raw_rows": 955213,
+      "schema": "stage643-en-hermit-v8-fully-replayed/1",
+      "year": 2016
+    },
+    {
+      "approved_rows": 990949,
+      "byte_parity_with_approved": true,
+      "exact_lexeme_points_inferred": 0,
+      "historical_exclusion_IPMs_verified": 3288,
+      "original_denominator": 690871569,
+      "pins": {
+        "approved": "f2457a009c364a82bc6e43b30d591e5fd99f43ef8a763ed7fdba5a9eab7abc50",
+        "historic_exclusion_ledger": "25f5cb2f7ff3dacf00ebc344d80dfedd45d040f058f20965fd71852415f3a14b",
+        "lookup": "8b5c845960584fdf72291e4f70f0a5e4401568492f4e090c013eec00d67bda05",
+        "original": "7fea67ab954e2c01df6c608c9826e594cf36f8823b3243554f88245fb75dc506"
+      },
+      "raw_rows": 1656996,
+      "schema": "stage643-en-hermit-v8-fully-replayed/1",
+      "year": 2018
+    }
+  ],
+  "typed_frequency_writes": 0
+}
