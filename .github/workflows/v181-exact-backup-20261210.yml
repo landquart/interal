@@ -1,0 +1,113 @@
+name: Publish exact recovered V181 backup
+on:
+  push:
+    branches:
+      - audit/associative-index-retrieval-optimization-20261202
+    paths:
+      - .github/workflows/v181-exact-backup-20261210.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/stage643-v181
+            associativvordes/retrieval-optimization/models-6.4.3/v181-exact-restoration-20261210
+      - name: Receive one-file transfer credential encrypted to ephemeral public key
+        env:
+          REF: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          umask 077
+          dest=associativvordes/audit/stage643-v181/exact-backup
+          mkdir -p "$dest"
+          key="$RUNNER_TEMP/transfer-key.pem"
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out "$key" 2>/dev/null
+          openssl pkey -in "$key" -pubout -out "$dest/transfer-public.pem"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dest/transfer-public.pem"
+          git commit -m "Open ephemeral encrypted V181 backup transfer"
+          git push origin HEAD:refs/heads/"$REF"
+          for i in $(seq 1 90); do
+            git fetch --quiet origin "$REF"
+            if git cat-file -e "FETCH_HEAD:$dest/transfer-envelope.b64" 2>/dev/null; then
+              git merge --ff-only FETCH_HEAD
+              break
+            fi
+            sleep 4
+          done
+          test -f "$dest/transfer-envelope.b64"
+          base64 -d "$dest/transfer-envelope.b64" > "$RUNNER_TEMP/envelope.bin"
+          # The envelope may contain several independent OAEP blocks, each 512 bytes.
+          python - "$RUNNER_TEMP" <<'PY'
+          import pathlib,subprocess,sys
+          p=pathlib.Path(sys.argv[1]); b=(p/'envelope.bin').read_bytes()
+          assert len(b)%512==0 and 0<len(b)<=4096
+          out=b''
+          for i in range(0,len(b),512):
+              out+=subprocess.check_output(['openssl','pkeyutl','-decrypt','-inkey',str(p/'transfer-key.pem'),'-pkeyopt','rsa_padding_mode:oaep','-pkeyopt','rsa_oaep_md:sha256'],input=b[i:i+512])
+          assert out.startswith(b'https://') and b'\n' not in out
+          (p/'transfer-url').write_bytes(out)
+          PY
+          # Never log or commit the scoped source URL.
+          url="$(cat "$RUNNER_TEMP/transfer-url")"
+          echo "::add-mask::$url"
+          curl --silent --show-error --fail --location --retry 2 --max-time 180 "$url" -o "$RUNNER_TEMP/Interal_V181_exact_20261210.sqlite.zst"
+          rm -f "$key" "$RUNNER_TEMP/transfer-url" "$RUNNER_TEMP/envelope.bin"
+          unset url
+      - name: Validate archive and publish immutable backup in 32 MiB parts
+        env:
+          REF: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          dest=associativvordes/audit/stage643-v181/exact-backup
+          archive="$RUNNER_TEMP/Interal_V181_exact_20261210.sqlite.zst"
+          echo "e1cc60e569562e0bc552bef8739fde2e2a6d91a23f6a7ec46e31ecab8f0cd309  $archive" | sha256sum -c -
+          zstd -d "$archive" -o "$RUNNER_TEMP/V181.sqlite"
+          echo "79d722a6206626f1e1b0ede9cea15f09fe8540ab27a557366f1b5e65b088a0ff  $RUNNER_TEMP/V181.sqlite" | sha256sum -c -
+          python - "$RUNNER_TEMP/V181.sqlite" <<'PY'
+          import sqlite3,sys
+          c=sqlite3.connect('file:'+sys.argv[1]+'?mode=ro&immutable=1',uri=True)
+          assert c.execute('PRAGMA integrity_check').fetchall()==[('ok',)]
+          assert c.execute('PRAGMA foreign_key_check').fetchall()==[]
+          for t,n in {'ipm_source':23,'ipm_lexeme':14440,'ipm_lexeme_source':56650,'membership':8200,'model':4009}.items():
+              assert c.execute(f'SELECT count(*) FROM {t}').fetchone()[0]==n,t
+          PY
+          split -b 32M -d -a 2 "$archive" "$dest/V181.sqlite.zst.part-"
+          (cd "$dest"; sha256sum V181.sqlite.zst.part-* > SHA256SUMS)
+          python - "$dest" <<'PY'
+          import pathlib,json,hashlib,sys
+          p=pathlib.Path(sys.argv[1])
+          def sha(f):
+              with f.open('rb') as s:return hashlib.file_digest(s,'sha256').hexdigest()
+          parts=[{'file':f.name,'bytes':f.stat().st_size,'sha256':sha(f)} for f in sorted(p.glob('V181.sqlite.zst.part-*'))]
+          assert sum(x['bytes'] for x in parts)==87985489
+          m={'version':181,'lane':'less','status':'exact_original','archive_bytes':87985489,'archive_sha256':'e1cc60e569562e0bc552bef8739fde2e2a6d91a23f6a7ec46e31ecab8f0cd309','sqlite_bytes':1252339712,'sqlite_sha256':'79d722a6206626f1e1b0ede9cea15f09fe8540ab27a557366f1b5e65b088a0ff','parts':parts,'integrity_check':'ok','foreign_key_check':'ok','production_changed':False}
+          (p/'manifest.json').write_text(json.dumps(m,indent=2)+'\n')
+          PY
+          cat > "$dest/README.md" <<'EOF'
+          # Exact original V181 backup
+          
+          This directory contains the complete, byte-exact historical SQLite V181 (less lane), compressed with Zstandard and split into three ordered binary parts. It is not a new index release.
+          
+          From this directory:
+          
+          ```sh
+          sha256sum -c SHA256SUMS
+          cat V181.sqlite.zst.part-* > V181.sqlite.zst
+          echo 'e1cc60e569562e0bc552bef8739fde2e2a6d91a23f6a7ec46e31ecab8f0cd309  V181.sqlite.zst' | sha256sum -c -
+          zstd -d V181.sqlite.zst -o V181.sqlite
+          echo '79d722a6206626f1e1b0ede9cea15f09fe8540ab27a557366f1b5e65b088a0ff  V181.sqlite' | sha256sum -c -
+          ```
+          
+          The publication independently verifies archive and decompressed SHA-256, SQLite integrity and foreign keys, and core table counts. No production changes or new IPM decisions.
+          EOF
+          git rm "$dest/transfer-public.pem" "$dest/transfer-envelope.b64"
+          git add "$dest"
+          git commit -m "Publish complete byte-exact V181 SQLite backup in verified binary parts"
+          git push origin HEAD:refs/heads/"$REF"
