@@ -1,0 +1,126 @@
+{
+  "V181_documentary_scopes_unchanged": 505,
+  "V181_residual_unchanged": 46,
+  "arbitrary_unattested_spelling_claim": false,
+  "candidate": {
+    "archive_row": 527868,
+    "archive_slot": 0,
+    "model": "stage643:model:ag:en:latin-pivot:activus",
+    "word": "fanac"
+  },
+  "candidate_F": [
+    0.0,
+    0.26701706527006686
+  ],
+  "category_details": {
+    "normative": {
+      "F": [
+        0.0,
+        0.0
+      ],
+      "mean_IPM": [
+        0.0,
+        0.0
+      ],
+      "weight": 0.33333333333333337
+    },
+    "subtitles": {
+      "F": [
+        0.0,
+        0.0
+      ],
+      "mean_IPM": [
+        0.0,
+        0.0
+      ],
+      "weight": 0.33333333333333337
+    },
+    "web": {
+      "F": [
+        0.0,
+        0.8010511958102005
+      ],
+      "mean_IPM": [
+        0.0,
+        0.046778
+      ],
+      "weight": 0.33333333333333337
+    }
+  },
+  "comparator": {
+    "F": [
+      22.841492314790425,
+      68.85299336914257
+    ],
+    "exact_lexeme_frequency": true,
+    "lexeme": "et11:lexeme:1539",
+    "scopes": [
+      "et11:membership:1539"
+    ],
+    "senses": [
+      "et11:sense:1539"
+    ],
+    "word": "active"
+  },
+  "frequency_rows_written": 0,
+  "global_representative_certified": false,
+  "index_projection_changed": false,
+  "memberships_removed": 0,
+  "pins": {
+    "bnc": "190a98741f1a037f1da3ba747a1c0c6035536211ee31b6304887ccc2cc5cb377",
+    "frequency_engine": "f9c6fef4d829a31c4f2eaae012210fe4844d8ca78d8f8e3a8b744926f2aaee22",
+    "registry": "a04bd1575730bebcbf0519b10e94eb10636cf00a833d22f9726ed16ca3b0a8ad",
+    "source_lock": "d1a0777c5318b35992b60413cf43de203e3f1b7b709b1f3d5e7c5ca769cdee79",
+    "subtitles": "4fc05aca5e9fd7d874205f1951a188ca8fd622d9620466a46d228fe8a6db30ec",
+    "web": "4be5d610cc36e12f1f162a99359da2b4292a7123cb4afcafa458fee9e4c8e011"
+  },
+  "proof_scope": {
+    "BNC_and_subtitles_named_forms": [
+      "fan-ac",
+      "fan-aced",
+      "fan-acing",
+      "fan-acs",
+      "fanac",
+      "fanaced",
+      "fanacing",
+      "fanacs"
+    ],
+    "UK_web_named_forms": [
+      "fan-ac",
+      "fan-aced",
+      "fan-acing",
+      "fan-acs",
+      "fanac",
+      "fanaced",
+      "fanacing",
+      "fanacs",
+      "fannac",
+      "fannaced",
+      "fannacing",
+      "fannacs"
+    ],
+    "atomic_scope": "one documented candidate vs one active comparator in the named spelling inventory"
+  },
+  "schema": "stage643-v181-d129-strict-named-rank-branch-proof/1",
+  "selection_difference_lower": 22.574475249520358,
+  "source_IPM_intervals": {
+    "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+      0,
+      0
+    ],
+    "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+      0,
+      0.0
+    ],
+    "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+      0,
+      0.0
+    ],
+    "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+      0,
+      0.046778
+    ]
+  },
+  "strict_named_branch_pruned": true,
+  "typed_lexeme_points_written": 0
+}
