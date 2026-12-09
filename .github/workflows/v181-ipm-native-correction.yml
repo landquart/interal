@@ -1,0 +1,43 @@
+name: V181 native IPM correction replay
+on:
+  push:
+    paths:
+      - 'associativvordes/audit/stage643-v181/ipm-correction-20261210/**'
+      - '.github/workflows/v181-ipm-native-correction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/stage643-v181
+            associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify and replay the evidence-bearing delta
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=associativvordes/audit/stage643-v181/exact-backup
+          D=associativvordes/audit/stage643-v181/ipm-correction-20261210
+          M=associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
+          (cd "$D"; python -m unittest -v test_correction)
+          (cd "$BASE"; sha256sum -c SHA256SUMS)
+          cat "$BASE"/V181.sqlite.zst.part-{00,01,02} | zstd -d -o "$RUNNER_TEMP/V181.sqlite"
+          python "$D/apply_correction.py" --base "$RUNNER_TEMP/V181.sqlite" --patch "$D/corrections.jsonl.gz" --audit "$D/source-audit.json" --manifest "$M/source-manifest.json" --output "$RUNNER_TEMP/corrected.sqlite" --receipt "$RUNNER_TEMP/replay.json"
+          python - "$D/integration-receipt.json" "$RUNNER_TEMP/replay.json" <<'PY'
+          import json, sys
+          expected, actual = [json.load(open(p)) for p in sys.argv[1:]]
+          # SQLite page layouts are engine-dependent. The logical delta and
+          # all evidence counts must reproduce independently.
+          for r in (expected, actual):
+              r.pop("output_sha256")
+          assert expected == actual, (expected, actual)
+          print("Exact logical replay verified")
+          PY
