@@ -1,0 +1,12 @@
+# V181 fine/coactive documentary and raw BNC provenance gate (D96)
+
+Two exact English scope keys retain the distinction between historical gloss identity and a verified registered model. The Anglo-Norman source attests the payer-side *finer*, while Fabyan's checked 1811 reprint, p.615, documents recipient-side *fyned*; the NED dates that cited witness to 1559. The original 1516 leaf was not independently inspected, so no antedating is claimed. Original Bullokar (1616) and Cockeram (1623) identify compulsory *coactiue*, as opposed to the separate sense of acting together. Both place the compulsion noun nearby, without stating the formation direction. Independent medieval Latin *coactivus* evidence and an explicit French loan do not establish an English loan. The proposed English noun/verb route and the Latin head are kept separate.
+
+In the original BNC XML, the controlled and independently reviewed implementation identifies **114** clear monetary-penalty uses of *fined* in **63** documents. Verified original catalogue/ledger links and exact word positions support these uses; one repeated passage and one ambiguous historical settlement are withheld. In the raw corpus this corresponds to a minimum 1.190027 IPM for the narrow reading, **not an approved input to the index**.
+
+The approved BNC *fine* row (163.315586 IPM) implies 15,645 tokens, while the standard raw dictionary lookup groups 17,298 tokens across six forms. The only subset of those full form counts that numerically equals 15,645 is *fine*, *fines*, *finest*; a compatible sum is not evidence that the actual original transform used exactly that subset. In particular no positive allocation of the 114 *fined* observations to the approved row is justified. The validation script records and enforces the mismatch, rather than fabricating an approved lower bound or updating F. No rank or representative changes follow.
+
+Documentary receipt SHA-256: 0d55128df28a7a3ef74fd3312d1be04e035589b0901c3afce48f3d32e218a3de. Two raw diagnostic runs were byte-identical (SHA-256 640f44e16bf24e77a61b95b332fcebac3428f6c5f46d368850fbd907a2baf926). The national documentary count remains 499/551 (52 pending).
+
+To reproduce the raw diagnostic:
+`python -B replay_fine_floor.py --raw LOCKED_BNC_INPUTS --code FROZEN_STAGE643_ENGINE --source-lock LOCK --source-root LIST_DIR --sensitivity D94_SPELLING_JSON --manifest fine-manifest.json --output OUT_JSON`
