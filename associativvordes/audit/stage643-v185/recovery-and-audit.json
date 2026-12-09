@@ -1,0 +1,42 @@
+{
+  "version": 185,
+  "lane": "less",
+  "status": "partial_completion_audited",
+  "base_version": 184,
+  "base_sha256": "c440f76d83ec297bac7baa541878e6d7785e3c042ba0ae91b2c7a5fbac36b12e",
+  "output_sha256": "237c1d3fc9c9400ffb93b8cdf176ccab155832d6abd2f67f5968164dcf5df74c",
+  "delta_sha256": "13b77b3fcc95aabd8afb96c62ce77a3bc0cf77268f30ca1aa5e4f8dde1be46bd",
+  "plan_sha256": "25aff4f134d67643203ed793433ab6e0eae304644b3adf52de4e39ee0d9b602a",
+  "replay_zip_sha256": "5106fd8b22cdf7684cfe754858401e58c0a59ff4ce570d0c9d8db9b6b462d604",
+  "remaining_queue_sha256": "98c6ade7b6f2a5103b866734e97aaff4fc77a966459b6c765b6c1c36a5b753d6",
+  "new_source_scope_decisions": 24,
+  "positive_formation_readings": 3,
+  "incompatible_origin_readings": 21,
+  "cumulative_since_v163": 922,
+  "remaining": {
+    "en": 213,
+    "de_primary": 129,
+    "de_additional": 72,
+    "ru": 0,
+    "total": 414
+  },
+  "audit": {
+    "original_tables_checked": 306,
+    "independent_plan_equal": true,
+    "all_original_nonrank_tables_unchanged": true,
+    "membership_changes": 0,
+    "frequency_observations_mutated": 0,
+    "model_binding_changes": 0,
+    "changed_rank_models": 1,
+    "strict_recorded_certificates_added": 0,
+    "strict_recorded_certificates_revoked": 0
+  },
+  "limitations": [
+    "Only main less lane",
+    "Negative decisions scope to exact dictionary readings, not whole-word exclusions",
+    "Prior holds preserved",
+    "No global representative certification",
+    "Report published; replay archive supplied separately",
+    "Task incomplete"
+  ]
+}
