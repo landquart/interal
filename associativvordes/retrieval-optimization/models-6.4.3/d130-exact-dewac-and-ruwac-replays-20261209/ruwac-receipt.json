@@ -1,0 +1,51 @@
+{
+  "approved_source_sha256": "3ef3d1d8240c41dd970bc0bbbad4783cfcc29d3ac37ca223223d7418ce988369",
+  "canonical_ranking_changed": false,
+  "historic_bundle_sha256": "c427bab2c5971536e96cdf474e03c84073dee92fa151615bce39735e5eb959ee",
+  "kept_tag_rows": {
+    "a": 77467,
+    "c": 264,
+    "i": 1481,
+    "m": 1062,
+    "n": 227887,
+    "p": 3242,
+    "q": 916,
+    "r": 12415,
+    "s": 292,
+    "v": 48009
+  },
+  "method": "UTF-8; valid source tags only; first raw frequency column; soft-hyphen removal; aggregate exact lemmas; cutoff and denominator per archived variant",
+  "original_sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6",
+  "raw_count": 493246,
+  "raw_frequency": 1581955656,
+  "replays": {
+    "all": {
+      "byte_parity": true,
+      "candidates": 358070,
+      "denominator": 1474385835,
+      "differences": {
+        "counts": [],
+        "extras": [],
+        "missing": []
+      },
+      "expected": 358070,
+      "historic_sha": "0e51e956298ac280983b33c0e266f2f6e6ff42bc866f5944e93aa18e8024ef7c",
+      "replayed_sha": "0e51e956298ac280983b33c0e266f2f6e6ff42bc866f5944e93aa18e8024ef7c"
+    },
+    "recommended_min100": {
+      "byte_parity": true,
+      "candidates": 162487,
+      "denominator": 1464816263,
+      "differences": {
+        "counts": [],
+        "extras": [],
+        "missing": []
+      },
+      "expected": 162487,
+      "historic_sha": "3ef3d1d8240c41dd970bc0bbbad4783cfcc29d3ac37ca223223d7418ce988369",
+      "replayed_sha": "3ef3d1d8240c41dd970bc0bbbad4783cfcc29d3ac37ca223223d7418ce988369"
+    }
+  },
+  "schema": "stage643-ruwac-two-original-rank-replays/1",
+  "typed_frequency_changed": false
+}
