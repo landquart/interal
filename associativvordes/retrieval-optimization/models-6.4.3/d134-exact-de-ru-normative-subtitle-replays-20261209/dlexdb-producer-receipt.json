@@ -1,0 +1,53 @@
+{
+  "approved_and_two_replays_sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4",
+  "approved_and_two_replays_size_bytes": 13390990,
+  "baseline_commit": "0bc0d2c8d1dcf5d720f8eda749c873a3e0a94963",
+  "baseline_git_blobs": {
+    "deu_lemma_rank_word_ipm_corrected.json": "d413f3f00dd312697808238df2145b3c5ad06da2",
+    "hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": "019e80fed475426eaf02844daa69eeeda9aab03b",
+    "sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": "41f76a02aa20fc7d45ee3d09f0aac75afcdcb0b7"
+  },
+  "command": "PYTHONHASHSEED=0 python3 process_dlexdb.py --input lem.tsv --baseline baseline --cache evidence.json.gz --overrides manual_evidence.tsv --geographic-names geographic_names.tsv --out RUN_DIRECTORY",
+  "decompressed_historical_and_two_replays_journal_sha256": {
+    "dlexdb_accepted.tsv.gz": "cd3b37919f14307d3b54a9fe10fdc54c6e703799733f983c003f007fd8b74dd6",
+    "dlexdb_excluded_or_unresolved.tsv.gz": "665ceb770cfcd25cfd842c07b13ef867a6806b3e458061b331e5720f53ff0f74",
+    "dlexdb_new_lemmas.tsv.gz": "f7eb85bd6344d16026fda16a3784eef7a48a197d164af768c03a2cae6d096e79"
+  },
+  "denominator": 122322977,
+  "explicitly_skipped_optional_registry_crosscheck": [
+    "registry",
+    "registry_sha256"
+  ],
+  "historical_rows": 1818745,
+  "historical_stratified_sample_reproduced": true,
+  "inputs": {
+    "dlexdb_audit.zip": "8a1fe955a25133135b7d282e0aa73d5716270f0235fbece6a9f8105d20178f61",
+    "evidence.json.gz": "3bf55dfb49aad7c8bb59bae5d06997e41fc6e26f01207674f0f81a882b6bbd41",
+    "geographic_names.tsv": "1f22705467b9fab1d26b5f236b1a1c67f43b34bda5d5839ddb701fa4a868d4ce",
+    "lem.tsv": "62d06b766e3c7e890fd9d497fdc7b91608846bc86404f5c3eca8da4283d40fe2",
+    "manifest.json": "61d19418d033364cbbe85c40aa05dc8c02a2abd9587723a9b700dafefc83bbe2",
+    "manual_evidence.tsv": "a325f889d9d6db0662b004f043fc6c7c157eda9c2da57dec585504f1bca25327",
+    "process_dlexdb.py": "d6fb5da6ad9c2ecf34fd1084a7b13d5ba6586c3a260d8b329c23ad7240ae7171",
+    "repository-frequency-parser.mjs": "fa3fb3e07d090213a9bb26462a8212d824d7b72c432ef2b5e9c481c1e99003f1",
+    "verify_loader.mjs": "143c25d90f671e6777d6064841029b4ba4d152954eccb2a8c2182eb932af9a4f"
+  },
+  "live_dictionary_retrieval_used": false,
+  "node": "v24.22.3",
+  "observed_retained_count_floor": 1,
+  "original_producer": {
+    "historical_bundle_entry": "process_dlexdb.py",
+    "standalone_original_byte_identical": true
+  },
+  "producer_verified": {
+    "audit_reasons_match": true,
+    "audited_exclusions": 1542073,
+    "checked": 276672,
+    "sha256": "250342bb0f61447f955253ae2d7941c6507c0bbd81d449ff3f08e49ffc701cd4"
+  },
+  "python": "3.12.16",
+  "python_dependencies": "standard library only",
+  "repository_loader": "Verified repository parsing for 276672 lemmas",
+  "retained_rows": 276672,
+  "schema": "interal-dlexdb-producer-replay/1",
+  "semantics": "normalized spelling selected by maximal retained (count,raw), never totals across alternative graphies; no POS or sense allocation; no coverage/absence assertion"
+}

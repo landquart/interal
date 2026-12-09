@@ -1,0 +1,76 @@
+{
+  "V181_direct_residual_unchanged": 46,
+  "V181_documentary_scopes_unchanged": 505,
+  "canonical_frequency_writes": 0,
+  "canonical_rank_changes": 0,
+  "de_hermit": {
+    "approved_lemma_rows": 817871,
+    "canonical_frequency_changed": false,
+    "canonical_ranking_changed": false,
+    "freq_total_sum": "999462.908229",
+    "historic_exclusion_IPMs_reproduced": 666,
+    "historic_exclusion_ledger_size": 666,
+    "initial_dictionary_output_rows": 829144,
+    "initial_replay_denominator": 155349177,
+    "modeled_pre_exclusion_alphabet_rows": 818569,
+    "pins": {
+      "approved": "9a316d6dbba603f5765ff05f088a553aad4a15bd68a9fb70191290ff6e3278d2",
+      "historic_exclusion_ledger": "3cab9f1cc91727cd9f994407b542a8bcfc30a141f6a3b26152c1ae22ea3793ae",
+      "lookup": "0c0f5dac443205e90e0a38538b012b04333d88f8982cb82785caa8d1d0637884",
+      "original": "a5fc13f4efaaf70fd9226d11295fd3cd4c2264852ee1fad22c0abaf64acec8dc"
+    },
+    "raw_rows": 1157685,
+    "schema": "stage643-de-hermit-v8-fully-replayed/1",
+    "values_byte_identical": true
+  },
+  "ru_hermit_historical_lemma_producer": {
+    "approved_lemma_output_bytes": 26018153,
+    "approved_lemma_output_sha256": "2a63796590a682ec3effa86f8e56b811253fa1a907a4e01fa3796337ebd67733",
+    "approved_lemmas": 496976,
+    "historical_producer_sha256": "06a4d98e49ee58d2c8077cce44f1ea69c00b3008e340dbd5b486a963340899ef",
+    "independent_runs_match_approved": true,
+    "intermediate_wordform_approved_count": 1048207,
+    "processing_unit": "each isolated wordform; choose first pymorphy3 parse, aggregate already rounded source IPM, sort and write six-decimal rounded lemma IPM",
+    "standalone_lookup_is_not_contextual_sense_allocation": true,
+    "versions": {
+      "dawg2-python": "0.9.0",
+      "pymorphy3": "2.0.6",
+      "pymorphy3-dicts-ru": "2.4.417150.4580142"
+    }
+  },
+  "ru_hermit_original_wordforms": {
+    "byte_parity_with_original_intermediate": true,
+    "initial_denominator": 152944432,
+    "original_exclusion_IPMs_verified": 2314,
+    "pins": {
+      "historical_exclusions": "b55c1dbdbebfb4fe449bc8066b67f62919edc7cc69d601feef5f20e21c77cc26",
+      "historical_wordform_input": "0c32a6cef82a8126b5664c37098b56561973a10af8998923de2d14de2b412762",
+      "source": "32dfd94138aea2667ec455dcc8512029e39bd4b8ea70b09410d569b69d511a30"
+    },
+    "raw_rows": 1423050,
+    "schema": "stage643-ru-hermit-v8-wordforms-fully-replayed/1",
+    "wordform_entries": 1048207
+  },
+  "ru_rnc_source": {
+    "approved_entries": 52379,
+    "approved_source_sha256": "c832651af893bba8ec251af4c18991c2da609850590d66bf8025d077b48911c2",
+    "byte_parity_with_approved_and_historical": true,
+    "canonical_frequency_changed": false,
+    "denominator": 64241339,
+    "exact_lexeme_points_inferred": 0,
+    "historic_bundle_sha256": "3d792549f9ab01b55175cc27f40051393c43b0b4f2d9ddb8815fd4351bba687f",
+    "original_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827",
+    "original_tag_rows": {
+      "a": 13055,
+      "c": 82,
+      "i": 83,
+      "n": 59,
+      "p": 217,
+      "s": 26966,
+      "v": 12410
+    },
+    "raw_frequency": 66577252,
+    "raw_rows": 55425,
+    "schema": "stage643-rnc-original-source-full-byte-replay/1"
+  }
+}
