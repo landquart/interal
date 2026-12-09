@@ -1,0 +1,61 @@
+{
+  "base_database_required_for_full_recovery": true,
+  "original_catalog_pages_not_available": 19,
+  "portable_sqlite_sha256": "611632491b657da119b343ca714a10fbf800e0ab1efe8a93c129ee3ec7153a01",
+  "published_new_proofs_matched_in_order": 50,
+  "published_remaining_projection_multiset_matched": 551,
+  "synthetic_catalog_not_full_database": true,
+  "tables": {
+    "stage643_v180_comparison_routes": {
+      "exact_pages": 45,
+      "ordered_pair_sha256": "b8bf71cb590c26f305cddfc3fdfdaddac276553c97e7ca50b4e29377ccb043ea",
+      "rows": 309
+    },
+    "stage643_v180_documented_prefix_candidates": {
+      "exact_pages": 1,
+      "ordered_pair_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rows": 0
+    },
+    "stage643_v180_exact_donor_and_scope_proofs": {
+      "exact_pages": 42,
+      "ordered_pair_sha256": "864c0ab95906351a012ac0b54427454fad1ca067a9ca3412d766a0749154b88f",
+      "rows": 26
+    },
+    "stage643_v180_reconciled_census": {
+      "exact_pages": 7606,
+      "ordered_pair_sha256": "d620a112196e667d87ffa6513501b94a47d19e01de4f222582eddc3e5609eb3a",
+      "rows": 4478
+    },
+    "stage643_v180_supplementary_review": {
+      "exact_pages": 374,
+      "ordered_pair_sha256": "e36e28b4ec445bf01ec1b4196ec24874de230f1ed55cb21c5d377d31b2008025",
+      "rows": 348
+    },
+    "stage643_v181_comparison_routes": {
+      "exact_pages": 46,
+      "ordered_pair_sha256": "e6f4e66ace2fc4bdcd64f7b72cd3d18da90336f2de71026d13b24f13beeb3ced",
+      "rows": 315
+    },
+    "stage643_v181_documented_prefix_candidates": {
+      "exact_pages": 1,
+      "ordered_pair_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rows": 0
+    },
+    "stage643_v181_exact_donor_and_scope_proofs": {
+      "exact_pages": 101,
+      "ordered_pair_sha256": "871b388908effe60c663ef079917d35c9bc4c69aa4a0414a9d4c8b71480421e1",
+      "rows": 50
+    },
+    "stage643_v181_reconciled_census": {
+      "exact_pages": 7704,
+      "ordered_pair_sha256": "38c3d88370e783cdab8f28a5e58368c4f04f11f16d0a3358cd706001376c3119",
+      "rows": 4478
+    },
+    "stage643_v181_supplementary_review": {
+      "exact_pages": 396,
+      "ordered_pair_sha256": "d90572329e772ea80793a9257d2c5423de1528866a6c723b5e848f1a296cabd9",
+      "rows": 348
+    }
+  },
+  "verification": "Independent SQLite row extraction and direct b-tree extraction; portable output passed integrity_check"
+}
