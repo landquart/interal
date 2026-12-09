@@ -128,7 +128,8 @@ def main():
         print('approved source',sid,approved_receipts[sid],flush=True)
     require(set(configs)==set(manifest)|{'de/deu_lemma_rank_word_ipm_corrected.json'},'source identity coverage')
     # Extend source-native observations only for previously unscanned spelling classes.
-    delta={l:sorted(set(targets[l])-{w for w in targets[l] if w.casefold() in {v.casefold() for v in old_targets[l]}}) for l in langset}
+    old_fold={l:{w.casefold() for w in old_targets[l]} for l in langset}
+    delta={l:[w for w in targets[l] if w.casefold() not in old_fold[l]] for l in langset}
     extension=out/'native-extension';extension.mkdir()
     with concurrent.futures.ProcessPoolExecutor(max_workers=4,mp_context=multiprocessing.get_context('fork')) as pool:
         fs={pool.submit(scan,s,v,delta,artifacts,extension):s for s,v in sorted(manifest.items())}
@@ -147,9 +148,12 @@ def main():
     # exact source-locus bridge gets a source-annotated lexical interval.
     heads,forms,dictionary_locks=read_heads(artifacts,targets)
     routes={};counts=collections.Counter()
+    id_spelling=collections.defaultdict(set)
+    for (l,w),ls in ids.items():
+        for i in ls:id_spelling[i].add((l,w))
     for (l,w),ls in sorted(ids.items()):
         route=head_route(l,w,ls,heads,forms,dev)
-        if route:routes[next(iter(ls))]=route
+        if route and len(id_spelling[next(iter(ls))])==1:routes[next(iter(ls))]=route
     def profile(i,l,w):
         w=norm(w);pairs={};values={}
         for s,c in sorted(configs.items()):
