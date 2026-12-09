@@ -1,0 +1,98 @@
+{
+  "schema": "stage643-v181-d147-biochemical-attestation/1",
+  "base_commit": "53871e09693268eb9361d9a2cb3fd06ed36da295",
+  "worklist_blob_sha": "b095640d549f5747bd55e656491b0300b40d63ae",
+  "worklist_rows": 46,
+  "findings": [
+    {
+      "scope_key": [
+        "et11:family:ag",
+        "cdb5df40444d8997b1abda61a849e64b7f080b38249ef60b2d3f39ed42720a2f",
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          308648,
+          0,
+          "8a81c3aa2bc37ab63fa4687b1c3b6dd032e943c2b629dc2ace48b0a161ff4efe",
+          "en-autoactivate-en-verb-j419U7jW"
+        ]
+      ],
+      "reference": "autoactivate\tverb",
+      "prior_gate": "search_independent_exact_sense_only_if_new_source",
+      "observed_reading": "Cause or undergo self-amplifying enzymatic activation; independently attested in the intransitive use. The broader causative reading remains unchecked.",
+      "dictionary_revision": "https://en.wiktionary.org/w/index.php?title=autoactivate&oldid=89865085",
+      "formation": "auto- + activate",
+      "independent_attestations": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7076226/",
+          "locator": "Introduction, paragraph beginning Cationic and anionic trypsinogen constitute",
+          "finding": "Trypsinogens undergo self-amplifying activation; the bare verb occurs in a sentence contrasting readily autoactivating trypsinogens with mesotrypsinogen."
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9962925/",
+          "locator": "text containing Some protein kinases can autoactivate",
+          "finding": "Protein kinases can activate themselves by phosphorylating their activation loop."
+        }
+      ],
+      "status": "external_usage_documented_frozen_gloss_and_registry_still_unverified",
+      "next_gate": "verify_frozen_gloss_then_current_registry_and_admissibility",
+      "counted_as_resolved": false
+    },
+    {
+      "scope_key": [
+        "et11:family:ag",
+        "d875a59e24dfc5e323b9089bc4f4ebc8fe596b52f4ddfff671f46340b2ec5449",
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          308649,
+          0,
+          "125a7d5ce6488150f60f204923e8f54b89d42d76a1028af87a0f7f3f6850c748",
+          "en-autoactivation-en-noun-Y~l4bN7V"
+        ]
+      ],
+      "reference": "autoactivation\tnoun",
+      "prior_gate": "search_independent_exact_sense_only_if_new_source",
+      "observed_reading": "Autocatalytic enzyme activation, a documented biochemical subtype of autocatalysis. Do not equate every autocatalytic process with autoactivation.",
+      "dictionary_revision": "https://en.wiktionary.org/w/index.php?title=autoactivation&oldid=89865143",
+      "formation": "auto- + activation",
+      "independent_attestations": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7076226/",
+          "locator": "Introduction, paragraph beginning Cationic and anionic trypsinogen constitute",
+          "finding": "The noun denotes trypsin activating trypsinogen in a self-amplifying reaction."
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3630838/",
+          "locator": "Abstract and discussion of zymogen autoactivation",
+          "finding": "Thrombin precursor autoactivation explained by conformational selection and autocatalysis."
+        }
+      ],
+      "status": "external_usage_documented_frozen_gloss_and_registry_still_unverified",
+      "next_gate": "verify_frozen_gloss_then_current_registry_and_admissibility",
+      "counted_as_resolved": false
+    }
+  ],
+  "shared_derivational_path": {
+    "sources": [
+      "https://www.etymonline.com/word/activate",
+      "https://www.etymonline.com/word/active",
+      "https://www.etymonline.com/word/activation"
+    ],
+    "finding": "activate from active + -ate; activation from activate; active from Latin activus, related to actus. Both candidates share this base. First formative must be verified against current registry and approved independent prefix rules; do not generate separate models merely from terminal -ion."
+  },
+  "checks": {
+    "unique_scope_join": 2,
+    "deterministic_replay": true,
+    "altered_scope_rejected": true
+  },
+  "limitations": [
+    "Frozen source bytes and current model database not available in this runtime; current dictionary revisions are not a substitute for archived glosses.",
+    "External source content reviewed via web excerpts and full article introduction; raw source-byte digests unavailable.",
+    "Prior unpublished evidence cannot be deduplicated."
+  ],
+  "accepted_delta": 0,
+  "open_v181": 46,
+  "membership_changes": 0,
+  "model_binding_changes": 0,
+  "frequency_changes": 0,
+  "ranking_changes": 0
+}
