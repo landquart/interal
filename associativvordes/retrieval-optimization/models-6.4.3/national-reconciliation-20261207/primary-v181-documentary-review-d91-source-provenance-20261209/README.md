@@ -1,0 +1,7 @@
+# V181 revision-provenance and root-dependency replay (D91)
+
+Five exact scope keys remain open. The original German Wiktionary revisions verify that the errors in *kontextsensitiv* and *Mirakelfrucht* were present when those entries were created. They were not created by this project's extraction. The independent German usage and botanical taxonomy support correction but do not grant permission to rewrite the frozen records. In *Mirakelfrucht*, plant and fruit usages remain distinct.
+
+The deeper etymology of Greek *stádion* is unsettled. That affects the three preserved English *stade* scopes with a possible *stadium* route. Glacial English/French uses attest the meaning or a translation, not a historically directed borrowing or a secure deep root. No scope admits a new model or is excluded from the index by this packet.
+
+For reproduction put the exact D86 frontier bytes in `frontier.gz` and query the read-only public MediaWiki revisions API with `action=query&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&format=json`. Save `revids=952644|1972071|10713588` as `api-952644.json` and `revids=5040025` as `api-5040025.json`. Run `python replay.py INPUT_DIRECTORY OUTPUT_DIRECTORY` twice, comparing the evidence and receipt byte for byte. The evidence records hashes of the immutable revision wikitext and precise line loci rather than bundling the articles. No canonical record, frequency, ranking, or production changed; counts remain 499 documented and 52 open.
