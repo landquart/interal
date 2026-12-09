@@ -1,0 +1,44 @@
+{
+  "version": 187,
+  "lane": "less",
+  "status": "partial_completion_audited",
+  "base_version": 186,
+  "base_sha256": "174f7bb828d4b680336ef30996ee6a6fe2228b56a7c947bd6cabee70de20d871",
+  "output_sha256": "8ca6e9f27a6bd4f8eabfdf3a779b834bf9514b8433728c20293cbaf841cc201a",
+  "delta_sha256": "3d7cea3ca339e5c71ace130165a13aee802650056e3936562c54e07a522507a0",
+  "plan_sha256": "85411251e9b82e858cf77a6226f0d179ae2e6ebbf08f284b0c5e998f3b3410d8",
+  "replay_zip_sha256": "48a67266aa504f9c1fc3f8fd0117cc98ade16d456f6adfef214a0961d720c861",
+  "remaining_queue_sha256": "370b2085c6149f3545fbdca1e61ce72abb925825f02b387ca22402f99e8e2631",
+  "new_source_scope_decisions": 18,
+  "cumulative_since_v163": 982,
+  "remaining": {
+    "en": 180,
+    "de_primary": 108,
+    "de_additional": 66,
+    "ru": 0,
+    "total": 354
+  },
+  "review": {
+    "proposed": 25,
+    "rejected": 7
+  },
+  "audit": {
+    "original_tables_checked": 316,
+    "independent_plan_equal": true,
+    "all_original_nonrank_tables_unchanged": true,
+    "membership_changes": 0,
+    "frequency_observations_mutated": 0,
+    "model_binding_changes": 0,
+    "changed_rank_models": 2,
+    "strict_recorded_certificates_added": 0,
+    "strict_recorded_certificates_revoked": 0
+  },
+  "limitations": [
+    "Only main less lane",
+    "Editorial semantic judgments not independently peer reviewed",
+    "Prior holds preserved",
+    "No global representative certification",
+    "Report published; replay archive supplied separately",
+    "Task incomplete"
+  ]
+}
