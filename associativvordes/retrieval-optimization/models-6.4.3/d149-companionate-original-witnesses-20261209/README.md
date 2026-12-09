@@ -1,0 +1,7 @@
+# D149 — distinguish the two historical senses of companionate
+
+The frozen English adjective reading says the partners intend to have no children and assume no legal obligations to each other. D125 compared Russell's account of Lindsey. This packet checks the originators' texts directly.
+
+Knight's May 1924 article calls an already existing kind of lawful childless marriage the **companionate** (a noun in the defining passage), not an undocumented arrangement free of law. His reform suggestions distinguish financial duties from the remaining need for rules. Lindsey and Evans use the adjective in the later named proposal: their actual preface starts from legal marriage and limits the ordinary absence of alimony to the described childless-divorce scenario. In the book itself, they distinguish unmarried cohabitation from legal marriage. Neither supports a blanket absence of mutual legal obligations; both allow the analysis to distinguish current childlessness from an irrevocable plan never to have children.
+
+This supports a source-gloss repair proposal if the frozen scope intends the Lindsey proposal. It does not positively attest the currently frozen narrower wording or universally rule out another historical usage. Knight's noun is not an adjective hit. Keep the two records of historical usage separate in evidence and do not rewrite the frozen sense, enroll a new record, or borrow frequency from the broader adjective. No change to the catalog or V181 count.
