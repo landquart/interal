@@ -1,0 +1,140 @@
+{
+  "anchors": {
+    "et11:membership:12298": [
+      "et11:family:vac",
+      "en",
+      "vacuum",
+      "stage643:model:vac:en:latin-pivot:vacuus",
+      "-uus"
+    ],
+    "et11:membership:7899": [
+      "et11:family:nasc",
+      "en",
+      "native",
+      "stage643:model:nasc:en:latin-pivot:natiuus",
+      "-ivus"
+    ],
+    "et11:membership:8492": [
+      "et11:family:ordin",
+      "de",
+      "ordinär",
+      "stage643:model:ordin:de:latin-pivot:ordinarius",
+      "-arius"
+    ],
+    "et11:membership:8530": [
+      "et11:family:ordin",
+      "it",
+      "straordinario",
+      "stage643:model:ordin:it:prefix:outside:extra",
+      "extra-"
+    ],
+    "et11:membership:8540": [
+      "et11:family:ordin",
+      "ru",
+      "экстраординарный",
+      "stage643:model:ordin:ru:prefix:outside:extra",
+      "extra-"
+    ]
+  },
+  "approved_exclusions_applied": 0,
+  "catalog_frequency_writes": 0,
+  "catalog_members_mutated": 0,
+  "de_ordin_models": [
+    "stage643:model:ordin:de:latin-pivot:ordinalis",
+    "stage643:model:ordin:de:latin-pivot:ordinarius",
+    "stage643:model:ordin:de:latin-pivot:ordino",
+    "stage643:model:ordin:de:native-compound:kirche",
+    "stage643:model:ordin:de:native-compound:stern",
+    "stage643:model:ordin:de:native-compound:wuerdig",
+    "stage643:model:ordin:de:prefix:together:con",
+    "stage643:model:ordin:de:prefix:under:sub"
+  ],
+  "gates": [
+    {
+      "method": "nat- is the attested operative allomorph. /t/ drops in naif; /f/ reflects suffix /v/ of -ivus, not stem /t/. Nothing authorizes a NASC allomorph ending in f. Confirmed ancestry does not by itself establish an admissible form.",
+      "record": [
+        [
+          "et11:family:nasc",
+          "13288d17a64833edff9233ce565053b9a2ccb1da170b20682f5b47942762a3d9",
+          [
+            "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+            551377,
+            0,
+            "da8aa26bee05f4c91ac7074d828a9bfceb3f51936f9af48ae17a037c2363d367",
+            "en-neif-en-noun-dKQN3Erf"
+          ]
+        ],
+        [
+          "A woman born in the state of serfdom; a female serf."
+        ]
+      ],
+      "sources": [
+        "https://anglo-norman.net/entry/naif",
+        "https://archive.org/details/etymologicaldict00bracrich",
+        "https://upload.wikimedia.org/wikipedia/commons/9/9c/Commentaries_on_the_laws_of_England_%28IA_commentariesonla021768blac%29.pdf#page=106"
+      ],
+      "type": "root_form_rejection_proposal"
+    },
+    {
+      "method": "The exact dessert noun follows the voidee/voider branch from D127, not a homographic noun. In the condition under review, no documented dorsal reflex of VAC appears on the final form; d is not evidence that the final stem dorsal survived. Preserve the established historical connection and the deformation distinction.",
+      "record": [
+        [
+          "et11:family:vac",
+          "26096cab2d6b5dd4b7832212e0af58b84e178a90bbf8dbab4783e298abeace26",
+          [
+            "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+            11264,
+            0,
+            "cc319e66e5cf48c317ccccf2e5d617f76dc8ce2f081c78208d49d3f2b87d9e08",
+            "en-void-en-noun-lKL-aWux"
+          ]
+        ],
+        [
+          "A voidee."
+        ]
+      ],
+      "sources": [
+        "https://iiif.archive.org/iiif/oedxbarch$304/full/1300,/0/default.jpg",
+        "https://iiif.archive.org/iiif/oedxbarch$307/full/1300,/0/default.jpg",
+        "https://www.cnrtl.fr/definition/Vide"
+      ],
+      "type": "root_form_rejection_proposal"
+    },
+    {
+      "foreign_precedents": [
+        "et11:membership:8530",
+        "et11:membership:8540"
+      ],
+      "method": "Only an exact exterior frontier under bare ordinarius, not an accepted member or model. The same extra-first shape has distinct exact Italian and Russian bindings, but those IDs cannot be reused for German. Hold for the German scope and its separate model authority.",
+      "record": [
+        [
+          "et11:family:ordin",
+          "d1c7d3408de9dd38d5e4b5a492c70c09d977ca86aea27ad277fe610b82607bed",
+          [
+            "5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291",
+            6536627,
+            0,
+            "6daa688cc4b207b6a6ab14906ddc6c191770fe1b3e06224d7014522e2825fa51",
+            null
+          ]
+        ],
+        [
+          "exceptional, extraordinary"
+        ]
+      ],
+      "type": "registry_gap_verified"
+    }
+  ],
+  "pins": {
+    "and": "3ad50e91fba368be56a7fbc99a0c7b1e84ee80d97fc349c53a93fb7356b4ea7e",
+    "brachet": "eb772d4d0390f9398eaa2963426c500218f3befabca566555ca6d627eaa36a96",
+    "db": "a04bd1575730bebcbf0519b10e94eb10636cf00a833d22f9726ed16ca3b0a8ad",
+    "db2": "4af00eb2efa0d7d21b934d7a82adf2a3c8ee017caa6abbd44a1f18062833c716",
+    "methodology": "2870f54af9ace3200707fa967fe99b040da825e9eb5dbbeeb6db15b5022a3d4c",
+    "original_queue": "b6ed6ea3ababfe366abef6a1e14aab7e399151af0972e683d98bd8e00ce380ae",
+    "tlf": "e78d6b7bb1ebb589ec415139bab6f64a286e167cf81ee58535061988103c790e",
+    "worklist": "37d66ace0dd6db65786de63ae1b1e19b7155222afddc5751b5a67cda117e5426"
+  },
+  "v181_confirmed": 505,
+  "v181_residual": 46
+}
