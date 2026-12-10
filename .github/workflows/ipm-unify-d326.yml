@@ -1,0 +1,64 @@
+name: D326 unified source checkpoint and ruWaC denominator
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/ipm-unify-d326.yml'
+      - 'associativvordes/audit/experimental-index/ipm-unified-d326-20261210/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+            associativvordes/audit/experimental-index/ipm-recovery-d182-wikiforms
+            associativvordes/audit/experimental-index/ipm-unified-d326-20261210
+            associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
+            associativvordes/frequency lists/ru
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable D324 and both verified IPM corrections
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir patches artifacts
+          fetch() { curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" -o "$2"; }
+          fetch 16419598968 parent.zip &
+          fetch 16419485937 D319.zip &
+          fetch 16418717807 D320.zip &
+          fetch 16214387374 artifacts/github-actions-artifact-16214387374.zip &
+          wait
+          printf '%s\n' 'bc6fc06fbf9a92f3d2d7fe843bd4c5485c4e1f7c450707911c7e82731c4b7412  parent.zip' 'b8386e6939a4fc648ae556e49f269db2d9d13e5dbe073582399b6bddc48f6733  D319.zip' '83c1d4a85e5fb6301c1b045908b04daeedd5dad08a138c759e3752546923564b  D320.zip' | sha256sum -c
+          unzip -oq parent.zip -d parent
+          for p in D319 D320; do
+            unzip -oq "$p.zip" -d "patches/$p"
+            (cd "patches/$p"; sha256sum -c SHA256SUMS)
+          done
+          (cd parent; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D324.sqlite.zst -o D324.sqlite
+      - name: Apply exact source deltas and replay full Russian web corpus export
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-unified-d326-20261210"
+          M="$GITHUB_WORKSPACE/associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction/source-manifest.json"
+          cd "$RUNNER_TEMP"
+          python -m py_compile "$P/reconcile.py"
+          python "$P/reconcile.py" --base D324.sqlite --parent parent/parent.json --patches patches --manifest "$M" --approved "$GITHUB_WORKSPACE/associativvordes/frequency lists" --artifacts artifacts --out result
+          zstd -q -3 -T0 result/D326.sqlite -o result/D326.sqlite.zst
+          rm result/D326.sqlite
+          (cd result; find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/d326-checksums; mv /tmp/d326-checksums SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d326-unified-source-and-ruwac
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
