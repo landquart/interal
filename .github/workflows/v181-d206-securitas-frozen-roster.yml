@@ -35,8 +35,12 @@ jobs:
           from zipfile import ZipFile
           from shutil import copyfileobj
           with ZipFile('english.zip') as z:
-              file,=[f for f in z.infolist() if f.file_size==534186395]
-              with z.open(file) as s,open('en.gz','wb') as d:copyfileobj(s,d)
+              parts=sorted((f for f in z.infolist() if f.filename.startswith('original.gz.part-')),key=lambda f:f.filename)
+              assert [p.filename for p in parts]==['original.gz.part-00','original.gz.part-01','original.gz.part-02']
+              assert sum(p.file_size for p in parts)==534186395
+              with open('en.gz','wb') as d:
+                  for part in parts:
+                      with z.open(part) as stream:copyfileobj(stream,d)
           PY
           rm english.zip
       - name: Replay exact contrasts across the full locked English source
