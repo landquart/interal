@@ -1,0 +1,84 @@
+name: Repair original subtitle ambiguity ledger in six languages
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/ipm-repair-subtitle-ambiguity.yml'
+      - 'associativvordes/audit/experimental-index/ipm-source-repair/subtitle-ambiguity-20261210/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [en, de, fr, es, it, ru]
+    env:
+      LANG_CODE: ${{ matrix.language }}
+      PYTHONHASHSEED: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-source-repair/subtitle-ambiguity-20261210
+            associativvordes/audit/experimental-index/ipm-recovery-d182-wikiforms
+            associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
+            associativvordes/frequency lists
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover immutable source data and dictionary inventories
+        shell: bash
+        run: |
+          set -euo pipefail
+          M="$GITHUB_WORKSPACE/associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction/source-manifest.json"
+          L="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-recovery-d182-wikiforms/morph-lock.json"
+          cd "$RUNNER_TEMP"
+          mkdir raw morph lookup
+          python - "$M" "$L" "$LANG_CODE" <<'PY'
+          import json,subprocess,sys,hashlib
+          from pathlib import Path
+          m,l,lang=sys.argv[1:]
+          for s,v in json.load(open(m)).items():
+              if '/hermit_' in s and v['language']==lang:
+                  p=Path('raw')/(Path(s).name+'.raw')
+                  subprocess.run(['curl','-fLsS','--retry','3',v['url'],'-o',str(p)],check=True)
+                  with p.open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==v['sha256']
+          iso,commit,blob=json.load(open(l))[lang]
+          subprocess.run(['curl','-fLsS','--retry','3',f'https://raw.githubusercontent.com/unimorph/{iso}/{commit}/{iso}','-o','morph/'+iso],check=True)
+          PY
+          if [ "$LANG_CODE" = ru ]; then
+            python -m pip install --disable-pip-version-check --report install-report.json 'pymorphy3==2.0.6' 'pymorphy3-dicts-ru==2.4.417150.4580142'
+          else
+            python -m pip download --disable-pip-version-check --no-deps 'spacy-lookups-data==1.0.5'
+            python - "$LANG_CODE" <<'PY'
+          import zipfile,sys,hashlib,json
+          from pathlib import Path
+          p,=Path('.').glob('spacy_lookups_data-1.0.5-*.whl')
+          lang=sys.argv[1];m=f'spacy_lookups_data/data/{lang}_lemma_lookup.json.gz'
+          with zipfile.ZipFile(p) as z:
+              data=z.read(m);Path('lookup',Path(m).name).write_bytes(data)
+          Path('install-report.json').write_text(json.dumps({'wheel_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'lookup_sha256':hashlib.sha256(data).hexdigest(),'version':'1.0.5'},sort_keys=True)+'\n')
+          PY
+          fi
+      - name: Rebuild complete original frequency candidate allocation ledger
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-source-repair/subtitle-ambiguity-20261210"
+          M="$GITHUB_WORKSPACE/associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction/source-manifest.json"
+          L="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-recovery-d182-wikiforms/morph-lock.json"
+          cd "$RUNNER_TEMP"
+          python -m py_compile "$P/rebuild.py"
+          python "$P/rebuild.py" --language "$LANG_CODE" --manifest "$M" --morph-lock "$L" --morph morph --lookup lookup --raw raw --approved "$GITHUB_WORKSPACE/associativvordes/frequency lists" --out result
+          cp install-report.json result/
+          (cd result; find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/subtitle-checksums; mv /tmp/subtitle-checksums SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: subtitle-ambiguity-${{ matrix.language }}
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
