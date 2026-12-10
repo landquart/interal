@@ -29,12 +29,13 @@ def read_classic(p):
                     ipm=r['Freq(ipm)'],documents=r['Doc']))
     return rows
 def rnc_rows(raw):
-    out=C.defaultdict(list)
+    out=C.defaultdict(list);mass=0;rows=0
     for i,line in enumerate(lzma.decompress(raw).decode('utf8').splitlines(),1):
         a=line.split('\t');w,sep,pos=a[0].rpartition('_')
-        need(sep and len(a)>=5,'typed RNC row')
+        need(len(a)>=5,'native RNC column count');rows+=1;mass+=int(a[1])
+        if not sep or not pos:continue
         out[exact(w)].append(dict(line=i,lemma=w,pos=pos,raw_count=int(a[1]),adjusted_count=int(a[2]),documents=int(a[4])))
-    need(sum(map(len,out.values()))==55425 and sum(x['raw_count'] for rs in out.values() for x in rs)==66577252,'RNC census')
+    need((rows,mass)==(55425,66577252),'RNC census')
     return out
 def compare_rnc(native,classic):
     # The classic dictionary publishes IPM rounded to one decimal and describes

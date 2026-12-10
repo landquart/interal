@@ -66,3 +66,5 @@ jobs:
               git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
             }
           fi
+
+# Re-run after accounting for publisher's untyped rows in the source census.
