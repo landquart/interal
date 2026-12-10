@@ -1,0 +1,39 @@
+name: Recover exact 2016 publisher-selected subtitle documents
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-publisher-selection-2016.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [en, es, it]
+    env:
+      LANG_CODE: ${{ matrix.language }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-context-source-recovery-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable publisher process log and selected document IDs
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-context-source-recovery-20261210"
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 2 "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2016/$LANG_CODE/$LANG_CODE.log" -o publisher.log
+          python "$P/publisher_selection_2016.py" --language "$LANG_CODE" --log publisher.log --out result
+          (cd result; sha256sum * > /tmp/selection-checksums; mv /tmp/selection-checksums SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opus-exact-publisher-selection-2016-${{ matrix.language }}
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
