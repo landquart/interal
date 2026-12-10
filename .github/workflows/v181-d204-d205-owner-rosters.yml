@@ -1,0 +1,65 @@
+name: V181 D204–D205 exact owner rosters and historical label
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d204-d205-owner-rosters.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d204-verified-empty-successors/**'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d205-exact-sally-label/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch and verify exact parent
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16375325951/zip" -o parent.zip
+          echo '9eab14acff0dc732f3b407aa711c379d056ca294fd9acb688bcf980dc6b2f213  parent.zip' | sha256sum -c
+          unzip -oq parent.zip
+          sha256sum -c SHA256SUMS
+          zstd -dq D202.sqlite.zst
+      - name: Replay the owner partitions and exact English reading
+        shell: bash
+        run: |
+          set -euo pipefail
+          B="$GITHUB_WORKSPACE/associativvordes"
+          P="$B/audit/stage643-v181/ipm-cutoff-20261210/d204-verified-empty-successors"
+          W="$B/retrieval-optimization/models-6.4.3/d141-exact-residual-gate-overlay-20261209/residual-worklist.jsonl"
+          cd "$RUNNER_TEMP"
+          Q="$B/audit/stage643-v181/ipm-cutoff-20261210/d205-exact-sally-label"
+          python "$P/compile.py" D202.sqlite rank-proof.json
+          cmp rank-proof.json "$P/proof.json"
+          python "$P/test_guards.py" D202.sqlite rank-proof.json
+          python "$P/apply.py" D202.sqlite parent.json rank-proof.json D204.sqlite d204.json
+          rm D202.sqlite
+          python "$Q/test_guards.py" D204.sqlite "$Q/evidence.json" "$W"
+          python "$Q/apply.py" D204.sqlite d204.json "$Q/evidence.json" "$W" D205.sqlite d205.json
+          python - "$P" "$Q" <<'PY'
+          import json,sys
+          from pathlib import Path
+          for rev,root in zip((204,205),sys.argv[1:],strict=True):
+              x,y=[json.loads(Path(p).read_text()) for p in (Path(root)/"integration-receipt.json", f"d{rev}.json")]
+              for q in (x,y):q.pop("physical_sha256")
+              assert x==y,rev
+          PY
+          mkdir artifact
+          zstd -q -3 -T0 D205.sqlite -o artifact/D205.sqlite.zst
+          cp d205.json artifact/parent.json
+          cp d204.json artifact/rank-receipt.json
+          (cd artifact; sha256sum D205.sqlite.zst parent.json rank-receipt.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d205-national-verified-checkpoint
+          path: ${{ runner.temp }}/artifact/
