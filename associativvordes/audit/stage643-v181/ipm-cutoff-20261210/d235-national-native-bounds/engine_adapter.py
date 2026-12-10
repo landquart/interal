@@ -6,6 +6,7 @@ No membership, model identity, historical proof or association score is altered.
 import argparse, collections, gzip, hashlib, json, math, os, shutil, sqlite3, tempfile
 from pathlib import Path
 from decimal import Decimal as D, ROUND_CEILING, ROUND_HALF_UP, ROUND_FLOOR
+from frequency_profile_contract import has_contract, profile_metadata, apply_metadata
 BASE="f0fd132354796149ab260bcfb00cfd02920aa0d7c036912eb551e2ac023a041f"
 WEIGHTS={"normative":.30,"subtitles":.30,"web":.30,"mixed":.10}
 IT="it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
@@ -98,6 +99,7 @@ def apply(base,patch,audit,manifest_path,output,receipt_path,parent_receipt=None
     manifest=json.loads(manifest_path.read_text())
     policy["audit"](a,manifest,manifest_path)
     old=sqlite3.connect(base.resolve().as_uri()+"?mode=ro&immutable=1",uri=True)
+    current_contract=has_contract(old)
     cfg={s:{"language":l,"category":k,"sha256":h} for s,l,k,h in old.execute("select id,language,category,sha256 from ipm_source")}
     need(len(cfg)==23 and len(manifest)==22,"source census")
     bylang={l:{s:v for s,v in cfg.items() if v["language"]==l} for l in {v["language"] for v in cfg.values()}}
@@ -129,7 +131,8 @@ def apply(base,patch,audit,manifest_path,output,receipt_path,parent_receipt=None
         freq={};changed=set();legacy=0;priorF={};words=collections.defaultdict(list)
         for i,l,w,lo,hi,p in old.execute("select id,language,word,F_lower,F_upper,payload from ipm_lexeme order by id"):
             x=json.loads(p);F,cats=recalc(bylang[l],srcs[i])
-            typed=bool(x["typed_frequency"] or any(z["new"][2] is not None for z in applied.get(i,[])))
+            meta=profile_metadata(bylang[l],srcs[i]) if current_contract else None
+            typed=meta["typed_frequency"] if meta is not None else bool(x["typed_frequency"] or any(z["new"][2] is not None for z in applied.get(i,[])))
             # The stored historical F ceilings are not independent source frequencies.
             priorF[i]=[lo,hi]
             meaningful=any(abs(v-u)>1e-10 for v,u in zip(F,[lo,hi]))
@@ -140,6 +143,7 @@ def apply(base,patch,audit,manifest_path,output,receipt_path,parent_receipt=None
                 for z in (x,y):
                     z.update(F=F,source_F=F,IPM=srcs[i],categories=cats,typed_frequency=typed,
                         source_bounds_complete=all(v[1] is not None for v in srcs[i].values()),frequency_revision=revision)
+                    if meta is not None:apply_metadata(z,cats,meta)
                 # The original evidence is retained in the base and the source-specific ledger.
                 c.execute("update ipm_lexeme set F_lower=?,F_upper=?,payload=? where id=?",(*F,J(x),i))
                 c.execute("update stage643_frequency_replay set payload=? where lexeme_id=?",(J(y),i))
