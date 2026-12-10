@@ -1,0 +1,54 @@
+name: D330 complete latest source observation and frequency projection
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/ipm-rebuild-d330.yml'
+      - 'associativvordes/audit/experimental-index/ipm-reconstruction-d330-20261210/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+            associativvordes/audit/experimental-index/ipm-recovery-d182-wikiforms
+            associativvordes/audit/experimental-index/ipm-reconstruction-d330-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable merged checkpoint and previously rebuilt source data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          fetch() { gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > "$2.zip"; }
+          fetch 16424727967 d329 & A=$!
+          fetch 16419862207 overlay & B=$!
+          fetch 16397320844 leipzig & C=$!
+          wait "$A"; wait "$B"; wait "$C"
+          printf '%s\n' '756179fbbe225521c4d5868dc1a40cf0860f001e5de8695dd641ccf1ef19a2e5  d329.zip' '34d4d4a77f0b24899472491397f9803c28048818e9c4304bafd3e70820d20e65  overlay.zip' '61e19adcc531cfe47a5c8fcdd508b546897f6e1f56ca88ec9a93daed0a0eb3db  leipzig.zip' | sha256sum -c
+          for p in d329 overlay leipzig; do unzip -oq "$p.zip" -d "$p"; (cd "$p"; sha256sum -c SHA256SUMS); done
+          zstd -dq d329/D329.sqlite.zst -o D329.sqlite
+      - name: Rejoin all exact current lexical scopes and recalculate full projection
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-reconstruction-d330-20261210"
+          cd "$RUNNER_TEMP"
+          python -m py_compile "$P/rebuild.py"
+          python "$P/rebuild.py" --base D329.sqlite --parent d329/parent.json --old-overlay overlay --leipzig leipzig --out result
+          zstd -q -3 -T0 result/D330.sqlite -o result/D330.sqlite.zst
+          rm result/D330.sqlite
+          (cd result; sha256sum * > /tmp/d330-checksums; mv /tmp/d330-checksums SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d330-complete-source-observation-projection
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
