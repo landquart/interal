@@ -2,7 +2,7 @@ import { finiteNumberOrNull } from '../../shared/finite-number.mjs';
 import { withRequestDeadline } from '../../shared/request-deadline.mjs';
 import { API_CONFIG } from './swow-client.js';
 import { buildSearchForm } from './search-normalizer.js';
-import { lexicalModelDescriptor, compareFrequencyRepresentatives, compareRootMatchThenFrequency } from './candidate-model-family.js';
+import { lexicalModelDescriptor, compareFrequencyRepresentatives, compareRootMatchThenFrequency, candidateFrequencyScore } from './candidate-model-family.js';
 import { MAX_ASSOCIATIVE_MODELS_PER_LANGUAGE } from './associative-state.js';
 
 export const ASSOCIATION_SCORE_WEIGHTS = {
@@ -396,15 +396,6 @@ function candidateFinalScore(candidate) {
   if (hasFiniteScore(candidate?.final_score)) return direct;
   const nested = Number(candidate?.analysis?.final_score);
   return hasFiniteScore(candidate?.analysis?.final_score) ? nested : null;
-}
-
-function candidateFrequencyScore(candidate) {
-  const values = [candidate?.frequency_score, candidate?.analysis?.frequency?.frequency_score, candidate?.frequencyProfile?.frequency_score];
-  for (const value of values) {
-    const number = Number(value);
-    if (hasFiniteScore(value)) return number;
-  }
-  return Number.NEGATIVE_INFINITY;
 }
 
 export function compareFinalModelCandidates(left, right) {
