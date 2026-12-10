@@ -85,7 +85,8 @@ def read_inputs(a):
         need(w in members and s in members,'original word and sentence inventory')
         raw=t.extractfile(w).read();words_hash=hashlib.sha256(raw).hexdigest()
         need(words_hash==WORDS,'published word inventory lock')
-        for line in raw.decode('utf-8').splitlines():
+        for line in raw.decode('utf-8').split('\n'):
+            if not line:continue
             i,form,n=line.split('\t');n=int(n);need(n>0,'publisher count')
             surfaces[form]+=n;rows+=1
         need((rows,sum(surfaces.values()))==(510064,7883994),'original word inventory census')
