@@ -1,0 +1,75 @@
+{
+  "run": 48602337635,
+  "sha": "6dc4045b97cfe9cf7eb7fe5ee3738cefe29b9e1b",
+  "results": [
+    {
+      "approved_sha256": "2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f",
+      "candidate_inventory_not_proven_exhaustive": true,
+      "complete_surface_replay": false,
+      "original_count_diagnostic": {
+        "diagnostic_masses": {
+          "adjusted:all": 92032064,
+          "adjusted:lower_alpha45": 91920199,
+          "adjusted:nfc_alpha45": 91920199,
+          "raw:all": 104104424,
+          "raw:lower_alpha45": 103966566,
+          "raw:lower_alpha_no_length": 103966566,
+          "raw:nfc_alpha45": 103966566,
+          "raw:nfc_alpha_no_length": 103966566
+        },
+        "exactly_reproduced_raw_count_rules": [],
+        "locked_historical_denominator": 95796123,
+        "raw_count_mass": 104104424,
+        "rows": 109083
+      },
+      "production_changed": false,
+      "sense_IPM_certified": false,
+      "source": "en/bnc-clean2.lemmatized_spacy_ipm6.json",
+      "source_definition": "native published raw surface count events; conditional ambiguity inventory",
+      "source_replacement_experimental_only": true,
+      "source_sha256": "5d6e12ca8cb5c298cc2c9fcb20348a3b626b65c3e7f20f5b45d2fb74a40de28e",
+      "state": "historical_eligibility_not_reproduced",
+      "true_lexical_IPM_certified": false
+    },
+    {
+      "approved_sha256": "dadd74f3d1f788a594ba92d304445f1ee0ddec1b04f0cdd882f4cdda7afa95e2",
+      "candidate_inventory_not_proven_exhaustive": true,
+      "complete_surface_replay": false,
+      "original_count_diagnostic": {
+        "diagnostic_masses": {
+          "raw:all": 1030901626,
+          "raw:lower_alpha45": 1000546393,
+          "raw:lower_alpha_no_length": 1000548365,
+          "raw:nfc_alpha45": 1000546393,
+          "raw:nfc_alpha_no_length": 1000548365
+        },
+        "exactly_reproduced_raw_count_rules": [],
+        "locked_historical_denominator": 972972054,
+        "raw_count_mass": 1030901626,
+        "rows": 2976458
+      },
+      "production_changed": false,
+      "sense_IPM_certified": false,
+      "source": "es/es_wordlist.lemmatized_stanza_ipm6.json",
+      "source_definition": "native published raw surface count events; conditional ambiguity inventory",
+      "source_replacement_experimental_only": true,
+      "source_sha256": "505c8211bdbe81d05604af7e9729b71a5e320111bafaaa5b9cd113b48713446d",
+      "state": "historical_eligibility_not_reproduced",
+      "true_lexical_IPM_certified": false
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16433860140,
+      "name": "aggregate-repair-es",
+      "digest": "sha256:ba31d01fd1e8c19bc57b2e88588fb4042e93fe58566074c13228fc8787097591"
+    },
+    {
+      "id": 16432881097,
+      "name": "aggregate-repair-en",
+      "digest": "sha256:4cb6eb8cca0aa2898a6e407f958c5f0b781e8b6d1904fa9cd9f24842ed80f0f6"
+    }
+  ],
+  "complete": false,
+  "production_changed": false
+}
