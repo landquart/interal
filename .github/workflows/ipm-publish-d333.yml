@@ -1,0 +1,63 @@
+name: Publish verified D333 frequency metadata corrections
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-publish-d333.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/associative-index-retrieval-optimization-20261202
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-source-repair-results
+      - name: Recover immutable independently validated metadata results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          fetch() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > "$3.zip"
+            echo "$2  $3.zip" | sha256sum -c
+            unzip -oq "$3.zip" -d "$3"
+            (cd "$3"; sha256sum -c SHA256SUMS)
+          }
+          fetch 16428268785 bbc87e96ed549f1fe2ba5ede4b6f795d4af6c24d13cee61b818f94ac4bf4df00 d331
+          fetch 16427044208 2a6f4626cebfd74dbf193dda1b79b5ee352d49d9c575c7466857209ff7bb6c1d d332
+          python - <<'PY'
+          import json
+          for name,pin,unknown,typed in [('d331','a690f3411e4e2bc3f747bbcaf6b13c75567788fd00557ad2259df369916f8912',2089,12578),('d332','63f31a592fcb461bd6a69fe5d3d3649916ec7c51085ca80d86e2c1324c26895d',1492,13174)]:
+              r=json.load(open(name+'/parent.json'))
+              assert r['logical_sha256']==pin and r['unknown_upper']==unknown
+              assert r['complete_frequency_profiles']==typed and r['source_pairs']==56650 and r['lexemes']==14440
+              assert r['source_intervals_changed']==0 and r['numerical_F_changed']==0 and r['prior_rank_decisions_preserved']
+              assert r['metadata_statistics']['profiles_updated']==14440
+              assert not r['production_changed'] and not r['complete']
+          PY
+      - name: Persist both corrections and preserve the separate experimental status
+        run: |
+          set -euo pipefail
+          ROOT=associativvordes/audit/experimental-index/ipm-source-repair-results/d333-metadata-20261210
+          for name in d331 d332; do
+            DIR="$ROOT/$name"
+            mkdir -p "$DIR"
+            cp "$RUNNER_TEMP/$name/"{parent.json,metadata-delta.jsonl.gz} "$DIR/"
+            cp "$RUNNER_TEMP/$name/SHA256SUMS" "$DIR/full-artifact-SHA256SUMS"
+            (cd "$DIR"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > /tmp/d333-publish-sha; mv /tmp/d333-publish-sha SHA256SUMS)
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$ROOT"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Persist D333 current frequency metadata repairs and historical deltas'
+          git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202 || {
+            git fetch origin audit/associative-index-retrieval-optimization-20261202
+            git rebase FETCH_HEAD
+            git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
+          }
+          echo "PUBLISHED_SHA $(git rev-parse HEAD)"
