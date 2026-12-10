@@ -1,0 +1,5 @@
+# Stage 6.4.3: D258, exact English historical routes and bounded competition
+
+This audit compares only the recorded competitors for the existing lexical entries **recession**, **acclamation** and **transcription**, in both unchanged D257 cohort projections. It verifies all relevant archived rosters, the exact owner decisions, historical source readings and active parent routes. Source ceilings use authenticated BNC ledgers and UKWaC raw spelling masses with conservative padding; no source point or lexical IPM is inferred. The *acclaimer* Scots reading is positively traced to a different verbal parent without changing its prior hold. *Cedural* remains in the projection where it was originally recorded.
+
+The package does not change canonical memberships, models, production, original sources, archived data, or global coverage. The detailed exact proof can be replayed and the result independently rebuilt from the prior checksum-verified CI artifact. The small publisher excerpt files are independently pinned; the original page hashes and source URLs remain in the proof.
