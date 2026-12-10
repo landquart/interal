@@ -132,6 +132,7 @@ function buildMergedManifest(artifacts) {
       language_config_hash: artifact.info.language_config_hash ?? artifact.manifest.config_hash,
       entries: artifact.info.entries,
       source_files: [...artifact.info.source_files].sort(),
+      ...(artifact.info.frequency_profile_version ? {frequency_profile_version:artifact.info.frequency_profile_version,fully_read_source_files:artifact.info.fully_read_source_files} : {}),
       shards: artifact.info.shards.map(shard => ({ file: shard.file, entries: shard.entries })).sort((a, b) => a.file.localeCompare(b.file)),
       total_bytes: artifact.totalBytes
     };
