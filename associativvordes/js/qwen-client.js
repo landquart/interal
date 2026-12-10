@@ -2,7 +2,7 @@ import { finiteNumberOrNull } from '../../shared/finite-number.mjs';
 import { withRequestDeadline } from '../../shared/request-deadline.mjs';
 import { API_CONFIG } from './swow-client.js';
 import { buildSearchForm } from './search-normalizer.js';
-import { lexicalModelDescriptor, compareFrequencyRepresentatives, compareRootMatchThenFrequency, candidateFrequencyScore } from './candidate-model-family.js';
+import { lexicalModelDescriptor, compareFrequencyRepresentatives, compareRootMatchThenFrequency } from './candidate-model-family.js';
 import { MAX_ASSOCIATIVE_MODELS_PER_LANGUAGE } from './associative-state.js';
 
 export const ASSOCIATION_SCORE_WEIGHTS = {
@@ -398,6 +398,15 @@ function candidateFinalScore(candidate) {
   return hasFiniteScore(candidate?.analysis?.final_score) ? nested : null;
 }
 
+function candidateFrequencyScore(candidate) {
+  const values = [candidate?.frequency_score, candidate?.analysis?.frequency?.frequency_score, candidate?.frequencyProfile?.frequency_score];
+  for (const value of values) {
+    const number = Number(value);
+    if (hasFiniteScore(value)) return number;
+  }
+  return Number.NEGATIVE_INFINITY;
+}
+
 export function compareFinalModelCandidates(left, right) {
   const pA=candidateFinalScore(left),pB=candidateFinalScore(right);
   if (pA != null && pB == null) return -1;
@@ -412,7 +421,7 @@ export function compareFinalModelCandidates(left, right) {
 export function selectBestFinalModels(candidates, limit = MAX_ASSOCIATIVE_MODELS_PER_LANGUAGE) {
   const representatives = new Map();
   for (const candidate of Array.isArray(candidates) ? candidates : []) {
-    if (candidate?.automatic_selection_eligible === false || candidate?.frequency_review_required) continue;
+    if (candidate?.automatic_selection_eligible === false) continue;
     if (!hasFiniteScore(candidateFrequencyScore(candidate))) continue;
     const key = String(candidate?.model_key || candidate?.model_family_key || candidate?.model || buildSearchForm(candidate?.word));
     if (!key) continue;
@@ -688,7 +697,6 @@ function verifiedCandidatePatch(suggestion, entry, root, descriptor, { resetAnal
   const match = { type: 'special', distance: 0, similarity: 1, fragment, index: Math.max(0, variantIndex) };
   const frequencyProfile = {
     frequency_score: entry.frequency_score,
-    ...(entry.frequency_interval ? {frequency_interval:entry.frequency_interval} : {}),
     category_breakdown: entry.category_breakdown || {},
     rank: entry.rank ?? null,
     sources: Array.isArray(entry.sources) ? entry.sources : [],
