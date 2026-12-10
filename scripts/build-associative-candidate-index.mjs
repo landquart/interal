@@ -6,9 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { BASE_CATEGORY_WEIGHTS, CATEGORY_ORDER, LANGUAGE_SOURCES } from '../associativvordes/js/config-frequency-sources.js';
 import { normalizeLanguageSource } from '../associativvordes/js/language-source-descriptor.js';
 import { SCORE_CONFIG } from '../associativvordes/js/frequency-loader.js';
+import { compileIndexFrequencyProfile, validIndexFrequency, INDEX_FREQUENCY_PROFILE_VERSION } from '../associativvordes/js/index-frequency-profile.js';
 import {
-  calculateCategoryProfile,
-  calculateFrequencyScore,
   extractFrequencyRecords,
   mergeFrequencyRecord,
   stableSortEntries,
@@ -21,7 +20,7 @@ const DEFAULT_OUTPUT_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', 
 const MANIFEST_VERSION = '1';
 const NORMALIZER_VERSION = '2';
 const SUPPORTED_LANGUAGES = ['en', 'de', 'fr', 'es', 'it', 'ru'];
-const ENTRY_STRUCTURE = ['word', 'normalized', 'search_form', 'rank', 'frequency_score', 'category_breakdown', 'sources'];
+const ENTRY_STRUCTURE = ['word', 'normalized', 'search_form', 'rank', 'frequency_score', 'frequency_interval', 'category_breakdown', 'sources'];
 const SHARDING_RULES = { version: '1', strategy: 'first-lowercase-latin-letter-else-_other', shard_filename: '<language>/<shard>.json' };
 const DRY_RUN_SOURCE_BY_LANGUAGE = {
   en: 'normative/bnc-clean2.lemmatized_spacy_ipm6.json'
@@ -171,8 +170,7 @@ function canonicalSourceFromId(id, ipm) {
 function assertValidEntry(entry, seen) {
   if (!entry.word) throw new Error(`Invalid empty word for ${entry.normalized}`);
   if (!entry.search_form) throw new Error(`Invalid empty search_form for ${entry.normalized}`);
-  if (!Number.isFinite(entry.frequency_score)) throw new Error(`Invalid frequency_score for ${entry.normalized}`);
-  if (entry.frequency_score < 0 || entry.frequency_score > 100) throw new Error(`frequency_score out of range for ${entry.normalized}`);
+  if (!validIndexFrequency(entry.frequency_score, entry.frequency_interval)) throw new Error(`Invalid frequency profile for ${entry.normalized}`);
   if (!Array.isArray(entry.sources) || entry.sources.length === 0) throw new Error(`Missing sources for ${entry.normalized}`);
   if (seen.has(entry.normalized)) throw new Error(`Duplicate normalized entry: ${entry.normalized}`);
   seen.add(entry.normalized);
@@ -285,6 +283,7 @@ async function buildLanguage(language, options) {
   if (!sources) throw new Error(`Unknown language: ${language}`);
   const merged = new Map();
   const sourceFiles = [];
+  const fullyReadSourceFiles = [];
   let processed = 0;
   let invalidRecords = 0;
   const dryRunSource = options.dryRun && options.noWrite && options.inputRoot === DEFAULT_INPUT_ROOT
@@ -337,16 +336,13 @@ async function buildLanguage(language, options) {
       processed += 1;
       peakRecordsBuffered = Math.max(peakRecordsBuffered, merged.size);
     }
+    if (options.maxRecords == null || processed < options.maxRecords) fullyReadSourceFiles.push(sourceId);
     if (dryRunSource) break;
   }
 
+  const profileFor = compileIndexFrequencyProfile(language, fullyReadSourceFiles);
   const entries = stableSortEntries(Array.from(merged.values()).map(record => {
-    const category_breakdown = {};
-    for (const category of CATEGORY_ORDER) {
-      const values = Object.entries(record.sources).filter(([id]) => id.startsWith(`${category}/`)).map(([, ipm]) => ipm);
-      if (values.length) category_breakdown[category] = calculateCategoryProfile(values);
-    }
-    const frequency_score = calculateFrequencyScore(category_breakdown);
+    const { frequency_score, frequency_interval, category_breakdown } = profileFor(record.sources);
     const ranks = Object.values(record.ranks ?? {}).map(validRank).filter(rank => rank != null);
     const rankRange = finiteNumericRange(ranks, Infinity);
     return {
@@ -355,6 +351,7 @@ async function buildLanguage(language, options) {
       search_form: record.search_form,
       rank: rankRange.count ? rankRange.min : null,
       frequency_score,
+      frequency_interval,
       category_breakdown,
       sources: Object.entries(record.sources).sort(([a], [b]) => a.localeCompare(b)).map(([id, ipm]) => canonicalSourceFromId(id, ipm))
     };
@@ -395,7 +392,7 @@ async function buildLanguage(language, options) {
     ...(language === 'ru' ? { search_form_collisions: countSearchFormCollisions(entries) } : {})
   };
   if (options.sourceFile && sourceFiles.length === 0) throw new Error(`--source-file did not match an existing source for ${language}: ${options.sourceFile}`);
-  return { entries, sourceFiles, expectedSourceFiles, missingOptionalSources, parserMode, peakRecordsBuffered, sourceFormats, shards: Array.from(shards.entries()).sort(([a], [b]) => a.localeCompare(b)), diagnostics };
+  return { entries, sourceFiles, fullyReadSourceFiles, expectedSourceFiles, missingOptionalSources, parserMode, peakRecordsBuffered, sourceFormats, shards: Array.from(shards.entries()).sort(([a], [b]) => a.localeCompare(b)), diagnostics };
 }
 
 export async function main(argv = process.argv.slice(2)) {
@@ -406,7 +403,7 @@ export async function main(argv = process.argv.slice(2)) {
   for (const language of options.languages) {
     const result = await buildLanguage(language, options);
     built.set(language, result);
-    manifest.languages[language] = { language_config_hash: languageConfigHash(language), entries: result.entries.length, source_files: result.sourceFiles, shards: result.shards.map(([name, entries]) => ({ file: `${language}/${name}.json`, entries: entries.length })) };
+    manifest.languages[language] = { language_config_hash: languageConfigHash(language), entries: result.entries.length, source_files: result.sourceFiles, frequency_profile_version: INDEX_FREQUENCY_PROFILE_VERSION, fully_read_source_files: result.fullyReadSourceFiles, shards: result.shards.map(([name, entries]) => ({ file: `${language}/${name}.json`, entries: entries.length })) };
   }
 
   if (options.dryRun) {
