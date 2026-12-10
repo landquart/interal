@@ -1,0 +1,56 @@
+name: Publish unified D326 and full ruWaC repair
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-publish-d326.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/associative-index-retrieval-optimization-20261202
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-source-repair-results
+      - name: Recover immutable verified D326 result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16421547031/zip" > d326.zip
+          echo '75c461446748308a4704a22422d187f5777e76cb1ed988c877003dcdf59af4a7  d326.zip' | sha256sum -c
+          unzip -oq d326.zip -d d326
+          (cd d326; sha256sum -c SHA256SUMS)
+          python - <<'PY'
+          import json
+          r=json.load(open('d326/parent.json'))
+          assert r['logical_sha256']=='a4d74883b15ab7b45ded24f6204a7d137cd94ccf62bcf8f5dc3ba00dd7c486fb'
+          assert r['unknown_after']==2089 and r['source_interval_updates']==213
+          assert r['scoped_winner_totals']=={'stage643_model_rank':2243,'stage643_working_rank':2243}
+          assert r['ruwac_source_repair']['historical_byte_parity'] and r['ruwac_source_repair']['full_eligible_denominator']==1474385835
+          assert not r['production_changed'] and not r['complete']
+          PY
+      - name: Preserve replayable checkpoint receipts and corrected corpus list
+        run: |
+          set -euo pipefail
+          DIR=associativvordes/audit/experimental-index/ipm-source-repair-results/d326-unified-20261210
+          mkdir -p "$DIR"
+          cp "$RUNNER_TEMP/d326/"{parent.json,integration-receipt.json,source-audit.json,bounds.jsonl.gz,remaining-scopes.jsonl.gz} "$DIR/"
+          cp -r "$RUNNER_TEMP/d326/ruwac-repair" "$DIR/"
+          cp "$RUNNER_TEMP/d326/SHA256SUMS" "$DIR/full-artifact-SHA256SUMS"
+          (cd "$DIR"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > /tmp/d326-publish-sha; mv /tmp/d326-publish-sha SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$DIR"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Persist unified D326 IPM checkpoint and complete ruWaC denominator repair'
+          git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202 || {
+            git fetch origin audit/associative-index-retrieval-optimization-20261202
+            git rebase FETCH_HEAD
+            git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
+          }
+          echo "PUBLISHED_SHA $(git rev-parse HEAD)"
