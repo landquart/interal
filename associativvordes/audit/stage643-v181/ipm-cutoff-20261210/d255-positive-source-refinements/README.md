@@ -1,0 +1,3 @@
+# D255 — positive original corpus bounds for two recorded models
+
+The verified *pedunculate* BNC output and the same six original tokens are one observation, not two. The complete broader shell is still charged. Exact positive UKWaC examples include the noun plural under the unchanged pedunculus scope. For cognition the four live challengers are all constrained on both projections, with the original split-token envelope and deliberately padded UK component spellings retained; the fifth recorded competitor and other documented candidate remain in the comparison. No lexical point, protected scope, inclusion, method, or production changed. Does not certify unrecorded scope.
