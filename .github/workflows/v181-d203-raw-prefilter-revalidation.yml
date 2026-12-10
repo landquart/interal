@@ -1,0 +1,71 @@
+name: V181 D203 raw token and split spelling revalidation
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d203-raw-prefilter-revalidation.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d203-raw-prefilter-revalidation/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch exact raw inputs independently
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16010188686/zip" -o web.zip &
+          A=$!
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/en/en_full.txt' -o en2018.raw &
+          B=$!
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2016/en/en_full.txt' -o en2016.raw &
+          C=$!
+          curl -fLsS --retry 3 'https://files.pythonhosted.org/packages/9f/9e/dae3acaacc7cbe8140acb181e09b9920f8b3ee81d2f1cd838d160c78f0c2/spacy_lookups_data-1.0.5-py2.py3-none-any.whl' -o lookup.whl &
+          D=$!
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/de/de_full.txt' -o de-hermit.raw &
+          E=$!
+          wait "$A"; wait "$B"; wait "$C"; wait "$D"; wait "$E"
+          unzip -p web.zip uk.7z > uk.7z
+      - name: Replay conservative spelling stress tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210"
+          R="$P/d203-raw-prefilter-revalidation"
+          cd "$RUNNER_TEMP"
+          for name in d190-ven-native-envelope d191-de-recorded-native d193-de-native-wide d195-de-retained-native d196-en-native-bulk d197-en-exact-subsets d198-en-token-inequalities; do
+            mkdir "$name"
+          done
+          cp "$P/d190-ven-native-envelope/read_public_7z.py" d190-ven-native-envelope/
+          for d in d191-de-recorded-native d193-de-native-wide d195-de-retained-native d197-en-exact-subsets; do
+            cp "$P/$d/proof.json" "$d/"
+          done
+          gzip -dc "$P/d196-en-native-bulk/proof.json.gz" > d196-en-native-bulk/proof.json
+          gzip -dc "$P/d198-en-token-inequalities/proof.json.gz" > d198-en-token-inequalities/proof.json
+          cp "$P/d196-en-native-bulk/specs.json" d196-en-native-bulk/
+          cp "$P/d198-en-token-inequalities/targets.json" d198-en-token-inequalities/
+          python "$R/revalidate.py" "$RUNNER_TEMP" > report-en.json &
+          A=$!
+          python "$R/revalidate_de.py" "$RUNNER_TEMP" > report-de.json &
+          B=$!
+          wait "$A"; wait "$B"
+          cmp report-en.json <(gzip -dc "$R/report.json.gz")
+          cmp report-de.json <(gzip -dc "$R/report-de.json.gz")
+          python - report-en.json report-de.json <<'PY'
+          import json,sys
+          en,de=[json.load(open(k)) for k in sys.argv[1:]]
+          assert len(en['rank_comparisons'])==74 and len(de['ranks'])==54
+          assert all(x['raw_prefilter_strict'] for x in en['rank_comparisons'])
+          assert all(x['strict'] for x in de['ranks'])
+          assert len({x['model'] for x in en['rank_comparisons'] if not x['split_stress_strict']})==5
+          PY
