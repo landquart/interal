@@ -50,7 +50,7 @@ def group_rejoin(a,s,scopes):
     root=a.old_overlay/Path(s).stem
     r=load(root/'receipt.json')
     need(r['source']==s,'prior exact source receipt')
-    f=root/'refined-allocation-groups.jsonl.gz';need(sha(f)==r['refined_groups_sha256'],'verified complete count group')
+    f=root/'refined-allocation-groups.jsonl.gz';pin=sha(f);need(pin==r['refined_groups_sha256'],'verified complete count group')
     N=r['eligible_denominator'];unresolved=r['refined_unresolved_mass'];count=0
     bykey=C.defaultdict(set)
     for i,z in scopes.items():
@@ -73,17 +73,17 @@ def group_rejoin(a,s,scopes):
                     positive_candidate_inventory_evidence=bool(hi[i]),candidate_counts=[lo[i],hi[i]],
                     candidate_inventory_exhaustive=False,annotation_absence_not_zero=True,
                     unresolved_surface_count_mass=unresolved,denominator=N,
-                    source_group_sha256=sha(f),true_lexical_IPM_certified=False,sense_IPM_certified=False,
+                    source_group_sha256=pin,true_lexical_IPM_certified=False,sense_IPM_certified=False,
                     relation='measurement_of_enumerated_possible_lemma_readings_not_contextual_allocation')
     return obs,dict(source=s,scopes=len(obs),positive=sum(bool(hi[i]) for i in obs),groups=groups,
                     full_eligible_count=N,unresolved_inventory_count=unresolved,
-                    source_group_sha256=sha(f),candidate_inventory_only=True)
+                    source_group_sha256=pin,candidate_inventory_only=True)
 def leipzig(a,scopes):
     r=load(a.leipzig/'receipt.json');sm=r['source_metadata']
     need(sm['archive_sha256']=='ea90ece2b164b47f5f9916d6d14a748b9ad87ab15111036b8710acc009d09505' and sm['sentence_rows']==999926,'same source corpus')
     N=r['annotation_denominator'];need((N,r['predicted_lemma_tokens'],r['unresolved_eligible_tokens'])==(6362754,6358523,4231),'full contextual token mass')
     counts=C.defaultdict(list);total=0
-    f=a.leipzig/'typed-lemma-counts.jsonl.gz'
+    f=a.leipzig/'typed-lemma-counts.jsonl.gz';pin=sha(f)
     for z in read_rows(f):
         n=z['count'];need(type(n) is int and n>0,'contextual count')
         counts[norm(z['lemma'])].append([z['lemma'],z['upos'],n]);total+=n
@@ -99,11 +99,11 @@ def leipzig(a,scopes):
                     annotated_head_IPM=head,conditional_lexeme_IPM=[0.,head[1]] if n else [0.,None],
                     positive_candidate_inventory_evidence=bool(n),annotation_absence_not_lexical_zero=True,
                     denominator=N,unresolved_annotation_tokens=r['unresolved_eligible_tokens'],
-                    source_group_sha256=sha(f),true_lexical_IPM_certified=False,sense_IPM_certified=False,
+                    source_group_sha256=pin,true_lexical_IPM_certified=False,sense_IPM_certified=False,
                     relation='same-corpus contextual model observation; not a gold lexeme or sense count')
     return obs,dict(source=LEIP,scopes=len(obs),positive=sum(x['positive_candidate_inventory_evidence'] for x in obs.values()),
                     full_eligible_count=N,unresolved_inventory_count=r['unresolved_eligible_tokens'],
-                    source_group_sha256=sha(f),model_annotations_not_gold=True)
+                    source_group_sha256=pin,model_annotations_not_gold=True)
 def reason(s,state,scope,obs):
     if '/hermit_' in s or s==LEIP:
         if not scope:return 'canonical_scope_not_resolved'
@@ -197,7 +197,7 @@ def run(a):
                COALESCE(m.lexeme_id,s.lexeme_id) AS lexeme_id,
                f.payload AS conditional_frequency_projection
         FROM binding b LEFT JOIN membership m ON m.id=b.membership_id
-        LEFT JOIN ipm_scope s ON s.id=b.membership_id
+        LEFT JOIN (SELECT id,MIN(lexeme_id) AS lexeme_id FROM ipm_scope GROUP BY id) s ON s.id=b.membership_id
         JOIN {FREQ} f ON f.lexeme_id=COALESCE(m.lexeme_id,s.lexeme_id)''')
         need(db.execute('SELECT count(*) FROM stage643_d330_current_candidates').fetchone()==db.execute('SELECT count(*) FROM binding').fetchone(),'complete live candidate export')
         db.commit()
