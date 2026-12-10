@@ -1,0 +1,97 @@
+name: Final source lock audit and acquisition ledger
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-final-audit-20261211.yml', 'associativvordes/audit/experimental-index/ipm-final-audit-20261211/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-final-audit-20261211
+            associativvordes/audit/experimental-index/ipm-source-repair-results/d344-residual-native-20261211
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Restore exact verified D344
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16455603367/zip" > d344.zip
+          unzip -oq d344.zip -d d344
+          (cd d344; sha256sum -c SHA256SUMS)
+          zstd -dq d344/D344.sqlite.zst -o base.sqlite
+          cmp d344/parent.json "$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-source-repair-results/d344-residual-native-20261211/parent.json"
+          echo '8c89e2dd56e2225c13cf1b8cca276b981e0744f64baf72e15654b1b557612905  base.sqlite' | sha256sum -c
+      - name: Check remaining publisher resources without changing source versions
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir -p inputs
+          for n in lexik_formes_speciaux.tsv.gz checksums.sha256; do
+            curl -fsSL --max-time 30 --retry 1 "https://lexique.lectura.world/telechargements/lexik/$n" -o "inputs/$n" || rm -f "inputs/$n"
+          done
+          if test -f inputs/checksums.sha256; then mv inputs/checksums.sha256 inputs/lexik-checksums.sha256; else rm -f inputs/lexik_formes_speciaux.tsv.gz; fi
+          curl -fsSL --max-time 30 --retry 1 'https://www.lexique.org/databases/Lexique/Lexique415.zip' -o inputs/Lexique415.zip || rm -f inputs/Lexique415.zip
+          python - <<'PY'
+          import json,subprocess
+          from concurrent.futures import ThreadPoolExecutor
+          urls=[
+            'https://corpus.leeds.ac.uk/serge/bucc/ruwac.ol.xz',
+            'http://corpus.leeds.ac.uk/serge/bucc/ruwac.ol.xz',
+            'https://corpus.leeds.ac.uk/tools/ru/ruwac-parsed.out.xz',
+            'http://corpus.leeds.ac.uk/tools/ru/ruwac-parsed.out.xz',
+            'https://corpus.leeds.ac.uk/mocky/',
+            'https://www.lexique.org/',
+            'https://www.lexique.org/databases/Lexique/Lexique415.zip',
+            'https://lexique.lectura.world/lexik/telechargement']
+          def probe(url):
+              cmd=['curl','-sSLI','--connect-timeout','8','--max-time','15','-o','/dev/null','-w','%{http_code}\t%{content_type}\t%{url_effective}',url]
+              p=subprocess.run(cmd,capture_output=True,text=True)
+              return dict(url=url,returncode=p.returncode,result=p.stdout,error=p.stderr.strip(),content_identity_verified=False)
+          with ThreadPoolExecutor(max_workers=8) as ex: result=list(ex.map(probe,urls))
+          open('inputs/probes.json','w').write(json.dumps(result,ensure_ascii=False,sort_keys=True))
+          PY
+      - name: Recompute all F profiles, rank sensitivity and exact acquisition requests
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          P="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-final-audit-20261211/audit.py"
+          python -m py_compile "$P"
+          args=(--base base.sqlite --parent d344/parent.json --manifest d344/source-manifest-d344.json --ledger d344/acquisition-ledger.jsonl.gz --inputs inputs)
+          python "$P" "${args[@]}" --out final-audit
+          python "$P" "${args[@]}" --out final-audit-repeat
+          diff -r final-audit final-audit-repeat
+          (cd final-audit; sha256sum *.json *.jsonl *.tsv > SHA256SUMS)
+          test "$(sha256sum base.sqlite | cut -d' ' -f1)" = '8c89e2dd56e2225c13cf1b8cca276b981e0744f64baf72e15654b1b557612905'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d344-final-source-lock-audit
+          path: ${{ runner.temp }}/final-audit/
+          if-no-files-found: error
+      - name: Publish read-only audit and exact residual requests
+        run: |
+          set -euo pipefail
+          target="associativvordes/audit/experimental-index/ipm-source-repair-results/final-source-lock-audit-20261211"
+          mkdir -p "$target"
+          cp "$RUNNER_TEMP/final-audit/"* "$target/"
+          (cd "$target"; sha256sum -c SHA256SUMS)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse "$target"
+          git commit -m "Publish validated terminal D344 audit and exact acquisition manifests"
+          git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202 || {
+            git fetch origin audit/associative-index-retrieval-optimization-20261202
+            git rebase FETCH_HEAD
+            git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
+          }
