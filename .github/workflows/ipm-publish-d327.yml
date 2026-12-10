@@ -1,0 +1,56 @@
+name: Publish verified D327 source migration
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-publish-d327.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/associative-index-retrieval-optimization-20261202
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-source-repair-results
+      - name: Recover verified D327 result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16421193929/zip" > d327.zip
+          echo '2f204e964944e480094d52fe53fd656cb404b2141485c7c7313b8be3ff9a4f59  d327.zip' | sha256sum -c
+          unzip -oq d327.zip -d d327
+          (cd d327; sha256sum -c SHA256SUMS)
+          python - <<'PY'
+          import json
+          r=json.load(open('d327/parent.json'))
+          assert r['logical_sha256']=='59f690daf7342b22c5892d869128d2b900b63d6ed440e02995453e9963357a32'
+          assert r['source_records_migrated']==9147 and r['full_source_list_records_verified']==620357
+          assert r['unknown_upper']==2089 and r['source_points']==12417
+          assert r['prior_strict_rank_rechecks']==390
+          assert all(x['scoped_winner_total']==2048 for x in r['rank_status'].values())
+          assert not r['production_changed'] and not r['complete']
+          PY
+      - name: Preserve verified result and source versions
+        run: |
+          set -euo pipefail
+          DIR=associativvordes/audit/experimental-index/ipm-source-repair-results/d327-migrated-20261210
+          mkdir -p "$DIR"
+          cp "$RUNNER_TEMP/d327/"{parent.json,integration-receipt.json,source-audit.json,bounds.jsonl.gz,source-staging-receipt.json,source-manifest-d327.json,rank-recheck.json} "$DIR/"
+          cp "$RUNNER_TEMP/d327/SHA256SUMS" "$DIR/full-artifact-SHA256SUMS"
+          (cd "$DIR"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > /tmp/d327-publish-sha; mv /tmp/d327-publish-sha SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$DIR"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Persist D327 migrated source versions and rank recheck ledger'
+          git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202 || {
+            git fetch origin audit/associative-index-retrieval-optimization-20261202
+            git rebase FETCH_HEAD
+            git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
+          }
+          echo "PUBLISHED_SHA $(git rev-parse HEAD)"
