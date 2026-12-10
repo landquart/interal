@@ -1,0 +1,44 @@
+{
+  "checkpoint": "D352",
+  "parent": "d1248b525bd36e30b54442a73d0880a9ba4b7ad9",
+  "d351_run": 48672762340,
+  "d351_archive_artifact": 16466414687,
+  "verified_original_archive_parity": [
+    {
+      "source": "rnc",
+      "git_blob": "8101f9475e02e3fbd8d899b3ccf593d22b83f89f",
+      "sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827",
+      "raw_rows": 55425,
+      "existing_keys": 52379,
+      "existing_keys_matched": 52379,
+      "unresolved_targets": 620,
+      "raw_matches": 0
+    },
+    {
+      "source": "ruwac",
+      "git_blob": "c54c568d375b9c994d62ecdd23cc7225ea0ab24b",
+      "sha256": "200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6",
+      "raw_rows": 493246,
+      "existing_keys": 162487,
+      "existing_keys_matched": 162442,
+      "unresolved_targets": 5,
+      "raw_matches": 0
+    }
+  ],
+  "regression_failure": "tests/associative-search-runtime-patch.test.mjs expects obsolete Number(null) coercion; current runtime uses finiteOrNull",
+  "unresolved": {
+    "rnc": 620,
+    "lexique383": 106,
+    "lexik": 5,
+    "ruwac": 5,
+    "total": 736
+  },
+  "exact_ipm_promoted": 0,
+  "source_roster_unchanged": true,
+  "index_changed": false,
+  "notes": [
+    "Author archive absence is not proof of corpus-wide zero.",
+    "45 existing ruWaC keys did not match raw archive under D351 normalization; investigate separately.",
+    "Regression results for D352 require independent CI."
+  ]
+}

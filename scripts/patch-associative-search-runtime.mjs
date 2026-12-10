@@ -13,6 +13,9 @@ function replaceOnce(source, oldValue, newValue, label) {
 export function patchAssociativeSearchRuntime(input) {
   let source = String(input || '');
   if (source.includes(RUNTIME_MARKER)) return source;
+  // Use the canonical null-safe numeric conversion in migrated browser code.
+  const finiteImport = "import { finiteNumberOrNull as finiteOrNull } from '../shared/finite-number.mjs';";
+  if (!source.includes(finiteImport)) source = finiteImport + '\n' + source;
 
   source = replaceOnce(source,
 `    let activeLang = 'en';
@@ -40,7 +43,7 @@ export function patchAssociativeSearchRuntime(input) {
         association_score: null,
         final_score: null,
         selected: false`,
-`        frequency_score: Number.isFinite(Number(item.frequency_score)) ? Number(item.frequency_score) : null,
+`        frequency_score: finiteOrNull(item.frequency_score),
         association_score: null,
         final_score: null,
         selected: false`,

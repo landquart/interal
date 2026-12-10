@@ -1,0 +1,30 @@
+name: D352 IPM runtime regression
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-runtime-d352.yml', 'scripts/patch-associative-search-runtime.mjs', 'tests/associative-search-runtime-patch.test.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  targeted:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: node tests/associative-search-runtime-patch.test.mjs
+      - run: node tests/index-frequency-roster.test.mjs
+      - run: node scripts/audit-ipm-loader-d347.mjs
+      - run: node scripts/build-associative-candidate-index.mjs --dry-run --no-write --languages=en
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm test
