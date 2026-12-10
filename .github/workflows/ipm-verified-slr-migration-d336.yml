@@ -1,0 +1,61 @@
+name: D336 integrate exact historical Spanish source recovery
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-verified-slr-migration-d336.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d235-national-native-bounds
+            associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
+            associativvordes/frequency lists
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable D335 and original Spanish source data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16438242785/zip" > parent.zip
+          echo '6e99fd62131847ee15403af740b016401ab8cea065fbb986de51eeb81ce4823c  parent.zip' | sha256sum -c
+          unzip -oq parent.zip -d parent
+          (cd parent; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D335.sqlite.zst -o base.sqlite
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16211554042/zip" > raw.zip
+          unzip -p raw.zip 1a218e0dcf1597f5fb01594f241ebd6dca9c9f5b04ffb72fdb0ef82058786232.raw > original.raw
+          echo '505c8211bdbe81d05604af7e9729b71a5e320111bafaaa5b9cd113b48713446d  original.raw' | sha256sum -c
+          curl -fLsS --retry 2 'https://raw.githubusercontent.com/landquart/interal/8091a177d9d7ba763b85be9b26396981b5e6a060/associativvordes/frequency%20lists/es/es_wordlist.cleaned_recommended_min100_ipm6.json' -o historical.json
+          mkdir morph lookup
+          curl -fLsS --retry 2 'https://raw.githubusercontent.com/unimorph/spa/b9655efb0e5ce0f99809badaa7f4e93017ab8430/spa' -o morph/spa
+          pip download --no-deps spacy-lookups-data==1.0.5
+          unzip -p spacy_lookups_data-*.whl spacy_lookups_data/data/es_lemma_lookup.json.gz > lookup/es_lemma_lookup.json.gz
+      - name: Independently verify every historical count and integrate all Spanish source slots
+        run: |
+          set -euo pipefail
+          A="$GITHUB_WORKSPACE/associativvordes"
+          P="$A/audit/experimental-index"
+          cd "$RUNNER_TEMP"
+          python "$P/ipm-aggregate-source-repair-20261210/replay_archived.py" --language es --raw original.raw --historical historical.json --manifest "$A/retrieval-optimization/models-6.4.3/ipm-reconstruction/source-manifest.json" --approved "$A/frequency lists" --morph-lock "$P/ipm-recovery-d182-wikiforms/morph-lock.json" --morph morph --lookup lookup --base base.sqlite --out es
+          python "$P/ipm-aggregate-source-repair-20261210/migrate_archived.py" --base base.sqlite --parent parent/parent.json --manifest parent/source-manifest-d335.json --recovered es --out result
+          zstd -q -3 -T0 result/D336.sqlite -o result/D336.sqlite.zst
+          rm result/D336.sqlite
+          mkdir result/es; cp es/*.json es/*.gz result/es/
+          (cd result; find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/d336-checksums; mv /tmp/d336-checksums SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d336-verified-spanish-experimental
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
