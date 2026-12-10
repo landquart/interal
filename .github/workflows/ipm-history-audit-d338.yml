@@ -1,0 +1,71 @@
+name: Compare every remaining D337 IPM with original V181 and historical checkpoints
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-history-audit-d338.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/associative-index-retrieval-optimization-20261202
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-history-audit-d338-20261210
+            associativvordes/audit/experimental-index/ipm-recovery-d182-wikiforms
+            associativvordes/audit/stage643-v181/exact-backup
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+            associativvordes/frequency lists
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover byte-locked V181 and all comparison checkpoints
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          BASE="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/exact-backup"
+          (cd "$BASE"; sha256sum -c SHA256SUMS)
+          cd "$RUNNER_TEMP"
+          cat "$BASE"/V181.sqlite.zst.part-{00,01,02} | zstd -d -o V181.sqlite
+          fetch() { gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > "$3.zip"; echo "$2  $3.zip" | sha256sum -c; unzip -oq "$3.zip" -d "$3"; (cd "$3"; sha256sum -c SHA256SUMS); zstd -dq "$3/$4.sqlite.zst" -o "$3/$4.sqlite"; rm "$3.zip" "$3/$4.sqlite.zst"; }
+          fetch 16421547031 75c461446748308a4704a22422d187f5777e76cb1ed988c877003dcdf59af4a7 d326 D326 &
+          fetch 16424727967 756179fbbe225521c4d5868dc1a40cf0860f001e5de8695dd641ccf1ef19a2e5 d329 D329 &
+          fetch 16439772203 f572a8c64a35c31030b7dbd4e03baaafec3747c998fa11f9c7b630debab729c8 d336 D336 &
+          fetch 16449866147 aa3a062a1c4c038570c71dd514c8f929cce3bcbd3c3e3f4d5a29b0224e0299d5 d337 D337 &
+          fail=0
+          for p in $(jobs -p); do wait "$p" || fail=1; done
+          test "$fail" = 0
+      - name: Compare exact canonical IDs, source versions, previous values and native evidence
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          python "$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-history-audit-d338-20261210/compare.py" --old V181.sqlite --d326 d326/D326.sqlite --d329 d329/D329.sqlite --d336 d336/D336.sqlite --current d337/D337.sqlite --manifest d337/source-manifest-d337.json --approved "$GITHUB_WORKSPACE/associativvordes/frequency lists" --out result
+          (cd result; sha256sum *.json *.gz > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d337-history-audit-all-802
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+      - name: Persist complete historical comparison
+        run: |
+          set -euo pipefail
+          DIR=associativvordes/audit/experimental-index/ipm-source-repair-results/d337-history-audit-20261210
+          mkdir -p "$DIR"; cp "$RUNNER_TEMP/result/"* "$DIR/"
+          (cd "$DIR"; sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -- "$DIR"
+          if ! git diff --cached --quiet; then
+            git commit -m 'Persist original V181 and intermediate IPM history for all 802 remaining D337 source slots'
+            git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202 || {
+              git fetch origin audit/associative-index-retrieval-optimization-20261202
+              git rebase FETCH_HEAD
+              git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
+            }
+          fi
