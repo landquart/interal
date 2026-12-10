@@ -104,7 +104,10 @@ def analyze(a):
             for j,line in enumerate(f,1):
                 w,c=line.decode('utf8').rstrip('\r\n').rsplit(maxsplit=1);c=int(c);need(c>0,'positive original source count')
                 source_count+=1;mass+=c;k=norm(w.strip())
-                if not valid(k):
+                # For Russian preserve the independently reproduced historical
+                # eligibility gate before NFC changes decomposed source forms.
+                gate=w.strip().lower() if l=='ru' else k
+                if not valid(gate):
                     stats['excluded_rows']+=1;stats['excluded_mass']+=c
                     g.write((J([j,w,c,[],[],'excluded_by_experimental_alpha_gate'])+'\n').encode());continue
                 den+=c
@@ -125,7 +128,7 @@ def analyze(a):
                 if lemmas:groups[tuple(sorted(lemmas))]+=c
                 g.write((J([j,w,c,[list(z) for z in sorted(typed)],sorted(lookup),state])+'\n').encode())
         need(den>0 and den+stats['excluded_mass']==mass and sum(groups.values())+sum(unresolved.values())==den,'token event conservation')
-        if l=='ru':need((source_count,mass,den)==(1423050,154661944,152944432),'known RU census')
+        if l=='ru':need((source_count,mass,den)==(1423050,154661944,152944432),f'known RU census: {(source_count,mass,den)}')
         if l=='en' and '_2016_' in s:need((source_count,mass)==(955213,534751778),'known EN 2016 census')
         if l=='en' and '_2018_' in s:need((source_count,mass)==(1656996,734777659),'known EN 2018 census')
         lower=C.Counter();upper=C.Counter()
