@@ -1,0 +1,65 @@
+name: D339 source orthography repair
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-source-orthography-d339.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-source-orthography-d339-20261210
+            associativvordes/audit/experimental-index/ipm-recovery-d182-wikiforms
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+            associativvordes/frequency lists/fr
+            associativvordes/audit/experimental-index/ipm-source-repair-results/wacky-denominators-20261210/en
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Restore locked D337 and replay source patch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/d337"
+          gh api repos/landquart/interal/actions/artifacts/16449866147/zip > "$RUNNER_TEMP/d337.zip"
+          unzip -oq "$RUNNER_TEMP/d337.zip" -d "$RUNNER_TEMP/d337"
+          cd "$RUNNER_TEMP/d337"
+          sha256sum -c SHA256SUMS
+          zstd -dq D337.sqlite.zst -o D337.sqlite
+          cd "$GITHUB_WORKSPACE"
+          python -m py_compile "associativvordes/audit/experimental-index/ipm-source-orthography-d339-20261210/recover.py"
+          args=(--base "$RUNNER_TEMP/d337/D337.sqlite" --manifest "$RUNNER_TEMP/d337/source-manifest-d337.json" --fr "associativvordes/frequency lists/fr/lexique383.livres.lemma.cleaned_ipm6.json" --en "associativvordes/audit/experimental-index/ipm-source-repair-results/wacky-denominators-20261210/en/full-eligible-denominator-corrected.json")
+          python "associativvordes/audit/experimental-index/ipm-source-orthography-d339-20261210/recover.py" "${args[@]}" --out "$RUNNER_TEMP/d339-dry" --dry-run
+          python "associativvordes/audit/experimental-index/ipm-source-orthography-d339-20261210/recover.py" "${args[@]}" --out "$RUNNER_TEMP/d339"
+          cmp "$RUNNER_TEMP/d339-dry/bounds.jsonl.gz" "$RUNNER_TEMP/d339/bounds.jsonl.gz"
+          cmp "$RUNNER_TEMP/d339-dry/source-audit.json" "$RUNNER_TEMP/d339/source-audit.json"
+          cp "$RUNNER_TEMP/d337/source-manifest-d337.json" "$RUNNER_TEMP/d339/source-manifest-d339.json"
+          cd "$RUNNER_TEMP/d339"
+          zstd -q -T0 D339.sqlite -o D339.sqlite.zst
+          rm D339.sqlite
+          sha256sum ./* > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d339-source-orthography-experimental
+          path: ${{ runner.temp }}/d339/
+      - name: Publish verified evidence and receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="associativvordes/audit/experimental-index/ipm-source-repair-results/d339-source-orthography-20261210"
+          mkdir -p "$target"
+          cp "$RUNNER_TEMP/d339/"{bounds.jsonl.gz,source-audit.json,source-staging-receipt.json,parent.json,source-manifest-d339.json,SHA256SUMS} "$target/"
+          git add --sparse "$target"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish validated D339 source orthography correction"
+          git push origin HEAD:audit/associative-index-retrieval-optimization-20261202
