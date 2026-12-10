@@ -1,0 +1,3 @@
+# D246 — first formative and exact recorded competitor rosters
+
+English inscription, derision and projection are confirmed only among their recorded competitors. The replay verifies both projections and all predecessor archive layers. Inscribable and deproject keep their exact prior holds. Derisiveness carries the separately recorded Latin participial and native -ive branch, and not the dērīsiō noun. Project compounds and retroject take the project/prōiectus or root-and-prefix donor, not the -io noun. Remembrancer directly uses remembrance and remains a genuine comparator. No original evidence, boundaries, source intervals, memberships, model definitions or production settings changed.

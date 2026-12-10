@@ -1,0 +1,2543 @@
+{
+  "holds": [
+    {
+      "F": [
+        0.12068023243284864,
+        23.76800852102838
+      ],
+      "archived_edges": [
+        {
+          "decision": "same branch positive unresolved recorded rival; preserve all slots and alias, no promotion",
+          "edge": [
+            "external",
+            "remembrancer\tnoun",
+            34.012182266066254,
+            34.012182266066254
+          ],
+          "prior_source_IPM": {
+            "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+              0,
+              null
+            ],
+            "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+              0,
+              0.01309
+            ],
+            "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+              0,
+              0.013027
+            ],
+            "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+              0,
+              0.108773
+            ]
+          },
+          "retained_F_upper": 34.012182266066254,
+          "source": {
+            "census_id": "c9ca8b4a1d9352cca22103d62cec992d9ada9f697a9c20ff1e828a5be851c46c",
+            "census_sha256": "414e2f7f3f70362b0122215f76c8574186496dab07263d73cc211f01a4d1f070",
+            "census_whole_model": null,
+            "head": {
+              "etymology": "Etymology tree\nEnglish remembrance\nProto-Indo-European *-eh₂\nProto-Indo-European *-os?\nProto-Indo-European *-o-\nProto-Indo-European *-so-\nProto-Indo-European *-eh₂so-\nProto-Indo-European *-yós\nProto-Indo-European *-eh₂s(i)yós\nProto-Italic *-āsijos\nProto-Italic *-āsios\nLatin -āriusnom.\nLatin -āriusbor.\nProto-Germanic *-ārijaz\nProto-West Germanic *-ārī\nOld English -ere\nMiddle English -ere\n▲\nLatin -ārius\nOld French -ierbor.\nMiddle English -er\nEnglish -er\nEnglish remembrancer\nFrom remembrance + -er.",
+              "line": 202008,
+              "pos": "noun",
+              "source_row_sha256": "14a103a7e15ec32cebb5739bf6760cc9c5f7db2add6f39e6f9cca41c3f1df17a",
+              "source_slots": [
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "A person who reminds someone."
+                  ],
+                  "id": "en-remembrancer-en-noun-GIORW2rf"
+                },
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "A memento or souvenir."
+                  ],
+                  "id": "en-remembrancer-en-noun-TvO4ewB1"
+                },
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "A recorder, or municipal judge."
+                  ],
+                  "id": "en-remembrancer-en-noun-tdR428uM"
+                },
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "An officer of exchequer."
+                  ],
+                  "id": "en-remembrancer-en-noun-vhzbKRvE"
+                },
+                {
+                  "alt_of": [
+                    {
+                      "extra": "an official of the City of London Corporation",
+                      "word": "Remembrancer"
+                    }
+                  ],
+                  "form_of": null,
+                  "glosses": [
+                    "Alternative letter-case form of Remembrancer: an official of the City of London Corporation."
+                  ],
+                  "id": "en-remembrancer-en-noun-gFjCKFEJ"
+                }
+              ],
+              "word": "remembrancer"
+            },
+            "other_editions_not_excluded": true,
+            "slots": [
+              {
+                "glosses": [
+                  "A person who reminds someone."
+                ],
+                "holds": [],
+                "model": "stage643:model:memor:en:french-pivot:remembrance",
+                "source": [
+                  "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                  202008,
+                  0,
+                  "14a103a7e15ec32cebb5739bf6760cc9c5f7db2add6f39e6f9cca41c3f1df17a",
+                  "en-remembrancer-en-noun-GIORW2rf"
+                ],
+                "status": "documented_formation_admission_separate",
+                "v156_exact_prior_holds": null
+              },
+              {
+                "glosses": [
+                  "A memento or souvenir."
+                ],
+                "holds": [],
+                "model": "stage643:model:memor:en:french-pivot:remembrance",
+                "source": [
+                  "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                  202008,
+                  1,
+                  "14a103a7e15ec32cebb5739bf6760cc9c5f7db2add6f39e6f9cca41c3f1df17a",
+                  "en-remembrancer-en-noun-TvO4ewB1"
+                ],
+                "status": "documented_formation_admission_separate",
+                "v156_exact_prior_holds": null
+              },
+              {
+                "glosses": [
+                  "A recorder, or municipal judge."
+                ],
+                "holds": [],
+                "model": "stage643:model:memor:en:french-pivot:remembrance",
+                "source": [
+                  "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                  202008,
+                  2,
+                  "14a103a7e15ec32cebb5739bf6760cc9c5f7db2add6f39e6f9cca41c3f1df17a",
+                  "en-remembrancer-en-noun-tdR428uM"
+                ],
+                "status": "documented_formation_admission_separate",
+                "v156_exact_prior_holds": null
+              },
+              {
+                "glosses": [
+                  "An officer of exchequer."
+                ],
+                "holds": [],
+                "model": "stage643:model:memor:en:french-pivot:remembrance",
+                "source": [
+                  "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                  202008,
+                  3,
+                  "14a103a7e15ec32cebb5739bf6760cc9c5f7db2add6f39e6f9cca41c3f1df17a",
+                  "en-remembrancer-en-noun-vhzbKRvE"
+                ],
+                "status": "documented_formation_admission_separate",
+                "v156_exact_prior_holds": null
+              },
+              {
+                "glosses": [
+                  "Alternative letter-case form of Remembrancer: an official of the City of London Corporation."
+                ],
+                "holds": [],
+                "model": null,
+                "source": [
+                  "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                  202008,
+                  4,
+                  "14a103a7e15ec32cebb5739bf6760cc9c5f7db2add6f39e6f9cca41c3f1df17a",
+                  "en-remembrancer-en-noun-gFjCKFEJ"
+                ],
+                "status": "nonindependent_or_gloss_missing",
+                "v156_exact_prior_holds": null
+              }
+            ]
+          }
+        }
+      ],
+      "coverage_complete": false,
+      "current_pool_sha256": "245919249c95f07234d4a53651b43713162557d11e21006a6066791ae3af56fe",
+      "current_rank_sha256": "f927bf63beb214037083396a450608cecec924ae445e163c3338f80f2010ce45",
+      "deduplicated_source_scan_sha256": "fba475223b8fda0c305fa32f2e169a1a3b7c18e812dc3c6c70c96a502e326ad3",
+      "global_certified": false,
+      "incumbent_original_dictionary": {
+        "etymology": "From Middle English remembraunce, from Old French remembrance, from remembrer (“to remember”), from Late Latin rememorārī (“to call to mind, to remember”). Equivalent to remember + -ance.",
+        "line": 77659,
+        "pos": "noun",
+        "source_row_sha256": "3d75d3723e82f4346e217b5cfe943ff3d577066da0bb2774e1443bad67770e75",
+        "source_slots": [
+          {
+            "alt_of": null,
+            "form_of": null,
+            "glosses": [
+              "The act of remembering; a holding in mind, or bringing to mind; recollection."
+            ],
+            "id": "en-remembrance-en-noun-Ng-jH62K"
+          },
+          {
+            "alt_of": null,
+            "form_of": null,
+            "glosses": [
+              "The state of being remembered, or held in mind; memory, recollection."
+            ],
+            "id": "en-remembrance-en-noun-eVeM~GOc"
+          },
+          {
+            "alt_of": null,
+            "form_of": null,
+            "glosses": [
+              "Something remembered; a person or thing kept in memory."
+            ],
+            "id": "en-remembrance-en-noun-g9XkZDej"
+          },
+          {
+            "alt_of": null,
+            "form_of": null,
+            "glosses": [
+              "Something which serves to remember; a memento, a memorial, a souvenir, a token; a memorandum or note of something to be remembered."
+            ],
+            "id": "en-remembrance-en-noun-GG-cqQZO"
+          },
+          {
+            "alt_of": null,
+            "form_of": null,
+            "glosses": [
+              "The power of remembering or the period over which one's memory extends."
+            ],
+            "id": "en-remembrance-en-noun-vdD0KC8~"
+          },
+          {
+            "alt_of": null,
+            "form_of": null,
+            "glosses": [
+              "Something to be remembered, such as an admonition, counsel, instruction."
+            ],
+            "id": "en-remembrance-en-noun-b-PogqUM"
+          }
+        ],
+        "word": "remembrance"
+      },
+      "live_edges": [],
+      "maximum_possible_F": 34.012182266066254,
+      "model": "stage643:model:memor:en:french-pivot:remembrance",
+      "old_archive_sha256": {
+        "stage643_archive_POS_disposition": "b6db22e8f9482059958b1db5e1d41a363f58151403e9bab9fadfc1755bd86108",
+        "stage643_archive_head_disposition": "b6db22e8f9482059958b1db5e1d41a363f58151403e9bab9fadfc1755bd86108",
+        "stage643_extended_POS_disposition": "b6db22e8f9482059958b1db5e1d41a363f58151403e9bab9fadfc1755bd86108",
+        "stage643_locator_POS_disposition": "b6db22e8f9482059958b1db5e1d41a363f58151403e9bab9fadfc1755bd86108",
+        "stage643_original_cap_model_disposition": "b10bff2a88fbf58f6124c9af7e67a4fc0df47409eedcb7d44fdd985f563bf6fd",
+        "stage643_shared_head_disposition": "2ffd1b0970ce1ebeda0a498445a3d49d062d094e9f5b6526d08cd77b16f22331"
+      },
+      "owner_hashes": {
+        "155": "67ccd6f2f8bf22ce7e3e1042d3d1083d902505ee03e7b46e8a1cdb7ad5b2e045"
+      },
+      "proved_exact_recorded_pool": false,
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "scope_routes": {
+        "et11:lexeme:6946": {
+          "F": [
+            0.12068023243284864,
+            23.76800852102838
+          ],
+          "destination": "stage643:model:memor:en:french-pivot:remembrance",
+          "revision": 155,
+          "route_sha256": "18d164cfd2a0e9ca5956dfa3c701ad84d3b4df264f1e512dfb007e178e7a0aa8",
+          "scope": "et11:membership:6946",
+          "sense": "et11:sense:6946",
+          "typed": true,
+          "word": "remembrance"
+        }
+      },
+      "surviving_parent_pool_sha256": null,
+      "winner": "et11:lexeme:6946"
+    },
+    {
+      "F": [
+        0.12068023243284864,
+        23.76800852102838
+      ],
+      "archived_edges": [
+        {
+          "decision": "same branch positive unresolved recorded rival; preserve all slots and alias, no promotion",
+          "edge": [
+            "external",
+            "remembrancer\tnoun",
+            34.012182266066254,
+            34.012182266066254
+          ],
+          "prior_source_IPM": {
+            "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+              0,
+              null
+            ],
+            "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+              0,
+              0.01309
+            ],
+            "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+              0,
+              0.013027
+            ],
+            "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+              0,
+              0.108773
+            ]
+          },
+          "retained_F_upper": 34.012182266066254,
+          "source": {
+            "census_id": "c9ca8b4a1d9352cca22103d62cec992d9ada9f697a9c20ff1e828a5be851c46c",
+            "census_sha256": "414e2f7f3f70362b0122215f76c8574186496dab07263d73cc211f01a4d1f070",
+            "census_whole_model": null,
+            "head": {
+              "etymology": "Etymology tree\nEnglish remembrance\nProto-Indo-European *-eh₂\nProto-Indo-European *-os?\nProto-Indo-European *-o-\nProto-Indo-European *-so-\nProto-Indo-European *-eh₂so-\nProto-Indo-European *-yós\nProto-Indo-European *-eh₂s(i)yós\nProto-Italic *-āsijos\nProto-Italic *-āsios\nLatin -āriusnom.\nLatin -āriusbor.\nProto-Germanic *-ārijaz\nProto-West Germanic *-ārī\nOld English -ere\nMiddle English -ere\n▲\nLatin -ārius\nOld French -ierbor.\nMiddle English -er\nEnglish -er\nEnglish remembrancer\nFrom remembrance + -er.",
+              "line": 202008,
+              "pos": "noun",
+              "source_row_sha256": "14a103a7e15ec32cebb5739bf6760cc9c5f7db2add6f39e6f9cca41c3f1df17a",
+              "source_slots": [
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "A person who reminds someone."
+                  ],
+                  "id": "en-remembrancer-en-noun-GIORW2rf"
+                },
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "A memento or souvenir."
+                  ],
+                  "id": "en-remembrancer-en-noun-TvO4ewB1"
+                },
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "A recorder, or municipal judge."
+                  ],
+                  "id": "en-remembrancer-en-noun-tdR428uM"
+                },
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "An officer of exchequer."
+                  ],
+                  "id": "en-remembrancer-en-noun-vhzbKRvE"
+                },
+                {
+                  "alt_of": [
+                    {
+                      "extra": "an official of the City of London Corporation",
+                      "word": "Remembrancer"
+                    }
+                  ],
+                  "form_of": null,
+                  "glosses": [
+                    "Alternative letter-case form of Remembrancer: an official of the City of London Corporation."
+                  ],
+                  "id": "en-remembrancer-en-noun-gFjCKFEJ"
+                }
+              ],
+              "word": "remembrancer"
+            },
+            "other_editions_not_excluded": true,
+            "slots": [
+              {
+                "glosses": [
+                  "A person who reminds someone."
+                ],
+                "holds": [],
+                "model": "stage643:model:memor:en:french-pivot:remembrance",
+                "source": [
+                  "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                  202008,
+                  0,
+                  "14a103a7e15ec32cebb5739bf6760cc9c5f7db2add6f39e6f9cca41c3f1df17a",
+                  "en-remembrancer-en-noun-GIORW2rf"
+                ],
+                "status": "documented_formation_admission_separate",
+                "v156_exact_prior_holds": null
+              },
+              {
+                "glosses": [
+                  "A memento or souvenir."
+                ],
+                "holds": [],
+                "model": "stage643:model:memor:en:french-pivot:remembrance",
+                "source": [
+                  "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                  202008,
+                  1,
+                  "14a103a7e15ec32cebb5739bf6760cc9c5f7db2add6f39e6f9cca41c3f1df17a",
+                  "en-remembrancer-en-noun-TvO4ewB1"
+                ],
+                "status": "documented_formation_admission_separate",
+                "v156_exact_prior_holds": null
+              },
+              {
+                "glosses": [
+                  "A recorder, or municipal judge."
+                ],
+                "holds": [],
+                "model": "stage643:model:memor:en:french-pivot:remembrance",
+                "source": [
+                  "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                  202008,
+                  2,
+                  "14a103a7e15ec32cebb5739bf6760cc9c5f7db2add6f39e6f9cca41c3f1df17a",
+                  "en-remembrancer-en-noun-tdR428uM"
+                ],
+                "status": "documented_formation_admission_separate",
+                "v156_exact_prior_holds": null
+              },
+              {
+                "glosses": [
+                  "An officer of exchequer."
+                ],
+                "holds": [],
+                "model": "stage643:model:memor:en:french-pivot:remembrance",
+                "source": [
+                  "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                  202008,
+                  3,
+                  "14a103a7e15ec32cebb5739bf6760cc9c5f7db2add6f39e6f9cca41c3f1df17a",
+                  "en-remembrancer-en-noun-vhzbKRvE"
+                ],
+                "status": "documented_formation_admission_separate",
+                "v156_exact_prior_holds": null
+              },
+              {
+                "glosses": [
+                  "Alternative letter-case form of Remembrancer: an official of the City of London Corporation."
+                ],
+                "holds": [],
+                "model": null,
+                "source": [
+                  "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                  202008,
+                  4,
+                  "14a103a7e15ec32cebb5739bf6760cc9c5f7db2add6f39e6f9cca41c3f1df17a",
+                  "en-remembrancer-en-noun-gFjCKFEJ"
+                ],
+                "status": "nonindependent_or_gloss_missing",
+                "v156_exact_prior_holds": null
+              }
+            ]
+          }
+        }
+      ],
+      "coverage_complete": false,
+      "current_pool_sha256": "245919249c95f07234d4a53651b43713162557d11e21006a6066791ae3af56fe",
+      "current_rank_sha256": "f927bf63beb214037083396a450608cecec924ae445e163c3338f80f2010ce45",
+      "deduplicated_source_scan_sha256": "fba475223b8fda0c305fa32f2e169a1a3b7c18e812dc3c6c70c96a502e326ad3",
+      "global_certified": false,
+      "incumbent_original_dictionary": {
+        "etymology": "From Middle English remembraunce, from Old French remembrance, from remembrer (“to remember”), from Late Latin rememorārī (“to call to mind, to remember”). Equivalent to remember + -ance.",
+        "line": 77659,
+        "pos": "noun",
+        "source_row_sha256": "3d75d3723e82f4346e217b5cfe943ff3d577066da0bb2774e1443bad67770e75",
+        "source_slots": [
+          {
+            "alt_of": null,
+            "form_of": null,
+            "glosses": [
+              "The act of remembering; a holding in mind, or bringing to mind; recollection."
+            ],
+            "id": "en-remembrance-en-noun-Ng-jH62K"
+          },
+          {
+            "alt_of": null,
+            "form_of": null,
+            "glosses": [
+              "The state of being remembered, or held in mind; memory, recollection."
+            ],
+            "id": "en-remembrance-en-noun-eVeM~GOc"
+          },
+          {
+            "alt_of": null,
+            "form_of": null,
+            "glosses": [
+              "Something remembered; a person or thing kept in memory."
+            ],
+            "id": "en-remembrance-en-noun-g9XkZDej"
+          },
+          {
+            "alt_of": null,
+            "form_of": null,
+            "glosses": [
+              "Something which serves to remember; a memento, a memorial, a souvenir, a token; a memorandum or note of something to be remembered."
+            ],
+            "id": "en-remembrance-en-noun-GG-cqQZO"
+          },
+          {
+            "alt_of": null,
+            "form_of": null,
+            "glosses": [
+              "The power of remembering or the period over which one's memory extends."
+            ],
+            "id": "en-remembrance-en-noun-vdD0KC8~"
+          },
+          {
+            "alt_of": null,
+            "form_of": null,
+            "glosses": [
+              "Something to be remembered, such as an admonition, counsel, instruction."
+            ],
+            "id": "en-remembrance-en-noun-b-PogqUM"
+          }
+        ],
+        "word": "remembrance"
+      },
+      "live_edges": [],
+      "maximum_possible_F": 34.012182266066254,
+      "model": "stage643:model:memor:en:french-pivot:remembrance",
+      "old_archive_sha256": {
+        "stage643_archive_POS_disposition": "e8e23870ebc6356c96a055cb8f6f333b08fe99619efcb61a8f57fecb583494c5",
+        "stage643_archive_head_disposition": "e8e23870ebc6356c96a055cb8f6f333b08fe99619efcb61a8f57fecb583494c5",
+        "stage643_extended_POS_disposition": "e8e23870ebc6356c96a055cb8f6f333b08fe99619efcb61a8f57fecb583494c5",
+        "stage643_locator_POS_disposition": "e8e23870ebc6356c96a055cb8f6f333b08fe99619efcb61a8f57fecb583494c5",
+        "stage643_original_cap_model_disposition": "cadd1b35dcca38bf7fe73b0d9f95a2a0e0b1341f9d72f39e1e8941a73df10a3e",
+        "stage643_shared_head_disposition": "62e56876f7e16fdef24553cf67efb70022b39eb9efbaebffc92c368d9115a783"
+      },
+      "owner_hashes": {
+        "155": "67ccd6f2f8bf22ce7e3e1042d3d1083d902505ee03e7b46e8a1cdb7ad5b2e045"
+      },
+      "proved_exact_recorded_pool": false,
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "scope_routes": {
+        "et11:lexeme:6946": {
+          "F": [
+            0.12068023243284864,
+            23.76800852102838
+          ],
+          "destination": "stage643:model:memor:en:french-pivot:remembrance",
+          "revision": 155,
+          "route_sha256": "18d164cfd2a0e9ca5956dfa3c701ad84d3b4df264f1e512dfb007e178e7a0aa8",
+          "scope": "et11:membership:6946",
+          "sense": "et11:sense:6946",
+          "typed": true,
+          "word": "remembrance"
+        }
+      },
+      "surviving_parent_pool_sha256": null,
+      "winner": "et11:lexeme:6946"
+    }
+  ],
+  "recorded_only": true,
+  "records": [
+    {
+      "F": [
+        39.07880679406788,
+        39.07880679406788
+      ],
+      "archive_locks": [
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "legacy_model=? AND revision=?",
+          [
+            "stage643:model:jac:en:prefix:forward:pro",
+            128
+          ],
+          "16a8377ecb23bdab244f14a4e4e3f819957da469631e5f1ab9c8b6e203c794ef"
+        ],
+        [
+          "membership",
+          "id=?",
+          [
+            "et11:membership:5583"
+          ],
+          "dff02a689cd3a5c00419cf8b315e35ed805d26535060fac4206fd1d1f0960098"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "00bd8185be6e37925d68992c6724ad51ecea79ebdfefa603bc7943f2f675e9c7"
+          ],
+          "282544ca384d91935ea5ed24ae40f3c331395906ad7107aeabe7acf60e2c73fd"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "c545dcc058cce903d5f5e5d491cf7c8d9e07fb0ca98dc969c9427f562585897f"
+          ],
+          "14baf61f3e8961bc1eb8e71862a6c36558f69ea2bf8559652306d921fbdd0c46"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "59114f4abf0a27e0390f0136b4b3f99eaa7a55e4aede6498bed5aff779753fac"
+          ],
+          "e7bf8601026c515794487be2c265f415d696bdd15ca361084977d268bbcd9b2d"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "172edccb9d8b2b0254637c7aefa941ada57e9b7e2808bda2da2cef29b88b084b"
+          ],
+          "3f03acdd002e4090ffa40d59e3394a7796ea5fd528e0964a03caa453d7e27853"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "81dca2352d46dbb9a18cb2287d50518349aacd34c0e3c9e4077ae9e305ca08cf"
+          ],
+          "47a25f83a54c5967826c4f5b5a50801f89791aa4f63b58b03ca84a6b17a07fe5"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:jac:en:prefix:forward:pro"
+          ],
+          "fab657495138b8f3e04218246282851ba7fc161ee736f1e937809c42798d3830"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:jac:en:prefix:forward:pro"
+          ],
+          "b8fb2ff6274595a0662863cf52c6dcd442ab53e9061b677eee1b48183440ffeb"
+        ],
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:jac:en:prefix:forward:pro"
+          ],
+          "b8fb2ff6274595a0662863cf52c6dcd442ab53e9061b677eee1b48183440ffeb"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:jac:en:prefix:forward:pro"
+          ],
+          "b8fb2ff6274595a0662863cf52c6dcd442ab53e9061b677eee1b48183440ffeb"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:jac:en:prefix:forward:pro"
+          ],
+          "b8fb2ff6274595a0662863cf52c6dcd442ab53e9061b677eee1b48183440ffeb"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:jac:en:prefix:forward:pro"
+          ],
+          "b3962de605d8e2c79e26c90f19cfadaf8767de7ba51febf1835b11f6c393c469"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "live_edges": [],
+      "live_q_sha256": "1c3a78dc0e2a281002cd35a345d44cd7c6f2dc6bb1dd12ba4794e3e0c292e966",
+      "live_rank_sha256": "59a8fe72719514e94528233e6d8e4d2a0ff43c09dc7aff645525ddbe43e3cf6b",
+      "maximum_possible_F": 4.894601604609281,
+      "model": "stage643:model:jac:en:latin-pivot:projectio",
+      "proof": {
+        "different_recorded_branches": {
+          "WikiProject\tnoun": {
+            "census": "00bd8185be6e37925d68992c6724ad51ecea79ebdfefa603bc7943f2f675e9c7",
+            "documented_exact_donor": {
+              "etymology_text": "Compound of wiki + project. Coined before 26 September 2001 (see quotations) by Wikipedian Manning Bartlett, creator of the concept earlier that month.",
+              "glosses": [
+                [
+                  "A group of editors who work together on improving the coverage of a particular topic on a wiki, especially on Wikipedia."
+                ]
+              ],
+              "line": 46518,
+              "pos": "noun",
+              "sha256": "1489c817deb1d0735c7ce54cb30d485b30a2d612ad53df476b53995c0f06db83",
+              "word": "WikiProject"
+            },
+            "scope_hold_preserved": true,
+            "separate_from_projectio": true
+          },
+          "deproject\tverb": {
+            "census": "c545dcc058cce903d5f5e5d491cf7c8d9e07fb0ca98dc969c9427f562585897f",
+            "documented_exact_donor": {
+              "etymology_text": "Etymology tree\nProto-Indo-European *de\nProto-Indo-European *-h₁\nProto-Indo-European *déh₁\nProto-Italic *dē\nLatin dē\nLatin dē-der.\nEnglish de-\nEnglish project\nEnglish deproject\nFrom de- + project.",
+              "glosses": [
+                [
+                  "To reverse a projection"
+                ]
+              ],
+              "line": 294185,
+              "pos": "verb",
+              "sha256": "f293429147034762e93a2eb8eeb66eefec7412e5cd2a76436afa28b2c3b70530",
+              "word": "deproject"
+            },
+            "scope_hold_preserved": true,
+            "separate_from_projectio": true
+          },
+          "interproject\tadj": {
+            "census": "59114f4abf0a27e0390f0136b4b3f99eaa7a55e4aede6498bed5aff779753fac",
+            "independently_documented_branch": "stage643:model:jac:en:latin-pivot:proiectum",
+            "scope_hold_preserved": true
+          },
+          "megaproject\tnoun": {
+            "census": "172edccb9d8b2b0254637c7aefa941ada57e9b7e2808bda2da2cef29b88b084b",
+            "independently_documented_branch": "stage643:model:jac:en:latin-pivot:proiectum",
+            "scope_hold_preserved": true
+          },
+          "retroject\tverb": {
+            "documented_exact_donor": {
+              "etymology_text": "Mid 19th-century. Combination of retro- (“back”) + (pro)ject.",
+              "glosses": [
+                [
+                  "To project into the past; to insert anachronistically into a historical reconstruction."
+                ]
+              ],
+              "line": 970325,
+              "pos": "verb",
+              "sha256": "3c57089ae062a9bd33a6493e07659aa54e5be9d280924278b6bfd8793524f2de",
+              "word": "retroject"
+            },
+            "external_archive_only": true,
+            "scope_hold_preserved": true,
+            "separate_from_projectio": true
+          },
+          "subproject\tnoun": {
+            "census": "81dca2352d46dbb9a18cb2287d50518349aacd34c0e3c9e4077ae9e305ca08cf",
+            "independently_documented_branch": "stage643:model:jac:en:latin-pivot:proiectum",
+            "scope_hold_preserved": true
+          }
+        },
+        "full_archived_pool": [
+          [
+            "external",
+            "WikiProject\tnoun",
+            100,
+            66.66666666666667
+          ],
+          [
+            "external",
+            "deproject\tverb",
+            100,
+            66.66666666666667
+          ],
+          [
+            "external",
+            "interproject\tadj",
+            100,
+            66.66666666666667
+          ],
+          [
+            "external",
+            "megaproject\tnoun",
+            66.68477966491525,
+            66.68477966491525
+          ],
+          [
+            "external",
+            "projectionist\tnoun",
+            4.894601604609281,
+            4.894601604609281
+          ],
+          [
+            "external",
+            "projective\tadj",
+            4.013828610042861,
+            4.013828610042861
+          ],
+          [
+            "external",
+            "projective\tnoun",
+            4.013828610042861,
+            4.013828610042861
+          ],
+          [
+            "external",
+            "retroject\tverb",
+            100,
+            66.66666666666667
+          ],
+          [
+            "external",
+            "subproject\tnoun",
+            66.74366257869733,
+            66.74366257869733
+          ]
+        ]
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:5584"
+    },
+    {
+      "F": [
+        9.466459660550857,
+        9.466459660550857
+      ],
+      "archive_locks": [
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:rid:en:prefix:down:de"
+          ],
+          "e36ac6430227feddabfcf229a217a8b3bea1efb7b331deee74f8a5bd76cd829f"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:rid:en:prefix:down:de"
+          ],
+          "e36ac6430227feddabfcf229a217a8b3bea1efb7b331deee74f8a5bd76cd829f"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:rid:en:prefix:down:de"
+          ],
+          "e36ac6430227feddabfcf229a217a8b3bea1efb7b331deee74f8a5bd76cd829f"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:rid:en:prefix:down:de"
+          ],
+          "e36ac6430227feddabfcf229a217a8b3bea1efb7b331deee74f8a5bd76cd829f"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:rid:en:prefix:down:de"
+          ],
+          "0a1e8ede462dc99dd309c4a65bb96e1943ffe7c0fc174ada0184cb5c358feb57"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:rid:en:prefix:down:de"
+          ],
+          "d99124762d6efad7375e1e60fef2a3392530655a3ceda28acb0ab46e6f30b3e2"
+        ],
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "revision=? AND legacy_model=?",
+          [
+            145,
+            "stage643:model:rid:en:prefix:down:de"
+          ],
+          "a24d3876ceb3ebff2d4723d61ac5ce6d9ae00671ac60105ff8f4dea101c5ef4a"
+        ],
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "revision=? AND legacy_model=?",
+          [
+            159,
+            "stage643:model:rid:en:prefix:down:de"
+          ],
+          "4c975d76926ddd11aad777e4b02f86c99d878d4d0e8974485ad22195dd5d1351"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:rid:en:prefix:down:de"
+          ],
+          "fdaae292c3ce3589b88e4ae7f4946e07792527707b5033d480dd03d8cb70882a"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "65a74482beaecd83781e9ea0835513dc4e151bbc0142d572b472a6e597645830"
+          ],
+          "a990353fc8b74f4801054f48359ba8ba829ff675420779a58da87c618c3a962b"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "98ecd44c91bb37ccda5d9283d2a0526082102cf08dd3765c6ba04a10a0181042"
+          ],
+          "3f9e0578de7901221599f5fa362cc35d5a4f1b82670b164ff6b20b978888b303"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "live_edges": [],
+      "live_q_sha256": "83f040aa6c0dad73abdcf3a3c177fa9807d54c3dd87329446ffabba5dd3ba2e5",
+      "live_rank_sha256": "c675f654ce431035ca3b433ef45b709f96ed297a435513a1a322f43ef53d07c3",
+      "maximum_possible_F": 0,
+      "model": "stage643:model:rid:en:latin-pivot:derisio",
+      "proof": {
+        "F": [
+          9.466459660550857,
+          9.466459660550857
+        ],
+        "archived_edges": [
+          {
+            "decision": "exact current different route, no source-cap transfer or membership change",
+            "edge": [
+              "external",
+              "derider\tnoun",
+              100,
+              66.66666666666667
+            ],
+            "route": "stage643:model:rid:en:prefix:down:de",
+            "source": {
+              "census_id": "65a74482beaecd83781e9ea0835513dc4e151bbc0142d572b472a6e597645830",
+              "census_sha256": "a990353fc8b74f4801054f48359ba8ba829ff675420779a58da87c618c3a962b",
+              "census_whole_model": "stage643:model:rid:en:prefix:down:de",
+              "head": null,
+              "other_editions_not_excluded": true,
+              "slots": [
+                {
+                  "glosses": [
+                    "A person who derides or mocks."
+                  ],
+                  "holds": [],
+                  "model": "stage643:model:rid:en:prefix:down:de",
+                  "source": [
+                    "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                    162275,
+                    0,
+                    "533cfe37280420450706dc051cd4094b17b91f4dd93f14b208c4ca47b1360b7d",
+                    "en-derider-en-noun-9ClEntHu"
+                  ],
+                  "status": "documented_formation_admission_separate",
+                  "v156_exact_prior_holds": null
+                }
+              ]
+            }
+          },
+          {
+            "contrast_route": "stage643:model:rid:en:native-suffix:adjectival:-ive",
+            "decision": "both exact frozen noun slots inherit derisive as first adjectival route; bound only the target comparison, keep edge and provisional state where they stand",
+            "edge": [
+              "external",
+              "derisiveness\tnoun",
+              100,
+              66.66666666666667
+            ],
+            "recipient_adjective": {
+              "etymology": "From the participle stem of Latin dērīdeō (“to deride”) + -ive.",
+              "line": 108207,
+              "pos": "adj",
+              "source_row_sha256": "d89b372e6ebd97d1099fae5bebd623f0fc2f4a9445f0bd0501a4ba720c729d5d",
+              "source_slots": [
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "Expressing or characterized by derision; mocking; ridiculing."
+                  ],
+                  "id": "en-derisive-en-adj-P2zkpYqF"
+                },
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "Deserving or provoking derision or ridicule."
+                  ],
+                  "id": "en-derisive-en-adj-ty631EVq"
+                }
+              ],
+              "word": "derisive"
+            },
+            "retained_old_route": "stage643:model:rid:en:prefix:down:de",
+            "source": {
+              "census_id": "98ecd44c91bb37ccda5d9283d2a0526082102cf08dd3765c6ba04a10a0181042",
+              "census_sha256": "3f9e0578de7901221599f5fa362cc35d5a4f1b82670b164ff6b20b978888b303",
+              "census_whole_model": null,
+              "head": {
+                "etymology": "Etymology tree\nEnglish derisive\nProto-Germanic *-inōną\nProto-Indo-European *-dyé-\nProto-Germanic *-atjaną\nProto-Indo-European *-tus\nProto-Germanic *-þuz\nProto-Germanic *-assuz\nProto-Germanic *-inassuz\nProto-West Germanic *-nassī\nOld English -nes\nMiddle English -nesse\nEnglish -ness\nEnglish derisiveness\nFrom derisive + -ness.",
+                "line": 195886,
+                "pos": "noun",
+                "source_row_sha256": "775ff8e5827bde0818339d6db8c64149e94d9fc46daec4dc17ed754c752c939b",
+                "source_slots": [
+                  {
+                    "alt_of": null,
+                    "form_of": null,
+                    "glosses": [
+                      "The condition of being derisive"
+                    ],
+                    "id": "en-derisiveness-en-noun-eXhi2Kkv"
+                  },
+                  {
+                    "alt_of": null,
+                    "form_of": null,
+                    "glosses": [
+                      "Derisive behaviour"
+                    ],
+                    "id": "en-derisiveness-en-noun-ZCyP7E1f"
+                  }
+                ],
+                "word": "derisiveness"
+              },
+              "other_editions_not_excluded": true,
+              "slots": [
+                {
+                  "glosses": [
+                    "The condition of being derisive"
+                  ],
+                  "holds": [],
+                  "model": "stage643:model:rid:en:native-suffix:adjectival:-ive",
+                  "source": [
+                    "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                    195886,
+                    0,
+                    "775ff8e5827bde0818339d6db8c64149e94d9fc46daec4dc17ed754c752c939b",
+                    "en-derisiveness-en-noun-eXhi2Kkv"
+                  ],
+                  "status": "documented_formation_admission_separate",
+                  "v156_exact_prior_holds": null
+                },
+                {
+                  "glosses": [
+                    "Derisive behaviour"
+                  ],
+                  "holds": [],
+                  "model": "stage643:model:rid:en:native-suffix:adjectival:-ive",
+                  "source": [
+                    "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                    195886,
+                    1,
+                    "775ff8e5827bde0818339d6db8c64149e94d9fc46daec4dc17ed754c752c939b",
+                    "en-derisiveness-en-noun-ZCyP7E1f"
+                  ],
+                  "status": "documented_formation_admission_separate",
+                  "v156_exact_prior_holds": null
+                }
+              ]
+            }
+          }
+        ],
+        "coverage_complete": false,
+        "current_pool_sha256": "83f040aa6c0dad73abdcf3a3c177fa9807d54c3dd87329446ffabba5dd3ba2e5",
+        "current_rank_sha256": "c675f654ce431035ca3b433ef45b709f96ed297a435513a1a322f43ef53d07c3",
+        "deduplicated_source_scan_sha256": "fba475223b8fda0c305fa32f2e169a1a3b7c18e812dc3c6c70c96a502e326ad3",
+        "global_certified": false,
+        "incumbent_original_dictionary": {
+          "etymology": "From Old French derision, from Latin dērīsiōnem, accusative of dērīsiō, from dērīdēre (\"to mock, to laugh at, to deride\").",
+          "line": 37689,
+          "pos": "noun",
+          "source_row_sha256": "c0a5806c48aeeda704ff4fdddb34a0b5d340b2feabd7dfe45b4c394590e2e9b2",
+          "source_slots": [
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "Act of treating with disdain."
+              ],
+              "id": "en-derision-en-noun-OUUzJOJJ"
+            },
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "Something to be derided; a laughing stock."
+              ],
+              "id": "en-derision-en-noun-BHwOdyu2"
+            }
+          ],
+          "word": "derision"
+        },
+        "live_edges": [],
+        "maximum_possible_F": 0,
+        "model": "stage643:model:rid:en:latin-pivot:derisio",
+        "old_archive_sha256": {
+          "stage643_archive_POS_disposition": "e36ac6430227feddabfcf229a217a8b3bea1efb7b331deee74f8a5bd76cd829f",
+          "stage643_archive_head_disposition": "e36ac6430227feddabfcf229a217a8b3bea1efb7b331deee74f8a5bd76cd829f",
+          "stage643_extended_POS_disposition": "e36ac6430227feddabfcf229a217a8b3bea1efb7b331deee74f8a5bd76cd829f",
+          "stage643_locator_POS_disposition": "e36ac6430227feddabfcf229a217a8b3bea1efb7b331deee74f8a5bd76cd829f",
+          "stage643_original_cap_model_disposition": "0a1e8ede462dc99dd309c4a65bb96e1943ffe7c0fc174ada0184cb5c358feb57",
+          "stage643_shared_head_disposition": "d99124762d6efad7375e1e60fef2a3392530655a3ceda28acb0ab46e6f30b3e2"
+        },
+        "owner_hashes": {
+          "145": "a24d3876ceb3ebff2d4723d61ac5ce6d9ae00671ac60105ff8f4dea101c5ef4a",
+          "159": "4c975d76926ddd11aad777e4b02f86c99d878d4d0e8974485ad22195dd5d1351"
+        },
+        "proved_exact_recorded_pool": true,
+        "rank_table": "stage643_model_rank",
+        "recorded_only": true,
+        "scope_routes": {
+          "et11:lexeme:10026": {
+            "F": [
+              10.830170326895972,
+              10.830170326895972
+            ],
+            "decision": "retained separate predecessor",
+            "destination": "stage643:model:rid:en:prefix:down:de",
+            "scope": "et11:membership:10026",
+            "sense": "et11:sense:10026",
+            "typed": true,
+            "word": "deride"
+          },
+          "et11:lexeme:10027": {
+            "F": [
+              9.466459660550857,
+              9.466459660550857
+            ],
+            "destination": "stage643:model:rid:en:latin-pivot:derisio",
+            "revision": 145,
+            "route_sha256": "9b0a3768e2114a2a9d853eb38332d119f6e67e8a61097de63e590bab5327fdbd",
+            "scope": "et11:membership:10027",
+            "sense": "et11:sense:10027",
+            "typed": true,
+            "word": "derision"
+          },
+          "et11:lexeme:10029": {
+            "F": [
+              0.0,
+              5.189387588654607
+            ],
+            "destination": "stage643:model:rid:en:native-suffix:adjectival:-ive",
+            "revision": 159,
+            "route_sha256": "a239e53de52c617ef2c8a11bd61daed5a0262c9772dcd47f9cffac36bb27e065",
+            "scope": "et11:membership:10029",
+            "sense": "et11:sense:10029",
+            "typed": false,
+            "word": "derisive"
+          },
+          "et11:lexeme:10030": {
+            "F": [
+              5.807764175141843,
+              5.807764175141843
+            ],
+            "destination": "stage643:model:rid:en:latin-pivot:derisor",
+            "revision": 145,
+            "route_sha256": "7aae4a0c510c0b34946a69f080e6b19fafdae3d00697033b0308e23bc3c7974a",
+            "scope": "et11:membership:10030",
+            "sense": "et11:sense:10030",
+            "typed": true,
+            "word": "derisory"
+          }
+        },
+        "surviving_parent_pool_sha256": "fdaae292c3ce3589b88e4ae7f4946e07792527707b5033d480dd03d8cb70882a",
+        "winner": "et11:lexeme:10027"
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:10027"
+    },
+    {
+      "F": [
+        31.58995869811214,
+        31.58995869811214
+      ],
+      "archive_locks": [
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:scrib:en:prefix:direction:in"
+          ],
+          "e6d1c51677cea7e651a16ab894a25cea1e89cbcbc5f0a115531d3f5670c75684"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:scrib:en:prefix:direction:in"
+          ],
+          "c3067e8197eeff71fef90a7ef80ca99cd33de673e4281db05a16b724d9f35233"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:scrib:en:prefix:direction:in"
+          ],
+          "e6d1c51677cea7e651a16ab894a25cea1e89cbcbc5f0a115531d3f5670c75684"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:scrib:en:prefix:direction:in"
+          ],
+          "c3067e8197eeff71fef90a7ef80ca99cd33de673e4281db05a16b724d9f35233"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:scrib:en:prefix:direction:in"
+          ],
+          "dde661346b0860880cf02c1a060900be35f9d352076acc9cf4e95813f87c5d64"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:scrib:en:prefix:direction:in"
+          ],
+          "2421579bc7fb9166948c4fc63495ee60fca5174ef38c4e0f4144f2fe62d19596"
+        ],
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "revision=? AND legacy_model=?",
+          [
+            130,
+            "stage643:model:scrib:en:prefix:direction:in"
+          ],
+          "7f74212f3305980ec0ffe45c9fe8e6c9c7b73bfdf96529497fd7fe74ff5b61d5"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:scrib:en:prefix:direction:in"
+          ],
+          "8825bf59595d139bb745af209081bb8719d41d0bb471401e9ea5bc8a55563747"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "333400536bf30ca9d3ac1d1c3d57a2de2b500016ad14c42b0efa6b993e2d24db"
+          ],
+          "ce79447e43269c4d45a20cb543c1befd023f9ffb33905d791cfc7df522901771"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "efc7ac5354c1ca57e2abe9ab8033958a23274cf4e7e536cdf528a553bd5aea00"
+          ],
+          "3f07afdb65c77837be49a56bc227c9e8ccfa0ed36d7495f25dc62868cda4eaf9"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "1622134557336128743aa4dffa86933583db37240e2be9ddb5bb5d86f3c7bb7f"
+          ],
+          "59c5a0aea0b194da9b39a54045a9b9bc4ca5cc87dad989e09c5930108b9dccf9"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "live_edges": [],
+      "live_q_sha256": "19ebbf773f4913fa5fcf7336796e82626008216ed9a37ecefbfa001975bb78ff",
+      "live_rank_sha256": "579d48843a1928fc62c454d6f65da4cd8765de76f7ae37318dfdc2a5544fc2ac",
+      "maximum_possible_F": 0,
+      "model": "stage643:model:scrib:en:latin-pivot:inscriptio",
+      "proof": {
+        "F": [
+          31.58995869811214,
+          31.58995869811214
+        ],
+        "archived_edges": [
+          {
+            "decision": "orthogonal first formation for exact geometry adjective only: inscribe + -able vs inscriptio; V59 protected prior semantic/admission hold remains, edge stays active in parent",
+            "edge": [
+              "external",
+              "inscribable\tadj",
+              66.66666666666667,
+              66.66666666666667
+            ],
+            "prior_scope_hash": "8d2a4287f7dd14bf014576e94c1428b47f66883a60625e09fb2aa0ba073761cf",
+            "retained_old_route": "stage643:model:scrib:en:prefix:direction:in",
+            "source": {
+              "census_id": "333400536bf30ca9d3ac1d1c3d57a2de2b500016ad14c42b0efa6b993e2d24db",
+              "census_sha256": "ce79447e43269c4d45a20cb543c1befd023f9ffb33905d791cfc7df522901771",
+              "census_whole_model": null,
+              "head": {
+                "etymology": "Etymology tree\nEnglish inscribe\nProto-Indo-European *-dʰlom\nProto-Italic *-ðlom\nProto-Italic *-ðlis\nLatin -bilis\nLatin -ābilis\nOld French -ablebor.\nMiddle English -able\nEnglish -able\nEnglish inscribable\nFrom inscribe + -able.",
+                "line": 316482,
+                "pos": "adj",
+                "source_row_sha256": "859afa2adeaeb0cca363c66cdde620d0f2569216fc71a31d6b6a7e534ff4d686",
+                "source_slots": [
+                  {
+                    "alt_of": null,
+                    "form_of": null,
+                    "glosses": [
+                      "That can be inscribed; whose vertices all lie on a sphere."
+                    ],
+                    "id": "en-inscribable-en-adj-gcpMmHEu"
+                  }
+                ],
+                "word": "inscribable"
+              },
+              "other_editions_not_excluded": true,
+              "slots": [
+                {
+                  "glosses": [
+                    "That can be inscribed; whose vertices all lie on a sphere."
+                  ],
+                  "holds": [],
+                  "model": null,
+                  "source": [
+                    "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                    316482,
+                    0,
+                    "859afa2adeaeb0cca363c66cdde620d0f2569216fc71a31d6b6a7e534ff4d686",
+                    "en-inscribable-en-adj-gcpMmHEu"
+                  ],
+                  "status": "prior_exact_scope_hold",
+                  "v156_exact_prior_holds": [
+                    {
+                      "classification": "hold_exact_qui_sign_branch",
+                      "key": "en-inscribable-en-adj-gcpMmHEu",
+                      "model": "stage643:model:scrib:en:prefix:direction:in",
+                      "scope_only": true,
+                      "sha256": "8d2a4287f7dd14bf014576e94c1428b47f66883a60625e09fb2aa0ba073761cf",
+                      "table": "stage643_v59_exact_moderation_and_model_cohorts"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "decision": "exact current different route, no source-cap transfer or membership change",
+            "edge": [
+              "external",
+              "inscriber\tnoun",
+              66.66666666666667,
+              66.66666666666667
+            ],
+            "route": "stage643:model:scrib:en:prefix:direction:in",
+            "source": {
+              "census_id": "efc7ac5354c1ca57e2abe9ab8033958a23274cf4e7e536cdf528a553bd5aea00",
+              "census_sha256": "3f07afdb65c77837be49a56bc227c9e8ccfa0ed36d7495f25dc62868cda4eaf9",
+              "census_whole_model": "stage643:model:scrib:en:prefix:direction:in",
+              "head": null,
+              "other_editions_not_excluded": true,
+              "slots": [
+                {
+                  "glosses": [
+                    "A person who inscribes."
+                  ],
+                  "holds": [],
+                  "model": "stage643:model:scrib:en:prefix:direction:in",
+                  "source": [
+                    "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                    210809,
+                    0,
+                    "d3852591f4755efd0cb14b266fa350317f960968a423b74221eb66c6462c4b93",
+                    "en-inscriber-en-noun-JEIZrbT1"
+                  ],
+                  "status": "documented_formation_admission_separate",
+                  "v156_exact_prior_holds": null
+                },
+                {
+                  "glosses": [
+                    "A tool used to inscribe."
+                  ],
+                  "holds": [],
+                  "model": "stage643:model:scrib:en:prefix:direction:in",
+                  "source": [
+                    "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                    210809,
+                    1,
+                    "d3852591f4755efd0cb14b266fa350317f960968a423b74221eb66c6462c4b93",
+                    "en-inscriber-en-noun-zTSJU-zz"
+                  ],
+                  "status": "documented_formation_admission_separate",
+                  "v156_exact_prior_holds": null
+                }
+              ]
+            }
+          },
+          {
+            "decision": "exact current different route, no source-cap transfer or membership change",
+            "edge": [
+              "external",
+              "reinscribe\tverb",
+              66.68601101131524,
+              66.68601101131524
+            ],
+            "route": "stage643:model:scrib:en:prefix:direction:in",
+            "source": {
+              "census_id": "1622134557336128743aa4dffa86933583db37240e2be9ddb5bb5d86f3c7bb7f",
+              "census_sha256": "59c5a0aea0b194da9b39a54045a9b9bc4ca5cc87dad989e09c5930108b9dccf9",
+              "census_whole_model": "stage643:model:scrib:en:prefix:direction:in",
+              "head": null,
+              "other_editions_not_excluded": true,
+              "slots": [
+                {
+                  "glosses": [
+                    "To inscribe again."
+                  ],
+                  "holds": [],
+                  "model": "stage643:model:scrib:en:prefix:direction:in",
+                  "source": [
+                    "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                    242825,
+                    0,
+                    "6633a97f37b678b359346bd4f9f05cab3c8698786d885492ab1b70e161c8aa1d",
+                    "en-reinscribe-en-verb-uKY0400N"
+                  ],
+                  "status": "documented_formation_admission_separate",
+                  "v156_exact_prior_holds": null
+                },
+                {
+                  "glosses": [
+                    "To reproduce an idea in a new context or manifestation, typically in a way that reinforces it or extends its influence."
+                  ],
+                  "holds": [],
+                  "model": "stage643:model:scrib:en:prefix:direction:in",
+                  "source": [
+                    "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                    242825,
+                    1,
+                    "6633a97f37b678b359346bd4f9f05cab3c8698786d885492ab1b70e161c8aa1d",
+                    "en-reinscribe-en-verb-4ltRLLfB"
+                  ],
+                  "status": "documented_formation_admission_separate",
+                  "v156_exact_prior_holds": null
+                }
+              ]
+            }
+          }
+        ],
+        "coverage_complete": false,
+        "current_pool_sha256": "19ebbf773f4913fa5fcf7336796e82626008216ed9a37ecefbfa001975bb78ff",
+        "current_rank_sha256": "579d48843a1928fc62c454d6f65da4cd8765de76f7ae37318dfdc2a5544fc2ac",
+        "deduplicated_source_scan_sha256": "fba475223b8fda0c305fa32f2e169a1a3b7c18e812dc3c6c70c96a502e326ad3",
+        "global_certified": false,
+        "incumbent_original_dictionary": {
+          "etymology": "Etymology tree\nProto-Indo-European *h₁én\nProto-Italic *en\nProto-Italic *en-\nLatin in-\nProto-Indo-European *(s)ker-?\nProto-Indo-European *(s)kreybʰ-\nProto-Indo-European *(s)kréybʰeti\nProto-Italic *skreiβō\nLatin scrībō\nLatin inscrībō\nProto-Indo-European *-tis\nProto-Indo-European *-Hō\nProto-Indo-European *-tiHō\nProto-Italic *-tiō\nLatin -tiō\nLatin īnscrīptiōbor.\nEnglish inscription\nBorrowed from Latin īnscrīptiō.",
+          "line": 54802,
+          "pos": "noun",
+          "source_row_sha256": "bde4cbe29db8babeab4b021a38773238b2778e9fdc7b442ebbbdfee7d8aa85ff",
+          "source_slots": [
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "The act of inscribing."
+              ],
+              "id": "en-inscription-en-noun-PYc5QHq-"
+            },
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "Text carved on a wall or plaque, such as a memorial or gravestone, or on some other item."
+              ],
+              "id": "en-inscription-en-noun-c69LFcVK"
+            },
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "The text on a coin."
+              ],
+              "id": "en-inscription-en-noun-YYuzJwc4"
+            },
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "Words written in the front of a book as a dedication."
+              ],
+              "id": "en-inscription-en-noun-LMnS2lMN"
+            }
+          ],
+          "word": "inscription"
+        },
+        "live_edges": [],
+        "maximum_possible_F": 0,
+        "model": "stage643:model:scrib:en:latin-pivot:inscriptio",
+        "old_archive_sha256": {
+          "stage643_archive_POS_disposition": "e6d1c51677cea7e651a16ab894a25cea1e89cbcbc5f0a115531d3f5670c75684",
+          "stage643_archive_head_disposition": "c3067e8197eeff71fef90a7ef80ca99cd33de673e4281db05a16b724d9f35233",
+          "stage643_extended_POS_disposition": "e6d1c51677cea7e651a16ab894a25cea1e89cbcbc5f0a115531d3f5670c75684",
+          "stage643_locator_POS_disposition": "c3067e8197eeff71fef90a7ef80ca99cd33de673e4281db05a16b724d9f35233",
+          "stage643_original_cap_model_disposition": "dde661346b0860880cf02c1a060900be35f9d352076acc9cf4e95813f87c5d64",
+          "stage643_shared_head_disposition": "2421579bc7fb9166948c4fc63495ee60fca5174ef38c4e0f4144f2fe62d19596"
+        },
+        "owner_hashes": {
+          "130": "7f74212f3305980ec0ffe45c9fe8e6c9c7b73bfdf96529497fd7fe74ff5b61d5"
+        },
+        "proved_exact_recorded_pool": true,
+        "rank_table": "stage643_model_rank",
+        "recorded_only": true,
+        "scope_routes": {
+          "et11:lexeme:469": {
+            "F": [
+              31.58995869811214,
+              31.58995869811214
+            ],
+            "destination": "stage643:model:scrib:en:latin-pivot:inscriptio",
+            "revision": 130,
+            "route_sha256": "873610bfc2bf1c111803f7ab0290bc623c975d146f12a8a84de07345e927595c",
+            "scope": "et11:membership:469",
+            "sense": "et11:sense:469",
+            "typed": true,
+            "word": "inscription"
+          },
+          "et11:lexeme:486": {
+            "F": [
+              23.50558270166108,
+              23.50558270166108
+            ],
+            "decision": "retained separate predecessor",
+            "destination": "stage643:model:scrib:en:prefix:direction:in",
+            "scope": "et11:membership:486",
+            "sense": "et11:sense:486",
+            "typed": true,
+            "word": "inscribe"
+          }
+        },
+        "surviving_parent_pool_sha256": "8825bf59595d139bb745af209081bb8719d41d0bb471401e9ea5bc8a55563747",
+        "winner": "et11:lexeme:469"
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:469"
+    },
+    {
+      "F": [
+        39.07880679406788,
+        39.07880679406788
+      ],
+      "archive_locks": [
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "legacy_model=? AND revision=?",
+          [
+            "stage643:model:jac:en:prefix:forward:pro",
+            128
+          ],
+          "16a8377ecb23bdab244f14a4e4e3f819957da469631e5f1ab9c8b6e203c794ef"
+        ],
+        [
+          "membership",
+          "id=?",
+          [
+            "et11:membership:5583"
+          ],
+          "dff02a689cd3a5c00419cf8b315e35ed805d26535060fac4206fd1d1f0960098"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "00bd8185be6e37925d68992c6724ad51ecea79ebdfefa603bc7943f2f675e9c7"
+          ],
+          "282544ca384d91935ea5ed24ae40f3c331395906ad7107aeabe7acf60e2c73fd"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "c545dcc058cce903d5f5e5d491cf7c8d9e07fb0ca98dc969c9427f562585897f"
+          ],
+          "14baf61f3e8961bc1eb8e71862a6c36558f69ea2bf8559652306d921fbdd0c46"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "59114f4abf0a27e0390f0136b4b3f99eaa7a55e4aede6498bed5aff779753fac"
+          ],
+          "e7bf8601026c515794487be2c265f415d696bdd15ca361084977d268bbcd9b2d"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "172edccb9d8b2b0254637c7aefa941ada57e9b7e2808bda2da2cef29b88b084b"
+          ],
+          "3f03acdd002e4090ffa40d59e3394a7796ea5fd528e0964a03caa453d7e27853"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "81dca2352d46dbb9a18cb2287d50518349aacd34c0e3c9e4077ae9e305ca08cf"
+          ],
+          "47a25f83a54c5967826c4f5b5a50801f89791aa4f63b58b03ca84a6b17a07fe5"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:jac:en:prefix:forward:pro"
+          ],
+          "25d17a40802af492bef299004115595f82292c714f02fbfbfb71bf248f38f863"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:jac:en:prefix:forward:pro"
+          ],
+          "b7b7b946241716cd8d9a516fa95a0a62e2ee81b749d68178687869280359cb88"
+        ],
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:jac:en:prefix:forward:pro"
+          ],
+          "b7b7b946241716cd8d9a516fa95a0a62e2ee81b749d68178687869280359cb88"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:jac:en:prefix:forward:pro"
+          ],
+          "b7b7b946241716cd8d9a516fa95a0a62e2ee81b749d68178687869280359cb88"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:jac:en:prefix:forward:pro"
+          ],
+          "b7b7b946241716cd8d9a516fa95a0a62e2ee81b749d68178687869280359cb88"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:jac:en:prefix:forward:pro"
+          ],
+          "504ff16948f8c4ad15d25dfd4804d4cace0e5a7986d600ba90029ca718204137"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "live_edges": [],
+      "live_q_sha256": "1c3a78dc0e2a281002cd35a345d44cd7c6f2dc6bb1dd12ba4794e3e0c292e966",
+      "live_rank_sha256": "59a8fe72719514e94528233e6d8e4d2a0ff43c09dc7aff645525ddbe43e3cf6b",
+      "maximum_possible_F": 4.894601604609281,
+      "model": "stage643:model:jac:en:latin-pivot:projectio",
+      "proof": {
+        "different_recorded_branches": {
+          "WikiProject\tnoun": {
+            "census": "00bd8185be6e37925d68992c6724ad51ecea79ebdfefa603bc7943f2f675e9c7",
+            "documented_exact_donor": {
+              "etymology_text": "Compound of wiki + project. Coined before 26 September 2001 (see quotations) by Wikipedian Manning Bartlett, creator of the concept earlier that month.",
+              "glosses": [
+                [
+                  "A group of editors who work together on improving the coverage of a particular topic on a wiki, especially on Wikipedia."
+                ]
+              ],
+              "line": 46518,
+              "pos": "noun",
+              "sha256": "1489c817deb1d0735c7ce54cb30d485b30a2d612ad53df476b53995c0f06db83",
+              "word": "WikiProject"
+            },
+            "scope_hold_preserved": true,
+            "separate_from_projectio": true
+          },
+          "deproject\tverb": {
+            "census": "c545dcc058cce903d5f5e5d491cf7c8d9e07fb0ca98dc969c9427f562585897f",
+            "documented_exact_donor": {
+              "etymology_text": "Etymology tree\nProto-Indo-European *de\nProto-Indo-European *-h₁\nProto-Indo-European *déh₁\nProto-Italic *dē\nLatin dē\nLatin dē-der.\nEnglish de-\nEnglish project\nEnglish deproject\nFrom de- + project.",
+              "glosses": [
+                [
+                  "To reverse a projection"
+                ]
+              ],
+              "line": 294185,
+              "pos": "verb",
+              "sha256": "f293429147034762e93a2eb8eeb66eefec7412e5cd2a76436afa28b2c3b70530",
+              "word": "deproject"
+            },
+            "scope_hold_preserved": true,
+            "separate_from_projectio": true
+          },
+          "interproject\tadj": {
+            "census": "59114f4abf0a27e0390f0136b4b3f99eaa7a55e4aede6498bed5aff779753fac",
+            "independently_documented_branch": "stage643:model:jac:en:latin-pivot:proiectum",
+            "scope_hold_preserved": true
+          },
+          "megaproject\tnoun": {
+            "census": "172edccb9d8b2b0254637c7aefa941ada57e9b7e2808bda2da2cef29b88b084b",
+            "independently_documented_branch": "stage643:model:jac:en:latin-pivot:proiectum",
+            "scope_hold_preserved": true
+          },
+          "retroject\tverb": {
+            "documented_exact_donor": {
+              "etymology_text": "Mid 19th-century. Combination of retro- (“back”) + (pro)ject.",
+              "glosses": [
+                [
+                  "To project into the past; to insert anachronistically into a historical reconstruction."
+                ]
+              ],
+              "line": 970325,
+              "pos": "verb",
+              "sha256": "3c57089ae062a9bd33a6493e07659aa54e5be9d280924278b6bfd8793524f2de",
+              "word": "retroject"
+            },
+            "external_archive_only": true,
+            "scope_hold_preserved": true,
+            "separate_from_projectio": true
+          },
+          "subproject\tnoun": {
+            "census": "81dca2352d46dbb9a18cb2287d50518349aacd34c0e3c9e4077ae9e305ca08cf",
+            "independently_documented_branch": "stage643:model:jac:en:latin-pivot:proiectum",
+            "scope_hold_preserved": true
+          }
+        },
+        "full_archived_pool": [
+          [
+            "external",
+            "WikiProject\tnoun",
+            100,
+            66.66666666666667
+          ],
+          [
+            "external",
+            "deproject\tverb",
+            100,
+            66.66666666666667
+          ],
+          [
+            "external",
+            "interproject\tadj",
+            100,
+            66.66666666666667
+          ],
+          [
+            "external",
+            "megaproject\tnoun",
+            66.68477966491525,
+            66.68477966491525
+          ],
+          [
+            "external",
+            "projectionist\tnoun",
+            4.894601604609281,
+            4.894601604609281
+          ],
+          [
+            "external",
+            "projective\tadj",
+            4.013828610042861,
+            4.013828610042861
+          ],
+          [
+            "external",
+            "projective\tnoun",
+            4.013828610042861,
+            4.013828610042861
+          ],
+          [
+            "external",
+            "retroject\tverb",
+            100,
+            66.66666666666667
+          ],
+          [
+            "external",
+            "subproject\tnoun",
+            66.74366257869733,
+            66.74366257869733
+          ]
+        ]
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:5584"
+    },
+    {
+      "F": [
+        9.466459660550857,
+        9.466459660550857
+      ],
+      "archive_locks": [
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:rid:en:prefix:down:de"
+          ],
+          "60b8bf4b040678b4d9d6e02e8411b2ae196847a3ce77ebb34fced1cc1fdbc149"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:rid:en:prefix:down:de"
+          ],
+          "60b8bf4b040678b4d9d6e02e8411b2ae196847a3ce77ebb34fced1cc1fdbc149"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:rid:en:prefix:down:de"
+          ],
+          "60b8bf4b040678b4d9d6e02e8411b2ae196847a3ce77ebb34fced1cc1fdbc149"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:rid:en:prefix:down:de"
+          ],
+          "60b8bf4b040678b4d9d6e02e8411b2ae196847a3ce77ebb34fced1cc1fdbc149"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:rid:en:prefix:down:de"
+          ],
+          "349808587b29c62718bc3693e5305c11aaeb585fcc517ea43a951c3a6d5387da"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:rid:en:prefix:down:de"
+          ],
+          "a59cb4da008fa8115295ea54cf8206278f16bab24d72eebd0e526f95c41ccb54"
+        ],
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "revision=? AND legacy_model=?",
+          [
+            145,
+            "stage643:model:rid:en:prefix:down:de"
+          ],
+          "a24d3876ceb3ebff2d4723d61ac5ce6d9ae00671ac60105ff8f4dea101c5ef4a"
+        ],
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "revision=? AND legacy_model=?",
+          [
+            159,
+            "stage643:model:rid:en:prefix:down:de"
+          ],
+          "4c975d76926ddd11aad777e4b02f86c99d878d4d0e8974485ad22195dd5d1351"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:rid:en:prefix:down:de"
+          ],
+          "fdaae292c3ce3589b88e4ae7f4946e07792527707b5033d480dd03d8cb70882a"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "65a74482beaecd83781e9ea0835513dc4e151bbc0142d572b472a6e597645830"
+          ],
+          "a990353fc8b74f4801054f48359ba8ba829ff675420779a58da87c618c3a962b"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "98ecd44c91bb37ccda5d9283d2a0526082102cf08dd3765c6ba04a10a0181042"
+          ],
+          "3f9e0578de7901221599f5fa362cc35d5a4f1b82670b164ff6b20b978888b303"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "live_edges": [],
+      "live_q_sha256": "83f040aa6c0dad73abdcf3a3c177fa9807d54c3dd87329446ffabba5dd3ba2e5",
+      "live_rank_sha256": "c675f654ce431035ca3b433ef45b709f96ed297a435513a1a322f43ef53d07c3",
+      "maximum_possible_F": 0,
+      "model": "stage643:model:rid:en:latin-pivot:derisio",
+      "proof": {
+        "F": [
+          9.466459660550857,
+          9.466459660550857
+        ],
+        "archived_edges": [
+          {
+            "decision": "exact current different route, no source-cap transfer or membership change",
+            "edge": [
+              "external",
+              "derider\tnoun",
+              100,
+              66.66666666666667
+            ],
+            "route": "stage643:model:rid:en:prefix:down:de",
+            "source": {
+              "census_id": "65a74482beaecd83781e9ea0835513dc4e151bbc0142d572b472a6e597645830",
+              "census_sha256": "a990353fc8b74f4801054f48359ba8ba829ff675420779a58da87c618c3a962b",
+              "census_whole_model": "stage643:model:rid:en:prefix:down:de",
+              "head": null,
+              "other_editions_not_excluded": true,
+              "slots": [
+                {
+                  "glosses": [
+                    "A person who derides or mocks."
+                  ],
+                  "holds": [],
+                  "model": "stage643:model:rid:en:prefix:down:de",
+                  "source": [
+                    "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                    162275,
+                    0,
+                    "533cfe37280420450706dc051cd4094b17b91f4dd93f14b208c4ca47b1360b7d",
+                    "en-derider-en-noun-9ClEntHu"
+                  ],
+                  "status": "documented_formation_admission_separate",
+                  "v156_exact_prior_holds": null
+                }
+              ]
+            }
+          },
+          {
+            "contrast_route": "stage643:model:rid:en:native-suffix:adjectival:-ive",
+            "decision": "both exact frozen noun slots inherit derisive as first adjectival route; bound only the target comparison, keep edge and provisional state where they stand",
+            "edge": [
+              "external",
+              "derisiveness\tnoun",
+              100,
+              66.66666666666667
+            ],
+            "recipient_adjective": {
+              "etymology": "From the participle stem of Latin dērīdeō (“to deride”) + -ive.",
+              "line": 108207,
+              "pos": "adj",
+              "source_row_sha256": "d89b372e6ebd97d1099fae5bebd623f0fc2f4a9445f0bd0501a4ba720c729d5d",
+              "source_slots": [
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "Expressing or characterized by derision; mocking; ridiculing."
+                  ],
+                  "id": "en-derisive-en-adj-P2zkpYqF"
+                },
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "Deserving or provoking derision or ridicule."
+                  ],
+                  "id": "en-derisive-en-adj-ty631EVq"
+                }
+              ],
+              "word": "derisive"
+            },
+            "retained_old_route": "stage643:model:rid:en:prefix:down:de",
+            "source": {
+              "census_id": "98ecd44c91bb37ccda5d9283d2a0526082102cf08dd3765c6ba04a10a0181042",
+              "census_sha256": "3f9e0578de7901221599f5fa362cc35d5a4f1b82670b164ff6b20b978888b303",
+              "census_whole_model": null,
+              "head": {
+                "etymology": "Etymology tree\nEnglish derisive\nProto-Germanic *-inōną\nProto-Indo-European *-dyé-\nProto-Germanic *-atjaną\nProto-Indo-European *-tus\nProto-Germanic *-þuz\nProto-Germanic *-assuz\nProto-Germanic *-inassuz\nProto-West Germanic *-nassī\nOld English -nes\nMiddle English -nesse\nEnglish -ness\nEnglish derisiveness\nFrom derisive + -ness.",
+                "line": 195886,
+                "pos": "noun",
+                "source_row_sha256": "775ff8e5827bde0818339d6db8c64149e94d9fc46daec4dc17ed754c752c939b",
+                "source_slots": [
+                  {
+                    "alt_of": null,
+                    "form_of": null,
+                    "glosses": [
+                      "The condition of being derisive"
+                    ],
+                    "id": "en-derisiveness-en-noun-eXhi2Kkv"
+                  },
+                  {
+                    "alt_of": null,
+                    "form_of": null,
+                    "glosses": [
+                      "Derisive behaviour"
+                    ],
+                    "id": "en-derisiveness-en-noun-ZCyP7E1f"
+                  }
+                ],
+                "word": "derisiveness"
+              },
+              "other_editions_not_excluded": true,
+              "slots": [
+                {
+                  "glosses": [
+                    "The condition of being derisive"
+                  ],
+                  "holds": [],
+                  "model": "stage643:model:rid:en:native-suffix:adjectival:-ive",
+                  "source": [
+                    "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                    195886,
+                    0,
+                    "775ff8e5827bde0818339d6db8c64149e94d9fc46daec4dc17ed754c752c939b",
+                    "en-derisiveness-en-noun-eXhi2Kkv"
+                  ],
+                  "status": "documented_formation_admission_separate",
+                  "v156_exact_prior_holds": null
+                },
+                {
+                  "glosses": [
+                    "Derisive behaviour"
+                  ],
+                  "holds": [],
+                  "model": "stage643:model:rid:en:native-suffix:adjectival:-ive",
+                  "source": [
+                    "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                    195886,
+                    1,
+                    "775ff8e5827bde0818339d6db8c64149e94d9fc46daec4dc17ed754c752c939b",
+                    "en-derisiveness-en-noun-ZCyP7E1f"
+                  ],
+                  "status": "documented_formation_admission_separate",
+                  "v156_exact_prior_holds": null
+                }
+              ]
+            }
+          }
+        ],
+        "coverage_complete": false,
+        "current_pool_sha256": "83f040aa6c0dad73abdcf3a3c177fa9807d54c3dd87329446ffabba5dd3ba2e5",
+        "current_rank_sha256": "c675f654ce431035ca3b433ef45b709f96ed297a435513a1a322f43ef53d07c3",
+        "deduplicated_source_scan_sha256": "fba475223b8fda0c305fa32f2e169a1a3b7c18e812dc3c6c70c96a502e326ad3",
+        "global_certified": false,
+        "incumbent_original_dictionary": {
+          "etymology": "From Old French derision, from Latin dērīsiōnem, accusative of dērīsiō, from dērīdēre (\"to mock, to laugh at, to deride\").",
+          "line": 37689,
+          "pos": "noun",
+          "source_row_sha256": "c0a5806c48aeeda704ff4fdddb34a0b5d340b2feabd7dfe45b4c394590e2e9b2",
+          "source_slots": [
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "Act of treating with disdain."
+              ],
+              "id": "en-derision-en-noun-OUUzJOJJ"
+            },
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "Something to be derided; a laughing stock."
+              ],
+              "id": "en-derision-en-noun-BHwOdyu2"
+            }
+          ],
+          "word": "derision"
+        },
+        "live_edges": [],
+        "maximum_possible_F": 0,
+        "model": "stage643:model:rid:en:latin-pivot:derisio",
+        "old_archive_sha256": {
+          "stage643_archive_POS_disposition": "60b8bf4b040678b4d9d6e02e8411b2ae196847a3ce77ebb34fced1cc1fdbc149",
+          "stage643_archive_head_disposition": "60b8bf4b040678b4d9d6e02e8411b2ae196847a3ce77ebb34fced1cc1fdbc149",
+          "stage643_extended_POS_disposition": "60b8bf4b040678b4d9d6e02e8411b2ae196847a3ce77ebb34fced1cc1fdbc149",
+          "stage643_locator_POS_disposition": "60b8bf4b040678b4d9d6e02e8411b2ae196847a3ce77ebb34fced1cc1fdbc149",
+          "stage643_original_cap_model_disposition": "349808587b29c62718bc3693e5305c11aaeb585fcc517ea43a951c3a6d5387da",
+          "stage643_shared_head_disposition": "a59cb4da008fa8115295ea54cf8206278f16bab24d72eebd0e526f95c41ccb54"
+        },
+        "owner_hashes": {
+          "145": "a24d3876ceb3ebff2d4723d61ac5ce6d9ae00671ac60105ff8f4dea101c5ef4a",
+          "159": "4c975d76926ddd11aad777e4b02f86c99d878d4d0e8974485ad22195dd5d1351"
+        },
+        "proved_exact_recorded_pool": true,
+        "rank_table": "stage643_working_rank",
+        "recorded_only": true,
+        "scope_routes": {
+          "et11:lexeme:10026": {
+            "F": [
+              10.830170326895972,
+              10.830170326895972
+            ],
+            "decision": "retained separate predecessor",
+            "destination": "stage643:model:rid:en:prefix:down:de",
+            "scope": "et11:membership:10026",
+            "sense": "et11:sense:10026",
+            "typed": true,
+            "word": "deride"
+          },
+          "et11:lexeme:10027": {
+            "F": [
+              9.466459660550857,
+              9.466459660550857
+            ],
+            "destination": "stage643:model:rid:en:latin-pivot:derisio",
+            "revision": 145,
+            "route_sha256": "9b0a3768e2114a2a9d853eb38332d119f6e67e8a61097de63e590bab5327fdbd",
+            "scope": "et11:membership:10027",
+            "sense": "et11:sense:10027",
+            "typed": true,
+            "word": "derision"
+          },
+          "et11:lexeme:10029": {
+            "F": [
+              0.0,
+              5.189387588654607
+            ],
+            "destination": "stage643:model:rid:en:native-suffix:adjectival:-ive",
+            "revision": 159,
+            "route_sha256": "a239e53de52c617ef2c8a11bd61daed5a0262c9772dcd47f9cffac36bb27e065",
+            "scope": "et11:membership:10029",
+            "sense": "et11:sense:10029",
+            "typed": false,
+            "word": "derisive"
+          },
+          "et11:lexeme:10030": {
+            "F": [
+              5.807764175141843,
+              5.807764175141843
+            ],
+            "destination": "stage643:model:rid:en:latin-pivot:derisor",
+            "revision": 145,
+            "route_sha256": "7aae4a0c510c0b34946a69f080e6b19fafdae3d00697033b0308e23bc3c7974a",
+            "scope": "et11:membership:10030",
+            "sense": "et11:sense:10030",
+            "typed": true,
+            "word": "derisory"
+          }
+        },
+        "surviving_parent_pool_sha256": "fdaae292c3ce3589b88e4ae7f4946e07792527707b5033d480dd03d8cb70882a",
+        "winner": "et11:lexeme:10027"
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:10027"
+    },
+    {
+      "F": [
+        31.58995869811214,
+        31.58995869811214
+      ],
+      "archive_locks": [
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:scrib:en:prefix:direction:in"
+          ],
+          "4b89bf1003780a868895a57b73db224963b791ba4418b32638eb683832644167"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:scrib:en:prefix:direction:in"
+          ],
+          "011c83dae913075364bbb1a0abb16130b1701d19da4a783a244249cedb7379f8"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:scrib:en:prefix:direction:in"
+          ],
+          "4b89bf1003780a868895a57b73db224963b791ba4418b32638eb683832644167"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:scrib:en:prefix:direction:in"
+          ],
+          "011c83dae913075364bbb1a0abb16130b1701d19da4a783a244249cedb7379f8"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:scrib:en:prefix:direction:in"
+          ],
+          "70d6f9d4e94543ed67f3fa62ff5f69f019ca544ad926804c65d4a079c5bc8382"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:scrib:en:prefix:direction:in"
+          ],
+          "3f48b5b4d7c632c7d68587f320e31976ef5da5a15fe6fc81c569f3c0603167db"
+        ],
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "revision=? AND legacy_model=?",
+          [
+            130,
+            "stage643:model:scrib:en:prefix:direction:in"
+          ],
+          "7f74212f3305980ec0ffe45c9fe8e6c9c7b73bfdf96529497fd7fe74ff5b61d5"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:scrib:en:prefix:direction:in"
+          ],
+          "8825bf59595d139bb745af209081bb8719d41d0bb471401e9ea5bc8a55563747"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "333400536bf30ca9d3ac1d1c3d57a2de2b500016ad14c42b0efa6b993e2d24db"
+          ],
+          "ce79447e43269c4d45a20cb543c1befd023f9ffb33905d791cfc7df522901771"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "efc7ac5354c1ca57e2abe9ab8033958a23274cf4e7e536cdf528a553bd5aea00"
+          ],
+          "3f07afdb65c77837be49a56bc227c9e8ccfa0ed36d7495f25dc62868cda4eaf9"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "1622134557336128743aa4dffa86933583db37240e2be9ddb5bb5d86f3c7bb7f"
+          ],
+          "59c5a0aea0b194da9b39a54045a9b9bc4ca5cc87dad989e09c5930108b9dccf9"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "live_edges": [],
+      "live_q_sha256": "19ebbf773f4913fa5fcf7336796e82626008216ed9a37ecefbfa001975bb78ff",
+      "live_rank_sha256": "579d48843a1928fc62c454d6f65da4cd8765de76f7ae37318dfdc2a5544fc2ac",
+      "maximum_possible_F": 0,
+      "model": "stage643:model:scrib:en:latin-pivot:inscriptio",
+      "proof": {
+        "F": [
+          31.58995869811214,
+          31.58995869811214
+        ],
+        "archived_edges": [
+          {
+            "decision": "orthogonal first formation for exact geometry adjective only: inscribe + -able vs inscriptio; V59 protected prior semantic/admission hold remains, edge stays active in parent",
+            "edge": [
+              "external",
+              "inscribable\tadj",
+              66.66666666666667,
+              66.66666666666667
+            ],
+            "prior_scope_hash": "8d2a4287f7dd14bf014576e94c1428b47f66883a60625e09fb2aa0ba073761cf",
+            "retained_old_route": "stage643:model:scrib:en:prefix:direction:in",
+            "source": {
+              "census_id": "333400536bf30ca9d3ac1d1c3d57a2de2b500016ad14c42b0efa6b993e2d24db",
+              "census_sha256": "ce79447e43269c4d45a20cb543c1befd023f9ffb33905d791cfc7df522901771",
+              "census_whole_model": null,
+              "head": {
+                "etymology": "Etymology tree\nEnglish inscribe\nProto-Indo-European *-dʰlom\nProto-Italic *-ðlom\nProto-Italic *-ðlis\nLatin -bilis\nLatin -ābilis\nOld French -ablebor.\nMiddle English -able\nEnglish -able\nEnglish inscribable\nFrom inscribe + -able.",
+                "line": 316482,
+                "pos": "adj",
+                "source_row_sha256": "859afa2adeaeb0cca363c66cdde620d0f2569216fc71a31d6b6a7e534ff4d686",
+                "source_slots": [
+                  {
+                    "alt_of": null,
+                    "form_of": null,
+                    "glosses": [
+                      "That can be inscribed; whose vertices all lie on a sphere."
+                    ],
+                    "id": "en-inscribable-en-adj-gcpMmHEu"
+                  }
+                ],
+                "word": "inscribable"
+              },
+              "other_editions_not_excluded": true,
+              "slots": [
+                {
+                  "glosses": [
+                    "That can be inscribed; whose vertices all lie on a sphere."
+                  ],
+                  "holds": [],
+                  "model": null,
+                  "source": [
+                    "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                    316482,
+                    0,
+                    "859afa2adeaeb0cca363c66cdde620d0f2569216fc71a31d6b6a7e534ff4d686",
+                    "en-inscribable-en-adj-gcpMmHEu"
+                  ],
+                  "status": "prior_exact_scope_hold",
+                  "v156_exact_prior_holds": [
+                    {
+                      "classification": "hold_exact_qui_sign_branch",
+                      "key": "en-inscribable-en-adj-gcpMmHEu",
+                      "model": "stage643:model:scrib:en:prefix:direction:in",
+                      "scope_only": true,
+                      "sha256": "8d2a4287f7dd14bf014576e94c1428b47f66883a60625e09fb2aa0ba073761cf",
+                      "table": "stage643_v59_exact_moderation_and_model_cohorts"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "decision": "exact current different route, no source-cap transfer or membership change",
+            "edge": [
+              "external",
+              "inscriber\tnoun",
+              66.66666666666667,
+              66.66666666666667
+            ],
+            "route": "stage643:model:scrib:en:prefix:direction:in",
+            "source": {
+              "census_id": "efc7ac5354c1ca57e2abe9ab8033958a23274cf4e7e536cdf528a553bd5aea00",
+              "census_sha256": "3f07afdb65c77837be49a56bc227c9e8ccfa0ed36d7495f25dc62868cda4eaf9",
+              "census_whole_model": "stage643:model:scrib:en:prefix:direction:in",
+              "head": null,
+              "other_editions_not_excluded": true,
+              "slots": [
+                {
+                  "glosses": [
+                    "A person who inscribes."
+                  ],
+                  "holds": [],
+                  "model": "stage643:model:scrib:en:prefix:direction:in",
+                  "source": [
+                    "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                    210809,
+                    0,
+                    "d3852591f4755efd0cb14b266fa350317f960968a423b74221eb66c6462c4b93",
+                    "en-inscriber-en-noun-JEIZrbT1"
+                  ],
+                  "status": "documented_formation_admission_separate",
+                  "v156_exact_prior_holds": null
+                },
+                {
+                  "glosses": [
+                    "A tool used to inscribe."
+                  ],
+                  "holds": [],
+                  "model": "stage643:model:scrib:en:prefix:direction:in",
+                  "source": [
+                    "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                    210809,
+                    1,
+                    "d3852591f4755efd0cb14b266fa350317f960968a423b74221eb66c6462c4b93",
+                    "en-inscriber-en-noun-zTSJU-zz"
+                  ],
+                  "status": "documented_formation_admission_separate",
+                  "v156_exact_prior_holds": null
+                }
+              ]
+            }
+          },
+          {
+            "decision": "exact current different route, no source-cap transfer or membership change",
+            "edge": [
+              "external",
+              "reinscribe\tverb",
+              66.68601101131524,
+              66.68601101131524
+            ],
+            "route": "stage643:model:scrib:en:prefix:direction:in",
+            "source": {
+              "census_id": "1622134557336128743aa4dffa86933583db37240e2be9ddb5bb5d86f3c7bb7f",
+              "census_sha256": "59c5a0aea0b194da9b39a54045a9b9bc4ca5cc87dad989e09c5930108b9dccf9",
+              "census_whole_model": "stage643:model:scrib:en:prefix:direction:in",
+              "head": null,
+              "other_editions_not_excluded": true,
+              "slots": [
+                {
+                  "glosses": [
+                    "To inscribe again."
+                  ],
+                  "holds": [],
+                  "model": "stage643:model:scrib:en:prefix:direction:in",
+                  "source": [
+                    "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                    242825,
+                    0,
+                    "6633a97f37b678b359346bd4f9f05cab3c8698786d885492ab1b70e161c8aa1d",
+                    "en-reinscribe-en-verb-uKY0400N"
+                  ],
+                  "status": "documented_formation_admission_separate",
+                  "v156_exact_prior_holds": null
+                },
+                {
+                  "glosses": [
+                    "To reproduce an idea in a new context or manifestation, typically in a way that reinforces it or extends its influence."
+                  ],
+                  "holds": [],
+                  "model": "stage643:model:scrib:en:prefix:direction:in",
+                  "source": [
+                    "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                    242825,
+                    1,
+                    "6633a97f37b678b359346bd4f9f05cab3c8698786d885492ab1b70e161c8aa1d",
+                    "en-reinscribe-en-verb-4ltRLLfB"
+                  ],
+                  "status": "documented_formation_admission_separate",
+                  "v156_exact_prior_holds": null
+                }
+              ]
+            }
+          }
+        ],
+        "coverage_complete": false,
+        "current_pool_sha256": "19ebbf773f4913fa5fcf7336796e82626008216ed9a37ecefbfa001975bb78ff",
+        "current_rank_sha256": "579d48843a1928fc62c454d6f65da4cd8765de76f7ae37318dfdc2a5544fc2ac",
+        "deduplicated_source_scan_sha256": "fba475223b8fda0c305fa32f2e169a1a3b7c18e812dc3c6c70c96a502e326ad3",
+        "global_certified": false,
+        "incumbent_original_dictionary": {
+          "etymology": "Etymology tree\nProto-Indo-European *h₁én\nProto-Italic *en\nProto-Italic *en-\nLatin in-\nProto-Indo-European *(s)ker-?\nProto-Indo-European *(s)kreybʰ-\nProto-Indo-European *(s)kréybʰeti\nProto-Italic *skreiβō\nLatin scrībō\nLatin inscrībō\nProto-Indo-European *-tis\nProto-Indo-European *-Hō\nProto-Indo-European *-tiHō\nProto-Italic *-tiō\nLatin -tiō\nLatin īnscrīptiōbor.\nEnglish inscription\nBorrowed from Latin īnscrīptiō.",
+          "line": 54802,
+          "pos": "noun",
+          "source_row_sha256": "bde4cbe29db8babeab4b021a38773238b2778e9fdc7b442ebbbdfee7d8aa85ff",
+          "source_slots": [
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "The act of inscribing."
+              ],
+              "id": "en-inscription-en-noun-PYc5QHq-"
+            },
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "Text carved on a wall or plaque, such as a memorial or gravestone, or on some other item."
+              ],
+              "id": "en-inscription-en-noun-c69LFcVK"
+            },
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "The text on a coin."
+              ],
+              "id": "en-inscription-en-noun-YYuzJwc4"
+            },
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "Words written in the front of a book as a dedication."
+              ],
+              "id": "en-inscription-en-noun-LMnS2lMN"
+            }
+          ],
+          "word": "inscription"
+        },
+        "live_edges": [],
+        "maximum_possible_F": 0,
+        "model": "stage643:model:scrib:en:latin-pivot:inscriptio",
+        "old_archive_sha256": {
+          "stage643_archive_POS_disposition": "4b89bf1003780a868895a57b73db224963b791ba4418b32638eb683832644167",
+          "stage643_archive_head_disposition": "011c83dae913075364bbb1a0abb16130b1701d19da4a783a244249cedb7379f8",
+          "stage643_extended_POS_disposition": "4b89bf1003780a868895a57b73db224963b791ba4418b32638eb683832644167",
+          "stage643_locator_POS_disposition": "011c83dae913075364bbb1a0abb16130b1701d19da4a783a244249cedb7379f8",
+          "stage643_original_cap_model_disposition": "70d6f9d4e94543ed67f3fa62ff5f69f019ca544ad926804c65d4a079c5bc8382",
+          "stage643_shared_head_disposition": "3f48b5b4d7c632c7d68587f320e31976ef5da5a15fe6fc81c569f3c0603167db"
+        },
+        "owner_hashes": {
+          "130": "7f74212f3305980ec0ffe45c9fe8e6c9c7b73bfdf96529497fd7fe74ff5b61d5"
+        },
+        "proved_exact_recorded_pool": true,
+        "rank_table": "stage643_working_rank",
+        "recorded_only": true,
+        "scope_routes": {
+          "et11:lexeme:469": {
+            "F": [
+              31.58995869811214,
+              31.58995869811214
+            ],
+            "destination": "stage643:model:scrib:en:latin-pivot:inscriptio",
+            "revision": 130,
+            "route_sha256": "873610bfc2bf1c111803f7ab0290bc623c975d146f12a8a84de07345e927595c",
+            "scope": "et11:membership:469",
+            "sense": "et11:sense:469",
+            "typed": true,
+            "word": "inscription"
+          },
+          "et11:lexeme:486": {
+            "F": [
+              23.50558270166108,
+              23.50558270166108
+            ],
+            "decision": "retained separate predecessor",
+            "destination": "stage643:model:scrib:en:prefix:direction:in",
+            "scope": "et11:membership:486",
+            "sense": "et11:sense:486",
+            "typed": true,
+            "word": "inscribe"
+          }
+        },
+        "surviving_parent_pool_sha256": "8825bf59595d139bb745af209081bb8719d41d0bb471401e9ea5bc8a55563747",
+        "winner": "et11:lexeme:469"
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:469"
+    }
+  ]
+}
