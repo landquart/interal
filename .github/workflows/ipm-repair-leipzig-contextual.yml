@@ -1,0 +1,79 @@
+name: Rebuild original Leipzig German contextual lemma frequencies
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/ipm-repair-leipzig-contextual.yml'
+      - 'associativvordes/audit/experimental-index/ipm-source-repair/leipzig-contextual-20261210/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PYTHONHASHSEED: '0'
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-source-repair/leipzig-contextual-20261210
+            associativvordes/frequency lists/de
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover immutable original Leipzig corpus and current D256 checkpoint
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          fetch() { curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" -o "$2"; }
+          fetch 16370585875 leipzig.zip & A=$!
+          fetch 16391714056 parent.zip & B=$!
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/UniversalDependencies/UD_German-GSD/02f0333fe0a87d4faa83a6352ad5b2b4a1c8b991/de_gsd-ud-test.conllu' -o de_gsd-ud-test.conllu & C=$!
+          wait "$A"; wait "$B"; wait "$C"
+          echo 'b11178635d1f7020e30e90aed7594513e544991104dea3e074761de54aa57473  parent.zip' | sha256sum -c
+          unzip -oq parent.zip -d parent
+          (cd parent; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D256.sqlite.zst -o D256.sqlite
+          unzip -oq leipzig.zip -d leipzig
+          echo 'ea90ece2b164b47f5f9916d6d14a748b9ad87ab15111036b8710acc009d09505  leipzig/deu_mixed-typical_2011_1M.tar.gz' | sha256sum -c
+      - name: Install pinned contextual model and record package hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 'https://github.com/explosion/spacy-models/releases/download/de_core_news_sm-3.8.0/de_core_news_sm-3.8.0-py3-none-any.whl' -o de_core_news_sm-3.8.0-py3-none-any.whl
+          python -m pip install --disable-pip-version-check --report install-report.json 'spacy==3.8.7' ./de_core_news_sm-3.8.0-py3-none-any.whl
+          python - <<'PY'
+          import hashlib,json,subprocess
+          from pathlib import Path
+          p=Path('de_core_news_sm-3.8.0-py3-none-any.whl')
+          d=json.loads(Path('install-report.json').read_text())
+          d['model_wheel_sha256']=hashlib.sha256(p.read_bytes()).hexdigest()
+          d['model_wheel_url']='https://github.com/explosion/spacy-models/releases/download/de_core_news_sm-3.8.0/de_core_news_sm-3.8.0-py3-none-any.whl'
+          d['pip_freeze']=subprocess.check_output(['python','-m','pip','freeze'],text=True).splitlines()
+          Path('environment.json').write_text(json.dumps(d,sort_keys=True,ensure_ascii=False)+'\n')
+          PY
+      - name: Rebuild all original sentences and audit token and lemma counts
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-source-repair/leipzig-contextual-20261210"
+          python -m py_compile "$P/rebuild.py"
+          cd "$RUNNER_TEMP"
+          python "$P/rebuild.py" --original leipzig/deu_mixed-typical_2011_1M.tar.gz --approved "$GITHUB_WORKSPACE/associativvordes/frequency lists/de/deu_lemma_rank_word_ipm_corrected.json" --ud de_gsd-ud-test.conllu --base D256.sqlite --environment environment.json --out result
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: leipzig-original-contextual-lemma-frequency-experimental
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
