@@ -1,0 +1,68 @@
+name: Publish verified contextual Leipzig repair data
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/ipm-publish-leipzig-repair.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/associative-index-retrieval-optimization-20261202
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-source-repair-results
+      - name: Recover immutable verified contextual result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16397320844/zip" -o result.zip
+          echo '61e19adcc531cfe47a5c8fcdd508b546897f6e1f56ca88ec9a93daed0a0eb3db  result.zip' | sha256sum -c
+          unzip -oq result.zip -d result
+          (cd result; sha256sum -c SHA256SUMS)
+          python - <<'PY'
+          import json,collections,gzip,decimal
+          from pathlib import Path
+          p=Path('result');r=json.loads((p/'receipt.json').read_text())
+          assert r['source_metadata']['sentence_rows']==999926 and r['annotation_denominator']==6362754
+          assert r['predicted_lemma_tokens']==6358523 and r['unresolved_eligible_tokens']==4231
+          assert not r['production_changed'] and not r['source_replacement_authorized'] and r['model_annotations_not_gold']
+          assert all(x['pass_'] for x in r['smoke'])
+          D=decimal.Decimal; flat=collections.Counter()
+          with gzip.open(p/'typed-lemma-counts.jsonl.gz','rt') as f:
+              rows=0
+              for line in f:
+                  x=json.loads(line);rows+=1;flat[x['lemma'].lower()]+=x['count']
+          assert rows==r['typed_lemma_keys'] and len(flat)==r['flat_lemma_keys'] and sum(flat.values())==r['predicted_lemma_tokens']
+          x=json.loads((p/'deu_lemma_rank_word_ipm_contextual_experimental.json').read_text(),parse_float=D)
+          assert len(x)==len(flat)
+          for _,a in x.items():
+              (w,v),=a.items()
+              assert v==(D(flat[w])*1000000/r['annotation_denominator']).quantize(D('.000001'),rounding=decimal.ROUND_HALF_UP)
+          PY
+      - name: Publish corrected experimental source and provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          DIR=associativvordes/audit/experimental-index/ipm-source-repair-results/leipzig-contextual-20261210
+          mkdir -p "$DIR"
+          cp "$RUNNER_TEMP/result/"* "$DIR/"
+          (cd "$DIR"; sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$DIR"
+          if git diff --cached --quiet; then echo 'Verified data already published'; exit 0; fi
+          git commit -m 'Publish full contextual Leipzig source rebuild and diagnostic provenance'
+          git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202 || {
+            git fetch origin audit/associative-index-retrieval-optimization-20261202
+            git rebase FETCH_HEAD
+            git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
+          }
+          echo "PUBLISHED_SHA $(git rev-parse HEAD)"
