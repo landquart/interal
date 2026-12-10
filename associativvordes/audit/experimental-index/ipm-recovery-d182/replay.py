@@ -208,7 +208,8 @@ def raw_envelopes(source,a,manifest,jobs):
             stem="deu_mixed-typical_2011_1M"
             b=t.extractfile(f"{stem}/{stem}-words.txt").read()
         need(hashlib.sha256(b).hexdigest()==LEIP_WORDS,"Leipzig raw wordform lock")
-        for j,line in enumerate(b.decode("utf-8").splitlines(),1):
+        for j,line in enumerate(b.decode("utf-8").split("\n"),1):
+            if not line: continue
             wid,w,n=line.split("\t");n=int(n);row(int(wid),w,n);mass+=n;nrows+=1
         need((nrows,mass)==(510064,7883994),"Leipzig original census")
         den=6434732
