@@ -26,9 +26,9 @@ class RemoteZip(io.RawIOBase):
         need(self.p>=0,'negative seek');return self.p
     def fetch(self,start,end):
         need(0<=start<=end<self.length,'valid source range')
-        req=U.Request(self.final,headers={'Range':f'bytes={start}-{end}','User-Agent':'Interal source reproducibility audit/1.0'})
+        req=U.Request(self.final+f'?interal_range={start}-{end}',headers={'Range':f'bytes={start}-{end}','Accept-Encoding':'identity','Cache-Control':'no-cache','User-Agent':'Interal source reproducibility audit/1.0'})
         with U.urlopen(req,timeout=120) as r:
-            need(r.status==206 and r.headers.get('Content-Range')==f'bytes {start}-{end}/{self.length}','exact publisher range')
+            need(r.status==206 and r.headers.get('Content-Range')==f'bytes {start}-{end}/{self.length}',f'exact publisher range: requested {start}-{end}/{self.length}; received {r.status} {r.headers.get("Content-Range")}')
             need(r.headers.get('ETag')==self.etag,'source changed during read')
             body=r.read(end-start+2)
         need(len(body)==end-start+1,'complete range')
