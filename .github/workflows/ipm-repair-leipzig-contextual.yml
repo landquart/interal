@@ -52,7 +52,7 @@ jobs:
           set -euo pipefail
           cd "$RUNNER_TEMP"
           curl -fLsS --retry 3 'https://github.com/explosion/spacy-models/releases/download/de_core_news_sm-3.8.0/de_core_news_sm-3.8.0-py3-none-any.whl' -o de_core_news_sm-3.8.0-py3-none-any.whl
-          python -m pip install --disable-pip-version-check --report install-report.json 'spacy==3.8.7' ./de_core_news_sm-3.8.0-py3-none-any.whl
+          python -m pip install --disable-pip-version-check --report install-report.json 'spacy==3.8.7' 'typer==0.15.4' 'click==8.1.8' 'numpy==2.2.6' ./de_core_news_sm-3.8.0-py3-none-any.whl
           python - <<'PY'
           import hashlib,json,subprocess
           from pathlib import Path
