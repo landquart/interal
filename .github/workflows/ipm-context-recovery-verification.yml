@@ -4,8 +4,15 @@ on:
     branches: [audit/associative-index-retrieval-optimization-20261202]
     paths:
       - '.github/workflows/ipm-context-recovery-verification.yml'
-      - 'associativvordes/audit/experimental-index/ipm-context-source-recovery-20261210/**'
+      - 'associativvordes/audit/experimental-index/ipm-context-source-recovery-20261210/probe.py'
+      - 'associativvordes/audit/experimental-index/ipm-context-source-recovery-20261210/test_engine_contract.py'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d235-national-native-bounds/frequency_profile_contract.py'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d235-national-native-bounds/engine_adapter.py'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d235-national-native-bounds/reconcile_national.py'
   workflow_dispatch:
+concurrency:
+  group: ipm-context-recovery-verification-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
   actions: read
