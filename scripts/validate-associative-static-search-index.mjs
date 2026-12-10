@@ -62,14 +62,17 @@ function decodeDeltas(values) {
   return ids;
 }
 
+import { validIndexFrequency } from '../associativvordes/js/index-frequency-profile.js';
+
 function validateCompactEntry(record, sourceCount, label) {
-  if (!Array.isArray(record) || record.length !== 6) throw new Error(`${label}: compact entry must have six fields`);
-  const [word, normalized, searchForm, rank, frequencyScore, sources] = record;
+  if (!Array.isArray(record) || ![6,7].includes(record.length)) throw new Error(`${label}: compact entry must have six or seven fields`);
+  const [word, normalized, searchForm, rank, frequencyScore, sources, storedInterval] = record;
+  const interval=record.length===7 && Array.isArray(storedInterval)&&storedInterval.length===2?{min:storedInterval[0],max:storedInterval[1]}:record.length===7?null:undefined;
   if (typeof word !== 'string' || !word) throw new Error(`${label}: word is invalid`);
   if (!(normalized === null || (typeof normalized === 'string' && normalized))) throw new Error(`${label}: normalized is invalid`);
   if (!(searchForm === null || (typeof searchForm === 'string' && searchForm))) throw new Error(`${label}: search_form is invalid`);
   if (!(rank === null || (Number.isInteger(rank) && rank > 0))) throw new Error(`${label}: rank is invalid`);
-  if (typeof frequencyScore !== 'number' || !Number.isFinite(frequencyScore) || frequencyScore < 0 || frequencyScore > 100) throw new Error(`${label}: frequency_score is invalid`);
+  if (!validIndexFrequency(frequencyScore,interval)) throw new Error(`${label}: frequency_score is invalid`);
   if (!Array.isArray(sources) || !sources.length) throw new Error(`${label}: sources are missing`);
   for (const pair of sources) {
     if (!Array.isArray(pair) || pair.length !== 2 || !Number.isInteger(pair[0]) || pair[0] < 0 || pair[0] >= sourceCount || typeof pair[1] !== 'number' || !Number.isFinite(pair[1]) || pair[1] < 0) throw new Error(`${label}: source pair is invalid`);
