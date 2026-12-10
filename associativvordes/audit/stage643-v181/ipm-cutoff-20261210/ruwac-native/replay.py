@@ -163,7 +163,8 @@ def run(a):
     with ro(out) as db:
         need(db.execute("SELECT count(*) FROM ipm_lexeme_source WHERE source_id=? AND ipm_upper IS NULL",(SID,)).fetchone()[0]==before_ru-len(patch),"remaining source census")
     # Keep compact evidence and receipt; the parent and source are replayable.
-    out.unlink()
+    if not a.keep_database:
+        out.unlink()
 
 def selftest():
     assert broad("СЁМ-ГА")==broad("семга")
@@ -182,4 +183,5 @@ if __name__=="__main__":
     for k in ("base","parent","raw","approved","manifest","out"):
         p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--parent-kind",choices=tuple(PARENT_LOCKS),default="d176")
+    p.add_argument("--keep-database",action="store_true")
     run(p.parse_args())
