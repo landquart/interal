@@ -1,4 +1,5 @@
 import { CATEGORY_ORDER } from './config-frequency-sources.js';
+import { compileIndexFrequencyProfile, validIndexFrequency, INDEX_FREQUENCY_PROFILE_VERSION } from './index-frequency-profile.js';
 import { ipmToScore, meanNonZero } from './frequency-loader.js';
 import { AFFIX_SEARCH_CONFIG_VERSION, buildSearchForm, findRootMatch, specialRootVariants } from './root-matcher.js';
 import { SEARCH_NORMALIZER_VERSION } from './search-normalizer.js';
@@ -126,16 +127,23 @@ function categoryBreakdownFromSources(sources) {
   return output;
 }
 
-function decodeCompactEntry(record, sourceDictionary, language, index, context) {
-  if (!Array.isArray(record) || record.length !== 6) throw context.makeError(context.codes.SHARD_INVALID, `Compact entry ${index} has an invalid shape.`, { language });
-  const [word, normalizedValue, searchFormValue, rank, frequencyScore, sourcePairs] = record;
+function decodeCompactEntry(record, sourceDictionary, language, index, context, profileFor) {
+  if (!Array.isArray(record) || ![6,7].includes(record.length)) throw context.makeError(context.codes.SHARD_INVALID, `Compact entry ${index} has an invalid shape.`, { language });
+  const [word, normalizedValue, searchFormValue, rank, frequencyScore, sourcePairs, storedInterval] = record;
+  const interval=record.length===7 && Array.isArray(storedInterval)&&storedInterval.length===2?{min:storedInterval[0],max:storedInterval[1]}:record.length===7?null:undefined;
   const normalized = normalizedValue == null ? String(word || '').trim().toLowerCase().normalize('NFC') : normalizedValue;
   const searchForm = searchFormValue == null ? buildSearchForm(normalized) : searchFormValue;
-  if (typeof word !== 'string' || !word || typeof normalized !== 'string' || !normalized || typeof searchForm !== 'string' || !searchForm || !(rank === null || (Number.isInteger(rank) && rank > 0)) || typeof frequencyScore !== 'number' || !Number.isFinite(frequencyScore) || frequencyScore < 0 || frequencyScore > 100 || !Array.isArray(sourcePairs) || !sourcePairs.length) throw context.makeError(context.codes.SHARD_INVALID, `Compact entry ${index} is invalid.`, { language });
+  if (typeof word !== 'string' || !word || typeof normalized !== 'string' || !normalized || typeof searchForm !== 'string' || !searchForm || !(rank === null || (Number.isInteger(rank) && rank > 0)) || !validIndexFrequency(frequencyScore,interval) || !Array.isArray(sourcePairs) || !sourcePairs.length) throw context.makeError(context.codes.SHARD_INVALID, `Compact entry ${index} is invalid.`, { language });
   const sources = sourcePairs.map(pair => {
     if (!Array.isArray(pair) || pair.length !== 2 || !Number.isInteger(pair[0]) || pair[0] < 0 || pair[0] >= sourceDictionary.length || typeof pair[1] !== 'number' || !Number.isFinite(pair[1]) || pair[1] < 0) throw context.makeError(context.codes.SHARD_INVALID, `Compact entry ${index} source is invalid.`, { language });
     return { ...sourceDictionary[pair[0]], ipm: pair[1] };
   });
+  if(record.length===7){
+    if(!profileFor) throw context.makeError(context.codes.SHARD_INVALID,'Missing frequency roster metadata.',{language});
+    const p=profileFor(Object.fromEntries(sources.map(s=>[s.id,s.ipm])));
+    if(p.frequency_score!==frequencyScore || Math.abs(p.frequency_interval.min-interval.min)>1e-8 || Math.abs(p.frequency_interval.max-interval.max)>1e-8) throw context.makeError(context.codes.SHARD_INVALID,'Frequency roster replay mismatch.',{language});
+    return {word,normalized,search_form:searchForm,rank,...p,sources};
+  }
   return { word, normalized, search_form: searchForm, rank, frequency_score: frequencyScore, category_breakdown: categoryBreakdownFromSources(sources), sources };
 }
 
@@ -155,6 +163,7 @@ function blockForId(info, id) {
 export async function loadStaticCandidateEntries({ manifest, language, root, signal, loadResource, context, diagnostics }) {
   const info = manifest.languages[language];
   if (!info) throw context.makeError(context.codes.LANGUAGE_NOT_INDEXED, 'Language is not indexed.', { language });
+  const profileFor=info.frequency_profile_version===INDEX_FREQUENCY_PROFILE_VERSION?compileIndexFrequencyProfile(language,info.fully_read_source_files):null;
   const shouldRetryFetch = error => error?.code === context.codes.SHARD_FETCH_FAILED;
 
   async function loadPosting(lookup) {
@@ -199,7 +208,7 @@ export async function loadStaticCandidateEntries({ manifest, language, root, sig
         if (!context.isPlainObject(value) || value.first_id !== block.first_id || !Array.isArray(value.entries) || value.entries.length !== block.entries) throw context.makeError(context.codes.SHARD_INVALID, 'Static entry block is invalid.', { language, shard: block.file });
         return value;
       } }), { signal, shouldRetry: shouldRetryFetch });
-      for (const id of blockIds) output.push({ id, entry: decodeCompactEntry(payload.entries[id - block.first_id], sourceDictionary, language, id, context) });
+      for (const id of blockIds) output.push({ id, entry: decodeCompactEntry(payload.entries[id - block.first_id], sourceDictionary, language, id, context, profileFor) });
     });
     output.sort((a, b) => a.id - b.id);
     return output.map(item => item.entry);
