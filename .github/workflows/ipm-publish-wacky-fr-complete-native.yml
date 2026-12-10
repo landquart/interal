@@ -1,0 +1,54 @@
+name: Publish fully reproduced French native numerators
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-publish-wacky-fr-complete-native.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/associative-index-retrieval-optimization-20261202
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-source-repair-results
+      - name: Recover verified complete French numerator replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16420368325/zip" > fr.zip
+          echo '3c5e0a14c14869424fb1152d549ffab9059fe01aa8148f64b2f90647fe3fc405  fr.zip' | sha256sum -c
+          unzip -oq fr.zip -d fr
+          (cd fr; sha256sum -c SHA256SUMS)
+          python - <<'PY'
+          import json
+          r=json.load(open('fr/receipt.json'))
+          assert r['old_approved_rows']==119708 and r['old_denominator']==1290197149
+          assert r['old_numerator_parity'] and r['unmatched_rows']==0 and r['all_old_rows_preserved']
+          assert r['raw_export_denominator']==1613814648
+          assert r['raw_export_normalized_sha256']=='ef575050759c598aec8570b40db3cc0b939e607d58e18e490188c990d1df7106'
+          assert not r['historical_eligibility_reproduced'] and not r['production_changed']
+          PY
+      - name: Publish new version without overwriting residual history
+        run: |
+          set -euo pipefail
+          DIR=associativvordes/audit/experimental-index/ipm-source-repair-results/wacky-denominators-20261210/fr-complete-native
+          mkdir -p "$DIR"
+          cp "$RUNNER_TEMP/fr/"* "$DIR/"
+          (cd "$DIR"; sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$DIR"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Resolve all French WaCky historical numerator discrepancies'
+          git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202 || {
+            git fetch origin audit/associative-index-retrieval-optimization-20261202
+            git rebase FETCH_HEAD
+            git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
+          }
+          echo "PUBLISHED_SHA $(git rev-parse HEAD)"
