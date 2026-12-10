@@ -1,0 +1,44 @@
+name: V181 D327 National donor evidence audit
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d327-national-donor-evidence.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d327-national-donor-evidence/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover immutable D326 checkpoint
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16419864842/zip" -o parent.zip
+          echo 'ec8c946ed70d5b8eb5e11ea04787960f3e41a3cd3069638e8e76caa37b78caa9  parent.zip' | sha256sum -c
+          unzip -oq parent.zip -d parent
+          (cd parent; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D326.sqlite.zst -o D326.sqlite
+      - name: Replay exact national evidence scope locks
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d327-national-donor-evidence"
+          cd "$RUNNER_TEMP"
+          python "$P/verify.py" D326.sqlite > verified.json
+          cmp verified.json "$P/expected.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d327-national-donor-evidence-verified
+          path: ${{ runner.temp }}/verified.json
+          if-no-files-found: error
