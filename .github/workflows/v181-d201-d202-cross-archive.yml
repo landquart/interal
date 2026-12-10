@@ -1,0 +1,86 @@
+name: V181 D201–D202 archive comparisons and exact Greek reading
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d201-d202-cross-archive.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d201-cross-archive/**'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d202-exact-mesostate/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch and verify exact parent and native corpora
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16374004162/zip" -o parent.zip &
+          A=$!
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16010188686/zip" -o web.zip &
+          B=$!
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/en/en_full.txt' -o en2018.txt &
+          C=$!
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2016/en/en_full.txt' -o en2016.txt &
+          E=$!
+          curl -fLsS --retry 3 'https://files.pythonhosted.org/packages/9f/9e/dae3acaacc7cbe8140acb181e09b9920f8b3ee81d2f1cd838d160c78f0c2/spacy_lookups_data-1.0.5-py2.py3-none-any.whl' -o lookup.whl &
+          D=$!
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/de/de_full.txt' -o de2018.txt &
+          F=$!
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16010219617/zip" -o deweb.zip &
+          G=$!
+          wait "$A"; wait "$B"; wait "$C"; wait "$D"; wait "$E"; wait "$F"; wait "$G"
+          echo 'aaff34a352d8be854defb85786762ecff1937ff62460bdaa428d64446d554525  parent.zip' | sha256sum -c
+          echo '466f21f087e4144bc93800679437ec5a17be7d0888734b1ba880b3ecb0978bc6  lookup.whl' | sha256sum -c
+          unzip -oq parent.zip
+          sha256sum -c SHA256SUMS
+          zstd -dq D199.sqlite.zst
+          unzip -p web.zip uk.7z > uk.7z
+          unzip -p deweb.zip de.7z > de.7z
+      - name: Replay native source bounds and both exact index projections
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d201-cross-archive"
+          cd "$RUNNER_TEMP"
+          Q="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d202-exact-mesostate"
+          W="$GITHUB_WORKSPACE/associativvordes/retrieval-optimization/models-6.4.3/d141-exact-residual-gate-overlay-20261209/residual-worklist.jsonl"
+          LIST="$GITHUB_WORKSPACE/associativvordes/frequency lists"
+          python "$P/native_en.py" uk.7z en2016.txt en2018.txt lookup.whl "$LIST" en.json &
+          E=$!
+          python "$P/native_de.py" de.7z de2018.txt lookup.whl "$LIST" de.json &
+          D=$!
+          wait "$E"; wait "$D"
+          python "$P/verify_cross.py" D199.sqlite en.json de.json proof.json
+          cmp proof.json "$P/proof.json"
+          python "$P/test_guards.py" D199.sqlite proof.json
+          python "$P/apply.py" D199.sqlite parent.json proof.json D201.sqlite d201.json
+          python "$Q/test_guards.py" D201.sqlite "$Q/evidence.json" "$W"
+          python "$Q/apply.py" D201.sqlite d201.json "$Q/evidence.json" "$W" D202.sqlite d202.json
+          python - "$P" "$Q" <<'PY'
+          import json,sys
+          from pathlib import Path
+          for rev,root in zip((201,202),sys.argv[1:],strict=True):
+              x,y=[json.loads(Path(p).read_text()) for p in (Path(root)/"integration-receipt.json", f"d{rev}.json")]
+              for q in (x,y):q.pop("physical_sha256")
+              assert x==y,rev
+          PY
+          mkdir artifact
+          zstd -q -3 -T0 D202.sqlite -o artifact/D202.sqlite.zst
+          cp d202.json artifact/parent.json
+          cp d201.json artifact/rank-receipt.json
+          (cd artifact; sha256sum D202.sqlite.zst parent.json rank-receipt.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d202-national-verified-checkpoint
+          path: ${{ runner.temp }}/artifact/
