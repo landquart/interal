@@ -1,0 +1,68 @@
+name: V181 bulk native IPM residual recovery
+on:
+  push:
+    paths:
+      - 'associativvordes/audit/experimental-index/ipm-recovery-d182/**'
+      - '.github/workflows/v181-ipm-native-bulk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-recovery-d182
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+            associativvordes/frequency lists
+            associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch and verify pinned source and parent artifacts
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          A="$RUNNER_TEMP/artifacts"; mkdir -p "$A" "$RUNNER_TEMP/checkpoint" "$RUNNER_TEMP/leipzig" "$RUNNER_TEMP/morph"
+          fetch() { curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" -o "$2"; }
+          fetch 16370720513 "$RUNNER_TEMP/parent.zip"
+          fetch 16370585875 "$RUNNER_TEMP/leipzig.zip"
+          unzip -q "$RUNNER_TEMP/parent.zip" -d "$RUNNER_TEMP/checkpoint"
+          (cd "$RUNNER_TEMP/checkpoint"; sha256sum -c SHA256SUMS)
+          zstd -d "$RUNNER_TEMP/checkpoint/D182.sqlite.zst" -o "$RUNNER_TEMP/D182.sqlite"
+          unzip -q "$RUNNER_TEMP/leipzig.zip" -d "$RUNNER_TEMP/leipzig"
+          for id in 16211554042 16212591108 16211773835 16213616679 16214432421 16214387374; do
+            fetch "$id" "$A/github-actions-artifact-$id.zip"
+          done
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/ssharoff/robust/0c167487798b804c9128f4bf35558ea8fc1772df/bnc-doc.num.xz' -o "$RUNNER_TEMP/bnc-doc.num.xz"
+          python - "$RUNNER_TEMP/morph" <<'PY'
+          import json,subprocess,sys
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          lock=json.load(open("associativvordes/audit/experimental-index/ipm-recovery-d182/morph-lock.json"))
+          for l,(lang,commit,blob) in sorted(lock.items()):
+              subprocess.run(["curl","-fLsS","--retry","3",f"https://raw.githubusercontent.com/unimorph/{lang}/{commit}/{lang}","-o",str(p/lang)],check=True)
+          PY
+      - name: Apply source-native residual intervals and verify index invariants
+        shell: bash
+        run: |
+          set -euo pipefail
+          C=associativvordes/audit/experimental-index/ipm-recovery-d182
+          M=associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
+          python "$C/replay.py" --base "$RUNNER_TEMP/D182.sqlite" --parent "$RUNNER_TEMP/checkpoint/parent.json" --manifest "$M/source-manifest.json" --approved "associativvordes/frequency lists" --artifacts "$RUNNER_TEMP/artifacts" --leipzig "$RUNNER_TEMP/leipzig/deu_mixed-typical_2011_1M.tar.gz" --bnc "$RUNNER_TEMP/bnc-doc.num.xz" --morph "$RUNNER_TEMP/morph" --morph-lock "$C/morph-lock.json" --out "$RUNNER_TEMP/result"
+          zstd -3 -T0 "$RUNNER_TEMP/result/corrected.sqlite" -o "$RUNNER_TEMP/result/corrected.sqlite.zst"
+          rm "$RUNNER_TEMP/result/corrected.sqlite"
+          (cd "$RUNNER_TEMP/result"; sha256sum * > SHA256SUMS)
+      - name: Upload verified source delta and corrected checkpoint
+        uses: actions/upload-artifact@v4
+        with:
+          name: v181-d182-bulk-native-ipm
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
