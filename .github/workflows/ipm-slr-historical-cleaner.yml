@@ -2,7 +2,7 @@ name: Verify historical SLR cleaner against full archived count vector
 on:
   push:
     branches: [audit/associative-index-retrieval-optimization-20261202]
-    paths: ['.github/workflows/ipm-slr-historical-cleaner.yml']
+    paths: ['.github/workflows/ipm-slr-historical-cleaner.yml','associativvordes/audit/experimental-index/ipm-aggregate-source-repair-20261210/reconcile_slr_cleaner.py']
   workflow_dispatch:
 permissions:
   contents: read
