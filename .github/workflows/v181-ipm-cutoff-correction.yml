@@ -18,6 +18,7 @@ jobs:
           sparse-checkout: |
             associativvordes/audit/stage643-v181
             associativvordes/audit/experimental-index/ipm-recovery-d182
+            associativvordes/audit/experimental-index/ipm-recovery-d182-wikiforms
             associativvordes/frequency lists/es
             associativvordes/frequency lists/de
             associativvordes/frequency lists/fr
@@ -313,16 +314,39 @@ jobs:
           for x in (a,b):x.pop("physical_sha256")
           assert a==b
           PYVERIFY
-          mkdir -p "$RUNNER_TEMP/d188-checkpoint"
-          zstd -3 -T0 "$RUNNER_TEMP/sequ-verified.sqlite" -o "$RUNNER_TEMP/d188-checkpoint/D188.sqlite.zst"
-          cp "$RUNNER_TEMP/sequ-verified.json" "$RUNNER_TEMP/d188-checkpoint/parent.json"
-          (cd "$RUNNER_TEMP/d188-checkpoint"; sha256sum D188.sqlite.zst parent.json > SHA256SUMS)
-          rm "$RUNNER_TEMP/d187-merged/corrected.sqlite" "$RUNNER_TEMP/sequ-verified.sqlite"
-      - name: Upload reusable verified D188 national checkpoint
+          rm "$RUNNER_TEMP/d187-merged/corrected.sqlite"
+      - name: Reconcile verified national inflection-derived source intervals
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          C=associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+          N="$C/d189-national-wikiform-replay-merge"
+          M=associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
+          mkdir -p "$RUNNER_TEMP/parallel-wikiform"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16369663920/zip" -o "$RUNNER_TEMP/parallel-wikiform/input.zip"
+          echo "6399ec91768192801f58559ecd0157328af880b3c98380ff0b535a7f7d70c869  $RUNNER_TEMP/parallel-wikiform/input.zip" | sha256sum -c
+          for n in bounds.jsonl.gz integration-receipt.json; do unzip -p "$RUNNER_TEMP/parallel-wikiform/input.zip" "$n" > "$RUNNER_TEMP/parallel-wikiform/$n"; done
+          rm "$RUNNER_TEMP/parallel-wikiform/input.zip"
+          python "$N/reconcile.py" --base "$RUNNER_TEMP/sequ-verified.sqlite" --parent "$RUNNER_TEMP/sequ-verified.json" --patch "$RUNNER_TEMP/parallel-wikiform/bounds.jsonl.gz" --receipt "$RUNNER_TEMP/parallel-wikiform/integration-receipt.json" --manifest "$M/source-manifest.json" --out "$RUNNER_TEMP/d189-merged" --keep-database
+          cmp "$N/bounds.jsonl.gz" "$RUNNER_TEMP/d189-merged/bounds.jsonl.gz"
+          cmp "$N/national-summary.json" "$RUNNER_TEMP/d189-merged/national-summary.json"
+          python - "$N/integration-receipt.json" "$RUNNER_TEMP/d189-merged/integration-receipt.json" <<'PYVERIFY'
+          import json,sys
+          a,b=[json.load(open(p)) for p in sys.argv[1:]]
+          for x in (a,b):
+              for k in ("base_sha256","output_sha256"):x.pop(k)
+          assert a==b
+          PYVERIFY
+          zstd -3 -T0 "$RUNNER_TEMP/d189-merged/corrected.sqlite" -o "$RUNNER_TEMP/d189-merged/D189.sqlite.zst"
+          rm "$RUNNER_TEMP/sequ-verified.sqlite" "$RUNNER_TEMP/d189-merged/corrected.sqlite"
+          (cd "$RUNNER_TEMP/d189-merged"; sha256sum * > SHA256SUMS)
+      - name: Upload reusable verified D189 national checkpoint
         uses: actions/upload-artifact@v4
         with:
-          name: v181-d188-national-verified-checkpoint
-          path: ${{ runner.temp }}/d188-checkpoint/
+          name: v181-d189-national-verified-checkpoint
+          path: ${{ runner.temp }}/d189-merged/
           if-no-files-found: error
           compression-level: 0
       - name: Save Russian WaCky replay evidence
