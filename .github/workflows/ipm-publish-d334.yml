@@ -1,0 +1,76 @@
+name: Publish D334 complete subtitle allocation experiment
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-publish-d334.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/associative-index-retrieval-optimization-20261202
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-source-repair-results
+      - name: Recover immutable verified migration and original allocation groups
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          fetch() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > "$3.zip"
+            echo "$2  $3.zip" | sha256sum -c
+            unzip -oq "$3.zip" -d "$3"
+            (cd "$3"; sha256sum -c SHA256SUMS)
+          }
+          fetch 16430215407 cafa0ccb6834fdb625532bd2547b53f30bb601291062f84ab7af8a2732c05520 d334
+          fetch 16419862207 34d4d4a77f0b24899472491397f9803c28048818e9c4304bafd3e70820d20e65 overlay
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          r=json.load(open('d334/parent.json'))
+          assert r['logical_sha256']=='c18e3e464046a6d505cfc24c23377fa46d99a93176913b26b51748cc0bf7b2b0'
+          assert r['all_nine_subtitle_source_slots_migrated']==22612 and r['source_versions']==9
+          assert r['allocation_groups']==1063416 and r['eligible_token_mass']==3029689543 and r['unassigned_token_mass']==67373971
+          assert r['experimental_unknown_upper']==1296 and r['accepted_source_checkpoint_preserved']=='D331-D333'
+          assert r['experimental_only'] and r['conditional_source_projection_complete']
+          assert not r['actual_lexical_IPM_recovery_complete'] and not r['production_changed']
+          versions=json.load(open('d334/source-versions.json'))
+          for s,v in versions.items():
+              p=Path('overlay')/v['source_group_path']
+              with p.open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==v['corrected_source_sha256']
+          PY
+      - name: Persist source groups, provenance and experiment results without modifying production
+        run: |
+          set -euo pipefail
+          DIR=associativvordes/audit/experimental-index/ipm-source-repair-results/d334-subtitle-allocation-20261210
+          mkdir -p "$DIR"
+          cp "$RUNNER_TEMP/d334/"{parent.json,source-audit.json,bounds.jsonl.gz,source-staging-receipt.json,source-observations.jsonl.gz,source-manifest-d334.json,source-versions.json,rank-recheck.json} "$DIR/"
+          cp "$RUNNER_TEMP/d334/SHA256SUMS" "$DIR/full-artifact-SHA256SUMS"
+          python - "$DIR" "$RUNNER_TEMP/overlay" <<'PY'
+          import json,shutil,sys,hashlib
+          from pathlib import Path
+          dst,src=map(Path,sys.argv[1:])
+          for s,v in json.loads((dst/'source-versions.json').read_text()).items():
+              f=Path(v['source_group_path'])
+              (dst/f.parent).mkdir(parents=True,exist_ok=True)
+              for n in (f.name,'receipt.json','refined-conditional-lemma-intervals.jsonl.gz'):
+                  shutil.copyfile(src/f.parent/n,dst/f.parent/n)
+              with (dst/f).open('rb') as h:assert hashlib.file_digest(h,'sha256').hexdigest()==v['corrected_source_sha256']
+          PY
+          (cd "$DIR"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > /tmp/d334-publish-sha; mv /tmp/d334-publish-sha SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$DIR"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Persist D334 source allocation groups and full separate experimental index delta'
+          git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202 || {
+            git fetch origin audit/associative-index-retrieval-optimization-20261202
+            git rebase FETCH_HEAD
+            git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
+          }
+          echo "PUBLISHED_SHA $(git rev-parse HEAD)"
