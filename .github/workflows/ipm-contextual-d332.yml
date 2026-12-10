@@ -1,0 +1,55 @@
+name: D332 contextual Leipzig source migration (experimental)
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/ipm-contextual-d332.yml'
+      - 'associativvordes/audit/experimental-index/ipm-contextual-leipzig-d332-20261210/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+            associativvordes/audit/experimental-index/ipm-recovery-d182-wikiforms
+            associativvordes/audit/experimental-index/ipm-contextual-leipzig-d332-20261210
+            associativvordes/audit/experimental-index/ipm-source-repair-results/d327-migrated-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable D331 and complete contextual source inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          fetch() { gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > "$2.zip"; }
+          fetch 16426948041 d331 & A=$!
+          fetch 16397320844 leipzig & B=$!
+          wait "$A"; wait "$B"
+          printf '%s\n' 'ab288232f3b716ca2376913ac6ce6bbe56f3da62668d7b03ca38d9360ae497e7  d331.zip' '61e19adcc531cfe47a5c8fcdd508b546897f6e1f56ca88ec9a93daed0a0eb3db  leipzig.zip' | sha256sum -c
+          for p in d331 leipzig; do unzip -oq "$p.zip" -d "$p"; (cd "$p"; sha256sum -c SHA256SUMS); done
+          zstd -dq d331/D331.sqlite.zst -o D331.sqlite
+      - name: Rebuild complete experimental source version and recompute all dependent frequencies
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index"
+          cd "$RUNNER_TEMP"
+          python -m py_compile "$P/ipm-contextual-leipzig-d332-20261210/migrate.py"
+          python "$P/ipm-contextual-leipzig-d332-20261210/migrate.py" --base D331.sqlite --parent d331/parent.json --manifest "$P/ipm-source-repair-results/d327-migrated-20261210/source-manifest-d327.json" --leipzig leipzig --out result
+          zstd -q -3 -T0 result/D332.sqlite -o result/D332.sqlite.zst
+          rm result/D332.sqlite
+          (cd result; sha256sum * > /tmp/d332-checksums; mv /tmp/d332-checksums SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d332-contextual-leipzig-experimental
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
