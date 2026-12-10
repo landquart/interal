@@ -223,7 +223,9 @@ assert.equal(deEntries.find(entry => entry.normalized === 'größe').search_form
 assert.equal(deEntries.find(entry => entry.normalized === 'küche').search_form, 'kuche', 'ü is stripped in search_form');
 const deDoppel = deEntries.find(entry => entry.normalized === 'doppel');
 assert.equal(deDoppel.sources.length, 3, 'German duplicate sources are merged without loss');
-assert.equal(deEntries.find(entry => entry.normalized === 'nullwert').category_breakdown.normative.category_ipm, 0, 'zero IPM is not a positive observation');
+const nullwert=deEntries.find(entry => entry.normalized === 'nullwert').category_breakdown.normative;
+assert.deepEqual(nullwert.ipm_values,[0,null],'explicit zero remains zero; absent second source remains unknown');
+assert.equal(nullwert.category_ipm,null);
 assert.equal(deEntries.find(entry => entry.normalized === 'doppel').rank, 105, 'uses minimum rank across multiple ranked sources');
 assert.equal(deEntries.some(entry => entry.normalized === 'rangnur'), false, 'rank-only German record is rejected');
 
