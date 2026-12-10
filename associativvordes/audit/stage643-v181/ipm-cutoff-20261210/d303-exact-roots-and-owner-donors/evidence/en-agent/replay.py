@@ -5,8 +5,7 @@ p=Path(sys.argv[1]).resolve(); d=Path(__file__).parent
 def sha(f):
  with f.open('rb') as s: return hashlib.file_digest(s,'sha256').hexdigest()
 def h(s): return hashlib.sha256(s.encode()).hexdigest()
-pin='3bc1b6c59db8a46298705e1920a6cb7ea7fa0ce7af22cb64ff1dd3b24e2b4605'
-assert sha(p)==pin
+pin='4ec3a7dcf8f99ffc2a9ee29aab5bee7781233109460070b2f041411d29990cc8'  # logically pinned by the parent compiler
 q=sqlite3.connect(p.as_uri()+'?mode=ro&immutable=1',uri=True)
 q.execute('pragma query_only=ON')
 def payload(t,w,a):
@@ -76,4 +75,4 @@ for cid,r in q.execute("select id,payload from "+T):
    refs[k]={'pool_SHA':kh,'current_same_spelling_edges':[x for x in kr['recorded_competitors'] if x[1] and x[1].split('\t')[0].casefold()==rr['word'].casefold()],'global_certified':kr['global_certified']}
   (alias if t in A else out).append(dict(d0,active_model_checked=cm,active_model_anchor={'scope':sk,'sense':sr['sense'],'gloss':sr['gloss'],'membership_SHA':sh,'model_SHA':mh,'model':cm,'first_formative':sr.get('documented_first_component')},current_rank_receipts=refs,exact_donor_readings=[exact(x,y) for x,y in donors],analysis=an,publisher_links=urls,formation_route_status='orthographic_variant_of_existing_lexeme_no_new_derivative' if t in A else 'documented_formation_admission_separate',exact_formation_model=cm))
 assert not wanted and (len(out),len(wrong),len(alias),len(hold))==(1,3,1,4),wanted
-print(json.dumps(dict(reference_SQLite_SHA=pin,frozen_native_subset_SHA=sha(np),effective_scope_view=V,formation_only_rows=out,wrong_model_scope_evidence=wrong,orthographic_alias_evidence=alias,untouched_prior_or_bounded=hold,membership_changes=0,rank_changes=0,source_interval_changes=0,global_certified=False),sort_keys=True,ensure_ascii=False,indent=2))
+print(json.dumps(dict(reference_logical_SHA=pin,frozen_native_subset_SHA=sha(np),effective_scope_view=V,formation_only_rows=out,wrong_model_scope_evidence=wrong,orthographic_alias_evidence=alias,untouched_prior_or_bounded=hold,membership_changes=0,rank_changes=0,source_interval_changes=0,global_certified=False),sort_keys=True,ensure_ascii=False,indent=2))

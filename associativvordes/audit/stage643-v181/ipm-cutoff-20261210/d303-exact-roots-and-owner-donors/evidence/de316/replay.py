@@ -4,8 +4,7 @@ src,native=map(Path,sys.argv[1:])
 def sha(p):
  with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def H(p):return hashlib.sha256(p.encode()).hexdigest()
-D='3bc1b6c59db8a46298705e1920a6cb7ea7fa0ce7af22cb64ff1dd3b24e2b4605'
-assert sha(src)==D
+D='4ec3a7dcf8f99ffc2a9ee29aab5bee7781233109460070b2f041411d29990cc8'  # logically pinned by the parent compiler
 c=sqlite3.connect(src.resolve().as_uri()+'?mode=ro&immutable=1',uri=True);c.execute('pragma query_only=ON')
 def p(t,w,args):
  x,=c.execute('select payload from '+t+' where '+w,args).fetchone()
@@ -69,4 +68,4 @@ for w,pos,line,j,mid,aid,ready,why,links in refs:
 
  rr=dict(reference=ref,census=ci,census_SHA=zh,source_readings=[s['source']],source_glosses=[s['glosses']],source_compounding=a['etymology'],new_full_formation_slots=[j] if ready else [],unmodified_slots=sorted(set(range(len(z['slots'])))-({j} if ready else set())),decision=why,proposed_model=m if ready else None,model_SHA=mh if ready else None,anchor_contrast_model=m if w=='Teleobjektiv' else None,existing_model_anchor={'scope':ak,'sense':a0['sense'],'name':a0['word'],'gloss':a0['gloss'],'first':a0['documented_first_component'],'SHA':ah},source_links=links,prior_roles=z['all_prior_source_roles'],prior_payloads=prior,prior_overlay_match_count=0,donor_owner_event=owner,rank_records_preserved=ranks,whole_frozen_article_formative_supported=ready and len(z['slots'])==1,whole_typed_head_all_editions=False,canonically_admitted=False)
  (out if ready else held)[w]=rr
-print(json.dumps(dict(schema='interal-d302-de-attractivus-prae-reporter-and-eruptive-conflict/1',db_SHA=D,native_receipt_SHA=sha(native),native_archive_SHA=S,documentary_routes_total=len(out),cases=out,comparison_drafts=held,shared_db_writes=0,admission_changes=0,frequency_changes=0),ensure_ascii=False,sort_keys=True,indent=2))
+print(json.dumps(dict(schema='interal-d302-de-attractivus-prae-reporter-and-eruptive-conflict/1',parent_logical_SHA=D,native_receipt_SHA=sha(native),native_archive_SHA=S,documentary_routes_total=len(out),cases=out,comparison_drafts=held,shared_db_writes=0,admission_changes=0,frequency_changes=0),ensure_ascii=False,sort_keys=True,indent=2))

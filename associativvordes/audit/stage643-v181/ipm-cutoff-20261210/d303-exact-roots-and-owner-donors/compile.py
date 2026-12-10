@@ -3,6 +3,11 @@ import hashlib,json,sqlite3,sys,subprocess
 from pathlib import Path
 src=Path(sys.argv[1]);e=Path(__file__).parent/'evidence'
 c=sqlite3.connect(src.resolve().as_uri()+'?mode=ro&immutable=1',uri=True);c.execute('pragma query_only=ON')
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from apply_bounds import logical_hash
+# Artifacts generated on distinct SQLite builds need not have identical page layouts.
+# Verify the full logical parent, not a local-only file fingerprint.
+assert logical_hash(c, {'stage643_v302_national_formation_scope_overlay'})=='4ec3a7dcf8f99ffc2a9ee29aab5bee7781233109460070b2f041411d29990cc8'
 def p(t,w,args):
  x,=c.execute('SELECT payload FROM '+t+' WHERE '+w,args).fetchone()
  return json.loads(x),hashlib.sha256(x.encode()).hexdigest()
