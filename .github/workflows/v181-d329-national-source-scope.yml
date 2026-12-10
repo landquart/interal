@@ -1,0 +1,44 @@
+name: V181 D329 National source scope audit
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d329-national-source-scope.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d329-national-source-scope/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover immutable D328 checkpoint
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16426135412/zip" -o parent.zip
+          echo '6dd23d421da8da4160c698e09d8d80a82eec89986ce700229562b5128990db87  parent.zip' | sha256sum -c
+          unzip -oq parent.zip -d parent
+          (cd parent; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D328.sqlite.zst -o D328.sqlite
+      - name: Replay exact national evidence scope locks
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d329-national-source-scope"
+          cd "$RUNNER_TEMP"
+          python "$P/verify.py" D328.sqlite > verified.json
+          cmp verified.json "$P/expected.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d329-national-source-scope-verified
+          path: ${{ runner.temp }}/verified.json
+          if-no-files-found: error

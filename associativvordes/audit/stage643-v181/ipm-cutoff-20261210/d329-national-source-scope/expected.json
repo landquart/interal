@@ -1,0 +1,371 @@
+{
+  "complete": false,
+  "evidence": [
+    {
+      "census_id": "0e638c6ae25f8e39d19fc57643d198e6da73001e98addcde2859b0e738a802aa",
+      "census_sha256": "10254240275329dfce53614a7653f75b432b1494d88f6fd68647a1962b40ef8b",
+      "current_status": "undecided",
+      "exact_source": [
+        "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        41754,
+        0,
+        "ceed93f314e6f9a399140b2e039b2f594d8d55ff1f03b2a876d86cd02b073e2a",
+        "en-instructive-en-noun-KrfZm1bA"
+      ],
+      "existing_model_ids": [
+        "stage643:model:struct:en:latin-pivot:constructio",
+        "stage643:model:struct:en:latin-pivot:constructivus",
+        "stage643:model:struct:en:latin-pivot:destructio",
+        "stage643:model:struct:en:latin-pivot:instructio",
+        "stage643:model:struct:en:latin-pivot:obstructio",
+        "stage643:model:struct:en:latin-pivot:structura",
+        "stage643:model:struct:en:prefix:again:re",
+        "stage643:model:struct:en:prefix:against:ob",
+        "stage643:model:struct:en:prefix:away:de",
+        "stage643:model:struct:en:prefix:direction:in",
+        "stage643:model:struct:en:prefix:together:con"
+      ],
+      "family": "struct",
+      "gloss": [
+        "A case in the Finnish and Estonian languages. It expresses the means or the instrument used to perform an action."
+      ],
+      "language": "en",
+      "near_model": "stage643:model:struct:en:prefix:direction:in",
+      "neighbor_model_exists": true,
+      "original_slot_sha256": "52b9d6bfc94e24714912b37fe57289ea2543c4ceca608a4806e81ac025724d41",
+      "previous_overlay_sha256": null,
+      "raw_id": 41754,
+      "reason": "Neo-Latin instructivus is an independently documented grammatical term; English standalone noun is not the homographic English adjective. Finnish reference is supported; Estonian usage is restricted and often lexicalized. No active EN instructivus model, no forced instructio or bare-prefix assignment.",
+      "ref": "instructive\tnoun",
+      "slot": 0,
+      "sources": [
+        [
+          "https://doria.fi/bitstream/handle/10024/59000/p172-09_fv02128.pdf?isAllowed=y&sequence=1#page=26",
+          "Vhael 1733 p.14: Instructivus vel Descriptivus"
+        ],
+        [
+          "https://www.gutenberg.org/files/59795/59795-h/59795-h.htm",
+          "Eliot 1890 pp.160–162: noun for Finnish case, instrument or manner"
+        ],
+        [
+          "https://users.utu.fi/jumyli/wp-content/uploads/sites/1378/2022/09/estonian_cases_distributive.pdf",
+          "Ylikoski p.130: restricted Estonian usage"
+        ]
+      ]
+    },
+    {
+      "census_id": "1ce1a8b157176ecb2b81a9230285ed6d88cc310f3f6e62fd99150de341957a24",
+      "census_sha256": "1ea1b5c77be64c6b085a0b7f254ad9cede9d93ecf2d06d41dddf236e021326bf",
+      "current_status": "undecided",
+      "exact_source": [
+        "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        112144,
+        0,
+        "769fbd58873e0fcd2f8af1cf0fbb6e69abc84298b0180ecfe4c9ea6c39e5c336",
+        "en-instructor-en-noun-M-sFpaAw"
+      ],
+      "existing_model_ids": [
+        "stage643:model:struct:en:latin-pivot:constructio",
+        "stage643:model:struct:en:latin-pivot:constructivus",
+        "stage643:model:struct:en:latin-pivot:destructio",
+        "stage643:model:struct:en:latin-pivot:instructio",
+        "stage643:model:struct:en:latin-pivot:obstructio",
+        "stage643:model:struct:en:latin-pivot:structura",
+        "stage643:model:struct:en:prefix:again:re",
+        "stage643:model:struct:en:prefix:against:ob",
+        "stage643:model:struct:en:prefix:away:de",
+        "stage643:model:struct:en:prefix:direction:in",
+        "stage643:model:struct:en:prefix:together:con"
+      ],
+      "family": "struct",
+      "gloss": [
+        "One who instructs; a teacher."
+      ],
+      "language": "en",
+      "near_model": "stage643:model:struct:en:prefix:direction:in",
+      "neighbor_model_exists": true,
+      "original_slot_sha256": "a8a34531b9cda4feca72c0d97988c7ae15a12147abdfdbb568b33daef931f699",
+      "previous_overlay_sha256": null,
+      "raw_id": 112144,
+      "reason": "Independent sources confirm teacher sense and historic Latin instructor as agent noun on instructum. Full French vs Latin transmission and closest exact model remain open. No active EN instructor pivot; do not merge on a shared prefix.",
+      "ref": "instructor\tnoun",
+      "slot": 0,
+      "sources": [
+        [
+          "https://upload.wikimedia.org/wikipedia/commons/1/14/The_Century_dictionary_-_an_encyclopedic_lexicon_of_the_English_language-_prepared_under_the_superintendence_of_William_Dwight_Whitney_%28IA_centurydictipt1100whituoft%29.pdf#page=147",
+          "Century Dictionary printed entry: one who instructs, teacher"
+        ],
+        [
+          "https://www.cnrtl.fr/definition/Instructeurs",
+          "TLFi editorial etymology of French cognate: Latin instructor on instructum; Christian and medieval educational sense"
+        ]
+      ]
+    },
+    {
+      "census_id": "7e1c9390afbf1eb48877c93e8c861a8f7ca5d709844c4ec65aae9784bca93bbf",
+      "census_sha256": "124f1af7442be318a9ca6417ce65637c93d85383d5990265c25e24b72162ee24",
+      "current_status": "undecided",
+      "exact_source": [
+        "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        35035,
+        2,
+        "c18e9c566be7a9fd950cb8c9e0c1b4cdea84731f8f8546bb497998e0b2eac9ee",
+        "en-inoculation-en-noun-egl1uHGf"
+      ],
+      "existing_model_ids": [
+        "stage643:model:ocul:en:latin-pivot:ocularis",
+        "stage643:model:ocul:en:native-compound:motor",
+        "stage643:model:ocul:en:native-suffix:iste:agent",
+        "stage643:model:ocul:en:prefix:direction:in",
+        "stage643:model:ocul:en:prefix:one:mono"
+      ],
+      "family": "ocul",
+      "gloss": [
+        "The insertion of the buds of one plant into another; grafting."
+      ],
+      "language": "en",
+      "near_model": "stage643:model:ocul:en:prefix:direction:in",
+      "neighbor_model_exists": true,
+      "original_slot_sha256": "af67105ab2fd6ce621f2d769cbcdbc4beee5e588257d15f9b2fec3be43a4034b",
+      "previous_overlay_sha256": null,
+      "raw_id": 35035,
+      "reason": "Independent exact horticultural meaning already in Latin inoculatio and early English; a pre-existing nominal carrier must be distinguished from the later confirmed English medical sibling. Active EN OCuL has no inoculatio pivot. No inheritance merely from the sibling and no frequency transfer.",
+      "ref": "inoculation\tnoun",
+      "slot": 2,
+      "sources": [
+        [
+          "https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Pliny_the_Elder/17%2A.html#117",
+          "Pliny NH 17.117–118 exact Latin horticultural noun"
+        ],
+        [
+          "https://www.gutenberg.org/files/29058/29058-h/29058-h.htm",
+          "Lawson 1626: Inoculation in the Barke in orchard propagation"
+        ],
+        [
+          "https://upload.wikimedia.org/wikipedia/commons/2/27/Books_from_the_Library_of_Congress_%28IA_newamericangarde00fess_0%29.pdf#page=171",
+          "Fessenden 1822: expressly equates horticultural inoculation with budding"
+        ]
+      ]
+    },
+    {
+      "census_id": "7e1c9390afbf1eb48877c93e8c861a8f7ca5d709844c4ec65aae9784bca93bbf",
+      "census_sha256": "124f1af7442be318a9ca6417ce65637c93d85383d5990265c25e24b72162ee24",
+      "current_status": "undecided",
+      "exact_source": [
+        "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        35035,
+        5,
+        "c18e9c566be7a9fd950cb8c9e0c1b4cdea84731f8f8546bb497998e0b2eac9ee",
+        "en-inoculation-en-noun-HFT1evLl"
+      ],
+      "existing_model_ids": [
+        "stage643:model:ocul:en:latin-pivot:ocularis",
+        "stage643:model:ocul:en:native-compound:motor",
+        "stage643:model:ocul:en:native-suffix:iste:agent",
+        "stage643:model:ocul:en:prefix:direction:in",
+        "stage643:model:ocul:en:prefix:one:mono"
+      ],
+      "family": "ocul",
+      "gloss": [
+        "Any technique to reduce harm by exposing oneself to a milder form of that harm."
+      ],
+      "language": "en",
+      "near_model": "stage643:model:ocul:en:prefix:direction:in",
+      "neighbor_model_exists": true,
+      "original_slot_sha256": "6ca1237cba2b4ea9bd3728d24e7c389f220ca3993701ebb42f197a9e8ec8805a",
+      "previous_overlay_sha256": null,
+      "raw_id": 35035,
+      "reason": "Original persuasion research supports a narrower figurative use for preparing for hostile arguments; it does not establish a lexical restriction-free claim of any technique against any harm. No slot closure.",
+      "ref": "inoculation\tnoun",
+      "slot": 5,
+      "sources": [
+        [
+          "https://doi.org/10.1037/h0048430",
+          "Papageorgis and McGuire 1961 primary persuasion study"
+        ]
+      ]
+    },
+    {
+      "census_id": "a273b662287acc07636fddda19c6b73da2153ec94407a0df18bcd84d235149de",
+      "census_sha256": "7d066b6068e88080eb2479c1645b531dcce30adee145dd5d9acaead7b4772d38",
+      "current_status": "undecided",
+      "exact_source": [
+        "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+        807989,
+        0,
+        "3866ace5e12dd370e955c978183607195ea1bdd211e2b6521c19da10691a4988",
+        null
+      ],
+      "existing_model_ids": [
+        "stage643:model:ocul:de:latin-pivot:ocularis",
+        "stage643:model:ocul:de:native-suffix:agent:-ist",
+        "stage643:model:ocul:de:prefix:one:mono"
+      ],
+      "family": "ocul",
+      "gloss": [
+        "mit einem Auge erfolgend; ein Auge betreffend"
+      ],
+      "language": "de",
+      "near_model": "stage643:model:ocul:de:prefix:one:mono",
+      "neighbor_model_exists": true,
+      "original_slot_sha256": "305cc8b61e208a62a133b96968c836dddcae8891feb0b4f248a22475a9f5c8fc",
+      "previous_overlay_sha256": null,
+      "raw_id": 807989,
+      "reason": "Early German exact sense of one-eye seeing is independently attested. The existing Monokel anchor does not settle the adjective's earliest donor or whether ocularis was already formed. Slot 1 is not inferred.",
+      "ref": "monokular\tadj",
+      "slot": 0,
+      "sources": [
+        [
+          "https://upload.wikimedia.org/wikipedia/commons/f/f6/Zeitschrift_f%C3%BCr_rationelle_Medicin._Volume_14_%28Third_Series%29%2C_1862._%28IA_s2495id1379957%29.pdf#page=33",
+          "1862 primary article p.25: monokularen Sehen explicitly contrasts binocular vision"
+        ]
+      ]
+    },
+    {
+      "census_id": "b90366cba334e31ff9f6efb643048b76c7973f67c140012002138d6b8964c48e",
+      "census_sha256": "fdd36c744ea82c8406c76d58cbdc571ff7b0c128655ae524e94ab2c72a2fe171",
+      "current_status": "undecided",
+      "exact_source": [
+        "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+        67582,
+        0,
+        "781d9f3db753774736f60eb3788225988f2d2d04d943102ba9da5c76ea297ebd",
+        null
+      ],
+      "existing_model_ids": [
+        "stage643:model:rup:de:latin-pivot:corruptio",
+        "stage643:model:rup:de:latin-pivot:corruptus-lexicalized-adjective",
+        "stage643:model:rup:de:latin-pivot:ruptura",
+        "stage643:model:rup:de:prefix:away:ab",
+        "stage643:model:rup:de:prefix:intensive:con",
+        "stage643:model:rup:de:prefix:out:ex"
+      ],
+      "family": "rup",
+      "gloss": [
+        "durch den Vorgang der Eruption entstanden"
+      ],
+      "language": "de",
+      "near_model": "stage643:model:rup:de:prefix:out:ex",
+      "neighbor_model_exists": true,
+      "original_slot_sha256": "3cfef4b4f4c8358cf091bea0e4c454778fc5a7922a68e87a6a23e0c069c78ab4",
+      "previous_overlay_sha256": null,
+      "raw_id": 67582,
+      "reason": "Early printed geologic gloss and lat. label establish use, not the exact nearest formative or derivation from German Eruption. Slot 1 is not inferred.",
+      "ref": "eruptiv\tadj",
+      "slot": 0,
+      "sources": [
+        [
+          "https://www.gutenberg.org/files/75007/75007-h/75007-h.htm",
+          "1889 Duden: eruptiv (lat.); durch Eruption gebildet"
+        ]
+      ]
+    },
+    {
+      "census_id": "dccd3e59852bf0e30f319ac26b5fd0bf63be1b2e4ec792fac7b0f14aa72ec3cb",
+      "census_sha256": "8434e606f449ccf49774d4989a2c75ae896300a1af15be8d47574476cf46c19e",
+      "current_status": "undecided",
+      "exact_source": [
+        "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+        10807,
+        0,
+        "1e7b75b5d29f35af6754b75e857879463a5ef6beb32d74325847c30c49f7e453",
+        null
+      ],
+      "existing_model_ids": [
+        "stage643:model:pon:de:german-pivot:komponist",
+        "stage643:model:pon:de:latin-pivot:componens",
+        "stage643:model:pon:de:latin-pivot:compositio",
+        "stage643:model:pon:de:latin-pivot:oppositio",
+        "stage643:model:pon:de:latin-pivot:positio",
+        "stage643:model:pon:de:latin-pivot:propositio",
+        "stage643:model:pon:de:prefix:apart:dis",
+        "stage643:model:pon:de:prefix:away:de",
+        "stage643:model:pon:de:prefix:out:ex",
+        "stage643:model:pon:de:prefix:together:con"
+      ],
+      "family": "pon",
+      "gloss": [
+        "unflektierbares Wort, das eine Ergänzung (in einem bestimmten Kasus) fordert"
+      ],
+      "language": "de",
+      "near_model": "stage643:model:pon:de:latin-pivot:praepositio",
+      "neighbor_model_exists": false,
+      "original_slot_sha256": "9daec0763293ce8a87171f3e7f5bf710a6ef4f3e9a6273301a2609176518f372",
+      "previous_overlay_sha256": null,
+      "raw_id": 10807,
+      "reason": "Independent Latin grammatical use predates target; modern German broad scope is exact; nearest prae branch is not an active project model. Do not equate prae with pro or bare positio.",
+      "ref": "Präposition\tnoun",
+      "slot": 0,
+      "sources": [
+        [
+          "https://stgallpriscian.ie/index.php?id=12634&kP=44&kV=3",
+          "Priscian's Latin includes grammatical praepositio and praeponitur"
+        ],
+        [
+          "https://grammis.ids-mannheim.de/terminologie/206",
+          "IDS broad German sense"
+        ],
+        [
+          "https://ids-pub.bsz-bw.de/frontdoor/deliver/index/docId/4674/file/SDS_18_2000_II._bis_II.6.pdf#page=52",
+          "Kinne pp.166–167 groups the forms under praeponere"
+        ]
+      ]
+    },
+    {
+      "census_id": "dccd3e59852bf0e30f319ac26b5fd0bf63be1b2e4ec792fac7b0f14aa72ec3cb",
+      "census_sha256": "8434e606f449ccf49774d4989a2c75ae896300a1af15be8d47574476cf46c19e",
+      "current_status": "undecided",
+      "exact_source": [
+        "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+        10807,
+        1,
+        "1e7b75b5d29f35af6754b75e857879463a5ef6beb32d74325847c30c49f7e453",
+        null
+      ],
+      "existing_model_ids": [
+        "stage643:model:pon:de:german-pivot:komponist",
+        "stage643:model:pon:de:latin-pivot:componens",
+        "stage643:model:pon:de:latin-pivot:compositio",
+        "stage643:model:pon:de:latin-pivot:oppositio",
+        "stage643:model:pon:de:latin-pivot:positio",
+        "stage643:model:pon:de:latin-pivot:propositio",
+        "stage643:model:pon:de:prefix:apart:dis",
+        "stage643:model:pon:de:prefix:away:de",
+        "stage643:model:pon:de:prefix:out:ex",
+        "stage643:model:pon:de:prefix:together:con"
+      ],
+      "family": "pon",
+      "gloss": [
+        "unflektierbares Wort, das eine nachgestellte Ergänzung (in einem bestimmten Kasus, der von der Präposition „regiert“ wird) fordert"
+      ],
+      "language": "de",
+      "near_model": "stage643:model:pon:de:latin-pivot:praepositio",
+      "neighbor_model_exists": false,
+      "original_slot_sha256": "f0ecfd0605030ec1e6105994d3694971f073af36f51ff5530e012c07eba77a6f",
+      "previous_overlay_sha256": null,
+      "raw_id": 10807,
+      "reason": "German narrow preposed scope is not the broad slot. Latin and German references establish the prae route but there is no corresponding registered project model.",
+      "ref": "Präposition\tnoun",
+      "slot": 1,
+      "sources": [
+        [
+          "https://stgallpriscian.ie/index.php?id=12634&kP=44&kV=3",
+          "Priscian's Latin includes grammatical praepositio and praeponitur"
+        ],
+        [
+          "https://grammis.ids-mannheim.de/terminologie/1906",
+          "IDS restricted German sense"
+        ]
+      ]
+    }
+  ],
+  "membership_changes": 0,
+  "open_scopes": {
+    "de": 33,
+    "en": 103
+  },
+  "parent": "D328-national",
+  "production_changed": false,
+  "rank_changes": 0,
+  "source_interval_changes": 0
+}
