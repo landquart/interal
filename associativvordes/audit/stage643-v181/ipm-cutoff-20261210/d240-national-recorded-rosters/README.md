@@ -1,0 +1,7 @@
+# D240: close only five exact recorded rosters
+
+This pass recovers the complete archived recorded roster of each targeted model, including anonymous rows. For the three German scopes (*Information*, *Reaktion*, *Tradition*) the exact prior frontier and every anonymous archived comparison are verified by the corresponding owner revision and conservative source-bound ledger. Typed incumbent lower bounds strictly exceed all original retained recorded caps even if the candidates are kept conservatively. Scope revisions preserve siblings; these results neither identify *Tradition* with other post-root models nor change the user's decisions.
+
+For *involve* all seven archived comparator caps are strictly below its incumbent. For *avenue* every once-overlapping archived lexical reading is independently documented on an earlier distinct formative branch (Advent/adventitius or aventure/misadventure), and every remaining archived cap is strictly below the incumbent. Prior admission and evidence records stay unchanged. German *Substanz*, English *definition*, and English *attraction* are kept open in the analytical evidence; none is silently promoted.
+
+Both live projections retain the exact comparison rows and all original frequency and lexical evidence. Only a scoped winner among the whole recorded roster is certified. No global, exhaustive-source, or phase completion flag is changed. No source frequency, model identity, membership, scoring method or production data is edited.
