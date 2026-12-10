@@ -105,6 +105,22 @@ jobs:
           print("Exact owner-routed and retained rosters reconciled in both projections")
           PY
 
+      - name: Replay protected archived national rosters
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d177-protected-rosters
+          python "$P/replay.py" "$RUNNER_TEMP/audited-rosters.sqlite" "$RUNNER_TEMP/protected-proof.json"
+          cmp "$P/proof.json" "$RUNNER_TEMP/protected-proof.json"
+          python "$P/apply.py" "$RUNNER_TEMP/audited-rosters.sqlite" "$RUNNER_TEMP/audited-rosters.json" "$P/proof.json" "$RUNNER_TEMP/protected.sqlite" "$RUNNER_TEMP/protected.json"
+          python - "$P/integration-receipt.json" "$RUNNER_TEMP/protected.json" <<'PYVERIFY'
+          import json,sys
+          a,b=[json.load(open(p)) for p in sys.argv[1:]]
+          for x in (a,b):x.pop("physical_sha256")
+          assert a==b
+          PYVERIFY
+          rm "$RUNNER_TEMP/protected.sqlite"
+
       - name: Replay remaining Russian WaCky recorded lemma bounds
         shell: bash
         env:
