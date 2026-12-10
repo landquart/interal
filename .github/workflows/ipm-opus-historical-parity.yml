@@ -1,0 +1,70 @@
+name: Replay full historical OPUS selection and native contextual annotations
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-opus-historical-parity.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {year: 2018, language: de, artifact: 16431407495, digest: 01e26abfb0467a0b24fee1529ed63cfb413d82fde5f3ed84bacbb6ab10e6308e}
+          - {year: 2016, language: it, artifact: 16430466878, digest: c63174dcdf5fb910f6fdaf018efca7eac7342b241b408a122942b71eec0a6ef8}
+    env:
+      YEAR: ${{ matrix.year }}
+      LANG_CODE: ${{ matrix.language }}
+      INVENTORY: ${{ matrix.artifact }}
+      INVENTORY_SHA: ${{ matrix.digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-context-source-recovery-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable selection and original frequency vector
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$INVENTORY/zip" > inventory.zip
+          echo "$INVENTORY_SHA  inventory.zip" | sha256sum -c
+          unzip -oq inventory.zip -d inventory
+          (cd inventory; sha256sum -c SHA256SUMS)
+          curl -fLsS --retry 2 "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/$YEAR/$LANG_CODE/"$LANG_CODE"_full.txt" -o frequency.txt
+      - name: Recover entire original tokenized archive
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          python - <<'PY'
+          import json,subprocess,shutil
+          from pathlib import Path
+          m=json.load(open('inventory/receipt.json'))['raw_archive']
+          assert shutil.disk_usage('.').free>m['bytes']+500000000
+          subprocess.run(['curl','-fLsS','--retry','2','--max-time','1200','-H','Cache-Control: no-cache','-D','archive.headers',m['url']+'?interal_full_archive=1','-o','raw.zip'],check=True)
+          assert Path('raw.zip').stat().st_size==m['bytes']
+          assert any(line.partition(':')[2].strip()==m['etag'] for line in Path('archive.headers').read_text(encoding='latin1').splitlines() if line.lower().startswith('etag:'))
+          PY
+      - name: Replay all selected documents; only join contextual annotations after exact source parity
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-context-source-recovery-20261210"
+          cd "$RUNNER_TEMP"
+          python "$P/replay_opus.py" --year "$YEAR" --language "$LANG_CODE" --inventory inventory --frequency frequency.txt --raw raw.zip --acquire-parsed --out result
+          (cd result; sha256sum * > /tmp/opus-parity-checksums; mv /tmp/opus-parity-checksums SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opus-historical-parity-${{ matrix.year }}-${{ matrix.language }}
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
