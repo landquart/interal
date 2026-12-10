@@ -5,6 +5,7 @@ import collections,json,sqlite3,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from engine_adapter import J,need,logical_hash,RANKS,documented
+from frequency_profile_contract import has_contract
 LANG={'de','en','ru'}
 LEDGER='stage643_ipm_national_native_bounds_d235'
 POOL='stage643_current_recorded_pool'
@@ -23,12 +24,14 @@ def reconcile_rank_scope(base,target,lexemes):
     with sqlite3.connect(target.resolve().as_uri(),uri=True) as db:
         db.execute('pragma foreign_keys=on')
         db.execute('attach database ? as orig',(base.resolve().as_uri()+'?mode=ro&immutable=1',))
-        freq={}
+        current_contract=has_contract(db)
+        freq={};typed={}
         for i in sorted(lexemes):
             a=db.execute('SELECT F_lower,F_upper FROM orig.ipm_lexeme WHERE id=?',(i,)).fetchone()
             b=db.execute('SELECT F_lower,F_upper FROM main.ipm_lexeme WHERE id=?',(i,)).fetchone()
             need(a and b and b[0]>=a[0]-1e-10 and b[1]<=a[1]+1e-10,f'nonwidening canonical replay {i}: {a} -> {b}')
             freq[i]=(list(a),list(b))
+            if current_contract:typed[i]=bool(json.loads(db.execute('SELECT payload FROM main.ipm_lexeme WHERE id=?',(i,)).fetchone()[0])['typed_frequency'])
         scope=dict(db.execute('SELECT id,lexeme_id FROM membership'))
         for s,i in db.execute('SELECT id,lexeme_id FROM ipm_scope'):
             need(s not in scope or scope[s]==i,'scope identity');scope[s]=i
@@ -46,6 +49,7 @@ def reconcile_rank_scope(base,target,lexemes):
                     if i in freq:
                         need(same(x['F'],freq[i][0]),'documented candidate prior F mismatch')
                         x['F']=freq[i][1];hit=True
+                        if current_contract:x['typed_frequency']=typed[i]
                 oldhold={(x[0],x[1]) for x in q['unbounded_or_overlapping_recorded_competitors']}
                 for e in q['recorded_competitors']:
                     i=scope.get(e[1])
