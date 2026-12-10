@@ -49,9 +49,11 @@ export function lexicalModelFamilyKey(candidate, root, language = 'en') {
 }
 
 export function candidateFrequencyScore(candidate) {
-  for (const value of [candidate?.frequency_score, candidate?.analysis?.frequency?.frequency_score, candidate?.frequencyProfile?.frequency_score]) {
-    const number = Number(value);
-    if (value != null && value !== '' && Number.isFinite(number)) return number;
+  for (const profile of [candidate?.analysis?.frequency,candidate?.frequencyProfile,candidate]) {
+    if(!profile || !Object.hasOwn(profile,'frequency_score')) continue;
+    const value=profile.frequency_score;
+    if(value!=null && value!=='' && Number.isFinite(Number(value))) return Number(value);
+    if(profile.frequency_interval) return Number.NEGATIVE_INFINITY;
   }
   return Number.NEGATIVE_INFINITY;
 }
@@ -110,7 +112,7 @@ export function selectHighestFrequencyPerModel(candidates, root, language = 'en'
   const groupList = [...groups.values()];
   for(const group of groupList){
     const ranges=group.members.map(frequencyRange);
-    const hasUncertainty=ranges.some(r=>r && r.min!==r.max);
+    const hasUncertainty=ranges.some((r,i)=>r && (r.min!==r.max || !Number.isFinite(candidateFrequencyScore(group.members[i]))));
     if(!hasUncertainty){group.possibleRepresentatives=[group.representative];group.representative.frequency_review_required=false;continue;}
     const bestLower=Math.max(...ranges.map(r=>r?.min??0));
     group.possibleRepresentatives=group.members.filter((candidate,i)=>(ranges[i]?.max??100)>=bestLower);
