@@ -7,10 +7,11 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   replay:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,6 +19,7 @@ jobs:
             associativvordes/audit/stage643-v181
             associativvordes/frequency lists/es
             associativvordes/frequency lists/en
+            associativvordes/frequency lists/ru
             associativvordes/retrieval-optimization/models-6.4.3
             associativvordes/retrieval-optimization/models-6.4.3/d129-exact-ukwac-and-fanac-rank-proof-20261209
             associativvordes/retrieval-optimization/models-6.4.3/d130-exact-dewac-and-ruwac-replays-20261209
@@ -102,3 +104,24 @@ jobs:
           assert a==b
           print("Exact owner-routed and retained rosters reconciled in both projections")
           PY
+
+      - name: Replay remaining Russian WaCky recorded lemma bounds
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          C=associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+          M=associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
+          curl --fail --location --silent --show-error --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16214387374/zip" -o "$RUNNER_TEMP/ruwac.zip"
+          unzip -p "$RUNNER_TEMP/ruwac.zip" original.raw > "$RUNNER_TEMP/ruwac.raw"
+          python "$C/ruwac-native/replay.py" --base "$RUNNER_TEMP/audited-rosters.sqlite" --parent "$RUNNER_TEMP/audited-rosters.json" --raw "$RUNNER_TEMP/ruwac.raw" --approved "associativvordes/frequency lists/ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json" --manifest "$M/source-manifest.json" --out "$RUNNER_TEMP/ruwac-evidence"
+      - name: Save Russian WaCky replay evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: v181-ruwac-native-envelope
+          path: |
+            ${{ runner.temp }}/ruwac-evidence/bounds.jsonl.gz
+            ${{ runner.temp }}/ruwac-evidence/source-audit.json
+            ${{ runner.temp }}/ruwac-evidence/integration-receipt.json
+          if-no-files-found: error
