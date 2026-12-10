@@ -1,0 +1,83 @@
+name: D344 final source head notation and publisher edition comparison
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-residual-native-d344.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-residual-native-d344-20261211
+            associativvordes/audit/experimental-index/ipm-residual-native-d340-20261210
+            associativvordes/audit/experimental-index/ipm-source-repair/wacky-denominators-20261210
+            associativvordes/audit/experimental-index/ipm-recovery-d182-wikiforms
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+            associativvordes/audit/experimental-index/ipm-source-repair-results/d342-residual-native-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable original publisher data and D342
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir -p d342 originals
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16455837622/zip" > d342.zip
+          unzip -oq d342.zip -d d342
+          (cd d342; sha256sum -c SHA256SUMS)
+          zstd -dq d342/D342.sqlite.zst -o base.sqlite
+          cmp d342/parent.json "$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-source-repair-results/d342-residual-native-20261210/parent.json"
+          echo 'd5eac3abd806b2e25d374d0125fde4644d54432119bf1f7ec506919689f986c3  base.sqlite' | sha256sum -c
+          for id in 16214432421 16211773835 16214387374; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "originals/github-actions-artifact-$id.zip"
+          done
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16010188686/zip" > uk.zip
+          unzip -p uk.zip uk.7z > uk.7z
+          echo 'd12817a97bda218a49fa20bb19e3129cd29539c0c6dc6c4bfb2ee2408f4ed3c4  uk.7z' | sha256sum -c
+          curl -fLsS --retry 2 --max-time 90 'https://www.lexique.org/databases/Lexique382/Lexique382.tsv.gz' -o lexique382.tsv.gz
+      - name: Verify native evidence and deterministic replay
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          P="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-residual-native-d344-20261211/recover.py"
+          python -m py_compile "$P"
+          args=(--base base.sqlite --parent d342/parent.json --manifest d342/source-manifest-d342.json --ledger d342/acquisition-ledger.jsonl.gz --artifacts originals --lexique382 lexique382.tsv.gz --uk uk.7z)
+          python "$P" "${args[@]}" --out d344-dry --dry-run
+          python "$P" "${args[@]}" --out d344
+          for n in bounds.jsonl.gz source-audit.json acquisition-ledger.jsonl.gz; do cmp "d344-dry/$n" "d344/$n"; done
+          cp d342/source-manifest-d342.json d344/source-manifest-d344.json
+          cd d344
+          zstd -q -T0 D344.sqlite -o D344.sqlite.zst
+          rm D344.sqlite
+          sha256sum ./* > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d344-residual-native-experimental
+          path: ${{ runner.temp }}/d344/
+          if-no-files-found: error
+      - name: Publish corrected intervals and remaining evidence
+        run: |
+          set -euo pipefail
+          target="associativvordes/audit/experimental-index/ipm-source-repair-results/d344-residual-native-20261211"
+          mkdir -p "$target"
+          cp "$RUNNER_TEMP/d344/"{bounds.jsonl.gz,acquisition-ledger.jsonl.gz,source-audit.json,source-staging-receipt.json,parent.json,source-manifest-d344.json,SHA256SUMS} "$target/"
+          mv "$target/SHA256SUMS" "$target/full-artifact-SHA256SUMS"
+          (cd "$target"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse "$target"
+          git commit -m "Publish validated D344 head notation and complete residual source ledger"
+          git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202 || {
+            git fetch origin audit/associative-index-retrieval-optimization-20261202
+            git rebase FETCH_HEAD
+            git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
+          }
