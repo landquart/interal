@@ -1,0 +1,78 @@
+{
+  "active_models": {
+    "stage643:model:scrib:de:german-pivot:schrift": "216e600153d8708f68c0baf384716cfc9eaf932ea6644ab105ecee66ace8fdd9",
+    "stage643:model:scrib:de:latin-pivot:manuscriptus": "33577d972bf1d26d4e3bd37c403465653edf42ebf0db3b7ea745be501fd9758e",
+    "stage643:model:scrib:de:latin-pivot:scriptum-nominalization": "f3d3a04ce9ec306bf3bc8d55611ef9e772de2616a7406f389e741fc9285849eb",
+    "stage643:model:scrib:de:native-prefix:auf": "9fd9f7e02e2f51edd89d2c1dff93e77ef2bbdac11ef45f52006c80c0bfbb565d",
+    "stage643:model:scrib:de:native-prefix:be": "72096fadfab1acc7853da3f704f3086c1a9a385cded9e5e87f11f38216ecbc35",
+    "stage643:model:scrib:de:native-prefix:ein": "7e9ed50a3bf66c6981467e4e4e9299c306b00f9dd7e4f8cc510b2bd420f4b209",
+    "stage643:model:scrib:de:native-prefix:unter": "5cb957deb1baf8c01db48a82dbc6b96e22156c231d4ea4e1025bc68db0bb4fa0",
+    "stage643:model:scrib:de:native-prefix:ver-error": "04cf12d644009ca5f7e9d099a509990717aeac668e402fe7c1fb0703dae22fba",
+    "stage643:model:scrib:de:native-prefix:vor": "7cb6cc67761fafce6265dce99b4fa4df00e7fc4d63518256d7ac11e3bedf979f",
+    "stage643:model:scrib:de:prefix:across:trans": "357ad426fa205d5058ecd065092db3467947881291486309eb8a70f6c4a65694"
+  },
+  "registry_route_policy": "No active native ab-, mit-, or nieder- SCRIB or approved corresponding exact German parent in this checkpoint. Abschrift historical nominal direction now independently documented and is no longer an unidentified causal gap; none of these proves an extant exact route in the current inventory. Registry and membership/ranking are separate; no global exclusions.",
+  "rows": {
+    "Abschrift": {
+      "base": "abschreiben",
+      "branch": "New named original morphology: Hilke Elsen first edition p91 §5.2 explicitly gives Abschrift derived from abschreiben using unproductive -t, in same analysis as Unterschrift from unterschreiben (not compound). Jochen Splett original word-family dictionary pXXXIV independently distinguishes Abschrift from financial Abschreibung and assigns the exact copying verb with a written exemplar. Historic FWB early abeschrift/abeschriben are compatible, do not claim first date. Candidate first carrier ab-, later nominal -t; not transparent later compounding on established noun Schrift.",
+      "census": "03bd0a98f3e8ca81d4a839f87b189bd0566f21f13df09b396b72007e3340abf7",
+      "census_SHA": "ead3ec051b371ddcfd4c2676e9a256370ec6ac58150c7b22a2f3a0b812f38288",
+      "line": 94377,
+      "partial": "direction_documented_distinct_exact_copy_verb_no_registry_route",
+      "prefix": "ab",
+      "slots": [
+        0
+      ],
+      "source_etymology": [
+        "mittelhochdeutsch abeschrift"
+      ],
+      "sources": [
+        "https://doczz.net/doc/1572619/de-gruyter-studium-elsen-grundz%C3%BCge-der-morphologie-des-de...",
+        "https://germanistika.upol.cz/fileadmin/userdata/FF/katedry/kgn/klauzura_-_materialy/Hilke_Elsen-Grundzuege_der_Morphologie_des_Deutschen-Auszug.pdf",
+        "https://api.pageplace.de/preview/DT0400.9783484971332_A16036971/preview-9783484971332_A16036971.pdf#page=34",
+        "https://fwb-online.de/lemma/abschrift.s.0f"
+      ]
+    },
+    "Mitschrift": {
+      "base": "mitschreiben",
+      "branch": "New Jeremias teaching diagram explicitly draws mitschreiben to Mitschrift in the schreiben word family; original empirical study independently pairs the lecture-produced notes with the note-taking act. This supports synchronic motivation, not independently dating derivation or excluding analogical mit+Schrift. No conflation with action meaning.",
+      "census": "7f1d7a1707f8c533652a7b824f46945cd2ff519c730c30ccc6d2b3fc54f2cdae",
+      "census_SHA": "9fb85e7a4686b0a7952f65d5934ae96ad294f94cb6498b85e215691f3620c5f8",
+      "line": 502260,
+      "partial": "direction_from_synchronic_teaching_not_diachronically_fixed_no_registry_route",
+      "prefix": "mit",
+      "slots": [
+        0
+      ],
+      "source_etymology": [],
+      "sources": [
+        "https://lernenundbildung.at/data/documents/Wortfamilie.pdf#page=1",
+        "https://noah.nrw/ubbihs/download/pdf/5121430#page=180",
+        "https://fis.uni-bamberg.de/server/api/core/bitstreams/7a0039f2-2dbf-4698-b3be-82ea7ad0edb0/content#page=5"
+      ]
+    },
+    "Niederschrift": {
+      "base": "niederschreiben",
+      "branch": "Frozen exact implies verbal nominalization; original Goethe-Wörterbuch independently documents prefixed niederschreiben for underlying write-down act/result in dated 1810/1830 text as opposed to general writing; DWB records noun action and result, source affirmed separately in current Duden. Hessian original justice gazette expressly uses verb and noun result in the same provision, not evidence that any written material counts. Historical direction plausible but not proved by first attestation or modern definition alone. No registered nieder- route.",
+      "census": "b1f1b9023a19a37753049e6cab5447b2103b184e81e0d4fe509d16435d52f71c",
+      "census_SHA": "6d6402ac28f4563f9a482e1e4ac62f16f6b936bce988a80d07f183aa15cadfef",
+      "line": 405853,
+      "partial": "frozen_direction_plus_independent_separate_act_result_source_no_registry_route",
+      "prefix": "nieder",
+      "slots": [
+        0,
+        1
+      ],
+      "source_etymology": [
+        "Ableitung des Substantivs vom Verb niederschreiben durch implizite Ableitung"
+      ],
+      "sources": [
+        "https://lautwandel.de/lemma/niederschreiben/gwb?formid=N02178",
+        "https://www.duden.de/rechtschreibung/Niederschrift",
+        "https://lautwandel.de/lemma/niederschrift/ldwb2",
+        "https://justizministerium.hessen.de/sites/justizministerium.hessen.de/files/2021-06/jmbl_nr._02-2002_seite_89_bis_172_pdf.pdf#page=28"
+      ]
+    }
+  }
+}

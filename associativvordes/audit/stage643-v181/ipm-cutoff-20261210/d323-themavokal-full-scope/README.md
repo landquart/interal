@@ -1,0 +1,5 @@
+# D323 — Exact language and climate scopes
+
+Three exact German archival senses receive development-only formation proof. *Themavokal* extends its previous verb-only documentary scope to the entire frozen meaning, with general definition and separate original evidence for noun and adjective stem-forming vowels. The previous bounded source, gloss, and first VOC formative are hash-locked. Two *Treibhauseffekt* senses describe the resulting warming, not solely the physical mechanism: one is general greenhouse-gas warming, the other the unqualified term specialized to anthropogenic warming. Both retain the established Effekt route; their exact old recorded comparator is untouched.
+
+*Präteritumperfekt* keeps its independent exact verb-form distinction and is not promoted. Four SCRIB scopes retain different exact historical and lexical blockers; *Abschrift* now has direct independent documentary derivational direction, not a guessed unique active model. No canonical membership, ranking, frequency, protected decision, or production changed. Two local builds and five tests pass; the national development queue decreases from 142 to 139 (105 English, 34 German).
