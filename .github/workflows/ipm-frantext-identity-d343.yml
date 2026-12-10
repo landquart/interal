@@ -54,3 +54,5 @@ jobs:
             git rebase FETCH_HEAD
             git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
           }
+
+# Re-run with literal TSV line parser.
