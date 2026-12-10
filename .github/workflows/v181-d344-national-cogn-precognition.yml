@@ -1,0 +1,53 @@
+name: V181 D344 National COGN precognition
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d344-national-cogn-precognition.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d344-national-cogn-precognition/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover immutable D343N checkpoint
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16466124543/zip" -o parent.zip
+          echo '2a45e05f036f8674271e0e66e0d7684d7e83f7bf7494290ee5485870d1a0b726  parent.zip' | sha256sum -c
+          unzip -oq parent.zip -d parent
+          (cd parent; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D343N.sqlite.zst -o D343N.sqlite
+      - name: Apply two scoped formations and verify all prior tables
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d344-national-cogn-precognition"
+          cd "$RUNNER_TEMP"
+          python "$P/replay.py" D343N.sqlite result
+          python - "$P/local-verified.json" result/integration-receipt.json <<'PY'
+          import json,sys
+          p,q=[json.load(open(c)) for c in sys.argv[1:]]
+          for d in (p,q): d.pop('physical_sha256')
+          assert p==q
+          PY
+          zstd -q -3 -T0 result/D344N.sqlite -o result/D344N.sqlite.zst
+          rm result/D344N.sqlite
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d344-national-cogn-precognition-verified
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0

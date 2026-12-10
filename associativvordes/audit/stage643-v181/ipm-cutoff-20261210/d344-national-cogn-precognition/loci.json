@@ -1,0 +1,122 @@
+[
+  {
+    "census_id": "56768b185612bff460bc28a5b4cfdd7f869e2b656b2391b14c739a1f03da69a8",
+    "view_slot": 0,
+    "census_sha256": "999310c8ee24686e9a7e6e0621476c0285aa81331d8ee154eb0cc60f3129c2ea",
+    "prior_overlay_sha256": null,
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      151924,
+      0,
+      "9286bb4e831efabd6929bc90f5e23e28679e7d9038892f357f5d723dd31c0f63",
+      "en-precognition-en-noun-en:psychic_predictive_capacity"
+    ],
+    "family": "et11:family:cogn",
+    "reference": "precognition\tnoun",
+    "model": "stage643:development-model:cogn:en:latin-pivot:praecognitio",
+    "sources": [
+      [
+        "https://archive.org/download/newenglishdic07murruoft/newenglishdic07murruoft_djvu.txt",
+        "Original NED Vol VII OCR SHA 2136afcb7d8634d20d442750937533a1e4e2dbd24128d9b071ee7bd5e293f83a, lines 513974–514020: proposed late Latin donor or possibly obsolete French; sense 1 includes Myers and sense 2 legal examination of witnesses."
+      ],
+      [
+        "https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Alat.ls.perseus-eng2-n37443/",
+        "Lewis and Short Latin praecognitio from praecognosco, exact foreknowledge."
+      ],
+      [
+        "https://en.wikisource.org/wiki/Page%3AA_dictionarie_of_the_French_and_English_tongues_-_Cotgrave_-_1611.djvu/757",
+        "Cotgrave 1611 printed source directly aligns French and English precognition with foreknowledge."
+      ],
+      [
+        "https://www.gutenberg.org/cache/epub/38492/pg38492-images.html",
+        "Myers 1903 exact use in the claimed extraordinary foresight sense; cited only as linguistic evidence."
+      ]
+    ],
+    "analysis": "The broader foreknowledge and specialized future-knowledge exemplification are filed under one sense by NED. Preserve possible Middle French transmission alongside direct Late Latin; both inherit the already prefixed action noun praecognitio rather than English cognition plus a newly attached prefix.",
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:cogn:en:latin-pivot:cognitio",
+        "payload_sha256": "9fb302d82eafb7e0b24c3794326ca27b2c5f9380363ccb5dff6878d008a6cacd",
+        "lower": 17.31800731859704,
+        "upper": 2.5132675933552946,
+        "strict_dominance_within_matching_recorded_edge": true,
+        "canonical_change": false
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:cogn:en:latin-pivot:cognitio",
+        "payload_sha256": "f37a821256a91370ae6565a7129cbb20b7ceabb892d7ee701c27ea84d9921bf2",
+        "lower": 17.31800731859704,
+        "upper": 2.5132675933552946,
+        "strict_dominance_within_matching_recorded_edge": true,
+        "canonical_change": false
+      }
+    },
+    "held_other_head": {
+      "census_id": "55e0378391f8edd504570189de60cc796710ccf17c39d354fab2874ed0429dac",
+      "sha256": "6d80904e669fb7fe46c574b566f9b261d65fd2cc7839922d1241bc9b9224e4fa",
+      "view_slot": 0
+    }
+  },
+  {
+    "census_id": "56768b185612bff460bc28a5b4cfdd7f869e2b656b2391b14c739a1f03da69a8",
+    "view_slot": 1,
+    "census_sha256": "999310c8ee24686e9a7e6e0621476c0285aa81331d8ee154eb0cc60f3129c2ea",
+    "prior_overlay_sha256": null,
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      151924,
+      1,
+      "9286bb4e831efabd6929bc90f5e23e28679e7d9038892f357f5d723dd31c0f63",
+      "en-precognition-en-noun-en:legal"
+    ],
+    "family": "et11:family:cogn",
+    "reference": "precognition\tnoun",
+    "model": "stage643:development-model:cogn:en:latin-pivot:praecognitio",
+    "sources": [
+      [
+        "https://archive.org/download/newenglishdic07murruoft/newenglishdic07murruoft_djvu.txt",
+        "Original NED Vol VII OCR SHA 2136afcb7d8634d20d442750937533a1e4e2dbd24128d9b071ee7bd5e293f83a, lines 513974–514020: proposed late Latin donor or possibly obsolete French; sense 1 includes Myers and sense 2 legal examination of witnesses."
+      ],
+      [
+        "https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Alat.ls.perseus-eng2-n37443/",
+        "Lewis and Short Latin praecognitio from praecognosco, exact foreknowledge."
+      ],
+      [
+        "https://dsl.ac.uk/entry/snd/precognition",
+        "Original SND etymology traces Older Scots legal precognition to Latin praecognitio, itself an abstract of praecognoscere."
+      ],
+      [
+        "https://dsl.ac.uk/entry/dost00093038",
+        "DOST records the exact pre-trial examination process and cites 1651 and Acts 1661."
+      ],
+      [
+        "https://www.rps.ac.uk/search.php?action=print&filename=charlesii_trans&id=36335&type=trans",
+        "Scottish Parliament 1661 historical record independently corroborates the exact procedure for examining witnesses and then making a report."
+      ]
+    ],
+    "analysis": "The Scottish legal procedure means an examination and statement-taking before trial, historically documented independently. The older Scots legal noun has the same Latin carrier per DSL. The later written-statement reading is not necessary to establish the exact historical process.",
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:cogn:en:latin-pivot:cognitio",
+        "payload_sha256": "9fb302d82eafb7e0b24c3794326ca27b2c5f9380363ccb5dff6878d008a6cacd",
+        "lower": 17.31800731859704,
+        "upper": 2.5132675933552946,
+        "strict_dominance_within_matching_recorded_edge": true,
+        "canonical_change": false
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:cogn:en:latin-pivot:cognitio",
+        "payload_sha256": "f37a821256a91370ae6565a7129cbb20b7ceabb892d7ee701c27ea84d9921bf2",
+        "lower": 17.31800731859704,
+        "upper": 2.5132675933552946,
+        "strict_dominance_within_matching_recorded_edge": true,
+        "canonical_change": false
+      }
+    },
+    "held_other_head": {
+      "census_id": "55e0378391f8edd504570189de60cc796710ccf17c39d354fab2874ed0429dac",
+      "sha256": "6d80904e669fb7fe46c574b566f9b261d65fd2cc7839922d1241bc9b9224e4fa",
+      "view_slot": 0
+    }
+  }
+]
