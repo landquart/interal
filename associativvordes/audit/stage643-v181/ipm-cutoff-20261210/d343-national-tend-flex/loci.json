@@ -1,0 +1,104 @@
+[
+  {
+    "census_id": "980d608884395cd85cb5f916bf4075df375a46da1a3cadbac77a840582944020",
+    "view_slot": 0,
+    "census_sha256": "d8c5a00fa3e91e74a1297176542933cf224b843e1b6c2e8102e3b2e7c34caf70",
+    "prior_overlay_sha256": null,
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      213320,
+      0,
+      "71c09c685cfdfc42d8824a689aa3dbeaf0cc1270acdcd27741b3540f321cda80",
+      "en-intentness-en-noun-z~l7TuD4"
+    ],
+    "family": "et11:family:tend",
+    "reference": "intentness\tnoun",
+    "model": "stage643:development-model:tend:en:latin-participial-pivot:intentus-adjectival",
+    "sources": [
+      [
+        "https://upload.wikimedia.org/wikipedia/commons/1/14/The_Century_dictionary_-_an_encyclopedic_lexicon_of_the_English_language-_prepared_under_the_superintendence_of_William_Dwight_Whitney_%28IA_centurydictipt1100whituoft%29.pdf#page=158",
+        "Century pp.3135–3136 separately defines intentness as the state of being intent and the adjective as from Latin intentus, with Old French only compared; the purpose noun has a separate serialized route."
+      ],
+      [
+        "https://www.collinsdictionary.com/us/dictionary/english/intent",
+        "Lists intentness under adjectival intent and separately specifies the adjective and noun histories."
+      ],
+      [
+        "https://dl.bibleonline.ru/library/james-strong/StrongGreekDictionary.pdf#page=25",
+        "Original Strong dictionary exact abstract noun intentness as a lexical gloss, independent of modern snapshots."
+      ]
+    ],
+    "analysis": "Exact derivative from the adjective intent (fixed or earnestly focused), whose inherited participial carrier is intentus, followed by English -ness. Not the French-derived purpose noun intent and not intention in -io. French cognacy or possible mediation of the adjective does not erase the adjectival distinction.",
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:tend:en:prefix:direction:in",
+        "payload_sha256": "7666e31da27494d5d5370887d856bc28e4c3d4b3511f97dd15212594ceeafb2d",
+        "lower": 76.9790032198296,
+        "upper": 33.697831382058,
+        "strict_dominance_within_matching_recorded_edge": true,
+        "canonical_change": false
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:tend:en:prefix:direction:in",
+        "payload_sha256": "7666e31da27494d5d5370887d856bc28e4c3d4b3511f97dd15212594ceeafb2d",
+        "lower": 76.9790032198296,
+        "upper": 33.697831382058,
+        "strict_dominance_within_matching_recorded_edge": true,
+        "canonical_change": false
+      }
+    }
+  },
+  {
+    "census_id": "9e1aa3063a74fee2e4ffe6999485ef5e260d58c9605c8f0fe0ea66bcd8de8a0a",
+    "view_slot": 0,
+    "census_sha256": "a60072ac912238130120f056ebc0e0c7e5075067e9f5e3495e713f69b1984947",
+    "prior_overlay_sha256": null,
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      309127,
+      0,
+      "bab12b284b3fcd908798c5966d55e159c269ba7082e04b68b7d02b23ffad182a",
+      "en-reflectron-en-noun-nLTDKVcC"
+    ],
+    "family": "et11:family:flex",
+    "reference": "reflectron\tnoun",
+    "model": "stage643:development-model:flex:en:instrumental-pivot:reflectron",
+    "sources": [
+      [
+        "https://jetp.ras.ru/cgi-bin/dn/e_037_01_0045.pdf",
+        "Mamyrin et al., JETP 37 (1973), printed p.45 attributes the original mass-reflectron name to the complete spectrometer."
+      ],
+      [
+        "https://journals.ioffe.ru/articles/viewPDF/15882#page=5",
+        "Independent later paper coauthored by Mamyrin, Russian coinage масс-рефлектрон is used for the full instrument."
+      ],
+      [
+        "https://patents.google.com/patent/WO2014014742A1/en",
+        "Lexical witness in paragraph 0013 contrasts original whole-instrument reflectron with the narrower ion mirror."
+      ],
+      [
+        "https://kaikki.org/dictionary/English/meaning/r/re/reflectron.html",
+        "Archived headword explicitly analyzes reflect + instrument formative -tron, with their overlapping t boundary."
+      ]
+    ],
+    "analysis": "Use only the original whole-instrument sense. Russian original and English translation retain the distinctive reflectron carrier and the reflect- base with the shared t at the instrument formative, unlike reflector and the already named component. Neither the location of first coinage nor a direct native English formation is presumed; preserve the Russian naming evidence.",
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:flex:en:prefix:back:re",
+        "payload_sha256": "486ab6ff23f7d5251e7616217a5b280864531cbaa769d5226f3d210f3be7d3d6",
+        "lower": 70.78343292643665,
+        "upper": 100,
+        "strict_dominance_within_matching_recorded_edge": false,
+        "canonical_change": false
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:flex:en:prefix:back:re",
+        "payload_sha256": "486ab6ff23f7d5251e7616217a5b280864531cbaa769d5226f3d210f3be7d3d6",
+        "lower": 70.78343292643665,
+        "upper": 100,
+        "strict_dominance_within_matching_recorded_edge": false,
+        "canonical_change": false
+      }
+    }
+  }
+]
