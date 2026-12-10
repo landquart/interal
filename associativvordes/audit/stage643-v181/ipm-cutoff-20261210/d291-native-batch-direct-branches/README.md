@@ -1,0 +1,7 @@
+# Stage 6.4.3: batch native direct branches (D291)
+
+The batched read-only preparation verified 313 pending English scope slots in 208 frozen English articles and 110 German scope slots in 85 frozen German articles. Exact matches to admitted spellings yielded 107 EN and 8 DE retrieval leads, not automatic decisions. This packet applies 16 positive documentary scope results after exact donor and original-meaning verification. It preserves all prior versions and does not change authoritatively admitted entries, frequency, recorded rank or production.
+
+- English: contemporaneously simultaneous, moderately degree only, two sports semifinal readings, antenatal birth, accessibility generic approachability, three narrowly delimited resemblance readings, and three meanings of modesty. The comparison/simile resemblance scope is bounded, not a whole lexical reading claim. Unsupported accessibility software transfer, the archaic probability resemblance sense, and an exclusive Latin semifinal borrowing remain unasserted.
+- German: measurement-facility Messstation, financial Höchstkurs, Mikronation and article-level Versionsgeschichte. The exact Intensivstation source slot is already present in the experimental TEND lineage; it was not counted a second time.
+- The evidence view retains exact original physical article, typed sense, source edition and canonical donor role. No new associations or global completeness are inferred.
