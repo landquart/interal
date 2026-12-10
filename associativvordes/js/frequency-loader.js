@@ -8,6 +8,21 @@ import { isAbortError, normalizeAbortError } from './qwen-client.js';
 const frequencyCache = new Map();
 export const SCORE_CONFIG = { ipmRef: 300 };
 
+// D344–D346: these published tables are filtered or have incomplete
+// lexical-analysis coverage. File names alone do not declare completeness.
+const INCOMPLETE_SOURCE_FILES = new Set([
+  'rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json',
+  'ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json',
+  'lexique383.livres.lemma.cleaned_ipm6.json',
+  'lexik.wikipedia.lemma.cleaned_ipm6.json'
+]);
+
+export function isIncompleteFrequencySource(source, fileName) {
+  return INCOMPLETE_SOURCE_FILES.has(fileName)
+    || (typeof source === 'object' && source?.complete === false)
+    || /min\d+|top\d+/i.test(fileName);
+}
+
 export function meanNonZero(values) {
   if (values.some(v => v == null || !Number.isFinite(v) || v < 0)) return null;
   const valid = values.filter(v => typeof v === 'number' && v >= 0);
@@ -35,8 +50,10 @@ function throwIfAborted(signal, stage) {
 
 function addIpm(map, word, value) {
   const key = normalizeWord(word);
+  if (value == null || (typeof value !== 'number' && typeof value !== 'string')
+      || (typeof value === 'string' && value.trim() === '')) return;
   const number = Number(value);
-  if (key && Number.isFinite(number) && number > 0) map.set(key, number);
+  if (key && Number.isFinite(number) && number >= 0) map.set(key, number);
 }
 
 export function normalizeFrequencyData(data) {
@@ -80,15 +97,16 @@ async function loadFrequencyFile(language, fileName, { signal, basePath = FREQUE
   }
   throwIfAborted(signal, 'frequency_parse');
   const normalized = normalizeFrequencyData(payload);
+  if (normalized.size === 0) throw new Error('Empty or unrecognized frequency table');
   frequencyCache.set(key, normalized);
   return normalized;
 }
 
 function extractIpm(data, word) {
-  if (!data) return 0;
+  if (!data) return null;
   const key = normalizeWord(word);
-  if (data instanceof Map) return data.get(key) ?? data.get(key.normalize('NFD').replace(/[\u0300-\u036f]/g, '')) ?? 0;
-  return normalizeFrequencyData(data).get(key) || 0;
+  if (data instanceof Map) return data.get(key) ?? data.get(key.normalize('NFD').replace(/[\u0300-\u036f]/g, '')) ?? null;
+  return normalizeFrequencyData(data).get(key) ?? null;
 }
 
 export function getLanguageCategoryWeights(language) {
@@ -131,13 +149,17 @@ export async function getFrequencyProfile(language, word, { signal, basePath = F
         const data = await loadFrequencyFile(lang, fileName, { signal, basePath });
         throwIfAborted(signal, `frequency:${category}`);
         const observed=extractIpm(data, word);
-        const truncated=typeof source==='object' && source.complete===false || /min\d+|top\d+/i.test(fileName);
+        const truncated = isIncompleteFrequencySource(source, fileName);
         const cutoff=typeof source==='object' && source.cutoffIpm != null ? Number(source.cutoffIpm) : NaN;
-        if(observed===0 && truncated){
+        if (observed === null && truncated) {
           ipm_values.push(null);
           ipm_intervals.push({ min: 0, max: Number.isFinite(cutoff) && cutoff >= 0 ? cutoff : null });
-          warnings.push(`Frequency is below an unknown or configured cutoff: ${lang}/${sourceId}`);
-        } else { ipm_values.push(observed); ipm_intervals.push({ min: observed, max: observed }); }
+          warnings.push(`Frequency is unobserved in an incomplete source: ${lang}/${sourceId}`);
+        } else {
+          const ipm = observed ?? 0;
+          ipm_values.push(ipm);
+          ipm_intervals.push({ min: ipm, max: ipm });
+        }
       } catch (error) {
         if (isAbortError(error, signal)) throw normalizeAbortError(error, { stage: `frequency:${category}` });
         const requiredness = optional ? 'Optional' : 'Required';
