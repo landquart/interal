@@ -1,0 +1,38 @@
+name: Verify historical SLR cleaner against full archived count vector
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-slr-historical-cleaner.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-aggregate-source-repair-20261210
+            associativvordes/audit/experimental-index/ipm-source-repair/subtitle-ambiguity-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover original archived counts and verify entire native vector
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16211554042/zip" > raw.zip
+          unzip -p raw.zip 1a218e0dcf1597f5fb01594f241ebd6dca9c9f5b04ffb72fdb0ef82058786232.raw > original.raw
+          echo '505c8211bdbe81d05604af7e9729b71a5e320111bafaaa5b9cd113b48713446d  original.raw' | sha256sum -c
+          curl -fLsS --retry 2 'https://raw.githubusercontent.com/landquart/interal/8091a177d9d7ba763b85be9b26396981b5e6a060/associativvordes/frequency%20lists/es/es_wordlist.cleaned_recommended_min100_ipm6.json' -o historical.json
+          python "$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-aggregate-source-repair-20261210/reconcile_slr_cleaner.py" --raw original.raw --historical historical.json --out result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slr-historical-cleaner-verification
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
