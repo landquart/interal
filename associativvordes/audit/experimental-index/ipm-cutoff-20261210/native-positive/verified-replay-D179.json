@@ -1,0 +1,209 @@
+{
+  "schema": "verified-native-positive-audit-v1",
+  "workflow_run": 48476095910,
+  "job": 148911931591,
+  "commit": "85cc2331bd1551dae447609300c80af07d2ee7ff",
+  "conclusion": "success",
+  "parent_logical_sha256": "b0d49df95c89cd00a8f44e668d43458f000f13f1e976226245797c7251bf2e30",
+  "artifact": {
+    "id": 16367732691,
+    "digest": "sha256:55973d466b226228cf36bce69163f859af0c71feb97165c0f003b1fc7c66c509",
+    "name": "v181-native-positive-residual"
+  },
+  "audit": {
+    "base_sha256": "8ccf6ccf2777bba2e1e0d1e05b6e193a38ffc1e559be43be034d72bae24c9b76",
+    "complete": false,
+    "correction_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "corrections": 0,
+    "dictionaries": {
+      "de": {
+        "artifact": 15888987561,
+        "artifact_sha256": "cd1a71cebfbd87fca41e4a642c4178cd1d08830fce94eb5eaa2b4264e4078a50",
+        "exact_target_records": 1168,
+        "license": "CC-BY-SA / GFDL; Wiktionary extraction by Wiktextract",
+        "record_count": 6859,
+        "record_output_sha256": "ed42a612b804c4722826b934c638c4c428585973d86f7ecab401e97052c8fd69",
+        "source_line_count": 1344153,
+        "source_role": "supplemental_source_until_exact_pin_and_sense_verified",
+        "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+        "source_url": "https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz",
+        "target_pin": "1531f8c4eb38666249242577f1ade082cdcc559e9eda27c96c50980bede21fdc"
+      },
+      "en": {
+        "artifact": 15888429424,
+        "artifact_sha256": "e6388f5bf24f916e887d9ad7b71de0317bb82eafabd5846c970602fa87eca1b6",
+        "exact_target_records": 4412,
+        "license": "CC-BY-SA / GFDL; Wiktionary extraction by Wiktextract",
+        "record_count": 24459,
+        "record_output_sha256": "f0a387358d673d32223a02997357e770a69aa2b1a43915b63f3a72d92835bceb",
+        "source_line_count": 11121531,
+        "source_role": "supplemental_source_until_exact_pin_and_sense_verified",
+        "source_sha256": "5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291",
+        "source_url": "https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz",
+        "target_pin": "1531f8c4eb38666249242577f1ade082cdcc559e9eda27c96c50980bede21fdc"
+      },
+      "es": {
+        "artifact": 15887999011,
+        "artifact_sha256": "cf4fcafc84829df90f5b9d60d19594af5dd16a7f05e35ca4c362bcfa4044c4ee",
+        "exact_target_records": 1427,
+        "license": "CC-BY-SA / GFDL; Wiktionary extraction by Wiktextract",
+        "record_count": 7194,
+        "record_output_sha256": "34a2a4a4ca3e3d1a252a531c4ec6d74f75513af2e142d6f093d2cc49867ed20b",
+        "source_line_count": 1019825,
+        "source_role": "supplemental_source_until_exact_pin_and_sense_verified",
+        "source_sha256": "206001cbdfc783cf4076789366e2c0cb27860da739ddfcc0189c4c878b189da1",
+        "source_url": "https://kaikki.org/eswiktionary/raw-wiktextract-data.jsonl.gz",
+        "target_pin": "1531f8c4eb38666249242577f1ade082cdcc559e9eda27c96c50980bede21fdc"
+      },
+      "fr": {
+        "artifact": 15890127675,
+        "artifact_sha256": "a93e6fee07fcdd0e494e1697a70227265234e092f1eb26e084ac9179f622150e",
+        "exact_target_records": 3390,
+        "license": "CC-BY-SA / GFDL; Wiktionary extraction by Wiktextract",
+        "record_count": 16789,
+        "record_output_sha256": "09bf7aff6ec61cffacef8b655f555bf83984d9668d8f0daaf1ecdbca5438cb43",
+        "source_line_count": 7497189,
+        "source_role": "supplemental_source_until_exact_pin_and_sense_verified",
+        "source_sha256": "33c7b73bc11d2533c9c0e0be6484ded76bd9ff29337065f2070b4f1b7d2e4f3c",
+        "source_url": "https://kaikki.org/frwiktionary/raw-wiktextract-data.jsonl.gz",
+        "target_pin": "1531f8c4eb38666249242577f1ade082cdcc559e9eda27c96c50980bede21fdc"
+      },
+      "it": {
+        "artifact": 15889828879,
+        "artifact_sha256": "0b007556374d9011780aaaee6ac234229c78cca18f5e385dcb59a0df4ad377b5",
+        "exact_target_records": 1630,
+        "license": "CC-BY-SA / GFDL; Wiktionary extraction by Wiktextract",
+        "record_count": 7018,
+        "record_output_sha256": "9fc4b970a8fc01123f29e318222c9ebcd6f9dca0386e29f76ad93717f9d6f284",
+        "source_line_count": 805088,
+        "source_role": "supplemental_source_until_exact_pin_and_sense_verified",
+        "source_sha256": "075c981ca609a66d62471b9484b612b3269843aa6790806acd4bbb7615811d80",
+        "source_url": "https://kaikki.org/itwiktionary/raw-wiktextract-data.jsonl.gz",
+        "target_pin": "1531f8c4eb38666249242577f1ade082cdcc559e9eda27c96c50980bede21fdc"
+      },
+      "ru": {
+        "artifact": 15889247612,
+        "artifact_sha256": "a3c8b3d423c3c1f2df7d3126699c2a92040f6dedd545517b8bef40f6e8ba1696",
+        "exact_target_records": 2645,
+        "license": "CC-BY-SA / GFDL; Wiktionary extraction by Wiktextract",
+        "record_count": 9400,
+        "record_output_sha256": "fc8a7c6a463176ee1256483ed1c32416bbc2118a3f0e0068a2be512e7603e461",
+        "source_line_count": 2737018,
+        "source_role": "supplemental_source_until_exact_pin_and_sense_verified",
+        "source_sha256": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da",
+        "source_url": "https://kaikki.org/ruwiktionary/raw-wiktextract-data.jsonl.gz",
+        "target_pin": "1531f8c4eb38666249242577f1ade082cdcc559e9eda27c96c50980bede21fdc"
+      }
+    },
+    "prior_unknown": 3125,
+    "source_manifest_sha256": "b4991db74c122eace8a6eecf1c565da32a78b61f63a0b5ad5e6ab37cc501b074",
+    "source_reports": {
+      "de/dlexdb.lemma.cleaned_ipm6.json": "5fa5f8061826dc92264bbd1c4bd2fa051041ce2e8daf68de8659dafa8f60dfb3",
+      "es/corpes_xxi.lemma.cleaned_ipm6.json": "be8e70b392d24df35c494d7d7835b1f990d8d890d1df61c2a5bbd73f24dc1f04",
+      "es/lifcach_1.1_all.lemma.cleaned_ipm6.json": "e9f1c498f9788e61473486e7c30da44d1c772ba5f4498e949cdbc02a60f0f992",
+      "fr/lexik.wikipedia.lemma.cleaned_ipm6.json": "d492b30a2e9fccd28d9a2b71e5d257957c6b61e38a2b2e0f672bcb305db0ee54",
+      "fr/lexique383.livres.lemma.cleaned_ipm6.json": "10ec2012da470e3ee5997d6dff02a605678703c2fe912be1b7ede3a199133597",
+      "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": "37a5b90bcc2bf8fb076a77d27f8b01a307dc6029f84ae84dda081af85f3de17c",
+      "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": "ef0ba6d57974443183111e8d729050bada322db4cd1bee860c59f5e244b0b798"
+    },
+    "sources": {
+      "de/deu_lemma_rank_word_ipm_corrected.json": {
+        "prior_unknown": 759,
+        "source_requires_other_method": 759
+      },
+      "de/dlexdb.lemma.cleaned_ipm6.json": {
+        "prior_unknown": 1,
+        "unresolved_identity_or_conflict": 1
+      },
+      "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+        "prior_unknown": 1,
+        "source_requires_other_method": 1
+      },
+      "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+        "prior_unknown": 2,
+        "source_requires_other_method": 2
+      },
+      "en/bnc-clean2.lemmatized_spacy_ipm6.json": {
+        "prior_unknown": 259,
+        "source_requires_other_method": 259
+      },
+      "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+        "prior_unknown": 16,
+        "source_requires_other_method": 16
+      },
+      "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+        "prior_unknown": 16,
+        "source_requires_other_method": 16
+      },
+      "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+        "prior_unknown": 17,
+        "source_requires_other_method": 17
+      },
+      "es/corpes_xxi.lemma.cleaned_ipm6.json": {
+        "no_positive_exact_native_row": 131,
+        "prior_unknown": 159,
+        "unresolved_identity_or_conflict": 28
+      },
+      "es/es_wordlist.lemmatized_stanza_ipm6.json": {
+        "prior_unknown": 672,
+        "source_requires_other_method": 672
+      },
+      "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+        "prior_unknown": 4,
+        "source_requires_other_method": 4
+      },
+      "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+        "prior_unknown": 4,
+        "source_requires_other_method": 4
+      },
+      "es/lifcach_1.1_all.lemma.cleaned_ipm6.json": {
+        "no_positive_exact_native_row": 122,
+        "no_positive_native_POS": 1,
+        "prior_unknown": 162,
+        "unresolved_identity_or_conflict": 38,
+        "unreviewed_approved_variant": 1
+      },
+      "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+        "prior_unknown": 10,
+        "source_requires_other_method": 10
+      },
+      "fr/lexik.wikipedia.lemma.cleaned_ipm6.json": {
+        "no_positive_exact_native_row": 11,
+        "prior_unknown": 33,
+        "unresolved_identity_or_conflict": 22
+      },
+      "fr/lexique383.livres.lemma.cleaned_ipm6.json": {
+        "no_positive_exact_native_row": 36,
+        "prior_unknown": 125,
+        "unresolved_identity_or_conflict": 89
+      },
+      "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+        "prior_unknown": 4,
+        "source_requires_other_method": 4
+      },
+      "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+        "prior_unknown": 2,
+        "source_requires_other_method": 2
+      },
+      "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+        "prior_unknown": 2,
+        "source_requires_other_method": 2
+      },
+      "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": {
+        "prior_unknown": 241,
+        "source_requires_other_method": 241
+      },
+      "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": {
+        "no_positive_exact_native_row": 151,
+        "prior_unknown": 625,
+        "unresolved_identity_or_conflict": 472,
+        "unreviewed_approved_variant": 2
+      },
+      "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": {
+        "prior_unknown": 11,
+        "unresolved_identity_or_conflict": 9,
+        "unreviewed_approved_variant": 2
+      }
+    }
+  }
+}
