@@ -1,0 +1,65 @@
+name: Rebuild locked aggregate wordform allocations
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: [.github/workflows/ipm-aggregate-source-repair.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {lang: en, artifact: 16211484345, member: c7e109369782653666cb21012d20bc027061a2c9e36b8c32d9f4c73010cc7064.raw, pin: 5d6e12ca8cb5c298cc2c9fcb20348a3b626b65c3e7f20f5b45d2fb74a40de28e}
+          - {lang: es, artifact: 16211554042, member: 1a218e0dcf1597f5fb01594f241ebd6dca9c9f5b04ffb72fdb0ef82058786232.raw, pin: 505c8211bdbe81d05604af7e9729b71a5e320111bafaaa5b9cd113b48713446d}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LANG_CODE: ${{ matrix.lang }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index
+            associativvordes/frequency lists
+            associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover immutable source, dictionary and base
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/ipm-agg/morph /tmp/ipm-agg/lookup
+          cd /tmp/ipm-agg
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/${{ matrix.artifact }}/zip" > raw.zip
+          unzip -p raw.zip '${{ matrix.member }}' > original.raw
+          echo "${{ matrix.pin }}  original.raw" | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16430215407/zip" > base.zip
+          echo "cafa0ccb6834fdb625532bd2547b53f30bb601291062f84ab7af8a2732c05520  base.zip" | sha256sum -c
+          unzip -p base.zip D334.sqlite.zst > base.sqlite.zst
+          zstd -dq base.sqlite.zst -o base.sqlite
+          echo "f35be49168fd9af1955a49a3b0ee664238386a662e995279f65db72662625b08  base.sqlite" | sha256sum -c
+          python - "$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-recovery-d182-wikiforms/morph-lock.json" "$LANG_CODE" <<'PY'
+          import json,sys,urllib.request
+          iso,commit,*_=json.load(open(sys.argv[1]))[sys.argv[2]]
+          urllib.request.urlretrieve(f'https://raw.githubusercontent.com/unimorph/{iso}/{commit}/{iso}',f'morph/{iso}')
+          PY
+          pip download --no-deps spacy-lookups-data==1.0.5
+          unzip -p spacy_lookups_data-*.whl "spacy_lookups_data/data/$LANG_CODE"_lemma_lookup.json.gz > "lookup/$LANG_CODE"_lemma_lookup.json.gz
+      - name: Rebuild and verify historical allocation
+        run: |
+          python associativvordes/audit/experimental-index/ipm-aggregate-source-repair-20261210/rebuild.py \
+            --language "$LANG_CODE" --raw /tmp/ipm-agg/original.raw \
+            --manifest associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction/source-manifest.json \
+            --approved 'associativvordes/frequency lists' \
+            --morph-lock associativvordes/audit/experimental-index/ipm-recovery-d182-wikiforms/morph-lock.json \
+            --morph /tmp/ipm-agg/morph --lookup /tmp/ipm-agg/lookup \
+            --base /tmp/ipm-agg/base.sqlite --out /tmp/ipm-agg/result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aggregate-repair-${{ matrix.lang }}
+          path: /tmp/ipm-agg/result
+          if-no-files-found: error
