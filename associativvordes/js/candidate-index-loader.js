@@ -143,13 +143,15 @@ function getLegacyShardMeta(manifest, language, shardId) {
   return { ...found, id: shardIdFromFile(found.file) };
 }
 
+import { validIndexFrequency } from './index-frequency-profile.js';
+
 function normalizeSource(source) {
   if (!isPlainObject(source)) return null;
   const id = typeof source.id === 'string' && source.id.trim() ? source.id : null;
   const file = typeof source.file === 'string' && source.file.trim() ? source.file : (typeof source.filename === 'string' && source.filename.trim() ? source.filename : null);
   const category = typeof source.category === 'string' && source.category.trim() ? source.category : (typeof source.corpus_category === 'string' && source.corpus_category.trim() ? source.corpus_category : (typeof source.type === 'string' && source.type.trim() ? source.type : null));
   const rawIpm = source.ipm ?? source.IPM ?? source.frequency_ipm;
-  const ipm = typeof rawIpm === 'number' && Number.isFinite(rawIpm) ? rawIpm : (Number.isFinite(Number(rawIpm)) ? Number(rawIpm) : null);
+  const ipm = typeof rawIpm === 'number' && Number.isFinite(rawIpm) ? rawIpm : (rawIpm != null && typeof rawIpm === 'string' && rawIpm.trim() && Number.isFinite(Number(rawIpm)) ? Number(rawIpm) : null);
   return id && file && category && ipm != null ? { id, file, category, ipm } : null;
 }
 
@@ -166,7 +168,7 @@ function validateLegacyShardPayload(payload, language, shardMeta, diagnostics) {
     if (typeof entry.word !== 'string' || !entry.word) invalid(`entry ${index} word is required`);
     if (typeof entry.normalized !== 'string' || !entry.normalized) invalid(`entry ${index} normalized is required`);
     if (typeof entry.search_form !== 'string' || !entry.search_form) invalid(`entry ${index} search_form is required`);
-    if (typeof entry.frequency_score !== 'number' || !Number.isFinite(entry.frequency_score) || entry.frequency_score < 0 || entry.frequency_score > 100) invalid(`entry ${index} frequency_score is invalid`);
+    if (!validIndexFrequency(entry.frequency_score,entry.frequency_interval)) invalid(`entry ${index} frequency_score is invalid`);
     if (!(entry.rank === null || typeof entry.rank === 'number') || (typeof entry.rank === 'number' && !Number.isFinite(entry.rank))) invalid(`entry ${index} rank is invalid`);
     if (!Array.isArray(entry.sources) || !entry.sources.length) invalid(`entry ${index} sources are required`);
     const sources = entry.sources.map(normalizeSource);
