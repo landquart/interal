@@ -215,16 +215,34 @@ jobs:
           for x in (a,b):x.pop("physical_sha256")
           assert a==b
           PYVERIFY
-          mkdir -p "$RUNNER_TEMP/d182-checkpoint"
-          zstd -3 -T0 "$RUNNER_TEMP/verified-terminal-rosters.sqlite" -o "$RUNNER_TEMP/d182-checkpoint/D182.sqlite.zst"
-          cp "$RUNNER_TEMP/verified-terminal-rosters.json" "$RUNNER_TEMP/d182-checkpoint/parent.json"
-          (cd "$RUNNER_TEMP/d182-checkpoint"; sha256sum D182.sqlite.zst parent.json > SHA256SUMS)
-          rm "$RUNNER_TEMP/verified-child-rosters.sqlite" "$RUNNER_TEMP/verified-terminal-rosters.sqlite"
-      - name: Upload reusable verified D182 checkpoint
+          rm "$RUNNER_TEMP/verified-child-rosters.sqlite"
+      - name: Reconcile exact child rosters from proven routed opponents
+        shell: bash
+        run: |
+          set -euo pipefail
+          C=associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+          Q="$C/d181-empty-predecessors"
+          P="$C/d183-routed-child-opponents"
+          python "$Q/compile.py" "$RUNNER_TEMP/verified-terminal-rosters.sqlite" "$RUNNER_TEMP/routed-proof.json" --routed
+          cmp "$P/proof.json" "$RUNNER_TEMP/routed-proof.json"
+          python "$Q/test_guards.py" "$RUNNER_TEMP/verified-terminal-rosters.sqlite" --routed
+          python "$P/apply.py" "$RUNNER_TEMP/verified-terminal-rosters.sqlite" "$RUNNER_TEMP/verified-terminal-rosters.json" "$P/proof.json" "$RUNNER_TEMP/verified-routed-rosters.sqlite" "$RUNNER_TEMP/verified-routed-rosters.json"
+          python - "$P/integration-receipt.json" "$RUNNER_TEMP/verified-routed-rosters.json" <<'PYVERIFY'
+          import json,sys
+          a,b=[json.load(open(p)) for p in sys.argv[1:]]
+          for x in (a,b):x.pop("physical_sha256")
+          assert a==b
+          PYVERIFY
+          mkdir -p "$RUNNER_TEMP/d183-checkpoint"
+          zstd -3 -T0 "$RUNNER_TEMP/verified-routed-rosters.sqlite" -o "$RUNNER_TEMP/d183-checkpoint/D183.sqlite.zst"
+          cp "$RUNNER_TEMP/verified-routed-rosters.json" "$RUNNER_TEMP/d183-checkpoint/parent.json"
+          (cd "$RUNNER_TEMP/d183-checkpoint"; sha256sum D183.sqlite.zst parent.json > SHA256SUMS)
+          rm "$RUNNER_TEMP/verified-terminal-rosters.sqlite" "$RUNNER_TEMP/verified-routed-rosters.sqlite"
+      - name: Upload reusable verified D183 checkpoint
         uses: actions/upload-artifact@v4
         with:
-          name: v181-d182-verified-checkpoint
-          path: ${{ runner.temp }}/d182-checkpoint/
+          name: v181-d183-verified-checkpoint
+          path: ${{ runner.temp }}/d183-checkpoint/
           if-no-files-found: error
           compression-level: 0
       - name: Save Russian WaCky replay evidence

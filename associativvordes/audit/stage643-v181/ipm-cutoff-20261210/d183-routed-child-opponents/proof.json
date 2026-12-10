@@ -1,0 +1,1244 @@
+{
+  "filter_counts": {
+    "child_admitted_scope_partition_drift": 1,
+    "multiple_or_preexisting_origins": 18,
+    "owner_archive_or_current_identity_drift": 3,
+    "predecessor_archive_not_explicitly_empty": 161,
+    "rank_not_strict_or_not_reconcilable": 51,
+    "typed_or_possible_residual": 171,
+    "validated": 10
+  },
+  "global_certified": false,
+  "models": [
+    {
+      "exact_scopes": {
+        "et11:membership:2729": [
+          "et11:lexeme:2729",
+          "et11:sense:2729",
+          "declamation"
+        ]
+      },
+      "model": "stage643:model:clam:en:latin-pivot:declamatio",
+      "model_payload_sha256": "fa396cfbcc96bf6d37e15ac0ec5275d43f8bf5ee04e58c3cac8c7e31b2284ace",
+      "predecessor": "stage643:model:clam:en:prefix:away:de",
+      "ranks": {
+        "stage643_model_rank": {
+          "F": [
+            2.3376909418451484,
+            2.3376909418451484
+          ],
+          "admitted_count": 1,
+          "archive": "48d7cbea740eb3c28f7788c5ca67892a90ffad77cba170a781e77200fc3c9008",
+          "competitor_count": 0,
+          "winner": "et11:lexeme:2729"
+        },
+        "stage643_working_rank": {
+          "F": [
+            2.3376909418451484,
+            2.3376909418451484
+          ],
+          "admitted_count": 1,
+          "archive": "4bb960f95c7dd3a85a774813d6174b378e6d13e5d3a1da08141d3d3603f6ff9c",
+          "competitor_count": 0,
+          "winner": "et11:lexeme:2729"
+        }
+      },
+      "recorded_opponent_routes": {
+        "stage643_model_rank": [
+          {
+            "exact_document": "b23f0e133c1fbe5550a0d0214c639e4743aaf18bacfb044d3d62deec6c0f3f77",
+            "exact_document_sha256": "0cefd96d5031289b3d734d9eae3c56ca1c3e7163f0c19ed810ce48745cb99c24",
+            "original": [
+              "external",
+              "declaimer\tnoun",
+              66.6763453898193,
+              66.6763453898193
+            ],
+            "retained": [
+              "external",
+              "declaimer\tnoun",
+              66.6763453898193,
+              66.6763453898193
+            ],
+            "typed_model": "stage643:model:clam:en:prefix:away:de"
+          }
+        ],
+        "stage643_working_rank": [
+          {
+            "exact_document": "b23f0e133c1fbe5550a0d0214c639e4743aaf18bacfb044d3d62deec6c0f3f77",
+            "exact_document_sha256": "0cefd96d5031289b3d734d9eae3c56ca1c3e7163f0c19ed810ce48745cb99c24",
+            "original": [
+              "external",
+              "declaimer\tnoun",
+              66.6763453898193,
+              66.6763453898193
+            ],
+            "retained": [
+              "external",
+              "declaimer\tnoun",
+              66.6763453898193,
+              66.6763453898193
+            ],
+            "typed_model": "stage643:model:clam:en:prefix:away:de"
+          }
+        ]
+      },
+      "revisions": [
+        [
+          126,
+          "f996f058a5b1a0964441685cc80abc7a5843f8d6b015ad13e31d015e7e036c20"
+        ]
+      ]
+    },
+    {
+      "exact_scopes": {
+        "et11:membership:3678": [
+          "et11:lexeme:3678",
+          "et11:sense:3678",
+          "Prädiktion"
+        ]
+      },
+      "model": "stage643:model:dic:de:latin-pivot:praedictio",
+      "model_payload_sha256": "58c6fe47b8fa057f9e4853c25d66ee195327b56791056ebc825427be7e880399",
+      "predecessor": "stage643:model:dic:de:prefix:before:prae",
+      "ranks": {
+        "stage643_model_rank": {
+          "F": [
+            0.0,
+            33.817158228745804
+          ],
+          "admitted_count": 1,
+          "archive": "142a904493d85ca2aed2946f4029838ba1ec7aa8db50edc0104d57dba7825fab",
+          "competitor_count": 0,
+          "winner": "et11:lexeme:3678"
+        },
+        "stage643_working_rank": {
+          "F": [
+            0.0,
+            33.817158228745804
+          ],
+          "admitted_count": 1,
+          "archive": "37d908b03e461ec73587356243979baf26ae32edae437e19e2525531587e34ca",
+          "competitor_count": 0,
+          "winner": "et11:lexeme:3678"
+        }
+      },
+      "recorded_opponent_routes": {
+        "stage643_model_rank": [
+          {
+            "exact_document": "3ed5ebd996820023965dd535af6dd268efd0e0843f8fa1d511f1e71408db5298",
+            "exact_document_sha256": "be7583ba4e982312f45fb910dffda5b781b1f7a970b6cc716d1cf820982ed826",
+            "original": [
+              "external",
+              "Prädikatenlogik\tnoun",
+              100,
+              1.9554643560928255
+            ],
+            "retained": [
+              "external",
+              "Prädikatenlogik\tnoun",
+              100,
+              1.9554643560928255
+            ],
+            "typed_model": "stage643:model:dic:de:prefix:before:prae"
+          }
+        ],
+        "stage643_working_rank": [
+          {
+            "exact_document": "3ed5ebd996820023965dd535af6dd268efd0e0843f8fa1d511f1e71408db5298",
+            "exact_document_sha256": "be7583ba4e982312f45fb910dffda5b781b1f7a970b6cc716d1cf820982ed826",
+            "original": [
+              "external",
+              "Prädikatenlogik\tnoun",
+              100,
+              1.9554643560928255
+            ],
+            "retained": [
+              "external",
+              "Prädikatenlogik\tnoun",
+              100,
+              1.9554643560928255
+            ],
+            "typed_model": "stage643:model:dic:de:prefix:before:prae"
+          }
+        ]
+      },
+      "revisions": [
+        [
+          132,
+          "864ded38b4397cda3513382b4eabdc987ed1c24262d619c4a519bb905e79b010"
+        ]
+      ]
+    },
+    {
+      "exact_scopes": {
+        "et11:membership:4288": [
+          "et11:lexeme:4288",
+          "et11:sense:4288",
+          "deflection"
+        ]
+      },
+      "model": "stage643:model:flex:en:latin-pivot:deflexio",
+      "model_payload_sha256": "201dbe23e9c270a6e9294f97a6362c7970729d8e11e2d14e2b82041edf877ab7",
+      "predecessor": "stage643:model:flex:en:prefix:away:de",
+      "ranks": {
+        "stage643_model_rank": {
+          "F": [
+            3.900371611729027,
+            12.015267099440454
+          ],
+          "admitted_count": 1,
+          "archive": "0721fa6fe6b4a5db7d97184745297d77f51e1a0ad64d1b67f68a082f28065b7d",
+          "competitor_count": 0,
+          "winner": "et11:lexeme:4288"
+        },
+        "stage643_working_rank": {
+          "F": [
+            3.900371611729027,
+            12.015267099440454
+          ],
+          "admitted_count": 1,
+          "archive": "3604a656ca3471368eef22e761d4c22b0cf253615db82e4972679936fe8d2ba1",
+          "competitor_count": 0,
+          "winner": "et11:lexeme:4288"
+        }
+      },
+      "recorded_opponent_routes": {
+        "stage643_model_rank": [
+          {
+            "exact_document": "79d5d36d5cda2bc5ea34fe3cde0d7a5f18454d506bcbfd598c4d9806365b7b0e",
+            "exact_document_sha256": "ea426bf38f084afc68ed391d78e5c37c927a4842dd4d4e261e7ec56eef2c3a43",
+            "original": [
+              "external",
+              "deflective\tadj",
+              66.7370502083287,
+              66.7370502083287
+            ],
+            "retained": [
+              "external",
+              "deflective\tadj",
+              66.7370502083287,
+              66.7370502083287
+            ],
+            "typed_model": "stage643:model:flex:en:prefix:away:de"
+          },
+          {
+            "exact_document": "0c4f84d859f4a62f0307269a4494eb126ecb91f1f8e61a32dc4565238f5ecf8e",
+            "exact_document_sha256": "08e46bc57fa339cb50993be2febec88ea79c34dc8b2762e50c59d588b6e4c435",
+            "original": [
+              "external",
+              "deflector\tnoun",
+              5.625474833782472,
+              5.625474833782472
+            ],
+            "retained": [
+              "external",
+              "deflector\tnoun",
+              5.625474833782472,
+              5.625474833782472
+            ],
+            "typed_model": "stage643:model:flex:en:prefix:away:de"
+          }
+        ],
+        "stage643_working_rank": [
+          {
+            "exact_document": "79d5d36d5cda2bc5ea34fe3cde0d7a5f18454d506bcbfd598c4d9806365b7b0e",
+            "exact_document_sha256": "ea426bf38f084afc68ed391d78e5c37c927a4842dd4d4e261e7ec56eef2c3a43",
+            "original": [
+              "external",
+              "deflective\tadj",
+              66.7370502083287,
+              66.7370502083287
+            ],
+            "retained": [
+              "external",
+              "deflective\tadj",
+              66.7370502083287,
+              66.7370502083287
+            ],
+            "typed_model": "stage643:model:flex:en:prefix:away:de"
+          },
+          {
+            "exact_document": "0c4f84d859f4a62f0307269a4494eb126ecb91f1f8e61a32dc4565238f5ecf8e",
+            "exact_document_sha256": "08e46bc57fa339cb50993be2febec88ea79c34dc8b2762e50c59d588b6e4c435",
+            "original": [
+              "external",
+              "deflector\tnoun",
+              5.625474833782472,
+              5.625474833782472
+            ],
+            "retained": [
+              "external",
+              "deflector\tnoun",
+              5.625474833782472,
+              5.625474833782472
+            ],
+            "typed_model": "stage643:model:flex:en:prefix:away:de"
+          }
+        ]
+      },
+      "revisions": [
+        [
+          138,
+          "0adc4749c62e417591d52de6490783f85212ff72659c2ece93b0878c80d958b5"
+        ]
+      ]
+    },
+    {
+      "archived_views": {
+        "stage643_archive_POS_disposition": {
+          "stage643_model_rank": "28cf5deeabda5836b0e3184cf96ba5fdf94d32b93a884257b70dda5d0de04c83",
+          "stage643_working_rank": "77b6b0624652ceeeb6474f2c8de94d3da206ead0b0ce9e5264fefea9a8933bd7"
+        },
+        "stage643_archive_head_disposition": {
+          "stage643_model_rank": "28cf5deeabda5836b0e3184cf96ba5fdf94d32b93a884257b70dda5d0de04c83",
+          "stage643_working_rank": "77b6b0624652ceeeb6474f2c8de94d3da206ead0b0ce9e5264fefea9a8933bd7"
+        }
+      },
+      "exact_moves": {
+        "et11:membership:4341": [
+          151,
+          "679d750de99153b24c8cb84ef36b36c8c2e4409dd3666b6d1ca8acc31252bd8f"
+        ],
+        "et11:membership:4342": [
+          127,
+          "04c530133c7e9aabf8a0c667f1dc3c343bd066d1ae2b307ee35082fa8a913384"
+        ],
+        "et11:membership:4348": [
+          151,
+          "26fde4d4ad41886dea7f6303dd52b40d0c788e26d45cd62896c8913a72423370"
+        ]
+      },
+      "exact_scopes": {
+        "et11:membership:4342": [
+          "et11:lexeme:4342",
+          "et11:sense:4342",
+          "influx"
+        ]
+      },
+      "model": "stage643:model:flu:en:latin-pivot:influxus",
+      "model_payload_sha256": "11348ce34e514eaf91f39f871802eabae4d600040f5778a0b851e6282b2fa655",
+      "predecessor": "stage643:model:flu:en:prefix:direction:in",
+      "predecessor_terminal": true,
+      "ranks": {
+        "stage643_model_rank": {
+          "F": [
+            20.33567579425839,
+            20.33567579425839
+          ],
+          "admitted_count": 1,
+          "archive": "18e386eebab170b1acb6136bf3adbffbad8773976f30d7a31cf39c6df2d58adb",
+          "competitor_count": 0,
+          "winner": "et11:lexeme:4342"
+        },
+        "stage643_working_rank": {
+          "F": [
+            20.33567579425839,
+            20.33567579425839
+          ],
+          "admitted_count": 1,
+          "archive": "3058b634ada93d41c35f49c10d1264a51f6f056816c2316e71beeec28bb6aa90",
+          "competitor_count": 0,
+          "winner": "et11:lexeme:4342"
+        }
+      },
+      "recorded_opponent_routes": {
+        "stage643_model_rank": [
+          {
+            "exact_document": "41fe79a964162bd94f6e4c95c4e69ff3359db3a8ca4671773d86334e8c364ae3",
+            "exact_document_sha256": "364b444c04daf6b566efae17316c4c7e27eb4477cffbf9532b5b91848a802c77",
+            "original": [
+              "external",
+              "influenceable\tadj",
+              100,
+              66.66666666666667
+            ],
+            "retained": [
+              "external",
+              "influenceable\tadj",
+              100,
+              66.66666666666667
+            ],
+            "typed_model": "stage643:model:flu:en:latin-pivot:influentia"
+          },
+          {
+            "exact_document": "576cd7c73574cd1258a6c197393999eeb0b410faab5557579c3e4015a8407b62",
+            "exact_document_sha256": "32ac8340bc2aa42a3e8f1ca9a380fb722e4057ac3c0d9f34cdf6ea571edf6359",
+            "original": [
+              "external",
+              "influencer\tnoun",
+              3.5538592822334016,
+              3.5538592822334016
+            ],
+            "retained": [
+              "external",
+              "influencer\tnoun",
+              3.5538592822334016,
+              3.5538592822334016
+            ],
+            "typed_model": "stage643:model:flu:en:latin-pivot:influentia"
+          },
+          {
+            "exact_document": "dd0eeb6fc0e4a225e905711be8be00675f8069130686d3ebafc95e16af362ef3",
+            "exact_document_sha256": "67644ab71042e2a47aff80f465bc802a26f39e0f053164e5caab6f8145c3d4f7",
+            "original": [
+              "external",
+              "influencive\tadj",
+              100,
+              66.66666666666667
+            ],
+            "retained": [
+              "external",
+              "influencive\tadj",
+              100,
+              66.66666666666667
+            ],
+            "typed_model": "stage643:model:flu:en:latin-pivot:influentia"
+          },
+          {
+            "exact_document": "324c2c9fe51581ad87e54438dc6c9da6b3f1d5197ccc3c3d6b26f84a15af7ddd",
+            "exact_document_sha256": "6afa7494a06d5fcc944728f79e8ae703cc34286f3cb771c75cf0aa2b74870f93",
+            "original": [
+              "external",
+              "influentially\tadv",
+              66.6763453898193,
+              66.6763453898193
+            ],
+            "retained": [
+              "external",
+              "influentially\tadv",
+              66.6763453898193,
+              66.6763453898193
+            ],
+            "typed_model": "stage643:model:flu:en:latin-pivot:influentia"
+          },
+          {
+            "exact_document": "acba718abfb98e8a2e4370d377b668303b7fe6ed4e4a85a4922f682581ebb4f2",
+            "exact_document_sha256": "dc06463780c839d0c4254249665da03a5aabea67598a19c11db06269bf90ec0b",
+            "original": [
+              "external",
+              "superinfluential\tadj",
+              100,
+              66.66666666666667
+            ],
+            "retained": [
+              "external",
+              "superinfluential\tadj",
+              100,
+              66.66666666666667
+            ],
+            "typed_model": "stage643:model:flu:en:latin-pivot:influentia"
+          },
+          {
+            "exact_document": "8a1eeabff2cf7e82038afea604dd40b83469042a80047a3e2dce8a4f065389a9",
+            "exact_document_sha256": "61f504265be368d3351943fba1976557d8d3f5bb517b76be0b76a08316c95c19",
+            "original": [
+              "external",
+              "uninfluential\tadj",
+              67.02148599223871,
+              33.688152658905366
+            ],
+            "retained": [
+              "external",
+              "uninfluential\tadj",
+              67.02148599223871,
+              33.688152658905366
+            ],
+            "typed_model": "stage643:model:flu:en:latin-pivot:influentia"
+          }
+        ],
+        "stage643_working_rank": [
+          {
+            "exact_document": "41fe79a964162bd94f6e4c95c4e69ff3359db3a8ca4671773d86334e8c364ae3",
+            "exact_document_sha256": "364b444c04daf6b566efae17316c4c7e27eb4477cffbf9532b5b91848a802c77",
+            "original": [
+              "external",
+              "influenceable\tadj",
+              100,
+              66.66666666666667
+            ],
+            "retained": [
+              "external",
+              "influenceable\tadj",
+              100,
+              66.66666666666667
+            ],
+            "typed_model": "stage643:model:flu:en:latin-pivot:influentia"
+          },
+          {
+            "exact_document": "576cd7c73574cd1258a6c197393999eeb0b410faab5557579c3e4015a8407b62",
+            "exact_document_sha256": "32ac8340bc2aa42a3e8f1ca9a380fb722e4057ac3c0d9f34cdf6ea571edf6359",
+            "original": [
+              "external",
+              "influencer\tnoun",
+              3.5538592822334016,
+              3.5538592822334016
+            ],
+            "retained": [
+              "external",
+              "influencer\tnoun",
+              3.5538592822334016,
+              3.5538592822334016
+            ],
+            "typed_model": "stage643:model:flu:en:latin-pivot:influentia"
+          },
+          {
+            "exact_document": "dd0eeb6fc0e4a225e905711be8be00675f8069130686d3ebafc95e16af362ef3",
+            "exact_document_sha256": "67644ab71042e2a47aff80f465bc802a26f39e0f053164e5caab6f8145c3d4f7",
+            "original": [
+              "external",
+              "influencive\tadj",
+              100,
+              66.66666666666667
+            ],
+            "retained": [
+              "external",
+              "influencive\tadj",
+              100,
+              66.66666666666667
+            ],
+            "typed_model": "stage643:model:flu:en:latin-pivot:influentia"
+          },
+          {
+            "exact_document": "324c2c9fe51581ad87e54438dc6c9da6b3f1d5197ccc3c3d6b26f84a15af7ddd",
+            "exact_document_sha256": "6afa7494a06d5fcc944728f79e8ae703cc34286f3cb771c75cf0aa2b74870f93",
+            "original": [
+              "external",
+              "influentially\tadv",
+              66.6763453898193,
+              66.6763453898193
+            ],
+            "retained": [
+              "external",
+              "influentially\tadv",
+              66.6763453898193,
+              66.6763453898193
+            ],
+            "typed_model": "stage643:model:flu:en:latin-pivot:influentia"
+          },
+          {
+            "exact_document": "acba718abfb98e8a2e4370d377b668303b7fe6ed4e4a85a4922f682581ebb4f2",
+            "exact_document_sha256": "dc06463780c839d0c4254249665da03a5aabea67598a19c11db06269bf90ec0b",
+            "original": [
+              "external",
+              "superinfluential\tadj",
+              100,
+              66.66666666666667
+            ],
+            "retained": [
+              "external",
+              "superinfluential\tadj",
+              100,
+              66.66666666666667
+            ],
+            "typed_model": "stage643:model:flu:en:latin-pivot:influentia"
+          },
+          {
+            "exact_document": "8a1eeabff2cf7e82038afea604dd40b83469042a80047a3e2dce8a4f065389a9",
+            "exact_document_sha256": "61f504265be368d3351943fba1976557d8d3f5bb517b76be0b76a08316c95c19",
+            "original": [
+              "external",
+              "uninfluential\tadj",
+              67.02148599223871,
+              33.688152658905366
+            ],
+            "retained": [
+              "external",
+              "uninfluential\tadj",
+              67.02148599223871,
+              33.688152658905366
+            ],
+            "typed_model": "stage643:model:flu:en:latin-pivot:influentia"
+          }
+        ]
+      },
+      "revisions": [
+        [
+          127,
+          "57d6051496b53299d2809b250a8b68b02f7fb8df16b63d6808b65148b417a7ef"
+        ],
+        [
+          151,
+          "dcbad436c53edeb7dbb04d3619719689ba4a3f4d3f924721abd8e3ca888662ca"
+        ]
+      ]
+    },
+    {
+      "exact_scopes": {
+        "et11:membership:4494": [
+          "et11:lexeme:4494",
+          "et11:sense:4494",
+          "refraction"
+        ]
+      },
+      "model": "stage643:model:frag:en:latin-pivot:refractio",
+      "model_payload_sha256": "6c8e54adfd1a1fd5b343c515be836a7b839f8fb02938cc4a02f25593eb41755b",
+      "predecessor": "stage643:model:frag:en:prefix:back:re",
+      "ranks": {
+        "stage643_model_rank": {
+          "F": [
+            7.9850963746266705,
+            7.9850963746266705
+          ],
+          "admitted_count": 1,
+          "archive": "fb353f8f2f002d85e4db1b34eaa48c837e3d5b40f6b9de7d1da28648cd3815ee",
+          "competitor_count": 0,
+          "winner": "et11:lexeme:4494"
+        },
+        "stage643_working_rank": {
+          "F": [
+            7.9850963746266705,
+            7.9850963746266705
+          ],
+          "admitted_count": 1,
+          "archive": "871ac99f52ba2cd6ab07588efd532dbf86e5c78d48e7813476ab7f4d45257286",
+          "competitor_count": 0,
+          "winner": "et11:lexeme:4494"
+        }
+      },
+      "recorded_opponent_routes": {
+        "stage643_model_rank": [
+          {
+            "exact_document": "a0f5b9f017df02585bf7deff4a1c94e6c19a391435dfcc94af2b1d25873065ed",
+            "exact_document_sha256": "7e9eb21278299c6957d1b6d1f5e48bced48a62f170dc3f6effee99286be6a6ad",
+            "original": [
+              "external",
+              "refractive\tadj",
+              7.7340588308695395,
+              7.7340588308695395
+            ],
+            "retained": [
+              "external",
+              "refractive\tadj",
+              7.7340588308695395,
+              7.7340588308695395
+            ],
+            "typed_model": "stage643:model:frag:en:prefix:back:re"
+          },
+          {
+            "exact_document": "5b8c298586ddc6c3a5e45ba94eabc17316d0540ec556d0693a17eb4fbb5dbf5a",
+            "exact_document_sha256": "bb1ce16cfaa379c28a443d00605faf5ce9df53d6cbb7534ee6a65254b97510e5",
+            "original": [
+              "external",
+              "refractor\tnoun",
+              35.30002940527735,
+              35.30002940527735
+            ],
+            "retained": [
+              "external",
+              "refractor\tnoun",
+              35.30002940527735,
+              35.30002940527735
+            ],
+            "typed_model": "stage643:model:frag:en:prefix:back:re"
+          }
+        ],
+        "stage643_working_rank": [
+          {
+            "exact_document": "a0f5b9f017df02585bf7deff4a1c94e6c19a391435dfcc94af2b1d25873065ed",
+            "exact_document_sha256": "7e9eb21278299c6957d1b6d1f5e48bced48a62f170dc3f6effee99286be6a6ad",
+            "original": [
+              "external",
+              "refractive\tadj",
+              7.7340588308695395,
+              7.7340588308695395
+            ],
+            "retained": [
+              "external",
+              "refractive\tadj",
+              7.7340588308695395,
+              7.7340588308695395
+            ],
+            "typed_model": "stage643:model:frag:en:prefix:back:re"
+          },
+          {
+            "exact_document": "5b8c298586ddc6c3a5e45ba94eabc17316d0540ec556d0693a17eb4fbb5dbf5a",
+            "exact_document_sha256": "bb1ce16cfaa379c28a443d00605faf5ce9df53d6cbb7534ee6a65254b97510e5",
+            "original": [
+              "external",
+              "refractor\tnoun",
+              35.30002940527735,
+              35.30002940527735
+            ],
+            "retained": [
+              "external",
+              "refractor\tnoun",
+              35.30002940527735,
+              35.30002940527735
+            ],
+            "typed_model": "stage643:model:frag:en:prefix:back:re"
+          }
+        ]
+      },
+      "revisions": [
+        [
+          129,
+          "9cb4c90e4ee6e62f4c6237751789d4362d59ecc417901469b3a57cc911267466"
+        ]
+      ]
+    },
+    {
+      "exact_scopes": {
+        "et11:membership:7706": [
+          "et11:lexeme:7706",
+          "et11:sense:7706",
+          "admonitory"
+        ]
+      },
+      "model": "stage643:model:mon:en:latin-pivot:admonitorium",
+      "model_payload_sha256": "98ed6a2796f99933d7da4f354439d21c140119a007189c4481fdb38df43ac063",
+      "predecessor": "stage643:model:mon:en:prefix:direction:ad",
+      "ranks": {
+        "stage643_model_rank": {
+          "F": [
+            0.8353109453808044,
+            1.1524298975017575
+          ],
+          "admitted_count": 1,
+          "archive": "8d44eeae05e5e3575ee51939131b29b4070c5f4316e2d6d956ecbba7074f07ae",
+          "competitor_count": 0,
+          "winner": "et11:lexeme:7706"
+        },
+        "stage643_working_rank": {
+          "F": [
+            0.8353109453808044,
+            1.1524298975017575
+          ],
+          "admitted_count": 1,
+          "archive": "81951fd48a6667f32299e3973422e9731ca36d6ee4fe283e38923bc2fa3a4cd2",
+          "competitor_count": 0,
+          "winner": "et11:lexeme:7706"
+        }
+      },
+      "recorded_opponent_routes": {
+        "stage643_model_rank": [
+          {
+            "exact_document": "8654f0880d123fe92312b09cba5fa2d76cd5399e32c3763b593547c48c6a7ee9",
+            "exact_document_sha256": "2e16ec654818b5987bbfac8623500e7a20d68f6efe370257b8a309b9e6ba4ea4",
+            "original": [
+              "external",
+              "admonisher\tnoun",
+              66.68056550651367,
+              66.68056550651367
+            ],
+            "retained": [
+              "external",
+              "admonisher\tnoun",
+              66.68056550651367,
+              66.68056550651367
+            ],
+            "typed_model": "stage643:model:mon:en:prefix:direction:ad"
+          },
+          {
+            "exact_document": "fb165001b9383e1e5e879ec53b7a4b13f6f93ae9e7fd671920f6fa0c44d2011a",
+            "exact_document_sha256": "799bdce6e9ac2cac042733a9e30a2ee66eee3311628f541c7ef7c50cfa144846",
+            "original": [
+              "external",
+              "admonitive\tadj",
+              66.66666666666667,
+              66.66666666666667
+            ],
+            "retained": [
+              "external",
+              "admonitive\tadj",
+              66.66666666666667,
+              66.66666666666667
+            ],
+            "typed_model": "stage643:model:mon:en:latin-pivot:admonitio"
+          }
+        ],
+        "stage643_working_rank": [
+          {
+            "exact_document": "8654f0880d123fe92312b09cba5fa2d76cd5399e32c3763b593547c48c6a7ee9",
+            "exact_document_sha256": "2e16ec654818b5987bbfac8623500e7a20d68f6efe370257b8a309b9e6ba4ea4",
+            "original": [
+              "external",
+              "admonisher\tnoun",
+              66.68056550651367,
+              66.68056550651367
+            ],
+            "retained": [
+              "external",
+              "admonisher\tnoun",
+              66.68056550651367,
+              66.68056550651367
+            ],
+            "typed_model": "stage643:model:mon:en:prefix:direction:ad"
+          },
+          {
+            "exact_document": "fb165001b9383e1e5e879ec53b7a4b13f6f93ae9e7fd671920f6fa0c44d2011a",
+            "exact_document_sha256": "799bdce6e9ac2cac042733a9e30a2ee66eee3311628f541c7ef7c50cfa144846",
+            "original": [
+              "external",
+              "admonitive\tadj",
+              66.66666666666667,
+              66.66666666666667
+            ],
+            "retained": [
+              "external",
+              "admonitive\tadj",
+              66.66666666666667,
+              66.66666666666667
+            ],
+            "typed_model": "stage643:model:mon:en:latin-pivot:admonitio"
+          }
+        ]
+      },
+      "revisions": [
+        [
+          126,
+          "fec2ec34934356fa55d80e929ac53235bfba257e2c9aeee28b6bd15133e99ef1"
+        ],
+        [
+          147,
+          "5adb7b8d695495115cfb81c734e86025c943e3b833bf54dfce92afe94fbd991f"
+        ]
+      ]
+    },
+    {
+      "exact_scopes": {
+        "et11:membership:9648": [
+          "et11:lexeme:9648",
+          "et11:sense:9648",
+          "impurity"
+        ]
+      },
+      "model": "stage643:model:pur:en:latin-pivot:impuritas",
+      "model_payload_sha256": "59ba9036a764b67a22e7ab295b26c01059c6202f84fbb31218e566045dd10705",
+      "predecessor": "stage643:model:pur:en:prefix:negative:in",
+      "ranks": {
+        "stage643_model_rank": {
+          "F": [
+            6.2285481144546955,
+            12.497048794503064
+          ],
+          "admitted_count": 1,
+          "archive": "c995c23f444cc92b75ab5e14b3c557a7fe183986b96492e0cce53d21d3e33f70",
+          "competitor_count": 0,
+          "winner": "et11:lexeme:9648"
+        },
+        "stage643_working_rank": {
+          "F": [
+            6.2285481144546955,
+            12.497048794503064
+          ],
+          "admitted_count": 1,
+          "archive": "def44cb9ba37fc5aa6d575434bb2741b02046138cb510c50a2fb553914f68717",
+          "competitor_count": 0,
+          "winner": "et11:lexeme:9648"
+        }
+      },
+      "recorded_opponent_routes": {
+        "stage643_model_rank": [
+          {
+            "exact_document": "e4af8d7adcd5efb9e73acccfc4d47a2d6ece24764b78d67648beeffa7d92f5a1",
+            "exact_document_sha256": "9ef953c65f9b5c05bf839d15e2cd2e31ccb02acc6d14b839a885064b0c048a61",
+            "original": [
+              "external",
+              "impuration\tnoun",
+              66.66666666666667,
+              66.66666666666667
+            ],
+            "retained": [
+              "external",
+              "impuration\tnoun",
+              66.66666666666667,
+              66.66666666666667
+            ],
+            "typed_model": "stage643:model:pur:en:prefix:negative:in"
+          },
+          {
+            "exact_document": "e956fb690cd891daa8587e64400f42320a036d516725e89ca0c8338e2def4234",
+            "exact_document_sha256": "deac8b12ed74ee9efb17b07a44b338ffc7c17910f30008090923afb7b49ea67a",
+            "original": [
+              "external",
+              "impurely\tadv",
+              66.68601101131524,
+              66.68601101131524
+            ],
+            "retained": [
+              "external",
+              "impurely\tadv",
+              66.68601101131524,
+              66.68601101131524
+            ],
+            "typed_model": "stage643:model:pur:en:prefix:negative:in"
+          },
+          {
+            "exact_document": "c819380eddd20395a5b4d1ab99e17930f717cc23d7d5351aead4684d1e2b5fbc",
+            "exact_document_sha256": "1c34571e36fea8fc06fa8bdbb12b05a7ba7cbd0587f59fd1463c2c9ab0bbc04e",
+            "original": [
+              "external",
+              "impureness\tnoun",
+              66.66666666666667,
+              66.66666666666667
+            ],
+            "retained": [
+              "external",
+              "impureness\tnoun",
+              66.66666666666667,
+              66.66666666666667
+            ],
+            "typed_model": "stage643:model:pur:en:prefix:negative:in"
+          }
+        ],
+        "stage643_working_rank": [
+          {
+            "exact_document": "e4af8d7adcd5efb9e73acccfc4d47a2d6ece24764b78d67648beeffa7d92f5a1",
+            "exact_document_sha256": "9ef953c65f9b5c05bf839d15e2cd2e31ccb02acc6d14b839a885064b0c048a61",
+            "original": [
+              "external",
+              "impuration\tnoun",
+              66.66666666666667,
+              66.66666666666667
+            ],
+            "retained": [
+              "external",
+              "impuration\tnoun",
+              66.66666666666667,
+              66.66666666666667
+            ],
+            "typed_model": "stage643:model:pur:en:prefix:negative:in"
+          },
+          {
+            "exact_document": "e956fb690cd891daa8587e64400f42320a036d516725e89ca0c8338e2def4234",
+            "exact_document_sha256": "deac8b12ed74ee9efb17b07a44b338ffc7c17910f30008090923afb7b49ea67a",
+            "original": [
+              "external",
+              "impurely\tadv",
+              66.68601101131524,
+              66.68601101131524
+            ],
+            "retained": [
+              "external",
+              "impurely\tadv",
+              66.68601101131524,
+              66.68601101131524
+            ],
+            "typed_model": "stage643:model:pur:en:prefix:negative:in"
+          },
+          {
+            "exact_document": "c819380eddd20395a5b4d1ab99e17930f717cc23d7d5351aead4684d1e2b5fbc",
+            "exact_document_sha256": "1c34571e36fea8fc06fa8bdbb12b05a7ba7cbd0587f59fd1463c2c9ab0bbc04e",
+            "original": [
+              "external",
+              "impureness\tnoun",
+              66.66666666666667,
+              66.66666666666667
+            ],
+            "retained": [
+              "external",
+              "impureness\tnoun",
+              66.66666666666667,
+              66.66666666666667
+            ],
+            "typed_model": "stage643:model:pur:en:prefix:negative:in"
+          }
+        ]
+      },
+      "revisions": [
+        [
+          127,
+          "c9b414aeb7294fb3042d250359f30201883b990eaf2feb9f48889782de6e259f"
+        ]
+      ]
+    },
+    {
+      "exact_scopes": {
+        "et11:membership:10077": [
+          "et11:lexeme:10077",
+          "et11:sense:10077",
+          "Korruption"
+        ],
+        "s642:membership:21eb04b279ca7a83a1c79b17a91eae898aefcb11fba6b5c5589a8c9a4a5debbb": [
+          "s642:lexeme:77d9053327401d47f92338e544e4104eb1552e91f15f719e3fb45b05d2439fd7",
+          "s642:sense:61f63eb7f994b9dd0d2ffef6507c0db2cc99da35a788957d0cef75df2ef164b2",
+          "korruptionsanfällig"
+        ],
+        "s642:membership:54f5913a884ef9b292e816d97d12f7d00529128cb3ad85d67f3440eee90da05b": [
+          "s642:lexeme:83949b42d7c15a2f22161aa95085ee9bf2ac4cf3de422fe78c17bef4143f87e1",
+          "s642:sense:421318b023f337f0cbf15b8325469070d1a3cddb05c91daada691350e54e9b1b",
+          "Korruptionsvorwurf"
+        ],
+        "s642:membership:e36d7a5406d87767ff8920ad63b557c5f0e09a8b27acec56a6846baddd727900": [
+          "s642:lexeme:c7c512650f9571acce8e8953629012088275651f3520b3bba92a0cb9424b73bb",
+          "s642:sense:9629eddf852de04dd8e366a286fdfd7d8b38f32922ef16ec3c9945c3cc65f412",
+          "korruptionsverdächtig"
+        ]
+      },
+      "model": "stage643:model:rup:de:latin-pivot:corruptio",
+      "model_payload_sha256": "1fd55710b50a04ed75e825704de0f6ecd0e2e6117477aec5c9744d23feb6cae3",
+      "predecessor": "stage643:model:rup:de:prefix:intensive:con",
+      "ranks": {
+        "stage643_model_rank": {
+          "F": [
+            41.6952445812759,
+            41.6952445812759
+          ],
+          "admitted_count": 4,
+          "archive": "1d89cd714fb533ba3393843fc77e31dda168d130d819a142f3a280b22fdc762c",
+          "competitor_count": 0,
+          "winner": "et11:lexeme:10077"
+        },
+        "stage643_working_rank": {
+          "F": [
+            41.6952445812759,
+            41.6952445812759
+          ],
+          "admitted_count": 4,
+          "archive": "bacffb6bcc29fab164f893a637c46931433d14359463b374df01c7049c9448b1",
+          "competitor_count": 0,
+          "winner": "et11:lexeme:10077"
+        }
+      },
+      "recorded_opponent_routes": {
+        "stage643_model_rank": [
+          {
+            "exact_document": "b3c4bb3197b2146102933921260e123773d115b481ff5a194add64568d46ee5a",
+            "exact_document_sha256": "e1b94a0b419609316c5e3df11643a0b34cadb3dfca9b87f1c10cefbbdb61160e",
+            "original": [
+              "external",
+              "korrumpierbar\tadj",
+              67.03103095063186,
+              67.03103095063186
+            ],
+            "retained": [
+              "external",
+              "korrumpierbar\tadj",
+              67.03103095063186,
+              67.03103095063186
+            ],
+            "typed_model": "stage643:model:rup:de:prefix:intensive:con"
+          }
+        ],
+        "stage643_working_rank": [
+          {
+            "exact_document": "b3c4bb3197b2146102933921260e123773d115b481ff5a194add64568d46ee5a",
+            "exact_document_sha256": "e1b94a0b419609316c5e3df11643a0b34cadb3dfca9b87f1c10cefbbdb61160e",
+            "original": [
+              "external",
+              "korrumpierbar\tadj",
+              67.03103095063186,
+              67.03103095063186
+            ],
+            "retained": [
+              "external",
+              "korrumpierbar\tadj",
+              67.03103095063186,
+              67.03103095063186
+            ],
+            "typed_model": "stage643:model:rup:de:prefix:intensive:con"
+          }
+        ]
+      },
+      "revisions": [
+        [
+          130,
+          "e7360d94eb4c5c67089c6a54174ced0afdfa10306d24f67cede24e72624d504b"
+        ],
+        [
+          157,
+          "dedf2241fc5a3b2cd51cbeb44d5cb7b65cbed6522817bd5305117442b15f1f62"
+        ]
+      ]
+    },
+    {
+      "exact_scopes": {
+        "et11:membership:10076": [
+          "et11:lexeme:10076",
+          "et11:sense:10076",
+          "korrupt"
+        ]
+      },
+      "model": "stage643:model:rup:de:latin-pivot:corruptus-lexicalized-adjective",
+      "model_payload_sha256": "3bbbc205f585b6d28d5ae66309bf0eca947fd5fe9268261c51cda8d142a55fab",
+      "predecessor": "stage643:model:rup:de:prefix:intensive:con",
+      "ranks": {
+        "stage643_model_rank": {
+          "F": [
+            32.38580416606567,
+            32.38580416606567
+          ],
+          "admitted_count": 1,
+          "archive": "1d89cd714fb533ba3393843fc77e31dda168d130d819a142f3a280b22fdc762c",
+          "competitor_count": 0,
+          "winner": "et11:lexeme:10076"
+        },
+        "stage643_working_rank": {
+          "F": [
+            32.38580416606567,
+            32.38580416606567
+          ],
+          "admitted_count": 1,
+          "archive": "bacffb6bcc29fab164f893a637c46931433d14359463b374df01c7049c9448b1",
+          "competitor_count": 0,
+          "winner": "et11:lexeme:10076"
+        }
+      },
+      "recorded_opponent_routes": {
+        "stage643_model_rank": [
+          {
+            "exact_document": "b3c4bb3197b2146102933921260e123773d115b481ff5a194add64568d46ee5a",
+            "exact_document_sha256": "e1b94a0b419609316c5e3df11643a0b34cadb3dfca9b87f1c10cefbbdb61160e",
+            "original": [
+              "external",
+              "korrumpierbar\tadj",
+              67.03103095063186,
+              67.03103095063186
+            ],
+            "retained": [
+              "external",
+              "korrumpierbar\tadj",
+              67.03103095063186,
+              67.03103095063186
+            ],
+            "typed_model": "stage643:model:rup:de:prefix:intensive:con"
+          }
+        ],
+        "stage643_working_rank": [
+          {
+            "exact_document": "b3c4bb3197b2146102933921260e123773d115b481ff5a194add64568d46ee5a",
+            "exact_document_sha256": "e1b94a0b419609316c5e3df11643a0b34cadb3dfca9b87f1c10cefbbdb61160e",
+            "original": [
+              "external",
+              "korrumpierbar\tadj",
+              67.03103095063186,
+              67.03103095063186
+            ],
+            "retained": [
+              "external",
+              "korrumpierbar\tadj",
+              67.03103095063186,
+              67.03103095063186
+            ],
+            "typed_model": "stage643:model:rup:de:prefix:intensive:con"
+          }
+        ]
+      },
+      "revisions": [
+        [
+          130,
+          "e7360d94eb4c5c67089c6a54174ced0afdfa10306d24f67cede24e72624d504b"
+        ],
+        [
+          157,
+          "dedf2241fc5a3b2cd51cbeb44d5cb7b65cbed6522817bd5305117442b15f1f62"
+        ]
+      ]
+    },
+    {
+      "exact_scopes": {
+        "et11:membership:12150": [
+          "et11:lexeme:12150",
+          "et11:sense:12150",
+          "distraction"
+        ]
+      },
+      "model": "stage643:model:trah:en:latin-pivot:distractio",
+      "model_payload_sha256": "c1e12e565cb9d9189c9ee26ac1acf0be21dedbfc1b9ed410d2ce9d7e46d406a1",
+      "predecessor": "stage643:model:trah:en:prefix:apart:dis",
+      "ranks": {
+        "stage643_model_rank": {
+          "F": [
+            34.2389723873521,
+            34.2389723873521
+          ],
+          "admitted_count": 1,
+          "archive": "79a3b0a22747391f95921ed9296aca08e0dde51ce4a342ff174818343f010603",
+          "competitor_count": 0,
+          "winner": "et11:lexeme:12150"
+        },
+        "stage643_working_rank": {
+          "F": [
+            34.2389723873521,
+            34.2389723873521
+          ],
+          "admitted_count": 1,
+          "archive": "35b2e1456d798ec0eb4e9de62089abf904231af52e8ffce3bc12cf9326bff8f7",
+          "competitor_count": 0,
+          "winner": "et11:lexeme:12150"
+        }
+      },
+      "recorded_opponent_routes": {
+        "stage643_model_rank": [
+          {
+            "exact_document": "d3c9ec1e8da477e088e24d0d56a2d80eb2902c65060ccb9c96c1746a0d43b2fe",
+            "exact_document_sha256": "d6e639e2cc75421444310854a98996d87b4cdd3ebf21460cd576d122945b2092",
+            "original": [
+              "external",
+              "distracter\tnoun",
+              33.866876374894225,
+              33.866876374894225
+            ],
+            "retained": [
+              "external",
+              "distracter\tnoun",
+              33.866876374894225,
+              33.866876374894225
+            ],
+            "typed_model": "stage643:model:trah:en:prefix:apart:dis"
+          },
+          {
+            "exact_document": "332352e09f13d0f73965b1d5093b713a4b2bc3b9ff5576d6296f86b12c3fc1bf",
+            "exact_document_sha256": "10a37d572b858edeb4f84dab659877cfa8923c53dc2bd39cd3fa9361c43c7b38",
+            "original": [
+              "external",
+              "distractive\tadj",
+              66.72869113208638,
+              66.72869113208638
+            ],
+            "retained": [
+              "external",
+              "distractive\tadj",
+              66.72869113208638,
+              66.72869113208638
+            ],
+            "typed_model": "stage643:model:trah:en:prefix:apart:dis"
+          }
+        ],
+        "stage643_working_rank": [
+          {
+            "exact_document": "d3c9ec1e8da477e088e24d0d56a2d80eb2902c65060ccb9c96c1746a0d43b2fe",
+            "exact_document_sha256": "d6e639e2cc75421444310854a98996d87b4cdd3ebf21460cd576d122945b2092",
+            "original": [
+              "external",
+              "distracter\tnoun",
+              33.866876374894225,
+              33.866876374894225
+            ],
+            "retained": [
+              "external",
+              "distracter\tnoun",
+              33.866876374894225,
+              33.866876374894225
+            ],
+            "typed_model": "stage643:model:trah:en:prefix:apart:dis"
+          },
+          {
+            "exact_document": "332352e09f13d0f73965b1d5093b713a4b2bc3b9ff5576d6296f86b12c3fc1bf",
+            "exact_document_sha256": "10a37d572b858edeb4f84dab659877cfa8923c53dc2bd39cd3fa9361c43c7b38",
+            "original": [
+              "external",
+              "distractive\tadj",
+              66.72869113208638,
+              66.72869113208638
+            ],
+            "retained": [
+              "external",
+              "distractive\tadj",
+              66.72869113208638,
+              66.72869113208638
+            ],
+            "typed_model": "stage643:model:trah:en:prefix:apart:dis"
+          }
+        ]
+      },
+      "revisions": [
+        [
+          151,
+          "f314c25d2211c01931d8e02aa09c9dddfb7302bfb8a64da4f59273120fcb43de"
+        ]
+      ]
+    }
+  ]
+}

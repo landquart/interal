@@ -3,7 +3,7 @@ import json,shutil,sqlite3,sys,tempfile
 from pathlib import Path
 from compile import compile,need,ARCH,RANKS,POOL
 
-def candidates(c):return {p["model"]:p for p in compile(c,only_terminal="--terminal" in sys.argv[2:])["models"]}
+def candidates(c):return {p["model"]:p for p in compile(c,only_terminal="--terminal" in sys.argv[2:],only_routed="--routed" in sys.argv[2:])["models"]}
 
 def test(path):
     with tempfile.TemporaryDirectory(dir=path.resolve().parent) as tmp:
@@ -27,6 +27,13 @@ def test(path):
                 ("INSERT INTO residual VALUES(?,?,?)",(key,json.dumps({"model":model}),0),"held typed scope"),
                 ("UPDATE binding SET model_id=? WHERE membership_id=?",(parent,scope),"missing routed binding or reappearing parent"),
             ]
+            if "--routed" in sys.argv[2:]:
+                v=proof["recorded_opponent_routes"][t][0]
+                o=v["retained"]
+                m=v["typed_model"]
+                to=json.loads(db.execute(f"SELECT payload FROM {POOL} WHERE rank_table=? AND model=?",(t,m)).fetchone()[0])
+                to["recorded_competitors"].remove(o)
+                trials.append((f"UPDATE {POOL} SET payload=? WHERE rank_table=? AND model=?",(json.dumps(to),t,m),"routed rival lost from destination"))
             for sql,args,name in trials:
                 db.execute("SAVEPOINT control")
                 db.execute(sql,args)
