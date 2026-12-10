@@ -2,7 +2,7 @@ name: Recover immutable historical pre-lemmatization allocations
 on:
   push:
     branches: [audit/associative-index-retrieval-optimization-20261202]
-    paths: [.github/workflows/ipm-aggregate-archived-replay.yml]
+    paths: [.github/workflows/ipm-aggregate-archived-replay.yml, associativvordes/audit/experimental-index/ipm-aggregate-source-repair-20261210/replay_archived.py]
   workflow_dispatch:
 permissions:
   contents: read
