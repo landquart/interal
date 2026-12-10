@@ -24,12 +24,19 @@ def ro(p):return sqlite3.connect(p.resolve().as_uri()+'?mode=ro&immutable=1',uri
 def load(p):return json.loads(p.read_bytes())
 def write(p,x):p.write_text(J(x)+'\n',encoding='utf8')
 def run(a):
+    global PARENT,LEDGER,VERSIONS,REV
     parent=load(a.parent);manifest=load(a.manifest)
-    need(parent['checkpoint']=='D334' and parent['logical_sha256']==PARENT and parent['physical_sha256']==sha(a.base),'immutable D334 parent')
+    parent_name=parent['checkpoint'];next_name='D335' if parent_name=='D334' else 'D336'
+    oldledger=d334.LEDGER;oldversions=d334.VERSIONS;oldextra={d334.HISTORY}
+    if parent_name=='D335':
+        PARENT='c1cf41c38e8a1c503eb78318a59162451f446c6bd7f1cb2070fd6f920c193718'
+        oldledger='stage643_ipm_archived_prelemma_d335';oldversions='stage643_source_revisions_d335';oldextra=set()
+        LEDGER='stage643_ipm_archived_prelemma_d336';VERSIONS='stage643_source_revisions_d336';REV='d336-verified-spanish-archived-prelemma-allocation'
+    need(parent_name in ('D334','D335') and parent['logical_sha256']==PARENT and parent['physical_sha256']==sha(a.base),'immutable parent')
     a.out.mkdir(parents=True,exist_ok=False)
     patch={};observations=[];versions={}
     with ro(a.base) as c:
-        oldtables={'ipm_lexeme','ipm_lexeme_source','binding','stage643_frequency_replay','stage643_membership_ipm','direct_preferred_model',POOL,*RANKS,d334.LEDGER,'ipm_source',d334.VERSIONS,d334.HISTORY}
+        oldtables={'ipm_lexeme','ipm_lexeme_source','binding','stage643_frequency_replay','stage643_membership_ipm','direct_preferred_model',POOL,*RANKS,oldledger,'ipm_source',oldversions}|oldextra
         need(logical_hash(c,oldtables)==PARENT,'exact parent logical state')
         for folder in a.recovered:
             r=load(folder/'receipt.json');s=r['source'];l=s.split('/')[0]
@@ -48,6 +55,7 @@ def run(a):
             else:
                 _,N,pin=SPEC[l];commit,blob,_=LOCK[l]
             need(r['complete_surface_replay'] and r['all_historical_rows_native_verified'] and r['rounding_disagreements']==0,'every archived count independently native verified')
+            if l=='es':need(r['historical_native_count_rule_verified_all_rows'] and r['native_count_statistics']['mode_verified_historical_native_rule']==r['historical_surface_rows'],'complete exact historical Spanish count vector')
             need(r['historical_prelemma_commit']==commit and r['historical_prelemma_blob']==blob and r['historical_denominator']==N==r['historical_reconstructed_mass']==r['denominator'],'historical source identity')
             need(r['source_sha256']==pin==manifest[s]['sha256'] and r['approved_sha256']==manifest[s]['adapted_sha256'],'original approved source')
             need(c.execute('SELECT sha256 FROM ipm_source WHERE id=?',(s,)).fetchone()==(r['approved_sha256'],),'current source lock')
@@ -109,7 +117,7 @@ def run(a):
     ap=a.out/'source-audit.json';write(ap,au)
     def ac(x,m,mp):need(x==au and m==manifest and sha(mp)==au['source_manifest_sha256'],'audit lock')
     def rc(z,r,cfg,m,au,db):need(z==patch[z['lexeme'],z['source']] and list(r[:4])==z['prior'] and r[4:6]==(z['language'],z['word']) and cfg[z['source']]['sha256']==z['approved_sha256'],'exact prior row')
-    dst=a.out/'D335.sqlite'
+    dst=a.out/(next_name+'.sqlite')
     rr=apply(a.base,f,ap,a.manifest,dst,a.out/'source-staging-receipt.json',policy=dict(base=sha(a.base),ledger=LEDGER,revision=REV,audit=ac,row=rc))
     need(rr['corrected_pairs']==len(patch) and rr['legacy_F_recomputed_without_source_changes']==0,'all source slots updated')
     with sqlite3.connect(dst.resolve().as_uri(),uri=True) as db:
@@ -158,14 +166,14 @@ def run(a):
         revised[s].update(adapted_sha256=z['corrected_source_sha256'],previous_adapted_sha256=z['previous_source_sha256'],
             adapted_format=z['format'],source_group_path=z['source_group_path'],normalization_denominator=z['denominator'],
             unassigned_eligible_count=z['unassigned_count'],experimental=True,candidate_inventory_not_proven_exhaustive=True)
-    write(a.out/'source-manifest-d335.json',revised);write(a.out/'source-versions.json',versions)
-    out=dict(checkpoint='D335',parent_logical_sha256=PARENT,physical_sha256=sha(dst),logical_sha256=digest,source_pairs=56650,lexemes=14440,
+    write(a.out/('source-manifest-'+next_name.lower()+'.json'),revised);write(a.out/'source-versions.json',versions)
+    out=dict(checkpoint=next_name,parent_logical_sha256=PARENT,physical_sha256=sha(dst),logical_sha256=digest,source_pairs=56650,lexemes=14440,
              all_verified_archived_source_slots_migrated=len(patch),source_versions=len(versions),statistics={s:v['statistics'] for s,v in versions.items()},
              experimental_unknown_upper=unknown,previous_experimental_unknown_upper=parent['experimental_unknown_upper'],
              remaining=rem,accepted_source_checkpoint_preserved='D331-D333',experimental_only=True,actual_lexical_IPM_recovery_complete=False,
              candidate_inventory_not_proven_exhaustive=True,methodology_unchanged=True,source_roster_unchanged=True,
              production_changed=False,global_certified=False,complete=False,integrity_check='ok',foreign_key_check='ok')
-    write(a.out/'parent.json',out);print('D335_SUMMARY',J(out),flush=True)
+    write(a.out/'parent.json',out);print(next_name+'_SUMMARY',J(out),flush=True)
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     for k in ('base','parent','manifest','out'):p.add_argument('--'+k,type=Path,required=True)
