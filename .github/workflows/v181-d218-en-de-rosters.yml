@@ -1,0 +1,85 @@
+name: V181 D218 exact English and German roster checks
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d218-en-de-rosters.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d218-en-de-roster-integration/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch and verify exact snapshot and all three source archives
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          fetch () { curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" -o "$2"; }
+          fetch 16376702512 parent.zip & A=$!
+          fetch 16067239172 english.zip & B=$!
+          curl -fLsS --retry 3 'https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl.gz' -o de-subset.gz & C=$!
+          curl -fLsS --retry 3 'https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz' -o de-native.gz & D=$!
+          wait "$A"; wait "$B"; wait "$C"; wait "$D"
+          echo '2759eaa076d7cc9ab2856a6c5edc3069d2128eca570e1c96e8e9cd608b6a9211  parent.zip' | sha256sum -c
+          echo 'd1164c529db892e3f6640dc2caae47e8f8ad9a266f077dfd36227d1bfa80dc07  english.zip' | sha256sum -c
+          echo 'e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520  de-subset.gz' | sha256sum -c
+          echo '3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe  de-native.gz' | sha256sum -c
+          unzip -oq parent.zip
+          sha256sum -c SHA256SUMS
+          zstd -dq D213.sqlite.zst
+          python - <<'PY'
+          from zipfile import ZipFile
+          from shutil import copyfileobj
+          with ZipFile('english.zip') as z:
+              members=[f'original.gz.part-0{i}' for i in range(3)]
+              assert sum(z.getinfo(m).file_size for m in members)==534186395
+              with open('en.gz','wb') as d:
+                  for m in members:
+                      with z.open(m) as s: copyfileobj(s,d)
+          PY
+      - name: Replay exact rosters and audit all unchanged records
+        shell: bash
+        run: |
+          set -euo pipefail
+          B="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210"
+          E="$B/d215-en-benedictio"
+          X="$B/d216-en-extradition-proof"
+          G="$B/d215-de-archived-child-audit"
+          P="$B/d218-en-de-roster-integration"
+          cd "$RUNNER_TEMP"
+          python "$E/replay.py" D213.sqlite > en-benedictio.json
+          cmp en-benedictio.json "$E/proof.json"
+          python "$X/scan_heads.py" en.gz > extradition-heads.json
+          gzip -dc "$X/raw-heads-expanded.json.gz" | cmp extradition-heads.json -
+          python "$X/compile.py" D213.sqlite extradition-heads.json > en-extradition.json
+          cmp en-extradition.json "$X/proof.json"
+          gzip -dc "$G/locks.json.gz" > "$G/locks.json"
+          python "$G/replay_sources.py" de-subset.gz de-native.gz
+          python "$G/compile.py" D213.sqlite > de-proof.json
+          gzip -dc "$G/proof.json.gz" | cmp de-proof.json -
+          python "$G/test_guards.py" D213.sqlite
+          python "$P/apply.py" D213.sqlite parent.json "$P/proof-lock.json" D218.sqlite d218.json en-benedictio.json en-extradition.json de-proof.json
+          python - "$P/integration-receipt.json" d218.json <<'PY'
+          import json,sys
+          x,y=[json.load(open(k)) for k in sys.argv[1:]]
+          for q in (x,y):q.pop("physical_sha256")
+          assert x==y
+          PY
+          mkdir artifact
+          zstd -q -3 -T0 D218.sqlite -o artifact/D218.sqlite.zst
+          cp d218.json artifact/parent.json
+          (cd artifact; sha256sum D218.sqlite.zst parent.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d218-national-verified-checkpoint
+          path: ${{ runner.temp }}/artifact/
