@@ -1,0 +1,455 @@
+{
+  "recorded_only": true,
+  "records": [
+    {
+      "F": [
+        8.089391966368748,
+        8.089391966368748
+      ],
+      "archive_locks": [
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:cred:en:prefix:negative:in"
+          ],
+          "2e219b66ceb2662fe569e101338742cbc0ac86f9563913e28cb06601a84b4dd0"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:cred:en:prefix:negative:in"
+          ],
+          "2e219b66ceb2662fe569e101338742cbc0ac86f9563913e28cb06601a84b4dd0"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:cred:en:prefix:negative:in"
+          ],
+          "2e219b66ceb2662fe569e101338742cbc0ac86f9563913e28cb06601a84b4dd0"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:cred:en:prefix:negative:in"
+          ],
+          "2e219b66ceb2662fe569e101338742cbc0ac86f9563913e28cb06601a84b4dd0"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:cred:en:prefix:negative:in"
+          ],
+          "3c15078a96b4360a9d68c85a2d7ae63375547d8c21c34838a042d5fdb3f4136a"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:cred:en:prefix:negative:in"
+          ],
+          "e76d11e893f282f23d6658b8eae4c8e79db3413d6d3ae66d4383e0715ab5476f"
+        ],
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "legacy_model=? AND revision=?",
+          [
+            "stage643:model:cred:en:prefix:negative:in",
+            128
+          ],
+          "f3f832f0fc1cfd5bc3935ed625bb95685f758814a5ff27bcfd929af13602c930"
+        ],
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "legacy_model=? AND revision=?",
+          [
+            "stage643:model:cred:en:prefix:negative:in",
+            150
+          ],
+          "ce9d2348f88b59e25364230a05225c8a0ac750ea075db46ccfa8a357818f1bab"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "fdb5d865fc0f69842329f58839ce8bf0c5427dbcb7f0c822640f7510ca6d00b8"
+          ],
+          "0ea80969a25eeeaf67e7d555ed20b964909706f9f59f62e6f571e3cc6863bf73"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "1b0d9d3eb84cb2704dd95127ddaed98a8f7ac710b61b860d01303f2d96fc8e19"
+          ],
+          "e4c81a746b7876f42c418ffd5c492f4e1f9a0d9f97fd54cb56bbeda761b4b9b5"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "867ee3122bcd18eff20e05789f7e38d7627a68e270c54481a8a8d9f677a2abde"
+          ],
+          "c38d2536718747644ceea677789fa600b65182c89abc0226cda99cc0d3fa3747"
+        ],
+        [
+          "membership",
+          "id=?",
+          [
+            "et11:membership:3143"
+          ],
+          "919adfd5666f72d801a454758aee21ec1b72bfae468006d87999ab574b6692c1"
+        ],
+        [
+          "membership",
+          "id=?",
+          [
+            "et11:membership:3145"
+          ],
+          "d08167907a06453101a194e89dbd3007962b194925265f53331305e30803ac91"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "live_edges": [],
+      "live_q_sha256": "7b11a6882dbb68f43d0fb0f9d7f6f072c54c033df988a24194b957abf097ff3b",
+      "live_rank_sha256": "a50e51b6fdfe5d3f717b80c97382878803dfd07cd15e82ea86fc582ce8aaef2a",
+      "maximum_possible_F": 0.0,
+      "model": "stage643:model:cred:en:latin-pivot:incredulitas",
+      "proof": {
+        "carrier_evidence": {
+          "incredibility\tnoun": "Both frozen noun readings have explicit Latin incredibilitas, from incredibilis, independently documented Century/Partridge. Neither descends from incredulitas; do not resolve exact POS admissions.",
+          "incredibleness\tnoun": "Existing exact V181 direct incredible + -ness owner 3143 branch and not inherited incredulitas.",
+          "incredibly\tadv": "All three frozen readings existing V181 direct incredible + -ly owner 3143 branch, no transfer across senses.",
+          "incredulosity": "Whole archived bare head has sole English noun article, uncountable with no declared other spellings. Positive carrier is English incredulous + -ity (curiosity pattern preserving voiced s/z of -ous), not the inherited Old French incredulité route. Primary sources independently attest exact new noun usage, not etymology by themselves. No inference of registered new membership or of zero frequency.",
+          "incredulous": "Whole archived bare head has sole English adjective article with all three readings explicitly borrowed from Latin incredulus. Source independently attests distinct adjective donor vs Latin noun incredulitas; no new model assigned."
+        },
+        "dictionary_extract_SHA": "dc8bf0cd23285b0d5d575f3b697c7858ac5fd6d0fb7a65efb40b7fc66bd50b4e",
+        "no_frequency_value_changed_or_zero_imputed": true,
+        "no_routed_comparator_for_this_model": true,
+        "owner_archive": {
+          "all_original_records": [
+            [
+              "external",
+              "incredibility\tnoun",
+              66.724508549189,
+              66.724508549189
+            ],
+            [
+              "external",
+              "incredibleness\tnoun",
+              66.6763453898193,
+              66.6763453898193
+            ],
+            [
+              "external",
+              "incredibly\tadv",
+              46.11772612568851,
+              46.11772612568851
+            ],
+            [
+              "external",
+              "incredulosity",
+              100,
+              66.66666666666667
+            ],
+            [
+              "external",
+              "incredulous",
+              9.572848516584857,
+              9.572848516584857
+            ]
+          ],
+          "live_pool_SHA": "7b11a6882dbb68f43d0fb0f9d7f6f072c54c033df988a24194b957abf097ff3b",
+          "live_rank_SHA": "a50e51b6fdfe5d3f717b80c97382878803dfd07cd15e82ea86fc582ce8aaef2a",
+          "old_archives": {
+            "stage643_archive_POS_disposition": "2e219b66ceb2662fe569e101338742cbc0ac86f9563913e28cb06601a84b4dd0",
+            "stage643_archive_head_disposition": "2e219b66ceb2662fe569e101338742cbc0ac86f9563913e28cb06601a84b4dd0",
+            "stage643_extended_POS_disposition": "2e219b66ceb2662fe569e101338742cbc0ac86f9563913e28cb06601a84b4dd0",
+            "stage643_locator_POS_disposition": "2e219b66ceb2662fe569e101338742cbc0ac86f9563913e28cb06601a84b4dd0",
+            "stage643_original_cap_model_disposition": "3c15078a96b4360a9d68c85a2d7ae63375547d8c21c34838a042d5fdb3f4136a",
+            "stage643_shared_head_disposition": "e76d11e893f282f23d6658b8eae4c8e79db3413d6d3ae66d4383e0715ab5476f"
+          },
+          "owner_originals": {
+            "128": {
+              "archived_pool_SHA": "c4292b7d3c2976bead5fbfb6ce4073c5f8bfaaf02003f65381ca366dc841653b",
+              "archived_rank_SHA": "088560cea0edf219cfe1bcb1a0d9d6064f03c55d6ae43397f00b2f500566080d",
+              "event_SHA": "f3f832f0fc1cfd5bc3935ed625bb95685f758814a5ff27bcfd929af13602c930"
+            },
+            "150": {
+              "archived_pool_SHA": "aa6c5d13c83e61374f088becb3fa3e42fb1e34380858ada8dece58cad7e45e65",
+              "archived_rank_SHA": "ec6556a5b008f74037e17c4d026d3b7d78200701e02a6ad64a90561ec62780b1",
+              "event_SHA": "ce9d2348f88b59e25364230a05225c8a0ac750ea075db46ccfa8a357818f1bab"
+            }
+          }
+        },
+        "publisher_evidence": {
+          "American_Heritage_Incredulous": {
+            "url": "https://ahdictionary.com/word/search.html?q=incredulous"
+          },
+          "Partridge": {
+            "pdf_page": 698,
+            "url": "https://ocw.ui.ac.id/pluginfile.php/1102/mod_folder/content/0/Origins%20-%20An%20Etymological%20Dictionary%20of%20Modern%20English.pdf?forcedownload=1#page=698"
+          },
+          "century": {
+            "original_pdf_SHA": "e5ee634e1b6bc48686378f224f49f37914a6d488a9fa374c76971cf8f78a868d",
+            "pdf_page": 70,
+            "replayed_pdftotext_SHA": "414e2abb9dfedbbbfc01d35c1556a8206aefc7ba273d385c5d587aeeeedad7bd",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/The_Century_dictionary_-_an_encyclopedic_lexicon_of_the_English_language-_prepared_under_the_superintendence_of_William_Dwight_Whitney_%28IA_centurydictipt1100whituoft%29.pdf#page=70"
+          },
+          "suny": {
+            "original_pdf_SHA": "5b04531cf646945a83a20cc4dfa867456e721590e850a4a6dc4d5013facfd495",
+            "pdf_page": 63,
+            "replayed_pdftotext_SHA": "2347ec2c9c0f180a974da9d2c7033df503e8a8e43ce91312a9b29db926f52301",
+            "url": "https://dspace.sunyconnect.suny.edu/server/api/core/bitstreams/9569a99a-8944-4907-a513-4c1733b04f68/content#page=63"
+          },
+          "willamette": {
+            "original_pdf_SHA": "b0fcc28a5650a18591fc0efd829fb5900fb59cd32dc065548664a0acbae01bae",
+            "pdf_page": 1,
+            "replayed_pdftotext_SHA": "9cddce736be8eb73e7792b08d5c56ee76411feebd8d25eeed2576b8b61611cbe",
+            "url": "https://digitalcollections.willamette.edu/server/api/core/bitstreams/4ef4e12c-0be8-439e-8985-89822c3ab6cb/content#page=1"
+          }
+        }
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:3145"
+    },
+    {
+      "F": [
+        8.089391966368748,
+        8.089391966368748
+      ],
+      "archive_locks": [
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:cred:en:prefix:negative:in"
+          ],
+          "03771120fabed151bf21458e018e90a263f08de7b7bc74f6aef8e2539b3dff57"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:cred:en:prefix:negative:in"
+          ],
+          "03771120fabed151bf21458e018e90a263f08de7b7bc74f6aef8e2539b3dff57"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:cred:en:prefix:negative:in"
+          ],
+          "03771120fabed151bf21458e018e90a263f08de7b7bc74f6aef8e2539b3dff57"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:cred:en:prefix:negative:in"
+          ],
+          "03771120fabed151bf21458e018e90a263f08de7b7bc74f6aef8e2539b3dff57"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:cred:en:prefix:negative:in"
+          ],
+          "58e78269e2ee9a1a0b0b0ec1a23026c7ada0463892603007243698f073eb3862"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:cred:en:prefix:negative:in"
+          ],
+          "57a4314091b526063e02b8203465e3b1487005460ad2c7a7b94ad0348be7a795"
+        ],
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "legacy_model=? AND revision=?",
+          [
+            "stage643:model:cred:en:prefix:negative:in",
+            128
+          ],
+          "f3f832f0fc1cfd5bc3935ed625bb95685f758814a5ff27bcfd929af13602c930"
+        ],
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "legacy_model=? AND revision=?",
+          [
+            "stage643:model:cred:en:prefix:negative:in",
+            150
+          ],
+          "ce9d2348f88b59e25364230a05225c8a0ac750ea075db46ccfa8a357818f1bab"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "fdb5d865fc0f69842329f58839ce8bf0c5427dbcb7f0c822640f7510ca6d00b8"
+          ],
+          "0ea80969a25eeeaf67e7d555ed20b964909706f9f59f62e6f571e3cc6863bf73"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "1b0d9d3eb84cb2704dd95127ddaed98a8f7ac710b61b860d01303f2d96fc8e19"
+          ],
+          "e4c81a746b7876f42c418ffd5c492f4e1f9a0d9f97fd54cb56bbeda761b4b9b5"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "867ee3122bcd18eff20e05789f7e38d7627a68e270c54481a8a8d9f677a2abde"
+          ],
+          "c38d2536718747644ceea677789fa600b65182c89abc0226cda99cc0d3fa3747"
+        ],
+        [
+          "membership",
+          "id=?",
+          [
+            "et11:membership:3143"
+          ],
+          "919adfd5666f72d801a454758aee21ec1b72bfae468006d87999ab574b6692c1"
+        ],
+        [
+          "membership",
+          "id=?",
+          [
+            "et11:membership:3145"
+          ],
+          "d08167907a06453101a194e89dbd3007962b194925265f53331305e30803ac91"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "live_edges": [],
+      "live_q_sha256": "7b11a6882dbb68f43d0fb0f9d7f6f072c54c033df988a24194b957abf097ff3b",
+      "live_rank_sha256": "a50e51b6fdfe5d3f717b80c97382878803dfd07cd15e82ea86fc582ce8aaef2a",
+      "maximum_possible_F": 0.0,
+      "model": "stage643:model:cred:en:latin-pivot:incredulitas",
+      "proof": {
+        "carrier_evidence": {
+          "incredibility\tnoun": "Both frozen noun readings have explicit Latin incredibilitas, from incredibilis, independently documented Century/Partridge. Neither descends from incredulitas; do not resolve exact POS admissions.",
+          "incredibleness\tnoun": "Existing exact V181 direct incredible + -ness owner 3143 branch and not inherited incredulitas.",
+          "incredibly\tadv": "All three frozen readings existing V181 direct incredible + -ly owner 3143 branch, no transfer across senses.",
+          "incredulosity": "Whole archived bare head has sole English noun article, uncountable with no declared other spellings. Positive carrier is English incredulous + -ity (curiosity pattern preserving voiced s/z of -ous), not the inherited Old French incredulité route. Primary sources independently attest exact new noun usage, not etymology by themselves. No inference of registered new membership or of zero frequency.",
+          "incredulous": "Whole archived bare head has sole English adjective article with all three readings explicitly borrowed from Latin incredulus. Source independently attests distinct adjective donor vs Latin noun incredulitas; no new model assigned."
+        },
+        "dictionary_extract_SHA": "dc8bf0cd23285b0d5d575f3b697c7858ac5fd6d0fb7a65efb40b7fc66bd50b4e",
+        "no_frequency_value_changed_or_zero_imputed": true,
+        "no_routed_comparator_for_this_model": true,
+        "owner_archive": {
+          "all_original_records": [
+            [
+              "external",
+              "incredibility\tnoun",
+              66.724508549189,
+              66.724508549189
+            ],
+            [
+              "external",
+              "incredibleness\tnoun",
+              66.6763453898193,
+              66.6763453898193
+            ],
+            [
+              "external",
+              "incredibly\tadv",
+              46.11772612568851,
+              46.11772612568851
+            ],
+            [
+              "external",
+              "incredulosity",
+              100,
+              66.66666666666667
+            ],
+            [
+              "external",
+              "incredulous",
+              9.572848516584857,
+              9.572848516584857
+            ]
+          ],
+          "live_pool_SHA": "7b11a6882dbb68f43d0fb0f9d7f6f072c54c033df988a24194b957abf097ff3b",
+          "live_rank_SHA": "a50e51b6fdfe5d3f717b80c97382878803dfd07cd15e82ea86fc582ce8aaef2a",
+          "old_archives": {
+            "stage643_archive_POS_disposition": "03771120fabed151bf21458e018e90a263f08de7b7bc74f6aef8e2539b3dff57",
+            "stage643_archive_head_disposition": "03771120fabed151bf21458e018e90a263f08de7b7bc74f6aef8e2539b3dff57",
+            "stage643_extended_POS_disposition": "03771120fabed151bf21458e018e90a263f08de7b7bc74f6aef8e2539b3dff57",
+            "stage643_locator_POS_disposition": "03771120fabed151bf21458e018e90a263f08de7b7bc74f6aef8e2539b3dff57",
+            "stage643_original_cap_model_disposition": "58e78269e2ee9a1a0b0b0ec1a23026c7ada0463892603007243698f073eb3862",
+            "stage643_shared_head_disposition": "57a4314091b526063e02b8203465e3b1487005460ad2c7a7b94ad0348be7a795"
+          },
+          "owner_originals": {
+            "128": {
+              "archived_pool_SHA": "c4292b7d3c2976bead5fbfb6ce4073c5f8bfaaf02003f65381ca366dc841653b",
+              "archived_rank_SHA": "8a17e378547907a9c82b3cf4e3c773784b1d091e843558e14d88814b31ac49c3",
+              "event_SHA": "f3f832f0fc1cfd5bc3935ed625bb95685f758814a5ff27bcfd929af13602c930"
+            },
+            "150": {
+              "archived_pool_SHA": "aa6c5d13c83e61374f088becb3fa3e42fb1e34380858ada8dece58cad7e45e65",
+              "archived_rank_SHA": "ec6556a5b008f74037e17c4d026d3b7d78200701e02a6ad64a90561ec62780b1",
+              "event_SHA": "ce9d2348f88b59e25364230a05225c8a0ac750ea075db46ccfa8a357818f1bab"
+            }
+          }
+        },
+        "publisher_evidence": {
+          "American_Heritage_Incredulous": {
+            "url": "https://ahdictionary.com/word/search.html?q=incredulous"
+          },
+          "Partridge": {
+            "pdf_page": 698,
+            "url": "https://ocw.ui.ac.id/pluginfile.php/1102/mod_folder/content/0/Origins%20-%20An%20Etymological%20Dictionary%20of%20Modern%20English.pdf?forcedownload=1#page=698"
+          },
+          "century": {
+            "original_pdf_SHA": "e5ee634e1b6bc48686378f224f49f37914a6d488a9fa374c76971cf8f78a868d",
+            "pdf_page": 70,
+            "replayed_pdftotext_SHA": "414e2abb9dfedbbbfc01d35c1556a8206aefc7ba273d385c5d587aeeeedad7bd",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/The_Century_dictionary_-_an_encyclopedic_lexicon_of_the_English_language-_prepared_under_the_superintendence_of_William_Dwight_Whitney_%28IA_centurydictipt1100whituoft%29.pdf#page=70"
+          },
+          "suny": {
+            "original_pdf_SHA": "5b04531cf646945a83a20cc4dfa867456e721590e850a4a6dc4d5013facfd495",
+            "pdf_page": 63,
+            "replayed_pdftotext_SHA": "2347ec2c9c0f180a974da9d2c7033df503e8a8e43ce91312a9b29db926f52301",
+            "url": "https://dspace.sunyconnect.suny.edu/server/api/core/bitstreams/9569a99a-8944-4907-a513-4c1733b04f68/content#page=63"
+          },
+          "willamette": {
+            "original_pdf_SHA": "b0fcc28a5650a18591fc0efd829fb5900fb59cd32dc065548664a0acbae01bae",
+            "pdf_page": 1,
+            "replayed_pdftotext_SHA": "9cddce736be8eb73e7792b08d5c56ee76411feebd8d25eeed2576b8b61611cbe",
+            "url": "https://digitalcollections.willamette.edu/server/api/core/bitstreams/4ef4e12c-0be8-439e-8985-89822c3ab6cb/content#page=1"
+          }
+        }
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:3145"
+    }
+  ]
+}
