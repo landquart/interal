@@ -1,0 +1,5516 @@
+{
+  "checkpoint": "D344",
+  "base_commit": "ec02abe71c078f1ad5266519687bdf4286c88091",
+  "scope": "Independent replacement-candidate coverage only; no frequency migration or sense assignment",
+  "ledger": {
+    "path": "associativvordes/audit/experimental-index/ipm-source-repair-results/final-source-lock-audit-20261211/rnc-acquisition.jsonl",
+    "git_blob": "0cf7b7e3b0f8d911107daaf8b281acad9c472e83"
+  },
+  "candidate": {
+    "repository": "appomsk/russian-words",
+    "commit": "849f7099e23dfc78dc98427661aa386614ffda0a",
+    "path": "russian-freq.csv",
+    "git_blob": "0b4225b8caafe6be10a8b10af0f088e5bf0efcd0",
+    "primary_reference": "https://dict.ruslang.ru/freq.php",
+    "category": "normative",
+    "rows": 52138,
+    "distinct_casefolded_heads": 51682,
+    "minimum_published_ipm": 0.4
+  },
+  "matching_rule": "NFC lowercase exact registered head, no POS or sense allocation; duplicate source rows deduplicated by line; no spelling inference",
+  "census": {
+    "requested": 620,
+    "matched": 56,
+    "unmatched": 564,
+    "without_registered_head": 1
+  },
+  "decision": "not_admitted_as_full_replacement: limited published inventory and incomplete candidate coverage; missing head not zero; licensing and complete cutoff scope require verification",
+  "source_lock_changed": false,
+  "index_changed": false,
+  "results": [
+    {
+      "lexeme_id": "et11:lexeme:10012",
+      "registered_heads": [
+        "ректификация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10056",
+      "registered_heads": [
+        "ридикюльный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10057",
+      "registered_heads": [
+        "ридикюльно"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10113",
+      "registered_heads": [
+        "руптура"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10116",
+      "registered_heads": [
+        "эрупция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10177",
+      "registered_heads": [
+        "салями"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 40093,
+          "lemma": "салями",
+          "pos": "s",
+          "ipm": 0.6
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:10178",
+      "registered_heads": [
+        "сальса"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10179",
+      "registered_heads": [
+        "салинный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10209",
+      "registered_heads": [
+        "сальваж"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10250",
+      "registered_heads": [
+        "санировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10292",
+      "registered_heads": [
+        "сциентизм"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10293",
+      "registered_heads": [
+        "сциентистский"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10377",
+      "registered_heads": [
+        "эндоскоп"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10378",
+      "registered_heads": [
+        "эндоскопия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10384",
+      "registered_heads": [
+        "эндоскопический"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10385",
+      "registered_heads": [
+        "стробоскоп"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10387",
+      "registered_heads": [
+        "лапароскопия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10388",
+      "registered_heads": [
+        "гастроскопия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10453",
+      "registered_heads": [
+        "диссекция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10454",
+      "registered_heads": [
+        "секанс"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10456",
+      "registered_heads": [
+        "сегментация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10457",
+      "registered_heads": [
+        "сегментировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10458",
+      "registered_heads": [
+        "резекция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 39079,
+          "lemma": "резекция",
+          "pos": "s",
+          "ipm": 0.5
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:10520",
+      "registered_heads": [
+        "седимент"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10525",
+      "registered_heads": [
+        "посессивный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10526",
+      "registered_heads": [
+        "седиментация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10580",
+      "registered_heads": [
+        "секвенция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10581",
+      "registered_heads": [
+        "секвенциальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10583",
+      "registered_heads": [
+        "консеквенция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10584",
+      "registered_heads": [
+        "сиквел"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10624",
+      "registered_heads": [
+        "сервитут"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 41160,
+          "lemma": "сервитут",
+          "pos": "s",
+          "ipm": 1.4
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:10625",
+      "registered_heads": [
+        "сервильный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10627",
+      "registered_heads": [
+        "сервильность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10699",
+      "registered_heads": [
+        "сигнатура"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 41334,
+          "lemma": "сигнатура",
+          "pos": "s",
+          "ipm": 0.6
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:10700",
+      "registered_heads": [
+        "сигнификация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10703",
+      "registered_heads": [
+        "десигнация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10704",
+      "registered_heads": [
+        "инсигнии"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10759",
+      "registered_heads": [
+        "симулятор"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 41415,
+          "lemma": "симулятор",
+          "pos": "s",
+          "ipm": 0.4
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:1076",
+      "registered_heads": [
+        "адвент"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10761",
+      "registered_heads": [
+        "симилярный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10762",
+      "registered_heads": [
+        "факсимиле"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10812",
+      "registered_heads": [
+        "солитарный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10813",
+      "registered_heads": [
+        "солилоквий"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10815",
+      "registered_heads": [
+        "солипсизм"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10816",
+      "registered_heads": [
+        "солипсист"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1082",
+      "registered_heads": [
+        "интервенционный"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1083",
+      "registered_heads": [
+        "превенция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1084",
+      "registered_heads": [
+        "инвенция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10881",
+      "registered_heads": [
+        "солюция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10882",
+      "registered_heads": [
+        "сольвент"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10884",
+      "registered_heads": [
+        "абсолюция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10952",
+      "registered_heads": [
+        "сонорный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10953",
+      "registered_heads": [
+        "сонорность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10954",
+      "registered_heads": [
+        "консонанс"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10957",
+      "registered_heads": [
+        "сонар"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:10960",
+      "registered_heads": [
+        "диссонантный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11040",
+      "registered_heads": [
+        "респект"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11125",
+      "registered_heads": [
+        "спиритуальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11126",
+      "registered_heads": [
+        "респирация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11128",
+      "registered_heads": [
+        "инспирация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11129",
+      "registered_heads": [
+        "аспирация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11130",
+      "registered_heads": [
+        "транспирация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11132",
+      "registered_heads": [
+        "аспиратор"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11221",
+      "registered_heads": [
+        "субстанциальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 44385,
+          "lemma": "субстанциальный",
+          "pos": "a",
+          "ipm": 0.5
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:11266",
+      "registered_heads": [
+        "стриктура"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11268",
+      "registered_heads": [
+        "рестриктивный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11269",
+      "registered_heads": [
+        "констрикция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11422",
+      "registered_heads": [
+        "консумпция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11425",
+      "registered_heads": [
+        "субсумпция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11426",
+      "registered_heads": [
+        "консумеризм"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11427",
+      "registered_heads": [
+        "консумировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11487",
+      "registered_heads": [
+        "тангенс"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11488",
+      "registered_heads": [
+        "тангенциальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11493",
+      "registered_heads": [
+        "контагиозный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11494",
+      "registered_heads": [
+        "тактильность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11557",
+      "registered_heads": [
+        "технократия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11615",
+      "registered_heads": [
+        "тегумент"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11694",
+      "registered_heads": [
+        "телемедицина"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11695",
+      "registered_heads": [
+        "телеконференция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11698",
+      "registered_heads": [
+        "телеграфия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11699",
+      "registered_heads": [
+        "телеработа"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11743",
+      "registered_heads": [
+        "темпоральный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 45300,
+          "lemma": "темпоральный",
+          "pos": "a",
+          "ipm": 0.8
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:11744",
+      "registered_heads": [
+        "темпоральность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11745",
+      "registered_heads": [
+        "темпорарий"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11746",
+      "registered_heads": [
+        "темпоралии"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11832",
+      "registered_heads": [
+        "тенант"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11835",
+      "registered_heads": [
+        "ретенция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11836",
+      "registered_heads": [
+        "детенция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11837",
+      "registered_heads": [
+        "абстиненция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11838",
+      "registered_heads": [
+        "ретенционный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11839",
+      "registered_heads": [
+        "абстинентный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11930",
+      "registered_heads": [
+        "тензия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11931",
+      "registered_heads": [
+        "экстензия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11937",
+      "registered_heads": [
+        "интенциональный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 14723,
+          "lemma": "интенциональный",
+          "pos": "a",
+          "ipm": 1.3
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:11985",
+      "registered_heads": [
+        "терренный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:11986",
+      "registered_heads": [
+        "территориальность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12042",
+      "registered_heads": [
+        "претекст"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12045",
+      "registered_heads": [
+        "контекстуальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12046",
+      "registered_heads": [
+        "контекстуализировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12128",
+      "registered_heads": [
+        "термография"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12129",
+      "registered_heads": [
+        "гипотермия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12130",
+      "registered_heads": [
+        "гипертермия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12131",
+      "registered_heads": [
+        "геотермия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12132",
+      "registered_heads": [
+        "эндотермический"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12134",
+      "registered_heads": [
+        "термопласт"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12135",
+      "registered_heads": [
+        "экзотермический"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12137",
+      "registered_heads": [
+        "гидротермальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 7707,
+          "lemma": "гидротермальный",
+          "pos": "a",
+          "ipm": 0.6
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:12216",
+      "registered_heads": [
+        "тракция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12219",
+      "registered_heads": [
+        "аттракция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12222",
+      "registered_heads": [
+        "контракция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12223",
+      "registered_heads": [
+        "ретракция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12224",
+      "registered_heads": [
+        "дистракция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12225",
+      "registered_heads": [
+        "аттрактивный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 1362,
+          "lemma": "аттрактивный",
+          "pos": "a",
+          "ipm": 0.7
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:12226",
+      "registered_heads": [
+        "экстрактивный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12227",
+      "registered_heads": [
+        "экстрактор"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12288",
+      "registered_heads": [
+        "трибут"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12293",
+      "registered_heads": [
+        "дистрибутивный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 9893,
+          "lemma": "дистрибутивный",
+          "pos": "a",
+          "ipm": 0.4
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:12413",
+      "registered_heads": [
+        "валидный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12414",
+      "registered_heads": [
+        "валидность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12415",
+      "registered_heads": [
+        "валидация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12416",
+      "registered_heads": [
+        "валоризация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12466",
+      "registered_heads": [
+        "верификатор"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12467",
+      "registered_heads": [
+        "веридический"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12598",
+      "registered_heads": [
+        "вестиментарный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12601",
+      "registered_heads": [
+        "травести"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12662",
+      "registered_heads": [
+        "вивификация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12663",
+      "registered_heads": [
+        "конвивиальность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12752",
+      "registered_heads": [
+        "инвокация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12754",
+      "registered_heads": [
+        "эвокация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12755",
+      "registered_heads": [
+        "ревокация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12756",
+      "registered_heads": [
+        "вокабуляр"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12802",
+      "registered_heads": [
+        "волюнтарист"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12804",
+      "registered_heads": [
+        "волитивный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12863",
+      "registered_heads": [
+        "инволюция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12864",
+      "registered_heads": [
+        "волюм"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12865",
+      "registered_heads": [
+        "конволюция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12879",
+      "registered_heads": [
+        "педометр"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12886",
+      "registered_heads": [
+        "омофон"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12892",
+      "registered_heads": [
+        "пуританин"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": [
+        {
+          "line": 37124,
+          "lemma": "пуританин",
+          "pos": "s",
+          "ipm": 0.4
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:12893",
+      "registered_heads": [
+        "пуританство"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12898",
+      "registered_heads": [
+        "трансвестизм"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:12904",
+      "registered_heads": [
+        "регентство"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13071",
+      "registered_heads": [
+        "панировка"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13072",
+      "registered_heads": [
+        "панировать"
+      ],
+      "registered_pos": [
+        "verb"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13073",
+      "registered_heads": [
+        "панировочный"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13077",
+      "registered_heads": [
+        "компаньонство"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13081",
+      "registered_heads": [
+        "панини"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13157",
+      "registered_heads": [
+        "реинкарнировать"
+      ],
+      "registered_pos": [
+        "verb"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13158",
+      "registered_heads": [
+        "инкарнация"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13159",
+      "registered_heads": [
+        "инкарнировать"
+      ],
+      "registered_pos": [
+        "verb"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13160",
+      "registered_heads": [
+        "карнитин"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13161",
+      "registered_heads": [
+        "карнивор"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13187",
+      "registered_heads": [
+        "пульмонолог"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13188",
+      "registered_heads": [
+        "пульмонология"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13189",
+      "registered_heads": [
+        "пульмонологический"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13190",
+      "registered_heads": [
+        "пульмонит"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13234",
+      "registered_heads": [
+        "ренальный"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13236",
+      "registered_heads": [
+        "адреналиновый"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13237",
+      "registered_heads": [
+        "адренальный"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13238",
+      "registered_heads": [
+        "адренергический"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13239",
+      "registered_heads": [
+        "адреналэктомия"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:13240",
+      "registered_heads": [
+        "ренин"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1395",
+      "registered_heads": [
+        "перфект"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1399",
+      "registered_heads": [
+        "вивификация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1400",
+      "registered_heads": [
+        "факсимиле"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1401",
+      "registered_heads": [
+        "ректификация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1407",
+      "registered_heads": [
+        "гратификация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1409",
+      "registered_heads": [
+        "сигнификация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1412",
+      "registered_heads": [
+        "верификатор"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1415",
+      "registered_heads": [
+        "пацификация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1417",
+      "registered_heads": [
+        "пурификация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1418",
+      "registered_heads": [
+        "пурификатор"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1526",
+      "registered_heads": [
+        "визионер"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1533",
+      "registered_heads": [
+        "видеоархив"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1662",
+      "registered_heads": [
+        "адженда"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1664",
+      "registered_heads": [
+        "активизм"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1669",
+      "registered_heads": [
+        "интеракция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1670",
+      "registered_heads": [
+        "интерактивность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1772",
+      "registered_heads": [
+        "альтернация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1773",
+      "registered_heads": [
+        "альтерировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1774",
+      "registered_heads": [],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:179",
+      "registered_heads": [
+        "окулярный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:180",
+      "registered_heads": [
+        "окуломоторный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1843",
+      "registered_heads": [
+        "анимировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1844",
+      "registered_heads": [
+        "аниматор"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 830,
+          "lemma": "аниматор",
+          "pos": "s",
+          "ipm": 0.4
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:1845",
+      "registered_heads": [
+        "анималистический"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1846",
+      "registered_heads": [
+        "анимизм"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1847",
+      "registered_heads": [
+        "анимист"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1905",
+      "registered_heads": [
+        "антропоцентрический"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1907",
+      "registered_heads": [
+        "филантропия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1908",
+      "registered_heads": [
+        "мизантропия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1909",
+      "registered_heads": [
+        "антропометрия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1910",
+      "registered_heads": [
+        "антропогенез"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1954",
+      "registered_heads": [
+        "археоптерикс"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:1955",
+      "registered_heads": [
+        "археологически"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2081",
+      "registered_heads": [
+        "автократия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2217",
+      "registered_heads": [
+        "биоэтика"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2219",
+      "registered_heads": [
+        "биомедицинский"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2225",
+      "registered_heads": [
+        "нейробиология"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2228",
+      "registered_heads": [
+        "биометрия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2359",
+      "registered_heads": [
+        "каптация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2360",
+      "registered_heads": [
+        "капацитет"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2364",
+      "registered_heads": [
+        "перцепция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2365",
+      "registered_heads": [
+        "акцептация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2366",
+      "registered_heads": [
+        "акцептор"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 509,
+          "lemma": "акцептор",
+          "pos": "s",
+          "ipm": 0.6
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:2368",
+      "registered_heads": [
+        "рецептивный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2370",
+      "registered_heads": [
+        "интерцепция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2374",
+      "registered_heads": [
+        "партиципация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2376",
+      "registered_heads": [
+        "капасите"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2377",
+      "registered_heads": [
+        "капаситет"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2437",
+      "registered_heads": [
+        "кардиальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2441",
+      "registered_heads": [
+        "кардиоваскулярный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2443",
+      "registered_heads": [
+        "брадикардия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2444",
+      "registered_heads": [
+        "перикард"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 30259,
+          "lemma": "перикард",
+          "pos": "s",
+          "ipm": 0.4
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:2447",
+      "registered_heads": [
+        "кардиомиопатия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2448",
+      "registered_heads": [
+        "кардиопульмональный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2532",
+      "registered_heads": [
+        "цессия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 49763,
+          "lemma": "цессия",
+          "pos": "s",
+          "ipm": 1.2
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:2537",
+      "registered_heads": [
+        "сукцессия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2539",
+      "registered_heads": [
+        "прецессия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:256",
+      "registered_heads": [
+        "нерегулярность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2662",
+      "registered_heads": [
+        "диахронический"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 9688,
+          "lemma": "диахронический",
+          "pos": "a",
+          "ipm": 0.6
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:2664",
+      "registered_heads": [
+        "синхрония"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 41474,
+          "lemma": "синхрония",
+          "pos": "s",
+          "ipm": 0.5
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:2665",
+      "registered_heads": [
+        "анахроничный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2777",
+      "registered_heads": [
+        "аккламация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2782",
+      "registered_heads": [
+        "декламационный"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2847",
+      "registered_heads": [
+        "инклюзия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2848",
+      "registered_heads": [
+        "инклюзивный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2849",
+      "registered_heads": [
+        "эксклюзия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2851",
+      "registered_heads": [
+        "конклюзия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2852",
+      "registered_heads": [
+        "окклюзия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2853",
+      "registered_heads": [
+        "инклюзивность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2898",
+      "registered_heads": [
+        "когниция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2902",
+      "registered_heads": [
+        "когнитивность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2966",
+      "registered_heads": [
+        "культивация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:2968",
+      "registered_heads": [
+        "агрокультура"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3019",
+      "registered_heads": [
+        "кордиальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3020",
+      "registered_heads": [
+        "конкорданс"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3021",
+      "registered_heads": [
+        "дискордантный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3074",
+      "registered_heads": [
+        "инкорпорация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3131",
+      "registered_heads": [
+        "креатор"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3132",
+      "registered_heads": [
+        "креация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3134",
+      "registered_heads": [
+        "креационизм"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3135",
+      "registered_heads": [
+        "креационист"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:323",
+      "registered_heads": [
+        "педометр"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3245",
+      "registered_heads": [
+        "крещендо"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3246",
+      "registered_heads": [
+        "аккреция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3247",
+      "registered_heads": [
+        "инкремент"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3249",
+      "registered_heads": [
+        "инкрементальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:327",
+      "registered_heads": [
+        "педалирование"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3320",
+      "registered_heads": [
+        "рекурсия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3321",
+      "registered_heads": [
+        "рекуррентный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 39187,
+          "lemma": "рекуррентный",
+          "pos": "a",
+          "ipm": 0.4
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:3324",
+      "registered_heads": [
+        "рекурсивный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 39188,
+          "lemma": "рекурсивный",
+          "pos": "a",
+          "ipm": 0.4
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:3391",
+      "registered_heads": [
+        "курация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3396",
+      "registered_heads": [
+        "кураторский"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3461",
+      "registered_heads": [
+        "донация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3465",
+      "registered_heads": [
+        "датированный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3467",
+      "registered_heads": [
+        "метаданные"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 20694,
+          "lemma": "метаданные",
+          "pos": "s",
+          "ipm": 2.4
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:3503",
+      "registered_heads": [
+        "дебетовать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3505",
+      "registered_heads": [
+        "дебетовый"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3535",
+      "registered_heads": [
+        "децизия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3536",
+      "registered_heads": [
+        "децизионизм"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3580",
+      "registered_heads": [
+        "дентальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3581",
+      "registered_heads": [
+        "дентин"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3583",
+      "registered_heads": [
+        "дентинный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3638",
+      "registered_heads": [
+        "дерма"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 9466,
+          "lemma": "дерма",
+          "pos": "s",
+          "ipm": 0.4
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:3640",
+      "registered_heads": [
+        "дерматология"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3643",
+      "registered_heads": [
+        "гиподерма"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3644",
+      "registered_heads": [
+        "таксидермия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3645",
+      "registered_heads": [
+        "дерматологический"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3646",
+      "registered_heads": [
+        "дерматоз"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3647",
+      "registered_heads": [
+        "трансдермальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3756",
+      "registered_heads": [
+        "предикция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3760",
+      "registered_heads": [
+        "предиктивный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3761",
+      "registered_heads": [
+        "предиктор"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3762",
+      "registered_heads": [
+        "юдициальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3763",
+      "registered_heads": [
+        "юдикатура"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3805",
+      "registered_heads": [
+        "дигнитарий"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3806",
+      "registered_heads": [
+        "индигнация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3861",
+      "registered_heads": [
+        "докторат"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3868",
+      "registered_heads": [
+        "индоктринация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3893",
+      "registered_heads": [
+        "дормиторий"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3894",
+      "registered_heads": [
+        "дормантность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3927",
+      "registered_heads": [
+        "редемпция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3928",
+      "registered_heads": [
+        "экземпция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3968",
+      "registered_heads": [
+        "эррата"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3969",
+      "registered_heads": [
+        "эрратический"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:3971",
+      "registered_heads": [
+        "аберрантный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4011",
+      "registered_heads": [
+        "коэкзистенция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4098",
+      "registered_heads": [
+        "референция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4099",
+      "registered_heads": [
+        "реферировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4102",
+      "registered_heads": [
+        "дифференция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4144",
+      "registered_heads": [
+        "феррит"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4146",
+      "registered_heads": [
+        "ферромагнетик"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4148",
+      "registered_heads": [
+        "ферритин"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4199",
+      "registered_heads": [
+        "конфиденция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4201",
+      "registered_heads": [
+        "конфидент"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4203",
+      "registered_heads": [
+        "фидуциарный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4271",
+      "registered_heads": [
+        "финитный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4272",
+      "registered_heads": [
+        "инфинитив"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4274",
+      "registered_heads": [
+        "финализировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4275",
+      "registered_heads": [
+        "дефинитивный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4329",
+      "registered_heads": [
+        "флексия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 48641,
+          "lemma": "флексия",
+          "pos": "s",
+          "ipm": 0.5
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:4332",
+      "registered_heads": [
+        "дефлекция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4333",
+      "registered_heads": [
+        "инфлексия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4394",
+      "registered_heads": [
+        "флюидный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 48667,
+          "lemma": "флюидный",
+          "pos": "a",
+          "ipm": 0.6
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:4396",
+      "registered_heads": [
+        "флуктуировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4397",
+      "registered_heads": [
+        "инфлюенция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4398",
+      "registered_heads": [
+        "рефлюкс"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:450",
+      "registered_heads": [
+        "интердисциплинарный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:451",
+      "registered_heads": [
+        "интерконтинентальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:452",
+      "registered_heads": [
+        "интеркультурный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:453",
+      "registered_heads": [
+        "интерлиньяж"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4539",
+      "registered_heads": [
+        "фрактура"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4542",
+      "registered_heads": [
+        "фрагильный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4543",
+      "registered_heads": [
+        "рефракция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4545",
+      "registered_heads": [
+        "фрагментировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:457",
+      "registered_heads": [
+        "интеракция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:458",
+      "registered_heads": [
+        "интерактивность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4594",
+      "registered_heads": [
+        "рефугиум"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:460",
+      "registered_heads": [
+        "интерперсональный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:462",
+      "registered_heads": [
+        "интервенционный"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:463",
+      "registered_heads": [
+        "интерцепция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4643",
+      "registered_heads": [
+        "фундировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4696",
+      "registered_heads": [
+        "гастроэнтерология"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4697",
+      "registered_heads": [
+        "гастроскопия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4699",
+      "registered_heads": [
+        "гастропод"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4700",
+      "registered_heads": [
+        "эпигастральный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4703",
+      "registered_heads": [
+        "гастроинтестинальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4838",
+      "registered_heads": [
+        "генеративный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 7500,
+          "lemma": "генеративный",
+          "pos": "a",
+          "ipm": 1.2
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:4840",
+      "registered_heads": [
+        "дегенерация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4841",
+      "registered_heads": [
+        "дегенерировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4929",
+      "registered_heads": [
+        "геотермия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:4930",
+      "registered_heads": [
+        "геоцентрический"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5008",
+      "registered_heads": [
+        "ретроградный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5010",
+      "registered_heads": [
+        "градационный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5169",
+      "registered_heads": [
+        "графология"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5173",
+      "registered_heads": [
+        "типограф"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5183",
+      "registered_heads": [
+        "телеграфия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5184",
+      "registered_heads": [
+        "термография"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5185",
+      "registered_heads": [
+        "фонограф"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5236",
+      "registered_heads": [
+        "гратификация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5239",
+      "registered_heads": [
+        "гратис"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5286",
+      "registered_heads": [
+        "габитус"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 7214,
+          "lemma": "габитус",
+          "pos": "s",
+          "ipm": 0.5
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:5287",
+      "registered_heads": [
+        "габитуация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5288",
+      "registered_heads": [
+        "хабитат"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5317",
+      "registered_heads": [
+        "гередитарный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5318",
+      "registered_heads": [
+        "гередитарность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5366",
+      "registered_heads": [
+        "гетеродоксальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5367",
+      "registered_heads": [
+        "гетеродоксия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5368",
+      "registered_heads": [
+        "гетероним"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5369",
+      "registered_heads": [
+        "гетерозиготный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5370",
+      "registered_heads": [
+        "гетеротроф"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5372",
+      "registered_heads": [
+        "гетеросексуальность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5429",
+      "registered_heads": [
+        "гомогенность"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": [
+        {
+          "line": 8133,
+          "lemma": "гомогенность",
+          "pos": "s",
+          "ipm": 0.4
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:5430",
+      "registered_heads": [
+        "гомогенизировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5433",
+      "registered_heads": [
+        "омоним"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5434",
+      "registered_heads": [
+        "омофон"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5435",
+      "registered_heads": [
+        "гомозиготный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5437",
+      "registered_heads": [
+        "гомосексуальность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 8143,
+          "lemma": "гомосексуальность",
+          "pos": "s",
+          "ipm": 0.4
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:5438",
+      "registered_heads": [
+        "гомогенизация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:544",
+      "registered_heads": [
+        "дескрипция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:545",
+      "registered_heads": [
+        "инскрипция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:547",
+      "registered_heads": [
+        "прескрипция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:548",
+      "registered_heads": [
+        "скрипт"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5492",
+      "registered_heads": [
+        "гуманизировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5493",
+      "registered_heads": [
+        "антигуманный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:550",
+      "registered_heads": [
+        "скриптовый"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:551",
+      "registered_heads": [
+        "транскрибировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:552",
+      "registered_heads": [
+        "транскрибирование"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:553",
+      "registered_heads": [
+        "дескриптивный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5572",
+      "registered_heads": [
+        "дегидратация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5573",
+      "registered_heads": [
+        "гидроэлектрический"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5574",
+      "registered_heads": [
+        "гидротермальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 7707,
+          "lemma": "гидротермальный",
+          "pos": "a",
+          "ipm": 0.6
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:5575",
+      "registered_heads": [
+        "гидрометр"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5576",
+      "registered_heads": [
+        "гидролизный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 7697,
+          "lemma": "гидролизный",
+          "pos": "a",
+          "ipm": 0.4
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:5656",
+      "registered_heads": [
+        "инжектировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5657",
+      "registered_heads": [
+        "эжекция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5707",
+      "registered_heads": [
+        "юдициальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5708",
+      "registered_heads": [
+        "юдикатура"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5709",
+      "registered_heads": [
+        "преюдиция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5710",
+      "registered_heads": [
+        "преюдициальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5808",
+      "registered_heads": [
+        "юдициальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5809",
+      "registered_heads": [
+        "юдикатура"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5810",
+      "registered_heads": [
+        "преюдиция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5811",
+      "registered_heads": [
+        "преюдициальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5857",
+      "registered_heads": [
+        "коллаборация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5858",
+      "registered_heads": [
+        "коллаборатор"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5897",
+      "registered_heads": [
+        "лактоза"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5898",
+      "registered_heads": [
+        "лактат"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5899",
+      "registered_heads": [
+        "лактация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 18662,
+          "lemma": "лактация",
+          "pos": "s",
+          "ipm": 0.8
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:5900",
+      "registered_heads": [
+        "лактаза"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5901",
+      "registered_heads": [
+        "лактобактерия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:5902",
+      "registered_heads": [
+        "лактобацилла"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6065",
+      "registered_heads": [
+        "либертарный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6066",
+      "registered_heads": [
+        "либертарианство"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6067",
+      "registered_heads": [
+        "либертарианец"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6068",
+      "registered_heads": [
+        "либертинаж"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6070",
+      "registered_heads": [
+        "либеральность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6071",
+      "registered_heads": [
+        "либертарианский"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6117",
+      "registered_heads": [
+        "лигамент"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6118",
+      "registered_heads": [
+        "лигатура"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 19097,
+          "lemma": "лигатура",
+          "pos": "s",
+          "ipm": 0.5
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:6119",
+      "registered_heads": [
+        "лигировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6122",
+      "registered_heads": [
+        "лиганд"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 19096,
+          "lemma": "лиганд",
+          "pos": "s",
+          "ipm": 0.9
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:6123",
+      "registered_heads": [
+        "лигирование"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6182",
+      "registered_heads": [
+        "аллокация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6186",
+      "registered_heads": [
+        "локализатор"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:644",
+      "registered_heads": [
+        "акведук"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 412,
+          "lemma": "акведук",
+          "pos": "s",
+          "ipm": 0.4
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:6528",
+      "registered_heads": [
+        "логограмма"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6538",
+      "registered_heads": [
+        "археологически"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6546",
+      "registered_heads": [
+        "дерматология"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6548",
+      "registered_heads": [
+        "дерматологический"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6549",
+      "registered_heads": [
+        "гастроэнтерология"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6553",
+      "registered_heads": [
+        "графология"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6559",
+      "registered_heads": [
+        "неврология"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 23498,
+          "lemma": "неврология",
+          "pos": "s",
+          "ipm": 0.5
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:6560",
+      "registered_heads": [
+        "невролог"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6561",
+      "registered_heads": [
+        "нейробиология"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6564",
+      "registered_heads": [
+        "патолог"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6565",
+      "registered_heads": [
+        "фонология"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6566",
+      "registered_heads": [
+        "фонологический"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 48714,
+          "lemma": "фонологический",
+          "pos": "a",
+          "ipm": 0.4
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:6569",
+      "registered_heads": [
+        "радиология"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6570",
+      "registered_heads": [
+        "радиолог"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6571",
+      "registered_heads": [
+        "радиологический"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6576",
+      "registered_heads": [
+        "аудиология"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6620",
+      "registered_heads": [
+        "коллоквиальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6621",
+      "registered_heads": [
+        "солилоквий"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6622",
+      "registered_heads": [
+        "вентрилоквизм"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6659",
+      "registered_heads": [
+        "люцидный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6660",
+      "registered_heads": [
+        "люцидность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6661",
+      "registered_heads": [
+        "транслюцентный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6662",
+      "registered_heads": [
+        "элюцидация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6707",
+      "registered_heads": [
+        "лудический"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6758",
+      "registered_heads": [
+        "люмен"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6759",
+      "registered_heads": [
+        "люминофор"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6823",
+      "registered_heads": [
+        "магнитуда"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6877",
+      "registered_heads": [
+        "матриархат"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 20285,
+          "lemma": "матриархат",
+          "pos": "s",
+          "ipm": 0.4
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:6880",
+      "registered_heads": [
+        "матриархальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6881",
+      "registered_heads": [
+        "матрикс"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6938",
+      "registered_heads": [
+        "телемедицина"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6939",
+      "registered_heads": [
+        "биомедицинский"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:6985",
+      "registered_heads": [
+        "меморизация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7019",
+      "registered_heads": [
+        "мензура"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7020",
+      "registered_heads": [
+        "мензуральный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7021",
+      "registered_heads": [
+        "комменсурабельность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7061",
+      "registered_heads": [
+        "ментализм"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7062",
+      "registered_heads": [
+        "менталист"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7063",
+      "registered_heads": [
+        "ментально"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7064",
+      "registered_heads": [
+        "деменция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 9332,
+          "lemma": "деменция",
+          "pos": "s",
+          "ipm": 0.5
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:7114",
+      "registered_heads": [
+        "меркантилизм"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7118",
+      "registered_heads": [
+        "коммерциализировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:719",
+      "registered_heads": [
+        "аудиокнига"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:720",
+      "registered_heads": [
+        "аудиология"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:721",
+      "registered_heads": [
+        "аудиометрия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7236",
+      "registered_heads": [
+        "фотометрия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7243",
+      "registered_heads": [
+        "биометрия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7244",
+      "registered_heads": [
+        "антропометрия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7245",
+      "registered_heads": [
+        "аудиометрия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7249",
+      "registered_heads": [
+        "морфометрия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:726",
+      "registered_heads": [
+        "аудирование"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:727",
+      "registered_heads": [
+        "аудиальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7322",
+      "registered_heads": [
+        "микроэкономика"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7389",
+      "registered_heads": [
+        "иммигрировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7451",
+      "registered_heads": [
+        "диминутив"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7454",
+      "registered_heads": [
+        "минускул"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7494",
+      "registered_heads": [
+        "миракль"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7495",
+      "registered_heads": [
+        "миракулёзный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7607",
+      "registered_heads": [
+        "пермиссивный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7613",
+      "registered_heads": [
+        "комиссионер"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 16902,
+          "lemma": "комиссионер",
+          "pos": "s",
+          "ipm": 1.2
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:7614",
+      "registered_heads": [
+        "трансмиттер"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7690",
+      "registered_heads": [
+        "модерация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7693",
+      "registered_heads": [
+        "модулятор"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7743",
+      "registered_heads": [
+        "мониторить"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7805",
+      "registered_heads": [
+        "морфогенез"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7809",
+      "registered_heads": [
+        "изоморфизм"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 14254,
+          "lemma": "изоморфизм",
+          "pos": "s",
+          "ipm": 0.7
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:7811",
+      "registered_heads": [
+        "морфема"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7812",
+      "registered_heads": [
+        "морфометрия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7813",
+      "registered_heads": [
+        "полиморфный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7814",
+      "registered_heads": [
+        "метаморфический"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 20707,
+          "lemma": "метаморфический",
+          "pos": "a",
+          "ipm": 0.5
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:7891",
+      "registered_heads": [
+        "трансмутация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 46050,
+          "lemma": "трансмутация",
+          "pos": "s",
+          "ipm": 0.5
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:7892",
+      "registered_heads": [
+        "пермутация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7893",
+      "registered_heads": [
+        "мутабельный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7894",
+      "registered_heads": [
+        "мутаген"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:7895",
+      "registered_heads": [
+        "мутагенез"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 21877,
+          "lemma": "мутагенез",
+          "pos": "s",
+          "ipm": 0.4
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:7896",
+      "registered_heads": [
+        "мутационный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 21880,
+          "lemma": "мутационный",
+          "pos": "a",
+          "ipm": 0.4
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:7897",
+      "registered_heads": [
+        "мутагенный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8008",
+      "registered_heads": [
+        "натальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8009",
+      "registered_heads": [
+        "пренатальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 34571,
+          "lemma": "пренатальный",
+          "pos": "a",
+          "ipm": 0.4
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:8014",
+      "registered_heads": [
+        "натурализовать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8015",
+      "registered_heads": [
+        "неонатальный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8100",
+      "registered_heads": [
+        "негация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8101",
+      "registered_heads": [
+        "негировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8103",
+      "registered_heads": [
+        "негативизм"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8104",
+      "registered_heads": [
+        "негативность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8105",
+      "registered_heads": [
+        "негативист"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8174",
+      "registered_heads": [
+        "невралгия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8175",
+      "registered_heads": [
+        "неврология"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 23498,
+          "lemma": "неврология",
+          "pos": "s",
+          "ipm": 0.5
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:8176",
+      "registered_heads": [
+        "невролог"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8177",
+      "registered_heads": [
+        "нейропатия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8179",
+      "registered_heads": [
+        "нейробиология"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8180",
+      "registered_heads": [
+        "невралгический"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8181",
+      "registered_heads": [
+        "нейрохирургия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8182",
+      "registered_heads": [
+        "нейронаука"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 23902,
+          "lemma": "нейронаука",
+          "pos": "s",
+          "ipm": 0.4
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:8233",
+      "registered_heads": [
+        "номинировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 25315,
+          "lemma": "номинировать",
+          "pos": "v",
+          "ipm": 0.9
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:8238",
+      "registered_heads": [
+        "номинатив"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8239",
+      "registered_heads": [
+        "номинализм"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8240",
+      "registered_heads": [
+        "номиналист"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8297",
+      "registered_heads": [
+        "реновация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8299",
+      "registered_heads": [
+        "новеллист"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8300",
+      "registered_heads": [
+        "инноватор"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8301",
+      "registered_heads": [
+        "инновационность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8350",
+      "registered_heads": [
+        "нумеральный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8351",
+      "registered_heads": [
+        "нумерология"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8352",
+      "registered_heads": [
+        "нумерационный"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8390",
+      "registered_heads": [
+        "нутриент"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8391",
+      "registered_heads": [
+        "нутриция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8392",
+      "registered_heads": [
+        "нутритивный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8393",
+      "registered_heads": [
+        "нутрициология"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8472",
+      "registered_heads": [
+        "операбельный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8473",
+      "registered_heads": [
+        "операбельность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8477",
+      "registered_heads": [
+        "кооперировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8541",
+      "registered_heads": [
+        "ординатор"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 27445,
+          "lemma": "ординатор",
+          "pos": "s",
+          "ipm": 0.5
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:8542",
+      "registered_heads": [
+        "ординатура"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 27447,
+          "lemma": "ординатура",
+          "pos": "s",
+          "ipm": 0.4
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:8579",
+      "registered_heads": [
+        "пацификация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8722",
+      "registered_heads": [
+        "эмпатия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8727",
+      "registered_heads": [
+        "нейропатия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8730",
+      "registered_heads": [
+        "патолог"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8731",
+      "registered_heads": [
+        "эмпатичный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8733",
+      "registered_heads": [
+        "кардиомиопатия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8800",
+      "registered_heads": [
+        "патримоний"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8872",
+      "registered_heads": [
+        "пендель"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8876",
+      "registered_heads": [
+        "депенденция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:894",
+      "registered_heads": [
+        "сенситивный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8956",
+      "registered_heads": [
+        "фонема"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 48708,
+          "lemma": "фонема",
+          "pos": "s",
+          "ipm": 0.8
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:8957",
+      "registered_heads": [
+        "фонология"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8958",
+      "registered_heads": [
+        "фонограф"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8963",
+      "registered_heads": [
+        "эвфония"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:8964",
+      "registered_heads": [
+        "фонологический"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 48714,
+          "lemma": "фонологический",
+          "pos": "a",
+          "ipm": 0.4
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:8965",
+      "registered_heads": [
+        "фонемный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:898",
+      "registered_heads": [
+        "сенсорика"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9032",
+      "registered_heads": [
+        "фотохимия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9033",
+      "registered_heads": [
+        "фотометрия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9034",
+      "registered_heads": [
+        "фотофобия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9037",
+      "registered_heads": [
+        "фототерапия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9038",
+      "registered_heads": [
+        "фоторецептор"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9122",
+      "registered_heads": [
+        "импликация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9123",
+      "registered_heads": [
+        "имплицировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9124",
+      "registered_heads": [
+        "компликация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9127",
+      "registered_heads": [
+        "дупликация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9128",
+      "registered_heads": [
+        "эксплицитный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9129",
+      "registered_heads": [
+        "имплицитный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 14461,
+          "lemma": "имплицитный",
+          "pos": "a",
+          "ipm": 0.5
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:9130",
+      "registered_heads": [
+        "аппликатор"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9227",
+      "registered_heads": [
+        "пропозиция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9230",
+      "registered_heads": [
+        "позитивность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9318",
+      "registered_heads": [
+        "репорт"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9320",
+      "registered_heads": [
+        "портативность"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9409",
+      "registered_heads": [
+        "импрессия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9410",
+      "registered_heads": [
+        "супрессия"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9464",
+      "registered_heads": [
+        "пробация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9467",
+      "registered_heads": [
+        "пробабилистический"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9554",
+      "registered_heads": [
+        "психотический"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9590",
+      "registered_heads": [
+        "пугилизм"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9639",
+      "registered_heads": [
+        "пункция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9640",
+      "registered_heads": [
+        "акупунктура"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9642",
+      "registered_heads": [
+        "пунктуационный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9694",
+      "registered_heads": [
+        "пуризм"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9695",
+      "registered_heads": [
+        "пурист"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9696",
+      "registered_heads": [
+        "пурификация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9697",
+      "registered_heads": [
+        "пурификатор"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9755",
+      "registered_heads": [
+        "аквизиция"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9824",
+      "registered_heads": [
+        "радиология"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9826",
+      "registered_heads": [
+        "иррадиация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9827",
+      "registered_heads": [
+        "радиолог"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9828",
+      "registered_heads": [
+        "радиологический"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:985",
+      "registered_heads": [
+        "апертура"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": [
+        {
+          "line": 1005,
+          "lemma": "апертура",
+          "pos": "s",
+          "ipm": 0.6
+        }
+      ]
+    },
+    {
+      "lexeme_id": "et11:lexeme:987",
+      "registered_heads": [
+        "апертурный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9879",
+      "registered_heads": [
+        "эрадикация"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9880",
+      "registered_heads": [
+        "радикализировать"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "et11:lexeme:9881",
+      "registered_heads": [
+        "радикулярный"
+      ],
+      "registered_pos": [],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:0415de149b2eb78e12bcabfbd1edd068e40dec1c1b490a2cd1275077fb1a0241",
+      "registered_heads": [
+        "гомологический"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": [
+        {
+          "line": 8135,
+          "lemma": "гомологический",
+          "pos": "a",
+          "ipm": 0.4
+        }
+      ]
+    },
+    {
+      "lexeme_id": "s642:lexeme:1d5f9525a704365d87a748be6c087f11b73f79ef6a2b4ca63ad9264001ad29b6",
+      "registered_heads": [
+        "мензурочный"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:20155528497ff9f6e979884a60be6b8744c45d80986942ceaa6bd08ca25b67fd",
+      "registered_heads": [
+        "атрибутный"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:26249a19112273c4a43f720bc95ba39ee19f37d4e68466e308292fa8b5f69871",
+      "registered_heads": [
+        "волонтёрский"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:26b885109988ab6a6020ed4cd70188ac884dcb2fee5931470035ed9b0d707a95",
+      "registered_heads": [
+        "цивильное"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:2f5d642219c7172a74d362ccc5484271df6cf982035c2c17e0c997818b4f9d2e",
+      "registered_heads": [
+        "концессионный"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:32f596d61c22135a1004e8943718e3eefbd70e0c55012251f4f21e9c12defb87",
+      "registered_heads": [
+        "форматный"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:3356ab5c1d59400a0d38d7082f187bff5695a4b20835de70922b26863e3f53e3",
+      "registered_heads": [
+        "репортёришка"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:3a8b6be47bc0456713de94aad4ebcab2fae080262ed75f2a5a587f3f1f91c133",
+      "registered_heads": [
+        "эквивалентно"
+      ],
+      "registered_pos": [
+        "adv"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:3b3e03796980f36603f2d3c53991bcf58548eda4f947786bf8a728a5b7b73c5e",
+      "registered_heads": [
+        "структурность"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:3ba2f56e256411dbee1f9f67ce6dbfd4a0e441a6ebe9b5139d27263d5d6e2df2",
+      "registered_heads": [
+        "субъективщина"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:43e699bd37f026e3f73255d4e39727e6a9a3d5db54e9d1d77740ad0e6a87aaf4",
+      "registered_heads": [
+        "экспортёрский"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:4925143ebf3a32d0ab07ba2cc1631477797de69909588f4713962052e7b67ae1",
+      "registered_heads": [
+        "курсантка"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:4a1ebfff3132f57309ca3dcdb5beabb1a8653c26a0b7d539806e0d5c0c1254ac",
+      "registered_heads": [
+        "репортёрчик"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:4a821fac0cfa5e8681c16219c8fdf5417cce27784f383b2d9d0b1759cf6589d9",
+      "registered_heads": [
+        "инвентаризационный"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": [
+        {
+          "line": 14507,
+          "lemma": "инвентаризационный",
+          "pos": "a",
+          "ipm": 0.5
+        }
+      ]
+    },
+    {
+      "lexeme_id": "s642:lexeme:4fb1b12b75256560745d2efdc4e699b152d4a243a93673c8c366be1f12fa6aed",
+      "registered_heads": [
+        "велосипедить"
+      ],
+      "registered_pos": [
+        "verb"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:534205349839cf6161b8453da819f589f230846b278fbf0f73deefe41c870fc7",
+      "registered_heads": [
+        "конформно"
+      ],
+      "registered_pos": [
+        "adv"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:5d4561ff9f3218edb181795d445dc700b829bf9b3484a2d3248aeaba65343ef8",
+      "registered_heads": [
+        "корпоратив"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:5ee52edf386a52ee31d531ae8c3d359e1516bbfbbdc580712608ae8d89be6894",
+      "registered_heads": [
+        "текстовой"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:63b30b6625e230bc865d6feab6765a6756ed3696c6f21694c0b94c4e2e94034f",
+      "registered_heads": [
+        "тангенциальность"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:66b24f211a502273b95ae16e81ec531f32281e1dfb30b93fe9c4dff43b47464b",
+      "registered_heads": [
+        "дислокационный"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:6a961b5a232a04e1b348c32822223208fa27d5339c43003fd28d67caf506a757",
+      "registered_heads": [
+        "интернетик"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:70a3b6ef9cc8b1490fb15390d35e765d0517b525ffd3f594d5afafe662da1f5d",
+      "registered_heads": [
+        "текстильщица"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:77ff4b024ac8a5d91f2edeffaea0aea856007b8ed4038e5a30bb965f4cccd36e",
+      "registered_heads": [
+        "локальность"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:838cfb38cf72f25cbca71252c249116d26e1cf308617543878cb0dc582feb9c9",
+      "registered_heads": [
+        "экстракторный"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:855adfcfaefbeb1ba807b76bee25e5f56fb83eabe37f27ed8b4802186d1eddad",
+      "registered_heads": [
+        "текстовать"
+      ],
+      "registered_pos": [
+        "verb"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:910fe7b14d1adf065a7553c5d1c269d85e6cbdc7cc8299891586bd85078dad4c",
+      "registered_heads": [
+        "координирование"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:9155ef872a16be58562f7bde1ff1385d3108386a4e7a25b8dffd63987af77d8b",
+      "registered_heads": [
+        "оппонентка"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:92a20211775afae00a5102d957af40f02476d8b84450c9891e6edff99cbc709d",
+      "registered_heads": [
+        "солипсистский"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:94022c7520b14d633d1ce1a009008af0b787444f51bb506f07db6df7fdd95c06",
+      "registered_heads": [
+        "формный"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:9539c39a20897c1cbf592c02451eec27dde10d13ba7bdd723704e0f366472ee2",
+      "registered_heads": [
+        "пациентский"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:9e101695d75e6952588ad068a1534bc06ff152982dd7ddfe3d7f92b87356cbfc",
+      "registered_heads": [
+        "текстануть"
+      ],
+      "registered_pos": [
+        "verb"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:9fcdd122f40cf8ffe3b5ceb2594c55088a31bf98dc03031f06e742b58e52ee95",
+      "registered_heads": [
+        "текстурный"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:a877ecb7d099a6bea79cacfe9c9bb9fcc2fd62d72b67c180102bd676f4304e5a",
+      "registered_heads": [
+        "лаборантская"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:b5580ec2a78fad70d9a504f499f9d10026ef15f5aec05f3171d16c4ce18504a3",
+      "registered_heads": [
+        "пацифистски"
+      ],
+      "registered_pos": [
+        "adv"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:b829cc7da3f75af0b055090d98a3d0fc790649dcbc0d34d261791811af73d574",
+      "registered_heads": [
+        "фундаменталка"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:c74573993eaa5cc49b31bf575366a38224d1808eff4ca80afa92af0a12c40121",
+      "registered_heads": [
+        "лаборантский"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:cd5f9e43eb257650707660171828fcaa6345a9e2da0e0c0f60ec776d0135800b",
+      "registered_heads": [
+        "фундирование"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:d0179c8251d85c4fb3c12c2dc1f911850ca287759549ab9cd649861cbe9a2772",
+      "registered_heads": [
+        "транскрипционный"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:d8c7ac6ac14c07b882ae2f922a854ef3e83ae6022f938747600504e6848d4a14",
+      "registered_heads": [
+        "фактаж"
+      ],
+      "registered_pos": [
+        "noun"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:daf5daccfacf348e422c360c98838d3cb5bf00ab4c27416ba9497c5a75fc4ef1",
+      "registered_heads": [
+        "инкрементный"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:e9197ff547d85778159734992df56829ca226e2eb362a70807e94330fa380b6a",
+      "registered_heads": [
+        "активистский"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    },
+    {
+      "lexeme_id": "s642:lexeme:eb14c2e859aeb5699e55d382c117bb2abc79486285e7e342565b4f12d4227f40",
+      "registered_heads": [
+        "травестийный"
+      ],
+      "registered_pos": [
+        "adj"
+      ],
+      "matching_source_rows": []
+    }
+  ]
+}
