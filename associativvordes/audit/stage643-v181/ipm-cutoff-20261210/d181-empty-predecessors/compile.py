@@ -24,7 +24,8 @@ def ro(f):
 
 def h(s):return hashlib.sha256(s.encode()).hexdigest()
 
-def compile(c,only_terminal=False,only_routed=False):
+def compile(c,only_terminal=False,only_routed=False,only_retained=False):
+    only_routed=only_routed or only_retained
     ev=collections.defaultdict(list); origins=collections.defaultdict(set)
     for old,v,p in c.execute(f"SELECT legacy_model,revision,payload FROM {EVENT} ORDER BY legacy_model,revision"):
         d=json.loads(p); ev[old].append((v,h(p),d))
@@ -43,7 +44,13 @@ def compile(c,only_terminal=False,only_routed=False):
     # Reject any explicit residual candidate reference to the proposed new child,
     # including unresolved alternate model fields in a slot or scope.
     residual_hints=set()
-    for tab in ("stage643_v181_reconciled_census","residual","direct_model_review","direct_preferred_model"):
+    census_hints=collections.defaultdict(list)
+    if only_retained:
+        for i,p in c.execute("SELECT id,payload FROM stage643_v181_reconciled_census"):
+            for name in set(PAT.findall(p)):census_hints[name].append((i,p))
+    tables=("residual","direct_model_review","direct_preferred_model") if only_retained else (
+        "stage643_v181_reconciled_census","residual","direct_model_review","direct_preferred_model")
+    for tab in tables:
         for p, in c.execute(f"SELECT payload FROM {tab}"):residual_hints.update(PAT.findall(p))
     model={m:(h(p),json.loads(p)) for m,p in c.execute("SELECT id,payload FROM model")}
     secondary={}
@@ -176,7 +183,7 @@ def compile(c,only_terminal=False,only_routed=False):
                     if len(matches)!=1:break
                     origin,digest,z=matches[0]
                     dest=z.get("v181_whole_typed_model") or z.get("whole_typed_model")
-                    if (dest==child or dest not in route.values() or dest not in q[t]
+                    if ((dest==child and not only_retained) or dest not in route.values() or dest not in q[t]
                         or not z["slots"] or z.get("supplementary_slots") or z["source_articles"]!=1
                         or not all(v["model"]==dest and v["status"]=="documented_formation_admission_separate"
                                    and not v["holds"] and not v["form_of"] and not v["alt_of"] and v["source"]
@@ -189,19 +196,33 @@ def compile(c,only_terminal=False,only_routed=False):
                 if len(paths)!=len(a[t][old][1]["recorded_competitors"]):break
                 routed[t]=paths
             rank=r[t][child];pool=q[t][child]
+            if only_retained:
+                own=[b for b in routed[t] if b["typed_model"]==child]
+                required=[b["retained"] for b in own]
+                expected_docs={x["exact_document"]:x["exact_document_sha256"] for x in own}
+                actual_docs={i:h(p) for i,p in census_hints[child]}
+                if (not own or sorted(map(tuple,required))!=sorted(map(tuple,pool["recorded_competitors"]))
+                    or expected_docs!=actual_docs):
+                    break
+                expected_external=sorted((x[1],x[2]) for x in required)
+            else:
+                required=[]
+                expected_external=[]
             if (not rank[FLAG] or rank[STRICT] is not None or not pool["status"]=="coverage_recheck_required"
-                or pool["strict_recorded_representative"] is not None or pool["recorded_competitors"]
+                or pool["strict_recorded_representative"] is not None
+                or sorted(map(tuple,pool["recorded_competitors"]))!=sorted(map(tuple,required))
                 or pool["unbounded_or_overlapping_recorded_competitors"]
-                or rank["open_internal_competitors"] or rank["open_external_competitors"] or rank["open_prior_competitors"]):
+                or rank["open_internal_competitors"] or sorted(map(tuple,rank["open_external_competitors"]))!=expected_external
+                or rank["open_prior_competitors"]):
                 break
             ds={x["lexeme"]:x["F"] for x in rank["documented_candidates"]}
             if set(ds)!={z[0] for z in expected.values()} or len(ds)!=len(rank["documented_candidates"]):break
             F,poss,w=documented(ds)
             if (not w or w!=rank["documented_representative"] or w!=pool["documented_representative"]
                 or F!=rank["frequency_bounds"] or poss!=pool["possible_documented_representatives"]
-                or F[0]!=pool["representative_F_lower"]):
+                or F[0]!=pool["representative_F_lower"] or not all(x[-1]<F[0] for x in required)):
                 break
-            ranks[t]=dict(archive=a[t][old][0],winner=w,F=F,admitted_count=len(ds),competitor_count=0)
+            ranks[t]=dict(archive=a[t][old][0],winner=w,F=F,admitted_count=len(ds),competitor_count=len(required))
         if len(ranks)!=len(RANKS):
             counts["rank_not_strict_or_not_reconcilable"]+=1;continue
         record=dict(model=child,predecessor=old,model_payload_sha256=mh,revisions=revisions,
@@ -215,6 +236,6 @@ def compile(c,only_terminal=False,only_routed=False):
     return dict(models=proofs,filter_counts=dict(sorted(counts.items())),global_certified=False)
 
 if __name__=="__main__":
-    with ro(Path(sys.argv[1])) as db:y=compile(db,only_terminal="--terminal" in sys.argv[3:],only_routed="--routed" in sys.argv[3:])
+    with ro(Path(sys.argv[1])) as db:y=compile(db,only_terminal="--terminal" in sys.argv[3:],only_routed="--routed" in sys.argv[3:],only_retained="--retained" in sys.argv[3:])
     Path(sys.argv[2]).write_text(json.dumps(y,ensure_ascii=False,indent=2,sort_keys=True)+"\n")
     print(y["filter_counts"])

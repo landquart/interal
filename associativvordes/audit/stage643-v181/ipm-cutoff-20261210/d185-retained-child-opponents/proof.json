@@ -1,0 +1,212 @@
+{
+  "filter_counts": {
+    "child_admitted_scope_partition_drift": 2,
+    "multiple_or_preexisting_origins": 18,
+    "owner_archive_or_current_identity_drift": 15,
+    "predecessor_archive_not_explicitly_empty": 189,
+    "rank_not_strict_or_not_reconcilable": 189,
+    "validated": 2
+  },
+  "global_certified": false,
+  "models": [
+    {
+      "exact_scopes": {
+        "et11:membership:5602": [
+          "et11:lexeme:5602",
+          "et11:sense:5602",
+          "subjektiv"
+        ]
+      },
+      "model": "stage643:model:jac:de:latin-pivot:subiectivus",
+      "model_payload_sha256": "d9aba986a78d25b5f14b4da669fa5dd5bc1c35f8cc8482d5f1ccb992172a9cb8",
+      "predecessor": "stage643:model:jac:de:prefix:under:sub",
+      "ranks": {
+        "stage643_model_rank": {
+          "F": [
+            42.70187472390223,
+            42.70187472390223
+          ],
+          "admitted_count": 1,
+          "archive": "6f02cb69dec235c7a2b1af96d4fcd56cec557bf64c5eda90bfbb3e1598e1b954",
+          "competitor_count": 1,
+          "winner": "et11:lexeme:5602"
+        },
+        "stage643_working_rank": {
+          "F": [
+            42.70187472390223,
+            42.70187472390223
+          ],
+          "admitted_count": 1,
+          "archive": "1ee6180b7efbcff5bb9c754e32d4e1c36e53e561d08bf829abc04dc65cdbd137",
+          "competitor_count": 1,
+          "winner": "et11:lexeme:5602"
+        }
+      },
+      "recorded_opponent_routes": {
+        "stage643_model_rank": [
+          {
+            "exact_document": "6acc40dd12a195564d9f99758e0134b1f724344f3394fdba4683f040e6816363",
+            "exact_document_sha256": "1126ab042e305190bef22fdca97c4dcc5c1fa4f79406741114c5adc0c397622b",
+            "original": [
+              "external",
+              "intersubjektiv\tadj",
+              68.79509531654294,
+              35.461761983209605
+            ],
+            "retained": [
+              "external",
+              "intersubjektiv\tadj",
+              68.79509531654294,
+              35.461761983209605
+            ],
+            "typed_model": "stage643:model:jac:de:latin-pivot:subiectivus"
+          }
+        ],
+        "stage643_working_rank": [
+          {
+            "exact_document": "6acc40dd12a195564d9f99758e0134b1f724344f3394fdba4683f040e6816363",
+            "exact_document_sha256": "1126ab042e305190bef22fdca97c4dcc5c1fa4f79406741114c5adc0c397622b",
+            "original": [
+              "external",
+              "intersubjektiv\tadj",
+              68.79509531654294,
+              35.461761983209605
+            ],
+            "retained": [
+              "external",
+              "intersubjektiv\tadj",
+              68.79509531654294,
+              35.461761983209605
+            ],
+            "typed_model": "stage643:model:jac:de:latin-pivot:subiectivus"
+          }
+        ]
+      },
+      "revisions": [
+        [
+          143,
+          "f2d5d09a67068f87a6870c4558cdc345ddc77f71344d2166db94f641c96ca45a"
+        ]
+      ]
+    },
+    {
+      "archived_views": {
+        "stage643_archive_POS_disposition": {
+          "stage643_model_rank": "0b1c2a485f15d101c5d8b7a5d23f31d947da6f0fbe9ad87c794f927a5565b1db",
+          "stage643_working_rank": "5eb85eec9cfa135bc8e1607de92c28d2549b5a2d45d59aeeba1d42e692d13f32"
+        },
+        "stage643_archive_head_disposition": {
+          "stage643_model_rank": "116216bf0e4561f57eab38d2126ca3ad603c36a08a6bcd1e5db107090bad45fb",
+          "stage643_working_rank": "47da9ef5133db66c8236540f1856552b2cdf9566cdbb1e75626ca3f4309305b9"
+        }
+      },
+      "exact_moves": {
+        "et11:membership:761": [
+          129,
+          "2db9ed3f2d160141d1be518e325ee9b1b3c19a0f6bee12337ba896512fbf9255"
+        ],
+        "s642:membership:112f1e02bcd480a5efaef53134e88519b061a97eed202b88bd688d0663e97e44": [
+          133,
+          "848da37c4002d19d45da3db5654016b5b25bb5bf5094bec57962b0a7a206473e"
+        ],
+        "s642:membership:42583c736771206724011fd3cd47cecd7c60624c816024be034b7338cce14912": [
+          133,
+          "3a5df278557780f0c1d487898ca46edd922d067797bfd8955e866664f80a9bf4"
+        ]
+      },
+      "exact_scopes": {
+        "et11:membership:761": [
+          "et11:lexeme:761",
+          "et11:sense:761",
+          "Emotion"
+        ],
+        "s642:membership:112f1e02bcd480a5efaef53134e88519b061a97eed202b88bd688d0663e97e44": [
+          "s642:lexeme:3d5bcb190d33bb92e32d0cdfcd83c491e9e24100eb68101efab3a8cf1158ea71",
+          "s642:sense:a5c6900f8eb7066f1dbd1a14c90c413309440a166e343c16b24bc5acdaef04a7",
+          "emotionsarm"
+        ],
+        "s642:membership:42583c736771206724011fd3cd47cecd7c60624c816024be034b7338cce14912": [
+          "s642:lexeme:bac94e45b0877cbeae01bc205ac6e9ee55a2446e3c2929fea2ece63ea3c2c8c6",
+          "s642:sense:72e16ca55b6e1fd53bce5434df8d32408e35b40ac56091404a69dceaa4d7fadc",
+          "emotionsvoll"
+        ]
+      },
+      "model": "stage643:model:mov:de:french-pivot:emotion",
+      "model_payload_sha256": "3210829c02d5bf3b5e61da253269aad5058868e0e3d540196a4aa6a5bbc03631",
+      "predecessor": "stage643:model:mov:de:prefix:out:ex",
+      "predecessor_terminal": true,
+      "ranks": {
+        "stage643_model_rank": {
+          "F": [
+            37.22688845363893,
+            37.22688845363893
+          ],
+          "admitted_count": 3,
+          "archive": "f9878157bb7ae52eef5886b206996fd08d982d8c99a71e9f14c7f135a37e1704",
+          "competitor_count": 1,
+          "winner": "et11:lexeme:761"
+        },
+        "stage643_working_rank": {
+          "F": [
+            37.22688845363893,
+            37.22688845363893
+          ],
+          "admitted_count": 3,
+          "archive": "ef5dff03aafbe37f447707b4282742a153af156dc60163995d578947b8babe2a",
+          "competitor_count": 1,
+          "winner": "et11:lexeme:761"
+        }
+      },
+      "recorded_opponent_routes": {
+        "stage643_model_rank": [
+          {
+            "exact_document": "a25f1fcf81779e29423535ff564e72fdf98147e8cc645e630b18923b65f36791",
+            "exact_document_sha256": "f639336b9c21a7f7be44fa8528526c7126d3d38926d2ad15aa63dbc47e5dd567",
+            "original": [
+              "external",
+              "emotionslos\tadj",
+              7.609582834391206,
+              7.609582834391206
+            ],
+            "retained": [
+              "external",
+              "emotionslos\tadj",
+              7.609582834391206,
+              7.609582834391206
+            ],
+            "typed_model": "stage643:model:mov:de:french-pivot:emotion"
+          }
+        ],
+        "stage643_working_rank": [
+          {
+            "exact_document": "a25f1fcf81779e29423535ff564e72fdf98147e8cc645e630b18923b65f36791",
+            "exact_document_sha256": "f639336b9c21a7f7be44fa8528526c7126d3d38926d2ad15aa63dbc47e5dd567",
+            "original": [
+              "external",
+              "emotionslos\tadj",
+              7.609582834391206,
+              7.609582834391206
+            ],
+            "retained": [
+              "external",
+              "emotionslos\tadj",
+              7.609582834391206,
+              7.609582834391206
+            ],
+            "typed_model": "stage643:model:mov:de:french-pivot:emotion"
+          }
+        ]
+      },
+      "revisions": [
+        [
+          129,
+          "3d721a9c1ded41cf4959bea697c7ce4edc9aa878026b24418c3151c855683c85"
+        ],
+        [
+          133,
+          "ad216ce2d9848135531eb365dd3066c8e6a30028bc8c98ef71a4b58061ce72e9"
+        ]
+      ]
+    }
+  ]
+}
