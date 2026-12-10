@@ -1,0 +1,1993 @@
+{
+  "recorded_only": true,
+  "records": [
+    {
+      "F": [
+        17.53518276090064,
+        17.53518276090064
+      ],
+      "archive_locks": [
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fac:en:latin-pivot:purifico"
+          ],
+          "b82f369733c4b5bb7276ae5eadb0a584a755ad170a287d1d86d682829df40b7e"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fac:en:latin-pivot:purifico"
+          ],
+          "006ad24f7f1c16f1799737cb9080d69c5719c8b8fc0677f30d1e7edc009e034f"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fac:en:latin-pivot:purifico"
+          ],
+          "3cc11abdf43c8dabc6dea83c4dc0e77d09273dfd58f227cfb84035d2dcab24d5"
+        ],
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fac:en:latin-pivot:purifico"
+          ],
+          "3cc11abdf43c8dabc6dea83c4dc0e77d09273dfd58f227cfb84035d2dcab24d5"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fac:en:latin-pivot:purifico"
+          ],
+          "3cc11abdf43c8dabc6dea83c4dc0e77d09273dfd58f227cfb84035d2dcab24d5"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fac:en:latin-pivot:purifico"
+          ],
+          "3cc11abdf43c8dabc6dea83c4dc0e77d09273dfd58f227cfb84035d2dcab24d5"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:fac",
+            "copurification\tnoun"
+          ],
+          "713c604749e3242285af0519b227d9059c8cbad78cdf913b9c1cf83f22537610"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:fac",
+            "immunopurification\tnoun"
+          ],
+          "58660d8974f9bf8b151d4e6ae617e132cb0135222d2620270c6f5c0c2716a519"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "copurification\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "immunopurification\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "copurification\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "immunopurification\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "c52b11a5b5b92b7d965a5355b6b59f2fb40755ba1955a0f9b4622809a3396f7a",
+      "live_rank_sha256": "05d5b97aaf8fc386fa35861443a01f8b27014a08a69155ac72a386ff7a48911b",
+      "maximum_possible_F": 16.637158,
+      "model": "stage643:model:fac:en:latin-pivot:purifico",
+      "new_edges": [
+        [
+          "external",
+          "copurification\tnoun",
+          100,
+          16.637158
+        ],
+        [
+          "external",
+          "immunopurification\tnoun",
+          100,
+          1.057975
+        ]
+      ],
+      "proof": {
+        "comparisons": {
+          "copurification\tnoun": {
+            "BNC_native_and_splits": [
+              0,
+              178
+            ],
+            "UK_native_approved_and_splits": [
+              6,
+              0,
+              8936
+            ],
+            "all_single_splits_exhaustively_charged": true,
+            "broad_positive_BNC_lexical_shell_only": false,
+            "individual_form_upper_counts": {
+              "copurification": [
+                175,
+                8921
+              ],
+              "copurifications": [
+                3,
+                15
+              ]
+            },
+            "native_scope": [
+              "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+              320259,
+              0,
+              "6a34f48a56f1f35f10dfca0d688bbd9ae3010c9a5045c7d4935e953ba8fb6248",
+              "en-copurification-en-noun-F0C3YrtJ"
+            ],
+            "old_exact_hold_SHA": [],
+            "preserved_old_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "scope_preserved": "documented_formation_admission_separate",
+            "upper_BNC": "1.858113",
+            "upper_F": 16.637158,
+            "upper_UKWaC": "5.039620"
+          },
+          "immunopurification\tnoun": {
+            "BNC_native_and_splits": [
+              0,
+              6
+            ],
+            "UK_native_approved_and_splits": [
+              2,
+              0,
+              225
+            ],
+            "all_single_splits_exhaustively_charged": true,
+            "broad_positive_BNC_lexical_shell_only": false,
+            "individual_form_upper_counts": {
+              "immunopurification": [
+                5,
+                215
+              ],
+              "immunopurifications": [
+                1,
+                10
+              ]
+            },
+            "native_scope": [
+              "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+              310977,
+              0,
+              "1e873dfd7318334914455aee5c3f6cbfa2f22f979481063ffcca7384644378e9",
+              "en-immunopurification-en-noun-XLT2bNmh"
+            ],
+            "old_exact_hold_SHA": [],
+            "preserved_old_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "scope_preserved": "documented_formation_admission_separate",
+            "upper_BNC": "0.062634",
+            "upper_F": 1.057975,
+            "upper_UKWaC": "0.127935"
+          }
+        },
+        "source_points_written": false
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:1207"
+    },
+    {
+      "F": [
+        24.76154585417401,
+        52.725776069268676
+      ],
+      "archive_locks": [
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:hered:en:latin-pivot:hereditas"
+          ],
+          "ecbeb10fc5aba0eec5d50fc5613b53d3c257f519e331f4611d57e73dcd92d70e"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:hered:en:latin-pivot:hereditas"
+          ],
+          "f15e7c358987fd3f6bbfaad1ae0684bf2f2cee422d3503054763f72ef35d839b"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:hered:en:latin-pivot:hereditas"
+          ],
+          "2f71593776dd3d9a4a555b2434a4aeffb56f5b3cf5014c19d13d4d4d35ee7b7e"
+        ],
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:hered:en:latin-pivot:hereditas"
+          ],
+          "2f71593776dd3d9a4a555b2434a4aeffb56f5b3cf5014c19d13d4d4d35ee7b7e"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:hered:en:latin-pivot:hereditas"
+          ],
+          "f54773888345c29e986541d51d8e03cdab773ef61f8e03eee26a8192c670e50e"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:hered:en:latin-pivot:hereditas"
+          ],
+          "f54773888345c29e986541d51d8e03cdab773ef61f8e03eee26a8192c670e50e"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:hered",
+            "hereditarian\tadj"
+          ],
+          "40f1a0db43b0a0b9b748e33bf38003f967504a06b0b8a046d93c5384387621e0"
+        ],
+        [
+          "stage643_v51_exact_form_sign_and_lineage_cohorts",
+          "model=? AND reference=? AND reading=?",
+          [
+            "stage643:model:hered:en:latin-pivot:hereditas",
+            "hereditarian\tadj",
+            "en-hereditarian-en-adj-I1bE-3iq"
+          ],
+          "224c801e94c446a1f3b5b2c601940b59a17a5c6e3265775bd34ab81c7d9d6baf"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:hered",
+            "hereditarian\tnoun"
+          ],
+          "237eb459238d8f601a9d128c256144da77bfb8ec5c7e7a76a4bae4e0c3323093"
+        ],
+        [
+          "stage643_v51_exact_form_sign_and_lineage_cohorts",
+          "model=? AND reference=? AND reading=?",
+          [
+            "stage643:model:hered:en:latin-pivot:hereditas",
+            "hereditarian\tnoun",
+            "en-hereditarian-en-noun-p9WP3r9Z"
+          ],
+          "52d08fd45435430e866c37a7902ca2f26d0c54f50342ef164872031bb60fd4b7"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:hered",
+            "hereditariness\tnoun"
+          ],
+          "6d5941474a45d5b810359c01ff303500e25120478a1f8dbe2a733011dec2dda2"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:hered",
+            "nonhereditary\tadj"
+          ],
+          "ee2666fc368f5f5218e7535fdf7da555d8ff5b2e2f6cfe24aaea0af72da8fb49"
+        ],
+        [
+          "stage643_v51_exact_form_sign_and_lineage_cohorts",
+          "model=? AND reference=? AND reading=?",
+          [
+            "stage643:model:hered:en:latin-pivot:hereditas",
+            "nonhereditary\tadj",
+            "en-nonhereditary-en-adj-pQUWMSOx"
+          ],
+          "458af6965dfd72a3bcb79bb5ee2bd440ec34ac1fb94e45c3ef6b94d4b58f82ac"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "hereditarian\tadj",
+          66.67089086167077,
+          66.67089086167077
+        ],
+        [
+          "external",
+          "hereditarian\tnoun",
+          66.67089086167077,
+          66.67089086167077
+        ],
+        [
+          "external",
+          "hereditariness\tnoun",
+          66.68056550651367,
+          66.68056550651367
+        ],
+        [
+          "external",
+          "nonhereditary\tadj",
+          66.6763453898193,
+          66.6763453898193
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "hereditarian\tadj",
+          66.67089086167077,
+          66.67089086167077
+        ],
+        [
+          "external",
+          "hereditarian\tnoun",
+          66.67089086167077,
+          66.67089086167077
+        ],
+        [
+          "external",
+          "hereditariness\tnoun",
+          66.68056550651367,
+          66.68056550651367
+        ],
+        [
+          "external",
+          "nonhereditary\tadj",
+          66.6763453898193,
+          66.6763453898193
+        ]
+      ],
+      "live_q_sha256": "b2521753bf6ef735cb6ce72c392af8fe41a5960f14da538d3277b73de47b776e",
+      "live_rank_sha256": "115f62bc812c2b4deb7abd98c6bdd26e173faab0067fb51e01bb79f91644131a",
+      "maximum_possible_F": 24.687002621140877,
+      "model": "stage643:model:hered:en:latin-pivot:hereditas",
+      "new_edges": [
+        [
+          "external",
+          "hereditarian\tadj",
+          66.67089086167077,
+          0.775212
+        ],
+        [
+          "external",
+          "hereditarian\tnoun",
+          66.67089086167077,
+          0.775212
+        ],
+        [
+          "external",
+          "hereditariness\tnoun",
+          66.68056550651367,
+          13.944601
+        ],
+        [
+          "external",
+          "nonhereditary\tadj",
+          66.6763453898193,
+          21.299313
+        ]
+      ],
+      "proof": {
+        "comparisons": {
+          "hereditarian\tadj": {
+            "BNC_native_and_splits": [
+              6,
+              4
+            ],
+            "UK_native_approved_and_splits": [
+              27,
+              0,
+              32
+            ],
+            "all_single_splits_exhaustively_charged": true,
+            "broad_positive_BNC_lexical_shell_only": false,
+            "individual_form_upper_counts": {
+              "hereditarian": [
+                0,
+                5
+              ],
+              "hereditarians": [
+                4,
+                27
+              ]
+            },
+            "native_scope": [
+              "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+              90966,
+              0,
+              "e2eb8efedbe11257e6f63bd1551ad777932265c6fadef5788a3123063c919b70",
+              "en-hereditarian-en-adj-I1bE-3iq"
+            ],
+            "old_exact_hold_SHA": [
+              "224c801e94c446a1f3b5b2c601940b59a17a5c6e3265775bd34ab81c7d9d6baf"
+            ],
+            "preserved_old_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.001447
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "scope_preserved": "prior_exact_scope_hold",
+            "upper_BNC": "0.104389",
+            "upper_F": 0.775212,
+            "upper_UKWaC": "0.033252"
+          },
+          "hereditarian\tnoun": {
+            "BNC_native_and_splits": [
+              6,
+              4
+            ],
+            "UK_native_approved_and_splits": [
+              27,
+              0,
+              32
+            ],
+            "all_single_splits_exhaustively_charged": true,
+            "broad_positive_BNC_lexical_shell_only": false,
+            "individual_form_upper_counts": {
+              "hereditarian": [
+                0,
+                5
+              ],
+              "hereditarians": [
+                4,
+                27
+              ]
+            },
+            "native_scope": [
+              "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+              90965,
+              0,
+              "8748abe519176c0ea5c63e06d3cb9f5ad507d0076c8fe06ee06ad32591178215",
+              "en-hereditarian-en-noun-p9WP3r9Z"
+            ],
+            "old_exact_hold_SHA": [
+              "52d08fd45435430e866c37a7902ca2f26d0c54f50342ef164872031bb60fd4b7"
+            ],
+            "preserved_old_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.001447
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "scope_preserved": "prior_exact_scope_hold",
+            "upper_BNC": "0.104389",
+            "upper_F": 0.775212,
+            "upper_UKWaC": "0.033252"
+          },
+          "hereditariness\tnoun": {
+            "BNC_native_and_splits": [
+              476,
+              0
+            ],
+            "UK_native_approved_and_splits": [
+              1,
+              0,
+              0
+            ],
+            "all_single_splits_exhaustively_charged": true,
+            "broad_positive_BNC_lexical_shell_only": true,
+            "individual_form_upper_counts": {
+              "hereditariness": [
+                0,
+                0
+              ]
+            },
+            "native_scope": [
+              "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+              224434,
+              0,
+              "193340ca6b59a2f76a87331e5624fe7a489df6dad72784aadf5c57e9edc1b8a9",
+              "en-hereditariness-en-noun-yBOUKpaf"
+            ],
+            "old_exact_hold_SHA": [],
+            "preserved_old_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00187
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.002895
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "scope_preserved": "documented_formation_admission_separate",
+            "upper_BNC": "9.854261",
+            "upper_F": 13.944601,
+            "upper_UKWaC": "0.000564"
+          },
+          "nonhereditary\tadj": {
+            "BNC_native_and_splits": [
+              0,
+              360
+            ],
+            "UK_native_approved_and_splits": [
+              43,
+              0,
+              12460
+            ],
+            "all_single_splits_exhaustively_charged": true,
+            "broad_positive_BNC_lexical_shell_only": false,
+            "individual_form_upper_counts": {
+              "nonhereditary": [
+                360,
+                12460
+              ]
+            },
+            "native_scope": [
+              "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+              224109,
+              0,
+              "e05d2c70e8f9a113ef4d26a521910caff387a9a84f1bbc6ead0c3700e5461271",
+              "en-nonhereditary-en-adj-pQUWMSOx"
+            ],
+            "old_exact_hold_SHA": [
+              "458af6965dfd72a3bcb79bb5ee2bd440ec34ac1fb94e45c3ef6b94d4b58f82ac"
+            ],
+            "preserved_old_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00187
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.001447
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "scope_preserved": "prior_exact_scope_hold",
+            "upper_BNC": "3.757981",
+            "upper_F": 21.299313,
+            "upper_UKWaC": "7.046564"
+          }
+        },
+        "source_points_written": false
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:5294"
+    },
+    {
+      "F": [
+        16.281420181486077,
+        16.281420181486077
+      ],
+      "archive_locks": [
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:nutr:en:latin-pivot:nutritus"
+          ],
+          "0ff9d87b561a685b64bbeed03836efdb9ae99d0664b7176570f737baacece48a"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:nutr:en:latin-pivot:nutritus"
+          ],
+          "96d12b7e3d3b46b44ecb2e64c219d227857a0794c4cc5b4ef12d0f9d12311d8c"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:nutr:en:latin-pivot:nutritus"
+          ],
+          "4439f1894f86df93b69c48048baec14e425c497acd856a9e7c002dd30afe8aa7"
+        ],
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:nutr:en:latin-pivot:nutritus"
+          ],
+          "4439f1894f86df93b69c48048baec14e425c497acd856a9e7c002dd30afe8aa7"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:nutr:en:latin-pivot:nutritus"
+          ],
+          "4439f1894f86df93b69c48048baec14e425c497acd856a9e7c002dd30afe8aa7"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:nutr:en:latin-pivot:nutritus"
+          ],
+          "4439f1894f86df93b69c48048baec14e425c497acd856a9e7c002dd30afe8aa7"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:nutr",
+            "innutritious\tadj"
+          ],
+          "2bcf01797ad8bf1447fd10356b955943abaf790ae89d65db9bbacc4b4dacc69b"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:nutr",
+            "nutritiously\tadv"
+          ],
+          "a2d48b64a91a4c2f9e575d2adb36d43cbe27240ceda818a1a9a1acc980f72b50"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:nutr",
+            "nutritiousness\tnoun"
+          ],
+          "17e46202ec16f0fa83193217c110724cce083a040faa0e03a7bbac071c94e752"
+        ],
+        [
+          "stage643_v59_exact_moderation_and_model_cohorts",
+          "model=? AND reference=? AND reading=?",
+          [
+            "stage643:model:nutr:en:latin-pivot:nutritus",
+            "nutritiousness\tnoun",
+            "en-nutritiousness-en-noun-8Fvg-A6H"
+          ],
+          "8a63482b387992ef544af5da19b099f5aa9abda368021f22238fd226c1d99748"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "innutritious\tadj",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "nutritiously\tadv",
+          66.69022124392235,
+          66.69022124392235
+        ],
+        [
+          "external",
+          "nutritiousness\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "innutritious\tadj",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "nutritiously\tadv",
+          66.69022124392235,
+          66.69022124392235
+        ],
+        [
+          "external",
+          "nutritiousness\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "fcaa54a3a27803b0734e63555b6e92b27aa52d2a46e9257b2740f7a7e05a21f1",
+      "live_rank_sha256": "87024881a6d23cfe5857b6681ad8c665650789db7498e7cc6b29833a403e8895",
+      "maximum_possible_F": 14.97682,
+      "model": "stage643:model:nutr:en:latin-pivot:nutritus",
+      "new_edges": [
+        [
+          "external",
+          "innutritious\tadj",
+          100,
+          14.97682
+        ],
+        [
+          "external",
+          "nutritiously\tadv",
+          66.69022124392235,
+          6.84501
+        ],
+        [
+          "external",
+          "nutritiousness\tnoun",
+          100,
+          9.753645
+        ]
+      ],
+      "proof": {
+        "comparisons": {
+          "innutritious\tadj": {
+            "BNC_native_and_splits": [
+              0,
+              156
+            ],
+            "UK_native_approved_and_splits": [
+              1,
+              0,
+              6994
+            ],
+            "all_single_splits_exhaustively_charged": true,
+            "broad_positive_BNC_lexical_shell_only": false,
+            "individual_form_upper_counts": {
+              "innutritious": [
+                156,
+                6994
+              ]
+            },
+            "native_scope": [
+              "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+              131785,
+              0,
+              "85d1c7652f8c0962d58db2a374233e4796b2619aa3a8383be90076a0d60e6d04",
+              "en-innutritious-en-adj-haZR~gH~"
+            ],
+            "old_exact_hold_SHA": [],
+            "preserved_old_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "scope_preserved": "documented_formation_admission_separate",
+            "upper_BNC": "1.628459",
+            "upper_F": 14.97682,
+            "upper_UKWaC": "3.942311"
+          },
+          "nutritiously\tadv": {
+            "BNC_native_and_splits": [
+              1,
+              7
+            ],
+            "UK_native_approved_and_splits": [
+              10,
+              0,
+              3481
+            ],
+            "all_single_splits_exhaustively_charged": true,
+            "broad_positive_BNC_lexical_shell_only": false,
+            "individual_form_upper_counts": {
+              "nutritiously": [
+                7,
+                3481
+              ]
+            },
+            "native_scope": [
+              "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+              165178,
+              0,
+              "6cec8f81b46369b77c69132fd90d47977555734aafe394acf8be74563a2c6984",
+              "en-nutritiously-en-adv-eS-bPA1d"
+            ],
+            "old_exact_hold_SHA": [],
+            "preserved_old_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00374
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.004342
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "scope_preserved": "documented_formation_admission_separate",
+            "upper_BNC": "0.083511",
+            "upper_F": 6.84501,
+            "upper_UKWaC": "1.967492"
+          },
+          "nutritiousness\tnoun": {
+            "BNC_native_and_splits": [
+              0,
+              7
+            ],
+            "UK_native_approved_and_splits": [
+              6,
+              0,
+              7003
+            ],
+            "all_single_splits_exhaustively_charged": true,
+            "broad_positive_BNC_lexical_shell_only": false,
+            "individual_form_upper_counts": {
+              "nutritiousness": [
+                7,
+                7003
+              ]
+            },
+            "native_scope": [
+              "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+              165179,
+              0,
+              "d868485275c6bb779234ce2643b61cebae56937502ba0894f6ad9224f42e3f5e",
+              "en-nutritiousness-en-noun-8Fvg-A6H"
+            ],
+            "old_exact_hold_SHA": [
+              "8a63482b387992ef544af5da19b099f5aa9abda368021f22238fd226c1d99748"
+            ],
+            "preserved_old_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "scope_preserved": "prior_exact_scope_hold",
+            "upper_BNC": "0.073072",
+            "upper_F": 9.753645,
+            "upper_UKWaC": "3.950201"
+          }
+        },
+        "source_points_written": false
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:8355"
+    },
+    {
+      "F": [
+        17.53518276090064,
+        17.53518276090064
+      ],
+      "archive_locks": [
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fac:en:latin-pivot:purifico"
+          ],
+          "419899431f09c56097cfcc8e6531f40dd4c0d32f694e3a70c6feda7eb3a48dc9"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fac:en:latin-pivot:purifico"
+          ],
+          "85328c3a15cb2d33383bf3bdfe2003032e88afefc565ed37082511940786c372"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fac:en:latin-pivot:purifico"
+          ],
+          "139dbe34672044b95bb3e7eb8f9ed18926452db46fa441fc2daade885ae6c927"
+        ],
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fac:en:latin-pivot:purifico"
+          ],
+          "139dbe34672044b95bb3e7eb8f9ed18926452db46fa441fc2daade885ae6c927"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fac:en:latin-pivot:purifico"
+          ],
+          "139dbe34672044b95bb3e7eb8f9ed18926452db46fa441fc2daade885ae6c927"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fac:en:latin-pivot:purifico"
+          ],
+          "139dbe34672044b95bb3e7eb8f9ed18926452db46fa441fc2daade885ae6c927"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:fac",
+            "copurification\tnoun"
+          ],
+          "713c604749e3242285af0519b227d9059c8cbad78cdf913b9c1cf83f22537610"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:fac",
+            "immunopurification\tnoun"
+          ],
+          "58660d8974f9bf8b151d4e6ae617e132cb0135222d2620270c6f5c0c2716a519"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "copurification\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "immunopurification\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "copurification\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "immunopurification\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "c52b11a5b5b92b7d965a5355b6b59f2fb40755ba1955a0f9b4622809a3396f7a",
+      "live_rank_sha256": "a8eea8cccbdb82d4fc49e3f0d085e2c65b277c8e7a67919ef2815b1f5408e291",
+      "maximum_possible_F": 16.637158,
+      "model": "stage643:model:fac:en:latin-pivot:purifico",
+      "new_edges": [
+        [
+          "external",
+          "copurification\tnoun",
+          100,
+          16.637158
+        ],
+        [
+          "external",
+          "immunopurification\tnoun",
+          100,
+          1.057975
+        ]
+      ],
+      "proof": {
+        "comparisons": {
+          "copurification\tnoun": {
+            "BNC_native_and_splits": [
+              0,
+              178
+            ],
+            "UK_native_approved_and_splits": [
+              6,
+              0,
+              8936
+            ],
+            "all_single_splits_exhaustively_charged": true,
+            "broad_positive_BNC_lexical_shell_only": false,
+            "individual_form_upper_counts": {
+              "copurification": [
+                175,
+                8921
+              ],
+              "copurifications": [
+                3,
+                15
+              ]
+            },
+            "native_scope": [
+              "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+              320259,
+              0,
+              "6a34f48a56f1f35f10dfca0d688bbd9ae3010c9a5045c7d4935e953ba8fb6248",
+              "en-copurification-en-noun-F0C3YrtJ"
+            ],
+            "old_exact_hold_SHA": [],
+            "preserved_old_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "scope_preserved": "documented_formation_admission_separate",
+            "upper_BNC": "1.858113",
+            "upper_F": 16.637158,
+            "upper_UKWaC": "5.039620"
+          },
+          "immunopurification\tnoun": {
+            "BNC_native_and_splits": [
+              0,
+              6
+            ],
+            "UK_native_approved_and_splits": [
+              2,
+              0,
+              225
+            ],
+            "all_single_splits_exhaustively_charged": true,
+            "broad_positive_BNC_lexical_shell_only": false,
+            "individual_form_upper_counts": {
+              "immunopurification": [
+                5,
+                215
+              ],
+              "immunopurifications": [
+                1,
+                10
+              ]
+            },
+            "native_scope": [
+              "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+              310977,
+              0,
+              "1e873dfd7318334914455aee5c3f6cbfa2f22f979481063ffcca7384644378e9",
+              "en-immunopurification-en-noun-XLT2bNmh"
+            ],
+            "old_exact_hold_SHA": [],
+            "preserved_old_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "scope_preserved": "documented_formation_admission_separate",
+            "upper_BNC": "0.062634",
+            "upper_F": 1.057975,
+            "upper_UKWaC": "0.127935"
+          }
+        },
+        "source_points_written": false
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:1207"
+    },
+    {
+      "F": [
+        24.76154585417401,
+        52.725776069268676
+      ],
+      "archive_locks": [
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:hered:en:latin-pivot:hereditas"
+          ],
+          "b2c1af19be5d6649a861b166613453caba7d0a515e2f507f54d8429e96e2674c"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:hered:en:latin-pivot:hereditas"
+          ],
+          "6ea85a017062d864f04d199144e6d02cde4f211cf95e3f636e0e21382897718d"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:hered:en:latin-pivot:hereditas"
+          ],
+          "923ac370407f46fc8a32558e46316146611f131fdfe44ea2680011df8922921e"
+        ],
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:hered:en:latin-pivot:hereditas"
+          ],
+          "923ac370407f46fc8a32558e46316146611f131fdfe44ea2680011df8922921e"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:hered:en:latin-pivot:hereditas"
+          ],
+          "0efb1a9935cb8b0ed4728d45548983ef7e2697abe65d9b40df11070593a4e540"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:hered:en:latin-pivot:hereditas"
+          ],
+          "0efb1a9935cb8b0ed4728d45548983ef7e2697abe65d9b40df11070593a4e540"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:hered",
+            "hereditarian\tadj"
+          ],
+          "40f1a0db43b0a0b9b748e33bf38003f967504a06b0b8a046d93c5384387621e0"
+        ],
+        [
+          "stage643_v51_exact_form_sign_and_lineage_cohorts",
+          "model=? AND reference=? AND reading=?",
+          [
+            "stage643:model:hered:en:latin-pivot:hereditas",
+            "hereditarian\tadj",
+            "en-hereditarian-en-adj-I1bE-3iq"
+          ],
+          "224c801e94c446a1f3b5b2c601940b59a17a5c6e3265775bd34ab81c7d9d6baf"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:hered",
+            "hereditarian\tnoun"
+          ],
+          "237eb459238d8f601a9d128c256144da77bfb8ec5c7e7a76a4bae4e0c3323093"
+        ],
+        [
+          "stage643_v51_exact_form_sign_and_lineage_cohorts",
+          "model=? AND reference=? AND reading=?",
+          [
+            "stage643:model:hered:en:latin-pivot:hereditas",
+            "hereditarian\tnoun",
+            "en-hereditarian-en-noun-p9WP3r9Z"
+          ],
+          "52d08fd45435430e866c37a7902ca2f26d0c54f50342ef164872031bb60fd4b7"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:hered",
+            "hereditariness\tnoun"
+          ],
+          "6d5941474a45d5b810359c01ff303500e25120478a1f8dbe2a733011dec2dda2"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:hered",
+            "nonhereditary\tadj"
+          ],
+          "ee2666fc368f5f5218e7535fdf7da555d8ff5b2e2f6cfe24aaea0af72da8fb49"
+        ],
+        [
+          "stage643_v51_exact_form_sign_and_lineage_cohorts",
+          "model=? AND reference=? AND reading=?",
+          [
+            "stage643:model:hered:en:latin-pivot:hereditas",
+            "nonhereditary\tadj",
+            "en-nonhereditary-en-adj-pQUWMSOx"
+          ],
+          "458af6965dfd72a3bcb79bb5ee2bd440ec34ac1fb94e45c3ef6b94d4b58f82ac"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "hereditarian\tadj",
+          66.67089086167077,
+          66.67089086167077
+        ],
+        [
+          "external",
+          "hereditarian\tnoun",
+          66.67089086167077,
+          66.67089086167077
+        ],
+        [
+          "external",
+          "hereditariness\tnoun",
+          66.68056550651367,
+          66.68056550651367
+        ],
+        [
+          "external",
+          "nonhereditary\tadj",
+          66.6763453898193,
+          66.6763453898193
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "hereditarian\tadj",
+          66.67089086167077,
+          66.67089086167077
+        ],
+        [
+          "external",
+          "hereditarian\tnoun",
+          66.67089086167077,
+          66.67089086167077
+        ],
+        [
+          "external",
+          "hereditariness\tnoun",
+          66.68056550651367,
+          66.68056550651367
+        ],
+        [
+          "external",
+          "nonhereditary\tadj",
+          66.6763453898193,
+          66.6763453898193
+        ]
+      ],
+      "live_q_sha256": "b2521753bf6ef735cb6ce72c392af8fe41a5960f14da538d3277b73de47b776e",
+      "live_rank_sha256": "34bde35ed5943cd62afb12f8f2cc3f68fd3c37441f52d453497460fa639160bc",
+      "maximum_possible_F": 24.687002621140877,
+      "model": "stage643:model:hered:en:latin-pivot:hereditas",
+      "new_edges": [
+        [
+          "external",
+          "hereditarian\tadj",
+          66.67089086167077,
+          0.775212
+        ],
+        [
+          "external",
+          "hereditarian\tnoun",
+          66.67089086167077,
+          0.775212
+        ],
+        [
+          "external",
+          "hereditariness\tnoun",
+          66.68056550651367,
+          13.944601
+        ],
+        [
+          "external",
+          "nonhereditary\tadj",
+          66.6763453898193,
+          21.299313
+        ]
+      ],
+      "proof": {
+        "comparisons": {
+          "hereditarian\tadj": {
+            "BNC_native_and_splits": [
+              6,
+              4
+            ],
+            "UK_native_approved_and_splits": [
+              27,
+              0,
+              32
+            ],
+            "all_single_splits_exhaustively_charged": true,
+            "broad_positive_BNC_lexical_shell_only": false,
+            "individual_form_upper_counts": {
+              "hereditarian": [
+                0,
+                5
+              ],
+              "hereditarians": [
+                4,
+                27
+              ]
+            },
+            "native_scope": [
+              "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+              90966,
+              0,
+              "e2eb8efedbe11257e6f63bd1551ad777932265c6fadef5788a3123063c919b70",
+              "en-hereditarian-en-adj-I1bE-3iq"
+            ],
+            "old_exact_hold_SHA": [
+              "224c801e94c446a1f3b5b2c601940b59a17a5c6e3265775bd34ab81c7d9d6baf"
+            ],
+            "preserved_old_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.001447
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "scope_preserved": "prior_exact_scope_hold",
+            "upper_BNC": "0.104389",
+            "upper_F": 0.775212,
+            "upper_UKWaC": "0.033252"
+          },
+          "hereditarian\tnoun": {
+            "BNC_native_and_splits": [
+              6,
+              4
+            ],
+            "UK_native_approved_and_splits": [
+              27,
+              0,
+              32
+            ],
+            "all_single_splits_exhaustively_charged": true,
+            "broad_positive_BNC_lexical_shell_only": false,
+            "individual_form_upper_counts": {
+              "hereditarian": [
+                0,
+                5
+              ],
+              "hereditarians": [
+                4,
+                27
+              ]
+            },
+            "native_scope": [
+              "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+              90965,
+              0,
+              "8748abe519176c0ea5c63e06d3cb9f5ad507d0076c8fe06ee06ad32591178215",
+              "en-hereditarian-en-noun-p9WP3r9Z"
+            ],
+            "old_exact_hold_SHA": [
+              "52d08fd45435430e866c37a7902ca2f26d0c54f50342ef164872031bb60fd4b7"
+            ],
+            "preserved_old_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.001447
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "scope_preserved": "prior_exact_scope_hold",
+            "upper_BNC": "0.104389",
+            "upper_F": 0.775212,
+            "upper_UKWaC": "0.033252"
+          },
+          "hereditariness\tnoun": {
+            "BNC_native_and_splits": [
+              476,
+              0
+            ],
+            "UK_native_approved_and_splits": [
+              1,
+              0,
+              0
+            ],
+            "all_single_splits_exhaustively_charged": true,
+            "broad_positive_BNC_lexical_shell_only": true,
+            "individual_form_upper_counts": {
+              "hereditariness": [
+                0,
+                0
+              ]
+            },
+            "native_scope": [
+              "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+              224434,
+              0,
+              "193340ca6b59a2f76a87331e5624fe7a489df6dad72784aadf5c57e9edc1b8a9",
+              "en-hereditariness-en-noun-yBOUKpaf"
+            ],
+            "old_exact_hold_SHA": [],
+            "preserved_old_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00187
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.002895
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "scope_preserved": "documented_formation_admission_separate",
+            "upper_BNC": "9.854261",
+            "upper_F": 13.944601,
+            "upper_UKWaC": "0.000564"
+          },
+          "nonhereditary\tadj": {
+            "BNC_native_and_splits": [
+              0,
+              360
+            ],
+            "UK_native_approved_and_splits": [
+              43,
+              0,
+              12460
+            ],
+            "all_single_splits_exhaustively_charged": true,
+            "broad_positive_BNC_lexical_shell_only": false,
+            "individual_form_upper_counts": {
+              "nonhereditary": [
+                360,
+                12460
+              ]
+            },
+            "native_scope": [
+              "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+              224109,
+              0,
+              "e05d2c70e8f9a113ef4d26a521910caff387a9a84f1bbc6ead0c3700e5461271",
+              "en-nonhereditary-en-adj-pQUWMSOx"
+            ],
+            "old_exact_hold_SHA": [
+              "458af6965dfd72a3bcb79bb5ee2bd440ec34ac1fb94e45c3ef6b94d4b58f82ac"
+            ],
+            "preserved_old_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00187
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.001447
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "scope_preserved": "prior_exact_scope_hold",
+            "upper_BNC": "3.757981",
+            "upper_F": 21.299313,
+            "upper_UKWaC": "7.046564"
+          }
+        },
+        "source_points_written": false
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:5294"
+    },
+    {
+      "F": [
+        16.281420181486077,
+        16.281420181486077
+      ],
+      "archive_locks": [
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:nutr:en:latin-pivot:nutritus"
+          ],
+          "72b822420206069e0a185996e179844a4f7bad9fdbce7e17508b01b5f5d1fd1a"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:nutr:en:latin-pivot:nutritus"
+          ],
+          "44a1bfd490a05d230b5049582e822b40238b6f0fa8c239c3ab6e12cbcfb29e8f"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:nutr:en:latin-pivot:nutritus"
+          ],
+          "0f69aad78848b8d705cfa674ecfdf93db28e8d53e94b78f2e417c398499ec3a6"
+        ],
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:nutr:en:latin-pivot:nutritus"
+          ],
+          "0f69aad78848b8d705cfa674ecfdf93db28e8d53e94b78f2e417c398499ec3a6"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:nutr:en:latin-pivot:nutritus"
+          ],
+          "0f69aad78848b8d705cfa674ecfdf93db28e8d53e94b78f2e417c398499ec3a6"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:nutr:en:latin-pivot:nutritus"
+          ],
+          "0f69aad78848b8d705cfa674ecfdf93db28e8d53e94b78f2e417c398499ec3a6"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:nutr",
+            "innutritious\tadj"
+          ],
+          "2bcf01797ad8bf1447fd10356b955943abaf790ae89d65db9bbacc4b4dacc69b"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:nutr",
+            "nutritiously\tadv"
+          ],
+          "a2d48b64a91a4c2f9e575d2adb36d43cbe27240ceda818a1a9a1acc980f72b50"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:nutr",
+            "nutritiousness\tnoun"
+          ],
+          "17e46202ec16f0fa83193217c110724cce083a040faa0e03a7bbac071c94e752"
+        ],
+        [
+          "stage643_v59_exact_moderation_and_model_cohorts",
+          "model=? AND reference=? AND reading=?",
+          [
+            "stage643:model:nutr:en:latin-pivot:nutritus",
+            "nutritiousness\tnoun",
+            "en-nutritiousness-en-noun-8Fvg-A6H"
+          ],
+          "8a63482b387992ef544af5da19b099f5aa9abda368021f22238fd226c1d99748"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "innutritious\tadj",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "nutritiously\tadv",
+          66.69022124392235,
+          66.69022124392235
+        ],
+        [
+          "external",
+          "nutritiousness\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "innutritious\tadj",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "nutritiously\tadv",
+          66.69022124392235,
+          66.69022124392235
+        ],
+        [
+          "external",
+          "nutritiousness\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "fcaa54a3a27803b0734e63555b6e92b27aa52d2a46e9257b2740f7a7e05a21f1",
+      "live_rank_sha256": "82451d7a0b42157f883889485af26506267d6ab3ddb3b047164ac74125bbb39c",
+      "maximum_possible_F": 14.97682,
+      "model": "stage643:model:nutr:en:latin-pivot:nutritus",
+      "new_edges": [
+        [
+          "external",
+          "innutritious\tadj",
+          100,
+          14.97682
+        ],
+        [
+          "external",
+          "nutritiously\tadv",
+          66.69022124392235,
+          6.84501
+        ],
+        [
+          "external",
+          "nutritiousness\tnoun",
+          100,
+          9.753645
+        ]
+      ],
+      "proof": {
+        "comparisons": {
+          "innutritious\tadj": {
+            "BNC_native_and_splits": [
+              0,
+              156
+            ],
+            "UK_native_approved_and_splits": [
+              1,
+              0,
+              6994
+            ],
+            "all_single_splits_exhaustively_charged": true,
+            "broad_positive_BNC_lexical_shell_only": false,
+            "individual_form_upper_counts": {
+              "innutritious": [
+                156,
+                6994
+              ]
+            },
+            "native_scope": [
+              "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+              131785,
+              0,
+              "85d1c7652f8c0962d58db2a374233e4796b2619aa3a8383be90076a0d60e6d04",
+              "en-innutritious-en-adj-haZR~gH~"
+            ],
+            "old_exact_hold_SHA": [],
+            "preserved_old_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "scope_preserved": "documented_formation_admission_separate",
+            "upper_BNC": "1.628459",
+            "upper_F": 14.97682,
+            "upper_UKWaC": "3.942311"
+          },
+          "nutritiously\tadv": {
+            "BNC_native_and_splits": [
+              1,
+              7
+            ],
+            "UK_native_approved_and_splits": [
+              10,
+              0,
+              3481
+            ],
+            "all_single_splits_exhaustively_charged": true,
+            "broad_positive_BNC_lexical_shell_only": false,
+            "individual_form_upper_counts": {
+              "nutritiously": [
+                7,
+                3481
+              ]
+            },
+            "native_scope": [
+              "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+              165178,
+              0,
+              "6cec8f81b46369b77c69132fd90d47977555734aafe394acf8be74563a2c6984",
+              "en-nutritiously-en-adv-eS-bPA1d"
+            ],
+            "old_exact_hold_SHA": [],
+            "preserved_old_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00374
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.004342
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "scope_preserved": "documented_formation_admission_separate",
+            "upper_BNC": "0.083511",
+            "upper_F": 6.84501,
+            "upper_UKWaC": "1.967492"
+          },
+          "nutritiousness\tnoun": {
+            "BNC_native_and_splits": [
+              0,
+              7
+            ],
+            "UK_native_approved_and_splits": [
+              6,
+              0,
+              7003
+            ],
+            "all_single_splits_exhaustively_charged": true,
+            "broad_positive_BNC_lexical_shell_only": false,
+            "individual_form_upper_counts": {
+              "nutritiousness": [
+                7,
+                7003
+              ]
+            },
+            "native_scope": [
+              "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+              165179,
+              0,
+              "d868485275c6bb779234ce2643b61cebae56937502ba0894f6ad9224f42e3f5e",
+              "en-nutritiousness-en-noun-8Fvg-A6H"
+            ],
+            "old_exact_hold_SHA": [
+              "8a63482b387992ef544af5da19b099f5aa9abda368021f22238fd226c1d99748"
+            ],
+            "preserved_old_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "scope_preserved": "prior_exact_scope_hold",
+            "upper_BNC": "0.073072",
+            "upper_F": 9.753645,
+            "upper_UKWaC": "3.950201"
+          }
+        },
+        "source_points_written": false
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:8355"
+    }
+  ]
+}
