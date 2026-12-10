@@ -14,6 +14,7 @@ from frequency_profile_contract import profile_metadata
 spec=importlib.util.spec_from_file_location('d334',H.parent/'ipm-subtitle-migration-d334-20261210/migrate.py')
 d334=importlib.util.module_from_spec(spec);spec.loader.exec_module(d334)
 from replay_archived import LOCK,SPEC
+from prepare_native_de import DE,N as DE_N,PIN as DE_PIN,RAW as DE_RAW,PARSED as DE_PARSED,TYPED as DE_TYPED,UNASSIGNED as DE_UNASSIGNED
 PARENT='c18e3e464046a6d505cfc24c23377fa46d99a93176913b26b51748cc0bf7b2b0'
 LEDGER='stage643_ipm_archived_prelemma_d335'
 VERSIONS='stage643_source_revisions_d335'
@@ -32,8 +33,20 @@ def run(a):
         need(logical_hash(c,oldtables)==PARENT,'exact parent logical state')
         for folder in a.recovered:
             r=load(folder/'receipt.json');s=r['source'];l=s.split('/')[0]
-            need(l in SPEC and SPEC[l][0]==s and s not in versions,'one exact archived source')
-            _,N,pin=SPEC[l];commit,blob,_=LOCK[l]
+            native=s==DE
+            need((native or l in SPEC and SPEC[l][0]==s) and s not in versions,'one exact archived or native contextual source')
+            if native:
+                N,pin=DE_N,DE_PIN;commit='525f9b560de45753a5ea01069454e72e9aa541c6';blob=None
+                nr=r['native_contextual_source_receipt']
+                need(r['complete_native_contextual_recovery'] and nr['full_published_surface_count_parity_verified'] and nr['source_archive_sha256']==DE_RAW and nr['parsed_archive_sha256']==DE_PARSED and nr['output_sha256']['typed-surface-lemma-counts.jsonl.gz']==DE_TYPED and nr['output_sha256']['unassigned-surface-counts.jsonl.gz']==DE_UNASSIGNED,'exact German native source receipt')
+                tp=folder/'contextual-typed-counts.jsonl.gz';need(sha(tp)==r['native_typed_counts_sha256'],'native typed observation hash')
+                typed=C.defaultdict(list);mass=0
+                with gzip.open(tp,'rt',encoding='utf8') as g:
+                    for line in g:
+                        z=json.loads(line);need(type(z['count']) is int and z['count']>0,'native typed count');typed[z['lemma']].append(z);mass+=z['count']
+                need(mass==nr['native_annotation_tokens'],'all contextual annotation tokens')
+            else:
+                _,N,pin=SPEC[l];commit,blob,_=LOCK[l]
             need(r['complete_surface_replay'] and r['all_historical_rows_native_verified'] and r['rounding_disagreements']==0,'every archived count independently native verified')
             need(r['historical_prelemma_commit']==commit and r['historical_prelemma_blob']==blob and r['historical_denominator']==N==r['historical_reconstructed_mass']==r['denominator'],'historical source identity')
             need(r['source_sha256']==pin==manifest[s]['sha256'] and r['approved_sha256']==manifest[s]['adapted_sha256'],'original approved source')
@@ -59,11 +72,18 @@ def run(a):
                     pc=dict(known_candidate_group_lower=lo,known_candidate_group_upper=hi,conditional_count_upper_including_unassigned=cap,
                             candidate_inventory_IPM=[d334.ipm(lo,N,D.ROUND_FLOOR),d334.ipm(hi,N)],conditional_lexeme_IPM=new[:2])
                     stat['scoped']+=1;stat['observed_lemma']+=bool(hi)
-                proof=dict(kind='independently_native_verified_historical_prelemma_count_inventory',source_scope=scope,counts=pc,
+                proof=dict(kind='exact_contextual_observation_and_residual_allocation' if native else 'independently_native_verified_historical_prelemma_count_inventory',source_scope=scope,counts=pc,
                     historical_prelemma_commit=commit,historical_prelemma_blob=blob,historical_prelemma_sha256=r['historical_prelemma_sha256'],
                     original_source_sha256=pin,prior_source_sha256=r['approved_sha256'],allocation_groups_sha256=newsha,
                     denominator=N,unassigned_eligible_count=U,candidate_inventory_not_proven_exhaustive=True,
                     actual_lexical_IPM_certified=False,sense_IPM_certified=False,source_replacement_experimental_only=True)
+                if native and i in scopes:
+                    native_rows=[z for h in sorted(scopes[i]) for z in typed.get(h,[])]
+                    native_count=sum(z['count'] for z in native_rows)
+                    proof.update(native_contextual_observed_labels=native_rows,native_contextual_observed_head_count=native_count,
+                        native_contextual_observed_head_IPM=d334.ipm(native_count,N,D.ROUND_HALF_UP),
+                        native_annotation_not_gold=True,native_contextual_unassigned_count=r['native_contextual_unassigned_count'],
+                        native_typed_counts_sha256=r['native_typed_counts_sha256'])
                 z=dict(lexeme=i,source=s,language=l,word=w,prior=prior,new=new,state=state,revision=REV,approved_sha256=r['approved_sha256'],original_sha256=pin,proof=proof)
                 patch[i,s]=z;observations.append(dict(lexeme=i,word=w,source=s,prior=prior[:2],conditional_IPM=new[:2],proof=proof))
                 stat['old_unknown']+=prior[1] is None;stat['new_unknown']+=new[1] is None;stat['old_point_preserved_in_history']+=prior[2] is not None
@@ -77,6 +97,10 @@ def run(a):
                 all_historical_rows_native_verified=True,candidate_inventory_not_proven_exhaustive=True,
                 source_replacement_experimental_only=True,historical_source_preserved=True,actual_lexical_IPM_certified=False,
                 sense_IPM_certified=False,statistics=dict(stat),production_changed=False)
+            if native:
+                versions[s].update(native_contextual_recovery=True,native_annotation_not_gold=True,
+                    contextual_observed_tokens=r['native_contextual_observed_count'],contextual_unassigned_tokens=r['native_contextual_unassigned_count'],
+                    native_typed_counts_sha256=r['native_typed_counts_sha256'],raw_archive_sha256=DE_RAW,parsed_archive_sha256=DE_PARSED)
     need(patch,'nonempty verified source migration')
     f=a.out/'bounds.jsonl.gz';d334.gz_write(f,(patch[k] for k in sorted(patch)))
     d334.gz_write(a.out/'source-observations.jsonl.gz',observations)
