@@ -1,0 +1,84 @@
+name: Verify source recovery routes and prevent recurring frequency metadata defects
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/ipm-context-recovery-verification.yml'
+      - 'associativvordes/audit/experimental-index/ipm-context-source-recovery-20261210/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source-access:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-context-source-recovery-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover historical RNC publisher export
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16214432421/zip" > rnc.zip
+          unzip -p rnc.zip original.raw > original.raw
+          echo '5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827  original.raw' | sha256sum -c
+      - name: Verify actual publisher access and historic identity
+        run: |
+          python associativvordes/audit/experimental-index/ipm-context-source-recovery-20261210/probe.py --rnc original.raw --out source-result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipm-context-source-access-receipt
+          path: source-result
+          if-no-files-found: error
+  engine-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d235-national-native-bounds
+            associativvordes/audit/experimental-index/ipm-context-source-recovery-20261210
+            associativvordes/audit/experimental-index/ipm-source-repair-results/d334-subtitle-allocation-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable D334
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16430215407/zip" > parent.zip
+          echo 'cafa0ccb6834fdb625532bd2547b53f30bb601291062f84ab7af8a2732c05520  parent.zip' | sha256sum -c
+          unzip -oq parent.zip -d parent
+          (cd parent; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D334.sqlite.zst -o base.sqlite
+      - name: Run regression fixtures against exact checkpoint without changing its source data
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index"
+          cd "$RUNNER_TEMP"
+          python "$P/ipm-context-source-recovery-20261210/test_engine_contract.py" --base base.sqlite --parent parent/parent.json --manifest "$P/ipm-source-repair-results/d334-subtitle-allocation-20261210/source-manifest-d334.json" --out engine-result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipm-current-engine-regression
+          path: ${{ runner.temp }}/engine-result
+          if-no-files-found: error
+  full-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm test
