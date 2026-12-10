@@ -7,7 +7,7 @@ unmatched sentences and missing annotations remain unassigned.
 No raw subtitle content is redistributed. A complete source measurement is
 not a gold sense-frequency certificate.
 """
-import argparse,collections as C,decimal as D,gzip,hashlib,io,json,sys,unicodedata,zipfile,xml.etree.ElementTree as ET
+import argparse,collections as C,decimal as D,gzip,hashlib,io,json,sys,unicodedata,zipfile,xml.etree.ElementTree as ET,subprocess,shutil
 from pathlib import Path
 from inspect_opus import RemoteZip,records,selected,need,J,BASE
 Q=D.Decimal('.000001')
@@ -162,6 +162,12 @@ def main(a):
                       full_published_surface_count_parity_verified=not diff)
         gz_write(a.out/'surface-parity-disagreements.jsonl.gz',diff)
         print('RAW_SURFACE_PARITY',J({k:v for k,v in report.items() if k!='malformed_raw_documents'}),flush=True)
+        if not diff and a.parsed is None and a.acquire_parsed and receipt['parsed_archive']:
+            a.parsed=a.raw.with_name('parsed.zip')
+            m=receipt['parsed_archive'];need(shutil.disk_usage(a.parsed.parent).free>m['bytes']+500000000,'sufficient disk for complete parsed archive')
+            subprocess.run(['curl','-fLsS','--retry','2','--max-time','1200','-H','Cache-Control: no-cache','-D',str(a.parsed.with_suffix('.headers')),m['url']+'?interal_full_archive=1','-o',str(a.parsed)],check=True)
+            headers=a.parsed.with_suffix('.headers').read_text(encoding='latin1')
+            need(any(line.partition(':')[2].strip()==m['etag'] for line in headers.splitlines() if line.lower().startswith('etag:')),'same parsed archive ETag')
         if diff or a.parsed is None:
             report['state']='historical_selection_not_reproduced' if diff else 'exact_surface_replay_context_annotation_unavailable'
             write(a.out/'receipt.json',report);return
@@ -190,4 +196,4 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--year',type=int,required=True);p.add_argument('--language',required=True)
     for k in ('inventory','frequency','raw','out'):p.add_argument('--'+k,type=Path,required=True)
-    p.add_argument('--parsed',type=Path);main(p.parse_args())
+    p.add_argument('--parsed',type=Path);p.add_argument('--acquire-parsed',action='store_true');main(p.parse_args())
