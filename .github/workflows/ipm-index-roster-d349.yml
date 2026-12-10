@@ -1,0 +1,24 @@
+name: D349 source-roster index regression
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/ipm-index-roster-d349.yml'
+      - 'associativvordes/js/index-frequency-profile.js'
+      - 'tests/index-frequency-roster.test.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/index-frequency-roster.test.mjs
+      - run: npm ci
+      - run: npm test
+      - run: node scripts/audit-ipm-loader-d347.mjs
+      - run: node scripts/build-associative-candidate-index.mjs --dry-run --no-write --languages=en
