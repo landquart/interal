@@ -1,0 +1,81 @@
+name: V181 D213 exact Russian FACT recorded bound and read-only CURR
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d213-ru-factit.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d213-ru-factit/**'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d212-curr-ru-candidate/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch exact D211 and frozen Russian language sources
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          parent_id=16376556065
+          parent_sha=24646aa2582eed5fd6b4fb640a24538d8397126d9412dceb5cefdb32bed75fec
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$parent_id/zip" -o parent.zip &
+          A=$!
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16068444968/zip" -o ru-locked.zip &
+          B=$!
+          curl -fLsS --retry 3 'https://kaikki.org/ruwiktionary/raw-wiktextract-data.jsonl.gz' -o ru-native.gz &
+          C=$!
+          wait "$A"; wait "$B"; wait "$C"
+          printf '%s  parent.zip\n' "$parent_sha" | sha256sum -c
+          echo 'a42b93f0e64a3cc00fd0caceb8e373fceddcd532afd77a324001a29d4c2b05d0  ru-locked.zip' | sha256sum -c
+          echo '98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da  ru-native.gz' | sha256sum -c
+          unzip -oq parent.zip
+          sha256sum -c SHA256SUMS
+          zstd -dq D211.sqlite.zst
+          python - <<'PY'
+          from zipfile import ZipFile
+          from shutil import copyfileobj
+          with ZipFile('ru-locked.zip') as z:
+              member,=[x for x in z.infolist() if x.file_size==90794686]
+              with z.open(member) as s,open('ru-subset.gz','wb') as d:copyfileobj(s,d)
+          PY
+          echo '86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e  ru-subset.gz' | sha256sum -c
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/ru/ru_full.txt' -o ru2018.raw
+          echo '32dfd94138aea2667ec455dcc8512029e39bd4b8ea70b09410d569b69d511a30  ru2018.raw' | sha256sum -c
+      - name: Validate read-only CURR, replay FACT bounds and publish audit checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d213-ru-factit"
+          Q="$(dirname "$P")/d212-curr-ru-candidate"
+          APP="$GITHUB_WORKSPACE/associativvordes/frequency lists/ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"
+          cd "$RUNNER_TEMP"
+          python "$Q/scan_heads.py" ru-subset.gz ru-native.gz > curr-heads.json
+          cmp curr-heads.json "$Q/raw-heads.json"
+          python "$Q/replay.py" D211.sqlite curr-heads.json > curr-proof.json
+          cmp curr-proof.json "$Q/proof.json"
+          python "$P/test_guards.py" D211.sqlite
+          python "$P/apply.py" D211.sqlite parent.json ru2018.raw "$APP" ru-subset.gz ru-native.gz "$P/proof.json" D213.sqlite d213.json
+          python - "$P/integration-receipt.json" d213.json <<'PY'
+          import json,sys
+          x,y=[json.load(open(k)) for k in sys.argv[1:]]
+          for q in (x,y):q.pop("physical_sha256")
+          assert x==y
+          PY
+          mkdir artifact
+          zstd -q -3 -T0 D213.sqlite -o artifact/D213.sqlite.zst
+          cp d213.json artifact/parent.json
+          cp curr-proof.json artifact/d212-curr-proof.json
+          (cd artifact; sha256sum D213.sqlite.zst parent.json d212-curr-proof.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d213-national-verified-checkpoint
+          path: ${{ runner.temp }}/artifact/

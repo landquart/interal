@@ -1,0 +1,477 @@
+{
+  "F_upper": 75.937287,
+  "admission_untouched": true,
+  "adverb_POS_source": "https://gramota.ru/biblioteka/spravochniki/spravochnik-po-punktuatsii/fakticheski",
+  "approved_matches": [
+    [
+      "17784",
+      "фактический",
+      1.778424
+    ],
+    [
+      "102401",
+      "фактик",
+      0.058844
+    ],
+    [
+      "149036",
+      "фактичный",
+      0.026153
+    ],
+    [
+      "234515",
+      "фактистый",
+      0.013077
+    ],
+    [
+      "266544",
+      "артефактиус",
+      0.006538
+    ],
+    [
+      "266545",
+      "артефактичный",
+      0.006538
+    ],
+    [
+      "347936",
+      "ксифактин",
+      0.006538
+    ],
+    [
+      "361653",
+      "маффачуфетс",
+      0.006538
+    ],
+    [
+      "468071",
+      "фактисити",
+      0.006538
+    ],
+    [
+      "468072",
+      "фактическиоказываться",
+      0.006538
+    ],
+    [
+      "468073",
+      "фактическиокончательный",
+      0.006538
+    ],
+    [
+      "468074",
+      "фактичесск",
+      0.006538
+    ],
+    [
+      "468075",
+      "фактичечка",
+      0.006538
+    ],
+    [
+      "468076",
+      "фактичсечь",
+      0.006538
+    ]
+  ],
+  "archives": [
+    {
+      "matches": [
+        {
+          "POS": "verb",
+          "forms": [
+            "бу́дем факти́ть",
+            "бу́дет факти́ть",
+            "бу́дете факти́ть",
+            "бу́дешь факти́ть",
+            "бу́ду факти́ть",
+            "бу́дут факти́ть",
+            "факти́",
+            "факти́в",
+            "факти́вши",
+            "факти́вший",
+            "факти́л",
+            "факти́ла",
+            "факти́ли",
+            "факти́ло",
+            "фа́ктим",
+            "факти́мый",
+            "факти́нг",
+            "фа́ктит",
+            "фа́ктите",
+            "факти́те",
+            "факти́ть",
+            "фа́ктишь",
+            "фактя́",
+            "фа́ктят",
+            "фа́ктящий",
+            "фа́кченный",
+            "факчу́"
+          ],
+          "line": 441211,
+          "senses": [
+            {
+              "glosses": [
+                "to spit facts, to tell the truth, to aver"
+              ],
+              "id": "en-фактить-ru-verb-yBEYrzjp",
+              "slot": 0
+            }
+          ],
+          "sha256": "a1b2962645e263964e82891f9fd47f631896ad00097cb210eb62d1301dacfbd8"
+        }
+      ],
+      "total_lines": 443260
+    },
+    {
+      "matches": [
+        {
+          "POS": "verb",
+          "forms": [
+            "бу́ду/бу́дешь… факти́ть",
+            "фактенный",
+            "факти́",
+            "факти́в",
+            "факти́вши",
+            "факти́вший",
+            "факти́л",
+            "факти́ла",
+            "факти́ли",
+            "факти́ло",
+            "фактим",
+            "факти́мый",
+            "фактит",
+            "факти́те",
+            "фактите",
+            "фактишь",
+            "фактю́",
+            "фактя́",
+            "фактят",
+            "фактящий"
+          ],
+          "line": 2554475,
+          "senses": [
+            {
+              "glosses": [
+                "редк., сленг то же, что говорить правду; говорить факты"
+              ],
+              "id": null,
+              "slot": 0
+            }
+          ],
+          "sha256": "01e32b772be45b1fa727e15d5333ca7659f06be6b571f296a4ae8aa53e754e63"
+        }
+      ],
+      "total_lines": 2737018
+    }
+  ],
+  "exact_prior_named_frontier": {
+    "archive_comparisons": 20,
+    "archive_open": [],
+    "archive_strictly_bounded": 2,
+    "family": "et11:family:fac",
+    "final_representative": null,
+    "global_inventory_certified": false,
+    "incumbent": {
+      "F": [
+        62.71659108533409,
+        89.41321000160539
+      ],
+      "first_component": "factum_nominalization",
+      "lexeme": "et11:lexeme:1390",
+      "scope": "et11:membership:1390",
+      "sense": "et11:sense:1390",
+      "word": "факт"
+    },
+    "language": "ru",
+    "model": "stage643:model:fac:ru:latin-pivot:factum-nominalization",
+    "newer_open": [],
+    "outside_compared": 1,
+    "outside_open": [
+      {
+        "upper_F": 100,
+        "word": "фактить"
+      }
+    ],
+    "status": "outside_competition_open"
+  },
+  "model_payload_sha256": "07e53c627fa3252ce26d8abd04ff9d95995073c58bfee0c749fb796032bdf73e",
+  "not_global": true,
+  "other_source_upper": [
+    null,
+    null
+  ],
+  "rank_rows": [
+    {
+      "all_nonpruned_rivals": [
+        [
+          "external",
+          "фактить",
+          100,
+          100
+        ],
+        [
+          "external",
+          "фактить\tverb",
+          100,
+          100
+        ],
+        [
+          "prior:outside_open",
+          null,
+          100,
+          100.0
+        ]
+      ],
+      "archive_roster_sha256": "525d1fb191b8d19324ad3deee2e46412ebda38c267e86d77665d0b167d845d59",
+      "model": "stage643:model:fac:ru:latin-pivot:factum-nominalization",
+      "proposed_update_exact_bare_typed_and_proven_prior_alias": [
+        [
+          "external",
+          "фактить",
+          100,
+          100
+        ],
+        [
+          "external",
+          "фактить\tverb",
+          100,
+          100
+        ],
+        [
+          "prior:outside_open",
+          null,
+          100,
+          100.0
+        ]
+      ],
+      "rank_pool_sha256": "ef702d6d3e7886ae6d1a2ff288b96190b234d4d011caa1da842f6e9541f12c48",
+      "rank_sha256": "12f7c7987df39ae4af3b8b036c3dc1e5dc125232dc70eb099167c7c4b5230033",
+      "rank_table": "stage643_model_rank",
+      "winner": "et11:lexeme:1390",
+      "winner_floor": 85.08795205080557
+    },
+    {
+      "all_nonpruned_rivals": [
+        [
+          "external",
+          "фактить",
+          100,
+          100
+        ],
+        [
+          "external",
+          "фактить\tverb",
+          100,
+          100
+        ],
+        [
+          "prior:outside_open",
+          null,
+          100,
+          100.0
+        ]
+      ],
+      "archive_roster_sha256": "cd13745e58b0ec952f183f98a6e2b53af32334ab8e9054be48a4866d4c730b49",
+      "model": "stage643:model:fac:ru:latin-pivot:factum-nominalization",
+      "proposed_update_exact_bare_typed_and_proven_prior_alias": [
+        [
+          "external",
+          "фактить",
+          100,
+          100
+        ],
+        [
+          "external",
+          "фактить\tverb",
+          100,
+          100
+        ],
+        [
+          "prior:outside_open",
+          null,
+          100,
+          100.0
+        ]
+      ],
+      "rank_pool_sha256": "ef702d6d3e7886ae6d1a2ff288b96190b234d4d011caa1da842f6e9541f12c48",
+      "rank_sha256": "2930f0aba497e5c2a592d3a7eaf89443ebe526765f9c370289e31f10d37bb469",
+      "rank_table": "stage643_working_rank",
+      "winner": "et11:lexeme:1390",
+      "winner_floor": 85.08795205080557
+    }
+  ],
+  "raw_adverb_exceptions": [
+    [
+      3719,
+      "фактически",
+      3242
+    ],
+    [
+      566556,
+      "фактически.",
+      2
+    ]
+  ],
+  "raw_matches": [
+    [
+      121123,
+      "фактический",
+      35
+    ],
+    [
+      123684,
+      "фактические",
+      34
+    ],
+    [
+      129073,
+      "фактических",
+      32
+    ],
+    [
+      132065,
+      "фактического",
+      30
+    ],
+    [
+      138465,
+      "фактической",
+      28
+    ],
+    [
+      141478,
+      "фактическое",
+      27
+    ],
+    [
+      149511,
+      "фактическим",
+      25
+    ],
+    [
+      153405,
+      "фактическая",
+      24
+    ],
+    [
+      215539,
+      "фактическую",
+      13
+    ],
+    [
+      217750,
+      "фактическом",
+      13
+    ],
+    [
+      336700,
+      "фактическому",
+      6
+    ],
+    [
+      342491,
+      "фактик",
+      6
+    ],
+    [
+      381272,
+      "фактическими",
+      5
+    ],
+    [
+      589805,
+      "фактичными",
+      2
+    ],
+    [
+      647233,
+      "фактист",
+      2
+    ],
+    [
+      777513,
+      "фактиком",
+      1
+    ],
+    [
+      797536,
+      "ксифактин",
+      1
+    ],
+    [
+      802967,
+      "фактичен",
+      1
+    ],
+    [
+      818777,
+      "фактиков",
+      1
+    ],
+    [
+      827400,
+      "фактическиоказывается",
+      1
+    ],
+    [
+      827403,
+      "фактическиокончательный",
+      1
+    ],
+    [
+      828805,
+      "фактисити",
+      1
+    ],
+    [
+      922608,
+      "артефактиус",
+      1
+    ],
+    [
+      940703,
+      "фактичечки",
+      1
+    ],
+    [
+      1048273,
+      "фактично",
+      1
+    ],
+    [
+      1118153,
+      "артефактично",
+      1
+    ],
+    [
+      1205914,
+      "фактичсеки",
+      1
+    ],
+    [
+      1224935,
+      "фактичесски",
+      1
+    ],
+    [
+      1326779,
+      "маффачуфетс",
+      1
+    ],
+    [
+      1357432,
+      "фактики",
+      1
+    ]
+  ],
+  "renormalized_methodology_categories": 3,
+  "schema": "factit-ru-locked-subtitle-recorded-envelope/1",
+  "source_sha256": [
+    "32dfd94138aea2667ec455dcc8512029e39bd4b8ea70b09410d569b69d511a30",
+    "2a63796590a682ec3effa86f8e56b811253fa1a907a4e01fa3796337ebd67733",
+    "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e",
+    "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da"
+  ],
+  "subtitle_IPM_upper": 3.890299
+}

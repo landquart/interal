@@ -1,0 +1,64 @@
+{
+  "archive_sha256": "2c33e92bc4cc6307ade3497306c24b095c17add334c9cbb923ebeae2d673714c",
+  "candidates": {
+    "конкуренция": {
+      "ancestor": "concurrentia",
+      "model_status": "admitted in existing broad :con model",
+      "source": "https://www.duden.de/rechtschreibung/Konkurrenz"
+    },
+    "конкурс": {
+      "ancestor": "concursus",
+      "model_status": "not admitted; distinct nominal donor demonstrated, model partition unapproved",
+      "sources": [
+        "https://lexicography.online/etymology/vasmer/конкурс",
+        "https://wsjp.pl/haslo/podglad/4229/konkurs/1785356/ortograficzny"
+      ]
+    }
+  },
+  "conclusion": "One exact historical candidate, not two. Different Latin nominal donors refute merger by shared prefix alone; broad existing model has not yet been partitioned, so no winner release or member mutation.",
+  "global_certified": false,
+  "member_or_frequency_writes": 0,
+  "model": "stage643:model:curr:ru:prefix:together:con",
+  "prior_alias": {
+    "upper_F": 75.9921509211342,
+    "word": "конкурс"
+  },
+  "recorded_projections": [
+    {
+      "payload_sha256": "14ab90c17127a8c7283bc7e6a38bb94d07f510ebce7f1650d59057601f9a2189",
+      "rank_table": "stage643_model_rank",
+      "recorded_competitors": [
+        [
+          "external",
+          "конкурс",
+          75.9921509211342,
+          75.9921509211342
+        ],
+        [
+          "prior:outside_open",
+          null,
+          75.9921509211342,
+          100.0
+        ]
+      ]
+    },
+    {
+      "payload_sha256": "14ab90c17127a8c7283bc7e6a38bb94d07f510ebce7f1650d59057601f9a2189",
+      "rank_table": "stage643_working_rank",
+      "recorded_competitors": [
+        [
+          "external",
+          "конкурс",
+          75.9921509211342,
+          75.9921509211342
+        ],
+        [
+          "prior:outside_open",
+          null,
+          75.9921509211342,
+          100.0
+        ]
+      ]
+    }
+  ]
+}
