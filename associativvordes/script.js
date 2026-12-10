@@ -423,12 +423,11 @@ const TEXT_I18N = {
     function reconcileModelRepresentatives(items, root, langCode) {
       const prepared = (Array.isArray(items) ? items : []).map(item => withModelIdentity(item, root, langCode));
       const selection = selectHighestFrequencyPerModel(prepared, root, langCode, state.elementType);
-      return selection.groups.map(group => {
-        const representative = group.representative;
+      return selection.groups.flatMap(group => group.possibleRepresentatives.map(representative => {
         const selectedInGroup = group.members.some(item => item.selected);
         const hasScore = Number.isFinite(wordWeight(representative));
-        return { ...representative, selected: hasScore ? (representative.selected || selectedInGroup) : Boolean(representative.selected) };
-      });
+        return { ...representative, selected: representative.frequency_review_required ? false : hasScore ? (representative.selected || selectedInGroup) : Boolean(representative.selected) };
+      }));
     }
 
     function reconcileLanguageModels(langCode) {
@@ -448,7 +447,7 @@ const TEXT_I18N = {
 
     function groupByBestModel(items, maxModels = MAX_ASSOCIATIVE_MODELS_PER_LANGUAGE, langCode = 'en') {
       return reconcileModelRepresentatives(items, state.root, langCode)
-        .filter(item => Number.isFinite(wordWeight(item)))
+        .filter(item => !item.frequency_review_required && Number.isFinite(wordWeight(item)))
         .slice(0, maxModels)
         .map(item => ({ ...item, selected: true }));
     }
@@ -476,7 +475,7 @@ const TEXT_I18N = {
           errorCode: error.code || 'ANALYSIS_ERROR',
           status: 'error'
         },
-        frequency_score: Number.isFinite(Number(item.frequency_score)) ? Number(item.frequency_score) : null,
+        frequency_score: finiteOrNull(item.frequency_score),
         association_score: null,
         final_score: null,
         selected: false
@@ -487,7 +486,7 @@ const TEXT_I18N = {
       const wordKey = normalizeText(item?.word);
       if (!wordKey || seenWords.has(wordKey)) return false;
       if (!Array.isArray(item.sources) || item.sources.length === 0) return false;
-      if (!Number.isFinite(Number(item.frequency_score))) return false;
+      if (finiteOrNull(item.frequency_score)===null && !item.frequency_interval) return false;
       if (!item.match) return false;
       if (item.match.type === 'family') {
         if (!item.family_id || item.family_indexed !== true) return false;
@@ -575,6 +574,7 @@ const TEXT_I18N = {
     function frequencyProfileFromCandidate(candidate) {
       return {
         frequency_score: candidate.frequency_score,
+        ...(candidate.frequency_interval ? {frequency_interval:candidate.frequency_interval} : {}),
         category_breakdown: candidate.category_breakdown || {},
         rank: candidate.rank ?? null,
         sources: Array.isArray(candidate.sources) ? candidate.sources : [],
@@ -624,6 +624,7 @@ const TEXT_I18N = {
         family_indexed: candidate.family_indexed === true,
         rank: candidate.rank,
         frequency_score: candidate.frequency_score,
+        ...(candidate.frequency_interval ? {frequency_interval:candidate.frequency_interval} : {}),
         category_breakdown: candidate.category_breakdown || {},
         sources: candidate.sources,
         warnings: Array.isArray(candidate.warnings) ? candidate.warnings : [],
