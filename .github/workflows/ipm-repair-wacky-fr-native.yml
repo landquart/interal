@@ -23,7 +23,7 @@ jobs:
           python-version: '3.13'
       - name: Recover original French export and replay exact numerator anchors
         env:
-          GH_${{ github.token }}: TOKEN
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16214582088/zip" > native.zip
