@@ -6,6 +6,13 @@ on:
       - '.github/workflows/ipm-index-roster-d349.yml'
       - 'associativvordes/js/index-frequency-profile.js'
       - 'tests/index-frequency-roster.test.mjs'
+      - 'associativvordes/js/frequency-loader.js'
+      - 'associativvordes/js/candidate-*.js'
+      - 'associativvordes/js/associative-state.js'
+      - 'associativvordes/js/qwen-client.js'
+      - 'associativvordes/script.js'
+      - 'scripts/*associative*index*.mjs'
+      - 'tests/associative-index-builder.test.mjs'
   workflow_dispatch:
 permissions:
   contents: read
