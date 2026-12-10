@@ -1,0 +1,5 @@
+# D293: exact formation and recorded ranking impact
+
+Five German and six English frozen readings now carry source-scoped development evidence. Existing documented meanings of uniformity are not counted again, and neither the unrelated illiberal noun nor the unsupported fourth adjective meaning is changed. The previous parent retains membership, active model bindings, IPM and ranks byte-for-byte at the table-row level.
+
+The 23 prior D291/D292 readings have a separate two-projection audit: fifteen do not overturn an existing strict recorded-pool representative; eight were already open. Ten use the broader original recorded bounds, three use locked earlier typed-source envelopes, and two use a fresh sweep against the pinned raw German web and subtitle inputs. The German sweeps were run locally against the original full sources; CI replays their checked receipt and arithmetic without downloading the full sources. Both normative German inputs remain unknown for those two maximum-F comparisons. The results are not global coverage or top-five certification and do not write frequencies or rankings.
