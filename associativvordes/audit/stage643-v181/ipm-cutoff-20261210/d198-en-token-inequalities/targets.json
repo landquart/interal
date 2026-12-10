@@ -1,0 +1,44 @@
+{
+  "ag:en:latin-pivot:activus": {
+    "active material": ["^active$", "^materials?$", "activematerials?$"],
+    "interactive geofiction": ["^interactive$", "^geofictions?$", "interactivegeofictions?$"],
+    "self-activity": "selfactivit"
+  },
+  "ag:en:latin-pivot:agens": {"travel agency":["^travel(?:s|led|leds|lers?|ling|ed|ers?|ing)?$", "^agenc(?:y|ies)$", "travelagenc(?:y|ies)$"]},
+  "civ:en:latin-pivot:civilis": {"anti-civil":"anticivil", "civil violation":["^civil$", "^violations?$", "civilviolations?$"]},
+  "cre:en:latin-pivot:creatio": {
+    "creation story":["^creations?$", "^stor(?:y|ies)$", "creationstor(?:y|ies)$"],
+    "creational":"creationa", "decreation":"decreation",
+    "loan creation":["^loan(?:s|ed|ing)?$", "^creations?$", "loancreations?$"]
+  },
+  "da:en:latin-pivot:donum": {
+    "donateware":"donatewar","donationware":"donationwar","doniferous":"doniferous","dono":"^donos?$",
+    "donor fatigue":["^donors?$","^fatigu(?:e|es|ed|ing)$","donorfatigu(?:e|es|ed|ing)$"],
+    "e-donation":"edonation","postdonation":"postdonation"
+  },
+  "fac:en:latin-pivot:artifex": {"artificial ice":["^artificial$","^ices?$","artificialices?$"],"artificialness":"artificialnes","unartificial":"unartificial"},
+  "jur:en:latin-pivot:jurisdictio": {
+    "jurisdictionally":"jurisdictional","summary jurisdiction":["^summar(?:y|ies)$","^jurisdictions?$","summaryjurisdictions?$"]
+  },
+  "manu:en:latin-pivot:manipulus": {
+    "biomanipulation":"biomanipulat","manipulatable":"manipulatab","manipulatory":"manipulator(?:y|i)",
+    "micromanipulation":"micromanipulat","micromanipulator":"micromanipulator"
+  },
+  "sec:en:latin-pivot:sector": {
+    "boot sector":["^boot(?:s|ed|ing)?$","^sectors?$","bootsectors?$"],"dark sector":["^dark(?:s|er|est)?$","^sectors?$","darksectors?$"]
+  },
+  "sent:en:latin-pivot:sensor": {
+    "chemosensor":"chemosensor","glucosensor":"glucosensor","microsensor":"microsensor","multisensor":"multisensor",
+    "osmosensor":"osmosensor","photosensor":"photosensor","sensorchip":"sensorchip"
+  },
+  "spec:en:latin-pivot:spectrum": {
+    "eigenspectrum":"eigenspectr","light spectrum":["^light(?:s|ed|ing|er|est)?$","^spectr(?:um|ums|a)$","lightspectr(?:um|ums|a)$"],
+    "microspectroscopy":"microspectroscop","spectroscopist":"spectroscopist","spectrumy":"spectrum(?:y|i)","subspectrum":"subspectr"
+  },
+  "viv:en:prefix:beyond:super": {
+    "designated survivor":["^designat(?:e|es|ed|ing)$","^survivors?$","designatedsurvivors?$"],"self-survival":"selfsurviv"
+  },
+  "voc:en:latin-pivot:uocatio": {
+    "nonvocational":"nonvocational","prevocational":"prevocational","vocationalist":"vocationalist"
+  }
+}
