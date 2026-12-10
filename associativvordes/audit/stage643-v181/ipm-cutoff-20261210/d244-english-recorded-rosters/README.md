@@ -1,0 +1,7 @@
+# D244: four exact English recorded-roster comparisons
+
+The two projections agree on *ejection*, *prediction*, *elaboration*, and *detention* among every recorded current and historical comparison. No source frequency, model identity, approved membership, scoring method, or production setting changes.
+
+For *ejection*, the owner-split *eject* branch and the separately bounded *ejector* account for the original roster. For *prediction*, four competing spellings have exact V181 alternate parent routes; unresolved *retrodict* remains eligible in the comparison and its attested BNC forms and broad overinclusive cohort are bounded by the pinned original and approved corpus. Unknown web is kept at its worst value. For *elaboration* all of the high original adjective-linked branches expressly derive from *elaborate / elaboratus* under the preserved owner split. For *detention*, *detainee* and *detainment* explicitly descend from *detain* with different productive formative, and the two exact *detainer* senses have independently stated routes through Anglo-Norman *detener* as a legal action noun and native *detain + -er* as an agent noun. Neither begins with the Latin *detentio* model. Old admission holds are not recast as approval or rejection.
+
+*Acclamation*, *inscription*, and earlier genuine unresolved candidates remain open. No unseen candidates or disputed memberships are silently eliminated. The latest owner and frozen scope inputs, effective historic comparisons, and both replay receipts are retained.
