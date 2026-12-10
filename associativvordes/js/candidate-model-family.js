@@ -56,6 +56,15 @@ export function candidateFrequencyScore(candidate) {
   return Number.NEGATIVE_INFINITY;
 }
 
+function frequencyRange(candidate) {
+  const profile=candidate?.analysis?.frequency ?? candidate?.frequencyProfile;
+  const interval=profile?.frequency_interval ?? candidate?.frequency_interval;
+  const exact=candidateFrequencyScore(candidate);
+  if(Number.isFinite(exact) && (profile?.frequency_score===exact || !interval)) return {min:exact,max:exact};
+  if(interval && Number.isFinite(interval.min) && Number.isFinite(interval.max)) return interval;
+  return Number.isFinite(exact)?{min:exact,max:exact}:null;
+}
+
 function totalIpm(candidate) {
   return Array.isArray(candidate?.sources)
     ? candidate.sources.reduce((sum, source) => sum + (Number.isFinite(Number(source?.ipm)) ? Number(source.ipm) : 0), 0)
@@ -99,9 +108,18 @@ export function selectHighestFrequencyPerModel(candidates, root, language = 'en'
     groups.set(key, group);
   }
   const groupList = [...groups.values()];
+  for(const group of groupList){
+    const ranges=group.members.map(frequencyRange);
+    const hasUncertainty=ranges.some(r=>r && r.min!==r.max);
+    if(!hasUncertainty){group.possibleRepresentatives=[group.representative];group.representative.frequency_review_required=false;continue;}
+    const bestLower=Math.max(...ranges.map(r=>r?.min??0));
+    group.possibleRepresentatives=group.members.filter((candidate,i)=>(ranges[i]?.max??100)>=bestLower);
+    group.representative=group.possibleRepresentatives.includes(group.representative)?group.representative:group.possibleRepresentatives[0];
+    for(const candidate of group.possibleRepresentatives) candidate.frequency_review_required=group.possibleRepresentatives.length>1 || candidateFrequencyScore(candidate)===Number.NEGATIVE_INFINITY;
+  }
   return {
-    candidates: groupList.map(group => group.representative),
-    dropped: groupList.flatMap(group => group.members.filter(candidate => candidate !== group.representative)),
+    candidates: groupList.flatMap(group => group.possibleRepresentatives),
+    dropped: groupList.flatMap(group => group.members.filter(candidate => !group.possibleRepresentatives.includes(candidate))),
     groups: groupList
   };
 }
