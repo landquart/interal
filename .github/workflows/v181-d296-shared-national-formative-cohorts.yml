@@ -1,0 +1,59 @@
+name: V181 D296 Shared national formative cohorts
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d296-shared-national-formative-cohorts.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d296-shared-national-formative-cohorts/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover immutable D295 checkpoint
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          B="$GITHUB_WORKSPACE/associativvordes/frequency lists/en"
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16408813688/zip" -o parent.zip
+          echo '9e6ec35c1ee9a7bf3efdd6c820201f9e1c68d5f94016e038453b9512ec1f4a95  parent.zip' | sha256sum -c
+          unzip -oq parent.zip -d parent
+          (cd parent; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D295.sqlite.zst -o D295.sqlite
+      - name: Recompute exact native formation scopes
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d296-shared-national-formative-cohorts"
+
+          B="$GITHUB_WORKSPACE/associativvordes/frequency lists/en"
+          cd "$RUNNER_TEMP"
+          python "$P/compile.py" D295.sqlite > proof.json
+          gzip -dc "$P/proof.json.gz" | cmp - proof.json
+          python "$P/apply.py" --base D295.sqlite --parent parent/parent.json --proof proof.json --lock "$P/proof-lock.json" --out result
+          python - "$P/local-verified.json" result/integration-receipt.json <<'PY'
+          import json,sys
+          p,q=[json.load(open(c)) for c in sys.argv[1:]]
+          for k in ('logical_sha256','changed_tables','scoped_winner_totals','scoped_national_winner_totals','formation_proofs_applied','rank_changes','membership_changes','source_interval_changes'):
+              assert p[k]==q[k],k
+          PY
+          python "$P/verify_checkpoint.py" --index result/D296.sqlite --receipt result/integration-receipt.json --proof proof.json
+          zstd -q -3 -T0 result/D296.sqlite -o result/D296.sqlite.zst
+          rm result/D296.sqlite
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d296-shared-national-formative-cohorts-verified
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
