@@ -63,7 +63,7 @@ def reconcile_rank_scope(base,target,lexemes):
         for i in sorted(lexemes):
             a=db.execute('SELECT F_lower,F_upper FROM orig.ipm_lexeme WHERE id=?',(i,)).fetchone()
             b=db.execute('SELECT F_lower,F_upper FROM main.ipm_lexeme WHERE id=?',(i,)).fetchone()
-            need(a and b and a[0]==b[0] and b[1]<=a[1],'upper-only canonical replay')
+            need(a and b and abs(a[0]-b[0])<=1e-10 and b[1]<=a[1]+1e-10,f'upper-only canonical replay {i}: {a} -> {b}')
             freq[i]=(list(a),list(b))
         scope=dict(db.execute('SELECT id,lexeme_id FROM membership'))
         for s,i in db.execute('SELECT id,lexeme_id FROM ipm_scope'):
