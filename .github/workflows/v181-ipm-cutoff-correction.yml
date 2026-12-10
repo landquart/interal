@@ -169,7 +169,7 @@ jobs:
           set -euo pipefail
           P=associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d180-hermit-ru-stems
           M=associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
-          python "$P/apply_batch.py" --base "$RUNNER_TEMP/ru-civil/corrected.sqlite" --parent "$RUNNER_TEMP/ru-civil/integration-receipt.json" --raw "$RUNNER_TEMP/ru-hermit.raw" --approved 'associativvordes/frequency lists/ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json' --manifest "$M/source-manifest.json" --out "$RUNNER_TEMP/ru-stems"
+          python "$P/apply_batch.py" --base "$RUNNER_TEMP/ru-civil/corrected.sqlite" --parent "$RUNNER_TEMP/ru-civil/integration-receipt.json" --raw "$RUNNER_TEMP/ru-hermit.raw" --approved 'associativvordes/frequency lists/ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json' --manifest "$M/source-manifest.json" --out "$RUNNER_TEMP/ru-stems" --keep-database
           cmp "$P/bounds.jsonl.gz" "$RUNNER_TEMP/ru-stems/bounds.jsonl.gz"
           python - "$P/integration-receipt.json" "$RUNNER_TEMP/ru-stems/integration-receipt.json" <<'PYVERIFY'
           import json,sys
@@ -180,6 +180,22 @@ jobs:
           assert a==b
           PYVERIFY
           rm "$RUNNER_TEMP/protected.sqlite" "$RUNNER_TEMP/ruwac-evidence/corrected.sqlite"
+      - name: Reconcile exact child rosters from proven empty predecessors
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d181-empty-predecessors
+          python "$P/compile.py" "$RUNNER_TEMP/ru-stems/corrected.sqlite" "$RUNNER_TEMP/child-proof.json"
+          cmp "$P/proof.json" "$RUNNER_TEMP/child-proof.json"
+          python "$P/test_guards.py" "$RUNNER_TEMP/ru-stems/corrected.sqlite"
+          python "$P/apply.py" "$RUNNER_TEMP/ru-stems/corrected.sqlite" "$RUNNER_TEMP/ru-stems/integration-receipt.json" "$P/proof.json" "$RUNNER_TEMP/verified-child-rosters.sqlite" "$RUNNER_TEMP/verified-child-rosters.json"
+          python - "$P/integration-receipt.json" "$RUNNER_TEMP/verified-child-rosters.json" <<'PYVERIFY'
+          import json,sys
+          a,b=[json.load(open(p)) for p in sys.argv[1:]]
+          for x in (a,b):x.pop("physical_sha256")
+          assert a==b
+          PYVERIFY
+          rm "$RUNNER_TEMP/verified-child-rosters.sqlite" "$RUNNER_TEMP/ru-stems/corrected.sqlite"
       - name: Save Russian WaCky replay evidence
         uses: actions/upload-artifact@v4
         with:
