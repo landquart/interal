@@ -1,0 +1,52 @@
+name: V181 D316 National acceptance and frequency integrity audit
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d316-national-acceptance-audit.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d316-national-acceptance-audit/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover immutable D315 checkpoint
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16418200023/zip" -o parent.zip
+          echo '083e985931fce486c1113c95f1ba1d9e1caf5870e3763b2455eed6479630f940  parent.zip' | sha256sum -c
+          unzip -oq parent.zip -d parent
+          (cd parent; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D315.sqlite.zst -o D315.sqlite
+          python - <<'PY'
+          import hashlib,json
+          a=json.load(open('parent/parent.json'))
+          with open('D315.sqlite','rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()==a['physical_sha256']
+          PY
+      - name: Reproduce independent read-only audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d316-national-acceptance-audit"
+          cd "$RUNNER_TEMP"
+          mkdir result
+          PYTHONHASHSEED=2 python "$P/compile.py" D315.sqlite > result/acceptance.json
+          PYTHONHASHSEED=17 python "$P/compile.py" D315.sqlite | cmp - result/acceptance.json
+          gzip -dc "$P/audit-local.json.gz" | cmp - result/acceptance.json
+          (cd result; sha256sum acceptance.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d316-national-acceptance-readonly-audit
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
