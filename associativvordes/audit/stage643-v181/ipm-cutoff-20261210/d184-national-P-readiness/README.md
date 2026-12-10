@@ -1,0 +1,7 @@
+# D184: national top-five readiness, no inferred association
+
+The methodology (p. 27) defines **P = F × A / 100**, with strict inequality against the fifth result's lower P bound. Before the required association check, p. 29 uses [0,100] for A, not zero. The D183 recorded rank payloads contain no verified A values; this audit does not assume anything about evidence outside the snapshot.
+
+For each of 332 EN/DE/RU family–language groups it preserves the recorded F/P upper envelope and the exact F representative where established, without advancing membership or any global result. Of these groups 145 currently contain more than five registered model rows, 43 contain exactly five, and 144 contain fewer. Both projections agree: 868 of 1,988 national model rows have a scoped, strict frequency representative. The whole-database 1,969 count includes extra languages and must not be used as the EN/DE/RU denominator or a completion percentage.
+
+Unknown A implies [0,F_upper] for recorded candidate P. Hence none of the 145 rank-order groups can use a frequency-only strict exclusion yet: the fifth lower bound is zero, nonnegative uppers cannot be less than zero, and equality is not an exclusion. The other groups are not certified complete, since unrecorded admissible models are not ruled out. The audit is a blocker inventory and priorities, not association scores, final top-five choices, or permission to change the methodology.

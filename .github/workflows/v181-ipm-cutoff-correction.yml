@@ -233,6 +233,11 @@ jobs:
           for x in (a,b):x.pop("physical_sha256")
           assert a==b
           PYVERIFY
+          U="$C/d184-national-P-readiness"
+          python "$U/census.py" "$RUNNER_TEMP/verified-routed-rosters.sqlite" "$RUNNER_TEMP/verified-routed-rosters.json" "$RUNNER_TEMP/national-P-readiness"
+          cmp "$U/integration-receipt.json" "$RUNNER_TEMP/national-P-readiness/integration-receipt.json"
+          gzip -dc "$U/national-recorded-P-readiness.jsonl.gz" | cmp - "$RUNNER_TEMP/national-P-readiness/stage643_model_rank.jsonl"
+          cmp "$RUNNER_TEMP/national-P-readiness/stage643_model_rank.jsonl" "$RUNNER_TEMP/national-P-readiness/stage643_working_rank.jsonl"
           mkdir -p "$RUNNER_TEMP/d183-checkpoint"
           zstd -3 -T0 "$RUNNER_TEMP/verified-routed-rosters.sqlite" -o "$RUNNER_TEMP/d183-checkpoint/D183.sqlite.zst"
           cp "$RUNNER_TEMP/verified-routed-rosters.json" "$RUNNER_TEMP/d183-checkpoint/parent.json"
