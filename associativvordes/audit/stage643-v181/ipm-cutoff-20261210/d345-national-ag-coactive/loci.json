@@ -1,0 +1,54 @@
+[
+  {
+    "census_id": "13ce46f61cee3283d48737be1b5cb75134ebdb6d04568990e9dc1e2b968a764d",
+    "census_sha256": "dbc4e8d5c977f99819a76e6d2ad1ee4d0cd6151717568ad5723fa7738f345034",
+    "reference": "coactive\tadj",
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      262802,
+      0,
+      "1922e1ab7af95a5a12df6e22f83dd1d730e0f362d9181969359dc1eeb5d09d36",
+      "en-coactive-en-adj-PUpjLICg"
+    ],
+    "view_slot": 0,
+    "family": "et11:family:ag",
+    "model": "stage643:development-model:ag:en:latin-pivot:coactivus",
+    "prior_overlay_sha256": null,
+    "preserved_other_slot": {
+      "view_slot": 1,
+      "model": "stage643:model:ag:en:latin-pivot:activus",
+      "status": "documented_formation_admission_separate"
+    },
+    "formation": "Historical coercive adjective: type Latin coactivus, coact- (participial stem of cogere) + -ive; independently attested distinct from English co- + active, acting in concert. The donor/transmission route is not asserted.",
+    "sources": [
+      [
+        "https://archive.org/download/oed02arch/oed02arch_djvu.txt",
+        "Original NED II OCR, lines 226998–227035, coercive adjective separately from active-in-concert; adjacent coact verb at lines 226876–226894 expressly identifies participial coact- of cogere. OCR SHA-256 480dce00495feecb6ebfa2c5878dfe0d3d310750294feaf06f7dd06678b58d48."
+      ],
+      [
+        "https://archive.org/details/oed02arch",
+        "Original scan, coactive entries including Bell 1605 power coactiue and Taylor 1642 coercive jurisdiction."
+      ],
+      [
+        "https://wyclif.wrootpress.com/glossary/",
+        "Medieval Latin scholastic collocation potencia coactiva, corroborates coercive semantic scope; not proof of a direct English donor."
+      ]
+    ],
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:ag:en:latin-pivot:activus",
+        "payload_sha256": "2109c983d0d3bd6c416b0adbf7f7550584ce149449d1dce3606d60e49ac77dc9",
+        "lower": 84.81979995856724,
+        "upper": 66.691974854484,
+        "strict_dominance_within_matching_recorded_edge": true
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:ag:en:latin-pivot:activus",
+        "payload_sha256": "485c277de590bbc153d6227520e08a0396dfbf58eccb12064fca8e91cef93973",
+        "lower": 84.81979995856724,
+        "upper": 66.691974854484,
+        "strict_dominance_within_matching_recorded_edge": true
+      }
+    }
+  }
+]
