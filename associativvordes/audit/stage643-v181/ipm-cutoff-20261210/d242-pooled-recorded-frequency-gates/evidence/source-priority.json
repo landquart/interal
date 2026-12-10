@@ -1,0 +1,356 @@
+{
+  "db_changes": false,
+  "language_counts": [
+    [
+      "de",
+      "coverage_recheck_required",
+      32
+    ],
+    [
+      "de",
+      "documented_intervals_overlap",
+      116
+    ],
+    [
+      "de",
+      "recorded_competitor_not_strictly_bounded",
+      45
+    ],
+    [
+      "de",
+      "unique_in_documented_and_current_recorded_pool",
+      420
+    ],
+    [
+      "en",
+      "coverage_recheck_required",
+      266
+    ],
+    [
+      "en",
+      "documented_intervals_overlap",
+      221
+    ],
+    [
+      "en",
+      "recorded_competitor_not_strictly_bounded",
+      220
+    ],
+    [
+      "en",
+      "unique_in_documented_and_current_recorded_pool",
+      208
+    ],
+    [
+      "ru",
+      "coverage_recheck_required",
+      1
+    ],
+    [
+      "ru",
+      "documented_intervals_overlap",
+      77
+    ],
+    [
+      "ru",
+      "recorded_competitor_not_strictly_bounded",
+      5
+    ],
+    [
+      "ru",
+      "unique_in_documented_and_current_recorded_pool",
+      377
+    ]
+  ],
+  "null_source_uppers": [
+    [
+      "de",
+      "de/deu_lemma_rank_word_ipm_corrected.json",
+      597
+    ],
+    [
+      "de",
+      "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      1
+    ],
+    [
+      "en",
+      "en/bnc-clean2.lemmatized_spacy_ipm6.json",
+      88
+    ],
+    [
+      "en",
+      "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      2
+    ],
+    [
+      "en",
+      "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      2
+    ],
+    [
+      "en",
+      "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      3
+    ],
+    [
+      "ru",
+      "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json",
+      198
+    ],
+    [
+      "ru",
+      "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+      620
+    ],
+    [
+      "ru",
+      "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+      5
+    ]
+  ],
+  "priority": [
+    {
+      "documented_floor": 81.1787045744794,
+      "exact_recorded_blockers": [
+        {
+          "effective_upper": 100,
+          "hypothetical_source_ipm_strict_bound": {
+            "en/bnc-clean2.lemmatized_spacy_ipm6.json": 10.996968767653868,
+            "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 10.996968767653868
+          },
+          "reference": "travel agency\tnoun"
+        }
+      ],
+      "language": "en",
+      "model": "stage643:model:ag:en:latin-pivot:agens"
+    },
+    {
+      "documented_floor": 43.66648826751783,
+      "exact_recorded_blockers": [
+        {
+          "effective_upper": 66.66666666666667,
+          "hypothetical_source_ipm_strict_bound": {
+            "en/bnc-clean2.lemmatized_spacy_ipm6.json": 4.866003913845882,
+            "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 4.866003913845882
+          },
+          "reference": "resembler\tnoun"
+        }
+      ],
+      "language": "en",
+      "model": "stage643:model:simil:en:latin-pivot:simulo"
+    },
+    {
+      "documented_floor": 41.875843862659956,
+      "exact_recorded_blockers": [
+        {
+          "effective_upper": 66.70414255607751,
+          "hypothetical_source_ipm_strict_bound": {
+            "de/deu_lemma_rank_word_ipm_corrected.json": 6.407365370364112,
+            "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 3.2895211851818873
+          },
+          "reference": "Fundi\tnoun"
+        }
+      ],
+      "language": "de",
+      "model": "stage643:model:fund:de:latin-pivot:fundamentum"
+    },
+    {
+      "documented_floor": 34.15633268781913,
+      "exact_recorded_blockers": [
+        {
+          "effective_upper": 66.66666666666667,
+          "hypothetical_source_ipm_strict_bound": {
+            "en/bnc-clean2.lemmatized_spacy_ipm6.json": 0.15131923057545155,
+            "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 0.15131923057545155
+          },
+          "reference": "nonvocational\tadj"
+        }
+      ],
+      "language": "en",
+      "model": "stage643:model:voc:en:latin-pivot:uocatio"
+    },
+    {
+      "documented_floor": 31.764829643605417,
+      "exact_recorded_blockers": [
+        {
+          "effective_upper": 34.55718348856918,
+          "hypothetical_source_ipm_strict_bound": {
+            "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 185.6102329755235
+          },
+          "reference": "Insolvenzgefahr\tnoun"
+        }
+      ],
+      "language": "de",
+      "model": "stage643:model:solu:de:prefix:negative:in"
+    },
+    {
+      "documented_floor": 30.674467508134835,
+      "exact_recorded_blockers": [
+        {
+          "effective_upper": 34.44201023981876,
+          "hypothetical_source_ipm_strict_bound": {
+            "de/deu_lemma_rank_word_ipm_corrected.json": 313.81361755148606
+          },
+          "reference": "deregulieren\tverb"
+        }
+      ],
+      "language": "de",
+      "model": "stage643:model:regul:de:latin-pivot:regulo"
+    },
+    {
+      "documented_floor": 23.162929391212973,
+      "exact_recorded_blockers": [
+        {
+          "effective_upper": 34.85095389330028,
+          "hypothetical_source_ipm_strict_bound": {
+            "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 39.689290552446565
+          },
+          "reference": "Passionsfrucht\tnoun"
+        }
+      ],
+      "language": "de",
+      "model": "stage643:model:pat:de:latin-pivot:passio"
+    },
+    {
+      "documented_floor": 23.000884693133916,
+      "exact_recorded_blockers": [
+        {
+          "effective_upper": 34.46433303065111,
+          "hypothetical_source_ipm_strict_bound": {
+            "de/deu_lemma_rank_word_ipm_corrected.json": 82.21702935134762
+          },
+          "reference": "manieriert\tadj"
+        }
+      ],
+      "language": "de",
+      "model": "stage643:model:manu:de:latin-pivot:manuarius"
+    },
+    {
+      "documented_floor": 21.406666339875606,
+      "exact_recorded_blockers": [
+        {
+          "effective_upper": 33.66911677167399,
+          "hypothetical_source_ipm_strict_bound": {
+            "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 35.87801458736044
+          },
+          "reference": "ascribable\tadj"
+        }
+      ],
+      "language": "en",
+      "model": "stage643:model:scrib:en:prefix:direction:ad"
+    },
+    {
+      "documented_floor": 15.650192457969078,
+      "exact_recorded_blockers": [
+        {
+          "effective_upper": 33.64263983849937,
+          "hypothetical_source_ipm_strict_bound": {
+            "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 12.826179092441034
+          },
+          "reference": "veritably\tadv"
+        }
+      ],
+      "language": "en",
+      "model": "stage643:model:ver:en:latin-pivot:ueritas"
+    },
+    {
+      "documented_floor": 13.23660837383575,
+      "exact_recorded_blockers": [
+        {
+          "effective_upper": 34.09466927526867,
+          "hypothetical_source_ipm_strict_bound": {
+            "de/deu_lemma_rank_word_ipm_corrected.json": 14.790899479698826
+          },
+          "reference": "Frakturschrift\tnoun"
+        }
+      ],
+      "language": "de",
+      "model": "stage643:model:frag:de:latin-pivot:fractura"
+    },
+    {
+      "documented_floor": 12.2609557754687,
+      "exact_recorded_blockers": [
+        {
+          "effective_upper": 33.572256296837345,
+          "hypothetical_source_ipm_strict_bound": {
+            "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 6.832893687675097
+          },
+          "reference": "laboriousness\tnoun"
+        }
+      ],
+      "language": "en",
+      "model": "stage643:model:labor:en:latin-pivot:laboriosus"
+    },
+    {
+      "documented_floor": 11.4721096113648,
+      "exact_recorded_blockers": [
+        {
+          "effective_upper": 33.58193501998998,
+          "hypothetical_source_ipm_strict_bound": {
+            "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 5.8319758285728724
+          },
+          "reference": "gratuitousness\tnoun"
+        }
+      ],
+      "language": "en",
+      "model": "stage643:model:grat:en:latin-pivot:gratuitus"
+    },
+    {
+      "documented_floor": 11.18019789954354,
+      "exact_recorded_blockers": [
+        {
+          "effective_upper": 34.8949640732187,
+          "hypothetical_source_ipm_strict_bound": {
+            "de/deu_lemma_rank_word_ipm_corrected.json": 8.062137425312969
+          },
+          "reference": "eruptiv\tadj"
+        }
+      ],
+      "language": "de",
+      "model": "stage643:model:rup:de:prefix:out:ex"
+    },
+    {
+      "documented_floor": 10.96296197041707,
+      "exact_recorded_blockers": [
+        {
+          "effective_upper": 34.01898081349283,
+          "hypothetical_source_ipm_strict_bound": {
+            "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 4.810188478168026
+          },
+          "reference": "habitability\tnoun"
+        }
+      ],
+      "language": "en",
+      "model": "stage643:model:habit:en:latin-pivot:habitabilis"
+    },
+    {
+      "documented_floor": 10.903927889741551,
+      "exact_recorded_blockers": [
+        {
+          "effective_upper": 33.69702811176587,
+          "hypothetical_source_ipm_strict_bound": {
+            "en/bnc-clean2.lemmatized_spacy_ipm6.json": 5.077711198397083
+          },
+          "reference": "nanoindentation\tnoun"
+        }
+      ],
+      "language": "en",
+      "model": "stage643:model:dent:en:native-prefix:in"
+    },
+    {
+      "documented_floor": 10.874593206173618,
+      "exact_recorded_blockers": [
+        {
+          "effective_upper": 34.50402365496823,
+          "hypothetical_source_ipm_strict_bound": {
+            "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 4.266875554442481
+          },
+          "reference": "malevolently\tadv"
+        }
+      ],
+      "language": "en",
+      "model": "stage643:model:vol:en:latin-pivot:malevolens"
+    }
+  ]
+}

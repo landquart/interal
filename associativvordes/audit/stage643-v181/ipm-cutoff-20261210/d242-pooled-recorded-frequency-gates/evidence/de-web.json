@@ -1,0 +1,947 @@
+{
+  "approved_sha256": "3f2ff24991667137c9b7b656d1572c435e236b15e900b9bd3aefbf36265bd289",
+  "asset_sha256": "1618a9b61e78e191000fa4fdca96416ff9df5dbd8086a28a34ce035eb018f60c",
+  "body_sha256": "0c18eca29f31c1999fbfb84995ae32c925bc26b064862c79242b779791780a3d",
+  "denominator_from_D191": 1146309487,
+  "full_preprocessing_proven": false,
+  "locked_artifact_id": 16010219617,
+  "native_rows_total": 14793403,
+  "native_token_count": 1627169557,
+  "no_lexical_or_sense_frequency_updates": true,
+  "rows": {
+    "Fundi": {
+      "approved_source_rows": [
+        [
+          "19297",
+          "fundus",
+          "2.737481"
+        ],
+        [
+          "79652",
+          "fundis",
+          "0.359414"
+        ]
+      ],
+      "basis": "Assume no Fundi/Fundus contrast at all: conservatively include homographic Fundi, German Fundis, inflected Latin donor forms Fundus/fundorum/fundo/fundum and names; compounds outside standalone noun remain separately modeled and are not identified with a token of Fundi; exact political clipping scope only.",
+      "census_key": "09c198cbf39081c32dfb1211b8e0a7b00babe3952fff13bc43d3eacd6efbce0c",
+      "census_readings": [
+        {
+          "alt_of": null,
+          "form_of": null,
+          "glosses": [
+            "Anhänger mit strikt systemkritischen, antikapitalistischen, pazifistischen … Positionen (häufig innerhalb der deutschen Partei Bündnis 90/Die Grünen)"
+          ],
+          "holds": [],
+          "source": [
+            "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+            938113,
+            0,
+            "6a64004ddf80ac5e670fc9118823870486f183c36c955d48281e07f26813a724",
+            null
+          ],
+          "status": "documented_formation_admission_separate"
+        }
+      ],
+      "census_sha256": "81e20258a067dc5848cbcb08256fa660f52ef0f717935c8a3c7d8a3d1a925615",
+      "exact_reference": "Fundi\tnoun",
+      "model": "stage643:model:fund:de:latin-pivot:fundamentum",
+      "original_source_rows": [
+        [
+          20283,
+          "Fundus",
+          3134,
+          "931d25adf77c5d720617a46fc15e9ea94bd84cfabecdf0d0b92d7de12201e5b1"
+        ],
+        [
+          87479,
+          "Fundis",
+          397,
+          "4c86540acc2f39c9339612a9fb5d308e92e429a9ccbceaf04836201c86f9028e"
+        ],
+        [
+          274043,
+          "Fundi",
+          78,
+          "98a171cd1f44e4e0746651426f53c8f977005e1697a6b7004347d8a84cceca37"
+        ],
+        [
+          613478,
+          "Fundy",
+          26,
+          "0faba4bf4645b772f367c811a355146dc1f46e13b3444e527df8d542d78ce5eb"
+        ],
+        [
+          695279,
+          "Fundo",
+          22,
+          "4bde6a8e27c6245b8f29205a8077fc75220505e9a9b23ede46096ae3033eb47e"
+        ],
+        [
+          1103161,
+          "fundis",
+          12,
+          "f00c5c404eafac7cc1b964b67ff1c16d1906ada8d9de89db3d92597d6b8abf8b"
+        ],
+        [
+          1379585,
+          "fundi",
+          9,
+          "e4d11cf2f74bd5bcdf356327f8468d9663c6dc0a3fbcebf2bd34ce9a0be3160a"
+        ],
+        [
+          1910557,
+          "Fundy",
+          6,
+          "184367a21d81c9c50671459f3914dc04f860b37b9a4f7ff804eae738c547f760"
+        ],
+        [
+          1910583,
+          "funde",
+          6,
+          "c2549e513d93da573390cbd31ba20804bc6ce4df2640e8b779fb9b70fe6ad91b"
+        ],
+        [
+          2218219,
+          "FUNDo",
+          5,
+          "b72d0a4db51de8aff55d3198275bb9126a0f1995f3144aa45d2c8d17a2be2649"
+        ],
+        [
+          2218220,
+          "fundo",
+          5,
+          "c4279472a2ba0615ae33ec9d477b572021804a24b4e4255906c1952d65155298"
+        ],
+        [
+          2218228,
+          "Fundies",
+          5,
+          "b1d6549e590c16d55026be78dd83923be6e90dfe1b4a27127d9bbe1f8285f7a4"
+        ],
+        [
+          2218235,
+          "Funde",
+          5,
+          "919de4934cf367572ccf2e050863591cacac8b511f8367963c39e5202f7a4011"
+        ],
+        [
+          2223745,
+          "Fünde",
+          5,
+          "a0a59440fc532b844d173fb133b34450e428e27d03719e73a6b1b712a99a86b5"
+        ],
+        [
+          2686938,
+          "fundum",
+          4,
+          "5f668f5ee7d3428280bf9d565d491ffbb085f23ade5bddbcd2805887ff82ec82"
+        ],
+        [
+          2686984,
+          "Funde.",
+          4,
+          "d33149740197d5f5fdb3abaa308e908b2fff9d69e323df7f9813dd6ee1a3bc65"
+        ],
+        [
+          3464606,
+          "fundus",
+          3,
+          "08b57a5d0cf849ee5d011ddc581a2a744fc244d2934219269c358ded66bfa486"
+        ],
+        [
+          3464662,
+          "Fundis",
+          3,
+          "685fb6375ffce91a501f8696e55f5f3fc8c8727a42621b29fbb3d3ef958953d6"
+        ],
+        [
+          3464683,
+          "Funde",
+          3,
+          "8f8ebf45423322c26df47f8696556b70e3ade617ddf211706b0a10deb7d7986d"
+        ],
+        [
+          3464684,
+          "Funde",
+          3,
+          "702ac91a56b25e43a0f03c22727b9aca8416e48d92dab2e87061f3024b9a6ac4"
+        ],
+        [
+          5231581,
+          "Fundus",
+          2,
+          "5ac09e982c7cbe84e585795dea1973f51db6670cf77f61d7b76916502ae2f5dc"
+        ],
+        [
+          5231582,
+          "Fundus",
+          2,
+          "27f4a06ec7657687e830655b11087f4a4812e359264317f7499b05f35c84acfe"
+        ],
+        [
+          5231716,
+          "Fundi´s",
+          2,
+          "cc73d0cd119a171a3f0f7c1c86c3e919977e1093933d4d5ae3d636d2490cce6c"
+        ],
+        [
+          5231747,
+          "Fundi&#8242;s",
+          2,
+          "0d30760379f8a717164fe96ecca4723bed32aac0df25596f33c1e0e3e18e5bb4"
+        ],
+        [
+          5231772,
+          "Funde.",
+          2,
+          "dbc247ff083b3664a0ad247ea71f49264b9bde6d73f29e37180a3b8edbc0ebba"
+        ],
+        [
+          5266920,
+          "fünde",
+          2,
+          "6255fa325bc10647827087d04dba36b3d8ddfbaae7fab17a1bcbfb7397a4d65c"
+        ],
+        [
+          12001743,
+          "Fundus.",
+          1,
+          "da993c753d09a125b8ca1b50a2560c05b3f790d54b9e5c105ec2ce5f1b1cb0c4"
+        ],
+        [
+          12001744,
+          "Fundus-",
+          1,
+          "0cf2e1fe105f90f71f2967984adff7c8e943797e5a2ca12241950f5272ef9b4b"
+        ],
+        [
+          12001746,
+          "fundus...",
+          1,
+          "4a6d3cc734e24fb0b70c78b760830100b45ecf7df64829704200fe050c164b2e"
+        ],
+        [
+          12001747,
+          "fundus",
+          1,
+          "3ba92dc1f12daf5ebd2b78631d35010db5209199f5a3cf261660ae0544104c0f"
+        ],
+        [
+          12002074,
+          "fundorum",
+          1,
+          "655c242ab5ec7b862099505a5d0dae07a2831d802d741f9815e134735808e6b8"
+        ],
+        [
+          12002115,
+          "FUNDO",
+          1,
+          "4a8892f7a9c91675b9820b80b93a1e748ed22af4abc78c8f2cfd32f2f41ff7d7"
+        ],
+        [
+          12002201,
+          "FUNDIS",
+          1,
+          "21b45c8baf4f7d99560cde9698264b4177be9937e8b36f20720b1d2ba651963e"
+        ],
+        [
+          12002202,
+          "Fundis.+++",
+          1,
+          "60246d4b52c7b005a6bdc0e66405025bb1d9a87a5a390c7e88bfa3226ab3266b"
+        ],
+        [
+          12002203,
+          "Fundis.",
+          1,
+          "dda94516b248667f304d5357f06c6b624ad226d4d21c9ad267a87c728b011c63"
+        ],
+        [
+          12002205,
+          ",,Fundis",
+          1,
+          "b8ff777d373494fdb38677f62096a61dd6c457b01b9856352837ea9d06657317"
+        ],
+        [
+          12002357,
+          "Fundi\"-",
+          1,
+          "4cddcaf8ccbe69ec05f31a6943c1b735f8f744bf66da1d284cf763808f51fee0"
+        ],
+        [
+          12002358,
+          "Fundi;-",
+          1,
+          "2a3bd1c9ab6bbe5de476d3ac649aadde79cc365c7a2c3445beaf4ad604c423eb"
+        ],
+        [
+          12002490,
+          "Fun-de",
+          1,
+          "ea930c3643e3bec251b69bb049cee69161ba904b10cab2ca8eb5d6ea3fb0f518"
+        ],
+        [
+          12002493,
+          "Funde",
+          1,
+          "d3d85f0e30c038144ef95aff0a0cc518cbb0001a4b77bd945ea7aa92370368c3"
+        ],
+        [
+          12145740,
+          "fündi9",
+          1,
+          "1a06cd9529d6eb78fe301f434f482d5e6602a6af68eb7956253ec4366e19c61f"
+        ]
+      ],
+      "other_source_editions_not_excluded": true,
+      "projections": [
+        {
+          "F": [
+            41.875843862659956,
+            41.875843862659956
+          ],
+          "archive_hashes": {
+            "stage643_archive_POS_disposition": "c6b2e089973d2bc81b0c6d9deffe5c5fc2970d511138123316b496bddebd05af",
+            "stage643_archive_head_disposition": "c6b2e089973d2bc81b0c6d9deffe5c5fc2970d511138123316b496bddebd05af",
+            "stage643_original_cap_model_disposition": "932aaa7fddc9e7cfe043cc0b2ef9a7fbd525cc69ac5db240c90a6f7f88a77929"
+          },
+          "maximum_possible_F": 41.86537159407297,
+          "model": "stage643:model:fund:de:latin-pivot:fundamentum",
+          "new_source_IPM": {
+            "de/deu_lemma_rank_word_ipm_corrected.json": [
+              0,
+              null
+            ],
+            "de/dlexdb.lemma.cleaned_ipm6.json": [
+              0,
+              0.171677
+            ],
+            "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+              0,
+              0.006437
+            ],
+            "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+              0,
+              3.281837
+            ]
+          },
+          "pool_hash": "30846d100fa08911d71f98189e0fc5550cc11ab26e38cd09c1a87cf09d94a80d",
+          "prior_source_IPM": {
+            "de/deu_lemma_rank_word_ipm_corrected.json": [
+              0,
+              null
+            ],
+            "de/dlexdb.lemma.cleaned_ipm6.json": [
+              0,
+              0.171677
+            ],
+            "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+              0,
+              0.006437
+            ],
+            "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+              0,
+              null
+            ]
+          },
+          "rank_hash": "72ed9c201d5b8c7f621e6eb4108e6c6b36a31f858296c569ddf746f644288b72",
+          "rank_table": "stage643_model_rank",
+          "rival": [
+            "external",
+            "Fundi\tnoun",
+            66.7041483593862,
+            66.70414255607751
+          ],
+          "strict_recorded_dominance_with_D191_policy": true,
+          "strict_web_threshold": 3.2895211851818873,
+          "winner": "et11:lexeme:4608"
+        },
+        {
+          "F": [
+            41.875843862659956,
+            41.875843862659956
+          ],
+          "archive_hashes": {
+            "stage643_archive_POS_disposition": "b3d06039d9aa7011a8029b5382218fdeda51832dd055599dbeb565d8db9238b7",
+            "stage643_archive_head_disposition": "b3d06039d9aa7011a8029b5382218fdeda51832dd055599dbeb565d8db9238b7",
+            "stage643_original_cap_model_disposition": "e3d533556da1fd7a9d724f09ac284e9f058aba603963daf4027e08e164aae936"
+          },
+          "maximum_possible_F": 41.86537159407297,
+          "model": "stage643:model:fund:de:latin-pivot:fundamentum",
+          "new_source_IPM": {
+            "de/deu_lemma_rank_word_ipm_corrected.json": [
+              0,
+              null
+            ],
+            "de/dlexdb.lemma.cleaned_ipm6.json": [
+              0,
+              0.171677
+            ],
+            "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+              0,
+              0.006437
+            ],
+            "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+              0,
+              3.281837
+            ]
+          },
+          "pool_hash": "30846d100fa08911d71f98189e0fc5550cc11ab26e38cd09c1a87cf09d94a80d",
+          "prior_source_IPM": {
+            "de/deu_lemma_rank_word_ipm_corrected.json": [
+              0,
+              null
+            ],
+            "de/dlexdb.lemma.cleaned_ipm6.json": [
+              0,
+              0.171677
+            ],
+            "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+              0,
+              0.006437
+            ],
+            "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+              0,
+              null
+            ]
+          },
+          "rank_hash": "84c0835ed569653e06f46ef06c7d16cf46bb2127de6b9b622ce8f8de6f5d31ab",
+          "rank_table": "stage643_working_rank",
+          "rival": [
+            "external",
+            "Fundi\tnoun",
+            66.7041483593862,
+            66.70414255607751
+          ],
+          "strict_recorded_dominance_with_D191_policy": true,
+          "strict_web_threshold": 3.2895211851818873,
+          "winner": "et11:lexeme:4608"
+        }
+      ],
+      "scheme": "^fund(?:i(?:s|es|en)?|y(?:s|es)?|us(?:es)?|orum|os|o|um|e)$",
+      "v181_whole_typed_model": "stage643:model:fund:de:latin-pivot:fundamentum"
+    },
+    "Insolvenzgefahr": {
+      "approved_source_rows": [],
+      "basis": "Include common compounds or suffixes, optional separators, capitalization, Insolvenzgefahr(e[n])/Insolvenz-Gefahr. No exact dictionary reading authority inferred from spelling.",
+      "census_key": "59ec42886011fac69db08fe0edf0779feadfed3484a3f1c3ec001d167f63b3d6",
+      "census_readings": [],
+      "census_sha256": "1030c53e3fb118bb817fc31f83dd5d66febdde18cf80ee3b0280357815206c1c",
+      "exact_reference": "Insolvenzgefahr\tnoun",
+      "model": "stage643:model:solu:de:prefix:negative:in",
+      "original_source_rows": [
+        [
+          326359,
+          "Insolvenzgefahr",
+          61,
+          "603323d5084e2f03f0c9c07c164cb686f550352baf489345629a3ae226de602b"
+        ],
+        [
+          1170440,
+          "insolvenzgefährdet",
+          11,
+          "20749eaa383d0aa1a252485ec83ca73b724d0ea98d3cda5da44766fc472d1c2a"
+        ],
+        [
+          1366251,
+          "insolvenzgefährdeten",
+          9,
+          "12c21ec2219295c6d36ba9405cd4d00e17ee57ce251f8bad0d9c3fd884be68e6"
+        ],
+        [
+          1881864,
+          "insolvenzgefährdete",
+          6,
+          "382d276e4dc2b310d4a9f36e4539a7560cd28eec397a03f60f4d2377184d46bd"
+        ],
+        [
+          4967491,
+          "insolvenzgefährdeter",
+          2,
+          "0ee00e473ff129c9c180908fbb7d967d71d2a72d0b4ab129ea72379670e1c2fb"
+        ],
+        [
+          10859873,
+          "Insolvenzgefährdung",
+          1,
+          "7685a536f86ce68f2c135ca48345e7de32cae6a7fcc683573974664da29969ee"
+        ],
+        [
+          10859874,
+          "insolvenzgefährdetes",
+          1,
+          "b2672f66fb387234e1952265b4fdef5b7bfecbd2dbc9c9340c928b1e76c1f1a9"
+        ],
+        [
+          10859875,
+          "Insolvenzgefahren",
+          1,
+          "f0d57222d7c5067f9d5b0097dabcc65464dd25f58aa20cfd6a74b83c2e4481e2"
+        ],
+        [
+          10859876,
+          "Insolvenz-Gefahr",
+          1,
+          "59e6b76d59808ff6d76a8d2e2c9e5d7dfcad25959c57d2e1428c294c65fa5221"
+        ],
+        [
+          10859877,
+          "Insolvenzgefahr",
+          1,
+          "62d63dcdc83600ce3df9ae60c883eec184a1d487c29db55211e5e41e2552897a"
+        ]
+      ],
+      "other_source_editions_not_excluded": true,
+      "projections": [
+        {
+          "F": [
+            31.764829643605417,
+            31.764829643605417
+          ],
+          "archive_hashes": {
+            "stage643_archive_POS_disposition": "ab299f0a8ccf40017272723317b0c74fe943d6570036dd304d95c938bf60fff6",
+            "stage643_archive_head_disposition": "1456d21cf46061e7f9b81c2d164689f53760322bf175dcceeaa4c6ad58e2e143",
+            "stage643_original_cap_model_disposition": "ba05d329366460994615652ad640244b2061480c4d429bf7ee02355046395bbb"
+          },
+          "maximum_possible_F": 20.84263709053984,
+          "model": "stage643:model:solu:de:prefix:negative:in",
+          "new_source_IPM": {
+            "de/deu_lemma_rank_word_ipm_corrected.json": [
+              0,
+              0.46622
+            ],
+            "de/dlexdb.lemma.cleaned_ipm6.json": [
+              0,
+              0.0
+            ],
+            "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+              0,
+              0.0
+            ],
+            "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+              0,
+              0.086365
+            ]
+          },
+          "pool_hash": "572e48d29ad0a57c4c5a536997f52cc4b1b51e0be53d262af547b66f7ba84bdf",
+          "prior_source_IPM": {
+            "de/deu_lemma_rank_word_ipm_corrected.json": [
+              0,
+              0.46622
+            ],
+            "de/dlexdb.lemma.cleaned_ipm6.json": [
+              0,
+              0.0
+            ],
+            "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+              0,
+              0.0
+            ],
+            "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+              0,
+              null
+            ]
+          },
+          "rank_hash": "4cd5b70029a39ca1281093a38641434813fc95cb00995f19b5accfabe911f250",
+          "rank_table": "stage643_model_rank",
+          "rival": [
+            "external",
+            "Insolvenzgefahr\tnoun",
+            100,
+            34.55718348856918
+          ],
+          "strict_recorded_dominance_with_D191_policy": true,
+          "strict_web_threshold": 185.6102329755235,
+          "winner": "et11:lexeme:10840"
+        },
+        {
+          "F": [
+            31.764829643605417,
+            31.764829643605417
+          ],
+          "archive_hashes": {
+            "stage643_archive_POS_disposition": "b2901b97f1ec85cdb761a21d03e75c9b1d41f1f19c2ac07710057ace0f182980",
+            "stage643_archive_head_disposition": "46b031215c7d8c71d1df65e66ef7a46d7552933d2e8e1aa7af6baa99a3546cdd",
+            "stage643_original_cap_model_disposition": "41a1d99e4dd52d2ea897a406a7a0f6c03f4214527d2526a641f8915e59f6758d"
+          },
+          "maximum_possible_F": 20.84263709053984,
+          "model": "stage643:model:solu:de:prefix:negative:in",
+          "new_source_IPM": {
+            "de/deu_lemma_rank_word_ipm_corrected.json": [
+              0,
+              0.46622
+            ],
+            "de/dlexdb.lemma.cleaned_ipm6.json": [
+              0,
+              0.0
+            ],
+            "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+              0,
+              0.0
+            ],
+            "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+              0,
+              0.086365
+            ]
+          },
+          "pool_hash": "572e48d29ad0a57c4c5a536997f52cc4b1b51e0be53d262af547b66f7ba84bdf",
+          "prior_source_IPM": {
+            "de/deu_lemma_rank_word_ipm_corrected.json": [
+              0,
+              0.46622
+            ],
+            "de/dlexdb.lemma.cleaned_ipm6.json": [
+              0,
+              0.0
+            ],
+            "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+              0,
+              0.0
+            ],
+            "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+              0,
+              null
+            ]
+          },
+          "rank_hash": "7d3a9c30a416a2882220843334dff650e12ed514204d34d622c96868ab23050d",
+          "rank_table": "stage643_working_rank",
+          "rival": [
+            "external",
+            "Insolvenzgefahr\tnoun",
+            100,
+            34.55718348856918
+          ],
+          "strict_recorded_dominance_with_D191_policy": true,
+          "strict_web_threshold": 185.6102329755235,
+          "winner": "et11:lexeme:10840"
+        }
+      ],
+      "scheme": "in[sz]olven[czs]+gefa[h]?r",
+      "v181_whole_typed_model": null
+    },
+    "Passionsfrucht": {
+      "approved_source_rows": [],
+      "basis": "Include compounds, Passionsfrucht/Passionsfrüchte/Passionsfruechte, optional hyphens, substitute spelling Passionsfrucht/Passionfrucht; unrelated lexical synonyms not folded into its literal reading. No membership or morphology promotion.",
+      "census_key": "d056fe924056d4ca143d2a19106726b385e76423127fec941a02f1624e5a9d23",
+      "census_readings": [
+        {
+          "alt_of": null,
+          "form_of": null,
+          "glosses": [
+            "essbare Frucht bestimmter Arten der Passionsblume"
+          ],
+          "holds": [],
+          "source": [
+            "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+            1025624,
+            0,
+            "29a91230694ca85990bf34014a60ac9b5fa1c2fb2a36a8457201e8a67dba7658",
+            null
+          ],
+          "status": "undecided"
+        }
+      ],
+      "census_sha256": "ee2a54f8dffda57a07ea4f8a38dd735ab9c42b067610361cb5e5aa2311c83bfb",
+      "exact_reference": "Passionsfrucht\tnoun",
+      "model": "stage643:model:pat:de:latin-pivot:passio",
+      "original_source_rows": [
+        [
+          278374,
+          "Passionsfrucht",
+          76,
+          "acc51538507dc4fb53a5ae4a4f41391872b2810019596751f8395c9c868f5350"
+        ],
+        [
+          665226,
+          "Passionsfrüchte",
+          23,
+          "1579136d6f4436343c5cb556b7e805b0bc4ea778d6ee61e3dcc6aa5843e4b1f0"
+        ],
+        [
+          737847,
+          "Passionsfrüchten",
+          20,
+          "404a5da74a8ae56be7d33f7014fbf4696999fdcf735925dab0cc61579aeba500"
+        ],
+        [
+          1016863,
+          "Passionsfruchtsaft",
+          13,
+          "256bdbd11c6cd7d3cdbde187f92bd8bd49138b499a9f99239403e87556b6167a"
+        ],
+        [
+          3162996,
+          "Passionsfruchtsauce",
+          3,
+          "a5d9acd2420c40f8230f76bd459e3eca7eb97db5ecb2fcb0aa901f7d65a1fbc7"
+        ],
+        [
+          4493203,
+          "Passionsfruchtsaftkonzentrats",
+          2,
+          "73def9445be41da0b7a5e71a91ea103de7c4bc41940683dbcf14e5999bb8c269"
+        ],
+        [
+          4493204,
+          "Passionsfruchtsaftkonzentrat",
+          2,
+          "b569df113f4e4a91161e001208fcbd978d1d94926698a112c0345667a62c4eb0"
+        ],
+        [
+          4493205,
+          "Passionsfruchtmousse",
+          2,
+          "d23c2dd6d2d46223179269f186bce0849997161fc4a9f6ac51537e7bdac6dc3e"
+        ],
+        [
+          4493206,
+          "Passionsfruchtmark",
+          2,
+          "34d6f2b2986923e1f36f52de39d7613d3e1f9f187b05cff355d58e0c45dc1da3"
+        ],
+        [
+          4493207,
+          "Passionsfruchtfleisch",
+          2,
+          "62cc49d073efcafd88cad49a3b282a982380df523b62492960006b0b0910d06f"
+        ],
+        [
+          8947909,
+          "Passionsfruechte",
+          1,
+          "2b37eea2fd8d68e0b5c205a125246163f588b740b61834344e2ed1a40ca07254"
+        ],
+        [
+          8947910,
+          "Passionsfruchtsorbet",
+          1,
+          "b39c1e9165376422ce4ef468eabbf12071b835ab5596cc6c7d85df9585f2a389"
+        ],
+        [
+          8947911,
+          "Passionsfruchtsirup",
+          1,
+          "cc9561936b7891fbc3023c9a6f0d0075cbb105c6b6b8421839d7dfa888e24ccc"
+        ],
+        [
+          8947912,
+          "PASSIONSFRUCHTSAUCE",
+          1,
+          "e898a97bcaa1e030221007716965e9b8d1111cc0f9a59a327e8dfc0ff2f20b79"
+        ],
+        [
+          8947913,
+          "Passionsfruchtranken",
+          1,
+          "cc2ba80b3043b358b3ac91f7ff129f02fe46da9565e629cd2353d48dc2ddd0d3"
+        ],
+        [
+          8947914,
+          "Passionsfruchtnote",
+          1,
+          "9716a010c1b7e95ae1864d6e7b26ab191bf796ac7bd31e6b71d3b90ffa136995"
+        ],
+        [
+          8947915,
+          "PASSIONSFRUCHTMOUSSE",
+          1,
+          "f093b6c1b77a7bb98bcc1e2074d3aba31064e5b3d283c4ff80d67cdff28acef9"
+        ],
+        [
+          8947916,
+          "Passionsfruchtlikör",
+          1,
+          "8d147c00cb7fc0989085d038858fd0e9785c45f00277221f5b6f6af56850141a"
+        ],
+        [
+          8947917,
+          "Passionsfrucht-Koriander-Sorbet",
+          1,
+          "7df985e0739e1be5f61cf383b42eac2d41f011333ac47c28e7aa3b3038abe967"
+        ],
+        [
+          8947918,
+          "Passionsfruchtkonzentrate",
+          1,
+          "8c83e8baebdbe7d29a0758f60e27ae14241bef0696879e63b9058bed4967e756"
+        ],
+        [
+          8947919,
+          "Passionsfruchtkaramel",
+          1,
+          "d0ce987a06ad4b6b80c5b996f4db6c1b02cc33ffe4700890e40693a8d7ff2abb"
+        ],
+        [
+          8947920,
+          "Passionsfrucht",
+          1,
+          "fb4f4117224bf8489d85e5be4452730d0fea19ea724f33b6910b655565a0a5ff"
+        ],
+        [
+          8947921,
+          "Passionsfrucht-",
+          1,
+          "612fc1fc2984b916e33eb573c67b81ca09f4a1c859078373bc1a3a2b3a4695ea"
+        ],
+        [
+          8948032,
+          "Passionfruchtsaft",
+          1,
+          "f8883236bff0a63a2b50466805577c95898dfe2636f268c268668c85927330aa"
+        ],
+        [
+          8948033,
+          "Passionfrucht",
+          1,
+          "1fe4c39c06bd3ca95c725a3d2b9442e9002d5b65968ddc6bbfa5ab640fd136ad"
+        ],
+        [
+          8950441,
+          "Pasionsfrucht",
+          1,
+          "78b0edf867bbb88490cf30823af6caaec17e4785307594e0e5628b10a15af744"
+        ],
+        [
+          8997394,
+          "Paßionsfruchtschale",
+          1,
+          "f57f7841d8797c35c12dfdd61bd58f6205a2ee13796ecf4891bf1f3def87da37"
+        ],
+        [
+          9819257,
+          "Maraculla(Passionsfrucht",
+          1,
+          "54c5c13bb0db5e6d5e04395a739c45dc74d988ca7586c16d9f9f629bd20a1473"
+        ]
+      ],
+      "other_source_editions_not_excluded": true,
+      "projections": [
+        {
+          "F": [
+            23.162929391212973,
+            23.162929391212973
+          ],
+          "archive_hashes": {
+            "stage643_archive_POS_disposition": "2addbda80a54d882e8bb42216445e7b31f2fd1e99a1086e7ad4fc5d5f94224f3",
+            "stage643_archive_head_disposition": "d57e2011cff5257d8a98ad98bc39f6cbd1a2519318518b4c16f5d41431aecd18",
+            "stage643_original_cap_model_disposition": "d83f10e93b6751f5098fb878fdd3f555211cb16d5926d1558993168e692fd244"
+          },
+          "maximum_possible_F": 2.2941532187104614,
+          "model": "stage643:model:pat:de:latin-pivot:passio",
+          "new_source_IPM": {
+            "de/deu_lemma_rank_word_ipm_corrected.json": [
+              0,
+              0.310813
+            ],
+            "de/dlexdb.lemma.cleaned_ipm6.json": [
+              0,
+              0.0
+            ],
+            "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+              0,
+              0.122305
+            ],
+            "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+              0,
+              0.142196
+            ]
+          },
+          "pool_hash": "dfb4f3a079d7bf16b4686a69cd6bc9c985ceaf6071cbf916ce7dc1607587e3b7",
+          "prior_source_IPM": {
+            "de/deu_lemma_rank_word_ipm_corrected.json": [
+              0,
+              0.310813
+            ],
+            "de/dlexdb.lemma.cleaned_ipm6.json": [
+              0,
+              0.0
+            ],
+            "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+              0,
+              0.122305
+            ],
+            "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+              0,
+              null
+            ]
+          },
+          "rank_hash": "37ef7c77d78542c82cb1ef822843e672c4d0c6c575bceb8a79c8907b2d5944df",
+          "rank_table": "stage643_model_rank",
+          "rival": [
+            "external",
+            "Passionsfrucht\tnoun",
+            100,
+            34.85095389330028
+          ],
+          "strict_recorded_dominance_with_D191_policy": true,
+          "strict_web_threshold": 39.689290552446565,
+          "winner": "et11:lexeme:8594"
+        },
+        {
+          "F": [
+            23.162929391212973,
+            23.162929391212973
+          ],
+          "archive_hashes": {
+            "stage643_archive_POS_disposition": "245786e80a2edfca3c2dae11ba60c280312663527f75fd65409188822d765e8e",
+            "stage643_archive_head_disposition": "6f55342e7776fde43f31c36567d1101ce054aa8c112436cc094527beeea42c8d",
+            "stage643_original_cap_model_disposition": "a4fa131664f241d1579eccf4561aaf8dfffcb5cb83d019899eef398edf983f78"
+          },
+          "maximum_possible_F": 2.2941532187104614,
+          "model": "stage643:model:pat:de:latin-pivot:passio",
+          "new_source_IPM": {
+            "de/deu_lemma_rank_word_ipm_corrected.json": [
+              0,
+              0.310813
+            ],
+            "de/dlexdb.lemma.cleaned_ipm6.json": [
+              0,
+              0.0
+            ],
+            "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+              0,
+              0.122305
+            ],
+            "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+              0,
+              0.142196
+            ]
+          },
+          "pool_hash": "dfb4f3a079d7bf16b4686a69cd6bc9c985ceaf6071cbf916ce7dc1607587e3b7",
+          "prior_source_IPM": {
+            "de/deu_lemma_rank_word_ipm_corrected.json": [
+              0,
+              0.310813
+            ],
+            "de/dlexdb.lemma.cleaned_ipm6.json": [
+              0,
+              0.0
+            ],
+            "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+              0,
+              0.122305
+            ],
+            "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+              0,
+              null
+            ]
+          },
+          "rank_hash": "403f9d4eaed39bb975281a8c1e2ebf75832571d65f51f7a701ca79ef5aa80d32",
+          "rank_table": "stage643_working_rank",
+          "rival": [
+            "external",
+            "Passionsfrucht\tnoun",
+            100,
+            34.85095389330028
+          ],
+          "strict_recorded_dominance_with_D191_policy": true,
+          "strict_web_threshold": 39.689290552446565,
+          "winner": "et11:lexeme:8594"
+        }
+      ],
+      "scheme": "pa[sc]+ion[sz]?fr(?:u|ue)ch",
+      "v181_whole_typed_model": null
+    }
+  },
+  "targeted_recorded_only": true
+}

@@ -1,0 +1,13 @@
+50: def proper_scope(c,i,l,w):
+52:     need(scopes,"canonical frequency scope missing")
+105:     if not tags:return False
+108:         if l=="en":return "PL" in alltags
+114:         if l=="en":return "CMPR" in alltags and "SPRL" in alltags
+120:         if l=="en":return {"PST","PRS","V.PTCP","3","SG"}<=alltags
+185:     if not tags:return False
+188:         if l=="en":return "plural" in alltags
+194:         if l=="en":return {"comparative","superlative"}<=alltags
+200:         if l=="en":return {"past","present","participle","third-person"}<=alltags
+385:             scope=proper_scope(c,i,l,w)
+450:                 proof=dict(kind="source_native_closed_recorded_paradigm_prefix_envelope",raw_rows=rr,denominator=den,count=n,legacy_approved_normalizer=True)
+485:         need(proper_scope(db,i,x["language"],x["word"])==x["proof"]["scope_identity"],"scope proof drift")
