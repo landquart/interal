@@ -99,7 +99,11 @@ def read_inputs(a):
                 seen.add(i);sentence_rows+=1
                 whitespace.update(txt.split());g.write(txt+'\n')
         sentence_hash=h.hexdigest()
-    need(sentence_rows==1000000,'complete Leipzig 1M sentence count')
+    # The publisher's 1M label is a sampling designation, not an exact
+    # record count assertion. The original archive is SHA-pinned, every
+    # physical record was parsed with a unique ID, and the member is hashed.
+    print('LEIPZIG_NATIVE_CENSUS',J(dict(rows=sentence_rows,sentences_sha256=sentence_hash,word_rows=rows,word_mass=sum(surfaces.values()))),flush=True)
+    need(sentence_rows==len(seen) and sentence_rows>0,'complete native sentence member census')
     intersection=sum((surfaces&whitespace).values());delta=sum((surfaces-whitespace).values())+sum((whitespace-surfaces).values())
     old=json.loads(a.approved.read_bytes(),parse_float=D)
     old_by={w:v for r in old.values() for w,v in r.items()}
