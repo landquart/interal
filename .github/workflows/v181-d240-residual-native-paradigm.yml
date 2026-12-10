@@ -1,0 +1,77 @@
+name: V181 D240 all-language native residual reconciliation
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d240-residual-native-paradigm.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d240-residual-native-paradigm/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-recovery-d182-wikiforms
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+            associativvordes/frequency lists
+            associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover source-locked D239 and original corpus and morphology data
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          A="$RUNNER_TEMP/artifacts"; mkdir -p "$A" "$RUNNER_TEMP/morph"
+          fetch() { curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" -o "$2"; }
+          fetch 16384317028 "$RUNNER_TEMP/parent.zip" & P=$!
+          pids=()
+          for id in 16211554042 16212591108 16211773835 16213616679 16214432421 16214387374 15887999011 15888987561 15889247612 15888429424; do
+            fetch "$id" "$A/github-actions-artifact-$id.zip" & pids+=("$!")
+          done
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/ssharoff/robust/0c167487798b804c9128f4bf35558ea8fc1772df/bnc-doc.num.xz' -o "$RUNNER_TEMP/bnc-doc.num.xz" & B=$!
+          python - "$RUNNER_TEMP/morph" <<'PY'
+          import json,subprocess,sys
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          lock=json.load(open("associativvordes/audit/experimental-index/ipm-recovery-d182-wikiforms/morph-lock.json"))
+          def fetch(v):
+              lang,commit,blob=v
+              subprocess.run(["curl","-fLsS","--retry","3",f"https://raw.githubusercontent.com/unimorph/{lang}/{commit}/{lang}","-o",str(p/lang)],check=True)
+          with ThreadPoolExecutor(max_workers=4) as e:list(e.map(fetch,lock.values()))
+          PY
+          wait "$P"; wait "$B"
+          for pid in "${pids[@]}"; do wait "$pid"; done
+          cd "$RUNNER_TEMP"
+          echo '30694784899643c5e86ef858301fa919ec080b360cc14da2dcbdb967b26fcb69  parent.zip' | sha256sum -c
+          unzip -oq parent.zip -d parent
+          (cd parent; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D239.sqlite.zst -o D239.sqlite
+      - name: Replay remaining canonical source pairs with exact disposition and integrity checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d240-residual-native-paradigm"
+          W="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-recovery-d182-wikiforms"
+          M="$GITHUB_WORKSPACE/associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction/source-manifest.json"
+          python -m py_compile "$P/replay.py"
+          cd "$RUNNER_TEMP"
+          python "$P/replay.py" --base D239.sqlite --parent parent/parent.json --manifest "$M" --approved "$GITHUB_WORKSPACE/associativvordes/frequency lists" --artifacts artifacts --morph morph --morph-lock "$W/morph-lock.json" --bnc bnc-doc.num.xz --out result
+          zstd -q -3 -T0 result/D240.sqlite -o result/D240.sqlite.zst
+          rm result/D240.sqlite
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d240-residual-native-paradigm-verified
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
