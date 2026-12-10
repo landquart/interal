@@ -1,0 +1,55 @@
+name: V181 D239 English BNC and Russian HeRMIT bounds
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d239-en-bnc-alias-replay.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d239-en-bnc-alias-replay/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable D238 checkpoint
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16384860945/zip" -o parent.zip
+          echo '862f016284e65fc79bb003a42ffc719d99e07f88b0f3ebdcc1ea57a854b55bf8  parent.zip' | sha256sum -c
+          unzip -oq parent.zip -d parent
+          (cd parent; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D238.sqlite.zst -o D238.sqlite
+      - name: Replay the five exact EN and RU lexical bounds
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d239-en-bnc-alias-replay"
+          M="$GITHUB_WORKSPACE/associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction/source-manifest.json"
+          cd "$RUNNER_TEMP"
+          python -m py_compile "$P/apply.py" "$P/inputs/replay.py"
+          python "$P/apply.py" --base D238.sqlite --parent parent/parent.json --proof "$P/inputs/proof.json" --ru "$P/ru/proof.json.gz" --lock "$P/proof-lock.json" --manifest "$M" --out result
+          python - "$P/local-verified.json" result/integration-receipt.json <<'PY'
+          import json,sys
+          p,q=[json.load(open(c)) for c in sys.argv[1:]]
+          for k in ('logical_sha256','rank_status','scoped_winner_totals','scoped_national_winner_totals','source_interval_updates','unknown_after','membership_changes'):
+              assert p[k]==q[k],k
+          PY
+          zstd -q -3 -T0 result/D239.sqlite -o result/D239.sqlite.zst
+          rm result/D239.sqlite
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d239-en-bnc-alias-replay-verified
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0

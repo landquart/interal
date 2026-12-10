@@ -1,0 +1,6 @@
+# D239: exact disjoint BNC envelopes after archive spelling review
+
+Four admitted English IDs receive strictly narrower upper bounds using the original 13,183,627-line BNC document ledger and approved historical list/lookup. In particular *clamor* includes the documented British spelling *clamour*, and *pluperfect* includes the archived abbreviation *plpf.*. These alternative observations can enlarge the conservative enclosure but cannot prove a distinct-sense frequency or justify counting an occurrence twice across a model. *demented* and *segmentally* likewise use positive whole-head evidence. There is no new source point, membership, representative, scoring-rule change, production change, or claim of all-candidate coverage.
+
+The Russian source lane also narrows the HeRMIT upper of *текстовой* to 3.308417 IPM using the positive whole lexical paradigm. Its distinct competitor *текстовый* is not pooled or re-admitted; the candidate still overlaps the leader. No Russian ranking changes.
+See the separate read-only legacy-mirror audit. Current rank, exact bindings and P calculation use the canonical source profiles; the old payload is not rewritten. A compatibility query is available for any report that otherwise assumes this obsolete denormalized snapshot is current.
