@@ -1,0 +1,5 @@
+# D281: Six exact English roster comparisons
+
+The recorded winner tests pass for contradict, suffice, deflect, commotion, prefect and innumerable. Original candidate frequencies and admission decisions are unchanged. The separate historical carriers for self-contradiction and sufficiently are proved by frozen exact sources and existing owner routes. Structural guards are only applied to the live comparison; their original edges and nonzero values are retained in the audit ledger. Deflective was bounded mathematically using original and approved surfaces rather than assigned a frequency.
+
+For commotion, exact approved subtitle lemma counts were reproduced independently in both years. The broader envelope eliminates only explicitly matched source rows of the overlapping commotion component. All other split and full spelling counts stay charged. The original archive-only comparator for membership 751 stays present and is below the representative floor. Prefect and innumerable use exact native candidate counts with conservative matching and old case alternatives charged, not assigned.
