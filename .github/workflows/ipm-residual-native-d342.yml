@@ -1,0 +1,98 @@
+name: D342 residual source native recovery
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-residual-native-d342.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-residual-native-d342-20261210
+            associativvordes/audit/experimental-index/ipm-residual-native-d340-20261210
+            associativvordes/audit/experimental-index/ipm-full-native-d331-20261210
+            associativvordes/audit/experimental-index/ipm-source-repair/wacky-denominators-20261210
+            associativvordes/audit/experimental-index/ipm-source-repair-results/wacky-denominators-20261210/en
+            associativvordes/audit/experimental-index/ipm-source-repair-results/wacky-denominators-20261210/de
+            associativvordes/audit/experimental-index/ipm-source-repair-results/d326-unified-20261210/ruwac-repair
+            associativvordes/audit/experimental-index/ipm-source-repair-results/d341-residual-native-20261210
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d250-mass-en-competitors/evidence
+            associativvordes/audit/experimental-index/ipm-recovery-d182-wikiforms
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+            associativvordes/audit/experimental-index/ipm-source-repair-results/d336-residual-source-identity-20261210
+            associativvordes/audit/experimental-index/ipm-source-repair-results/d337-history-audit-20261210
+            associativvordes/audit/experimental-index/ipm-source-repair-results/d337-lexik-native-forms-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable original publisher data and D341
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir -p d341 originals
+          gh api repos/landquart/interal/actions/artifacts/16456395932/zip > d341.zip
+          unzip -oq d341.zip -d d341
+          (cd d341; sha256sum -c SHA256SUMS)
+          zstd -dq d341/D341.sqlite.zst -o base.sqlite
+          cmp d341/parent.json "$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-source-repair-results/d341-residual-native-20261210/parent.json"
+          echo 'c3291229734bcb2d43eb7ff7fb024943fca51cb1b523026659b87530d52c1c32  base.sqlite' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16214582088/zip" > native-fr.zip
+          unzip -p native-fr.zip original.raw > native-fr.7z
+          echo 'cf58927cf463ba2f8b67a0f2cf21996c0920e1ef9372e8cf592d3ae096aa1b48  native-fr.7z' | sha256sum -c
+          for n in lexik_formes_mots.tsv.gz lexik_formes_non_classes.tsv.gz lexik_formes_multimots.tsv.gz DOCUMENTATION.md checksums.sha256; do
+            curl -fLsS --retry 2 --max-time 120 "https://lexique.lectura.world/telechargements/lexik/$n" -o "$n"
+          done
+          grep -E ' (\*| )?(\./)?(lexik_formes_mots.tsv.gz|lexik_formes_non_classes.tsv.gz|lexik_formes_multimots.tsv.gz|DOCUMENTATION.md)$' checksums.sha256 > selected.sha256
+          test "$(wc -l < selected.sha256)" -eq 4
+          sha256sum -c selected.sha256
+      - name: Review every residual row, apply verified corrections, validate
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          P="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-source-repair-results"
+          python -m py_compile "$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-residual-native-d342-20261210/recover.py"
+          args=(--base base.sqlite --parent d341/parent.json --manifest d341/source-manifest-d341.json --repaired "$P" --frraw native-fr.7z --forms lexik_formes_mots.tsv.gz --unclassified lexik_formes_non_classes.tsv.gz --multimots lexik_formes_multimots.tsv.gz --documentation DOCUMENTATION.md)
+          python "$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-residual-native-d342-20261210/recover.py" "${args[@]}" --out d342-dry --dry-run
+          python "$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-residual-native-d342-20261210/recover.py" "${args[@]}" --out d342
+          for n in bounds.jsonl.gz source-audit.json acquisition-ledger.jsonl.gz; do cmp "d342-dry/$n" "d342/$n"; done
+          cp d341/source-manifest-d341.json d342/source-manifest-d342.json
+          cd d342
+          zstd -q -T0 D342.sqlite -o D342.sqlite.zst
+          rm D342.sqlite
+          sha256sum ./* > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d342-residual-native-experimental
+          path: ${{ runner.temp }}/d342/
+          if-no-files-found: error
+      - name: Publish verified evidence and receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="associativvordes/audit/experimental-index/ipm-source-repair-results/d342-residual-native-20261210"
+          mkdir -p "$target"
+          cp "$RUNNER_TEMP/d342/"{bounds.jsonl.gz,acquisition-ledger.jsonl.gz,source-audit.json,source-staging-receipt.json,parent.json,source-manifest-d342.json,SHA256SUMS} "$target/"
+          mv "$target/SHA256SUMS" "$target/full-artifact-SHA256SUMS"
+          (cd "$target"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse "$target"
+          git commit -m "Publish validated D342 residual native frequency corrections and full residual evidence"
+          git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202 || {
+            git fetch origin audit/associative-index-retrieval-optimization-20261202
+            git rebase FETCH_HEAD
+            git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
+          }
+
+# All unresolved IDs receive a source-specific acquisition requirement.
