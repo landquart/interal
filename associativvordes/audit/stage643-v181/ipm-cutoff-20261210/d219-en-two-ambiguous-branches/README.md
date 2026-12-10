@@ -1,0 +1,5 @@
+# Recorded English disrupt / disruption partition
+
+The existing exact owner split keeps disrupt and disruption in separate paths. All noun slots under the frozen English disrupter head are recorded under its explicit disrupt + -er derivation, consistent with the [Collins disrupt entry](https://www.collinsdictionary.com/us/dictionary/english/disrupt). The [American Heritage disrupt entry](https://www.ahdictionary.com/word/search.html?q=disrupt) gives the Latin verb form. The batch does not decide the speculative older connection sometimes proposed between the verb and disruption: the scoped conclusion follows the current owner partition and leaves both historic parent edges intact. The second parent edge cannot overtake the exact child even with its unchanged historical bound.
+
+The same census records no closure for remembrancer or prevalency: their paths can overlap the proposed child, so their currently overlapping frequency bounds stay live. See the [Anglo-Norman Dictionary remembrancer article](https://www.anglo-norman.net/entry/remembrancer) for exact comparators. No membership, IPM or global proof is added by this read-only compiler.

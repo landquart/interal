@@ -1,0 +1,3 @@
+# D221: exact English and German roster checks
+
+Reapply scoped rank proofs on the verified D218 parent. Historic edges and protected readings stay in their prior locations. A historical outside comparator is excluded from a child candidate's comparison only on positive exact evidence of a separate branch, or left as an unchanged bound strictly below the candidate's lower F. The source proofs do not add membership or a point frequency. Both projections use the same vetted per-model proof but are validated and updated separately. Other rows and all membership/frequency tables are checked unchanged in both directions. No global proof or production switch.
