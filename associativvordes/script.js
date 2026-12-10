@@ -2,13 +2,14 @@ import { createCandidateTaskRegistry } from './js/candidate-task-registry.js';
 import { finiteNumberOrNull as finiteOrNull } from '../shared/finite-number.mjs';
 import { getFrequencyProfile } from './js/frequency-loader.js';
 import { analyzeAssociativeWord, finalAssociationPassesThreshold, averageAssociationPassesThreshold, calculateLanguageScore, calculateFinalAssociation, buildDecisionReasons, decisionStatusForResult, canCreateAssociativeJsonCard, normalizeLanguageStatus, summarizeLanguageStatuses, deriveGlobalStatusFromLanguageStatuses } from './js/association-analyzer.js';
-import { QWEN_RUNTIME_CONFIG, QWEN_ERROR_CODES, createReviewBudget, refineCandidatesWithQwenAudit, validateFinalCandidatesWithQwen, selectBestFinalModels, compareFinalModelCandidates, finalizeCandidateOrdering, isAbortError, normalizeAbortError } from './js/qwen-client.js';
+import { QWEN_RUNTIME_CONFIG, QWEN_ERROR_CODES, createReviewBudget, refineCandidatesWithQwenAudit, validateFinalCandidatesWithQwen, selectBestFinalModels, compareFinalModelCandidates, isAbortError, normalizeAbortError } from './js/qwen-client.js';
 import { escapeHtml, formatMetric, renderCandidateEvidenceDetails, resultRowClasses, swowLabel, thresholdStatusLabel, thresholdStatusForResult, semanticWarningLabel, languageStatusLabel, renderLanguageCalculationRows, formatCount } from './js/render-results.js';
 import { normalizeText, stripDiacritics, includesRoot, fuzzyIncludesRoot, findRootMatch, specialRootMatch } from './js/root-matcher.js';
 import { acceptAffixBoundaryMatch } from './js/affix-boundary-index.js';
 import { createCandidateIndexLoader } from './js/candidate-index-loader.js';
 import { findCandidatesForRoot, isReliableFuzzyMorphemeAnalysis } from './js/candidate-finder.js';
 import { lexicalModelDescriptor, selectHighestFrequencyPerModel } from './js/candidate-model-family.js';
+import { finalizeFrequencyCertifiedOrdering } from './js/index-frequency-selection.js';
 import { applyDeterministicCandidateIntegrity } from './js/candidate-integrity.js';
 import { registerLexicalRootsFromEntries } from './js/morphology/lexical-root-index.js';
 import { getLanguageConfig } from './js/morphology/languages/index.js';
@@ -778,7 +779,7 @@ const TEXT_I18N = {
                 candidate.frequency_interval = candidate.frequencyProfile.frequency_interval;
                 }
               }
-              return finalizeCandidateOrdering(reconcileModelRepresentatives(candidates, root, language.code), MAX_ASSOCIATIVE_MODELS_PER_LANGUAGE)
+              return finalizeFrequencyCertifiedOrdering(reconcileModelRepresentatives(candidates, root, language.code), MAX_ASSOCIATIVE_MODELS_PER_LANGUAGE)
                 .map(item => ({ ...item, analysisStatus: item.analysisStatus || 'pending' }));
             }
           },
