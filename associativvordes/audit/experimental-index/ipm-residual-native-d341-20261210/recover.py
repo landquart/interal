@@ -141,7 +141,7 @@ def main(a):
  if a.dry_run:return
  def ac(x,m0,mp):need(x==audit and m0==m and sha(mp)==MAN,'audit lock')
  def rc(z,r,cfg,m0,au,db):
-  need(z==patch[z['lexeme'],z['source']] and list(r[:4])==z['prior'] and r[4:6]==(z['language'],z['word']),'prior lock')
+  need(J(z)==J(patch[z['lexeme'],z['source']]) and list(r[:4])==z['prior'] and r[4:6]==(z['language'],z['word']),'prior lock')
   need(cfg[z['source']]['sha256']==z['approved_sha256'] and prev.exact_row_scope(db,z['lexeme'],z['language'],z['word'])==z['proof']['scope_identity'],'scope and source lock')
  dst=a.out/'D341.sqlite'
  rr=prev.apply(a.base,f,ap,a.manifest,dst,a.out/'source-staging-receipt.json',policy=dict(base=BASE,ledger=LEDGER,revision=REV,audit=ac,row=rc))
