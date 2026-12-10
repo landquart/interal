@@ -1,0 +1,57 @@
+name: Audit native source normalization and residual proof scopes
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-audit-d326-native-scale.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-source-repair-results
+      - name: Recover immutable current checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16421547031/zip" > d326.zip
+          echo '75c461446748308a4704a22422d187f5777e76cb1ed988c877003dcdf59af4a7  d326.zip' | sha256sum -c
+          unzip -oq d326.zip -d d326
+          (cd d326; sha256sum -c SHA256SUMS)
+          zstd -dq d326/D326.sqlite.zst -o D326.sqlite
+      - name: Census every source pair and identify denominator proof routes
+        run: |
+          cd "$RUNNER_TEMP"
+          python - <<'PY'
+          import sqlite3,collections as C,json,hashlib
+          c=sqlite3.connect('file:D326.sqlite?mode=ro&immutable=1',uri=True)
+          print('SOURCE_SCHEMA',c.execute('pragma table_info(ipm_source)').fetchall())
+          print('SOURCE_META',json.dumps(c.execute('select * from ipm_source order by id').fetchall(),ensure_ascii=False))
+          def walk(x,depth=0):
+              if isinstance(x,dict):
+                  for k,v in x.items():
+                      if 'denominator' in k and isinstance(v,(int,float,str)):yield k,str(v)
+                      yield from walk(v,depth+1)
+              elif isinstance(x,list):
+                  for v in x:yield from walk(v,depth+1)
+          states=C.defaultdict(C.Counter);denoms=C.defaultdict(C.Counter);samples={}
+          for i,s,l,w,lo,hi,pt,st,ev in c.execute('SELECT lexeme_id,source_id,language,word,ipm_lower,ipm_upper,lexical_point_ipm,state,evidence FROM ipm_lexeme_source ORDER BY lexeme_id,source_id'):
+              e=json.loads(ev);k=(st,lo>0,hi is None,pt is not None,bool(e.get('conflicts')))
+              states[s][str(k)]+=1
+              keys=sorted(set(walk(e)))
+              if '/sorted.' in s or '/ruwac.' in s:
+                  denoms[s][str(keys)]+=1
+                  if (s,st) not in samples:samples[s,st]=dict(word=w,lo=lo,hi=hi,pt=pt,proofs=e.get('proofs',[])[:2],keys=list(e))
+          for s,v in sorted(states.items()):
+              print('SOURCE_STATES',s,json.dumps(v,ensure_ascii=False,sort_keys=True))
+          for s,v in sorted(denoms.items()):
+              print('SOURCE_DENOMS',s,json.dumps(v,ensure_ascii=False,sort_keys=True))
+          for (s,k),v in samples.items():
+              print('SOURCE_SAMPLE',s,k,json.dumps(v,ensure_ascii=False)[:6500])
+          PY
