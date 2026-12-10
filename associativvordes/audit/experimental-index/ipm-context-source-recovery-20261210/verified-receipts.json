@@ -1,0 +1,632 @@
+{
+  "checkpoint": "D334",
+  "engine_contract_verified_sha": "871c8f58cb7360982504481e7743c6d7baa7d8f7",
+  "ci_run": 48600805488,
+  "full_tests": {
+    "files": 100,
+    "conclusion": "success"
+  },
+  "source_access_receipt": {
+    "artifact": 16430003320,
+    "zip_sha256": "c99286d9669e948b587b9826cfb1bddcb01f2ba25a3d9569b9f46cdfdd6d2078",
+    "result": {
+      "accessible_parsed_archives": 6,
+      "accessible_tokenized_archives": 9,
+      "complete": false,
+      "exact_selected_document_manifest_recovered": false,
+      "production_changed": false,
+      "rnc_mirror": {
+        "byte_identical": true,
+        "bytes": 489348,
+        "changed_common_rows": 0,
+        "complete_raw_recovered": false,
+        "content_length": "489348",
+        "content_range": null,
+        "content_type": "application/octet-stream",
+        "decompressed_sha256": "7c7934c47d50529f24e869f88516573ce4229bf5be2679ffab032226168e7be0",
+        "etag": "\"e218c41e240f9bf93378f8b6631388e151a5e8581e132a674a3901f3bf89219c\"",
+        "exact_historical_identity": true,
+        "final_url": "https://raw.githubusercontent.com/ssharoff/ssharoff.github.io/49cd2ac2ee339bfa6fde4ad170e07d5a1211d419/frqc/ru/rnc-orig.out.lpos-clean2-biwt.tsv.xz",
+        "historical_decompressed_sha256": "7c7934c47d50529f24e869f88516573ce4229bf5be2679ffab032226168e7be0",
+        "historical_rows": 55425,
+        "last_modified": null,
+        "magic_hex": "fd377a585a000004",
+        "mirror_typed_labels": 55425,
+        "missing_old_labels": 0,
+        "native_rows": 55425,
+        "new_labels": 0,
+        "old_sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827",
+        "old_typed_labels": 55425,
+        "same_typed_rows": true,
+        "sha256": "5bcafa223f79ed0b7b9547208f2ca6c07fe9a7abe4d5c3dbaad4f76210176827",
+        "status": 200,
+        "underlying_unfiltered_document_counts_recovered": false,
+        "url": "https://raw.githubusercontent.com/ssharoff/ssharoff.github.io/49cd2ac2ee339bfa6fde4ad170e07d5a1211d419/frqc/ru/rnc-orig.out.lpos-clean2-biwt.tsv.xz"
+      },
+      "source_publisher_selection_rule": "first file per directory; original program also silently skips malformed files and filters words",
+      "source_replacement_authorized": false,
+      "spanish_gigaword": {
+        "catalog": "https://catalog.ldc.upenn.edu/LDC2011T12",
+        "licensed_original_text_recovered": false,
+        "original_text_not_in_public_aggregate": true,
+        "public_aggregate": "https://www.openslr.org/21/",
+        "source": "LDC2011T12"
+      },
+      "subtitle_probes": [
+        {
+          "exact_historical_selection_verified": false,
+          "format": "xml",
+          "head": {
+            "content_length": "19047218851",
+            "content_range": null,
+            "content_type": "application/zip",
+            "etag": "\"e6ce242179d805cd4edbb8aa8e41449c\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/xml/en.zip",
+            "last_modified": "Sat, 17 Nov 2018 10:57:24 GMT",
+            "magic_hex": "",
+            "status": 200,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/xml/en.zip"
+          },
+          "language": "en",
+          "range_probe": {
+            "content_length": "8",
+            "content_range": "bytes 0-7/19047218851",
+            "content_type": "application/zip",
+            "etag": "\"e6ce242179d805cd4edbb8aa8e41449c\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/xml/en.zip",
+            "last_modified": "Sat, 17 Nov 2018 10:57:24 GMT",
+            "magic_hex": "504b030414000000",
+            "status": 206,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/xml/en.zip"
+          },
+          "year": 2016,
+          "zip_signature": true
+        },
+        {
+          "exact_historical_selection_verified": false,
+          "format": "parsed",
+          "head": {
+            "content_length": null,
+            "content_range": null,
+            "content_type": null,
+            "error": "HTTP Error 404: Not Found",
+            "etag": null,
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/parsed/en.zip",
+            "last_modified": null,
+            "magic_hex": "",
+            "status": 404,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/parsed/en.zip"
+          },
+          "language": "en",
+          "range_probe": {
+            "content_length": null,
+            "content_range": null,
+            "content_type": null,
+            "error": "HTTP Error 404: Not Found",
+            "etag": null,
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/parsed/en.zip",
+            "last_modified": null,
+            "magic_hex": "",
+            "status": 404,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/parsed/en.zip"
+          },
+          "year": 2016,
+          "zip_signature": false
+        },
+        {
+          "exact_historical_selection_verified": false,
+          "format": "xml",
+          "head": {
+            "content_length": "10364456948",
+            "content_range": null,
+            "content_type": "application/zip",
+            "etag": "\"c6db790476373a45dab1c8d2d2da0ac7\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/xml/es.zip",
+            "last_modified": "Sat, 17 Nov 2018 10:57:02 GMT",
+            "magic_hex": "",
+            "status": 200,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/xml/es.zip"
+          },
+          "language": "es",
+          "range_probe": {
+            "content_length": "8",
+            "content_range": "bytes 0-7/10364456948",
+            "content_type": "application/zip",
+            "etag": "\"c6db790476373a45dab1c8d2d2da0ac7\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/xml/es.zip",
+            "last_modified": "Sat, 17 Nov 2018 10:57:02 GMT",
+            "magic_hex": "504b030414000000",
+            "status": 206,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/xml/es.zip"
+          },
+          "year": 2016,
+          "zip_signature": true
+        },
+        {
+          "exact_historical_selection_verified": false,
+          "format": "parsed",
+          "head": {
+            "content_length": null,
+            "content_range": null,
+            "content_type": null,
+            "error": "HTTP Error 404: Not Found",
+            "etag": null,
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/parsed/es.zip",
+            "last_modified": null,
+            "magic_hex": "",
+            "status": 404,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/parsed/es.zip"
+          },
+          "language": "es",
+          "range_probe": {
+            "content_length": null,
+            "content_range": null,
+            "content_type": null,
+            "error": "HTTP Error 404: Not Found",
+            "etag": null,
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/parsed/es.zip",
+            "last_modified": null,
+            "magic_hex": "",
+            "status": 404,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/parsed/es.zip"
+          },
+          "year": 2016,
+          "zip_signature": false
+        },
+        {
+          "exact_historical_selection_verified": false,
+          "format": "xml",
+          "head": {
+            "content_length": "4587824324",
+            "content_range": null,
+            "content_type": "application/zip",
+            "etag": "\"6df467405b22819ab03443711b8d1882\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/xml/it.zip",
+            "last_modified": "Sat, 17 Nov 2018 10:59:09 GMT",
+            "magic_hex": "",
+            "status": 200,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/xml/it.zip"
+          },
+          "language": "it",
+          "range_probe": {
+            "content_length": "8",
+            "content_range": "bytes 0-7/4587824324",
+            "content_type": "application/zip",
+            "etag": "\"6df467405b22819ab03443711b8d1882\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/xml/it.zip",
+            "last_modified": "Sat, 17 Nov 2018 10:59:09 GMT",
+            "magic_hex": "504b030414000000",
+            "status": 206,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/xml/it.zip"
+          },
+          "year": 2016,
+          "zip_signature": true
+        },
+        {
+          "exact_historical_selection_verified": false,
+          "format": "parsed",
+          "head": {
+            "content_length": null,
+            "content_range": null,
+            "content_type": null,
+            "error": "HTTP Error 404: Not Found",
+            "etag": null,
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/parsed/it.zip",
+            "last_modified": null,
+            "magic_hex": "",
+            "status": 404,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/parsed/it.zip"
+          },
+          "language": "it",
+          "range_probe": {
+            "content_length": null,
+            "content_range": null,
+            "content_type": null,
+            "error": "HTTP Error 404: Not Found",
+            "etag": null,
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/parsed/it.zip",
+            "last_modified": null,
+            "magic_hex": "",
+            "status": 404,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2016/parsed/it.zip"
+          },
+          "year": 2016,
+          "zip_signature": false
+        },
+        {
+          "exact_historical_selection_verified": false,
+          "format": "xml",
+          "head": {
+            "content_length": "2310804280",
+            "content_range": null,
+            "content_type": "application/zip",
+            "etag": "\"dbbd2c3eaf31296bcdd67812404134b9\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/de.zip",
+            "last_modified": "Fri, 01 Feb 2019 13:32:48 GMT",
+            "magic_hex": "",
+            "status": 200,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/de.zip"
+          },
+          "language": "de",
+          "range_probe": {
+            "content_length": "8",
+            "content_range": "bytes 0-7/2310804280",
+            "content_type": "application/zip",
+            "etag": "\"dbbd2c3eaf31296bcdd67812404134b9\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/de.zip",
+            "last_modified": "Fri, 01 Feb 2019 13:32:48 GMT",
+            "magic_hex": "504b030414000000",
+            "status": 206,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/de.zip"
+          },
+          "year": 2018,
+          "zip_signature": true
+        },
+        {
+          "exact_historical_selection_verified": false,
+          "format": "parsed",
+          "head": {
+            "content_length": "5120222531",
+            "content_range": null,
+            "content_type": "application/zip",
+            "etag": "\"bea39fa633475f7674faa20f10ab2ccd\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/de.zip",
+            "last_modified": "Wed, 02 Jan 2019 17:42:47 GMT",
+            "magic_hex": "",
+            "status": 200,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/de.zip"
+          },
+          "language": "de",
+          "range_probe": {
+            "content_length": "8",
+            "content_range": "bytes 0-7/5120222531",
+            "content_type": "application/zip",
+            "etag": "\"bea39fa633475f7674faa20f10ab2ccd\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/de.zip",
+            "last_modified": "Wed, 02 Jan 2019 17:42:47 GMT",
+            "magic_hex": "504b030414000000",
+            "status": 206,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/de.zip"
+          },
+          "year": 2018,
+          "zip_signature": true
+        },
+        {
+          "exact_historical_selection_verified": false,
+          "format": "xml",
+          "head": {
+            "content_length": "25071142020",
+            "content_range": null,
+            "content_type": "application/zip",
+            "etag": "\"e6329c4c51c78ea788005193682eda56\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/en.zip",
+            "last_modified": "Wed, 02 Jan 2019 17:06:27 GMT",
+            "magic_hex": "",
+            "status": 200,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/en.zip"
+          },
+          "language": "en",
+          "range_probe": {
+            "content_length": "8",
+            "content_range": "bytes 0-7/25071142020",
+            "content_type": "application/zip",
+            "etag": "\"e6329c4c51c78ea788005193682eda56\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/en.zip",
+            "last_modified": "Wed, 02 Jan 2019 17:06:27 GMT",
+            "magic_hex": "504b030414000000",
+            "status": 206,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/en.zip"
+          },
+          "year": 2018,
+          "zip_signature": true
+        },
+        {
+          "exact_historical_selection_verified": false,
+          "format": "parsed",
+          "head": {
+            "content_length": "54235387265",
+            "content_range": null,
+            "content_type": "application/zip",
+            "etag": "\"c0f32d93f1e9e19015847dc9ee30923b\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/en.zip",
+            "last_modified": "Sat, 17 Nov 2018 14:54:18 GMT",
+            "magic_hex": "",
+            "status": 200,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/en.zip"
+          },
+          "language": "en",
+          "range_probe": {
+            "content_length": "8",
+            "content_range": "bytes 0-7/54235387265",
+            "content_type": "application/zip",
+            "etag": "\"c0f32d93f1e9e19015847dc9ee30923b\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/en.zip",
+            "last_modified": "Sat, 17 Nov 2018 14:54:18 GMT",
+            "magic_hex": "504b030414000000",
+            "status": 206,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/en.zip"
+          },
+          "year": 2018,
+          "zip_signature": true
+        },
+        {
+          "exact_historical_selection_verified": false,
+          "format": "xml",
+          "head": {
+            "content_length": "12339997731",
+            "content_range": null,
+            "content_type": "application/zip",
+            "etag": "\"034fc7728df04efc34304cdd320f47a6\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/es.zip",
+            "last_modified": "Wed, 02 Jan 2019 17:06:05 GMT",
+            "magic_hex": "",
+            "status": 200,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/es.zip"
+          },
+          "language": "es",
+          "range_probe": {
+            "content_length": "8",
+            "content_range": "bytes 0-7/12339997731",
+            "content_type": "application/zip",
+            "etag": "\"034fc7728df04efc34304cdd320f47a6\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/es.zip",
+            "last_modified": "Wed, 02 Jan 2019 17:06:05 GMT",
+            "magic_hex": "504b030414000000",
+            "status": 206,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/es.zip"
+          },
+          "year": 2018,
+          "zip_signature": true
+        },
+        {
+          "exact_historical_selection_verified": false,
+          "format": "parsed",
+          "head": {
+            "content_length": "24792941623",
+            "content_range": null,
+            "content_type": "application/zip",
+            "etag": "\"479f77170ea6a568a7b9e0f6e660b34a\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/es.zip",
+            "last_modified": "Sat, 17 Nov 2018 14:50:08 GMT",
+            "magic_hex": "",
+            "status": 200,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/es.zip"
+          },
+          "language": "es",
+          "range_probe": {
+            "content_length": "8",
+            "content_range": "bytes 0-7/24792941623",
+            "content_type": "application/zip",
+            "etag": "\"479f77170ea6a568a7b9e0f6e660b34a\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/es.zip",
+            "last_modified": "Sat, 17 Nov 2018 14:50:08 GMT",
+            "magic_hex": "504b030414000000",
+            "status": 206,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/es.zip"
+          },
+          "year": 2018,
+          "zip_signature": true
+        },
+        {
+          "exact_historical_selection_verified": false,
+          "format": "xml",
+          "head": {
+            "content_length": "6311975458",
+            "content_range": null,
+            "content_type": "application/zip",
+            "etag": "\"a5cb40e89e1c3e7ae9f1aa75204ab9ed\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/fr.zip",
+            "last_modified": "Sat, 17 Nov 2018 13:02:15 GMT",
+            "magic_hex": "",
+            "status": 200,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/fr.zip"
+          },
+          "language": "fr",
+          "range_probe": {
+            "content_length": "8",
+            "content_range": "bytes 0-7/6311975458",
+            "content_type": "application/zip",
+            "etag": "\"a5cb40e89e1c3e7ae9f1aa75204ab9ed\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/fr.zip",
+            "last_modified": "Sat, 17 Nov 2018 13:02:15 GMT",
+            "magic_hex": "504b030414000000",
+            "status": 206,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/fr.zip"
+          },
+          "year": 2018,
+          "zip_signature": true
+        },
+        {
+          "exact_historical_selection_verified": false,
+          "format": "parsed",
+          "head": {
+            "content_length": "12817033981",
+            "content_range": null,
+            "content_type": "application/zip",
+            "etag": "\"1356b48b26d864064d62586ee53ff2b8\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/fr.zip",
+            "last_modified": "Sat, 17 Nov 2018 14:49:09 GMT",
+            "magic_hex": "",
+            "status": 200,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/fr.zip"
+          },
+          "language": "fr",
+          "range_probe": {
+            "content_length": "8",
+            "content_range": "bytes 0-7/12817033981",
+            "content_type": "application/zip",
+            "etag": "\"1356b48b26d864064d62586ee53ff2b8\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/fr.zip",
+            "last_modified": "Sat, 17 Nov 2018 14:49:09 GMT",
+            "magic_hex": "504b030414000000",
+            "status": 206,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/fr.zip"
+          },
+          "year": 2018,
+          "zip_signature": true
+        },
+        {
+          "exact_historical_selection_verified": false,
+          "format": "xml",
+          "head": {
+            "content_length": "6246572290",
+            "content_range": null,
+            "content_type": "application/zip",
+            "etag": "\"20019716cde68cbbfc081e23feb36e66\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/it.zip",
+            "last_modified": "Fri, 01 Feb 2019 13:05:29 GMT",
+            "magic_hex": "",
+            "status": 200,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/it.zip"
+          },
+          "language": "it",
+          "range_probe": {
+            "content_length": "8",
+            "content_range": "bytes 0-7/6246572290",
+            "content_type": "application/zip",
+            "etag": "\"20019716cde68cbbfc081e23feb36e66\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/it.zip",
+            "last_modified": "Fri, 01 Feb 2019 13:05:29 GMT",
+            "magic_hex": "504b030414000000",
+            "status": 206,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/it.zip"
+          },
+          "year": 2018,
+          "zip_signature": true
+        },
+        {
+          "exact_historical_selection_verified": false,
+          "format": "parsed",
+          "head": {
+            "content_length": "13541773639",
+            "content_range": null,
+            "content_type": "application/zip",
+            "etag": "\"3b925ee846261a97af2dce4c58d85959\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/it.zip",
+            "last_modified": "Wed, 02 Jan 2019 17:42:39 GMT",
+            "magic_hex": "",
+            "status": 200,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/it.zip"
+          },
+          "language": "it",
+          "range_probe": {
+            "content_length": "8",
+            "content_range": "bytes 0-7/13541773639",
+            "content_type": "application/zip",
+            "etag": "\"3b925ee846261a97af2dce4c58d85959\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/it.zip",
+            "last_modified": "Wed, 02 Jan 2019 17:42:39 GMT",
+            "magic_hex": "504b030414000000",
+            "status": 206,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/it.zip"
+          },
+          "year": 2018,
+          "zip_signature": true
+        },
+        {
+          "exact_historical_selection_verified": false,
+          "format": "xml",
+          "head": {
+            "content_length": "2649746910",
+            "content_range": null,
+            "content_type": "application/zip",
+            "etag": "\"0a804e7d9cf8961835134d91a27b539c\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/ru.zip",
+            "last_modified": "Sat, 17 Nov 2018 12:55:45 GMT",
+            "magic_hex": "",
+            "status": 200,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/ru.zip"
+          },
+          "language": "ru",
+          "range_probe": {
+            "content_length": "8",
+            "content_range": "bytes 0-7/2649746910",
+            "content_type": "application/zip",
+            "etag": "\"0a804e7d9cf8961835134d91a27b539c\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/ru.zip",
+            "last_modified": "Sat, 17 Nov 2018 12:55:45 GMT",
+            "magic_hex": "504b030414000000",
+            "status": 206,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/xml/ru.zip"
+          },
+          "year": 2018,
+          "zip_signature": true
+        },
+        {
+          "exact_historical_selection_verified": false,
+          "format": "parsed",
+          "head": {
+            "content_length": "5893933982",
+            "content_range": null,
+            "content_type": "application/zip",
+            "etag": "\"48fecde0e8cfde78940080aa4e0f75a2\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/ru.zip",
+            "last_modified": "Sat, 17 Nov 2018 14:43:08 GMT",
+            "magic_hex": "",
+            "status": 200,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/ru.zip"
+          },
+          "language": "ru",
+          "range_probe": {
+            "content_length": "8",
+            "content_range": "bytes 0-7/5893933982",
+            "content_type": "application/zip",
+            "etag": "\"48fecde0e8cfde78940080aa4e0f75a2\"",
+            "final_url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/ru.zip",
+            "last_modified": "Sat, 17 Nov 2018 14:43:08 GMT",
+            "magic_hex": "504b030414000000",
+            "status": 206,
+            "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/parsed/ru.zip"
+          },
+          "year": 2018,
+          "zip_signature": true
+        }
+      ],
+      "subtitle_source_count": 9
+    }
+  },
+  "engine_receipt": {
+    "artifact": 16431870940,
+    "zip_sha256": "2d4dc1b7b1d1ac8e932aeddb7adff5a2f68985243df3ba7b4935d37c30e1ff74",
+    "fixture_only": true,
+    "result": [
+      {
+        "coverage_flag": true,
+        "documented_candidate_records_checked": 2,
+        "fixture_only": true,
+        "language": "ru",
+        "lexeme": "et11:lexeme:10012",
+        "mode": "narrow",
+        "rank_reconciliation_tested": true,
+        "weighted_IPM_checked": true
+      },
+      {
+        "coverage_flag": false,
+        "documented_candidate_records_checked": 2,
+        "fixture_only": true,
+        "language": "en",
+        "lexeme": "et11:lexeme:1",
+        "mode": "widen",
+        "rank_reconciliation_tested": false,
+        "weighted_IPM_checked": true
+      }
+    ]
+  },
+  "historical_document_selection": [
+    {
+      "year": 2018,
+      "language": "de",
+      "artifact": 16431407495,
+      "zip_sha256": "01e26abfb0467a0b24fee1529ed63cfb413d82fde5f3ed84bacbb6ab10e6308e"
+    },
+    {
+      "year": 2016,
+      "language": "it",
+      "artifact": 16430466878,
+      "zip_sha256": "c63174dcdf5fb910f6fdaf018efca7eac7342b241b408a122942b71eec0a6ef8"
+    }
+  ],
+  "full_source_parity_run": 48601609950,
+  "production_changed": false,
+  "complete": false
+}
