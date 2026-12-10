@@ -1,0 +1,83 @@
+name: V181 D229 German typed floors and exact retained rosters
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d229-de-retained-rosters.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d229-de-roster-integration/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch and verify exact D227 checkpoint and frozen German sources
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 'https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl.gz' -o de-subset.gz &
+          A=$!
+          curl -fLsS --retry 3 'https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz' -o de-native.gz &
+          B=$!
+          for attempt in $(seq 1 54); do
+            curl -fLsS --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/48497273232/artifacts?name=v181-d227-national-verified-checkpoint" -o parent-manifest.json
+            if python -c 'import json; assert len(json.load(open("parent-manifest.json"))["artifacts"]) == 1' 2>/dev/null; then break; fi
+            sleep 10
+          done
+          read -r parent_id parent_sha < <(python - <<'PY'
+          import json,re
+          with open('parent-manifest.json') as f:a,=json.load(f)['artifacts']
+          assert a['name']=='v181-d227-national-verified-checkpoint' and not a['expired']
+          digest=a['digest']
+          assert re.fullmatch(r'sha256:[a-f0-9]{64}',digest)
+          print(a['id'],digest.split(':')[1])
+          PY
+          )
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$parent_id/zip" -o parent.zip
+          printf '%s  parent.zip\n' "$parent_sha" | sha256sum -c
+          unzip -oq parent.zip
+          sha256sum -c SHA256SUMS
+          zstd -dq D227.sqlite.zst
+          wait "$A"; wait "$B"
+      - name: Reuse approved POS floors then verify archived and live recorded rosters
+        shell: bash
+        run: |
+          set -euo pipefail
+          B="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210"
+          E="$B/d228-de-two-lexical-floors"
+          export DLEX_CACHE_DIR="$B/d225-de-typed-lexical-floors"
+          G="$B/d229-de-two-archive-contrasts"
+          P="$B/d229-de-roster-integration"
+          cd "$RUNNER_TEMP"
+          python "$E/typed_receipt.py" D227.sqlite > typed-proof.json
+          cmp typed-proof.json "$E/typed-proof.json"
+          python "$E/apply.py" D227.sqlite parent.json typed-proof.json D228.sqlite d228.json
+          python "$G/replay_sources.py" de-subset.gz de-native.gz
+          python "$G/test_guards.py" D228.sqlite
+          python "$G/compile.py" D228.sqlite > de-proof.json
+          gzip -dc "$G/proof.json.gz" | cmp de-proof.json -
+          python "$P/apply.py" D228.sqlite d228.json "$P/proof-lock.json" D229.sqlite d229.json de-proof.json
+          python - "$E/integration-receipt.json" d228.json "$P/integration-receipt.json" d229.json <<'PY'
+          import json,sys
+          a,b,c,d=[json.load(open(k)) for k in sys.argv[1:]]
+          for q in (a,b,c,d):q.pop("physical_sha256")
+          assert a==b and c==d
+          PY
+          mkdir artifact
+          zstd -q -3 -T0 D229.sqlite -o artifact/D229.sqlite.zst
+          cp d229.json artifact/parent.json
+          cp d228.json artifact/d228-receipt.json
+          (cd artifact; sha256sum D229.sqlite.zst parent.json d228-receipt.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d229-national-verified-checkpoint
+          path: ${{ runner.temp }}/artifact/

@@ -1,0 +1,3 @@
+# D229: verify two German recorded rosters after D228 lexical floors
+
+D228 reuses the already source-verified D225 data to establish two positive typed lexical lower bounds: exact-case Reflektor and lower-case korrektiv. Upper limits, point frequencies, and membership remain unchanged. D229 independently checks both successor-model contrast rosters against current parent retains, historical archives, owner routing and frozen native spelling evidence. The proof does not lift the Beißreflex exact historical hold. Both projections receive only the scoped ranking result; neither global coverage nor production is asserted.

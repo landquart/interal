@@ -1,0 +1,634 @@
+{
+  "models": {
+    "stage643:model:flex:de:prefix:back:re:postroot:agent:or": {
+      "archive": {
+        "stage643_model_rank": {
+          "stage643_archive_POS_disposition": "198fe8c7efe075f0ceef2dba253bd1d1e222fe72105340e4dbb93f86674e1c02",
+          "stage643_archive_head_disposition": "198fe8c7efe075f0ceef2dba253bd1d1e222fe72105340e4dbb93f86674e1c02",
+          "stage643_original_cap_model_disposition": "243c53b9ff01df457811fe4be14491aee262cad13b18afbf432e60292a36f816"
+        },
+        "stage643_working_rank": {
+          "stage643_archive_POS_disposition": "d2cf9f9d5f554f3d85883e2aa657ef39b8ef6bdccf817ea8961a03671a1bd43b",
+          "stage643_archive_head_disposition": "d2cf9f9d5f554f3d85883e2aa657ef39b8ef6bdccf817ea8961a03671a1bd43b",
+          "stage643_original_cap_model_disposition": "7307d74fc83711696858cbb7524a03957859c0d7317a89078c569287094132cc"
+        }
+      },
+      "events": [
+        [
+          126,
+          "11823b613340f89b2373aa21643980e0410228999249a76b69cea1c364a393f5"
+        ],
+        [
+          149,
+          "817c8a22e0aa535de3838f43f645b314028556bcd81acab79561316fc8d03684"
+        ]
+      ],
+      "predecessor": "stage643:model:flex:de:prefix:back:re",
+      "routes": {
+        "beissreflex\tnoun": {
+          "independent_witness": null,
+          "reason": "beißen + Reflex; English edition spells exactly Beißreflex and includes all three native head readings, plus an explicitly marked standard Beissreflex alias. This is morphology only; all three earlier semantic/admission holds endure.",
+          "route": "recorded_model_only_derivation_contrast",
+          "separate_destination": "stage643:model:flex:de:latin-pivot:reflexus",
+          "source_lexical_rows": [
+            {
+              "line": 205027,
+              "row_sha256": "71ab4dc8a6254d129d8ef3a25f2cabda9a2ea3cc6676d83111d4f667b638993c",
+              "source_sha256": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520"
+            },
+            {
+              "line": 298676,
+              "row_sha256": "8e3b29beb87eccdce0ad10ef4c9618f0c71d016280c6bc252aa53c4fa9c878b1",
+              "source_sha256": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520"
+            },
+            {
+              "line": 408413,
+              "row_sha256": "f2a67b22b82e5f0230f377dc9e05d54eb27e08fa917b8f1ccb2d240f3f51b764",
+              "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+            }
+          ]
+        },
+        "reflexionsgrad\tnoun": {
+          "independent_witness": null,
+          "reason": "Reflexion + Grad, previously routed by exact V161 retained-archive edge.",
+          "route": "recorded_model_only_derivation_contrast",
+          "separate_destination": "stage643:model:flex:de:latin-pivot:reflexio",
+          "source_lexical_rows": [
+            {
+              "line": 110375,
+              "row_sha256": "b8510701d250947a78ebe2516b44670cc60bf374e99fc35c045e844b216ae29f",
+              "source_sha256": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520"
+            }
+          ]
+        },
+        "reflexionsvermögen\tnoun": {
+          "independent_witness": null,
+          "reason": "Reflexion + Vermögen, previously routed by exact V161 retained-archive edge.",
+          "route": "recorded_model_only_derivation_contrast",
+          "separate_destination": "stage643:model:flex:de:latin-pivot:reflexio",
+          "source_lexical_rows": [
+            {
+              "line": 121319,
+              "row_sha256": "3a26b4ae3ecd74ca9d475d020c077b23a05012e66c4ed92606da320442867739",
+              "source_sha256": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520"
+            }
+          ]
+        }
+      }
+    },
+    "stage643:model:reg:de:prefix:intensive:con:postroot:quality:iv": {
+      "archive": {
+        "stage643_model_rank": {
+          "stage643_archive_POS_disposition": "cabfd28ee00f470b4eed57ab10eab66aa6e685fd4ed4b82d005187ce41ebb1e1",
+          "stage643_archive_head_disposition": "cabfd28ee00f470b4eed57ab10eab66aa6e685fd4ed4b82d005187ce41ebb1e1",
+          "stage643_original_cap_model_disposition": "72d16cfae3de7fa542edc568ed8abd4324152c4cf28ae36ebfa6fbf4455fced5"
+        },
+        "stage643_working_rank": {
+          "stage643_archive_POS_disposition": "1af9c43f8757dff78489f11b8f5ff878f19c03ff13ed547b91859b98d1360112",
+          "stage643_archive_head_disposition": "1af9c43f8757dff78489f11b8f5ff878f19c03ff13ed547b91859b98d1360112",
+          "stage643_original_cap_model_disposition": "9a9cb318310e9a7781cbe5356908ac15570e1e8249eefec5a151c7c6ae041b59"
+        }
+      },
+      "events": [
+        [
+          130,
+          "319940d03b5af1e66ecd9605676afdc4906d00c00f4e0ac7d1d417a7f4b80424"
+        ]
+      ],
+      "predecessor": "stage643:model:reg:de:prefix:intensive:con",
+      "routes": {
+        "korrektheit\tnoun": {
+          "independent_witness": null,
+          "reason": "korrekt + -heit, both native sense slots through korrekt, not korrektiv.",
+          "route": "recorded_model_only_derivation_contrast",
+          "separate_destination": "stage643:model:reg:de:prefix:intensive:con",
+          "source_lexical_rows": [
+            {
+              "line": 57380,
+              "row_sha256": "335b70ce443fedd531601949fcc91f6bc0935875cf4307ae4cf9c4ae10d07e6d",
+              "source_sha256": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520"
+            },
+            {
+              "line": 1046267,
+              "row_sha256": "ad6c2769575774447e30a5b079197ac68137fc393234c32fd4e2b198de34903b",
+              "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+            }
+          ]
+        },
+        "korrekturfahne": {
+          "independent_witness": null,
+          "reason": "Korrektur + Fahne, native and supplementary English-edition evidence. The bare lowercase archive key is an additional projection of the same head, kept.",
+          "route": "recorded_model_only_derivation_contrast",
+          "separate_destination": "stage643:model:reg:de:latin-pivot:correctura",
+          "source_lexical_rows": [
+            {
+              "line": 36022,
+              "row_sha256": "fd38b12f9c964bd9d4873424756484534b5e33454e39384e0c073b3f0275e223",
+              "source_sha256": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520"
+            },
+            {
+              "line": 440718,
+              "row_sha256": "03835eec760e63c2fc0bec3e7a73e14bc39a965f97a5f62e8e08683f4f19b4d0",
+              "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+            }
+          ]
+        },
+        "korrekturfahne\tnoun": {
+          "independent_witness": null,
+          "reason": "Korrektur + Fahne, native and supplementary English-edition evidence. The bare lowercase archive key is an additional projection of the same head, kept.",
+          "route": "recorded_model_only_derivation_contrast",
+          "separate_destination": "stage643:model:reg:de:latin-pivot:correctura",
+          "source_lexical_rows": [
+            {
+              "line": 36022,
+              "row_sha256": "fd38b12f9c964bd9d4873424756484534b5e33454e39384e0c073b3f0275e223",
+              "source_sha256": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520"
+            },
+            {
+              "line": 440718,
+              "row_sha256": "03835eec760e63c2fc0bec3e7a73e14bc39a965f97a5f62e8e08683f4f19b4d0",
+              "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+            }
+          ]
+        },
+        "korrekturleser": {
+          "independent_witness": null,
+          "reason": "Korrektur + Leser, native and supplementary English-edition evidence. The bare lowercase archive key is an additional projection of the same head, kept.",
+          "route": "recorded_model_only_derivation_contrast",
+          "separate_destination": "stage643:model:reg:de:latin-pivot:correctura",
+          "source_lexical_rows": [
+            {
+              "line": 289384,
+              "row_sha256": "abc34d0aebf53f6aea2b9f7453ac1503d586923cd7d43cf6f5ccfd7085f36ea7",
+              "source_sha256": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520"
+            },
+            {
+              "line": 453596,
+              "row_sha256": "d1ef24ed3fce0f5c58034d91e6b2d35a06a0bce3a49d472c7c79ff21be89255e",
+              "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+            }
+          ]
+        },
+        "korrekturleser\tnoun": {
+          "independent_witness": null,
+          "reason": "Korrektur + Leser, native and supplementary English-edition evidence. The bare lowercase archive key is an additional projection of the same head, kept.",
+          "route": "recorded_model_only_derivation_contrast",
+          "separate_destination": "stage643:model:reg:de:latin-pivot:correctura",
+          "source_lexical_rows": [
+            {
+              "line": 289384,
+              "row_sha256": "abc34d0aebf53f6aea2b9f7453ac1503d586923cd7d43cf6f5ccfd7085f36ea7",
+              "source_sha256": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520"
+            },
+            {
+              "line": 453596,
+              "row_sha256": "d1ef24ed3fce0f5c58034d91e6b2d35a06a0bce3a49d472c7c79ff21be89255e",
+              "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+            }
+          ]
+        },
+        "korrigieren": {
+          "independent_witness": null,
+          "reason": "Both editions identify original verb from Latin corrigere; the cap-bearing bare key also spans the predictable nominalization Korrigieren < korrigieren, not adjective korrektiv.",
+          "route": "recorded_model_only_derivation_contrast",
+          "separate_destination": "stage643:model:reg:de:prefix:intensive:con",
+          "source_lexical_rows": [
+            {
+              "line": 20414,
+              "row_sha256": "07f80820570718efa6f3cafeec8e2bc03d8bac604595f32a06e776621557f87f",
+              "source_sha256": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520"
+            },
+            {
+              "line": 326170,
+              "row_sha256": "040c35d1327846251be03e7ce105b8f168ae463b232f1285068e04fbafc8e4e4",
+              "source_sha256": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520"
+            },
+            {
+              "line": 8545,
+              "row_sha256": "47064124d87cec872a8aea9a441f3763fba246571ad0ebceb0b8526e03aea030",
+              "source_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+            }
+          ]
+        },
+        "marktkorrektur": {
+          "independent_witness": null,
+          "reason": "Markt + Korrektur with exact compound evidence (EN edition). The bare lowercase archive key is an additional projection of the same head, kept.",
+          "route": "recorded_model_only_derivation_contrast",
+          "separate_destination": "stage643:model:reg:de:latin-pivot:correctura",
+          "source_lexical_rows": [
+            {
+              "line": 363968,
+              "row_sha256": "5d66ddbfc539e2dfdba5795b451c9453b0a680fdce53a175deb052e0e61d54bc",
+              "source_sha256": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520"
+            }
+          ]
+        },
+        "marktkorrektur\tnoun": {
+          "independent_witness": null,
+          "reason": "Markt + Korrektur with exact compound evidence (EN edition). The bare lowercase archive key is an additional projection of the same head, kept.",
+          "route": "recorded_model_only_derivation_contrast",
+          "separate_destination": "stage643:model:reg:de:latin-pivot:correctura",
+          "source_lexical_rows": [
+            {
+              "line": 363968,
+              "row_sha256": "5d66ddbfc539e2dfdba5795b451c9453b0a680fdce53a175deb052e0e61d54bc",
+              "source_sha256": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "source_witnesses": [
+    {
+      "heads": [
+        {
+          "etymology_text": "16th century, borrowed from Latin correctura (literally “that which shall correct”). At first used in the context of printing for lists of errata.",
+          "etymology_texts": null,
+          "line": 15729,
+          "pos": "noun",
+          "senses": [
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "correction"
+              ]
+            }
+          ],
+          "sha256": "79b63c1cdfe1edbb38e10213f98abd691bbd553879f8c7de0540a57d8b8807c9",
+          "word": "Korrektur"
+        },
+        {
+          "etymology_text": "From Middle High German corrigieren, from Latin corrigere.",
+          "etymology_texts": null,
+          "line": 20414,
+          "pos": "verb",
+          "senses": [
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "to correct"
+              ]
+            },
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "to examine a written test or assignment and add corrective notes to it; (by extension also) to mark, grade such a test (for which strictly benoten)"
+              ]
+            }
+          ],
+          "sha256": "07f80820570718efa6f3cafeec8e2bc03d8bac604595f32a06e776621557f87f",
+          "word": "korrigieren"
+        },
+        {
+          "etymology_text": "From Korrektur + Fahne.",
+          "etymology_texts": null,
+          "line": 36022,
+          "pos": "noun",
+          "senses": [
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "proof, galley proof"
+              ]
+            }
+          ],
+          "sha256": "fd38b12f9c964bd9d4873424756484534b5e33454e39384e0c073b3f0275e223",
+          "word": "Korrekturfahne"
+        },
+        {
+          "etymology_text": "korrekt + -heit",
+          "etymology_texts": null,
+          "line": 57380,
+          "pos": "noun",
+          "senses": [
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "correctness"
+              ]
+            }
+          ],
+          "sha256": "335b70ce443fedd531601949fcc91f6bc0935875cf4307ae4cf9c4ae10d07e6d",
+          "word": "Korrektheit"
+        },
+        {
+          "etymology_text": "Reflexion + Grad",
+          "etymology_texts": null,
+          "line": 110375,
+          "pos": "noun",
+          "senses": [
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "reflectance"
+              ]
+            }
+          ],
+          "sha256": "b8510701d250947a78ebe2516b44670cc60bf374e99fc35c045e844b216ae29f",
+          "word": "Reflexionsgrad"
+        },
+        {
+          "etymology_text": "Reflexion + Vermögen",
+          "etymology_texts": null,
+          "line": 121319,
+          "pos": "noun",
+          "senses": [
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "reflectivity"
+              ]
+            }
+          ],
+          "sha256": "3a26b4ae3ecd74ca9d475d020c077b23a05012e66c4ed92606da320442867739",
+          "word": "Reflexionsvermögen"
+        },
+        {
+          "etymology_text": "From beißen + Reflex.",
+          "etymology_texts": null,
+          "line": 205027,
+          "pos": "noun",
+          "senses": [
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "bite reflex (instinctive, rhythmic up and down movements of the lower jaw in human infants, triggered by stimulation of the jaw by food intake in small children)"
+              ]
+            },
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "bite reflex (which leads fish to swallow a bait)"
+              ]
+            },
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "bite reflex (instantaneous and possibly unjustified rejection of opinions or persons due to prejudices or partisan viewpoints)"
+              ]
+            }
+          ],
+          "sha256": "71ab4dc8a6254d129d8ef3a25f2cabda9a2ea3cc6676d83111d4f667b638993c",
+          "word": "Beißreflex"
+        },
+        {
+          "etymology_text": "Korrektur + Leser",
+          "etymology_texts": null,
+          "line": 289384,
+          "pos": "noun",
+          "senses": [
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "proofreader"
+              ]
+            }
+          ],
+          "sha256": "abc34d0aebf53f6aea2b9f7453ac1503d586923cd7d43cf6f5ccfd7085f36ea7",
+          "word": "Korrekturleser"
+        },
+        {
+          "etymology_text": null,
+          "etymology_texts": null,
+          "line": 298676,
+          "pos": "noun",
+          "senses": [
+            {
+              "alt_of": [
+                {
+                  "word": "Beißreflex"
+                }
+              ],
+              "form_of": null,
+              "glosses": [
+                "Switzerland and Liechtenstein standard spelling of Beißreflex"
+              ]
+            }
+          ],
+          "sha256": "8e3b29beb87eccdce0ad10ef4c9618f0c71d016280c6bc252aa53c4fa9c878b1",
+          "word": "Beissreflex"
+        },
+        {
+          "etymology_text": null,
+          "etymology_texts": null,
+          "line": 326170,
+          "pos": "noun",
+          "senses": [
+            {
+              "alt_of": null,
+              "form_of": [
+                {
+                  "word": "korrigieren"
+                }
+              ],
+              "glosses": [
+                "gerund of korrigieren"
+              ]
+            }
+          ],
+          "sha256": "040c35d1327846251be03e7ce105b8f168ae463b232f1285068e04fbafc8e4e4",
+          "word": "Korrigieren"
+        },
+        {
+          "etymology_text": "Markt (“market”) + Korrektur (“correction”)",
+          "etymology_texts": null,
+          "line": 363968,
+          "pos": "noun",
+          "senses": [
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "market correction (a rapid decline in the price of a stock, bond, commodity, or index, typically defined as a decrease of 10% or more from its most recent peak)"
+              ]
+            }
+          ],
+          "sha256": "5d66ddbfc539e2dfdba5795b451c9453b0a680fdce53a175deb052e0e61d54bc",
+          "word": "Marktkorrektur"
+        }
+      ],
+      "line_count": 371793,
+      "sha256": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520"
+    },
+    {
+      "heads": [
+        {
+          "etymology_text": null,
+          "etymology_texts": [
+            "lateinisch corrigere ^(→ la) für „berichtigen“ oder „verbessern“; im 14. Jahrhundert entlehnt"
+          ],
+          "line": 8545,
+          "pos": "verb",
+          "senses": [
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "einen Fehler in (von) etwas (jemandem) berichtigen, eine Korrektur durchführen"
+              ]
+            }
+          ],
+          "sha256": "47064124d87cec872a8aea9a441f3763fba246571ad0ebceb0b8526e03aea030",
+          "word": "korrigieren"
+        },
+        {
+          "etymology_text": null,
+          "etymology_texts": [
+            "von mittellateinisch correctura ^(→ la) = „Berichtigung“ im 16. Jahrhundert entlehnt; weitere Herkunft siehe korrigieren"
+          ],
+          "line": 69100,
+          "pos": "noun",
+          "senses": [
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "orthografische und grammatikalische Berichtigung eines Textes"
+              ]
+            },
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "Gesamtheit der Berichtigungen oder Verbesserungen bei Texten oder Druckwerken"
+              ]
+            },
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "Bewertung einer schriftlichen Prüfung, zum Beispiel durch einen Lehrer"
+              ]
+            },
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "das Retuschieren von Bildern"
+              ]
+            },
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "Veränderungen am Körper des Menschen"
+              ]
+            }
+          ],
+          "sha256": "011de9954f7ac670f53460b45ec56eb63e344feb164b7f03517ba1cde2df38e6",
+          "word": "Korrektur"
+        },
+        {
+          "etymology_text": null,
+          "etymology_texts": null,
+          "line": 408413,
+          "pos": "noun",
+          "senses": [
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "instinktive, rhythmische Auf- und Abbewegungen des Unterkiefers bei menschlichen Säuglingen, die durch Stimulation der Kiefer ausgelöst werden und zu den Reflexen der Nahrungsaufnahme bei Kleinkindern gehören"
+              ]
+            },
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "Bezeichnung für das Verhalten von Fischen, das dazu führt einen Köder zu schlucken"
+              ]
+            },
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "augenblickliche, unreflektierte und unter Umständen ungerechtfertigte Ablehnung von Meinungen oder Personen (aufgrund von Vorurteilen oder parteiischen Standpunkten)"
+              ]
+            }
+          ],
+          "sha256": "f2a67b22b82e5f0230f377dc9e05d54eb27e08fa917b8f1ccb2d240f3f51b764",
+          "word": "Beißreflex"
+        },
+        {
+          "etymology_text": null,
+          "etymology_texts": [
+            "Determinativkompositum aus den Substantiven Korrektur und Fahne"
+          ],
+          "line": 440718,
+          "pos": "noun",
+          "senses": [
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "vorläufiger Ausdruck eines Druckwerkes zum Zwecke der Korrektur"
+              ]
+            }
+          ],
+          "sha256": "03835eec760e63c2fc0bec3e7a73e14bc39a965f97a5f62e8e08683f4f19b4d0",
+          "word": "Korrekturfahne"
+        },
+        {
+          "etymology_text": null,
+          "etymology_texts": [
+            "Determinativkompositum aus den Substantiven Korrektur und Leser"
+          ],
+          "line": 453596,
+          "pos": "noun",
+          "senses": [
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "Person, welche Texte auf Rechtschreib- und Grammatikfehler überprüft"
+              ]
+            }
+          ],
+          "sha256": "d1ef24ed3fce0f5c58034d91e6b2d35a06a0bce3a49d472c7c79ff21be89255e",
+          "word": "Korrekturleser"
+        },
+        {
+          "etymology_text": null,
+          "etymology_texts": [
+            "Das Wort ist seit der Zeit um 1800 belegt.",
+            "Ableitung des Substantivs vom Adjektiv korrekt mit dem Derivatem (Ableitungsmorphem) -heit"
+          ],
+          "line": 1046267,
+          "pos": "noun",
+          "senses": [
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "Eigenschaft/Zustand, gedanklich richtig (korrekt) zu sein"
+              ]
+            },
+            {
+              "alt_of": null,
+              "form_of": null,
+              "glosses": [
+                "richtiges Verhalten"
+              ]
+            }
+          ],
+          "sha256": "ad6c2769575774447e30a5b079197ac68137fc393234c32fd4e2b198de34903b",
+          "word": "Korrektheit"
+        }
+      ],
+      "line_count": 1344153,
+      "sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe"
+    }
+  ]
+}
