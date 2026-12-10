@@ -1,0 +1,70 @@
+name: V181 D233 canonical English BNC IPM correction
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d233-bnc-canonical-envelopes.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d233-bnc-canonical-envelopes/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch and verify immutable D232 and original source inputs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16380230449/zip" -o parent.zip &
+          A=$!
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16067239172/zip" -o english.zip &
+          B=$!
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/ssharoff/robust/0c167487798b804c9128f4bf35558ea8fc1772df/bnc-doc.num.xz' -o bnc-doc.num.xz &
+          C=$!
+          wait "$A"; wait "$B"; wait "$C"
+          cat <<'EOF' | sha256sum -c
+          59fea549e1da61ac9dedbca0d0fb3956d7e72585cf6272895a5ff6ce3599f7ec  parent.zip
+          d1164c529db892e3f6640dc2caae47e8f8ad9a266f077dfd36227d1bfa80dc07  english.zip
+          c1d7352198fdd0fb319b18218ba2796ed57605d2b6142d98a0301d74e6af3040  bnc-doc.num.xz
+          EOF
+          unzip -oq parent.zip
+          sha256sum -c SHA256SUMS
+          zstd -dq D232.sqlite.zst
+          python - <<'PY'
+          from zipfile import ZipFile
+          from shutil import copyfileobj
+          with ZipFile('english.zip') as z:
+              members=[f'original.gz.part-0{i}' for i in range(3)]
+              assert sum(z.getinfo(m).file_size for m in members)==534186395
+              with open('en.gz','wb') as d:
+                  for m in members:
+                      with z.open(m) as s: copyfileobj(s,d)
+          PY
+      - name: Scan unresolved canonical source rows, apply verified upper bounds, and audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d233-bnc-canonical-envelopes"
+          APP="$GITHUB_WORKSPACE/associativvordes/frequency lists/en/bnc-clean2.lemmatized_spacy_ipm6.json"
+          cd "$RUNNER_TEMP"
+          python -m py_compile "$P/scan.py" "$P/apply.py"
+          python "$P/scan.py" --self-test
+          python "$P/apply.py" D232.sqlite parent.json bnc-doc.num.xz en.gz "$APP" D233.sqlite proof.json receipt.json
+          mkdir artifact
+          zstd -q -3 -T0 D233.sqlite -o artifact/D233.sqlite.zst
+          cp receipt.json artifact/parent.json
+          gzip -n -c proof.json > artifact/proof.json.gz
+          (cd artifact; sha256sum D233.sqlite.zst parent.json proof.json.gz > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d233-canonical-bnc-checkpoint
+          path: ${{ runner.temp }}/artifact/
