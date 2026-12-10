@@ -1,0 +1,2861 @@
+{
+  "recorded_only": true,
+  "records": [
+    {
+      "F": [
+        14.738864510759965,
+        14.738864510759965
+      ],
+      "archive_locks": [
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:anim:en:latin-pivot:animosus"
+          ],
+          "51ea7845c2a48beb13523c53e29666c572b7c24bde572e7b6887237856533a2a"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:anim:en:latin-pivot:animosus"
+          ],
+          "a5a299fed5e6988c4388175f6d01fdd2ce83094e17e06d60a1881efa33da910d"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:anim:en:latin-pivot:animosus"
+          ],
+          "51ea7845c2a48beb13523c53e29666c572b7c24bde572e7b6887237856533a2a"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:anim:en:latin-pivot:animosus"
+          ],
+          "a5a299fed5e6988c4388175f6d01fdd2ce83094e17e06d60a1881efa33da910d"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:anim:en:latin-pivot:animosus"
+          ],
+          "870511de5bab87f99a79db6a507ded3e19f3c0aad6b9b14ac8fa91b86283ad1b"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:anim:en:latin-pivot:animosus"
+          ],
+          "775ec135c9885ee4118d9a75f5f3ba0f46c607845bec46356499542198f04e61"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:anim",
+            "animose\tadj"
+          ],
+          "29d8d0ee46920bcbc0c67809750d34f54ceb42093875b535f17e36306eca18a6"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "animose\tadj",
+          66.66666666666667,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "animose\tadj",
+          66.66666666666667,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "c50fb6f695a5b6200461aab23e32be3bc341169ed9d753a046ae32130b6364c6",
+      "live_rank_sha256": "5081b34869e3024dcd6ad34b805288af5cca0bef278017e1b2fc2b2bd9320bf5",
+      "maximum_possible_F": 9.506375138698347,
+      "model": "stage643:model:anim:en:latin-pivot:animosus",
+      "new_edges": [
+        [
+          "external",
+          "animose\tadj",
+          66.66666666666667,
+          9.506375138698347
+        ]
+      ],
+      "proof": {
+        "F": [
+          14.738864510759965,
+          14.738864510759965
+        ],
+        "F_lower": 14.738864510759965,
+        "aliases": [
+          "animose",
+          "animous",
+          "animos"
+        ],
+        "all_single_splits": {
+          "animos": [
+            3,
+            4136
+          ],
+          "animose": [
+            0,
+            1289
+          ],
+          "animous": [
+            1,
+            1459
+          ]
+        },
+        "already_bounded_external": {},
+        "already_bounded_internal": {},
+        "approved_bnc_joined": [],
+        "archived": {
+          "stage643_archive_POS_disposition": "51ea7845c2a48beb13523c53e29666c572b7c24bde572e7b6887237856533a2a",
+          "stage643_archive_head_disposition": "a5a299fed5e6988c4388175f6d01fdd2ce83094e17e06d60a1881efa33da910d",
+          "stage643_extended_POS_disposition": "51ea7845c2a48beb13523c53e29666c572b7c24bde572e7b6887237856533a2a",
+          "stage643_locator_POS_disposition": "a5a299fed5e6988c4388175f6d01fdd2ce83094e17e06d60a1881efa33da910d",
+          "stage643_original_cap_model_disposition": "870511de5bab87f99a79db6a507ded3e19f3c0aad6b9b14ac8fa91b86283ad1b",
+          "stage643_shared_head_disposition": "775ec135c9885ee4118d9a75f5f3ba0f46c607845bec46356499542198f04e61"
+        },
+        "attestation": "https://www.gutenberg.org/cache/epub/673/pg673-images.html",
+        "authentic_hyphen_path": "animous",
+        "census_sha256": "29d8d0ee46920bcbc0c67809750d34f54ceb42093875b535f17e36306eca18a6",
+        "coverage_complete": false,
+        "external_ceiling_F": 9.506375138698347,
+        "global_certified": false,
+        "gloss": [
+          "Resolute and full of vigor; vehement."
+        ],
+        "held_scope_hashes": [],
+        "literal_original_IPM_not_asserted": true,
+        "live_q_sha256": "c50fb6f695a5b6200461aab23e32be3bc341169ed9d753a046ae32130b6364c6",
+        "live_rank_sha256": "5081b34869e3024dcd6ad34b805288af5cca0bef278017e1b2fc2b2bd9320bf5",
+        "live_recorded_competitors": [
+          [
+            "external",
+            "animose\tadj",
+            66.66666666666667,
+            66.66666666666667
+          ]
+        ],
+        "maximum_possible_F": 9.506375138698347,
+        "model": "stage643:model:anim:en:latin-pivot:animosus",
+        "no_admission_change": true,
+        "no_lexical_zero_assignment": true,
+        "older_recorded_roster": [
+          [
+            "external",
+            "animose\tadj",
+            66.66666666666667,
+            66.66666666666667
+          ]
+        ],
+        "physical_upper_token_counts": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": 4,
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 6898
+        },
+        "prior_source_IPM": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "proposed_rank_only_source_envelopes": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            0.041756
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            3.887643
+          ]
+        },
+        "rank_table": "stage643_model_rank",
+        "recorded_only": true,
+        "source": [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          183417,
+          0,
+          "52e8204b4162b34658194b4461ff09a9d16a6de9f747bafd467fb0f65b7d32b6",
+          "en-animose-en-adj-4h51pnon"
+        ],
+        "v158_census_sha256": "7958bba2213f5b7c906781d3b5e0151846d80ee33f1e5f429ffcdea0661d5247",
+        "winner": "et11:lexeme:1782"
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:1782"
+    },
+    {
+      "F": [
+        25.04952034088984,
+        25.04952034088984
+      ],
+      "archive_locks": [
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:anim:en:latin-pivot:unanimus"
+          ],
+          "0b8ca84dac3b048a2fa020ec357cb501d4396d699cb3d193a398f06a92fd8452"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:anim:en:latin-pivot:unanimus"
+          ],
+          "f10ce710b09833c203db65a36eab5ac9a0f53920b5ecfb7a35790d71fe2a9f03"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:anim:en:latin-pivot:unanimus"
+          ],
+          "0b8ca84dac3b048a2fa020ec357cb501d4396d699cb3d193a398f06a92fd8452"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:anim:en:latin-pivot:unanimus"
+          ],
+          "f10ce710b09833c203db65a36eab5ac9a0f53920b5ecfb7a35790d71fe2a9f03"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:anim:en:latin-pivot:unanimus"
+          ],
+          "79bb9e205169db56665c6862f3294220e82372026c9f743a63f732f974966f36"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:anim:en:latin-pivot:unanimus"
+          ],
+          "30a7f907bde1ba04d80a7289570805d53264086ff896245c157ab7784af3350a"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "f3e35a4072f9706d9e0aee053d382769fa764a02158a00a0dcd8621af2263e2e"
+          ],
+          "3a5ff07cd441e81bfbcad5207ed5ed87fdbfa50eaa992d731db26c77a81e4c59"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "bc8c7eda460db3566b32c6a9a1d845ca47cba088b32d0c5d525fa16c20ffc694"
+          ],
+          "b0a57c0851c47bd94db7f552ef9fb8357349dd17463c3e6c13929addd38fb77e"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "unanimosity\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "unanimousness\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "unanimosity\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "unanimously\tadv",
+          23.92734494987156,
+          23.92734494987156
+        ],
+        [
+          "external",
+          "unanimousness\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "805a8aadb58bd07e429c7a813128de8819167c625703cee5d6b1978dc8e0df6f",
+      "live_rank_sha256": "f6d15025b2cd9271a9b383156e1090d58e44243e64e1b51ae647f36aaa97cf75",
+      "maximum_possible_F": 23.92734494987156,
+      "model": "stage643:model:anim:en:latin-pivot:unanimus",
+      "new_edges": [
+        [
+          "external",
+          "unanimosity\tnoun",
+          100,
+          14.481862
+        ],
+        [
+          "external",
+          "unanimously\tadv",
+          23.92734494987156,
+          23.92734494987156
+        ],
+        [
+          "external",
+          "unanimousness\tnoun",
+          100,
+          12.535681
+        ]
+      ],
+      "proof": {
+        "archived_frozen_roster": {
+          "unanimosity\tnoun": {
+            "SHA": "6284f0e2e9bb322b154187dfbc61b94994c57f3d67441f0a2feb1cc29893df46",
+            "article_id": 1247234,
+            "census": "f3e35a4072f9706d9e0aee053d382769fa764a02158a00a0dcd8621af2263e2e",
+            "census_SHA": "3a5ff07cd441e81bfbcad5207ed5ed87fdbfa50eaa992d731db26c77a81e4c59",
+            "direct_formation": "From unanimo(u)s + -ity.",
+            "forms": [
+              {
+                "form": "unanimousity",
+                "tags": [
+                  "alternative"
+                ]
+              }
+            ],
+            "prior_status": "documented_formation_admission_separate",
+            "sense": [
+              "en-unanimosity-en-noun-ii-T1gp5",
+              [
+                "Synonym of unanimity."
+              ]
+            ]
+          },
+          "unanimousness\tnoun": {
+            "SHA": "921adf8d8604b8718e6ce30f117decd48fc3d661ae8b2d93a895db002741d614",
+            "article_id": 364793,
+            "census": "bc8c7eda460db3566b32c6a9a1d845ca47cba088b32d0c5d525fa16c20ffc694",
+            "census_SHA": "b0a57c0851c47bd94db7f552ef9fb8357349dd17463c3e6c13929addd38fb77e",
+            "direct_formation": "From unanimous + -ness.",
+            "forms": null,
+            "prior_status": "documented_formation_admission_separate",
+            "sense": [
+              "en-unanimousness-en-noun-YOBceY9q",
+              [
+                "The state or condition of being unanimous."
+              ]
+            ]
+          }
+        },
+        "candidate_bounds": {
+          "unanimosity\tnoun": {
+            "BNC_IPM_upper": "0.657647",
+            "BNC_approved_padding": "0",
+            "BNC_grouped_split_positive": 63,
+            "F_upper": "14.481862",
+            "UK_IPM_upper": "6.200052",
+            "UK_native_counts": 5503,
+            "UK_optional_split_support": [
+              "unanimo",
+              [
+                "unanimosity",
+                "unanimous",
+                "unanimousity"
+              ]
+            ],
+            "UK_padded_counts": 5498,
+            "archived_subtitle_bounds": {
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ]
+            },
+            "native_joined_BNC_counts": 0,
+            "notes": "Original conservative orthographic family envelope, no source point or new absence-based zero.",
+            "strict": true
+          },
+          "unanimousness\tnoun": {
+            "BNC_IPM_upper": "0.187900",
+            "BNC_approved_padding": "0",
+            "BNC_grouped_split_positive": 18,
+            "F_upper": "12.535681",
+            "UK_IPM_upper": "6.200052",
+            "UK_native_counts": 5503,
+            "UK_optional_split_support": [
+              "unanimo",
+              [
+                "unanimous"
+              ]
+            ],
+            "UK_padded_counts": 5498,
+            "archived_subtitle_bounds": {
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ]
+            },
+            "native_joined_BNC_counts": 0,
+            "notes": "Original conservative orthographic family envelope, no source point or new absence-based zero.",
+            "strict": true
+          }
+        },
+        "protected_scopes_unchanged": true
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:1783"
+    },
+    {
+      "F": [
+        14.027535112840075,
+        14.027535112840075
+      ],
+      "archive_locks": [
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:exist:en:prefix:together:co"
+          ],
+          "cd5b67227f69ec17cb426062df101704047589d4fa06e1322be3538fdd32eafd"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:exist:en:prefix:together:co"
+          ],
+          "cd5b67227f69ec17cb426062df101704047589d4fa06e1322be3538fdd32eafd"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:exist:en:prefix:together:co"
+          ],
+          "cd5b67227f69ec17cb426062df101704047589d4fa06e1322be3538fdd32eafd"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:exist:en:prefix:together:co"
+          ],
+          "cd5b67227f69ec17cb426062df101704047589d4fa06e1322be3538fdd32eafd"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:exist:en:prefix:together:co"
+          ],
+          "2e5a5b50b279de1ec90d0b206c5b7b29485e10f14cf1b27ec76d7c807748a2f5"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:exist:en:prefix:together:co"
+          ],
+          "3cdd754cfd98d92f31b8b90260c6bd9053fe4e5f4883865123a4b6d10dbc53b3"
+        ],
+        [
+          "stage643_v11_exact_scope_rank_pruning",
+          "rank_table=? AND model=? AND scope=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:exist:en:prefix:together:co",
+            "et11:membership:3975"
+          ],
+          "6dc95ce90741f086e59619b451a003098fcde430882071c0dca19c9e06cb4c1a"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:exist",
+            "coexister\tnoun"
+          ],
+          "dce7f38decd84ee14ee193c1052fa3b75d7037d6071103f633dc8fc8d2b3be63"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "coexister\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "coexister\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "39822ebf41ab70851f941afb73ddd7f49bd59a40e7156983eb18a651d93420b7",
+      "live_rank_sha256": "0df7666a32f579f29a8a5813e1897563633f536b69beb9490752ee9a5d57b058",
+      "maximum_possible_F": 13.503724343291843,
+      "model": "stage643:model:exist:en:prefix:together:co",
+      "new_edges": [
+        [
+          "external",
+          "coexister\tnoun",
+          100,
+          13.503724343291843
+        ]
+      ],
+      "proof": {
+        "F": [
+          14.027535112840075,
+          14.027535112840075
+        ],
+        "F_lower": 14.027535112840075,
+        "aliases": [
+          "coexister",
+          "coexisters"
+        ],
+        "all_single_splits": {
+          "coexister": [
+            28,
+            7621
+          ],
+          "coexisters": [
+            0,
+            4465
+          ]
+        },
+        "already_bounded_external": {},
+        "already_bounded_internal": {
+          "et11:membership:3975": 7.931235946441422
+        },
+        "approved_bnc_joined": [],
+        "archived": {
+          "stage643_archive_POS_disposition": "cd5b67227f69ec17cb426062df101704047589d4fa06e1322be3538fdd32eafd",
+          "stage643_archive_head_disposition": "cd5b67227f69ec17cb426062df101704047589d4fa06e1322be3538fdd32eafd",
+          "stage643_extended_POS_disposition": "cd5b67227f69ec17cb426062df101704047589d4fa06e1322be3538fdd32eafd",
+          "stage643_locator_POS_disposition": "cd5b67227f69ec17cb426062df101704047589d4fa06e1322be3538fdd32eafd",
+          "stage643_original_cap_model_disposition": "2e5a5b50b279de1ec90d0b206c5b7b29485e10f14cf1b27ec76d7c807748a2f5",
+          "stage643_shared_head_disposition": "3cdd754cfd98d92f31b8b90260c6bd9053fe4e5f4883865123a4b6d10dbc53b3",
+          "stage643_v11_exact_scope_rank_pruning": "6dc95ce90741f086e59619b451a003098fcde430882071c0dca19c9e06cb4c1a"
+        },
+        "attestation": "https://pubmed.ncbi.nlm.nih.gov/39088382/",
+        "authentic_hyphen_path": "co-exister; co-existers",
+        "census_sha256": "dce7f38decd84ee14ee193c1052fa3b75d7037d6071103f633dc8fc8d2b3be63",
+        "coverage_complete": false,
+        "external_ceiling_F": 13.503724343291843,
+        "global_certified": false,
+        "gloss": [
+          "One who coexists."
+        ],
+        "held_scope_hashes": [],
+        "literal_original_IPM_not_asserted": true,
+        "live_q_sha256": "39822ebf41ab70851f941afb73ddd7f49bd59a40e7156983eb18a651d93420b7",
+        "live_rank_sha256": "0df7666a32f579f29a8a5813e1897563633f536b69beb9490752ee9a5d57b058",
+        "live_recorded_competitors": [
+          [
+            "external",
+            "coexister\tnoun",
+            100,
+            66.66666666666667
+          ]
+        ],
+        "maximum_possible_F": 13.503724343291843,
+        "model": "stage643:model:exist:en:prefix:together:co",
+        "no_admission_change": true,
+        "no_lexical_zero_assignment": true,
+        "older_recorded_roster": [
+          [
+            "external",
+            "coexister\tnoun",
+            100,
+            66.66666666666667
+          ],
+          [
+            "internal",
+            "et11:membership:3975",
+            7.931235946441422,
+            7.931235946441422
+          ]
+        ],
+        "physical_upper_token_counts": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": 28,
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 12086
+        },
+        "prior_source_IPM": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "proposed_rank_only_source_envelopes": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            0.292288
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            6.811547
+          ]
+        },
+        "rank_table": "stage643_model_rank",
+        "recorded_only": true,
+        "source": [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          378495,
+          0,
+          "4492a61b73f54d3b6033d194ab4e10f7c3dd877b521bf6a5e041a0cf929ea60a",
+          "en-coexister-en-noun-g2f8pmqR"
+        ],
+        "v158_census_sha256": "5693dfc6e91b94fe8f46684cb939f7085931f22052aedd4bd53cfdf90a7d35bc",
+        "winner": "et11:lexeme:3976"
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:3976"
+    },
+    {
+      "F": [
+        9.566762142607725,
+        9.566762142607725
+      ],
+      "archive_locks": [
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fac:en:latin-pivot:orificium"
+          ],
+          "8a69c12755954ede79032b4c677844f1f9164588257eeac9d3a8c9d4ea3034d4"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fac:en:latin-pivot:orificium"
+          ],
+          "8a69c12755954ede79032b4c677844f1f9164588257eeac9d3a8c9d4ea3034d4"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fac:en:latin-pivot:orificium"
+          ],
+          "8a69c12755954ede79032b4c677844f1f9164588257eeac9d3a8c9d4ea3034d4"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fac:en:latin-pivot:orificium"
+          ],
+          "8a69c12755954ede79032b4c677844f1f9164588257eeac9d3a8c9d4ea3034d4"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fac:en:latin-pivot:orificium"
+          ],
+          "1ab9ccb3e9d57fcffc0ebc89aacc0065fe5c0a1c0944ac3193158e7c5c5a2c40"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fac:en:latin-pivot:orificium"
+          ],
+          "2bc7ea30ea1997ae6fc93014d3784d3d8e10f5f905cb931d2f72bcab73c3d474"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:fac",
+            "orificial\tadj"
+          ],
+          "3ac444a41cdf014153918cef2aa1e53a3b58c0faaeb5d724b35940f8942cb329"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "orificial\tadj",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "orificial\tadj",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "073f5cb2fd8c6622e5db6a92c46531326877559051fc70956addb693521748d5",
+      "live_rank_sha256": "976d4d029bdab155a39405fce65e9f5f55b9eef9a01cd53515332f661dfeabf6",
+      "maximum_possible_F": 7.663461760913233,
+      "model": "stage643:model:fac:en:latin-pivot:orificium",
+      "new_edges": [
+        [
+          "external",
+          "orificial\tadj",
+          100,
+          7.663461760913233
+        ]
+      ],
+      "proof": {
+        "F": [
+          9.566762142607725,
+          9.566762142607725
+        ],
+        "F_lower": 9.566762142607725,
+        "aliases": [
+          "orificial"
+        ],
+        "all_single_splits": {
+          "orificial": [
+            0,
+            14
+          ]
+        },
+        "already_bounded_external": {},
+        "already_bounded_internal": {},
+        "approved_bnc_joined": [],
+        "archived": {
+          "stage643_archive_POS_disposition": "8a69c12755954ede79032b4c677844f1f9164588257eeac9d3a8c9d4ea3034d4",
+          "stage643_archive_head_disposition": "8a69c12755954ede79032b4c677844f1f9164588257eeac9d3a8c9d4ea3034d4",
+          "stage643_extended_POS_disposition": "8a69c12755954ede79032b4c677844f1f9164588257eeac9d3a8c9d4ea3034d4",
+          "stage643_locator_POS_disposition": "8a69c12755954ede79032b4c677844f1f9164588257eeac9d3a8c9d4ea3034d4",
+          "stage643_original_cap_model_disposition": "1ab9ccb3e9d57fcffc0ebc89aacc0065fe5c0a1c0944ac3193158e7c5c5a2c40",
+          "stage643_shared_head_disposition": "2bc7ea30ea1997ae6fc93014d3784d3d8e10f5f905cb931d2f72bcab73c3d474"
+        },
+        "attestation": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9155807/",
+        "authentic_hyphen_path": "ori-ficial; orifi-cial",
+        "census_sha256": "3ac444a41cdf014153918cef2aa1e53a3b58c0faaeb5d724b35940f8942cb329",
+        "coverage_complete": false,
+        "external_ceiling_F": 7.663461760913233,
+        "global_certified": false,
+        "gloss": [
+          "Of or relating to the orifices of the body."
+        ],
+        "held_scope_hashes": [],
+        "literal_original_IPM_not_asserted": true,
+        "live_q_sha256": "073f5cb2fd8c6622e5db6a92c46531326877559051fc70956addb693521748d5",
+        "live_rank_sha256": "976d4d029bdab155a39405fce65e9f5f55b9eef9a01cd53515332f661dfeabf6",
+        "live_recorded_competitors": [
+          [
+            "external",
+            "orificial\tadj",
+            100,
+            66.66666666666667
+          ]
+        ],
+        "maximum_possible_F": 7.663461760913233,
+        "model": "stage643:model:fac:en:latin-pivot:orificium",
+        "no_admission_change": true,
+        "no_lexical_zero_assignment": true,
+        "older_recorded_roster": [
+          [
+            "external",
+            "orificial\tadj",
+            100,
+            66.66666666666667
+          ]
+        ],
+        "physical_upper_token_counts": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": 257,
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 15
+        },
+        "prior_source_IPM": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "proposed_rank_only_source_envelopes": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            2.682781
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            0.008454
+          ]
+        },
+        "rank_table": "stage643_model_rank",
+        "recorded_only": true,
+        "source": [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          528867,
+          0,
+          "8ac05e629fb69f920f651037e23ba74d85ee1086b457c36650f1f549e2eead00",
+          "en-orificial-en-adj-88-rco3j"
+        ],
+        "v158_census_sha256": "0aeaee279eda5389d644468c055667460d65d3d62584397a74b5dedd32e33f63",
+        "winner": "et11:lexeme:1142"
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:1142"
+    },
+    {
+      "F": [
+        13.823063065016196,
+        13.823063065016196
+      ],
+      "archive_locks": [
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:strig:en:latin-pivot:strictura"
+          ],
+          "5158dca8962b0fcd791c4836ea893990eabaecb722412c04c88712266d27f8a1"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:strig:en:latin-pivot:strictura"
+          ],
+          "79697312f73be268d2fe45e75a235fc7b4906bc08361cb7337b6aead1c369bbe"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:strig:en:latin-pivot:strictura"
+          ],
+          "5158dca8962b0fcd791c4836ea893990eabaecb722412c04c88712266d27f8a1"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:strig:en:latin-pivot:strictura"
+          ],
+          "79697312f73be268d2fe45e75a235fc7b4906bc08361cb7337b6aead1c369bbe"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:strig:en:latin-pivot:strictura"
+          ],
+          "3d2c48e7ab5e30a4507eca7380283140cc8744448b5d4c16241be7a2be7d400e"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:strig:en:latin-pivot:strictura"
+          ],
+          "7570f0b0abde6d0a8b540046aed75a3e135837cc54e9dc9fd371dc402029ffca"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:strig",
+            "stricturing\tadj"
+          ],
+          "d5e5b67dd802e2326cc94f170fedd211e8364b689715226f324d01e5f9a180ea"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "stricturing\tadj",
+          66.6763453898193,
+          66.6763453898193
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "stricturing\tadj",
+          66.6763453898193,
+          66.6763453898193
+        ]
+      ],
+      "live_q_sha256": "2e81c6349418753cf2eb1e869248f26890ad7a772ac1b56cd0be80680faab63c",
+      "live_rank_sha256": "02ed3f706cb3e9f934b4599200fd18e046ca0cacbfb4a9972e9a2049150123af",
+      "maximum_possible_F": 7.243474541577075,
+      "model": "stage643:model:strig:en:latin-pivot:strictura",
+      "new_edges": [
+        [
+          "external",
+          "stricturing\tadj",
+          66.6763453898193,
+          7.243474541577075
+        ]
+      ],
+      "proof": {
+        "F": [
+          13.823063065016196,
+          13.823063065016196
+        ],
+        "F_lower": 13.823063065016196,
+        "aliases": [
+          "stricturing",
+          "strictureing"
+        ],
+        "all_single_splits": {
+          "strictureing": [
+            15,
+            2524
+          ],
+          "stricturing": [
+            6,
+            283
+          ]
+        },
+        "already_bounded_external": {},
+        "already_bounded_internal": {},
+        "approved_bnc_joined": [],
+        "archived": {
+          "stage643_archive_POS_disposition": "5158dca8962b0fcd791c4836ea893990eabaecb722412c04c88712266d27f8a1",
+          "stage643_archive_head_disposition": "79697312f73be268d2fe45e75a235fc7b4906bc08361cb7337b6aead1c369bbe",
+          "stage643_extended_POS_disposition": "5158dca8962b0fcd791c4836ea893990eabaecb722412c04c88712266d27f8a1",
+          "stage643_locator_POS_disposition": "79697312f73be268d2fe45e75a235fc7b4906bc08361cb7337b6aead1c369bbe",
+          "stage643_original_cap_model_disposition": "3d2c48e7ab5e30a4507eca7380283140cc8744448b5d4c16241be7a2be7d400e",
+          "stage643_shared_head_disposition": "7570f0b0abde6d0a8b540046aed75a3e135837cc54e9dc9fd371dc402029ffca"
+        },
+        "attestation": "https://fg.bmj.com/content/flgastro/6/3/178.full.pdf#page=2",
+        "authentic_hyphen_path": "strictureing",
+        "census_sha256": "d5e5b67dd802e2326cc94f170fedd211e8364b689715226f324d01e5f9a180ea",
+        "coverage_complete": false,
+        "external_ceiling_F": 7.243474541577075,
+        "global_certified": false,
+        "gloss": [
+          "Forming strictures."
+        ],
+        "held_scope_hashes": [
+          "64fd980d3d9d84a0a1543006bfd56d5f2a3ad1a30d84263ca3ac5c0efe912e06"
+        ],
+        "literal_original_IPM_not_asserted": true,
+        "live_q_sha256": "2e81c6349418753cf2eb1e869248f26890ad7a772ac1b56cd0be80680faab63c",
+        "live_rank_sha256": "02ed3f706cb3e9f934b4599200fd18e046ca0cacbfb4a9972e9a2049150123af",
+        "live_recorded_competitors": [
+          [
+            "external",
+            "stricturing\tadj",
+            66.6763453898193,
+            66.6763453898193
+          ]
+        ],
+        "maximum_possible_F": 7.243474541577075,
+        "model": "stage643:model:strig:en:latin-pivot:strictura",
+        "no_admission_change": true,
+        "no_lexical_zero_assignment": true,
+        "older_recorded_roster": [
+          [
+            "external",
+            "stricturing\tadj",
+            66.6763453898193,
+            66.6763453898193
+          ]
+        ],
+        "physical_upper_token_counts": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": 32,
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 2815
+        },
+        "prior_source_IPM": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.00187
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.001447
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "proposed_rank_only_source_envelopes": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            0.334043
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            1.586506
+          ]
+        },
+        "rank_table": "stage643_model_rank",
+        "recorded_only": true,
+        "source": [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          771295,
+          0,
+          "d93d8d0a28b450428702d4412ae3e3c7a0c48462e753b137e463fc0e22dd728f",
+          "en-stricturing-en-adj-Bt7JA9BH"
+        ],
+        "v158_census_sha256": "aa95e0e62e4b2812c03d35395787a64339fbba7c4c9bec7d78eb1524c940a320",
+        "winner": "et11:lexeme:11227"
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:11227"
+    },
+    {
+      "F": [
+        21.915817764373468,
+        21.915817764373468
+      ],
+      "archive_locks": [
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:vol:en:latin-pivot:benevolens"
+          ],
+          "a2ee3f0066b150fe1f46fd30a36e9f5f0a44268b12767e22a69250509ba2b754"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:vol:en:latin-pivot:benevolens"
+          ],
+          "a2ee3f0066b150fe1f46fd30a36e9f5f0a44268b12767e22a69250509ba2b754"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:vol:en:latin-pivot:benevolens"
+          ],
+          "a2ee3f0066b150fe1f46fd30a36e9f5f0a44268b12767e22a69250509ba2b754"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:vol:en:latin-pivot:benevolens"
+          ],
+          "a2ee3f0066b150fe1f46fd30a36e9f5f0a44268b12767e22a69250509ba2b754"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:vol:en:latin-pivot:benevolens"
+          ],
+          "a220221a1bf9acfd3a9ed09fa0fed7fdae1c2f23356468633d76a4330b0dc370"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:vol:en:latin-pivot:benevolens"
+          ],
+          "e45b906cd73d287468ef370025d538bdfa13eeb64982b8983a62341c44da794b"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "47c0426722e721bca03cf6fb094d5c34ab1ef8b4da9992d912d07bef4b80d475"
+          ],
+          "3265165085ce0a2bc6547a96f92fcb238b10c38180179cc7cf80d73910241b27"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "6d8e8aef739a8363d83f67c27b7b0c8a5c9987eda52ae8a2a20ec8aab94ebe8f"
+          ],
+          "46913cb1995449ad643e020873209f2a6db883b4a946bb318ce3f661c8de7f59"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "4d5f3369ff2769ab7b164fb731197a1eb1f9a7d61760cd6a323a00d43f835edb"
+          ],
+          "e64c4993144c92f34937b584d18dadd4e4c0d570009fa7593ccabd3b9b5a2b1f"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "benevolentness\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "omnibenevolent\tadj",
+          66.68601101131524,
+          66.68601101131524
+        ],
+        [
+          "external",
+          "unbenevolent\tadj",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "benevolently\tadv",
+          1.525792853530692,
+          1.525792853530692
+        ],
+        [
+          "external",
+          "benevolentness\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "omnibenevolent\tadj",
+          66.68601101131524,
+          66.68601101131524
+        ],
+        [
+          "external",
+          "unbenevolent\tadj",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "03970875ce9f302490c4e88ff0a682a879f01478183009ce06db1c367f08948d",
+      "live_rank_sha256": "e4d527978f136fd561bd4431c239e8fd5d480e1c21e9e36beb8499cd77df81ba",
+      "maximum_possible_F": 14.584312,
+      "model": "stage643:model:vol:en:latin-pivot:benevolens",
+      "new_edges": [
+        [
+          "external",
+          "benevolently\tadv",
+          1.525792853530692,
+          1.525792853530692
+        ],
+        [
+          "external",
+          "benevolentness\tnoun",
+          100,
+          11.776743
+        ],
+        [
+          "external",
+          "omnibenevolent\tadj",
+          66.68601101131524,
+          7.068293
+        ],
+        [
+          "external",
+          "unbenevolent\tadj",
+          100,
+          14.584312
+        ]
+      ],
+      "proof": {
+        "archived_frozen_roster": {
+          "benevolentness\tnoun": {
+            "SHA": "3d9d60da87d2e6f58f8282ef832b4b70c9782a3fe21c89704568dd743a768ee7",
+            "article_id": 183595,
+            "census": "47c0426722e721bca03cf6fb094d5c34ab1ef8b4da9992d912d07bef4b80d475",
+            "census_SHA": "3265165085ce0a2bc6547a96f92fcb238b10c38180179cc7cf80d73910241b27",
+            "direct_formation": "From benevolent + -ness.",
+            "forms": null,
+            "prior_status": "documented_formation_admission_separate",
+            "sense": [
+              "en-benevolentness-en-noun-4-tU8Pai",
+              [
+                "The state or quality of being benevolent."
+              ]
+            ]
+          },
+          "omnibenevolent\tadj": {
+            "SHA": "bb9c2f926f2f846d7b4b5e9f7f3aae928c61c28ab4f2125666af97310235ed34",
+            "article_id": 280083,
+            "census": "6d8e8aef739a8363d83f67c27b7b0c8a5c9987eda52ae8a2a20ec8aab94ebe8f",
+            "census_SHA": "46913cb1995449ad643e020873209f2a6db883b4a946bb318ce3f661c8de7f59",
+            "direct_formation": "From omni-",
+            "forms": null,
+            "prior_status": "prior_exact_scope_hold",
+            "sense": [
+              "en-omnibenevolent-en-adj-m-Q7Yv5J",
+              [
+                "All-loving, or infinitely good, usually in reference to a deity or supernatural being, for example, God."
+              ]
+            ]
+          },
+          "unbenevolent\tadj": {
+            "SHA": "ec6b417c5be72e5c487805fda6839dd3ba47c3b4f8abc1bf05a908878fcef75b",
+            "article_id": 1119208,
+            "census": "4d5f3369ff2769ab7b164fb731197a1eb1f9a7d61760cd6a323a00d43f835edb",
+            "census_SHA": "e64c4993144c92f34937b584d18dadd4e4c0d570009fa7593ccabd3b9b5a2b1f",
+            "direct_formation": "From un- + benevolent.",
+            "forms": [
+              {
+                "form": "more unbenevolent",
+                "tags": [
+                  "comparative"
+                ]
+              },
+              {
+                "form": "most unbenevolent",
+                "tags": [
+                  "superlative"
+                ]
+              }
+            ],
+            "prior_status": "documented_formation_admission_separate",
+            "sense": [
+              "en-unbenevolent-en-adj-jlhEZ7uz",
+              [
+                "Not benevolent."
+              ]
+            ]
+          }
+        },
+        "candidate_bounds": {
+          "benevolentness\tnoun": {
+            "BNC_IPM_upper": "0.167022",
+            "BNC_approved_padding": "0",
+            "BNC_grouped_split_positive": 16,
+            "F_upper": "11.776743",
+            "UK_IPM_upper": "5.435824",
+            "UK_native_counts": 4839,
+            "UK_optional_split_support": [
+              "benevolen",
+              [
+                "benevolent"
+              ]
+            ],
+            "UK_padded_counts": 4806,
+            "archived_subtitle_bounds": {
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ]
+            },
+            "native_joined_BNC_counts": 0,
+            "notes": "Original conservative orthographic family envelope, no source point or new absence-based zero.",
+            "strict": true
+          },
+          "omnibenevolent\tadj": {
+            "BNC_IPM_upper": "0.020878",
+            "BNC_approved_padding": "0",
+            "BNC_grouped_split_positive": 2,
+            "F_upper": "7.068293",
+            "UK_IPM_upper": "2.274649",
+            "UK_native_counts": 2047,
+            "UK_optional_split_support": [
+              "omni",
+              [
+                "omni"
+              ]
+            ],
+            "UK_padded_counts": 1989,
+            "archived_subtitle_bounds": {
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00374
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.002895
+              ]
+            },
+            "native_joined_BNC_counts": 0,
+            "notes": "Original conservative orthographic family envelope, no source point or new absence-based zero.",
+            "strict": true
+          },
+          "unbenevolent\tadj": {
+            "BNC_IPM_upper": "0.887302",
+            "BNC_approved_padding": "0",
+            "BNC_grouped_split_positive": 84,
+            "F_upper": "14.584312",
+            "UK_IPM_upper": "5.435824",
+            "UK_native_counts": 4839,
+            "UK_optional_split_support": [
+              "benevolen",
+              [
+                "benevolent"
+              ]
+            ],
+            "UK_padded_counts": 4806,
+            "archived_subtitle_bounds": {
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ]
+            },
+            "native_joined_BNC_counts": 1,
+            "notes": "Original conservative orthographic family envelope, no source point or new absence-based zero.",
+            "strict": true
+          }
+        },
+        "protected_scopes_unchanged": true
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:12763"
+    },
+    {
+      "F": [
+        14.738864510759965,
+        14.738864510759965
+      ],
+      "archive_locks": [
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:anim:en:latin-pivot:animosus"
+          ],
+          "a1cd8a2ebf94b4c7e077f36175161e065fe9f588bf2c42f76210a0ea09481d10"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:anim:en:latin-pivot:animosus"
+          ],
+          "fc2afdd471af133b5f5b628005e3db0ecab130db267f21d9db9d1d5c5c5a2d43"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:anim:en:latin-pivot:animosus"
+          ],
+          "a1cd8a2ebf94b4c7e077f36175161e065fe9f588bf2c42f76210a0ea09481d10"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:anim:en:latin-pivot:animosus"
+          ],
+          "fc2afdd471af133b5f5b628005e3db0ecab130db267f21d9db9d1d5c5c5a2d43"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:anim:en:latin-pivot:animosus"
+          ],
+          "e50175e8e43a2ae60f4b118c713f4b03ee2853a721e3b5aadc0115c4e3c41946"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:anim:en:latin-pivot:animosus"
+          ],
+          "8814fd5548a986dfd51a2cd92c0ae41d2fa7f9afe1026fc026bbef39398271dc"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:anim",
+            "animose\tadj"
+          ],
+          "29d8d0ee46920bcbc0c67809750d34f54ceb42093875b535f17e36306eca18a6"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "animose\tadj",
+          66.66666666666667,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "animose\tadj",
+          66.66666666666667,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "c50fb6f695a5b6200461aab23e32be3bc341169ed9d753a046ae32130b6364c6",
+      "live_rank_sha256": "862482984391b8c68062de8d3a89bdb723d8ced4fef6f1bb8c654b97cb1888a8",
+      "maximum_possible_F": 9.506375138698347,
+      "model": "stage643:model:anim:en:latin-pivot:animosus",
+      "new_edges": [
+        [
+          "external",
+          "animose\tadj",
+          66.66666666666667,
+          9.506375138698347
+        ]
+      ],
+      "proof": {
+        "F": [
+          14.738864510759965,
+          14.738864510759965
+        ],
+        "F_lower": 14.738864510759965,
+        "aliases": [
+          "animose",
+          "animous",
+          "animos"
+        ],
+        "all_single_splits": {
+          "animos": [
+            3,
+            4136
+          ],
+          "animose": [
+            0,
+            1289
+          ],
+          "animous": [
+            1,
+            1459
+          ]
+        },
+        "already_bounded_external": {},
+        "already_bounded_internal": {},
+        "approved_bnc_joined": [],
+        "archived": {
+          "stage643_archive_POS_disposition": "a1cd8a2ebf94b4c7e077f36175161e065fe9f588bf2c42f76210a0ea09481d10",
+          "stage643_archive_head_disposition": "fc2afdd471af133b5f5b628005e3db0ecab130db267f21d9db9d1d5c5c5a2d43",
+          "stage643_extended_POS_disposition": "a1cd8a2ebf94b4c7e077f36175161e065fe9f588bf2c42f76210a0ea09481d10",
+          "stage643_locator_POS_disposition": "fc2afdd471af133b5f5b628005e3db0ecab130db267f21d9db9d1d5c5c5a2d43",
+          "stage643_original_cap_model_disposition": "e50175e8e43a2ae60f4b118c713f4b03ee2853a721e3b5aadc0115c4e3c41946",
+          "stage643_shared_head_disposition": "8814fd5548a986dfd51a2cd92c0ae41d2fa7f9afe1026fc026bbef39398271dc"
+        },
+        "attestation": "https://www.gutenberg.org/cache/epub/673/pg673-images.html",
+        "authentic_hyphen_path": "animous",
+        "census_sha256": "29d8d0ee46920bcbc0c67809750d34f54ceb42093875b535f17e36306eca18a6",
+        "coverage_complete": false,
+        "external_ceiling_F": 9.506375138698347,
+        "global_certified": false,
+        "gloss": [
+          "Resolute and full of vigor; vehement."
+        ],
+        "held_scope_hashes": [],
+        "literal_original_IPM_not_asserted": true,
+        "live_q_sha256": "c50fb6f695a5b6200461aab23e32be3bc341169ed9d753a046ae32130b6364c6",
+        "live_rank_sha256": "862482984391b8c68062de8d3a89bdb723d8ced4fef6f1bb8c654b97cb1888a8",
+        "live_recorded_competitors": [
+          [
+            "external",
+            "animose\tadj",
+            66.66666666666667,
+            66.66666666666667
+          ]
+        ],
+        "maximum_possible_F": 9.506375138698347,
+        "model": "stage643:model:anim:en:latin-pivot:animosus",
+        "no_admission_change": true,
+        "no_lexical_zero_assignment": true,
+        "older_recorded_roster": [
+          [
+            "external",
+            "animose\tadj",
+            66.66666666666667,
+            66.66666666666667
+          ]
+        ],
+        "physical_upper_token_counts": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": 4,
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 6898
+        },
+        "prior_source_IPM": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "proposed_rank_only_source_envelopes": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            0.041756
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            3.887643
+          ]
+        },
+        "rank_table": "stage643_working_rank",
+        "recorded_only": true,
+        "source": [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          183417,
+          0,
+          "52e8204b4162b34658194b4461ff09a9d16a6de9f747bafd467fb0f65b7d32b6",
+          "en-animose-en-adj-4h51pnon"
+        ],
+        "v158_census_sha256": "7958bba2213f5b7c906781d3b5e0151846d80ee33f1e5f429ffcdea0661d5247",
+        "winner": "et11:lexeme:1782"
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:1782"
+    },
+    {
+      "F": [
+        25.04952034088984,
+        25.04952034088984
+      ],
+      "archive_locks": [
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:anim:en:latin-pivot:unanimus"
+          ],
+          "e30c52d3313d44e5f628dc5a263491c6d7e6c91f39da71dc59dab7b51853e613"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:anim:en:latin-pivot:unanimus"
+          ],
+          "83d5b837ced213bff3a29ea600efe3862fc6a0e7116cb6a2706d02f06adf183c"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:anim:en:latin-pivot:unanimus"
+          ],
+          "e30c52d3313d44e5f628dc5a263491c6d7e6c91f39da71dc59dab7b51853e613"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:anim:en:latin-pivot:unanimus"
+          ],
+          "83d5b837ced213bff3a29ea600efe3862fc6a0e7116cb6a2706d02f06adf183c"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:anim:en:latin-pivot:unanimus"
+          ],
+          "65baeb98d16f65d69c54e7202b821ad6d4f5e10d7ffdfe59366b064ecfc88ce3"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:anim:en:latin-pivot:unanimus"
+          ],
+          "4721a7d018d26a9f66601a7ee4e31cf8b0093e36ceebe74cc1e682ada72bb3c7"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "f3e35a4072f9706d9e0aee053d382769fa764a02158a00a0dcd8621af2263e2e"
+          ],
+          "3a5ff07cd441e81bfbcad5207ed5ed87fdbfa50eaa992d731db26c77a81e4c59"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "bc8c7eda460db3566b32c6a9a1d845ca47cba088b32d0c5d525fa16c20ffc694"
+          ],
+          "b0a57c0851c47bd94db7f552ef9fb8357349dd17463c3e6c13929addd38fb77e"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "unanimosity\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "unanimousness\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "unanimosity\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "unanimously\tadv",
+          23.92734494987156,
+          23.92734494987156
+        ],
+        [
+          "external",
+          "unanimousness\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "805a8aadb58bd07e429c7a813128de8819167c625703cee5d6b1978dc8e0df6f",
+      "live_rank_sha256": "fe09853f8b96662f769375e2d80cb501d6d17aec75a8534cb4295a2c26c86a28",
+      "maximum_possible_F": 23.92734494987156,
+      "model": "stage643:model:anim:en:latin-pivot:unanimus",
+      "new_edges": [
+        [
+          "external",
+          "unanimosity\tnoun",
+          100,
+          14.481862
+        ],
+        [
+          "external",
+          "unanimously\tadv",
+          23.92734494987156,
+          23.92734494987156
+        ],
+        [
+          "external",
+          "unanimousness\tnoun",
+          100,
+          12.535681
+        ]
+      ],
+      "proof": {
+        "archived_frozen_roster": {
+          "unanimosity\tnoun": {
+            "SHA": "6284f0e2e9bb322b154187dfbc61b94994c57f3d67441f0a2feb1cc29893df46",
+            "article_id": 1247234,
+            "census": "f3e35a4072f9706d9e0aee053d382769fa764a02158a00a0dcd8621af2263e2e",
+            "census_SHA": "3a5ff07cd441e81bfbcad5207ed5ed87fdbfa50eaa992d731db26c77a81e4c59",
+            "direct_formation": "From unanimo(u)s + -ity.",
+            "forms": [
+              {
+                "form": "unanimousity",
+                "tags": [
+                  "alternative"
+                ]
+              }
+            ],
+            "prior_status": "documented_formation_admission_separate",
+            "sense": [
+              "en-unanimosity-en-noun-ii-T1gp5",
+              [
+                "Synonym of unanimity."
+              ]
+            ]
+          },
+          "unanimousness\tnoun": {
+            "SHA": "921adf8d8604b8718e6ce30f117decd48fc3d661ae8b2d93a895db002741d614",
+            "article_id": 364793,
+            "census": "bc8c7eda460db3566b32c6a9a1d845ca47cba088b32d0c5d525fa16c20ffc694",
+            "census_SHA": "b0a57c0851c47bd94db7f552ef9fb8357349dd17463c3e6c13929addd38fb77e",
+            "direct_formation": "From unanimous + -ness.",
+            "forms": null,
+            "prior_status": "documented_formation_admission_separate",
+            "sense": [
+              "en-unanimousness-en-noun-YOBceY9q",
+              [
+                "The state or condition of being unanimous."
+              ]
+            ]
+          }
+        },
+        "candidate_bounds": {
+          "unanimosity\tnoun": {
+            "BNC_IPM_upper": "0.657647",
+            "BNC_approved_padding": "0",
+            "BNC_grouped_split_positive": 63,
+            "F_upper": "14.481862",
+            "UK_IPM_upper": "6.200052",
+            "UK_native_counts": 5503,
+            "UK_optional_split_support": [
+              "unanimo",
+              [
+                "unanimosity",
+                "unanimous",
+                "unanimousity"
+              ]
+            ],
+            "UK_padded_counts": 5498,
+            "archived_subtitle_bounds": {
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ]
+            },
+            "native_joined_BNC_counts": 0,
+            "notes": "Original conservative orthographic family envelope, no source point or new absence-based zero.",
+            "strict": true
+          },
+          "unanimousness\tnoun": {
+            "BNC_IPM_upper": "0.187900",
+            "BNC_approved_padding": "0",
+            "BNC_grouped_split_positive": 18,
+            "F_upper": "12.535681",
+            "UK_IPM_upper": "6.200052",
+            "UK_native_counts": 5503,
+            "UK_optional_split_support": [
+              "unanimo",
+              [
+                "unanimous"
+              ]
+            ],
+            "UK_padded_counts": 5498,
+            "archived_subtitle_bounds": {
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ]
+            },
+            "native_joined_BNC_counts": 0,
+            "notes": "Original conservative orthographic family envelope, no source point or new absence-based zero.",
+            "strict": true
+          }
+        },
+        "protected_scopes_unchanged": true
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:1783"
+    },
+    {
+      "F": [
+        14.027535112840075,
+        14.027535112840075
+      ],
+      "archive_locks": [
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:exist:en:prefix:together:co"
+          ],
+          "d25f2f9c4253520a0cd57155fbfe3dbe8911ec54fb6d16212fffae2204d3d2a2"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:exist:en:prefix:together:co"
+          ],
+          "d25f2f9c4253520a0cd57155fbfe3dbe8911ec54fb6d16212fffae2204d3d2a2"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:exist:en:prefix:together:co"
+          ],
+          "d25f2f9c4253520a0cd57155fbfe3dbe8911ec54fb6d16212fffae2204d3d2a2"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:exist:en:prefix:together:co"
+          ],
+          "d25f2f9c4253520a0cd57155fbfe3dbe8911ec54fb6d16212fffae2204d3d2a2"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:exist:en:prefix:together:co"
+          ],
+          "6d304be09ab60a6d4057226ef2aff894e8bb3eda091d48d0b4252840f64621d3"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:exist:en:prefix:together:co"
+          ],
+          "583453ada67f7be85d024fc0b69574b54261815fae9471aca2f0516ea1cc5d80"
+        ],
+        [
+          "stage643_v11_exact_scope_rank_pruning",
+          "rank_table=? AND model=? AND scope=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:exist:en:prefix:together:co",
+            "et11:membership:3975"
+          ],
+          "6dc95ce90741f086e59619b451a003098fcde430882071c0dca19c9e06cb4c1a"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:exist",
+            "coexister\tnoun"
+          ],
+          "dce7f38decd84ee14ee193c1052fa3b75d7037d6071103f633dc8fc8d2b3be63"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "coexister\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "coexister\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "39822ebf41ab70851f941afb73ddd7f49bd59a40e7156983eb18a651d93420b7",
+      "live_rank_sha256": "549348111376212811b455577a26a8e801c98cfe1de774938c6aee3707fdcaba",
+      "maximum_possible_F": 13.503724343291843,
+      "model": "stage643:model:exist:en:prefix:together:co",
+      "new_edges": [
+        [
+          "external",
+          "coexister\tnoun",
+          100,
+          13.503724343291843
+        ]
+      ],
+      "proof": {
+        "F": [
+          14.027535112840075,
+          14.027535112840075
+        ],
+        "F_lower": 14.027535112840075,
+        "aliases": [
+          "coexister",
+          "coexisters"
+        ],
+        "all_single_splits": {
+          "coexister": [
+            28,
+            7621
+          ],
+          "coexisters": [
+            0,
+            4465
+          ]
+        },
+        "already_bounded_external": {},
+        "already_bounded_internal": {
+          "et11:membership:3975": 7.931235946441422
+        },
+        "approved_bnc_joined": [],
+        "archived": {
+          "stage643_archive_POS_disposition": "d25f2f9c4253520a0cd57155fbfe3dbe8911ec54fb6d16212fffae2204d3d2a2",
+          "stage643_archive_head_disposition": "d25f2f9c4253520a0cd57155fbfe3dbe8911ec54fb6d16212fffae2204d3d2a2",
+          "stage643_extended_POS_disposition": "d25f2f9c4253520a0cd57155fbfe3dbe8911ec54fb6d16212fffae2204d3d2a2",
+          "stage643_locator_POS_disposition": "d25f2f9c4253520a0cd57155fbfe3dbe8911ec54fb6d16212fffae2204d3d2a2",
+          "stage643_original_cap_model_disposition": "6d304be09ab60a6d4057226ef2aff894e8bb3eda091d48d0b4252840f64621d3",
+          "stage643_shared_head_disposition": "583453ada67f7be85d024fc0b69574b54261815fae9471aca2f0516ea1cc5d80",
+          "stage643_v11_exact_scope_rank_pruning": "6dc95ce90741f086e59619b451a003098fcde430882071c0dca19c9e06cb4c1a"
+        },
+        "attestation": "https://pubmed.ncbi.nlm.nih.gov/39088382/",
+        "authentic_hyphen_path": "co-exister; co-existers",
+        "census_sha256": "dce7f38decd84ee14ee193c1052fa3b75d7037d6071103f633dc8fc8d2b3be63",
+        "coverage_complete": false,
+        "external_ceiling_F": 13.503724343291843,
+        "global_certified": false,
+        "gloss": [
+          "One who coexists."
+        ],
+        "held_scope_hashes": [],
+        "literal_original_IPM_not_asserted": true,
+        "live_q_sha256": "39822ebf41ab70851f941afb73ddd7f49bd59a40e7156983eb18a651d93420b7",
+        "live_rank_sha256": "549348111376212811b455577a26a8e801c98cfe1de774938c6aee3707fdcaba",
+        "live_recorded_competitors": [
+          [
+            "external",
+            "coexister\tnoun",
+            100,
+            66.66666666666667
+          ]
+        ],
+        "maximum_possible_F": 13.503724343291843,
+        "model": "stage643:model:exist:en:prefix:together:co",
+        "no_admission_change": true,
+        "no_lexical_zero_assignment": true,
+        "older_recorded_roster": [
+          [
+            "external",
+            "coexister\tnoun",
+            100,
+            66.66666666666667
+          ],
+          [
+            "internal",
+            "et11:membership:3975",
+            7.931235946441422,
+            7.931235946441422
+          ]
+        ],
+        "physical_upper_token_counts": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": 28,
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 12086
+        },
+        "prior_source_IPM": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "proposed_rank_only_source_envelopes": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            0.292288
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            6.811547
+          ]
+        },
+        "rank_table": "stage643_working_rank",
+        "recorded_only": true,
+        "source": [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          378495,
+          0,
+          "4492a61b73f54d3b6033d194ab4e10f7c3dd877b521bf6a5e041a0cf929ea60a",
+          "en-coexister-en-noun-g2f8pmqR"
+        ],
+        "v158_census_sha256": "5693dfc6e91b94fe8f46684cb939f7085931f22052aedd4bd53cfdf90a7d35bc",
+        "winner": "et11:lexeme:3976"
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:3976"
+    },
+    {
+      "F": [
+        9.566762142607725,
+        9.566762142607725
+      ],
+      "archive_locks": [
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fac:en:latin-pivot:orificium"
+          ],
+          "ca93df08495d0554f361b11b72b41be5059ceb6eb6111765466b9ad0dedf51c4"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fac:en:latin-pivot:orificium"
+          ],
+          "ca93df08495d0554f361b11b72b41be5059ceb6eb6111765466b9ad0dedf51c4"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fac:en:latin-pivot:orificium"
+          ],
+          "ca93df08495d0554f361b11b72b41be5059ceb6eb6111765466b9ad0dedf51c4"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fac:en:latin-pivot:orificium"
+          ],
+          "ca93df08495d0554f361b11b72b41be5059ceb6eb6111765466b9ad0dedf51c4"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fac:en:latin-pivot:orificium"
+          ],
+          "8e6e8e82266f5fa4c59bd050cc8ce7b07468b5ec6282d615a57f3904d9da403f"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fac:en:latin-pivot:orificium"
+          ],
+          "bacba8f52b198549900d936ae2f119bfcbfdecec1b8bf73ba4bbcf96c354b938"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:fac",
+            "orificial\tadj"
+          ],
+          "3ac444a41cdf014153918cef2aa1e53a3b58c0faaeb5d724b35940f8942cb329"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "orificial\tadj",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "orificial\tadj",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "073f5cb2fd8c6622e5db6a92c46531326877559051fc70956addb693521748d5",
+      "live_rank_sha256": "ef798a631e6711af43408dbf507fe0d40068bc17abc04a71889e5e822db76870",
+      "maximum_possible_F": 7.663461760913233,
+      "model": "stage643:model:fac:en:latin-pivot:orificium",
+      "new_edges": [
+        [
+          "external",
+          "orificial\tadj",
+          100,
+          7.663461760913233
+        ]
+      ],
+      "proof": {
+        "F": [
+          9.566762142607725,
+          9.566762142607725
+        ],
+        "F_lower": 9.566762142607725,
+        "aliases": [
+          "orificial"
+        ],
+        "all_single_splits": {
+          "orificial": [
+            0,
+            14
+          ]
+        },
+        "already_bounded_external": {},
+        "already_bounded_internal": {},
+        "approved_bnc_joined": [],
+        "archived": {
+          "stage643_archive_POS_disposition": "ca93df08495d0554f361b11b72b41be5059ceb6eb6111765466b9ad0dedf51c4",
+          "stage643_archive_head_disposition": "ca93df08495d0554f361b11b72b41be5059ceb6eb6111765466b9ad0dedf51c4",
+          "stage643_extended_POS_disposition": "ca93df08495d0554f361b11b72b41be5059ceb6eb6111765466b9ad0dedf51c4",
+          "stage643_locator_POS_disposition": "ca93df08495d0554f361b11b72b41be5059ceb6eb6111765466b9ad0dedf51c4",
+          "stage643_original_cap_model_disposition": "8e6e8e82266f5fa4c59bd050cc8ce7b07468b5ec6282d615a57f3904d9da403f",
+          "stage643_shared_head_disposition": "bacba8f52b198549900d936ae2f119bfcbfdecec1b8bf73ba4bbcf96c354b938"
+        },
+        "attestation": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9155807/",
+        "authentic_hyphen_path": "ori-ficial; orifi-cial",
+        "census_sha256": "3ac444a41cdf014153918cef2aa1e53a3b58c0faaeb5d724b35940f8942cb329",
+        "coverage_complete": false,
+        "external_ceiling_F": 7.663461760913233,
+        "global_certified": false,
+        "gloss": [
+          "Of or relating to the orifices of the body."
+        ],
+        "held_scope_hashes": [],
+        "literal_original_IPM_not_asserted": true,
+        "live_q_sha256": "073f5cb2fd8c6622e5db6a92c46531326877559051fc70956addb693521748d5",
+        "live_rank_sha256": "ef798a631e6711af43408dbf507fe0d40068bc17abc04a71889e5e822db76870",
+        "live_recorded_competitors": [
+          [
+            "external",
+            "orificial\tadj",
+            100,
+            66.66666666666667
+          ]
+        ],
+        "maximum_possible_F": 7.663461760913233,
+        "model": "stage643:model:fac:en:latin-pivot:orificium",
+        "no_admission_change": true,
+        "no_lexical_zero_assignment": true,
+        "older_recorded_roster": [
+          [
+            "external",
+            "orificial\tadj",
+            100,
+            66.66666666666667
+          ]
+        ],
+        "physical_upper_token_counts": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": 257,
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 15
+        },
+        "prior_source_IPM": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "proposed_rank_only_source_envelopes": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            2.682781
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            0.008454
+          ]
+        },
+        "rank_table": "stage643_working_rank",
+        "recorded_only": true,
+        "source": [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          528867,
+          0,
+          "8ac05e629fb69f920f651037e23ba74d85ee1086b457c36650f1f549e2eead00",
+          "en-orificial-en-adj-88-rco3j"
+        ],
+        "v158_census_sha256": "0aeaee279eda5389d644468c055667460d65d3d62584397a74b5dedd32e33f63",
+        "winner": "et11:lexeme:1142"
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:1142"
+    },
+    {
+      "F": [
+        13.823063065016196,
+        13.823063065016196
+      ],
+      "archive_locks": [
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:strig:en:latin-pivot:strictura"
+          ],
+          "9fc92a92a2cd70ddc57b2277ede887c0c2592f8de1a6f80886da063855e0fb24"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:strig:en:latin-pivot:strictura"
+          ],
+          "5c3af40378907ddd524f781af6cf7c861d9a8904bfeb3b5afd3b494c025bbf69"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:strig:en:latin-pivot:strictura"
+          ],
+          "9fc92a92a2cd70ddc57b2277ede887c0c2592f8de1a6f80886da063855e0fb24"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:strig:en:latin-pivot:strictura"
+          ],
+          "5c3af40378907ddd524f781af6cf7c861d9a8904bfeb3b5afd3b494c025bbf69"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:strig:en:latin-pivot:strictura"
+          ],
+          "ddb59b730dbd40f563c90503694ebd5b709c7310ee90bbe19fa63799d11caca1"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:strig:en:latin-pivot:strictura"
+          ],
+          "691088bc6ff70dbbb0621dc1b13d30008133c42a5f5e1349af43e17825e86cdd"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')=? AND json_extract(payload,'$.reference')=?",
+          [
+            "et11:family:strig",
+            "stricturing\tadj"
+          ],
+          "d5e5b67dd802e2326cc94f170fedd211e8364b689715226f324d01e5f9a180ea"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "stricturing\tadj",
+          66.6763453898193,
+          66.6763453898193
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "stricturing\tadj",
+          66.6763453898193,
+          66.6763453898193
+        ]
+      ],
+      "live_q_sha256": "2e81c6349418753cf2eb1e869248f26890ad7a772ac1b56cd0be80680faab63c",
+      "live_rank_sha256": "f307baa7d4ea98d81ff787bd1412b23a2dd43fcc8c60287b7d59b67a41946054",
+      "maximum_possible_F": 7.243474541577075,
+      "model": "stage643:model:strig:en:latin-pivot:strictura",
+      "new_edges": [
+        [
+          "external",
+          "stricturing\tadj",
+          66.6763453898193,
+          7.243474541577075
+        ]
+      ],
+      "proof": {
+        "F": [
+          13.823063065016196,
+          13.823063065016196
+        ],
+        "F_lower": 13.823063065016196,
+        "aliases": [
+          "stricturing",
+          "strictureing"
+        ],
+        "all_single_splits": {
+          "strictureing": [
+            15,
+            2524
+          ],
+          "stricturing": [
+            6,
+            283
+          ]
+        },
+        "already_bounded_external": {},
+        "already_bounded_internal": {},
+        "approved_bnc_joined": [],
+        "archived": {
+          "stage643_archive_POS_disposition": "9fc92a92a2cd70ddc57b2277ede887c0c2592f8de1a6f80886da063855e0fb24",
+          "stage643_archive_head_disposition": "5c3af40378907ddd524f781af6cf7c861d9a8904bfeb3b5afd3b494c025bbf69",
+          "stage643_extended_POS_disposition": "9fc92a92a2cd70ddc57b2277ede887c0c2592f8de1a6f80886da063855e0fb24",
+          "stage643_locator_POS_disposition": "5c3af40378907ddd524f781af6cf7c861d9a8904bfeb3b5afd3b494c025bbf69",
+          "stage643_original_cap_model_disposition": "ddb59b730dbd40f563c90503694ebd5b709c7310ee90bbe19fa63799d11caca1",
+          "stage643_shared_head_disposition": "691088bc6ff70dbbb0621dc1b13d30008133c42a5f5e1349af43e17825e86cdd"
+        },
+        "attestation": "https://fg.bmj.com/content/flgastro/6/3/178.full.pdf#page=2",
+        "authentic_hyphen_path": "strictureing",
+        "census_sha256": "d5e5b67dd802e2326cc94f170fedd211e8364b689715226f324d01e5f9a180ea",
+        "coverage_complete": false,
+        "external_ceiling_F": 7.243474541577075,
+        "global_certified": false,
+        "gloss": [
+          "Forming strictures."
+        ],
+        "held_scope_hashes": [
+          "64fd980d3d9d84a0a1543006bfd56d5f2a3ad1a30d84263ca3ac5c0efe912e06"
+        ],
+        "literal_original_IPM_not_asserted": true,
+        "live_q_sha256": "2e81c6349418753cf2eb1e869248f26890ad7a772ac1b56cd0be80680faab63c",
+        "live_rank_sha256": "f307baa7d4ea98d81ff787bd1412b23a2dd43fcc8c60287b7d59b67a41946054",
+        "live_recorded_competitors": [
+          [
+            "external",
+            "stricturing\tadj",
+            66.6763453898193,
+            66.6763453898193
+          ]
+        ],
+        "maximum_possible_F": 7.243474541577075,
+        "model": "stage643:model:strig:en:latin-pivot:strictura",
+        "no_admission_change": true,
+        "no_lexical_zero_assignment": true,
+        "older_recorded_roster": [
+          [
+            "external",
+            "stricturing\tadj",
+            66.6763453898193,
+            66.6763453898193
+          ]
+        ],
+        "physical_upper_token_counts": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": 32,
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 2815
+        },
+        "prior_source_IPM": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.00187
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.001447
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "proposed_rank_only_source_envelopes": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            0.334043
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            1.586506
+          ]
+        },
+        "rank_table": "stage643_working_rank",
+        "recorded_only": true,
+        "source": [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          771295,
+          0,
+          "d93d8d0a28b450428702d4412ae3e3c7a0c48462e753b137e463fc0e22dd728f",
+          "en-stricturing-en-adj-Bt7JA9BH"
+        ],
+        "v158_census_sha256": "aa95e0e62e4b2812c03d35395787a64339fbba7c4c9bec7d78eb1524c940a320",
+        "winner": "et11:lexeme:11227"
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:11227"
+    },
+    {
+      "F": [
+        21.915817764373468,
+        21.915817764373468
+      ],
+      "archive_locks": [
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:vol:en:latin-pivot:benevolens"
+          ],
+          "30940eb975793bb3476bb3a257b01268980453400381225cd21f540214e8e083"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:vol:en:latin-pivot:benevolens"
+          ],
+          "30940eb975793bb3476bb3a257b01268980453400381225cd21f540214e8e083"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:vol:en:latin-pivot:benevolens"
+          ],
+          "30940eb975793bb3476bb3a257b01268980453400381225cd21f540214e8e083"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:vol:en:latin-pivot:benevolens"
+          ],
+          "30940eb975793bb3476bb3a257b01268980453400381225cd21f540214e8e083"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:vol:en:latin-pivot:benevolens"
+          ],
+          "96b0ae330797c43eead12cdf1b2b2d1318f3e478d88c7e034e3415885554512f"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:vol:en:latin-pivot:benevolens"
+          ],
+          "dd2c872dc73468dfd02243bfe7c28d81ad1992d68a3dbc86902565b2d3b7dc07"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "47c0426722e721bca03cf6fb094d5c34ab1ef8b4da9992d912d07bef4b80d475"
+          ],
+          "3265165085ce0a2bc6547a96f92fcb238b10c38180179cc7cf80d73910241b27"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "6d8e8aef739a8363d83f67c27b7b0c8a5c9987eda52ae8a2a20ec8aab94ebe8f"
+          ],
+          "46913cb1995449ad643e020873209f2a6db883b4a946bb318ce3f661c8de7f59"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "4d5f3369ff2769ab7b164fb731197a1eb1f9a7d61760cd6a323a00d43f835edb"
+          ],
+          "e64c4993144c92f34937b584d18dadd4e4c0d570009fa7593ccabd3b9b5a2b1f"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "benevolentness\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "omnibenevolent\tadj",
+          66.68601101131524,
+          66.68601101131524
+        ],
+        [
+          "external",
+          "unbenevolent\tadj",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "benevolently\tadv",
+          1.525792853530692,
+          1.525792853530692
+        ],
+        [
+          "external",
+          "benevolentness\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "omnibenevolent\tadj",
+          66.68601101131524,
+          66.68601101131524
+        ],
+        [
+          "external",
+          "unbenevolent\tadj",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "03970875ce9f302490c4e88ff0a682a879f01478183009ce06db1c367f08948d",
+      "live_rank_sha256": "3ed5c7a77df24422fdd1c251c1a4f766ae8bdefb1d32135f1d4ac9f81e93c9eb",
+      "maximum_possible_F": 14.584312,
+      "model": "stage643:model:vol:en:latin-pivot:benevolens",
+      "new_edges": [
+        [
+          "external",
+          "benevolently\tadv",
+          1.525792853530692,
+          1.525792853530692
+        ],
+        [
+          "external",
+          "benevolentness\tnoun",
+          100,
+          11.776743
+        ],
+        [
+          "external",
+          "omnibenevolent\tadj",
+          66.68601101131524,
+          7.068293
+        ],
+        [
+          "external",
+          "unbenevolent\tadj",
+          100,
+          14.584312
+        ]
+      ],
+      "proof": {
+        "archived_frozen_roster": {
+          "benevolentness\tnoun": {
+            "SHA": "3d9d60da87d2e6f58f8282ef832b4b70c9782a3fe21c89704568dd743a768ee7",
+            "article_id": 183595,
+            "census": "47c0426722e721bca03cf6fb094d5c34ab1ef8b4da9992d912d07bef4b80d475",
+            "census_SHA": "3265165085ce0a2bc6547a96f92fcb238b10c38180179cc7cf80d73910241b27",
+            "direct_formation": "From benevolent + -ness.",
+            "forms": null,
+            "prior_status": "documented_formation_admission_separate",
+            "sense": [
+              "en-benevolentness-en-noun-4-tU8Pai",
+              [
+                "The state or quality of being benevolent."
+              ]
+            ]
+          },
+          "omnibenevolent\tadj": {
+            "SHA": "bb9c2f926f2f846d7b4b5e9f7f3aae928c61c28ab4f2125666af97310235ed34",
+            "article_id": 280083,
+            "census": "6d8e8aef739a8363d83f67c27b7b0c8a5c9987eda52ae8a2a20ec8aab94ebe8f",
+            "census_SHA": "46913cb1995449ad643e020873209f2a6db883b4a946bb318ce3f661c8de7f59",
+            "direct_formation": "From omni-",
+            "forms": null,
+            "prior_status": "prior_exact_scope_hold",
+            "sense": [
+              "en-omnibenevolent-en-adj-m-Q7Yv5J",
+              [
+                "All-loving, or infinitely good, usually in reference to a deity or supernatural being, for example, God."
+              ]
+            ]
+          },
+          "unbenevolent\tadj": {
+            "SHA": "ec6b417c5be72e5c487805fda6839dd3ba47c3b4f8abc1bf05a908878fcef75b",
+            "article_id": 1119208,
+            "census": "4d5f3369ff2769ab7b164fb731197a1eb1f9a7d61760cd6a323a00d43f835edb",
+            "census_SHA": "e64c4993144c92f34937b584d18dadd4e4c0d570009fa7593ccabd3b9b5a2b1f",
+            "direct_formation": "From un- + benevolent.",
+            "forms": [
+              {
+                "form": "more unbenevolent",
+                "tags": [
+                  "comparative"
+                ]
+              },
+              {
+                "form": "most unbenevolent",
+                "tags": [
+                  "superlative"
+                ]
+              }
+            ],
+            "prior_status": "documented_formation_admission_separate",
+            "sense": [
+              "en-unbenevolent-en-adj-jlhEZ7uz",
+              [
+                "Not benevolent."
+              ]
+            ]
+          }
+        },
+        "candidate_bounds": {
+          "benevolentness\tnoun": {
+            "BNC_IPM_upper": "0.167022",
+            "BNC_approved_padding": "0",
+            "BNC_grouped_split_positive": 16,
+            "F_upper": "11.776743",
+            "UK_IPM_upper": "5.435824",
+            "UK_native_counts": 4839,
+            "UK_optional_split_support": [
+              "benevolen",
+              [
+                "benevolent"
+              ]
+            ],
+            "UK_padded_counts": 4806,
+            "archived_subtitle_bounds": {
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ]
+            },
+            "native_joined_BNC_counts": 0,
+            "notes": "Original conservative orthographic family envelope, no source point or new absence-based zero.",
+            "strict": true
+          },
+          "omnibenevolent\tadj": {
+            "BNC_IPM_upper": "0.020878",
+            "BNC_approved_padding": "0",
+            "BNC_grouped_split_positive": 2,
+            "F_upper": "7.068293",
+            "UK_IPM_upper": "2.274649",
+            "UK_native_counts": 2047,
+            "UK_optional_split_support": [
+              "omni",
+              [
+                "omni"
+              ]
+            ],
+            "UK_padded_counts": 1989,
+            "archived_subtitle_bounds": {
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00374
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.002895
+              ]
+            },
+            "native_joined_BNC_counts": 0,
+            "notes": "Original conservative orthographic family envelope, no source point or new absence-based zero.",
+            "strict": true
+          },
+          "unbenevolent\tadj": {
+            "BNC_IPM_upper": "0.887302",
+            "BNC_approved_padding": "0",
+            "BNC_grouped_split_positive": 84,
+            "F_upper": "14.584312",
+            "UK_IPM_upper": "5.435824",
+            "UK_native_counts": 4839,
+            "UK_optional_split_support": [
+              "benevolen",
+              [
+                "benevolent"
+              ]
+            ],
+            "UK_padded_counts": 4806,
+            "archived_subtitle_bounds": {
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ]
+            },
+            "native_joined_BNC_counts": 1,
+            "notes": "Original conservative orthographic family envelope, no source point or new absence-based zero.",
+            "strict": true
+          }
+        },
+        "protected_scopes_unchanged": true
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:12763"
+    }
+  ]
+}
