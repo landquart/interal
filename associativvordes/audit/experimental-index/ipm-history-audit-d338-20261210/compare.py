@@ -72,6 +72,7 @@ def run(a):
         approved[s]=(exact,folded)
         source_audit[s]=dict(sha256=sha(p),rows=len(raw),original_source_version=oldcfg[s]['sha256'],
                              current_source_version=cfg[s]['sha256'])
+    need(table_exists(old,'ipm_previous_source_values') and table_exists(old,'ipm_original_lexeme_route'),'pre-reconstruction history preserved in V181')
     rows=[];stats=C.Counter();bysource=C.defaultdict(C.Counter);transitions=C.Counter();finite=[]
     for i,s,l,w in pending:
         h=[]
@@ -83,18 +84,35 @@ def run(a):
                           IPM=r['IPM'],point=r['point'],state=r['state'],evidence=r['evidence'],
                           rescan=rescan(db,i,s)))
         base=h[0];latest=h[-1];past=[x for x in h[:-1] if x['IPM'][1] is not None]
+        v=old.execute('SELECT ipm_lower,ipm_upper,lexical_point_ipm,observed_spelling_ipm,state FROM ipm_previous_source_values WHERE lexeme_id=? AND source_id=?',(i,s)).fetchone()
+        need(v is not None,'pre-reconstruction row')
+        route=old.execute('SELECT payload FROM ipm_original_lexeme_route WHERE lexeme_id=? AND source_id=?',(i,s)).fetchone()
+        need(route is not None,'original reconstruction route')
+        route=json.loads(route[0]);need(route['lexeme']==i and route['source']==s and route['word']==w,'route identity')
+        pre=dict(checkpoint='pre-reconstruction',source_sha256=base['source_sha256'],IPM=list(v[:2]),point=v[2],observed_spelling_IPM=v[3],state=v[4],original_reconstruction_route=route)
+        stats['pre_reconstruction_finite' if v[1] is not None else 'pre_reconstruction_unknown']+=1
+        stats['pre_reconstruction_lexical_points']+=v[2] is not None
+        stats['pre_reconstruction_spelling_observations']+=v[3] is not None
+        if v[1] is not None:past.insert(0,pre)
+        original_native=[]
+        for k in sorted(set([w]+(latest['scope']['words'] if latest['scope'] else []))):
+            ob=old.execute('SELECT payload FROM ipm_original_observation WHERE source_id=? AND word=?',(s,norm(k))).fetchone()
+            if ob:original_native.append([k,json.loads(ob[0])])
         words=[norm(x) for x in (scopes[i,s]['words'] if scopes[i,s] else [w])]
         ex,fo=approved[s]
         er=[z for x in words for z in ex.get(x,[])]
         fr=[z for x in sorted(set(k.casefold() for k in words)) for z in fo.get(x,[])]
         if past:
             kind='historical_finite_value_lost'
-            finite.append(dict(lexeme=i,source=s,word=w,history=[{k:x[k] for k in ('checkpoint','source_sha256','IPM','point','state')} for x in h],
-                               original_exact_rows=er,original_casefold_rows=fr,scope_unchanged=all(x['scope']==latest['scope'] for x in h)))
+            finite.append(dict(lexeme=i,source=s,word=w,history=[{k:x[k] for k in ('checkpoint','source_sha256','IPM','point','state')} for x in [pre]+h],
+                               original_reconstruction_route=route,original_native_observations=original_native,original_exact_rows=er,original_casefold_rows=fr,scope_unchanged=all(x['scope']==latest['scope'] for x in h)))
         elif er:kind='original_exact_spelling_observation_but_no_historical_lexical_bound'
         elif fr:kind='original_case_variant_observation_but_no_historical_lexical_bound'
         else:kind='never_finite_in_checked_history_and_no_original_spelling_observation'
         stats[kind]+=1;bysource[s][kind]+=1
+        bysource[s]['pre_reconstruction_'+('finite' if v[1] is not None else 'unknown')]+=1
+        bysource[s]['original_reconstruction:'+route['state']]+=1
+        stats['original_reconstruction:'+route['state']]+=1
         for x,y in zip(h,h[1:]):
             if x['IPM']!=y['IPM'] or x['state']!=y['state']:
                 transitions[x['checkpoint']+'->'+y['checkpoint']]+=1
@@ -103,7 +121,7 @@ def run(a):
         if base['point'] is not None:stats['V181_lexical_points']+=1
         if base['source_sha256']!=latest['source_sha256']:stats['source_revision_changed']+=1
         if not latest['scope']:stats['canonical_scope_missing']+=1
-        rows.append(dict(lexeme=i,source=s,language=l,word=w,history=h,classification=kind,
+        rows.append(dict(lexeme=i,source=s,language=l,word=w,history=h,pre_reconstruction=pre,original_native_observations=original_native,classification=kind,
                          original_exact_rows=er,original_casefold_rows=fr,
                          automatic_restoration_permitted=False,
                          reason='historical numeric claims must be checked against the exact native source and current scope'))
