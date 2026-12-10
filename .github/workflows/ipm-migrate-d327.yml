@@ -1,0 +1,54 @@
+name: D327 migrate verified source normalization into index
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/ipm-migrate-d327.yml'
+      - 'associativvordes/audit/experimental-index/ipm-source-migration-d327-20261210/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+            associativvordes/audit/experimental-index/ipm-source-migration-d327-20261210
+            associativvordes/audit/experimental-index/ipm-source-repair-results
+            associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
+            associativvordes/frequency lists
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable unified D326
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16421547031/zip" > d326.zip
+          echo '75c461446748308a4704a22422d187f5777e76cb1ed988c877003dcdf59af4a7  d326.zip' | sha256sum -c
+          unzip -oq d326.zip -d d326
+          (cd d326; sha256sum -c SHA256SUMS)
+          zstd -dq d326/D326.sqlite.zst -o D326.sqlite
+      - name: Migrate exact verified source versions and recalculate dependent F
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index"
+          M="$GITHUB_WORKSPACE/associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction/source-manifest.json"
+          cd "$RUNNER_TEMP"
+          python -m py_compile "$P/ipm-source-migration-d327-20261210/migrate.py"
+          python "$P/ipm-source-migration-d327-20261210/migrate.py" --base D326.sqlite --parent d326/parent.json --manifest "$M" --approved "$GITHUB_WORKSPACE/associativvordes/frequency lists" --repaired "$P/ipm-source-repair-results" --out result
+          zstd -q -3 -T0 result/D327.sqlite -o result/D327.sqlite.zst
+          rm result/D327.sqlite
+          (cd result; sha256sum * > /tmp/d327-checksums; mv /tmp/d327-checksums SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d327-corrected-source-migration
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
