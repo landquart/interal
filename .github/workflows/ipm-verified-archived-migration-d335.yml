@@ -1,0 +1,64 @@
+name: D335 integrate verified BNC and German contextual source recovery
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-verified-archived-migration-d335.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d235-national-native-bounds
+            associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
+            associativvordes/frequency lists
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable D334, verified BNC and native German replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          fetch() { gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > "$3.zip"; echo "$2  $3.zip" | sha256sum -c; unzip -oq "$3.zip" -d "$3"; }
+          fetch 16430215407 cafa0ccb6834fdb625532bd2547b53f30bb601291062f84ab7af8a2732c05520 parent &
+          A=$!
+          fetch 16437702660 69086efa6be9bddca4581aa645a55e511092cdb0da81b07624583e825044c4c6 en &
+          B=$!
+          fetch 16438936183 bb1c3ec93e1a0230ccf918ff43f368259316c2ceaf186b8b9a998e0afb397fb2 native &
+          C=$!
+          wait "$A"; wait "$B"; wait "$C"
+          (cd parent; sha256sum -c SHA256SUMS)
+          (cd native; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D334.sqlite.zst -o base.sqlite
+          mkdir morph lookup
+          curl -fLsS --retry 2 'https://raw.githubusercontent.com/unimorph/deu/d226d2112d3490d8f04ece10d4538123d4297a39/deu' -o morph/deu
+          curl -fLsS --retry 2 'https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/de/de_full.txt' -o frequency.txt
+          pip download --no-deps spacy-lookups-data==1.0.5
+          unzip -p spacy_lookups_data-*.whl spacy_lookups_data/data/de_lemma_lookup.json.gz > lookup/de_lemma_lookup.json.gz
+      - name: Replay native source event allocation and migrate the full dependent index
+        run: |
+          set -euo pipefail
+          A="$GITHUB_WORKSPACE/associativvordes"
+          P="$A/audit/experimental-index"
+          cd "$RUNNER_TEMP"
+          python "$P/ipm-aggregate-source-repair-20261210/prepare_native_de.py" --native native --frequency frequency.txt --manifest parent/source-manifest-d334.json --original-manifest "$A/retrieval-optimization/models-6.4.3/ipm-reconstruction/source-manifest.json" --approved "$A/frequency lists" --morph-lock "$P/ipm-recovery-d182-wikiforms/morph-lock.json" --morph morph --lookup lookup --base base.sqlite --out de
+          python "$P/ipm-aggregate-source-repair-20261210/migrate_archived.py" --base base.sqlite --parent parent/parent.json --manifest parent/source-manifest-d334.json --recovered en de --out result
+          zstd -q -3 -T0 result/D335.sqlite -o result/D335.sqlite.zst
+          rm result/D335.sqlite
+          for lang in en de; do mkdir -p "result/$lang"; cp "$lang/"*.json "$lang/"*.gz "result/$lang/"; done
+          (cd result; find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/d335-checksums; mv /tmp/d335-checksums SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d335-verified-archival-native-experimental
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
