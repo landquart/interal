@@ -1,0 +1,125 @@
+{
+  "d141_sha256": "b69f404f1654ba6546c42507e1fa65c6e17c3fc26e10e2dbdbdcd913b45f7015",
+  "frequency_writes": 0,
+  "membership_changes": 0,
+  "model_registrations": 0,
+  "records": [
+    {
+      "canonical_model_for_exact_scope": null,
+      "counted_as_resolved": false,
+      "evidence": [],
+      "existing_family_model_ids": [
+        "stage643:model:fin:en:latin-pivot:definitio",
+        "stage643:model:fin:en:latin-pivot:definitivus",
+        "stage643:model:fin:en:latin-pivot:definitus",
+        "stage643:model:fin:en:latin-pivot:finalis",
+        "stage643:model:fin:en:latin-pivot:finio",
+        "stage643:model:fin:en:latin-pivot:infinitus",
+        "stage643:model:fin:en:prefix:limit:de",
+        "stage643:model:fin:en:prefix:together:con"
+      ],
+      "frequency_hints_unchanged": {},
+      "language": "en",
+      "next_gate": "check_admissibility_and_registry_authority_without_reopening_origin",
+      "pending_registry_dependency": "single:c62f84ccbada0cab42f978f7e328130844f388704492ddbb65ff7cd25f6d6f8e",
+      "prior_route": "formation_draft_not_admitted",
+      "proof_update": {
+        "finding": "Financial penalty imposed on a person is attested as a transitive English verb. The Anglo-Norman factual contrast is finer¹ to pay/settle, versus the English impose-reading. The English verb's documented alternatives (formation on the financial noun and continuity from Middle English finen) cannot be collapsed into the English end-reading or forced into finio without additional route evidence. No repeat of prior BNC sense audit.",
+        "sources": [
+          "https://upload.wikimedia.org/wikipedia/commons/0/09/The_Century_dictionary_-_an_encyclopedic_lexicon_of_the_English_language-_prepared_under_the_superintendence_of_William_Dwight_Whitney_%28IA_centurydictipt800whituoft%29.pdf#page=145",
+          "https://tmng-al.uspto.gov/resting2/api/casedoc/cms/case/99369098/office-action/OfficeAction8103209.pdf#page=12",
+          "https://anglo-norman.net/entry/finer_1",
+          "https://anglo-norman.net/entry/fin_1"
+        ],
+        "suggested_next_gate": "preserve converging historical alternatives without assigning existing finio"
+      },
+      "reference": "fine\tverb",
+      "scope_key": [
+        "et11:family:fin",
+        "1382482bafceb80fb811386845719296058e1dde0a8dcc1fd6442743280dabea",
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          24378,
+          0,
+          "aa8adf01a10ed83237ddcff1246b5cb91e75c7321392bfd86805fd12ecd8a1fd",
+          "en-fine-en-verb-en:punish"
+        ]
+      ]
+    },
+    {
+      "canonical_model_for_exact_scope": null,
+      "counted_as_resolved": false,
+      "evidence": [],
+      "existing_family_model_ids": [
+        "stage643:model:st:en:greek-pivot:statikos",
+        "stage643:model:st:en:latin-pivot:instans",
+        "stage643:model:st:en:latin-pivot:stabilis",
+        "stage643:model:st:en:latin-pivot:stantia",
+        "stage643:model:st:en:latin-pivot:statio",
+        "stage643:model:st:en:latin-pivot:status",
+        "stage643:model:st:en:latin-pivot:substantia",
+        "stage643:model:st:en:prefix:together:con"
+      ],
+      "frequency_hints_unchanged": {},
+      "language": "en",
+      "next_gate": "check_admissibility_and_registry_authority_without_reopening_origin",
+      "pending_registry_dependency": "single:90ace06d971365699749161aa621d757b1dfbad2c329075a546396a6c7dccb5a",
+      "prior_route": "formation_draft_not_admitted",
+      "proof_update": {
+        "finding": "Foster's 1885 primary exposition defines mesostates as intermediate substances; anastates and katastates are subtypes, not intervening donors. Webster's 1924 lexical account identifies meso- and the Greek verb ἱστάναι in this meaning. This is documentary support for a separate Greek verbal branch and does not provide a certificate for a route through English state/Latin status or for Greek statikos. Common ancestry does not settle the English model.",
+        "sources": [
+          "https://en.wikisource.org/wiki/Page:Encyclop%C3%A6dia_Britannica,_Ninth_Edition,_v._19.djvu/29",
+          "https://urantia.nyc/audio/1924-Websters-Dictionary-Edition/LETTER-M.pdf#page=72",
+          "https://www.gutenberg.org/files/665/665-h/665-h.htm#Mesostate"
+        ],
+        "suggested_next_gate": "verify competing modern etymology and exact Greek model/admission authority"
+      },
+      "reference": "mesostate\tnoun",
+      "scope_key": [
+        "et11:family:st",
+        "8c26b122aec95ccb5617f3d254cfdc234117d136824ac9d4134310c57da4700b",
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          519863,
+          3,
+          "da3be647accfed0bd561443beb374be4c7a3d709f30598e2733dea19593c8a60",
+          "en-mesostate-en-noun-RE37gBbk"
+        ]
+      ]
+    },
+    {
+      "canonical_model_for_exact_scope": null,
+      "counted_as_resolved": false,
+      "evidence": [
+        "D125"
+      ],
+      "frequency_hints_unchanged": {},
+      "language": "en",
+      "next_gate": "resolve_exact_archived_gloss_without_automated_rewrite",
+      "pending_registry_dependency": null,
+      "prior_route": "sense_conflict",
+      "proof_update": {
+        "finding": "Additional sources confirm D125's already identified correction: only the identity acts as identity on the whole set. A nonidentity element may fix some points, which distinguishes effective from free. Preserve the archived gloss and require scoped review rather than silently rewriting it.",
+        "sources": [
+          "https://courses.physics.illinois.edu/phys509/sp2019/bmaster.pdf#page=186",
+          "https://geodesic.mae.cornell.edu/files/jake_welde_thesis.pdf#page=35"
+        ],
+        "suggested_next_gate": "unchanged exact editorial review gate, no second count"
+      },
+      "reference": "effective\tadj",
+      "scope_key": [
+        "et11:family:fac",
+        "dd27b706231354a36a3629dcfd5cce66824c0cc217951294196aa3c3405c8058",
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          44349,
+          5,
+          "e66a73d81e44171a094caa69b1f6c7f3070c2cd6f88878330623a4e709ab7055",
+          "en-effective-en-adj-rdwLHI5r"
+        ]
+      ]
+    }
+  ],
+  "schema": "stage643-national-exact-research-guard/1",
+  "v181_sha256": "79d722a6206626f1e1b0ede9cea15f09fe8540ab27a557366f1b5e65b088a0ff"
+}
