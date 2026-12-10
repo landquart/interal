@@ -17,7 +17,7 @@ jobs:
             associativvordes/audit/experimental-index/ipm-source-repair-results
       - name: Recover verified canonical and experimental results
         env:
-          GH_${{ github.token }}: TOKEN
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
