@@ -1,0 +1,96 @@
+name: D351 author archive IPM parity
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-author-archives-d351.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive-parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download exact author mirrors and audit all Russian residuals
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/d351"
+          export OUT="$RUNNER_TEMP/d351"
+          python - <<'PY'
+          import json, pathlib, os, urllib.request, hashlib, lzma, re, unicodedata, collections, statistics
+          out=pathlib.Path(os.environ['OUT'])
+          evidence=json.load(open('associativvordes/audit/experimental-index/ipm-source-repair-results/d344-original-list-forensics-20261211.json'))
+          norm=lambda s:unicodedata.normalize('NFC',s.strip().lower())
+          names={'rnc':'rnc-orig.out.lpos-clean2-biwt.tsv.xz','ruwac':'ruwac.out.gz.lpos-clean2-biwt.tsv.xz'}
+          blobs={'rnc':'8101f9475e02e3fbd8d899b3ccf593d22b83f89f','ruwac':'c54c568d375b9c994d62ecdd23cc7225ea0ab24b'}
+          reports=[]
+          for src in evidence['reports']:
+              name=src['name']
+              if name not in names: continue
+              filename=names[name]
+              url='https://raw.githubusercontent.com/ssharoff/ssharoff.github.io/master/frqc/ru/'+filename
+              errors=[]
+              data=None
+              for u in [url,url.replace('/master/','/main/'),'https://ssharoff.github.io/frqc/ru/'+filename]:
+                  try:
+                      with urllib.request.urlopen(u,timeout=60) as f: b=f.read()
+                      blob=hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+                      if blob!=blobs[name]: raise ValueError('unexpected Git blob '+blob)
+                      data=b;url=u;break
+                  except Exception as e: errors.append([u,str(e)])
+              if data is None:
+                  reports.append(dict(name=name,errors=errors,status='download_or_version_unverified'));continue
+              text=lzma.decompress(data).decode('utf-8-sig')
+              rows=[x.split('\t') for x in text.splitlines() if x.strip()]
+              old=json.load(open(src['source_path']))
+              saved={norm(k):v for x in old.values() for k,v in x.items()}
+              # Probe exact first-column head and final POS-stripped variants separately.
+              # No inferred normalization denominator or frequency is published to the index.
+              groups=collections.defaultdict(list)
+              for i,row in enumerate(rows,1):
+                  head=norm(row[0])
+                  for k in {head,re.sub(r'_[a-zа-я]+$','',head)}:
+                      groups[k].append([i,row])
+              matched=[]
+              for target in src['results']:
+                  keys={norm(x[0]) for x in target.get('registered_head_lookups',[])}|{norm(target['recorded_word'])}
+                  hits={str(i):row for k in keys for i,row in groups.get(k,[])}
+                  matched.append(dict(lexeme_id=target['lexeme_id'],keys=sorted(keys),raw_rows=hits))
+              # Compare existing values against all numeric columns as a diagnostic only.
+              # Record raw ratios; do not assume columns are IPM or infer exact denominators.
+              sample=[]
+              for k,v in sorted(saved.items()):
+                  hits=groups.get(k,[])
+                  if len(hits)!=1: continue
+                  i,row=hits[0]
+                  sample.append(dict(key=k,saved_ipm=v,line=i,raw_row=row))
+                  if len(sample)>=2000:break
+              report=dict(name=name,url=url,git_blob=blob,sha256=hashlib.sha256(data).hexdigest(),
+                  raw_rows=len(rows),first_rows=rows[:8],column_counts=dict(collections.Counter(map(len,rows))),
+                  saved_keys=len(saved),saved_keys_found=sum(k in groups for k in saved),
+                  targets=len(matched),targets_with_raw_matches=sum(bool(x['raw_rows']) for x in matched),
+                  targets_without_raw_matches=sum(not x['raw_rows'] for x in matched),
+                  target_results=matched,anchor_sample=sample,status='raw_parity_diagnostic_only')
+              reports.append(report)
+          result=dict(checkpoint='D351',reports=reports,index_changed=False,source_roster_unchanged=True,exact_ipm_promoted=0)
+          (out/'report.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+          for r in reports: print(json.dumps({k:v for k,v in r.items() if k not in ('target_results','anchor_sample')},ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d351-author-archive-parity
+          path: ${{ runner.temp }}/d351/report.json
+          if-no-files-found: error
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm test
+      - run: node tests/index-frequency-roster.test.mjs
+      - run: node scripts/audit-ipm-loader-d347.mjs
+      - run: node scripts/build-associative-candidate-index.mjs --dry-run --no-write --languages=en
