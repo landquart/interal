@@ -8,13 +8,32 @@ import { isAbortError, normalizeAbortError } from './qwen-client.js';
 const frequencyCache = new Map();
 export const SCORE_CONFIG = { ipmRef: 300 };
 
-// D344–D346: these published tables are filtered or have incomplete
-// lexical-analysis coverage. File names alone do not declare completeness.
+// Source-lock 4.7 records unknown or truncated coverage for all 23 adapted tables.
+// D344–D346 further establish filtering for the four residual sources.
 const INCOMPLETE_SOURCE_FILES = new Set([
-  'rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json',
-  'ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json',
-  'lexique383.livres.lemma.cleaned_ipm6.json',
-  'lexik.wikipedia.lemma.cleaned_ipm6.json'
+  "bnc-clean2.lemmatized_spacy_ipm6.json",
+  "corpes_xxi.lemma.cleaned_ipm6.json",
+  "deu_lemma_rank_word_ipm_corrected.json",
+  "dlexdb.lemma.cleaned_ipm6.json",
+  "es_wordlist.lemmatized_stanza_ipm6.json",
+  "hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+  "hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+  "hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+  "hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+  "hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+  "hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+  "hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+  "hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+  "hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json",
+  "lexik.wikipedia.lemma.cleaned_ipm6.json",
+  "lexique383.livres.lemma.cleaned_ipm6.json",
+  "lifcach_1.1_all.lemma.cleaned_ipm6.json",
+  "rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+  "ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+  "sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+  "sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+  "sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+  "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
 ]);
 
 export function isIncompleteFrequencySource(source, fileName) {
