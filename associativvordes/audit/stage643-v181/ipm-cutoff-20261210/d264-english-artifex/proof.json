@@ -1,0 +1,645 @@
+{
+  "recorded_only": true,
+  "records": [
+    {
+      "F": [
+        47.97640426229724,
+        47.97640426229724
+      ],
+      "archive_locks": [
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fac:en:latin-pivot:artifex"
+          ],
+          "1d61006da9bd3f89501ee047bdb6d21f4e236a2cf2c3207a4cd491c85359feaf"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')='et11:family:fac' AND json_extract(payload,'$.reference')=?",
+          [
+            "artificial ice\tnoun"
+          ],
+          "6ad85311296253d5805eb057e828663641a8e11742cbb1cd52d1de7284d3725d"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')='et11:family:fac' AND json_extract(payload,'$.reference')=?",
+          [
+            "artificialness\tnoun"
+          ],
+          "24f73acd3d727d4af3d0d1bbe57a584cd1ceb7443e312daafd5d13f174ec0b29"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')='et11:family:fac' AND json_extract(payload,'$.reference')=?",
+          [
+            "unartificial\tadj"
+          ],
+          "9bc3df4157b1fca08f3b06161f0ee038dcb45ddab3b6cf65aac68ed0efa1e8bc"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "artificial ice\tnoun",
+          100,
+          100
+        ],
+        [
+          "external",
+          "artificialness\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "unartificial\tadj",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "artificial ice\tnoun",
+          100,
+          100
+        ],
+        [
+          "external",
+          "artificiality\tnoun",
+          4.304722686876593,
+          4.304722686876593
+        ],
+        [
+          "external",
+          "artificially\tadv",
+          19.26143025682338,
+          19.26143025682338
+        ],
+        [
+          "external",
+          "artificialness\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "unartificial\tadj",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "8a5e311e425655e85833ab5c0036cda365af295f2e458c69d4f583f2c8aa65dc",
+      "live_rank_sha256": "85e978dbec4ef0c44f80cde288e7af0aed38564054fdedba11a133d8aedc6449",
+      "maximum_possible_F": 47.259616,
+      "model": "stage643:model:fac:en:latin-pivot:artifex",
+      "new_edges": [
+        [
+          "external",
+          "artificial ice\tnoun",
+          100,
+          47.259616
+        ],
+        [
+          "external",
+          "artificiality\tnoun",
+          4.304722686876593,
+          4.304722686876593
+        ],
+        [
+          "external",
+          "artificially\tadv",
+          19.26143025682338,
+          19.26143025682338
+        ],
+        [
+          "external",
+          "artificialness\tnoun",
+          100,
+          26.240321
+        ],
+        [
+          "external",
+          "unartificial\tadj",
+          100,
+          32.80695
+        ]
+      ],
+      "proof": {
+        "comparisons": {
+          "artificial ice\tnoun": {
+            "BNC_compatible_split_upper_token_count": 737,
+            "BNC_upper": "7.693422",
+            "F_upper": 47.259616,
+            "UK_complete_artificial_family_raw_tokens": 43644,
+            "UK_upper": "48.829419",
+            "comparison_only": true,
+            "native_whole_article": [
+              811011,
+              "f52d543a93fcd9e69c8f6089e3d4bfeadd3348b9d133ce733350e86898417654"
+            ],
+            "optional_subtitle_comparison_upper_IPM": [
+              "6.517044",
+              "6.564173"
+            ],
+            "original_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                null
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                null
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            }
+          },
+          "artificialness\tnoun": {
+            "BNC_compatible_split_upper_token_count": 76,
+            "BNC_upper": "0.793352",
+            "F_upper": 26.240321,
+            "UK_complete_artificial_family_raw_tokens": 43644,
+            "UK_upper": "48.829419",
+            "comparison_only": true,
+            "native_whole_article": [
+              183480,
+              "2b35d4bf5c55a2f5b4036529c40a2128bc78ba59f2af815bf3d8a23d2090bf64"
+            ],
+            "optional_subtitle_comparison_upper_IPM": null,
+            "original_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            }
+          },
+          "unartificial\tadj": {
+            "BNC_compatible_split_upper_token_count": 433,
+            "BNC_upper": "4.520016",
+            "F_upper": 32.80695,
+            "UK_complete_artificial_family_raw_tokens": 43644,
+            "UK_upper": "48.829419",
+            "comparison_only": true,
+            "native_whole_article": [
+              730848,
+              "3b4afbccd37c88ca004e9b0080525996a28d25a3ff1fab5e8c487f1bbbe6fb1b"
+            ],
+            "optional_subtitle_comparison_upper_IPM": null,
+            "original_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            }
+          }
+        },
+        "source_points_written": false,
+        "subtitle_within_source_exact_duplicate_preimages": [
+          {
+            "exact_contributors": [
+              [
+                "artificial",
+                "artificial",
+                3478
+              ],
+              [
+                "artificials",
+                "artificials",
+                7
+              ]
+            ],
+            "historical_lookup_NFKC_matches": 868069,
+            "known_full_denominator": 534751689,
+            "original_raw_union": [
+              [
+                6702,
+                "artificial",
+                3478,
+                "cf9d61fa4701771f3a82db12bb0d63cf4843a60796eff6d5320b42f126105729"
+              ],
+              [
+                213952,
+                "artificials",
+                7,
+                "1df27b6d413843f2ba12ebb9233eeca26b946e7529f65fd1cba75aae89134e1b"
+              ]
+            ]
+          },
+          {
+            "exact_contributors": [
+              [
+                "artificial",
+                "artificial",
+                4523
+              ],
+              [
+                "artificial",
+                "artiﬁcial",
+                2
+              ],
+              [
+                "artificials",
+                "artificials",
+                7
+              ]
+            ],
+            "historical_lookup_NFKC_matches": 990478,
+            "known_full_denominator": 690871569,
+            "original_raw_union": [
+              [
+                6793,
+                "artificial",
+                4523,
+                "c4d3f151e115d12d9043c343041656b34f2d427efb6746ddba8a61f08b2ed20b"
+              ],
+              [
+                281587,
+                "artificials",
+                7,
+                "1df27b6d413843f2ba12ebb9233eeca26b946e7529f65fd1cba75aae89134e1b"
+              ],
+              [
+                563540,
+                "'artificial",
+                2,
+                "01d92e0658ba3035583973e82dae7347199d65ae968599f8a118724db273421a"
+              ],
+              [
+                691198,
+                "artiﬁcial",
+                2,
+                "19bbf12be8664995c5a01e405013c6b2fe488a0dfd9a4ebe857f9afb543820f8"
+              ],
+              [
+                1408004,
+                "artificial-",
+                1,
+                "84e2d39f3b48b36379c6b761024e318c68b33c357ed6ae00053098eb21da0c8c"
+              ]
+            ]
+          }
+        ]
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:1171"
+    },
+    {
+      "F": [
+        47.97640426229724,
+        47.97640426229724
+      ],
+      "archive_locks": [
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fac:en:latin-pivot:artifex"
+          ],
+          "9388dfb54f4e8367aca3e1a22cbe42f0fa229b50fddb271d350226d15781a018"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')='et11:family:fac' AND json_extract(payload,'$.reference')=?",
+          [
+            "artificial ice\tnoun"
+          ],
+          "6ad85311296253d5805eb057e828663641a8e11742cbb1cd52d1de7284d3725d"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')='et11:family:fac' AND json_extract(payload,'$.reference')=?",
+          [
+            "artificialness\tnoun"
+          ],
+          "24f73acd3d727d4af3d0d1bbe57a584cd1ceb7443e312daafd5d13f174ec0b29"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')='et11:family:fac' AND json_extract(payload,'$.reference')=?",
+          [
+            "unartificial\tadj"
+          ],
+          "9bc3df4157b1fca08f3b06161f0ee038dcb45ddab3b6cf65aac68ed0efa1e8bc"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "artificial ice\tnoun",
+          100,
+          100
+        ],
+        [
+          "external",
+          "artificialness\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "unartificial\tadj",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "artificial ice\tnoun",
+          100,
+          100
+        ],
+        [
+          "external",
+          "artificiality\tnoun",
+          4.304722686876593,
+          4.304722686876593
+        ],
+        [
+          "external",
+          "artificially\tadv",
+          19.26143025682338,
+          19.26143025682338
+        ],
+        [
+          "external",
+          "artificialness\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "unartificial\tadj",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "8a5e311e425655e85833ab5c0036cda365af295f2e458c69d4f583f2c8aa65dc",
+      "live_rank_sha256": "4b6d5d93e10728cba124b25f646c05b6791111b097a7b92bec3af3e018f29511",
+      "maximum_possible_F": 47.259616,
+      "model": "stage643:model:fac:en:latin-pivot:artifex",
+      "new_edges": [
+        [
+          "external",
+          "artificial ice\tnoun",
+          100,
+          47.259616
+        ],
+        [
+          "external",
+          "artificiality\tnoun",
+          4.304722686876593,
+          4.304722686876593
+        ],
+        [
+          "external",
+          "artificially\tadv",
+          19.26143025682338,
+          19.26143025682338
+        ],
+        [
+          "external",
+          "artificialness\tnoun",
+          100,
+          26.240321
+        ],
+        [
+          "external",
+          "unartificial\tadj",
+          100,
+          32.80695
+        ]
+      ],
+      "proof": {
+        "comparisons": {
+          "artificial ice\tnoun": {
+            "BNC_compatible_split_upper_token_count": 737,
+            "BNC_upper": "7.693422",
+            "F_upper": 47.259616,
+            "UK_complete_artificial_family_raw_tokens": 43644,
+            "UK_upper": "48.829419",
+            "comparison_only": true,
+            "native_whole_article": [
+              811011,
+              "f52d543a93fcd9e69c8f6089e3d4bfeadd3348b9d133ce733350e86898417654"
+            ],
+            "optional_subtitle_comparison_upper_IPM": [
+              "6.517044",
+              "6.564173"
+            ],
+            "original_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                null
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                null
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            }
+          },
+          "artificialness\tnoun": {
+            "BNC_compatible_split_upper_token_count": 76,
+            "BNC_upper": "0.793352",
+            "F_upper": 26.240321,
+            "UK_complete_artificial_family_raw_tokens": 43644,
+            "UK_upper": "48.829419",
+            "comparison_only": true,
+            "native_whole_article": [
+              183480,
+              "2b35d4bf5c55a2f5b4036529c40a2128bc78ba59f2af815bf3d8a23d2090bf64"
+            ],
+            "optional_subtitle_comparison_upper_IPM": null,
+            "original_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            }
+          },
+          "unartificial\tadj": {
+            "BNC_compatible_split_upper_token_count": 433,
+            "BNC_upper": "4.520016",
+            "F_upper": 32.80695,
+            "UK_complete_artificial_family_raw_tokens": 43644,
+            "UK_upper": "48.829419",
+            "comparison_only": true,
+            "native_whole_article": [
+              730848,
+              "3b4afbccd37c88ca004e9b0080525996a28d25a3ff1fab5e8c487f1bbbe6fb1b"
+            ],
+            "optional_subtitle_comparison_upper_IPM": null,
+            "original_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            }
+          }
+        },
+        "source_points_written": false,
+        "subtitle_within_source_exact_duplicate_preimages": [
+          {
+            "exact_contributors": [
+              [
+                "artificial",
+                "artificial",
+                3478
+              ],
+              [
+                "artificials",
+                "artificials",
+                7
+              ]
+            ],
+            "historical_lookup_NFKC_matches": 868069,
+            "known_full_denominator": 534751689,
+            "original_raw_union": [
+              [
+                6702,
+                "artificial",
+                3478,
+                "cf9d61fa4701771f3a82db12bb0d63cf4843a60796eff6d5320b42f126105729"
+              ],
+              [
+                213952,
+                "artificials",
+                7,
+                "1df27b6d413843f2ba12ebb9233eeca26b946e7529f65fd1cba75aae89134e1b"
+              ]
+            ]
+          },
+          {
+            "exact_contributors": [
+              [
+                "artificial",
+                "artificial",
+                4523
+              ],
+              [
+                "artificial",
+                "artiﬁcial",
+                2
+              ],
+              [
+                "artificials",
+                "artificials",
+                7
+              ]
+            ],
+            "historical_lookup_NFKC_matches": 990478,
+            "known_full_denominator": 690871569,
+            "original_raw_union": [
+              [
+                6793,
+                "artificial",
+                4523,
+                "c4d3f151e115d12d9043c343041656b34f2d427efb6746ddba8a61f08b2ed20b"
+              ],
+              [
+                281587,
+                "artificials",
+                7,
+                "1df27b6d413843f2ba12ebb9233eeca26b946e7529f65fd1cba75aae89134e1b"
+              ],
+              [
+                563540,
+                "'artificial",
+                2,
+                "01d92e0658ba3035583973e82dae7347199d65ae968599f8a118724db273421a"
+              ],
+              [
+                691198,
+                "artiﬁcial",
+                2,
+                "19bbf12be8664995c5a01e405013c6b2fe488a0dfd9a4ebe857f9afb543820f8"
+              ],
+              [
+                1408004,
+                "artificial-",
+                1,
+                "84e2d39f3b48b36379c6b761024e318c68b33c357ed6ae00053098eb21da0c8c"
+              ]
+            ]
+          }
+        ]
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:1171"
+    }
+  ]
+}
