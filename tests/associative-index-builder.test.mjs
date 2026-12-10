@@ -71,8 +71,10 @@ assert.equal(alternative.rank, 1, 'uses the minimum valid rank from merged sourc
 assert.equal(JSON.stringify(alternative).includes('source_ranks'), false, 'runtime entry does not include source_ranks diagnostics');
 assert.equal(firstAllEntries.find(entry => entry.normalized === 'zeta').rank, null, 'rank is null when all sources lack rank');
 assert.equal(JSON.stringify(firstAllEntries).includes('50001'), false, 'candidate-index does not write fake fallback rank');
-assert.ok(Number.isFinite(alternative.frequency_score), 'frequency_score finite');
-assert.ok(alternative.frequency_score >= 0 && alternative.frequency_score <= 100, 'frequency_score range');
+assert.equal(alternative.frequency_score,null,'missing truncated web value is unknown');
+assert.ok(alternative.frequency_interval.min>=0 && alternative.frequency_interval.max<=100 && alternative.frequency_interval.min<alternative.frequency_interval.max);
+assert.equal(alternative.category_breakdown.web.category_weight,1/3);
+assert.deepEqual(alternative.category_breakdown.web.ipm_values,[null]);
 assert.equal(first.manifest.global_config_hash.length, 64, 'global_config_hash present');
 assert.equal(first.manifest.languages.en.language_config_hash.length, 64, 'language_config_hash present');
 assertCanonicalShardOrder(first.entries, 'builder writes a shard in canonical search_form/normalized/word order');
