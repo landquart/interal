@@ -1,0 +1,77 @@
+name: V181 D211 exact Russian CED and extradition
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d211-ru-ced-and-extradition.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d211-ru-ced-contrast/**'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d210-ru-extradition-proof/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch exact D209 and both complete Russian dictionary editions
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          parent_id=16376640061
+          parent_sha=302d902182579bb46b7a83d4950381eb04b5cd131198ad327af6c6d0dfc8daa1
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$parent_id/zip" -o parent.zip &
+          A=$!
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16068444968/zip" -o ru-locked.zip &
+          B=$!
+          curl -fLsS --retry 3 'https://kaikki.org/ruwiktionary/raw-wiktextract-data.jsonl.gz' -o ru-native.gz &
+          C=$!
+          wait "$A"; wait "$B"; wait "$C"
+          printf '%s  parent.zip\n' "$parent_sha" | sha256sum -c
+          echo 'a42b93f0e64a3cc00fd0caceb8e373fceddcd532afd77a324001a29d4c2b05d0  ru-locked.zip' | sha256sum -c
+          echo '98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da  ru-native.gz' | sha256sum -c
+          unzip -oq parent.zip
+          sha256sum -c SHA256SUMS
+          zstd -dq D209.sqlite.zst
+          python - <<'PY'
+          from zipfile import ZipFile
+          from shutil import copyfileobj
+          with ZipFile('ru-locked.zip') as z:
+              member,=[x for x in z.infolist() if x.file_size==90794686]
+              with z.open(member) as s,open('ru-subset.gz','wb') as d:copyfileobj(s,d)
+          PY
+          echo '86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e  ru-subset.gz' | sha256sum -c
+      - name: Replay exact lexical sense census and publish checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d211-ru-ced-contrast"
+          E="$(dirname "$P")/d210-ru-extradition-proof"
+          cd "$RUNNER_TEMP"
+          python "$P/compile.py" D209.sqlite ru-subset.gz ru-native.gz > proof.json
+          cmp proof.json "$P/proof.json"
+          python "$E/compile.py" D209.sqlite > extradition-proof.json
+          cmp extradition-proof.json "$E/proof.json"
+          python "$P/test_guards.py" D209.sqlite
+          python "$P/apply.py" D209.sqlite parent.json proof.json extradition-proof.json D211.sqlite d211.json
+          python - "$P/integration-receipt.json" d211.json <<'PY'
+          import json,sys
+          x,y=[json.load(open(k)) for k in sys.argv[1:]]
+          for q in (x,y):q.pop("physical_sha256")
+          assert x==y
+          PY
+          mkdir artifact
+          zstd -q -3 -T0 D211.sqlite -o artifact/D211.sqlite.zst
+          cp d211.json artifact/parent.json
+          (cd artifact; sha256sum D211.sqlite.zst parent.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d211-national-verified-checkpoint
+          path: ${{ runner.temp }}/artifact/

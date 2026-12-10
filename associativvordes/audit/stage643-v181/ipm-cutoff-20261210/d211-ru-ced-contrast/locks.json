@@ -1,0 +1,98 @@
+{
+  "plan": {
+    "archive_sha256": {
+      "stage643_model_rank": {
+        "stage643_archive_POS_disposition": "0d8e2d65b1943cca30c19f7c0f7d11f584de880140804140d6c7186eaffe9412",
+        "stage643_archive_head_disposition": "0d8e2d65b1943cca30c19f7c0f7d11f584de880140804140d6c7186eaffe9412",
+        "stage643_original_cap_model_disposition": "18c25a28bcf18a75f9dba0e222fec7a4f5ff011412a0c1942f3a962a947e0172"
+      },
+      "stage643_working_rank": {
+        "stage643_archive_POS_disposition": "3e92a16b103ffc38718048fac5490b050b6c183676554bf7017265f06ffb2cec",
+        "stage643_archive_head_disposition": "3e92a16b103ffc38718048fac5490b050b6c183676554bf7017265f06ffb2cec",
+        "stage643_original_cap_model_disposition": "78b92c0be06a5fca3d0164a5840a99872bd0bab849bc6dbbe4c9b25fe7a17ede"
+      }
+    },
+    "children": {
+      "stage643:model:ced:ru:latin-pivot:processio": "et11:lexeme:2535",
+      "stage643:model:ced:ru:latin-pivot:processus": "et11:lexeme:2534"
+    },
+    "event_base_sha256": "d3bef6a5fd1aa0584b1ab3194d5a79a41e07453d6874069d5608e5ae5d17d645",
+    "history_sha256": {},
+    "original_routes": {
+      "et11:membership:2534": "stage643:model:ced:ru:latin-pivot:processus",
+      "et11:membership:2535": "stage643:model:ced:ru:latin-pivot:processio"
+    },
+    "predecessor": "stage643:model:ced:ru:prefix:forward:pro",
+    "supersessions": [],
+    "survives": false
+  },
+  "raw": [
+    {
+      "heads": [
+        {
+          "etymology_text": "Borrowed from French procédure, from Latin procedere (“to go forward, proceed”).",
+          "etymology_texts": null,
+          "line": 6927,
+          "pos": "noun",
+          "senses": [
+            [
+              "procedure"
+            ]
+          ],
+          "sha256": "4c5f90ef3f383f841a4b203432ee10d56befdf6a69351b2315b927fdc194e3c8",
+          "word": "процедура"
+        }
+      ],
+      "line_count": 443260,
+      "sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e"
+    },
+    {
+      "heads": [
+        {
+          "etymology_text": null,
+          "etymology_texts": [
+            "Происходит от франц. procédure «процедура, процесс», от гл. procéder «поступать, действовать; происходить», далее из лат. procedere «выходить; продвигаться», далее из pro «вперёд; для; за; вместо» + cedere «идти, ступать», восходит к праиндоевр. *ked- «идти, перемещаться». Русск. процедура заимств. через нем. Prozedur. Использованы данные Толкового словаря русского языка с включением сведений о происхождении слов (2007). См. Список литературы."
+          ],
+          "line": 158862,
+          "pos": "noun",
+          "senses": [
+            [
+              "длительное, последовательное дело, порядок, обряд"
+            ],
+            [
+              "мед., разг. то же, что лечебная процедура"
+            ],
+            [
+              "юр. порядок ведения дела в суде"
+            ],
+            [
+              "прогр. подпрограмма, предназначенная для выполнения определённой задачи"
+            ]
+          ],
+          "sha256": "b9c40302f7a5f26d2e3b47092fe8e9c9bd875ea97120e502a033db679a59eb37",
+          "word": "процедура"
+        },
+        {
+          "etymology_text": null,
+          "etymology_texts": [
+            "Происходит от лат. cessio «уступка, передача», далее из cedere «идти, ступать», восходит к праиндоевр. *ked- «идти, перемещаться»"
+          ],
+          "line": 239174,
+          "pos": "noun",
+          "senses": [
+            [
+              "уступка требования в обязательстве другому лицу, передача своих прав на что-либо кому-либо другому"
+            ],
+            [
+              "фин., юр. договор, в силу которого одна сторона (цедент) обязуется перед другой стороной (цессионарием) в установленный срок передать (уступить) принадлежащее ей право требования к третьему лицу — должнику (цессионару) с условием ответственности за недействительность переданного требования"
+            ]
+          ],
+          "sha256": "5cc9b6560d71869313636d9cc8edf4a2e5e8ce2b39bfba8b3c9f0105d341ca11",
+          "word": "цессия"
+        }
+      ],
+      "line_count": 2737018,
+      "sha256": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da"
+    }
+  ]
+}
