@@ -1,0 +1,68 @@
+name: Audit all D336 residual source identities and test classic RNC parity
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-d336-residual-source-identity.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/associative-index-retrieval-optimization-20261202
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-residual-source-identity-20261210
+            associativvordes/audit/experimental-index/ipm-recovery-d182-wikiforms
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable experimental checkpoint and original publisher files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16439772203/zip" > d336.zip
+          echo 'f572a8c64a35c31030b7dbd4e03baaafec3747c998fa11f9c7b630debab729c8  d336.zip' | sha256sum -c
+          unzip -oq d336.zip -d d336
+          (cd d336; sha256sum -c SHA256SUMS)
+          zstd -dq d336/D336.sqlite.zst -o base.sqlite
+          mkdir originals
+          for id in 16214432421 16211773835; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "originals/github-actions-artifact-$id.zip"
+          done
+          curl -fLsS --retry 2 'https://raw.githubusercontent.com/appomsk/russian-words/849f7099e23dfc78dc98427661aa386614ffda0a/russian-freq.csv' -o classic.tsv
+      - name: Audit every remaining canonical row
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          python "$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-residual-source-identity-20261210/audit.py" --base base.sqlite --parent d336/parent.json --manifest d336/source-manifest-d336.json --artifacts originals --classic classic.tsv --out result
+          (cd result; sha256sum *.json *.gz > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d336-all-residual-source-identity-audit
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+      - name: Preserve independently checked diagnostics in experimental branch
+        run: |
+          set -euo pipefail
+          DIR="associativvordes/audit/experimental-index/ipm-source-repair-results/d336-residual-source-identity-20261210"
+          mkdir -p "$DIR"; cp "$RUNNER_TEMP/result/"* "$DIR/"
+          (cd "$DIR"; sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$DIR"
+          if ! git diff --cached --quiet; then
+            git commit -m 'Persist exact D336 residual source identity diagnostics without unsupported IPM replacement'
+            git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202 || {
+              git fetch origin audit/associative-index-retrieval-optimization-20261202
+              git rebase FETCH_HEAD
+              git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
+            }
+          fi
