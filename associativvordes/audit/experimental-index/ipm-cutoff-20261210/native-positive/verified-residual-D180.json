@@ -1,0 +1,78 @@
+{
+  "schema": "verified-IPM-residual-summary-v1",
+  "workflow_run": 48476166606,
+  "job": 148912160226,
+  "commit": "ae4d77bbe0311931aab332edde8b218763ba0951",
+  "conclusion": "success",
+  "receipt": {
+    "base_sha256": "8ccf6ccf2777bba2e1e0d1e05b6e193a38ffc1e559be43be034d72bae24c9b76",
+    "binding_frequency_updates": 4,
+    "complete": false,
+    "corrected_lexemes": 3,
+    "corrected_pairs": 3,
+    "exact_F": 2196,
+    "foreign_key_check": "ok",
+    "frequency_profiles_updated": 3,
+    "global_certified": false,
+    "integrity_check": "ok",
+    "legacy_F_recomputed_without_source_changes": 0,
+    "lexemes": 14440,
+    "logical_delta_sha256": "789352855aa64f4173826f9040cc51bb00163d9b76711843bdc2308337c8a6de",
+    "membership_frequency_updates": 4,
+    "output_sha256": "5bd742a627323241517f0ecbd336d38e21817da761f0109a8752d0d94c79875a",
+    "patch_sha256": "4c0c8bc45f88bccd9cbad3004499fab23ed519728e57bdb442e6abb49d9cfef8",
+    "preferred_model_frequency_updates": 0,
+    "production_changed": false,
+    "rank_status": {
+      "stage643_model_rank": {
+        "coverage_recheck_required": 690,
+        "documented_intervals_overlap": 938,
+        "documented_winner": 3069,
+        "documented_winner_changed_or_lost": 0,
+        "external_or_prior_cap_recheck": 0,
+        "new_documented_winner": 3,
+        "new_strict_recorded_winner": 3,
+        "no_confirmed_candidate": 1,
+        "prior_strict_not_reproduced": 0,
+        "recorded_competitor_not_strictly_bounded": 551,
+        "unique_in_documented_and_current_recorded_pool": 1828,
+        "updated_rank_rows": 3
+      },
+      "stage643_working_rank": {
+        "coverage_recheck_required": 692,
+        "documented_intervals_overlap": 938,
+        "documented_winner": 3070,
+        "documented_winner_changed_or_lost": 0,
+        "external_or_prior_cap_recheck": 0,
+        "new_documented_winner": 3,
+        "new_strict_recorded_winner": 3,
+        "no_confirmed_candidate": 1,
+        "prior_strict_not_reproduced": 0,
+        "recorded_competitor_not_strictly_bounded": 550,
+        "unique_in_documented_and_current_recorded_pool": 1828,
+        "updated_rank_rows": 3
+      }
+    },
+    "source_pairs": 56650,
+    "source_points": 12417,
+    "unchanged_original_tables": 292,
+    "unknown_upper": 3122
+  },
+  "remaining_unknown_by_language": {
+    "de": 763,
+    "en": 308,
+    "es": 1001,
+    "fr": 172,
+    "it": 4,
+    "ru": 874
+  },
+  "remaining_unknown_by_language_basis": "D179 native-positive audit, minus three verified Russian Hermit source-pair bounds in D180; the native-positive pass itself was run on D179 and made zero changes.",
+  "complete": false,
+  "blockers": [
+    "Unidentified Leipzig original edition; retain 759 source intervals.",
+    "Filtered RNC document-frequency export is not a full lexical census.",
+    "Surface-form lists require verified exhaustive lexical paradigms or original contextual evidence before assigning lemma/sense frequencies.",
+    "Positive native lemma/POS pass yields no additional supported corrections; other methods remain required."
+  ],
+  "production_changed": false
+}
