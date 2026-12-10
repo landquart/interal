@@ -1,0 +1,60 @@
+name: V181 D318 Exact industrial-state formation
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d318-industrial-state-exact-scope.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d318-industrial-state-exact-scope/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover immutable D317 checkpoint
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          B="$GITHUB_WORKSPACE/associativvordes/frequency lists/en"
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16416948671/zip" -o parent.zip
+          echo '6081fa5efc4214c4b671390a0acc8896a7b41a328db3a3a844f0e0647a9e8c2c  parent.zip' | sha256sum -c
+          unzip -oq parent.zip -d parent
+          (cd parent; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D317.sqlite.zst -o D317.sqlite
+      - name: Recompute exact native formation scopes
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d318-industrial-state-exact-scope"
+
+          B="$GITHUB_WORKSPACE/associativvordes/frequency lists/en"
+          cd "$RUNNER_TEMP"
+          python "$P/test_upgrade.py"
+          python "$P/compile.py" D317.sqlite > proof.json
+          gzip -dc "$P/proof.json.gz" | cmp - proof.json
+          python "$P/apply.py" --base D317.sqlite --parent parent/parent.json --proof proof.json --lock "$P/proof-lock.json" --out result
+          python - "$P/local-verified.json" result/integration-receipt.json <<'PY'
+          import json,sys
+          p,q=[json.load(open(c)) for c in sys.argv[1:]]
+          for k in ('logical_sha256','changed_tables','scoped_winner_totals','scoped_national_winner_totals','formation_proofs_applied','different_branch_scope_count','orthographic_alias_scope_count','nonindependent_source_scope_count','rank_changes','membership_changes','source_interval_changes'):
+              assert p[k]==q[k],k
+          PY
+          python "$P/verify_checkpoint.py" --index result/D318.sqlite --receipt result/integration-receipt.json --proof proof.json
+          zstd -q -3 -T0 result/D318.sqlite -o result/D318.sqlite.zst
+          rm result/D318.sqlite
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d318-industrial-state-exact-scope-verified
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
