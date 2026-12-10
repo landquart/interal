@@ -1,0 +1,228 @@
+{
+  "checkpoint": "D348",
+  "required_source_identity": "LeXiK 1.0 base 1.2.4, Wikipedia 2026-06-01; approved lemma SHA256 a4ed2ad413883f1adc116fd99cabc1dc64568deed8e096247dbe749d6e819c23",
+  "source_identity_certified": false,
+  "integrated": false,
+  "responses": [
+    {
+      "id": "stats",
+      "url": "https://api.lectura.world/lexique/stats",
+      "status": 200,
+      "sha256": "e54fb8dd8b4dc4cbc89eecebfe02a1e0a4848c2f4f474c8a93822d03677e3380",
+      "content_type": "application/json",
+      "bytes": 344,
+      "final_url": "https://api.lectura.world/lexique/stats",
+      "keys": [
+        "lemmes",
+        "formes",
+        "lexemes",
+        "sens",
+        "traductions",
+        "entites",
+        "categories",
+        "lexik"
+      ],
+      "version_evidence": {
+        "lemmes": 839262,
+        "formes": 2580286,
+        "lexemes": 542645,
+        "sens": 688674,
+        "traductions": 1426319,
+        "entites": 2483597,
+        "categories": 873,
+        "lexik": {
+          "date_extraction": "2026-10-15T12:16",
+          "lisezmoi": "Dérivé de la base 2.1 du 2026-10-15T11:58 le 2026-10-15T12:09 (spec/07_format_v3.md).",
+          "source": "/data/work/projets/lectura/workspace/NLP/Lexique/Lexik/dist/v3"
+        }
+      }
+    },
+    {
+      "id": "mot-avocat",
+      "url": "https://api.lectura.world/lexique/mot/avocat",
+      "status": 200,
+      "sha256": "335787eb6fdc428fd71c05506b556ba343754da04539ae585d4edf4a16081f3e",
+      "content_type": "application/json",
+      "bytes": 58214,
+      "final_url": "https://api.lectura.world/lexique/mot/avocat",
+      "keys": [
+        "graphie",
+        "lemmes",
+        "entites"
+      ],
+      "lemmes": [
+        {
+          "id_lemme": "avocat#NOUN",
+          "lemme": "avocat",
+          "upos": "NOUN",
+          "n_formes": 2,
+          "freq_wikipedia": 69.529
+        },
+        {
+          "id_lemme": "avocat#ADJ",
+          "lemme": "avocat",
+          "upos": "ADJ",
+          "n_formes": 2,
+          "freq_wikipedia": 0.069
+        }
+      ],
+      "forms": [
+        {
+          "ortho": "avocat",
+          "id_lemme": "avocat#NOUN",
+          "upos": "NOUN",
+          "freq_wikipedia": 54.035,
+          "parts_wikipedia": "0.995"
+        },
+        {
+          "ortho": "avocats",
+          "id_lemme": "avocat#NOUN",
+          "upos": "NOUN",
+          "freq_wikipedia": 15.775,
+          "parts_wikipedia": "0.998"
+        },
+        {
+          "ortho": "avocat",
+          "id_lemme": "avocat#ADJ",
+          "upos": "ADJ",
+          "freq_wikipedia": 54.035,
+          "parts_wikipedia": ";;;0.001"
+        },
+        {
+          "ortho": "avocats",
+          "id_lemme": "avocat#ADJ",
+          "upos": "ADJ",
+          "freq_wikipedia": 15.775,
+          "parts_wikipedia": null
+        }
+      ]
+    },
+    {
+      "id": "formes-avocat",
+      "url": "https://api.lectura.world/lexique/formes/avocat",
+      "status": 200,
+      "sha256": "039cf57c6172215c24344f494a47021c69eff2273508962fca1554d9c5aa776e",
+      "content_type": "application/json",
+      "bytes": 2417,
+      "final_url": "https://api.lectura.world/lexique/formes/avocat"
+    },
+    {
+      "id": "mot-maison",
+      "url": "https://api.lectura.world/lexique/mot/maison",
+      "status": 200,
+      "sha256": "3d301eb59536b6402bda62d893eb86417ddb8be0b35f34fb507f21ea2cfa402d",
+      "content_type": "application/json",
+      "bytes": 132274,
+      "final_url": "https://api.lectura.world/lexique/mot/maison",
+      "keys": [
+        "graphie",
+        "lemmes",
+        "entites"
+      ],
+      "lemmes": [
+        {
+          "id_lemme": "maison#NOUN",
+          "lemme": "maison",
+          "upos": "NOUN",
+          "n_formes": 2,
+          "freq_wikipedia": 333.804
+        },
+        {
+          "id_lemme": "maison#ADJ",
+          "lemme": "maison",
+          "upos": "ADJ",
+          "n_formes": 1,
+          "freq_wikipedia": null
+        }
+      ],
+      "forms": [
+        {
+          "ortho": "maison",
+          "id_lemme": "maison#NOUN",
+          "upos": "NOUN",
+          "freq_wikipedia": 247.456,
+          "parts_wikipedia": "0.996"
+        },
+        {
+          "ortho": "maisons",
+          "id_lemme": "maison#NOUN",
+          "upos": "NOUN",
+          "freq_wikipedia": 87.364,
+          "parts_wikipedia": "0.999"
+        },
+        {
+          "ortho": "maison",
+          "id_lemme": "maison#ADJ",
+          "upos": "ADJ",
+          "freq_wikipedia": 247.456,
+          "parts_wikipedia": ";"
+        }
+      ]
+    },
+    {
+      "id": "formes-maison",
+      "url": "https://api.lectura.world/lexique/formes/maison",
+      "status": 200,
+      "sha256": "ccaf0a1b103b2a8b6bef849fffe04a95c16fefed9739b61c01eec84988377951",
+      "content_type": "application/json",
+      "bytes": 1708,
+      "final_url": "https://api.lectura.world/lexique/formes/maison"
+    },
+    {
+      "id": "mot-transvestite",
+      "url": "https://api.lectura.world/lexique/mot/transvestite",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "formes-transvestite",
+      "url": "https://api.lectura.world/lexique/formes/transvestite",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "mot-pulmonologie",
+      "url": "https://api.lectura.world/lexique/mot/pulmonologie",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "formes-pulmonologie",
+      "url": "https://api.lectura.world/lexique/formes/pulmonologie",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "mot-adrénalectomie",
+      "url": "https://api.lectura.world/lexique/mot/adr%C3%A9nalectomie",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "formes-adrénalectomie",
+      "url": "https://api.lectura.world/lexique/formes/adr%C3%A9nalectomie",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "mot-plurinationalité",
+      "url": "https://api.lectura.world/lexique/mot/plurinationalit%C3%A9",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "formes-plurinationalité",
+      "url": "https://api.lectura.world/lexique/formes/plurinationalit%C3%A9",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "mot-préterintentionnel",
+      "url": "https://api.lectura.world/lexique/mot/pr%C3%A9terintentionnel",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "formes-préterintentionnel",
+      "url": "https://api.lectura.world/lexique/formes/pr%C3%A9terintentionnel",
+      "error": "HTTP Error 404: Not Found"
+    }
+  ],
+  "workflow_run": 48663075919,
+  "workflow_commit": "3fe237cfd888e96fcb96a2ef9109bc5bb13ecfb6",
+  "artifact_id": 16463171851,
+  "artifact_sha256": "43469298b88d30d2ac8f53fd6d8ccf0d55b05bbd0d3c183f422b40682ccb18ad",
+  "new_exact_ipm": 0,
+  "remaining_unknown_upper": 736
+}
