@@ -81,3 +81,12 @@ jobs:
           assert a==b
           print("Exact SEC lexical bound and prior roster reconciled in both projections")
           PY
+          R="$C/d175-routed-rosters"
+          python "$R/apply_routed_rosters.py" "$RUNNER_TEMP/dissector.sqlite" "$RUNNER_TEMP/dissector.json" "$R/proof.json" "$RUNNER_TEMP/routed-rosters.sqlite" "$RUNNER_TEMP/routed-rosters.json"
+          python - "$R/integration-receipt.json" "$RUNNER_TEMP/routed-rosters.json" <<'PY'
+          import json,sys
+          a,b=[json.load(open(p)) for p in sys.argv[1:]]
+          for x in (a,b):x.pop("physical_sha256")
+          assert a==b
+          print("Four original-model rosters reconciled; child pools unchanged")
+          PY

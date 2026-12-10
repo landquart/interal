@@ -1,0 +1,135 @@
+[
+  {
+    "anchor": "et11:membership:5594",
+    "anchor_sense": "et11:sense:5594",
+    "child": "stage643:model:jac:de:latin-pivot:iniectio",
+    "exact_sources": [
+      {
+        "key": "de-dwds-original:53009202c48b2ee26bf48c9ae8e33d4f1a45c731d5c15f1ccc303c74b9633ebd:226",
+        "key_field": "reading",
+        "record": [
+          "external",
+          "Injektionslösung\tnoun",
+          100,
+          66.66666666666667
+        ],
+        "sha256": "300e7b2bde3b2496c4498b177f09a1ee4e6791bcd8834421177302d9dbae36af",
+        "table": "stage643_v41_exact_shared_primary_pivot_scopes"
+      }
+    ],
+    "historical_hash": {
+      "stage643_model_rank": "a710aa235bb83768a83c796118e858fb37b3a973840e92b47da483a68894b442",
+      "stage643_working_rank": "957b6a575840220ce30e1b1bb0c6b9bd59e0a32c5569e75beef8947da219c4ac"
+    },
+    "legacy": "stage643:model:jac:de:prefix:direction:in",
+    "owner_sha256": "01074ae154a3d4bfc23c4148f6135b31d18ec11a5b3849d97ab72bf521f87316",
+    "revision": 127,
+    "winner": "et11:lexeme:5595"
+  },
+  {
+    "anchor": "et11:membership:5602",
+    "anchor_sense": "et11:sense:5602",
+    "child": "stage643:model:jac:de:latin-pivot:subiectivus",
+    "exact_sources": [
+      {
+        "independent_source": "https://ids-pub.bsz-bw.de/frontdoor/deliver/index/docId/6538/file/SDS_19_2000.pdf#page=172",
+        "key": "6acc40dd12a195564d9f99758e0134b1f724344f3394fdba4683f040e6816363",
+        "key_field": "census_key",
+        "record": [
+          "external",
+          "intersubjektiv\tadj",
+          68.79509531654294,
+          35.461761983209605
+        ],
+        "sha256": "fc5db507109f265c6fb677659ff22a2e2a81a3ab294ad622064ba471b00fbfe8",
+        "table": "stage643_v154_national_competitor_census"
+      }
+    ],
+    "historical_hash": {
+      "stage643_model_rank": "6f02cb69dec235c7a2b1af96d4fcd56cec557bf64c5eda90bfbb3e1598e1b954",
+      "stage643_working_rank": "1ee6180b7efbcff5bb9c754e32d4e1c36e53e561d08bf829abc04dc65cdbd137"
+    },
+    "legacy": "stage643:model:jac:de:prefix:under:sub",
+    "owner_sha256": "f2d5d09a67068f87a6870c4558cdc345ddc77f71344d2166db94f641c96ca45a",
+    "revision": 143,
+    "winner": "et11:lexeme:5600"
+  },
+  {
+    "anchor": "et11:membership:12160",
+    "anchor_sense": "et11:sense:12160",
+    "child": "stage643:model:trah:de:latin-pivot:extractio",
+    "exact_sources": [
+      {
+        "key": "de-dwds-original:f925fb7e8fae6235f593422defab6eeba2c85abdc0b9808a06a6abaa8e56d2f7:240",
+        "key_field": "reading",
+        "record": [
+          "external",
+          "Extraktionsverfahren\tnoun",
+          100,
+          66.66666666666667
+        ],
+        "sha256": "03e1828492505203c3b4ceec75de0a94067ce4e37d8238b5e012256fa53ae42d",
+        "table": "stage643_v41_exact_shared_primary_pivot_scopes"
+      }
+    ],
+    "historical_hash": {
+      "stage643_model_rank": "d5da476a32805afbee2364266239f267ae4677666235dd867d41824166683be7",
+      "stage643_working_rank": "35105d340ea8e2a916bc7255471976edddd00a566a9dc7329dcb13c7e8dd045d"
+    },
+    "legacy": "stage643:model:trah:de:prefix:out:ex",
+    "owner_sha256": "7333c16b5d194862038e6a28e586eeb354c139bda123f64158abde546d20f13a",
+    "revision": 128,
+    "winner": "et11:lexeme:12165"
+  },
+  {
+    "anchor": "et11:membership:12238",
+    "anchor_sense": "et11:sense:12238",
+    "child": "stage643:model:tribu:en:latin-pivot:retributio",
+    "exact_sources": [
+      {
+        "key": "en-retributional-en-adj-2eJ2rmcS",
+        "key_field": "reading",
+        "record": [
+          "external",
+          "retributional\tadj",
+          66.6763453898193,
+          66.6763453898193
+        ],
+        "sha256": "9ecf2aa31c6b2c86388e9ac5993144df7ad6e2c3aca45f7907d69911fa62db8f",
+        "table": "stage643_v33_exact_national_native_scoped_population"
+      },
+      {
+        "key": "en-retributionary-en-adj-zvHzE4gD",
+        "key_field": "reading",
+        "record": [
+          "external",
+          "retributionary\tadj",
+          100,
+          66.66666666666667
+        ],
+        "sha256": "9a2bcf585eb040fd3f0cfe6f2790488b9c735af3d3aa53f9876976cfaed892ab",
+        "table": "stage643_v21_indexed_national_morphology"
+      },
+      {
+        "key": "en-retributionist-en-noun-S7~iz-GW",
+        "key_field": "sense",
+        "record": [
+          "external",
+          "retributionist\tnoun",
+          66.68601101131524,
+          66.68601101131524
+        ],
+        "sha256": "09526ed856b7ceed2a0e56eb9f743227bdd58194a98281f9e8b2a0f8f1ee080e",
+        "table": "stage643_national_competitor_evidence"
+      }
+    ],
+    "historical_hash": {
+      "stage643_model_rank": "427123ca8324678e0d661fe0e17274ae7406c06b0ec7799c8159b93da211798e",
+      "stage643_working_rank": "80c50f8f13678807a507ef5d5708c96f8a3fa1fc61e41398325faa6180dc4fde"
+    },
+    "legacy": "stage643:model:tribu:en:prefix:back:re",
+    "owner_sha256": "2cf9eb6313d0717ee66f22c3d32c17dc9ee4e61d0f68dff5c4fbe92331d549fa",
+    "revision": 128,
+    "winner": "et11:lexeme:12237"
+  }
+]
