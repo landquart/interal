@@ -20,4 +20,4 @@ jobs:
       - run: node tests/frequency-incomplete-source-regression.test.mjs
       - run: npm ci
       - run: npm test
-      - run: node scripts/build-associative-candidate-index.mjs --dry-run --no-write --language=en
+      - run: node scripts/build-associative-candidate-index.mjs --dry-run --no-write --languages=en
