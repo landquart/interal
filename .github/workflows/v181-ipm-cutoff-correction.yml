@@ -17,6 +17,7 @@ jobs:
           sparse-checkout: |
             associativvordes/audit/stage643-v181
             associativvordes/frequency lists/es
+            associativvordes/frequency lists/en
             associativvordes/retrieval-optimization/models-6.4.3
             associativvordes/retrieval-optimization/models-6.4.3/d129-exact-ukwac-and-fanac-rank-proof-20261209
             associativvordes/retrieval-optimization/models-6.4.3/d130-exact-dewac-and-ruwac-replays-20261209
@@ -66,4 +67,17 @@ jobs:
           for x in (a,b):x.pop("output_sha256")
           assert a==b,(a,b)
           print("Historical recorded-pool recheck verified")
+          PY
+          B="$C/d174-bnc-dissector"
+          (cd "$B"; python -m unittest -v test_native_envelope)
+          curl -fLsS --retry 2 'https://raw.githubusercontent.com/ssharoff/robust/0c167487798b804c9128f4bf35558ea8fc1772df/bnc-doc.num.xz' -o "$RUNNER_TEMP/bnc-doc.num.xz"
+          python "$B/scan_dissector_native_envelope.py" "$RUNNER_TEMP/bnc-doc.num.xz" 'associativvordes/frequency lists/en/bnc-clean2.lemmatized_spacy_ipm6.json' "$RUNNER_TEMP/bnc-surface.json"
+          cmp "$B/native-envelope.json" "$RUNNER_TEMP/bnc-surface.json"
+          python "$B/apply_dissector.py" "$RUNNER_TEMP/rechecked.sqlite" "$RUNNER_TEMP/rechecked.json" "$B/native-envelope.json" "$RUNNER_TEMP/dissector.sqlite" "$RUNNER_TEMP/dissector.json"
+          python - "$B/integration-receipt.json" "$RUNNER_TEMP/dissector.json" <<'PY'
+          import json,sys
+          a,b=[json.load(open(p)) for p in sys.argv[1:]]
+          for x in (a,b):x.pop("sha256_physical")
+          assert a==b
+          print("Exact SEC lexical bound and prior roster reconciled in both projections")
           PY
