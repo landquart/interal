@@ -1,0 +1,63 @@
+name: Publish verified D336 and exact 2016 source selections
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-publish-d336.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/associative-index-retrieval-optimization-20261202
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-source-repair-results
+      - name: Recover immutable independently validated Spanish migration and publisher selections
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          fetch() { gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > "$3.zip"; echo "$2  $3.zip" | sha256sum -c; unzip -oq "$3.zip" -d "$3"; (cd "$3"; sha256sum -c SHA256SUMS); }
+          fetch 16439772203 f572a8c64a35c31030b7dbd4e03baaafec3747c998fa11f9c7b630debab729c8 d336
+          fetch 16438089433 8fe67233c6f6e92fa1a76cffdf3df728406e494679f01ce0da8183a43891d42a selection-en
+          fetch 16439144620 3b6cc77bf5526652b33fc169d7f58f6b3e70583cc0dbfc36e40fe8b47fb736c9 selection-es
+          fetch 16437474316 937469e312677e3e45e10259e13664a74dc4cb895b0ce391794e35e029094049 selection-it
+          python - <<'PY'
+          import json
+          r=json.load(open('d336/parent.json'))
+          assert r['logical_sha256']=='5179ad7ec2ea00e03fa93f5ec09d00bebf6419ec12a1225a2f8c4c1146cd724d'
+          assert r['physical_sha256']=='68a2ec1c2706104cce1ff7813235d58713ba7e7f7d2fd00f42ddfefe144eff27'
+          assert r['all_verified_archived_source_slots_migrated']==2952 and r['experimental_unknown_upper']==807
+          assert r['experimental_only'] and not r['actual_lexical_IPM_recovery_complete'] and not r['production_changed']
+          a=json.load(open('d336/es/receipt.json'))
+          assert a['all_historical_rows_native_verified'] and a['historical_surface_rows']==101981 and a['denominator']==972972054
+          assert a['alternate_case_rule_event_disagreements']==0
+          for lang,n in [('en',105732),('es',76124),('it',41862)]:
+              v=json.load(open('selection-'+lang+'/receipt.json'))
+              assert v['selected_documents']==n and v['publisher_selection_recovered'] and not v['full_published_surface_count_parity_verified']
+          PY
+      - name: Persist verified count allocation, provenance and exact selection manifests
+        run: |
+          set -euo pipefail
+          DIR=associativvordes/audit/experimental-index/ipm-source-repair-results/d336-spanish-20261210
+          mkdir -p "$DIR/publisher-selection-2016"
+          cp "$RUNNER_TEMP/d336/"{parent.json,source-audit.json,bounds.jsonl.gz,source-staging-receipt.json,source-observations.jsonl.gz,source-manifest-d336.json,source-versions.json} "$DIR/"
+          cp -r "$RUNNER_TEMP/d336/es" "$DIR/"
+          cp "$RUNNER_TEMP/d336/SHA256SUMS" "$DIR/full-artifact-SHA256SUMS"
+          for lang in en es it; do cp -r "$RUNNER_TEMP/selection-$lang" "$DIR/publisher-selection-2016/$lang"; done
+          (cd "$DIR"; find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > /tmp/d336-publish-sha; mv /tmp/d336-publish-sha SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$DIR"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Persist exact Spanish historical counts, D336 frequency delta and original 2016 document selections'
+          git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202 || {
+            git fetch origin audit/associative-index-retrieval-optimization-20261202
+            git rebase FETCH_HEAD
+            git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
+          }
+          echo "PUBLISHED_SHA $(git rev-parse HEAD)"
