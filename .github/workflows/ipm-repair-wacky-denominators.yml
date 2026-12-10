@@ -1,0 +1,73 @@
+name: Repair cutoff-normalized WaCky sources
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/ipm-repair-wacky-denominators.yml'
+      - 'associativvordes/audit/experimental-index/ipm-source-repair/wacky-denominators-20261210/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [en, de, fr]
+    env:
+      LANG_CODE: ${{ matrix.language }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-source-repair/wacky-denominators-20261210
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d250-mass-en-competitors/evidence
+            associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
+            associativvordes/frequency lists
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch and verify exact original source
+        run: |
+          python - <<'PY'
+          import json,os,subprocess,zipfile,hashlib,shutil
+          from pathlib import Path
+          m=json.load(open('associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction/source-manifest.json'))
+          print(type(m).__name__, list(m)[:5] if isinstance(m,dict) else len(m))
+          def walk(x):
+              if isinstance(x,dict):
+                  yield x
+                  for v in x.values():yield from walk(v)
+              elif isinstance(x,list):
+                  for v in x:yield from walk(v)
+          lang=os.environ['LANG_CODE']
+          aid,member={'en':(16010188686,'uk.7z'),'de':(16010219617,'de.7z'),'fr':(16214582088,'original.raw')}[lang]
+          subprocess.run(['gh','api',f'repos/{os.environ["GITHUB_REPOSITORY"]}/actions/artifacts/{aid}/zip'],check=True,stdout=open('native.zip','wb'))
+          with zipfile.ZipFile('native.zip') as z:
+              candidates=[n for n in z.namelist() if n.rsplit('/',1)[-1]==member]
+              assert len(candidates)==1,candidates
+              with z.open(candidates[0]) as src,open('native.7z','wb') as dst:shutil.copyfileobj(src,dst)
+          print('ORIGINAL_SHA256',hashlib.file_digest(open('native.7z','rb'),'sha256').hexdigest())
+          PY
+      - name: Replay complete original counts and correct denominator
+        run: |
+          python - <<'PY'
+          import os,json,subprocess
+          from pathlib import Path
+          lang=os.environ['LANG_CODE']
+          root=Path('associativvordes/frequency lists')
+          names={'en':'uk','de':'de','fr':'fr'}
+          fs=[p for p in root.rglob('sorted.*') if p.is_file() and ('/'+lang+'/' in str(p) or ('.'+names[lang]+'.' in p.name))]
+          assert len(fs)==1,fs
+          subprocess.run(['python','associativvordes/audit/experimental-index/ipm-source-repair/wacky-denominators-20261210/rebuild.py','--language',lang,'--raw','native.7z','--approved',str(fs[0]),'--manifest','associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction/source-manifest.json','--out','result'],check=True)
+          PY
+          (cd result && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wacky-denominator-${{ matrix.language }}
+          path: result
+          retention-days: 90
