@@ -1,0 +1,72 @@
+name: V181 D224 exact English roster checks
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d224-en-rosters.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d224-en-roster-integration/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch and verify the exact snapshot and locked English source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          fetch () { curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" -o "$2"; }
+          fetch 16375634402 parent.zip & A=$!
+          fetch 16067239172 english.zip & B=$!
+          wait "$A"; wait "$B"
+          echo 'e30e117a87c5e0e32a07c864e85034f0a1702b2fefdbf2ff584d1380ecb16a85  parent.zip' | sha256sum -c
+          echo 'd1164c529db892e3f6640dc2caae47e8f8ad9a266f077dfd36227d1bfa80dc07  english.zip' | sha256sum -c
+          unzip -oq parent.zip
+          sha256sum -c SHA256SUMS
+          zstd -dq D221.sqlite.zst
+          python - <<'PY'
+          from zipfile import ZipFile
+          from shutil import copyfileobj
+          with ZipFile('english.zip') as z:
+              members=[f'original.gz.part-0{i}' for i in range(3)]
+              assert sum(z.getinfo(m).file_size for m in members)==534186395
+              with open('en.gz','wb') as d:
+                  for m in members:
+                      with z.open(m) as s: copyfileobj(s,d)
+          PY
+      - name: Replay exact rosters and audit all unchanged records
+        shell: bash
+        run: |
+          set -euo pipefail
+          B="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210"
+          E="$B/d222-en-clam-rid-spec"
+          P="$B/d224-en-roster-integration"
+          cd "$RUNNER_TEMP"
+          python "$E/scan.py" en.gz > exact-heads.json
+          gzip -dc "$E/raw-heads.json.gz" | cmp exact-heads.json -
+          python "$E/compile.py" D221.sqlite exact-heads.json > en-proof.json
+          cmp en-proof.json "$E/proof.json"
+          python "$P/apply.py" D221.sqlite parent.json "$P/proof-lock.json" D224.sqlite d224.json en-proof.json
+          python - "$P/integration-receipt.json" d224.json <<'PY'
+          import json,sys
+          x,y=[json.load(open(k)) for k in sys.argv[1:]]
+          for q in (x,y):q.pop("physical_sha256")
+          assert x==y
+          PY
+          mkdir artifact
+          zstd -q -3 -T0 D224.sqlite -o artifact/D224.sqlite.zst
+          cp d224.json artifact/parent.json
+          (cd artifact; sha256sum D224.sqlite.zst parent.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d224-national-verified-checkpoint
+          path: ${{ runner.temp }}/artifact/

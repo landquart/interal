@@ -1,0 +1,537 @@
+{
+  "blockers": [
+    {
+      "edge": {
+        "contrast": "both documented alternatives (deris- participial stem, or the English noun derision by analogy) bypass derisor; Oxford precludes certification of sibling derisio",
+        "formation": "From derisive + -ness.",
+        "independent_witnesses": [
+          "https://www.oxfordlearnersdictionaries.com/us/definition/english/derisive",
+          "https://alatius.com/ls/index.php?id=13306"
+        ],
+        "prior_census_sha256": "3f9e0578de7901221599f5fa362cc35d5a4f1b82670b164ff6b20b978888b303",
+        "prior_statuses": [
+          "documented_formation_admission_separate",
+          "documented_formation_admission_separate"
+        ],
+        "slots": [
+          {
+            "glosses": [
+              "The condition of being derisive"
+            ],
+            "id": "en-derisiveness-en-noun-eXhi2Kkv",
+            "slot": 0
+          },
+          {
+            "glosses": [
+              "Derisive behaviour"
+            ],
+            "id": "en-derisiveness-en-noun-ZCyP7E1f",
+            "slot": 1
+          }
+        ],
+        "source_line": 195886,
+        "source_sha256": "fa3b9ae1174bf445ed0d57c271564f4672e86ddaf29e02c0aed22d99dcac8612"
+      },
+      "model": "stage643:model:rid:en:latin-pivot:derisio",
+      "reason": "Positive Oxford alternative derives derisive from derision by analogy; entire derisiveness cannot be excluded from this child.",
+      "source": "https://www.oxfordlearnersdictionaries.com/us/definition/english/derisive"
+    },
+    {
+      "edge": {
+        "contrast": "mining verb prospect itself converts from a noun from Latin prospectus; no child exclusion",
+        "formation": "From prospect + -or.",
+        "independent_witnesses": [],
+        "prior_census_sha256": "19ca5172526d1f16ab26dba82ac29fc863db0aa4405f20cbcf69ca4c85a08ffb",
+        "prior_statuses": [
+          "prior_exact_scope_hold"
+        ],
+        "slots": [
+          {
+            "glosses": [
+              "A person who explores or prospects an area in search of mineral deposits, such as gold."
+            ],
+            "id": "en-prospector-en-noun-eYLlPaOP",
+            "slot": 0
+          }
+        ],
+        "source_line": 84433,
+        "source_sha256": "a2f48fff351f48d0f0959bde53ab0d45272b261987a2b8ccdb0de32e4e466152"
+      },
+      "model": "stage643:model:spec:en:latin-pivot:prospectus",
+      "reason": "Mining verb prospect is converted from noun prospect < Latin prospectus in source; prospector cannot be excluded."
+    },
+    {
+      "edge": {
+        "contrast": "ordinary suspect-based scope documented, Korean technical naming historical gate persists",
+        "formation": "From suspect + -ive.",
+        "independent_witnesses": [
+          "https://eprints.soas.ac.uk/15639/1/Rangelov_3453.pdf#page=151"
+        ],
+        "prior_census_sha256": "babea1db3661b3c5bec6cf34f97cd1f2f34377cf258aee994a1bb01e50c0f14b",
+        "prior_statuses": [
+          "documented_formation_admission_separate",
+          "prior_exact_scope_hold"
+        ],
+        "slots": [
+          {
+            "glosses": [
+              "Arousing or based on suspicion."
+            ],
+            "id": "en-suspective-en-adj-X4cT85pQ",
+            "slot": 0
+          },
+          {
+            "glosses": [
+              "Being or relating to a specific Korean verb form usually formed with the suffix -지 (-ji, “-ji”), and typically used to deny or qualify something said by another."
+            ],
+            "id": "en-suspective-en-adj-AoGDPhIp",
+            "slot": 1
+          }
+        ],
+        "source_line": 214055,
+        "source_sha256": "f1ce0b1736a7e76717b1873f0eb7df69987e0d67afcb48018c4ffa747db69ab0"
+      },
+      "model": "stage643:model:spec:en:latin-pivot:suspicio",
+      "reason": "Korean technical sense independent printed formation needs exact coined history; prior whole typed comparator not cleared."
+    }
+  ],
+  "frozen_heads_sha256": "472c6f3adcf828ef5cbe1c837e2865014b6ca9edc12178740fdc0b29e5a5ca94",
+  "global_certified": false,
+  "models": [
+    {
+      "F": [
+        8.194794159660267,
+        20.70665764930439
+      ],
+      "archive_pins": {
+        "stage643_archive_POS_disposition": "b7e7eae9a4d54b28404b87250bc938b52b17b69a462ee77225f03f7d2d630ee6",
+        "stage643_archive_head_disposition": "b7e7eae9a4d54b28404b87250bc938b52b17b69a462ee77225f03f7d2d630ee6",
+        "stage643_original_cap_model_disposition": "f99726a74486e5a57da2876dffddfb85309fc65c75c1d60d74642cba497e04c6"
+      },
+      "current_recorded_pool_sha256": "3db42ece546369f27729d8ccb6fb3136fb2302a14085ec5c0638725e8bfabb59",
+      "documented_rival_upper": {},
+      "exact_scopes": {
+        "et11:membership:2722": [
+          "et11:lexeme:2722",
+          "et11:sense:2722",
+          "proclamation"
+        ]
+      },
+      "maximum_possible_F": 0.0,
+      "model": "stage643:model:clam:en:latin-pivot:proclamatio",
+      "model_payload_sha256": "e4bb621952496824598fb8407e32d930c8aadc9d8ed3b60b7ce8182c0bfe2487",
+      "owner_history_sha256": {
+        "126": "eeb7004562a03a95045cf6808a4295432c295bf3662462f363dacc315809e4fb"
+      },
+      "owner_move_hashes": {
+        "et11:membership:2722": "1c99fe1be64a13265fdd15f84e07a0adfff79e3777357fb32fbb3cf6d75b5789"
+      },
+      "predecessor": "stage643:model:clam:en:prefix:forward:pro",
+      "rank_payload_sha256": "003b712a21835d36423b1c85db37030dde9675154e0f3a07b42ca72f7fce619d",
+      "rank_table": "stage643_model_rank",
+      "retained_contrast": [
+        {
+          "contrast": "proclaim verb, frozen both readings; public statement specific independent usage and explicit naming via proclaiming; not proclamatio",
+          "edge": [
+            "external",
+            "proclaimer",
+            33.58193501998998,
+            33.58193501998998
+          ],
+          "formation": "From proclaim + -er.",
+          "independent_witnesses": [
+            "https://media.ca7.uscourts.gov/cgi-bin/rssExec.pl?Path=Y2004%2FD03-15%2FC%3A02-2204%2FJ%3A_%3Aaut%3AT%3Aop%3AN%3A0%3AS%3A0&Submit=Display#page=16",
+            "https://www.ftc.gov/system/files/documents/public_events/644921/homeopathic_medicine_workshop_transcript_9-21-15.pdf#page=58"
+          ],
+          "prior_census_sha256": "f9faf354771d8465b7feb7de67683f154d830b5bbb09a1a8e4f3434e21d430ff",
+          "prior_statuses": [
+            "documented_formation_admission_separate",
+            "documented_formation_admission_separate"
+          ],
+          "slots": [
+            {
+              "glosses": [
+                "One who proclaims."
+              ],
+              "id": "en-proclaimer-en-noun-ZiJDPcoq",
+              "slot": 0
+            },
+            {
+              "glosses": [
+                "A public avowal of independent opinion."
+              ],
+              "id": "en-proclaimer-en-noun-10ohKPgy",
+              "slot": 1
+            }
+          ],
+          "source_line": 397000,
+          "source_sha256": "4bdbda01530c3daa0eca4bc77881aaf17d4433dd589291941cee92add127fd8d"
+        },
+        {
+          "contrast": "proclaim verb, frozen both readings; public statement specific independent usage and explicit naming via proclaiming; not proclamatio",
+          "edge": [
+            "external",
+            "proclaimer\tnoun",
+            33.58193501998998,
+            33.58193501998998
+          ],
+          "formation": "From proclaim + -er.",
+          "independent_witnesses": [
+            "https://media.ca7.uscourts.gov/cgi-bin/rssExec.pl?Path=Y2004%2FD03-15%2FC%3A02-2204%2FJ%3A_%3Aaut%3AT%3Aop%3AN%3A0%3AS%3A0&Submit=Display#page=16",
+            "https://www.ftc.gov/system/files/documents/public_events/644921/homeopathic_medicine_workshop_transcript_9-21-15.pdf#page=58"
+          ],
+          "prior_census_sha256": "f9faf354771d8465b7feb7de67683f154d830b5bbb09a1a8e4f3434e21d430ff",
+          "prior_statuses": [
+            "documented_formation_admission_separate",
+            "documented_formation_admission_separate"
+          ],
+          "slots": [
+            {
+              "glosses": [
+                "One who proclaims."
+              ],
+              "id": "en-proclaimer-en-noun-ZiJDPcoq",
+              "slot": 0
+            },
+            {
+              "glosses": [
+                "A public avowal of independent opinion."
+              ],
+              "id": "en-proclaimer-en-noun-10ohKPgy",
+              "slot": 1
+            }
+          ],
+          "source_line": 397000,
+          "source_sha256": "4bdbda01530c3daa0eca4bc77881aaf17d4433dd589291941cee92add127fd8d"
+        }
+      ],
+      "retained_predecessor_pool_sha256": "cbc02790a41a7b88eaa1f8ccad64ee7df6a2ca8d01d192ff55046a1c15153881",
+      "retained_predecessor_rank_sha256": "45fa39abd0ee27facd9afb4a30319a28245ddef70d58120820caae6d809c6403",
+      "winner": "et11:lexeme:2722"
+    },
+    {
+      "F": [
+        8.194794159660267,
+        20.70665764930439
+      ],
+      "archive_pins": {
+        "stage643_archive_POS_disposition": "9709befd3dcf38219554e51a24042bfe5bbb7b20c279ef80e4b20e6e34284cc2",
+        "stage643_archive_head_disposition": "9709befd3dcf38219554e51a24042bfe5bbb7b20c279ef80e4b20e6e34284cc2",
+        "stage643_original_cap_model_disposition": "5a4249eb00c8bca85a56cc507ea2a3f56ca105bca65fe3700978d8b55780d119"
+      },
+      "current_recorded_pool_sha256": "3db42ece546369f27729d8ccb6fb3136fb2302a14085ec5c0638725e8bfabb59",
+      "documented_rival_upper": {},
+      "exact_scopes": {
+        "et11:membership:2722": [
+          "et11:lexeme:2722",
+          "et11:sense:2722",
+          "proclamation"
+        ]
+      },
+      "maximum_possible_F": 0.0,
+      "model": "stage643:model:clam:en:latin-pivot:proclamatio",
+      "model_payload_sha256": "e4bb621952496824598fb8407e32d930c8aadc9d8ed3b60b7ce8182c0bfe2487",
+      "owner_history_sha256": {
+        "126": "eeb7004562a03a95045cf6808a4295432c295bf3662462f363dacc315809e4fb"
+      },
+      "owner_move_hashes": {
+        "et11:membership:2722": "1c99fe1be64a13265fdd15f84e07a0adfff79e3777357fb32fbb3cf6d75b5789"
+      },
+      "predecessor": "stage643:model:clam:en:prefix:forward:pro",
+      "rank_payload_sha256": "003b712a21835d36423b1c85db37030dde9675154e0f3a07b42ca72f7fce619d",
+      "rank_table": "stage643_working_rank",
+      "retained_contrast": [
+        {
+          "contrast": "proclaim verb, frozen both readings; public statement specific independent usage and explicit naming via proclaiming; not proclamatio",
+          "edge": [
+            "external",
+            "proclaimer",
+            33.58193501998998,
+            33.58193501998998
+          ],
+          "formation": "From proclaim + -er.",
+          "independent_witnesses": [
+            "https://media.ca7.uscourts.gov/cgi-bin/rssExec.pl?Path=Y2004%2FD03-15%2FC%3A02-2204%2FJ%3A_%3Aaut%3AT%3Aop%3AN%3A0%3AS%3A0&Submit=Display#page=16",
+            "https://www.ftc.gov/system/files/documents/public_events/644921/homeopathic_medicine_workshop_transcript_9-21-15.pdf#page=58"
+          ],
+          "prior_census_sha256": "f9faf354771d8465b7feb7de67683f154d830b5bbb09a1a8e4f3434e21d430ff",
+          "prior_statuses": [
+            "documented_formation_admission_separate",
+            "documented_formation_admission_separate"
+          ],
+          "slots": [
+            {
+              "glosses": [
+                "One who proclaims."
+              ],
+              "id": "en-proclaimer-en-noun-ZiJDPcoq",
+              "slot": 0
+            },
+            {
+              "glosses": [
+                "A public avowal of independent opinion."
+              ],
+              "id": "en-proclaimer-en-noun-10ohKPgy",
+              "slot": 1
+            }
+          ],
+          "source_line": 397000,
+          "source_sha256": "4bdbda01530c3daa0eca4bc77881aaf17d4433dd589291941cee92add127fd8d"
+        },
+        {
+          "contrast": "proclaim verb, frozen both readings; public statement specific independent usage and explicit naming via proclaiming; not proclamatio",
+          "edge": [
+            "external",
+            "proclaimer\tnoun",
+            33.58193501998998,
+            33.58193501998998
+          ],
+          "formation": "From proclaim + -er.",
+          "independent_witnesses": [
+            "https://media.ca7.uscourts.gov/cgi-bin/rssExec.pl?Path=Y2004%2FD03-15%2FC%3A02-2204%2FJ%3A_%3Aaut%3AT%3Aop%3AN%3A0%3AS%3A0&Submit=Display#page=16",
+            "https://www.ftc.gov/system/files/documents/public_events/644921/homeopathic_medicine_workshop_transcript_9-21-15.pdf#page=58"
+          ],
+          "prior_census_sha256": "f9faf354771d8465b7feb7de67683f154d830b5bbb09a1a8e4f3434e21d430ff",
+          "prior_statuses": [
+            "documented_formation_admission_separate",
+            "documented_formation_admission_separate"
+          ],
+          "slots": [
+            {
+              "glosses": [
+                "One who proclaims."
+              ],
+              "id": "en-proclaimer-en-noun-ZiJDPcoq",
+              "slot": 0
+            },
+            {
+              "glosses": [
+                "A public avowal of independent opinion."
+              ],
+              "id": "en-proclaimer-en-noun-10ohKPgy",
+              "slot": 1
+            }
+          ],
+          "source_line": 397000,
+          "source_sha256": "4bdbda01530c3daa0eca4bc77881aaf17d4433dd589291941cee92add127fd8d"
+        }
+      ],
+      "retained_predecessor_pool_sha256": "cbc02790a41a7b88eaa1f8ccad64ee7df6a2ca8d01d192ff55046a1c15153881",
+      "retained_predecessor_rank_sha256": "45fa39abd0ee27facd9afb4a30319a28245ddef70d58120820caae6d809c6403",
+      "winner": "et11:lexeme:2722"
+    },
+    {
+      "F": [
+        5.807764175141843,
+        5.807764175141843
+      ],
+      "archive_pins": {
+        "stage643_archive_POS_disposition": "e36ac6430227feddabfcf229a217a8b3bea1efb7b331deee74f8a5bd76cd829f",
+        "stage643_archive_head_disposition": "e36ac6430227feddabfcf229a217a8b3bea1efb7b331deee74f8a5bd76cd829f",
+        "stage643_original_cap_model_disposition": "0a1e8ede462dc99dd309c4a65bb96e1943ffe7c0fc174ada0184cb5c358feb57"
+      },
+      "current_recorded_pool_sha256": "dc232ed53ccafa64f5f71a6eb9a7060c0ce004c5809c38aead3003db228282e9",
+      "documented_rival_upper": {},
+      "exact_scopes": {
+        "et11:membership:10030": [
+          "et11:lexeme:10030",
+          "et11:sense:10030",
+          "derisory"
+        ]
+      },
+      "maximum_possible_F": 0.0,
+      "model": "stage643:model:rid:en:latin-pivot:derisor",
+      "model_payload_sha256": "c1c8a0e3928c2b8d2a664b3b8a76c2069f33ab5d5540103e8ce2fe32d7c95fe4",
+      "owner_history_sha256": {
+        "145": "a24d3876ceb3ebff2d4723d61ac5ce6d9ae00671ac60105ff8f4dea101c5ef4a",
+        "159": "4c975d76926ddd11aad777e4b02f86c99d878d4d0e8974485ad22195dd5d1351"
+      },
+      "owner_move_hashes": {
+        "et11:membership:10027": "9b0a3768e2114a2a9d853eb38332d119f6e67e8a61097de63e590bab5327fdbd",
+        "et11:membership:10029": "a239e53de52c617ef2c8a11bd61daed5a0262c9772dcd47f9cffac36bb27e065",
+        "et11:membership:10030": "7aae4a0c510c0b34946a69f080e6b19fafdae3d00697033b0308e23bc3c7974a"
+      },
+      "predecessor": "stage643:model:rid:en:prefix:down:de",
+      "rank_payload_sha256": "e7e069d630ecbc5a7d2d9178dbd4d6a4ce84c28cb4bd5f025281af2690b14e73",
+      "rank_table": "stage643_model_rank",
+      "retained_contrast": [
+        {
+          "contrast": "direct English formation on deride, not the Latin agent noun derisor",
+          "edge": [
+            "external",
+            "derider\tnoun",
+            100,
+            66.66666666666667
+          ],
+          "formation": "From deride + -er.",
+          "independent_witnesses": [
+            "https://i2i.org/wp-content/uploads/2017/11/1874_Chambers_Etymological.pdf#page=128",
+            "https://alatius.com/ls/index.php?id=13306"
+          ],
+          "prior_census_sha256": "a990353fc8b74f4801054f48359ba8ba829ff675420779a58da87c618c3a962b",
+          "prior_statuses": [
+            "documented_formation_admission_separate"
+          ],
+          "slots": [
+            {
+              "glosses": [
+                "A person who derides or mocks."
+              ],
+              "id": "en-derider-en-noun-9ClEntHu",
+              "slot": 0
+            }
+          ],
+          "source_line": 162275,
+          "source_sha256": "ea1ea2d0bea04fe320e443f1391832f77561f6178de86b56a34bddde5ea0064a"
+        },
+        {
+          "contrast": "both documented alternatives (deris- participial stem, or the English noun derision by analogy) bypass derisor; Oxford precludes certification of sibling derisio",
+          "edge": [
+            "external",
+            "derisiveness\tnoun",
+            100,
+            66.66666666666667
+          ],
+          "formation": "From derisive + -ness.",
+          "independent_witnesses": [
+            "https://www.oxfordlearnersdictionaries.com/us/definition/english/derisive",
+            "https://alatius.com/ls/index.php?id=13306"
+          ],
+          "prior_census_sha256": "3f9e0578de7901221599f5fa362cc35d5a4f1b82670b164ff6b20b978888b303",
+          "prior_statuses": [
+            "documented_formation_admission_separate",
+            "documented_formation_admission_separate"
+          ],
+          "slots": [
+            {
+              "glosses": [
+                "The condition of being derisive"
+              ],
+              "id": "en-derisiveness-en-noun-eXhi2Kkv",
+              "slot": 0
+            },
+            {
+              "glosses": [
+                "Derisive behaviour"
+              ],
+              "id": "en-derisiveness-en-noun-ZCyP7E1f",
+              "slot": 1
+            }
+          ],
+          "source_line": 195886,
+          "source_sha256": "fa3b9ae1174bf445ed0d57c271564f4672e86ddaf29e02c0aed22d99dcac8612"
+        }
+      ],
+      "retained_predecessor_pool_sha256": "fdaae292c3ce3589b88e4ae7f4946e07792527707b5033d480dd03d8cb70882a",
+      "retained_predecessor_rank_sha256": "e9903c8fb4dcd5c793089bbf1b763138f605e43c261b68d8a0a851b2dbf194e8",
+      "winner": "et11:lexeme:10030"
+    },
+    {
+      "F": [
+        5.807764175141843,
+        5.807764175141843
+      ],
+      "archive_pins": {
+        "stage643_archive_POS_disposition": "60b8bf4b040678b4d9d6e02e8411b2ae196847a3ce77ebb34fced1cc1fdbc149",
+        "stage643_archive_head_disposition": "60b8bf4b040678b4d9d6e02e8411b2ae196847a3ce77ebb34fced1cc1fdbc149",
+        "stage643_original_cap_model_disposition": "349808587b29c62718bc3693e5305c11aaeb585fcc517ea43a951c3a6d5387da"
+      },
+      "current_recorded_pool_sha256": "dc232ed53ccafa64f5f71a6eb9a7060c0ce004c5809c38aead3003db228282e9",
+      "documented_rival_upper": {},
+      "exact_scopes": {
+        "et11:membership:10030": [
+          "et11:lexeme:10030",
+          "et11:sense:10030",
+          "derisory"
+        ]
+      },
+      "maximum_possible_F": 0.0,
+      "model": "stage643:model:rid:en:latin-pivot:derisor",
+      "model_payload_sha256": "c1c8a0e3928c2b8d2a664b3b8a76c2069f33ab5d5540103e8ce2fe32d7c95fe4",
+      "owner_history_sha256": {
+        "145": "a24d3876ceb3ebff2d4723d61ac5ce6d9ae00671ac60105ff8f4dea101c5ef4a",
+        "159": "4c975d76926ddd11aad777e4b02f86c99d878d4d0e8974485ad22195dd5d1351"
+      },
+      "owner_move_hashes": {
+        "et11:membership:10027": "9b0a3768e2114a2a9d853eb38332d119f6e67e8a61097de63e590bab5327fdbd",
+        "et11:membership:10029": "a239e53de52c617ef2c8a11bd61daed5a0262c9772dcd47f9cffac36bb27e065",
+        "et11:membership:10030": "7aae4a0c510c0b34946a69f080e6b19fafdae3d00697033b0308e23bc3c7974a"
+      },
+      "predecessor": "stage643:model:rid:en:prefix:down:de",
+      "rank_payload_sha256": "e7e069d630ecbc5a7d2d9178dbd4d6a4ce84c28cb4bd5f025281af2690b14e73",
+      "rank_table": "stage643_working_rank",
+      "retained_contrast": [
+        {
+          "contrast": "direct English formation on deride, not the Latin agent noun derisor",
+          "edge": [
+            "external",
+            "derider\tnoun",
+            100,
+            66.66666666666667
+          ],
+          "formation": "From deride + -er.",
+          "independent_witnesses": [
+            "https://i2i.org/wp-content/uploads/2017/11/1874_Chambers_Etymological.pdf#page=128",
+            "https://alatius.com/ls/index.php?id=13306"
+          ],
+          "prior_census_sha256": "a990353fc8b74f4801054f48359ba8ba829ff675420779a58da87c618c3a962b",
+          "prior_statuses": [
+            "documented_formation_admission_separate"
+          ],
+          "slots": [
+            {
+              "glosses": [
+                "A person who derides or mocks."
+              ],
+              "id": "en-derider-en-noun-9ClEntHu",
+              "slot": 0
+            }
+          ],
+          "source_line": 162275,
+          "source_sha256": "ea1ea2d0bea04fe320e443f1391832f77561f6178de86b56a34bddde5ea0064a"
+        },
+        {
+          "contrast": "both documented alternatives (deris- participial stem, or the English noun derision by analogy) bypass derisor; Oxford precludes certification of sibling derisio",
+          "edge": [
+            "external",
+            "derisiveness\tnoun",
+            100,
+            66.66666666666667
+          ],
+          "formation": "From derisive + -ness.",
+          "independent_witnesses": [
+            "https://www.oxfordlearnersdictionaries.com/us/definition/english/derisive",
+            "https://alatius.com/ls/index.php?id=13306"
+          ],
+          "prior_census_sha256": "3f9e0578de7901221599f5fa362cc35d5a4f1b82670b164ff6b20b978888b303",
+          "prior_statuses": [
+            "documented_formation_admission_separate",
+            "documented_formation_admission_separate"
+          ],
+          "slots": [
+            {
+              "glosses": [
+                "The condition of being derisive"
+              ],
+              "id": "en-derisiveness-en-noun-eXhi2Kkv",
+              "slot": 0
+            },
+            {
+              "glosses": [
+                "Derisive behaviour"
+              ],
+              "id": "en-derisiveness-en-noun-ZCyP7E1f",
+              "slot": 1
+            }
+          ],
+          "source_line": 195886,
+          "source_sha256": "fa3b9ae1174bf445ed0d57c271564f4672e86ddaf29e02c0aed22d99dcac8612"
+        }
+      ],
+      "retained_predecessor_pool_sha256": "fdaae292c3ce3589b88e4ae7f4946e07792527707b5033d480dd03d8cb70882a",
+      "retained_predecessor_rank_sha256": "e9903c8fb4dcd5c793089bbf1b763138f605e43c261b68d8a0a851b2dbf194e8",
+      "winner": "et11:lexeme:10030"
+    }
+  ],
+  "scope": "exact owner chronology and positively distinguished recorded edge formations only"
+}
