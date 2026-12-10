@@ -1,0 +1,67 @@
+name: D333 consistent frequency metadata
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/ipm-profile-consistency-d333.yml'
+      - 'associativvordes/audit/experimental-index/ipm-profile-consistency-d333-20261210/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - checkpoint: D331
+            artifact: 16426948041
+            digest: ab288232f3b716ca2376913ac6ce6bbe56f3da62668d7b03ca38d9360ae497e7
+          - checkpoint: D332
+            artifact: 16428116401
+            digest: d54701b1867cddadf091cc96f5291cb201a61a3a67a05aad318ce8a272800f9e
+    env:
+      CHECKPOINT: ${{ matrix.checkpoint }}
+      ARTIFACT: ${{ matrix.artifact }}
+      DIGEST: ${{ matrix.digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d235-national-native-bounds
+            associativvordes/audit/experimental-index/ipm-profile-consistency-d333-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Test metadata contract
+        run: |
+          cd associativvordes/audit/experimental-index/ipm-profile-consistency-d333-20261210
+          python -m unittest -v
+      - name: Recover immutable source checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT/zip" > parent.zip
+          echo "$DIGEST  parent.zip" | sha256sum -c
+          unzip -oq parent.zip -d parent
+          (cd parent; sha256sum -c SHA256SUMS)
+          zstd -dq "parent/$CHECKPOINT.sqlite.zst" -o base.sqlite
+      - name: Repair all current profiles and confirm unchanged source and rank decisions
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-profile-consistency-d333-20261210"
+          cd "$RUNNER_TEMP"
+          python "$P/repair.py" --base base.sqlite --parent parent/parent.json --out result
+          zstd -q -3 -T0 "result/$CHECKPOINT-D333.sqlite" -o "result/$CHECKPOINT-D333.sqlite.zst"
+          rm "result/$CHECKPOINT-D333.sqlite"
+          (cd result; sha256sum * > /tmp/d333-checksums; mv /tmp/d333-checksums SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d333-metadata-${{ matrix.checkpoint }}
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
