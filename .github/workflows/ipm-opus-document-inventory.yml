@@ -1,0 +1,44 @@
+name: Recover exact OPUS document and native annotation inventory
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-opus-document-inventory.yml','associativvordes/audit/experimental-index/ipm-context-source-recovery-20261210/inspect_opus.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {year: 2016, language: en}
+          - {year: 2016, language: es}
+          - {year: 2016, language: it}
+          - {year: 2018, language: de}
+          - {year: 2018, language: en}
+          - {year: 2018, language: es}
+          - {year: 2018, language: fr}
+          - {year: 2018, language: it}
+          - {year: 2018, language: ru}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-context-source-recovery-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable archive document selection and compare native annotations
+        run: |
+          python associativvordes/audit/experimental-index/ipm-context-source-recovery-20261210/inspect_opus.py --year ${{ matrix.year }} --language ${{ matrix.language }} --out result
+          (cd result; sha256sum * > /tmp/opus-checksums; mv /tmp/opus-checksums SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opus-document-inventory-${{ matrix.year }}-${{ matrix.language }}
+          path: result
+          if-no-files-found: error
+          compression-level: 0
