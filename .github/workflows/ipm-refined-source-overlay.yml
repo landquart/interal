@@ -1,0 +1,83 @@
+name: Verify refined all-language source overlay
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/ipm-refined-source-overlay.yml'
+      - 'associativvordes/audit/experimental-index/ipm-source-repair/subtitle-identity-overlay-20261210/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+            associativvordes/audit/experimental-index/ipm-recovery-d182-wikiforms
+            associativvordes/audit/experimental-index/ipm-source-repair/subtitle-identity-overlay-20261210
+            associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
+            associativvordes/frequency lists
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable D320 and seven verified source reconstruction artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir subtitles
+          fetch() { curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" -o "$2"; }
+          fetch 16418717807 parent.zip &
+          fetch 16397320844 leipzig.zip &
+          fetch 16420150994 es.zip &
+          fetch 16420095903 it.zip &
+          fetch 16419627499 ru.zip &
+          fetch 16419516174 en.zip &
+          fetch 16419266093 fr.zip &
+          fetch 16418547748 de.zip &
+          wait
+          cat > input-checksums <<'SUMS'
+          83c1d4a85e5fb6301c1b045908b04daeedd5dad08a138c759e3752546923564b  parent.zip
+          61e19adcc531cfe47a5c8fcdd508b546897f6e1f56ca88ec9a93daed0a0eb3db  leipzig.zip
+          82bc7a8545bc51b883ed9bd2282bfb9c39bf0c006fa664f471bad7f65ba63b5b  es.zip
+          d024de751de9e8a2fb324f5f875416744bce016a5d7a14777b631f9ae0e541f0  it.zip
+          02a0d1815581888879d55caabc62be730b6417d8791d2103f4460d8da521c101  ru.zip
+          2e6a1473abca585c7ab040e14bf034b3dfa9e1b8f1a00b50a8158772e15e5385  en.zip
+          daa80aab50db7afe7dd2110fbdf434fb74f6658eadc670aba4c591df1a77dab4  fr.zip
+          3ef051876467f513fa86d1774e8d99923de1f89624a429d757249e0d2e357218  de.zip
+          SUMS
+          sha256sum -c input-checksums
+          unzip -oq parent.zip -d parent
+          unzip -oq leipzig.zip -d leipzig
+          for lang in en de fr es it ru; do
+            unzip -oq "$lang.zip" -d "subtitles/$lang"
+            (cd "subtitles/$lang"; sha256sum -c SHA256SUMS)
+          done
+          (cd parent; sha256sum -c SHA256SUMS)
+          (cd leipzig; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D320.sqlite.zst -o D320.sqlite
+      - name: Refine identity candidate pools and integrate isolated frequency sensitivity projection
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-source-repair/subtitle-identity-overlay-20261210"
+          M="$GITHUB_WORKSPACE/associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction/source-manifest.json"
+          cd "$RUNNER_TEMP"
+          python -m py_compile "$P/rebuild.py"
+          python "$P/rebuild.py" --base D320.sqlite --parent parent/parent.json --manifest "$M" --approved "$GITHUB_WORKSPACE/associativvordes/frequency lists" --subtitles subtitles --leipzig leipzig --out result
+          zstd -q -3 -T0 result/D320-rebuilt-source-overlay.sqlite -o result/D320-rebuilt-source-overlay.sqlite.zst
+          rm result/D320-rebuilt-source-overlay.sqlite
+          (cd result; find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/overlay-checksums; mv /tmp/overlay-checksums SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d320-refined-conditional-source-overlay
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
