@@ -51,16 +51,34 @@ def run(a):
         gz_write(a.out/'rounding-disagreements.jsonl.gz',err)
         write(a.out/'receipt.json',report);print('ARCHIVED_ALLOCATION',J(report),flush=True);return
     exact=C.Counter();low=C.Counter();cut=C.Counter();native_mass=0;rows=0
+    # Historical Spanish cleaning explicitly excluded all-capital and CamelCase noise.
+    case_modes=('not_upper_multi','lower_or_title','lower_only','no_internal_upper')
+    case_counts={mode+suffix:C.Counter() for mode in case_modes for suffix in ('','_min100')}
+    case_examples=C.defaultdict(list)
+    high=set(sorted(h,key=h.get,reverse=True)[:30])
     for j,w,n,adj in original(a):
         rows+=1;native_mass+=n
         need(n>=0,'native nonnegative counts')
         exact[w]+=n
         k=norm(w.strip());low[k]+=n
         if n>=100:cut[k]+=n
+        if a.language=='es' and k in h:
+            if k in high:case_examples[k].append([w,n])
+            v=w.strip()
+            modes={'not_upper_multi':not (len(v)>1 and v.isupper()),'lower_or_title':v.islower() or v.istitle(),
+                   'lower_only':v.islower(),'no_internal_upper':not any(c.isupper() for c in v[1:])}
+            for mode,ok in modes.items():
+                if ok:
+                    case_counts[mode][k]+=n
+                    if n>=100:case_counts[mode+'_min100'][k]+=n
     if a.language=='es':need((rows,native_mass)==(2976458,1030901626),'SLR original census')
     native_stats=C.Counter();native_mismatches=[];verified={};unknown=C.Counter()
+    diagnostics={mode:dict(matched_rows=sum(v[norm(w.strip())]==n for w,n in h.items()),matched_mass=sum(n for w,n in h.items() if v[norm(w.strip())]==n)) for mode,v in case_counts.items()}
+    report['documented_case_filter_diagnostics']=diagnostics
+    report['high_frequency_case_observations']=[dict(surface=w,archived_count=h[w],native_variants=sorted(case_examples[w],key=lambda z:-z[1])[:30],mode_counts={k:v[norm(w.strip())] for k,v in case_counts.items()}) for w in sorted(high,key=lambda w:-h[w])[:10]] if a.language=='es' else []
     for w,n in h.items():
         k=norm(w.strip());v={'exact':exact[w],'lowercase_NFC':low[k],'min100_before_lowercase_NFC':cut[k]}
+        if a.language=='es':v.update({mode:counts[k] for mode,counts in case_counts.items()})
         modes=sorted(x for x,z in v.items() if z==n)
         if modes:
             verified[w]=n
