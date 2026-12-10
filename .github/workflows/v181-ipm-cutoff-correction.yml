@@ -119,7 +119,6 @@ jobs:
           for x in (a,b):x.pop("physical_sha256")
           assert a==b
           PYVERIFY
-          rm "$RUNNER_TEMP/protected.sqlite"
 
       - name: Replay remaining Russian WaCky recorded lemma bounds
         shell: bash
@@ -131,7 +130,16 @@ jobs:
           M=associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
           curl --fail --location --silent --show-error --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16214387374/zip" -o "$RUNNER_TEMP/ruwac.zip"
           unzip -p "$RUNNER_TEMP/ruwac.zip" original.raw > "$RUNNER_TEMP/ruwac.raw"
-          python "$C/ruwac-native/replay.py" --base "$RUNNER_TEMP/audited-rosters.sqlite" --parent "$RUNNER_TEMP/audited-rosters.json" --raw "$RUNNER_TEMP/ruwac.raw" --approved "associativvordes/frequency lists/ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json" --manifest "$M/source-manifest.json" --out "$RUNNER_TEMP/ruwac-evidence"
+          python "$C/ruwac-native/replay.py" --parent-kind d177 --base "$RUNNER_TEMP/protected.sqlite" --parent "$RUNNER_TEMP/protected.json" --raw "$RUNNER_TEMP/ruwac.raw" --approved "associativvordes/frequency lists/ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json" --manifest "$M/source-manifest.json" --out "$RUNNER_TEMP/ruwac-evidence"
+          cmp "$C/ruwac-native/approved-d177-bounds.jsonl.gz" "$RUNNER_TEMP/ruwac-evidence/bounds.jsonl.gz"
+          python - "$C/ruwac-native/approved-d177-receipt.json" "$RUNNER_TEMP/ruwac-evidence/integration-receipt.json" <<'PYVERIFY'
+          import json,sys
+          a,b=[json.load(open(p)) for p in sys.argv[1:]]
+          for x in (a,b):
+              for k in ("base_sha256","output_sha256"):
+                  x.pop(k)
+          assert a==b
+          PYVERIFY
       - name: Save Russian WaCky replay evidence
         uses: actions/upload-artifact@v4
         with:

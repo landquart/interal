@@ -14,6 +14,11 @@ SID="ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
 RAW="200dbeafc12475392cd45f372e487865743cc6ab1fe0874c36b2afb67ab2a3f6"
 APP="3ef3d1d8240c41dd970bc0bbbad4783cfcc29d3ac37ca223223d7418ce988369"
 D176="a0d155e2b9f835c574dd6c38e7a4c4fc815c837c7becea3938179211aa923552"
+D177="786a0c9a082593093cb478b9c3a2794047fffcd0c168848e5e2b7cfadcc6f83d"
+PARENT_LOCKS={
+    "d176":(D176,"stage643_exact_owner_audited_archive_roster_d176"),
+    "d177":(D177,"stage643_exact_protected_archive_roster_d177"),
+}
 HIST="d130-exact-dewac-and-ruwac-replays-20261209/ruwac-receipt.json"
 DEN=1464816263
 ROWS=493246
@@ -109,14 +114,15 @@ def proof_rows(candidates,counts,hits):
 
 def run(a):
     parent=json.loads(a.parent.read_text())
-    need(parent["physical_sha256"]==sha(a.base) and parent["logical_sha256"]==D176,"D176 physical parent")
+    expected,ledger=PARENT_LOCKS[a.parent_kind]
+    need(parent["physical_sha256"]==sha(a.base) and parent["logical_sha256"]==expected,"physical parent lock")
     manifest=json.loads(a.manifest.read_text())
     need(manifest[SID]["sha256"]==RAW and manifest[SID]["adapted_sha256"]==APP,"manifest identity")
     historical=a.manifest.parent.parent/HIST
     hist=json.loads(historical.read_text())
     need(hist["original_sha256"]==RAW and hist["approved_source_sha256"]==APP and hist["raw_count"]==ROWS and hist["raw_frequency"]==MASS and hist["replays"]["recommended_min100"]["byte_parity"] and hist["replays"]["recommended_min100"]["denominator"]==DEN,"historical native receipt")
     with ro(a.base) as db:
-        need(logical_hash(db,{"stage643_current_recorded_pool",*RANKS,"stage643_exact_owner_audited_archive_roster_d176"})==D176,"D176 logical parent")
+        need(logical_hash(db,{"stage643_current_recorded_pool",*RANKS,ledger})==expected,"logical parent lock")
         need(db.execute("SELECT sha256 FROM ipm_source WHERE id=?",(SID,)).fetchall()==[(APP,)],"database source lock")
         cs,rej=candidates(db)
         before=db.execute("SELECT count(*) FROM ipm_lexeme_source WHERE ipm_upper IS NULL").fetchone()[0]
@@ -175,4 +181,5 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("base","parent","raw","approved","manifest","out"):
         p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--parent-kind",choices=tuple(PARENT_LOCKS),default="d176")
     run(p.parse_args())
