@@ -1,0 +1,905 @@
+{
+  "DB_writes": 0,
+  "approved_ledger_diagnostic_only": {
+    "en/bnc-clean2.lemmatized_spacy_ipm6.json": {
+      "matches_literal_only": {
+        "metareflective": [],
+        "nonprosecution": [],
+        "overprosecute": [],
+        "pseudoreflexive": [],
+        "pursue": [
+          [
+            "2092",
+            48.070838
+          ]
+        ],
+        "reflectron": [],
+        "reflexmate": [],
+        "reprosecution": []
+      },
+      "sha256": "2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f"
+    },
+    "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "matches_literal_only": {
+        "metareflective": [],
+        "nonprosecution": [],
+        "overprosecute": [],
+        "pseudoreflexive": [],
+        "pursue": [
+          [
+            "3110",
+            15.450162
+          ]
+        ],
+        "reflectron": [],
+        "reflexmate": [],
+        "reprosecution": []
+      },
+      "sha256": "e196731638caafd1dc26c1cdfc14b7042204ba7b9bbf075a99c9b1c05679b89d"
+    },
+    "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "matches_literal_only": {
+        "metareflective": [],
+        "nonprosecution": [],
+        "overprosecute": [],
+        "pseudoreflexive": [],
+        "pursue": [
+          [
+            "3110",
+            15.565845
+          ]
+        ],
+        "reflectron": [],
+        "reflexmate": [],
+        "reprosecution": []
+      },
+      "sha256": "f2457a009c364a82bc6e43b30d591e5fd99f43ef8a763ed7fdba5a9eab7abc50"
+    },
+    "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+      "matches_literal_only": {
+        "metareflective": [],
+        "nonprosecution": [],
+        "overprosecute": [],
+        "pseudoreflexive": [],
+        "pursue": [
+          [
+            "2388",
+            41.853868
+          ]
+        ],
+        "reflectron": [],
+        "reflexmate": [],
+        "reprosecution": []
+      },
+      "sha256": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b"
+    }
+  },
+  "coverage_complete": false,
+  "global_certified": false,
+  "models": {
+    "stage643:model:flex:en:latin-pivot:reflexio": {
+      "F_lower": 51.79338515417525,
+      "above_floor_different_documented_graph": {
+        "prereflective\tadj": {
+          "other_branch": "stage643:model:flex:en:prefix:back:re",
+          "owner_anchor": "et11:membership:4286",
+          "positive_formation": "pre- + reflective",
+          "witness": {
+            "id": "c959ed2a36417c3d6e4cd4463478fbe382090c8f91e3e32cafee48c269f27af2",
+            "payload_sha256": "3875c634ce56f2ffc61320592df8cf3ba5303b627777ba7a79c3068a62f4c12a",
+            "reported_old_model": "stage643:model:flex:en:prefix:back:re",
+            "slots": [
+              {
+                "glosses": [
+                  "Occurring prior to a reflective stage."
+                ],
+                "source": [
+                  "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                  1412642,
+                  0,
+                  "8e1816271f25f60ccc94ee804cb95114101fe525e1245c72396e1b60fc7a22ae",
+                  "en-prereflective-en-adj-3HZ1rvez"
+                ],
+                "status": "documented_formation_admission_separate"
+              }
+            ],
+            "supplementary_slots": []
+          }
+        },
+        "reflectarray\tnoun": {
+          "other_branch": "stage643:model:flex:en:prefix:back:re",
+          "owner_anchor": "et11:membership:4285",
+          "positive_formation": "reflect + array",
+          "witness": {
+            "id": "00dbca4d03528cd803037f2b46cf27826fb9b1f13de908d6c48929e6f1a6a5a2",
+            "payload_sha256": "9591f67498d8f5c42b6741313e9d7cccd007063698d514d5d91e6fb45e3df590",
+            "reported_old_model": "stage643:model:flex:en:prefix:back:re",
+            "slots": [
+              {
+                "glosses": [
+                  "A reflective array antenna."
+                ],
+                "source": [
+                  "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                  704999,
+                  0,
+                  "0d06d8fd535dec43c6409104da82889ea1f662cee233ea6e9ba0fcde403217f4",
+                  "en-reflectarray-en-noun-fsRUGNbi"
+                ],
+                "status": "documented_formation_admission_separate"
+              }
+            ],
+            "supplementary_slots": []
+          }
+        },
+        "reflectin\tnoun": {
+          "other_branch": "stage643:model:flex:en:prefix:back:re",
+          "owner_anchor": "et11:membership:4285",
+          "positive_formation": "reflect + -in",
+          "witness": {
+            "id": "ca5704d70fe11dba331d13d0705485c0099155d162e4326510cf22759d672daf",
+            "payload_sha256": "1a45116af5b50b86b8dc0cbd0a5626353e87ed3efe1ba5e439a65d7b1205bcde",
+            "reported_old_model": "stage643:model:flex:en:prefix:back:re",
+            "slots": [
+              {
+                "glosses": [
+                  "A protein, found in certain squids, that self-organizes into a film of regularly spaced stripes, the separation of which functions as a tunable diffraction grating to produce a range of reflective colours in the animal's skin"
+                ],
+                "source": [
+                  "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                  193274,
+                  0,
+                  "de32faa5f96961aaec2cf9e67b05cc8edc2dc8e902e2c154e55a5e3215f50cc0",
+                  "en-reflectin-en-noun-wdgpHjIt"
+                ],
+                "status": "documented_formation_admission_separate"
+              }
+            ],
+            "supplementary_slots": []
+          }
+        },
+        "reflectorize\tverb": {
+          "other_branch": "stage643:model:flex:en:prefix:back:re",
+          "owner_anchor": "et11:membership:4287",
+          "positive_formation": "reflector + -ize",
+          "witness": {
+            "id": "c0bd2200a97574a654e9c61b644f530880d4c32b686f85a7b13ac96a01b8554a",
+            "payload_sha256": "e1b2bf7a918b4ca8626fbe3cf3cfc0bda75eb68de9eaf53d887ef8d15087b80f",
+            "reported_old_model": "stage643:model:flex:en:prefix:back:re",
+            "slots": [
+              {
+                "glosses": [
+                  "To make (a traffic sign) reflective."
+                ],
+                "source": [
+                  "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                  190587,
+                  0,
+                  "c362eb84f7fef7d72e276582cb5c8ed1d5a524d046f2316cf75edb25f605be63",
+                  "en-reflectorize-en-verb-NitpBYc5"
+                ],
+                "status": "documented_formation_admission_separate"
+              }
+            ],
+            "supplementary_slots": []
+          }
+        },
+        "semireflective\tadj": {
+          "other_branch": "stage643:model:flex:en:prefix:back:re",
+          "owner_anchor": "et11:membership:4286",
+          "positive_formation": "semi- + reflective",
+          "witness": {
+            "id": "fe5f48fb36c67235f03b0b0a48a39bb6720764b1bf4cddb12d2a85bdb1cacc86",
+            "payload_sha256": "490633d5d06b50f533401c549e2b21f99d203443f2accfe7221070279ce3afd8",
+            "reported_old_model": "stage643:model:flex:en:prefix:back:re",
+            "slots": [
+              {
+                "glosses": [
+                  "Partially reflective"
+                ],
+                "source": [
+                  "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                  254969,
+                  0,
+                  "2cca98d7f4221eaf30a887f2c13c024b0f004b405149a8a006962aedc20ba08b",
+                  "en-semireflective-en-adj-ZAI6j4Sb"
+                ],
+                "status": "documented_formation_admission_separate"
+              }
+            ],
+            "supplementary_slots": []
+          }
+        }
+      },
+      "all_historical_edges": [
+        [
+          "external",
+          "metareflective\tadj",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "prereflective\tadj",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "pseudoreflexive",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "reflectance\tnoun",
+          9.909317859018593,
+          9.909317859018593
+        ],
+        [
+          "external",
+          "reflectarray\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "reflectin\tnoun",
+          100,
+          66.67212513932284
+        ],
+        [
+          "external",
+          "reflectively\tadv",
+          4.680015070441774,
+          4.680015070441774
+        ],
+        [
+          "external",
+          "reflectiveness\tnoun",
+          33.922939730214466,
+          33.922939730214466
+        ],
+        [
+          "external",
+          "reflectivity\tnoun",
+          2.912983832432519,
+          2.912983832432519
+        ],
+        [
+          "external",
+          "reflectorize\tverb",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "reflectron\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "reflexive",
+          9.125511833892405,
+          9.125511833892405
+        ],
+        [
+          "external",
+          "reflexive\tadj",
+          9.125511833892405,
+          9.125511833892405
+        ],
+        [
+          "external",
+          "reflexive\tnoun",
+          9.125511833892405,
+          9.125511833892405
+        ],
+        [
+          "external",
+          "reflexmate",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "reflexmate\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "semireflective\tadj",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "unreflective\tadj",
+          34.772840122585116,
+          1.4521731340051909
+        ]
+      ],
+      "anonymous_comparator_count_in_checked_arrays": 0,
+      "incumbent": "et11:lexeme:4280",
+      "owner_exact_routes": {
+        "et11:membership:4279": "stage643:model:flex:en:prefix:back:re",
+        "et11:membership:4280": "stage643:model:flex:en:latin-pivot:reflexio",
+        "et11:membership:4285": "stage643:model:flex:en:prefix:back:re",
+        "et11:membership:4286": "stage643:model:flex:en:prefix:back:re",
+        "et11:membership:4287": "stage643:model:flex:en:prefix:back:re"
+      },
+      "owner_originals": {
+        "129-stage643_model_rank": {
+          "archived_omission_not_implied_exclusion": [],
+          "old_pool_sha256": "7644b41f8ea69f866fcdfbeef5ae21f1d04f899d1ef364c24bbc7152f3ca86a3",
+          "old_rank_sha256": "d4bada0982ccae77f90488e57c5e2a0c8bf01bad955f77cb36c9309829d24827",
+          "owner_sha256": "2622713ef089613e37c1fc0e67f12698e185d62b38ff85145779a7bdd3b46512"
+        },
+        "129-stage643_working_rank": {
+          "archived_omission_not_implied_exclusion": [],
+          "old_pool_sha256": "7644b41f8ea69f866fcdfbeef5ae21f1d04f899d1ef364c24bbc7152f3ca86a3",
+          "old_rank_sha256": "76e34f74f12c80f7db0e76c920897fffdd946467b2d9e87019fd82a8a0ed04b2",
+          "owner_sha256": "2622713ef089613e37c1fc0e67f12698e185d62b38ff85145779a7bdd3b46512"
+        }
+      },
+      "predecessor": "stage643:model:flex:en:prefix:back:re",
+      "projections": {
+        "stage643_model_rank": {
+          "archived": {
+            "stage643_archive_POS_disposition": "9f97443f55c4cf0980a6e9ed751c3ee15e33544d4af65874af99c3371bacce53",
+            "stage643_archive_head_disposition": "9f97443f55c4cf0980a6e9ed751c3ee15e33544d4af65874af99c3371bacce53",
+            "stage643_extended_POS_disposition": "9f97443f55c4cf0980a6e9ed751c3ee15e33544d4af65874af99c3371bacce53",
+            "stage643_locator_POS_disposition": "9f97443f55c4cf0980a6e9ed751c3ee15e33544d4af65874af99c3371bacce53",
+            "stage643_original_cap_model_disposition": "5a3aaa2ac27427f5920225cf36444640d58a1a230f1fa53ff9f6f6b34a718a5b",
+            "stage643_shared_head_disposition": "c881487e2b1cf3d0c1c5239b897d57b93adc1d7443f7528b96f58544d47e5a5d"
+          },
+          "current_pool_sha256": "e5dae5edd88ddce03939f73acaf0a7c61757dab0ad1384d5cabbdb46c9ba5e09",
+          "current_rank_sha256": "1598b7189542ef368599c60550e65ec0da98a77eb4eabc066bdd368dd7d326a5"
+        },
+        "stage643_working_rank": {
+          "archived": {
+            "stage643_archive_POS_disposition": "f236b6a66b25e26e95ada5146580db664f5bd8dd92d5ec166b241ee682b86b3e",
+            "stage643_archive_head_disposition": "f236b6a66b25e26e95ada5146580db664f5bd8dd92d5ec166b241ee682b86b3e",
+            "stage643_extended_POS_disposition": "f236b6a66b25e26e95ada5146580db664f5bd8dd92d5ec166b241ee682b86b3e",
+            "stage643_locator_POS_disposition": "f236b6a66b25e26e95ada5146580db664f5bd8dd92d5ec166b241ee682b86b3e",
+            "stage643_original_cap_model_disposition": "74441dc442d0159847fecfad707aaffdaee1deb791bf6a2d8384b2b27fc09e0b",
+            "stage643_shared_head_disposition": "1caf38f870767354e8331a28818a8a9960e6609b84ca7a31e693a16e92970e07"
+          },
+          "current_pool_sha256": "e5dae5edd88ddce03939f73acaf0a7c61757dab0ad1384d5cabbdb46c9ba5e09",
+          "current_rank_sha256": "1598b7189542ef368599c60550e65ec0da98a77eb4eabc066bdd368dd7d326a5"
+        }
+      },
+      "remaining_exact_rank_gates": {
+        "metareflective\tadj": {
+          "archived_source_intervals": null,
+          "required_BNC_upper_strictly_less_IPM": 22.584896704989127,
+          "threshold_interpretation": "conditional on substantiated zero subtitle upper bounds and unbounded web; not assigned",
+          "why": "Exact sense pertaining to metareflection; no proof that ancestor follows reflective instead of reflection.",
+          "witness": {
+            "id": "da6fa79bd26ee36f9368e24a7b9e49f311544fe7780b796dc5cd27a4a6b4fb3a",
+            "payload_sha256": "8bbc424cbdca0aa9f2e5039bf0d96cc6e2c25c47891935e928034cb0c558d27b",
+            "reported_old_model": null,
+            "slots": [
+              {
+                "glosses": [
+                  "Pertaining to metareflection."
+                ],
+                "source": [
+                  "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                  325086,
+                  0,
+                  "3e7719cde7b8e232f4d7df120f4def2f89787631337731c64282c8011662eb7d",
+                  "en-metareflective-en-adj-~tc4HLHA"
+                ],
+                "status": "undecided"
+              }
+            ],
+            "supplementary_slots": []
+          }
+        },
+        "pseudoreflexive": {
+          "archived_source_intervals": null,
+          "required_BNC_upper_strictly_less_IPM": 22.584896704989127,
+          "threshold_interpretation": "conditional on substantiated zero subtitle upper bounds and unbounded web; not assigned",
+          "why": "Untyped original; no matching frozen typed head/route applied in census. Ordinary reflexive ranks cannot substitute for this spelling.",
+          "witness": null
+        },
+        "reflectron\tnoun": {
+          "archived_source_intervals": null,
+          "required_BNC_upper_strictly_less_IPM": 22.584896704989127,
+          "threshold_interpretation": "conditional on substantiated zero subtitle upper bounds and unbounded web; not assigned",
+          "why": "Source explicitly reflect + -tron; conditional relation to owner reflect is supported, but exact physical semantics/owner applicability archived as undecided. No automatic membership or definitive rank redirection.",
+          "witness": {
+            "id": "9e1aa3063a74fee2e4ffe6999485ef5e260d58c9605c8f0fe0ea66bcd8de8a0a",
+            "payload_sha256": "a60072ac912238130120f056ebc0e0c7e5075067e9f5e3495e713f69b1984947",
+            "reported_old_model": null,
+            "slots": [
+              {
+                "glosses": [
+                  "A time-of-flight mass spectrometer that uses a static electric field to reverse the direction of travel of the ions entering it."
+                ],
+                "source": [
+                  "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                  309127,
+                  0,
+                  "bab12b284b3fcd908798c5966d55e159c269ba7082e04b68b7d02b23ffad182a",
+                  "en-reflectron-en-noun-nLTDKVcC"
+                ],
+                "status": "undecided"
+              }
+            ],
+            "supplementary_slots": []
+          }
+        },
+        "reflexmate": {
+          "archived_source_intervals": null,
+          "required_BNC_upper_strictly_less_IPM": 22.584896704989127,
+          "threshold_interpretation": "conditional on substantiated zero subtitle upper bounds and unbounded web; not assigned",
+          "why": "Untyped original; preserve separately from noun until exact whole-spelling/source role is pinned.",
+          "witness": null
+        },
+        "reflexmate\tnoun": {
+          "archived_source_intervals": null,
+          "required_BNC_upper_strictly_less_IPM": 22.584896704989127,
+          "threshold_interpretation": "conditional on substantiated zero subtitle upper bounds and unbounded web; not assigned",
+          "why": "Technical chess sense formed reflex + mate, recorded exact technical source-gap hold; owner reflex anchor is optical adjectival, not technical usage.",
+          "witness": {
+            "id": "45dc2672db213f4503c8b1d78b0ff37c2b2fb85b96496f734c445885705e39f8",
+            "payload_sha256": "45f8506577608a7259b868d056221e6b8c2cfa4e08e1a96f69c7e65e9a1cf1d3",
+            "reported_old_model": null,
+            "slots": [
+              {
+                "glosses": [
+                  "A chess puzzle in which white, moving first, must force black to deliver checkmate within a specified number of moves."
+                ],
+                "source": [
+                  "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                  413683,
+                  0,
+                  "5043216264fbe1a09990351db08a495ef006ac0fb673b594f6a88ace22f4a210",
+                  "en-reflexmate-en-noun-SEPYAFvS"
+                ],
+                "status": "prior_exact_scope_hold"
+              }
+            ],
+            "supplementary_slots": []
+          }
+        }
+      }
+    },
+    "stage643:model:sequ:en:latin-pivot:prosecutio": {
+      "F_lower": 50.62959370619177,
+      "above_floor_different_documented_graph": {
+        "overprosecute\tverb": {
+          "other_branch": "stage643:model:sequ:en:prefix:forward:pro",
+          "owner_anchor": "et11:membership:10535",
+          "positive_formation": "prosecute + excessive over-, distinct native verb",
+          "witness": {
+            "id": "30998e35cc11fdc7dc5ee215444a74a1af02a96df81a8545b7fdbb281a4e06b1",
+            "payload_sha256": "b79e3e11613edb0c2444795ca97751807d9a9b0261be61c42de1c43900c51bb0",
+            "reported_old_model": "stage643:model:sequ:en:prefix:forward:pro",
+            "slots": [
+              {
+                "glosses": [
+                  "To prosecute (a crime or community) excessively."
+                ],
+                "source": [
+                  "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                  1038684,
+                  0,
+                  "0094daed9a1244e4142188defed2b73e9d5623e62ab32db5d11d18a5162256dc",
+                  "en-overprosecute-en-verb-Lbk32wYU"
+                ],
+                "status": "documented_formation_admission_separate"
+              }
+            ],
+            "supplementary_slots": []
+          }
+        },
+        "prosecutable\tadj": {
+          "other_branch": "stage643:model:sequ:en:prefix:forward:pro",
+          "owner_anchor": "et11:membership:10535",
+          "positive_formation": "prosecute + -able, distinct native verb stem",
+          "witness": {
+            "id": "648eb8037165d3a839c047dca8347eb5d133aef6aac67dcbefd87b8653ee4ebb",
+            "payload_sha256": "a1be3557ba3ac210164f4afe11de64bfc56315c93d60647a1e85bb866ae1c5de",
+            "reported_old_model": "stage643:model:sequ:en:prefix:forward:pro",
+            "slots": [
+              {
+                "glosses": [
+                  "Able to be prosecuted."
+                ],
+                "source": [
+                  "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                  211718,
+                  0,
+                  "8eb0db3a0f9f90f79d0d660efe2b1650ee9ff1908854134fdeaf025b4b93347b",
+                  "en-prosecutable-en-adj-lcgLhnug"
+                ],
+                "status": "documented_formation_admission_separate"
+              }
+            ],
+            "supplementary_slots": []
+          }
+        }
+      },
+      "all_historical_edges": [
+        [
+          "external",
+          "nonprosecution\tadj",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "nonprosecution\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "overprosecute",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "overprosecute\tverb",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "prosecutable\tadj",
+          66.80900444323443,
+          66.80900444323443
+        ],
+        [
+          "external",
+          "prosecutorial\tadj",
+          2.3787618713879293,
+          2.3787618713879293
+        ],
+        [
+          "external",
+          "pursue",
+          61.063630429767926,
+          61.063630429767926
+        ],
+        [
+          "external",
+          "reprosecution",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "reprosecution\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "anonymous_comparator_count_in_checked_arrays": 0,
+      "incumbent": "et11:lexeme:10536",
+      "owner_exact_routes": {
+        "et11:membership:10535": "stage643:model:sequ:en:prefix:forward:pro",
+        "et11:membership:10536": "stage643:model:sequ:en:latin-pivot:prosecutio",
+        "et11:membership:10540": "stage643:model:sequ:en:latin-pivot:prosecutor"
+      },
+      "owner_originals": {
+        "126-stage643_model_rank": {
+          "archived_omission_not_implied_exclusion": [
+            [
+              "external",
+              "pursue",
+              61.063630429767926,
+              61.063630429767926
+            ]
+          ],
+          "old_pool_sha256": "fa88d5904291593b99c8385cd6801b8639ae6a98db6af95fb8218a181fa08eb8",
+          "old_rank_sha256": "124952cb0bc3f9fd80d4741eb0e4839da246e47a665f975bdce441c0b3937384",
+          "owner_sha256": "986779c37e2c667035f2cadf670ebc1a4ad0003b15a57187834bb931964f3a5d"
+        },
+        "126-stage643_working_rank": {
+          "archived_omission_not_implied_exclusion": [
+            [
+              "external",
+              "pursue",
+              61.063630429767926,
+              61.063630429767926
+            ]
+          ],
+          "old_pool_sha256": "fa88d5904291593b99c8385cd6801b8639ae6a98db6af95fb8218a181fa08eb8",
+          "old_rank_sha256": "50167742e569ac50a5068a3d4db83a20f66420e8a0d1aca38a8d5f52ce7d51db",
+          "owner_sha256": "986779c37e2c667035f2cadf670ebc1a4ad0003b15a57187834bb931964f3a5d"
+        },
+        "141-stage643_model_rank": {
+          "archived_omission_not_implied_exclusion": [
+            [
+              "external",
+              "pursue",
+              61.063630429767926,
+              61.063630429767926
+            ]
+          ],
+          "old_pool_sha256": "b8006aefe1d15099b4d0077a3dc8da52fa04a4480f218c9525994c2f2c0f4e2b",
+          "old_rank_sha256": "b2ce38a2de41e8753e6c7212b8f8807ee66f0a34ad5d3b3ac8613b37d431aac0",
+          "owner_sha256": "b13406e3112fb8436c7a0151bb18f232616457de443ed0a9372ade71e818279c"
+        },
+        "141-stage643_working_rank": {
+          "archived_omission_not_implied_exclusion": [
+            [
+              "external",
+              "pursue",
+              61.063630429767926,
+              61.063630429767926
+            ]
+          ],
+          "old_pool_sha256": "b8006aefe1d15099b4d0077a3dc8da52fa04a4480f218c9525994c2f2c0f4e2b",
+          "old_rank_sha256": "b2ce38a2de41e8753e6c7212b8f8807ee66f0a34ad5d3b3ac8613b37d431aac0",
+          "owner_sha256": "b13406e3112fb8436c7a0151bb18f232616457de443ed0a9372ade71e818279c"
+        }
+      },
+      "predecessor": "stage643:model:sequ:en:prefix:forward:pro",
+      "projections": {
+        "stage643_model_rank": {
+          "archived": {
+            "stage643_archive_POS_disposition": "04b6d858dcb882dfe0c19675e26e9c644765e9ef991a916cc6fc780ef7ea5ce4",
+            "stage643_archive_head_disposition": "41486a401a41035b514ee2fc0f8e1954eba7df1e1316db10e06e9d95145be39b",
+            "stage643_extended_POS_disposition": "04b6d858dcb882dfe0c19675e26e9c644765e9ef991a916cc6fc780ef7ea5ce4",
+            "stage643_locator_POS_disposition": "41486a401a41035b514ee2fc0f8e1954eba7df1e1316db10e06e9d95145be39b",
+            "stage643_original_cap_model_disposition": "6b1d90eea9010c32b7dc3df7bace9b5262c23f2561b2835f90caf468fa2fa648",
+            "stage643_shared_head_disposition": "b81b0a9c26d3d6190a2a22eae5b1a95781d726f3b2794b60ffa08e9d843150a5"
+          },
+          "current_pool_sha256": "d54918e87e92623abddcf26af11d835535cdd37a9717fa324b0d1c0a3bf6d4a2",
+          "current_rank_sha256": "c8c2fac7b8076a7fd445e2e85d6a8016b961948f3c2540e8201ce3b9594e2a67"
+        },
+        "stage643_working_rank": {
+          "archived": {
+            "stage643_archive_POS_disposition": "7e212d0d9314d04f63d7c9f0384493c08a26ab39631cb30bbf2de7f05d870b4d",
+            "stage643_archive_head_disposition": "756f51aee87253ea04df7840e0ab59bad4e77524ee573c35edcced5d9fdce317",
+            "stage643_extended_POS_disposition": "7e212d0d9314d04f63d7c9f0384493c08a26ab39631cb30bbf2de7f05d870b4d",
+            "stage643_locator_POS_disposition": "756f51aee87253ea04df7840e0ab59bad4e77524ee573c35edcced5d9fdce317",
+            "stage643_original_cap_model_disposition": "dfad0f00363555d4b879fc1abc8b05a9c4b9fce0187562af433401d5be68182b",
+            "stage643_shared_head_disposition": "5bfafc950127c6954a9ec2f32851867b4b83b9c254a8b515141dd7d9a5ef09de"
+          },
+          "current_pool_sha256": "d54918e87e92623abddcf26af11d835535cdd37a9717fa324b0d1c0a3bf6d4a2",
+          "current_rank_sha256": "c8c2fac7b8076a7fd445e2e85d6a8016b961948f3c2540e8201ce3b9594e2a67"
+        }
+      },
+      "remaining_exact_rank_gates": {
+        "nonprosecution\tadj": {
+          "archived_source_intervals": {
+            "F_upper": 66.66666666666667,
+            "candidate": "nonprosecution\tadj",
+            "nonpoint_sources": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            }
+          },
+          "required_BNC_upper_strictly_less_IPM": 18.32404071144275,
+          "threshold_interpretation": "archived source bounds",
+          "why": "non- + prosecution spans exact decision not to prosecute. Formal positive base is prosecution rather than merely prosecute; no inherited separate-event proof.",
+          "witness": {
+            "id": "e028775646e8de70a9473bbeed51a548db4dbce09d727f20e53221dfbf6e7ac2",
+            "payload_sha256": "9b3ba39880e542957e26337f97677c4cc28c6348d6d9c4e4408ebe3c633b7430",
+            "reported_old_model": "stage643:model:sequ:en:prefix:forward:pro",
+            "slots": [
+              {
+                "glosses": [
+                  "Of or pertaining to a decision not to prosecute"
+                ],
+                "source": [
+                  "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                  320648,
+                  0,
+                  "b66ec120b77511963014e02b094b763cb253bca243f7e4f7a980fdb9e2604cb9",
+                  "en-nonprosecution-en-adj-CO27JnU~"
+                ],
+                "status": "documented_formation_admission_separate"
+              }
+            ],
+            "supplementary_slots": []
+          }
+        },
+        "nonprosecution\tnoun": {
+          "archived_source_intervals": {
+            "F_upper": 66.66666666666667,
+            "candidate": "nonprosecution\tnoun",
+            "nonpoint_sources": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            }
+          },
+          "required_BNC_upper_strictly_less_IPM": 18.32404071144275,
+          "threshold_interpretation": "archived source bounds",
+          "why": "non- + prosecution and failure to prosecute. Formal positive base is prosecution rather than merely prosecute; no inherited separate-event proof.",
+          "witness": {
+            "id": "fa846871e7cd60c2b35f8bfd20f2d970d8e31db9e887d63c7d8e6d03624fb9c3",
+            "payload_sha256": "e727b7d8a81aadbb0b91a9ac55dee187f50c2a46a9ce4b2acb0e090a507a0050",
+            "reported_old_model": "stage643:model:sequ:en:prefix:forward:pro",
+            "slots": [
+              {
+                "glosses": [
+                  "A failure to prosecute."
+                ],
+                "source": [
+                  "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                  320649,
+                  0,
+                  "455eedfd97ac5556fe45a35d4e030c4edcd0d3dee425dc59dc87d51b42a8211b",
+                  "en-nonprosecution-en-noun-3eIw7at9"
+                ],
+                "status": "documented_formation_admission_separate"
+              }
+            ],
+            "supplementary_slots": []
+          }
+        },
+        "overprosecute": {
+          "archived_source_intervals": {
+            "F_upper": 66.66666666666667,
+            "candidate": "overprosecute",
+            "nonpoint_sources": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            }
+          },
+          "required_BNC_upper_strictly_less_IPM": 18.32404071144275,
+          "threshold_interpretation": "archived source bounds",
+          "why": "Exact typed overprosecute is native over- + prosecute, but frozen original has an additional separate untyped comparator. Need exact alias/whole-spelling/source scope proof; no transfer merely because names match.",
+          "witness": null
+        },
+        "pursue": {
+          "archived_source_intervals": {
+            "F_upper": 61.063630429767926,
+            "candidate": "pursue",
+            "nonpoint_sources": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                48.070838
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                15.450162
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                15.565845
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                41.853868
+              ]
+            }
+          },
+          "required_BNC_upper_strictly_less_IPM": 7.222095663472971,
+          "threshold_interpretation": "archived source bounds",
+          "why": "Present in all six earlier arrays, already absent in both owner event snapshots. No authenticated exact whole-spelling reroute or source-bound supersession accompanies that absence.",
+          "witness": null
+        },
+        "reprosecution": {
+          "archived_source_intervals": {
+            "F_upper": 66.66666666666667,
+            "candidate": "reprosecution",
+            "nonpoint_sources": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            }
+          },
+          "required_BNC_upper_strictly_less_IPM": 18.32404071144275,
+          "threshold_interpretation": "archived source bounds",
+          "why": "Untyped archived comparator; do not identify with its typed census by spelling alone. The attached noun itself has a route via prosecution.",
+          "witness": null
+        },
+        "reprosecution\tnoun": {
+          "archived_source_intervals": {
+            "F_upper": 66.66666666666667,
+            "candidate": "reprosecution\tnoun",
+            "nonpoint_sources": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            }
+          },
+          "required_BNC_upper_strictly_less_IPM": 18.32404071144275,
+          "threshold_interpretation": "archived source bounds",
+          "why": "Frozen alternatives: reprosecute + -ion OR re- + prosecution; U.S. Supreme Court certifies exactly legal repeated-trial usage, not exclusive derivation.",
+          "witness": {
+            "id": "fac7e55cd5ac8bd3d1fb8f2e4d75113719d55264a2407adf76b2b1c0b32e0341",
+            "payload_sha256": "3a70d2f843e7a3db106b2eb6d9b9ff2a41131e7cfb0da04005c65ad0f82df21c",
+            "reported_old_model": "stage643:model:sequ:en:prefix:forward:pro",
+            "slots": [
+              {
+                "glosses": [
+                  "The process of reprosecuting."
+                ],
+                "source": [
+                  "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                  787607,
+                  0,
+                  "67e2b0e474779b49dfe49c4b7311597064b474570edc2a0d15a0844f4d13270a",
+                  "en-reprosecution-en-noun-WQyqutq3"
+                ],
+                "status": "documented_formation_admission_separate"
+              }
+            ],
+            "supplementary_slots": []
+          }
+        }
+      }
+    }
+  },
+  "proposed_rank_changes": 0
+}

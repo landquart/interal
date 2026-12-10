@@ -1,0 +1,55 @@
+name: V181 D243 two exact German recorded rosters
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d243-de-preserved-rosters.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d243-de-preserved-rosters/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable D242 checkpoint
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16385586939/zip" -o parent.zip
+          echo '292c518110e8a02773d894f9980d1d1acc1e795498f84e0acfa01634d6459cbc  parent.zip' | sha256sum -c
+          unzip -oq parent.zip -d parent
+          (cd parent; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D242.sqlite.zst -o D242.sqlite
+      - name: Prove two exact German recorded rosters without changing source IPM
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d243-de-preserved-rosters"
+          cd "$RUNNER_TEMP"
+          python "$P/compile.py" D242.sqlite > proof.json
+          cmp proof.json "$P/proof.json"
+          python "$P/apply.py" --base D242.sqlite --parent parent/parent.json --proof proof.json --lock "$P/proof-lock.json" --out result
+          python - "$P/local-verified.json" result/integration-receipt.json <<'PY'
+          import json,sys
+          p,q=[json.load(open(c)) for c in sys.argv[1:]]
+          for k in ('logical_sha256','changed_tables','scoped_winner_totals','scoped_national_winner_totals','new_scoped_models','membership_changes','source_interval_changes'):
+              assert p[k]==q[k],k
+          PY
+          zstd -q -3 -T0 result/D243.sqlite -o result/D243.sqlite.zst
+          rm result/D243.sqlite
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d243-de-preserved-rosters-verified
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0

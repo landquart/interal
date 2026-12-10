@@ -1,0 +1,976 @@
+[
+  {
+    "F": [
+      50.578288279349245,
+      50.578288279349245
+    ],
+    "archived_edges": [
+      {
+        "census_key": "2a601eea3b07b99cf5787dc8162828b8996948ef98dc1b9541809b55b93c91d3",
+        "census_sha256": "de8a53e29d7dde71e7f260cdfd17076b53e6f3a54e9b7eddc789cfa089cc0837",
+        "decision": "exact V181 typed comparator retained on proved distinct branch",
+        "destination": "stage643:model:fac:de:prefix:out:ex",
+        "edge": [
+          "external",
+          "Diamantringeffekt\tnoun",
+          100,
+          66.66666666666667
+        ],
+        "maximum_F": 0.0
+      },
+      {
+        "census_key": "edecbceac919e766af36a81027c18000f183f64f9156ccdd97dbf4307f3047e3",
+        "census_sha256": "102f73648a728cf7a7a2eb602afccf7dde1d2ad2a6ce77fbf33f59cbf5ceeeec",
+        "decision": "exact V181 typed comparator retained on proved distinct branch",
+        "destination": "stage643:model:fac:de:prefix:out:ex",
+        "edge": [
+          "external",
+          "Endeffekt\tnoun",
+          100,
+          18.42319385853859
+        ],
+        "maximum_F": 0.0
+      },
+      {
+        "census_key": "cccbc7207d177a99d81a4ad23b70e954645e6f990e5003c4d5d630846d7c2c5c",
+        "census_sha256": "e03e2e0d152f612386fd902bfd23d66e56e363ed1c70ab273451021103c7c679",
+        "decision": "exact V181 typed comparator retained on proved distinct branch",
+        "destination": "stage643:model:fac:de:prefix:out:ex",
+        "edge": [
+          "external",
+          "Isotopeneffekt\tnoun",
+          100,
+          66.66666666666667
+        ],
+        "maximum_F": 0.0
+      },
+      {
+        "census_key": "953a3211291fba26c558722e23064cea24c235ecfdcd6ff46a745fe3264d92fd",
+        "census_sha256": "82eefd4855834e3046c54d4d7d06437feaf412c753f2bb228e186a934a2ca00d",
+        "decision": "exact V181 typed comparator retained on proved distinct branch",
+        "destination": "stage643:model:fac:de:prefix:out:ex",
+        "edge": [
+          "external",
+          "Miniatureffekt\tnoun",
+          100,
+          66.66666666666667
+        ],
+        "maximum_F": 0.0
+      },
+      {
+        "census_key": "26bcc0afea97cbca6956023b75ce822dd541a6f6d3030b058abce69bd8b4762e",
+        "census_sha256": "0c864a678a73538618c48de2d3caec7e3a8cc9b5c9a1187ebbac55cca01c8d47",
+        "decision": "exact V181 typed comparator retained on proved distinct branch",
+        "destination": "stage643:model:fac:de:prefix:out:ex",
+        "edge": [
+          "external",
+          "Regenbogeneffekt\tnoun",
+          100,
+          66.66666666666667
+        ],
+        "maximum_F": 0.0
+      },
+      {
+        "decision": "retain proof-only old rival at its original conservative cap, whether routing resolved or not",
+        "edge": [
+          "external",
+          "Treibhauseffekt\tnoun",
+          100,
+          14.526648085948146
+        ],
+        "maximum_F": 14.526648085948146
+      },
+      {
+        "census_key": "5dd2d62233484dd3e0983e262a2b594a55ecbfa1c89fc8850f1b979d42230b3d",
+        "census_sha256": "c82eed0237100d7ced7c46133f61a5b025b179e502ef1a78ec32131c079cfbd3",
+        "decision": "exact V181 typed comparator retained on proved distinct branch",
+        "destination": "stage643:model:fac:de:prefix:out:ex",
+        "edge": [
+          "external",
+          "Vorführeffekt\tnoun",
+          100,
+          66.70414255607751
+        ],
+        "maximum_F": 0.0
+      },
+      {
+        "decision": "retained in current exact pool",
+        "edge": [
+          "external",
+          "ineffektiv\tadj",
+          6.970489633255466,
+          6.970489633255466
+        ],
+        "maximum_F": 6.970489633255466
+      },
+      {
+        "census_key": "e09c6f9e65349a792c6e984dd936c8c0f72e91e9469b41d876baaeb65e5a2d93",
+        "census_sha256": "6549a7808db5007542d3ab57546def027d79223320ce234b474036db59974c73",
+        "decision": "exact V181 typed comparator retained on proved distinct branch",
+        "destination": "stage643:model:fac:de:prefix:out:ex",
+        "edge": [
+          "external",
+          "Überblendeffekt\tnoun",
+          100,
+          33.77040443003552
+        ],
+        "maximum_F": 0.0
+      }
+    ],
+    "coverage_complete": false,
+    "current_pool_sha256": "cb22faa7638660ce9473c70866092798f1c52d8b469c720c83691da17fd726a7",
+    "current_rank_sha256": "e3688b43a4653b24882b287947705a536ba9012a0312897e4dca8408d28cdba1",
+    "global_certified": false,
+    "live_edges": [
+      [
+        "external",
+        "ineffektiv\tadj",
+        6.970489633255466,
+        6.970489633255466
+      ]
+    ],
+    "maximum_possible_F": 33.817158228745804,
+    "model": "stage643:model:fac:de:latin-pivot:effectivus",
+    "old_archive_sha256": {
+      "stage643_archive_POS_disposition": "cdad6146681b1d288abb2eae359c831e2d2601b19aaf70f2f885c22ed0f634a1",
+      "stage643_archive_head_disposition": "cdad6146681b1d288abb2eae359c831e2d2601b19aaf70f2f885c22ed0f634a1",
+      "stage643_original_cap_model_disposition": "92fc0e273dc1adbf5aae6acdd9a19b0f444253da9d5ee017b6a1c209aa12c7bb"
+    },
+    "owner_hashes": {
+      "127": "ef46fe10a336fd9542a9626f358d44eb0f412c7de650d10a8ca10d6ec0dde32b"
+    },
+    "proved_exact_recorded_pool": true,
+    "rank_table": "stage643_model_rank",
+    "recorded_only": true,
+    "scope_routes": {
+      "et11:lexeme:1219": {
+        "F": [
+          55.43267645956328,
+          55.43267645956328
+        ],
+        "classification": "exact retained old Effekt",
+        "destination": "stage643:model:fac:de:prefix:out:ex",
+        "scope": "et11:membership:1219",
+        "sense": "et11:sense:1219",
+        "typed": true,
+        "word": "Effekt"
+      },
+      "et11:lexeme:1220": {
+        "F": [
+          50.578288279349245,
+          50.578288279349245
+        ],
+        "destination": "stage643:model:fac:de:latin-pivot:effectivus",
+        "revision": 127,
+        "route_sha256": "a583d5500348ff8f6fe90bb000c15087abc710838f03bcbc2d546a7fe9230bfc",
+        "scope": "et11:membership:1220",
+        "sense": "et11:sense:1220",
+        "typed": true,
+        "word": "effektiv"
+      },
+      "s642:lexeme:c5ec29a5f65325cd706889b0726858dcc8db54cc152b9d3958898d04cde444ae": {
+        "F": [
+          0.0,
+          33.817158228745804
+        ],
+        "destination": "stage643:model:fac:de:latin-pivot:effectivus",
+        "revision": 127,
+        "route_sha256": "94b2065a1e5f7ae07ce3fe301181071a59d1db74d020b077ea9007fb44714f9c",
+        "scope": "s642:membership:faa1ea494f92b635d0d7c0616cf2cb6d5a40bd2b10915f63cbdfba487dd02bb2",
+        "sense": "s642:sense:645ab555c3d9cbb331a230ae95635dc9ee1ce789fc48ba00042bb6809ffcaef6",
+        "typed": false,
+        "word": "Effektivstand"
+      },
+      "s642:lexeme:ca5b069f656b151b7fb31a649b15d341770e7b0e701e16d5f67095456220341f": {
+        "F": [
+          0.0,
+          21.974626974828965
+        ],
+        "destination": "stage643:model:fac:de:latin-pivot:effectivus",
+        "revision": 127,
+        "route_sha256": "c4440c6587c667e104ec001a06f931d19bd7983c7d74bf433c9e658abba58274",
+        "scope": "s642:membership:18f37d0ffdd13bed26d4e76ff66e4c597fca2d4f3b45445ebfcf719ce4ac20ef",
+        "sense": "s642:sense:5947efc3fc6a1bd86962159442ad7b80f25bd5ab607e339770d11d0b852c9df4",
+        "typed": false,
+        "word": "Effektivität"
+      }
+    },
+    "sibling_current_pool_sha256": "88226b6e1bb408a18ddaf3cca9eb7a26e617ed8752fe4152a77fcf940e68586e",
+    "winner": "et11:lexeme:1220"
+  },
+  {
+    "F": [
+      50.578288279349245,
+      50.578288279349245
+    ],
+    "archived_edges": [
+      {
+        "census_key": "2a601eea3b07b99cf5787dc8162828b8996948ef98dc1b9541809b55b93c91d3",
+        "census_sha256": "de8a53e29d7dde71e7f260cdfd17076b53e6f3a54e9b7eddc789cfa089cc0837",
+        "decision": "exact V181 typed comparator retained on proved distinct branch",
+        "destination": "stage643:model:fac:de:prefix:out:ex",
+        "edge": [
+          "external",
+          "Diamantringeffekt\tnoun",
+          100,
+          66.66666666666667
+        ],
+        "maximum_F": 0.0
+      },
+      {
+        "census_key": "edecbceac919e766af36a81027c18000f183f64f9156ccdd97dbf4307f3047e3",
+        "census_sha256": "102f73648a728cf7a7a2eb602afccf7dde1d2ad2a6ce77fbf33f59cbf5ceeeec",
+        "decision": "exact V181 typed comparator retained on proved distinct branch",
+        "destination": "stage643:model:fac:de:prefix:out:ex",
+        "edge": [
+          "external",
+          "Endeffekt\tnoun",
+          100,
+          18.42319385853859
+        ],
+        "maximum_F": 0.0
+      },
+      {
+        "census_key": "cccbc7207d177a99d81a4ad23b70e954645e6f990e5003c4d5d630846d7c2c5c",
+        "census_sha256": "e03e2e0d152f612386fd902bfd23d66e56e363ed1c70ab273451021103c7c679",
+        "decision": "exact V181 typed comparator retained on proved distinct branch",
+        "destination": "stage643:model:fac:de:prefix:out:ex",
+        "edge": [
+          "external",
+          "Isotopeneffekt\tnoun",
+          100,
+          66.66666666666667
+        ],
+        "maximum_F": 0.0
+      },
+      {
+        "census_key": "953a3211291fba26c558722e23064cea24c235ecfdcd6ff46a745fe3264d92fd",
+        "census_sha256": "82eefd4855834e3046c54d4d7d06437feaf412c753f2bb228e186a934a2ca00d",
+        "decision": "exact V181 typed comparator retained on proved distinct branch",
+        "destination": "stage643:model:fac:de:prefix:out:ex",
+        "edge": [
+          "external",
+          "Miniatureffekt\tnoun",
+          100,
+          66.66666666666667
+        ],
+        "maximum_F": 0.0
+      },
+      {
+        "census_key": "26bcc0afea97cbca6956023b75ce822dd541a6f6d3030b058abce69bd8b4762e",
+        "census_sha256": "0c864a678a73538618c48de2d3caec7e3a8cc9b5c9a1187ebbac55cca01c8d47",
+        "decision": "exact V181 typed comparator retained on proved distinct branch",
+        "destination": "stage643:model:fac:de:prefix:out:ex",
+        "edge": [
+          "external",
+          "Regenbogeneffekt\tnoun",
+          100,
+          66.66666666666667
+        ],
+        "maximum_F": 0.0
+      },
+      {
+        "decision": "retain proof-only old rival at its original conservative cap, whether routing resolved or not",
+        "edge": [
+          "external",
+          "Treibhauseffekt\tnoun",
+          100,
+          14.526648085948146
+        ],
+        "maximum_F": 14.526648085948146
+      },
+      {
+        "census_key": "5dd2d62233484dd3e0983e262a2b594a55ecbfa1c89fc8850f1b979d42230b3d",
+        "census_sha256": "c82eed0237100d7ced7c46133f61a5b025b179e502ef1a78ec32131c079cfbd3",
+        "decision": "exact V181 typed comparator retained on proved distinct branch",
+        "destination": "stage643:model:fac:de:prefix:out:ex",
+        "edge": [
+          "external",
+          "Vorführeffekt\tnoun",
+          100,
+          66.70414255607751
+        ],
+        "maximum_F": 0.0
+      },
+      {
+        "decision": "retained in current exact pool",
+        "edge": [
+          "external",
+          "ineffektiv\tadj",
+          6.970489633255466,
+          6.970489633255466
+        ],
+        "maximum_F": 6.970489633255466
+      },
+      {
+        "census_key": "e09c6f9e65349a792c6e984dd936c8c0f72e91e9469b41d876baaeb65e5a2d93",
+        "census_sha256": "6549a7808db5007542d3ab57546def027d79223320ce234b474036db59974c73",
+        "decision": "exact V181 typed comparator retained on proved distinct branch",
+        "destination": "stage643:model:fac:de:prefix:out:ex",
+        "edge": [
+          "external",
+          "Überblendeffekt\tnoun",
+          100,
+          33.77040443003552
+        ],
+        "maximum_F": 0.0
+      }
+    ],
+    "coverage_complete": false,
+    "current_pool_sha256": "cb22faa7638660ce9473c70866092798f1c52d8b469c720c83691da17fd726a7",
+    "current_rank_sha256": "e3688b43a4653b24882b287947705a536ba9012a0312897e4dca8408d28cdba1",
+    "global_certified": false,
+    "live_edges": [
+      [
+        "external",
+        "ineffektiv\tadj",
+        6.970489633255466,
+        6.970489633255466
+      ]
+    ],
+    "maximum_possible_F": 33.817158228745804,
+    "model": "stage643:model:fac:de:latin-pivot:effectivus",
+    "old_archive_sha256": {
+      "stage643_archive_POS_disposition": "553a63a90216faff9a34e5c6db2388f31aade469a13e04467f5a8686cec0fe89",
+      "stage643_archive_head_disposition": "553a63a90216faff9a34e5c6db2388f31aade469a13e04467f5a8686cec0fe89",
+      "stage643_original_cap_model_disposition": "eee6deaec3648a0a410e9251ad1facc56e760187fa22b8bddac94534535ae384"
+    },
+    "owner_hashes": {
+      "127": "ef46fe10a336fd9542a9626f358d44eb0f412c7de650d10a8ca10d6ec0dde32b"
+    },
+    "proved_exact_recorded_pool": true,
+    "rank_table": "stage643_working_rank",
+    "recorded_only": true,
+    "scope_routes": {
+      "et11:lexeme:1219": {
+        "F": [
+          55.43267645956328,
+          55.43267645956328
+        ],
+        "classification": "exact retained old Effekt",
+        "destination": "stage643:model:fac:de:prefix:out:ex",
+        "scope": "et11:membership:1219",
+        "sense": "et11:sense:1219",
+        "typed": true,
+        "word": "Effekt"
+      },
+      "et11:lexeme:1220": {
+        "F": [
+          50.578288279349245,
+          50.578288279349245
+        ],
+        "destination": "stage643:model:fac:de:latin-pivot:effectivus",
+        "revision": 127,
+        "route_sha256": "a583d5500348ff8f6fe90bb000c15087abc710838f03bcbc2d546a7fe9230bfc",
+        "scope": "et11:membership:1220",
+        "sense": "et11:sense:1220",
+        "typed": true,
+        "word": "effektiv"
+      },
+      "s642:lexeme:c5ec29a5f65325cd706889b0726858dcc8db54cc152b9d3958898d04cde444ae": {
+        "F": [
+          0.0,
+          33.817158228745804
+        ],
+        "destination": "stage643:model:fac:de:latin-pivot:effectivus",
+        "revision": 127,
+        "route_sha256": "94b2065a1e5f7ae07ce3fe301181071a59d1db74d020b077ea9007fb44714f9c",
+        "scope": "s642:membership:faa1ea494f92b635d0d7c0616cf2cb6d5a40bd2b10915f63cbdfba487dd02bb2",
+        "sense": "s642:sense:645ab555c3d9cbb331a230ae95635dc9ee1ce789fc48ba00042bb6809ffcaef6",
+        "typed": false,
+        "word": "Effektivstand"
+      },
+      "s642:lexeme:ca5b069f656b151b7fb31a649b15d341770e7b0e701e16d5f67095456220341f": {
+        "F": [
+          0.0,
+          21.974626974828965
+        ],
+        "destination": "stage643:model:fac:de:latin-pivot:effectivus",
+        "revision": 127,
+        "route_sha256": "c4440c6587c667e104ec001a06f931d19bd7983c7d74bf433c9e658abba58274",
+        "scope": "s642:membership:18f37d0ffdd13bed26d4e76ff66e4c597fca2d4f3b45445ebfcf719ce4ac20ef",
+        "sense": "s642:sense:5947efc3fc6a1bd86962159442ad7b80f25bd5ab607e339770d11d0b852c9df4",
+        "typed": false,
+        "word": "Effektivität"
+      }
+    },
+    "sibling_current_pool_sha256": "88226b6e1bb408a18ddaf3cca9eb7a26e617ed8752fe4152a77fcf940e68586e",
+    "winner": "et11:lexeme:1220"
+  },
+  {
+    "F": [
+      26.821859501978086,
+      26.821859501978086
+    ],
+    "archived_edges": [
+      {
+        "census_key": "fe582f9a79e39a77678ba99a9692e6f91c49aca20575acdf5fdd8e15ce0f635e",
+        "census_sha256": "03f2c1890582ddaea926a0511047bb18e69ef4f12d6d0d970db43cc20f159af9",
+        "decision": "exact V181 typed comparator retained on proved distinct branch",
+        "destination": "stage643:model:tend:de:latin-pivot:intensivus",
+        "edge": [
+          "external",
+          "Intensivmedizin\tnoun",
+          66.74138528493583,
+          6.780289942223012
+        ],
+        "maximum_F": 0.0
+      },
+      {
+        "census_key": "7173d264d8266951610406234420794bfc30be12c0f73382b6e10b46e25e5437",
+        "census_sha256": "d27e8fe7482901eb714dbfdcf422f74c80113b8e799648028ec650f1888b6ac6",
+        "decision": "exact V181 typed comparator retained on proved distinct branch",
+        "destination": "stage643:model:tend:de:latin-pivot:intensivus",
+        "edge": [
+          "external",
+          "Intensivtäterin\tnoun",
+          66.66666666666667,
+          66.66666666666667
+        ],
+        "maximum_F": 0.0
+      },
+      {
+        "decision": "held until archival alias route or stricter source proof",
+        "edge": [
+          "external",
+          "energieintensiv",
+          36.77536540526116,
+          36.77536540526116
+        ],
+        "maximum_F": 36.77536540526116,
+        "prior_source_IPM": {
+          "de/deu_lemma_rank_word_ipm_corrected.json": [
+            0,
+            null
+          ],
+          "de/dlexdb.lemma.cleaned_ipm6.json": [
+            0,
+            0.04905
+          ],
+          "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.006437
+          ],
+          "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            0.791235
+          ]
+        },
+        "reason": "exact typed sibling exists but original bare archive reference has no admitted exact typed alias lock; normative remains unknown so web alone cannot close"
+      },
+      {
+        "census_key": "e5524edb8efcddcf5860e21d5198b58601a607fa2e8487f45f63ac0b123f8b26",
+        "census_sha256": "0c0695d7fb7d072894fd88baa7f415dc473e19b5dbfc5f7d0e7ffb507f51e57a",
+        "decision": "exact V181 typed comparator retained on proved distinct branch",
+        "destination": "stage643:model:tend:de:latin-pivot:intensivus",
+        "edge": [
+          "external",
+          "energieintensiv\tadj",
+          36.77536540526116,
+          36.77536540526116
+        ],
+        "maximum_F": 0.0
+      },
+      {
+        "decision": "held until archival alias route or stricter source proof",
+        "edge": [
+          "external",
+          "intensivieren",
+          27.663160402790645,
+          27.663160402790645
+        ],
+        "maximum_F": 27.663160402790645,
+        "prior_source_IPM": null,
+        "reason": "exact typed sibling exists but original bare archive reference has no admitted exact typed alias lock; original finite upper already 27.6631604; do not copy typed disposition to bare"
+      },
+      {
+        "census_key": "36849d41b0bc4d4edf771a139eafe200da5f68a23cbd6132152851da1dbaf144",
+        "census_sha256": "90c7800bb3f5403c2ee89e0acbfe8d351ca32b09471b9628fb00097f6859a922",
+        "decision": "exact V181 typed comparator retained on proved distinct branch",
+        "destination": "stage643:model:tend:de:latin-pivot:intensivus",
+        "edge": [
+          "external",
+          "intensivieren\tverb",
+          27.663160402790645,
+          27.663160402790645
+        ],
+        "maximum_F": 0.0
+      },
+      {
+        "decision": "retain proof-only old rival at its original conservative cap, whether routing resolved or not",
+        "edge": [
+          "external",
+          "intensivierung",
+          100,
+          20.042224195682607
+        ],
+        "maximum_F": 20.042224195682607
+      },
+      {
+        "decision": "retain proof-only old rival at its original conservative cap, whether routing resolved or not",
+        "edge": [
+          "external",
+          "intensivmedizin",
+          66.74138528493583,
+          6.780289942223012
+        ],
+        "maximum_F": 6.780289942223012
+      },
+      {
+        "decision": "held until archival alias route or stricter source proof",
+        "edge": [
+          "external",
+          "intensivstation",
+          75.86492037528173,
+          28.11093328609686
+        ],
+        "maximum_F": 28.11093328609686,
+        "prior_source_IPM": {
+          "de/deu_lemma_rank_word_ipm_corrected.json": [
+            0,
+            9.790618
+          ],
+          "de/dlexdb.lemma.cleaned_ipm6.json": [
+            0,
+            0.376054
+          ],
+          "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            3.830081
+          ],
+          "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            3.189366
+          ]
+        },
+        "reason": "exact admitted noun scope V144 belongs to intensive branch; separate bare archived comparator without exact alias lock remains; old typed/spelling web upper 3.189366 and F 28.1109333"
+      },
+      {
+        "decision": "retain proof-only old rival at its original conservative cap, whether routing resolved or not",
+        "edge": [
+          "external",
+          "intensivtäter",
+          100,
+          3.822268370710225
+        ],
+        "maximum_F": 3.822268370710225
+      }
+    ],
+    "coverage_complete": false,
+    "current_pool_sha256": "40446be2a83d43e9e52d84035d690c90e8cc4b74202c0583cf9b15cacf41297b",
+    "current_rank_sha256": "953aaefd575603c6c0f6aa735d262ab4b2b3f6479fade9e37372d39e48eccfa3",
+    "global_certified": false,
+    "live_edges": [],
+    "maximum_possible_F": 36.77536540526116,
+    "model": "stage643:model:tend:de:latin-pivot:intentio",
+    "old_archive_sha256": {
+      "stage643_archive_POS_disposition": "f1c6fa390148c844f90c20ff8ee4b790dc78e6659f3a03b3ba9c09457a2001d3",
+      "stage643_archive_head_disposition": "f1c6fa390148c844f90c20ff8ee4b790dc78e6659f3a03b3ba9c09457a2001d3",
+      "stage643_original_cap_model_disposition": "3fd99fa653da5813d5f5759c0c12b015a805fc377b96612af4b317807834caa6"
+    },
+    "owner_hashes": {
+      "128": "b7906abae4731ecd43a798eb81492b5c2bc7651fe2da375b9668d54e8fc5af31",
+      "133": "0121e540c2298492db70990d78324ac817e66db90441efb599a0edbe3afbddd3",
+      "144": "3946972bd15c1f05141d97904f7413f3b769a308ffd92dc574ea4c0e44d09fa5"
+    },
+    "proved_exact_recorded_pool": false,
+    "rank_table": "stage643_model_rank",
+    "recorded_only": true,
+    "scope_routes": {
+      "et11:lexeme:11866": {
+        "F": [
+          26.821859501978086,
+          26.821859501978086
+        ],
+        "destination": "stage643:model:tend:de:latin-pivot:intentio",
+        "revision": 128,
+        "route_sha256": "2013d5440e8a06ab083354b677ac59fdf5ae7a5659f76a254bdc8897c566184f",
+        "scope": "et11:membership:11866",
+        "sense": "et11:sense:11866",
+        "typed": true,
+        "word": "Intention"
+      },
+      "et11:lexeme:11867": {
+        "F": [
+          15.551380054817423,
+          62.3808993550157
+        ],
+        "destination": "stage643:model:tend:de:latin-pivot:intensivus",
+        "revision": 128,
+        "route_sha256": "170a1fce364605c44a7f600390bab99940af17898ae17e19cc4b5a5bdbe62633",
+        "scope": "et11:membership:11867",
+        "sense": "et11:sense:11867",
+        "typed": true,
+        "word": "intensiv"
+      },
+      "et11:lexeme:11871": {
+        "F": [
+          0.0,
+          6.071829381861585
+        ],
+        "destination": "stage643:model:tend:de:latin-pivot:intentio",
+        "revision": 133,
+        "route_sha256": "8ea109dd16580d1ccd99c6a86c079e8d4d9c0ec6cde76dc88352e41cd9f4d9fd",
+        "scope": "et11:membership:11871",
+        "sense": "et11:sense:11871",
+        "typed": false,
+        "word": "intentional"
+      },
+      "s642:lexeme:5cc91baa715a074084d27aff45c518125b6ecdb0696a5fd5249ae04b03e38460": {
+        "F": [
+          0.0,
+          34.10986087853238
+        ],
+        "destination": "stage643:model:tend:de:latin-pivot:intensivus",
+        "revision": 144,
+        "route_sha256": "3504944cc59f385c1829d6a3af1eb5a9ffcac2a4063aaa914072b7344da85b7a",
+        "scope": "s642:membership:bac4bc42a89f4c5a858262718ff849908d6b737a175eeff0f328f9193939e249",
+        "sense": "s642:sense:223a66de9cfe6514664ceb07d41dcde4c9531ba754c1d4751a328245230aab58",
+        "typed": false,
+        "word": "Intensivpatient"
+      },
+      "s642:lexeme:740b7ecbc4625fce19853150ecfc30131b452dd3506648cc8f1131937863014e": {
+        "F": [
+          0.0,
+          33.817158228745804
+        ],
+        "destination": "stage643:model:tend:de:latin-pivot:intensivus",
+        "revision": 144,
+        "route_sha256": "72235f0fa5847b564bc3eca676d031fc181fc67bd989c841b4e1e72438d75868",
+        "scope": "s642:membership:37cf92d7fb9b2982357a651500056f211f65dbf17895d7857b554d7ca6e23906",
+        "sense": "s642:sense:943a39cc883e5c3adadacbc3090c7942e1d62ba0824a3ec457ce4d3ff1f882a0",
+        "typed": false,
+        "word": "Intensivstadt"
+      },
+      "s642:lexeme:a106c2a79a508125e3c03edc5e68ae38d31c362a341590c47e8c63782fd2b62f": {
+        "F": [
+          28.11093328609686,
+          28.11093328609686
+        ],
+        "destination": "stage643:model:tend:de:latin-pivot:intensivus",
+        "revision": 144,
+        "route_sha256": "63184efbde82c0b5eb8629f923be6ef2866c683ae5825a2289ae5802c386291c",
+        "scope": "s642:membership:ad9e3a563659dbfbbbbae29f6cc452d720f782e95672ff9df0e9ad300ba1db78",
+        "sense": "s642:sense:4519760c14e50bf495f9837c885d0d90a934846f76c1056084d4662a19acf747",
+        "typed": true,
+        "word": "Intensivstation"
+      },
+      "s642:lexeme:c1c15f7aef4a5c59acc29a81cdff295aae81150680e19f870ecf1925c14fb96c": {
+        "F": [
+          3.822268370710225,
+          3.822268370710225
+        ],
+        "destination": "stage643:model:tend:de:latin-pivot:intensivus",
+        "revision": 144,
+        "route_sha256": "975c86f596f3752ba873273ebec7b919bc7ce17f8daffc74173b012218ac0993",
+        "scope": "s642:membership:d169b4748ababb9787e7d0cebba52cc941184ffecff35269431772aa76d0ccf9",
+        "sense": "s642:sense:099e4222eb71596b3ce9a8b6dcaf28b92ea9129d4145806153df072f7e68ff9e",
+        "typed": true,
+        "word": "Intensivtäter"
+      },
+      "s642:lexeme:f9d7989bc6a070b9bdf87463ce73ad4d3001e65b1aa1dc04082be89c5599c8f0": {
+        "F": [
+          0.0,
+          33.817158228745804
+        ],
+        "destination": "stage643:model:tend:de:latin-pivot:intensivus",
+        "revision": 144,
+        "route_sha256": "dcc618ac35ff7c6c7fb45f7d2adc3333ad04dc6ffdb2dad25811f4b16c8025ac",
+        "scope": "s642:membership:662770b70be02212c796af8f53a3e89ad718f1da582bef441ed29ab6b040b698",
+        "sense": "s642:sense:1b50ab0ba0cde94fafd98feb4dfa41572b75a3375c03ee216d91a3a463a9c4d8",
+        "typed": false,
+        "word": "Intensivtransport"
+      }
+    },
+    "sibling_current_pool_sha256": "8223f5a308c7d47fc7d8a19645a2500ab9d1ad9b032aa3ef357e98f0411d3696",
+    "winner": "et11:lexeme:11866"
+  },
+  {
+    "F": [
+      26.821859501978086,
+      26.821859501978086
+    ],
+    "archived_edges": [
+      {
+        "census_key": "fe582f9a79e39a77678ba99a9692e6f91c49aca20575acdf5fdd8e15ce0f635e",
+        "census_sha256": "03f2c1890582ddaea926a0511047bb18e69ef4f12d6d0d970db43cc20f159af9",
+        "decision": "exact V181 typed comparator retained on proved distinct branch",
+        "destination": "stage643:model:tend:de:latin-pivot:intensivus",
+        "edge": [
+          "external",
+          "Intensivmedizin\tnoun",
+          66.74138528493583,
+          6.780289942223012
+        ],
+        "maximum_F": 0.0
+      },
+      {
+        "census_key": "7173d264d8266951610406234420794bfc30be12c0f73382b6e10b46e25e5437",
+        "census_sha256": "d27e8fe7482901eb714dbfdcf422f74c80113b8e799648028ec650f1888b6ac6",
+        "decision": "exact V181 typed comparator retained on proved distinct branch",
+        "destination": "stage643:model:tend:de:latin-pivot:intensivus",
+        "edge": [
+          "external",
+          "Intensivtäterin\tnoun",
+          66.66666666666667,
+          66.66666666666667
+        ],
+        "maximum_F": 0.0
+      },
+      {
+        "decision": "held until archival alias route or stricter source proof",
+        "edge": [
+          "external",
+          "energieintensiv",
+          36.77536540526116,
+          36.77536540526116
+        ],
+        "maximum_F": 36.77536540526116,
+        "prior_source_IPM": {
+          "de/deu_lemma_rank_word_ipm_corrected.json": [
+            0,
+            null
+          ],
+          "de/dlexdb.lemma.cleaned_ipm6.json": [
+            0,
+            0.04905
+          ],
+          "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.006437
+          ],
+          "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            0.791235
+          ]
+        },
+        "reason": "exact typed sibling exists but original bare archive reference has no admitted exact typed alias lock; normative remains unknown so web alone cannot close"
+      },
+      {
+        "census_key": "e5524edb8efcddcf5860e21d5198b58601a607fa2e8487f45f63ac0b123f8b26",
+        "census_sha256": "0c0695d7fb7d072894fd88baa7f415dc473e19b5dbfc5f7d0e7ffb507f51e57a",
+        "decision": "exact V181 typed comparator retained on proved distinct branch",
+        "destination": "stage643:model:tend:de:latin-pivot:intensivus",
+        "edge": [
+          "external",
+          "energieintensiv\tadj",
+          36.77536540526116,
+          36.77536540526116
+        ],
+        "maximum_F": 0.0
+      },
+      {
+        "decision": "held until archival alias route or stricter source proof",
+        "edge": [
+          "external",
+          "intensivieren",
+          27.663160402790645,
+          27.663160402790645
+        ],
+        "maximum_F": 27.663160402790645,
+        "prior_source_IPM": null,
+        "reason": "exact typed sibling exists but original bare archive reference has no admitted exact typed alias lock; original finite upper already 27.6631604; do not copy typed disposition to bare"
+      },
+      {
+        "census_key": "36849d41b0bc4d4edf771a139eafe200da5f68a23cbd6132152851da1dbaf144",
+        "census_sha256": "90c7800bb3f5403c2ee89e0acbfe8d351ca32b09471b9628fb00097f6859a922",
+        "decision": "exact V181 typed comparator retained on proved distinct branch",
+        "destination": "stage643:model:tend:de:latin-pivot:intensivus",
+        "edge": [
+          "external",
+          "intensivieren\tverb",
+          27.663160402790645,
+          27.663160402790645
+        ],
+        "maximum_F": 0.0
+      },
+      {
+        "decision": "retain proof-only old rival at its original conservative cap, whether routing resolved or not",
+        "edge": [
+          "external",
+          "intensivierung",
+          100,
+          20.042224195682607
+        ],
+        "maximum_F": 20.042224195682607
+      },
+      {
+        "decision": "retain proof-only old rival at its original conservative cap, whether routing resolved or not",
+        "edge": [
+          "external",
+          "intensivmedizin",
+          66.74138528493583,
+          6.780289942223012
+        ],
+        "maximum_F": 6.780289942223012
+      },
+      {
+        "decision": "held until archival alias route or stricter source proof",
+        "edge": [
+          "external",
+          "intensivstation",
+          75.86492037528173,
+          28.11093328609686
+        ],
+        "maximum_F": 28.11093328609686,
+        "prior_source_IPM": {
+          "de/deu_lemma_rank_word_ipm_corrected.json": [
+            0,
+            9.790618
+          ],
+          "de/dlexdb.lemma.cleaned_ipm6.json": [
+            0,
+            0.376054
+          ],
+          "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            3.830081
+          ],
+          "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            3.189366
+          ]
+        },
+        "reason": "exact admitted noun scope V144 belongs to intensive branch; separate bare archived comparator without exact alias lock remains; old typed/spelling web upper 3.189366 and F 28.1109333"
+      },
+      {
+        "decision": "retain proof-only old rival at its original conservative cap, whether routing resolved or not",
+        "edge": [
+          "external",
+          "intensivtäter",
+          100,
+          3.822268370710225
+        ],
+        "maximum_F": 3.822268370710225
+      }
+    ],
+    "coverage_complete": false,
+    "current_pool_sha256": "40446be2a83d43e9e52d84035d690c90e8cc4b74202c0583cf9b15cacf41297b",
+    "current_rank_sha256": "953aaefd575603c6c0f6aa735d262ab4b2b3f6479fade9e37372d39e48eccfa3",
+    "global_certified": false,
+    "live_edges": [],
+    "maximum_possible_F": 36.77536540526116,
+    "model": "stage643:model:tend:de:latin-pivot:intentio",
+    "old_archive_sha256": {
+      "stage643_archive_POS_disposition": "e12bdf2c1c49b9c3295451ef4aa84fc4d07a84b1d90a5a35812ff13513928321",
+      "stage643_archive_head_disposition": "e12bdf2c1c49b9c3295451ef4aa84fc4d07a84b1d90a5a35812ff13513928321",
+      "stage643_original_cap_model_disposition": "5410679bd383315eb1825f50fec5d99ae56275990e1e9a079b066ddcd90be31b"
+    },
+    "owner_hashes": {
+      "128": "b7906abae4731ecd43a798eb81492b5c2bc7651fe2da375b9668d54e8fc5af31",
+      "133": "0121e540c2298492db70990d78324ac817e66db90441efb599a0edbe3afbddd3",
+      "144": "3946972bd15c1f05141d97904f7413f3b769a308ffd92dc574ea4c0e44d09fa5"
+    },
+    "proved_exact_recorded_pool": false,
+    "rank_table": "stage643_working_rank",
+    "recorded_only": true,
+    "scope_routes": {
+      "et11:lexeme:11866": {
+        "F": [
+          26.821859501978086,
+          26.821859501978086
+        ],
+        "destination": "stage643:model:tend:de:latin-pivot:intentio",
+        "revision": 128,
+        "route_sha256": "2013d5440e8a06ab083354b677ac59fdf5ae7a5659f76a254bdc8897c566184f",
+        "scope": "et11:membership:11866",
+        "sense": "et11:sense:11866",
+        "typed": true,
+        "word": "Intention"
+      },
+      "et11:lexeme:11867": {
+        "F": [
+          15.551380054817423,
+          62.3808993550157
+        ],
+        "destination": "stage643:model:tend:de:latin-pivot:intensivus",
+        "revision": 128,
+        "route_sha256": "170a1fce364605c44a7f600390bab99940af17898ae17e19cc4b5a5bdbe62633",
+        "scope": "et11:membership:11867",
+        "sense": "et11:sense:11867",
+        "typed": true,
+        "word": "intensiv"
+      },
+      "et11:lexeme:11871": {
+        "F": [
+          0.0,
+          6.071829381861585
+        ],
+        "destination": "stage643:model:tend:de:latin-pivot:intentio",
+        "revision": 133,
+        "route_sha256": "8ea109dd16580d1ccd99c6a86c079e8d4d9c0ec6cde76dc88352e41cd9f4d9fd",
+        "scope": "et11:membership:11871",
+        "sense": "et11:sense:11871",
+        "typed": false,
+        "word": "intentional"
+      },
+      "s642:lexeme:5cc91baa715a074084d27aff45c518125b6ecdb0696a5fd5249ae04b03e38460": {
+        "F": [
+          0.0,
+          34.10986087853238
+        ],
+        "destination": "stage643:model:tend:de:latin-pivot:intensivus",
+        "revision": 144,
+        "route_sha256": "3504944cc59f385c1829d6a3af1eb5a9ffcac2a4063aaa914072b7344da85b7a",
+        "scope": "s642:membership:bac4bc42a89f4c5a858262718ff849908d6b737a175eeff0f328f9193939e249",
+        "sense": "s642:sense:223a66de9cfe6514664ceb07d41dcde4c9531ba754c1d4751a328245230aab58",
+        "typed": false,
+        "word": "Intensivpatient"
+      },
+      "s642:lexeme:740b7ecbc4625fce19853150ecfc30131b452dd3506648cc8f1131937863014e": {
+        "F": [
+          0.0,
+          33.817158228745804
+        ],
+        "destination": "stage643:model:tend:de:latin-pivot:intensivus",
+        "revision": 144,
+        "route_sha256": "72235f0fa5847b564bc3eca676d031fc181fc67bd989c841b4e1e72438d75868",
+        "scope": "s642:membership:37cf92d7fb9b2982357a651500056f211f65dbf17895d7857b554d7ca6e23906",
+        "sense": "s642:sense:943a39cc883e5c3adadacbc3090c7942e1d62ba0824a3ec457ce4d3ff1f882a0",
+        "typed": false,
+        "word": "Intensivstadt"
+      },
+      "s642:lexeme:a106c2a79a508125e3c03edc5e68ae38d31c362a341590c47e8c63782fd2b62f": {
+        "F": [
+          28.11093328609686,
+          28.11093328609686
+        ],
+        "destination": "stage643:model:tend:de:latin-pivot:intensivus",
+        "revision": 144,
+        "route_sha256": "63184efbde82c0b5eb8629f923be6ef2866c683ae5825a2289ae5802c386291c",
+        "scope": "s642:membership:ad9e3a563659dbfbbbbae29f6cc452d720f782e95672ff9df0e9ad300ba1db78",
+        "sense": "s642:sense:4519760c14e50bf495f9837c885d0d90a934846f76c1056084d4662a19acf747",
+        "typed": true,
+        "word": "Intensivstation"
+      },
+      "s642:lexeme:c1c15f7aef4a5c59acc29a81cdff295aae81150680e19f870ecf1925c14fb96c": {
+        "F": [
+          3.822268370710225,
+          3.822268370710225
+        ],
+        "destination": "stage643:model:tend:de:latin-pivot:intensivus",
+        "revision": 144,
+        "route_sha256": "975c86f596f3752ba873273ebec7b919bc7ce17f8daffc74173b012218ac0993",
+        "scope": "s642:membership:d169b4748ababb9787e7d0cebba52cc941184ffecff35269431772aa76d0ccf9",
+        "sense": "s642:sense:099e4222eb71596b3ce9a8b6dcaf28b92ea9129d4145806153df072f7e68ff9e",
+        "typed": true,
+        "word": "Intensivtäter"
+      },
+      "s642:lexeme:f9d7989bc6a070b9bdf87463ce73ad4d3001e65b1aa1dc04082be89c5599c8f0": {
+        "F": [
+          0.0,
+          33.817158228745804
+        ],
+        "destination": "stage643:model:tend:de:latin-pivot:intensivus",
+        "revision": 144,
+        "route_sha256": "dcc618ac35ff7c6c7fb45f7d2adc3333ad04dc6ffdb2dad25811f4b16c8025ac",
+        "scope": "s642:membership:662770b70be02212c796af8f53a3e89ad718f1da582bef441ed29ab6b040b698",
+        "sense": "s642:sense:1b50ab0ba0cde94fafd98feb4dfa41572b75a3375c03ee216d91a3a463a9c4d8",
+        "typed": false,
+        "word": "Intensivtransport"
+      }
+    },
+    "sibling_current_pool_sha256": "8223f5a308c7d47fc7d8a19645a2500ab9d1ad9b032aa3ef357e98f0411d3696",
+    "winner": "et11:lexeme:11866"
+  }
+]
