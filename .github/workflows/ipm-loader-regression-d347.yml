@@ -1,0 +1,23 @@
+name: D347 IPM loader regression
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/ipm-loader-regression-d347.yml'
+      - 'associativvordes/js/frequency-loader.js'
+      - 'tests/frequency-incomplete-source-regression.test.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/frequency-incomplete-source-regression.test.mjs
+      - run: npm ci
+      - run: npm test
+      - run: node scripts/build-associative-candidate-index.mjs --dry-run --no-write --language=en
