@@ -1,0 +1,5 @@
+# D313: eliminate double-counting of one exact Latin donor in the development view
+
+English *veracity* and *veracious* are separate admitted lexical senses. Their earlier formation is the same Latin adjective vērāx (uērāx in consonantal-u orthography) with first post-root -ax, not two models. This exact alias is the only one applied; the code never folds u/v generally. Neither canonical registry key, original membership/model binding, corpus record, nor comparison table is rewritten or removed. The new development view is the deduplicated model/binding export, and the previous exact scope interface is passed through unchanged.
+
+Both existing rank projections already carry the same two possible representatives under the preferred key. Their verified intervals overlap, and archived comparisons have higher upper caps, so neither strict result nor top-five effect is certified. The number of effective English model groups moves from 916 to 915 (1988 across English/German/Russian). The exact native development queue stays at 156. There is no new admission or frequency change.
