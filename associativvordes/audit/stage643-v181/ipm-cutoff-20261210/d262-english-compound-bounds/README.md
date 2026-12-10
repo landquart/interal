@@ -1,0 +1,3 @@
+# Stage 6.4.3: D262, positive native envelopes for English compounds
+
+Certifies the existing **creation**, **jurisdiction**, **rectangular**, and **circumvent** leaders only against the exact recorded projections. Complete immutable rank and census rosters are replayed. Candidate whole and split spellings are charged conservatively using original BNC document-length pooled maximums and/or both original HeRMIT and UKWaC data. The subtitle duplicate allowance is removed only when the exact original count reproduces the approved lemma value. No inferred zero, new membership, protected decision change, source interval update, or global coverage claim is made. Local byte identity and CI reproduction are required.
