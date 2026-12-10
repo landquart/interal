@@ -1,0 +1,59 @@
+name: V181 D255 verified D240 source reconciliation
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d255-reconcile-d240.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d255-reconcile-d240/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+            associativvordes/audit/experimental-index/ipm-recovery-d182-wikiforms
+            associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable D253 and D240 verified packet
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          fetch() { curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" -o "$2"; }
+          fetch 16392825435 parent.zip & A=$!
+          fetch 16385775713 upstream.zip & B=$!
+          wait "$A"; wait "$B"
+          printf '%s\n' '3594dc717a26962f3f9c81c114da042cefae31e3ab494381e4cc5ee0668e903e  parent.zip' '471703c96c15df08af3a76912618012367b561ec4ea953816a41bc36931d797b  upstream.zip' | sha256sum -c
+          unzip -oq parent.zip -d parent
+          unzip -oq upstream.zip -d upstream
+          (cd parent; sha256sum -c SHA256SUMS)
+          (cd upstream; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D253.sqlite.zst -o D253.sqlite
+      - name: Restore exact verified D240 source rows and preserve D253 ranking proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d255-reconcile-d240"
+          M="$GITHUB_WORKSPACE/associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction/source-manifest.json"
+          cd "$RUNNER_TEMP"
+          python -m py_compile "$P/reconcile.py"
+          python "$P/reconcile.py" --base D253.sqlite --parent parent/parent.json --upstream upstream --manifest "$M" --out result
+          zstd -q -3 -T0 result/D255.sqlite -o result/D255.sqlite.zst
+          rm result/D255.sqlite
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d255-reconciled-checkpoint
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
