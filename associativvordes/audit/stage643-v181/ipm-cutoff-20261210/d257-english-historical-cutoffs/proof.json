@@ -1,0 +1,2283 @@
+{
+  "recorded_only": true,
+  "records": [
+    {
+      "F": [
+        60.959973628700595,
+        60.959973628700595
+      ],
+      "archive_locks": [
+        [
+          "stage643_owner_postroot_batch_model_split",
+          "legacy_model=?",
+          [
+            "stage643:model:fin:en:prefix:limit:de"
+          ],
+          "c772d17b0bd2d54d80416492e774a31d76eb1ca079b734adda75f881fe92401c"
+        ],
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "legacy_model=? AND revision=?",
+          [
+            "stage643:model:fin:en:prefix:limit:de",
+            147
+          ],
+          "305a24b1b7fcd51273354c025a2f5579ebbd24782c211f27d961840870c01fca"
+        ],
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "legacy_model=? AND revision=?",
+          [
+            "stage643:model:fin:en:prefix:limit:de",
+            165
+          ],
+          "c9037b86d92775e5d0c568ae81f834ee62971e7b024f3a7f06db3e047122c812"
+        ],
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fin:en:prefix:limit:de"
+          ],
+          "1c5a79b51324b8b294d0b069cd88e7d395fecee99eef24222cfc9db478384eb6"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fin:en:prefix:limit:de"
+          ],
+          "21d05559dab8195d3d50df88fcfcf852d3c95f3b109ed5abc3764ef722f55ebe"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fin:en:prefix:limit:de"
+          ],
+          "cdeeb602c40946fd0f9d20b44008938a23fc5675b9a5bbdb3205cb966efeeb4d"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "definability\tnoun"
+          ],
+          "77930f3c40b6eb4bb73205c68d3da3a13bc6f382b1eb2b4f11aaacd5201a7bd7"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fin:en:prefix:limit:de"
+          ],
+          "fe03f690101bc1ea3c0be58fd355ef3f0304d090647f510a1cba11cc2dd7419a"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "definable\tadj"
+          ],
+          "e5058177790f50262d688dfd790a9240d96af0f36f7e3fc2971a0bb0360253da"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fin:en:prefix:limit:de"
+          ],
+          "fe03f690101bc1ea3c0be58fd355ef3f0304d090647f510a1cba11cc2dd7419a"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "definement\tnoun"
+          ],
+          "dee57b75749e7a605c63f19cd891159035892ee7a3635904dc1cdc7ed615bd1a"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fin:en:prefix:limit:de"
+          ],
+          "fe03f690101bc1ea3c0be58fd355ef3f0304d090647f510a1cba11cc2dd7419a"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "definer\tnoun"
+          ],
+          "863e9a7d72d8aa72394dc94221df44f1b13f21957b7d68d5faaf9da2276b8c96"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fin:en:prefix:limit:de"
+          ],
+          "fe03f690101bc1ea3c0be58fd355ef3f0304d090647f510a1cba11cc2dd7419a"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "definitional\tadj"
+          ],
+          "3b3b7ef6f4ed3a5c7cc1241efdf52650b014b7d792847a25665510bddf0eda7e"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fin:en:latin-pivot:definitio"
+          ],
+          "ca96b404211308ae824a6976592be789ad88295e39f55b07aed5ca7d4de11877"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "definitionless\tadj"
+          ],
+          "ab0e15ab5f48690988f6328165cf63e373da51930ce8695bc939451c0001c07e"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fin:en:prefix:limit:de"
+          ],
+          "fe03f690101bc1ea3c0be58fd355ef3f0304d090647f510a1cba11cc2dd7419a"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "definitively\tadv"
+          ],
+          "e0c671b78a6f4cc410569f98018670debb2ae2d7fdb029ad165951bfc9d1d1e8"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fin:en:latin-pivot:definitivus"
+          ],
+          "52d8e202f981795adf7433b4fe60dadf51d6ef099fe13f8a8176be5ca7a1a942"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "definitiveness\tnoun"
+          ],
+          "6898c4ed7370323567a52be2920ab6ea4d2aecda66ebb5adbea09ae8be6bc35c"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fin:en:latin-pivot:definitivus"
+          ],
+          "52d8e202f981795adf7433b4fe60dadf51d6ef099fe13f8a8176be5ca7a1a942"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "predefine\tverb"
+          ],
+          "0bf88cf4e5de097173b596ca486427bd2f55f53d63513decd8dd4b8e7a8d68b7"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fin:en:prefix:limit:de"
+          ],
+          "fe03f690101bc1ea3c0be58fd355ef3f0304d090647f510a1cba11cc2dd7419a"
+        ],
+        [
+          "stage643_v10_exact_scope_rank_pruning",
+          "rank_table=? AND model=? AND scope=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fin:en:prefix:limit:de",
+            "et11:membership:4210"
+          ],
+          "83470b29d84f0529855392f580bcf7fb96c168a0bef6e94beed9e472c4d17048"
+        ],
+        [
+          "stage643_v10_exact_scope_rank_pruning",
+          "rank_table=? AND model=? AND scope=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fin:en:prefix:limit:de",
+            "et11:membership:4217"
+          ],
+          "7272456eb09a16a0d676caf95e3053c2b95ebc5c3c81918ee7e4d3f1dad28988"
+        ],
+        [
+          "stage643_model_rank",
+          "model=?",
+          [
+            "stage643:model:fin:en:latin-pivot:definitio"
+          ],
+          "4472649f41b889d480779c5e8c05a8f8b61e9ffebaf353aeb020e8d647e058ee"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fin:en:latin-pivot:definitio"
+          ],
+          "ca96b404211308ae824a6976592be789ad88295e39f55b07aed5ca7d4de11877"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "live_edges": [
+        [
+          "external",
+          "definitional\tadj",
+          4.311197901495296,
+          4.311197901495296
+        ]
+      ],
+      "live_q_sha256": "ca96b404211308ae824a6976592be789ad88295e39f55b07aed5ca7d4de11877",
+      "live_rank_sha256": "4472649f41b889d480779c5e8c05a8f8b61e9ffebaf353aeb020e8d647e058ee",
+      "maximum_possible_F": 59.835619482649896,
+      "model": "stage643:model:fin:en:latin-pivot:definitio",
+      "proof": {
+        "all_archived_edges": [
+          {
+            "edge": [
+              "external",
+              "definability\tnoun",
+              100,
+              66.66666666666667
+            ],
+            "reason": "different exact terminal branch, comparator preserved in other live pool"
+          },
+          {
+            "edge": [
+              "external",
+              "definable\tadj",
+              7.241854999406368,
+              7.241854999406368
+            ],
+            "reason": "different exact terminal branch, comparator preserved in other live pool"
+          },
+          {
+            "edge": [
+              "external",
+              "definement\tnoun",
+              66.68601101131524,
+              66.68601101131524
+            ],
+            "reason": "different exact terminal branch, comparator preserved in other live pool"
+          },
+          {
+            "edge": [
+              "external",
+              "definer\tnoun",
+              1.3779353750940784,
+              1.3779353750940784
+            ],
+            "reason": "different exact terminal branch, comparator preserved in other live pool"
+          },
+          {
+            "edge": [
+              "external",
+              "definitional\tadj",
+              4.311197901495296,
+              4.311197901495296
+            ],
+            "maximum_F": 4.311197901495296,
+            "reason": "already strictly below floor, live edge retained"
+          },
+          {
+            "bound": {
+              "BNC_raw_overinclusive_tokens": 11551,
+              "BNC_upper_IPM": 186.928232,
+              "UK_raw_positive_rows": 1058,
+              "UK_raw_tokens": 133007,
+              "UK_upper_IPM": 148.694148,
+              "source_counts_as_bounds_only": true,
+              "source_profile": {
+                "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                  0,
+                  null
+                ],
+                "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                  0,
+                  null
+                ]
+              }
+            },
+            "edge": [
+              "external",
+              "definitionless\tadj",
+              100,
+              66.66666666666667
+            ],
+            "maximum_F": 59.835619482649896,
+            "protected_scope_remains_held": true,
+            "reason": "retain whole-head hypothetical competitor; frequency cap needed"
+          },
+          {
+            "edge": [
+              "external",
+              "definitively\tadv",
+              9.952226594030522,
+              9.952226594030522
+            ],
+            "reason": "different exact terminal branch, comparator preserved in other live pool"
+          },
+          {
+            "edge": [
+              "external",
+              "definitiveness\tnoun",
+              66.68601101131524,
+              66.68601101131524
+            ],
+            "reason": "different exact terminal branch, comparator preserved in other live pool"
+          },
+          {
+            "edge": [
+              "external",
+              "predefine\tverb",
+              35.18907495023938,
+              35.18907495023938
+            ],
+            "reason": "different exact terminal branch, comparator preserved in other live pool"
+          },
+          {
+            "edge": [
+              "internal",
+              "et11:membership:4210",
+              38.892736377240276,
+              38.892736377240276
+            ],
+            "maximum_F": 38.892736377240276,
+            "reason": "conservatively retain archived cap below floor"
+          },
+          {
+            "edge": [
+              "internal",
+              "et11:membership:4217",
+              25.438899619628433,
+              25.438899619628433
+            ],
+            "maximum_F": 25.438899619628433,
+            "reason": "conservatively retain archived cap below floor"
+          }
+        ],
+        "source_points_written": false
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:4209"
+    },
+    {
+      "F": [
+        31.016570790620797,
+        31.016570790620797
+      ],
+      "archive_locks": [
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "legacy_model=? AND revision=?",
+          [
+            "stage643:model:mir:en:prefix:direction:ad",
+            126
+          ],
+          "a8b7d0dc0ed4c7c3c9a53687d1fc587879bac1bc8a1e9f9a7729ecb4eaaa4612"
+        ],
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "legacy_model=? AND revision=?",
+          [
+            "stage643:model:mir:en:prefix:direction:ad",
+            151
+          ],
+          "67b6315505155c70a5938cd06fce730e209cbe6ad46a10068aee356a8f9ada4c"
+        ],
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:mir:en:prefix:direction:ad"
+          ],
+          "4683bac66382057e1a7f0b171a3a4e2a0cdc9a083914b67775f7aab345dc701d"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:mir:en:prefix:direction:ad"
+          ],
+          "130e6167352c3004e10fdb64218f28ca5e00956a43ee602542d672029116c4f4"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:mir:en:prefix:direction:ad"
+          ],
+          "f85b9c23d250875e11af30b65ba1f866cc9ddc96731329a810673ae4dea23154"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "admirate\tverb"
+          ],
+          "f788455c7707c293a0666e9f56da34d40982875e7ae739c56cdb4ea3fa4159bc"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "admirate\tverb"
+          ],
+          "f788455c7707c293a0666e9f56da34d40982875e7ae739c56cdb4ea3fa4159bc"
+        ],
+        [
+          "stage643_model_rank",
+          "model=?",
+          [
+            "stage643:model:mir:en:latin-pivot:admiratio"
+          ],
+          "c39e4e6eb6aaab126505c3f0346c3933700ee2f11dc79dca833047535347b795"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:mir:en:latin-pivot:admiratio"
+          ],
+          "681709bbfe35846eab4cffb004c91bfa45a345dcea3698d0746d176e714314cc"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "live_edges": [],
+      "live_q_sha256": "681709bbfe35846eab4cffb004c91bfa45a345dcea3698d0746d176e714314cc",
+      "live_rank_sha256": "c39e4e6eb6aaab126505c3f0346c3933700ee2f11dc79dca833047535347b795",
+      "maximum_possible_F": 30.79575946402784,
+      "model": "stage643:model:mir:en:latin-pivot:admiratio",
+      "proof": {
+        "all_archived_edges": [
+          {
+            "documented_distinct_route": {
+              "body_sha256": "ed945600dc70a6d2059fa392ad3df21271e270eeb15a277b5dffe68540c03cd1",
+              "etymology": "From Latin admīrābilitās. By surface analysis, admire + -ability.",
+              "line": 391120,
+              "pos": "noun",
+              "raw_line_sha256": "2bfe89e0ab612dc0d4e7a9f568764f5aecabdc05ab0d247032efede2ed4b5a57",
+              "senses": [
+                {
+                  "glosses": [
+                    "That quality which produces admiration or wonder"
+                  ],
+                  "tags": [
+                    "uncountable",
+                    "usually"
+                  ]
+                }
+              ],
+              "templates": [
+                {
+                  "args": {
+                    "1": "en",
+                    "2": "la",
+                    "3": "admīrābilitās",
+                    "notext": "1"
+                  },
+                  "expansion": "Latin admīrābilitās",
+                  "name": "lbor"
+                },
+                {
+                  "args": {
+                    "1": "en",
+                    "2": "admire",
+                    "3": "-ability"
+                  },
+                  "expansion": "By surface analysis, admire + -ability",
+                  "name": "surf"
+                }
+              ],
+              "word": "admirability"
+            },
+            "edge": [
+              "external",
+              "admirability",
+              100,
+              66.66666666666667
+            ],
+            "reason": "bare spelling fully contrasted against admiration by exact whole frozen head plus historical lexical source; old row retained in its present roster"
+          },
+          {
+            "documented_distinct_route": {
+              "census_id": "64c1cd36596434516ce0ea10f4efe72922c275f5208ab8c7049a5be2fe8f5f00",
+              "census_sha256": "61858acea4bbe5b934a31f4da66a6c6d9e37a7a8a9084edb8b32da5d7cbd46a5",
+              "gloss": [
+                "The state or quality of being admirable."
+              ],
+              "other_editions_not_excluded": true,
+              "slot": [
+                "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                183109,
+                0,
+                "39ea1ffa0b44ac2c577ff4c27329c38093b21e22e545179c94fec2125653a8b0",
+                "en-admirableness-en-noun-F4N4zUT2"
+              ]
+            },
+            "edge": [
+              "external",
+              "admirableness\tnoun",
+              66.66666666666667,
+              66.66666666666667
+            ],
+            "reason": "exact sibling comparator retained there"
+          },
+          {
+            "edge": [
+              "external",
+              "admirably\tadv",
+              16.041586345019468,
+              16.041586345019468
+            ],
+            "maximum_F": 16.041586345019468,
+            "reason": "conservatively keep immutable old cap even if not otherwise routed"
+          },
+          {
+            "bound": {
+              "BNC_raw_overinclusive_tokens": 938,
+              "BNC_upper_IPM": 19.531062,
+              "UK_raw_positive_rows": 66,
+              "UK_raw_tokens": 7581,
+              "UK_upper_IPM": 8.494426,
+              "source_counts_as_bounds_only": true,
+              "source_profile": {
+                "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                  0,
+                  null
+                ],
+                "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                  0,
+                  null
+                ]
+              }
+            },
+            "edge": [
+              "external",
+              "admirate",
+              66.66666666666667,
+              66.66666666666667
+            ],
+            "maximum_F": 30.79575946402784,
+            "reason": "hold for current admīrātiō branch comparison; frozen English back-formation explicitly names admiration, V52/V181 prior route only contrasted the broad parent with mirabilis; preserve original active route and no admission"
+          },
+          {
+            "bound": {
+              "BNC_raw_overinclusive_tokens": 938,
+              "BNC_upper_IPM": 19.531062,
+              "UK_raw_positive_rows": 66,
+              "UK_raw_tokens": 7581,
+              "UK_upper_IPM": 8.494426,
+              "source_counts_as_bounds_only": true,
+              "source_profile": {
+                "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                  0,
+                  null
+                ],
+                "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                  0,
+                  null
+                ]
+              }
+            },
+            "edge": [
+              "external",
+              "admirate\tverb",
+              66.66666666666667,
+              66.66666666666667
+            ],
+            "maximum_F": 30.79575946402784,
+            "reason": "hold for current admīrātiō branch comparison; frozen English back-formation explicitly names admiration, V52/V181 prior route only contrasted the broad parent with mirabilis; preserve original active route and no admission"
+          },
+          {
+            "edge": [
+              "external",
+              "admirer\tnoun",
+              26.800218865042815,
+              26.800218865042815
+            ],
+            "maximum_F": 26.800218865042815,
+            "reason": "conservatively keep immutable old cap even if not otherwise routed"
+          }
+        ],
+        "source_points_written": false
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:7458"
+    },
+    {
+      "F": [
+        50.62959370619177,
+        50.62959370619177
+      ],
+      "archive_locks": [
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "legacy_model=? AND revision=?",
+          [
+            "stage643:model:sequ:en:prefix:forward:pro",
+            126
+          ],
+          "986779c37e2c667035f2cadf670ebc1a4ad0003b15a57187834bb931964f3a5d"
+        ],
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "legacy_model=? AND revision=?",
+          [
+            "stage643:model:sequ:en:prefix:forward:pro",
+            141
+          ],
+          "b13406e3112fb8436c7a0151bb18f232616457de443ed0a9372ade71e818279c"
+        ],
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:sequ:en:prefix:forward:pro"
+          ],
+          "04b6d858dcb882dfe0c19675e26e9c644765e9ef991a916cc6fc780ef7ea5ce4"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:sequ:en:prefix:forward:pro"
+          ],
+          "41486a401a41035b514ee2fc0f8e1954eba7df1e1316db10e06e9d95145be39b"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:sequ:en:prefix:forward:pro"
+          ],
+          "04b6d858dcb882dfe0c19675e26e9c644765e9ef991a916cc6fc780ef7ea5ce4"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:sequ:en:prefix:forward:pro"
+          ],
+          "41486a401a41035b514ee2fc0f8e1954eba7df1e1316db10e06e9d95145be39b"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:sequ:en:prefix:forward:pro"
+          ],
+          "6b1d90eea9010c32b7dc3df7bace9b5262c23f2561b2835f90caf468fa2fa648"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:sequ:en:prefix:forward:pro"
+          ],
+          "b81b0a9c26d3d6190a2a22eae5b1a95781d726f3b2794b60ffa08e9d843150a5"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "prosecutable\tadj"
+          ],
+          "a1be3557ba3ac210164f4afe11de64bfc56315c93d60647a1e85bb866ae1c5de"
+        ],
+        [
+          "stage643_model_rank",
+          "model=?",
+          [
+            "stage643:model:sequ:en:latin-pivot:prosecutio"
+          ],
+          "c8c2fac7b8076a7fd445e2e85d6a8016b961948f3c2540e8201ce3b9594e2a67"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:sequ:en:latin-pivot:prosecutio"
+          ],
+          "d54918e87e92623abddcf26af11d835535cdd37a9717fa324b0d1c0a3bf6d4a2"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "live_edges": [],
+      "live_q_sha256": "d54918e87e92623abddcf26af11d835535cdd37a9717fa324b0d1c0a3bf6d4a2",
+      "live_rank_sha256": "c8c2fac7b8076a7fd445e2e85d6a8016b961948f3c2540e8201ce3b9594e2a67",
+      "maximum_possible_F": 49.32337665082989,
+      "model": "stage643:model:sequ:en:latin-pivot:prosecutio",
+      "proof": {
+        "all_archived_edges": [
+          {
+            "bound": {
+              "BNC_raw_overinclusive_tokens": 5880,
+              "BNC_upper_IPM": 106.611831,
+              "UK_raw_positive_rows": 61,
+              "UK_raw_tokens": 36917,
+              "UK_upper_IPM": 41.514588,
+              "source_counts_as_bounds_only": true,
+              "source_profile": {
+                "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                  0,
+                  null
+                ],
+                "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                  0,
+                  null
+                ]
+              }
+            },
+            "edge": [
+              "external",
+              "nonprosecution\tadj",
+              100,
+              66.66666666666667
+            ],
+            "maximum_F": 49.227352479752746,
+            "reason": "Keep independently archived rival, with a conservative whole spelling and split ceiling."
+          },
+          {
+            "bound": {
+              "BNC_raw_overinclusive_tokens": 5880,
+              "BNC_upper_IPM": 106.611831,
+              "UK_raw_positive_rows": 61,
+              "UK_raw_tokens": 36917,
+              "UK_upper_IPM": 41.514588,
+              "source_counts_as_bounds_only": true,
+              "source_profile": {
+                "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                  0,
+                  null
+                ],
+                "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                  0,
+                  null
+                ]
+              }
+            },
+            "edge": [
+              "external",
+              "nonprosecution\tnoun",
+              100,
+              66.66666666666667
+            ],
+            "maximum_F": 49.227352479752746,
+            "reason": "Keep independently archived rival, with a conservative whole spelling and split ceiling."
+          },
+          {
+            "bound": {
+              "BNC_raw_overinclusive_tokens": 5456,
+              "BNC_upper_IPM": 102.185765,
+              "UK_raw_positive_rows": 91,
+              "UK_raw_tokens": 17046,
+              "UK_upper_IPM": 19.129365,
+              "source_counts_as_bounds_only": true,
+              "source_profile": {
+                "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                  0,
+                  null
+                ],
+                "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                  0,
+                  null
+                ]
+              }
+            },
+            "edge": [
+              "external",
+              "overprosecute",
+              100,
+              66.66666666666667
+            ],
+            "maximum_F": 44.61516860739675,
+            "reason": "Keep independently archived rival, with a conservative whole spelling and split ceiling."
+          },
+          {
+            "bound": {
+              "BNC_raw_overinclusive_tokens": 5456,
+              "BNC_upper_IPM": 102.185765,
+              "UK_raw_positive_rows": 91,
+              "UK_raw_tokens": 17046,
+              "UK_upper_IPM": 19.129365,
+              "source_counts_as_bounds_only": true,
+              "source_profile": {
+                "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                  0,
+                  null
+                ],
+                "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                  0,
+                  null
+                ]
+              }
+            },
+            "edge": [
+              "external",
+              "overprosecute\tverb",
+              100,
+              66.66666666666667
+            ],
+            "maximum_F": 44.61516860739675,
+            "reason": "Keep independently archived rival, with a conservative whole spelling and split ceiling."
+          },
+          {
+            "edge": [
+              "external",
+              "prosecutable\tadj",
+              66.80900444323443,
+              66.80900444323443
+            ],
+            "reason": "Independent documented verbal prosecute + -able, not nominal prosecution."
+          },
+          {
+            "edge": [
+              "external",
+              "prosecutorial\tadj",
+              2.3787618713879293,
+              2.3787618713879293
+            ],
+            "maximum_F": 2.3787618713879293,
+            "reason": "Retain archived upper without ruling on branch."
+          },
+          {
+            "edge": [
+              "external",
+              "pursue",
+              61.063630429767926,
+              61.063630429767926
+            ],
+            "exact_primary_article": {
+              "article_sha256": "e0676dc1dfd79bd4152713c671ea196ad23717b132eabf59d378bc1d67a47d34",
+              "formative": "from Anglo-Norman pursure, poursuire etc., from Latin prōsequor",
+              "forms": [
+                {
+                  "form": "pursues",
+                  "tags": [
+                    "present",
+                    "singular",
+                    "third-person"
+                  ]
+                },
+                {
+                  "form": "pursuing",
+                  "tags": [
+                    "participle",
+                    "present"
+                  ]
+                },
+                {
+                  "form": "pursued",
+                  "tags": [
+                    "participle",
+                    "past"
+                  ]
+                },
+                {
+                  "form": "pursued",
+                  "tags": [
+                    "past"
+                  ]
+                }
+              ],
+              "frozen_archive": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+              "head_line": 40513,
+              "pos": "verb",
+              "senses": [
+                [
+                  0,
+                  "en-pursue-en-verb-bO9cjxU7",
+                  [
+                    "To follow urgently, originally with intent to capture or harm; to chase."
+                  ]
+                ],
+                [
+                  1,
+                  "en-pursue-en-verb-6iCvZFxv",
+                  [
+                    "To follow, travel down (a particular way, course of action etc.)."
+                  ]
+                ],
+                [
+                  2,
+                  "en-pursue-en-verb-WP-3j3iz",
+                  [
+                    "To aim for, go after (a specified objective, situation etc.)."
+                  ]
+                ],
+                [
+                  3,
+                  "en-pursue-en-verb-bBnMOTXV",
+                  [
+                    "To participate in (an activity, business etc.); to practise, follow (a profession)."
+                  ]
+                ],
+                [
+                  4,
+                  "en-pursue-en-verb-cuu~sLJm",
+                  [
+                    "To urge (someone or something) to act in a particular way."
+                  ]
+                ],
+                [
+                  5,
+                  "en-pursue-en-verb-BtEPfQwD",
+                  [
+                    "To act as a legal prosecutor."
+                  ]
+                ],
+                [
+                  6,
+                  "en-pursue-en-verb-aZVx7zaR",
+                  [
+                    "To continue; to carry on."
+                  ]
+                ]
+              ]
+            },
+            "publisher_snapshots": {
+              "ahd-pursue.html": {
+                "sha256": "3d6d6ed289bd577bf02894dc3cac5263c58ea8bfc8601550f7cb8fa2cb34d387",
+                "url": "https://ahdictionary.com/word/search.html?q=pursue"
+              },
+              "anglo-norman-pursivre.html": {
+                "sha256": "d98866d949b1051884746483f50d15a1006adf4bae0ba97f176e48eda6e1b262",
+                "url": "https://www.anglo-norman.net/entry/pursuire"
+              },
+              "hofstra-over-prosecute.pdf": {
+                "sha256": "e8a4c9299f9539e3da844d12f8207cae686960187d9881ddfc51af6ca3add7bd",
+                "url": "https://law.hofstra.edu/pdf/Academics/Journals/LawReview/lrv_issues_v34n03_CC7.Saltzburg.final.pdf#page=30"
+              },
+              "oxford-pursue.html": {
+                "sha256": "e171e8b386b05eef898f71379bf0ccac9afd11b26a94958733df9ed46fa3688f",
+                "url": "https://www.oxfordlearnersdictionaries.com/definition/english/pursue"
+              }
+            },
+            "reason": "Positive separate direct verbal donor through Anglo-Norman (including historic legal use) vs owner nominal prosecutio; no membership inference."
+          },
+          {
+            "bound": {
+              "BNC_raw_overinclusive_tokens": 6057,
+              "BNC_upper_IPM": 108.459505,
+              "UK_raw_positive_rows": 59,
+              "UK_raw_tokens": 36873,
+              "UK_upper_IPM": 41.48979,
+              "source_counts_as_bounds_only": true,
+              "source_profile": {
+                "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                  0,
+                  null
+                ],
+                "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                  0,
+                  null
+                ]
+              }
+            },
+            "edge": [
+              "external",
+              "reprosecution",
+              100,
+              66.66666666666667
+            ],
+            "maximum_F": 49.32337665082989,
+            "reason": "Keep independently archived rival, with a conservative whole spelling and split ceiling."
+          },
+          {
+            "bound": {
+              "BNC_raw_overinclusive_tokens": 6057,
+              "BNC_upper_IPM": 108.459505,
+              "UK_raw_positive_rows": 59,
+              "UK_raw_tokens": 36873,
+              "UK_upper_IPM": 41.48979,
+              "source_counts_as_bounds_only": true,
+              "source_profile": {
+                "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                  0,
+                  null
+                ],
+                "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                  0,
+                  null
+                ]
+              }
+            },
+            "edge": [
+              "external",
+              "reprosecution\tnoun",
+              100,
+              66.66666666666667
+            ],
+            "maximum_F": 49.32337665082989,
+            "reason": "Keep independently archived rival, with a conservative whole spelling and split ceiling."
+          }
+        ],
+        "source_points_written": false
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:10536"
+    },
+    {
+      "F": [
+        60.959973628700595,
+        60.959973628700595
+      ],
+      "archive_locks": [
+        [
+          "stage643_owner_postroot_batch_model_split",
+          "legacy_model=?",
+          [
+            "stage643:model:fin:en:prefix:limit:de"
+          ],
+          "c772d17b0bd2d54d80416492e774a31d76eb1ca079b734adda75f881fe92401c"
+        ],
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "legacy_model=? AND revision=?",
+          [
+            "stage643:model:fin:en:prefix:limit:de",
+            147
+          ],
+          "305a24b1b7fcd51273354c025a2f5579ebbd24782c211f27d961840870c01fca"
+        ],
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "legacy_model=? AND revision=?",
+          [
+            "stage643:model:fin:en:prefix:limit:de",
+            165
+          ],
+          "c9037b86d92775e5d0c568ae81f834ee62971e7b024f3a7f06db3e047122c812"
+        ],
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fin:en:prefix:limit:de"
+          ],
+          "2743351a44a22c7566338d3db621559b62de42abb15ed4d68ec4a48138f55e2c"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fin:en:prefix:limit:de"
+          ],
+          "73b8693e734e5b2c1bd9a38306e430a280257205d5538334ff12151166d87c1a"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fin:en:prefix:limit:de"
+          ],
+          "b73922573185300c7580aeca44d3d1dc987b016b1723858bc696479a56bc219f"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "definability\tnoun"
+          ],
+          "77930f3c40b6eb4bb73205c68d3da3a13bc6f382b1eb2b4f11aaacd5201a7bd7"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fin:en:prefix:limit:de"
+          ],
+          "fe03f690101bc1ea3c0be58fd355ef3f0304d090647f510a1cba11cc2dd7419a"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "definable\tadj"
+          ],
+          "e5058177790f50262d688dfd790a9240d96af0f36f7e3fc2971a0bb0360253da"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fin:en:prefix:limit:de"
+          ],
+          "fe03f690101bc1ea3c0be58fd355ef3f0304d090647f510a1cba11cc2dd7419a"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "definement\tnoun"
+          ],
+          "dee57b75749e7a605c63f19cd891159035892ee7a3635904dc1cdc7ed615bd1a"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fin:en:prefix:limit:de"
+          ],
+          "fe03f690101bc1ea3c0be58fd355ef3f0304d090647f510a1cba11cc2dd7419a"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "definer\tnoun"
+          ],
+          "863e9a7d72d8aa72394dc94221df44f1b13f21957b7d68d5faaf9da2276b8c96"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fin:en:prefix:limit:de"
+          ],
+          "fe03f690101bc1ea3c0be58fd355ef3f0304d090647f510a1cba11cc2dd7419a"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "definitional\tadj"
+          ],
+          "3b3b7ef6f4ed3a5c7cc1241efdf52650b014b7d792847a25665510bddf0eda7e"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fin:en:latin-pivot:definitio"
+          ],
+          "ca96b404211308ae824a6976592be789ad88295e39f55b07aed5ca7d4de11877"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "definitionless\tadj"
+          ],
+          "ab0e15ab5f48690988f6328165cf63e373da51930ce8695bc939451c0001c07e"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fin:en:prefix:limit:de"
+          ],
+          "fe03f690101bc1ea3c0be58fd355ef3f0304d090647f510a1cba11cc2dd7419a"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "definitively\tadv"
+          ],
+          "e0c671b78a6f4cc410569f98018670debb2ae2d7fdb029ad165951bfc9d1d1e8"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fin:en:latin-pivot:definitivus"
+          ],
+          "52d8e202f981795adf7433b4fe60dadf51d6ef099fe13f8a8176be5ca7a1a942"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "definitiveness\tnoun"
+          ],
+          "6898c4ed7370323567a52be2920ab6ea4d2aecda66ebb5adbea09ae8be6bc35c"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fin:en:latin-pivot:definitivus"
+          ],
+          "52d8e202f981795adf7433b4fe60dadf51d6ef099fe13f8a8176be5ca7a1a942"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "predefine\tverb"
+          ],
+          "0bf88cf4e5de097173b596ca486427bd2f55f53d63513decd8dd4b8e7a8d68b7"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fin:en:prefix:limit:de"
+          ],
+          "fe03f690101bc1ea3c0be58fd355ef3f0304d090647f510a1cba11cc2dd7419a"
+        ],
+        [
+          "stage643_v10_exact_scope_rank_pruning",
+          "rank_table=? AND model=? AND scope=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fin:en:prefix:limit:de",
+            "et11:membership:4210"
+          ],
+          "83470b29d84f0529855392f580bcf7fb96c168a0bef6e94beed9e472c4d17048"
+        ],
+        [
+          "stage643_v10_exact_scope_rank_pruning",
+          "rank_table=? AND model=? AND scope=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fin:en:prefix:limit:de",
+            "et11:membership:4217"
+          ],
+          "7272456eb09a16a0d676caf95e3053c2b95ebc5c3c81918ee7e4d3f1dad28988"
+        ],
+        [
+          "stage643_working_rank",
+          "model=?",
+          [
+            "stage643:model:fin:en:latin-pivot:definitio"
+          ],
+          "4472649f41b889d480779c5e8c05a8f8b61e9ffebaf353aeb020e8d647e058ee"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fin:en:latin-pivot:definitio"
+          ],
+          "ca96b404211308ae824a6976592be789ad88295e39f55b07aed5ca7d4de11877"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "live_edges": [
+        [
+          "external",
+          "definitional\tadj",
+          4.311197901495296,
+          4.311197901495296
+        ]
+      ],
+      "live_q_sha256": "ca96b404211308ae824a6976592be789ad88295e39f55b07aed5ca7d4de11877",
+      "live_rank_sha256": "4472649f41b889d480779c5e8c05a8f8b61e9ffebaf353aeb020e8d647e058ee",
+      "maximum_possible_F": 59.835619482649896,
+      "model": "stage643:model:fin:en:latin-pivot:definitio",
+      "proof": {
+        "all_archived_edges": [
+          {
+            "edge": [
+              "external",
+              "definability\tnoun",
+              100,
+              66.66666666666667
+            ],
+            "reason": "different exact terminal branch, comparator preserved in other live pool"
+          },
+          {
+            "edge": [
+              "external",
+              "definable\tadj",
+              7.241854999406368,
+              7.241854999406368
+            ],
+            "reason": "different exact terminal branch, comparator preserved in other live pool"
+          },
+          {
+            "edge": [
+              "external",
+              "definement\tnoun",
+              66.68601101131524,
+              66.68601101131524
+            ],
+            "reason": "different exact terminal branch, comparator preserved in other live pool"
+          },
+          {
+            "edge": [
+              "external",
+              "definer\tnoun",
+              1.3779353750940784,
+              1.3779353750940784
+            ],
+            "reason": "different exact terminal branch, comparator preserved in other live pool"
+          },
+          {
+            "edge": [
+              "external",
+              "definitional\tadj",
+              4.311197901495296,
+              4.311197901495296
+            ],
+            "maximum_F": 4.311197901495296,
+            "reason": "already strictly below floor, live edge retained"
+          },
+          {
+            "bound": {
+              "BNC_raw_overinclusive_tokens": 11551,
+              "BNC_upper_IPM": 186.928232,
+              "UK_raw_positive_rows": 1058,
+              "UK_raw_tokens": 133007,
+              "UK_upper_IPM": 148.694148,
+              "source_counts_as_bounds_only": true,
+              "source_profile": {
+                "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                  0,
+                  null
+                ],
+                "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                  0,
+                  null
+                ]
+              }
+            },
+            "edge": [
+              "external",
+              "definitionless\tadj",
+              100,
+              66.66666666666667
+            ],
+            "maximum_F": 59.835619482649896,
+            "protected_scope_remains_held": true,
+            "reason": "retain whole-head hypothetical competitor; frequency cap needed"
+          },
+          {
+            "edge": [
+              "external",
+              "definitively\tadv",
+              9.952226594030522,
+              9.952226594030522
+            ],
+            "reason": "different exact terminal branch, comparator preserved in other live pool"
+          },
+          {
+            "edge": [
+              "external",
+              "definitiveness\tnoun",
+              66.68601101131524,
+              66.68601101131524
+            ],
+            "reason": "different exact terminal branch, comparator preserved in other live pool"
+          },
+          {
+            "edge": [
+              "external",
+              "predefine\tverb",
+              35.18907495023938,
+              35.18907495023938
+            ],
+            "reason": "different exact terminal branch, comparator preserved in other live pool"
+          },
+          {
+            "edge": [
+              "internal",
+              "et11:membership:4210",
+              38.892736377240276,
+              38.892736377240276
+            ],
+            "maximum_F": 38.892736377240276,
+            "reason": "conservatively retain archived cap below floor"
+          },
+          {
+            "edge": [
+              "internal",
+              "et11:membership:4217",
+              25.438899619628433,
+              25.438899619628433
+            ],
+            "maximum_F": 25.438899619628433,
+            "reason": "conservatively retain archived cap below floor"
+          }
+        ],
+        "source_points_written": false
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:4209"
+    },
+    {
+      "F": [
+        31.016570790620797,
+        31.016570790620797
+      ],
+      "archive_locks": [
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "legacy_model=? AND revision=?",
+          [
+            "stage643:model:mir:en:prefix:direction:ad",
+            126
+          ],
+          "a8b7d0dc0ed4c7c3c9a53687d1fc587879bac1bc8a1e9f9a7729ecb4eaaa4612"
+        ],
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "legacy_model=? AND revision=?",
+          [
+            "stage643:model:mir:en:prefix:direction:ad",
+            151
+          ],
+          "67b6315505155c70a5938cd06fce730e209cbe6ad46a10068aee356a8f9ada4c"
+        ],
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:mir:en:prefix:direction:ad"
+          ],
+          "eacd1eadb0578f42226437caf8639eb473715848d890f62357a3e839920838ba"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:mir:en:prefix:direction:ad"
+          ],
+          "0171bcadf1b750f024183b1d2a040c1b8d4387bb95b05e980c8a6be3331728d3"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:mir:en:prefix:direction:ad"
+          ],
+          "aaefb547244055756b337a3858f5946c40af5fd5a1a851b0bc6d13f6cdfb1d3f"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "admirate\tverb"
+          ],
+          "f788455c7707c293a0666e9f56da34d40982875e7ae739c56cdb4ea3fa4159bc"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "admirate\tverb"
+          ],
+          "f788455c7707c293a0666e9f56da34d40982875e7ae739c56cdb4ea3fa4159bc"
+        ],
+        [
+          "stage643_working_rank",
+          "model=?",
+          [
+            "stage643:model:mir:en:latin-pivot:admiratio"
+          ],
+          "c39e4e6eb6aaab126505c3f0346c3933700ee2f11dc79dca833047535347b795"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:mir:en:latin-pivot:admiratio"
+          ],
+          "681709bbfe35846eab4cffb004c91bfa45a345dcea3698d0746d176e714314cc"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "live_edges": [],
+      "live_q_sha256": "681709bbfe35846eab4cffb004c91bfa45a345dcea3698d0746d176e714314cc",
+      "live_rank_sha256": "c39e4e6eb6aaab126505c3f0346c3933700ee2f11dc79dca833047535347b795",
+      "maximum_possible_F": 30.79575946402784,
+      "model": "stage643:model:mir:en:latin-pivot:admiratio",
+      "proof": {
+        "all_archived_edges": [
+          {
+            "documented_distinct_route": {
+              "body_sha256": "ed945600dc70a6d2059fa392ad3df21271e270eeb15a277b5dffe68540c03cd1",
+              "etymology": "From Latin admīrābilitās. By surface analysis, admire + -ability.",
+              "line": 391120,
+              "pos": "noun",
+              "raw_line_sha256": "2bfe89e0ab612dc0d4e7a9f568764f5aecabdc05ab0d247032efede2ed4b5a57",
+              "senses": [
+                {
+                  "glosses": [
+                    "That quality which produces admiration or wonder"
+                  ],
+                  "tags": [
+                    "uncountable",
+                    "usually"
+                  ]
+                }
+              ],
+              "templates": [
+                {
+                  "args": {
+                    "1": "en",
+                    "2": "la",
+                    "3": "admīrābilitās",
+                    "notext": "1"
+                  },
+                  "expansion": "Latin admīrābilitās",
+                  "name": "lbor"
+                },
+                {
+                  "args": {
+                    "1": "en",
+                    "2": "admire",
+                    "3": "-ability"
+                  },
+                  "expansion": "By surface analysis, admire + -ability",
+                  "name": "surf"
+                }
+              ],
+              "word": "admirability"
+            },
+            "edge": [
+              "external",
+              "admirability",
+              100,
+              66.66666666666667
+            ],
+            "reason": "bare spelling fully contrasted against admiration by exact whole frozen head plus historical lexical source; old row retained in its present roster"
+          },
+          {
+            "documented_distinct_route": {
+              "census_id": "64c1cd36596434516ce0ea10f4efe72922c275f5208ab8c7049a5be2fe8f5f00",
+              "census_sha256": "61858acea4bbe5b934a31f4da66a6c6d9e37a7a8a9084edb8b32da5d7cbd46a5",
+              "gloss": [
+                "The state or quality of being admirable."
+              ],
+              "other_editions_not_excluded": true,
+              "slot": [
+                "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                183109,
+                0,
+                "39ea1ffa0b44ac2c577ff4c27329c38093b21e22e545179c94fec2125653a8b0",
+                "en-admirableness-en-noun-F4N4zUT2"
+              ]
+            },
+            "edge": [
+              "external",
+              "admirableness\tnoun",
+              66.66666666666667,
+              66.66666666666667
+            ],
+            "reason": "exact sibling comparator retained there"
+          },
+          {
+            "edge": [
+              "external",
+              "admirably\tadv",
+              16.041586345019468,
+              16.041586345019468
+            ],
+            "maximum_F": 16.041586345019468,
+            "reason": "conservatively keep immutable old cap even if not otherwise routed"
+          },
+          {
+            "bound": {
+              "BNC_raw_overinclusive_tokens": 938,
+              "BNC_upper_IPM": 19.531062,
+              "UK_raw_positive_rows": 66,
+              "UK_raw_tokens": 7581,
+              "UK_upper_IPM": 8.494426,
+              "source_counts_as_bounds_only": true,
+              "source_profile": {
+                "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                  0,
+                  null
+                ],
+                "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                  0,
+                  null
+                ]
+              }
+            },
+            "edge": [
+              "external",
+              "admirate",
+              66.66666666666667,
+              66.66666666666667
+            ],
+            "maximum_F": 30.79575946402784,
+            "reason": "hold for current admīrātiō branch comparison; frozen English back-formation explicitly names admiration, V52/V181 prior route only contrasted the broad parent with mirabilis; preserve original active route and no admission"
+          },
+          {
+            "bound": {
+              "BNC_raw_overinclusive_tokens": 938,
+              "BNC_upper_IPM": 19.531062,
+              "UK_raw_positive_rows": 66,
+              "UK_raw_tokens": 7581,
+              "UK_upper_IPM": 8.494426,
+              "source_counts_as_bounds_only": true,
+              "source_profile": {
+                "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                  0,
+                  null
+                ],
+                "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                  0,
+                  null
+                ]
+              }
+            },
+            "edge": [
+              "external",
+              "admirate\tverb",
+              66.66666666666667,
+              66.66666666666667
+            ],
+            "maximum_F": 30.79575946402784,
+            "reason": "hold for current admīrātiō branch comparison; frozen English back-formation explicitly names admiration, V52/V181 prior route only contrasted the broad parent with mirabilis; preserve original active route and no admission"
+          },
+          {
+            "edge": [
+              "external",
+              "admirer\tnoun",
+              26.800218865042815,
+              26.800218865042815
+            ],
+            "maximum_F": 26.800218865042815,
+            "reason": "conservatively keep immutable old cap even if not otherwise routed"
+          }
+        ],
+        "source_points_written": false
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:7458"
+    },
+    {
+      "F": [
+        50.62959370619177,
+        50.62959370619177
+      ],
+      "archive_locks": [
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "legacy_model=? AND revision=?",
+          [
+            "stage643:model:sequ:en:prefix:forward:pro",
+            126
+          ],
+          "986779c37e2c667035f2cadf670ebc1a4ad0003b15a57187834bb931964f3a5d"
+        ],
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "legacy_model=? AND revision=?",
+          [
+            "stage643:model:sequ:en:prefix:forward:pro",
+            141
+          ],
+          "b13406e3112fb8436c7a0151bb18f232616457de443ed0a9372ade71e818279c"
+        ],
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:sequ:en:prefix:forward:pro"
+          ],
+          "7e212d0d9314d04f63d7c9f0384493c08a26ab39631cb30bbf2de7f05d870b4d"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:sequ:en:prefix:forward:pro"
+          ],
+          "756f51aee87253ea04df7840e0ab59bad4e77524ee573c35edcced5d9fdce317"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:sequ:en:prefix:forward:pro"
+          ],
+          "7e212d0d9314d04f63d7c9f0384493c08a26ab39631cb30bbf2de7f05d870b4d"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:sequ:en:prefix:forward:pro"
+          ],
+          "756f51aee87253ea04df7840e0ab59bad4e77524ee573c35edcced5d9fdce317"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:sequ:en:prefix:forward:pro"
+          ],
+          "dfad0f00363555d4b879fc1abc8b05a9c4b9fce0187562af433401d5be68182b"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:sequ:en:prefix:forward:pro"
+          ],
+          "5bfafc950127c6954a9ec2f32851867b4b83b9c254a8b515141dd7d9a5ef09de"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.reference')=?",
+          [
+            "prosecutable\tadj"
+          ],
+          "a1be3557ba3ac210164f4afe11de64bfc56315c93d60647a1e85bb866ae1c5de"
+        ],
+        [
+          "stage643_working_rank",
+          "model=?",
+          [
+            "stage643:model:sequ:en:latin-pivot:prosecutio"
+          ],
+          "c8c2fac7b8076a7fd445e2e85d6a8016b961948f3c2540e8201ce3b9594e2a67"
+        ],
+        [
+          "stage643_current_recorded_pool",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:sequ:en:latin-pivot:prosecutio"
+          ],
+          "d54918e87e92623abddcf26af11d835535cdd37a9717fa324b0d1c0a3bf6d4a2"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "live_edges": [],
+      "live_q_sha256": "d54918e87e92623abddcf26af11d835535cdd37a9717fa324b0d1c0a3bf6d4a2",
+      "live_rank_sha256": "c8c2fac7b8076a7fd445e2e85d6a8016b961948f3c2540e8201ce3b9594e2a67",
+      "maximum_possible_F": 49.32337665082989,
+      "model": "stage643:model:sequ:en:latin-pivot:prosecutio",
+      "proof": {
+        "all_archived_edges": [
+          {
+            "bound": {
+              "BNC_raw_overinclusive_tokens": 5880,
+              "BNC_upper_IPM": 106.611831,
+              "UK_raw_positive_rows": 61,
+              "UK_raw_tokens": 36917,
+              "UK_upper_IPM": 41.514588,
+              "source_counts_as_bounds_only": true,
+              "source_profile": {
+                "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                  0,
+                  null
+                ],
+                "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                  0,
+                  null
+                ]
+              }
+            },
+            "edge": [
+              "external",
+              "nonprosecution\tadj",
+              100,
+              66.66666666666667
+            ],
+            "maximum_F": 49.227352479752746,
+            "reason": "Keep independently archived rival, with a conservative whole spelling and split ceiling."
+          },
+          {
+            "bound": {
+              "BNC_raw_overinclusive_tokens": 5880,
+              "BNC_upper_IPM": 106.611831,
+              "UK_raw_positive_rows": 61,
+              "UK_raw_tokens": 36917,
+              "UK_upper_IPM": 41.514588,
+              "source_counts_as_bounds_only": true,
+              "source_profile": {
+                "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                  0,
+                  null
+                ],
+                "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                  0,
+                  null
+                ]
+              }
+            },
+            "edge": [
+              "external",
+              "nonprosecution\tnoun",
+              100,
+              66.66666666666667
+            ],
+            "maximum_F": 49.227352479752746,
+            "reason": "Keep independently archived rival, with a conservative whole spelling and split ceiling."
+          },
+          {
+            "bound": {
+              "BNC_raw_overinclusive_tokens": 5456,
+              "BNC_upper_IPM": 102.185765,
+              "UK_raw_positive_rows": 91,
+              "UK_raw_tokens": 17046,
+              "UK_upper_IPM": 19.129365,
+              "source_counts_as_bounds_only": true,
+              "source_profile": {
+                "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                  0,
+                  null
+                ],
+                "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                  0,
+                  null
+                ]
+              }
+            },
+            "edge": [
+              "external",
+              "overprosecute",
+              100,
+              66.66666666666667
+            ],
+            "maximum_F": 44.61516860739675,
+            "reason": "Keep independently archived rival, with a conservative whole spelling and split ceiling."
+          },
+          {
+            "bound": {
+              "BNC_raw_overinclusive_tokens": 5456,
+              "BNC_upper_IPM": 102.185765,
+              "UK_raw_positive_rows": 91,
+              "UK_raw_tokens": 17046,
+              "UK_upper_IPM": 19.129365,
+              "source_counts_as_bounds_only": true,
+              "source_profile": {
+                "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                  0,
+                  null
+                ],
+                "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                  0,
+                  null
+                ]
+              }
+            },
+            "edge": [
+              "external",
+              "overprosecute\tverb",
+              100,
+              66.66666666666667
+            ],
+            "maximum_F": 44.61516860739675,
+            "reason": "Keep independently archived rival, with a conservative whole spelling and split ceiling."
+          },
+          {
+            "edge": [
+              "external",
+              "prosecutable\tadj",
+              66.80900444323443,
+              66.80900444323443
+            ],
+            "reason": "Independent documented verbal prosecute + -able, not nominal prosecution."
+          },
+          {
+            "edge": [
+              "external",
+              "prosecutorial\tadj",
+              2.3787618713879293,
+              2.3787618713879293
+            ],
+            "maximum_F": 2.3787618713879293,
+            "reason": "Retain archived upper without ruling on branch."
+          },
+          {
+            "edge": [
+              "external",
+              "pursue",
+              61.063630429767926,
+              61.063630429767926
+            ],
+            "exact_primary_article": {
+              "article_sha256": "e0676dc1dfd79bd4152713c671ea196ad23717b132eabf59d378bc1d67a47d34",
+              "formative": "from Anglo-Norman pursure, poursuire etc., from Latin prōsequor",
+              "forms": [
+                {
+                  "form": "pursues",
+                  "tags": [
+                    "present",
+                    "singular",
+                    "third-person"
+                  ]
+                },
+                {
+                  "form": "pursuing",
+                  "tags": [
+                    "participle",
+                    "present"
+                  ]
+                },
+                {
+                  "form": "pursued",
+                  "tags": [
+                    "participle",
+                    "past"
+                  ]
+                },
+                {
+                  "form": "pursued",
+                  "tags": [
+                    "past"
+                  ]
+                }
+              ],
+              "frozen_archive": "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+              "head_line": 40513,
+              "pos": "verb",
+              "senses": [
+                [
+                  0,
+                  "en-pursue-en-verb-bO9cjxU7",
+                  [
+                    "To follow urgently, originally with intent to capture or harm; to chase."
+                  ]
+                ],
+                [
+                  1,
+                  "en-pursue-en-verb-6iCvZFxv",
+                  [
+                    "To follow, travel down (a particular way, course of action etc.)."
+                  ]
+                ],
+                [
+                  2,
+                  "en-pursue-en-verb-WP-3j3iz",
+                  [
+                    "To aim for, go after (a specified objective, situation etc.)."
+                  ]
+                ],
+                [
+                  3,
+                  "en-pursue-en-verb-bBnMOTXV",
+                  [
+                    "To participate in (an activity, business etc.); to practise, follow (a profession)."
+                  ]
+                ],
+                [
+                  4,
+                  "en-pursue-en-verb-cuu~sLJm",
+                  [
+                    "To urge (someone or something) to act in a particular way."
+                  ]
+                ],
+                [
+                  5,
+                  "en-pursue-en-verb-BtEPfQwD",
+                  [
+                    "To act as a legal prosecutor."
+                  ]
+                ],
+                [
+                  6,
+                  "en-pursue-en-verb-aZVx7zaR",
+                  [
+                    "To continue; to carry on."
+                  ]
+                ]
+              ]
+            },
+            "publisher_snapshots": {
+              "ahd-pursue.html": {
+                "sha256": "3d6d6ed289bd577bf02894dc3cac5263c58ea8bfc8601550f7cb8fa2cb34d387",
+                "url": "https://ahdictionary.com/word/search.html?q=pursue"
+              },
+              "anglo-norman-pursivre.html": {
+                "sha256": "d98866d949b1051884746483f50d15a1006adf4bae0ba97f176e48eda6e1b262",
+                "url": "https://www.anglo-norman.net/entry/pursuire"
+              },
+              "hofstra-over-prosecute.pdf": {
+                "sha256": "e8a4c9299f9539e3da844d12f8207cae686960187d9881ddfc51af6ca3add7bd",
+                "url": "https://law.hofstra.edu/pdf/Academics/Journals/LawReview/lrv_issues_v34n03_CC7.Saltzburg.final.pdf#page=30"
+              },
+              "oxford-pursue.html": {
+                "sha256": "e171e8b386b05eef898f71379bf0ccac9afd11b26a94958733df9ed46fa3688f",
+                "url": "https://www.oxfordlearnersdictionaries.com/definition/english/pursue"
+              }
+            },
+            "reason": "Positive separate direct verbal donor through Anglo-Norman (including historic legal use) vs owner nominal prosecutio; no membership inference."
+          },
+          {
+            "bound": {
+              "BNC_raw_overinclusive_tokens": 6057,
+              "BNC_upper_IPM": 108.459505,
+              "UK_raw_positive_rows": 59,
+              "UK_raw_tokens": 36873,
+              "UK_upper_IPM": 41.48979,
+              "source_counts_as_bounds_only": true,
+              "source_profile": {
+                "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                  0,
+                  null
+                ],
+                "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                  0,
+                  null
+                ]
+              }
+            },
+            "edge": [
+              "external",
+              "reprosecution",
+              100,
+              66.66666666666667
+            ],
+            "maximum_F": 49.32337665082989,
+            "reason": "Keep independently archived rival, with a conservative whole spelling and split ceiling."
+          },
+          {
+            "bound": {
+              "BNC_raw_overinclusive_tokens": 6057,
+              "BNC_upper_IPM": 108.459505,
+              "UK_raw_positive_rows": 59,
+              "UK_raw_tokens": 36873,
+              "UK_upper_IPM": 41.48979,
+              "source_counts_as_bounds_only": true,
+              "source_profile": {
+                "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                  0,
+                  null
+                ],
+                "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                  0,
+                  0.0
+                ],
+                "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                  0,
+                  null
+                ]
+              }
+            },
+            "edge": [
+              "external",
+              "reprosecution\tnoun",
+              100,
+              66.66666666666667
+            ],
+            "maximum_F": 49.32337665082989,
+            "reason": "Keep independently archived rival, with a conservative whole spelling and split ceiling."
+          }
+        ],
+        "source_points_written": false
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:10536"
+    }
+  ]
+}

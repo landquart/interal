@@ -1,0 +1,7 @@
+# Stage 6.4.3: D257, three English derivational-model decisions
+
+Replays the immutable D256 index. The checked historical rivals of **definition**, **admiration**, and **prosecution** cannot reach their respective typed incumbent's lower F. Distinct donor routes are evidenced, not merged; possible/split spellings use conservative positive lemma and raw-token envelopes. Earlier archived routes and editorial holds are unchanged. Both experimental projections are checked.
+
+The boundaries use the authenticated, original BNC document ledger and UKWaC native unigram publisher body aligned to the approved clean sources under D248 and D256. The BNC grouped upper is the sum of the smaller constituent count in each document-length bin, not adjacency evidence. UKWaC charges the broad joined spelling and full possible constituent mass for split spellings; conservative approved-list padding may duplicate mass. Caps are rounded upward before applying the existing source/category formula. Numbers are ceilings only, never individual POS/sense IPM assignments. For legal usage, *pursue* has a direct verbal donor through Anglo-Norman, not the noun *prosecutio*. Existing shared and ambiguous rivals remain separate.
+
+No production, canonical membership, source IPM, A/P or global coverage change. See the exact proof and CI receipt. To roll back, use the predecessor artifact rather than altering the surviving ownership records.
