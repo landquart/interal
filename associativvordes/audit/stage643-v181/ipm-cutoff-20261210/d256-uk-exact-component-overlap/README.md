@@ -1,0 +1,3 @@
+# D256 — exact same-source component overlap
+
+Original UKWaC tokens under one fixed normalization (strip Unicode whitespace, fold case, strip ASCII quotes and periods) reconstruct approved *stringent* (8,169 occurrences) and *numerical* (22,024) exactly. Use complete native compatible supersets as upper bounds for split paths, without adding the identical approved mass a second time. Exact BNC document-length bin ceilings and published lemma aliases are retained. The nearby UK markup token numerical&nbsp is not counted as positive lexical evidence for *numericalness*: a larger, positive base-spelling envelope and explicitly matched BNC duplicates are used instead. All typed senses, old scope protections and both archived rosters are untouched.
