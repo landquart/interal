@@ -1,0 +1,79 @@
+{
+  "stage": "6.4.3",
+  "base_v181_sha256": "79d722a6206626f1e1b0ede9cea15f09fe8540ab27a557366f1b5e65b088a0ff",
+  "bindings_changed": 0,
+  "frequency_changed": 0,
+  "projection_changed": false,
+  "records": [
+    {
+      "scope_key": [
+        "et11:family:pan",
+        "8963dff57eea99816ef42bb86bb669cf79e8ac8962fca7c4291c90c39f225eb1",
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          161824,
+          0,
+          "7fbecb44737dd20c808e50b1413e34002c67022d081fda24097211f814513714",
+          "en-companionate-en-adj-gJbvR~hJ"
+        ]
+      ],
+      "lemma": "companionate",
+      "finding": "ARCHIVED_GLOSS_OVERGENERALIZES_LEGAL_OBLIGATIONS",
+      "archived_gloss_preserved": true,
+      "source": [
+        {
+          "url": "https://renodivorcehistory.org/wp-content/uploads/imported-library/reno-divorce-racket-1931.pdf#page=65",
+          "location": "Lindsey original statement pp.63–65; two distinct senses, financial support and alimony not categorically absent"
+        },
+        {
+          "url": "https://www.marxists.org/history/usa/pubs/messenger/v10n05-may-jun-1928-mess-RIAZ.pdf#page=12",
+          "location": "1928 contemporary review quoting the book preface; usually without alimony, not no legal obligations"
+        }
+      ],
+      "proposed_russian_gloss": "Относящийся к предложенной Беном Линдси форме законного брака, допускающей развод по взаимному согласию бездетных супругов, обычно без выплаты алиментов.",
+      "scope_change_requires_editorial_review": true,
+      "formal_model_anchor": "stage643:model:pan:en:latin-pivot:companio",
+      "anchor_membership": "et11:membership:12981",
+      "model_assigned": false,
+      "reason": "The anchor establishes the formation of companion, not approval of a rewritten disputed companionate sense."
+    },
+    {
+      "scope_key": [
+        "et11:family:san",
+        "640014d1934b2bb81d220a9ecb4c43b111706fabd72c7cf542a7fea7a82d224d",
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          105162,
+          0,
+          "27e37e84871e60de1fc416eaa6fbdcb87a94f3565c3a8e6ca14623e17d03fa3b",
+          "en-sanicle-en-noun-QcmCsW3h"
+        ]
+      ],
+      "lemma": "sanicle",
+      "finding": "DOCUMENTED_DIRECT_SANUS_ANALYSIS_CONFLICTS_WITH_INHERITED_SANARE_ASSIGNMENT",
+      "source": [
+        {
+          "url": "https://ewa.saw-leipzig.de/articles/122130/en",
+          "location": "EWA VII col. 962, Middle Latin saniculum/sanicula directly associated with sanus; Middle English sanicle and variants"
+        },
+        {
+          "url": "https://dictionnaire-academie.fr/article/A9S0375",
+          "location": "Académie française, French sanicle from Medieval Latin sanicula from sanus"
+        },
+        {
+          "url": "https://www.anglo-norman.net/entry/sanille",
+          "location": "Anglo-Norman sanicle attested in twelfth-century manuscript in the plant sense; cited as lexical proof only"
+        }
+      ],
+      "char_boundary": "san- remains visible; the exact scope is the genus noun, not distinct Anglo-Norman names for unrelated plants.",
+      "registry_models_checked": [
+        "stage643:model:san:en:latin-pivot:sanare",
+        "stage643:model:san:en:latin-pivot:sanitas",
+        "stage643:model:san:en:prefix:negative:in"
+      ],
+      "candidate_pivot": "sanicula/saniculum",
+      "model_assigned": false,
+      "reason": "No registry model for this pivot; do not assume sanare is an intermediate solely from a proposed naming motivation."
+    }
+  ]
+}
