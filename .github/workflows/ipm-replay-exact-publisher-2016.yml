@@ -1,0 +1,74 @@
+name: Replay actual 2016 publisher-selected subtitle documents
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-replay-exact-publisher-2016.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [en, es, it]
+    env:
+      LANG_CODE: ${{ matrix.language }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-context-source-recovery-20261210
+            associativvordes/audit/experimental-index/ipm-source-repair-results/d336-spanish-20261210/publisher-selection-2016
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Test exact document identity and recover the real selection
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-context-source-recovery-20261210"
+          S="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-source-repair-results/d336-spanish-20261210/publisher-selection-2016/$LANG_CODE"
+          cd "$RUNNER_TEMP"
+          python "$P/replay_publisher_2016.py" --self-test
+          python "$P/replay_publisher_2016.py" --language "$LANG_CODE" --selection "$S" --inventory-only --out inventory
+      - name: Replay complete surface histogram only when every publisher document exists
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-context-source-recovery-20261210"
+          S="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-source-repair-results/d336-spanish-20261210/publisher-selection-2016/$LANG_CODE"
+          cd "$RUNNER_TEMP"
+          if ! python -c 'import json,sys;sys.exit(not json.load(open("inventory/receipt.json"))["archive_membership_verified"])'; then
+            echo 'Publisher documents missing; no source migration permitted.'
+            exit 0
+          fi
+          python - <<'PY'
+          import json,shutil,subprocess
+          from pathlib import Path
+          r=json.load(open('inventory/receipt.json'))
+          if shutil.disk_usage('.').free < r['archive_bytes']+500000000:
+              raise RuntimeError('Insufficient disk for complete locked archive')
+          subprocess.run(['curl','-fLsS','--retry','2','--max-time','1500','-H','Cache-Control: no-cache','-D','archive.headers',r['archive_url']+'?interal_full_archive=1','-o','raw.zip'],check=True)
+          assert Path('raw.zip').stat().st_size==r['archive_bytes']
+          PY
+          curl -fLsS --retry 2 "https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2016/$LANG_CODE/${LANG_CODE}_full.txt" -o frequency.txt
+          python "$P/replay_publisher_2016.py" --language "$LANG_CODE" --selection "$S" --raw raw.zip --headers archive.headers --frequency frequency.txt --out replay
+      - name: Preserve exact evidence and receipts, including partial failures
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP"
+          for d in inventory replay; do
+            if [ -d "$d" ]; then
+              (cd "$d"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+            fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-publisher-2016-replay-${{ matrix.language }}
+          path: |
+            ${{ runner.temp }}/inventory/
+            ${{ runner.temp }}/replay/
+          if-no-files-found: error
+          compression-level: 0
