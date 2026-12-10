@@ -1,0 +1,1499 @@
+{
+  "recorded_only": true,
+  "records": [
+    {
+      "F": [
+        26.766225333550203,
+        26.766225333550203
+      ],
+      "archive_locks": [
+        [
+          "membership",
+          "id=?",
+          [
+            "et11:membership:3331"
+          ],
+          "61c8c92c207229ac6ba69e48dd8b566cecab603a70641c2fa786eef4fdabf602"
+        ],
+        [
+          "stage643_v34_exact_deformation_rank_guard",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:anim:en:-ation:process"
+          ],
+          "ad9aed6bd333801b5e894aae5566c405a89c0fa58f63f419a17efcc57a6c2b75"
+        ],
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:cur:en:prefix:forward:pro"
+          ],
+          "ca2cf189d045555cd9e2e2facc770a517bcd3e183360cadaf37f37976d3cc87d"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:cur:en:prefix:forward:pro"
+          ],
+          "6318d0165b5341242259bc7fb3067b7e854f7700b095338883f83fcf566f99fc"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:cur:en:prefix:forward:pro"
+          ],
+          "ca2cf189d045555cd9e2e2facc770a517bcd3e183360cadaf37f37976d3cc87d"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:cur:en:prefix:forward:pro"
+          ],
+          "6318d0165b5341242259bc7fb3067b7e854f7700b095338883f83fcf566f99fc"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:cur:en:prefix:forward:pro"
+          ],
+          "3cd52faab0356b97d0be6f8295d26182a8cb14d6572c08e9ea831657e6f09213"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:cur:en:prefix:forward:pro"
+          ],
+          "49fe0102671fd12bf490c2b69d8fa71746c0961b67a437a6e044710cf8cd1419"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')='et11:family:cur' AND json_extract(payload,'$.reference')=?",
+          [
+            "procurable\tadj"
+          ],
+          "bcc6dfbb2e9a479a1b85d9f3e9d09c642b6e9429e2cb1dca1aa96e764cda57a3"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')='et11:family:cur' AND json_extract(payload,'$.reference')=?",
+          [
+            "procuress\tnoun"
+          ],
+          "9061b91f2b4e3adca92f30f169630ed6e00aa125a2d366b741099ba1099450f8"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "procurable\tadj",
+          66.69565775788807,
+          66.69565775788807
+        ],
+        [
+          "external",
+          "procuration",
+          66.83199304520798,
+          66.83199304520798
+        ],
+        [
+          "external",
+          "procuress",
+          67.03493121490935,
+          67.03493121490935
+        ],
+        [
+          "external",
+          "procuress\tnoun",
+          67.03493121490935,
+          67.03493121490935
+        ],
+        [
+          "external",
+          "proxy",
+          29.482798411722143,
+          29.482798411722143
+        ],
+        [
+          "external",
+          "proxygene",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "procurable\tadj",
+          66.69565775788807,
+          66.69565775788807
+        ],
+        [
+          "external",
+          "procuration",
+          66.83199304520798,
+          66.83199304520798
+        ],
+        [
+          "external",
+          "procuress",
+          67.03493121490935,
+          67.03493121490935
+        ],
+        [
+          "external",
+          "procuress\tnoun",
+          67.03493121490935,
+          67.03493121490935
+        ],
+        [
+          "external",
+          "proxy",
+          29.482798411722143,
+          29.482798411722143
+        ],
+        [
+          "external",
+          "proxygene",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "012381b44e6c725c14044a15644dd3337398d6528fed78d929f3a4f1916339be",
+      "live_rank_sha256": "5a53bce186adecedc920cff801152c73c48d51fa5099370ed9524a60135982e7",
+      "maximum_possible_F": 20.666792361023333,
+      "model": "stage643:model:cur:en:prefix:forward:pro",
+      "new_edges": [
+        [
+          "external",
+          "procurable\tadj",
+          66.69565775788807,
+          4.788270057164514
+        ],
+        [
+          "external",
+          "procuration",
+          66.83199304520798,
+          7.013871586016836
+        ],
+        [
+          "external",
+          "procuress",
+          67.03493121490935,
+          18.242027746270818
+        ],
+        [
+          "external",
+          "procuress\tnoun",
+          67.03493121490935,
+          18.242027746270818
+        ],
+        [
+          "external",
+          "proxygene",
+          100,
+          20.666792361023333
+        ]
+      ],
+      "proof": {
+        "comparisons_original_and_conservative": {
+          "procurable\tadj": {
+            "census_sha256": "bcc6dfbb2e9a479a1b85d9f3e9d09c642b6e9429e2cb1dca1aa96e764cda57a3",
+            "edge": [
+              "external",
+              "procurable\tadj",
+              66.69565775788807,
+              66.69565775788807
+            ],
+            "effective_F_without_structural_guard": 4.788270057164514,
+            "exact_slots": [
+              [
+                "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                187070,
+                0,
+                "a0197d0cde9900df5e20fd11f1da384853969aee87006ccedb908726894b860e",
+                "en-procurable-en-adj-jSZNir8O"
+              ]
+            ],
+            "form_cohort": [
+              "procurable"
+            ],
+            "hold_or_bare_scope_preserved": true,
+            "holds_preserved_sha256": [],
+            "native_head_line": 187070,
+            "new_numeric_F_upper": 4.788270057164514,
+            "physical_bound_counts": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": 16,
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 1660
+            },
+            "positive_envelopes": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                0.167022
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                0.93556
+              ]
+            },
+            "source_legacy": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00561
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.004342
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "split_counts": {
+              "procurable": [
+                14,
+                1593
+              ]
+            }
+          },
+          "procuration": {
+            "edge": [
+              "external",
+              "procuration",
+              66.83199304520798,
+              66.83199304520798
+            ],
+            "effective_F_without_structural_guard": 7.013871586016836,
+            "form_cohort": [
+              "procuration",
+              "procurations",
+              "procuracion",
+              "procuracioun"
+            ],
+            "hold_or_bare_scope_preserved": true,
+            "native_head_line": 429817,
+            "new_numeric_F_upper": 7.013871586016836,
+            "physical_bound_counts": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": 9,
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 3465
+            },
+            "positive_envelopes": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                0.09395
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                1.952839
+              ]
+            },
+            "source_legacy": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.02992
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.027501
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "split_counts": {
+              "procuracion": [
+                0,
+                22
+              ],
+              "procuracioun": [
+                0,
+                0
+              ],
+              "procuration": [
+                1,
+                3257
+              ],
+              "procurations": [
+                3,
+                102
+              ]
+            }
+          },
+          "procuress": {
+            "edge": [
+              "external",
+              "procuress",
+              67.03493121490935,
+              67.03493121490935
+            ],
+            "effective_F_without_structural_guard": 18.242027746270818,
+            "form_cohort": [
+              "procuress",
+              "procuresses"
+            ],
+            "hold_or_bare_scope_preserved": true,
+            "native_head_line": 89320,
+            "new_numeric_F_upper": 18.242027746270818,
+            "physical_bound_counts": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": 78,
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 19089
+            },
+            "positive_envelopes": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                0.81423
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                10.758366
+              ]
+            },
+            "source_legacy": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.063581
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.066583
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "split_counts": {
+              "procuress": [
+                70,
+                18894
+              ],
+              "procuresses": [
+                3,
+                156
+              ]
+            }
+          },
+          "procuress\tnoun": {
+            "census_sha256": "9061b91f2b4e3adca92f30f169630ed6e00aa125a2d366b741099ba1099450f8",
+            "edge": [
+              "external",
+              "procuress\tnoun",
+              67.03493121490935,
+              67.03493121490935
+            ],
+            "effective_F_without_structural_guard": 18.242027746270818,
+            "exact_slots": [
+              [
+                "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                89320,
+                0,
+                "e0fe3c6a9443fbda2b4aed71e53c8a854d15a856444fd598d73be91bfca673de",
+                "en-procuress-en-noun-QBHWARV1"
+              ],
+              [
+                "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                89320,
+                1,
+                "e0fe3c6a9443fbda2b4aed71e53c8a854d15a856444fd598d73be91bfca673de",
+                "en-procuress-en-noun-v-2PRxYV"
+              ]
+            ],
+            "form_cohort": [
+              "procuress",
+              "procuresses"
+            ],
+            "hold_or_bare_scope_preserved": true,
+            "holds_preserved_sha256": [
+              "e2c7cd2c0f8db6c516f2a16455475acdfb70b743bc5ee06e3c6247eeda41c706"
+            ],
+            "native_head_line": 89320,
+            "new_numeric_F_upper": 18.242027746270818,
+            "physical_bound_counts": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": 78,
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 19089
+            },
+            "positive_envelopes": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                0.81423
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                10.758366
+              ]
+            },
+            "source_legacy": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.063581
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.066583
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "split_counts": {
+              "procuress": [
+                70,
+                18894
+              ],
+              "procuresses": [
+                3,
+                156
+              ]
+            }
+          },
+          "proxy": {
+            "edge": [
+              "external",
+              "proxy",
+              29.482798411722143,
+              29.482798411722143
+            ],
+            "effective_F_without_structural_guard": 29.482798411722143,
+            "form_cohort": [
+              "proxy",
+              "proxies"
+            ],
+            "hold_or_bare_scope_preserved": true,
+            "native_head_line": 45264,
+            "new_numeric_F_upper": 39.12154927399575,
+            "physical_bound_counts": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": 451,
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 48699
+            },
+            "positive_envelopes": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                8.904326999999999
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                27.446259
+              ]
+            },
+            "source_legacy": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                4.196412
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                1.742865
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                2.013399
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                9.409695
+              ]
+            },
+            "split_counts": {
+              "proxies": [
+                0,
+                121
+              ],
+              "proxy": [
+                48,
+                10585
+              ]
+            }
+          },
+          "proxygene": {
+            "edge": [
+              "external",
+              "proxygene",
+              100,
+              66.66666666666667
+            ],
+            "effective_F_without_structural_guard": 20.666792361023333,
+            "form_cohort": [
+              "proxygene",
+              "proxygenes"
+            ],
+            "hold_or_bare_scope_preserved": true,
+            "native_head_line": 412114,
+            "new_numeric_F_upper": 20.666792361023333,
+            "physical_bound_counts": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": 67,
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 34156
+            },
+            "positive_envelopes": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                0.699402
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                19.249973
+              ]
+            },
+            "source_legacy": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "split_counts": {
+              "proxygene": [
+                39,
+                33544
+              ],
+              "proxygenes": [
+                28,
+                611
+              ]
+            }
+          }
+        },
+        "source_points_written": false,
+        "without_structural_guard_F_upper": 29.482798411722143
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "structural_rank_only_guard": {
+        "exact_experimental_comparison_only": true,
+        "membership_or_lexeme_removed": false,
+        "methodology": "29 November, §§503–509: root-supporting consonants or their distinguishable reflexes must remain; significantly lost structure is not an allowed vowel change.",
+        "original_F_upper_not_a_zero": 29.482798411722143,
+        "original_edge_preserved": [
+          "external",
+          "proxy",
+          29.482798411722143,
+          29.482798411722143
+        ],
+        "pinned_owner_method_document_sha256": "b782d8a69c2da4e6f763ba15e02a619f2cf11d54b1e22d1265a48e277ed842ea",
+        "recorded_scope_proof": "Whole bare article inventory. In the linked senses, the documented remainder has a /k/ inside /ks/ but no distinguishable reflex of the root /r/. The initial /r/ belongs to the independently documented pro- prefix. The remaining head comes from a distinct proximity clipping. The original source intervals and dictionary senses are neither reinterpreted nor transferred.",
+        "underlying_exact_guard_evidence": {
+          "affected_route": "ineligible F comparison only, not a normative database exclusion or predicate about semantic senses",
+          "all_checked_pos_and_senses": [
+            {
+              "line": 45264,
+              "pos": "adj",
+              "senses": [
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "Used as a proxy or acting as a proxy."
+                  ],
+                  "id": "en-proxy-en-adj-miok116u"
+                }
+              ],
+              "sha": "ac55caac0fad639728b872953351bd7dd4e269e5ad8dda35ca377234b5f61c7a"
+            },
+            {
+              "line": 45265,
+              "pos": "noun",
+              "senses": [
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "An agent or substitute authorized to act for another person."
+                  ],
+                  "id": "en-proxy-en-noun-XcM4jTo4"
+                },
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "The authority to act for another, especially when written."
+                  ],
+                  "id": "en-proxy-en-noun-LMfu0-1s"
+                },
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "The written appointment of a proctor in suits in the ecclesiastical courts."
+                  ],
+                  "id": "en-proxy-en-noun-ULeMtBNY"
+                },
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "A measurement of one physical quantity that is used as an indicator of the value of another."
+                  ],
+                  "id": "en-proxy-en-noun-en:sciences"
+                },
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "An interface for a service, especially for one that is remote, resource-intensive, or otherwise difficult to use directly."
+                  ],
+                  "id": "en-proxy-en-noun-8rWfeS~N"
+                },
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "A card used to substitute for another card, when the latter is not available."
+                  ],
+                  "id": "en-proxy-en-noun-wboj4MeF"
+                }
+              ],
+              "sha": "8fbe6793236c73717bc424a8ca5b8ed794f6c8a0a3f9eaa6320bcc61fd0ab967"
+            },
+            {
+              "line": 45266,
+              "pos": "verb",
+              "senses": [
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "To serve as a proxy for."
+                  ],
+                  "id": "en-proxy-en-verb-d~p-G5VD"
+                },
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "To function as a server for a client device, but pass on the requests to another server for service."
+                  ],
+                  "id": "en-proxy-en-verb-EkTwbmuT"
+                }
+              ],
+              "sha": "38bb1fc69d7614dcdab2cef8e2f4fc223a9d61c1f4352a105212d67293f378e9"
+            },
+            {
+              "line": 45267,
+              "pos": "noun",
+              "senses": [
+                {
+                  "alt_of": [
+                    {
+                      "word": "proximity mine"
+                    }
+                  ],
+                  "form_of": null,
+                  "glosses": [
+                    "Clipping of proximity mine."
+                  ],
+                  "id": "en-proxy-en-noun-yy~328df"
+                }
+              ],
+              "sha": "3c3ec920b2e9874908f5b9da13e70ed9e578a6180694a95b460bb54cdfe0d361"
+            }
+          ],
+          "blocked_precedent": "V36 typed guards explicitly preserve untyped edge if its identity is not proved; use documentary whole-spelling shape independently of POS only if accepted. V34 exact checked whole-spelling guard retained raw archive.",
+          "evidence": [
+            {
+              "proof": "Includes administrative and modern computing derivatives and confirms the direct contraction.",
+              "url": "https://www.merriam-webster.com/dictionary/proxy"
+            },
+            {
+              "proof": "Original OED head and history attest proc’cy contracted from procuracy; surviving proxi/proxy end forms lack root cur including its r.",
+              "url": "https://ptacts.uspto.gov/ptacts/public-informations/petitions/1523675/download-documents?artifactId=9flPyLWoFAuwPosd5L3-mlf0ZX2aMmLXuC--6BwQWNiW97qo6TV_tus#page=6"
+            }
+          ],
+          "exact_ref": "proxy",
+          "other_origin": "proximity + -y unrelated even when structural uncertainty is allowed",
+          "receipt_keeps_edge": true
+        }
+      },
+      "winner": "et11:lexeme:3331"
+    },
+    {
+      "F": [
+        26.766225333550203,
+        26.766225333550203
+      ],
+      "archive_locks": [
+        [
+          "membership",
+          "id=?",
+          [
+            "et11:membership:3331"
+          ],
+          "61c8c92c207229ac6ba69e48dd8b566cecab603a70641c2fa786eef4fdabf602"
+        ],
+        [
+          "stage643_v34_exact_deformation_rank_guard",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:anim:en:-ation:process"
+          ],
+          "c91404c7627a5fc6a23613ce0bcdcddc6c8d0bf78486403a8969d8b871cf2f53"
+        ],
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:cur:en:prefix:forward:pro"
+          ],
+          "21d89e4056f125ba40d3921c6956d33054227ed983ce949429f7d37b1f4dbee1"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:cur:en:prefix:forward:pro"
+          ],
+          "1adc9bb3a30d2bd1f1b7d6bd360c076f1ed7e7b5ca8f2f02efde083a18772d5b"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:cur:en:prefix:forward:pro"
+          ],
+          "21d89e4056f125ba40d3921c6956d33054227ed983ce949429f7d37b1f4dbee1"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:cur:en:prefix:forward:pro"
+          ],
+          "1adc9bb3a30d2bd1f1b7d6bd360c076f1ed7e7b5ca8f2f02efde083a18772d5b"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:cur:en:prefix:forward:pro"
+          ],
+          "696ef44ed405cf2e042baa7e07bfc3d5cdb19ae1df1d93381572372052deef62"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:cur:en:prefix:forward:pro"
+          ],
+          "ece3bf2019d0e5ba265d5763038f8a46dd41a11e7717837535942130b72a18a3"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')='et11:family:cur' AND json_extract(payload,'$.reference')=?",
+          [
+            "procurable\tadj"
+          ],
+          "bcc6dfbb2e9a479a1b85d9f3e9d09c642b6e9429e2cb1dca1aa96e764cda57a3"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "json_extract(payload,'$.language')='en' AND json_extract(payload,'$.family')='et11:family:cur' AND json_extract(payload,'$.reference')=?",
+          [
+            "procuress\tnoun"
+          ],
+          "9061b91f2b4e3adca92f30f169630ed6e00aa125a2d366b741099ba1099450f8"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "procurable\tadj",
+          66.69565775788807,
+          66.69565775788807
+        ],
+        [
+          "external",
+          "procuration",
+          66.83199304520798,
+          66.83199304520798
+        ],
+        [
+          "external",
+          "procuress",
+          67.03493121490935,
+          67.03493121490935
+        ],
+        [
+          "external",
+          "procuress\tnoun",
+          67.03493121490935,
+          67.03493121490935
+        ],
+        [
+          "external",
+          "proxy",
+          29.482798411722143,
+          29.482798411722143
+        ],
+        [
+          "external",
+          "proxygene",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "procurable\tadj",
+          66.69565775788807,
+          66.69565775788807
+        ],
+        [
+          "external",
+          "procuration",
+          66.83199304520798,
+          66.83199304520798
+        ],
+        [
+          "external",
+          "procuress",
+          67.03493121490935,
+          67.03493121490935
+        ],
+        [
+          "external",
+          "procuress\tnoun",
+          67.03493121490935,
+          67.03493121490935
+        ],
+        [
+          "external",
+          "proxy",
+          29.482798411722143,
+          29.482798411722143
+        ],
+        [
+          "external",
+          "proxygene",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "012381b44e6c725c14044a15644dd3337398d6528fed78d929f3a4f1916339be",
+      "live_rank_sha256": "13443ac7f266e431593c4092bba8eb945df662924b18fa25fa2a9cd32aa7bc16",
+      "maximum_possible_F": 20.666792361023333,
+      "model": "stage643:model:cur:en:prefix:forward:pro",
+      "new_edges": [
+        [
+          "external",
+          "procurable\tadj",
+          66.69565775788807,
+          4.788270057164514
+        ],
+        [
+          "external",
+          "procuration",
+          66.83199304520798,
+          7.013871586016836
+        ],
+        [
+          "external",
+          "procuress",
+          67.03493121490935,
+          18.242027746270818
+        ],
+        [
+          "external",
+          "procuress\tnoun",
+          67.03493121490935,
+          18.242027746270818
+        ],
+        [
+          "external",
+          "proxygene",
+          100,
+          20.666792361023333
+        ]
+      ],
+      "proof": {
+        "comparisons_original_and_conservative": {
+          "procurable\tadj": {
+            "census_sha256": "bcc6dfbb2e9a479a1b85d9f3e9d09c642b6e9429e2cb1dca1aa96e764cda57a3",
+            "edge": [
+              "external",
+              "procurable\tadj",
+              66.69565775788807,
+              66.69565775788807
+            ],
+            "effective_F_without_structural_guard": 4.788270057164514,
+            "exact_slots": [
+              [
+                "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                187070,
+                0,
+                "a0197d0cde9900df5e20fd11f1da384853969aee87006ccedb908726894b860e",
+                "en-procurable-en-adj-jSZNir8O"
+              ]
+            ],
+            "form_cohort": [
+              "procurable"
+            ],
+            "hold_or_bare_scope_preserved": true,
+            "holds_preserved_sha256": [],
+            "native_head_line": 187070,
+            "new_numeric_F_upper": 4.788270057164514,
+            "physical_bound_counts": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": 16,
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 1660
+            },
+            "positive_envelopes": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                0.167022
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                0.93556
+              ]
+            },
+            "source_legacy": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00561
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.004342
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "split_counts": {
+              "procurable": [
+                14,
+                1593
+              ]
+            }
+          },
+          "procuration": {
+            "edge": [
+              "external",
+              "procuration",
+              66.83199304520798,
+              66.83199304520798
+            ],
+            "effective_F_without_structural_guard": 7.013871586016836,
+            "form_cohort": [
+              "procuration",
+              "procurations",
+              "procuracion",
+              "procuracioun"
+            ],
+            "hold_or_bare_scope_preserved": true,
+            "native_head_line": 429817,
+            "new_numeric_F_upper": 7.013871586016836,
+            "physical_bound_counts": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": 9,
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 3465
+            },
+            "positive_envelopes": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                0.09395
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                1.952839
+              ]
+            },
+            "source_legacy": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.02992
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.027501
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "split_counts": {
+              "procuracion": [
+                0,
+                22
+              ],
+              "procuracioun": [
+                0,
+                0
+              ],
+              "procuration": [
+                1,
+                3257
+              ],
+              "procurations": [
+                3,
+                102
+              ]
+            }
+          },
+          "procuress": {
+            "edge": [
+              "external",
+              "procuress",
+              67.03493121490935,
+              67.03493121490935
+            ],
+            "effective_F_without_structural_guard": 18.242027746270818,
+            "form_cohort": [
+              "procuress",
+              "procuresses"
+            ],
+            "hold_or_bare_scope_preserved": true,
+            "native_head_line": 89320,
+            "new_numeric_F_upper": 18.242027746270818,
+            "physical_bound_counts": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": 78,
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 19089
+            },
+            "positive_envelopes": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                0.81423
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                10.758366
+              ]
+            },
+            "source_legacy": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.063581
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.066583
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "split_counts": {
+              "procuress": [
+                70,
+                18894
+              ],
+              "procuresses": [
+                3,
+                156
+              ]
+            }
+          },
+          "procuress\tnoun": {
+            "census_sha256": "9061b91f2b4e3adca92f30f169630ed6e00aa125a2d366b741099ba1099450f8",
+            "edge": [
+              "external",
+              "procuress\tnoun",
+              67.03493121490935,
+              67.03493121490935
+            ],
+            "effective_F_without_structural_guard": 18.242027746270818,
+            "exact_slots": [
+              [
+                "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                89320,
+                0,
+                "e0fe3c6a9443fbda2b4aed71e53c8a854d15a856444fd598d73be91bfca673de",
+                "en-procuress-en-noun-QBHWARV1"
+              ],
+              [
+                "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+                89320,
+                1,
+                "e0fe3c6a9443fbda2b4aed71e53c8a854d15a856444fd598d73be91bfca673de",
+                "en-procuress-en-noun-v-2PRxYV"
+              ]
+            ],
+            "form_cohort": [
+              "procuress",
+              "procuresses"
+            ],
+            "hold_or_bare_scope_preserved": true,
+            "holds_preserved_sha256": [
+              "e2c7cd2c0f8db6c516f2a16455475acdfb70b743bc5ee06e3c6247eeda41c706"
+            ],
+            "native_head_line": 89320,
+            "new_numeric_F_upper": 18.242027746270818,
+            "physical_bound_counts": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": 78,
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 19089
+            },
+            "positive_envelopes": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                0.81423
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                10.758366
+              ]
+            },
+            "source_legacy": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.063581
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.066583
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "split_counts": {
+              "procuress": [
+                70,
+                18894
+              ],
+              "procuresses": [
+                3,
+                156
+              ]
+            }
+          },
+          "proxy": {
+            "edge": [
+              "external",
+              "proxy",
+              29.482798411722143,
+              29.482798411722143
+            ],
+            "effective_F_without_structural_guard": 29.482798411722143,
+            "form_cohort": [
+              "proxy",
+              "proxies"
+            ],
+            "hold_or_bare_scope_preserved": true,
+            "native_head_line": 45264,
+            "new_numeric_F_upper": 39.12154927399575,
+            "physical_bound_counts": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": 451,
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 48699
+            },
+            "positive_envelopes": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                8.904326999999999
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                27.446259
+              ]
+            },
+            "source_legacy": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                4.196412
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                1.742865
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                2.013399
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                9.409695
+              ]
+            },
+            "split_counts": {
+              "proxies": [
+                0,
+                121
+              ],
+              "proxy": [
+                48,
+                10585
+              ]
+            }
+          },
+          "proxygene": {
+            "edge": [
+              "external",
+              "proxygene",
+              100,
+              66.66666666666667
+            ],
+            "effective_F_without_structural_guard": 20.666792361023333,
+            "form_cohort": [
+              "proxygene",
+              "proxygenes"
+            ],
+            "hold_or_bare_scope_preserved": true,
+            "native_head_line": 412114,
+            "new_numeric_F_upper": 20.666792361023333,
+            "physical_bound_counts": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": 67,
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": 34156
+            },
+            "positive_envelopes": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                0.699402
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                19.249973
+              ]
+            },
+            "source_legacy": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "split_counts": {
+              "proxygene": [
+                39,
+                33544
+              ],
+              "proxygenes": [
+                28,
+                611
+              ]
+            }
+          }
+        },
+        "source_points_written": false,
+        "without_structural_guard_F_upper": 29.482798411722143
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "structural_rank_only_guard": {
+        "exact_experimental_comparison_only": true,
+        "membership_or_lexeme_removed": false,
+        "methodology": "29 November, §§503–509: root-supporting consonants or their distinguishable reflexes must remain; significantly lost structure is not an allowed vowel change.",
+        "original_F_upper_not_a_zero": 29.482798411722143,
+        "original_edge_preserved": [
+          "external",
+          "proxy",
+          29.482798411722143,
+          29.482798411722143
+        ],
+        "pinned_owner_method_document_sha256": "b782d8a69c2da4e6f763ba15e02a619f2cf11d54b1e22d1265a48e277ed842ea",
+        "recorded_scope_proof": "Whole bare article inventory. In the linked senses, the documented remainder has a /k/ inside /ks/ but no distinguishable reflex of the root /r/. The initial /r/ belongs to the independently documented pro- prefix. The remaining head comes from a distinct proximity clipping. The original source intervals and dictionary senses are neither reinterpreted nor transferred.",
+        "underlying_exact_guard_evidence": {
+          "affected_route": "ineligible F comparison only, not a normative database exclusion or predicate about semantic senses",
+          "all_checked_pos_and_senses": [
+            {
+              "line": 45264,
+              "pos": "adj",
+              "senses": [
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "Used as a proxy or acting as a proxy."
+                  ],
+                  "id": "en-proxy-en-adj-miok116u"
+                }
+              ],
+              "sha": "ac55caac0fad639728b872953351bd7dd4e269e5ad8dda35ca377234b5f61c7a"
+            },
+            {
+              "line": 45265,
+              "pos": "noun",
+              "senses": [
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "An agent or substitute authorized to act for another person."
+                  ],
+                  "id": "en-proxy-en-noun-XcM4jTo4"
+                },
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "The authority to act for another, especially when written."
+                  ],
+                  "id": "en-proxy-en-noun-LMfu0-1s"
+                },
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "The written appointment of a proctor in suits in the ecclesiastical courts."
+                  ],
+                  "id": "en-proxy-en-noun-ULeMtBNY"
+                },
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "A measurement of one physical quantity that is used as an indicator of the value of another."
+                  ],
+                  "id": "en-proxy-en-noun-en:sciences"
+                },
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "An interface for a service, especially for one that is remote, resource-intensive, or otherwise difficult to use directly."
+                  ],
+                  "id": "en-proxy-en-noun-8rWfeS~N"
+                },
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "A card used to substitute for another card, when the latter is not available."
+                  ],
+                  "id": "en-proxy-en-noun-wboj4MeF"
+                }
+              ],
+              "sha": "8fbe6793236c73717bc424a8ca5b8ed794f6c8a0a3f9eaa6320bcc61fd0ab967"
+            },
+            {
+              "line": 45266,
+              "pos": "verb",
+              "senses": [
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "To serve as a proxy for."
+                  ],
+                  "id": "en-proxy-en-verb-d~p-G5VD"
+                },
+                {
+                  "alt_of": null,
+                  "form_of": null,
+                  "glosses": [
+                    "To function as a server for a client device, but pass on the requests to another server for service."
+                  ],
+                  "id": "en-proxy-en-verb-EkTwbmuT"
+                }
+              ],
+              "sha": "38bb1fc69d7614dcdab2cef8e2f4fc223a9d61c1f4352a105212d67293f378e9"
+            },
+            {
+              "line": 45267,
+              "pos": "noun",
+              "senses": [
+                {
+                  "alt_of": [
+                    {
+                      "word": "proximity mine"
+                    }
+                  ],
+                  "form_of": null,
+                  "glosses": [
+                    "Clipping of proximity mine."
+                  ],
+                  "id": "en-proxy-en-noun-yy~328df"
+                }
+              ],
+              "sha": "3c3ec920b2e9874908f5b9da13e70ed9e578a6180694a95b460bb54cdfe0d361"
+            }
+          ],
+          "blocked_precedent": "V36 typed guards explicitly preserve untyped edge if its identity is not proved; use documentary whole-spelling shape independently of POS only if accepted. V34 exact checked whole-spelling guard retained raw archive.",
+          "evidence": [
+            {
+              "proof": "Includes administrative and modern computing derivatives and confirms the direct contraction.",
+              "url": "https://www.merriam-webster.com/dictionary/proxy"
+            },
+            {
+              "proof": "Original OED head and history attest proc’cy contracted from procuracy; surviving proxi/proxy end forms lack root cur including its r.",
+              "url": "https://ptacts.uspto.gov/ptacts/public-informations/petitions/1523675/download-documents?artifactId=9flPyLWoFAuwPosd5L3-mlf0ZX2aMmLXuC--6BwQWNiW97qo6TV_tus#page=6"
+            }
+          ],
+          "exact_ref": "proxy",
+          "other_origin": "proximity + -y unrelated even when structural uncertainty is allowed",
+          "receipt_keeps_edge": true
+        }
+      },
+      "winner": "et11:lexeme:3331"
+    }
+  ]
+}
