@@ -142,7 +142,7 @@ function decodeCompactEntry(record, sourceDictionary, language, index, context, 
     if(!profileFor) throw context.makeError(context.codes.SHARD_INVALID,'Missing frequency roster metadata.',{language});
     const p=profileFor(Object.fromEntries(sources.map(s=>[s.id,s.ipm])));
     if(p.frequency_score!==frequencyScore || Math.abs(p.frequency_interval.min-interval.min)>1e-8 || Math.abs(p.frequency_interval.max-interval.max)>1e-8) throw context.makeError(context.codes.SHARD_INVALID,'Frequency roster replay mismatch.',{language});
-    return {word,normalized,search_form:searchForm,rank,...p,sources};
+    return {word,normalized,search_form:searchForm,rank,...p,sources:sources.sort((a,b)=>a.id.localeCompare(b.id))};
   }
   return { word, normalized, search_form: searchForm, rank, frequency_score: frequencyScore, category_breakdown: categoryBreakdownFromSources(sources), sources };
 }
