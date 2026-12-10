@@ -1,0 +1,102 @@
+name: V181 D232 German source floors and exact English recorded BNC caps
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d232-german-floors-bnc-rosters.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d232-en-bnc-recorded-caps/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch and verify exact D229 checkpoint and original BNC and English sources
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16067239172/zip" -o english.zip &
+          A=$!
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/ssharoff/robust/0c167487798b804c9128f4bf35558ea8fc1772df/bnc-doc.num.xz' -o bnc-doc.num.xz &
+          BNC=$!
+          for attempt in $(seq 1 54); do
+            curl -fLsS --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/48497799902/artifacts?name=v181-d229-national-verified-checkpoint" -o parent-manifest.json
+            if python -c 'import json; assert len(json.load(open("parent-manifest.json"))["artifacts"]) == 1' 2>/dev/null; then break; fi
+            sleep 10
+          done
+          read -r parent_id parent_sha < <(python - <<'PY'
+          import json,re
+          with open('parent-manifest.json') as f:a,=json.load(f)['artifacts']
+          assert a['name']=='v181-d229-national-verified-checkpoint' and not a['expired']
+          digest=a['digest']
+          assert re.fullmatch(r'sha256:[a-f0-9]{64}',digest)
+          print(a['id'],digest.split(':')[1])
+          PY
+          )
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$parent_id/zip" -o parent.zip
+          printf '%s  parent.zip\n' "$parent_sha" | sha256sum -c
+          unzip -oq parent.zip
+          sha256sum -c SHA256SUMS
+          zstd -dq D229.sqlite.zst
+          wait "$A"; wait "$BNC"
+          echo 'd1164c529db892e3f6640dc2caae47e8f8ad9a266f077dfd36227d1bfa80dc07  english.zip' | sha256sum -c
+          echo 'c1d7352198fdd0fb319b18218ba2796ed57605d2b6142d98a0301d74e6af3040  bnc-doc.num.xz' | sha256sum -c
+          python - <<'PY'
+          from zipfile import ZipFile
+          from shutil import copyfileobj
+          with ZipFile('english.zip') as z:
+              members=[f'original.gz.part-0{i}' for i in range(3)]
+              assert sum(z.getinfo(m).file_size for m in members)==534186395
+              with open('en.gz','wb') as d:
+                  for m in members:
+                      with z.open(m) as s: copyfileobj(s,d)
+          PY
+      - name: Reuse approved POS floors then apply BNC rival caps
+        shell: bash
+        run: |
+          set -euo pipefail
+          B="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210"
+          E="$B/d231-de-two-lexical-floors"
+          export DLEX_CACHE_DIR="$B/d225-de-typed-lexical-floors"
+          G="$B/d230-en-external-bnc-feasibility"
+          P="$B/d232-en-bnc-recorded-caps"
+          APP="$GITHUB_WORKSPACE/associativvordes/frequency lists/en/bnc-clean2.lemmatized_spacy_ipm6.json"
+          cd "$RUNNER_TEMP"
+          python "$E/typed_receipt.py" D229.sqlite > typed-proof.json
+          cmp typed-proof.json "$E/typed-proof.json"
+          python "$E/apply.py" D229.sqlite parent.json typed-proof.json D231.sqlite d231.json
+          python "$G/screen.py" D231.sqlite > results.json
+          gzip -dc "$G/results.json.gz" | cmp results.json -
+          python "$G/scan.py" bnc-doc.num.xz results.json > native-preflight.json
+          gzip -dc "$G/native-preflight.json.gz" | cmp native-preflight.json -
+          python "$G/narrow.py" results.json native-preflight.json > candidate-proposals.json
+          gzip -dc "$G/candidate-proposals.json.gz" | cmp candidate-proposals.json -
+          python "$G/exact_lexical.py" en.gz candidate-proposals.json > captured-forms.json
+          gzip -dc "$G/captured-forms.json.gz" | cmp captured-forms.json -
+          python "$G/verify.py" D231.sqlite candidate-proposals.json native-preflight.json captured-forms.json "$APP" > en-proof.json
+          gzip -dc "$G/verified-proposals.json.gz" | cmp en-proof.json -
+          python "$P/apply.py" D231.sqlite d231.json en-proof.json D232.sqlite d232.json
+          python - "$E/integration-receipt.json" d231.json "$P/integration-receipt.json" d232.json <<'PY'
+          import json,sys
+          a,b,c,d=[json.load(open(k)) for k in sys.argv[1:]]
+          for q in (a,b,c,d):q.pop("physical_sha256")
+          assert a==b and c==d
+          PY
+          mkdir artifact
+          zstd -q -3 -T0 D232.sqlite -o artifact/D232.sqlite.zst
+          cp d232.json artifact/parent.json
+          cp d231.json artifact/d231-receipt.json
+          (cd artifact; sha256sum D232.sqlite.zst parent.json d231-receipt.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d232-national-verified-checkpoint
+          path: ${{ runner.temp }}/artifact/
