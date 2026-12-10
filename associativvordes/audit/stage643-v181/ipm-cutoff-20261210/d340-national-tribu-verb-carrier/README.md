@@ -1,0 +1,5 @@
+# D340N: documented English TRIBU verb derivatives
+
+Murray distinguishes the old participial adjective from the later active verb and from the characteristic noun. The English active verb is the source of the exact capable-of-being-ascribed *attributable*, the exact agent noun *attributer*, and the exact attribution-error verb *misattribute*. Earlier lexicalized participial formation is distinct from the fixed noun *attributum*, abstract *attributio*, and owner-split *attributive*. The historical provisional misattribute check shared a spelling with the noun but did not authorize inheriting its model. The exact permission sense of *attributable* remains protected.
+
+This is a noncanonical documentary layer carrying three exact scopes and a development-only model. There is no membership admission, frequency copy, change to ranking, or production update. Replay compares all pre-existing tables in both directions and checks exact proof and owner-contrast hashes, integrity, foreign keys, and census totals.
