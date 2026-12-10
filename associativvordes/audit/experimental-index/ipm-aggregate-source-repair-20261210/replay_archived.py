@@ -55,6 +55,7 @@ def run(a):
     case_modes=('not_upper_multi','lower_or_title','lower_only','no_internal_upper')
     case_counts={mode+suffix:C.Counter() for mode in case_modes for suffix in ('','_min100')}
     case_examples=C.defaultdict(list)
+    slr_exact=C.Counter();slr_event_disagreements=0;slr_events=0
     high=set(sorted(h,key=h.get,reverse=True)[:30])
     for j,w,n,adj in original(a):
         rows+=1;native_mass+=n
@@ -62,6 +63,13 @@ def run(a):
         exact[w]+=n
         k=norm(w.strip());low[k]+=n
         if n>=100:cut[k]+=n
+        if a.language=='es':
+            v=unicodedata.normalize('NFKC',w.strip()).strip('.,;:!?¿¡\"\'“”‘’«»()[]{}<>…')
+            key=v.lower()
+            if key in h:
+                x=v.islower() or v.istitle();y=not any(ch.isupper() for ch in v[1:])
+                slr_event_disagreements+=x!=y
+                if x:slr_exact[key]+=n;slr_events+=1
         if a.language=='es' and k in h:
             if k in high:case_examples[k].append([w,n])
             v=w.strip()
@@ -71,14 +79,19 @@ def run(a):
                 if ok:
                     case_counts[mode][k]+=n
                     if n>=100:case_counts[mode+'_min100'][k]+=n
-    if a.language=='es':need((rows,native_mass)==(2976458,1030901626),'SLR original census')
+    if a.language=='es':
+        need((rows,native_mass)==(2976458,1030901626),'SLR original census')
+        need(slr_exact==C.Counter(h) and sum(slr_exact.values())==N,'entire historical Spanish vector reproduced exactly')
+        report.update(historical_native_count_rule='NFKC; strip standard edge punctuation; retain lowercase/titlecase; exact archived eligible key set',
+                      historical_native_count_rule_verified_all_rows=True,historical_native_event_selection_count=slr_events,
+                      alternate_case_rule_event_disagreements=slr_event_disagreements)
     native_stats=C.Counter();native_mismatches=[];verified={};unknown=C.Counter()
     diagnostics={mode:dict(matched_rows=sum(v[norm(w.strip())]==n for w,n in h.items()),matched_mass=sum(n for w,n in h.items() if v[norm(w.strip())]==n)) for mode,v in case_counts.items()}
     report['documented_case_filter_diagnostics']=diagnostics
     report['high_frequency_case_observations']=[dict(surface=w,archived_count=h[w],native_variants=sorted(case_examples[w],key=lambda z:-z[1])[:30],mode_counts={k:v[norm(w.strip())] for k,v in case_counts.items()}) for w in sorted(high,key=lambda w:-h[w])[:10]] if a.language=='es' else []
     for w,n in h.items():
         k=norm(w.strip());v={'exact':exact[w],'lowercase_NFC':low[k],'min100_before_lowercase_NFC':cut[k]}
-        if a.language=='es':v.update({mode:counts[k] for mode,counts in case_counts.items()})
+        if a.language=='es':v.update({mode:counts[k] for mode,counts in case_counts.items()});v['verified_historical_native_rule']=slr_exact[w]
         modes=sorted(x for x,z in v.items() if z==n)
         if modes:
             verified[w]=n
