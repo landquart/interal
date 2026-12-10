@@ -1,0 +1,1211 @@
+{
+  "recorded_only": true,
+  "records": [
+    {
+      "F": [
+        12.729675805738763,
+        12.729675805738763
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "fbd6fb9d28a4bb6d6fd28cde4d0b20d77239c7862c6a88d5aa288b06a22e9ce7"
+          ],
+          "44f7726a37b99f1c984f88da1b642b325921ebb9339338d6c5668f9be48d723c"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "22ab6517ba0a04cbd71a3ef235a51a050ccf5fb35674d5ab626a9d60869cbb00"
+          ],
+          "d0e13eacef6bf3bf2e941eddc1fe1a40241af7c2be3c130f182a2a90f0dfdcd7"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:carn:en:latin-pivot:carnalis"
+          ],
+          "88420ca781e4f01e5e928d30c98212d5506cc339d9f5153200d9c946e83a8bec"
+        ],
+        [
+          "stage643_v9_internal_documented_rank_pruning",
+          "rank_table=? AND model=? AND scope=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:carn:en:latin-pivot:carnalis",
+            "et11:membership:13095"
+          ],
+          "a0d616a857641ecb8630e990649d66dcccb11b13686997bb33588cadb6145713"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "carnalize\tverb",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "carnalness\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "carnalize\tverb",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "carnalness\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "charnel\tadj",
+          2.594985464602574,
+          2.594985464602574
+        ],
+        [
+          "external",
+          "charnel\tnoun",
+          2.594985464602574,
+          2.594985464602574
+        ]
+      ],
+      "live_q_sha256": "52f07a8556e672b39a373cdaa6b3d04facd40bae32ddeb4135f67360a0da1e55",
+      "live_rank_sha256": "17e06074b4ed2f6b5c089383d8895ed3bfc9e678ce99c0dc0c4f85c85e676fb4",
+      "maximum_possible_F": 6.924590543736714,
+      "model": "stage643:model:carn:en:latin-pivot:carnalis",
+      "new_edges": [
+        [
+          "external",
+          "carnalize\tverb",
+          100,
+          6.790086239589388
+        ],
+        [
+          "external",
+          "carnalness\tnoun",
+          100,
+          6.924590543736714
+        ],
+        [
+          "external",
+          "charnel\tadj",
+          2.594985464602574,
+          2.594985464602574
+        ],
+        [
+          "external",
+          "charnel\tnoun",
+          2.594985464602574,
+          2.594985464602574
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "exact_competitors": {
+          "carnalize\tverb": {
+            "BNC_counted_split_upper": 0,
+            "UK_raw_complete_spelling_loci": [
+              [
+                1202357,
+                "carnalized",
+                7,
+                "b404c37231be7cbcbc423feb9b0aa17a76282cfbb3ec405171443af88621ae70"
+              ],
+              [
+                2508261,
+                "carnalised",
+                3,
+                "f9dd9d179e7b8da16dafc9d72d81ba212343968f581612078c4d0ec32ff31263"
+              ],
+              [
+                3895057,
+                "carnalizing",
+                2,
+                "69d31832c02f5960c1540e1b4a52bb65b0ec23c29de69cb57674247dc47e138f"
+              ],
+              [
+                3895058,
+                "carnalizers",
+                2,
+                "4655f61ba7639d69d1d3a9e6af50dc3d71771c6e676dd39080ed9ea328d03ccb"
+              ],
+              [
+                9634454,
+                "Carnalized",
+                1,
+                "b9dc1c77895cc4314e6e787f1a4900d22fd1eda8e50be8600c8b141739394a88"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 2.171278,
+              "UKWaC": 0.008454
+            },
+            "positive_compatible_BNC_tokens": 105,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "carnalise",
+              "carnalised",
+              "carnalises",
+              "carnalising",
+              "carnalize",
+              "carnalized",
+              "carnalizes",
+              "carnalizing"
+            ]
+          },
+          "carnalness\tnoun": {
+            "BNC_counted_split_upper": 9,
+            "UK_raw_complete_spelling_loci": [
+              [
+                1933440,
+                "carnalness",
+                4,
+                "b64288a279997ec74d8df0ab997debbd52543b24fe00f8dbd6b50b2700da24ea"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 2.265228,
+              "UKWaC": 0.002255
+            },
+            "positive_compatible_BNC_tokens": 114,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "carnalness"
+            ]
+          }
+        },
+        "source_points_written": false
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:13082"
+    },
+    {
+      "F": [
+        5.402732347924433,
+        5.402732347924433
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "1d750baea794207f6d63f8203ee97f7ca3874382a09a3ac9dcf25d8c049e5e60"
+          ],
+          "376cd3be95f04252abd2b369774ea0124043f64f2ff6f3d3c6eece4de824aa90"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "79777ed59a424979203ddf7fe271667547e6364c84eabb049d9e3fa952811500"
+          ],
+          "09ed9b96a64739fac2162cf87f0038ee7484acf9a54f9165b79f389c6fa83b76"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:pugn:en:prefix:against:in"
+          ],
+          "58cf3ed8ac02569f30d9c61af19ea76f8fdaefaa942403e2319424eeada08101"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "impugnation\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "impugner\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "impugnation\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "impugner\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "8fe816fe84231887d6138ee528268eb6aa08f51b8a225a735a98b650f51b0c85",
+      "live_rank_sha256": "f6ec320cb5a0f3948df371666afbb6863c8400ca201ab8c3cd11b5d07b220a59",
+      "maximum_possible_F": 4.810315970785559,
+      "model": "stage643:model:pugn:en:prefix:against:in",
+      "new_edges": [
+        [
+          "external",
+          "impugnation\tnoun",
+          100,
+          4.8004533011612915
+        ],
+        [
+          "external",
+          "impugner\tnoun",
+          100,
+          4.810315970785559
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "exact_competitors": {
+          "impugnation\tnoun": {
+            "BNC_counted_split_upper": 0,
+            "UK_raw_complete_spelling_loci": [
+              [
+                7633684,
+                "impugnation",
+                1,
+                "aaf14d71d49a63edf963a18434faba64d5a132daf25af75dfa745ccc1268b5c5"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 1.273539,
+              "UKWaC": 0.000564
+            },
+            "positive_compatible_BNC_tokens": 65,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "impugnation",
+              "impugnations"
+            ]
+          },
+          "impugner\tnoun": {
+            "BNC_counted_split_upper": 0,
+            "UK_raw_complete_spelling_loci": [
+              [
+                1829517,
+                "impugner",
+                4,
+                "301052c797e367e5a78d76913350f328db019f004ae3785eb9e4853078b5f880"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 1.273539,
+              "UKWaC": 0.002255
+            },
+            "positive_compatible_BNC_tokens": 65,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "impugner",
+              "impugners"
+            ]
+          }
+        },
+        "source_points_written": false
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:9560"
+    },
+    {
+      "F": [
+        7.357845249999561,
+        7.357845249999561
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "3d17584fa8c835c9757b747bdb659f251796be17943cd7a7bee6baf5174a6093"
+          ],
+          "5e693b30ef9188992b9c79ccd46bc2f33a3b58f87660ec113be160bf65690a9b"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "634e315cdab6e45abc3b94437f6d3f8953c5ab2f9c1ace693a01fc7a5e776a19"
+          ],
+          "5f0301da1861173b943d0786b363e429a2d2b76b162c0427c9443b255f8893bd"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:viv:en:latin-pivot:vivax"
+          ],
+          "b34eadeb9b65dd9342915fddcff4a117e86df958e11e29af610c5daa199f3f99"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "vivaciously\tadv",
+          66.69022124392235,
+          66.69022124392235
+        ],
+        [
+          "external",
+          "vivaciousness\tnoun",
+          66.69863551964293,
+          66.69863551964293
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "vivace\tadj",
+          1.8461071637843238,
+          1.8461071637843238
+        ],
+        [
+          "external",
+          "vivace\tadv",
+          1.8461071637843238,
+          1.8461071637843238
+        ],
+        [
+          "external",
+          "vivace\tnoun",
+          1.8461071637843238,
+          1.8461071637843238
+        ],
+        [
+          "external",
+          "vivaciously\tadv",
+          66.69022124392235,
+          66.69022124392235
+        ],
+        [
+          "external",
+          "vivaciousness\tnoun",
+          66.69863551964293,
+          66.69863551964293
+        ]
+      ],
+      "live_q_sha256": "4ff940edee9115d962039a3711d7e474c5041989623d1258606ca9ffc331207e",
+      "live_rank_sha256": "467ce2e0440d82d65d3bb87a4285748dee83857e7d8c0c2440a2e0009de94ab2",
+      "maximum_possible_F": 6.397154766420563,
+      "model": "stage643:model:viv:en:latin-pivot:vivax",
+      "new_edges": [
+        [
+          "external",
+          "vivace\tadj",
+          1.8461071637843238,
+          1.8461071637843238
+        ],
+        [
+          "external",
+          "vivace\tadv",
+          1.8461071637843238,
+          1.8461071637843238
+        ],
+        [
+          "external",
+          "vivace\tnoun",
+          1.8461071637843238,
+          1.8461071637843238
+        ],
+        [
+          "external",
+          "vivaciously\tadv",
+          66.69022124392235,
+          0.22271764855900486
+        ],
+        [
+          "external",
+          "vivaciousness\tnoun",
+          66.69863551964293,
+          6.397154766420563
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "exact_competitors": {
+          "vivaciously\tadv": {
+            "BNC_counted_split_upper": 0,
+            "UK_raw_complete_spelling_loci": [
+              [
+                480828,
+                "vivaciously",
+                23,
+                "fbc7e4edd04ddcf10362544392884fcac998695565b9188db60c017cd22b0c62"
+              ],
+              [
+                4668895,
+                "vivaciously-articulate",
+                1,
+                "312cbd856b3af72d9e9dfcf1378633e766b14258550ce386361f14d1d49ec5a2"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 0.020878,
+              "UKWaC": 0.013527
+            },
+            "positive_compatible_BNC_tokens": 2,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00374
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.004342
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "morevivaciously",
+              "mostvivaciously",
+              "vivaciously"
+            ]
+          },
+          "vivaciousness\tnoun": {
+            "BNC_counted_split_upper": 11,
+            "UK_raw_complete_spelling_loci": [
+              [
+                716318,
+                "vivaciousness",
+                13,
+                "b7e0200fe6e1d64e0aee6f22c911fffeb19dd8d5b791b3eec1a711b70a066d26"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 1.952063,
+              "UKWaC": 0.007327
+            },
+            "positive_compatible_BNC_tokens": 100,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00374
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.007237
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "vivaciousness"
+            ]
+          }
+        },
+        "source_points_written": false
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:12605"
+    },
+    {
+      "F": [
+        12.729675805738763,
+        12.729675805738763
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "fbd6fb9d28a4bb6d6fd28cde4d0b20d77239c7862c6a88d5aa288b06a22e9ce7"
+          ],
+          "44f7726a37b99f1c984f88da1b642b325921ebb9339338d6c5668f9be48d723c"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "22ab6517ba0a04cbd71a3ef235a51a050ccf5fb35674d5ab626a9d60869cbb00"
+          ],
+          "d0e13eacef6bf3bf2e941eddc1fe1a40241af7c2be3c130f182a2a90f0dfdcd7"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:carn:en:latin-pivot:carnalis"
+          ],
+          "b4aa02179f3032a261ad2c93710381450412f19b6c1baaaa4458999f8e7d7ed5"
+        ],
+        [
+          "stage643_v9_internal_documented_rank_pruning",
+          "rank_table=? AND model=? AND scope=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:carn:en:latin-pivot:carnalis",
+            "et11:membership:13095"
+          ],
+          "a0d616a857641ecb8630e990649d66dcccb11b13686997bb33588cadb6145713"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "carnalize\tverb",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "carnalness\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "carnalize\tverb",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "carnalness\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "charnel\tadj",
+          2.594985464602574,
+          2.594985464602574
+        ],
+        [
+          "external",
+          "charnel\tnoun",
+          2.594985464602574,
+          2.594985464602574
+        ]
+      ],
+      "live_q_sha256": "52f07a8556e672b39a373cdaa6b3d04facd40bae32ddeb4135f67360a0da1e55",
+      "live_rank_sha256": "ea993d371e41f0a4ae471cd13977a3fbb0623d20de8fc89156d7b89d8c58c69c",
+      "maximum_possible_F": 6.924590543736714,
+      "model": "stage643:model:carn:en:latin-pivot:carnalis",
+      "new_edges": [
+        [
+          "external",
+          "carnalize\tverb",
+          100,
+          6.790086239589388
+        ],
+        [
+          "external",
+          "carnalness\tnoun",
+          100,
+          6.924590543736714
+        ],
+        [
+          "external",
+          "charnel\tadj",
+          2.594985464602574,
+          2.594985464602574
+        ],
+        [
+          "external",
+          "charnel\tnoun",
+          2.594985464602574,
+          2.594985464602574
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "exact_competitors": {
+          "carnalize\tverb": {
+            "BNC_counted_split_upper": 0,
+            "UK_raw_complete_spelling_loci": [
+              [
+                1202357,
+                "carnalized",
+                7,
+                "b404c37231be7cbcbc423feb9b0aa17a76282cfbb3ec405171443af88621ae70"
+              ],
+              [
+                2508261,
+                "carnalised",
+                3,
+                "f9dd9d179e7b8da16dafc9d72d81ba212343968f581612078c4d0ec32ff31263"
+              ],
+              [
+                3895057,
+                "carnalizing",
+                2,
+                "69d31832c02f5960c1540e1b4a52bb65b0ec23c29de69cb57674247dc47e138f"
+              ],
+              [
+                3895058,
+                "carnalizers",
+                2,
+                "4655f61ba7639d69d1d3a9e6af50dc3d71771c6e676dd39080ed9ea328d03ccb"
+              ],
+              [
+                9634454,
+                "Carnalized",
+                1,
+                "b9dc1c77895cc4314e6e787f1a4900d22fd1eda8e50be8600c8b141739394a88"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 2.171278,
+              "UKWaC": 0.008454
+            },
+            "positive_compatible_BNC_tokens": 105,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "carnalise",
+              "carnalised",
+              "carnalises",
+              "carnalising",
+              "carnalize",
+              "carnalized",
+              "carnalizes",
+              "carnalizing"
+            ]
+          },
+          "carnalness\tnoun": {
+            "BNC_counted_split_upper": 9,
+            "UK_raw_complete_spelling_loci": [
+              [
+                1933440,
+                "carnalness",
+                4,
+                "b64288a279997ec74d8df0ab997debbd52543b24fe00f8dbd6b50b2700da24ea"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 2.265228,
+              "UKWaC": 0.002255
+            },
+            "positive_compatible_BNC_tokens": 114,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "carnalness"
+            ]
+          }
+        },
+        "source_points_written": false
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:13082"
+    },
+    {
+      "F": [
+        5.402732347924433,
+        5.402732347924433
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "1d750baea794207f6d63f8203ee97f7ca3874382a09a3ac9dcf25d8c049e5e60"
+          ],
+          "376cd3be95f04252abd2b369774ea0124043f64f2ff6f3d3c6eece4de824aa90"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "79777ed59a424979203ddf7fe271667547e6364c84eabb049d9e3fa952811500"
+          ],
+          "09ed9b96a64739fac2162cf87f0038ee7484acf9a54f9165b79f389c6fa83b76"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:pugn:en:prefix:against:in"
+          ],
+          "6668002f5d5e4339ba7ea07ea767d7d2a6f269d6bdd37c882ed9089f285a3bb5"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "impugnation\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "impugner\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "impugnation\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "impugner\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "8fe816fe84231887d6138ee528268eb6aa08f51b8a225a735a98b650f51b0c85",
+      "live_rank_sha256": "4116a74dfb28d49d33472051a3f90a9f598e627ee9ec2f2e93d322920c1c4516",
+      "maximum_possible_F": 4.810315970785559,
+      "model": "stage643:model:pugn:en:prefix:against:in",
+      "new_edges": [
+        [
+          "external",
+          "impugnation\tnoun",
+          100,
+          4.8004533011612915
+        ],
+        [
+          "external",
+          "impugner\tnoun",
+          100,
+          4.810315970785559
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "exact_competitors": {
+          "impugnation\tnoun": {
+            "BNC_counted_split_upper": 0,
+            "UK_raw_complete_spelling_loci": [
+              [
+                7633684,
+                "impugnation",
+                1,
+                "aaf14d71d49a63edf963a18434faba64d5a132daf25af75dfa745ccc1268b5c5"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 1.273539,
+              "UKWaC": 0.000564
+            },
+            "positive_compatible_BNC_tokens": 65,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "impugnation",
+              "impugnations"
+            ]
+          },
+          "impugner\tnoun": {
+            "BNC_counted_split_upper": 0,
+            "UK_raw_complete_spelling_loci": [
+              [
+                1829517,
+                "impugner",
+                4,
+                "301052c797e367e5a78d76913350f328db019f004ae3785eb9e4853078b5f880"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 1.273539,
+              "UKWaC": 0.002255
+            },
+            "positive_compatible_BNC_tokens": 65,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "impugner",
+              "impugners"
+            ]
+          }
+        },
+        "source_points_written": false
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:9560"
+    },
+    {
+      "F": [
+        7.357845249999561,
+        7.357845249999561
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "3d17584fa8c835c9757b747bdb659f251796be17943cd7a7bee6baf5174a6093"
+          ],
+          "5e693b30ef9188992b9c79ccd46bc2f33a3b58f87660ec113be160bf65690a9b"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "634e315cdab6e45abc3b94437f6d3f8953c5ab2f9c1ace693a01fc7a5e776a19"
+          ],
+          "5f0301da1861173b943d0786b363e429a2d2b76b162c0427c9443b255f8893bd"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:viv:en:latin-pivot:vivax"
+          ],
+          "2a908359ffad34f0db1ec3fbcead4180115461f10322e3f65a40f218bbadc999"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "vivaciously\tadv",
+          66.69022124392235,
+          66.69022124392235
+        ],
+        [
+          "external",
+          "vivaciousness\tnoun",
+          66.69863551964293,
+          66.69863551964293
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "vivace\tadj",
+          1.8461071637843238,
+          1.8461071637843238
+        ],
+        [
+          "external",
+          "vivace\tadv",
+          1.8461071637843238,
+          1.8461071637843238
+        ],
+        [
+          "external",
+          "vivace\tnoun",
+          1.8461071637843238,
+          1.8461071637843238
+        ],
+        [
+          "external",
+          "vivaciously\tadv",
+          66.69022124392235,
+          66.69022124392235
+        ],
+        [
+          "external",
+          "vivaciousness\tnoun",
+          66.69863551964293,
+          66.69863551964293
+        ]
+      ],
+      "live_q_sha256": "4ff940edee9115d962039a3711d7e474c5041989623d1258606ca9ffc331207e",
+      "live_rank_sha256": "617542766669bd910c07a818de3d25f70d59b858b6d0cb8733c24df3c7a28cb6",
+      "maximum_possible_F": 6.397154766420563,
+      "model": "stage643:model:viv:en:latin-pivot:vivax",
+      "new_edges": [
+        [
+          "external",
+          "vivace\tadj",
+          1.8461071637843238,
+          1.8461071637843238
+        ],
+        [
+          "external",
+          "vivace\tadv",
+          1.8461071637843238,
+          1.8461071637843238
+        ],
+        [
+          "external",
+          "vivace\tnoun",
+          1.8461071637843238,
+          1.8461071637843238
+        ],
+        [
+          "external",
+          "vivaciously\tadv",
+          66.69022124392235,
+          0.22271764855900486
+        ],
+        [
+          "external",
+          "vivaciousness\tnoun",
+          66.69863551964293,
+          6.397154766420563
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "exact_competitors": {
+          "vivaciously\tadv": {
+            "BNC_counted_split_upper": 0,
+            "UK_raw_complete_spelling_loci": [
+              [
+                480828,
+                "vivaciously",
+                23,
+                "fbc7e4edd04ddcf10362544392884fcac998695565b9188db60c017cd22b0c62"
+              ],
+              [
+                4668895,
+                "vivaciously-articulate",
+                1,
+                "312cbd856b3af72d9e9dfcf1378633e766b14258550ce386361f14d1d49ec5a2"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 0.020878,
+              "UKWaC": 0.013527
+            },
+            "positive_compatible_BNC_tokens": 2,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00374
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.004342
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "morevivaciously",
+              "mostvivaciously",
+              "vivaciously"
+            ]
+          },
+          "vivaciousness\tnoun": {
+            "BNC_counted_split_upper": 11,
+            "UK_raw_complete_spelling_loci": [
+              [
+                716318,
+                "vivaciousness",
+                13,
+                "b7e0200fe6e1d64e0aee6f22c911fffeb19dd8d5b791b3eec1a711b70a066d26"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 1.952063,
+              "UKWaC": 0.007327
+            },
+            "positive_compatible_BNC_tokens": 100,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00374
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.007237
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "vivaciousness"
+            ]
+          }
+        },
+        "source_points_written": false
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:12605"
+    }
+  ]
+}
