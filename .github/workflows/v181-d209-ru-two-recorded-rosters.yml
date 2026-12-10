@@ -1,0 +1,77 @@
+name: V181 D209 Russian subtitle envelopes and exact recorded rosters
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d209-ru-two-recorded-rosters.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d208-ru-subtitle-envelope/**'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d209-ru-two-recorded-rosters/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch and verify exact D207 source checkpoint and pinned subtitle input
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          for attempt in $(seq 1 36); do
+            curl -fLsS --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/48493350774/artifacts?name=v181-d207-national-verified-checkpoint" -o parent-manifest.json
+            if python -c 'import json; assert len(json.load(open("parent-manifest.json"))["artifacts"]) == 1' 2>/dev/null; then break; fi
+            sleep 10
+          done
+          read -r parent_id parent_sha < <(python - <<'PY'
+          import json,re
+          with open('parent-manifest.json') as f:a,=json.load(f)['artifacts']
+          assert a['name']=='v181-d207-national-verified-checkpoint' and not a['expired']
+          digest=a['digest']
+          assert re.fullmatch(r'sha256:[a-f0-9]{64}',digest)
+          print(a['id'],digest.split(':')[1])
+          PY
+          )
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$parent_id/zip" -o parent.zip
+          printf '%s  parent.zip\n' "$parent_sha" | sha256sum -c
+          unzip -oq parent.zip
+          sha256sum -c SHA256SUMS
+          zstd -dq D207.sqlite.zst
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/ru/ru_full.txt' -o ru2018.raw
+          echo '32dfd94138aea2667ec455dcc8512029e39bd4b8ea70b09410d569b69d511a30  ru2018.raw' | sha256sum -c
+      - name: Replay frequency bounds, then verify recorded winners
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d209-ru-two-recorded-rosters"
+          Q="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d208-ru-subtitle-envelope"
+          APP="$GITHUB_WORKSPACE/associativvordes/frequency lists/ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json"
+          cd "$RUNNER_TEMP"
+          python "$Q/replay.py" D207.sqlite ru2018.raw "$APP" d208-proof.json
+          cmp d208-proof.json "$Q/proof.json"
+          python "$Q/apply.py" D207.sqlite parent.json ru2018.raw "$APP" d208-proof.json D208.sqlite d208.json
+          python "$P/base_compile.py" D208.sqlite proof.json
+          cmp proof.json "$P/proof.json"
+          python "$P/apply.py" D208.sqlite d208.json proof.json D209.sqlite d209.json
+          python - "$Q/receipt.json" d208.json "$P/integration-receipt.json" d209.json <<'PY'
+          import json,sys
+          a,b,c,d=[json.load(open(k)) for k in sys.argv[1:]]
+          for q in (a,b,c,d):q.pop("physical_sha256")
+          assert a==b and c==d
+          PY
+          mkdir artifact
+          zstd -q -3 -T0 D209.sqlite -o artifact/D209.sqlite.zst
+          cp d209.json artifact/parent.json
+          cp d208.json artifact/d208-receipt.json
+          (cd artifact; sha256sum D209.sqlite.zst parent.json d208-receipt.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d209-national-verified-checkpoint
+          path: ${{ runner.temp }}/artifact/

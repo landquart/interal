@@ -1,0 +1,62 @@
+[
+  {
+    "archive_sha256": {
+      "stage643_model_rank": {
+        "stage643_archive_POS_disposition": "cbc81f041027ba2318e72db8c8e83f1e82b71d0cfa979d5443a23a9625c68f82",
+        "stage643_archive_head_disposition": "6c4e56a263cc2df24cc3297af98794766b15a2242b9e095e6b5999ce2a423ffa",
+        "stage643_original_cap_model_disposition": "551278e8dab8e95a3b0438c943187333c92d9b228991d3656ca9fea3ae13d2cd"
+      },
+      "stage643_working_rank": {
+        "stage643_archive_POS_disposition": "291e4840d991ab1e5833a0116319f1f206ffb5122dfd2456400f21ede809c900",
+        "stage643_archive_head_disposition": "ef221302022e0041a2015458e04c81ca9a2bd56158677b6167f28b482f1c6942",
+        "stage643_original_cap_model_disposition": "d8758d3a15e9d861cb202929723d4589588c622388de182bcb567653ca90fb05"
+      }
+    },
+    "children": {
+      "stage643:model:port:ru:documented-postroot:report-er": "et11:lexeme:9324"
+    },
+    "event_base_sha256": null,
+    "history_sha256": {
+      "129": "f9facd4aad382f8d600fbea22a65fbb0b008ad9b1020f00c6957c941fbcd0cd1"
+    },
+    "original_routes": {
+      "et11:membership:9318": "stage643:model:port:ru:prefix:back:re",
+      "et11:membership:9324": "stage643:model:port:ru:documented-postroot:report-er",
+      "s642:membership:9cf8a9dce716c0d4f3cf8ab156a2afb2db0b768139fbc048d3e30a51b0c1f482": "stage643:model:port:ru:documented-postroot:report-er",
+      "s642:membership:bbece33ed7b1cf778b93047a2936b957fee4e94e131fedb2b127dddade10f37d": "stage643:model:port:ru:documented-postroot:report-er"
+    },
+    "predecessor": "stage643:model:port:ru:prefix:back:re",
+    "supersessions": [],
+    "survives": true
+  },
+  {
+    "archive_sha256": {
+      "stage643_model_rank": {
+        "stage643_archive_POS_disposition": "4c1e4e2141e4ab6f9187cf982e58c10acad8fda4572db156337c0daa7cdabfb2",
+        "stage643_archive_head_disposition": "4c1e4e2141e4ab6f9187cf982e58c10acad8fda4572db156337c0daa7cdabfb2",
+        "stage643_original_cap_model_disposition": "f34b98da1004fbb26cd2192fa85f775ec6481b43301123253264f29f966c7899"
+      },
+      "stage643_working_rank": {
+        "stage643_archive_POS_disposition": "29c51b9a864b5e509ec7bbd65eb636ae3bbe078077720c39c931e58fa692092f",
+        "stage643_archive_head_disposition": "29c51b9a864b5e509ec7bbd65eb636ae3bbe078077720c39c931e58fa692092f",
+        "stage643_original_cap_model_disposition": "5fb7bb2092e2fb18ad00627e5e878cad6d64bcd25820485c6b0a927fd79a9d67"
+      }
+    },
+    "children": {
+      "stage643:model:tribu:ru:documented-postroot:attributus": "et11:lexeme:12289"
+    },
+    "event_base_sha256": null,
+    "history_sha256": {
+      "127": "c7c967b08e2dc2a4b63dda115a5fd185123f7f9fca1d626284f5ac3d14d0ccbe"
+    },
+    "original_routes": {
+      "et11:membership:12289": "stage643:model:tribu:ru:documented-postroot:attributus",
+      "et11:membership:12290": "stage643:model:tribu:ru:documented-postroot:attributio",
+      "et11:membership:12295": "stage643:model:tribu:ru:documented-postroot:attributus",
+      "s642:membership:b15b0f4a44a3a299a4739c050e7ef1130dd205b40970d610c431aa94c26b9364": "stage643:model:tribu:ru:documented-postroot:attributus"
+    },
+    "predecessor": "stage643:model:tribu:ru:prefix:direction:ad",
+    "supersessions": [],
+    "survives": false
+  }
+]
