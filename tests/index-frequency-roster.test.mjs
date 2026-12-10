@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { compileIndexFrequencyProfile,validIndexFrequency } from '../associativvordes/js/index-frequency-profile.js';
 import { CATEGORY_ORDER,LANGUAGE_SOURCES } from '../associativvordes/js/config-frequency-sources.js';
 import { normalizeLanguageSource } from '../associativvordes/js/language-source-descriptor.js';
-import { ipmToScore,getFrequencyProfile,clearFrequencyCacheForTests } from '../associativvordes/js/frequency-loader.js';
+import { ipmToScore,getFrequencyProfile,clearFrequencyCacheForTests,isIncompleteFrequencySource } from '../associativvordes/js/frequency-loader.js';
 import { selectHighestFrequencyPerModel } from '../associativvordes/js/candidate-model-family.js';
 import { selectBestFinalModels } from '../associativvordes/js/qwen-client.js';
 import { main as buildIndex } from '../scripts/build-associative-candidate-index.mjs';
@@ -12,6 +12,13 @@ import { buildStaticSearchIndex } from '../scripts/build-associative-static-sear
 import { validateStaticSearchIndex } from '../scripts/validate-associative-static-search-index.mjs';
 import { createCandidateIndexLoader } from '../associativvordes/js/candidate-index-loader.js';
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8, a+' != '+b);
+const lock=JSON.parse(await readFile('associativvordes/frequency-stage-4.7/source-lock.json','utf8'));
+assert.equal(lock.sources.length,23);
+for(const source of lock.sources){
+  const file=source.id.split('/').at(-1);
+  assert.notEqual(source.coverage,'complete');
+  assert.equal(isIncompleteFrequencySource(file,file),true);
+}
 for(const language of Object.keys(LANGUAGE_SOURCES)){
   const ids=CATEGORY_ORDER.flatMap(c=>(LANGUAGE_SOURCES[language][c]??[]).map(s=>normalizeLanguageSource(c,s).sourceId));
   const values=Object.fromEntries(ids.map(id=>[id,10]));
