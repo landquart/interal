@@ -1,0 +1,69 @@
+name: V181 D206 exact frozen English securitas roster
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d206-securitas-frozen-roster.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d206-securitas-owner-contrast/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch and verify exact parent
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16374034715/zip" -o parent.zip
+          echo '3f2c2470860725f0f7ab4c5920116e5b89f3dc9352e77f1050f5b602e9a04f64  parent.zip' | sha256sum -c
+          unzip -oq parent.zip
+          sha256sum -c SHA256SUMS
+          zstd -dq D205.sqlite.zst
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16067239172/zip" -o english.zip
+          echo 'd1164c529db892e3f6640dc2caae47e8f8ad9a266f077dfd36227d1bfa80dc07  english.zip' | sha256sum -c
+          python - <<'PY'
+          from zipfile import ZipFile
+          from shutil import copyfileobj
+          with ZipFile('english.zip') as z:
+              file,=[f for f in z.infolist() if f.file_size==534186395]
+              with z.open(file) as s,open('en.gz','wb') as d:copyfileobj(s,d)
+          PY
+          rm english.zip
+      - name: Replay exact contrasts across the full locked English source
+        shell: bash
+        run: |
+          set -euo pipefail
+          B="$GITHUB_WORKSPACE/associativvordes"
+          P="$B/audit/stage643-v181/ipm-cutoff-20261210/d206-securitas-owner-contrast"
+          W="$B/retrieval-optimization/models-6.4.3/d141-exact-residual-gate-overlay-20261209/residual-worklist.jsonl"
+          cd "$RUNNER_TEMP"
+          python "$P/compile_read_only.py" D205.sqlite en.gz > frozen.json
+          cmp frozen.json "$P/frozen-proof.json"
+          python "$P/verify_current.py" D205.sqlite frozen.json proof.json
+          cmp proof.json "$P/proof.json"
+          python "$P/test_guards.py" D205.sqlite frozen.json proof.json
+          python "$P/apply.py" D205.sqlite parent.json frozen.json proof.json D206.sqlite d206.json
+          python - "$P/integration-receipt.json" d206.json <<'PY'
+          import json,sys
+          x,y=[json.load(open(k)) for k in sys.argv[1:]]
+          for q in (x,y):q.pop("physical_sha256")
+          assert x==y
+          PY
+          mkdir artifact
+          zstd -q -3 -T0 D206.sqlite -o artifact/D206.sqlite.zst
+          cp d206.json artifact/parent.json
+          (cd artifact; sha256sum D206.sqlite.zst parent.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d206-national-verified-checkpoint
+          path: ${{ runner.temp }}/artifact/
