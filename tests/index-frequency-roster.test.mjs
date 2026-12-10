@@ -6,7 +6,7 @@ import { CATEGORY_ORDER,LANGUAGE_SOURCES } from '../associativvordes/js/config-f
 import { normalizeLanguageSource } from '../associativvordes/js/language-source-descriptor.js';
 import { ipmToScore,getFrequencyProfile,clearFrequencyCacheForTests,isIncompleteFrequencySource } from '../associativvordes/js/frequency-loader.js';
 import { selectHighestFrequencyPerModel } from '../associativvordes/js/candidate-model-family.js';
-import { selectBestFinalModels } from '../associativvordes/js/qwen-client.js';
+import { selectFrequencyCertifiedFinalModels } from '../associativvordes/js/index-frequency-selection.js';
 import { main as buildIndex } from '../scripts/build-associative-candidate-index.mjs';
 import { buildStaticSearchIndex } from '../scripts/build-associative-static-search-index.mjs';
 import { validateStaticSearchIndex } from '../scripts/validate-associative-static-search-index.mjs';
@@ -46,7 +46,7 @@ const grouped=selectHighestFrequencyPerModel(sameModel,'root','en');
 assert.equal(grouped.candidates.length,2);
 assert.equal(grouped.dropped.length,0);
 assert.ok(grouped.candidates.every(c=>c.frequency_review_required));
-assert.equal(selectBestFinalModels(grouped.candidates.map(c=>({...c,final_score:80}))).length,0);
+assert.equal(selectFrequencyCertifiedFinalModels(grouped.candidates.map(c=>({...c,final_score:80}))).length,0);
 const run='.tmp/index-frequency-roster-'+process.pid;
 try{
   const input='tests/fixtures/associative-frequency', legacy=join(run,'legacy'), output=join(run,'static');
