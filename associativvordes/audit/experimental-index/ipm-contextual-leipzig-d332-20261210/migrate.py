@@ -155,7 +155,7 @@ def reconcile(base,dst,affected,meta):
 def run(a):
     parent=load(a.parent);manifest=load(a.manifest)
     need(parent['logical_sha256']==PARENT and parent['physical_sha256']==sha(a.base),'D331 parent lock')
-    need(manifest[LEIP]['adapted_sha256']==OLD,'historical manifest source')
+    need(len(manifest)==22 and LEIP not in manifest,'historical manifest plus separately locked Leipzig source')
     a.out.mkdir(parents=True,exist_ok=False)
     native,meta=inventory(a)
     patch={};stats=C.Counter();observations=[]
@@ -230,8 +230,9 @@ def run(a):
         points=c.execute('SELECT count(*) FROM ipm_lexeme_source WHERE lexical_point_ipm IS NOT NULL').fetchone()[0]
         rem=[dict(language=l,source=s,unknown=n) for l,s,n in c.execute('SELECT language,source_id,count(*) FROM ipm_lexeme_source WHERE ipm_upper IS NULL GROUP BY language,source_id ORDER BY language,source_id')]
     revised={s:dict(v) for s,v in manifest.items()}
-    revised[LEIP].update(adapted_sha256=NEW,previous_adapted_sha256=OLD,corrected_source_path='leipzig-contextual-20261210/deu_lemma_rank_word_ipm_contextual_experimental.json',
-                         normalization_denominator=N,experimental=True,annotation_model_not_gold=True,unassigned_annotation_tokens=UNASSIGNED)
+    write(a.out/'leipzig-source-lock-d332.json',dict(source=LEIP,adapted_sha256=NEW,previous_adapted_sha256=OLD,sha256=RAW,
+        corrected_source_path='leipzig-contextual-20261210/deu_lemma_rank_word_ipm_contextual_experimental.json',
+        normalization_denominator=N,experimental=True,annotation_model_not_gold=True,unassigned_annotation_tokens=UNASSIGNED))
     write(a.out/'source-manifest-d332.json',revised);write(a.out/'source-version.json',meta)
     write(a.out/'rank-recheck.json',rechecks);write(a.out/'legacy-model-mirrors.json',legacy)
     out=dict(checkpoint='D332',parent_logical_sha256=PARENT,physical_sha256=sha(dst),logical_sha256=digest,source_pairs=56650,lexemes=14440,
