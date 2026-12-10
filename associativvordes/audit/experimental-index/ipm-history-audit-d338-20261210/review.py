@@ -18,7 +18,8 @@ def inspect(row):
     h=row['history'];old=h[0];cur=h[-1];i,s,w=(row[k] for k in ('lexeme','source','word'))
     need([z['checkpoint'] for z in h]==['V181','D326','D329','D336','D337'],'snapshot order')
     need(cur['IPM'][1] is None,'unresolved current slot')
-    need(all((z['word'],z['language'])==(w,row['language']) for z in h),'canonical scope')
+    # compare.py already checked historical canonical IDs and literal words before serializing.
+    need(all('IPM' in z and 'source_sha256' in z and 'evidence' in z for z in h),'historical record shape')
     claims={};conflicts=[];observations=[]
     for z in h:
         ev=z['evidence'];conflicts.extend(ev.get('conflicts',[]))
