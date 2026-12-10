@@ -1,0 +1,217 @@
+{
+  "annotation_denominator": 6362754,
+  "canonical_comparison": {
+    "canonical_rows_with_positive_annotation": 1571,
+    "prior_unbounded": 597,
+    "prior_unbounded_with_positive_model_annotation": 100
+  },
+  "complete": false,
+  "control_comparison": {
+    "allerding": {
+      "contextual_IPM": "0.471494",
+      "contextual_count": 3,
+      "old_IPM": "957.304826"
+    },
+    "allerdings": {
+      "contextual_IPM": "967.819909",
+      "contextual_count": 6158,
+      "old_IPM": null
+    },
+    "besonder": {
+      "contextual_IPM": "4.243446",
+      "contextual_count": 27,
+      "old_IPM": "646.957791"
+    },
+    "besonders": {
+      "contextual_IPM": "400.927020",
+      "contextual_count": 2551,
+      "old_IPM": null
+    },
+    "find": {
+      "contextual_IPM": "4.557775",
+      "contextual_count": 29,
+      "old_IPM": "693.424373"
+    },
+    "finden": {
+      "contextual_IPM": "1592.077896",
+      "contextual_count": 10130,
+      "old_IPM": null
+    },
+    "findet": {
+      "contextual_IPM": "0.000000",
+      "contextual_count": 0,
+      "old_IPM": "413.847849"
+    },
+    "gross": {
+      "contextual_IPM": "49.664029",
+      "contextual_count": 316,
+      "old_IPM": "62.939684"
+    },
+    "groß": {
+      "contextual_IPM": "1806.921971",
+      "contextual_count": 11497,
+      "old_IPM": "1211.550069"
+    },
+    "heut": {
+      "contextual_IPM": "1.100153",
+      "contextual_count": 7,
+      "old_IPM": "948.446649"
+    },
+    "heute": {
+      "contextual_IPM": "889.709079",
+      "contextual_count": 5661,
+      "old_IPM": null
+    },
+    "sein": {
+      "contextual_IPM": "34241.147780",
+      "contextual_count": 217868,
+      "old_IPM": "30964.459748"
+    },
+    "verletz": {
+      "contextual_IPM": "0.628659",
+      "contextual_count": 4,
+      "old_IPM": null
+    },
+    "verletzung": {
+      "contextual_IPM": "121.331109",
+      "contextual_count": 772,
+      "old_IPM": "119.663103"
+    },
+    "werd": {
+      "contextual_IPM": "0.785823",
+      "contextual_count": 5,
+      "old_IPM": "7913.7717"
+    },
+    "werden": {
+      "contextual_IPM": "22499.848336",
+      "contextual_count": 143161,
+      "old_IPM": "13332.800807"
+    }
+  },
+  "enabled_pipeline": [
+    "tok2vec",
+    "tagger",
+    "morphologizer",
+    "lemmatizer",
+    "attribute_ruler"
+  ],
+  "excluded_by_kind": {
+    "numeric": 111134,
+    "other_nonalphabetic": 122406,
+    "punctuation": 1063940
+  },
+  "flat_lemma_keys": 311994,
+  "global_certified": false,
+  "historical_transform_reproduced": false,
+  "model_annotations_not_gold": true,
+  "model_name": "de_core_news_sm",
+  "predicted_lemma_tokens": 6358523,
+  "production_changed": false,
+  "python": "3.12.16",
+  "rounded_IPM_total": "999335.099097",
+  "sense_IPM_certified": false,
+  "source": "deu_mixed-typical_2011_1M",
+  "source_metadata": {
+    "archive_sha256": "ea90ece2b164b47f5f9916d6d14a748b9ad87ab15111036b8710acc009d09505",
+    "old_approved_sha256": "ff4cc4c96a64f4b66496b028c723527b6d54f749be30c46b8370af3425f7632a",
+    "old_denominator": 6434732,
+    "old_lemma_keys": 356443,
+    "publisher_token_mass": 7883994,
+    "publisher_word_rows": 510064,
+    "sentence_rows": 999926,
+    "sentences_sha256": "a920cdf2ab71f605b7b4c5c95cfa5b7286efe3c88fc3f627d58bfc1606f42519",
+    "whitespace_native_L1": 3380949,
+    "whitespace_native_intersection": 5550021,
+    "whitespace_token_mass": 6596997,
+    "words_sha256": "b3f172d9ce14752852e0eaefa4c472efe73a710725c0a9bac7ad7073cf22cb3c"
+  },
+  "source_replacement_authorized": false,
+  "spacy_version": "3.8.7",
+  "total_token_count": 7660234,
+  "typed_lemma_keys": 352777,
+  "unresolved_eligible_tokens": 4231,
+  "ud_diagnostic_overall": {
+    "joint_lemma_lowercase_upos": {
+      "accuracy": 0.8947065592635213,
+      "correct": 12440,
+      "total": 13904
+    },
+    "lemma_case_sensitive": {
+      "accuracy": 0.961090333716916,
+      "correct": 13363,
+      "total": 13904
+    },
+    "lemma_lowercase": {
+      "accuracy": 0.9708716915995397,
+      "correct": 13499,
+      "total": 13904
+    },
+    "upos": {
+      "accuracy": 0.9180092059838896,
+      "correct": 12764,
+      "total": 13904
+    }
+  },
+  "smoke": [
+    {
+      "expected": "heute",
+      "form": "Heute",
+      "pass_": true,
+      "predicted": "heute",
+      "sentence": "Heute arbeitet sie.",
+      "upos": "ADV"
+    },
+    {
+      "expected": "allerdings",
+      "form": "Allerdings",
+      "pass_": true,
+      "predicted": "allerdings",
+      "sentence": "Allerdings ist das anders.",
+      "upos": "ADV"
+    },
+    {
+      "expected": "finden",
+      "form": "findet",
+      "pass_": true,
+      "predicted": "finden",
+      "sentence": "Er findet das Buch.",
+      "upos": "VERB"
+    },
+    {
+      "expected": "sein",
+      "form": "waren",
+      "pass_": true,
+      "predicted": "sein",
+      "sentence": "Wir waren dort.",
+      "upos": "AUX"
+    },
+    {
+      "expected": "werden",
+      "form": "werden",
+      "pass_": true,
+      "predicted": "werden",
+      "sentence": "Die Kinder werden älter.",
+      "upos": "AUX"
+    },
+    {
+      "expected": "Verletzung",
+      "form": "Verletzungen",
+      "pass_": true,
+      "predicted": "Verletzung",
+      "sentence": "Die Verletzungen heilen.",
+      "upos": "NOUN"
+    },
+    {
+      "expected": "besonders",
+      "form": "besonders",
+      "pass_": true,
+      "predicted": "besonders",
+      "sentence": "Sie ist besonders vorsichtig.",
+      "upos": "ADV"
+    }
+  ],
+  "verified_commit": "b89f6f577bbf66e58ae0bba1ad8c3f9e5dfbbefe",
+  "workflow_run": 48526325401,
+  "artifact": 16397320844,
+  "artifact_sha256": "61e19adcc531cfe47a5c8fcdd508b546897f6e1f56ca88ec9a93daed0a0eb3db"
+}
