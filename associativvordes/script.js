@@ -719,6 +719,7 @@ const TEXT_I18N = {
               for (const candidate of valid) {
                 candidate.frequencyProfile = await getFrequencyProfile(language.code, candidate.word, { signal: context.signal });
                 candidate.frequency_score = candidate.frequencyProfile.frequency_score;
+                candidate.frequency_interval = candidate.frequencyProfile.frequency_interval;
               }
               return reconcileModelRepresentatives(valid, root, language.code).map(item => ({ ...item, selected: false, analysisStatus: 'pending' }));
             }
@@ -774,6 +775,7 @@ const TEXT_I18N = {
                 if (!candidate.frequencyProfile?.methodology_version) {
                   candidate.frequencyProfile = await getFrequencyProfile(language.code, candidate.word, { signal: context?.signal });
                   candidate.frequency_score = candidate.frequencyProfile.frequency_score;
+                candidate.frequency_interval = candidate.frequencyProfile.frequency_interval;
                 }
               }
               return finalizeCandidateOrdering(reconcileModelRepresentatives(candidates, root, language.code), MAX_ASSOCIATIVE_MODELS_PER_LANGUAGE)
@@ -1649,6 +1651,8 @@ ${renderCandidateEvidenceDetails(item, labels, currentLang(), { developerDiagnos
               match: compactStateMatch(item.match),
               rank: finiteOrNull(item.rank),
               frequency_score: finiteOrNull(item.frequency_score),
+              frequency_interval:item.frequency_interval??item.frequencyProfile?.frequency_interval??null,
+              frequency_review_required:item.frequency_review_required===true,
               category_breakdown: item.category_breakdown && typeof item.category_breakdown === 'object' ? JSON.parse(JSON.stringify(item.category_breakdown)) : {},
               sources: sourceState.sources,
               source_count: sourceState.source_count,
