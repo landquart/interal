@@ -1,0 +1,68 @@
+name: V181 D248 six UKWaC comparator bounds
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d248-ukwac-six.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d248-ukwac-six/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable D247 checkpoint
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16387313259/zip" -o parent.zip
+          echo '521877d7daf9de290c9617c22f7aa6f3fb33a0a6e011195c980042fabe10455e  parent.zip' | sha256sum -c
+          unzip -oq parent.zip -d parent
+          (cd parent; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D247.sqlite.zst -o D247.sqlite
+      - name: Recompute and verify six original UKWaC comparator bounds
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d248-ukwac-six"
+          B="$GITHUB_WORKSPACE/associativvordes/frequency lists/en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json"
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 2 --max-time 240 'https://wacky.sslmit.unibo.it/lib/exe/fetch.php?media=frequency_lists:sorted.uk.lemma.unigrams.7z' -o original.7z
+          echo 'd12817a97bda218a49fa20bb19e3129cd29539c0c6dc6c4bfb2ee2408f4ed3c4  original.7z' | sha256sum -c
+          python "$P/evidence/denominator.py" "$B" > denominator.json
+          cmp denominator.json "$P/evidence/denominator.json"
+          python "$P/evidence/scan-union.py" original.7z "$B" > union.json & up=$!
+          python "$P/evidence/scan-literal-aliases.py" original.7z "$B" > alias.json & ap=$!
+          python "$P/evidence/transform.py" original.7z "$B" > original-controls.json & tp=$!
+          wait "$up"; wait "$ap"; wait "$tp"
+          mkdir original-replay
+          python "$P/evidence/compact.py" --union union.json --alias alias.json --controls original-controls.json --heads "$P/evidence/target-heads.json" --aliasheads "$P/evidence/target-heads.json" --out original-replay
+          cmp original-replay/controls.json "$P/evidence/controls.json"
+          cmp original-replay/target-source.json "$P/evidence/target-source.json"
+          python "$P/compile.py" --base D247.sqlite --approved "$B" > proof.json
+          cmp proof.json "$P/proof.json"
+          python "$P/apply.py" --base D247.sqlite --parent parent/parent.json --proof proof.json --lock "$P/proof-lock.json" --out result
+          python - "$P/local-verified.json" result/integration-receipt.json <<'PY'
+          import json,sys
+          p,q=[json.load(open(c)) for c in sys.argv[1:]]
+          for k in ('logical_sha256','changed_tables','scoped_winner_totals','scoped_national_winner_totals','new_scoped_models','membership_changes','source_interval_changes'):
+              assert p[k]==q[k],k
+          PY
+          zstd -q -3 -T0 result/D248.sqlite -o result/D248.sqlite.zst
+          rm result/D248.sqlite
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d248-ukwac-six-verified
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
