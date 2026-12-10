@@ -1,0 +1,37 @@
+name: Verify French WaCky historical numerator mass
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-repair-wacky-fr-native.yml','associativvordes/audit/experimental-index/ipm-source-repair/wacky-fr-native-20261210/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-source-repair
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d250-mass-en-competitors/evidence
+            associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
+            associativvordes/frequency lists/fr
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover original French export and replay exact numerator anchors
+        env:
+          GH_${{ github.token }}: TOKEN
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16214582088/zip" > native.zip
+          unzip -p native.zip original.raw > native.7z
+          python associativvordes/audit/experimental-index/ipm-source-repair/wacky-fr-native-20261210/rebuild.py native.7z 'associativvordes/frequency lists/fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json' associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction/source-manifest.json result
+          (cd result; sha256sum * > /tmp/fr-checksums; mv /tmp/fr-checksums SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wacky-fr-native-rounding
+          path: result
+          retention-days: 90
