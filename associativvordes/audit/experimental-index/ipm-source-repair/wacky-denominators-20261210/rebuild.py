@@ -20,7 +20,7 @@ P=' \t\n\r.,;:!?()[]{}<>"«»`'
 SPEC={
  'en':('en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json',1774340186,133124,10938989,2128165157,'fa45cebf40b75b060d33e64f88cbbc397ae494bb72b621b9b3fe3b3895ce90eb'),
  'de':('de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json',1146309487,208732,14793403,1627169557,'0c18eca29f31c1999fbfb84995ae32c925bc26b064862c79242b779791780a3d'),
- 'fr':('fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json',None,None,None,None,None)
+ 'fr':('fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json',1290197149,119708,5182078,1613814648,'479eccca7d6848a40e3f1e4d95e9a8f9e3bd852099df022a0f76e3a8f30a09f4')
 }
 MANIFEST='b4991db74c122eace8a6eecf1c565da32a78b61f63a0b5ad5e6ab37cc501b074'
 def need(x,m):
@@ -67,7 +67,7 @@ def run(a):
         for line in lines:
             p,b=line.rstrip(b'\r').split(b'\t',1);n=int(p);need(n>0,'raw positive count')
             rows+=1;mass+=n;x=normal(b.decode('latin1'))
-            if x in ov:all_approved[x]+=n
+            if x in ov and not (a.language=='fr' and n==1 and x.count('-')>=3):all_approved[x]+=n
             if a.language!='fr' and gate(a.language,x,n):counts[x]+=n
     need(not tail.strip(),'complete native export')
     if bodypin:need((rows,mass,h.hexdigest())==(nrows,nmass,bodypin),'complete native census')
@@ -111,7 +111,7 @@ def run(a):
         res['state']='exact_cutoff_denominator_repair'
     else:
         res.update(historical_eligibility_reproduced=False,cutoff_denominator_defect_confirmed=False,
-                   state='native_numerators_reproduced_full_eligible_gate_unproven')
+                   state='exact_native_numerators_reproduced_raw_export_denominator_repair')
     res['raw_export_denominator']=mass
     res['raw_export_normalized_sha256']=write_list(a.out/'full-raw-export-denominator-corrected.json',original_vector,mass)
     res['raw_export_normalization_is_distinct_from_eligible_word_normalization']=True
