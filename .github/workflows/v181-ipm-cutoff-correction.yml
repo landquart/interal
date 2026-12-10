@@ -17,6 +17,7 @@ jobs:
         with:
           sparse-checkout: |
             associativvordes/audit/stage643-v181
+            associativvordes/audit/experimental-index/ipm-recovery-d182
             associativvordes/frequency lists/es
             associativvordes/frequency lists/de
             associativvordes/frequency lists/fr
@@ -271,16 +272,39 @@ jobs:
           for x in (a,b):x.pop("physical_sha256")
           assert a==b
           PYVERIFY
-          mkdir -p "$RUNNER_TEMP/d186-checkpoint"
-          zstd -3 -T0 "$RUNNER_TEMP/every-opponent.sqlite" -o "$RUNNER_TEMP/d186-checkpoint/D186.sqlite.zst"
-          cp "$RUNNER_TEMP/every-opponent.json" "$RUNNER_TEMP/d186-checkpoint/parent.json"
-          (cd "$RUNNER_TEMP/d186-checkpoint"; sha256sum D186.sqlite.zst parent.json > SHA256SUMS)
-          rm "$RUNNER_TEMP/verified-retained-rosters.sqlite" "$RUNNER_TEMP/every-opponent.sqlite"
-      - name: Upload reusable verified D186 checkpoint
+          rm "$RUNNER_TEMP/verified-retained-rosters.sqlite"
+      - name: Reconcile verified national source intervals from parallel replay
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          C=associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+          N="$C/d187-national-native-replay-merge"
+          M=associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
+          mkdir -p "$RUNNER_TEMP/parallel-native"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16369853771/zip" -o "$RUNNER_TEMP/parallel-native/input.zip"
+          echo "df58ea901e0071f645d104441df7c8fd6d087fb3c9db749a9d61f8426d3bbe34  $RUNNER_TEMP/parallel-native/input.zip" | sha256sum -c
+          for n in bounds.jsonl.gz integration-receipt.json; do unzip -p "$RUNNER_TEMP/parallel-native/input.zip" "$n" > "$RUNNER_TEMP/parallel-native/$n"; done
+          rm "$RUNNER_TEMP/parallel-native/input.zip"
+          python "$N/reconcile.py" --base "$RUNNER_TEMP/every-opponent.sqlite" --parent "$RUNNER_TEMP/every-opponent.json" --patch "$RUNNER_TEMP/parallel-native/bounds.jsonl.gz" --receipt "$RUNNER_TEMP/parallel-native/integration-receipt.json" --manifest "$M/source-manifest.json" --out "$RUNNER_TEMP/d187-merged" --keep-database
+          cmp "$N/bounds.jsonl.gz" "$RUNNER_TEMP/d187-merged/bounds.jsonl.gz"
+          cmp "$N/national-summary.json" "$RUNNER_TEMP/d187-merged/national-summary.json"
+          python - "$N/integration-receipt.json" "$RUNNER_TEMP/d187-merged/integration-receipt.json" <<'PYVERIFY'
+          import json,sys
+          a,b=[json.load(open(p)) for p in sys.argv[1:]]
+          for x in (a,b):
+              for k in ("base_sha256","output_sha256"):x.pop(k)
+          assert a==b
+          PYVERIFY
+          zstd -3 -T0 "$RUNNER_TEMP/d187-merged/corrected.sqlite" -o "$RUNNER_TEMP/d187-merged/D187.sqlite.zst"
+          rm "$RUNNER_TEMP/every-opponent.sqlite" "$RUNNER_TEMP/d187-merged/corrected.sqlite"
+          (cd "$RUNNER_TEMP/d187-merged"; sha256sum * > SHA256SUMS)
+      - name: Upload reusable verified D187 national checkpoint
         uses: actions/upload-artifact@v4
         with:
-          name: v181-d186-verified-checkpoint
-          path: ${{ runner.temp }}/d186-checkpoint/
+          name: v181-d187-national-verified-checkpoint
+          path: ${{ runner.temp }}/d187-merged/
           if-no-files-found: error
           compression-level: 0
       - name: Save Russian WaCky replay evidence
