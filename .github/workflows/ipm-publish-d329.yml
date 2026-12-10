@@ -1,0 +1,56 @@
+name: Publish unified D329 corrected frequency checkpoint
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-publish-d329.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/associative-index-retrieval-optimization-20261202
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-source-repair-results
+      - name: Recover immutable verified D329 result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16424727967/zip" > d329.zip
+          echo '756179fbbe225521c4d5868dc1a40cf0860f001e5de8695dd641ccf1ef19a2e5  d329.zip' | sha256sum -c
+          unzip -oq d329.zip -d d329
+          (cd d329; sha256sum -c SHA256SUMS)
+          python - <<'PY'
+          import json
+          r=json.load(open('d329/parent.json'))
+          assert r['logical_sha256']=='b8ecd12376400395d2b7e53a029ac12e165cfcf9897be2bab0bc3ad3b16cbc9b'
+          assert r['fr_index_rows_updated']==313 and r['source_points']==12104 and r['unknown_upper']==2089
+          assert r['fr']['conditional_eligible_denominator_interval']==[1290197149,1310227609]
+          assert r['fr']['all_numerators_reproduced'] and not r['fr']['unthresholded_eligible_denominator_exact']
+          assert r['merge']['verified_shared_formation_objects']==77
+          assert not r['production_changed'] and not r['complete']
+          PY
+      - name: Persist verified frequency deltas, complete source intervals and formation merge provenance
+        run: |
+          set -euo pipefail
+          DIR=associativvordes/audit/experimental-index/ipm-source-repair-results/d329-unified-20261210
+          mkdir -p "$DIR"
+          cp "$RUNNER_TEMP/d329/"{parent.json,integration-receipt.json,source-audit.json,bounds.jsonl.gz,source-staging-receipt.json,fr-receipt.json,fr-verified-head-intervals.jsonl.gz,rank-recheck.json,legacy-model-mirrors.json} "$DIR/"
+          cp "$RUNNER_TEMP/d329/SHA256SUMS" "$DIR/full-artifact-SHA256SUMS"
+          (cd "$DIR"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > /tmp/d329-publish-sha; mv /tmp/d329-publish-sha SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$DIR"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Persist unified D329 frequency and formation checkpoint with French denominator intervals'
+          git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202 || {
+            git fetch origin audit/associative-index-retrieval-optimization-20261202
+            git rebase FETCH_HEAD
+            git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
+          }
+          echo "PUBLISHED_SHA $(git rev-parse HEAD)"
