@@ -1,0 +1,80 @@
+name: Recover same-release Lexik form-frequency envelopes and publish D336 residual audit
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-lexik-native-forms-d337.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/associative-index-retrieval-optimization-20261202
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-lexik-native-forms-d337-20261210
+            associativvordes/audit/experimental-index/ipm-recovery-d182-wikiforms
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable source checkpoint and exact same publisher release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          fetch() { gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > "$3.zip"; echo "$2  $3.zip" | sha256sum -c; unzip -oq "$3.zip" -d "$3"; (cd "$3"; sha256sum -c SHA256SUMS); }
+          fetch 16439772203 f572a8c64a35c31030b7dbd4e03baaafec3747c998fa11f9c7b630debab729c8 d336
+          fetch 16448816214 f28390ef09586fe263681d7b380954a83fa370de73e68e957ea1917ad955e74d residual
+          zstd -dq d336/D336.sqlite.zst -o base.sqlite
+          for n in lexik_lemmes.tsv.gz lexik_formes_mots.tsv.gz lexik_formes_non_classes.tsv.gz DOCUMENTATION.md; do
+            curl -fLsS --retry 2 "https://lexique.lectura.world/telechargements/lexik/$n" -o "$n"
+          done
+      - name: Recover native graphy counts and apply only complete proven source envelopes
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          python "$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-lexik-native-forms-d337-20261210/recover.py" --base base.sqlite --parent d336/parent.json --manifest d336/source-manifest-d336.json --lemmas lexik_lemmes.tsv.gz --forms lexik_formes_mots.tsv.gz --unclassified lexik_formes_non_classes.tsv.gz --documentation DOCUMENTATION.md --out result
+          if [ -e result/D337.sqlite ]; then
+            zstd -q -3 -T0 result/D337.sqlite -o result/D337.sqlite.zst
+            rm result/D337.sqlite
+            cp d336/source-manifest-d336.json result/source-manifest-d337.json
+          fi
+          (cd result; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d337-lexik-native-forms-experimental
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
+      - name: Publish verified residual and Lexik results without redistributing corpus text
+        run: |
+          set -euo pipefail
+          ROOT="associativvordes/audit/experimental-index/ipm-source-repair-results"
+          D="$ROOT/d336-residual-source-identity-20261210"
+          F="$ROOT/d337-lexik-native-forms-20261210"
+          mkdir -p "$D" "$F"
+          cp "$RUNNER_TEMP/residual/"* "$D/"
+          for p in "$RUNNER_TEMP/result/"*; do
+            if [[ "$p" == *.sqlite.zst ]]; then continue; fi
+            cp "$p" "$F/"
+          done
+          mv "$F/SHA256SUMS" "$F/full-artifact-SHA256SUMS"
+          (cd "$D"; sha256sum -c SHA256SUMS)
+          (cd "$F"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -- "$D" "$F"
+          if ! git diff --cached --quiet; then
+            git commit -m 'Persist residual identity audit and same-release Lexik frequency evidence'
+            git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202 || {
+              git fetch origin audit/associative-index-retrieval-optimization-20261202
+              git rebase FETCH_HEAD
+              git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
+            }
+          fi
