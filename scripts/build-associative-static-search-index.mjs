@@ -135,10 +135,12 @@ async function convertSpoolBucket(inputPath, outputPath) {
   return { grams: postings.size, bytes: (await stat(outputPath)).size };
 }
 
+import { validIndexFrequency } from '../associativvordes/js/index-frequency-profile.js';
+
 function validateCandidateEntry(entry, language, index) {
   if (!isPlainObject(entry) || typeof entry.word !== 'string' || !entry.word || typeof entry.normalized !== 'string' || !entry.normalized || typeof entry.search_form !== 'string' || !entry.search_form) throw new Error(`Invalid ${language} candidate entry ${index}`);
   if (!(entry.rank === null || (Number.isInteger(entry.rank) && entry.rank > 0))) throw new Error(`Invalid rank for ${language} candidate entry ${index}`);
-  if (typeof entry.frequency_score !== 'number' || !Number.isFinite(entry.frequency_score) || entry.frequency_score < 0 || entry.frequency_score > 100) throw new Error(`Invalid frequency_score for ${language} candidate entry ${index}`);
+  if (!validIndexFrequency(entry.frequency_score,entry.frequency_interval)) throw new Error(`Invalid frequency_score for ${language} candidate entry ${index}`);
   if (!Array.isArray(entry.sources) || !entry.sources.length) throw new Error(`Missing sources for ${language} candidate entry ${index}`);
   if (entry.search_form !== buildSearchForm(entry.word)) throw new Error(`Non-canonical search_form for ${language} candidate entry ${index}`);
 }
@@ -159,7 +161,8 @@ function compactEntry(entry, sourceIndex) {
     entry.search_form === entry.normalized ? null : entry.search_form,
     entry.rank,
     entry.frequency_score,
-    sourcePairs
+    sourcePairs,
+    ...(entry.frequency_interval ? [[entry.frequency_interval.min,entry.frequency_interval.max]] : [])
   ];
 }
 
@@ -259,6 +262,7 @@ export async function buildStaticSearchIndex(options) {
           language_config_hash: sourceLanguage.language_config_hash,
           entries: entryId,
           source_files: sourceLanguage.source_files || [],
+          ...(sourceLanguage.frequency_profile_version ? {frequency_profile_version:sourceLanguage.frequency_profile_version,fully_read_source_files:sourceLanguage.fully_read_source_files} : {}),
           sources,
           block_size: options.blockSize,
           entry_blocks: entryBlocks,
