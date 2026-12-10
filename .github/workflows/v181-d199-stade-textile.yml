@@ -1,0 +1,60 @@
+name: V181 D199–D200 textile evidence and national scope census
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d199-stade-textile.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d199-stade-textile/**'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d200-national-scope-audit/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch and verify exact parent
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16373822621/zip" -o parent.zip
+          echo '2167f1606668ea5ae51e38e8315c13b7fe5cfef827ada631adf75d4b42cac79d  parent.zip' | sha256sum -c
+          unzip -oq parent.zip
+          sha256sum -c SHA256SUMS
+          zstd -dq D198.sqlite.zst
+      - name: Replay only the pinned English textile sense
+        shell: bash
+        run: |
+          set -euo pipefail
+          B="$GITHUB_WORKSPACE/associativvordes"
+          P="$B/audit/stage643-v181/ipm-cutoff-20261210/d199-stade-textile"
+          W="$B/retrieval-optimization/models-6.4.3/d141-exact-residual-gate-overlay-20261209/residual-worklist.jsonl"
+          cd "$RUNNER_TEMP"
+          python "$P/test_guards.py" D198.sqlite "$P/evidence.json" "$W"
+          python "$P/apply.py" D198.sqlite parent.json "$P/evidence.json" "$W" D199.sqlite d199.json
+          python - "$P/integration-receipt.json" d199.json <<'PY'
+          import json,sys
+          a,b=[json.load(open(k)) for k in sys.argv[1:]]
+          for x in (a,b):x.pop("physical_sha256")
+          assert a==b
+          PY
+          Q="$B/audit/stage643-v181/ipm-cutoff-20261210/d200-national-scope-audit"
+          python "$Q/check.py" D199.sqlite "$W" national-audit.json
+          cmp national-audit.json "$Q/audit.json"
+          mkdir artifact
+          zstd -q -3 -T0 D199.sqlite -o artifact/D199.sqlite.zst
+          cp d199.json artifact/parent.json
+          cp national-audit.json artifact/national-audit.json
+          (cd artifact; sha256sum D199.sqlite.zst parent.json national-audit.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d199-national-verified-checkpoint
+          path: ${{ runner.temp }}/artifact/
