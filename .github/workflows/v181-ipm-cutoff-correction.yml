@@ -297,14 +297,32 @@ jobs:
               for k in ("base_sha256","output_sha256"):x.pop(k)
           assert a==b
           PYVERIFY
-          zstd -3 -T0 "$RUNNER_TEMP/d187-merged/corrected.sqlite" -o "$RUNNER_TEMP/d187-merged/D187.sqlite.zst"
-          rm "$RUNNER_TEMP/every-opponent.sqlite" "$RUNNER_TEMP/d187-merged/corrected.sqlite"
-          (cd "$RUNNER_TEMP/d187-merged"; sha256sum * > SHA256SUMS)
-      - name: Upload reusable verified D187 national checkpoint
+          rm "$RUNNER_TEMP/every-opponent.sqlite"
+      - name: Reconcile exact English SEQU archived-role evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d188-sequ-exact-archive
+          python "$P/compile.py" "$RUNNER_TEMP/d187-merged/corrected.sqlite" "$P/exact-dictionary-rows.jsonl" "$RUNNER_TEMP/sequ-proof.json"
+          cmp "$P/proof.json" "$RUNNER_TEMP/sequ-proof.json"
+          python "$P/test_guard.py" "$RUNNER_TEMP/d187-merged/corrected.sqlite" "$P/exact-dictionary-rows.jsonl"
+          python "$P/apply.py" "$RUNNER_TEMP/d187-merged/corrected.sqlite" "$RUNNER_TEMP/d187-merged/integration-receipt.json" "$P/exact-dictionary-rows.jsonl" "$P/proof.json" "$RUNNER_TEMP/sequ-verified.sqlite" "$RUNNER_TEMP/sequ-verified.json"
+          python - "$P/integration-receipt.json" "$RUNNER_TEMP/sequ-verified.json" <<'PYVERIFY'
+          import json,sys
+          a,b=[json.load(open(p)) for p in sys.argv[1:]]
+          for x in (a,b):x.pop("physical_sha256")
+          assert a==b
+          PYVERIFY
+          mkdir -p "$RUNNER_TEMP/d188-checkpoint"
+          zstd -3 -T0 "$RUNNER_TEMP/sequ-verified.sqlite" -o "$RUNNER_TEMP/d188-checkpoint/D188.sqlite.zst"
+          cp "$RUNNER_TEMP/sequ-verified.json" "$RUNNER_TEMP/d188-checkpoint/parent.json"
+          (cd "$RUNNER_TEMP/d188-checkpoint"; sha256sum D188.sqlite.zst parent.json > SHA256SUMS)
+          rm "$RUNNER_TEMP/d187-merged/corrected.sqlite" "$RUNNER_TEMP/sequ-verified.sqlite"
+      - name: Upload reusable verified D188 national checkpoint
         uses: actions/upload-artifact@v4
         with:
-          name: v181-d187-national-verified-checkpoint
-          path: ${{ runner.temp }}/d187-merged/
+          name: v181-d188-national-verified-checkpoint
+          path: ${{ runner.temp }}/d188-checkpoint/
           if-no-files-found: error
           compression-level: 0
       - name: Save Russian WaCky replay evidence

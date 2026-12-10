@@ -1,0 +1,5 @@
+# D188: preserve the entire SEQU predecessor roster
+
+The English prosecutor branch has one exact current outside rival, prosecutorial, at F upper 2.3787618713879293 versus prosecutor at F lower 38.60329918904821. Two historical bare spelling comparisons (overprosecute and reprosecution) must not be collapsed into their typed counterparts or silently discarded. The full frozen English dictionary edition (artifact 16067239172, 1,499,161 original rows) was scanned by exact head and edition; it has one original reading for each of those two spellings. Both trace to the prosecute/prosecution line rather than the agent noun prosecutor. The small Wiktionary-derived original-row excerpt preserves the exact bytes and IDs for reproducibility.
+
+The earlier V117 pursue exclusion refers to an exact form-only scope and remains archived; this pass does not extend it. Every other predecessor comparison remains in one of the recorded pools unchanged, the two distinct bare/typed pairs are kept, and no new membership, model, source frequency, or production row is created. The result is a scoped recorded-roster rank, not globally certified index completeness.
