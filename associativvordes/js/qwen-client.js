@@ -421,7 +421,7 @@ export function compareFinalModelCandidates(left, right) {
 export function selectBestFinalModels(candidates, limit = MAX_ASSOCIATIVE_MODELS_PER_LANGUAGE) {
   const representatives = new Map();
   for (const candidate of Array.isArray(candidates) ? candidates : []) {
-    if (candidate?.automatic_selection_eligible === false) continue;
+    if (candidate?.automatic_selection_eligible === false || candidate?.frequency_review_required) continue;
     if (!hasFiniteScore(candidateFrequencyScore(candidate))) continue;
     const key = String(candidate?.model_key || candidate?.model_family_key || candidate?.model || buildSearchForm(candidate?.word));
     if (!key) continue;
@@ -697,6 +697,7 @@ function verifiedCandidatePatch(suggestion, entry, root, descriptor, { resetAnal
   const match = { type: 'special', distance: 0, similarity: 1, fragment, index: Math.max(0, variantIndex) };
   const frequencyProfile = {
     frequency_score: entry.frequency_score,
+    ...(entry.frequency_interval ? {frequency_interval:entry.frequency_interval} : {}),
     category_breakdown: entry.category_breakdown || {},
     rank: entry.rank ?? null,
     sources: Array.isArray(entry.sources) ? entry.sources : [],
