@@ -54,6 +54,7 @@ jobs:
           assert a==b,(a,b)
           print("Both logical replays verified")
           PY
+          rm "$RUNNER_TEMP/corrected.sqlite"
           python "$C/slr/apply_slr.py" --base "$RUNNER_TEMP/cutoff.sqlite" --parent-receipt "$RUNNER_TEMP/cutoff.json" --patch "$C/slr/bounds.jsonl.gz" --audit "$C/slr/source-audit.json" --manifest "$M/source-manifest.json" --approved "associativvordes/frequency lists/es/es_wordlist.lemmatized_stanza_ipm6.json" --output "$RUNNER_TEMP/slr.sqlite" --receipt "$RUNNER_TEMP/slr.json"
           python - "$C/slr/integration-receipt.json" "$RUNNER_TEMP/slr.json" <<'PY'
           import json,sys
@@ -62,6 +63,7 @@ jobs:
           assert a==b,(a,b)
           print("SLR21 source and logical replay verified")
           PY
+          rm "$RUNNER_TEMP/cutoff.sqlite"
           python "$C/rank-recheck/recheck_ranks.py" --base "$RUNNER_TEMP/slr.sqlite" --parent-receipt "$RUNNER_TEMP/slr.json" --original "$RUNNER_TEMP/V181.sqlite" --proof "$C/rank-recheck/native-itwac.json" --roster "$C/rank-recheck/targets.json" --output "$RUNNER_TEMP/rechecked.sqlite" --receipt "$RUNNER_TEMP/rechecked.json"
           python - "$C/rank-recheck/integration-receipt.json" "$RUNNER_TEMP/rechecked.json" <<'PY'
           import json,sys
@@ -70,6 +72,7 @@ jobs:
           assert a==b,(a,b)
           print("Historical recorded-pool recheck verified")
           PY
+          rm "$RUNNER_TEMP/slr.sqlite"
           B="$C/d174-bnc-dissector"
           (cd "$B"; python -m unittest -v test_native_envelope)
           curl -fLsS --retry 2 'https://raw.githubusercontent.com/ssharoff/robust/0c167487798b804c9128f4bf35558ea8fc1772df/bnc-doc.num.xz' -o "$RUNNER_TEMP/bnc-doc.num.xz"
@@ -83,6 +86,7 @@ jobs:
           assert a==b
           print("Exact SEC lexical bound and prior roster reconciled in both projections")
           PY
+          rm "$RUNNER_TEMP/rechecked.sqlite"
           R="$C/d175-routed-rosters"
           python "$R/apply_routed_rosters.py" "$RUNNER_TEMP/dissector.sqlite" "$RUNNER_TEMP/dissector.json" "$R/proof.json" "$RUNNER_TEMP/routed-rosters.sqlite" "$RUNNER_TEMP/routed-rosters.json"
           python - "$R/integration-receipt.json" "$RUNNER_TEMP/routed-rosters.json" <<'PY'
@@ -92,6 +96,7 @@ jobs:
           assert a==b
           print("Four original-model rosters reconciled; child pools unchanged")
           PY
+          rm "$RUNNER_TEMP/dissector.sqlite"
           Q="$C/d176-audited-rosters"
           python "$Q/build_proof.py" "$RUNNER_TEMP/V181.sqlite" "$RUNNER_TEMP/routed-rosters.sqlite" "$RUNNER_TEMP/routed-rosters.json" "$RUNNER_TEMP/audited-proof.json"
           cmp "$Q/proof.json" "$RUNNER_TEMP/audited-proof.json"
@@ -104,6 +109,7 @@ jobs:
           assert a==b
           print("Exact owner-routed and retained rosters reconciled in both projections")
           PY
+          rm "$RUNNER_TEMP/routed-rosters.sqlite" "$RUNNER_TEMP/V181.sqlite"
 
       - name: Replay protected archived national rosters
         shell: bash
@@ -157,6 +163,23 @@ jobs:
                   x.pop(k)
           assert a==b
           PYVERIFY
+      - name: Replay three additional Russian whole-stem bounds
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d180-hermit-ru-stems
+          M=associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
+          python "$P/apply_batch.py" --base "$RUNNER_TEMP/ru-civil/corrected.sqlite" --parent "$RUNNER_TEMP/ru-civil/integration-receipt.json" --raw "$RUNNER_TEMP/ru-hermit.raw" --approved 'associativvordes/frequency lists/ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json' --manifest "$M/source-manifest.json" --out "$RUNNER_TEMP/ru-stems"
+          cmp "$P/bounds.jsonl.gz" "$RUNNER_TEMP/ru-stems/bounds.jsonl.gz"
+          python - "$P/integration-receipt.json" "$RUNNER_TEMP/ru-stems/integration-receipt.json" <<'PYVERIFY'
+          import json,sys
+          a,b=[json.load(open(p)) for p in sys.argv[1:]]
+          for x in (a,b):
+              for k in ("base_sha256","output_sha256"):
+                  x.pop(k)
+          assert a==b
+          PYVERIFY
+          rm "$RUNNER_TEMP/protected.sqlite" "$RUNNER_TEMP/ruwac-evidence/corrected.sqlite"
       - name: Save Russian WaCky replay evidence
         uses: actions/upload-artifact@v4
         with:
