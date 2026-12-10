@@ -52,7 +52,7 @@ const { getFrequencyProfile,clearFrequencyCacheForTests,ipmToScore } = await imp
 const savedFetch=globalThis.fetch;
 try {
   LANGUAGE_SOURCES.zz={subtitles:['full.json',{file:'cut.json',complete:false,cutoffIpm:2}]};
-  globalThis.fetch=async url=>({ok:true,json:async()=>String(url).includes('full.json')?{word:10}: {}});
+  globalThis.fetch=async url=>({ok:true,json:async()=>String(url).includes('full.json')?{word:10}: {unrelated:1}});
   const profile=await getFrequencyProfile('zz','word');
   assert.equal(profile.frequency_score,null);
   near(profile.frequency_interval.min,ipmToScore(5));near(profile.frequency_interval.max,ipmToScore(6));
