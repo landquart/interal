@@ -24,7 +24,7 @@ def ro(f):
 
 def h(s):return hashlib.sha256(s.encode()).hexdigest()
 
-def compile(c):
+def compile(c,only_terminal=False):
     ev=collections.defaultdict(list); origins=collections.defaultdict(set)
     for old,v,p in c.execute(f"SELECT legacy_model,revision,payload FROM {EVENT} ORDER BY legacy_model,revision"):
         d=json.loads(p); ev[old].append((v,h(p),d))
@@ -46,6 +46,10 @@ def compile(c):
     for tab in ("stage643_v181_reconciled_census","residual","direct_model_review","direct_preferred_model"):
         for p, in c.execute(f"SELECT payload FROM {tab}"):residual_hints.update(PAT.findall(p))
     model={m:(h(p),json.loads(p)) for m,p in c.execute("SELECT id,payload FROM model")}
+    secondary={}
+    if only_terminal:
+        for t in ("stage643_archive_head_disposition","stage643_archive_POS_disposition"):
+            secondary[t]={(k,m):(h(p),json.loads(p)) for k,m,p in c.execute(f"SELECT rank_table,model,payload FROM {t}")}
     counts=collections.Counter()
     proofs=[]
     for child in sorted(origins):
@@ -54,12 +58,15 @@ def compile(c):
         if len(parents)!=1 or child in ev or any(child in a[t] for t in RANKS):
             counts["multiple_or_preexisting_origins"]+=1;continue
         old,=parents
+        if only_terminal and (ev[old][-1][2]["legacy_model_survives"] or old in model
+                              or bind.get(old) or any(old in r[t] or old in q[t] for t in RANKS)):
+            counts["not_a_fully_archived_parent"]+=1;continue
         if child in residual_hints:
             counts["typed_or_possible_residual"]+=1;continue
         if not all(old in a[t] and not a[t][old][1]["recorded_competitors"]
                    and not a[t][old][1]["recorded_competitor_blockers"] for t in RANKS):
             counts["predecessor_archive_not_explicitly_empty"]+=1;continue
-        if child not in model or old not in model or any(child not in r[t] or child not in q[t] for t in RANKS):
+        if child not in model or (not only_terminal and old not in model) or any(child not in r[t] or child not in q[t] for t in RANKS):
             counts["missing_two_projection_rows"]+=1;continue
         mh,mp=model[child]
         if (mp.get("historical_superseded_model")!=old or mp.get("conditional_representative") is not None
@@ -69,16 +76,54 @@ def compile(c):
         route={};ident={}; previous=None
         revisions=[]
         good=True
+        archive_views={}
+        exact_moves={}
         for rev,digest,d in ev[old]:
             src=d["original_admitted_binding_locks"];rt=d["exact_scope_routing"]
-            if (d["authority"]!="user_direct_correction" or not d["legacy_model_survives"]
-                or d["archived_original_competitors_require_scope_routing"] or d["comparator_arrays_copied_to_children"]
+            retained=d["legacy_model_survives"]
+            flag=d["archived_original_competitors_require_scope_routing"]
+            survives_ok=((retained==(old in rt.values()) and flag== (not retained)
+                         and (retained or rev==ev[old][-1][0])) if only_terminal else retained and not flag)
+            if (d["authority"]!="user_direct_correction" or not survives_ok
+                or d["comparator_arrays_copied_to_children"]
                 or d["suspended_scope_locks_kept_on_legacy"] or not d["no_historical_membership_or_frequency_mutation"]
                 or src.keys()!=rt.keys() or (previous is not None and set(src)!=previous)):
                 good=False;break
             historical={z["lexeme"] for z in src.values()}
             if previous is None and not all(historical=={v["lexeme"] for v in a[t][old][1]["documented_candidates"]} for t in RANKS):
                 good=False;break
+            if only_terminal and previous is None:
+                for tab,parts in secondary.items():
+                    archive_views[tab]={}
+                    for t in RANKS:
+                        d0=parts.get((t,old))
+                        if d0 is None:
+                            good=False;break
+                        digest0,z=d0
+                        if (z["recorded_competitors"] or z["unbounded_or_overlapping_recorded_competitors"]
+                            or not set(z["possible_documented_representatives"])<=historical
+                            or not {u["lexeme"] for u in z["unresolved_documented_source_intervals"]}<=historical):
+                            good=False;break
+                        archive_views[tab][t]=digest0
+                    if not good:break
+            if not good:break
+            if only_terminal:
+                moving={sc:new for sc,new in rt.items() if new!=old}
+                if moving.keys()!=d["exact_owner_rows"].keys():
+                    good=False;break
+                for sc,new in moving.items():
+                    raw=c.execute("""SELECT payload FROM stage643_owner_postroot_batch_scope_route_history
+                        WHERE revision=? AND scope=? AND legacy_model=? AND child_model=?""",(rev,sc,old,new)).fetchall()
+                    if len(raw)!=1:
+                        good=False;break
+                    route_row=json.loads(raw[0][0]); owner_row=d["exact_owner_rows"][sc]
+                    if (route_row.get("exact_owner_row",route_row)!=owner_row
+                        or route_row.get("original_membership_payload")!=d["original_membership_payloads"][sc]
+                        or route_row.get("packet_sha256")!=d["packet_sha256"]
+                        or route_row.get("revision")!=rev):
+                        good=False;break
+                    exact_moves[sc]=[rev,h(raw[0][0])]
+            if not good:break
             for t in RANKS:
                 oldr,oldpool=map(json.loads,d["original_rank"][t])
                 if (oldpool["recorded_competitors"] or oldr["open_internal_competitors"]
@@ -120,12 +165,15 @@ def compile(c):
             ranks[t]=dict(archive=a[t][old][0],winner=w,F=F,admitted_count=len(ds),competitor_count=0)
         if len(ranks)!=len(RANKS):
             counts["rank_not_strict_or_not_reconcilable"]+=1;continue
-        proofs.append(dict(model=child,predecessor=old,model_payload_sha256=mh,revisions=revisions,
-                           exact_scopes={k:list(v) for k,v in sorted(expected.items())},ranks=ranks))
+        record=dict(model=child,predecessor=old,model_payload_sha256=mh,revisions=revisions,
+                    exact_scopes={k:list(v) for k,v in sorted(expected.items())},ranks=ranks)
+        if only_terminal:
+            record.update(archived_views=archive_views,exact_moves=exact_moves,predecessor_terminal=True)
+        proofs.append(record)
         counts["validated"]+=1
     return dict(models=proofs,filter_counts=dict(sorted(counts.items())),global_certified=False)
 
 if __name__=="__main__":
-    with ro(Path(sys.argv[1])) as db:y=compile(db)
+    with ro(Path(sys.argv[1])) as db:y=compile(db,only_terminal="--terminal" in sys.argv[3:])
     Path(sys.argv[2]).write_text(json.dumps(y,ensure_ascii=False,indent=2,sort_keys=True)+"\n")
     print(y["filter_counts"])

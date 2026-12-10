@@ -3,7 +3,7 @@ import json,shutil,sqlite3,sys,tempfile
 from pathlib import Path
 from compile import compile,need,ARCH,RANKS,POOL
 
-def candidates(c):return {p["model"]:p for p in compile(c)["models"]}
+def candidates(c):return {p["model"]:p for p in compile(c,only_terminal="--terminal" in sys.argv[2:])["models"]}
 
 def test(path):
     with tempfile.TemporaryDirectory(dir=path.resolve().parent) as tmp:
@@ -25,7 +25,7 @@ def test(path):
                 (f"UPDATE {ARCH} SET payload=? WHERE rank_table=? AND model=?",(json.dumps(r),t,parent),"nonempty archive"),
                 (f"UPDATE {POOL} SET payload=? WHERE rank_table=? AND model=?",(json.dumps(q),t,model),"current competitor equal to floor"),
                 ("INSERT INTO residual VALUES(?,?,?)",(key,json.dumps({"model":model}),0),"held typed scope"),
-                ("UPDATE binding SET model_id=? WHERE membership_id=?",(parent,scope),"missing routed binding"),
+                ("UPDATE binding SET model_id=? WHERE membership_id=?",(parent,scope),"missing routed binding or reappearing parent"),
             ]
             for sql,args,name in trials:
                 db.execute("SAVEPOINT control")

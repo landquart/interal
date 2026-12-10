@@ -198,7 +198,35 @@ jobs:
           for x in (a,b):x.pop("physical_sha256")
           assert a==b
           PYVERIFY
-          rm "$RUNNER_TEMP/verified-child-rosters.sqlite" "$RUNNER_TEMP/ru-stems/corrected.sqlite"
+      - name: Reconcile exact child rosters from fully archived predecessors
+        shell: bash
+        run: |
+          set -euo pipefail
+          C=associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+          P="$C/d182-terminal-predecessors"
+          Q="$C/d181-empty-predecessors"
+          python "$Q/compile.py" "$RUNNER_TEMP/verified-child-rosters.sqlite" "$RUNNER_TEMP/terminal-proof.json" --terminal
+          cmp "$P/proof.json" "$RUNNER_TEMP/terminal-proof.json"
+          python "$Q/test_guards.py" "$RUNNER_TEMP/verified-child-rosters.sqlite" --terminal
+          python "$P/apply.py" "$RUNNER_TEMP/verified-child-rosters.sqlite" "$RUNNER_TEMP/verified-child-rosters.json" "$P/proof.json" "$RUNNER_TEMP/verified-terminal-rosters.sqlite" "$RUNNER_TEMP/verified-terminal-rosters.json"
+          python - "$P/integration-receipt.json" "$RUNNER_TEMP/verified-terminal-rosters.json" <<'PYVERIFY'
+          import json,sys
+          a,b=[json.load(open(p)) for p in sys.argv[1:]]
+          for x in (a,b):x.pop("physical_sha256")
+          assert a==b
+          PYVERIFY
+          mkdir -p "$RUNNER_TEMP/d182-checkpoint"
+          zstd -3 -T0 "$RUNNER_TEMP/verified-terminal-rosters.sqlite" -o "$RUNNER_TEMP/d182-checkpoint/D182.sqlite.zst"
+          cp "$RUNNER_TEMP/verified-terminal-rosters.json" "$RUNNER_TEMP/d182-checkpoint/parent.json"
+          (cd "$RUNNER_TEMP/d182-checkpoint"; sha256sum D182.sqlite.zst parent.json > SHA256SUMS)
+          rm "$RUNNER_TEMP/verified-child-rosters.sqlite" "$RUNNER_TEMP/verified-terminal-rosters.sqlite"
+      - name: Upload reusable verified D182 checkpoint
+        uses: actions/upload-artifact@v4
+        with:
+          name: v181-d182-verified-checkpoint
+          path: ${{ runner.temp }}/d182-checkpoint/
+          if-no-files-found: error
+          compression-level: 0
       - name: Save Russian WaCky replay evidence
         uses: actions/upload-artifact@v4
         with:
@@ -219,6 +247,7 @@ jobs:
           zstd -3 -T0 "$RUNNER_TEMP/ru-stems/corrected.sqlite" -o "$RUNNER_TEMP/d180-checkpoint/D180.sqlite.zst"
           cp "$RUNNER_TEMP/ru-stems/integration-receipt.json" "$RUNNER_TEMP/d180-checkpoint/parent.json"
           (cd "$RUNNER_TEMP/d180-checkpoint"; sha256sum * > SHA256SUMS)
+          rm "$RUNNER_TEMP/ru-stems/corrected.sqlite"
       - name: Upload reusable verified D180 checkpoint
         uses: actions/upload-artifact@v4
         with:
