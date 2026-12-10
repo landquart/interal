@@ -1,0 +1,5 @@
+# D250 — pooled English recorded competitors
+
+A single prescreen found 95 English models requiring simultaneous finite source bounds (275 archive references). The frozen dictionary pass returned 251 typed target heads and their declared forms. The ordinary and Aho–Corasick spelling scans were independently byte-identical across the two original corpora and the pinned approved lists (head extraction SHA 69d5a1d7553eb99f4d028f330ad27e21fc1b435e89798e8b66d5f13696f5e9fc, complete diagnostic union SHA 3c15d177cacb00bdd1e4d5959adc41b1095a571390228f0927e020fd9e03e5d7).
+
+Only the exact fully documented recorded comparisons that survived review are in the applied packet. The publisher UKWaC stem and denominator controls were independently replayed in D248; BNC original profile and approved controls are preserved. Bounds combine positive source tokens, conservative spelling/form envelopes and the existing archived subtitle caps. No protected held scope, model identity, observed IPM, rule or production state was changed. Broader coverage is not certified.

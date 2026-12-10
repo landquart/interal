@@ -1,0 +1,1523 @@
+{
+  "recorded_only": true,
+  "records": [
+    {
+      "F": [
+        3.0538516149852994,
+        3.0538516149852994
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "e50c05c9647b90a459eea40b8cb5efbda4143c1c5af39a7ef4234d7064bed1af"
+          ],
+          "d0ce8a7aae8820578e3e4219ee4a66b54b296488b55e6aa9ef0bbcc03d6e2d86"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:fac:en:latin-pivot:malefacio"
+          ],
+          "2bbcb6509258d798eadded54bd317ad4010b5129492fd4f94827934820c3e49c"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edge": [
+        "external",
+        "malefaction\tnoun",
+        100,
+        66.66666666666667
+      ],
+      "live_edges": [
+        [
+          "external",
+          "malefaction\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "fb0bed82f4383b655ed50cb26428cfe9e45c30e3571119be18f8cc88fb2242a6",
+      "live_rank_sha256": "d3cc9141e0671adfec2b377780409dd7eeeae023a8057dc12cc56af120e4fdb0",
+      "maximum_possible_F": 0.14696232766061113,
+      "model": "stage643:model:fac:en:latin-pivot:malefacio",
+      "new_edges": [
+        [
+          "external",
+          "malefaction\tnoun",
+          100,
+          0.14696232766061113
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "archive_nonpoint_sources": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "extra_split_spellings_charged": [],
+        "finite_token_envelopes": {
+          "BNC": 0.020878,
+          "UKWaC": 0.004509
+        },
+        "original_BNC_compatible_tokens": {
+          "malefaction": 1,
+          "malefactions": 1
+        },
+        "original_UKWaC_compatible_tokens": [
+          [
+            1301960,
+            "malefaction",
+            6,
+            "e155d831292edf56eae5e9cb61bfac9d5ef44a403ce61ea13db8c96fbd58af02"
+          ],
+          [
+            7040315,
+            "malefactions",
+            1,
+            "3d0fa87ca689ec9b0d998cb12ef5c1c73738f1acc08b022850705a98f2403a84"
+          ],
+          [
+            7040316,
+            "malefactions",
+            1,
+            "33564d215bc3176ef9edf6f506a8c8f2dd19360773156e12f805e5fb77c0e128"
+          ]
+        ],
+        "source_points_written": false,
+        "spelling_inventory": [
+          "malefaction",
+          "malefactions"
+        ]
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:1132"
+    },
+    {
+      "F": [
+        11.287756398805785,
+        11.287756398805785
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "1f72b1c373f91e1524581e394dbf17e39dbeb76d82593d60c8838a9cc02d6229"
+          ],
+          "15f3f6affebf01f75bb5f48164d2e8e5934ae6d0c96ac8ba8ead2b42129994c6"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:inter:en:native-compound:dependent"
+          ],
+          "2a3555765b53b2508f38d07b4ee7ce8897a323f3524d3239ff5e250c7e88731b"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edge": [
+        "external",
+        "interdependently\tadv",
+        100,
+        66.67089086167077
+      ],
+      "live_edges": [
+        [
+          "external",
+          "interdependently\tadv",
+          100,
+          66.67089086167077
+        ]
+      ],
+      "live_q_sha256": "93efea8639dc5d7c902a78c243175d84ea499e666ca45d5a0eee45d2feed46a1",
+      "live_rank_sha256": "1e352a85fc9ee2908e18d258d10271e7a320599e05153475d8e24860aa5d49c3",
+      "maximum_possible_F": 2.0084975523038553,
+      "model": "stage643:model:inter:en:native-compound:dependent",
+      "new_edges": [
+        [
+          "external",
+          "interdependently\tadv",
+          100,
+          2.0084975523038553
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "archive_nonpoint_sources": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.001447
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "extra_split_spellings_charged": [
+          "dependently"
+        ],
+        "finite_token_envelopes": {
+          "BNC": 0.323605,
+          "UKWaC": 0.064813
+        },
+        "original_BNC_compatible_tokens": {
+          "dependently": 15,
+          "interdependently": 1
+        },
+        "original_UKWaC_compatible_tokens": [
+          [
+            220887,
+            "dependently",
+            73,
+            "302aa97ceb8a9fe3f2f40f5368e56ee3b56a348597423afcd840001086cbae84"
+          ],
+          [
+            343767,
+            "interdependently",
+            38,
+            "0fd365503d15f073af7ae351099caf9ba36a3de4d683cf21e3f7c168868c16dd"
+          ],
+          [
+            2459536,
+            "Dependently",
+            3,
+            "f1c89476ee87b0810bd2ed2485c0432f27791edfcd82c4d4b99c766139093642"
+          ],
+          [
+            7560573,
+            "inter-dependently",
+            1,
+            "8bd401ce21e0d598ead148530d59e573178d52dd9aff20cbb5e6e63ee94c5481"
+          ]
+        ],
+        "source_points_written": false,
+        "spelling_inventory": [
+          "interdependently",
+          "moreinterdependently",
+          "mostinterdependently"
+        ]
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:334"
+    },
+    {
+      "F": [
+        3.761581859210638,
+        3.761581859210638
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "bc2c67c9cdb0ba0d34b495a23926da538f11d0cb04baa2daad5078b74ca16634"
+          ],
+          "4c52017415d1fced691a2202ddc267c07848cebea05b0e726589104be17c6826"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:numer:en:native-compound:logie"
+          ],
+          "8a4961687e2a1e60a7fbeb74fef66baf5a37ac22823bdc37093296c3371d28cc"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edge": [
+        "external",
+        "numerologist\tnoun",
+        66.92306156152938,
+        66.92306156152938
+      ],
+      "live_edges": [
+        [
+          "external",
+          "numerological\tadj",
+          0.9017326939268897,
+          0.9017326939268897
+        ],
+        [
+          "external",
+          "numerologist\tnoun",
+          66.92306156152938,
+          66.92306156152938
+        ]
+      ],
+      "live_q_sha256": "9c39ba3d44ad7e3c6d45312867122b26130d563c6865fe335f8069795f4009b0",
+      "live_rank_sha256": "79be1b4437c575fdb132e0293bee29dfce01b3a0d5c2b1da649b2c3d9284cfbf",
+      "maximum_possible_F": 0.9017326939268897,
+      "model": "stage643:model:numer:en:native-compound:logie",
+      "new_edges": [
+        [
+          "external",
+          "numerological\tadj",
+          0.9017326939268897,
+          0.9017326939268897
+        ],
+        [
+          "external",
+          "numerologist\tnoun",
+          66.92306156152938,
+          0.44725932047652
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "archive_nonpoint_sources": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.044881
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.044871
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "extra_split_spellings_charged": [],
+        "finite_token_envelopes": {
+          "BNC": 0.010439,
+          "UKWaC": 0.022544
+        },
+        "original_BNC_compatible_tokens": {
+          "numerologists": 1
+        },
+        "original_UKWaC_compatible_tokens": [
+          [
+            555393,
+            "numerologists",
+            19,
+            "f1951317919284d313a3b1eea80c4608354e3ab9dd1328ac7669a2c7bbfab167"
+          ],
+          [
+            657306,
+            "numerologist",
+            15,
+            "d416f2100bfb8b77061d744075df57b51334944f3178ca62842581e575a75813"
+          ],
+          [
+            1763648,
+            "Numerologist",
+            4,
+            "80c4765641ac95559c5bf9e9334c658ba21650beb9a925d733855e1b70ff7f00"
+          ],
+          [
+            6544534,
+            "numerologists.",
+            1,
+            "0c87a05cbb53ed581cd891cadae133d025723f3680c8367c69df53b7818e888a"
+          ],
+          [
+            6544535,
+            "NUMEROLOGIST",
+            1,
+            "9f9d24f3819de7cba223013f662398451af661bb5c50e1f96c299bd6b32affbb"
+          ]
+        ],
+        "source_points_written": false,
+        "spelling_inventory": [
+          "numerologist",
+          "numerologists"
+        ]
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:8311"
+    },
+    {
+      "F": [
+        5.350546832077861,
+        5.350546832077861
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "4f8b4876423fef9c1a4d07dd312edfea6b5e9d069c3a41b015af07095b41cfb9"
+          ],
+          "e8b3c3e56a2ec6d5cd5f337c638aa80019e7862a5d9e974e1027f74e1594bd2b"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:ocul:en:prefix:one:mono"
+          ],
+          "150892dde0fa64356fe807218e4940cb2cf69b37881f848f9fdad70fe0505106"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edge": [
+        "external",
+        "monocled\tadj",
+        66.69022124392235,
+        66.69022124392235
+      ],
+      "live_edges": [
+        [
+          "external",
+          "monocled\tadj",
+          66.69022124392235,
+          66.69022124392235
+        ]
+      ],
+      "live_q_sha256": "d6f4a15c9cba1cde3d156ab53e684a723f45f103d3cf89ceb3eaed20bd80ad4e",
+      "live_rank_sha256": "919e54578b828d4fc631c87d06fe71a2c13e5eafbda7f1e07fa3b1b6d32d4652",
+      "maximum_possible_F": 0.8942745938504122,
+      "model": "stage643:model:ocul:en:prefix:one:mono",
+      "new_edges": [
+        [
+          "external",
+          "monocled\tadj",
+          66.69022124392235,
+          0.8942745938504122
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "archive_nonpoint_sources": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.00374
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.004342
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "extra_split_spellings_charged": [
+          "ocled",
+          "cled"
+        ],
+        "finite_token_envelopes": {
+          "BNC": 0.073072,
+          "UKWaC": 0.081721
+        },
+        "original_BNC_compatible_tokens": {
+          "cled": 1,
+          "monocled": 6
+        },
+        "original_UKWaC_compatible_tokens": [
+          [
+            292470,
+            "Monocled",
+            48,
+            "05af5785330cde280a2e5a38fbda61fd589fdfe6d068f2a080204c721c0b972e"
+          ],
+          [
+            423426,
+            "monocled",
+            28,
+            "28ad8b56a9597322b587d2ef7c580bb7071eb2072e2b15584d144b3e39440c67"
+          ],
+          [
+            427587,
+            "cled",
+            28,
+            "8b02ac69359b2b635bc03281210bcd49a10738dd8b5769fdab5a7a89ae883062"
+          ],
+          [
+            524837,
+            "CLED",
+            21,
+            "c9277c6d8ae5cae652dcaa4f3739691a85d784854bbd704523ebbfc33e1c96c2"
+          ],
+          [
+            564321,
+            "Cled",
+            19,
+            "89c95822ed3319f2fbb151546f2e0c54109d65a8f28a0f00793cc192f5d4d739"
+          ],
+          [
+            9906021,
+            "be-monocled",
+            1,
+            "dd40ea0ab5e7fe126637baf433d302cedbaa5857983b75286d8dcb5226985570"
+          ]
+        ],
+        "source_points_written": false,
+        "spelling_inventory": [
+          "monocled"
+        ]
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:126"
+    },
+    {
+      "F": [
+        20.66937569699045,
+        20.66937569699045
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "2a82ed7b9472535958fd4c3987bc9829868c22a06d000ea5520f99d9a579ef1a"
+          ],
+          "ccae65699bf76d486b2bea18592636c50722e154a2ec0cad81a70a3c3e8f4f9d"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:sol:en:native-suffix:musician-agent:-ist"
+          ],
+          "6c9da9b8c18e555262282ebf050ab31b8e1e54764f0382835202f37f7ad99d44"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edge": [
+        "external",
+        "soloistic\tadj",
+        100,
+        66.66666666666667
+      ],
+      "live_edges": [
+        [
+          "external",
+          "soloistic\tadj",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "c59fc500e76650760c9ad4d32285b2b60c105bc1f8c562aa2f3c8c992880a13b",
+      "live_rank_sha256": "9ae8b615057dda28c2992071551a0db1966f46f69cc6e2e7cd1c615e3814f20a",
+      "maximum_possible_F": 0.43317054191513593,
+      "model": "stage643:model:sol:en:native-suffix:musician-agent:-ist",
+      "new_edges": [
+        [
+          "external",
+          "soloistic\tadj",
+          100,
+          0.43317054191513593
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "archive_nonpoint_sources": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "extra_split_spellings_charged": [
+          "istic"
+        ],
+        "finite_token_envelopes": {
+          "BNC": 0.041756,
+          "UKWaC": 0.033816
+        },
+        "original_BNC_compatible_tokens": {
+          "istic": 1,
+          "soloistic": 3
+        },
+        "original_UKWaC_compatible_tokens": [
+          [
+            318958,
+            "soloistic",
+            42,
+            "2392e7e4af8d49f40d384da1e938b1b171f0d08e6b2a6810206def37f7ac4261"
+          ],
+          [
+            1166359,
+            "istic",
+            7,
+            "d0c0e44ff150a4e4ae3be5b0ad35d01d3c26b90494f18a2a91356a2fb237a425"
+          ],
+          [
+            2113489,
+            "soloistically",
+            3,
+            "6da07191cd547b164e30ed7fc5dcec2b9f179ffab4cce2780611561439a39cdf"
+          ],
+          [
+            2321869,
+            "-istic",
+            3,
+            "8a05149dba4d4e4dd98fd2acd627d36f84d17f35a47504070e61b92e33c5bf6d"
+          ],
+          [
+            5381289,
+            "soloistical",
+            1,
+            "d82d8b78c64cd38cfb7f334b9ef6518add1b1308b9796db3dc182ece17cb7550"
+          ],
+          [
+            5381290,
+            "soloistic",
+            1,
+            "0eacf7042b98feb8ad827c16618cfd18fb56cd113ca500bf8d3347cc7305ee99"
+          ],
+          [
+            5558662,
+            "semi-soloistic",
+            1,
+            "adf980c0555e8c4cfbed63eec8b5e1111d230bb8b0d3de910acb26a37d3464d0"
+          ],
+          [
+            7507546,
+            "-ISTIC.",
+            1,
+            "b0d8f2556b63b5a2c7107566c19eaa23c7ca542ed869065583cfd0414e07ba5c"
+          ],
+          [
+            7507547,
+            "ISTIC",
+            1,
+            "387499c0f5f06a0de7d44aaffe3409fecb0f6dcd7e59fe2f06e9c0554a8f83e2"
+          ]
+        ],
+        "source_points_written": false,
+        "spelling_inventory": [
+          "moresoloistic",
+          "mostsoloistic",
+          "soloistic"
+        ]
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:10773"
+    },
+    {
+      "F": [
+        0.46751299053765094,
+        0.7846319426586041
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "299d63d3007224f4e4d75954a660ddde7cac99dc49d137e1a47d568528d55cc2"
+          ],
+          "34adc9b10ad69fb7dcf0c02d516e439f64feb708735459aa16d6158db5551f0a"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:tempor:en:latin-pivot:temporare"
+          ],
+          "60ce3afb2cdd601095d87bdde54de9057d1d3455734a282478cc395f2d0f620e"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edge": [
+        "external",
+        "temporizer\tnoun",
+        100,
+        66.66666666666667
+      ],
+      "live_edges": [
+        [
+          "external",
+          "temporizer\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "491d9b809be5a3a3e6cfa8b3e520d4369836ac3d3d02042bf8e841d95a7c0648",
+      "live_rank_sha256": "9824898a50681e133ee8609541540d3142ea3c2e85e370c964197fb70c1622e9",
+      "maximum_possible_F": 0.13055418112892217,
+      "model": "stage643:model:tempor:en:latin-pivot:temporare",
+      "new_edges": [
+        [
+          "external",
+          "temporizer\tnoun",
+          100,
+          0.13055418112892217
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "archive_nonpoint_sources": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "extra_split_spellings_charged": [],
+        "finite_token_envelopes": {
+          "BNC": 0.020878,
+          "UKWaC": 0.001691
+        },
+        "original_BNC_compatible_tokens": {
+          "extemporizer": 1,
+          "temporisers": 1
+        },
+        "original_UKWaC_compatible_tokens": [
+          [
+            5075844,
+            "temporizer",
+            1,
+            "6e145268a18a131cd03eca0666703c5c13ae56f9087de2ce04dff01f9f77e385"
+          ],
+          [
+            5075850,
+            "temporiser",
+            1,
+            "3e1e3cab69bd7e96a6a0bd99c1201cff0fad0064b7704d3c65f2d71a31529f4c"
+          ],
+          [
+            8724199,
+            "extemporiser",
+            1,
+            "46c36cd773310efda31383ed8ec58955906a645bf5d092e2bb1a7f93185fd8fb"
+          ]
+        ],
+        "source_points_written": false,
+        "spelling_inventory": [
+          "temporiser",
+          "temporisers",
+          "temporizer",
+          "temporizers"
+        ]
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:11709"
+    },
+    {
+      "F": [
+        3.0538516149852994,
+        3.0538516149852994
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "e50c05c9647b90a459eea40b8cb5efbda4143c1c5af39a7ef4234d7064bed1af"
+          ],
+          "d0ce8a7aae8820578e3e4219ee4a66b54b296488b55e6aa9ef0bbcc03d6e2d86"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:fac:en:latin-pivot:malefacio"
+          ],
+          "85c7bd44dec2c14065c1252588b3354de23e1c0573518c9c9354591b85efc82b"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edge": [
+        "external",
+        "malefaction\tnoun",
+        100,
+        66.66666666666667
+      ],
+      "live_edges": [
+        [
+          "external",
+          "malefaction\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "fb0bed82f4383b655ed50cb26428cfe9e45c30e3571119be18f8cc88fb2242a6",
+      "live_rank_sha256": "939f0061b65c80a831b118d02171873168a0c570cf8c6a72f1dc3a16fd65ea1d",
+      "maximum_possible_F": 0.14696232766061113,
+      "model": "stage643:model:fac:en:latin-pivot:malefacio",
+      "new_edges": [
+        [
+          "external",
+          "malefaction\tnoun",
+          100,
+          0.14696232766061113
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "archive_nonpoint_sources": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "extra_split_spellings_charged": [],
+        "finite_token_envelopes": {
+          "BNC": 0.020878,
+          "UKWaC": 0.004509
+        },
+        "original_BNC_compatible_tokens": {
+          "malefaction": 1,
+          "malefactions": 1
+        },
+        "original_UKWaC_compatible_tokens": [
+          [
+            1301960,
+            "malefaction",
+            6,
+            "e155d831292edf56eae5e9cb61bfac9d5ef44a403ce61ea13db8c96fbd58af02"
+          ],
+          [
+            7040315,
+            "malefactions",
+            1,
+            "3d0fa87ca689ec9b0d998cb12ef5c1c73738f1acc08b022850705a98f2403a84"
+          ],
+          [
+            7040316,
+            "malefactions",
+            1,
+            "33564d215bc3176ef9edf6f506a8c8f2dd19360773156e12f805e5fb77c0e128"
+          ]
+        ],
+        "source_points_written": false,
+        "spelling_inventory": [
+          "malefaction",
+          "malefactions"
+        ]
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:1132"
+    },
+    {
+      "F": [
+        11.287756398805785,
+        11.287756398805785
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "1f72b1c373f91e1524581e394dbf17e39dbeb76d82593d60c8838a9cc02d6229"
+          ],
+          "15f3f6affebf01f75bb5f48164d2e8e5934ae6d0c96ac8ba8ead2b42129994c6"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:inter:en:native-compound:dependent"
+          ],
+          "a821666aafb9f6022e7053f1904c4af03b589a86f480e2d0c2000911fee495a9"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edge": [
+        "external",
+        "interdependently\tadv",
+        100,
+        66.67089086167077
+      ],
+      "live_edges": [
+        [
+          "external",
+          "interdependently\tadv",
+          100,
+          66.67089086167077
+        ]
+      ],
+      "live_q_sha256": "93efea8639dc5d7c902a78c243175d84ea499e666ca45d5a0eee45d2feed46a1",
+      "live_rank_sha256": "ab804b9bb1da3dc85a110752d6ca2acf96ef3f6e009476dd6bd67fd04ee77dfe",
+      "maximum_possible_F": 2.0084975523038553,
+      "model": "stage643:model:inter:en:native-compound:dependent",
+      "new_edges": [
+        [
+          "external",
+          "interdependently\tadv",
+          100,
+          2.0084975523038553
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "archive_nonpoint_sources": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.001447
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "extra_split_spellings_charged": [
+          "dependently"
+        ],
+        "finite_token_envelopes": {
+          "BNC": 0.323605,
+          "UKWaC": 0.064813
+        },
+        "original_BNC_compatible_tokens": {
+          "dependently": 15,
+          "interdependently": 1
+        },
+        "original_UKWaC_compatible_tokens": [
+          [
+            220887,
+            "dependently",
+            73,
+            "302aa97ceb8a9fe3f2f40f5368e56ee3b56a348597423afcd840001086cbae84"
+          ],
+          [
+            343767,
+            "interdependently",
+            38,
+            "0fd365503d15f073af7ae351099caf9ba36a3de4d683cf21e3f7c168868c16dd"
+          ],
+          [
+            2459536,
+            "Dependently",
+            3,
+            "f1c89476ee87b0810bd2ed2485c0432f27791edfcd82c4d4b99c766139093642"
+          ],
+          [
+            7560573,
+            "inter-dependently",
+            1,
+            "8bd401ce21e0d598ead148530d59e573178d52dd9aff20cbb5e6e63ee94c5481"
+          ]
+        ],
+        "source_points_written": false,
+        "spelling_inventory": [
+          "interdependently",
+          "moreinterdependently",
+          "mostinterdependently"
+        ]
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:334"
+    },
+    {
+      "F": [
+        3.761581859210638,
+        3.761581859210638
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "bc2c67c9cdb0ba0d34b495a23926da538f11d0cb04baa2daad5078b74ca16634"
+          ],
+          "4c52017415d1fced691a2202ddc267c07848cebea05b0e726589104be17c6826"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:numer:en:native-compound:logie"
+          ],
+          "35be8fc51a50f296c7ed467c68c756b09c015ad1df3c6dac54139eda6f97f187"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edge": [
+        "external",
+        "numerologist\tnoun",
+        66.92306156152938,
+        66.92306156152938
+      ],
+      "live_edges": [
+        [
+          "external",
+          "numerological\tadj",
+          0.9017326939268897,
+          0.9017326939268897
+        ],
+        [
+          "external",
+          "numerologist\tnoun",
+          66.92306156152938,
+          66.92306156152938
+        ]
+      ],
+      "live_q_sha256": "9c39ba3d44ad7e3c6d45312867122b26130d563c6865fe335f8069795f4009b0",
+      "live_rank_sha256": "7bc6227ac92c67d2f99f635101614883ecbe14c56ab8a630a9d4451849e482ed",
+      "maximum_possible_F": 0.9017326939268897,
+      "model": "stage643:model:numer:en:native-compound:logie",
+      "new_edges": [
+        [
+          "external",
+          "numerological\tadj",
+          0.9017326939268897,
+          0.9017326939268897
+        ],
+        [
+          "external",
+          "numerologist\tnoun",
+          66.92306156152938,
+          0.44725932047652
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "archive_nonpoint_sources": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.044881
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.044871
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "extra_split_spellings_charged": [],
+        "finite_token_envelopes": {
+          "BNC": 0.010439,
+          "UKWaC": 0.022544
+        },
+        "original_BNC_compatible_tokens": {
+          "numerologists": 1
+        },
+        "original_UKWaC_compatible_tokens": [
+          [
+            555393,
+            "numerologists",
+            19,
+            "f1951317919284d313a3b1eea80c4608354e3ab9dd1328ac7669a2c7bbfab167"
+          ],
+          [
+            657306,
+            "numerologist",
+            15,
+            "d416f2100bfb8b77061d744075df57b51334944f3178ca62842581e575a75813"
+          ],
+          [
+            1763648,
+            "Numerologist",
+            4,
+            "80c4765641ac95559c5bf9e9334c658ba21650beb9a925d733855e1b70ff7f00"
+          ],
+          [
+            6544534,
+            "numerologists.",
+            1,
+            "0c87a05cbb53ed581cd891cadae133d025723f3680c8367c69df53b7818e888a"
+          ],
+          [
+            6544535,
+            "NUMEROLOGIST",
+            1,
+            "9f9d24f3819de7cba223013f662398451af661bb5c50e1f96c299bd6b32affbb"
+          ]
+        ],
+        "source_points_written": false,
+        "spelling_inventory": [
+          "numerologist",
+          "numerologists"
+        ]
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:8311"
+    },
+    {
+      "F": [
+        5.350546832077861,
+        5.350546832077861
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "4f8b4876423fef9c1a4d07dd312edfea6b5e9d069c3a41b015af07095b41cfb9"
+          ],
+          "e8b3c3e56a2ec6d5cd5f337c638aa80019e7862a5d9e974e1027f74e1594bd2b"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:ocul:en:prefix:one:mono"
+          ],
+          "b12fc83af5c1eadd513cf5162d36e5ede0cc8b15ea652ecf9acefa253032ee2e"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edge": [
+        "external",
+        "monocled\tadj",
+        66.69022124392235,
+        66.69022124392235
+      ],
+      "live_edges": [
+        [
+          "external",
+          "monocled\tadj",
+          66.69022124392235,
+          66.69022124392235
+        ]
+      ],
+      "live_q_sha256": "d6f4a15c9cba1cde3d156ab53e684a723f45f103d3cf89ceb3eaed20bd80ad4e",
+      "live_rank_sha256": "d9ae027546e107b47672076495d922f9fa2e344206ee12fdf136930eec25aeb1",
+      "maximum_possible_F": 0.8942745938504122,
+      "model": "stage643:model:ocul:en:prefix:one:mono",
+      "new_edges": [
+        [
+          "external",
+          "monocled\tadj",
+          66.69022124392235,
+          0.8942745938504122
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "archive_nonpoint_sources": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.00374
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.004342
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "extra_split_spellings_charged": [
+          "ocled",
+          "cled"
+        ],
+        "finite_token_envelopes": {
+          "BNC": 0.073072,
+          "UKWaC": 0.081721
+        },
+        "original_BNC_compatible_tokens": {
+          "cled": 1,
+          "monocled": 6
+        },
+        "original_UKWaC_compatible_tokens": [
+          [
+            292470,
+            "Monocled",
+            48,
+            "05af5785330cde280a2e5a38fbda61fd589fdfe6d068f2a080204c721c0b972e"
+          ],
+          [
+            423426,
+            "monocled",
+            28,
+            "28ad8b56a9597322b587d2ef7c580bb7071eb2072e2b15584d144b3e39440c67"
+          ],
+          [
+            427587,
+            "cled",
+            28,
+            "8b02ac69359b2b635bc03281210bcd49a10738dd8b5769fdab5a7a89ae883062"
+          ],
+          [
+            524837,
+            "CLED",
+            21,
+            "c9277c6d8ae5cae652dcaa4f3739691a85d784854bbd704523ebbfc33e1c96c2"
+          ],
+          [
+            564321,
+            "Cled",
+            19,
+            "89c95822ed3319f2fbb151546f2e0c54109d65a8f28a0f00793cc192f5d4d739"
+          ],
+          [
+            9906021,
+            "be-monocled",
+            1,
+            "dd40ea0ab5e7fe126637baf433d302cedbaa5857983b75286d8dcb5226985570"
+          ]
+        ],
+        "source_points_written": false,
+        "spelling_inventory": [
+          "monocled"
+        ]
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:126"
+    },
+    {
+      "F": [
+        20.66937569699045,
+        20.66937569699045
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "2a82ed7b9472535958fd4c3987bc9829868c22a06d000ea5520f99d9a579ef1a"
+          ],
+          "ccae65699bf76d486b2bea18592636c50722e154a2ec0cad81a70a3c3e8f4f9d"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:sol:en:native-suffix:musician-agent:-ist"
+          ],
+          "aebd5fb45fa04b16dc85acd89dfb55418a513a4e620ffc963fe51763f044b6f1"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edge": [
+        "external",
+        "soloistic\tadj",
+        100,
+        66.66666666666667
+      ],
+      "live_edges": [
+        [
+          "external",
+          "soloistic\tadj",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "c59fc500e76650760c9ad4d32285b2b60c105bc1f8c562aa2f3c8c992880a13b",
+      "live_rank_sha256": "e5775903c125507a489ad28e8242537ca883e71e81838b6423eabd8acb8f5662",
+      "maximum_possible_F": 0.43317054191513593,
+      "model": "stage643:model:sol:en:native-suffix:musician-agent:-ist",
+      "new_edges": [
+        [
+          "external",
+          "soloistic\tadj",
+          100,
+          0.43317054191513593
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "archive_nonpoint_sources": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "extra_split_spellings_charged": [
+          "istic"
+        ],
+        "finite_token_envelopes": {
+          "BNC": 0.041756,
+          "UKWaC": 0.033816
+        },
+        "original_BNC_compatible_tokens": {
+          "istic": 1,
+          "soloistic": 3
+        },
+        "original_UKWaC_compatible_tokens": [
+          [
+            318958,
+            "soloistic",
+            42,
+            "2392e7e4af8d49f40d384da1e938b1b171f0d08e6b2a6810206def37f7ac4261"
+          ],
+          [
+            1166359,
+            "istic",
+            7,
+            "d0c0e44ff150a4e4ae3be5b0ad35d01d3c26b90494f18a2a91356a2fb237a425"
+          ],
+          [
+            2113489,
+            "soloistically",
+            3,
+            "6da07191cd547b164e30ed7fc5dcec2b9f179ffab4cce2780611561439a39cdf"
+          ],
+          [
+            2321869,
+            "-istic",
+            3,
+            "8a05149dba4d4e4dd98fd2acd627d36f84d17f35a47504070e61b92e33c5bf6d"
+          ],
+          [
+            5381289,
+            "soloistical",
+            1,
+            "d82d8b78c64cd38cfb7f334b9ef6518add1b1308b9796db3dc182ece17cb7550"
+          ],
+          [
+            5381290,
+            "soloistic",
+            1,
+            "0eacf7042b98feb8ad827c16618cfd18fb56cd113ca500bf8d3347cc7305ee99"
+          ],
+          [
+            5558662,
+            "semi-soloistic",
+            1,
+            "adf980c0555e8c4cfbed63eec8b5e1111d230bb8b0d3de910acb26a37d3464d0"
+          ],
+          [
+            7507546,
+            "-ISTIC.",
+            1,
+            "b0d8f2556b63b5a2c7107566c19eaa23c7ca542ed869065583cfd0414e07ba5c"
+          ],
+          [
+            7507547,
+            "ISTIC",
+            1,
+            "387499c0f5f06a0de7d44aaffe3409fecb0f6dcd7e59fe2f06e9c0554a8f83e2"
+          ]
+        ],
+        "source_points_written": false,
+        "spelling_inventory": [
+          "moresoloistic",
+          "mostsoloistic",
+          "soloistic"
+        ]
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:10773"
+    },
+    {
+      "F": [
+        0.46751299053765094,
+        0.7846319426586041
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "299d63d3007224f4e4d75954a660ddde7cac99dc49d137e1a47d568528d55cc2"
+          ],
+          "34adc9b10ad69fb7dcf0c02d516e439f64feb708735459aa16d6158db5551f0a"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:tempor:en:latin-pivot:temporare"
+          ],
+          "284a186659beded557dab8f79f12deb04b582069ca8f2ef598669a4fa13dffab"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edge": [
+        "external",
+        "temporizer\tnoun",
+        100,
+        66.66666666666667
+      ],
+      "live_edges": [
+        [
+          "external",
+          "temporizer\tnoun",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "491d9b809be5a3a3e6cfa8b3e520d4369836ac3d3d02042bf8e841d95a7c0648",
+      "live_rank_sha256": "ad90dc9bf7178e227dad8508c917febaccd36cef59247abcb4c72ca49eebf13b",
+      "maximum_possible_F": 0.13055418112892217,
+      "model": "stage643:model:tempor:en:latin-pivot:temporare",
+      "new_edges": [
+        [
+          "external",
+          "temporizer\tnoun",
+          100,
+          0.13055418112892217
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "archive_nonpoint_sources": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "extra_split_spellings_charged": [],
+        "finite_token_envelopes": {
+          "BNC": 0.020878,
+          "UKWaC": 0.001691
+        },
+        "original_BNC_compatible_tokens": {
+          "extemporizer": 1,
+          "temporisers": 1
+        },
+        "original_UKWaC_compatible_tokens": [
+          [
+            5075844,
+            "temporizer",
+            1,
+            "6e145268a18a131cd03eca0666703c5c13ae56f9087de2ce04dff01f9f77e385"
+          ],
+          [
+            5075850,
+            "temporiser",
+            1,
+            "3e1e3cab69bd7e96a6a0bd99c1201cff0fad0064b7704d3c65f2d71a31529f4c"
+          ],
+          [
+            8724199,
+            "extemporiser",
+            1,
+            "46c36cd773310efda31383ed8ec58955906a645bf5d092e2bb1a7f93185fd8fb"
+          ]
+        ],
+        "source_points_written": false,
+        "spelling_inventory": [
+          "temporiser",
+          "temporisers",
+          "temporizer",
+          "temporizers"
+        ]
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:11709"
+    }
+  ]
+}
