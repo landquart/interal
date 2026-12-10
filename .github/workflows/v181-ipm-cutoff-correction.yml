@@ -90,3 +90,15 @@ jobs:
           assert a==b
           print("Four original-model rosters reconciled; child pools unchanged")
           PY
+          Q="$C/d176-audited-rosters"
+          python "$Q/build_proof.py" "$RUNNER_TEMP/V181.sqlite" "$RUNNER_TEMP/routed-rosters.sqlite" "$RUNNER_TEMP/routed-rosters.json" "$RUNNER_TEMP/audited-proof.json"
+          cmp "$Q/proof.json" "$RUNNER_TEMP/audited-proof.json"
+          python "$Q/validate_rejections.py" "$RUNNER_TEMP/routed-rosters.sqlite" "$Q/proof.json"
+          python "$Q/apply_audited.py" "$RUNNER_TEMP/routed-rosters.sqlite" "$RUNNER_TEMP/routed-rosters.json" "$Q/proof.json" "$RUNNER_TEMP/audited-rosters.sqlite" "$RUNNER_TEMP/audited-rosters.json"
+          python - "$Q/integration-receipt.json" "$RUNNER_TEMP/audited-rosters.json" <<'PY'
+          import json,sys
+          a,b=[json.load(open(p)) for p in sys.argv[1:]]
+          for x in (a,b):x.pop("physical_sha256")
+          assert a==b
+          print("Exact owner-routed and retained rosters reconciled in both projections")
+          PY
