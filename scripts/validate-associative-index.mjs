@@ -95,12 +95,14 @@ function scanFinite(value, label, c) {
   else if (isObject(value)) for (const [k, v] of Object.entries(value)) scanFinite(v, `${label}.${k}`, c);
 }
 
+import { validIndexFrequency } from '../associativvordes/js/index-frequency-profile.js';
+
 function validateEntry(entry, lang, shard, index, seenNormalized, c) {
   const label = `${shard.file}[${index}]`;
   if (!isObject(entry)) { c.error(`${label}: entry must be an object`); return; }
   scanFinite(entry, label, c);
   for (const key of ['word', 'normalized', 'search_form']) if (typeof entry[key] !== 'string' || !entry[key].trim()) c.error(`${label}: ${key} must be a non-empty string`);
-  if (typeof entry.frequency_score !== 'number' || !Number.isFinite(entry.frequency_score) || entry.frequency_score < 0 || entry.frequency_score > 100) c.error(`${label}: frequency_score must be finite and in 0..100`);
+  if (!validIndexFrequency(entry.frequency_score,entry.frequency_interval)) c.error(`${label}: frequency_score must be finite and in 0..100`);
   if (!(typeof entry.rank === 'number' || entry.rank === null) || (typeof entry.rank === 'number' && !Number.isFinite(entry.rank))) c.error(`${label}: rank must be a finite number or null`);
   if (!isObject(entry.category_breakdown)) c.error(`${label}: category_breakdown must be an object`);
   if (!Array.isArray(entry.sources) || entry.sources.length === 0) c.error(`${label}: sources must be a non-empty array`);
