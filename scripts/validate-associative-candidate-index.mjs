@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { validIndexFrequency } from '../associativvordes/js/index-frequency-profile.js';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 
@@ -57,7 +58,7 @@ async function main(argv = process.argv.slice(2)) {
       const expectedShard = /^[a-z]/.test(entry.search_form[0]?.toLowerCase() ?? '') ? `${entry.search_form[0].toLowerCase()}.json` : '_other.json';
       if (basename(shard.file) !== expectedShard) fail(`Shard ${shard.file} does not match search_form ${entry.search_form}`);
       if (!Array.isArray(entry.sources) || entry.sources.length === 0) fail(`Entry without sources: ${entry.normalized}`);
-      if (!Number.isFinite(entry.frequency_score) || entry.frequency_score < 0 || entry.frequency_score > 100) fail(`frequency_score out of range: ${entry.normalized}`);
+      if (!validIndexFrequency(entry.frequency_score,entry.frequency_interval)) fail(`frequency_score out of range: ${entry.normalized}`);
       for (const source of entry.sources) {
         if (!source.id) fail(`Source without id: ${entry.normalized}`);
         if (!Number.isFinite(source.ipm) || source.ipm < 0) fail(`Invalid IPM: ${entry.normalized}`);
