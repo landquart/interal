@@ -1,0 +1,72 @@
+name: Publish verified D331 and separate experimental D332
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-publish-d331-d332.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/associative-index-retrieval-optimization-20261202
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-source-repair-results
+      - name: Recover immutable independently validated checkpoints
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          fetch() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > "$3.zip"
+            echo "$2  $3.zip" | sha256sum -c
+            unzip -oq "$3.zip" -d "$3"
+            (cd "$3"; sha256sum -c SHA256SUMS)
+          }
+          fetch 16426948041 ab288232f3b716ca2376913ac6ce6bbe56f3da62668d7b03ca38d9360ae497e7 d331
+          fetch 16428116401 d54701b1867cddadf091cc96f5291cb201a61a3a67a05aad318ce8a272800f9e d332
+          python - <<'PY'
+          import json
+          a=json.load(open('d331/parent.json'))
+          b=json.load(open('d332/parent.json'))
+          assert a['logical_sha256']=='8cfd5de6d9a13ef42af92134f290ae15ef99a6bd81b6c6cb396f5488aa8dcea5'
+          assert a['source_interval_updates']==923 and a['unknown_after']==2089
+          assert a['statistics']['zero_annotation']==65 and a['source_points']==12104
+          assert a['scoped_winner_totals']=={'stage643_model_rank':1960,'stage643_working_rank':1960}
+          assert b['logical_sha256']=='330ec13fc7d0f5b09bc7bf12e5ab9dbf87566ed288cdc10dd55513fb4b1b2907'
+          assert b['parent_logical_sha256']==a['logical_sha256']
+          assert b['experimental_contextual_source_slots']==2187 and b['experimental_unknown_upper']==1492
+          assert b['previous_verified_source_unknown_upper']==2089
+          assert b['source_version']['model_annotations_not_gold'] and b['source_version']['source_replacement_experimental_only']
+          assert not a['complete'] and not b['actual_lexical_IPM_recovery_complete']
+          assert not a['production_changed'] and not b['production_changed']
+          PY
+      - name: Publish exact native bounds and conditional contextual branch with separate status
+        run: |
+          set -euo pipefail
+          ROOT=associativvordes/audit/experimental-index/ipm-source-repair-results
+          A="$ROOT/d331-complete-native-20261210"
+          B="$ROOT/d332-contextual-experimental-20261210"
+          mkdir -p "$A" "$B"
+          cp "$RUNNER_TEMP/d331/"{parent.json,integration-receipt.json,source-audit.json,bounds.jsonl.gz,held.json,source-staging-receipt.json} "$A/"
+          cp "$RUNNER_TEMP/d332/"{parent.json,integration-receipt.json,source-audit.json,bounds.jsonl.gz,source-staging-receipt.json,source-observations.jsonl.gz,source-manifest-d332.json,leipzig-source-lock-d332.json,source-version.json,rank-recheck.json,legacy-model-mirrors.json} "$B/"
+          cp "$RUNNER_TEMP/d331/SHA256SUMS" "$A/full-artifact-SHA256SUMS"
+          cp "$RUNNER_TEMP/d332/SHA256SUMS" "$B/full-artifact-SHA256SUMS"
+          for DIR in "$A" "$B"; do
+            (cd "$DIR"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > /tmp/ipm-publish-sha; mv /tmp/ipm-publish-sha SHA256SUMS)
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$A" "$B"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Persist D331 exact native bounds and D332 separate contextual annotation experiment'
+          git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202 || {
+            git fetch origin audit/associative-index-retrieval-optimization-20261202
+            git rebase FETCH_HEAD
+            git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
+          }
+          echo "PUBLISHED_SHA $(git rev-parse HEAD)"
