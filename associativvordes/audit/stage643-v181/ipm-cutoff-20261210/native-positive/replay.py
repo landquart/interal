@@ -15,7 +15,7 @@ from build_correction import collect_heads,TAGS,pub_amount,ce,HIST_N,DLEX
 D=decimal.Decimal
 LEDGER="stage643_ipm_native_positive_remaining"
 REV="native-positive-recorded-head-envelope-v1"
-PARENT="e7f7430f5e8b96960d22bc865ab263b585eb172a683fcc242e1ee759c7326d99"
+PARENT="b0d49df95c89cd00a8f44e668d43458f000f13f1e976226245797c7251bf2e30"
 SOURCES=set(TAGS)|{DLEX}
 def ro(p):
     return sqlite3.connect(p.resolve().as_uri()+"?mode=ro&immutable=1",uri=True)
@@ -69,11 +69,11 @@ def run(a):
     from prepare_inputs import read_heads
     manifest=json.loads(a.manifest.read_text())
     parent=json.loads(a.parent.read_text())
-    need(parent["logical_delta_sha256"]==PARENT and parent["output_sha256"]==sha(a.base),"ruWaC parent lock")
+    need(parent["logical_delta_sha256"]==PARENT and parent["output_sha256"]==sha(a.base),"D179 parent lock")
     a.out.mkdir(parents=True,exist_ok=True)
     repdir=a.out/"native";repdir.mkdir()
     with ro(a.base) as db:
-        need(logical_hash(db,{"ipm_lexeme","ipm_lexeme_source","binding","stage643_frequency_replay","stage643_membership_ipm","direct_preferred_model","stage643_current_recorded_pool",*RANKS,"stage643_ipm_ruwac_native_envelope"})==PARENT,"parent logical lock")
+        need(logical_hash(db,{"ipm_lexeme","ipm_lexeme_source","binding","stage643_frequency_replay","stage643_membership_ipm","direct_preferred_model","stage643_current_recorded_pool",*RANKS,"stage643_ipm_hermit_ru_civil_d179"})==PARENT,"parent logical lock")
         wanted=collections.defaultdict(set)
         for l,w in db.execute("SELECT language,word FROM ipm_lexeme"):
             wanted[l].add(w)
@@ -84,7 +84,7 @@ def run(a):
         FROM ipm_lexeme_source a LEFT JOIN stage643_ipm_rescan b USING(lexeme_id,source_id)
         WHERE a.ipm_upper IS NULL ORDER BY a.lexeme_id,a.source_id"""
         residual=list(db.execute(query))
-    need(len(residual)==3126,"parent unknown census")
+    need(len(residual)==3125,"parent unknown census")
     reports={}
     stats=collections.defaultdict(collections.Counter)
     for s in sorted(SOURCES):

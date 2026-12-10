@@ -122,10 +122,11 @@ def run(a):
         for t in RANKS:
             z=json.loads(c.execute(f"SELECT payload FROM {t} WHERE model=?",(MODEL,)).fetchone()[0])
             need(z["strict_representative_within_documented_and_recorded_residual_pool"]==WIN,"unexpected winner")
-    out.unlink()
+    if not a.keep_database:out.unlink()
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("base","parent","raw","approved","manifest","out"):
         p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--keep-database",action="store_true")
     run(p.parse_args())

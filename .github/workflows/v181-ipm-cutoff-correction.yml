@@ -130,7 +130,7 @@ jobs:
           M=associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
           curl --fail --location --silent --show-error --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16214387374/zip" -o "$RUNNER_TEMP/ruwac.zip"
           unzip -p "$RUNNER_TEMP/ruwac.zip" original.raw > "$RUNNER_TEMP/ruwac.raw"
-          python "$C/ruwac-native/replay.py" --parent-kind d177 --keep-database --base "$RUNNER_TEMP/protected.sqlite" --parent "$RUNNER_TEMP/protected.json" --raw "$RUNNER_TEMP/ruwac.raw" --approved "associativvordes/frequency lists/ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json" --manifest "$M/source-manifest.json" --out "$RUNNER_TEMP/ruwac-evidence" --keep-database
+          python "$C/ruwac-native/replay.py" --parent-kind d177 --keep-database --base "$RUNNER_TEMP/protected.sqlite" --parent "$RUNNER_TEMP/protected.json" --raw "$RUNNER_TEMP/ruwac.raw" --approved "associativvordes/frequency lists/ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json" --manifest "$M/source-manifest.json" --out "$RUNNER_TEMP/ruwac-evidence"
           cmp "$C/ruwac-native/approved-d177-bounds.jsonl.gz" "$RUNNER_TEMP/ruwac-evidence/bounds.jsonl.gz"
           python - "$C/ruwac-native/approved-d177-receipt.json" "$RUNNER_TEMP/ruwac-evidence/integration-receipt.json" <<'PYVERIFY'
           import json,sys
@@ -147,7 +147,7 @@ jobs:
           P=associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d179-hermit-ru-civil
           M=associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction
           curl -fLsS --retry 3 'https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/ru/ru_full.txt' -o "$RUNNER_TEMP/ru-hermit.raw"
-          python "$P/replay.py" --base "$RUNNER_TEMP/ruwac-evidence/corrected.sqlite" --parent "$RUNNER_TEMP/ruwac-evidence/integration-receipt.json" --raw "$RUNNER_TEMP/ru-hermit.raw" --approved 'associativvordes/frequency lists/ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json' --manifest "$M/source-manifest.json" --out "$RUNNER_TEMP/ru-civil"
+          python "$P/replay.py" --base "$RUNNER_TEMP/ruwac-evidence/corrected.sqlite" --parent "$RUNNER_TEMP/ruwac-evidence/integration-receipt.json" --raw "$RUNNER_TEMP/ru-hermit.raw" --approved 'associativvordes/frequency lists/ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json' --manifest "$M/source-manifest.json" --out "$RUNNER_TEMP/ru-civil" --keep-database
           cmp "$P/bounds.jsonl.gz" "$RUNNER_TEMP/ru-civil/bounds.jsonl.gz"
           python - "$P/integration-receipt.json" "$RUNNER_TEMP/ru-civil/integration-receipt.json" <<'PYVERIFY'
           import json,sys
@@ -184,7 +184,7 @@ jobs:
             curl --fail --location --silent --show-error --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$A/github-actions-artifact-$id.zip" &
           done
           wait
-          python "$C/native-positive/replay.py" --base "$RUNNER_TEMP/ruwac-evidence/corrected.sqlite" --parent "$RUNNER_TEMP/ruwac-evidence/integration-receipt.json" --manifest "$M/ipm-reconstruction/source-manifest.json" --models "$M" --artifacts "$A" --out "$RUNNER_TEMP/native-positive"
+          python "$C/native-positive/replay.py" --base "$RUNNER_TEMP/ru-civil/corrected.sqlite" --parent "$RUNNER_TEMP/ru-civil/integration-receipt.json" --manifest "$M/ipm-reconstruction/source-manifest.json" --models "$M" --artifacts "$A" --out "$RUNNER_TEMP/native-positive"
       - name: Save remaining positive native lemma evidence and residual census
         uses: actions/upload-artifact@v4
         with:
