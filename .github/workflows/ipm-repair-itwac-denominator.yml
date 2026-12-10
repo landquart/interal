@@ -1,0 +1,56 @@
+name: Repair full itWaC denominator
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/ipm-repair-itwac-denominator.yml'
+      - 'associativvordes/audit/experimental-index/ipm-source-repair/itwac-denominator-20261210/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-source-repair/itwac-denominator-20261210
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d250-mass-en-competitors/evidence
+            associativvordes/frequency lists/it
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover immutable native source and D256 evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          fetch() { curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" -o "$2"; }
+          fetch 16214612033 native.zip & A=$!
+          fetch 16391714056 parent.zip & B=$!
+          wait "$A"; wait "$B"
+          unzip -p native.zip original.raw > original.7z
+          echo '3a4e5e52a61898b340edf7d7e16ed46db60ec2ad2ecd288a274b2a43f67ec4bd  original.7z' | sha256sum -c
+          echo 'b11178635d1f7020e30e90aed7594513e544991104dea3e074761de54aa57473  parent.zip' | sha256sum -c
+          unzip -oq parent.zip -d parent
+          (cd parent; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D256.sqlite.zst -o D256.sqlite
+      - name: Correct all approved rows and independently scan native counts
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-source-repair/itwac-denominator-20261210"
+          python -m py_compile "$P/rebuild.py"
+          cd "$RUNNER_TEMP"
+          python "$P/rebuild.py" --raw original.7z --approved "$GITHUB_WORKSPACE/associativvordes/frequency lists/it/sorted.it.lemma.unigrams.cleaned_recommended_min100_ipm6.json" --base D256.sqlite --parent parent/parent.json --out result
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: itwac-full-denominator-corrected-experimental
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
