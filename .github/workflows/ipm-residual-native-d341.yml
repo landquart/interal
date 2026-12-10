@@ -1,0 +1,129 @@
+name: D341 residual source native recovery
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-residual-native-d341.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-residual-native-d341-20261210
+            associativvordes/audit/experimental-index/ipm-residual-native-d340-20261210
+            associativvordes/audit/experimental-index/ipm-recovery-d182-wikiforms
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+            associativvordes/audit/experimental-index/ipm-source-repair-results/d336-residual-source-identity-20261210
+            associativvordes/audit/experimental-index/ipm-source-repair-results/d337-history-audit-20261210
+            associativvordes/audit/experimental-index/ipm-source-repair-results/d337-lexik-native-forms-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable original publisher data and D340
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir -p d340 originals
+          gh api repos/landquart/interal/actions/artifacts/16453453110/zip > d340.zip
+          unzip -oq d340.zip -d d340
+          (cd d340; sha256sum -c SHA256SUMS)
+          zstd -dq d340/D340.sqlite.zst -o base.sqlite
+          for id in 16211484345 16211773835 16211554042 16211084174 16212591108; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "originals/github-actions-artifact-$id.zip"
+          done
+          for n in lexik_formes_mots.tsv.gz lexik_formes_non_classes.tsv.gz lexik_formes_multimots.tsv.gz DOCUMENTATION.md checksums.sha256; do
+            curl -fLsS --retry 2 --max-time 120 "https://lexique.lectura.world/telechargements/lexik/$n" -o "$n"
+          done
+          grep -E ' (\*| )?(\./)?(lexik_formes_mots.tsv.gz|lexik_formes_non_classes.tsv.gz|lexik_formes_multimots.tsv.gz|DOCUMENTATION.md)
+      - name: Review every residual row, apply verified corrections, validate
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          P="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-source-repair-results"
+          python -m py_compile "$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-residual-native-d341-20261210/recover.py"
+          args=(--base base.sqlite --parent d340/parent.json --manifest d340/source-manifest-d340.json --artifacts originals --bnc bnc-doc.num.xz --forms lexik_formes_mots.tsv.gz --unclassified lexik_formes_non_classes.tsv.gz --multimots lexik_formes_multimots.tsv.gz --documentation DOCUMENTATION.md)
+          python "$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-residual-native-d341-20261210/recover.py" "${args[@]}" --out d341-dry --dry-run
+          python "$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-residual-native-d341-20261210/recover.py" "${args[@]}" --out d341
+          for n in bounds.jsonl.gz source-audit.json compound-review.jsonl.gz; do cmp "d341-dry/$n" "d341/$n"; done
+          cp d340/source-manifest-d340.json d341/source-manifest-d341.json
+          cd d341
+          zstd -q -T0 D341.sqlite -o D341.sqlite.zst
+          rm D341.sqlite
+          sha256sum ./* > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d341-residual-native-experimental
+          path: ${{ runner.temp }}/d341/
+          if-no-files-found: error
+      - name: Publish verified evidence and receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="associativvordes/audit/experimental-index/ipm-source-repair-results/d341-residual-native-20261210"
+          mkdir -p "$target"
+          cp "$RUNNER_TEMP/d341/"{bounds.jsonl.gz,compound-review.jsonl.gz,source-audit.json,source-staging-receipt.json,parent.json,source-manifest-d341.json,SHA256SUMS} "$target/"
+          mv "$target/SHA256SUMS" "$target/full-artifact-SHA256SUMS"
+          (cd "$target"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse "$target"
+          git commit -m "Publish validated D341 residual native frequency corrections and full residual evidence"
+          git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202 || {
+            git fetch origin audit/associative-index-retrieval-optimization-20261202
+            git rebase FETCH_HEAD
+            git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
+          }
+ checksums.sha256 > selected.sha256
+          test "$(wc -l < selected.sha256)" -eq 4
+          sha256sum -c selected.sha256
+          curl -fLsS --retry 1 --max-time 90 'https://raw.githubusercontent.com/ssharoff/robust/0c167487798b804c9128f4bf35558ea8fc1772df/bnc-doc.num.xz' -o bnc-doc.num.xz || rm -f bnc-doc.num.xz
+          if test -f bnc-doc.num.xz; then echo 'c1d7352198fdd0fb319b18218ba2796ed57605d2b6142d98a0301d74e6af3040  bnc-doc.num.xz' | sha256sum -c || rm -f bnc-doc.num.xz; fi
+      - name: Review every residual row, apply verified corrections, validate
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          P="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-source-repair-results"
+          python -m py_compile "$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-residual-native-d341-20261210/recover.py"
+          args=(--base base.sqlite --parent d340/parent.json --manifest d340/source-manifest-d340.json --artifacts originals --residual "$P/d336-residual-source-identity-20261210/unresolved-source-rows.jsonl.gz" --history "$P/d337-history-audit-20261210/review/review.jsonl.gz" --lexik-observations "$P/d337-lexik-native-forms-20261210/native-observations.jsonl.gz" --forms lexik_formes_mots.tsv.gz --documentation DOCUMENTATION.md --frantext frantext.tsv)
+          python "$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-residual-native-d341-20261210/recover.py" "${args[@]}" --out d341-dry --dry-run
+          python "$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-residual-native-d341-20261210/recover.py" "${args[@]}" --out d341
+          for n in bounds.jsonl.gz source-audit.json compound-review.jsonl.gz; do cmp "d341-dry/$n" "d341/$n"; done
+          cp d340/source-manifest-d340.json d341/source-manifest-d341.json
+          cd d341
+          zstd -q -T0 D341.sqlite -o D341.sqlite.zst
+          rm D341.sqlite
+          sha256sum ./* > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d341-residual-native-experimental
+          path: ${{ runner.temp }}/d341/
+          if-no-files-found: error
+      - name: Publish verified evidence and receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="associativvordes/audit/experimental-index/ipm-source-repair-results/d341-residual-native-20261210"
+          mkdir -p "$target"
+          cp "$RUNNER_TEMP/d341/"{bounds.jsonl.gz,compound-review.jsonl.gz,source-audit.json,source-staging-receipt.json,parent.json,source-manifest-d341.json,SHA256SUMS} "$target/"
+          mv "$target/SHA256SUMS" "$target/full-artifact-SHA256SUMS"
+          (cd "$target"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse "$target"
+          git commit -m "Publish validated D341 residual native frequency corrections and full residual evidence"
+          git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202 || {
+            git fetch origin audit/associative-index-retrieval-optimization-20261202
+            git rebase FETCH_HEAD
+            git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
+          }
