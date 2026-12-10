@@ -1,0 +1,58 @@
+name: Publish verified full itWaC repair data
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/ipm-publish-itwac-repair.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/associative-index-retrieval-optimization-20261202
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-source-repair
+            associativvordes/audit/experimental-index/ipm-source-repair-results
+      - name: Recover immutable independently verified full result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16393999982/zip" -o result.zip
+          echo 'dac15ff2e2ce1bbe8d77f10049e2f360896eb0513b59b8e5d82f5a136705453a  result.zip' | sha256sum -c
+          unzip -oq result.zip -d result
+          (cd result; sha256sum -c SHA256SUMS)
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=Path('result');r=json.loads((p/'receipt.json').read_text())
+          assert r['approved_rows']==116014 and r['denominator_repair_complete'] and r['old_numerator_normalization_fully_certified']
+          assert r['official_denominator']==1909826323 and r['complete_global_transform']==['existing_WaCky_NFKC_cleaner']
+          assert not r['production_changed'] and not r['source_replacement_authorized']
+          with (p/'sorted.it.lemma.unigrams.denominator_corrected_experimental.json').open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==r['corrected_list_sha256']=='08d43bfd30b135f6df2498bb595b1891b1e2f7352ad095a6ef293c420de023cb'
+          PY
+      - name: Publish corrected source version without modifying approved inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          DIR=associativvordes/audit/experimental-index/ipm-source-repair-results/itwac-denominator-20261210
+          mkdir -p "$DIR"
+          cp "$RUNNER_TEMP/result/"{receipt.json,SHA256SUMS,row-proof.jsonl.gz,sorted.it.lemma.unigrams.denominator_corrected_experimental.json} "$DIR/"
+          (cd "$DIR"; sha256sum -c SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$DIR"
+          if git diff --cached --quiet; then echo 'Verified data already published'; exit 0; fi
+          git commit -m 'Publish complete source-native itWaC denominator repair (experimental)'
+          git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202 || {
+            git fetch origin audit/associative-index-retrieval-optimization-20261202
+            git rebase FETCH_HEAD
+            git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
+          }
+          echo "PUBLISHED_SHA $(git rev-parse HEAD)"
