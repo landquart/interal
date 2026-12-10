@@ -1,0 +1,72 @@
+[
+  {
+    "census_id": "03bd0a98f3e8ca81d4a839f87b189bd0566f21f13df09b396b72007e3340abf7",
+    "census_sha256": "ead3ec051b371ddcfd4c2676e9a256370ec6ac58150c7b22a2f3a0b812f38288",
+    "reference": "Abschrift\tnoun",
+    "source": [
+      "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+      94377,
+      0,
+      "6771353c09dfd7b58d929c166d1f534b0766c0e5a2a828400954056bfdad0bbc",
+      null
+    ],
+    "view_slot": 0,
+    "family": "et11:family:scrib",
+    "model": "stage643:model:scrib:de:german-pivot:schrift",
+    "anchor": "et11:membership:498",
+    "sources": [
+      [
+        "https://www.koeblergerhard.de/mhd/2A/mhd.html",
+        "Köbler MHD exact abeschrift, written copy/second copy of charter, expressly abe + schrift, cites 1282."
+      ],
+      [
+        "https://drw.hadw-bw.de/drw-cgi/zeige?darstellung=v&index=lemmata&term=abschrift",
+        "DRW I links exact documentary copy to abeschrift in 1354 and abschrift in 1480; excludes independently listed legal release sense II."
+      ],
+      [
+        "https://lautwandel.de/lemma/abschrift/dwb",
+        "Displayed DWB2 entry explicitly continues MHG abeschrift and distinguishes the exact written-copy subreading."
+      ],
+      [
+        "https://ewa.saw-leipzig.de/articles/129660/de",
+        "EWA independent evidence for the established historical noun skrift before the prefixed MHG nominal form."
+      ],
+      [
+        "https://fwb-online.de/lemma/abgeschrift.s.1f",
+        "Parallel form abgeschrift cross-references both abschreiben and geschrift; not evidence to replace the exact abeschrift analysis."
+      ]
+    ],
+    "scope_note": "Prefix added to the historically documented Schrift nominal base. Related verb explains the modern definition, not an instruction to treat the exact MHG form as verb-first. No transfer to Mitschrift or Niederschrift."
+  },
+  {
+    "census_id": "607a3aaa0e8459faca0d46562030790c1072fb9cb7f9a21755a65773eac853eb",
+    "census_sha256": "b531231db8ceaa0b6751826a2b836f77d312af55298e150185d90b78409f96fd",
+    "reference": "Teleobjektiv\tnoun",
+    "source": [
+      "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+      31969,
+      0,
+      "c593aa93546bcb12e6ef93bd6712ffc6ee8887b4aa5bf94210c7ed032b2c6132",
+      null
+    ],
+    "view_slot": 0,
+    "family": "et11:family:jac",
+    "model": "stage643:development-model:jac:de:german-pivot:objektivglas-optical-clipping",
+    "anchor": "et11:membership:5603",
+    "sources": [
+      [
+        "https://www.duden.de/rechtschreibung/Teleobjektiv",
+        "Exact photographic noun; origin tele-/Tele- plus the noun Objektiv."
+      ],
+      [
+        "https://lautwandel.de/lemma/objektiv/pfeifer_etym",
+        "Pfeifer documents objectivus as historical adjective, and optical noun Objektiv as a clipping of 18th-century Objektivglas, counterformation to Okularglas."
+      ],
+      [
+        "https://www.duden.de/rechtschreibung/Objektiv",
+        "Independent current optical noun, not the general adjective; documents that head used as the component."
+      ]
+    ],
+    "scope_note": "Preformed optical noun Objektiv retains the earlier -iv formative and the separate lexical route via clipping of Objektivglas. Do not equate it with the evaluative adjective solely by form, or create a model solely from Tele-."
+  }
+]

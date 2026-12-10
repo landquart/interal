@@ -1,0 +1,3 @@
+# D338N German exact nominal formations
+
+From verified D337N, append documentary scope overlays for Abschrift (written copy only) and Teleobjektiv (photographic noun). The former reuses the established Schrift noun model, independently evidenced in the exact Middle High German formation. The latter documents a distinct optical nominal clipping route; the unchanged canonical adjective is a related baseline anchor, not an admitting source. Other Schrift-headed candidates are not inferred by suffix matching. Replay requires the CI-verified D337N physical and logical hashes and checks all frozen tables, exactly two affected senses, integrity and the deduplicated census. No automatic membership, frequency, representative or production mutation.
