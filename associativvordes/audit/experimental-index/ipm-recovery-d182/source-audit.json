@@ -1,0 +1,315 @@
+{
+  "base_sha256": "422b9ef66a0be616324e830472c1a3697e022674a8449fe744b0b8ed927bb8a5",
+  "complete": false,
+  "correction_sha256": "ac013abb03286efa585f1398cc1f079aca6f6c0d4e4692c41802cc3d8d4904eb",
+  "corrections": 561,
+  "morphology": {
+    "de": {
+      "commit": "d226d2112d3490d8f04ece10d4538123d4297a39",
+      "git_blob_sha": "6150b616a031acd3ac504d11be80a1a88d4c46c6",
+      "license": "CC-BY-SA-3.0",
+      "repository": "unimorph/deu",
+      "retained": 2062,
+      "role": "auxiliary explicit inflection data; dependent on Wiktionary where applicable",
+      "rows": 519143,
+      "sha256": "8bc98487e3caf86188e2c072ebf2dc734f2ca35afef016bb399eb5a43e69d7c0"
+    },
+    "en": {
+      "commit": "66e0e9e8e2dcd196da081a25a48e5c1fe3d8b49b",
+      "git_blob_sha": "8eae5ed242e87e50f6bd182133277f50fe93cef3",
+      "license": "CC-BY-SA-3.0",
+      "repository": "unimorph/eng",
+      "retained": 487,
+      "role": "auxiliary explicit inflection data; dependent on Wiktionary where applicable",
+      "rows": 652477,
+      "sha256": "20a191cefdc7cad6fa74b00f49d6f658684f17b14541aae372e5a3d5a8c15c67"
+    },
+    "es": {
+      "commit": "b9655efb0e5ce0f99809badaa7f4e93017ab8430",
+      "git_blob_sha": "715b9b2e8120a824ef5653a9d7fbf872fc02924d",
+      "license": "CC-BY-SA-3.0",
+      "repository": "unimorph/spa",
+      "retained": 9510,
+      "role": "auxiliary explicit inflection data; dependent on Wiktionary where applicable",
+      "rows": 1196245,
+      "sha256": "7a165d4b44eb078d23964f3eee3813f5140c5df0ffab0143c806c562e67f8771"
+    },
+    "fr": {
+      "commit": "f672f8cceb2d5f5a1e2241b5622c8845f8274635",
+      "git_blob_sha": "c27cfe5963551f0558ee4e17d2f863a4886e72e9",
+      "license": "CC-BY-SA-3.0",
+      "repository": "unimorph/fra",
+      "retained": 196,
+      "role": "auxiliary explicit inflection data; dependent on Wiktionary where applicable",
+      "rows": 367732,
+      "sha256": "4760fc36435a9ffba9b4de6f0787d8eca5b15022e6b141e3b242b129f0d88dcb"
+    },
+    "it": {
+      "commit": "fa2cc6ce173643e748bd8f4162709365bdc98805",
+      "git_blob_sha": "d4a62123c6aa98be9b633afa4fc6bc2e16834b50",
+      "license": "CC-BY-SA-3.0",
+      "repository": "unimorph/ita",
+      "retained": 0,
+      "role": "auxiliary explicit inflection data; dependent on Wiktionary where applicable",
+      "rows": 509574,
+      "sha256": "6347bb15b3d2c3dafcbe4adc0e7beaa97a8bc61bcccc345079afb154c03f1321"
+    },
+    "ru": {
+      "commit": "50dcabfd0a04bd4d187ffb0d5cdd54af94863dec",
+      "git_blob_sha": "84860e20a2bdcca277286ed937baadeb5b40e69e",
+      "license": "CC-BY-SA-3.0",
+      "repository": "unimorph/rus",
+      "retained": 707,
+      "role": "auxiliary explicit inflection data; dependent on Wiktionary where applicable",
+      "rows": 473481,
+      "sha256": "6c13f849fc12844b23f46e70a02a45a2f537e60c62c8ffd8798bdff3991dc880"
+    }
+  },
+  "prior_unknown": 3122,
+  "source_audits": {
+    "de/deu_lemma_rank_word_ipm_corrected.json": {
+      "denominator": 6434732,
+      "full_native_surface_inventory": true,
+      "mass": 7883994,
+      "rows": 510064
+    },
+    "de/dlexdb.lemma.cleaned_ipm6.json": {
+      "absence_never_imputed": true,
+      "denominator": 122322977,
+      "mass": 122322977,
+      "rows": 1818745
+    },
+    "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "approved_only": true
+    },
+    "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+      "approved_only": true
+    },
+    "en/bnc-clean2.lemmatized_spacy_ipm6.json": {
+      "denominator": 95796123,
+      "full_native_surface_inventory": true,
+      "mass": 104778375,
+      "rows": 13183627
+    },
+    "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "approved_only": true
+    },
+    "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "approved_only": true
+    },
+    "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+      "approved_only": true
+    },
+    "es/corpes_xxi.lemma.cleaned_ipm6.json": {
+      "full_published_annotated_eligible_inventory": true,
+      "hapax": 29172,
+      "mass": 184108153,
+      "rows": 116707,
+      "source": "https://doi.org/10.17979/rlex.2024.30.11847",
+      "wrapped_numeral_summaries": [
+        22355,
+        22426,
+        22434,
+        22452,
+        22469,
+        29050,
+        35294,
+        37080,
+        37126,
+        77046,
+        91700,
+        100537,
+        110712,
+        111037,
+        112951,
+        113999
+      ]
+    },
+    "es/es_wordlist.lemmatized_stanza_ipm6.json": {
+      "denominator": 972972054,
+      "full_native_surface_inventory": true,
+      "mass": 1030901626,
+      "rows": 2976458
+    },
+    "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "approved_only": true
+    },
+    "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "approved_only": true
+    },
+    "es/lifcach_1.1_all.lemma.cleaned_ipm6.json": {
+      "full_published_annotated_inventory": true,
+      "hapax": 367601,
+      "isolated_wordform_tagger_not_contextual": true,
+      "mass": 451339902,
+      "rows": 844893,
+      "source": "https://sadowsky.cl/lifcach-es.html"
+    },
+    "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "approved_only": true
+    },
+    "fr/lexik.wikipedia.lemma.cleaned_ipm6.json": {
+      "absence_never_imputed": true,
+      "denominator": null,
+      "mass": null,
+      "rows": 394868
+    },
+    "fr/lexique383.livres.lemma.cleaned_ipm6.json": {
+      "absence_never_imputed": true,
+      "denominator": null,
+      "mass": null,
+      "rows": 51126
+    },
+    "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+      "approved_only": true
+    },
+    "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": {
+      "denominator": 152944432,
+      "full_native_surface_inventory": true,
+      "mass": 154661944,
+      "rows": 1423050
+    },
+    "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": {
+      "absence_never_imputed": true,
+      "denominator": 64241339,
+      "mass": 66577252,
+      "rows": 55425
+    },
+    "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": {
+      "absence_never_imputed": true,
+      "denominator": 1464816263,
+      "mass": 1581955656,
+      "rows": 493246
+    }
+  },
+  "source_manifest_sha256": "b4991db74c122eace8a6eecf1c565da32a78b61f63a0b5ad5e6ab37cc501b074",
+  "sources": {
+    "de/deu_lemma_rank_word_ipm_corrected.json": {
+      "changed": 92,
+      "changed_zero_recorded_scope": 39,
+      "held_no_proven_route": 667,
+      "prior_unknown": 759
+    },
+    "de/dlexdb.lemma.cleaned_ipm6.json": {
+      "changed": 1,
+      "prior_unknown": 1
+    },
+    "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "changed": 1,
+      "prior_unknown": 1
+    },
+    "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+      "changed": 1,
+      "held_unreconciled_prior_rows": 1,
+      "prior_unknown": 2
+    },
+    "en/bnc-clean2.lemmatized_spacy_ipm6.json": {
+      "changed": 75,
+      "changed_zero_recorded_scope": 10,
+      "held_no_proven_route": 182,
+      "held_scope_or_spelling": 2,
+      "prior_unknown": 259
+    },
+    "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "changed": 14,
+      "held_scope_or_spelling": 2,
+      "prior_unknown": 16
+    },
+    "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "changed": 14,
+      "held_scope_or_spelling": 2,
+      "prior_unknown": 16
+    },
+    "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+      "changed": 14,
+      "held_scope_or_spelling": 2,
+      "held_unreconciled_prior_rows": 1,
+      "prior_unknown": 17
+    },
+    "es/corpes_xxi.lemma.cleaned_ipm6.json": {
+      "changed": 49,
+      "changed_zero_recorded_scope": 11,
+      "held_no_proven_route": 108,
+      "held_scope_or_spelling": 2,
+      "prior_unknown": 159
+    },
+    "es/es_wordlist.lemmatized_stanza_ipm6.json": {
+      "changed": 228,
+      "held_no_proven_route": 438,
+      "held_scope_or_spelling": 2,
+      "held_unreconciled_prior_rows": 4,
+      "prior_unknown": 672
+    },
+    "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "changed": 3,
+      "held_scope_or_spelling": 1,
+      "prior_unknown": 4
+    },
+    "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "changed": 3,
+      "held_scope_or_spelling": 1,
+      "prior_unknown": 4
+    },
+    "es/lifcach_1.1_all.lemma.cleaned_ipm6.json": {
+      "changed": 36,
+      "held_no_proven_route": 123,
+      "held_scope_or_spelling": 2,
+      "held_unreconciled_prior_rows": 1,
+      "prior_unknown": 162
+    },
+    "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "changed": 2,
+      "held_no_proven_route": 1,
+      "held_scope_or_spelling": 7,
+      "prior_unknown": 10
+    },
+    "fr/lexik.wikipedia.lemma.cleaned_ipm6.json": {
+      "changed": 8,
+      "held_no_proven_route": 23,
+      "held_scope_or_spelling": 1,
+      "held_unreconciled_prior_rows": 1,
+      "prior_unknown": 33
+    },
+    "fr/lexique383.livres.lemma.cleaned_ipm6.json": {
+      "changed": 9,
+      "held_no_proven_route": 112,
+      "held_scope_or_spelling": 3,
+      "held_unreconciled_prior_rows": 1,
+      "prior_unknown": 125
+    },
+    "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json": {
+      "changed": 3,
+      "held_scope_or_spelling": 1,
+      "prior_unknown": 4
+    },
+    "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "held_scope_or_spelling": 2,
+      "prior_unknown": 2
+    },
+    "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": {
+      "held_scope_or_spelling": 2,
+      "prior_unknown": 2
+    },
+    "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json": {
+      "changed": 5,
+      "changed_zero_recorded_scope": 3,
+      "held_no_proven_route": 232,
+      "held_scope_or_spelling": 1,
+      "prior_unknown": 238
+    },
+    "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json": {
+      "changed": 1,
+      "held_no_proven_route": 619,
+      "held_scope_or_spelling": 1,
+      "held_unreconciled_prior_rows": 4,
+      "prior_unknown": 625
+    },
+    "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json": {
+      "changed": 2,
+      "held_no_proven_route": 4,
+      "held_scope_or_spelling": 1,
+      "held_unreconciled_prior_rows": 4,
+      "prior_unknown": 11
+    }
+  }
+}
