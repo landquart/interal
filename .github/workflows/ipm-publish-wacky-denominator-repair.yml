@@ -1,0 +1,65 @@
+name: Publish verified WaCky denominator and French native replay results
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-publish-wacky-denominator-repair.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/associative-index-retrieval-optimization-20261202
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-source-repair-results
+      - name: Recover immutable verified replay artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          fetch() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > "$3.zip"
+            echo "$2  $3.zip" | sha256sum -c
+            unzip -oq "$3.zip" -d "$3"
+            (cd "$3"; sha256sum -c SHA256SUMS)
+          }
+          fetch 16418269966 fca0734b7cb1216bb7409befd3c935c0e56b58c0e8d37e279d85918b681e949a en
+          fetch 16419643141 57c25b6dfda27b36fbcd77006c2864ee9ee25c7df035c58d013abb21b1eee66a de
+          fetch 16420402403 85a27953d012cba34bb148bd91f85a39d4cb8d78f4345907e53a552fd071daf9 fr
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for lang,rows,N in [('en',133124,1793710860),('de',208732,1188614212)]:
+              r=json.loads(Path(lang,'receipt.json').read_text())
+              assert r['old_approved_rows']==rows and r['full_eligible_denominator']==N
+              assert r['cutoff_denominator_defect_confirmed'] and r['old_numerator_parity']
+              assert r['unmatched_rows']==0 and not r['production_changed']
+          r=json.loads(Path('fr/receipt.json').read_text())
+          assert (r['approved_rows'],r['native_numerator_matched'],r['native_numerator_unmatched'])==(119708,119666,42)
+          assert r['denominator_inferred_under_native_anchors']==1290197149
+          assert not r['complete'] and not r['production_changed']
+          PY
+      - name: Preserve corrected full eligible inventories and exact receipts
+        run: |
+          set -euo pipefail
+          DIR=associativvordes/audit/experimental-index/ipm-source-repair-results/wacky-denominators-20261210
+          for lang in en de fr; do
+            mkdir -p "$DIR/$lang"
+            cp "$RUNNER_TEMP/$lang/"* "$DIR/$lang/"
+            (cd "$DIR/$lang"; sha256sum -c SHA256SUMS)
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$DIR"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Persist verified WaCky pre-cutoff denominator repairs and French residual ledger'
+          git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202 || {
+            git fetch origin audit/associative-index-retrieval-optimization-20261202
+            git rebase FETCH_HEAD
+            git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
+          }
+          echo "PUBLISHED_SHA $(git rev-parse HEAD)"
