@@ -1,0 +1,57 @@
+name: D348 LeXiK direct source retrieval
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/ipm-lexik-direct-api-d348.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retrieve:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Acquire publisher evidence without imputing values
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/lexik-d348"
+          cd "$RUNNER_TEMP/lexik-d348"
+          python - <<'PY'
+          import concurrent.futures, hashlib, json, pathlib, urllib.request, urllib.parse, urllib.error
+          base = 'https://api.lectura.world/lexique/'
+          words = ['avocat','maison','transvestite','pulmonologie','adrénalectomie','plurinationalité','préterintentionnel']
+          tasks = [('stats',base+'stats')]
+          for w in words:
+              for endpoint in ['mot','formes']:
+                  tasks.append((endpoint+'-'+w,base+endpoint+'/'+urllib.parse.quote(w)))
+          def retrieve(task):
+              name,url = task
+              row={'id':name,'url':url}
+              try:
+                  request=urllib.request.Request(url,headers={'Accept':'application/json','User-Agent':'Interal source-lock research/1.0'})
+                  with urllib.request.urlopen(request,timeout=18) as response:
+                      body=response.read()
+                      row.update(status=response.status, sha256=hashlib.sha256(body).hexdigest(), content_type=response.headers.get('Content-Type'), bytes=len(body), final_url=response.geturl())
+                  data=json.loads(body)
+                  pathlib.Path(name+'.json').write_bytes(body)
+                  if isinstance(data,dict):
+                      row['keys']=list(data)
+                      if name=='stats':
+                          row['version_evidence']=data
+                      else:
+                          row['lemmes']=[{k:v for k,v in x.items() if k in ['id_lemme','lemme','upos','freq_wikipedia','n_formes']} for x in data.get('lemmes',[]) if isinstance(x,dict)]
+                          row['forms']=[{k:v for k,v in f.items() if k in ['ortho','id_lemme','upos','freq_wikipedia','parts_wikipedia']} for x in data.get('lemmes',[]) if isinstance(x,dict) for f in x.get('formes',[]) if isinstance(f,dict)]
+              except Exception as e:
+                  row['error']=str(e)
+              return row
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+              result=list(pool.map(retrieve,tasks))
+          report={'checkpoint':'D348','required_source_identity':'LeXiK 1.0 base 1.2.4, Wikipedia 2026-06-01; approved lemma SHA256 a4ed2ad413883f1adc116fd99cabc1dc64568deed8e096247dbe749d6e819c23','source_identity_certified':False,'integrated':False,'responses':result}
+          pathlib.Path('receipt.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps(report,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d348-lexik-direct-api-evidence
+          path: ${{ runner.temp }}/lexik-d348/
+          if-no-files-found: error
