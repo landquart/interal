@@ -1,0 +1,59 @@
+name: D334 subtitle allocation source migration (experimental)
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/ipm-subtitle-migration-d334.yml'
+      - 'associativvordes/audit/experimental-index/ipm-subtitle-migration-d334-20261210/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+            associativvordes/audit/experimental-index/ipm-recovery-d182-wikiforms
+            associativvordes/audit/experimental-index/ipm-profile-consistency-d333-20261210
+            associativvordes/audit/experimental-index/ipm-subtitle-migration-d334-20261210
+            associativvordes/audit/experimental-index/ipm-source-repair-results/d332-contextual-experimental-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Test complete conditional count allocation
+        run: |
+          cd associativvordes/audit/experimental-index/ipm-subtitle-migration-d334-20261210
+          python -m unittest -v
+      - name: Restore exact verified parent and source allocation groups
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          fetch() { gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > "$2.zip"; }
+          fetch 16427044208 parent & A=$!
+          fetch 16419862207 overlay & B=$!
+          wait "$A"; wait "$B"
+          printf '%s\n' '2a6f4626cebfd74dbf193dda1b79b5ee352d49d9c575c7466857209ff7bb6c1d  parent.zip' '34d4d4a77f0b24899472491397f9803c28048818e9c4304bafd3e70820d20e65  overlay.zip' | sha256sum -c
+          for p in parent overlay; do unzip -oq "$p.zip" -d "$p"; (cd "$p"; sha256sum -c SHA256SUMS); done
+          zstd -dq parent/D332-D333.sqlite.zst -o base.sqlite
+      - name: Migrate all nine source versions and recalculate full dependent index
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index"
+          cd "$RUNNER_TEMP"
+          python "$P/ipm-subtitle-migration-d334-20261210/migrate.py" --base base.sqlite --parent parent/parent.json --manifest "$P/ipm-source-repair-results/d332-contextual-experimental-20261210/source-manifest-d332.json" --overlay overlay --out result
+          zstd -q -3 -T0 result/D334.sqlite -o result/D334.sqlite.zst
+          rm result/D334.sqlite
+          (cd result; sha256sum * > /tmp/d334-checksums; mv /tmp/d334-checksums SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d334-subtitle-allocation-experimental
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
