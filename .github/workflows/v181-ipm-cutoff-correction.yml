@@ -256,16 +256,31 @@ jobs:
           for x in (a,b):x.pop("physical_sha256")
           assert a==b
           PYVERIFY
-          mkdir -p "$RUNNER_TEMP/d185-checkpoint"
-          zstd -3 -T0 "$RUNNER_TEMP/verified-retained-rosters.sqlite" -o "$RUNNER_TEMP/d185-checkpoint/D185.sqlite.zst"
-          cp "$RUNNER_TEMP/verified-retained-rosters.json" "$RUNNER_TEMP/d185-checkpoint/parent.json"
-          (cd "$RUNNER_TEMP/d185-checkpoint"; sha256sum D185.sqlite.zst parent.json > SHA256SUMS)
-          rm "$RUNNER_TEMP/verified-routed-rosters.sqlite" "$RUNNER_TEMP/verified-retained-rosters.sqlite"
-      - name: Upload reusable verified D185 checkpoint
+      - name: Compare all archived opponents at verified worst-case bounds
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d186-all-opponent-envelopes
+          python "$P/compile.py" "$RUNNER_TEMP/verified-retained-rosters.sqlite" "$P/source-excerpt.json" "$RUNNER_TEMP/every-opponent-proof.json"
+          cmp "$P/proof.json" "$RUNNER_TEMP/every-opponent-proof.json"
+          python "$P/test_source.py" "$RUNNER_TEMP/verified-retained-rosters.sqlite" "$P/source-excerpt.json"
+          python "$P/apply.py" "$RUNNER_TEMP/verified-retained-rosters.sqlite" "$RUNNER_TEMP/verified-retained-rosters.json" "$P/source-excerpt.json" "$P/proof.json" "$RUNNER_TEMP/every-opponent.sqlite" "$RUNNER_TEMP/every-opponent.json"
+          python - "$P/integration-receipt.json" "$RUNNER_TEMP/every-opponent.json" <<'PYVERIFY'
+          import json,sys
+          a,b=[json.load(open(p)) for p in sys.argv[1:]]
+          for x in (a,b):x.pop("physical_sha256")
+          assert a==b
+          PYVERIFY
+          mkdir -p "$RUNNER_TEMP/d186-checkpoint"
+          zstd -3 -T0 "$RUNNER_TEMP/every-opponent.sqlite" -o "$RUNNER_TEMP/d186-checkpoint/D186.sqlite.zst"
+          cp "$RUNNER_TEMP/every-opponent.json" "$RUNNER_TEMP/d186-checkpoint/parent.json"
+          (cd "$RUNNER_TEMP/d186-checkpoint"; sha256sum D186.sqlite.zst parent.json > SHA256SUMS)
+          rm "$RUNNER_TEMP/verified-retained-rosters.sqlite" "$RUNNER_TEMP/every-opponent.sqlite"
+      - name: Upload reusable verified D186 checkpoint
         uses: actions/upload-artifact@v4
         with:
-          name: v181-d185-verified-checkpoint
-          path: ${{ runner.temp }}/d185-checkpoint/
+          name: v181-d186-verified-checkpoint
+          path: ${{ runner.temp }}/d186-checkpoint/
           if-no-files-found: error
           compression-level: 0
       - name: Save Russian WaCky replay evidence
