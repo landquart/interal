@@ -1,0 +1,65 @@
+name: V181 D234 all-language source reconciliation
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d234-all-language-reconciliation.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d234-all-language-native-reconciliation/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable national checkpoint and both verified native deltas
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          fetch() { curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" -o "$2"; }
+          fetch 16380667990 parent.zip & A=$!
+          fetch 16369853771 native.zip & B=$!
+          fetch 16369663920 wiki.zip & C=$!
+          wait "$A"; wait "$B"; wait "$C"
+          printf '%s\n' 'fa8410ff795888eeae856e13ee71a64dae2ac5d729b2c363482b6569af4515ce  parent.zip' 'df58ea901e0071f645d104441df7c8fd6d087fb3c9db749a9d61f8426d3bbe34  native.zip' | sha256sum -c
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16369663920" > wiki-meta.json
+          python - <<'PY'
+          import hashlib,json
+          x=json.load(open('wiki-meta.json'))
+          assert x['id']==16369663920 and not x['expired'] and x['name']=='v181-d182-wikiform-ipm'
+          with open('wiki.zip','rb') as f:assert x['digest']=='sha256:'+hashlib.file_digest(f,'sha256').hexdigest()
+          PY
+          mkdir parent native wiki
+          unzip -oq parent.zip -d parent
+          unzip -oq native.zip -d native
+          unzip -oq wiki.zip -d wiki
+          (cd parent; sha256sum -c SHA256SUMS)
+          (cd native; sha256sum -c SHA256SUMS)
+          (cd wiki; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D233.sqlite.zst -o D233.sqlite
+      - name: Reconcile exact Romance deltas and check national invariants
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d234-all-language-native-reconciliation"
+          M="$GITHUB_WORKSPACE/associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction/source-manifest.json"
+          cd "$RUNNER_TEMP"
+          python -m py_compile "$P/reconcile.py"
+          python "$P/reconcile.py" --base D233.sqlite --parent parent/parent.json --native native --wiki wiki --manifest "$M" --out result
+          zstd -q -3 -T0 result/corrected.sqlite -o result/D234.sqlite.zst
+          rm result/corrected.sqlite
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d234-all-language-verified-checkpoint
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
