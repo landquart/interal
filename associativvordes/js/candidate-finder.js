@@ -2,6 +2,8 @@ import { findRootMatch, normalizeText } from './root-matcher.js';
 import { acceptAffixBoundaryMatch } from './affix-boundary-index.js';
 import { lexicalModelDescriptor, selectHighestFrequencyPerModel, compareRootMatchThenFrequency } from './candidate-model-family.js';
 
+import { validIndexFrequency } from './index-frequency-profile.js';
+
 function createDiagnostics() {
   return { inspected: 0, matched: 0, rejected: 0, rejectedByReason: {}, duplicates: 0, warnings: [] };
 }
@@ -35,8 +37,7 @@ function validateEntry(entry, language, diagnostics) {
   if (typeof entry.search_form !== 'string' || !entry.search_form.trim()) return reject(diagnostics, 'search_form_empty'), false;
   if (!Array.isArray(entry.sources)) return reject(diagnostics, 'sources_missing'), false;
   if (entry.sources.length === 0) return reject(diagnostics, 'sources_empty'), false;
-  if (typeof entry.frequency_score !== 'number' || !Number.isFinite(entry.frequency_score)) return reject(diagnostics, 'frequency_score_not_finite'), false;
-  if (entry.frequency_score < 0 || entry.frequency_score > 100) return reject(diagnostics, 'frequency_score_out_of_range'), false;
+  if (!validIndexFrequency(entry.frequency_score,entry.frequency_interval)) return reject(diagnostics, entry.frequency_interval===undefined && typeof entry.frequency_score==='number' && Number.isFinite(entry.frequency_score)?'frequency_score_out_of_range':'frequency_score_not_finite'), false;
   const storedLanguage = entryLanguage(entry);
   if (storedLanguage != null && language != null && String(storedLanguage) !== String(language)) return reject(diagnostics, 'language_mismatch'), false;
   if (!normalizedLemma(entry)) return reject(diagnostics, 'normalized_empty'), false;
@@ -49,6 +50,7 @@ function runtimeWarningsForEntry(entry) {
     if (!sourceCategory(source)) warnings.add('missing_category');
     if (!source || !sourceFile(source) || !sourceCategory(source) || typeof source.ipm !== 'number' || !Number.isFinite(source.ipm)) warnings.add('partial_source_data');
   }
+  if (entry.frequency_score === null) warnings.add('frequency_review_required');
   if (entry.frequency_score === 0) warnings.add('candidate_found_but_frequency_zero');
   return [...warnings];
 }
@@ -106,6 +108,7 @@ export function findCandidatesForRoot({ entries, root, language = 'en', elementT
       search_form: entry.search_form,
       rank: entry.rank,
       frequency_score: entry.frequency_score,
+      ...(entry.frequency_interval ? {frequency_interval:entry.frequency_interval} : {}),
       category_breakdown: isPlainObject(entry.category_breakdown) ? entry.category_breakdown : {},
       sources: entry.sources,
       warnings: runtimeWarningsForEntry(entry),
