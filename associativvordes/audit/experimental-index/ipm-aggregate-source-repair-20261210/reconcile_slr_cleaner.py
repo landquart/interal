@@ -17,7 +17,7 @@ def run(a):
     a.language='es';s,N,pin=SPEC['es'];commit,blob,_=LOCK['es']
     h,err=archived(a.historical,N,blob);need(not err and sum(h.values())==N,'exact archived input')
     a.out.mkdir(parents=True,exist_ok=False)
-    modes=('literal','nfc','nfkc','edge_punct','edge_punct_symbol','edge_spanish_marks','edge_standard_marks','lead_punct','edge_punct_nfkc','edge_punct_symbol_nfkc')
+    modes=('literal','nfc','nfkc','edge_punct','edge_punct_symbol','edge_spanish_marks','edge_standard_marks','lead_punct','edge_punct_nfkc','edge_punct_symbol_nfkc','edge_standard_marks_nfkc')
     cases=('all','lower_title','no_internal_upper','not_upper_multi')
     counts={f'{m}:{c}:{gate}':C.Counter() for m in modes for c in cases for gate in ('all','min100')}
     focus=set(sorted(h,key=h.get,reverse=True)[:30]);witness=C.defaultdict(list);rowcount=mass=0
@@ -32,7 +32,8 @@ def run(a):
             'edge_standard_marks':nfc.strip('.,;:!?¿¡\"\'“”‘’«»()[]{}<>…'),
             'lead_punct':nfc.lstrip('¿¡\"\'“”‘’«»'),
             'edge_punct_nfkc':edge(nfkc,lambda c:U.category(c)[0]!='P'),
-            'edge_punct_symbol_nfkc':edge(nfkc,lambda c:U.category(c)[0] not in 'PS')}
+            'edge_punct_symbol_nfkc':edge(nfkc,lambda c:U.category(c)[0] not in 'PS'),
+            'edge_standard_marks_nfkc':nfkc.strip('.,;:!?¿¡\"\'“”‘’«»()[]{}<>…')}
         for mode,v in cv.items():
             k=v.lower()
             if k not in h:continue
@@ -54,6 +55,8 @@ def run(a):
     stats.sort(key=lambda x:(-x['matched_rows'],x['absolute_count_error'],x['mode']))
     best=stats[0]['mode'];d=counts[best]
     focusrows=[dict(surface=w,archived=h[w],best_count=d[w],error=d[w]-h[w],normalized_raw_variants=sorted(witness[w],key=lambda x:-x[1])[:40]) for w in sorted(focus,key=h.get,reverse=True)]
+    from rebuild import gz_write
+    gz_write(a.out/'best-vector-disagreements.jsonl.gz',(dict(surface=w,archived_count=n,reconstructed_count=d[w],error=d[w]-n) for w,n in sorted(h.items()) if d[w]!=n))
     out=dict(source=s,source_sha256=pin,historical_prelemma_commit=commit,historical_prelemma_blob=blob,
              denominator=N,archived_rows=len(h),results=stats,exact_vector_modes=[x['mode'] for x in stats if x['matched_rows']==len(h)],
              high_frequency_observations=focusrows,best_mode_not_approved=True,source_replaced=False,production_changed=False)
