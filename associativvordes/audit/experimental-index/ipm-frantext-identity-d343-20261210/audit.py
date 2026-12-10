@@ -17,7 +17,8 @@ def run(a):
     need(sha(a.lexique)==RAW and sha(a.frantext)==FRA,'same original source versions as D340')
     old=C.Counter();expanded=C.Counter();nrow=mass=bad=capital=symbol=0;aliases=C.defaultdict(list)
     with a.frantext.open(encoding='utf-8-sig',newline='') as f:
-        for i,r in enumerate(csv.reader(f,delimiter='\t'),1):
+        for i,line in enumerate(f,1):
+            r=line.rstrip('\r\n').split('\t')
             try:w=r[0];n=int(r[1].replace(' ',''))
             except (IndexError,ValueError):bad+=1;continue
             nrow+=1;mass+=n
