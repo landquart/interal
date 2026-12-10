@@ -1,0 +1,3 @@
+# D245 — succession in the frozen recorded roster
+
+Replayed exact primary scope and the original user splits at revisions 125 and 149 across both evidence projections. The admissible retained competitor ceiling is 34.12625744034377, strictly below succession's typed floor of 38.62939699204442. Successfully and megasuccessful belong to the separately attested successus route. The model projection retains its additional cedural comparator using its independently replayed upper bound. No lexical data, memberships, model definitions, IPM values, or production changed. Covers the recorded competitors only, not completeness of the index. The adjacent admiration case remains unresolved and is preserved as an evidence-only hold.

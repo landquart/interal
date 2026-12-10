@@ -1,0 +1,678 @@
+[
+  {
+    "F": [
+      31.016570790620797,
+      31.016570790620797
+    ],
+    "all_archived_edges": [
+      {
+        "decision": "bare spelling fully contrasted against admiration by exact whole frozen head plus historical lexical source; old row retained in its present roster",
+        "destination_scope_only": "stage643:model:mir:en:latin-pivot:admirabilis",
+        "dictionary": {
+          "body_sha256": "ed945600dc70a6d2059fa392ad3df21271e270eeb15a277b5dffe68540c03cd1",
+          "etymology": "From Latin admīrābilitās. By surface analysis, admire + -ability.",
+          "line": 391120,
+          "pos": "noun",
+          "raw_line_sha256": "2bfe89e0ab612dc0d4e7a9f568764f5aecabdc05ab0d247032efede2ed4b5a57",
+          "senses": [
+            {
+              "glosses": [
+                "That quality which produces admiration or wonder"
+              ],
+              "tags": [
+                "uncountable",
+                "usually"
+              ]
+            }
+          ],
+          "templates": [
+            {
+              "args": {
+                "1": "en",
+                "2": "la",
+                "3": "admīrābilitās",
+                "notext": "1"
+              },
+              "expansion": "Latin admīrābilitās",
+              "name": "lbor"
+            },
+            {
+              "args": {
+                "1": "en",
+                "2": "admire",
+                "3": "-ability"
+              },
+              "expansion": "By surface analysis, admire + -ability",
+              "name": "surf"
+            }
+          ],
+          "word": "admirability"
+        },
+        "edge": [
+          "external",
+          "admirability",
+          100,
+          66.66666666666667
+        ],
+        "old_retention": "stage643:model:mir:en:prefix:direction:ad",
+        "source": {
+          "reference": "https://www.gutenberg.org/cache/epub/29765/pg29765-images.html",
+          "support": "Webster 1913 treats noun admirability as admirableness and derives it from Latin admirabilitas; admirable ultimately admirabilis. Same first relevant -bil- event even for a separate learned borrowing."
+        }
+      },
+      {
+        "decision": "exact sibling comparator retained there",
+        "destination": "stage643:model:mir:en:latin-pivot:admirabilis",
+        "edge": [
+          "external",
+          "admirableness\tnoun",
+          66.66666666666667,
+          66.66666666666667
+        ],
+        "evidence": {
+          "census_id": "64c1cd36596434516ce0ea10f4efe72922c275f5208ab8c7049a5be2fe8f5f00",
+          "census_sha256": "61858acea4bbe5b934a31f4da66a6c6d9e37a7a8a9084edb8b32da5d7cbd46a5",
+          "gloss": [
+            "The state or quality of being admirable."
+          ],
+          "other_editions_not_excluded": true,
+          "slot": [
+            "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+            183109,
+            0,
+            "39ea1ffa0b44ac2c577ff4c27329c38093b21e22e545179c94fec2125653a8b0",
+            "en-admirableness-en-noun-F4N4zUT2"
+          ]
+        }
+      },
+      {
+        "decision": "conservatively keep immutable old cap even if not otherwise routed",
+        "edge": [
+          "external",
+          "admirably\tadv",
+          16.041586345019468,
+          16.041586345019468
+        ],
+        "retained_F_upper": 16.041586345019468
+      },
+      {
+        "census": {
+          "census_id": "260fa21d86b73f41ede75fd362b8ce9a33f693a5b449747fd12d002f631d3ecb",
+          "census_sha256": "f788455c7707c293a0666e9f56da34d40982875e7ae739c56cdb4ea3fa4159bc",
+          "gloss": [
+            "To admire."
+          ],
+          "other_editions_not_excluded": true,
+          "slot": [
+            "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+            367599,
+            0,
+            "eb6cbcfb74ea041ddfe0bd3737fb0705cc4cf3d0cb7ce0d66f048d3b54eeabfa",
+            "en-admirate-en-verb-Coylrpxj"
+          ]
+        },
+        "decision": "hold for current admīrātiō branch comparison; frozen English back-formation explicitly names admiration, V52/V181 prior route only contrasted the broad parent with mirabilis; preserve original active route and no admission",
+        "dictionary": {
+          "body_sha256": "eb6cbcfb74ea041ddfe0bd3737fb0705cc4cf3d0cb7ce0d66f048d3b54eeabfa",
+          "etymology": "Back-formation from admiration. Equivalent to admire + -ate.",
+          "line": 367599,
+          "pos": "verb",
+          "raw_line_sha256": "73f7779536b32feb3f0f066c43150508e01dd2125b23efeba49e29a7aa5af37e",
+          "senses": [
+            {
+              "glosses": [
+                "To admire."
+              ]
+            }
+          ],
+          "templates": [
+            {
+              "args": {
+                "1": "en",
+                "2": "admiration"
+              },
+              "expansion": "Back-formation from admiration",
+              "name": "back-form"
+            },
+            {
+              "args": {
+                "1": "en",
+                "2": "admire",
+                "3": "-ate",
+                "id2": "verb"
+              },
+              "expansion": "admire + -ate",
+              "name": "af"
+            }
+          ],
+          "word": "admirate"
+        },
+        "edge": [
+          "external",
+          "admirate",
+          66.66666666666667,
+          66.66666666666667
+        ],
+        "historical_untyped_alias_unresolved": true,
+        "old_retention": "stage643:model:mir:en:prefix:direction:ad",
+        "prior_source_IPM": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "retained_F_upper": 66.66666666666667,
+        "source": {
+          "reference": "https://cld.bbaw.de/lemma/lat/admiror",
+          "support": "Lewis & Short documents admiratus as the Latin participle of admirari but is not evidence that the English verb is borrowed from that participle."
+        }
+      },
+      {
+        "census": {
+          "census_id": "260fa21d86b73f41ede75fd362b8ce9a33f693a5b449747fd12d002f631d3ecb",
+          "census_sha256": "f788455c7707c293a0666e9f56da34d40982875e7ae739c56cdb4ea3fa4159bc",
+          "gloss": [
+            "To admire."
+          ],
+          "other_editions_not_excluded": true,
+          "slot": [
+            "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+            367599,
+            0,
+            "eb6cbcfb74ea041ddfe0bd3737fb0705cc4cf3d0cb7ce0d66f048d3b54eeabfa",
+            "en-admirate-en-verb-Coylrpxj"
+          ]
+        },
+        "decision": "hold for current admīrātiō branch comparison; frozen English back-formation explicitly names admiration, V52/V181 prior route only contrasted the broad parent with mirabilis; preserve original active route and no admission",
+        "dictionary": {
+          "body_sha256": "eb6cbcfb74ea041ddfe0bd3737fb0705cc4cf3d0cb7ce0d66f048d3b54eeabfa",
+          "etymology": "Back-formation from admiration. Equivalent to admire + -ate.",
+          "line": 367599,
+          "pos": "verb",
+          "raw_line_sha256": "73f7779536b32feb3f0f066c43150508e01dd2125b23efeba49e29a7aa5af37e",
+          "senses": [
+            {
+              "glosses": [
+                "To admire."
+              ]
+            }
+          ],
+          "templates": [
+            {
+              "args": {
+                "1": "en",
+                "2": "admiration"
+              },
+              "expansion": "Back-formation from admiration",
+              "name": "back-form"
+            },
+            {
+              "args": {
+                "1": "en",
+                "2": "admire",
+                "3": "-ate",
+                "id2": "verb"
+              },
+              "expansion": "admire + -ate",
+              "name": "af"
+            }
+          ],
+          "word": "admirate"
+        },
+        "edge": [
+          "external",
+          "admirate\tverb",
+          66.66666666666667,
+          66.66666666666667
+        ],
+        "historical_untyped_alias_unresolved": true,
+        "old_retention": "stage643:model:mir:en:prefix:direction:ad",
+        "prior_source_IPM": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "retained_F_upper": 66.66666666666667,
+        "source": {
+          "reference": "https://cld.bbaw.de/lemma/lat/admiror",
+          "support": "Lewis & Short documents admiratus as the Latin participle of admirari but is not evidence that the English verb is borrowed from that participle."
+        }
+      },
+      {
+        "decision": "conservatively keep immutable old cap even if not otherwise routed",
+        "edge": [
+          "external",
+          "admirer\tnoun",
+          26.800218865042815,
+          26.800218865042815
+        ],
+        "retained_F_upper": 26.800218865042815
+      }
+    ],
+    "archive_pins": {
+      "stage643_archive_POS_disposition": "4683bac66382057e1a7f0b171a3a4e2a0cdc9a083914b67775f7aab345dc701d",
+      "stage643_archive_head_disposition": "130e6167352c3004e10fdb64218f28ca5e00956a43ee602542d672029116c4f4",
+      "stage643_original_cap_model_disposition": "f85b9c23d250875e11af30b65ba1f866cc9ddc96731329a810673ae4dea23154"
+    },
+    "coverage_complete": false,
+    "current_pool_sha256": "681709bbfe35846eab4cffb004c91bfa45a345dcea3698d0746d176e714314cc",
+    "current_rank_sha256": "c39e4e6eb6aaab126505c3f0346c3933700ee2f11dc79dca833047535347b795",
+    "exact_dictionary_receipt_sha256": "9ed3da4e6b9b41f9ac652a60729ce346e8b215907188b20ce6d9fe290ebb8f8a",
+    "global_certified": false,
+    "maximum_possible_F": 66.66666666666667,
+    "model": "stage643:model:mir:en:latin-pivot:admiratio",
+    "owner_pins": {
+      "126": "a8b7d0dc0ed4c7c3c9a53687d1fc587879bac1bc8a1e9f9a7729ecb4eaaa4612",
+      "151": "67b6315505155c70a5938cd06fce730e209cbe6ad46a10068aee356a8f9ada4c"
+    },
+    "proved_exact_recorded_pool": false,
+    "rank_table": "stage643_model_rank",
+    "recorded_only": true,
+    "retained_parent_pool_sha256": "bb2d626150daa9cf2e85048b1d7ad03333d58b8dca35073bb1afb39b8c8a66b2",
+    "scope_routes": {
+      "et11:lexeme:7457": {
+        "F": [
+          0.0,
+          52.513230463382605
+        ],
+        "decision": "exact retained old admire",
+        "destination": "stage643:model:mir:en:prefix:direction:ad",
+        "scope": "et11:membership:7457",
+        "sense": "et11:sense:7457",
+        "typed": false,
+        "word": "admire"
+      },
+      "et11:lexeme:7458": {
+        "F": [
+          31.016570790620797,
+          31.016570790620797
+        ],
+        "destination": "stage643:model:mir:en:latin-pivot:admiratio",
+        "revision": 126,
+        "route_sha256": "95e0f07302f84f95ab9bac174c8a7a8d0cc6ddf48a7e453a505c9f49dee17f62",
+        "scope": "et11:membership:7458",
+        "sense": "et11:sense:7458",
+        "typed": true,
+        "word": "admiration"
+      },
+      "et11:lexeme:7459": {
+        "F": [
+          0.0,
+          27.011703706666644
+        ],
+        "destination": "stage643:model:mir:en:latin-pivot:admirabilis",
+        "revision": 151,
+        "route_sha256": "2f0aed5f0bc0066f30d5fc6e958584783028e2c80c360cb8673438c7cee91110",
+        "scope": "et11:membership:7459",
+        "sense": "et11:sense:7459",
+        "typed": false,
+        "word": "admirable"
+      }
+    },
+    "sibling_pool_sha256": "deb6af6457e6518f27e1a43b6c07becfea52486508979d81976ee9bc7d3324ef",
+    "winner": "et11:lexeme:7458"
+  },
+  {
+    "F": [
+      31.016570790620797,
+      31.016570790620797
+    ],
+    "all_archived_edges": [
+      {
+        "decision": "bare spelling fully contrasted against admiration by exact whole frozen head plus historical lexical source; old row retained in its present roster",
+        "destination_scope_only": "stage643:model:mir:en:latin-pivot:admirabilis",
+        "dictionary": {
+          "body_sha256": "ed945600dc70a6d2059fa392ad3df21271e270eeb15a277b5dffe68540c03cd1",
+          "etymology": "From Latin admīrābilitās. By surface analysis, admire + -ability.",
+          "line": 391120,
+          "pos": "noun",
+          "raw_line_sha256": "2bfe89e0ab612dc0d4e7a9f568764f5aecabdc05ab0d247032efede2ed4b5a57",
+          "senses": [
+            {
+              "glosses": [
+                "That quality which produces admiration or wonder"
+              ],
+              "tags": [
+                "uncountable",
+                "usually"
+              ]
+            }
+          ],
+          "templates": [
+            {
+              "args": {
+                "1": "en",
+                "2": "la",
+                "3": "admīrābilitās",
+                "notext": "1"
+              },
+              "expansion": "Latin admīrābilitās",
+              "name": "lbor"
+            },
+            {
+              "args": {
+                "1": "en",
+                "2": "admire",
+                "3": "-ability"
+              },
+              "expansion": "By surface analysis, admire + -ability",
+              "name": "surf"
+            }
+          ],
+          "word": "admirability"
+        },
+        "edge": [
+          "external",
+          "admirability",
+          100,
+          66.66666666666667
+        ],
+        "old_retention": "stage643:model:mir:en:prefix:direction:ad",
+        "source": {
+          "reference": "https://www.gutenberg.org/cache/epub/29765/pg29765-images.html",
+          "support": "Webster 1913 treats noun admirability as admirableness and derives it from Latin admirabilitas; admirable ultimately admirabilis. Same first relevant -bil- event even for a separate learned borrowing."
+        }
+      },
+      {
+        "decision": "exact sibling comparator retained there",
+        "destination": "stage643:model:mir:en:latin-pivot:admirabilis",
+        "edge": [
+          "external",
+          "admirableness\tnoun",
+          66.66666666666667,
+          66.66666666666667
+        ],
+        "evidence": {
+          "census_id": "64c1cd36596434516ce0ea10f4efe72922c275f5208ab8c7049a5be2fe8f5f00",
+          "census_sha256": "61858acea4bbe5b934a31f4da66a6c6d9e37a7a8a9084edb8b32da5d7cbd46a5",
+          "gloss": [
+            "The state or quality of being admirable."
+          ],
+          "other_editions_not_excluded": true,
+          "slot": [
+            "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+            183109,
+            0,
+            "39ea1ffa0b44ac2c577ff4c27329c38093b21e22e545179c94fec2125653a8b0",
+            "en-admirableness-en-noun-F4N4zUT2"
+          ]
+        }
+      },
+      {
+        "decision": "conservatively keep immutable old cap even if not otherwise routed",
+        "edge": [
+          "external",
+          "admirably\tadv",
+          16.041586345019468,
+          16.041586345019468
+        ],
+        "retained_F_upper": 16.041586345019468
+      },
+      {
+        "census": {
+          "census_id": "260fa21d86b73f41ede75fd362b8ce9a33f693a5b449747fd12d002f631d3ecb",
+          "census_sha256": "f788455c7707c293a0666e9f56da34d40982875e7ae739c56cdb4ea3fa4159bc",
+          "gloss": [
+            "To admire."
+          ],
+          "other_editions_not_excluded": true,
+          "slot": [
+            "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+            367599,
+            0,
+            "eb6cbcfb74ea041ddfe0bd3737fb0705cc4cf3d0cb7ce0d66f048d3b54eeabfa",
+            "en-admirate-en-verb-Coylrpxj"
+          ]
+        },
+        "decision": "hold for current admīrātiō branch comparison; frozen English back-formation explicitly names admiration, V52/V181 prior route only contrasted the broad parent with mirabilis; preserve original active route and no admission",
+        "dictionary": {
+          "body_sha256": "eb6cbcfb74ea041ddfe0bd3737fb0705cc4cf3d0cb7ce0d66f048d3b54eeabfa",
+          "etymology": "Back-formation from admiration. Equivalent to admire + -ate.",
+          "line": 367599,
+          "pos": "verb",
+          "raw_line_sha256": "73f7779536b32feb3f0f066c43150508e01dd2125b23efeba49e29a7aa5af37e",
+          "senses": [
+            {
+              "glosses": [
+                "To admire."
+              ]
+            }
+          ],
+          "templates": [
+            {
+              "args": {
+                "1": "en",
+                "2": "admiration"
+              },
+              "expansion": "Back-formation from admiration",
+              "name": "back-form"
+            },
+            {
+              "args": {
+                "1": "en",
+                "2": "admire",
+                "3": "-ate",
+                "id2": "verb"
+              },
+              "expansion": "admire + -ate",
+              "name": "af"
+            }
+          ],
+          "word": "admirate"
+        },
+        "edge": [
+          "external",
+          "admirate",
+          66.66666666666667,
+          66.66666666666667
+        ],
+        "historical_untyped_alias_unresolved": true,
+        "old_retention": "stage643:model:mir:en:prefix:direction:ad",
+        "prior_source_IPM": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "retained_F_upper": 66.66666666666667,
+        "source": {
+          "reference": "https://cld.bbaw.de/lemma/lat/admiror",
+          "support": "Lewis & Short documents admiratus as the Latin participle of admirari but is not evidence that the English verb is borrowed from that participle."
+        }
+      },
+      {
+        "census": {
+          "census_id": "260fa21d86b73f41ede75fd362b8ce9a33f693a5b449747fd12d002f631d3ecb",
+          "census_sha256": "f788455c7707c293a0666e9f56da34d40982875e7ae739c56cdb4ea3fa4159bc",
+          "gloss": [
+            "To admire."
+          ],
+          "other_editions_not_excluded": true,
+          "slot": [
+            "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+            367599,
+            0,
+            "eb6cbcfb74ea041ddfe0bd3737fb0705cc4cf3d0cb7ce0d66f048d3b54eeabfa",
+            "en-admirate-en-verb-Coylrpxj"
+          ]
+        },
+        "decision": "hold for current admīrātiō branch comparison; frozen English back-formation explicitly names admiration, V52/V181 prior route only contrasted the broad parent with mirabilis; preserve original active route and no admission",
+        "dictionary": {
+          "body_sha256": "eb6cbcfb74ea041ddfe0bd3737fb0705cc4cf3d0cb7ce0d66f048d3b54eeabfa",
+          "etymology": "Back-formation from admiration. Equivalent to admire + -ate.",
+          "line": 367599,
+          "pos": "verb",
+          "raw_line_sha256": "73f7779536b32feb3f0f066c43150508e01dd2125b23efeba49e29a7aa5af37e",
+          "senses": [
+            {
+              "glosses": [
+                "To admire."
+              ]
+            }
+          ],
+          "templates": [
+            {
+              "args": {
+                "1": "en",
+                "2": "admiration"
+              },
+              "expansion": "Back-formation from admiration",
+              "name": "back-form"
+            },
+            {
+              "args": {
+                "1": "en",
+                "2": "admire",
+                "3": "-ate",
+                "id2": "verb"
+              },
+              "expansion": "admire + -ate",
+              "name": "af"
+            }
+          ],
+          "word": "admirate"
+        },
+        "edge": [
+          "external",
+          "admirate\tverb",
+          66.66666666666667,
+          66.66666666666667
+        ],
+        "historical_untyped_alias_unresolved": true,
+        "old_retention": "stage643:model:mir:en:prefix:direction:ad",
+        "prior_source_IPM": {
+          "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+            0,
+            null
+          ],
+          "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+            0,
+            0.0
+          ],
+          "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+            0,
+            null
+          ]
+        },
+        "retained_F_upper": 66.66666666666667,
+        "source": {
+          "reference": "https://cld.bbaw.de/lemma/lat/admiror",
+          "support": "Lewis & Short documents admiratus as the Latin participle of admirari but is not evidence that the English verb is borrowed from that participle."
+        }
+      },
+      {
+        "decision": "conservatively keep immutable old cap even if not otherwise routed",
+        "edge": [
+          "external",
+          "admirer\tnoun",
+          26.800218865042815,
+          26.800218865042815
+        ],
+        "retained_F_upper": 26.800218865042815
+      }
+    ],
+    "archive_pins": {
+      "stage643_archive_POS_disposition": "eacd1eadb0578f42226437caf8639eb473715848d890f62357a3e839920838ba",
+      "stage643_archive_head_disposition": "0171bcadf1b750f024183b1d2a040c1b8d4387bb95b05e980c8a6be3331728d3",
+      "stage643_original_cap_model_disposition": "aaefb547244055756b337a3858f5946c40af5fd5a1a851b0bc6d13f6cdfb1d3f"
+    },
+    "coverage_complete": false,
+    "current_pool_sha256": "681709bbfe35846eab4cffb004c91bfa45a345dcea3698d0746d176e714314cc",
+    "current_rank_sha256": "c39e4e6eb6aaab126505c3f0346c3933700ee2f11dc79dca833047535347b795",
+    "exact_dictionary_receipt_sha256": "9ed3da4e6b9b41f9ac652a60729ce346e8b215907188b20ce6d9fe290ebb8f8a",
+    "global_certified": false,
+    "maximum_possible_F": 66.66666666666667,
+    "model": "stage643:model:mir:en:latin-pivot:admiratio",
+    "owner_pins": {
+      "126": "a8b7d0dc0ed4c7c3c9a53687d1fc587879bac1bc8a1e9f9a7729ecb4eaaa4612",
+      "151": "67b6315505155c70a5938cd06fce730e209cbe6ad46a10068aee356a8f9ada4c"
+    },
+    "proved_exact_recorded_pool": false,
+    "rank_table": "stage643_working_rank",
+    "recorded_only": true,
+    "retained_parent_pool_sha256": "bb2d626150daa9cf2e85048b1d7ad03333d58b8dca35073bb1afb39b8c8a66b2",
+    "scope_routes": {
+      "et11:lexeme:7457": {
+        "F": [
+          0.0,
+          52.513230463382605
+        ],
+        "decision": "exact retained old admire",
+        "destination": "stage643:model:mir:en:prefix:direction:ad",
+        "scope": "et11:membership:7457",
+        "sense": "et11:sense:7457",
+        "typed": false,
+        "word": "admire"
+      },
+      "et11:lexeme:7458": {
+        "F": [
+          31.016570790620797,
+          31.016570790620797
+        ],
+        "destination": "stage643:model:mir:en:latin-pivot:admiratio",
+        "revision": 126,
+        "route_sha256": "95e0f07302f84f95ab9bac174c8a7a8d0cc6ddf48a7e453a505c9f49dee17f62",
+        "scope": "et11:membership:7458",
+        "sense": "et11:sense:7458",
+        "typed": true,
+        "word": "admiration"
+      },
+      "et11:lexeme:7459": {
+        "F": [
+          0.0,
+          27.011703706666644
+        ],
+        "destination": "stage643:model:mir:en:latin-pivot:admirabilis",
+        "revision": 151,
+        "route_sha256": "2f0aed5f0bc0066f30d5fc6e958584783028e2c80c360cb8673438c7cee91110",
+        "scope": "et11:membership:7459",
+        "sense": "et11:sense:7459",
+        "typed": false,
+        "word": "admirable"
+      }
+    },
+    "sibling_pool_sha256": "deb6af6457e6518f27e1a43b6c07becfea52486508979d81976ee9bc7d3324ef",
+    "winner": "et11:lexeme:7458"
+  }
+]
