@@ -17,7 +17,7 @@ def run(a):
     a.language='es';s,N,pin=SPEC['es'];commit,blob,_=LOCK['es']
     h,err=archived(a.historical,N,blob);need(not err and sum(h.values())==N,'exact archived input')
     a.out.mkdir(parents=True,exist_ok=False)
-    modes=('literal','nfc','nfkc','edge_alpha','edge_spanish','all_alpha','all_spanish')
+    modes=('literal','nfc','nfkc','edge_punct','edge_punct_symbol','edge_spanish_marks','edge_standard_marks','lead_punct','edge_punct_nfkc','edge_punct_symbol_nfkc')
     cases=('all','lower_title','no_internal_upper','not_upper_multi')
     counts={f'{m}:{c}:{gate}':C.Counter() for m in modes for c in cases for gate in ('all','min100')}
     focus=set(sorted(h,key=h.get,reverse=True)[:30]);witness=C.defaultdict(list);rowcount=mass=0
@@ -26,10 +26,13 @@ def run(a):
         if not w:continue
         nfc=U.normalize('NFC',w);nfkc=U.normalize('NFKC',w)
         cv={'literal':w,'nfc':nfc,'nfkc':nfkc,
-            'edge_alpha':edge(nfc,str.isalpha),
-            'edge_spanish':edge(nfc,lambda c:c.lower() in ALPHA),
-            'all_alpha':''.join(c for c in nfc if c.isalpha()),
-            'all_spanish':''.join(c for c in nfc if c.lower() in ALPHA)}
+            'edge_punct':edge(nfc,lambda c:U.category(c)[0]!='P'),
+            'edge_punct_symbol':edge(nfc,lambda c:U.category(c)[0] not in 'PS'),
+            'edge_spanish_marks':nfc.strip('¿¡'),
+            'edge_standard_marks':nfc.strip('.,;:!?¿¡\"\'“”‘’«»()[]{}<>…'),
+            'lead_punct':nfc.lstrip('¿¡\"\'“”‘’«»'),
+            'edge_punct_nfkc':edge(nfkc,lambda c:U.category(c)[0]!='P'),
+            'edge_punct_symbol_nfkc':edge(nfkc,lambda c:U.category(c)[0] not in 'PS')}
         for mode,v in cv.items():
             k=v.lower()
             if k not in h:continue
