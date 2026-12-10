@@ -1,0 +1,114 @@
+{
+  "checkpoint": "D346-lexique-book-frequency-archive-equivalence",
+  "date": "2026-12-11",
+  "parent": "37f5dd755a5c1576350b06ada592f2785bd01838",
+  "input": {
+    "commit": "25e292fd2f27aea76f6d6c412e666b135b5758cd",
+    "target_pairs": 106,
+    "unique_query_keys": 95
+  },
+  "sources": [
+    {
+      "version": "3.80",
+      "repo": "emk/lexique-experiments",
+      "ref": "4b0787c338f9ec16e94694d836f9e90bcf4111bc",
+      "path": "Lexique380/Bases+Scripts/Lexique380.txt",
+      "blob": "ae47bc29113ad68481200ea8ea40b9bd6dfb7ece",
+      "encoding": "ISO-8859-15",
+      "data_rows": 142694
+    },
+    {
+      "version": "3.83",
+      "repo": "numediart/TIPAA-SSL",
+      "ref": "main",
+      "path": "data/Lexique383.tsv",
+      "blob": "1047dd6a0eef1a17694c8b1be931b35ef2b77b5a",
+      "encoding": "UTF-8",
+      "data_rows": 142694
+    }
+  ],
+  "comparison": {
+    "method": "Decode original 3.80 bytes as ISO-8859-15; parse TSV, strip CRLF, skip header; compare multisets of exact strings in the listed columns, preserving duplicate rows. Additionally NFC/lowercase exact target lookup in both lemma and orthography columns of 3.80.",
+    "fields": [
+      "ortho",
+      "lemme",
+      "cgram",
+      "genre",
+      "nombre",
+      "freqlemlivres",
+      "freqlivres"
+    ],
+    "matched_rows": 142694,
+    "unmatched_380": 0,
+    "unmatched_383": 0,
+    "residual_target_matches_380": 0,
+    "controls": {
+      "avoir": {
+        "rows": 93,
+        "values": [
+          "12800.81",
+          "6426.49",
+          "3.31"
+        ]
+      },
+      "chat": {
+        "rows": 4,
+        "values": [
+          "130.74"
+        ]
+      },
+      "maison": {
+        "rows": 2,
+        "values": [
+          "575.34"
+        ]
+      },
+      "manger": {
+        "rows": 35,
+        "values": [
+          "280.61",
+          "4.05"
+        ]
+      }
+    }
+  },
+  "new_findings": [
+    {
+      "source": "https://openlexicon.fr/datasets-info/Lexique382/Manuel_Lexique3.html",
+      "evidence": "Sections 0.2.3 and 0.2.1.1 document dictionary-based filtering from 293000 to 157920 items and a separate original corpus string-search engine. Thus absence in published lexical tables is not a certified corpus zero; the pre-filtered tagged output or exact historical search corpus is the acquisition target."
+    },
+    {
+      "source": "https://www.sketchengine.eu/russian-web-corpus/",
+      "evidence": "Sketch Engine ruWaC version 2 is approximately 148 million words, not the D326 denominator 1474385835; do not substitute its query output for the approved source."
+    },
+    {
+      "source": "https://ruscorpora.ru/en/page/corpora-datasets/",
+      "evidence": "Offline RNC access requires a signed licence agreement; request the exact historical corpus version or author's document-level lemma counts rather than assuming current download matches."
+    },
+    {
+      "source": "https://lexique.lectura.world/documentation",
+      "evidence": "Section 10.3: Wikipedia analysis shares are derived from a 38.5-million-word sample; full-graphy count times analysis share is the published estimator. A fresh full-dump tally cannot by itself reproduce an absent analysis share."
+    }
+  ],
+  "lexik_lookup": {
+    "documented_route": "https://api.lectura.world/lexique/v2/mot/{graphie}",
+    "heads": [
+      "transvestite",
+      "pulmonologie",
+      "adrénalectomie",
+      "plurinationalité",
+      "préterintentionnel"
+    ],
+    "successful_responses": 0,
+    "status": "web retrieval unavailable for each endpoint; no inference of corpus absence"
+  },
+  "integration": {
+    "new_exact_ipm": 0,
+    "remaining_unknown_upper": 736,
+    "source_roster_unchanged": true,
+    "index_changed": false,
+    "methodology_unchanged": true,
+    "production_changed": false,
+    "tests": "Exact seven-column multiset comparison across both 142694-row datasets; four control groups; 95-key orthography/lemma scan. No engine change, no npm or database replay."
+  }
+}
