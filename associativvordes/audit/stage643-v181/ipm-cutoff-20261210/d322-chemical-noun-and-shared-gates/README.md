@@ -1,0 +1,5 @@
+# D322 — Exact compound noun formation and shared gates
+
+The exact archive noun scope of *chemoattraction* is now routed in the development view to the established *attractio* model. Multiple original publications corroborate explicit semantic continuity with the existing tendency-to-attract scope; the frozen article documents later *chemo-* + *attraction*. The conservative frequency comparison certified for the recorded roster at D241 is not converted into a point IPM or recomputed here.
+
+Six exact German Salat-derived scopes now share a documented source gate, rather than six repeated searches. Evidence proves the immediate German carrier without deciding earlier salare versus insalare. English clinical *tangentiality* is attested, but its earlier word-formation alternative and protected generic scope remain open. No memberships, rankings or frequency values change. Two independent applications and five targeted tests verify the resulting development queue: 142 exact slots, 105 English and 37 German.
