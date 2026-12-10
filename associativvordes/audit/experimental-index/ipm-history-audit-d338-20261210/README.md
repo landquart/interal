@@ -1,0 +1,3 @@
+# Historical IPM audit
+
+The exact V181 database is itself the input to the separate pre-reconstruction utility, not its output. The table `ipm_previous_source_values` is created only by that utility. The verified historical comparison joins all 802 residual D337 slots to V181, D326, D329, D336 and D337 by canonical lexeme/source ID and reads the old pinned JSON lists. The review additionally scans all retained proof objects and spelling observations, distinguishing a former numeric bound from a current source-locked lexical IPM. It never silently restores values from a superseded source revision.
