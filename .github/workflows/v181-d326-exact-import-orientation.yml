@@ -1,0 +1,60 @@
+name: V181 D326 Exact German import orientation
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d326-exact-import-orientation.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d326-exact-import-orientation/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover immutable D324 checkpoint
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          B="$GITHUB_WORKSPACE/associativvordes/frequency lists/en"
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16419598968/zip" -o parent.zip
+          echo 'bc6fc06fbf9a92f3d2d7fe843bd4c5485c4e1f7c450707911c7e82731c4b7412  parent.zip' | sha256sum -c
+          unzip -oq parent.zip -d parent
+          (cd parent; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D324.sqlite.zst -o D324.sqlite
+      - name: Recompute exact native formation scopes
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d326-exact-import-orientation"
+
+          B="$GITHUB_WORKSPACE/associativvordes/frequency lists/en"
+          cd "$RUNNER_TEMP"
+          python "$P/test_upgrade.py"
+          python "$P/compile.py" D324.sqlite > proof.json
+          gzip -dc "$P/proof.json.gz" | cmp - proof.json
+          python "$P/apply.py" --base D324.sqlite --parent parent/parent.json --proof proof.json --lock "$P/proof-lock.json" --out result
+          python - "$P/local-verified.json" result/integration-receipt.json <<'PY'
+          import json,sys
+          p,q=[json.load(open(c)) for c in sys.argv[1:]]
+          for k in ('logical_sha256','changed_tables','scoped_winner_totals','scoped_national_winner_totals','formation_proofs_applied','different_branch_scope_count','orthographic_alias_scope_count','nonindependent_source_scope_count','rank_changes','membership_changes','source_interval_changes'):
+              assert p[k]==q[k],k
+          PY
+          python "$P/verify_checkpoint.py" --index result/D326.sqlite --receipt result/integration-receipt.json --proof proof.json
+          zstd -q -3 -T0 result/D326.sqlite -o result/D326.sqlite.zst
+          rm result/D326.sqlite
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d326-exact-import-orientation-verified
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
