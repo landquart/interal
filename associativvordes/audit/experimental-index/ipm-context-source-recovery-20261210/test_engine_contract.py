@@ -44,25 +44,20 @@ def run(a):
         need(has_contract(c),'current contract')
         # Select a real documented candidate with exactly one unknown source
         # and a verified finite candidate in a second lexical scope.
-        rs=c.execute("""
+        documented={x['lexeme'] for p, in c.execute('SELECT payload FROM stage643_model_rank') for x in json.loads(p)['documented_candidates']}
+        missing=dict(c.execute('SELECT lexeme_id,count(*) FROM ipm_lexeme_source WHERE ipm_upper IS NULL GROUP BY lexeme_id'))
+        narrow=widen=None
+        for r in c.execute("""
         SELECT l.id,l.language,l.word,s.source_id,s.ipm_lower,s.ipm_upper,s.lexical_point_ipm,s.state
         FROM ipm_lexeme l JOIN ipm_lexeme_source s ON s.lexeme_id=l.id
-        WHERE s.ipm_upper IS NULL
-          AND (SELECT count(*) FROM ipm_lexeme_source t WHERE t.lexeme_id=l.id AND t.ipm_upper IS NULL)=1
-          AND EXISTS(SELECT 1 FROM stage643_model_rank r,json_each(r.payload,'$.documented_candidates') x
-                     WHERE json_extract(x.value,'$.lexeme')=l.id)
         ORDER BY l.id,s.source_id
-        """).fetchall()
-        narrow=next(r for r in rs if r[3] in manifest)
-        widen=c.execute("""
-        SELECT l.id,l.language,l.word,s.source_id,s.ipm_lower,s.ipm_upper,s.lexical_point_ipm,s.state
-        FROM ipm_lexeme l JOIN ipm_lexeme_source s ON s.lexeme_id=l.id
-        WHERE s.ipm_upper>0 AND NOT EXISTS(SELECT 1 FROM ipm_lexeme_source t WHERE t.lexeme_id=l.id AND t.ipm_upper IS NULL)
-        AND EXISTS(SELECT 1 FROM stage643_model_rank r,json_each(r.payload,'$.documented_candidates') x
-                   WHERE json_extract(x.value,'$.lexeme')=l.id)
-        ORDER BY l.id,s.source_id
-        LIMIT 1
-        """).fetchone()
+        """):
+            i,l,w,s,lo,hi,pt,st=r
+            if i not in documented or s not in manifest:continue
+            if narrow is None and hi is None and missing.get(i)==1:narrow=r
+            if widen is None and hi is not None and hi>0 and i not in missing:widen=r
+            if narrow is not None and widen is not None:break
+        need(narrow is not None,'narrowing fixture candidate')
         need(widen and narrow[0]!=widen[0] and widen[3] in manifest,'both fixture directions')
     checks=[]
     for mode,r in [('narrow',narrow),('widen',widen)]:
