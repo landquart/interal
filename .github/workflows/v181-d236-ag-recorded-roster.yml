@@ -1,0 +1,55 @@
+name: V181 D236 AG Interaktion recorded roster
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d236-ag-recorded-roster.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d236-de-ag-recorded-roster/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable D235 checkpoint
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16381914171/zip" -o parent.zip
+          echo 'e08b66649ff6d7eb5566d87eff953caf52feb5d01a408d777a161eb0338bbd8b  parent.zip' | sha256sum -c
+          unzip -oq parent.zip -d parent
+          (cd parent; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D235.sqlite.zst -o D235.sqlite
+      - name: Verify the exact roster and scoped representative
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d236-de-ag-recorded-roster"
+          S="$P/../d235-national-native-bounds/de/receipt.json"
+          cd "$RUNNER_TEMP"
+          python -m py_compile "$P/apply.py" "$P/recorded_roster.py"
+          python "$P/apply.py" --base D235.sqlite --parent parent/parent.json --source "$S" --roster "$P/recorded-roster.json" --out result
+          python - "$P/local-verified.json" result/integration-receipt.json <<'PY'
+          import json,sys
+          p,q=[json.load(open(c)) for c in sys.argv[1:]]
+          for k in ('logical_sha256','changes','scoped_winner_totals','scoped_national_winner_totals','membership_changes','source_interval_changes'):
+              assert p[k]==q[k],k
+          PY
+          zstd -q -3 -T0 result/D236.sqlite -o result/D236.sqlite.zst
+          rm result/D236.sqlite
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d236-ag-recorded-roster-verified
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
