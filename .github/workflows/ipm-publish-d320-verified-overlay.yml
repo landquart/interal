@@ -1,0 +1,64 @@
+name: Publish verified D320 repair and experimental projections
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-publish-d320-verified-overlay.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/associative-index-retrieval-optimization-20261202
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-source-repair-results
+      - name: Recover verified canonical and experimental results
+        env:
+          GH_${{ github.token }}: TOKEN
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          fetch() {
+            curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" -o "$3.zip"
+            echo "$2  $3.zip" | sha256sum -c
+            unzip -oq "$3.zip" -d "$3"
+            (cd "$3"; sha256sum -c SHA256SUMS)
+          }
+          fetch 16418717807 83c1d4a85e5fb6301c1b045908b04daeedd5dad08a138c759e3752546923564b canonical
+          fetch 16419862207 34d4d4a77f0b24899472491397f9803c28048818e9c4304bafd3e70820d20e65 overlay
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path('overlay/receipt.json').read_text())
+          assert o['parent_checkpoint']=='D320' and o['canonical_unknown_source_uppers']==2089
+          assert o['canonical_lexemes']==14440 and o['canonical_source_pairs']==56650
+          assert o['canonical_rows_changed']==0 and o['all_existing_tables_byte_logically_equal']
+          assert o['logical_overlay_sha256']=='97c993910b1bc3a55662494c5fd62fa9946d3b9b00ffe385e2db07f90289fe3a'
+          assert not o['complete'] and not o['production_changed'] and not o['global_certified']
+          PY
+      - name: Commit verified receipts and replay data without replacing approved sources
+        run: |
+          set -euo pipefail
+          DIR=associativvordes/audit/experimental-index/ipm-source-repair-results/d320-reconstruction-20261210
+          mkdir -p "$DIR/canonical" "$DIR/overlay"
+          cp "$RUNNER_TEMP/canonical/"{parent.json,integration-receipt.json,bounds.jsonl.gz,held.json,source-audit.json,SHA256SUMS} "$DIR/canonical/"
+          cp "$RUNNER_TEMP/overlay/"{receipt.json,canonical-source-overlay.jsonl.gz,conditional-F-overlay.jsonl.gz,SHA256SUMS} "$DIR/overlay/"
+          for p in "$RUNNER_TEMP"/overlay/*/receipt.json; do
+            d=$(basename "$(dirname "$p")")
+            mkdir -p "$DIR/overlay/$d"
+            cp "$p" "$DIR/overlay/$d/"
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$DIR"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Persist verified D320 IPM delta and nine-source conditional reconstruction'
+          git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202 || {
+            git fetch origin audit/associative-index-retrieval-optimization-20261202
+            git rebase FETCH_HEAD
+            git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
+          }
+          echo "PUBLISHED_SHA $(git rev-parse HEAD)"
