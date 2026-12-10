@@ -1,0 +1,825 @@
+{
+  "recorded_only": true,
+  "records": [
+    {
+      "F": [
+        30.919061550312215,
+        30.919061550312215
+      ],
+      "archive_locks": [
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "legacy_model=? AND revision=?",
+          [
+            "stage643:model:ment:en:prefix:away:de",
+            149
+          ],
+          "0b385d90c2337f13b1745fdd6358a9670b1c6123e3d16610a5993536c376b7a9"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:ment:en:prefix:away:de"
+          ],
+          "6e5dc13b38a084b6dcbc76a2cb36ff0871e4bdd64c88756655ba6acfffc26090"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:ment:en:prefix:away:de"
+          ],
+          "376e4b0a27725cb1bd65396db4f4969804e8f9bfc9a46bf544185ab0908efe08"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:ment:en:prefix:away:de"
+          ],
+          "fba5bf87f05029ca673f38425a229a5d36d9b52e258a7bde03658581c047fe91"
+        ],
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:ment:en:prefix:away:de"
+          ],
+          "fba5bf87f05029ca673f38425a229a5d36d9b52e258a7bde03658581c047fe91"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:ment:en:prefix:away:de"
+          ],
+          "fba5bf87f05029ca673f38425a229a5d36d9b52e258a7bde03658581c047fe91"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:ment:en:prefix:away:de"
+          ],
+          "fba5bf87f05029ca673f38425a229a5d36d9b52e258a7bde03658581c047fe91"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "82483f4e77505c57e743843625a2baec46d503bb25b24fe4d4375fa68a306344"
+          ],
+          "439869e0b1b9e3c9f4d7acdf7eee7ba8d957674f152e902564408a0349dd7359"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "aa676db1ccc8fec57e62652bd6b5e62abff4f8e7b4fac03ab76f6e5caa959111"
+          ],
+          "62d82aa9fd6b233e166350b2aade20b219ef76c3777c4f47c18b369ae8b5a3c6"
+        ],
+        [
+          "stage643_v44_exact_disambiguated_historical_parent_scopes",
+          "model=? AND reference=? AND reading=?",
+          [
+            "stage643:model:ment:en:prefix:away:de",
+            "nondemented\tadj",
+            "en-nondemented-en-adj-m04fZt0f"
+          ],
+          "8e4e9e66fcd2e1ae5ae9560ec62f1c4e0061a2cd4aa24dbc3aa71b83b2b6718e"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "1f95aaa9a3bd849b9504e7a61a41f7394a1cbf09bed0e188ee554336f01cdd5e"
+          ],
+          "517a66765319d3a119c4c2b1db2742e27cae401526947200f239918e39f2e62f"
+        ],
+        [
+          "stage643_v72_exact_literary_and_physical_cohorts",
+          "model=? AND reference=? AND reading=?",
+          [
+            "stage643:model:ment:en:prefix:away:de",
+            "pseudodementia\tnoun",
+            "en-pseudodementia-en-noun-A5UF3yZB"
+          ],
+          "75dac05c407ea295614c1df4e32074620afc1b954325805e5d02abd7f70a3803"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "live_edges": [],
+      "live_q_sha256": "c118e8f0b165a7407bcc13625abaf034eed8e175e20806bffc2b1ec0007e28c3",
+      "live_rank_sha256": "de79e142b7cab34dc521369ca729a4192272162b3f184fd2352ef6f5a06320af",
+      "maximum_possible_F": 6.250965712527706,
+      "model": "stage643:model:ment:en:latin-pivot:dementia",
+      "proof": {
+        "exact_existing_evidence": {
+          "dementedly\tadv": {
+            "membership_unchanged": true,
+            "separate_documented_branch": "stage643:model:ment:en:prefix:away:de"
+          },
+          "nondemented\tadj": {
+            "BNC_conservative_token_count": 178,
+            "BNC_upper": 1.858113,
+            "UK_positive_literal_count": 36,
+            "UK_upper": 0.02029,
+            "membership_and_scope_hold_unchanged": true,
+            "prior": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "source_points_written": false
+          },
+          "pseudodementia\tnoun": {
+            "BNC_conservative_token_count": 29,
+            "BNC_upper": 0.302727,
+            "UK_positive_literal_count": 4,
+            "UK_upper": 0.002255,
+            "membership_and_scope_hold_unchanged": true,
+            "prior": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00374
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.002895
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "source_points_written": false
+          }
+        },
+        "full_archived_roster": [
+          [
+            "external",
+            "dementedly\tadv",
+            33.87095687379162,
+            33.87095687379162
+          ],
+          [
+            "external",
+            "nondemented\tadj",
+            100,
+            66.66666666666667
+          ],
+          [
+            "external",
+            "pseudodementia\tnoun",
+            66.68601101131524,
+            66.68601101131524
+          ]
+        ]
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:7029"
+    },
+    {
+      "F": [
+        21.236209577511424,
+        21.236209577511424
+      ],
+      "archive_locks": [
+        [
+          "stage643_owner_postroot_batch_model_split",
+          "legacy_model=?",
+          [
+            "stage643:model:voc:en:prefix:forward:pro"
+          ],
+          "c7de7dd1480e126b63fe00f603c0536592ab850f441a72fc821a3ca52abcb81c"
+        ],
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "legacy_model=? AND revision=?",
+          [
+            "stage643:model:voc:en:prefix:forward:pro",
+            147
+          ],
+          "0a50e169f1080f9e58073b039d6b6d603e9706f1acbb2524bf819fe007cb1271"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:voc:en:prefix:forward:pro"
+          ],
+          "19731716ddd1fa91f6ca14af4cef6ee58f8582e698184742058ec34307cfcf54"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:voc:en:prefix:forward:pro"
+          ],
+          "a04f88b6f0c22e4313b89841be382ef0907976cbdbef4545dd66045cd84616b2"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:voc:en:prefix:forward:pro"
+          ],
+          "892d85981bac4bc4736d8ed7ca0c7edddf4042e3bd6fafd6bfb0cf0a6e6a2577"
+        ],
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:voc:en:prefix:forward:pro"
+          ],
+          "892d85981bac4bc4736d8ed7ca0c7edddf4042e3bd6fafd6bfb0cf0a6e6a2577"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:voc:en:prefix:forward:pro"
+          ],
+          "c1e48109de5dda5c698808904ba0a6f094d5d766b8feb2da3b9965d8e3d4c7f1"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:voc:en:prefix:forward:pro"
+          ],
+          "c1e48109de5dda5c698808904ba0a6f094d5d766b8feb2da3b9965d8e3d4c7f1"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "5a1ada034d6b66147db47fd177042c54ead0d0af4123fa5a71fb6a05a1bed1a9"
+          ],
+          "efc69fa1c8dd057f3a98d6e26688d0ca3396177192929fdf1d1f21701c43437a"
+        ],
+        [
+          "stage643_v61_exact_written_mark_and_sol_voc_cohorts",
+          "model=? AND reference=? AND reading=?",
+          [
+            "stage643:model:voc:en:prefix:forward:pro",
+            "bronchoprovocation\tnoun",
+            "en-bronchoprovocation-en-noun-W6aZRlL4"
+          ],
+          "287af91f2cf7ffcaf197e5eb7a91f3b8d6457266d3d90fb06d96d736690d859d"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "6ef84c8663a91e9ae8db950b9762ade58501506540f0664ea8855e0197c098e6"
+          ],
+          "e4e49faadb420de4082021b0cc3e9ef8a6709a80e896491c595cf65579a3c753"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "1c8260d55e05f123d5e742d6d2e8ef4786827764f52fff90c73a71fa0a7dfd80"
+          ],
+          "5d0333d1945983b0ea06b2f28fc68e99f9c863799e289719be32cf9631762d73"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "4558ff5b3c87702f2fe7c9cf692dfdf0b2a52dee424387c21ed6346598a9ed11"
+          ],
+          "a1fc143ad132245328df9bd1064caa7b841ab429bf3156174d308caf5991438e"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "live_edges": [],
+      "live_q_sha256": "5cd03e084607c974ddb41e90f62e67e0443af310e9cf8a659115aa272681adb0",
+      "live_rank_sha256": "3d8e6410a38a0154838d0906015e6614543c85de2021a17682c392eca49d8feb",
+      "maximum_possible_F": 5.408732386171049,
+      "model": "stage643:model:voc:en:latin-pivot:provocatio",
+      "proof": {
+        "exact_existing_evidence": {
+          "bronchoprovocation\tnoun": {
+            "BNC_conservative_token_count": 16,
+            "BNC_upper": 0.167022,
+            "UK_positive_literal_count": 5,
+            "UK_upper": 0.002818,
+            "membership_and_scope_hold_unchanged": true,
+            "prior": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "source_points_written": false
+          },
+          "provocable\tadj": {
+            "membership_unchanged": true,
+            "separate_documented_branch": "stage643:model:voc:en:prefix:forward:pro"
+          },
+          "provocativeness\tnoun": {
+            "membership_unchanged": true,
+            "separate_documented_branch": "stage643:model:voc:en:latin-pivot:provocativus"
+          },
+          "unprovocative\tadj": {
+            "membership_unchanged": true,
+            "separate_documented_branch": "stage643:model:voc:en:latin-pivot:provocativus"
+          }
+        },
+        "full_archived_roster": [
+          [
+            "external",
+            "bronchoprovocation\tnoun",
+            100,
+            66.66666666666667
+          ],
+          [
+            "external",
+            "provocable\tadj",
+            100,
+            66.66666666666667
+          ],
+          [
+            "external",
+            "provocatively\tadv",
+            5.408732386171049,
+            5.408732386171049
+          ],
+          [
+            "external",
+            "provocativeness\tnoun",
+            66.6763453898193,
+            66.6763453898193
+          ],
+          [
+            "external",
+            "unprovocative\tadj",
+            66.90558963017068,
+            33.572256296837345
+          ]
+        ]
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:12674"
+    },
+    {
+      "F": [
+        30.919061550312215,
+        30.919061550312215
+      ],
+      "archive_locks": [
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "legacy_model=? AND revision=?",
+          [
+            "stage643:model:ment:en:prefix:away:de",
+            149
+          ],
+          "0b385d90c2337f13b1745fdd6358a9670b1c6123e3d16610a5993536c376b7a9"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:ment:en:prefix:away:de"
+          ],
+          "a0d9917d4b43854298cb19fd5e630c5caa0489910642689db7180735e9bcdc03"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:ment:en:prefix:away:de"
+          ],
+          "ad2b1b5ca9bc6724526c4dd61175514997e74a1f70e3d272e332ea1fd9ec0644"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:ment:en:prefix:away:de"
+          ],
+          "c4694750135a8dab39663c3347623fa2442395526153d7265af0b5bb192ba563"
+        ],
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:ment:en:prefix:away:de"
+          ],
+          "c4694750135a8dab39663c3347623fa2442395526153d7265af0b5bb192ba563"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:ment:en:prefix:away:de"
+          ],
+          "c4694750135a8dab39663c3347623fa2442395526153d7265af0b5bb192ba563"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:ment:en:prefix:away:de"
+          ],
+          "c4694750135a8dab39663c3347623fa2442395526153d7265af0b5bb192ba563"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "82483f4e77505c57e743843625a2baec46d503bb25b24fe4d4375fa68a306344"
+          ],
+          "439869e0b1b9e3c9f4d7acdf7eee7ba8d957674f152e902564408a0349dd7359"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "aa676db1ccc8fec57e62652bd6b5e62abff4f8e7b4fac03ab76f6e5caa959111"
+          ],
+          "62d82aa9fd6b233e166350b2aade20b219ef76c3777c4f47c18b369ae8b5a3c6"
+        ],
+        [
+          "stage643_v44_exact_disambiguated_historical_parent_scopes",
+          "model=? AND reference=? AND reading=?",
+          [
+            "stage643:model:ment:en:prefix:away:de",
+            "nondemented\tadj",
+            "en-nondemented-en-adj-m04fZt0f"
+          ],
+          "8e4e9e66fcd2e1ae5ae9560ec62f1c4e0061a2cd4aa24dbc3aa71b83b2b6718e"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "1f95aaa9a3bd849b9504e7a61a41f7394a1cbf09bed0e188ee554336f01cdd5e"
+          ],
+          "517a66765319d3a119c4c2b1db2742e27cae401526947200f239918e39f2e62f"
+        ],
+        [
+          "stage643_v72_exact_literary_and_physical_cohorts",
+          "model=? AND reference=? AND reading=?",
+          [
+            "stage643:model:ment:en:prefix:away:de",
+            "pseudodementia\tnoun",
+            "en-pseudodementia-en-noun-A5UF3yZB"
+          ],
+          "75dac05c407ea295614c1df4e32074620afc1b954325805e5d02abd7f70a3803"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "live_edges": [],
+      "live_q_sha256": "c118e8f0b165a7407bcc13625abaf034eed8e175e20806bffc2b1ec0007e28c3",
+      "live_rank_sha256": "de79e142b7cab34dc521369ca729a4192272162b3f184fd2352ef6f5a06320af",
+      "maximum_possible_F": 6.250965712527706,
+      "model": "stage643:model:ment:en:latin-pivot:dementia",
+      "proof": {
+        "exact_existing_evidence": {
+          "dementedly\tadv": {
+            "membership_unchanged": true,
+            "separate_documented_branch": "stage643:model:ment:en:prefix:away:de"
+          },
+          "nondemented\tadj": {
+            "BNC_conservative_token_count": 178,
+            "BNC_upper": 1.858113,
+            "UK_positive_literal_count": 36,
+            "UK_upper": 0.02029,
+            "membership_and_scope_hold_unchanged": true,
+            "prior": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "source_points_written": false
+          },
+          "pseudodementia\tnoun": {
+            "BNC_conservative_token_count": 29,
+            "BNC_upper": 0.302727,
+            "UK_positive_literal_count": 4,
+            "UK_upper": 0.002255,
+            "membership_and_scope_hold_unchanged": true,
+            "prior": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00374
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.002895
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "source_points_written": false
+          }
+        },
+        "full_archived_roster": [
+          [
+            "external",
+            "dementedly\tadv",
+            33.87095687379162,
+            33.87095687379162
+          ],
+          [
+            "external",
+            "nondemented\tadj",
+            100,
+            66.66666666666667
+          ],
+          [
+            "external",
+            "pseudodementia\tnoun",
+            66.68601101131524,
+            66.68601101131524
+          ]
+        ]
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:7029"
+    },
+    {
+      "F": [
+        21.236209577511424,
+        21.236209577511424
+      ],
+      "archive_locks": [
+        [
+          "stage643_owner_postroot_batch_model_split",
+          "legacy_model=?",
+          [
+            "stage643:model:voc:en:prefix:forward:pro"
+          ],
+          "c7de7dd1480e126b63fe00f603c0536592ab850f441a72fc821a3ca52abcb81c"
+        ],
+        [
+          "stage643_owner_postroot_batch_model_split_history",
+          "legacy_model=? AND revision=?",
+          [
+            "stage643:model:voc:en:prefix:forward:pro",
+            147
+          ],
+          "0a50e169f1080f9e58073b039d6b6d603e9706f1acbb2524bf819fe007cb1271"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:voc:en:prefix:forward:pro"
+          ],
+          "7ec8fda8be3214ae3efd427e4f3bb544cadf91153752cd45b2e9a2ad2d0bdb60"
+        ],
+        [
+          "stage643_shared_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:voc:en:prefix:forward:pro"
+          ],
+          "8f1442170ad17f8f4eef7c9b40283219958a137adbdd01a17f2854e45d567e9d"
+        ],
+        [
+          "stage643_extended_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:voc:en:prefix:forward:pro"
+          ],
+          "798993e12b6676b4a2c9945d4cd67bed3343fe06e1c35c7b2c9a94aa3af3557e"
+        ],
+        [
+          "stage643_archive_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:voc:en:prefix:forward:pro"
+          ],
+          "798993e12b6676b4a2c9945d4cd67bed3343fe06e1c35c7b2c9a94aa3af3557e"
+        ],
+        [
+          "stage643_archive_head_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:voc:en:prefix:forward:pro"
+          ],
+          "5b3deee18fc2c3740f2f926813f11f2d9ce8d931274cb496a42a6388a93b8e85"
+        ],
+        [
+          "stage643_locator_POS_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:voc:en:prefix:forward:pro"
+          ],
+          "5b3deee18fc2c3740f2f926813f11f2d9ce8d931274cb496a42a6388a93b8e85"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "5a1ada034d6b66147db47fd177042c54ead0d0af4123fa5a71fb6a05a1bed1a9"
+          ],
+          "efc69fa1c8dd057f3a98d6e26688d0ca3396177192929fdf1d1f21701c43437a"
+        ],
+        [
+          "stage643_v61_exact_written_mark_and_sol_voc_cohorts",
+          "model=? AND reference=? AND reading=?",
+          [
+            "stage643:model:voc:en:prefix:forward:pro",
+            "bronchoprovocation\tnoun",
+            "en-bronchoprovocation-en-noun-W6aZRlL4"
+          ],
+          "287af91f2cf7ffcaf197e5eb7a91f3b8d6457266d3d90fb06d96d736690d859d"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "6ef84c8663a91e9ae8db950b9762ade58501506540f0664ea8855e0197c098e6"
+          ],
+          "e4e49faadb420de4082021b0cc3e9ef8a6709a80e896491c595cf65579a3c753"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "1c8260d55e05f123d5e742d6d2e8ef4786827764f52fff90c73a71fa0a7dfd80"
+          ],
+          "5d0333d1945983b0ea06b2f28fc68e99f9c863799e289719be32cf9631762d73"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "4558ff5b3c87702f2fe7c9cf692dfdf0b2a52dee424387c21ed6346598a9ed11"
+          ],
+          "a1fc143ad132245328df9bd1064caa7b841ab429bf3156174d308caf5991438e"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "live_edges": [],
+      "live_q_sha256": "5cd03e084607c974ddb41e90f62e67e0443af310e9cf8a659115aa272681adb0",
+      "live_rank_sha256": "3d8e6410a38a0154838d0906015e6614543c85de2021a17682c392eca49d8feb",
+      "maximum_possible_F": 5.408732386171049,
+      "model": "stage643:model:voc:en:latin-pivot:provocatio",
+      "proof": {
+        "exact_existing_evidence": {
+          "bronchoprovocation\tnoun": {
+            "BNC_conservative_token_count": 16,
+            "BNC_upper": 0.167022,
+            "UK_positive_literal_count": 5,
+            "UK_upper": 0.002818,
+            "membership_and_scope_hold_unchanged": true,
+            "prior": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "source_points_written": false
+          },
+          "provocable\tadj": {
+            "membership_unchanged": true,
+            "separate_documented_branch": "stage643:model:voc:en:prefix:forward:pro"
+          },
+          "provocativeness\tnoun": {
+            "membership_unchanged": true,
+            "separate_documented_branch": "stage643:model:voc:en:latin-pivot:provocativus"
+          },
+          "unprovocative\tadj": {
+            "membership_unchanged": true,
+            "separate_documented_branch": "stage643:model:voc:en:latin-pivot:provocativus"
+          }
+        },
+        "full_archived_roster": [
+          [
+            "external",
+            "bronchoprovocation\tnoun",
+            100,
+            66.66666666666667
+          ],
+          [
+            "external",
+            "provocable\tadj",
+            100,
+            66.66666666666667
+          ],
+          [
+            "external",
+            "provocatively\tadv",
+            5.408732386171049,
+            5.408732386171049
+          ],
+          [
+            "external",
+            "provocativeness\tnoun",
+            66.6763453898193,
+            66.6763453898193
+          ],
+          [
+            "external",
+            "unprovocative\tadj",
+            66.90558963017068,
+            33.572256296837345
+          ]
+        ]
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:12674"
+    }
+  ]
+}
