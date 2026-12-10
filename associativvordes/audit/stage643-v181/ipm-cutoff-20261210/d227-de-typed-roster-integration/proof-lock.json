@@ -1,0 +1,22 @@
+{
+  "models": [
+    "stage643:model:port:de:french-pivot:transporteur",
+    "stage643:model:reg:de:latin-pivot:directivus",
+    "stage643:model:struct:de:french-pivot:reconstruction"
+  ],
+  "parent_tables": [
+    "stage643_current_recorded_pool",
+    "stage643_model_rank",
+    "stage643_working_rank",
+    "binding",
+    "ipm_lexeme",
+    "ipm_lexeme_source",
+    "model",
+    "stage643_frequency_replay",
+    "stage643_membership_ipm",
+    "stage643_en_bnc_envelopes_d226"
+  ],
+  "proofs": [
+    "68683d45eb07812541154dfdfd1914a1bf744cdaae718083621d4fc95a8655f9"
+  ]
+}

@@ -1,0 +1,3 @@
+# D227: finalize only recorded comparisons after the typed German lower bounds
+
+Direktive, Transporteur and Rekonstruktion had previously been left open by the positive lexical frequency gate. D225 establishes their exact typed positive lower intervals without assigning sense points. The D227 proof independently checks all recorded competitors against exact existing owner partitions using the preserved D218/D221 source-backed archive contrasts. Without D225 the same code qualifies none of the three. Both rank projections are updated; old membership, historical bounds and point values stay unchanged. This says nothing about global inventory completeness, production or the unadmitted intake queue.

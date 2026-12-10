@@ -1,0 +1,83 @@
+name: V181 D227 English BNC intervals and German typed recorded rosters
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d227-en-bnc-de-rosters.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d227-de-typed-roster-integration/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch and verify exact D225 checkpoint and locked BNC source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/ssharoff/robust/0c167487798b804c9128f4bf35558ea8fc1772df/bnc-doc.num.xz' -o bnc-doc.num.xz &
+          BNC=$!
+          for attempt in $(seq 1 54); do
+            curl -fLsS --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/48497046697/artifacts?name=v181-d225-national-verified-checkpoint" -o parent-manifest.json
+            if python -c 'import json; assert len(json.load(open("parent-manifest.json"))["artifacts"]) == 1' 2>/dev/null; then break; fi
+            sleep 10
+          done
+          read -r parent_id parent_sha < <(python - <<'PY'
+          import json,re
+          with open('parent-manifest.json') as f:a,=json.load(f)['artifacts']
+          assert a['name']=='v181-d225-national-verified-checkpoint' and not a['expired']
+          digest=a['digest']
+          assert re.fullmatch(r'sha256:[a-f0-9]{64}',digest)
+          print(a['id'],digest.split(':')[1])
+          PY
+          )
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$parent_id/zip" -o parent.zip
+          printf '%s  parent.zip\n' "$parent_sha" | sha256sum -c
+          unzip -oq parent.zip
+          sha256sum -c SHA256SUMS
+          zstd -dq D225.sqlite.zst
+          wait "$BNC"
+          echo 'c1d7352198fdd0fb319b18218ba2796ed57605d2b6142d98a0301d74e6af3040  bnc-doc.num.xz' | sha256sum -c
+      - name: Replay BNC fixture, then independently verify positive German recorded rosters
+        shell: bash
+        run: |
+          set -euo pipefail
+          B="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210"
+          E="$B/d226-four-en-bnc-envelopes"
+          G="$B/d226-de-sourced-rosters"
+          P="$B/d227-de-typed-roster-integration"
+          APP="$GITHUB_WORKSPACE/associativvordes/frequency lists/en/bnc-clean2.lemmatized_spacy_ipm6.json"
+          cd "$RUNNER_TEMP"
+          python "$E/scan.py" bnc-doc.num.xz en-scan.json
+          gzip -dc "$E/scan.json.gz" | cmp en-scan.json -
+          python "$E/replay.py" D225.sqlite en-scan.json "$APP" en-proof.json
+          cmp en-proof.json "$E/proof.json"
+          python "$E/test_guards.py" D225.sqlite en-scan.json "$APP"
+          python "$E/apply.py" D225.sqlite parent.json en-scan.json "$APP" en-proof.json D226.sqlite d226.json
+          python "$G/compile.py" D226.sqlite > de-proof.json
+          gzip -dc "$G/proof.json.gz" | cmp de-proof.json -
+          python "$P/apply.py" D226.sqlite d226.json "$P/proof-lock.json" D227.sqlite d227.json de-proof.json
+          python - "$E/integration-receipt.json" d226.json "$P/integration-receipt.json" d227.json <<'PY'
+          import json,sys
+          a,b,c,d=[json.load(open(k)) for k in sys.argv[1:]]
+          for q in (a,b,c,d):q.pop("physical_sha256")
+          assert a==b and c==d
+          PY
+          mkdir artifact
+          zstd -q -3 -T0 D227.sqlite -o artifact/D227.sqlite.zst
+          cp d227.json artifact/parent.json
+          cp d226.json artifact/d226-receipt.json
+          (cd artifact; sha256sum D227.sqlite.zst parent.json d226-receipt.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d227-national-verified-checkpoint
+          path: ${{ runner.temp }}/artifact/
