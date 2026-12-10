@@ -1,0 +1,8323 @@
+{
+  "checkpoint": "D350-historical-sheet-parity",
+  "source": {
+    "title": "Interal — IPM всех 180 ассоциативных семей",
+    "modified": "2026-11-25T21:48:47.641Z",
+    "range": "ru!A1:H1629",
+    "rows": 1628,
+    "source_columns": [
+      "ID",
+      "Семья",
+      "Лемма / смысл",
+      "Включена",
+      "Поисковая форма",
+      "hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json",
+      "rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+      "ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json"
+    ],
+    "note": "Private historical spreadsheet, matched exact numeric ID and NFC casefolded head or recorded word; no spreadsheet changes."
+  },
+  "bySource": {
+    "rnc": {
+      "checked": 620,
+      "found": 553,
+      "positive": 0,
+      "zero": 553,
+      "nonzero_or_unknown": [],
+      "unmatched": 67
+    },
+    "ruwac": {
+      "checked": 5,
+      "found": 5,
+      "positive": 0,
+      "zero": 0,
+      "nonzero_or_unknown": [
+        {
+          "lexeme_id": "et11:lexeme:10056",
+          "matches": [
+            {
+              "row": 1283,
+              "old_id": 10056,
+              "word": "ридикюльный (смешной, устар.)",
+              "head": "ридикюльный",
+              "ipm": "0–? (усеч.)"
+            }
+          ]
+        },
+        {
+          "lexeme_id": "et11:lexeme:10057",
+          "matches": [
+            {
+              "row": 1284,
+              "old_id": 10057,
+              "word": "ридикюльно (смешно, устар.)",
+              "head": "ридикюльно",
+              "ipm": "0–? (усеч.)"
+            }
+          ]
+        },
+        {
+          "lexeme_id": "et11:lexeme:1774",
+          "matches": [
+            {
+              "row": 198,
+              "old_id": 1774,
+              "word": "альтер эго",
+              "head": "альтер эго",
+              "ipm": "0–? (усеч.)"
+            }
+          ]
+        },
+        {
+          "lexeme_id": "et11:lexeme:2376",
+          "matches": [
+            {
+              "row": 288,
+              "old_id": 2376,
+              "word": "капасите (устар.)",
+              "head": "капасите",
+              "ipm": "0–? (усеч.)"
+            }
+          ]
+        },
+        {
+          "lexeme_id": "et11:lexeme:2377",
+          "matches": [
+            {
+              "row": 289,
+              "old_id": 2377,
+              "word": "капаситет (устар.)",
+              "head": "капаситет",
+              "ipm": "0–? (усеч.)"
+            }
+          ]
+        }
+      ],
+      "unmatched": 0
+    }
+  },
+  "fr": {
+    "status": "not_available_in_historical_sheet",
+    "reason": "The November 25 sheet predates addition of Lexique383 and LeXiK; French tab contains subtitles and frWaC only."
+  },
+  "new_exact_ipm": 0,
+  "remaining_unknown_upper": 736,
+  "source_roster_unchanged": true,
+  "index_changed": false,
+  "results": [
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10012",
+      "word": "ректификация",
+      "matches": [
+        {
+          "row": 1272,
+          "old_id": 10012,
+          "word": "ректификация",
+          "head": "ректификация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10056",
+      "word": "ридикюльный (смешной, устар.)",
+      "matches": [
+        {
+          "row": 1283,
+          "old_id": 10056,
+          "word": "ридикюльный (смешной, устар.)",
+          "head": "ридикюльный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10057",
+      "word": "ридикюльно (смешно, устар.)",
+      "matches": [
+        {
+          "row": 1284,
+          "old_id": 10057,
+          "word": "ридикюльно (смешно, устар.)",
+          "head": "ридикюльно",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10113",
+      "word": "руптура",
+      "matches": [
+        {
+          "row": 1285,
+          "old_id": 10113,
+          "word": "руптура",
+          "head": "руптура",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10116",
+      "word": "эрупция",
+      "matches": [
+        {
+          "row": 1288,
+          "old_id": 10116,
+          "word": "эрупция",
+          "head": "эрупция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10177",
+      "word": "салями",
+      "matches": [
+        {
+          "row": 1293,
+          "old_id": 10177,
+          "word": "салями",
+          "head": "салями",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10178",
+      "word": "сальса",
+      "matches": [
+        {
+          "row": 1294,
+          "old_id": 10178,
+          "word": "сальса",
+          "head": "сальса",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10179",
+      "word": "салинный",
+      "matches": [
+        {
+          "row": 1295,
+          "old_id": 10179,
+          "word": "салинный",
+          "head": "салинный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10209",
+      "word": "сальваж",
+      "matches": [
+        {
+          "row": 1296,
+          "old_id": 10209,
+          "word": "сальваж",
+          "head": "сальваж",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10250",
+      "word": "санировать",
+      "matches": [
+        {
+          "row": 1303,
+          "old_id": 10250,
+          "word": "санировать",
+          "head": "санировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10292",
+      "word": "сциентизм",
+      "matches": [
+        {
+          "row": 1304,
+          "old_id": 10292,
+          "word": "сциентизм",
+          "head": "сциентизм",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10293",
+      "word": "сциентистский",
+      "matches": [
+        {
+          "row": 1305,
+          "old_id": 10293,
+          "word": "сциентистский",
+          "head": "сциентистский",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10377",
+      "word": "эндоскоп",
+      "matches": [
+        {
+          "row": 1309,
+          "old_id": 10377,
+          "word": "эндоскоп",
+          "head": "эндоскоп",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10378",
+      "word": "эндоскопия",
+      "matches": [
+        {
+          "row": 1310,
+          "old_id": 10378,
+          "word": "эндоскопия",
+          "head": "эндоскопия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10384",
+      "word": "эндоскопический",
+      "matches": [
+        {
+          "row": 1316,
+          "old_id": 10384,
+          "word": "эндоскопический",
+          "head": "эндоскопический",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10385",
+      "word": "стробоскоп",
+      "matches": [
+        {
+          "row": 1317,
+          "old_id": 10385,
+          "word": "стробоскоп",
+          "head": "стробоскоп",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10387",
+      "word": "лапароскопия",
+      "matches": [
+        {
+          "row": 1319,
+          "old_id": 10387,
+          "word": "лапароскопия",
+          "head": "лапароскопия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10388",
+      "word": "гастроскопия",
+      "matches": [
+        {
+          "row": 1320,
+          "old_id": 10388,
+          "word": "гастроскопия",
+          "head": "гастроскопия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10453",
+      "word": "диссекция",
+      "matches": [
+        {
+          "row": 1325,
+          "old_id": 10453,
+          "word": "диссекция",
+          "head": "диссекция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10454",
+      "word": "секанс",
+      "matches": [
+        {
+          "row": 1326,
+          "old_id": 10454,
+          "word": "секанс",
+          "head": "секанс",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10456",
+      "word": "сегментация",
+      "matches": [
+        {
+          "row": 1328,
+          "old_id": 10456,
+          "word": "сегментация",
+          "head": "сегментация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10457",
+      "word": "сегментировать",
+      "matches": [
+        {
+          "row": 1329,
+          "old_id": 10457,
+          "word": "сегментировать",
+          "head": "сегментировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10458",
+      "word": "резекция",
+      "matches": [
+        {
+          "row": 1330,
+          "old_id": 10458,
+          "word": "резекция",
+          "head": "резекция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10520",
+      "word": "седимент",
+      "matches": [
+        {
+          "row": 1331,
+          "old_id": 10520,
+          "word": "седимент",
+          "head": "седимент",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10525",
+      "word": "посессивный",
+      "matches": [
+        {
+          "row": 1336,
+          "old_id": 10525,
+          "word": "посессивный",
+          "head": "посессивный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10526",
+      "word": "седиментация",
+      "matches": [
+        {
+          "row": 1337,
+          "old_id": 10526,
+          "word": "седиментация",
+          "head": "седиментация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10580",
+      "word": "секвенция",
+      "matches": [
+        {
+          "row": 1338,
+          "old_id": 10580,
+          "word": "секвенция",
+          "head": "секвенция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10581",
+      "word": "секвенциальный",
+      "matches": [
+        {
+          "row": 1339,
+          "old_id": 10581,
+          "word": "секвенциальный",
+          "head": "секвенциальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10583",
+      "word": "консеквенция",
+      "matches": [
+        {
+          "row": 1341,
+          "old_id": 10583,
+          "word": "консеквенция",
+          "head": "консеквенция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10584",
+      "word": "сиквел",
+      "matches": [
+        {
+          "row": 1342,
+          "old_id": 10584,
+          "word": "сиквел",
+          "head": "сиквел",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10624",
+      "word": "сервитут",
+      "matches": [
+        {
+          "row": 1346,
+          "old_id": 10624,
+          "word": "сервитут",
+          "head": "сервитут",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10625",
+      "word": "сервильный",
+      "matches": [
+        {
+          "row": 1347,
+          "old_id": 10625,
+          "word": "сервильный",
+          "head": "сервильный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10627",
+      "word": "сервильность",
+      "matches": [
+        {
+          "row": 1349,
+          "old_id": 10627,
+          "word": "сервильность",
+          "head": "сервильность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10699",
+      "word": "сигнатура",
+      "matches": [
+        {
+          "row": 1352,
+          "old_id": 10699,
+          "word": "сигнатура",
+          "head": "сигнатура",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10700",
+      "word": "сигнификация",
+      "matches": [
+        {
+          "row": 1353,
+          "old_id": 10700,
+          "word": "сигнификация",
+          "head": "сигнификация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10703",
+      "word": "десигнация",
+      "matches": [
+        {
+          "row": 1356,
+          "old_id": 10703,
+          "word": "десигнация",
+          "head": "десигнация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10704",
+      "word": "инсигнии",
+      "matches": [
+        {
+          "row": 1357,
+          "old_id": 10704,
+          "word": "инсигнии",
+          "head": "инсигнии",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10759",
+      "word": "симулятор",
+      "matches": [
+        {
+          "row": 1360,
+          "old_id": 10759,
+          "word": "симулятор",
+          "head": "симулятор",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1076",
+      "word": "адвент",
+      "matches": [
+        {
+          "row": 116,
+          "old_id": 1076,
+          "word": "адвент",
+          "head": "адвент",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10761",
+      "word": "симилярный",
+      "matches": [
+        {
+          "row": 1362,
+          "old_id": 10761,
+          "word": "симилярный",
+          "head": "симилярный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10762",
+      "word": "факсимиле",
+      "matches": [
+        {
+          "row": 1363,
+          "old_id": 10762,
+          "word": "факсимиле",
+          "head": "факсимиле",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10812",
+      "word": "солитарный",
+      "matches": [
+        {
+          "row": 1368,
+          "old_id": 10812,
+          "word": "солитарный",
+          "head": "солитарный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10813",
+      "word": "солилоквий",
+      "matches": [
+        {
+          "row": 1369,
+          "old_id": 10813,
+          "word": "солилоквий",
+          "head": "солилоквий",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10815",
+      "word": "солипсизм",
+      "matches": [
+        {
+          "row": 1371,
+          "old_id": 10815,
+          "word": "солипсизм",
+          "head": "солипсизм",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10816",
+      "word": "солипсист",
+      "matches": [
+        {
+          "row": 1372,
+          "old_id": 10816,
+          "word": "солипсист",
+          "head": "солипсист",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1082",
+      "word": "интервенционный",
+      "matches": [
+        {
+          "row": 122,
+          "old_id": 1082,
+          "word": "интервенционный",
+          "head": "интервенционный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1083",
+      "word": "превенция",
+      "matches": [
+        {
+          "row": 123,
+          "old_id": 1083,
+          "word": "превенция",
+          "head": "превенция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1084",
+      "word": "инвенция",
+      "matches": [
+        {
+          "row": 124,
+          "old_id": 1084,
+          "word": "инвенция",
+          "head": "инвенция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10881",
+      "word": "солюция",
+      "matches": [
+        {
+          "row": 1373,
+          "old_id": 10881,
+          "word": "солюция",
+          "head": "солюция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10882",
+      "word": "сольвент",
+      "matches": [
+        {
+          "row": 1374,
+          "old_id": 10882,
+          "word": "сольвент",
+          "head": "сольвент",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10884",
+      "word": "абсолюция",
+      "matches": [
+        {
+          "row": 1376,
+          "old_id": 10884,
+          "word": "абсолюция",
+          "head": "абсолюция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10952",
+      "word": "сонорный",
+      "matches": [
+        {
+          "row": 1380,
+          "old_id": 10952,
+          "word": "сонорный",
+          "head": "сонорный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10953",
+      "word": "сонорность",
+      "matches": [
+        {
+          "row": 1381,
+          "old_id": 10953,
+          "word": "сонорность",
+          "head": "сонорность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10954",
+      "word": "консонанс",
+      "matches": [
+        {
+          "row": 1382,
+          "old_id": 10954,
+          "word": "консонанс",
+          "head": "консонанс",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10957",
+      "word": "сонар",
+      "matches": [
+        {
+          "row": 1385,
+          "old_id": 10957,
+          "word": "сонар",
+          "head": "сонар",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:10960",
+      "word": "диссонантный",
+      "matches": [
+        {
+          "row": 1388,
+          "old_id": 10960,
+          "word": "диссонантный",
+          "head": "диссонантный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11040",
+      "word": "респект",
+      "matches": [
+        {
+          "row": 1392,
+          "old_id": 11040,
+          "word": "респект",
+          "head": "респект",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11125",
+      "word": "спиритуальный",
+      "matches": [
+        {
+          "row": 1401,
+          "old_id": 11125,
+          "word": "спиритуальный",
+          "head": "спиритуальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11126",
+      "word": "респирация",
+      "matches": [
+        {
+          "row": 1402,
+          "old_id": 11126,
+          "word": "респирация",
+          "head": "респирация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11128",
+      "word": "инспирация",
+      "matches": [
+        {
+          "row": 1404,
+          "old_id": 11128,
+          "word": "инспирация",
+          "head": "инспирация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11129",
+      "word": "аспирация",
+      "matches": [
+        {
+          "row": 1405,
+          "old_id": 11129,
+          "word": "аспирация",
+          "head": "аспирация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11130",
+      "word": "транспирация",
+      "matches": [
+        {
+          "row": 1406,
+          "old_id": 11130,
+          "word": "транспирация",
+          "head": "транспирация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11132",
+      "word": "аспиратор",
+      "matches": [
+        {
+          "row": 1408,
+          "old_id": 11132,
+          "word": "аспиратор",
+          "head": "аспиратор",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11221",
+      "word": "субстанциальный",
+      "matches": [
+        {
+          "row": 1421,
+          "old_id": 11221,
+          "word": "субстанциальный",
+          "head": "субстанциальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11266",
+      "word": "стриктура",
+      "matches": [
+        {
+          "row": 1422,
+          "old_id": 11266,
+          "word": "стриктура",
+          "head": "стриктура",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11268",
+      "word": "рестриктивный",
+      "matches": [
+        {
+          "row": 1424,
+          "old_id": 11268,
+          "word": "рестриктивный",
+          "head": "рестриктивный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11269",
+      "word": "констрикция",
+      "matches": [
+        {
+          "row": 1425,
+          "old_id": 11269,
+          "word": "констрикция",
+          "head": "констрикция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11422",
+      "word": "консумпция",
+      "matches": [
+        {
+          "row": 1441,
+          "old_id": 11422,
+          "word": "консумпция",
+          "head": "консумпция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11425",
+      "word": "субсумпция",
+      "matches": [
+        {
+          "row": 1444,
+          "old_id": 11425,
+          "word": "субсумпция",
+          "head": "субсумпция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11426",
+      "word": "консумеризм",
+      "matches": [
+        {
+          "row": 1445,
+          "old_id": 11426,
+          "word": "консумеризм",
+          "head": "консумеризм",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11427",
+      "word": "консумировать",
+      "matches": [
+        {
+          "row": 1446,
+          "old_id": 11427,
+          "word": "консумировать",
+          "head": "консумировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11487",
+      "word": "тангенс",
+      "matches": [
+        {
+          "row": 1447,
+          "old_id": 11487,
+          "word": "тангенс",
+          "head": "тангенс",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11488",
+      "word": "тангенциальный",
+      "matches": [
+        {
+          "row": 1448,
+          "old_id": 11488,
+          "word": "тангенциальный",
+          "head": "тангенциальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11493",
+      "word": "контагиозный",
+      "matches": [
+        {
+          "row": 1453,
+          "old_id": 11493,
+          "word": "контагиозный",
+          "head": "контагиозный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11494",
+      "word": "тактильность",
+      "matches": [
+        {
+          "row": 1454,
+          "old_id": 11494,
+          "word": "тактильность",
+          "head": "тактильность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11557",
+      "word": "технократия",
+      "matches": [
+        {
+          "row": 1461,
+          "old_id": 11557,
+          "word": "технократия",
+          "head": "технократия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11615",
+      "word": "тегумент",
+      "matches": [
+        {
+          "row": 1472,
+          "old_id": 11615,
+          "word": "тегумент",
+          "head": "тегумент",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11694",
+      "word": "телемедицина",
+      "matches": [
+        {
+          "row": 1481,
+          "old_id": 11694,
+          "word": "телемедицина",
+          "head": "телемедицина",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11695",
+      "word": "телеконференция",
+      "matches": [
+        {
+          "row": 1482,
+          "old_id": 11695,
+          "word": "телеконференция",
+          "head": "телеконференция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11698",
+      "word": "телеграфия",
+      "matches": [
+        {
+          "row": 1485,
+          "old_id": 11698,
+          "word": "телеграфия",
+          "head": "телеграфия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11699",
+      "word": "телеработа",
+      "matches": [
+        {
+          "row": 1486,
+          "old_id": 11699,
+          "word": "телеработа",
+          "head": "телеработа",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11743",
+      "word": "темпоральный",
+      "matches": [
+        {
+          "row": 1489,
+          "old_id": 11743,
+          "word": "темпоральный",
+          "head": "темпоральный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11744",
+      "word": "темпоральность",
+      "matches": [
+        {
+          "row": 1490,
+          "old_id": 11744,
+          "word": "темпоральность",
+          "head": "темпоральность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11745",
+      "word": "темпорарий",
+      "matches": [
+        {
+          "row": 1491,
+          "old_id": 11745,
+          "word": "темпорарий",
+          "head": "темпорарий",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11746",
+      "word": "темпоралии",
+      "matches": [
+        {
+          "row": 1492,
+          "old_id": 11746,
+          "word": "темпоралии",
+          "head": "темпоралии",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11832",
+      "word": "тенант",
+      "matches": [
+        {
+          "row": 1493,
+          "old_id": 11832,
+          "word": "тенант",
+          "head": "тенант",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11835",
+      "word": "ретенция",
+      "matches": [
+        {
+          "row": 1496,
+          "old_id": 11835,
+          "word": "ретенция",
+          "head": "ретенция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11836",
+      "word": "детенция",
+      "matches": [
+        {
+          "row": 1497,
+          "old_id": 11836,
+          "word": "детенция",
+          "head": "детенция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11837",
+      "word": "абстиненция",
+      "matches": [
+        {
+          "row": 1498,
+          "old_id": 11837,
+          "word": "абстиненция",
+          "head": "абстиненция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11838",
+      "word": "ретенционный",
+      "matches": [
+        {
+          "row": 1499,
+          "old_id": 11838,
+          "word": "ретенционный",
+          "head": "ретенционный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11839",
+      "word": "абстинентный",
+      "matches": [
+        {
+          "row": 1500,
+          "old_id": 11839,
+          "word": "абстинентный",
+          "head": "абстинентный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11930",
+      "word": "тензия",
+      "matches": [
+        {
+          "row": 1503,
+          "old_id": 11930,
+          "word": "тензия",
+          "head": "тензия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11931",
+      "word": "экстензия",
+      "matches": [
+        {
+          "row": 1504,
+          "old_id": 11931,
+          "word": "экстензия",
+          "head": "экстензия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11937",
+      "word": "интенциональный",
+      "matches": [
+        {
+          "row": 1510,
+          "old_id": 11937,
+          "word": "интенциональный",
+          "head": "интенциональный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11985",
+      "word": "терренный",
+      "matches": [
+        {
+          "row": 1515,
+          "old_id": 11985,
+          "word": "терренный",
+          "head": "терренный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:11986",
+      "word": "территориальность",
+      "matches": [
+        {
+          "row": 1516,
+          "old_id": 11986,
+          "word": "территориальность",
+          "head": "территориальность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12042",
+      "word": "претекст",
+      "matches": [
+        {
+          "row": 1521,
+          "old_id": 12042,
+          "word": "претекст",
+          "head": "претекст",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12045",
+      "word": "контекстуальный",
+      "matches": [
+        {
+          "row": 1524,
+          "old_id": 12045,
+          "word": "контекстуальный",
+          "head": "контекстуальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12046",
+      "word": "контекстуализировать",
+      "matches": [
+        {
+          "row": 1525,
+          "old_id": 12046,
+          "word": "контекстуализировать",
+          "head": "контекстуализировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12128",
+      "word": "термография",
+      "matches": [
+        {
+          "row": 1532,
+          "old_id": 12128,
+          "word": "термография",
+          "head": "термография",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12129",
+      "word": "гипотермия",
+      "matches": [
+        {
+          "row": 1533,
+          "old_id": 12129,
+          "word": "гипотермия",
+          "head": "гипотермия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12130",
+      "word": "гипертермия",
+      "matches": [
+        {
+          "row": 1534,
+          "old_id": 12130,
+          "word": "гипертермия",
+          "head": "гипертермия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12131",
+      "word": "геотермия",
+      "matches": [
+        {
+          "row": 1535,
+          "old_id": 12131,
+          "word": "геотермия",
+          "head": "геотермия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12132",
+      "word": "эндотермический",
+      "matches": [
+        {
+          "row": 1536,
+          "old_id": 12132,
+          "word": "эндотермический",
+          "head": "эндотермический",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12134",
+      "word": "термопласт",
+      "matches": [
+        {
+          "row": 1538,
+          "old_id": 12134,
+          "word": "термопласт",
+          "head": "термопласт",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12135",
+      "word": "экзотермический",
+      "matches": [
+        {
+          "row": 1539,
+          "old_id": 12135,
+          "word": "экзотермический",
+          "head": "экзотермический",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12137",
+      "word": "гидротермальный",
+      "matches": [
+        {
+          "row": 1541,
+          "old_id": 12137,
+          "word": "гидротермальный",
+          "head": "гидротермальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12216",
+      "word": "тракция",
+      "matches": [
+        {
+          "row": 1542,
+          "old_id": 12216,
+          "word": "тракция",
+          "head": "тракция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12219",
+      "word": "аттракция",
+      "matches": [
+        {
+          "row": 1545,
+          "old_id": 12219,
+          "word": "аттракция",
+          "head": "аттракция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12222",
+      "word": "контракция",
+      "matches": [
+        {
+          "row": 1548,
+          "old_id": 12222,
+          "word": "контракция",
+          "head": "контракция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12223",
+      "word": "ретракция",
+      "matches": [
+        {
+          "row": 1549,
+          "old_id": 12223,
+          "word": "ретракция",
+          "head": "ретракция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12224",
+      "word": "дистракция",
+      "matches": [
+        {
+          "row": 1550,
+          "old_id": 12224,
+          "word": "дистракция",
+          "head": "дистракция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12225",
+      "word": "аттрактивный",
+      "matches": [
+        {
+          "row": 1551,
+          "old_id": 12225,
+          "word": "аттрактивный",
+          "head": "аттрактивный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12226",
+      "word": "экстрактивный",
+      "matches": [
+        {
+          "row": 1552,
+          "old_id": 12226,
+          "word": "экстрактивный",
+          "head": "экстрактивный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12227",
+      "word": "экстрактор",
+      "matches": [
+        {
+          "row": 1553,
+          "old_id": 12227,
+          "word": "экстрактор",
+          "head": "экстрактор",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12288",
+      "word": "трибут",
+      "matches": [
+        {
+          "row": 1556,
+          "old_id": 12288,
+          "word": "трибут",
+          "head": "трибут",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12293",
+      "word": "дистрибутивный",
+      "matches": [
+        {
+          "row": 1561,
+          "old_id": 12293,
+          "word": "дистрибутивный",
+          "head": "дистрибутивный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12413",
+      "word": "валидный",
+      "matches": [
+        {
+          "row": 1571,
+          "old_id": 12413,
+          "word": "валидный",
+          "head": "валидный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12414",
+      "word": "валидность",
+      "matches": [
+        {
+          "row": 1572,
+          "old_id": 12414,
+          "word": "валидность",
+          "head": "валидность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12415",
+      "word": "валидация",
+      "matches": [
+        {
+          "row": 1573,
+          "old_id": 12415,
+          "word": "валидация",
+          "head": "валидация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12416",
+      "word": "валоризация",
+      "matches": [
+        {
+          "row": 1574,
+          "old_id": 12416,
+          "word": "валоризация",
+          "head": "валоризация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12466",
+      "word": "верификатор",
+      "matches": [
+        {
+          "row": 1579,
+          "old_id": 12466,
+          "word": "верификатор",
+          "head": "верификатор",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12467",
+      "word": "веридический",
+      "matches": [
+        {
+          "row": 1580,
+          "old_id": 12467,
+          "word": "веридический",
+          "head": "веридический",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12598",
+      "word": "вестиментарный",
+      "matches": [
+        {
+          "row": 1590,
+          "old_id": 12598,
+          "word": "вестиментарный",
+          "head": "вестиментарный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12601",
+      "word": "травести",
+      "matches": [
+        {
+          "row": 1593,
+          "old_id": 12601,
+          "word": "травести",
+          "head": "травести",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12662",
+      "word": "вивификация",
+      "matches": [
+        {
+          "row": 1598,
+          "old_id": 12662,
+          "word": "вивификация",
+          "head": "вивификация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12663",
+      "word": "конвивиальность",
+      "matches": [
+        {
+          "row": 1599,
+          "old_id": 12663,
+          "word": "конвивиальность",
+          "head": "конвивиальность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12752",
+      "word": "инвокация",
+      "matches": [
+        {
+          "row": 1604,
+          "old_id": 12752,
+          "word": "инвокация",
+          "head": "инвокация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12754",
+      "word": "эвокация",
+      "matches": [
+        {
+          "row": 1606,
+          "old_id": 12754,
+          "word": "эвокация",
+          "head": "эвокация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12755",
+      "word": "ревокация",
+      "matches": [
+        {
+          "row": 1607,
+          "old_id": 12755,
+          "word": "ревокация",
+          "head": "ревокация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12756",
+      "word": "вокабуляр",
+      "matches": [
+        {
+          "row": 1608,
+          "old_id": 12756,
+          "word": "вокабуляр",
+          "head": "вокабуляр",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12802",
+      "word": "волюнтарист",
+      "matches": [
+        {
+          "row": 1612,
+          "old_id": 12802,
+          "word": "волюнтарист",
+          "head": "волюнтарист",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12804",
+      "word": "волитивный",
+      "matches": [
+        {
+          "row": 1614,
+          "old_id": 12804,
+          "word": "волитивный",
+          "head": "волитивный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12863",
+      "word": "инволюция",
+      "matches": [
+        {
+          "row": 1619,
+          "old_id": 12863,
+          "word": "инволюция",
+          "head": "инволюция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12864",
+      "word": "волюм (том книги, устар.)",
+      "matches": [
+        {
+          "row": 1620,
+          "old_id": 12864,
+          "word": "волюм (том книги, устар.)",
+          "head": "волюм",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12865",
+      "word": "конволюция",
+      "matches": [
+        {
+          "row": 1621,
+          "old_id": 12865,
+          "word": "конволюция",
+          "head": "конволюция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12879",
+      "word": "педометр",
+      "matches": [
+        {
+          "row": 1627,
+          "old_id": 12879,
+          "word": "педометр",
+          "head": "педометр",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12886",
+      "word": "омофон",
+      "matches": [
+        {
+          "row": 1628,
+          "old_id": 12886,
+          "word": "омофон",
+          "head": "омофон",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12892",
+      "word": "пуританин",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12893",
+      "word": "пуританство",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12898",
+      "word": "трансвестизм",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:12904",
+      "word": "регентство",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:13071",
+      "word": "панировка",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:13072",
+      "word": "панировать",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:13073",
+      "word": "панировочный",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:13077",
+      "word": "компаньонство",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:13081",
+      "word": "панини",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:13157",
+      "word": "реинкарнировать",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:13158",
+      "word": "инкарнация",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:13159",
+      "word": "инкарнировать",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:13160",
+      "word": "карнитин",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:13161",
+      "word": "карнивор",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:13187",
+      "word": "пульмонолог",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:13188",
+      "word": "пульмонология",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:13189",
+      "word": "пульмонологический",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:13190",
+      "word": "пульмонит",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:13234",
+      "word": "ренальный",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:13236",
+      "word": "адреналиновый",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:13237",
+      "word": "адренальный",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:13238",
+      "word": "адренергический",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:13239",
+      "word": "адреналэктомия",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:13240",
+      "word": "ренин",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1395",
+      "word": "перфект",
+      "matches": [
+        {
+          "row": 132,
+          "old_id": 1395,
+          "word": "перфект",
+          "head": "перфект",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1399",
+      "word": "вивификация",
+      "matches": [
+        {
+          "row": 136,
+          "old_id": 1399,
+          "word": "вивификация",
+          "head": "вивификация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1400",
+      "word": "факсимиле",
+      "matches": [
+        {
+          "row": 137,
+          "old_id": 1400,
+          "word": "факсимиле",
+          "head": "факсимиле",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1401",
+      "word": "ректификация",
+      "matches": [
+        {
+          "row": 138,
+          "old_id": 1401,
+          "word": "ректификация",
+          "head": "ректификация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1407",
+      "word": "гратификация",
+      "matches": [
+        {
+          "row": 144,
+          "old_id": 1407,
+          "word": "гратификация",
+          "head": "гратификация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1409",
+      "word": "сигнификация",
+      "matches": [
+        {
+          "row": 146,
+          "old_id": 1409,
+          "word": "сигнификация",
+          "head": "сигнификация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1412",
+      "word": "верификатор",
+      "matches": [
+        {
+          "row": 149,
+          "old_id": 1412,
+          "word": "верификатор",
+          "head": "верификатор",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1415",
+      "word": "пацификация",
+      "matches": [
+        {
+          "row": 152,
+          "old_id": 1415,
+          "word": "пацификация",
+          "head": "пацификация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1417",
+      "word": "пурификация",
+      "matches": [
+        {
+          "row": 154,
+          "old_id": 1417,
+          "word": "пурификация",
+          "head": "пурификация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1418",
+      "word": "пурификатор",
+      "matches": [
+        {
+          "row": 155,
+          "old_id": 1418,
+          "word": "пурификатор",
+          "head": "пурификатор",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1526",
+      "word": "визионер",
+      "matches": [
+        {
+          "row": 157,
+          "old_id": 1526,
+          "word": "визионер",
+          "head": "визионер",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1533",
+      "word": "видеоархив",
+      "matches": [
+        {
+          "row": 164,
+          "old_id": 1533,
+          "word": "видеоархив",
+          "head": "видеоархив",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1662",
+      "word": "адженда",
+      "matches": [
+        {
+          "row": 179,
+          "old_id": 1662,
+          "word": "адженда",
+          "head": "адженда",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1664",
+      "word": "активизм",
+      "matches": [
+        {
+          "row": 181,
+          "old_id": 1664,
+          "word": "активизм",
+          "head": "активизм",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1669",
+      "word": "интеракция",
+      "matches": [
+        {
+          "row": 186,
+          "old_id": 1669,
+          "word": "интеракция",
+          "head": "интеракция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1670",
+      "word": "интерактивность",
+      "matches": [
+        {
+          "row": 187,
+          "old_id": 1670,
+          "word": "интерактивность",
+          "head": "интерактивность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1772",
+      "word": "альтернация",
+      "matches": [
+        {
+          "row": 196,
+          "old_id": 1772,
+          "word": "альтернация",
+          "head": "альтернация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1773",
+      "word": "альтерировать",
+      "matches": [
+        {
+          "row": 197,
+          "old_id": 1773,
+          "word": "альтерировать",
+          "head": "альтерировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1774",
+      "word": "альтер эго",
+      "matches": [
+        {
+          "row": 198,
+          "old_id": 1774,
+          "word": "альтер эго",
+          "head": "альтер эго",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:179",
+      "word": "окулярный",
+      "matches": [
+        {
+          "row": 19,
+          "old_id": 179,
+          "word": "окулярный",
+          "head": "окулярный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:180",
+      "word": "окуломоторный",
+      "matches": [
+        {
+          "row": 20,
+          "old_id": 180,
+          "word": "окуломоторный",
+          "head": "окуломоторный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1843",
+      "word": "анимировать",
+      "matches": [
+        {
+          "row": 203,
+          "old_id": 1843,
+          "word": "анимировать",
+          "head": "анимировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1844",
+      "word": "аниматор",
+      "matches": [
+        {
+          "row": 204,
+          "old_id": 1844,
+          "word": "аниматор",
+          "head": "аниматор",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1845",
+      "word": "анималистический",
+      "matches": [
+        {
+          "row": 205,
+          "old_id": 1845,
+          "word": "анималистический",
+          "head": "анималистический",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1846",
+      "word": "анимизм",
+      "matches": [
+        {
+          "row": 206,
+          "old_id": 1846,
+          "word": "анимизм",
+          "head": "анимизм",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1847",
+      "word": "анимист",
+      "matches": [
+        {
+          "row": 207,
+          "old_id": 1847,
+          "word": "анимист",
+          "head": "анимист",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1905",
+      "word": "антропоцентрический",
+      "matches": [
+        {
+          "row": 214,
+          "old_id": 1905,
+          "word": "антропоцентрический",
+          "head": "антропоцентрический",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1907",
+      "word": "филантропия",
+      "matches": [
+        {
+          "row": 216,
+          "old_id": 1907,
+          "word": "филантропия",
+          "head": "филантропия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1908",
+      "word": "мизантропия",
+      "matches": [
+        {
+          "row": 217,
+          "old_id": 1908,
+          "word": "мизантропия",
+          "head": "мизантропия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1909",
+      "word": "антропометрия",
+      "matches": [
+        {
+          "row": 218,
+          "old_id": 1909,
+          "word": "антропометрия",
+          "head": "антропометрия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1910",
+      "word": "антропогенез",
+      "matches": [
+        {
+          "row": 219,
+          "old_id": 1910,
+          "word": "антропогенез",
+          "head": "антропогенез",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1954",
+      "word": "археоптерикс",
+      "matches": [
+        {
+          "row": 227,
+          "old_id": 1954,
+          "word": "археоптерикс",
+          "head": "археоптерикс",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:1955",
+      "word": "археологически",
+      "matches": [
+        {
+          "row": 228,
+          "old_id": 1955,
+          "word": "археологически",
+          "head": "археологически",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2081",
+      "word": "автократия",
+      "matches": [
+        {
+          "row": 241,
+          "old_id": 2081,
+          "word": "автократия",
+          "head": "автократия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2217",
+      "word": "биоэтика",
+      "matches": [
+        {
+          "row": 259,
+          "old_id": 2217,
+          "word": "биоэтика",
+          "head": "биоэтика",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2219",
+      "word": "биомедицинский",
+      "matches": [
+        {
+          "row": 261,
+          "old_id": 2219,
+          "word": "биомедицинский",
+          "head": "биомедицинский",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2225",
+      "word": "нейробиология",
+      "matches": [
+        {
+          "row": 267,
+          "old_id": 2225,
+          "word": "нейробиология",
+          "head": "нейробиология",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2228",
+      "word": "биометрия",
+      "matches": [
+        {
+          "row": 270,
+          "old_id": 2228,
+          "word": "биометрия",
+          "head": "биометрия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2359",
+      "word": "каптация",
+      "matches": [
+        {
+          "row": 271,
+          "old_id": 2359,
+          "word": "каптация",
+          "head": "каптация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2360",
+      "word": "капацитет",
+      "matches": [
+        {
+          "row": 272,
+          "old_id": 2360,
+          "word": "капацитет",
+          "head": "капацитет",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2364",
+      "word": "перцепция",
+      "matches": [
+        {
+          "row": 276,
+          "old_id": 2364,
+          "word": "перцепция",
+          "head": "перцепция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2365",
+      "word": "акцептация",
+      "matches": [
+        {
+          "row": 277,
+          "old_id": 2365,
+          "word": "акцептация",
+          "head": "акцептация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2366",
+      "word": "акцептор",
+      "matches": [
+        {
+          "row": 278,
+          "old_id": 2366,
+          "word": "акцептор",
+          "head": "акцептор",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2368",
+      "word": "рецептивный",
+      "matches": [
+        {
+          "row": 280,
+          "old_id": 2368,
+          "word": "рецептивный",
+          "head": "рецептивный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2370",
+      "word": "интерцепция",
+      "matches": [
+        {
+          "row": 282,
+          "old_id": 2370,
+          "word": "интерцепция",
+          "head": "интерцепция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2374",
+      "word": "партиципация",
+      "matches": [
+        {
+          "row": 286,
+          "old_id": 2374,
+          "word": "партиципация",
+          "head": "партиципация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2376",
+      "word": "капасите (устар.)",
+      "matches": [
+        {
+          "row": 288,
+          "old_id": 2376,
+          "word": "капасите (устар.)",
+          "head": "капасите",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2377",
+      "word": "капаситет (устар.)",
+      "matches": [
+        {
+          "row": 289,
+          "old_id": 2377,
+          "word": "капаситет (устар.)",
+          "head": "капаситет",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2437",
+      "word": "кардиальный",
+      "matches": [
+        {
+          "row": 290,
+          "old_id": 2437,
+          "word": "кардиальный",
+          "head": "кардиальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2441",
+      "word": "кардиоваскулярный",
+      "matches": [
+        {
+          "row": 294,
+          "old_id": 2441,
+          "word": "кардиоваскулярный",
+          "head": "кардиоваскулярный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2443",
+      "word": "брадикардия",
+      "matches": [
+        {
+          "row": 296,
+          "old_id": 2443,
+          "word": "брадикардия",
+          "head": "брадикардия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2444",
+      "word": "перикард",
+      "matches": [
+        {
+          "row": 297,
+          "old_id": 2444,
+          "word": "перикард",
+          "head": "перикард",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2447",
+      "word": "кардиомиопатия",
+      "matches": [
+        {
+          "row": 300,
+          "old_id": 2447,
+          "word": "кардиомиопатия",
+          "head": "кардиомиопатия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2448",
+      "word": "кардиопульмональный",
+      "matches": [
+        {
+          "row": 301,
+          "old_id": 2448,
+          "word": "кардиопульмональный",
+          "head": "кардиопульмональный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2532",
+      "word": "цессия",
+      "matches": [
+        {
+          "row": 302,
+          "old_id": 2532,
+          "word": "цессия",
+          "head": "цессия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2537",
+      "word": "сукцессия",
+      "matches": [
+        {
+          "row": 307,
+          "old_id": 2537,
+          "word": "сукцессия",
+          "head": "сукцессия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2539",
+      "word": "прецессия",
+      "matches": [
+        {
+          "row": 309,
+          "old_id": 2539,
+          "word": "прецессия",
+          "head": "прецессия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:256",
+      "word": "нерегулярность",
+      "matches": [
+        {
+          "row": 31,
+          "old_id": 256,
+          "word": "нерегулярность",
+          "head": "нерегулярность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2662",
+      "word": "диахронический",
+      "matches": [
+        {
+          "row": 324,
+          "old_id": 2662,
+          "word": "диахронический",
+          "head": "диахронический",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2664",
+      "word": "синхрония",
+      "matches": [
+        {
+          "row": 326,
+          "old_id": 2664,
+          "word": "синхрония",
+          "head": "синхрония",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2665",
+      "word": "анахроничный",
+      "matches": [
+        {
+          "row": 327,
+          "old_id": 2665,
+          "word": "анахроничный",
+          "head": "анахроничный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2777",
+      "word": "аккламация",
+      "matches": [
+        {
+          "row": 333,
+          "old_id": 2777,
+          "word": "аккламация",
+          "head": "аккламация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2782",
+      "word": "декламационный",
+      "matches": [
+        {
+          "row": 338,
+          "old_id": 2782,
+          "word": "декламационный",
+          "head": "декламационный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2847",
+      "word": "инклюзия",
+      "matches": [
+        {
+          "row": 341,
+          "old_id": 2847,
+          "word": "инклюзия",
+          "head": "инклюзия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2848",
+      "word": "инклюзивный",
+      "matches": [
+        {
+          "row": 342,
+          "old_id": 2848,
+          "word": "инклюзивный",
+          "head": "инклюзивный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2849",
+      "word": "эксклюзия",
+      "matches": [
+        {
+          "row": 343,
+          "old_id": 2849,
+          "word": "эксклюзия",
+          "head": "эксклюзия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2851",
+      "word": "конклюзия",
+      "matches": [
+        {
+          "row": 345,
+          "old_id": 2851,
+          "word": "конклюзия",
+          "head": "конклюзия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2852",
+      "word": "окклюзия",
+      "matches": [
+        {
+          "row": 346,
+          "old_id": 2852,
+          "word": "окклюзия",
+          "head": "окклюзия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2853",
+      "word": "инклюзивность",
+      "matches": [
+        {
+          "row": 347,
+          "old_id": 2853,
+          "word": "инклюзивность",
+          "head": "инклюзивность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2898",
+      "word": "когниция",
+      "matches": [
+        {
+          "row": 349,
+          "old_id": 2898,
+          "word": "когниция",
+          "head": "когниция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2902",
+      "word": "когнитивность",
+      "matches": [
+        {
+          "row": 353,
+          "old_id": 2902,
+          "word": "когнитивность",
+          "head": "когнитивность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2966",
+      "word": "культивация",
+      "matches": [
+        {
+          "row": 361,
+          "old_id": 2966,
+          "word": "культивация",
+          "head": "культивация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:2968",
+      "word": "агрокультура",
+      "matches": [
+        {
+          "row": 363,
+          "old_id": 2968,
+          "word": "агрокультура",
+          "head": "агрокультура",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3019",
+      "word": "кордиальный",
+      "matches": [
+        {
+          "row": 364,
+          "old_id": 3019,
+          "word": "кордиальный",
+          "head": "кордиальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3020",
+      "word": "конкорданс",
+      "matches": [
+        {
+          "row": 365,
+          "old_id": 3020,
+          "word": "конкорданс",
+          "head": "конкорданс",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3021",
+      "word": "дискордантный",
+      "matches": [
+        {
+          "row": 366,
+          "old_id": 3021,
+          "word": "дискордантный",
+          "head": "дискордантный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3074",
+      "word": "инкорпорация",
+      "matches": [
+        {
+          "row": 373,
+          "old_id": 3074,
+          "word": "инкорпорация",
+          "head": "инкорпорация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3131",
+      "word": "креатор",
+      "matches": [
+        {
+          "row": 378,
+          "old_id": 3131,
+          "word": "креатор",
+          "head": "креатор",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3132",
+      "word": "креация",
+      "matches": [
+        {
+          "row": 379,
+          "old_id": 3132,
+          "word": "креация",
+          "head": "креация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3134",
+      "word": "креационизм",
+      "matches": [
+        {
+          "row": 381,
+          "old_id": 3134,
+          "word": "креационизм",
+          "head": "креационизм",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3135",
+      "word": "креационист",
+      "matches": [
+        {
+          "row": 382,
+          "old_id": 3135,
+          "word": "креационист",
+          "head": "креационист",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:323",
+      "word": "педометр",
+      "matches": [
+        {
+          "row": 35,
+          "old_id": 323,
+          "word": "педометр",
+          "head": "педометр",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3245",
+      "word": "крещендо",
+      "matches": [
+        {
+          "row": 391,
+          "old_id": 3245,
+          "word": "крещендо",
+          "head": "крещендо",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3246",
+      "word": "аккреция",
+      "matches": [
+        {
+          "row": 392,
+          "old_id": 3246,
+          "word": "аккреция",
+          "head": "аккреция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3247",
+      "word": "инкремент",
+      "matches": [
+        {
+          "row": 393,
+          "old_id": 3247,
+          "word": "инкремент",
+          "head": "инкремент",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3249",
+      "word": "инкрементальный",
+      "matches": [
+        {
+          "row": 395,
+          "old_id": 3249,
+          "word": "инкрементальный",
+          "head": "инкрементальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:327",
+      "word": "педалирование",
+      "matches": [
+        {
+          "row": 39,
+          "old_id": 327,
+          "word": "педалирование",
+          "head": "педалирование",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3320",
+      "word": "рекурсия",
+      "matches": [
+        {
+          "row": 400,
+          "old_id": 3320,
+          "word": "рекурсия",
+          "head": "рекурсия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3321",
+      "word": "рекуррентный",
+      "matches": [
+        {
+          "row": 401,
+          "old_id": 3321,
+          "word": "рекуррентный",
+          "head": "рекуррентный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3324",
+      "word": "рекурсивный",
+      "matches": [
+        {
+          "row": 404,
+          "old_id": 3324,
+          "word": "рекурсивный",
+          "head": "рекурсивный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3391",
+      "word": "курация",
+      "matches": [
+        {
+          "row": 408,
+          "old_id": 3391,
+          "word": "курация",
+          "head": "курация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3396",
+      "word": "кураторский",
+      "matches": [
+        {
+          "row": 413,
+          "old_id": 3396,
+          "word": "кураторский",
+          "head": "кураторский",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3461",
+      "word": "донация",
+      "matches": [
+        {
+          "row": 420,
+          "old_id": 3461,
+          "word": "донация",
+          "head": "донация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3465",
+      "word": "датированный",
+      "matches": [
+        {
+          "row": 424,
+          "old_id": 3465,
+          "word": "датированный",
+          "head": "датированный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3467",
+      "word": "метаданные",
+      "matches": [
+        {
+          "row": 426,
+          "old_id": 3467,
+          "word": "метаданные",
+          "head": "метаданные",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3503",
+      "word": "дебетовать",
+      "matches": [
+        {
+          "row": 429,
+          "old_id": 3503,
+          "word": "дебетовать",
+          "head": "дебетовать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3505",
+      "word": "дебетовый",
+      "matches": [
+        {
+          "row": 431,
+          "old_id": 3505,
+          "word": "дебетовый",
+          "head": "дебетовый",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3535",
+      "word": "децизия",
+      "matches": [
+        {
+          "row": 432,
+          "old_id": 3535,
+          "word": "децизия",
+          "head": "децизия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3536",
+      "word": "децизионизм",
+      "matches": [
+        {
+          "row": 433,
+          "old_id": 3536,
+          "word": "децизионизм",
+          "head": "децизионизм",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3580",
+      "word": "дентальный",
+      "matches": [
+        {
+          "row": 434,
+          "old_id": 3580,
+          "word": "дентальный",
+          "head": "дентальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3581",
+      "word": "дентин",
+      "matches": [
+        {
+          "row": 435,
+          "old_id": 3581,
+          "word": "дентин",
+          "head": "дентин",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3583",
+      "word": "дентинный",
+      "matches": [
+        {
+          "row": 437,
+          "old_id": 3583,
+          "word": "дентинный",
+          "head": "дентинный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3638",
+      "word": "дерма",
+      "matches": [
+        {
+          "row": 438,
+          "old_id": 3638,
+          "word": "дерма",
+          "head": "дерма",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3640",
+      "word": "дерматология",
+      "matches": [
+        {
+          "row": 440,
+          "old_id": 3640,
+          "word": "дерматология",
+          "head": "дерматология",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3643",
+      "word": "гиподерма",
+      "matches": [
+        {
+          "row": 443,
+          "old_id": 3643,
+          "word": "гиподерма",
+          "head": "гиподерма",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3644",
+      "word": "таксидермия",
+      "matches": [
+        {
+          "row": 444,
+          "old_id": 3644,
+          "word": "таксидермия",
+          "head": "таксидермия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3645",
+      "word": "дерматологический",
+      "matches": [
+        {
+          "row": 445,
+          "old_id": 3645,
+          "word": "дерматологический",
+          "head": "дерматологический",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3646",
+      "word": "дерматоз",
+      "matches": [
+        {
+          "row": 446,
+          "old_id": 3646,
+          "word": "дерматоз",
+          "head": "дерматоз",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3647",
+      "word": "трансдермальный",
+      "matches": [
+        {
+          "row": 447,
+          "old_id": 3647,
+          "word": "трансдермальный",
+          "head": "трансдермальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3756",
+      "word": "предикция",
+      "matches": [
+        {
+          "row": 453,
+          "old_id": 3756,
+          "word": "предикция",
+          "head": "предикция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3760",
+      "word": "предиктивный",
+      "matches": [
+        {
+          "row": 457,
+          "old_id": 3760,
+          "word": "предиктивный",
+          "head": "предиктивный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3761",
+      "word": "предиктор",
+      "matches": [
+        {
+          "row": 458,
+          "old_id": 3761,
+          "word": "предиктор",
+          "head": "предиктор",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3762",
+      "word": "юдициальный",
+      "matches": [
+        {
+          "row": 459,
+          "old_id": 3762,
+          "word": "юдициальный",
+          "head": "юдициальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3763",
+      "word": "юдикатура",
+      "matches": [
+        {
+          "row": 460,
+          "old_id": 3763,
+          "word": "юдикатура",
+          "head": "юдикатура",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3805",
+      "word": "дигнитарий",
+      "matches": [
+        {
+          "row": 462,
+          "old_id": 3805,
+          "word": "дигнитарий",
+          "head": "дигнитарий",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3806",
+      "word": "индигнация",
+      "matches": [
+        {
+          "row": 463,
+          "old_id": 3806,
+          "word": "индигнация",
+          "head": "индигнация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3861",
+      "word": "докторат",
+      "matches": [
+        {
+          "row": 466,
+          "old_id": 3861,
+          "word": "докторат",
+          "head": "докторат",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3868",
+      "word": "индоктринация",
+      "matches": [
+        {
+          "row": 473,
+          "old_id": 3868,
+          "word": "индоктринация",
+          "head": "индоктринация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3893",
+      "word": "дормиторий",
+      "matches": [
+        {
+          "row": 474,
+          "old_id": 3893,
+          "word": "дормиторий",
+          "head": "дормиторий",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3894",
+      "word": "дормантность",
+      "matches": [
+        {
+          "row": 475,
+          "old_id": 3894,
+          "word": "дормантность",
+          "head": "дормантность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3927",
+      "word": "редемпция",
+      "matches": [
+        {
+          "row": 476,
+          "old_id": 3927,
+          "word": "редемпция",
+          "head": "редемпция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3928",
+      "word": "экземпция",
+      "matches": [
+        {
+          "row": 477,
+          "old_id": 3928,
+          "word": "экземпция",
+          "head": "экземпция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3968",
+      "word": "эррата",
+      "matches": [
+        {
+          "row": 479,
+          "old_id": 3968,
+          "word": "эррата",
+          "head": "эррата",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3969",
+      "word": "эрратический",
+      "matches": [
+        {
+          "row": 480,
+          "old_id": 3969,
+          "word": "эрратический",
+          "head": "эрратический",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:3971",
+      "word": "аберрантный",
+      "matches": [
+        {
+          "row": 482,
+          "old_id": 3971,
+          "word": "аберрантный",
+          "head": "аберрантный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4011",
+      "word": "коэкзистенция",
+      "matches": [
+        {
+          "row": 486,
+          "old_id": 4011,
+          "word": "коэкзистенция",
+          "head": "коэкзистенция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4098",
+      "word": "референция",
+      "matches": [
+        {
+          "row": 489,
+          "old_id": 4098,
+          "word": "референция",
+          "head": "референция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4099",
+      "word": "реферировать",
+      "matches": [
+        {
+          "row": 490,
+          "old_id": 4099,
+          "word": "реферировать",
+          "head": "реферировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4102",
+      "word": "дифференция",
+      "matches": [
+        {
+          "row": 493,
+          "old_id": 4102,
+          "word": "дифференция",
+          "head": "дифференция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4144",
+      "word": "феррит",
+      "matches": [
+        {
+          "row": 500,
+          "old_id": 4144,
+          "word": "феррит",
+          "head": "феррит",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4146",
+      "word": "ферромагнетик",
+      "matches": [
+        {
+          "row": 502,
+          "old_id": 4146,
+          "word": "ферромагнетик",
+          "head": "ферромагнетик",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4148",
+      "word": "ферритин",
+      "matches": [
+        {
+          "row": 504,
+          "old_id": 4148,
+          "word": "ферритин",
+          "head": "ферритин",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4199",
+      "word": "конфиденция",
+      "matches": [
+        {
+          "row": 505,
+          "old_id": 4199,
+          "word": "конфиденция",
+          "head": "конфиденция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4201",
+      "word": "конфидент",
+      "matches": [
+        {
+          "row": 507,
+          "old_id": 4201,
+          "word": "конфидент",
+          "head": "конфидент",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4203",
+      "word": "фидуциарный",
+      "matches": [
+        {
+          "row": 509,
+          "old_id": 4203,
+          "word": "фидуциарный",
+          "head": "фидуциарный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4271",
+      "word": "финитный",
+      "matches": [
+        {
+          "row": 513,
+          "old_id": 4271,
+          "word": "финитный",
+          "head": "финитный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4272",
+      "word": "инфинитив",
+      "matches": [
+        {
+          "row": 514,
+          "old_id": 4272,
+          "word": "инфинитив",
+          "head": "инфинитив",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4274",
+      "word": "финализировать",
+      "matches": [
+        {
+          "row": 516,
+          "old_id": 4274,
+          "word": "финализировать",
+          "head": "финализировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4275",
+      "word": "дефинитивный",
+      "matches": [
+        {
+          "row": 517,
+          "old_id": 4275,
+          "word": "дефинитивный",
+          "head": "дефинитивный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4329",
+      "word": "флексия",
+      "matches": [
+        {
+          "row": 518,
+          "old_id": 4329,
+          "word": "флексия",
+          "head": "флексия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4332",
+      "word": "дефлекция",
+      "matches": [
+        {
+          "row": 521,
+          "old_id": 4332,
+          "word": "дефлекция",
+          "head": "дефлекция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4333",
+      "word": "инфлексия",
+      "matches": [
+        {
+          "row": 522,
+          "old_id": 4333,
+          "word": "инфлексия",
+          "head": "инфлексия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4394",
+      "word": "флюидный",
+      "matches": [
+        {
+          "row": 526,
+          "old_id": 4394,
+          "word": "флюидный",
+          "head": "флюидный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4396",
+      "word": "флуктуировать",
+      "matches": [
+        {
+          "row": 528,
+          "old_id": 4396,
+          "word": "флуктуировать",
+          "head": "флуктуировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4397",
+      "word": "инфлюенция",
+      "matches": [
+        {
+          "row": 529,
+          "old_id": 4397,
+          "word": "инфлюенция",
+          "head": "инфлюенция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4398",
+      "word": "рефлюкс",
+      "matches": [
+        {
+          "row": 530,
+          "old_id": 4398,
+          "word": "рефлюкс",
+          "head": "рефлюкс",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:450",
+      "word": "интердисциплинарный",
+      "matches": [
+        {
+          "row": 44,
+          "old_id": 450,
+          "word": "интердисциплинарный",
+          "head": "интердисциплинарный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:451",
+      "word": "интерконтинентальный",
+      "matches": [
+        {
+          "row": 45,
+          "old_id": 451,
+          "word": "интерконтинентальный",
+          "head": "интерконтинентальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:452",
+      "word": "интеркультурный",
+      "matches": [
+        {
+          "row": 46,
+          "old_id": 452,
+          "word": "интеркультурный",
+          "head": "интеркультурный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:453",
+      "word": "интерлиньяж",
+      "matches": [
+        {
+          "row": 47,
+          "old_id": 453,
+          "word": "интерлиньяж",
+          "head": "интерлиньяж",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4539",
+      "word": "фрактура",
+      "matches": [
+        {
+          "row": 545,
+          "old_id": 4539,
+          "word": "фрактура",
+          "head": "фрактура",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4542",
+      "word": "фрагильный",
+      "matches": [
+        {
+          "row": 548,
+          "old_id": 4542,
+          "word": "фрагильный",
+          "head": "фрагильный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4543",
+      "word": "рефракция",
+      "matches": [
+        {
+          "row": 549,
+          "old_id": 4543,
+          "word": "рефракция",
+          "head": "рефракция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4545",
+      "word": "фрагментировать",
+      "matches": [
+        {
+          "row": 551,
+          "old_id": 4545,
+          "word": "фрагментировать",
+          "head": "фрагментировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:457",
+      "word": "интеракция",
+      "matches": [
+        {
+          "row": 51,
+          "old_id": 457,
+          "word": "интеракция",
+          "head": "интеракция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:458",
+      "word": "интерактивность",
+      "matches": [
+        {
+          "row": 52,
+          "old_id": 458,
+          "word": "интерактивность",
+          "head": "интерактивность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4594",
+      "word": "рефугиум",
+      "matches": [
+        {
+          "row": 554,
+          "old_id": 4594,
+          "word": "рефугиум",
+          "head": "рефугиум",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:460",
+      "word": "интерперсональный",
+      "matches": [
+        {
+          "row": 54,
+          "old_id": 460,
+          "word": "интерперсональный",
+          "head": "интерперсональный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:462",
+      "word": "интервенционный",
+      "matches": [
+        {
+          "row": 56,
+          "old_id": 462,
+          "word": "интервенционный",
+          "head": "интервенционный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:463",
+      "word": "интерцепция",
+      "matches": [
+        {
+          "row": 57,
+          "old_id": 463,
+          "word": "интерцепция",
+          "head": "интерцепция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4643",
+      "word": "фундировать",
+      "matches": [
+        {
+          "row": 561,
+          "old_id": 4643,
+          "word": "фундировать",
+          "head": "фундировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4696",
+      "word": "гастроэнтерология",
+      "matches": [
+        {
+          "row": 565,
+          "old_id": 4696,
+          "word": "гастроэнтерология",
+          "head": "гастроэнтерология",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4697",
+      "word": "гастроскопия",
+      "matches": [
+        {
+          "row": 566,
+          "old_id": 4697,
+          "word": "гастроскопия",
+          "head": "гастроскопия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4699",
+      "word": "гастропод",
+      "matches": [
+        {
+          "row": 568,
+          "old_id": 4699,
+          "word": "гастропод",
+          "head": "гастропод",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4700",
+      "word": "эпигастральный",
+      "matches": [
+        {
+          "row": 569,
+          "old_id": 4700,
+          "word": "эпигастральный",
+          "head": "эпигастральный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4703",
+      "word": "гастроинтестинальный",
+      "matches": [
+        {
+          "row": 572,
+          "old_id": 4703,
+          "word": "гастроинтестинальный",
+          "head": "гастроинтестинальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4838",
+      "word": "генеративный",
+      "matches": [
+        {
+          "row": 577,
+          "old_id": 4838,
+          "word": "генеративный",
+          "head": "генеративный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4840",
+      "word": "дегенерация",
+      "matches": [
+        {
+          "row": 579,
+          "old_id": 4840,
+          "word": "дегенерация",
+          "head": "дегенерация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4841",
+      "word": "дегенерировать",
+      "matches": [
+        {
+          "row": 580,
+          "old_id": 4841,
+          "word": "дегенерировать",
+          "head": "дегенерировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4929",
+      "word": "геотермия",
+      "matches": [
+        {
+          "row": 599,
+          "old_id": 4929,
+          "word": "геотермия",
+          "head": "геотермия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:4930",
+      "word": "геоцентрический",
+      "matches": [
+        {
+          "row": 600,
+          "old_id": 4930,
+          "word": "геоцентрический",
+          "head": "геоцентрический",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5008",
+      "word": "ретроградный",
+      "matches": [
+        {
+          "row": 610,
+          "old_id": 5008,
+          "word": "ретроградный",
+          "head": "ретроградный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5010",
+      "word": "градационный",
+      "matches": [
+        {
+          "row": 612,
+          "old_id": 5010,
+          "word": "градационный",
+          "head": "градационный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5169",
+      "word": "графология",
+      "matches": [
+        {
+          "row": 627,
+          "old_id": 5169,
+          "word": "графология",
+          "head": "графология",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5173",
+      "word": "типограф",
+      "matches": [
+        {
+          "row": 631,
+          "old_id": 5173,
+          "word": "типограф",
+          "head": "типограф",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5183",
+      "word": "телеграфия",
+      "matches": [
+        {
+          "row": 641,
+          "old_id": 5183,
+          "word": "телеграфия",
+          "head": "телеграфия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5184",
+      "word": "термография",
+      "matches": [
+        {
+          "row": 642,
+          "old_id": 5184,
+          "word": "термография",
+          "head": "термография",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5185",
+      "word": "фонограф",
+      "matches": [
+        {
+          "row": 643,
+          "old_id": 5185,
+          "word": "фонограф",
+          "head": "фонограф",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5236",
+      "word": "гратификация",
+      "matches": [
+        {
+          "row": 645,
+          "old_id": 5236,
+          "word": "гратификация",
+          "head": "гратификация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5239",
+      "word": "гратис",
+      "matches": [
+        {
+          "row": 648,
+          "old_id": 5239,
+          "word": "гратис",
+          "head": "гратис",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5286",
+      "word": "габитус",
+      "matches": [
+        {
+          "row": 650,
+          "old_id": 5286,
+          "word": "габитус",
+          "head": "габитус",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5287",
+      "word": "габитуация",
+      "matches": [
+        {
+          "row": 651,
+          "old_id": 5287,
+          "word": "габитуация",
+          "head": "габитуация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5288",
+      "word": "хабитат",
+      "matches": [
+        {
+          "row": 652,
+          "old_id": 5288,
+          "word": "хабитат",
+          "head": "хабитат",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5317",
+      "word": "гередитарный",
+      "matches": [
+        {
+          "row": 653,
+          "old_id": 5317,
+          "word": "гередитарный",
+          "head": "гередитарный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5318",
+      "word": "гередитарность",
+      "matches": [
+        {
+          "row": 654,
+          "old_id": 5318,
+          "word": "гередитарность",
+          "head": "гередитарность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5366",
+      "word": "гетеродоксальный",
+      "matches": [
+        {
+          "row": 657,
+          "old_id": 5366,
+          "word": "гетеродоксальный",
+          "head": "гетеродоксальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5367",
+      "word": "гетеродоксия",
+      "matches": [
+        {
+          "row": 658,
+          "old_id": 5367,
+          "word": "гетеродоксия",
+          "head": "гетеродоксия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5368",
+      "word": "гетероним",
+      "matches": [
+        {
+          "row": 659,
+          "old_id": 5368,
+          "word": "гетероним",
+          "head": "гетероним",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5369",
+      "word": "гетерозиготный",
+      "matches": [
+        {
+          "row": 660,
+          "old_id": 5369,
+          "word": "гетерозиготный",
+          "head": "гетерозиготный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5370",
+      "word": "гетеротроф",
+      "matches": [
+        {
+          "row": 661,
+          "old_id": 5370,
+          "word": "гетеротроф",
+          "head": "гетеротроф",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5372",
+      "word": "гетеросексуальность",
+      "matches": [
+        {
+          "row": 663,
+          "old_id": 5372,
+          "word": "гетеросексуальность",
+          "head": "гетеросексуальность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5429",
+      "word": "гомогенность",
+      "matches": [
+        {
+          "row": 665,
+          "old_id": 5429,
+          "word": "гомогенность",
+          "head": "гомогенность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5430",
+      "word": "гомогенизировать",
+      "matches": [
+        {
+          "row": 666,
+          "old_id": 5430,
+          "word": "гомогенизировать",
+          "head": "гомогенизировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5433",
+      "word": "омоним",
+      "matches": [
+        {
+          "row": 669,
+          "old_id": 5433,
+          "word": "омоним",
+          "head": "омоним",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5434",
+      "word": "омофон",
+      "matches": [
+        {
+          "row": 670,
+          "old_id": 5434,
+          "word": "омофон",
+          "head": "омофон",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5435",
+      "word": "гомозиготный",
+      "matches": [
+        {
+          "row": 671,
+          "old_id": 5435,
+          "word": "гомозиготный",
+          "head": "гомозиготный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5437",
+      "word": "гомосексуальность",
+      "matches": [
+        {
+          "row": 673,
+          "old_id": 5437,
+          "word": "гомосексуальность",
+          "head": "гомосексуальность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5438",
+      "word": "гомогенизация",
+      "matches": [
+        {
+          "row": 674,
+          "old_id": 5438,
+          "word": "гомогенизация",
+          "head": "гомогенизация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:544",
+      "word": "дескрипция",
+      "matches": [
+        {
+          "row": 58,
+          "old_id": 544,
+          "word": "дескрипция",
+          "head": "дескрипция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:545",
+      "word": "инскрипция",
+      "matches": [
+        {
+          "row": 59,
+          "old_id": 545,
+          "word": "инскрипция",
+          "head": "инскрипция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:547",
+      "word": "прескрипция",
+      "matches": [
+        {
+          "row": 61,
+          "old_id": 547,
+          "word": "прескрипция",
+          "head": "прескрипция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:548",
+      "word": "скрипт",
+      "matches": [
+        {
+          "row": 62,
+          "old_id": 548,
+          "word": "скрипт",
+          "head": "скрипт",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5492",
+      "word": "гуманизировать",
+      "matches": [
+        {
+          "row": 681,
+          "old_id": 5492,
+          "word": "гуманизировать",
+          "head": "гуманизировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5493",
+      "word": "антигуманный",
+      "matches": [
+        {
+          "row": 682,
+          "old_id": 5493,
+          "word": "антигуманный",
+          "head": "антигуманный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:550",
+      "word": "скриптовый",
+      "matches": [
+        {
+          "row": 64,
+          "old_id": 550,
+          "word": "скриптовый",
+          "head": "скриптовый",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:551",
+      "word": "транскрибировать",
+      "matches": [
+        {
+          "row": 65,
+          "old_id": 551,
+          "word": "транскрибировать",
+          "head": "транскрибировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:552",
+      "word": "транскрибирование",
+      "matches": [
+        {
+          "row": 66,
+          "old_id": 552,
+          "word": "транскрибирование",
+          "head": "транскрибирование",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:553",
+      "word": "дескриптивный",
+      "matches": [
+        {
+          "row": 67,
+          "old_id": 553,
+          "word": "дескриптивный",
+          "head": "дескриптивный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5572",
+      "word": "дегидратация",
+      "matches": [
+        {
+          "row": 692,
+          "old_id": 5572,
+          "word": "дегидратация",
+          "head": "дегидратация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5573",
+      "word": "гидроэлектрический",
+      "matches": [
+        {
+          "row": 693,
+          "old_id": 5573,
+          "word": "гидроэлектрический",
+          "head": "гидроэлектрический",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5574",
+      "word": "гидротермальный",
+      "matches": [
+        {
+          "row": 694,
+          "old_id": 5574,
+          "word": "гидротермальный",
+          "head": "гидротермальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5575",
+      "word": "гидрометр",
+      "matches": [
+        {
+          "row": 695,
+          "old_id": 5575,
+          "word": "гидрометр",
+          "head": "гидрометр",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5576",
+      "word": "гидролизный",
+      "matches": [
+        {
+          "row": 696,
+          "old_id": 5576,
+          "word": "гидролизный",
+          "head": "гидролизный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5656",
+      "word": "инжектировать",
+      "matches": [
+        {
+          "row": 698,
+          "old_id": 5656,
+          "word": "инжектировать",
+          "head": "инжектировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5657",
+      "word": "эжекция",
+      "matches": [
+        {
+          "row": 699,
+          "old_id": 5657,
+          "word": "эжекция",
+          "head": "эжекция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5707",
+      "word": "юдициальный",
+      "matches": [
+        {
+          "row": 709,
+          "old_id": 5707,
+          "word": "юдициальный",
+          "head": "юдициальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5708",
+      "word": "юдикатура",
+      "matches": [
+        {
+          "row": 710,
+          "old_id": 5708,
+          "word": "юдикатура",
+          "head": "юдикатура",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5709",
+      "word": "преюдиция",
+      "matches": [
+        {
+          "row": 711,
+          "old_id": 5709,
+          "word": "преюдиция",
+          "head": "преюдиция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5710",
+      "word": "преюдициальный",
+      "matches": [
+        {
+          "row": 712,
+          "old_id": 5710,
+          "word": "преюдициальный",
+          "head": "преюдициальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5808",
+      "word": "юдициальный",
+      "matches": [
+        {
+          "row": 718,
+          "old_id": 5808,
+          "word": "юдициальный",
+          "head": "юдициальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5809",
+      "word": "юдикатура",
+      "matches": [
+        {
+          "row": 719,
+          "old_id": 5809,
+          "word": "юдикатура",
+          "head": "юдикатура",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5810",
+      "word": "преюдиция",
+      "matches": [
+        {
+          "row": 720,
+          "old_id": 5810,
+          "word": "преюдиция",
+          "head": "преюдиция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5811",
+      "word": "преюдициальный",
+      "matches": [
+        {
+          "row": 721,
+          "old_id": 5811,
+          "word": "преюдициальный",
+          "head": "преюдициальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5857",
+      "word": "коллаборация",
+      "matches": [
+        {
+          "row": 725,
+          "old_id": 5857,
+          "word": "коллаборация",
+          "head": "коллаборация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5858",
+      "word": "коллаборатор",
+      "matches": [
+        {
+          "row": 726,
+          "old_id": 5858,
+          "word": "коллаборатор",
+          "head": "коллаборатор",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5897",
+      "word": "лактоза",
+      "matches": [
+        {
+          "row": 727,
+          "old_id": 5897,
+          "word": "лактоза",
+          "head": "лактоза",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5898",
+      "word": "лактат",
+      "matches": [
+        {
+          "row": 728,
+          "old_id": 5898,
+          "word": "лактат",
+          "head": "лактат",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5899",
+      "word": "лактация",
+      "matches": [
+        {
+          "row": 729,
+          "old_id": 5899,
+          "word": "лактация",
+          "head": "лактация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5900",
+      "word": "лактаза",
+      "matches": [
+        {
+          "row": 730,
+          "old_id": 5900,
+          "word": "лактаза",
+          "head": "лактаза",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5901",
+      "word": "лактобактерия",
+      "matches": [
+        {
+          "row": 731,
+          "old_id": 5901,
+          "word": "лактобактерия",
+          "head": "лактобактерия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:5902",
+      "word": "лактобацилла",
+      "matches": [
+        {
+          "row": 732,
+          "old_id": 5902,
+          "word": "лактобацилла",
+          "head": "лактобацилла",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6065",
+      "word": "либертарный",
+      "matches": [
+        {
+          "row": 749,
+          "old_id": 6065,
+          "word": "либертарный",
+          "head": "либертарный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6066",
+      "word": "либертарианство",
+      "matches": [
+        {
+          "row": 750,
+          "old_id": 6066,
+          "word": "либертарианство",
+          "head": "либертарианство",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6067",
+      "word": "либертарианец",
+      "matches": [
+        {
+          "row": 751,
+          "old_id": 6067,
+          "word": "либертарианец",
+          "head": "либертарианец",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6068",
+      "word": "либертинаж",
+      "matches": [
+        {
+          "row": 752,
+          "old_id": 6068,
+          "word": "либертинаж",
+          "head": "либертинаж",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6070",
+      "word": "либеральность",
+      "matches": [
+        {
+          "row": 754,
+          "old_id": 6070,
+          "word": "либеральность",
+          "head": "либеральность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6071",
+      "word": "либертарианский",
+      "matches": [
+        {
+          "row": 755,
+          "old_id": 6071,
+          "word": "либертарианский",
+          "head": "либертарианский",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6117",
+      "word": "лигамент",
+      "matches": [
+        {
+          "row": 756,
+          "old_id": 6117,
+          "word": "лигамент",
+          "head": "лигамент",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6118",
+      "word": "лигатура",
+      "matches": [
+        {
+          "row": 757,
+          "old_id": 6118,
+          "word": "лигатура",
+          "head": "лигатура",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6119",
+      "word": "лигировать",
+      "matches": [
+        {
+          "row": 758,
+          "old_id": 6119,
+          "word": "лигировать",
+          "head": "лигировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6122",
+      "word": "лиганд",
+      "matches": [
+        {
+          "row": 761,
+          "old_id": 6122,
+          "word": "лиганд",
+          "head": "лиганд",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6123",
+      "word": "лигирование",
+      "matches": [
+        {
+          "row": 762,
+          "old_id": 6123,
+          "word": "лигирование",
+          "head": "лигирование",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6182",
+      "word": "аллокация",
+      "matches": [
+        {
+          "row": 766,
+          "old_id": 6182,
+          "word": "аллокация",
+          "head": "аллокация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6186",
+      "word": "локализатор",
+      "matches": [
+        {
+          "row": 770,
+          "old_id": 6186,
+          "word": "локализатор",
+          "head": "локализатор",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:644",
+      "word": "акведук",
+      "matches": [
+        {
+          "row": 68,
+          "old_id": 644,
+          "word": "акведук",
+          "head": "акведук",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6528",
+      "word": "логограмма",
+      "matches": [
+        {
+          "row": 784,
+          "old_id": 6528,
+          "word": "логограмма",
+          "head": "логограмма",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6538",
+      "word": "археологически",
+      "matches": [
+        {
+          "row": 794,
+          "old_id": 6538,
+          "word": "археологически",
+          "head": "археологически",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6546",
+      "word": "дерматология",
+      "matches": [
+        {
+          "row": 802,
+          "old_id": 6546,
+          "word": "дерматология",
+          "head": "дерматология",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6548",
+      "word": "дерматологический",
+      "matches": [
+        {
+          "row": 804,
+          "old_id": 6548,
+          "word": "дерматологический",
+          "head": "дерматологический",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6549",
+      "word": "гастроэнтерология",
+      "matches": [
+        {
+          "row": 805,
+          "old_id": 6549,
+          "word": "гастроэнтерология",
+          "head": "гастроэнтерология",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6553",
+      "word": "графология",
+      "matches": [
+        {
+          "row": 809,
+          "old_id": 6553,
+          "word": "графология",
+          "head": "графология",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6559",
+      "word": "неврология",
+      "matches": [
+        {
+          "row": 815,
+          "old_id": 6559,
+          "word": "неврология",
+          "head": "неврология",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6560",
+      "word": "невролог",
+      "matches": [
+        {
+          "row": 816,
+          "old_id": 6560,
+          "word": "невролог",
+          "head": "невролог",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6561",
+      "word": "нейробиология",
+      "matches": [
+        {
+          "row": 817,
+          "old_id": 6561,
+          "word": "нейробиология",
+          "head": "нейробиология",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6564",
+      "word": "патолог",
+      "matches": [
+        {
+          "row": 820,
+          "old_id": 6564,
+          "word": "патолог",
+          "head": "патолог",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6565",
+      "word": "фонология",
+      "matches": [
+        {
+          "row": 821,
+          "old_id": 6565,
+          "word": "фонология",
+          "head": "фонология",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6566",
+      "word": "фонологический",
+      "matches": [
+        {
+          "row": 822,
+          "old_id": 6566,
+          "word": "фонологический",
+          "head": "фонологический",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6569",
+      "word": "радиология",
+      "matches": [
+        {
+          "row": 825,
+          "old_id": 6569,
+          "word": "радиология",
+          "head": "радиология",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6570",
+      "word": "радиолог",
+      "matches": [
+        {
+          "row": 826,
+          "old_id": 6570,
+          "word": "радиолог",
+          "head": "радиолог",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6571",
+      "word": "радиологический",
+      "matches": [
+        {
+          "row": 827,
+          "old_id": 6571,
+          "word": "радиологический",
+          "head": "радиологический",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6576",
+      "word": "аудиология",
+      "matches": [
+        {
+          "row": 832,
+          "old_id": 6576,
+          "word": "аудиология",
+          "head": "аудиология",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6620",
+      "word": "коллоквиальный",
+      "matches": [
+        {
+          "row": 835,
+          "old_id": 6620,
+          "word": "коллоквиальный",
+          "head": "коллоквиальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6621",
+      "word": "солилоквий",
+      "matches": [
+        {
+          "row": 836,
+          "old_id": 6621,
+          "word": "солилоквий",
+          "head": "солилоквий",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6622",
+      "word": "вентрилоквизм",
+      "matches": [
+        {
+          "row": 837,
+          "old_id": 6622,
+          "word": "вентрилоквизм",
+          "head": "вентрилоквизм",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6659",
+      "word": "люцидный",
+      "matches": [
+        {
+          "row": 838,
+          "old_id": 6659,
+          "word": "люцидный",
+          "head": "люцидный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6660",
+      "word": "люцидность",
+      "matches": [
+        {
+          "row": 839,
+          "old_id": 6660,
+          "word": "люцидность",
+          "head": "люцидность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6661",
+      "word": "транслюцентный",
+      "matches": [
+        {
+          "row": 840,
+          "old_id": 6661,
+          "word": "транслюцентный",
+          "head": "транслюцентный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6662",
+      "word": "элюцидация",
+      "matches": [
+        {
+          "row": 841,
+          "old_id": 6662,
+          "word": "элюцидация",
+          "head": "элюцидация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6707",
+      "word": "лудический",
+      "matches": [
+        {
+          "row": 842,
+          "old_id": 6707,
+          "word": "лудический",
+          "head": "лудический",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6758",
+      "word": "люмен",
+      "matches": [
+        {
+          "row": 847,
+          "old_id": 6758,
+          "word": "люмен",
+          "head": "люмен",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6759",
+      "word": "люминофор",
+      "matches": [
+        {
+          "row": 848,
+          "old_id": 6759,
+          "word": "люминофор",
+          "head": "люминофор",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6823",
+      "word": "магнитуда",
+      "matches": [
+        {
+          "row": 854,
+          "old_id": 6823,
+          "word": "магнитуда",
+          "head": "магнитуда",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6877",
+      "word": "матриархат",
+      "matches": [
+        {
+          "row": 862,
+          "old_id": 6877,
+          "word": "матриархат",
+          "head": "матриархат",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6880",
+      "word": "матриархальный",
+      "matches": [
+        {
+          "row": 865,
+          "old_id": 6880,
+          "word": "матриархальный",
+          "head": "матриархальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6881",
+      "word": "матрикс",
+      "matches": [
+        {
+          "row": 866,
+          "old_id": 6881,
+          "word": "матрикс",
+          "head": "матрикс",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6938",
+      "word": "телемедицина",
+      "matches": [
+        {
+          "row": 872,
+          "old_id": 6938,
+          "word": "телемедицина",
+          "head": "телемедицина",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6939",
+      "word": "биомедицинский",
+      "matches": [
+        {
+          "row": 873,
+          "old_id": 6939,
+          "word": "биомедицинский",
+          "head": "биомедицинский",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:6985",
+      "word": "меморизация",
+      "matches": [
+        {
+          "row": 877,
+          "old_id": 6985,
+          "word": "меморизация",
+          "head": "меморизация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7019",
+      "word": "мензура",
+      "matches": [
+        {
+          "row": 879,
+          "old_id": 7019,
+          "word": "мензура",
+          "head": "мензура",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7020",
+      "word": "мензуральный",
+      "matches": [
+        {
+          "row": 880,
+          "old_id": 7020,
+          "word": "мензуральный",
+          "head": "мензуральный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7021",
+      "word": "комменсурабельность",
+      "matches": [
+        {
+          "row": 881,
+          "old_id": 7021,
+          "word": "комменсурабельность",
+          "head": "комменсурабельность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7061",
+      "word": "ментализм",
+      "matches": [
+        {
+          "row": 886,
+          "old_id": 7061,
+          "word": "ментализм",
+          "head": "ментализм",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7062",
+      "word": "менталист",
+      "matches": [
+        {
+          "row": 887,
+          "old_id": 7062,
+          "word": "менталист",
+          "head": "менталист",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7063",
+      "word": "ментально",
+      "matches": [
+        {
+          "row": 888,
+          "old_id": 7063,
+          "word": "ментально",
+          "head": "ментально",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7064",
+      "word": "деменция",
+      "matches": [
+        {
+          "row": 889,
+          "old_id": 7064,
+          "word": "деменция",
+          "head": "деменция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7114",
+      "word": "меркантилизм",
+      "matches": [
+        {
+          "row": 891,
+          "old_id": 7114,
+          "word": "меркантилизм",
+          "head": "меркантилизм",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7118",
+      "word": "коммерциализировать",
+      "matches": [
+        {
+          "row": 895,
+          "old_id": 7118,
+          "word": "коммерциализировать",
+          "head": "коммерциализировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:719",
+      "word": "аудиокнига",
+      "matches": [
+        {
+          "row": 81,
+          "old_id": 719,
+          "word": "аудиокнига",
+          "head": "аудиокнига",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:720",
+      "word": "аудиология",
+      "matches": [
+        {
+          "row": 82,
+          "old_id": 720,
+          "word": "аудиология",
+          "head": "аудиология",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:721",
+      "word": "аудиометрия",
+      "matches": [
+        {
+          "row": 83,
+          "old_id": 721,
+          "word": "аудиометрия",
+          "head": "аудиометрия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7236",
+      "word": "фотометрия",
+      "matches": [
+        {
+          "row": 905,
+          "old_id": 7236,
+          "word": "фотометрия",
+          "head": "фотометрия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7243",
+      "word": "биометрия",
+      "matches": [
+        {
+          "row": 912,
+          "old_id": 7243,
+          "word": "биометрия",
+          "head": "биометрия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7244",
+      "word": "антропометрия",
+      "matches": [
+        {
+          "row": 913,
+          "old_id": 7244,
+          "word": "антропометрия",
+          "head": "антропометрия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7245",
+      "word": "аудиометрия",
+      "matches": [
+        {
+          "row": 914,
+          "old_id": 7245,
+          "word": "аудиометрия",
+          "head": "аудиометрия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7249",
+      "word": "морфометрия",
+      "matches": [
+        {
+          "row": 918,
+          "old_id": 7249,
+          "word": "морфометрия",
+          "head": "морфометрия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:726",
+      "word": "аудирование",
+      "matches": [
+        {
+          "row": 88,
+          "old_id": 726,
+          "word": "аудирование",
+          "head": "аудирование",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:727",
+      "word": "аудиальный",
+      "matches": [
+        {
+          "row": 89,
+          "old_id": 727,
+          "word": "аудиальный",
+          "head": "аудиальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7322",
+      "word": "микроэкономика",
+      "matches": [
+        {
+          "row": 926,
+          "old_id": 7322,
+          "word": "микроэкономика",
+          "head": "микроэкономика",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7389",
+      "word": "иммигрировать",
+      "matches": [
+        {
+          "row": 940,
+          "old_id": 7389,
+          "word": "иммигрировать",
+          "head": "иммигрировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7451",
+      "word": "диминутив",
+      "matches": [
+        {
+          "row": 946,
+          "old_id": 7451,
+          "word": "диминутив",
+          "head": "диминутив",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7454",
+      "word": "минускул",
+      "matches": [
+        {
+          "row": 949,
+          "old_id": 7454,
+          "word": "минускул",
+          "head": "минускул",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7494",
+      "word": "миракль",
+      "matches": [
+        {
+          "row": 950,
+          "old_id": 7494,
+          "word": "миракль",
+          "head": "миракль",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7495",
+      "word": "миракулёзный",
+      "matches": [
+        {
+          "row": 951,
+          "old_id": 7495,
+          "word": "миракулёзный",
+          "head": "миракулёзный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7607",
+      "word": "пермиссивный",
+      "matches": [
+        {
+          "row": 956,
+          "old_id": 7607,
+          "word": "пермиссивный",
+          "head": "пермиссивный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7613",
+      "word": "комиссионер",
+      "matches": [
+        {
+          "row": 962,
+          "old_id": 7613,
+          "word": "комиссионер",
+          "head": "комиссионер",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7614",
+      "word": "трансмиттер",
+      "matches": [
+        {
+          "row": 963,
+          "old_id": 7614,
+          "word": "трансмиттер",
+          "head": "трансмиттер",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7690",
+      "word": "модерация",
+      "matches": [
+        {
+          "row": 968,
+          "old_id": 7690,
+          "word": "модерация",
+          "head": "модерация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7693",
+      "word": "модулятор",
+      "matches": [
+        {
+          "row": 971,
+          "old_id": 7693,
+          "word": "модулятор",
+          "head": "модулятор",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7743",
+      "word": "мониторить",
+      "matches": [
+        {
+          "row": 980,
+          "old_id": 7743,
+          "word": "мониторить",
+          "head": "мониторить",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7805",
+      "word": "морфогенез",
+      "matches": [
+        {
+          "row": 984,
+          "old_id": 7805,
+          "word": "морфогенез",
+          "head": "морфогенез",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7809",
+      "word": "изоморфизм",
+      "matches": [
+        {
+          "row": 988,
+          "old_id": 7809,
+          "word": "изоморфизм",
+          "head": "изоморфизм",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7811",
+      "word": "морфема",
+      "matches": [
+        {
+          "row": 990,
+          "old_id": 7811,
+          "word": "морфема",
+          "head": "морфема",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7812",
+      "word": "морфометрия",
+      "matches": [
+        {
+          "row": 991,
+          "old_id": 7812,
+          "word": "морфометрия",
+          "head": "морфометрия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7813",
+      "word": "полиморфный",
+      "matches": [
+        {
+          "row": 992,
+          "old_id": 7813,
+          "word": "полиморфный",
+          "head": "полиморфный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7814",
+      "word": "метаморфический",
+      "matches": [
+        {
+          "row": 993,
+          "old_id": 7814,
+          "word": "метаморфический",
+          "head": "метаморфический",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7891",
+      "word": "трансмутация",
+      "matches": [
+        {
+          "row": 998,
+          "old_id": 7891,
+          "word": "трансмутация",
+          "head": "трансмутация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7892",
+      "word": "пермутация",
+      "matches": [
+        {
+          "row": 999,
+          "old_id": 7892,
+          "word": "пермутация",
+          "head": "пермутация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7893",
+      "word": "мутабельный",
+      "matches": [
+        {
+          "row": 1000,
+          "old_id": 7893,
+          "word": "мутабельный",
+          "head": "мутабельный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7894",
+      "word": "мутаген",
+      "matches": [
+        {
+          "row": 1001,
+          "old_id": 7894,
+          "word": "мутаген",
+          "head": "мутаген",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7895",
+      "word": "мутагенез",
+      "matches": [
+        {
+          "row": 1002,
+          "old_id": 7895,
+          "word": "мутагенез",
+          "head": "мутагенез",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7896",
+      "word": "мутационный",
+      "matches": [
+        {
+          "row": 1003,
+          "old_id": 7896,
+          "word": "мутационный",
+          "head": "мутационный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:7897",
+      "word": "мутагенный",
+      "matches": [
+        {
+          "row": 1004,
+          "old_id": 7897,
+          "word": "мутагенный",
+          "head": "мутагенный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8008",
+      "word": "натальный",
+      "matches": [
+        {
+          "row": 1010,
+          "old_id": 8008,
+          "word": "натальный",
+          "head": "натальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8009",
+      "word": "пренатальный",
+      "matches": [
+        {
+          "row": 1011,
+          "old_id": 8009,
+          "word": "пренатальный",
+          "head": "пренатальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8014",
+      "word": "натурализовать",
+      "matches": [
+        {
+          "row": 1016,
+          "old_id": 8014,
+          "word": "натурализовать",
+          "head": "натурализовать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8015",
+      "word": "неонатальный",
+      "matches": [
+        {
+          "row": 1017,
+          "old_id": 8015,
+          "word": "неонатальный",
+          "head": "неонатальный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8100",
+      "word": "негация",
+      "matches": [
+        {
+          "row": 1026,
+          "old_id": 8100,
+          "word": "негация",
+          "head": "негация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8101",
+      "word": "негировать",
+      "matches": [
+        {
+          "row": 1027,
+          "old_id": 8101,
+          "word": "негировать",
+          "head": "негировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8103",
+      "word": "негативизм",
+      "matches": [
+        {
+          "row": 1029,
+          "old_id": 8103,
+          "word": "негативизм",
+          "head": "негативизм",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8104",
+      "word": "негативность",
+      "matches": [
+        {
+          "row": 1030,
+          "old_id": 8104,
+          "word": "негативность",
+          "head": "негативность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8105",
+      "word": "негативист",
+      "matches": [
+        {
+          "row": 1031,
+          "old_id": 8105,
+          "word": "негативист",
+          "head": "негативист",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8174",
+      "word": "невралгия",
+      "matches": [
+        {
+          "row": 1034,
+          "old_id": 8174,
+          "word": "невралгия",
+          "head": "невралгия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8175",
+      "word": "неврология",
+      "matches": [
+        {
+          "row": 1035,
+          "old_id": 8175,
+          "word": "неврология",
+          "head": "неврология",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8176",
+      "word": "невролог",
+      "matches": [
+        {
+          "row": 1036,
+          "old_id": 8176,
+          "word": "невролог",
+          "head": "невролог",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8177",
+      "word": "нейропатия",
+      "matches": [
+        {
+          "row": 1037,
+          "old_id": 8177,
+          "word": "нейропатия",
+          "head": "нейропатия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8179",
+      "word": "нейробиология",
+      "matches": [
+        {
+          "row": 1039,
+          "old_id": 8179,
+          "word": "нейробиология",
+          "head": "нейробиология",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8180",
+      "word": "невралгический",
+      "matches": [
+        {
+          "row": 1040,
+          "old_id": 8180,
+          "word": "невралгический",
+          "head": "невралгический",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8181",
+      "word": "нейрохирургия",
+      "matches": [
+        {
+          "row": 1041,
+          "old_id": 8181,
+          "word": "нейрохирургия",
+          "head": "нейрохирургия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8182",
+      "word": "нейронаука",
+      "matches": [
+        {
+          "row": 1042,
+          "old_id": 8182,
+          "word": "нейронаука",
+          "head": "нейронаука",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8233",
+      "word": "номинировать",
+      "matches": [
+        {
+          "row": 1044,
+          "old_id": 8233,
+          "word": "номинировать",
+          "head": "номинировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8238",
+      "word": "номинатив",
+      "matches": [
+        {
+          "row": 1049,
+          "old_id": 8238,
+          "word": "номинатив",
+          "head": "номинатив",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8239",
+      "word": "номинализм",
+      "matches": [
+        {
+          "row": 1050,
+          "old_id": 8239,
+          "word": "номинализм",
+          "head": "номинализм",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8240",
+      "word": "номиналист",
+      "matches": [
+        {
+          "row": 1051,
+          "old_id": 8240,
+          "word": "номиналист",
+          "head": "номиналист",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8297",
+      "word": "реновация",
+      "matches": [
+        {
+          "row": 1056,
+          "old_id": 8297,
+          "word": "реновация",
+          "head": "реновация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8299",
+      "word": "новеллист",
+      "matches": [
+        {
+          "row": 1058,
+          "old_id": 8299,
+          "word": "новеллист",
+          "head": "новеллист",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8300",
+      "word": "инноватор",
+      "matches": [
+        {
+          "row": 1059,
+          "old_id": 8300,
+          "word": "инноватор",
+          "head": "инноватор",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8301",
+      "word": "инновационность",
+      "matches": [
+        {
+          "row": 1060,
+          "old_id": 8301,
+          "word": "инновационность",
+          "head": "инновационность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8350",
+      "word": "нумеральный",
+      "matches": [
+        {
+          "row": 1064,
+          "old_id": 8350,
+          "word": "нумеральный",
+          "head": "нумеральный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8351",
+      "word": "нумерология",
+      "matches": [
+        {
+          "row": 1065,
+          "old_id": 8351,
+          "word": "нумерология",
+          "head": "нумерология",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8352",
+      "word": "нумерационный",
+      "matches": [
+        {
+          "row": 1066,
+          "old_id": 8352,
+          "word": "нумерационный",
+          "head": "нумерационный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8390",
+      "word": "нутриент",
+      "matches": [
+        {
+          "row": 1067,
+          "old_id": 8390,
+          "word": "нутриент",
+          "head": "нутриент",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8391",
+      "word": "нутриция",
+      "matches": [
+        {
+          "row": 1068,
+          "old_id": 8391,
+          "word": "нутриция",
+          "head": "нутриция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8392",
+      "word": "нутритивный",
+      "matches": [
+        {
+          "row": 1069,
+          "old_id": 8392,
+          "word": "нутритивный",
+          "head": "нутритивный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8393",
+      "word": "нутрициология",
+      "matches": [
+        {
+          "row": 1070,
+          "old_id": 8393,
+          "word": "нутрициология",
+          "head": "нутрициология",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8472",
+      "word": "операбельный",
+      "matches": [
+        {
+          "row": 1078,
+          "old_id": 8472,
+          "word": "операбельный",
+          "head": "операбельный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8473",
+      "word": "операбельность",
+      "matches": [
+        {
+          "row": 1079,
+          "old_id": 8473,
+          "word": "операбельность",
+          "head": "операбельность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8477",
+      "word": "кооперировать",
+      "matches": [
+        {
+          "row": 1083,
+          "old_id": 8477,
+          "word": "кооперировать",
+          "head": "кооперировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8541",
+      "word": "ординатор",
+      "matches": [
+        {
+          "row": 1092,
+          "old_id": 8541,
+          "word": "ординатор",
+          "head": "ординатор",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8542",
+      "word": "ординатура",
+      "matches": [
+        {
+          "row": 1093,
+          "old_id": 8542,
+          "word": "ординатура",
+          "head": "ординатура",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8579",
+      "word": "пацификация",
+      "matches": [
+        {
+          "row": 1098,
+          "old_id": 8579,
+          "word": "пацификация",
+          "head": "пацификация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8722",
+      "word": "эмпатия",
+      "matches": [
+        {
+          "row": 1110,
+          "old_id": 8722,
+          "word": "эмпатия",
+          "head": "эмпатия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8727",
+      "word": "нейропатия",
+      "matches": [
+        {
+          "row": 1115,
+          "old_id": 8727,
+          "word": "нейропатия",
+          "head": "нейропатия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8730",
+      "word": "патолог",
+      "matches": [
+        {
+          "row": 1118,
+          "old_id": 8730,
+          "word": "патолог",
+          "head": "патолог",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8731",
+      "word": "эмпатичный",
+      "matches": [
+        {
+          "row": 1119,
+          "old_id": 8731,
+          "word": "эмпатичный",
+          "head": "эмпатичный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8733",
+      "word": "кардиомиопатия",
+      "matches": [
+        {
+          "row": 1121,
+          "old_id": 8733,
+          "word": "кардиомиопатия",
+          "head": "кардиомиопатия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8800",
+      "word": "патримоний",
+      "matches": [
+        {
+          "row": 1128,
+          "old_id": 8800,
+          "word": "патримоний",
+          "head": "патримоний",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8872",
+      "word": "пендель",
+      "matches": [
+        {
+          "row": 1132,
+          "old_id": 8872,
+          "word": "пендель",
+          "head": "пендель",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8876",
+      "word": "депенденция",
+      "matches": [
+        {
+          "row": 1136,
+          "old_id": 8876,
+          "word": "депенденция",
+          "head": "депенденция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:894",
+      "word": "сенситивный",
+      "matches": [
+        {
+          "row": 102,
+          "old_id": 894,
+          "word": "сенситивный",
+          "head": "сенситивный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8956",
+      "word": "фонема",
+      "matches": [
+        {
+          "row": 1141,
+          "old_id": 8956,
+          "word": "фонема",
+          "head": "фонема",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8957",
+      "word": "фонология",
+      "matches": [
+        {
+          "row": 1142,
+          "old_id": 8957,
+          "word": "фонология",
+          "head": "фонология",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8958",
+      "word": "фонограф",
+      "matches": [
+        {
+          "row": 1143,
+          "old_id": 8958,
+          "word": "фонограф",
+          "head": "фонограф",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8963",
+      "word": "эвфония",
+      "matches": [
+        {
+          "row": 1148,
+          "old_id": 8963,
+          "word": "эвфония",
+          "head": "эвфония",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8964",
+      "word": "фонологический",
+      "matches": [
+        {
+          "row": 1149,
+          "old_id": 8964,
+          "word": "фонологический",
+          "head": "фонологический",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:8965",
+      "word": "фонемный",
+      "matches": [
+        {
+          "row": 1150,
+          "old_id": 8965,
+          "word": "фонемный",
+          "head": "фонемный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:898",
+      "word": "сенсорика",
+      "matches": [
+        {
+          "row": 106,
+          "old_id": 898,
+          "word": "сенсорика",
+          "head": "сенсорика",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9032",
+      "word": "фотохимия",
+      "matches": [
+        {
+          "row": 1158,
+          "old_id": 9032,
+          "word": "фотохимия",
+          "head": "фотохимия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9033",
+      "word": "фотометрия",
+      "matches": [
+        {
+          "row": 1159,
+          "old_id": 9033,
+          "word": "фотометрия",
+          "head": "фотометрия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9034",
+      "word": "фотофобия",
+      "matches": [
+        {
+          "row": 1160,
+          "old_id": 9034,
+          "word": "фотофобия",
+          "head": "фотофобия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9037",
+      "word": "фототерапия",
+      "matches": [
+        {
+          "row": 1163,
+          "old_id": 9037,
+          "word": "фототерапия",
+          "head": "фототерапия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9038",
+      "word": "фоторецептор",
+      "matches": [
+        {
+          "row": 1164,
+          "old_id": 9038,
+          "word": "фоторецептор",
+          "head": "фоторецептор",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9122",
+      "word": "импликация",
+      "matches": [
+        {
+          "row": 1166,
+          "old_id": 9122,
+          "word": "импликация",
+          "head": "импликация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9123",
+      "word": "имплицировать",
+      "matches": [
+        {
+          "row": 1167,
+          "old_id": 9123,
+          "word": "имплицировать",
+          "head": "имплицировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9124",
+      "word": "компликация",
+      "matches": [
+        {
+          "row": 1168,
+          "old_id": 9124,
+          "word": "компликация",
+          "head": "компликация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9127",
+      "word": "дупликация",
+      "matches": [
+        {
+          "row": 1171,
+          "old_id": 9127,
+          "word": "дупликация",
+          "head": "дупликация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9128",
+      "word": "эксплицитный",
+      "matches": [
+        {
+          "row": 1172,
+          "old_id": 9128,
+          "word": "эксплицитный",
+          "head": "эксплицитный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9129",
+      "word": "имплицитный",
+      "matches": [
+        {
+          "row": 1173,
+          "old_id": 9129,
+          "word": "имплицитный",
+          "head": "имплицитный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9130",
+      "word": "аппликатор",
+      "matches": [
+        {
+          "row": 1174,
+          "old_id": 9130,
+          "word": "аппликатор",
+          "head": "аппликатор",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9227",
+      "word": "пропозиция",
+      "matches": [
+        {
+          "row": 1182,
+          "old_id": 9227,
+          "word": "пропозиция",
+          "head": "пропозиция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9230",
+      "word": "позитивность",
+      "matches": [
+        {
+          "row": 1185,
+          "old_id": 9230,
+          "word": "позитивность",
+          "head": "позитивность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9318",
+      "word": "репорт",
+      "matches": [
+        {
+          "row": 1194,
+          "old_id": 9318,
+          "word": "репорт",
+          "head": "репорт",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9320",
+      "word": "портативность",
+      "matches": [
+        {
+          "row": 1196,
+          "old_id": 9320,
+          "word": "портативность",
+          "head": "портативность",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9409",
+      "word": "импрессия",
+      "matches": [
+        {
+          "row": 1206,
+          "old_id": 9409,
+          "word": "импрессия",
+          "head": "импрессия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9410",
+      "word": "супрессия",
+      "matches": [
+        {
+          "row": 1207,
+          "old_id": 9410,
+          "word": "супрессия",
+          "head": "супрессия",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9464",
+      "word": "пробация",
+      "matches": [
+        {
+          "row": 1213,
+          "old_id": 9464,
+          "word": "пробация",
+          "head": "пробация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9467",
+      "word": "пробабилистический",
+      "matches": [
+        {
+          "row": 1216,
+          "old_id": 9467,
+          "word": "пробабилистический",
+          "head": "пробабилистический",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9554",
+      "word": "психотический",
+      "matches": [
+        {
+          "row": 1227,
+          "old_id": 9554,
+          "word": "психотический",
+          "head": "психотический",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9590",
+      "word": "пугилизм",
+      "matches": [
+        {
+          "row": 1232,
+          "old_id": 9590,
+          "word": "пугилизм",
+          "head": "пугилизм",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9639",
+      "word": "пункция",
+      "matches": [
+        {
+          "row": 1236,
+          "old_id": 9639,
+          "word": "пункция",
+          "head": "пункция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9640",
+      "word": "акупунктура",
+      "matches": [
+        {
+          "row": 1237,
+          "old_id": 9640,
+          "word": "акупунктура",
+          "head": "акупунктура",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9642",
+      "word": "пунктуационный",
+      "matches": [
+        {
+          "row": 1239,
+          "old_id": 9642,
+          "word": "пунктуационный",
+          "head": "пунктуационный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9694",
+      "word": "пуризм",
+      "matches": [
+        {
+          "row": 1240,
+          "old_id": 9694,
+          "word": "пуризм",
+          "head": "пуризм",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9695",
+      "word": "пурист",
+      "matches": [
+        {
+          "row": 1241,
+          "old_id": 9695,
+          "word": "пурист",
+          "head": "пурист",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9696",
+      "word": "пурификация",
+      "matches": [
+        {
+          "row": 1242,
+          "old_id": 9696,
+          "word": "пурификация",
+          "head": "пурификация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9697",
+      "word": "пурификатор",
+      "matches": [
+        {
+          "row": 1243,
+          "old_id": 9697,
+          "word": "пурификатор",
+          "head": "пурификатор",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9755",
+      "word": "аквизиция",
+      "matches": [
+        {
+          "row": 1244,
+          "old_id": 9755,
+          "word": "аквизиция",
+          "head": "аквизиция",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9824",
+      "word": "радиология",
+      "matches": [
+        {
+          "row": 1251,
+          "old_id": 9824,
+          "word": "радиология",
+          "head": "радиология",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9826",
+      "word": "иррадиация",
+      "matches": [
+        {
+          "row": 1253,
+          "old_id": 9826,
+          "word": "иррадиация",
+          "head": "иррадиация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9827",
+      "word": "радиолог",
+      "matches": [
+        {
+          "row": 1254,
+          "old_id": 9827,
+          "word": "радиолог",
+          "head": "радиолог",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9828",
+      "word": "радиологический",
+      "matches": [
+        {
+          "row": 1255,
+          "old_id": 9828,
+          "word": "радиологический",
+          "head": "радиологический",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:985",
+      "word": "апертура",
+      "matches": [
+        {
+          "row": 113,
+          "old_id": 985,
+          "word": "апертура",
+          "head": "апертура",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:987",
+      "word": "апертурный",
+      "matches": [
+        {
+          "row": 115,
+          "old_id": 987,
+          "word": "апертурный",
+          "head": "апертурный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9879",
+      "word": "эрадикация",
+      "matches": [
+        {
+          "row": 1262,
+          "old_id": 9879,
+          "word": "эрадикация",
+          "head": "эрадикация",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9880",
+      "word": "радикализировать",
+      "matches": [
+        {
+          "row": 1263,
+          "old_id": 9880,
+          "word": "радикализировать",
+          "head": "радикализировать",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "et11:lexeme:9881",
+      "word": "радикулярный",
+      "matches": [
+        {
+          "row": 1264,
+          "old_id": 9881,
+          "word": "радикулярный",
+          "head": "радикулярный",
+          "ipm": 0
+        }
+      ]
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:0415de149b2eb78e12bcabfbd1edd068e40dec1c1b490a2cd1275077fb1a0241",
+      "word": "гомологический",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:1d5f9525a704365d87a748be6c087f11b73f79ef6a2b4ca63ad9264001ad29b6",
+      "word": "мензурочный",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:20155528497ff9f6e979884a60be6b8744c45d80986942ceaa6bd08ca25b67fd",
+      "word": "атрибутный",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:26249a19112273c4a43f720bc95ba39ee19f37d4e68466e308292fa8b5f69871",
+      "word": "волонтёрский",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:26b885109988ab6a6020ed4cd70188ac884dcb2fee5931470035ed9b0d707a95",
+      "word": "цивильное",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:2f5d642219c7172a74d362ccc5484271df6cf982035c2c17e0c997818b4f9d2e",
+      "word": "концессионный",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:32f596d61c22135a1004e8943718e3eefbd70e0c55012251f4f21e9c12defb87",
+      "word": "форматный",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:3356ab5c1d59400a0d38d7082f187bff5695a4b20835de70922b26863e3f53e3",
+      "word": "репортёришка",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:3a8b6be47bc0456713de94aad4ebcab2fae080262ed75f2a5a587f3f1f91c133",
+      "word": "эквивалентно",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:3b3e03796980f36603f2d3c53991bcf58548eda4f947786bf8a728a5b7b73c5e",
+      "word": "структурность",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:3ba2f56e256411dbee1f9f67ce6dbfd4a0e441a6ebe9b5139d27263d5d6e2df2",
+      "word": "субъективщина",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:43e699bd37f026e3f73255d4e39727e6a9a3d5db54e9d1d77740ad0e6a87aaf4",
+      "word": "экспортёрский",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:4925143ebf3a32d0ab07ba2cc1631477797de69909588f4713962052e7b67ae1",
+      "word": "курсантка",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:4a1ebfff3132f57309ca3dcdb5beabb1a8653c26a0b7d539806e0d5c0c1254ac",
+      "word": "репортёрчик",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:4a821fac0cfa5e8681c16219c8fdf5417cce27784f383b2d9d0b1759cf6589d9",
+      "word": "инвентаризационный",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:4fb1b12b75256560745d2efdc4e699b152d4a243a93673c8c366be1f12fa6aed",
+      "word": "велосипедить",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:534205349839cf6161b8453da819f589f230846b278fbf0f73deefe41c870fc7",
+      "word": "конформно",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:5d4561ff9f3218edb181795d445dc700b829bf9b3484a2d3248aeaba65343ef8",
+      "word": "корпоратив",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:5ee52edf386a52ee31d531ae8c3d359e1516bbfbbdc580712608ae8d89be6894",
+      "word": "текстовой",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:63b30b6625e230bc865d6feab6765a6756ed3696c6f21694c0b94c4e2e94034f",
+      "word": "тангенциальность",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:66b24f211a502273b95ae16e81ec531f32281e1dfb30b93fe9c4dff43b47464b",
+      "word": "дислокационный",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:6a961b5a232a04e1b348c32822223208fa27d5339c43003fd28d67caf506a757",
+      "word": "интернетик",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:70a3b6ef9cc8b1490fb15390d35e765d0517b525ffd3f594d5afafe662da1f5d",
+      "word": "текстильщица",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:77ff4b024ac8a5d91f2edeffaea0aea856007b8ed4038e5a30bb965f4cccd36e",
+      "word": "локальность",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:838cfb38cf72f25cbca71252c249116d26e1cf308617543878cb0dc582feb9c9",
+      "word": "экстракторный",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:855adfcfaefbeb1ba807b76bee25e5f56fb83eabe37f27ed8b4802186d1eddad",
+      "word": "текстовать",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:910fe7b14d1adf065a7553c5d1c269d85e6cbdc7cc8299891586bd85078dad4c",
+      "word": "координирование",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:9155ef872a16be58562f7bde1ff1385d3108386a4e7a25b8dffd63987af77d8b",
+      "word": "оппонентка",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:92a20211775afae00a5102d957af40f02476d8b84450c9891e6edff99cbc709d",
+      "word": "солипсистский",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:94022c7520b14d633d1ce1a009008af0b787444f51bb506f07db6df7fdd95c06",
+      "word": "формный",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:9539c39a20897c1cbf592c02451eec27dde10d13ba7bdd723704e0f366472ee2",
+      "word": "пациентский",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:9e101695d75e6952588ad068a1534bc06ff152982dd7ddfe3d7f92b87356cbfc",
+      "word": "текстануть",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:9fcdd122f40cf8ffe3b5ceb2594c55088a31bf98dc03031f06e742b58e52ee95",
+      "word": "текстурный",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:a877ecb7d099a6bea79cacfe9c9bb9fcc2fd62d72b67c180102bd676f4304e5a",
+      "word": "лаборантская",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:b5580ec2a78fad70d9a504f499f9d10026ef15f5aec05f3171d16c4ce18504a3",
+      "word": "пацифистски",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:b829cc7da3f75af0b055090d98a3d0fc790649dcbc0d34d261791811af73d574",
+      "word": "фундаменталка",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:c74573993eaa5cc49b31bf575366a38224d1808eff4ca80afa92af0a12c40121",
+      "word": "лаборантский",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:cd5f9e43eb257650707660171828fcaa6345a9e2da0e0c0f60ec776d0135800b",
+      "word": "фундирование",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:d0179c8251d85c4fb3c12c2dc1f911850ca287759549ab9cd649861cbe9a2772",
+      "word": "транскрипционный",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:d8c7ac6ac14c07b882ae2f922a854ef3e83ae6022f938747600504e6848d4a14",
+      "word": "фактаж",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:daf5daccfacf348e422c360c98838d3cb5bf00ab4c27416ba9497c5a75fc4ef1",
+      "word": "инкрементный",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:e9197ff547d85778159734992df56829ca226e2eb362a70807e94330fa380b6a",
+      "word": "активистский",
+      "matches": []
+    },
+    {
+      "source": "rnc",
+      "lexeme_id": "s642:lexeme:eb14c2e859aeb5699e55d382c117bb2abc79486285e7e342565b4f12d4227f40",
+      "word": "травестийный",
+      "matches": []
+    },
+    {
+      "source": "ruwac",
+      "lexeme_id": "et11:lexeme:10056",
+      "word": "ридикюльный (смешной, устар.)",
+      "matches": [
+        {
+          "row": 1283,
+          "old_id": 10056,
+          "word": "ридикюльный (смешной, устар.)",
+          "head": "ридикюльный",
+          "ipm": "0–? (усеч.)"
+        }
+      ]
+    },
+    {
+      "source": "ruwac",
+      "lexeme_id": "et11:lexeme:10057",
+      "word": "ридикюльно (смешно, устар.)",
+      "matches": [
+        {
+          "row": 1284,
+          "old_id": 10057,
+          "word": "ридикюльно (смешно, устар.)",
+          "head": "ридикюльно",
+          "ipm": "0–? (усеч.)"
+        }
+      ]
+    },
+    {
+      "source": "ruwac",
+      "lexeme_id": "et11:lexeme:1774",
+      "word": "альтер эго",
+      "matches": [
+        {
+          "row": 198,
+          "old_id": 1774,
+          "word": "альтер эго",
+          "head": "альтер эго",
+          "ipm": "0–? (усеч.)"
+        }
+      ]
+    },
+    {
+      "source": "ruwac",
+      "lexeme_id": "et11:lexeme:2376",
+      "word": "капасите (устар.)",
+      "matches": [
+        {
+          "row": 288,
+          "old_id": 2376,
+          "word": "капасите (устар.)",
+          "head": "капасите",
+          "ipm": "0–? (усеч.)"
+        }
+      ]
+    },
+    {
+      "source": "ruwac",
+      "lexeme_id": "et11:lexeme:2377",
+      "word": "капаситет (устар.)",
+      "matches": [
+        {
+          "row": 289,
+          "old_id": 2377,
+          "word": "капаситет (устар.)",
+          "head": "капаситет",
+          "ipm": "0–? (усеч.)"
+        }
+      ]
+    }
+  ]
+}
