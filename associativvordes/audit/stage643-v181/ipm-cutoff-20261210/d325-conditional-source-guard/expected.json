@@ -1,0 +1,289 @@
+{
+  "approved_source_hashes": {
+    "bnc-clean2.lemmatized_spacy_ipm6.json": "2691268ec8a894bbcd6409a71a042e6ae5341b0f775272b321f47d69c4a49d1f",
+    "hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": "e196731638caafd1dc26c1cdfc14b7042204ba7b9bbf075a99c9b1c05679b89d",
+    "hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": "f2457a009c364a82bc6e43b30d591e5fd99f43ef8a763ed7fdba5a9eab7abc50",
+    "sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": "4535e7a9050a8dfa9e858b3c101cef994fecd0d57ab5d66984fea71de3d1da5b"
+  },
+  "bnc_receipt_sha": "1122be9620629245f7150f2c7a3067556728cb2bb513045d39df1939b4e51f02",
+  "canonical_ipm_written": 0,
+  "flags": [
+    "No sense frequency inferred.",
+    "No national scope result or global roster coverage certified.",
+    "No candidate removed from required index investigation.",
+    "Subtitle bound is for printed approved spellings; no completeness claim about unrestricted variants."
+  ],
+  "parent": "D324",
+  "rows": {
+    "expositional\tadj": {
+      "approved_loci": [
+        [],
+        [],
+        [
+          [
+            "144340",
+            "expositional",
+            "0.0187"
+          ]
+        ],
+        [
+          [
+            "126276",
+            "expositional",
+            "0.023159"
+          ]
+        ]
+      ],
+      "average_subtitle_upper": "0.0209295",
+      "census_id": "2e5b6a6c096919b88c2f912febea4b31783860823ebf055695ea22db45d978f7",
+      "census_sha": "aa74745cba4e4bee32fb7586b24164963217cf66adcef2c94f44d599578c9ffe",
+      "only_if_assigned_to": "stage643:model:pon:en:latin-pivot:expositio",
+      "rank_rows": [
+        {
+          "floor": 7.377792595620894,
+          "projection": "stage643_model_rank",
+          "sha256": "4a0b98115610ce82dde6991ce8f23ce72534ee64468ad74bb8c831ef0102904b",
+          "status": "coverage_recheck_required"
+        },
+        {
+          "floor": 7.377792595620894,
+          "projection": "stage643_working_rank",
+          "sha256": "4a0b98115610ce82dde6991ce8f23ce72534ee64468ad74bb8c831ef0102904b",
+          "status": "coverage_recheck_required"
+        }
+      ],
+      "scenarios": {
+        "include_both_possible_split_envelopes": {
+          "BNC_IPM_upper": "0.396676",
+          "BNC_count_bound": 38,
+          "F_upper": 7.540727733906485,
+          "UK_IPM_upper": "1.550436",
+          "UK_count_bound": 2751,
+          "strict_conditional": false
+        },
+        "listed_token_shell": {
+          "BNC_IPM_upper": "0.010439",
+          "BNC_count_bound": 1,
+          "F_upper": 0.41396119605814935,
+          "UK_IPM_upper": "0.040579",
+          "UK_count_bound": 72,
+          "strict_conditional": true
+        }
+      },
+      "source_slots": [
+        {
+          "glosses": [
+            "Explained in clear terms, as in writing."
+          ],
+          "slot": 0,
+          "source": [
+            "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+            93942,
+            0,
+            "135fc19d5d044b7bbcb339e363b5cc5ccf65a51061f31345dbe4bafad1466949",
+            "en-expositional-en-adj-RNBXHWMi"
+          ]
+        },
+        {
+          "glosses": [
+            "Declared information openly."
+          ],
+          "slot": 1,
+          "source": [
+            "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+            93942,
+            1,
+            "135fc19d5d044b7bbcb339e363b5cc5ccf65a51061f31345dbe4bafad1466949",
+            "en-expositional-en-adj-uvFkBnTP"
+          ]
+        }
+      ]
+    },
+    "projectionist\tnoun": {
+      "approved_loci": [
+        [
+          [
+            "40688",
+            "projectionist",
+            "0.292287"
+          ]
+        ],
+        [
+          [
+            "50869",
+            "projectionist",
+            "0.293067"
+          ]
+        ],
+        [
+          [
+            "27619",
+            "projectionist",
+            "0.383355"
+          ]
+        ],
+        [
+          [
+            "27570",
+            "projectionist",
+            "0.383573"
+          ]
+        ]
+      ],
+      "average_subtitle_upper": "0.383464",
+      "census_id": "faec3af4553ff62df4b9168dc2ccb367bc5623a4dd893815f0423f8e18d76b47",
+      "census_sha": "b0b098dfdbfdfc58cf875693998709d0be0bf9caac0c46978739c0fdd6a41855",
+      "only_if_assigned_to": "stage643:model:jac:en:latin-pivot:projectio",
+      "rank_rows": [
+        {
+          "floor": 39.07880679406788,
+          "projection": "stage643_model_rank",
+          "sha256": "3eeb6d732e03a35f67e89542c9d7922eeeefd224f3fc85c936c024c62b7aa69a",
+          "status": "unique_in_documented_and_current_recorded_pool"
+        },
+        {
+          "floor": 39.07880679406788,
+          "projection": "stage643_working_rank",
+          "sha256": "3eeb6d732e03a35f67e89542c9d7922eeeefd224f3fc85c936c024c62b7aa69a",
+          "status": "unique_in_documented_and_current_recorded_pool"
+        }
+      ],
+      "scenarios": {
+        "include_both_possible_split_envelopes": {
+          "BNC_IPM_upper": "0.584575",
+          "BNC_count_bound": 28,
+          "F_upper": 7.31179004753466,
+          "UK_IPM_upper": "0.595152",
+          "UK_count_bound": 536,
+          "strict_conditional": true
+        },
+        "listed_token_shell": {
+          "BNC_IPM_upper": "0.584575",
+          "BNC_count_bound": 28,
+          "F_upper": 7.31179004753466,
+          "UK_IPM_upper": "0.595152",
+          "UK_count_bound": 536,
+          "strict_conditional": true
+        }
+      },
+      "source_slots": [
+        {
+          "glosses": [
+            "One who subscribes to the philosophy of projectionism."
+          ],
+          "slot": 1,
+          "source": [
+            "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+            204503,
+            1,
+            "3080fe15eded03ff67ef0ea47b0ab576a2e492a8cce1fd4e4bb5a1d2f4e30a11",
+            "en-projectionist-en-noun-NPWvZ5kL"
+          ]
+        }
+      ]
+    },
+    "reinvention\tnoun": {
+      "approved_loci": [
+        [
+          [
+            "72306",
+            "reinvention",
+            "0.062633"
+          ]
+        ],
+        [
+          [
+            "34703",
+            "reinvention",
+            "0.573734"
+          ],
+          [
+            "73556",
+            "re-invention",
+            "0.152733"
+          ]
+        ],
+        [
+          [
+            "57737",
+            "reinvention",
+            "0.093501"
+          ]
+        ],
+        [
+          [
+            "48970",
+            "reinvention",
+            "0.12448"
+          ]
+        ]
+      ],
+      "average_subtitle_upper": "0.1089905",
+      "census_id": "bd7fe9796adda972c5a259a31f2e214b01ec770675036ba4c3617831a35c1597",
+      "census_sha": "433b1aa1e5e14bf11679c00cd6a0f970dc2507bba0686eee7bbd26c2943fe887",
+      "only_if_assigned_to": "stage643:model:ven:en:latin-pivot:inventio",
+      "rank_rows": [
+        {
+          "floor": 44.76412746212622,
+          "projection": "stage643_model_rank",
+          "sha256": "a89812802eb99f2f08a93f7a88551f24d5c71afc378c5163b80ba6636766495d",
+          "status": "coverage_recheck_required"
+        },
+        {
+          "floor": 44.76412746212622,
+          "projection": "stage643_working_rank",
+          "sha256": "a89812802eb99f2f08a93f7a88551f24d5c71afc378c5163b80ba6636766495d",
+          "status": "coverage_recheck_required"
+        }
+      ],
+      "scenarios": {
+        "include_both_possible_split_envelopes": {
+          "BNC_IPM_upper": "9.937772",
+          "BNC_count_bound": 946,
+          "F_upper": 30.794570975919793,
+          "UK_IPM_upper": "15.067010",
+          "UK_count_bound": 25445,
+          "strict_conditional": true
+        },
+        "listed_token_shell": {
+          "BNC_IPM_upper": "0.125267",
+          "BNC_count_bound": 6,
+          "F_upper": 6.733480267011494,
+          "UK_IPM_upper": "1.538037",
+          "UK_count_bound": 1440,
+          "strict_conditional": true
+        }
+      },
+      "source_slots": [
+        {
+          "glosses": [
+            "A reinventing of something."
+          ],
+          "slot": 0,
+          "source": [
+            "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+            222988,
+            0,
+            "43a44500edbe3a868511132cab74762da51d7b61ef871e7d91fb9934d29ae131",
+            "en-reinvention-en-noun-ZpwEnm5e"
+          ]
+        },
+        {
+          "glosses": [
+            "The condition of being reinvented."
+          ],
+          "slot": 1,
+          "source": [
+            "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+            222988,
+            1,
+            "43a44500edbe3a868511132cab74762da51d7b61ef871e7d91fb9934d29ae131",
+            "en-reinvention-en-noun-GyO2YCfo"
+          ]
+        }
+      ]
+    }
+  },
+  "uk_receipt_sha": "06475c8b9bd1ff61a265a475ab1493a66968bde77326ea25e116cb30bd0127f1",
+  "updated_ranks": 0
+}

@@ -1,0 +1,47 @@
+name: V181 D325 Conditional source comparator audit
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d325-conditional-source-guard.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d325-conditional-source-guard/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover immutable D324 checkpoint
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16419598968/zip" -o parent.zip
+          echo 'bc6fc06fbf9a92f3d2d7fe843bd4c5485c4e1f7c450707911c7e82731c4b7412  parent.zip' | sha256sum -c
+          unzip -oq parent.zip -d parent
+          (cd parent; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D324.sqlite.zst -o D324.sqlite
+      - name: Verify comparator source pins and arithmetic
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d325-conditional-source-guard"
+          B="$GITHUB_WORKSPACE/associativvordes/frequency lists/en"
+          cd "$RUNNER_TEMP"
+          gzip -dc "$P/evidence/bnc-receipt.json.gz" > bnc.json
+          gzip -dc "$P/evidence/uk-receipt.json.gz" > uk.json
+          python "$P/verify.py" bnc.json uk.json D324.sqlite "$B" > verified.json
+          cmp verified.json "$P/expected.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d325-conditional-source-guard-verified
+          path: ${{ runner.temp }}/verified.json
+          if-no-files-found: error
