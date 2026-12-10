@@ -18,6 +18,9 @@ jobs:
           sparse-checkout: |
             associativvordes/audit/stage643-v181
             associativvordes/frequency lists/es
+            associativvordes/frequency lists/de
+            associativvordes/frequency lists/fr
+            associativvordes/frequency lists/it
             associativvordes/frequency lists/en
             associativvordes/frequency lists/ru
             associativvordes/retrieval-optimization/models-6.4.3
@@ -206,31 +209,35 @@ jobs:
             ${{ runner.temp }}/ruwac-evidence/integration-receipt.json
           if-no-files-found: error
 
-      - name: Replay remaining positive native lemma POS envelopes
+
+      - name: Save verified D180 checkpoint and canonical residual scopes
         shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           C=associativvordes/audit/stage643-v181/ipm-cutoff-20261210
-          M=associativvordes/retrieval-optimization/models-6.4.3
-          A="$RUNNER_TEMP/native-artifacts"
-          mkdir -p "$A"
-          cp "$RUNNER_TEMP/ruwac.zip" "$A/github-actions-artifact-16214387374.zip"
-          # Download only the pinned original sources and dictionary editions.
-          ids=(16211554042 16211773835 16213616679 16214432421 15888429424 15887999011 15888987561 15889247612 15889828879 15890127675)
-          for id in "${ids[@]}"; do
-            curl --fail --location --silent --show-error --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$A/github-actions-artifact-$id.zip" &
-          done
-          wait
-          python "$C/native-positive/replay.py" --base "$RUNNER_TEMP/ru-civil/corrected.sqlite" --parent "$RUNNER_TEMP/ru-civil/integration-receipt.json" --manifest "$M/ipm-reconstruction/source-manifest.json" --models "$M" --artifacts "$A" --out "$RUNNER_TEMP/native-positive"
-      - name: Save remaining positive native lemma evidence and residual census
+          python "$C/residual-checkpoint/export.py" "$RUNNER_TEMP/ru-stems/corrected.sqlite" "$RUNNER_TEMP/ru-stems/integration-receipt.json" "$RUNNER_TEMP/d180-checkpoint"
+          zstd -3 -T0 "$RUNNER_TEMP/ru-stems/corrected.sqlite" -o "$RUNNER_TEMP/d180-checkpoint/D180.sqlite.zst"
+          cp "$RUNNER_TEMP/ru-stems/integration-receipt.json" "$RUNNER_TEMP/d180-checkpoint/parent.json"
+          (cd "$RUNNER_TEMP/d180-checkpoint"; sha256sum * > SHA256SUMS)
+      - name: Upload reusable verified D180 checkpoint
         uses: actions/upload-artifact@v4
         with:
-          name: v181-native-positive-residual
-          path: |
-            ${{ runner.temp }}/native-positive/bounds.jsonl.gz
-            ${{ runner.temp }}/native-positive/source-audit.json
-            ${{ runner.temp }}/native-positive/integration-receipt.json
-            ${{ runner.temp }}/native-positive/remaining.jsonl.gz
+          name: v181-d180-verified-checkpoint
+          path: ${{ runner.temp }}/d180-checkpoint/
           if-no-files-found: error
+          compression-level: 0
+      - name: Verify recovered official Leipzig source edition
+        shell: bash
+        run: |
+          set -euo pipefail
+          C=associativvordes/audit/stage643-v181/ipm-cutoff-20261210
+          mkdir -p "$RUNNER_TEMP/leipzig-original"
+          curl -fLsS --retry 3 'https://downloads.wortschatz-leipzig.de/corpora/deu_mixed-typical_2011_1M.tar.gz' -o "$RUNNER_TEMP/leipzig-original/deu_mixed-typical_2011_1M.tar.gz"
+          python "$C/audit_leipzig_source.py" "$RUNNER_TEMP/leipzig-original/deu_mixed-typical_2011_1M.tar.gz" "associativvordes/frequency lists/de/deu_lemma_rank_word_ipm_corrected.json" | tee "$RUNNER_TEMP/leipzig-original/receipt.json"
+      - name: Upload verified Leipzig corpus
+        uses: actions/upload-artifact@v4
+        with:
+          name: v181-leipzig-mixed-typical-2011-1M
+          path: ${{ runner.temp }}/leipzig-original/
+          if-no-files-found: error
+          compression-level: 0
