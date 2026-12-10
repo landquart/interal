@@ -1,0 +1,60 @@
+name: German native contextual source replay
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-native-context-de.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-context-source-recovery-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable source selection and full archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16431407495/zip" > inventory.zip
+          echo "01e26abfb0467a0b24fee1529ed63cfb413d82fde5f3ed84bacbb6ab10e6308e  inventory.zip" | sha256sum -c
+          unzip -oq inventory.zip -d inventory
+          (cd inventory; sha256sum -c SHA256SUMS)
+          python - <<'PY'
+          import json,subprocess,shutil,concurrent.futures
+          from pathlib import Path
+          r=json.load(open('inventory/receipt.json'))
+          assert shutil.disk_usage('.').free>r['raw_archive']['bytes']+r['parsed_archive']['bytes']+1000000000
+          def fetch(k):
+              m=r[k+'_archive'];p=Path(k+'.zip')
+              subprocess.run(['curl','-fLsS','--retry','2','--max-time','1800','-H','Cache-Control: no-cache','-D',str(p.with_suffix('.headers')),m['url']+'?interal_full_archive=1','-o',str(p)],check=True)
+              assert p.stat().st_size==m['bytes']
+              assert any(line.partition(':')[2].strip()==m['etag'] for line in p.with_suffix('.headers').read_text(encoding='latin1').splitlines() if line.lower().startswith('etag:'))
+          with concurrent.futures.ThreadPoolExecutor(2) as ex:list(ex.map(fetch,('raw','parsed')))
+          PY
+          curl -fLsS --retry 2 'https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/de/de_full.txt' -o frequency.txt
+      - name: Compile native parser and run full verified contextual replay
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libzip-dev libxml2-dev libicu-dev
+          P="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-context-source-recovery-20261210"
+          cd "$RUNNER_TEMP"
+          g++ -O3 -std=c++17 -pthread "$P/native_replay.cpp" $(pkg-config --cflags --libs libzip libxml-2.0 icu-uc icu-i18n) -o native_replay
+          python "$P/run_native_de.py" --inventory inventory --frequency frequency.txt --raw raw.zip --parsed parsed.zip --exe native_replay --threads 4 --out result
+          (cd result; sha256sum * > /tmp/native-de-checksums; mv /tmp/native-de-checksums SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opus-native-de-2018-verified
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
