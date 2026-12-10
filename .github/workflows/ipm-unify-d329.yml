@@ -1,0 +1,62 @@
+name: D329 unified formation and French normalization
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/ipm-unify-d329.yml'
+      - 'associativvordes/audit/experimental-index/ipm-unified-d329-20261210/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d235-national-native-bounds
+            associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d250-mass-en-competitors/evidence
+            associativvordes/audit/experimental-index/ipm-source-repair/wacky-denominators-20261210
+            associativvordes/audit/experimental-index/ipm-unified-d329-20261210
+            associativvordes/frequency lists/fr
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable frequency and formation parents and native French corpus
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          fetch() { gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > "$2.zip"; }
+          fetch 16421193929 d327 &
+          A=$!
+          fetch 16426135412 d328 &
+          B=$!
+          fetch 16214582088 fr &
+          C=$!
+          wait "$A"; wait "$B"; wait "$C"
+          printf '%s\n' '2f204e964944e480094d52fe53fd656cb404b2141485c7c7313b8be3ff9a4f59  d327.zip' '6dd23d421da8da4160c698e09d8d80a82eec89986ce700229562b5128990db87  d328.zip' | sha256sum -c
+          for p in d327 d328; do unzip -oq "$p.zip" -d "$p"; (cd "$p"; sha256sum -c SHA256SUMS); done
+          zstd -dq d327/D327.sqlite.zst -o D327.sqlite
+          zstd -dq d328/D328.sqlite.zst -o D328.sqlite
+          unzip -p fr.zip original.raw > fr.7z
+          echo 'cf58927cf463ba2f8b67a0f2cf21996c0920e1ef9372e8cf592d3ae096aa1b48  fr.7z' | sha256sum -c
+      - name: Merge append-only formation results and replay French normalization
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-unified-d329-20261210"
+          cd "$RUNNER_TEMP"
+          python -m py_compile "$P/reconcile.py"
+          python "$P/reconcile.py" --base D327.sqlite --parent d327/parent.json --formation D328.sqlite --formation-parent d328/parent.json --raw fr.7z --approved "$GITHUB_WORKSPACE/associativvordes/frequency lists/fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json" --manifest d327/source-manifest-d327.json --out result
+          zstd -q -3 -T0 result/D329.sqlite -o result/D329.sqlite.zst
+          rm result/D329.sqlite
+          (cd result; sha256sum * > /tmp/d329-checksums; mv /tmp/d329-checksums SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d329-unified-french-normalization
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
