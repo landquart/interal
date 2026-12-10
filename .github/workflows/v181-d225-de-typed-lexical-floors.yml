@@ -1,0 +1,72 @@
+name: V181 D225 exact German typed lexical floors
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d225-de-typed-lexical-floors.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d225-de-typed-lexical-floors/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch source-pinned checkpoint and original lexical editions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          parent_id=16377915444
+          parent_sha=95d3ecca19967f08fdd4391b964f89028ff258fb00a40f7c61ce45cb15ff8fcd
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$parent_id/zip" -o parent.zip &
+          A=$!
+          curl -fLsS --retry 3 'https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl.gz' -o german-en.gz &
+          B=$!
+          curl -fLsS --retry 3 'https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz' -o german-native.gz &
+          C=$!
+          wait "$A"; wait "$B"; wait "$C"
+          printf '%s  parent.zip\n' "$parent_sha" | sha256sum -c
+          unzip -oq parent.zip
+          sha256sum -c SHA256SUMS
+          zstd -dq D224.sqlite.zst
+      - name: Replay approved tagged lemma evidence and frequency-only checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d225-de-typed-lexical-floors"
+          cd "$RUNNER_TEMP"
+          python "$P/lemma_stream.py" > lemma.json &
+          A=$!
+          python "$P/pos_stream.py" > pos.json &
+          B=$!
+          python "$P/heads.py" german-en.gz german-native.gz > german-native.json &
+          C=$!
+          wait "$A"; wait "$B"; wait "$C"
+          cmp lemma.json "$P/native-lemma.json"
+          cmp pos.json "$P/native-pos.json"
+          cmp german-native.json "$P/native-heads-with-roles.json"
+          python "$P/typed_receipt.py" D224.sqlite > proof.json
+          cmp proof.json "$P/D225-proof.json"
+          python "$P/apply.py" D224.sqlite parent.json proof.json D225.sqlite d225.json
+          python - "$P/D225-integration-receipt.json" d225.json <<'PY'
+          import json,sys
+          x,y=[json.load(open(k)) for k in sys.argv[1:]]
+          for q in (x,y):q.pop("physical_sha256")
+          assert x==y
+          PY
+          mkdir artifact
+          zstd -q -3 -T0 D225.sqlite -o artifact/D225.sqlite.zst
+          cp d225.json artifact/parent.json
+          (cd artifact; sha256sum D225.sqlite.zst parent.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d225-national-verified-checkpoint
+          path: ${{ runner.temp }}/artifact/

@@ -1,0 +1,50 @@
+{
+  "candidates": [
+    "Direktive",
+    "Transporteur",
+    "Rekonstruktion",
+    "Reflex",
+    "Reflektor",
+    "Attraktion",
+    "korrektiv",
+    "Container",
+    "kontinent"
+  ],
+  "new_work_allowed": "Combine only with exact current lexeme membership, sense and comparison evidence; source POS alone never grants admission or makes an individual sense count.",
+  "receipts_and_scanners_sha256": {
+    "heads.py": "dd5649504bc4192a53291af51103b8829de0d3b278cc93110b872ecfaa639ef7",
+    "lemma_stream.py": "bd4f80d0a25fe1719a35cebd237f82d45d179fb89bf3aa020882674ebca75d56",
+    "native-heads-with-roles.json": "55649ac5929f70ab6c37a34c32094a0f6ba0aefd05d0073bd9e7c173e4f486a2",
+    "native-lemma.json": "fc6ecca22ea066b9a85b1c13496193f117b1256223e5cdc3a01a885190b56751",
+    "native-pos.json": "f79f4f9ccfad6d220c02d6505a0a9a84a6e4996c58691ea79891475e42129463",
+    "pos_stream.py": "344685e8006f704449fe485cd6ff7b232930f43aae97b7ed380cd6744be44c74"
+  },
+  "schema": "stage643-de-dlex-positive-lexical-source-cache/1",
+  "sources": {
+    "dlex_lemma": {
+      "crc32": "e7b13cf0",
+      "rows": 1818746,
+      "uncompressed_sha256": "62d06b766e3c7e890fd9d497fdc7b91608846bc86404f5c3eca8da4283d40fe2",
+      "url": "https://zenodo.org/records/15264903/files/dlex.zip?download=1",
+      "zip_member": "dlex/data/lem.tsv"
+    },
+    "dlex_pos": {
+      "crc32": "4a166c25",
+      "rows": 2732349,
+      "uncompressed_sha256": "af283aec1c8c7e2953e4db389d014dfd438211ed7216bd8cfb58ad6b547fae37",
+      "url": "https://zenodo.org/records/15264903/files/dlex.zip?download=1",
+      "zip_member": "dlex/data/typposlem.tsv"
+    },
+    "german_de_edition": {
+      "compressed_sha256": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+      "rows": 1344153,
+      "url": "https://kaikki.org/dewiktionary/raw-wiktextract-data.jsonl.gz"
+    },
+    "german_en_edition": {
+      "compressed_sha256": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520",
+      "rows": 371793,
+      "url": "https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl.gz"
+    }
+  },
+  "use": "These are hash-pinned extracted records from complete verified inputs. Reuse for the nine explicitly audited lexical targets and retained case variants only; do not infer missing frequency outside this scope."
+}
