@@ -1,0 +1,5 @@
+# D274: German Intention, English injection, opposition and restriction
+
+This checkpoint checks only recorded competitors in both projections. German Intention stems from Latin intentio, separate from German intensiv (borrowed from French intensif). Three competing historical shapes are linked to the separate intensivus model by the existing exact source census. Intensivstation is independently pinned to the same full frozen source article by the canonical TEND admission; its separate ST census remains unchanged. Full physical-line hash (with LF) and dictionary-census article hash (without LF) are both retained.
+
+English opposition uses the independently replayed narrow aggregate ceiling, including HTML-encoded spelling and protected opposite-branch carriers; opposition's lead is strict but small. The distinct oppose model remains open. English injection and restriction use conservative source caps and exact forms. Named transaction forms and its two anonymous historical records remain unresolved and are not changed. No membership, IPM values, method coefficients or production output changed.
