@@ -1,0 +1,225 @@
+{
+  "checkpoint": "D234",
+  "verified_commit": "b2322cf46f941ef1801b5ffccdf20956a2433b54",
+  "workflow_run": 48502334732,
+  "artifact": 16380719264,
+  "artifact_sha256": "7eaec1d3a4070b102afc9430d442199ad3002a7e6fca3cfd109b6f9e2f544aaa",
+  "already_bounded": 0,
+  "by_language": {
+    "es": 369,
+    "fr": 22
+  },
+  "complete": false,
+  "corrected_source_pairs": 391,
+  "exact_F": 2208,
+  "foreign_key_check": "ok",
+  "global_certified": false,
+  "held": 0,
+  "integrity_check": "ok",
+  "legacy_model_frequency_disagreements": [
+    [
+      "stage643:model:ag:es:latin-pivot:actus",
+      "s642:lexeme:64a4101a39dcb147f073fed210fb17f905cef70de0a5fa603698e05e3f31859d"
+    ],
+    [
+      "stage643:model:fac:es:latin-pivot:vivifico",
+      "et11:lexeme:1310"
+    ],
+    [
+      "stage643:model:frag:es:prefix:back:re",
+      "et11:lexeme:4523"
+    ],
+    [
+      "stage643:model:homo:es:greek-pivot:homophonos",
+      "et11:lexeme:5412"
+    ],
+    [
+      "stage643:model:jac:es:prefix:direction:in",
+      "et11:lexeme:5637"
+    ],
+    [
+      "stage643:model:jac:es:prefix:out:ex",
+      "et11:lexeme:5626"
+    ],
+    [
+      "stage643:model:liber:es:latin-pivot:libertas",
+      "et11:lexeme:6046"
+    ],
+    [
+      "stage643:model:ocul:es:native-suffix:iste:agent",
+      "et11:lexeme:158"
+    ],
+    [
+      "stage643:model:ped:es:latin-pivot:pedalis",
+      "s642:lexeme:7660b60ffe6b2a4646eff17f497efa45839d87b8881614bff0ce463a633dd100"
+    ],
+    [
+      "stage643:model:pend:es:prefix:under:sub",
+      "s642:lexeme:5796b88be7b217a6b40b1845a171143950bc40634bfd8d4fc2dbc9c18eb1573d"
+    ],
+    [
+      "stage643:model:sal:es:italian-pivot:salame",
+      "et11:lexeme:10157"
+    ],
+    [
+      "stage643:model:salv:es:latin-pivot:salvator",
+      "et11:lexeme:10202"
+    ],
+    [
+      "stage643:model:sign:es:late-latin-pivot:signale",
+      "s642:lexeme:ea95e73e70c774ee5fdb914826b6ee78ef0445a89c278b603d6641d5e9041173"
+    ],
+    [
+      "stage643:model:spec:es:latin-pivot:spectrum",
+      "s642:lexeme:5a23cbaaa2b462a58001e07edbc3334c385308c13ca4cd51da1dd7de6929ad35"
+    ],
+    [
+      "stage643:model:tex:es:prefix:together:con",
+      "et11:lexeme:12027"
+    ],
+    [
+      "stage643:model:vac:es:latin-pivot:vacatio",
+      "et11:lexeme:12329"
+    ],
+    [
+      "stage643:model:vest:es:prefix:across:trans",
+      "et11:lexeme:12588"
+    ],
+    [
+      "stage643:model:volu:es:prefix:together:con",
+      "et11:lexeme:12846"
+    ]
+  ],
+  "logical_sha256": "68c5d9b388aebf9c7465fa012246149b5eee15774d6ea074134b76ee4a9bed91",
+  "model_payload_updates": 11,
+  "physical_sha256": "ae0489e8818fbcd3c99adc7497f3e21b5ef8adb0f1c56f0dca4282506e3e6032",
+  "production_changed": false,
+  "rank_status": {
+    "stage643_model_rank": {
+      "affected_models": 152,
+      "coverage_recheck_required": 15,
+      "documented_intervals_overlap": 60,
+      "new_scoped_winners": 0,
+      "prior_scoped_winner_total": 2094,
+      "recorded_competitor_not_strictly_bounded": 6,
+      "scoped_winner_total": 2094,
+      "unique_in_documented_and_current_recorded_pool": 71
+    },
+    "stage643_working_rank": {
+      "affected_models": 152,
+      "coverage_recheck_required": 15,
+      "documented_intervals_overlap": 60,
+      "new_scoped_winners": 0,
+      "prior_scoped_winner_total": 2094,
+      "recorded_competitor_not_strictly_bounded": 6,
+      "scoped_winner_total": 2094,
+      "unique_in_documented_and_current_recorded_pool": 71
+    }
+  },
+  "source_pairs": 56650,
+  "source_points": 12417,
+  "unknown_after": 2336,
+  "unknown_before": 2727,
+  "remaining": [
+    {
+      "language": "de",
+      "source": "de/deu_lemma_rank_word_ipm_corrected.json",
+      "unknown": 597
+    },
+    {
+      "language": "de",
+      "source": "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "unknown": 1
+    },
+    {
+      "language": "en",
+      "source": "en/bnc-clean2.lemmatized_spacy_ipm6.json",
+      "unknown": 113
+    },
+    {
+      "language": "en",
+      "source": "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "unknown": 2
+    },
+    {
+      "language": "en",
+      "source": "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "unknown": 2
+    },
+    {
+      "language": "en",
+      "source": "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "unknown": 3
+    },
+    {
+      "language": "es",
+      "source": "es/corpes_xxi.lemma.cleaned_ipm6.json",
+      "unknown": 107
+    },
+    {
+      "language": "es",
+      "source": "es/es_wordlist.lemmatized_stanza_ipm6.json",
+      "unknown": 407
+    },
+    {
+      "language": "es",
+      "source": "es/hermit_2016_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "unknown": 1
+    },
+    {
+      "language": "es",
+      "source": "es/hermit_2018_es_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "unknown": 1
+    },
+    {
+      "language": "es",
+      "source": "es/lifcach_1.1_all.lemma.cleaned_ipm6.json",
+      "unknown": 116
+    },
+    {
+      "language": "fr",
+      "source": "fr/hermit_2018_fr_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "unknown": 8
+    },
+    {
+      "language": "fr",
+      "source": "fr/lexik.wikipedia.lemma.cleaned_ipm6.json",
+      "unknown": 25
+    },
+    {
+      "language": "fr",
+      "source": "fr/lexique383.livres.lemma.cleaned_ipm6.json",
+      "unknown": 116
+    },
+    {
+      "language": "fr",
+      "source": "fr/sorted.fr.lemma.unigrams.cleaned_recommended_min100_ipm6.json",
+      "unknown": 1
+    },
+    {
+      "language": "it",
+      "source": "it/hermit_2016_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "unknown": 2
+    },
+    {
+      "language": "it",
+      "source": "it/hermit_2018_it_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+      "unknown": 2
+    },
+    {
+      "language": "ru",
+      "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json",
+      "unknown": 199
+    },
+    {
+      "language": "ru",
+      "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+      "unknown": 624
+    },
+    {
+      "language": "ru",
+      "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+      "unknown": 9
+    }
+  ]
+}
