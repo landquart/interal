@@ -1,0 +1,286 @@
+{
+  "archived_scope_decision": {
+    "line_sha256": "ee0d6293b7bf2052bfee557c9a2bce68549a49551e07cb6a07bf6c4fccf8cd80",
+    "row": {
+      "correction_status": "removed",
+      "exclusion_class": "provisional_form_screen",
+      "gold_label": null,
+      "id": "et11:decision:1caca9bbf834c9177d1663dd7751fb5da305e2bdd300d8c262b9a1da9abb294c",
+      "locator": {
+        "file": "removed_ipm_updated.tsv",
+        "row": 3644,
+        "source_id": "src:docx",
+        "source_record_id": "9231"
+      },
+      "membership_id": "et11:membership:9231",
+      "reason": "в национальной форме не сохраняется допустимый различимый корневой элемент (консервативный формальный фильтр)",
+      "source_status": "confirmed",
+      "working_decision": "excluded_from_working_register"
+    }
+  },
+  "current_pon_ru_registry": [
+    "stage643:model:pon:ru:latin-pivot:positio",
+    "stage643:model:pon:ru:prefix:apart:dis",
+    "stage643:model:pon:ru:prefix:forward:pro",
+    "stage643:model:pon:ru:prefix:out:ex",
+    "stage643:model:pon:ru:latin-pivot:componens",
+    "stage643:model:pon:ru:latin-pivot:compositio",
+    "stage643:model:pon:ru:latin-pivot:opponens",
+    "stage643:model:pon:ru:latin-pivot:oppositio"
+  ],
+  "editorial_sources": {
+    "italian_editorial": {
+      "document": "Treccani, compositore",
+      "transport": "compositore from Latin compositor, a derivative of componere",
+      "url": "https://www.treccani.it/vocabolario/compositore/"
+    },
+    "latin_action_result": {
+      "direct_donor": "compono",
+      "formative": "action_or_result_-tio",
+      "lemma": "compositio",
+      "url": "https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Alat.ls.perseus-eng2-n9655/"
+    },
+    "latin_agent": {
+      "direct_donor": "compono",
+      "formative": "agent_-tor",
+      "lemma": "compositor",
+      "url": "https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Alat.ls.perseus-eng2-n9658/"
+    },
+    "latin_participial_base": {
+      "direct_donor": "compono",
+      "formative": "present_participle_-nt",
+      "lemma": "componens",
+      "url": "https://thrax.mpiwg-berlin.mpg.de/mpiwg-mpdl-cms-web/lt/GetDictionaryEntries?language=lat&outputFormat=html&outputType=dictFull&outputType=morphCompact&query=componere&queryDisplay=componere"
+    },
+    "polish_editorial": {
+      "document": "WSJP PAN, kompozytor",
+      "transport": "kompozytor from Latin compositor",
+      "url": "https://wsjp.pl/haslo/podglad/42853/kompozytor"
+    },
+    "russian_historical": {
+      "document": "Vasmer, Etymological Dictionary, композитор",
+      "transport": "Polish kompozytor via Italian compositore, ultimately Latin compositor",
+      "url": "https://rus-yaz.niv.ru/doc/etymological-dictionary/fc/slovar-202-10.htm"
+    },
+    "russian_recipient_both_senses": {
+      "both_senses_one_etymology": "Latin compositor: author of music; author of chess/checkers problems or studies",
+      "citation_status": "historical dictionary entry as quoted in the linked memoir, not directly opened original page",
+      "document": "Lehin & Petrov 1952, 7th ed., entry reproduced in chess memoir p.36",
+      "edition_catalog": "https://rusneb.ru/catalog/000201_000064_BJVVV1027028/",
+      "url": "https://st.storeland.ru/7/2297/805/memories.pdf#page=36"
+    }
+  },
+  "global_certified": false,
+  "literal_v29_payload_sha256": "a9b41636e741ddb834a2bb80de6c1773b12769864a9e43b963de7a111c08f062",
+  "models": [
+    {
+      "F": [
+        50.58106923326996,
+        56.34108783864459
+      ],
+      "archive_pins": {
+        "stage643_archive_POS_disposition": "8d07012ec1c586ac22234e8d4a7a038dcab5007650abaef95d84c66868cb9432",
+        "stage643_archive_head_disposition": "8d07012ec1c586ac22234e8d4a7a038dcab5007650abaef95d84c66868cb9432",
+        "stage643_original_cap_model_disposition": "aef5af12b0082804c37498a17e7a149859196d436849075a27fb80411a4b064f"
+      },
+      "archived_edge_disposition": "documented_ineligible_for_this_exact_root_adjacent_formative_only",
+      "current_recorded_pool_sha256": "36e09f38a3c9f7e144df0f734e5d9be6d2a7b42abbece7f6f006a878fbe674c9",
+      "edge_frequency_unchanged": true,
+      "edge_kept_unassigned": true,
+      "exact_scope": "et11:membership:9222",
+      "maximum_possible_F": null,
+      "model": "stage643:model:pon:ru:latin-pivot:componens",
+      "model_payload_sha256": "37d95eca490585e3a93c521c6d63f42e3c60a53ffe6722e915e63f8d9535c551",
+      "negative_route_formative": "present_participial_-nt-",
+      "original_archived_edge": [
+        "external",
+        "композитор",
+        55.65300519442191,
+        55.65300519442191
+      ],
+      "owner_event_sha256": "c6f55b11213d70f43d395ba240a2b0ca52037cc38fba4c75a6b0e2c6d0b67db2",
+      "rank_payload_sha256": "559228c2239756be66f301ee818f20b18983c2cc0cca2bb2279e16e891d49ec4",
+      "rank_table": "stage643_model_rank",
+      "winner": "et11:lexeme:9222"
+    },
+    {
+      "F": [
+        50.19575950559398,
+        50.19575950559398
+      ],
+      "archive_pins": {
+        "stage643_archive_POS_disposition": "8d07012ec1c586ac22234e8d4a7a038dcab5007650abaef95d84c66868cb9432",
+        "stage643_archive_head_disposition": "8d07012ec1c586ac22234e8d4a7a038dcab5007650abaef95d84c66868cb9432",
+        "stage643_original_cap_model_disposition": "aef5af12b0082804c37498a17e7a149859196d436849075a27fb80411a4b064f"
+      },
+      "archived_edge_disposition": "documented_ineligible_for_this_exact_root_adjacent_formative_only",
+      "current_recorded_pool_sha256": "8a173dd0b31c5130c9bb3a3f331272ced8aff1520f98cbb99fc65103950551f1",
+      "edge_frequency_unchanged": true,
+      "edge_kept_unassigned": true,
+      "exact_scope": "et11:membership:9223",
+      "maximum_possible_F": null,
+      "model": "stage643:model:pon:ru:latin-pivot:compositio",
+      "model_payload_sha256": "f00a1867bfb3984ec83ebc5761a41c330d0e3548a9d826348f08ae092eecb175",
+      "negative_route_formative": "action_or_result_noun_-tio",
+      "original_archived_edge": [
+        "external",
+        "композитор",
+        55.65300519442191,
+        55.65300519442191
+      ],
+      "owner_event_sha256": "c6f55b11213d70f43d395ba240a2b0ca52037cc38fba4c75a6b0e2c6d0b67db2",
+      "rank_payload_sha256": "a8f54bea57630bb7b437c085fa239a3dcab0bdfb1a6848a5c80c6f99d7644b3b",
+      "rank_table": "stage643_model_rank",
+      "winner": "et11:lexeme:9223"
+    },
+    {
+      "F": [
+        50.58106923326996,
+        56.34108783864459
+      ],
+      "archive_pins": {
+        "stage643_archive_POS_disposition": "72d807d9450ec64fb2c152a8017e0346919897dbc6a1d675681da35b08f3d292",
+        "stage643_archive_head_disposition": "72d807d9450ec64fb2c152a8017e0346919897dbc6a1d675681da35b08f3d292",
+        "stage643_original_cap_model_disposition": "c8d81a6d8ffd5d611cb2c812848d608fa6c6c1bac9712a516e0a514c69cf5ab4"
+      },
+      "archived_edge_disposition": "documented_ineligible_for_this_exact_root_adjacent_formative_only",
+      "current_recorded_pool_sha256": "36e09f38a3c9f7e144df0f734e5d9be6d2a7b42abbece7f6f006a878fbe674c9",
+      "edge_frequency_unchanged": true,
+      "edge_kept_unassigned": true,
+      "exact_scope": "et11:membership:9222",
+      "maximum_possible_F": null,
+      "model": "stage643:model:pon:ru:latin-pivot:componens",
+      "model_payload_sha256": "37d95eca490585e3a93c521c6d63f42e3c60a53ffe6722e915e63f8d9535c551",
+      "negative_route_formative": "present_participial_-nt-",
+      "original_archived_edge": [
+        "external",
+        "композитор",
+        55.65300519442191,
+        55.65300519442191
+      ],
+      "owner_event_sha256": "c6f55b11213d70f43d395ba240a2b0ca52037cc38fba4c75a6b0e2c6d0b67db2",
+      "rank_payload_sha256": "ea54863cb776be09e31e83e35ae3a4928b62927deb8216b6405bdad6156b2e4c",
+      "rank_table": "stage643_working_rank",
+      "winner": "et11:lexeme:9222"
+    },
+    {
+      "F": [
+        50.19575950559398,
+        50.19575950559398
+      ],
+      "archive_pins": {
+        "stage643_archive_POS_disposition": "72d807d9450ec64fb2c152a8017e0346919897dbc6a1d675681da35b08f3d292",
+        "stage643_archive_head_disposition": "72d807d9450ec64fb2c152a8017e0346919897dbc6a1d675681da35b08f3d292",
+        "stage643_original_cap_model_disposition": "c8d81a6d8ffd5d611cb2c812848d608fa6c6c1bac9712a516e0a514c69cf5ab4"
+      },
+      "archived_edge_disposition": "documented_ineligible_for_this_exact_root_adjacent_formative_only",
+      "current_recorded_pool_sha256": "8a173dd0b31c5130c9bb3a3f331272ced8aff1520f98cbb99fc65103950551f1",
+      "edge_frequency_unchanged": true,
+      "edge_kept_unassigned": true,
+      "exact_scope": "et11:membership:9223",
+      "maximum_possible_F": null,
+      "model": "stage643:model:pon:ru:latin-pivot:compositio",
+      "model_payload_sha256": "f00a1867bfb3984ec83ebc5761a41c330d0e3548a9d826348f08ae092eecb175",
+      "negative_route_formative": "action_or_result_noun_-tio",
+      "original_archived_edge": [
+        "external",
+        "композитор",
+        55.65300519442191,
+        55.65300519442191
+      ],
+      "owner_event_sha256": "c6f55b11213d70f43d395ba240a2b0ca52037cc38fba4c75a6b0e2c6d0b67db2",
+      "rank_payload_sha256": "d243c3f6b6da8445ab2f2b417ef34988c5d6d200b5e7bca0159b259223ea9dd6",
+      "rank_table": "stage643_working_rank",
+      "winner": "et11:lexeme:9223"
+    }
+  ],
+  "no_global_exclusion": true,
+  "recorded_native_bare_head_census": [
+    {
+      "documented_readings": [
+        {
+          "contrast": "Latin agent -tor, not -tio or -nt",
+          "gloss": [
+            "composer (author of music)"
+          ],
+          "slot": 0
+        }
+      ],
+      "etymology": "Borrowed from Latin compositor (“arranger”).",
+      "head": "композитор",
+      "line": 8049,
+      "line_sha256": "23de09fbfdc2b40541aefca6e090b029e94229a1f5ea927b6f2f8a85a295f7a5",
+      "non_russian_head_rows_not_joined": {},
+      "pos": "noun",
+      "rows": 443260,
+      "source_sha256": "86a781a5685d614efd439e326eed0bf0ad9cda9f67b854f8b6c93212c5345b3e"
+    },
+    {
+      "documented_readings": [
+        {
+          "contrast": "Latin agent -tor, not -tio or -nt",
+          "gloss": [
+            "сочинитель музыки"
+          ],
+          "slot": 0
+        },
+        {
+          "contrast": "Latin agent -tor, not -tio or -nt",
+          "gloss": [
+            "спец. составитель шахматных или шашечных задач и этюдов"
+          ],
+          "slot": 1
+        }
+      ],
+      "etymology": "Из лат. compositor «составитель, сочинитель», от гл. componere «складывать; строить; сочинять», далее из cum (варианты co-, com-, con-) «с, вместе» + pōnere «класть, ставить», из праиндоевр. *po-s(i)nere.",
+      "head": "композитор",
+      "line": 184180,
+      "line_sha256": "2a8a112c5dfa795de3fa1efa3f585f1c9f4cb8751f429b5d9bb01f5f128f2706",
+      "non_russian_head_rows_not_joined": {
+        "ba": 1,
+        "bg": 1,
+        "ce": 1,
+        "cv": 1,
+        "kk": 1,
+        "krc": 1,
+        "ky": 1,
+        "lbe": 1,
+        "lez": 1,
+        "mk": 1,
+        "os": 1,
+        "sah": 1,
+        "sr": 1,
+        "tg": 1,
+        "tt": 1,
+        "uk": 1
+      },
+      "pos": "noun",
+      "rows": 2737018,
+      "source_sha256": "98bebfb8013064d23bc6f0981b64cd097f64e098c9e434ebb97684c9606cc2da"
+    }
+  ],
+  "scope": "exact Russian bare-head archive eligibility for two named successors only; preserved under -tor documentary contention outside both subsets",
+  "unchanged_archived_bare_frequency": [
+    {
+      "lower": 0.0,
+      "payload_sha256": "4e7812ab4621c8151e0f87884730ac2ccfb7e875ed0f0afd76519884ff8f5f68",
+      "source": "ru/hermit_2018_ru_full_lemmatized_pymorphy3_ipm6.json",
+      "state": "spelling_aggregate_not_lexeme",
+      "upper": 11.553216
+    },
+    {
+      "lower": 0.0,
+      "payload_sha256": "b0a2d36babe220c2ab711abfc21f3e89adf57ffe56b5d558de8a5ea36735c806",
+      "source": "ru/rnc-orig.out.lpos-clean2-biwt.cleaned_ipm6.json",
+      "state": "spelling_aggregate_not_lexeme",
+      "upper": 36.378445
+    },
+    {
+      "lower": 0.0,
+      "payload_sha256": "eb10784f8bcd0305acea27d266addccac9434348c4ae2e5d7f90482d7ca3f783",
+      "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+      "state": "spelling_aggregate_not_lexeme",
+      "upper": 28.296382
+    }
+  ]
+}
