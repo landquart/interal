@@ -27,6 +27,13 @@ def J(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',','
 def ipm(n,N):return (D(n)*1000000/N).quantize(Q,rounding=decimal.ROUND_HALF_UP)
 def norm(w):return unicodedata.normalize('NFC',w)
 def broad(w):return norm(w).lower().strip().strip('"\' .')
+# Reuse the already byte-proven WaCky normalization in cutoff_rules.py
+# as a global comparison hypothesis, not a per-word count-fitting rule.
+P=' \t\n\r.,;:!?()[]{}<>"«»`'
+def wacky(w):
+    x=w.lower()
+    return (x if x.isascii() else unicodedata.normalize('NFKC',x)).strip().strip(P)
+def wacky_quote(w):return wacky(w).strip("'").strip(P)
 def recover(v):
     n=int((v*OLDN/1000000).quantize(D('1'),rounding=decimal.ROUND_HALF_UP))
     need(n>=0 and ipm(n,OLDN)==v and (not n or ipm(n-1,OLDN)!=v) and ipm(n+1,OLDN)!=v,'nonunique old numerator')
@@ -52,26 +59,30 @@ def run(a):
     wanted={norm(w) for _,w,_,_ in entries}
     lower={norm(w).lower() for w in wanted}
     trim={broad(w) for w in wanted}
-    groups=[C.Counter() for _ in range(3)];counts=[C.Counter() for _ in range(3)]
+    wac={wacky(w) for w in wanted};wacq={wacky_quote(w) for w in wanted}
+    transforms=('exact_NFC','lower_NFC','lower_strip_ASCII_quotes_periods','existing_WaCky_NFKC_cleaner','existing_WaCky_cleaner_with_apostrophe')
+    groups=[C.Counter() for _ in transforms];counts=[C.Counter() for _ in transforms]
     H=hashlib.sha256();rest=b'';nrows=mass=0
     for b in member_bytes(a.raw):
         H.update(b);lines=(rest+b).split(b'\n');rest=lines.pop()
         for line in lines:
             v,w=line.rstrip(b'\r').split(b'\t',1);v=int(v);need(v>0,'raw positive count')
             word=norm(w.decode('latin1'));nrows+=1;mass+=v
-            for j,(k,keys) in enumerate(((word,wanted),(word.lower(),lower),(broad(word),trim))):
+            for j,(k,keys) in enumerate(((word,wanted),(word.lower(),lower),(broad(word),trim),(wacky(word),wac),(wacky_quote(word),wacq))):
                 if k in keys:
                     groups[j][k]+=v;counts[j][k]+=1
     need(not rest.strip() and (nrows,mass,H.hexdigest())==(4724603,N+1,BODY),'native publisher row, mass, hash census')
     a.out.mkdir(parents=True,exist_ok=False)
     output=a.out/'sorted.it.lemma.unigrams.denominator_corrected_experimental.json'
     ledger=a.out/'row-proof.jsonl.gz'
-    stat=C.Counter();numass=0;corrected_mass=D(0)
+    stat=C.Counter();numass=0;corrected_mass=D(0);global_matches=C.Counter();held=[]
     with output.open('w',encoding='utf-8') as f,ledger.open('wb') as b,gzip.GzipFile(fileobj=b,mode='wb',mtime=0,filename='') as g:
         f.write('{\n')
         for j,(r,w,v,n) in enumerate(entries):
-            keys=(norm(w),norm(w).lower(),broad(w));raw=[groups[i][k] for i,k in enumerate(keys)];rn=[counts[i][k] for i,k in enumerate(keys)]
-            matches=[k for k,x in zip(('exact_NFC','lower_NFC','lower_strip_ASCII_quotes_periods'),raw) if x==n]
+            keys=(norm(w),norm(w).lower(),broad(w),wacky(w),wacky_quote(w));raw=[groups[i][k] for i,k in enumerate(keys)];rn=[counts[i][k] for i,k in enumerate(keys)]
+            matches=[k for k,x,y in zip(transforms,raw,rn) if x==n and y>0]
+            global_matches.update(matches)
+            if not matches:held.append(dict(word=w,old_integer_count=n,buckets=raw,bucket_rows=rn))
             state='native_exact_bucket_reconciles' if raw[0]==n and rn[0]>0 else 'native_normalized_bucket_reconciles' if any(x==n and y>0 for x,y in zip(raw,rn)) else 'denominator_only_numerator_not_native_reconciled'
             stat[state]+=1;stat['rounded_value_changed']+=ipm(n,N)!=v;numass+=n;corrected_mass+=ipm(n,N)
             nv=ipm(n,N)
@@ -88,7 +99,8 @@ def run(a):
     res=dict(source=S,source_raw_sha256=RAW,source_body_sha256=BODY,old_approved_sha256=APP,official_info_proof_sha256=sorted(locks),
         old_denominator=OLDN,official_denominator=N,original_export_token_mass=mass,original_export_rows=nrows,approved_rows=len(entries),
         old_integer_numerator_mass=numass,new_rounded_IPM_mass=str(corrected_mass),counts=dict(stat),
-        denominator_repair_complete=True,old_numerator_normalization_fully_certified=stat['denominator_only_numerator_not_native_reconciled']==0,
+        global_transform_matches=dict(global_matches),complete_global_transform=[t for t in transforms if global_matches[t]==len(entries)],
+        unresolved_native_numerator_rows=held,denominator_repair_complete=True,old_numerator_normalization_fully_certified=stat['denominator_only_numerator_not_native_reconciled']==0,
         corrected_list_sha256=sha(output),row_proof_sha256=sha(ledger),source_replacement_authorized=False,
         historical_keys_and_cutoff_preserved=True,sense_IPM_certified=False,production_changed=False,global_certified=False)
     (a.out/'receipt.json').write_text(J(res)+'\n')
