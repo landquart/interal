@@ -1,0 +1,143 @@
+{
+  "F": [
+    4.004110169485863,
+    30.757981176986345
+  ],
+  "IPM": [
+    0.984877,
+    0.984878
+  ],
+  "coverage": {
+    "stage643_model_rank": {
+      "current_pool_sha256": "f98ebdd801dab354208df23e8095ccba125d14bf72b681d4ba6aa93fa3eec862",
+      "recorded_competitors": [
+        [
+          "external",
+          "Interaktionismus\tnoun",
+          66.66666666666667,
+          2.6883722719287735
+        ]
+      ]
+    },
+    "stage643_working_rank": {
+      "current_pool_sha256": "f98ebdd801dab354208df23e8095ccba125d14bf72b681d4ba6aa93fa3eec862",
+      "recorded_competitors": [
+        [
+          "external",
+          "Interaktionismus\tnoun",
+          66.66666666666667,
+          2.6883722719287735
+        ]
+      ]
+    }
+  },
+  "exact_dictionary_rows": [
+    [
+      {
+        "POS": "noun",
+        "glosses": [
+          [
+            "wechselseitiges aufeinander Einwirken von Akteuren oder Systemen"
+          ]
+        ],
+        "line": 76173,
+        "sha": "b315759409684e1810115d46cba90040b4f961c4cdc6bf4c47e6f8be9aa30640",
+        "sha_body": "cc11479c6039a484f1d40ec7d7260860c0043e9468a3eac8e26cbfc98ffc1a23",
+        "word": "Interaktion"
+      }
+    ],
+    [
+      {
+        "POS": "noun",
+        "glosses": [
+          [
+            "interaction"
+          ]
+        ],
+        "line": 15742,
+        "sha": "be96913166bdf3bcc9831f46292fa5958ecdad4060478b4b2c97e2eaf9a33a6d",
+        "sha_body": "b006ab7836bfb9d04c84f2b504e72d18a2597de652fdf2d9d2e38c1a3ae247f3",
+        "word": "Interaktion"
+      },
+      {
+        "POS": "noun",
+        "glosses": [
+          [
+            "interactionism"
+          ]
+        ],
+        "line": 366360,
+        "sha": "086d15469c6fb02202f7125fde034fdae73edf4d41aea9eec8dc2e30f734befd",
+        "sha_body": "4950fcabdd40951ba6a466a89964c56071d81ae5446b33d84392aa96ae417707",
+        "word": "Interaktionismus"
+      }
+    ]
+  ],
+  "input_hashes": {
+    "bilingual": "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520",
+    "clean": "9a316d6dbba603f5765ff05f088a553aad4a15bd68a9fb70191290ff6e3278d2",
+    "lookup": "0c0f5dac443205e90e0a38538b012b04333d88f8982cb82785caa8d1d0637884",
+    "native": "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+    "raw": "a5fc13f4efaaf70fd9226d11295fd3cd4c2264852ee1fad22c0abaf64acec8dc"
+  },
+  "international": "hold: no exact independently verified original tagged source/lexeme scope, no transfer",
+  "model": "stage643:model:ag:de:prefix:between:inter:postroot:action:tion",
+  "normalizer": 155349177,
+  "observations": {
+    "de/deu_lemma_rank_word_ipm_corrected.json": [
+      0.0,
+      4.195979
+    ],
+    "de/dlexdb.lemma.cleaned_ipm6.json": [
+      0.0,
+      6.213061
+    ],
+    "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+      0.984877,
+      0.984878
+    ],
+    "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+      0.0,
+      14.72639
+    ]
+  },
+  "other_membership": "et11:membership:373",
+  "parent_db_sha256": "ae0489e8818fbcd3c99adc7497f3e21b5ef8adb0f1c56f0dca4282506e3e6032",
+  "rank_allowed": false,
+  "raw_hermit_rows": 1157685,
+  "raw_mass": 156169536,
+  "rival_F_upper": 2.6883722719287735,
+  "rival_interval": {
+    "de/deu_lemma_rank_word_ipm_corrected.json": [
+      0,
+      0.310813
+    ],
+    "de/dlexdb.lemma.cleaned_ipm6.json": [
+      0,
+      0.204377
+    ],
+    "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+      0,
+      0.0
+    ],
+    "de/sorted.de.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+      0,
+      0.259965
+    ]
+  },
+  "rows": 1157685,
+  "same_event_separate_family_membership_no_sum": true,
+  "scope": "et11:membership:1579",
+  "sense_IPM_certified": false,
+  "source": "de/hermit_2018_de_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json",
+  "uncleaned_output_sha256": "55abda4905e1f1de43ca5e7abf02265684044c0a4e6045c0adc14f90a22bd6d2",
+  "unique_corpus_event": [
+    [
+      27996,
+      "interaktion",
+      "interaktion",
+      153,
+      "d659e480b431a3fcf24ee4cb3297ec7af30b8003b238dd1bfc7b9d81580e68c9"
+    ]
+  ]
+}

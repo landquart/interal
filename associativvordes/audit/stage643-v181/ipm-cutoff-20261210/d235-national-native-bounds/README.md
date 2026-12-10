@@ -1,0 +1,7 @@
+# D235: national interval reconciliation
+
+Parent: independently verified D234, CI artifact 16380719264 (physical and logical locks in the runner). Three disjoint exact evidence lanes: BNC whole-head English upper envelopes, raw Sharoff RNC/ruWaC all-recorded-tag Russian upper envelopes, and one independently replayed HeRMIT whole lexical German lower interval. The corresponding historical lists remain unchanged. No source point, sense point, new membership, structural model reassignment, A/P formula change or production switch is authorized.
+
+The German AG Interaktion source correction does not settle coverage. A frozen recorded comparator lies below the new floor, but the original census did not certify the scope, so both projections retain the coverage flag. English rows only cover exact proved lexical IDs, including archive-only rows with no current model binding. For Russian, the published source and complete recoverable original rows are checked independently, using precise documented normalizers; a positive recorded spelling envelope is not a certificate of a sense or unsupported unrecorded variants. Source tables untouched by this delta retain their previous bytes.
+
+The generic historical engine is unmodified. The narrow rank wrapper retains earlier adjudications and verifies that no previously exact scoped representative is replaced. CI regenerates and checks the logical receipt and packages the SQLite checkpoint. Independent original source replay commands and hash pins are documented in the three evidence compilers.

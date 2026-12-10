@@ -1,0 +1,55 @@
+name: V181 D235 national native IPM bounds
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths:
+      - '.github/workflows/v181-d235-national-native-bounds.yml'
+      - 'associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d235-national-native-bounds/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover immutable D234 checkpoint
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16380719264/zip" -o parent.zip
+          echo '7eaec1d3a4070b102afc9430d442199ad3002a7e6fca3cfd109b6f9e2f544aaa  parent.zip' | sha256sum -c
+          unzip -oq parent.zip -d parent
+          (cd parent; sha256sum -c SHA256SUMS)
+          zstd -dq parent/D234.sqlite.zst -o D234.sqlite
+      - name: Apply exact national source bounds and audit both rank projections
+        shell: bash
+        run: |
+          set -euo pipefail
+          P="$GITHUB_WORKSPACE/associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d235-national-native-bounds"
+          M="$GITHUB_WORKSPACE/associativvordes/retrieval-optimization/models-6.4.3/ipm-reconstruction/source-manifest.json"
+          cd "$RUNNER_TEMP"
+          python -m py_compile "$P/apply.py" "$P/reconcile_national.py" "$P/ru_replay.py"
+          python "$P/apply.py" --base D234.sqlite --parent parent/parent.json --en "$P/en/proof.json" --de "$P/de/receipt.json" --ru "$P/ru-proof.json" --manifest "$M" --out result
+          python - "$P/local-verified.json" result/integration-receipt.json <<'PY'
+          import json,sys
+          p,q=[json.load(open(c)) for c in sys.argv[1:]]
+          for k in ('logical_sha256','rank_status','corrected_source_pairs','source_points','unknown_after','scoped_national_winner_totals'):
+              assert p[k]==q[k],k
+          PY
+          zstd -q -3 -T0 result/D235.sqlite -o result/D235.sqlite.zst
+          rm result/D235.sqlite
+          (cd result; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v181-d235-national-native-bounds-verified
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          compression-level: 0
