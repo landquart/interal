@@ -1,0 +1,19 @@
+name: D353 source normalization discrepancy audit
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-normalization-d353.yml','scripts/audit-ipm-author-normalization-d353.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/audit-ipm-author-normalization-d353.py --output "$RUNNER_TEMP/d353.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d353-source-normalization
+          path: ${{ runner.temp }}/d353.json
+          if-no-files-found: error
