@@ -1,0 +1,59 @@
+name: Publish verified D335 source reconstruction
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-publish-d335.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/associative-index-retrieval-optimization-20261202
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-source-repair-results
+      - name: Recover immutable independently validated source data and checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          fetch() { gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > "$3.zip"; echo "$2  $3.zip" | sha256sum -c; unzip -oq "$3.zip" -d "$3"; (cd "$3"; sha256sum -c SHA256SUMS); }
+          fetch 16438242785 6e99fd62131847ee15403af740b016401ab8cea065fbb986de51eeb81ce4823c d335
+          fetch 16438936183 bb1c3ec93e1a0230ccf918ff43f368259316c2ceaf186b8b9a998e0afb397fb2 native
+          python - <<'PY'
+          import json,hashlib
+          r=json.load(open('d335/parent.json'))
+          assert r['logical_sha256']=='c1cf41c38e8a1c503eb78318a59162451f446c6bd7f1cb2070fd6f920c193718'
+          assert r['physical_sha256']=='aebc5af61410cef0cc2f23627a9549eeba4d9a62ac8aa53ded4920f7dd60613e'
+          assert r['all_verified_archived_source_slots_migrated']==5085 and r['experimental_unknown_upper']==1210
+          assert r['experimental_only'] and not r['actual_lexical_IPM_recovery_complete'] and not r['production_changed']
+          a=json.load(open('d335/en/receipt.json'))
+          assert a['all_historical_rows_native_verified'] and a['historical_surface_rows']==105936 and a['denominator']==95796123
+          b=json.load(open('native/receipt.json'))
+          assert b['full_published_surface_count_parity_verified'] and b['native_annotation_tokens']==144236865 and b['unassigned_source_tokens']==11112312
+          PY
+      - name: Persist complete source evidence and reproducible index delta
+        run: |
+          set -euo pipefail
+          DIR=associativvordes/audit/experimental-index/ipm-source-repair-results/d335-archival-native-20261210
+          mkdir -p "$DIR/native-de"
+          cp "$RUNNER_TEMP/d335/"{parent.json,source-audit.json,bounds.jsonl.gz,source-staging-receipt.json,source-observations.jsonl.gz,source-manifest-d335.json,source-versions.json} "$DIR/"
+          cp -r "$RUNNER_TEMP/d335/"{en,de} "$DIR/"
+          cp "$RUNNER_TEMP/d335/SHA256SUMS" "$DIR/full-artifact-SHA256SUMS"
+          cp "$RUNNER_TEMP/native/"{receipt.json,typed-lemma-counts.jsonl.gz,typed-surface-lemma-counts.jsonl.gz,unassigned-surface-counts.jsonl.gz,surface-parity-disagreements.jsonl.gz,SHA256SUMS} "$DIR/native-de/"
+          (cd "$DIR"; find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0 sha256sum > /tmp/d335-publish-sha; mv /tmp/d335-publish-sha SHA256SUMS)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$DIR"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Persist exact BNC archival counts and German contextual observations in D335 experimental index'
+          git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202 || {
+            git fetch origin audit/associative-index-retrieval-optimization-20261202
+            git rebase FETCH_HEAD
+            git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
+          }
+          echo "PUBLISHED_SHA $(git rev-parse HEAD)"
