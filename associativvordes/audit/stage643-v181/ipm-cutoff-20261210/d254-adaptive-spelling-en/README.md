@@ -1,0 +1,3 @@
+# D254 — adaptive, individually replayed narrow spelling envelopes
+
+Three recorded rosters (eight genuinely overlapping archived candidates) are strictly ordered even with optional positive constituent-token padding. Documented variants, declared alternate and inflectional spellings, original BNC document-length bounds and positive original UKWaC buckets are retained. The bound for another spelling path can be zero without any lexical observation being zero. Auditio remains excluded from the applied packet: the attested *audition-er* typography could be tokenized in separate parts, and the original UKWaC unigram asset does not provide a suitably tight joint bound. No accepted source, membership, formula or production setting was altered.

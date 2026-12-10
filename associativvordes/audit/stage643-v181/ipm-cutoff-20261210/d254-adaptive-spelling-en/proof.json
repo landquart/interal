@@ -1,0 +1,1615 @@
+{
+  "recorded_only": true,
+  "records": [
+    {
+      "F": [
+        4.432324168993564,
+        4.432324168993564
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "e4088b0e94f30edd6f46750cd4875ea944fdd59664597edc43ce46afb6b51ee1"
+          ],
+          "c3afd71430a0c593ebf02a53973f90b28f60e8a1e37475988406bf968c38848f"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "120ea9fad8a074a567a16014abb7f56ee47d863aae3abb20c6bc5bdfc5ad883e"
+          ],
+          "9dba60fc49a2d6037aab60d97d1b7a1cf5e1449bed46d5be05251a80e498d3f9"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:homo:en:native-compound:zygote"
+          ],
+          "ce64582b58503ebad5ad9fcc660fbf05017a6a9e44229a6cbb3e0e59629d3ee9"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "homozygosity\tnoun",
+          66.6763453898193,
+          66.6763453898193
+        ],
+        [
+          "external",
+          "homozygously\tadv",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "homozygosity\tnoun",
+          66.6763453898193,
+          66.6763453898193
+        ],
+        [
+          "external",
+          "homozygously\tadv",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "d9f0612c2713d806d048ceb3311a655929b004d0d2be706f6584fb29ba3c0daa",
+      "live_rank_sha256": "21017537254a270585b55e68d51d07dd65bf5b77a142403347263640adc3729d",
+      "maximum_possible_F": 4.006586479299801,
+      "model": "stage643:model:homo:en:native-compound:zygote",
+      "new_edges": [
+        [
+          "external",
+          "homozygosity\tnoun",
+          66.6763453898193,
+          0.5657262453402488
+        ],
+        [
+          "external",
+          "homozygously\tadv",
+          100,
+          4.006586479299801
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "exact_competitors": {
+          "homozygosity\tnoun": {
+            "BNC_counted_split_upper": 0,
+            "UK_optional_exact_tail_padding": [
+              "zygosity",
+              "zygosities",
+              "zygozity",
+              "zigosity",
+              "zygocity",
+              "zygousity"
+            ],
+            "UK_raw_complete_spelling_loci": [
+              [
+                228998,
+                "homozygosity",
+                69,
+                "7703cc0e34f452f1d15c1d86c5b0a077650f0c5a15fd7eb2425351f909896af4"
+              ],
+              [
+                494891,
+                "zygosity",
+                22,
+                "eb629cd6cd5574043320a80b0f0230ce05be71a40838262e35a67c7830d5971a"
+              ],
+              [
+                2001450,
+                "Zygosity",
+                3,
+                "b0356babc546f38bf988ff98254fca113d59e6aa81222c9d3b147ca12e0b5c1b"
+              ],
+              [
+                2361984,
+                "Homozygosity",
+                3,
+                "33132033da7df20082bd718f7ee8ee2555ac1299cd80154b87e8eb7f2badbb7a"
+              ],
+              [
+                8144496,
+                "homozygousity",
+                1,
+                "62cf2b003cdaa5aecdf55371743ab646d3f906d0c3747b3ff621b30180de7b24"
+              ],
+              [
+                8144506,
+                "homozygocity",
+                1,
+                "29b3fe2420b07749aa8d64f704b34e5970007c69e90523b80b3ac9a8f9d087f2"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 0.041756,
+              "UKWaC": 0.055796
+            },
+            "positive_compatible_BNC_tokens": 4,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00187
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.001447
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "homozigosity",
+              "homozygocity",
+              "homozygosities",
+              "homozygosity",
+              "homozygousity",
+              "homozygozity"
+            ]
+          },
+          "homozygously\tadv": {
+            "BNC_counted_split_upper": 0,
+            "UK_optional_exact_tail_padding": [
+              "zygously"
+            ],
+            "UK_raw_complete_spelling_loci": [
+              [
+                1844597,
+                "homozygously",
+                4,
+                "1c6408712ba5a4abef9b59c8ea11fd088e07c5340b3578153477f7f116f0f1ec"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 0.981251,
+              "UKWaC": 0.002255
+            },
+            "positive_compatible_BNC_tokens": 47,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "homozygously"
+            ]
+          }
+        },
+        "source_points_written": false
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:5380"
+    },
+    {
+      "F": [
+        22.057773226237522,
+        22.057773226237522
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "a3d42bc40fd23e0749eba90e02ef9c0fa1771017621b61e49ae911e2c1baf0b3"
+          ],
+          "85fbe439613be53660fae90cfab64181b73a0f1b5cf3e3bdff162d7ed793991d"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "a827cc408f22ec2c9e5a5aa4e71a680398e2052ee142abf5ed0ade3808687a25"
+          ],
+          "f9c482f81f7e874c2d224888341840523159e0e5a36ecb4f2f25d309b3cfbe0d"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:ped:en:prefix:direction:in"
+          ],
+          "32b6663b4fbc6a52e9fedb403d4b9dc235e269cce0f2c3f5bd859ad749838f78"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "disimpede\tverb",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "impeder\tnoun",
+          66.6763453898193,
+          66.6763453898193
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "disimpede\tverb",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "impeder\tnoun",
+          66.6763453898193,
+          66.6763453898193
+        ]
+      ],
+      "live_q_sha256": "1eba11bcd642075d7f89ae33f1f5871af18f542c697258301ebd33cf9260a237",
+      "live_rank_sha256": "23406fd0834237056204c34f269981e4489ab5626527f96b9a46e0461f081e0c",
+      "maximum_possible_F": 13.740396915660602,
+      "model": "stage643:model:ped:en:prefix:direction:in",
+      "new_edges": [
+        [
+          "external",
+          "disimpede\tverb",
+          100,
+          13.22488143317178
+        ],
+        [
+          "external",
+          "impeder\tnoun",
+          66.6763453898193,
+          13.740396915660602
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "exact_competitors": {
+          "disimpede\tverb": {
+            "BNC_counted_split_upper": 15,
+            "UK_optional_exact_tail_padding": [
+              "impede"
+            ],
+            "UK_raw_complete_spelling_loci": [
+              [
+                13918,
+                "impede",
+                5980,
+                "8914c9f0d3e2965151ed511661116f542f40c78a968baacad7a67289a5be7583"
+              ],
+              [
+                832465,
+                "Impede",
+                11,
+                "b18e803e0f7ef9c0752f3d794672533047c1f2f17d6bf0f397b734791fe6ca25"
+              ],
+              [
+                1318531,
+                "IMPEDE",
+                6,
+                "a7419e9c44781fa1bd7dd51224febc72c71059ab41a62e3b49e98c6ac8806b37"
+              ],
+              [
+                9059170,
+                "Disimpegno",
+                1,
+                "7b34b68e585b9602f9c0d86720810b05e60c4a3dafd8d622b5ca3276057ea0b6"
+              ],
+              [
+                9059171,
+                "disimpegno",
+                1,
+                "94aafdd1243dc159434f72a55757e76565577910d47c6e0053188aff82ba8bbc"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 0.240094,
+              "UKWaC": 6.760824
+            },
+            "positive_compatible_BNC_tokens": 23,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "disimpede",
+              "disimpeded",
+              "disimpedes",
+              "disimpeding"
+            ]
+          },
+          "impeder\tnoun": {
+            "BNC_counted_split_upper": 65,
+            "UK_optional_exact_tail_padding": [],
+            "UK_raw_complete_spelling_loci": [
+              [
+                7639446,
+                "impeder",
+                1,
+                "50fe858616be9ebc81bbe6f441c676721736f403f40531538ebafd59aa0e1ba5"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 9.488903,
+              "UKWaC": 0.000564
+            },
+            "positive_compatible_BNC_tokens": 487,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00187
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.001447
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "impeder",
+              "impeders"
+            ]
+          }
+        },
+        "source_points_written": false
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:261"
+    },
+    {
+      "F": [
+        8.624409055250757,
+        8.624409055250757
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "ee1965f5a8690be3d14a3f582e79cda46e1246bdad61034e3fbaa3c9eade5d95"
+          ],
+          "7dd73cf4f154aec3bd15ae12632e4e443f4d9f9f169ebede77d55e3e590d1889"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "60c09056198a92dc109796ecc8d04b86dfbf3b13df131e0cbdf9954bf95b8809"
+          ],
+          "ef2ad61b227fed77c57453228acdfb1f44423c182c2a606f02086b41be4d5653"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "77c2693890bd13e32141c6b0cfe7628d1ca7ac9680f1486bd635c4296d3bb129"
+          ],
+          "9b379bb236ad3f9dbc12f22090ab480bc9c7e91a7cdd3106a922c474b2230ce9"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "bcf64c5650a5baacd92936ba91461e71aae1da798d8742cd66ee23f36530648a"
+          ],
+          "424c47837ae51829b6c6d05a9e343c1acb90e9f517c60ff63217131191853fb1"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_model_rank",
+            "stage643:model:vol:en:latin-pivot:volitio"
+          ],
+          "25f6eca7e97c883f7e350b46b1bb570d48dacaf98a3a2f5cd6c602a18b0fc1a7"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "avolition\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "volitionally\tadv",
+          66.6763453898193,
+          66.6763453898193
+        ],
+        [
+          "external",
+          "volitionate\tverb",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "volitionless\tadj",
+          66.6763453898193,
+          66.6763453898193
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "avolition\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "volitionally\tadv",
+          66.6763453898193,
+          66.6763453898193
+        ],
+        [
+          "external",
+          "volitionate\tverb",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "volitionless\tadj",
+          66.6763453898193,
+          66.6763453898193
+        ]
+      ],
+      "live_q_sha256": "54df7a5de150a974cb42c77ba9c631e8e9032de79aca2408506d2e1833e8685d",
+      "live_rank_sha256": "7fc31ce4e59d5d5847591e3742d0ac2e518c904c254b1cbc404e8e5aab44a37b",
+      "maximum_possible_F": 7.630557174718714,
+      "model": "stage643:model:vol:en:latin-pivot:volitio",
+      "new_edges": [
+        [
+          "external",
+          "avolition\tnoun",
+          100,
+          3.6871627888295566
+        ],
+        [
+          "external",
+          "volitionally\tadv",
+          66.6763453898193,
+          0.6126136063575554
+        ],
+        [
+          "external",
+          "volitionate\tverb",
+          100,
+          3.097312780826327
+        ],
+        [
+          "external",
+          "volitionless\tadj",
+          66.6763453898193,
+          7.630557174718714
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "exact_competitors": {
+          "avolition\tnoun": {
+            "BNC_counted_split_upper": 82,
+            "UK_optional_exact_tail_padding": [],
+            "UK_raw_complete_spelling_loci": [
+              [
+                3987861,
+                "avolition",
+                2,
+                "811669e7d863ffcc7e1f5c8eb3dbd427061f6a9399952455a7957868f8432d8d"
+              ],
+              [
+                10017996,
+                "avolition/apathy",
+                1,
+                "674c3ec42b0ad2b7c67dd4ffa82ad26b30d6bd593e16bbcc534ccb7392a309d7"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 0.876863,
+              "UKWaC": 0.001691
+            },
+            "positive_compatible_BNC_tokens": 84,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "avolition"
+            ]
+          },
+          "volitionally\tadv": {
+            "BNC_counted_split_upper": 0,
+            "UK_optional_exact_tail_padding": [],
+            "UK_raw_complete_spelling_loci": [
+              [
+                1109473,
+                "volitionally",
+                7,
+                "fd9db07f6bc4681e06c94aa9634ae1edb1e292dd829e466cf55cf62b3a2789d6"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 0.104389,
+              "UKWaC": 0.003946
+            },
+            "positive_compatible_BNC_tokens": 5,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00187
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.001447
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "volitionally"
+            ]
+          },
+          "volitionate\tverb": {
+            "BNC_counted_split_upper": 22,
+            "UK_optional_exact_tail_padding": [],
+            "UK_raw_complete_spelling_loci": [
+              [
+                110736,
+                "volitional",
+                210,
+                "c75a4917c68a86a8fd18babb7a106247e34a1a90dd5ada009dc095434d913b3c"
+              ],
+              [
+                619237,
+                "Volitional",
+                16,
+                "bfdb71e9cbe27cf268b013b19a439a2107dc94f7e118159b908f343c6bb4a85f"
+              ],
+              [
+                1039390,
+                "non-volitional",
+                8,
+                "0067e7ef0bb8f7aa44efcadcbc08fd61fe508a3966f12cdd762654ebccce3c82"
+              ],
+              [
+                1109473,
+                "volitionally",
+                7,
+                "fd9db07f6bc4681e06c94aa9634ae1edb1e292dd829e466cf55cf62b3a2789d6"
+              ],
+              [
+                1454407,
+                "revolitionary",
+                5,
+                "5f84434cf0987037c1e5758114ffb543228db9c892503e5d1a42d93146bdd488"
+              ],
+              [
+                2230767,
+                "nonvolitional",
+                3,
+                "75c78486c0913f1a5b4308d5177d5eff04b14d0da883baa3e250abee99c232df"
+              ],
+              [
+                4659122,
+                "volitional...the",
+                1,
+                "9ac8e88657800293d77a76db568486981739bf72fbb388ec901be3c7ce790b3a"
+              ],
+              [
+                4659123,
+                "Volitionality",
+                1,
+                "5872e422666da7289b326c8686312bd2c906ccbb70825cae3d0cbc157886233e"
+              ],
+              [
+                4659124,
+                "volitionalism",
+                1,
+                "c0327661305f75a4a7e6e542f532771018b12c6f1b98aa470e19eda9cd967c3a"
+              ],
+              [
+                4659125,
+                "volitional",
+                1,
+                "235d6e60edd6ebee7d114bec99689340e98c50f770fa6dd3aae39abe247a9dd4"
+              ],
+              [
+                4659130,
+                "volitionâ",
+                1,
+                "2ec53542dc490a74aad02f51e099fca38d12033162d91d46aad487160cc01ebf"
+              ],
+              [
+                6583375,
+                "NON-VOLITIONAL",
+                1,
+                "36243d8602365d59276f99ca76bfa263c078635082e62a632dccf8b0af83fb46"
+              ],
+              [
+                6583376,
+                "nonvolitional",
+                1,
+                "5902700be6ada5c3612553131db82d6a939e58ea4223de06eadcead10c2efc0f"
+              ],
+              [
+                7539441,
+                "involitional",
+                1,
+                "7e638704c3bd08e60f2229ad3b690aa7fcc3c5f668a107cc5ec8288b2d3d11e3"
+              ],
+              [
+                8756687,
+                "Evolitionary",
+                1,
+                "bf730bb8a2b79ce1a32153976bcc5906e36190b8deb54944e6b539c13995516f"
+              ],
+              [
+                8854663,
+                "emotional-volitional",
+                1,
+                "df0a509ff389b1f7ec612cf7612a9dea52c495ba8f3a26c50795be350b00de7b"
+              ],
+              [
+                10017996,
+                "avolition/apathy",
+                1,
+                "674c3ec42b0ad2b7c67dd4ffa82ad26b30d6bd593e16bbcc534ccb7392a309d7"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 0.334043,
+              "UKWaC": 0.273905
+            },
+            "positive_compatible_BNC_tokens": 27,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "volitionate",
+              "volitionated",
+              "volitionates",
+              "volitionating"
+            ]
+          },
+          "volitionless\tadj": {
+            "BNC_counted_split_upper": 80,
+            "UK_optional_exact_tail_padding": [],
+            "UK_raw_complete_spelling_loci": [
+              [
+                2730979,
+                "volitionless",
+                2,
+                "a2a1c46ae618c94f1726fa342da942e3e04139016fa8a4fccd86298ef5934a61"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 2.682782,
+              "UKWaC": 0.001128
+            },
+            "positive_compatible_BNC_tokens": 170,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00187
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.001447
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "volitionless"
+            ]
+          }
+        },
+        "source_points_written": false
+      },
+      "rank_table": "stage643_model_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:12759"
+    },
+    {
+      "F": [
+        4.432324168993564,
+        4.432324168993564
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "e4088b0e94f30edd6f46750cd4875ea944fdd59664597edc43ce46afb6b51ee1"
+          ],
+          "c3afd71430a0c593ebf02a53973f90b28f60e8a1e37475988406bf968c38848f"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "120ea9fad8a074a567a16014abb7f56ee47d863aae3abb20c6bc5bdfc5ad883e"
+          ],
+          "9dba60fc49a2d6037aab60d97d1b7a1cf5e1449bed46d5be05251a80e498d3f9"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:homo:en:native-compound:zygote"
+          ],
+          "38e48014aa6046fe428d80368472a8f8a4d3b3b7e12c8defe1356ba0f5de76e0"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "homozygosity\tnoun",
+          66.6763453898193,
+          66.6763453898193
+        ],
+        [
+          "external",
+          "homozygously\tadv",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "homozygosity\tnoun",
+          66.6763453898193,
+          66.6763453898193
+        ],
+        [
+          "external",
+          "homozygously\tadv",
+          100,
+          66.66666666666667
+        ]
+      ],
+      "live_q_sha256": "d9f0612c2713d806d048ceb3311a655929b004d0d2be706f6584fb29ba3c0daa",
+      "live_rank_sha256": "9f244a48abe12f2eb7bd464022a98f6c823f14f910606c851b1c04c26a97a817",
+      "maximum_possible_F": 4.006586479299801,
+      "model": "stage643:model:homo:en:native-compound:zygote",
+      "new_edges": [
+        [
+          "external",
+          "homozygosity\tnoun",
+          66.6763453898193,
+          0.5657262453402488
+        ],
+        [
+          "external",
+          "homozygously\tadv",
+          100,
+          4.006586479299801
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "exact_competitors": {
+          "homozygosity\tnoun": {
+            "BNC_counted_split_upper": 0,
+            "UK_optional_exact_tail_padding": [
+              "zygosity",
+              "zygosities",
+              "zygozity",
+              "zigosity",
+              "zygocity",
+              "zygousity"
+            ],
+            "UK_raw_complete_spelling_loci": [
+              [
+                228998,
+                "homozygosity",
+                69,
+                "7703cc0e34f452f1d15c1d86c5b0a077650f0c5a15fd7eb2425351f909896af4"
+              ],
+              [
+                494891,
+                "zygosity",
+                22,
+                "eb629cd6cd5574043320a80b0f0230ce05be71a40838262e35a67c7830d5971a"
+              ],
+              [
+                2001450,
+                "Zygosity",
+                3,
+                "b0356babc546f38bf988ff98254fca113d59e6aa81222c9d3b147ca12e0b5c1b"
+              ],
+              [
+                2361984,
+                "Homozygosity",
+                3,
+                "33132033da7df20082bd718f7ee8ee2555ac1299cd80154b87e8eb7f2badbb7a"
+              ],
+              [
+                8144496,
+                "homozygousity",
+                1,
+                "62cf2b003cdaa5aecdf55371743ab646d3f906d0c3747b3ff621b30180de7b24"
+              ],
+              [
+                8144506,
+                "homozygocity",
+                1,
+                "29b3fe2420b07749aa8d64f704b34e5970007c69e90523b80b3ac9a8f9d087f2"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 0.041756,
+              "UKWaC": 0.055796
+            },
+            "positive_compatible_BNC_tokens": 4,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00187
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.001447
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "homozigosity",
+              "homozygocity",
+              "homozygosities",
+              "homozygosity",
+              "homozygousity",
+              "homozygozity"
+            ]
+          },
+          "homozygously\tadv": {
+            "BNC_counted_split_upper": 0,
+            "UK_optional_exact_tail_padding": [
+              "zygously"
+            ],
+            "UK_raw_complete_spelling_loci": [
+              [
+                1844597,
+                "homozygously",
+                4,
+                "1c6408712ba5a4abef9b59c8ea11fd088e07c5340b3578153477f7f116f0f1ec"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 0.981251,
+              "UKWaC": 0.002255
+            },
+            "positive_compatible_BNC_tokens": 47,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "homozygously"
+            ]
+          }
+        },
+        "source_points_written": false
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:5380"
+    },
+    {
+      "F": [
+        22.057773226237522,
+        22.057773226237522
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "a3d42bc40fd23e0749eba90e02ef9c0fa1771017621b61e49ae911e2c1baf0b3"
+          ],
+          "85fbe439613be53660fae90cfab64181b73a0f1b5cf3e3bdff162d7ed793991d"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "a827cc408f22ec2c9e5a5aa4e71a680398e2052ee142abf5ed0ade3808687a25"
+          ],
+          "f9c482f81f7e874c2d224888341840523159e0e5a36ecb4f2f25d309b3cfbe0d"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:ped:en:prefix:direction:in"
+          ],
+          "d62ed8e3d38f5e5f736e99f195fe0c8f7d41993b0740486f6eb4aec6123f89b2"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "disimpede\tverb",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "impeder\tnoun",
+          66.6763453898193,
+          66.6763453898193
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "disimpede\tverb",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "impeder\tnoun",
+          66.6763453898193,
+          66.6763453898193
+        ]
+      ],
+      "live_q_sha256": "1eba11bcd642075d7f89ae33f1f5871af18f542c697258301ebd33cf9260a237",
+      "live_rank_sha256": "589db3a212b895cbc3817b84b9d0254b95ece812d9ea6e3d648bea4bfaa2becc",
+      "maximum_possible_F": 13.740396915660602,
+      "model": "stage643:model:ped:en:prefix:direction:in",
+      "new_edges": [
+        [
+          "external",
+          "disimpede\tverb",
+          100,
+          13.22488143317178
+        ],
+        [
+          "external",
+          "impeder\tnoun",
+          66.6763453898193,
+          13.740396915660602
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "exact_competitors": {
+          "disimpede\tverb": {
+            "BNC_counted_split_upper": 15,
+            "UK_optional_exact_tail_padding": [
+              "impede"
+            ],
+            "UK_raw_complete_spelling_loci": [
+              [
+                13918,
+                "impede",
+                5980,
+                "8914c9f0d3e2965151ed511661116f542f40c78a968baacad7a67289a5be7583"
+              ],
+              [
+                832465,
+                "Impede",
+                11,
+                "b18e803e0f7ef9c0752f3d794672533047c1f2f17d6bf0f397b734791fe6ca25"
+              ],
+              [
+                1318531,
+                "IMPEDE",
+                6,
+                "a7419e9c44781fa1bd7dd51224febc72c71059ab41a62e3b49e98c6ac8806b37"
+              ],
+              [
+                9059170,
+                "Disimpegno",
+                1,
+                "7b34b68e585b9602f9c0d86720810b05e60c4a3dafd8d622b5ca3276057ea0b6"
+              ],
+              [
+                9059171,
+                "disimpegno",
+                1,
+                "94aafdd1243dc159434f72a55757e76565577910d47c6e0053188aff82ba8bbc"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 0.240094,
+              "UKWaC": 6.760824
+            },
+            "positive_compatible_BNC_tokens": 23,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "disimpede",
+              "disimpeded",
+              "disimpedes",
+              "disimpeding"
+            ]
+          },
+          "impeder\tnoun": {
+            "BNC_counted_split_upper": 65,
+            "UK_optional_exact_tail_padding": [],
+            "UK_raw_complete_spelling_loci": [
+              [
+                7639446,
+                "impeder",
+                1,
+                "50fe858616be9ebc81bbe6f441c676721736f403f40531538ebafd59aa0e1ba5"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 9.488903,
+              "UKWaC": 0.000564
+            },
+            "positive_compatible_BNC_tokens": 487,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00187
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.001447
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "impeder",
+              "impeders"
+            ]
+          }
+        },
+        "source_points_written": false
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:261"
+    },
+    {
+      "F": [
+        8.624409055250757,
+        8.624409055250757
+      ],
+      "archive_locks": [
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "ee1965f5a8690be3d14a3f582e79cda46e1246bdad61034e3fbaa3c9eade5d95"
+          ],
+          "7dd73cf4f154aec3bd15ae12632e4e443f4d9f9f169ebede77d55e3e590d1889"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "60c09056198a92dc109796ecc8d04b86dfbf3b13df131e0cbdf9954bf95b8809"
+          ],
+          "ef2ad61b227fed77c57453228acdfb1f44423c182c2a606f02086b41be4d5653"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "77c2693890bd13e32141c6b0cfe7628d1ca7ac9680f1486bd635c4296d3bb129"
+          ],
+          "9b379bb236ad3f9dbc12f22090ab480bc9c7e91a7cdd3106a922c474b2230ce9"
+        ],
+        [
+          "stage643_v181_reconciled_census",
+          "id=?",
+          [
+            "bcf64c5650a5baacd92936ba91461e71aae1da798d8742cd66ee23f36530648a"
+          ],
+          "424c47837ae51829b6c6d05a9e343c1acb90e9f517c60ff63217131191853fb1"
+        ],
+        [
+          "stage643_original_cap_model_disposition",
+          "rank_table=? AND model=?",
+          [
+            "stage643_working_rank",
+            "stage643:model:vol:en:latin-pivot:volitio"
+          ],
+          "9519fe0a33f0256d945edaeb04627a1fc96d0126a13a2492d781211f6a240c5e"
+        ]
+      ],
+      "coverage_complete": false,
+      "global_certified": false,
+      "held_edges": [
+        [
+          "external",
+          "avolition\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "volitionally\tadv",
+          66.6763453898193,
+          66.6763453898193
+        ],
+        [
+          "external",
+          "volitionate\tverb",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "volitionless\tadj",
+          66.6763453898193,
+          66.6763453898193
+        ]
+      ],
+      "live_edges": [
+        [
+          "external",
+          "avolition\tnoun",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "volitionally\tadv",
+          66.6763453898193,
+          66.6763453898193
+        ],
+        [
+          "external",
+          "volitionate\tverb",
+          100,
+          66.66666666666667
+        ],
+        [
+          "external",
+          "volitionless\tadj",
+          66.6763453898193,
+          66.6763453898193
+        ]
+      ],
+      "live_q_sha256": "54df7a5de150a974cb42c77ba9c631e8e9032de79aca2408506d2e1833e8685d",
+      "live_rank_sha256": "893c07fc41ff0ac76a40718019eaf058f25ab62be320fb06507ae3d54025466e",
+      "maximum_possible_F": 7.630557174718714,
+      "model": "stage643:model:vol:en:latin-pivot:volitio",
+      "new_edges": [
+        [
+          "external",
+          "avolition\tnoun",
+          100,
+          3.6871627888295566
+        ],
+        [
+          "external",
+          "volitionally\tadv",
+          66.6763453898193,
+          0.6126136063575554
+        ],
+        [
+          "external",
+          "volitionate\tverb",
+          100,
+          3.097312780826327
+        ],
+        [
+          "external",
+          "volitionless\tadj",
+          66.6763453898193,
+          7.630557174718714
+        ]
+      ],
+      "proof": {
+        "all_other_recorded_and_documented_candidates_included": true,
+        "exact_competitors": {
+          "avolition\tnoun": {
+            "BNC_counted_split_upper": 82,
+            "UK_optional_exact_tail_padding": [],
+            "UK_raw_complete_spelling_loci": [
+              [
+                3987861,
+                "avolition",
+                2,
+                "811669e7d863ffcc7e1f5c8eb3dbd427061f6a9399952455a7957868f8432d8d"
+              ],
+              [
+                10017996,
+                "avolition/apathy",
+                1,
+                "674c3ec42b0ad2b7c67dd4ffa82ad26b30d6bd593e16bbcc534ccb7392a309d7"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 0.876863,
+              "UKWaC": 0.001691
+            },
+            "positive_compatible_BNC_tokens": 84,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "avolition"
+            ]
+          },
+          "volitionally\tadv": {
+            "BNC_counted_split_upper": 0,
+            "UK_optional_exact_tail_padding": [],
+            "UK_raw_complete_spelling_loci": [
+              [
+                1109473,
+                "volitionally",
+                7,
+                "fd9db07f6bc4681e06c94aa9634ae1edb1e292dd829e466cf55cf62b3a2789d6"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 0.104389,
+              "UKWaC": 0.003946
+            },
+            "positive_compatible_BNC_tokens": 5,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00187
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.001447
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "volitionally"
+            ]
+          },
+          "volitionate\tverb": {
+            "BNC_counted_split_upper": 22,
+            "UK_optional_exact_tail_padding": [],
+            "UK_raw_complete_spelling_loci": [
+              [
+                110736,
+                "volitional",
+                210,
+                "c75a4917c68a86a8fd18babb7a106247e34a1a90dd5ada009dc095434d913b3c"
+              ],
+              [
+                619237,
+                "Volitional",
+                16,
+                "bfdb71e9cbe27cf268b013b19a439a2107dc94f7e118159b908f343c6bb4a85f"
+              ],
+              [
+                1039390,
+                "non-volitional",
+                8,
+                "0067e7ef0bb8f7aa44efcadcbc08fd61fe508a3966f12cdd762654ebccce3c82"
+              ],
+              [
+                1109473,
+                "volitionally",
+                7,
+                "fd9db07f6bc4681e06c94aa9634ae1edb1e292dd829e466cf55cf62b3a2789d6"
+              ],
+              [
+                1454407,
+                "revolitionary",
+                5,
+                "5f84434cf0987037c1e5758114ffb543228db9c892503e5d1a42d93146bdd488"
+              ],
+              [
+                2230767,
+                "nonvolitional",
+                3,
+                "75c78486c0913f1a5b4308d5177d5eff04b14d0da883baa3e250abee99c232df"
+              ],
+              [
+                4659122,
+                "volitional...the",
+                1,
+                "9ac8e88657800293d77a76db568486981739bf72fbb388ec901be3c7ce790b3a"
+              ],
+              [
+                4659123,
+                "Volitionality",
+                1,
+                "5872e422666da7289b326c8686312bd2c906ccbb70825cae3d0cbc157886233e"
+              ],
+              [
+                4659124,
+                "volitionalism",
+                1,
+                "c0327661305f75a4a7e6e542f532771018b12c6f1b98aa470e19eda9cd967c3a"
+              ],
+              [
+                4659125,
+                "volitional",
+                1,
+                "235d6e60edd6ebee7d114bec99689340e98c50f770fa6dd3aae39abe247a9dd4"
+              ],
+              [
+                4659130,
+                "volitionâ",
+                1,
+                "2ec53542dc490a74aad02f51e099fca38d12033162d91d46aad487160cc01ebf"
+              ],
+              [
+                6583375,
+                "NON-VOLITIONAL",
+                1,
+                "36243d8602365d59276f99ca76bfa263c078635082e62a632dccf8b0af83fb46"
+              ],
+              [
+                6583376,
+                "nonvolitional",
+                1,
+                "5902700be6ada5c3612553131db82d6a939e58ea4223de06eadcead10c2efc0f"
+              ],
+              [
+                7539441,
+                "involitional",
+                1,
+                "7e638704c3bd08e60f2229ad3b690aa7fcc3c5f668a107cc5ec8288b2d3d11e3"
+              ],
+              [
+                8756687,
+                "Evolitionary",
+                1,
+                "bf730bb8a2b79ce1a32153976bcc5906e36190b8deb54944e6b539c13995516f"
+              ],
+              [
+                8854663,
+                "emotional-volitional",
+                1,
+                "df0a509ff389b1f7ec612cf7612a9dea52c495ba8f3a26c50795be350b00de7b"
+              ],
+              [
+                10017996,
+                "avolition/apathy",
+                1,
+                "674c3ec42b0ad2b7c67dd4ffa82ad26b30d6bd593e16bbcc534ccb7392a309d7"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 0.334043,
+              "UKWaC": 0.273905
+            },
+            "positive_compatible_BNC_tokens": 27,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.0
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "volitionate",
+              "volitionated",
+              "volitionates",
+              "volitionating"
+            ]
+          },
+          "volitionless\tadj": {
+            "BNC_counted_split_upper": 80,
+            "UK_optional_exact_tail_padding": [],
+            "UK_raw_complete_spelling_loci": [
+              [
+                2730979,
+                "volitionless",
+                2,
+                "a2a1c46ae618c94f1726fa342da942e3e04139016fa8a4fccd86298ef5934a61"
+              ]
+            ],
+            "finite_token_envelopes": {
+              "BNC": 2.682782,
+              "UKWaC": 0.001128
+            },
+            "positive_compatible_BNC_tokens": 170,
+            "prior_source_IPM": {
+              "en/bnc-clean2.lemmatized_spacy_ipm6.json": [
+                0,
+                null
+              ],
+              "en/hermit_2016_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.00187
+              ],
+              "en/hermit_2018_en_full_lemmatized_ipm6_spacy_lookup_cleaned_v8.json": [
+                0,
+                0.001447
+              ],
+              "en/sorted.uk.lemma.unigrams.cleaned_recommended_min100_ipm6.json": [
+                0,
+                null
+              ]
+            },
+            "spelling_inventory": [
+              "volitionless"
+            ]
+          }
+        },
+        "source_points_written": false
+      },
+      "rank_table": "stage643_working_rank",
+      "recorded_only": true,
+      "winner": "et11:lexeme:12759"
+    }
+  ]
+}
