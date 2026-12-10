@@ -1,0 +1,121 @@
+{
+  "checkpoint": "D345-native-graphy-audit",
+  "parent_commit": "25e292fd2f27aea76f6d6c412e666b135b5758cd",
+  "input_ledger": {
+    "path": "associativvordes/audit/experimental-index/ipm-source-repair-results/d344-residual-native-20261211/acquisition-ledger.jsonl.gz",
+    "git_blob": "59e8bf71fd282298bc0fc8d70cbc95eb516584c0",
+    "gzip_crc32_verified": true,
+    "records": 736
+  },
+  "original_list_candidate_scan": {
+    "normalization": "NFC, lowercase, Russian ё→е, remove spaces/hyphens/apostrophes for candidate retrieval only; do not auto-accept",
+    "rows_checked": 388613,
+    "source_rows": [
+      [
+        "rnc",
+        52379,
+        "a82fc72b9f4f04a93f7ab112e033a5c624bd4804"
+      ],
+      [
+        "lexique383",
+        39845,
+        "3320b769d387fb80e86c220c4eee246ca7b0a8b1"
+      ],
+      [
+        "lexik",
+        133902,
+        "0487e9f3058fe74dedf8b0707ad2962e15a68204"
+      ],
+      [
+        "ruwac",
+        162487,
+        "7226c5bd8c077fcacc5986572e29fda79fb623f9"
+      ]
+    ],
+    "matches": 1
+  },
+  "native_graphy_recovery": {
+    "lexeme": "et11:lexeme:1774",
+    "word": "альтер эго",
+    "source": "ru/ruwac.out.gz.lpos-clean2-biwt.cleaned_recommended_min100_ipm6.json",
+    "attested_variant": "альтер-эго",
+    "dictionary_evidence": "https://ru.wiktionary.org/wiki/альтер_эго",
+    "source_rows": [
+      {
+        "line": 136026,
+        "head": "альтер-эго",
+        "pos": "a",
+        "raw_count": 190,
+        "adjusted_count": 175,
+        "documents": 179
+      },
+      {
+        "line": 143820,
+        "head": "альтер-эго",
+        "pos": "n",
+        "raw_count": 173,
+        "adjusted_count": 160,
+        "documents": 167
+      }
+    ],
+    "old_rank": 79435,
+    "old_ipm": 0.247813,
+    "old_denominator": 1464816263,
+    "corrected_denominator": 1474385835,
+    "corrected_ipm": 0.246204,
+    "corrected_list_blob": "28c97a13127fa01b350a491e18ddbe36a269584f",
+    "corrected_list": "associativvordes/audit/experimental-index/ipm-source-repair-results/d326-unified-20261210/ruwac-repair/full-eligible-denominator-corrected.json",
+    "noun_tagged_raw_count": 173,
+    "noun_tagged_ipm": 0.11733699272822978,
+    "all_tags_raw_count": 363,
+    "all_tags_ipm": 0.24620421017541858,
+    "scope": "Exact published adapted count of hyphenated annotation label, conditional on D326 denominator; not exact whole-lexeme, sense, or separated phrase count. The noun/adjective tag conflict and uncounted separated or Latin forms prevent point certification for the whole lexeme.",
+    "status": "source_graphy_observed_not_whole_lexeme_recovered"
+  },
+  "publisher_inventory": {
+    "repository": "ssharoff/ssharoff.github.io",
+    "ref": "49cd2ac2ee339bfa6fde4ad170e07d5a1211d419",
+    "recursive_tree_entries": 887,
+    "truncated": false,
+    "rnc_ruwac_document_level_inputs_found": false,
+    "robust_script_blob": "9b61ca18747db781726c71203b33737cce3c5569",
+    "robust_script": "https://github.com/ssharoff/robust/blob/master/robustpython.py",
+    "note": "Actual code tests len(n)>mincount; D344 observed minimum published document count 21 in both Russian tables. A document-frequency cutoff alone cannot bound token counts by the same cutoff."
+  },
+  "lexique383": {
+    "original_sample": "218 novels, 1950–2000, about 14.7 million items",
+    "alternative_sample": "31.39 million words, 246127 unfiltered forms, query April 2000",
+    "same_sample": false,
+    "reference": [
+      "https://openlexicon.fr/datasets-info/Lexique382/Manuel_Lexique3.html",
+      "https://openlexicon.fr/datasets-info/Frantext/README-Frantext.html"
+    ],
+    "substitution_allowed": false
+  },
+  "lexik": {
+    "remaining_heads": [
+      "transvestite",
+      "pulmonologie",
+      "adrénalectomie",
+      "plurinationalité",
+      "préterintentionnel"
+    ],
+    "documentation": "https://lexique.lectura.world/documentation",
+    "source_snapshot": "2026-06-01",
+    "whole_graphy_counts": true,
+    "grammatical_sample": "38.5 million words (about 5%)",
+    "empty_analysis_share_means_unknown": true,
+    "live_lookup_failed": true,
+    "source_mirror": "https://huggingface.co/datasets/lecturaworld/lexik"
+  },
+  "integration": {
+    "exact_whole_lexeme_points_added": 0,
+    "positive_native_graphy_evidence": 1,
+    "remaining_unknown_upper": 736,
+    "source_roster_unchanged": true,
+    "methodology_unchanged": true,
+    "production_changed": false,
+    "index_changed": false,
+    "tests": "Arithmetic and old/new rank parity checked; input ledger gzip CRC32 and record count checked; four complete adapted JSON inventories scanned. No database replay or CI performed in this execution."
+  }
+}
