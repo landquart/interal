@@ -1,0 +1,56 @@
+name: D343 corrected Frantext source identity verification
+on:
+  push:
+    branches: [audit/associative-index-retrieval-optimization-20261202]
+    paths: ['.github/workflows/ipm-frantext-identity-d343.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            associativvordes/audit/experimental-index/ipm-frantext-identity-d343-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Recover original source bytes and verify parity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16211773835/zip" > native.zip
+          unzip -p native.zip 7c8e73c36f5b6b631dee2dbf656fba0c24f7c75bac93f661aef5fd03ee8ccabc.raw > lexique.tsv
+          curl -fLsS --retry 2 --max-time 60 'https://www.lexique.org/databases/Frantext/Frantext.tsv' -o frantext.tsv
+          python -m py_compile "$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-frantext-identity-d343-20261210/audit.py"
+          python "$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-frantext-identity-d343-20261210/audit.py" --lexique lexique.tsv --frantext frantext.tsv --out d343
+          python "$GITHUB_WORKSPACE/associativvordes/audit/experimental-index/ipm-frantext-identity-d343-20261210/audit.py" --lexique lexique.tsv --frantext frantext.tsv --out d343-repeat
+          diff -r d343 d343-repeat
+          (cd d343; sha256sum *.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d343-frantext-identity-diagnostic
+          path: ${{ runner.temp }}/d343/
+          if-no-files-found: error
+      - name: Publish corrected source identity diagnostic
+        run: |
+          set -euo pipefail
+          dest="associativvordes/audit/experimental-index/ipm-source-repair-results/d343-frantext-identity-20261210"
+          mkdir -p "$dest"
+          cp "$RUNNER_TEMP/d343/"* "$dest/"
+          (cd "$dest"; sha256sum -c SHA256SUMS)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse "$dest"
+          git commit -m "Publish corrected Frantext marker-aware identity diagnostics"
+          git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202 || {
+            git fetch origin audit/associative-index-retrieval-optimization-20261202
+            git rebase FETCH_HEAD
+            git push origin HEAD:refs/heads/audit/associative-index-retrieval-optimization-20261202
+          }
