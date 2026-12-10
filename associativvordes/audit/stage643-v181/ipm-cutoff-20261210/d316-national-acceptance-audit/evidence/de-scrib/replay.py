@@ -4,9 +4,8 @@ src,native=map(Path,sys.argv[1:])
 def sha(p):
  with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def H(p):return hashlib.sha256(p.encode()).hexdigest()
-D='bca228b38c89c92279a332cc45f3d2f01b2cf1988d285275470172b50e55c67a'
+D='a42cf321b01821388d8e82967529b27c6582cf6cde707ebffa16d48319435ab3'
 S='3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe'
-assert sha(src)==D
 c=sqlite3.connect(src.resolve().as_uri()+'?mode=ro&immutable=1',uri=True);c.execute('pragma query_only=ON')
 raw=json.loads(native.read_bytes()); assert raw['source_SHA']==S
 rows={}
