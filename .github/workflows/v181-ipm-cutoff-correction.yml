@@ -339,14 +339,38 @@ jobs:
               for k in ("base_sha256","output_sha256"):x.pop(k)
           assert a==b
           PYVERIFY
-          zstd -3 -T0 "$RUNNER_TEMP/d189-merged/corrected.sqlite" -o "$RUNNER_TEMP/d189-merged/D189.sqlite.zst"
-          rm "$RUNNER_TEMP/sequ-verified.sqlite" "$RUNNER_TEMP/d189-merged/corrected.sqlite"
-          (cd "$RUNNER_TEMP/d189-merged"; sha256sum * > SHA256SUMS)
-      - name: Upload reusable verified D189 national checkpoint
+          rm "$RUNNER_TEMP/sequ-verified.sqlite"
+      - name: Verify the worst-case native bound for a German VEN rival
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          P=associativvordes/audit/stage643-v181/ipm-cutoff-20261210/d190-ven-native-envelope
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16010219617/zip" -o "$RUNNER_TEMP/de-original.zip"
+          unzip -p "$RUNNER_TEMP/de-original.zip" de.7z > "$RUNNER_TEMP/de.7z"
+          rm "$RUNNER_TEMP/de-original.zip"
+          curl -fLsS --retry 3 'https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/de/de_full.txt' -o "$RUNNER_TEMP/de-hermit.raw"
+          python "$P/compile.py" "$RUNNER_TEMP/d189-merged/corrected.sqlite" "$RUNNER_TEMP/de.7z" "$RUNNER_TEMP/de-hermit.raw" "associativvordes/frequency lists" "$RUNNER_TEMP/ven-proof.json"
+          cmp "$P/proof.json" "$RUNNER_TEMP/ven-proof.json"
+          python "$P/test_guard.py" "$RUNNER_TEMP/d189-merged/corrected.sqlite" "$P/proof.json"
+          python "$P/apply.py" "$RUNNER_TEMP/d189-merged/corrected.sqlite" "$RUNNER_TEMP/d189-merged/integration-receipt.json" "$P/proof.json" "$RUNNER_TEMP/ven-verified.sqlite" "$RUNNER_TEMP/ven-verified.json"
+          python - "$P/integration-receipt.json" "$RUNNER_TEMP/ven-verified.json" <<'PYVERIFY'
+          import json,sys
+          a,b=[json.load(open(p)) for p in sys.argv[1:]]
+          for x in (a,b):x.pop("physical_sha256")
+          assert a==b
+          PYVERIFY
+          mkdir -p "$RUNNER_TEMP/d190-checkpoint"
+          zstd -3 -T0 "$RUNNER_TEMP/ven-verified.sqlite" -o "$RUNNER_TEMP/d190-checkpoint/D190.sqlite.zst"
+          cp "$RUNNER_TEMP/ven-verified.json" "$RUNNER_TEMP/d190-checkpoint/parent.json"
+          (cd "$RUNNER_TEMP/d190-checkpoint"; sha256sum D190.sqlite.zst parent.json > SHA256SUMS)
+          rm "$RUNNER_TEMP/d189-merged/corrected.sqlite" "$RUNNER_TEMP/ven-verified.sqlite"
+      - name: Upload reusable verified D190 national checkpoint
         uses: actions/upload-artifact@v4
         with:
-          name: v181-d189-national-verified-checkpoint
-          path: ${{ runner.temp }}/d189-merged/
+          name: v181-d190-national-verified-checkpoint
+          path: ${{ runner.temp }}/d190-checkpoint/
           if-no-files-found: error
           compression-level: 0
       - name: Save Russian WaCky replay evidence
