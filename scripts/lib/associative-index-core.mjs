@@ -1,5 +1,5 @@
 import { BASE_CATEGORY_WEIGHTS, CATEGORY_ORDER } from '../../associativvordes/js/config-frequency-sources.js';
-import { ipmToScore, meanNonZero } from '../../associativvordes/js/frequency-loader.js';
+import { ipmToScore, meanNonZero, isRankedLemmaMap } from '../../associativvordes/js/frequency-loader.js';
 import {
   buildSearchForm,
   isUsableSearchForm,
@@ -79,7 +79,7 @@ export function extractFrequencyRecords(data, sourceId = '') {
     if (!record || typeof record !== 'object' || Array.isArray(record)) continue;
 
     const value = explicitIpm(record);
-    if (value != null) {
+    if (value != null && !isRankedLemmaMap(key, record)) {
       pushRecord(records, explicitLemma(record) ?? key, value, record.rank, sourceId);
       continue;
     }

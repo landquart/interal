@@ -81,6 +81,12 @@ function addIpm(map, word, value) {
   if (key && Number.isFinite(number) && number >= 0) map.set(key, number);
 }
 
+// A ranked row such as {"2364":{"frequency":42.224147}} contains a
+// literal lemma. Only explicit records use "frequency" as a field name.
+export function isRankedLemmaMap(key, row) {
+  return /^\d+$/.test(key) && Object.values(row).every(value => typeof value === 'number');
+}
+
 export function normalizeFrequencyData(data) {
   const map = new Map();
   if (!data || typeof data !== 'object') return map;
@@ -96,7 +102,7 @@ export function normalizeFrequencyData(data) {
     if (!record || typeof record !== 'object') continue;
     const explicitWord = record.word ?? record.lemma ?? record.form;
     const explicitValue = record.ipm ?? record.IPM ?? record.frequency ?? record.freq;
-    if (explicitValue != null) { addIpm(map, explicitWord || key, explicitValue); continue; }
+    if (explicitValue != null && !isRankedLemmaMap(key, record)) { addIpm(map, explicitWord || key, explicitValue); continue; }
     for (const [nestedWord, nestedValue] of Object.entries(record)) {
       if (typeof nestedValue === 'number') addIpm(map, nestedWord, nestedValue);
       else if (nestedValue && typeof nestedValue === 'object') addIpm(map, nestedWord, nestedValue.ipm ?? nestedValue.IPM ?? nestedValue.frequency ?? nestedValue.freq);

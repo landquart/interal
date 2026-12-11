@@ -1,3 +1,4 @@
+import { isRankedLemmaMap } from '../../associativvordes/js/frequency-loader.js';
 import { createReadStream } from 'node:fs';
 import { buildSearchForm, isUsableSearchForm, normalizeLemma, validRank } from './associative-index-core.mjs';
 
@@ -44,7 +45,7 @@ function recordsFromTopLevelEntry(key, value, sourceId) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return records;
 
   const ipm = explicitIpm(value);
-  if (ipm != null) {
+  if (ipm != null && !isRankedLemmaMap(key, value)) {
     const record = frequencyRecord(explicitLemma(value) ?? key, ipm, value.rank, sourceId);
     if (record) records.push(record);
     return records;
