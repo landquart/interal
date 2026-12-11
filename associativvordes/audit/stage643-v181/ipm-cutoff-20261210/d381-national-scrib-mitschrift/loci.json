@@ -1,0 +1,83 @@
+[
+  {
+    "census_id": "7f1d7a1707f8c533652a7b824f46945cd2ff519c730c30ccc6d2b3fc54f2cdae",
+    "census_sha256": "9fb85e7a4686b0a7952f65d5934ae96ad294f94cb6498b85e215691f3620c5f8",
+    "reference": "Mitschrift\tnoun",
+    "family": "et11:family:scrib",
+    "model": "stage643:model:scrib:de:german-pivot:schrift",
+    "source": [
+      "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+      502260,
+      0,
+      "8e002f9c27af145b17c07d15b348868d127f67af2620beeb8aa3df879176ff9f",
+      null
+    ],
+    "view_slot": 0,
+    "prior_overlay_sha256": null,
+    "locks": [
+      [
+        "model",
+        "stage643:model:scrib:de:german-pivot:schrift",
+        "216e600153d8708f68c0baf384716cfc9eaf932ea6644ab105ecee66ace8fdd9"
+      ],
+      [
+        "membership",
+        "et11:membership:494",
+        "03861b42e3188c4eeeca713fb5023605dc1d2f1900ae2073c84d1a3d9b741f77"
+      ],
+      [
+        "membership",
+        "et11:membership:498",
+        "66cd5dbd34732ec20f70c0bfe9ee49c517e2189834532c97ebcf1e3e2aa00e88"
+      ]
+    ],
+    "other_slots": [],
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "contrast": "stage643:model:scrib:de:german-pivot:schrift",
+        "payload_sha256": "d9c96abc04032b18e6e5a124f1cfa163306ca479a6cd0d986159edd14b5111b2",
+        "head_edges": [
+          [
+            "Mitschrift\tnoun",
+            67.76061870963329
+          ]
+        ],
+        "floor_F": 64.09775981127304
+      },
+      "stage643_working_rank": {
+        "contrast": "stage643:model:scrib:de:german-pivot:schrift",
+        "payload_sha256": "21b8c11646ddbe6fc7e8396f77ee100c74f6074112bfcf4231884ded11e50e22",
+        "head_edges": [
+          [
+            "Mitschrift\tnoun",
+            67.76061870963329
+          ]
+        ],
+        "floor_F": 64.09775981127304
+      }
+    },
+    "sources": [
+      [
+        "https://www.duden.de/rechtschreibung/Mitschrift",
+        "Original Duden exact noun means written record of oral presentation, with lecture example, and segments Mit|schrift. The segmentation supports structural constituent Schrift, not a date or direction of coining."
+      ],
+      [
+        "https://ewa.saw-leipzig.de/articles/129660/de",
+        "Original EWA records the historical noun skrift and its relationship to the write root; prior exact Schrift model uses this established noun."
+      ],
+      [
+        "https://fis.uni-bamberg.de/server/api/core/bitstreams/7a0039f2-2dbf-4698-b3be-82ea7ad0edb0/content",
+        "Original German linguistic study uses the exact result noun Mitschriften for its corpus of written note-taking texts, supporting the scoped result rather than another word or sense."
+      ],
+      [
+        "https://sammlungen.ub.uni-frankfurt.de/periodika/download/pdf/7710780#page=31",
+        "Historical original in a shorthand context contrasts Langenschrift and Mitschrift. This independently documents the historical noun but is not assumed to be the modern exact educational reading or the earliest use."
+      ],
+      [
+        "https://german-verbs.net/noun/mitschrift/",
+        "Supplementary explicit structural analysis mit plus Schrift; not used alone as historical evidence."
+      ]
+    ],
+    "formation": "Duden attests the exact written-result sense and the boundary Mit|schrift; historical German skrift establishes the root-relative -t carrier. The structural compound interpretation directly preserves Schrift; even if the modern note-taking sense was motivated analogically by mitschreiben, the documentable nominal carrier is Schrift, not the bare verb stem. This identifies the first preserved formative in the exact noun without claiming immediate historical direction. The frequency upper bound exceeds the model lower bound, so neither rank projection is pruned or updated."
+  }
+]
