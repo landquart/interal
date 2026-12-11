@@ -1,0 +1,182 @@
+{
+  "checkpoint": "D391N",
+  "data_commit": "b2b9b9f2784cf4074093cc0410980a666e8f88a8",
+  "gate_commit": "c3a9065256ca67def200c1433eb232b3f802a2e3",
+  "database_sha256": "0b73ad6c1ab0c6358b70ad0d3c4525051002af4e1ceb3f80ddd59f0c4c0b4962",
+  "examined_family_slot_keys": 5,
+  "distinct_examined_source_slots": 4,
+  "closures": 0,
+  "open": 39,
+  "index_frequency_rank_changes": false,
+  "evidence": [
+    {
+      "census_id": "26096cab2d6b5dd4b7832212e0af58b84e178a90bbf8dbab4783e298abeace26",
+      "family": "et11:family:vac",
+      "form": "void\tnoun",
+      "source": [
+        "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        11264,
+        0,
+        "cc319e66e5cf48c317ccccf2e5d617f76dc8ce2f081c78208d49d3f2b87d9e08",
+        "en-void-en-noun-lKL-aWux"
+      ],
+      "view_slot": 11,
+      "observed": [
+        "stage643:model:vac:en:latin-pivot:vacuus"
+      ],
+      "observation": "Historical void = voidee, shortened from an Anglo-French participial route. Not evidence of the ordinary empty-space noun route.",
+      "source_urls": [
+        "https://wehd.com/101/Void_sb2.html",
+        "https://wehd.com/101/Voidee.html",
+        "https://resources.warburg.sas.ac.uk/pdf/dch365b2154090%20%28pages%29.pdf#page=54"
+      ],
+      "paired_local_receipt_sha256": "a8581dbb293b4392290b78789750677d04bd60d33069620c2e04d231d1685f8e",
+      "bounds": {
+        "stage643_model_rank": {
+          "upper": 42.813299052165405,
+          "lower": 6.518020865179184
+        },
+        "stage643_working_rank": {
+          "upper": 42.813299052165405,
+          "lower": 6.518020865179184
+        }
+      },
+      "exact_formation_status": "undecided"
+    },
+    {
+      "census_id": "0d29993266caddd6705593e52e3982157a42990e161a2f5355178cc3ec20e39b",
+      "family": "et11:family:st",
+      "form": "stade\tnoun",
+      "source": [
+        "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        126069,
+        2,
+        "f2c6332a3c24576c4d5a82d5f568e2813dfc9c7869c35226cafd3fa1ba933a64",
+        "en-stade-en-noun-Cwgphu~L"
+      ],
+      "view_slot": 2,
+      "observed": [
+        "stage643:model:st:en:latin-pivot:status"
+      ],
+      "observation": "Journey sense in NED Stade¹ 2a, under anglicized stadium. Distinct from Stade² ‘fathom’ via estado < status. Registry has no exact stadium model; deep Greek root is disputed.",
+      "source_urls": [
+        "https://archive.org/download/oed9aarch/oed9aarch_djvu.txt",
+        "https://wehd.com/88/Stade1.html"
+      ],
+      "paired_local_receipt_sha256": "21230b0acb5441829c647730df361a2701ffcdd00742749bd3cabe56443618ff",
+      "bounds": {
+        "stage643_model_rank": {
+          "upper": 3.3749173179925105,
+          "lower": 0
+        },
+        "stage643_working_rank": {
+          "upper": 3.3749173179925105,
+          "lower": 0
+        }
+      },
+      "exact_formation_status": "undecided"
+    },
+    {
+      "census_id": "0d29993266caddd6705593e52e3982157a42990e161a2f5355178cc3ec20e39b",
+      "family": "et11:family:st",
+      "form": "stade\tnoun",
+      "source": [
+        "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        126069,
+        3,
+        "f2c6332a3c24576c4d5a82d5f568e2813dfc9c7869c35226cafd3fa1ba933a64",
+        "en-stade-en-noun-Z8tmpBLp"
+      ],
+      "view_slot": 3,
+      "observed": [
+        "stage643:model:st:en:latin-pivot:status"
+      ],
+      "observation": "Disease sense in NED Stade¹ 2b explicitly cross-references Stadium 3. Fuller 1710 refers to illness; Simpson's 1669 stadium instead refers to phases of a process. Neither authenticates status as the formative.",
+      "source_urls": [
+        "https://archive.org/download/oed9aarch/oed9aarch_djvu.txt",
+        "https://wehd.com/88/Stadium.html",
+        "https://www.cnrtl.fr/etymologie/stade"
+      ],
+      "paired_local_receipt_sha256": "21230b0acb5441829c647730df361a2701ffcdd00742749bd3cabe56443618ff",
+      "bounds": {
+        "stage643_model_rank": {
+          "upper": 3.3749173179925105,
+          "lower": 0
+        },
+        "stage643_working_rank": {
+          "upper": 3.3749173179925105,
+          "lower": 0
+        }
+      },
+      "exact_formation_status": "undecided"
+    },
+    {
+      "census_id": "40186b37bff26efa76da30785916b37d708abe388f3971884ad8e6cba7bd36b2",
+      "family": "et11:family:fac",
+      "form": "modificate\tverb",
+      "source": [
+        "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        193821,
+        0,
+        "c516db5a557c590b3fd6cae2d2cb8c585eb393449d4a87bd81a189d676156623",
+        "en-modificate-en-verb-R9Df44Fj"
+      ],
+      "view_slot": 1,
+      "observed": [
+        "stage643:model:fac:en:latin-pivot:modifico"
+      ],
+      "observation": "Modern usage ‘to modify’ is attested, but examples do not identify the formative. Century Dictionary p. 3814 lists Latin modificatus for the obsolete verb; the cited Pearson quotation explicitly contrasts eternity that is qualified with eternity that is complete. A modern back-formation remains possible.",
+      "source_urls": [
+        "https://archive.org/stream/centurydictionar05whituoft/centurydictionar05whituoft_djvu.txt",
+        "https://web.archive.org/web/20260630035928/https://groups.google.com/g/cu.alpha.managers/c/XkNZm1sN6mg/m/a92evN6WyaIJ",
+        "https://web.archive.org/web/20260630035922/https://groups.google.com/g/php.install/c/bfnMcnsJGoM/m/hSUUlj9DA60J"
+      ],
+      "paired_local_receipt_sha256": "b76180524ac1aedd0b269d8f5c9c3b0bd9812c5c7c1b4de7899f2a9a27228620",
+      "bounds": {
+        "stage643_model_rank": {
+          "upper": 66.6763453898193,
+          "lower": 0
+        },
+        "stage643_working_rank": {
+          "upper": 66.6763453898193,
+          "lower": 0
+        }
+      },
+      "exact_formation_status": "undecided"
+    },
+    {
+      "census_id": "fd2ec337894729bee5c50b43a4c2d0ee30c35a0cd1a9eb961297b74932461be9",
+      "family": "et11:family:mod",
+      "form": "modificate\tverb",
+      "source": [
+        "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        193821,
+        0,
+        "c516db5a557c590b3fd6cae2d2cb8c585eb393449d4a87bd81a189d676156623",
+        "en-modificate-en-verb-R9Df44Fj"
+      ],
+      "view_slot": 1,
+      "observed": [
+        "stage643:model:mod:en:latin-pivot:modifico"
+      ],
+      "observation": "Same attested modern usage and donor ambiguity as the FAC assessment, but an independent family/model key, not another source occurrence.",
+      "source_urls": [
+        "https://archive.org/stream/centurydictionar05whituoft/centurydictionar05whituoft_djvu.txt",
+        "https://web.archive.org/web/20260630035928/https://groups.google.com/g/cu.alpha.managers/c/XkNZm1sN6mg/m/a92evN6WyaIJ",
+        "https://web.archive.org/web/20260630035922/https://groups.google.com/g/php.install/c/bfnMcnsJGoM/m/hSUUlj9DA60J"
+      ],
+      "paired_local_receipt_sha256": "b76180524ac1aedd0b269d8f5c9c3b0bd9812c5c7c1b4de7899f2a9a27228620",
+      "bounds": {
+        "stage643_model_rank": {
+          "upper": 66.6763453898193,
+          "lower": 0
+        },
+        "stage643_working_rank": {
+          "upper": 66.6763453898193,
+          "lower": 0
+        }
+      },
+      "exact_formation_status": "undecided"
+    }
+  ]
+}
