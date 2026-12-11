@@ -1,0 +1,71 @@
+[
+  {
+    "census_id": "2e5b6a6c096919b88c2f912febea4b31783860823ebf055695ea22db45d978f7",
+    "census_sha256": "aa74745cba4e4bee32fb7586b24164963217cf66adcef2c94f44d599578c9ffe",
+    "reference": "expositional\tadj",
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      93942,
+      0,
+      "135fc19d5d044b7bbcb339e363b5cc5ccf65a51061f31345dbe4bafad1466949",
+      "en-expositional-en-adj-RNBXHWMi"
+    ],
+    "view_slot": 0,
+    "family": "et11:family:pon",
+    "model": "stage643:model:pon:en:latin-pivot:expositio",
+    "prior_overlay_sha256": null,
+    "formation": "Actual explanatory expositional < exposition + -al. The original NED places it within the exposition noun entry (Hence ...) and explicitly glosses explanatory, supporting the exact writing sense. Exposition in turn retains the Latin action noun expositio on the exposit- base; later -al is not the first formative. Do not copy physical-exposure gloss or frequency from the separately held exact control sense, and do not conflate distinct adjective expositivus.",
+    "preserve_slot": {
+      "view_slot": 1,
+      "source": [
+        "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+        93942,
+        1,
+        "135fc19d5d044b7bbcb339e363b5cc5ccf65a51061f31345dbe4bafad1466949",
+        "en-expositional-en-adj-uvFkBnTP"
+      ],
+      "state": "undecided"
+    },
+    "membership_locks": [
+      [
+        "et11:membership:9138",
+        "71e6d5cfc0087997e35a18650e50870a43ee1f564cbd33b3c26d2783c352a5df",
+        "stage643:model:pon:en:latin-pivot:expositio"
+      ]
+    ],
+    "sources": [
+      [
+        "https://archive.org/download/oed03arch/oed03arch_djvu.txt",
+        "Original NED III exposition, lines 524210–524286; exact adjective follows parent noun under Hence, specifically explanatory, with original English illustrations. OCR SHA-256 f6fe05cd2f313e94afbb0281f5e1aa9f0716b4834f03323783f36db50c2e543c."
+      ],
+      [
+        "https://cld.bbaw.de/lemma/lat/expositio",
+        "Lewis–Short at Berlin–Brandenburg Academy explicitly documents Latin expositio meaning explanation."
+      ],
+      [
+        "https://www.merriam-webster.com/dictionary/exposition",
+        "Explains writing or discourse to make a meaning clear and places expositional within that noun entry."
+      ],
+      [
+        "https://academic.oup.com/applij/article/44/2/239/6678893",
+        "Primary study in Applied Linguistics uses exact expositional texts, contextualized as expository writing."
+      ]
+    ],
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:pon:en:prefix:out:ex",
+        "payload_sha256": "a856acb61395006d5423e4544371a1b239eeb2d291e742061db412690edff1a0",
+        "lower": 62.87177955305901,
+        "upper": 66.78764725571295,
+        "strict_dominance_within_matching_recorded_edge": false
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:pon:en:prefix:out:ex",
+        "payload_sha256": "a856acb61395006d5423e4544371a1b239eeb2d291e742061db412690edff1a0",
+        "lower": 62.87177955305901,
+        "upper": 66.78764725571295,
+        "strict_dominance_within_matching_recorded_edge": false
+      }
+    }
+  }
+]
