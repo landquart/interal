@@ -1,0 +1,106 @@
+[
+  {
+    "census_id": "05e23fb1d670ec7443b6a6022fefc166e4801bdd1f0e32f9f0651b5cefcb8cc6",
+    "census_sha256": "2dd7883db4ad693eb38512184ec165da0e18e28ad251958a5cae9b4cb414c041",
+    "reference": "ferrosoferric\tadj",
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      505000,
+      0,
+      "bf98179e98b4aa5a15c4aa9f709db86c70c0e69fbc6bafb62429ffee91cc257c",
+      "en-ferrosoferric-en-adj-qujUiBdl"
+    ],
+    "view_slot": 0,
+    "family": "et11:family:ferr",
+    "model": "stage643:development-model:ferr:en:technical-compound:ferroso-ferric",
+    "prior_overlay_sha256": null,
+    "sources": [
+      [
+        "https://archive.org/download/mthodedechimie00laurgoog/mthodedechimie00laurgoog_djvu.txt",
+        "A. Laurent 1854 French original OCR, lines 6865–6884 and 7153–7170: ferreux/ferrosum and ferrique/ferricum singled out before the contrasted oxyde ferrosoferrique."
+      ],
+      [
+        "https://upload.wikimedia.org/wikipedia/commons/8/8e/Chemical_Method%2C_Notation%2C_Classification%2C_%26_Nomenclature_%28IA_chemicalmethodn01laurgoog%29.pdf#page=131",
+        "Odling English translation 1855 of the corresponding passage; ferrous, ferric, and ferroso ferric occur in parallel as different descriptions."
+      ],
+      [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5099047/",
+        "Earlier English medical-chemistry document, 1845, explicitly quotes ferroso-ferric as mixed and credits Berzelius for the terminology; rules out treating 1855 as English coinage."
+      ],
+      [
+        "https://upload.wikimedia.org/wikipedia/commons/f/f3/The_chemical_news._Volume_36%2C_July_-_December_1877._%28IA_s713id13691380%29.pdf#page=93",
+        "Original 1877 use for ferroso-ferric silicates explicitly contrasts the ferrous and ferric compounds; confirms adjective meaning is not restricted to oxide captions."
+      ],
+      [
+        "https://www.cnrtl.fr/definition/ferro-",
+        "TLFi explicitly identifies parallel French adjective as a compound referring to both kinds of iron."
+      ],
+      [
+        "https://upload.wikimedia.org/wikipedia/commons/0/09/The_Century_dictionary_-_an_encyclopedic_lexicon_of_the_English_language-_prepared_under_the_superintendence_of_William_Dwight_Whitney_%28IA_centurydictipt800whituoft%29.pdf#page=111",
+        "Original Century p.2187 gives an as-if Latin breakdown; this prior locked conflict does not document direct descent from Latin ferricus for the whole compound."
+      ]
+    ],
+    "registry": {
+      "id": "stage643:development-model:ferr:en:technical-compound:ferroso-ferric",
+      "family": "et11:family:ferr",
+      "language": "en",
+      "status": "development_only_pending_admission",
+      "canonical_id": null,
+      "pivot": "scientific coordinated ferroso-ferric composition",
+      "formation_type": "technical-compound",
+      "root": "ferr",
+      "formative": "ferroso- plus ferric; both chemical components retained, not ferricus alone",
+      "sources": [
+        [
+          "https://archive.org/download/mthodedechimie00laurgoog/mthodedechimie00laurgoog_djvu.txt",
+          "A. Laurent 1854 French original OCR, lines 6865–6884 and 7153–7170: ferreux/ferrosum and ferrique/ferricum singled out before the contrasted oxyde ferrosoferrique."
+        ],
+        [
+          "https://upload.wikimedia.org/wikipedia/commons/8/8e/Chemical_Method%2C_Notation%2C_Classification%2C_%26_Nomenclature_%28IA_chemicalmethodn01laurgoog%29.pdf#page=131",
+          "Odling English translation 1855 of the corresponding passage; ferrous, ferric, and ferroso ferric occur in parallel as different descriptions."
+        ],
+        [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5099047/",
+          "Earlier English medical-chemistry document, 1845, explicitly quotes ferroso-ferric as mixed and credits Berzelius for the terminology; rules out treating 1855 as English coinage."
+        ],
+        [
+          "https://upload.wikimedia.org/wikipedia/commons/f/f3/The_chemical_news._Volume_36%2C_July_-_December_1877._%28IA_s713id13691380%29.pdf#page=93",
+          "Original 1877 use for ferroso-ferric silicates explicitly contrasts the ferrous and ferric compounds; confirms adjective meaning is not restricted to oxide captions."
+        ],
+        [
+          "https://www.cnrtl.fr/definition/ferro-",
+          "TLFi explicitly identifies parallel French adjective as a compound referring to both kinds of iron."
+        ],
+        [
+          "https://upload.wikimedia.org/wikipedia/commons/0/09/The_Century_dictionary_-_an_encyclopedic_lexicon_of_the_English_language-_prepared_under_the_superintendence_of_William_Dwight_Whitney_%28IA_centurydictipt800whituoft%29.pdf#page=111",
+          "Original Century p.2187 gives an as-if Latin breakdown; this prior locked conflict does not document direct descent from Latin ferricus for the whole compound."
+        ]
+      ]
+    },
+    "prior_source_lock": [
+      "stage643_v32_remaining_native_source_roles_and_limits",
+      "stage643:model:ferr:en:latin-pivot:ferricus",
+      "ferrosoferric\tadj",
+      "frozen_named_route_hold",
+      "750cf28401a8af3cea830a970e50e1ef62e1477be990c56bfc69544892aa4639"
+    ],
+    "other_slots": [],
+    "formation": "The exact chemistry adjective has the documented paired formation ferroso- + ferric. Independently early English and corresponding French and English learned naming contrast mixed and single component labels. The 1854–1855 matched translation corroborates this joined structure but cannot be the sole English introduction, as the 1845 attestation predates it. The prior uncertainty over whether the second arm passed through the exact donor ferricus or used an equivalent learned composition remains; neither removes the first arm or justifies rebinding the entire compound to old ferricus. No claim is made about the original coinage date or the unique direction of transfer between early terminologies.",
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:ferr:en:latin-pivot:ferricus",
+        "payload_sha256": "65adc6327eb2d887caf1b4cc89715727441ac082feb22fc55a630095b2d1c4ee",
+        "lower": 2.8762382306290637,
+        "upper": 100,
+        "strict_dominance_within_matching_recorded_edge": false
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:ferr:en:latin-pivot:ferricus",
+        "payload_sha256": "34e721669fcd119a2a389b3359f8f2efbce2f0181b5b4dabe8ffc3f2642ab7cf",
+        "lower": 2.8762382306290637,
+        "upper": 100,
+        "strict_dominance_within_matching_recorded_edge": false
+      }
+    }
+  }
+]
