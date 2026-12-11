@@ -1,0 +1,160 @@
+[
+  {
+    "census_id": "d791ced7afdffd54fda70eddc78058e25e8165b38ac3034af2f5f02c794375bf",
+    "census_sha256": "f66e068bd0553bb8ddbaf6947f298761e1ef2ff31cdbe9774f13c163be8a2625",
+    "reference": "Präteritumperfekt\tnoun",
+    "source": [
+      "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+      427742,
+      1,
+      "7292f494aa046dc5dbf92b5aa77303bdfaa7eecb238d0fbf548808237852d677",
+      null
+    ],
+    "view_slot": 1,
+    "family": "et11:family:fac",
+    "model": "stage643:model:fac:de:prefix:completion:per",
+    "prior_overlay_sha256": null,
+    "formation": "Präteritum + the grammatical noun Perfekt, continuing Latin perfectum (tempus) of perficere, not the German adjective perfekt as immediate donor. IDS specifically gives Präteritumperfekt for an analytical verb form and the temporal anteriority. Scope limitation: the archived wording Verb loosely designates a verb form in that tense, not an independent lexical verb or raw gloss correction.",
+    "prior_documentary_role": {
+      "table": "stage643_v31_de_verified_historical_technical_readings",
+      "key": "de-grammatical:Präteritumperfekt",
+      "sha256": "203af762b75167c4ca6cb4cbae91f56b09fdc3feda4650f3b726714bba2f0015"
+    },
+    "preserved_other_scope": {
+      "view_slot": 0,
+      "model": "stage643:model:fac:de:prefix:completion:per",
+      "overlay_sha256": "d76d019592ecfe9201d392e9dc5f8c9538619467b89dc5373d12428b05925f4c",
+      "state": "documented_formation_admission_separate"
+    },
+    "membership_locks": [
+      [
+        "et11:membership:1217",
+        "6275cb21f83a30b1ef8e98c76cb9954a05f62ba5a93a34511e0bab6301a13ac0",
+        "stage643:model:fac:de:prefix:completion:per",
+        "per-"
+      ],
+      [
+        "et11:membership:1218",
+        "a49ec8b38e58d6cc7296b3f2aa2f8f2e5024fcbde7fa56bbecfc2f54785b0b13",
+        "stage643:model:fac:de:latin-pivot:perfectio",
+        "per-"
+      ]
+    ],
+    "sources": [
+      [
+        "https://grammis.ids-mannheim.de/terms/view/192",
+        "IDS exact grammatical head."
+      ],
+      [
+        "https://grammis.ids-mannheim.de/progr%40mm/4047",
+        "IDS uses the head by reference to the concrete analytical verb form weggelaufen war; no separate lexical verb."
+      ],
+      [
+        "https://grammis.ids-mannheim.de/kontrastive-grammatik/4148",
+        "IDS analytic past-of-past temporal reference and relation to verb forms."
+      ],
+      [
+        "https://www.duden.de/rechtschreibung/Perfekt",
+        "Grammatical noun from Latin perfectum (tempus)."
+      ]
+    ],
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:fac:de:prefix:completion:per",
+        "payload_sha256": "661a623b6b0efa1dd442a52b43399ea5cc6f0372bf975f354a3ca4a38c7047b6",
+        "lower": 8.489608063664141,
+        "upper": 66.66666666666667,
+        "strict_dominance_within_matching_recorded_edge": false
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:fac:de:prefix:completion:per",
+        "payload_sha256": "661a623b6b0efa1dd442a52b43399ea5cc6f0372bf975f354a3ca4a38c7047b6",
+        "lower": 8.489608063664141,
+        "upper": 66.66666666666667,
+        "strict_dominance_within_matching_recorded_edge": false
+      }
+    }
+  },
+  {
+    "census_id": "51af5c5a6765784b314ea9cedb217660aca906cc055c60ee02c926154fd15d77",
+    "census_sha256": "14916559fd5e956d77cc3a269c372ff1d709797e18755c58839e35a11fdef58f",
+    "reference": "immobil\tadj",
+    "source": [
+      "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+      252460,
+      1,
+      "b2ed35b5878c9b0d366d0bd2e62a8d2218eeb13a86e5d1b2af812e15a3c07479",
+      null
+    ],
+    "view_slot": 1,
+    "family": "et11:family:mov",
+    "model": "stage643:model:mov:de:latin-pivot:movibilis",
+    "prior_overlay_sha256": null,
+    "formation": "Duden gives the exact readiness terminology as a sense of immobil, normally from Latin immobilis formed with negative im- and mobilis; historical German military documents contrast the adjective with mobil in the same scope. The retained root-side mobility formative is the one independently established in the current German mobil/mobilisieren anchor. No general synonym promotion, no assertion about independent German recoinage; ordinary immobil slot retained unchanged.",
+    "prior_documentary_role": {
+      "table": "stage643_v50_exact_temporal_and_specialty_cohorts",
+      "key": "de-primary:11cab768fe90cfdb611227cd03addd565634d38b70c319f42571a4a09251f9e1",
+      "sha256": "b4059ec364b4482eeab969fd16048cf43f489e5c4d9683a6152e3ab95ad8156e"
+    },
+    "preserved_other_scope": {
+      "view_slot": 0,
+      "model": "stage643:model:mov:de:latin-pivot:movibilis",
+      "overlay_sha256": null,
+      "state": "documented_formation_admission_separate"
+    },
+    "membership_locks": [
+      [
+        "et11:membership:754",
+        "e617524d7679730a4de885abbb0abe05112474430a1cbe48cd49b4bb393c6169",
+        "stage643:model:mov:de:latin-pivot:movibilis",
+        "-ibil(is)"
+      ],
+      [
+        "et11:membership:759",
+        "f9c15d9387dd04fcb919e4c59857914df15e63f750bed10a4182559b0db7b8fb",
+        "stage643:model:mov:de:latin-pivot:movibilis",
+        "-ibil(is)"
+      ],
+      [
+        "et11:membership:758",
+        "7d234904ba85329a2944f81fab0b66f8b396f7862d6fa9b51509750bd83bf0d6",
+        "stage643:model:mov:de:latin-pivot:mobilis",
+        "mobilis_adjective_from_movere"
+      ]
+    ],
+    "sources": [
+      [
+        "https://www.duden.de/rechtschreibung/immobil",
+        "Exact technical adjective and its Latin derivation."
+      ],
+      [
+        "https://www.duden.de/rechtschreibung/mobil",
+        "Exact contrast adjective: French mobile from Latin mobilis."
+      ],
+      [
+        "https://lautwandel.de/lemma/mobil/pfeifer_etym",
+        "Pfeifer treats Latin mobilis/movibilis bridge and early German readiness sense."
+      ],
+      [
+        "https://retrobibliothek.de/retrobib/seite.html?id=129008",
+        "Historical Brockhaus exact distinction between mobile and immobile troops."
+      ]
+    ],
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:mov:de:latin-pivot:movibilis",
+        "payload_sha256": "bf9e34592073a4e4f256a4d777419b20141c8bf94326583ab227c1a8608d3321",
+        "lower": 34.30985825955079,
+        "upper": 35.3498199378802,
+        "strict_dominance_within_matching_recorded_edge": false
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:mov:de:latin-pivot:movibilis",
+        "payload_sha256": "2326bfb37418563340770e87346b53ee50f6480add65ac4851352ed8fff804b9",
+        "lower": 34.30985825955079,
+        "upper": 35.3498199378802,
+        "strict_dominance_within_matching_recorded_edge": false
+      }
+    }
+  }
+]
