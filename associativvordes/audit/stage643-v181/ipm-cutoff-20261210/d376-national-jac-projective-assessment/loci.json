@@ -1,0 +1,100 @@
+[
+  {
+    "census_id": "881ca7f1a1745ddf1d85c3639ee153ae95c86fa868481fd2b0b7936c557babdb",
+    "census_sha256": "f20751cac8de346456ecab6e769ff06d12f676fb0e23910255d1194c9303986c",
+    "reference": "projective\tnoun",
+    "family": "et11:family:jac",
+    "model": "stage643:development-model:jac:en:adjectival-stem:project-ive",
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      122763,
+      0,
+      "9f2f03a9e6ec5174509e0aed33de4b442b650fb5bc6d11f3887a80d571f74fc5",
+      "en-projective-en-noun-7Xu326jc"
+    ],
+    "view_slot": 0,
+    "prior_overlay_sha256": null,
+    "locks": [
+      [
+        "model",
+        "stage643:model:jac:en:latin-pivot:projectio",
+        "3e108f7b8a8739e22a7d7353907eaf7cfb2115d0ca2f9ab405343244330f601b"
+      ],
+      [
+        "membership",
+        "et11:membership:5584",
+        "28ef17e6def8b3b315f1449b52f232ae5c672bf3a13c8b974c3bbecedffece77"
+      ],
+      [
+        "stage643_v342_development_model_registry",
+        "stage643:development-model:jac:en:adjectival-stem:project-ive",
+        "3625c5cd25bd15c4c62ec8014ff000fa6df8a93d45014234f35ef8b8c6494b91"
+      ]
+    ],
+    "other_slots": [
+      [
+        1,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          122763,
+          1,
+          "9f2f03a9e6ec5174509e0aed33de4b442b650fb5bc6d11f3887a80d571f74fc5",
+          "en-projective-en-noun-TftQcx8E"
+        ],
+        "f3dd8f9552e135e22517e45c392213a1bc0d7751d744eab6379bc53e29dac6b3",
+        "stage643:development-model:jac:en:adjectival-stem:project-ive",
+        "development_documented_formation_admission_pending"
+      ],
+      [
+        2,
+        [
+          "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+          122763,
+          2,
+          "9f2f03a9e6ec5174509e0aed33de4b442b650fb5bc6d11f3887a80d571f74fc5",
+          "en-projective-en-noun-dOPuir8i"
+        ],
+        null,
+        null,
+        "undecided"
+      ]
+    ],
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "contrast": "stage643:model:jac:en:latin-pivot:projectio",
+        "payload_sha256": "da74e1aa8bbb3886154c7986b108a9b9587aa0c519f1f4baecd86c1a1df78c98",
+        "head_edges": [],
+        "floor_F": 39.07880679406788
+      },
+      "stage643_working_rank": {
+        "contrast": "stage643:model:jac:en:latin-pivot:projectio",
+        "payload_sha256": "da74e1aa8bbb3886154c7986b108a9b9587aa0c519f1f4baecd86c1a1df78c98",
+        "head_edges": [],
+        "floor_F": 39.07880679406788
+      }
+    },
+    "sources": [
+      [
+        "https://link.springer.com/article/10.1007/s10936-021-09764-5",
+        "Original clinical terminology study uses the bare count noun projectives for assessment instruments in the same paragraph as projective techniques or tests, explaining that the term names instruments intended to induce psychological projection."
+      ],
+      [
+        "https://www.utoledo.edu/al/psychology/pdfs/meyer/MeyerKurtz2006AdvancingPersonalityAssessmentTerminology.pdf#page=1",
+        "Meyer and Kurtz, printed p. 223, explicitly juxtapose projective as descriptor of tests and Projectives as shorthand category label."
+      ],
+      [
+        "https://journals.sagepub.com/doi/pdf/10.1111/1529-1006.002",
+        "Lilienfeld et al. use the bare noun for the literature on these same instruments."
+      ],
+      [
+        "https://doi.org/10.1080/00223980.1939.9917671",
+        "Frank 1939 explains the method by the verb project and the noun projection; this is evidence for semantic motivation, not an assertion that the suffix of the English action noun survived."
+      ],
+      [
+        "https://doi.org/10.1080/00220973.1938.11010124",
+        "Horowitz and Murphy document the earlier printed adjectival phrase Projective Methods. Their date precludes claiming first publication by Frank in 1939."
+      ]
+    ],
+    "formation": "Bare count noun projective for an assessment test substantivizes the independently documented test adjective projective, retaining its -ive. Both verbal project and the concept of projection are part of the methods name motivation; the abstract action-noun ending -ion is not inherited in this attested substantivization. This is a scoped assessment use, not a claim about the first use of the adjective, no admission or frequency follows, and the categorical and statement readings are preserved."
+  }
+]
