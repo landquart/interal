@@ -1,0 +1,106 @@
+[
+  {
+    "census_id": "31518c4e6cdca874dea7e68cbcb74972d07d10744137b5f1ca747c9146bfb86f",
+    "census_sha256": "cb944001cad8fad11d212f455c9c6564f6eb5ff42c3a55be8924f8b7c542251c",
+    "reference": "Aktivator\tnoun",
+    "source": [
+      "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+      1160899,
+      1,
+      "a421671966112b6bac837177bde43b31526c7c18c9917e3408210a83eccd339d",
+      null
+    ],
+    "view_slot": 1,
+    "family": "et11:family:ag",
+    "model": "stage643:model:ag:de:iv",
+    "prior_overlay_sha256": null,
+    "sources": [
+      [
+        "https://www.imagomundi.biz/wp-content/uploads/2023/05/PH214-Von_der_Chemie_zur_Philosophie-Alwin_Mittasch.pdf#page=48",
+        "Alwin Mittasch, contemporary original paper from Z. Elektrochem. 35 (1929), p. 96, printed reprint p. 92, records the German paired naming: Aktivierung for the increase in activity and Aktivator for the substance. He dates that terminology to his company patents beginning 1910 and documents that the English patent translations used promoter instead, not the other way around. Verified from the original page image/OCR (whole PDF SHA e482fc8bc11119fd500d49065f7662f884feb448d54be2a2976a93f038d48060)."
+      ],
+      [
+        "https://brockhaus.de/ecs/julex/article/aktivator-biochemie",
+        "Independent German lexicography expressly includes chemistry and enzymes in the same catalyst-enhancing terminology."
+      ],
+      [
+        "https://ethz.ch/content/dam/ethz/special-interest/dual/educeth-dam/documents/Unterrichtsmaterialien/biologie/Enzyme%20Leitprogramm/enzyme.pdf#page=37",
+        "Original ETH educational publication directly uses Aktivator for an enzyme-activating substance, confirming the non-dental reading."
+      ],
+      [
+        "https://www.duden.de/rechtschreibung/Aktivator",
+        "Independent German lexicography corroborates the exact chemical term and preserves distinct senses."
+      ]
+    ],
+    "locks": [
+      [
+        "model",
+        "stage643:model:ag:de:iv",
+        "38bcc7786bd437f1e3632627df5b1ef01064557a50e2ab5cb9cba3be81c66483"
+      ],
+      [
+        "membership",
+        "et11:membership:1565",
+        "84b76d68b989eec268c51a358a1dab39c0450cd348b9b5bf1461f8c2a09f6aab"
+      ]
+    ],
+    "other_slots": [
+      [
+        0,
+        [
+          "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+          1160899,
+          0,
+          "a421671966112b6bac837177bde43b31526c7c18c9917e3408210a83eccd339d",
+          null
+        ],
+        null,
+        null,
+        "prior_exact_scope_hold"
+      ],
+      [
+        2,
+        [
+          "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+          1160899,
+          2,
+          "a421671966112b6bac837177bde43b31526c7c18c9917e3408210a83eccd339d",
+          null
+        ],
+        null,
+        null,
+        "undecided"
+      ],
+      [
+        3,
+        [
+          "3405adc801ae68406304f9317421d3df6bca74ffcaa041a88afc44c5a5debcbe",
+          1160899,
+          3,
+          "a421671966112b6bac837177bde43b31526c7c18c9917e3408210a83eccd339d",
+          null
+        ],
+        "13ee7f53354b3e75727da07fa0f3a69de39878c6400113be766316e0fec37dab",
+        "stage643:model:ag:de:iv",
+        "documented_formation_admission_separate"
+      ]
+    ],
+    "formation": "An original participant explicitly documents the German parallel formation of Aktivator and Aktivierung for increasing catalytic activity, with different terminology in the translations. German authors also use Aktivator within that same chemical/biochemical increase-in-activity reading for enzymes, so the locked productive aktiv-/aktivier- stem supplies the first formative iv relative to AG, before the later agent suffix. No conclusion is made about the provenance of the separately archived transcription-specific reading. No procedure, source frequency or admission is inferred.",
+    "prior_rank_comparison": {
+      "stage643_model_rank": {
+        "comparator": "stage643:model:ag:de:iv",
+        "payload_sha256": "fda199795bd8ffccad39e05e0384074b1914e5e34b4a40854925a4449a291577",
+        "lower": 48.38491154524854,
+        "upper": 66.85169249064187,
+        "strict_dominance_within_matching_recorded_edge": false
+      },
+      "stage643_working_rank": {
+        "comparator": "stage643:model:ag:de:iv",
+        "payload_sha256": "f9e6646c2a0b1d9c3458c6665f83359018999be8dc4159b4fbe6533b4a5dbb53",
+        "lower": 48.38491154524854,
+        "upper": 66.85169249064187,
+        "strict_dominance_within_matching_recorded_edge": false
+      }
+    }
+  }
+]
