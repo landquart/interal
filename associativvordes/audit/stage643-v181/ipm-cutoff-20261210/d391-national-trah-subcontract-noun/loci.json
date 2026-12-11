@@ -1,0 +1,100 @@
+[
+  {
+    "analysis": "English sub- + the agreement noun contract; subsequently the share of work undertaken under that agreement. Sub- modifies the intact noun carrier, whose earlier post-root nominal formative Latin -tus remains. The federal definition makes the agreement-work distinction explicit. Only the exact noun is documented; no claim that all verbs derive via the same legal noun, nor that federal eligibility restrictions are in the ordinary definition.",
+    "census_id": "0ff6ec3250e2d7987249a6a853abd8bd712149463cf43fc96fc2111317239c6f",
+    "census_sha256": "f79db4cde3472d1cd26aa915af519134a8c580a967cbfbc1301eb39c9bb6ca23",
+    "family": "et11:family:trah",
+    "locks": [
+      [
+        "model",
+        "stage643:model:trah:en:latin-pivot:contractus",
+        "f4f92cda95f3073f2aad072b9028b3b255011314d7d7c4460c256aaf74a5d2ba"
+      ],
+      [
+        "model",
+        "stage643:model:trah:en:prefix:together:con",
+        "b5f0fd683d072d1fb10473698d746980f2e02cdb9251301676f361715c0fb911"
+      ],
+      [
+        "membership",
+        "et11:membership:12145",
+        "da43f9d8fa6bc353edb4e247531ca76944be2cbe60574b952de85ca34ea5516d"
+      ],
+      [
+        "membership",
+        "et11:membership:12154",
+        "b90eea64e9a5c60e9f1932931544e93467a50c378a15f0313e5ccd38e88bcbf5"
+      ]
+    ],
+    "model": "stage643:model:trah:en:latin-pivot:contractus",
+    "other_slots": [],
+    "prior_overlay_sha256": null,
+    "prior_rank_comparison": {
+      "stage643_model_rank": [
+        {
+          "contrast": "stage643:model:trah:en:latin-pivot:contractus",
+          "floor_F": 0.0,
+          "head_edges": [],
+          "payload_sha256": "78fcb0dae72217cbcc574f4c49f0a083d39aebdf559808e1c80a17000bf6e361"
+        },
+        {
+          "contrast": "stage643:model:trah:en:prefix:together:con",
+          "floor_F": 0.0,
+          "head_edges": [
+            [
+              "subcontract\tnoun",
+              11.830083738761983
+            ]
+          ],
+          "payload_sha256": "fa539bb8f031d454c464df17447bc15512d73af2ed50ce8132e7e9a89c70ed8d"
+        }
+      ],
+      "stage643_working_rank": [
+        {
+          "contrast": "stage643:model:trah:en:latin-pivot:contractus",
+          "floor_F": 0.0,
+          "head_edges": [],
+          "payload_sha256": "78fcb0dae72217cbcc574f4c49f0a083d39aebdf559808e1c80a17000bf6e361"
+        },
+        {
+          "contrast": "stage643:model:trah:en:prefix:together:con",
+          "floor_F": 0.0,
+          "head_edges": [
+            [
+              "subcontract\tnoun",
+              11.830083738761983
+            ]
+          ],
+          "payload_sha256": "fa539bb8f031d454c464df17447bc15512d73af2ed50ce8132e7e9a89c70ed8d"
+        }
+      ]
+    },
+    "reference": "subcontract\tnoun",
+    "source": [
+      "4d03b6cba283744756c57ff661c2c6cbfe34fcf8ff513a966576cf7d97e91a99",
+      148196,
+      0,
+      "0b057fa69537e5a85439a3920d89aca7e99707841a1da521f0c3f155ce71e38d",
+      "en-subcontract-en-noun-SldTMOy5"
+    ],
+    "sources": [
+      [
+        "https://archive.org/details/newenglishdicpt209murruoft/page/18/mode/2up",
+        "New English Dictionary IX part II: separate noun under sub- sense 9; attested 1817 noun names a derivative agreement for part/all of a prior agreement and is not the obsolete verb of betrothal."
+      ],
+      [
+        "https://www.govinfo.gov/content/pkg/CFR-2016-title13-vol1/pdf/CFR-2016-title13-vol1-sec125-1.pdf#page=3",
+        "US regulation uses the head noun for the portion itself under a second agreement; not only the document or agreement. This attests the exact extended sense in its procurement subset without treating its legal narrowing as part of the general lexeme."
+      ],
+      [
+        "https://www.govinfo.gov/content/pkg/CFR-2026-title13-vol1/pdf/CFR-2026-title13-vol1-sec125-1.pdf#page=4",
+        "Independent dated edition confirms the same scoped use. No rank or canonical inference."
+      ],
+      [
+        "https://www.merriam-webster.com/dictionary/contract",
+        "Word history for the agreement noun gives Middle English and Latin contractus; the separate draw-together verb archive membership is locked, not transferred."
+      ]
+    ],
+    "view_slot": 0
+  }
+]
